@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "firstNames": {
+    "female": ["Mila", "Ella", "Lina", "Frieda", "Hanna", "Nele", "Ida", "Paula", "Romy", "Selin", "Amira", "Juna", "Malin", "Tilda", "Greta"],
+    "male": ["Jonas", "Emil", "Theo", "Milan", "Levi", "Anton", "Ben", "Kian", "Mats", "Yusuf", "Elias", "Jannik", "Bruno", "Ole", "Linus"]
+  },
+  "lastNames": ["Becker", "Hoffmann", "Krüger", "Yılmaz", "Wagner", "Schäfer", "Lorenz", "Nowak", "Brandt", "Albers", "Kaya", "Vogt", "Seidel", "Engel", "Peters"],
+  "cities": ["Hamburg", "Leipzig", "Köln", "Kassel", "Freiburg", "Rostock", "Augsburg", "Bremen", "Dresden", "Münster"]
+}
