@@ -349,3 +349,22 @@ h1, h2, h3, p { margin: 0; }
 .achievement { display: grid; padding: 10px 12px; border-radius: 16px; background: var(--good-soft); animation: rise-in 300ms var(--ease-out) both; }
 .achievement-title { font-weight: 800; }
 .action-grid + .muted { margin-top: 8px; }
+
+/* --- Charaktererstellung --- */
+.creator-body { display: grid; gap: 12px; padding: 12px max(16px, var(--safe-left)) calc(var(--actionbar-h) + var(--safe-bottom) + 16px); max-width: 640px; margin: 0 auto; width: 100%; }
+.creator-preview { display: flex; align-items: center; gap: 14px; }
+.creator-avatar { font-size: 56px; line-height: 1; display: inline-block; animation: pop 420ms var(--spring) both; }
+.creator-section { display: grid; gap: 10px; }
+.creator-names { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+.input { font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid transparent; border-radius: 14px; padding: 10px 12px; min-height: 44px; width: 100%; min-width: 0; }
+.input:focus-visible { outline: none; border-color: var(--accent); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 0; border-radius: 999px; padding: 8px 12px; min-height: 40px; background: var(--surface-2); cursor: pointer; transition: transform 120ms var(--ease-out), background-color 160ms ease; }
+.chip:active { transform: scale(0.95); }
+.chip[aria-checked='true'] { background: var(--accent); color: var(--accent-text); }
+.chip-emoji { font-size: 20px; padding: 6px 10px; }
+.creator-height { display: grid; gap: 6px; font-size: 15px; }
+.creator-height input { width: 100%; accent-color: var(--accent); }
+.job-button { width: 100%; border: 0; text-align: left; cursor: pointer; }
+.job-button:disabled { opacity: 0.45; cursor: default; }
+.picker { display: grid; gap: 8px; }

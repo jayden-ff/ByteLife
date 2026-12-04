@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "note": "wageFloorHourly: Länder ohne gesetzlichen Mindestlohn, übliche Tarifuntergrenze. Kennzahlen gerundet, Stand etwa 2025. Indizes relativ zu Deutschland (=1). wageIndex: Medianlohn Vollzeit in Euro, priceIndex: Preisniveau ohne Miete, rentIndex: Mietniveau, carIndex: Neuwagenpreise inkl. Steuern. eurRate: Landeswährung pro Euro. tax: effektive Abgabenquote (Steuern + Sozialabgaben) an Vielfachen des Medianlohns. Quellen siehe README.md.",
+  "countries": [
+    {
+      "id": "DE", "name": "Deutschland", "emoji": "🇩🇪", "currency": "EUR", "symbol": "€", "locale": "de-DE", "eurRate": 1,
+      "wageIndex": 1, "priceIndex": 1, "rentIndex": 1, "carIndex": 1, "minWageHourly": 13.9,
+      "tax": [[0.3, 0.2], [0.6, 0.3], [1, 0.36], [2, 0.42], [5, 0.46]],
+      "schoolSystem": "de", "gradeScale": "de", "legalAge": 18, "drivingAge": 18, "drinkingAge": 16, "retirementAge": 67, "workMinAge": 15,
+      "regions": [
+        { "id": "DE-BW", "name": "Baden-Württemberg" }, { "id": "DE-BY", "name": "Bayern" },
+        { "id": "DE-BE", "name": "Berlin", "primaryYears": 6, "abiturYears": 12 }, { "id": "DE-BB", "name": "Brandenburg", "primaryYears": 6, "abiturYears": 12 },
+        { "id": "DE-HB", "name": "Bremen" }, { "id": "DE-HH", "name": "Hamburg", "abiturYears": 12 },
+        { "id": "DE-HE", "name": "Hessen" }, { "id": "DE-MV", "name": "Mecklenburg-Vorpommern", "abiturYears": 12 },
+        { "id": "DE-NI", "name": "Niedersachsen" }, { "id": "DE-NW", "name": "Nordrhein-Westfalen" },
+        { "id": "DE-RP", "name": "Rheinland-Pfalz" }, { "id": "DE-SL", "name": "Saarland" },
+        { "id": "DE-SN", "name": "Sachsen", "abiturYears": 12 }, { "id": "DE-ST", "name": "Sachsen-Anhalt", "abiturYears": 12 },
+        { "id": "DE-SH", "name": "Schleswig-Holstein" }, { "id": "DE-TH", "name": "Thüringen", "abiturYears": 12 }
+      ]
+    },
+    {
+      "id": "AT", "name": "Österreich", "emoji": "🇦🇹", "currency": "EUR", "symbol": "€", "locale": "de-AT", "eurRate": 1,
+      "wageIndex": 0.95, "priceIndex": 1.03, "rentIndex": 0.9, "carIndex": 1.1, "minWageHourly": null, "wageFloorHourly": 12.5,
+      "tax": [[0.3, 0.18], [0.6, 0.3], [1, 0.36], [2, 0.43], [5, 0.48]],
+      "schoolSystem": "at", "gradeScale": "at", "legalAge": 18, "drivingAge": 17, "drinkingAge": 16, "retirementAge": 65, "workMinAge": 15,
+      "regions": [
+        { "id": "AT-9", "name": "Wien" }, { "id": "AT-3", "name": "Niederösterreich" }, { "id": "AT-4", "name": "Oberösterreich" },
+        { "id": "AT-6", "name": "Steiermark" }, { "id": "AT-7", "name": "Tirol" }, { "id": "AT-5", "name": "Salzburg" },
+        { "id": "AT-2", "name": "Kärnten" }, { "id": "AT-8", "name": "Vorarlberg" }, { "id": "AT-1", "name": "Burgenland" }
+      ]
+    },
+    {
+      "id": "CH", "name": "Schweiz", "emoji": "🇨🇭", "currency": "CHF", "symbol": "CHF", "locale": "de-CH", "eurRate": 0.94,
+      "wageIndex": 1.7, "priceIndex": 1.5, "rentIndex": 1.6, "carIndex": 1, "minWageHourly": null, "wageFloorHourly": 23,
+      "tax": [[0.3, 0.12], [0.6, 0.15], [1, 0.2], [2, 0.27], [5, 0.33]],
+      "schoolSystem": "ch", "gradeScale": "ch", "legalAge": 18, "drivingAge": 18, "drinkingAge": 16, "retirementAge": 65, "workMinAge": 15,
+      "regions": [
+        { "id": "CH-ZH", "name": "Zürich" }, { "id": "CH-BE", "name": "Bern" }, { "id": "CH-GE", "name": "Genf" },
+        { "id": "CH-BS", "name": "Basel-Stadt" }, { "id": "CH-VD", "name": "Waadt" }, { "id": "CH-LU", "name": "Luzern" },
+        { "id": "CH-SG", "name": "St. Gallen" }, { "id": "CH-TI", "name": "Tessin" }, { "id": "CH-ZG", "name": "Zug", "taxAdjust": -0.05 },
+        { "id": "CH-GR", "name": "Graubünden" }
+      ]
+    },
+    {
+      "id": "US", "name": "USA", "emoji": "🇺🇸", "currency": "USD", "symbol": "$", "locale": "en-US", "eurRate": 1.1,
+      "wageIndex": 1.13, "priceIndex": 1.05, "rentIndex": 1.25, "carIndex": 0.8, "minWageHourly": 7.25,
+      "tax": [[0.3, 0.1], [0.6, 0.17], [1, 0.22], [2, 0.28], [5, 0.35]],
+      "schoolSystem": "us", "gradeScale": "us", "legalAge": 18, "drivingAge": 16, "drinkingAge": 21, "retirementAge": 67, "workMinAge": 14,
+      "regions": [
+        { "id": "US-CA", "name": "Kalifornien", "minWageHourly": 16.9, "taxAdjust": 0.03 },
+        { "id": "US-NY", "name": "New York", "minWageHourly": 16.5, "taxAdjust": 0.03 },
+        { "id": "US-TX", "name": "Texas", "taxAdjust": -0.03 },
+        { "id": "US-FL", "name": "Florida", "minWageHourly": 14, "taxAdjust": -0.03 },
+        { "id": "US-IL", "name": "Illinois", "minWageHourly": 15, "taxAdjust": 0.01 },
+        { "id": "US-MA", "name": "Massachusetts", "minWageHourly": 15, "taxAdjust": 0.01 },
+        { "id": "US-WA", "name": "Washington", "minWageHourly": 17.1, "taxAdjust": -0.03 },
+        { "id": "US-GA", "name": "Georgia" }, { "id": "US-CO", "name": "Colorado", "minWageHourly": 15.2 },
+        { "id": "US-AZ", "name": "Arizona", "minWageHourly": 15 }, { "id": "US-PA", "name": "Pennsylvania" },
+        { "id": "US-OH", "name": "Ohio", "minWageHourly": 11 }, { "id": "US-MI", "name": "Michigan", "minWageHourly": 12.5 },
+        { "id": "US-NV", "name": "Nevada", "minWageHourly": 12, "taxAdjust": -0.03 }, { "id": "US-TN", "name": "Tennessee", "taxAdjust": -0.03 },
+        { "id": "US-LA", "name": "Louisiana" }, { "id": "US-CT", "name": "Connecticut", "minWageHourly": 16.4, "taxAdjust": 0.02 },
+        { "id": "US-NJ", "name": "New Jersey", "minWageHourly": 15.5, "taxAdjust": 0.02 }, { "id": "US-NC", "name": "North Carolina" },
+        { "id": "US-MN", "name": "Minnesota", "minWageHourly": 11.1, "taxAdjust": 0.02 }, { "id": "US-OR", "name": "Oregon", "minWageHourly": 15 },
+        { "id": "US-MO", "name": "Missouri", "minWageHourly": 13.8 }, { "id": "US-IN", "name": "Indiana" }, { "id": "US-MD", "name": "Maryland", "minWageHourly": 15 },
+        { "id": "US-DC", "name": "District of Columbia", "minWageHourly": 17.9, "taxAdjust": 0.02 }, { "id": "US-RI", "name": "Rhode Island", "minWageHourly": 15 },
+        { "id": "US-NH", "name": "New Hampshire", "taxAdjust": -0.03 }, { "id": "US-UT", "name": "Utah" }, { "id": "US-WI", "name": "Wisconsin" }, { "id": "US-VA", "name": "Virginia", "minWageHourly": 12.4 }
+      ]
+    },
+    {
+      "id": "GB", "name": "Vereinigtes Königreich", "emoji": "🇬🇧", "currency": "GBP", "symbol": "£", "locale": "en-GB", "eurRate": 0.85,
+      "wageIndex": 0.9, "priceIndex": 1.05, "rentIndex": 1.2, "carIndex": 1, "minWageHourly": 12.71,
+      "tax": [[0.3, 0.1], [0.6, 0.18], [1, 0.24], [2, 0.32], [5, 0.42]],
+      "schoolSystem": "gb", "gradeScale": "gb", "legalAge": 18, "drivingAge": 17, "drinkingAge": 18, "retirementAge": 66, "workMinAge": 16,
+      "regions": [
+        { "id": "GB-ENG", "name": "England" }, { "id": "GB-SCT", "name": "Schottland", "freeTuition": true },
+        { "id": "GB-WLS", "name": "Wales" }, { "id": "GB-NIR", "name": "Nordirland" }
+      ]
+    },
+    {
+      "id": "FR", "name": "Frankreich", "emoji": "🇫🇷", "currency": "EUR", "symbol": "€", "locale": "fr-FR", "eurRate": 1,
+      "wageIndex": 0.72, "priceIndex": 0.98, "rentIndex": 0.95, "carIndex": 1, "minWageHourly": 11.88,
+      "tax": [[0.3, 0.2], [0.6, 0.25], [1, 0.3], [2, 0.36], [5, 0.43]],
+      "schoolSystem": "fr", "gradeScale": "fr", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 64, "workMinAge": 16,
+      "regions": [
+        { "id": "FR-IDF", "name": "Île-de-France" }, { "id": "FR-ARA", "name": "Auvergne-Rhône-Alpes" }, { "id": "FR-PAC", "name": "Provence-Alpes-Côte d’Azur" },
+        { "id": "FR-OCC", "name": "Okzitanien" }, { "id": "FR-NAQ", "name": "Nouvelle-Aquitaine" }, { "id": "FR-HDF", "name": "Hauts-de-France" },
+        { "id": "FR-GES", "name": "Grand Est" }, { "id": "FR-PDL", "name": "Pays de la Loire" }, { "id": "FR-BRE", "name": "Bretagne" }
+      ]
+    },
+    {
+      "id": "IT", "name": "Italien", "emoji": "🇮🇹", "currency": "EUR", "symbol": "€", "locale": "it-IT", "eurRate": 1,
+      "wageIndex": 0.6, "priceIndex": 0.9, "rentIndex": 0.8, "carIndex": 0.95, "minWageHourly": null, "wageFloorHourly": 9,
+      "tax": [[0.3, 0.15], [0.6, 0.25], [1, 0.31], [2, 0.38], [5, 0.45]],
+      "schoolSystem": "it", "gradeScale": "it", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 67, "workMinAge": 16,
+      "regions": [
+        { "id": "IT-25", "name": "Lombardei" }, { "id": "IT-62", "name": "Latium" }, { "id": "IT-72", "name": "Kampanien" }, { "id": "IT-21", "name": "Piemont" },
+        { "id": "IT-52", "name": "Toskana" }, { "id": "IT-82", "name": "Sizilien" }, { "id": "IT-45", "name": "Emilia-Romagna" }, { "id": "IT-34", "name": "Venetien" }, { "id": "IT-75", "name": "Apulien" }
+      ]
+    },
+    {
+      "id": "ES", "name": "Spanien", "emoji": "🇪🇸", "currency": "EUR", "symbol": "€", "locale": "es-ES", "eurRate": 1,
+      "wageIndex": 0.55, "priceIndex": 0.85, "rentIndex": 0.85, "carIndex": 0.95, "minWageHourly": 9.26,
+      "tax": [[0.3, 0.12], [0.6, 0.2], [1, 0.27], [2, 0.34], [5, 0.42]],
+      "schoolSystem": "es", "gradeScale": "es", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 67, "workMinAge": 16,
+      "regions": [
+        { "id": "ES-MD", "name": "Madrid" }, { "id": "ES-CT", "name": "Katalonien" }, { "id": "ES-AN", "name": "Andalusien" }, { "id": "ES-VC", "name": "Valencia" },
+        { "id": "ES-PV", "name": "Baskenland" }, { "id": "ES-GA", "name": "Galicien" }, { "id": "ES-IB", "name": "Balearen" }, { "id": "ES-AR", "name": "Aragonien" }, { "id": "ES-CN", "name": "Kanarische Inseln" }
+      ]
+    },
+    {
+      "id": "NL", "name": "Niederlande", "emoji": "🇳🇱", "currency": "EUR", "symbol": "€", "locale": "nl-NL", "eurRate": 1,
+      "wageIndex": 0.95, "priceIndex": 1.05, "rentIndex": 1.15, "carIndex": 1.2, "minWageHourly": 14.4,
+      "tax": [[0.3, 0.12], [0.6, 0.25], [1, 0.32], [2, 0.4], [5, 0.46]],
+      "schoolSystem": "nl", "gradeScale": "nl", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 67, "workMinAge": 15,
+      "regions": [
+        { "id": "NL-NH", "name": "Nordholland" }, { "id": "NL-ZH", "name": "Südholland" }, { "id": "NL-UT", "name": "Utrecht" },
+        { "id": "NL-NB", "name": "Nordbrabant" }, { "id": "NL-GR", "name": "Groningen" }, { "id": "NL-GE", "name": "Gelderland" }, { "id": "NL-LI", "name": "Limburg" }
+      ]
+    },
+    {
+      "id": "PL", "name": "Polen", "emoji": "🇵🇱", "currency": "PLN", "symbol": "zł", "locale": "pl-PL", "eurRate": 4.25,
+      "wageIndex": 0.45, "priceIndex": 0.6, "rentIndex": 0.55, "carIndex": 0.95, "minWageHourly": 30.5,
+      "tax": [[0.3, 0.18], [0.6, 0.24], [1, 0.27], [2, 0.3], [5, 0.36]],
+      "schoolSystem": "pl", "gradeScale": "pl", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 65, "workMinAge": 15,
+      "regions": [
+        { "id": "PL-14", "name": "Masowien" }, { "id": "PL-12", "name": "Kleinpolen" }, { "id": "PL-02", "name": "Niederschlesien" }, { "id": "PL-10", "name": "Łódź" },
+        { "id": "PL-30", "name": "Großpolen" }, { "id": "PL-22", "name": "Pommern" }, { "id": "PL-24", "name": "Schlesien" }, { "id": "PL-32", "name": "Westpommern" }
+      ]
+    },
+    {
+      "id": "TR", "name": "Türkei", "emoji": "🇹🇷", "currency": "TRY", "symbol": "₺", "locale": "tr-TR", "eurRate": 50,
+      "wageIndex": 0.19, "priceIndex": 0.38, "rentIndex": 0.36, "carIndex": 1.6, "minWageHourly": 200,
+      "tax": [[0.3, 0.17], [0.6, 0.2], [1, 0.24], [2, 0.29], [5, 0.35]],
+      "schoolSystem": "tr", "gradeScale": "tr", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 65, "workMinAge": 15,
+      "regions": [
+        { "id": "TR-34", "name": "Istanbul" }, { "id": "TR-06", "name": "Ankara" }, { "id": "TR-35", "name": "Izmir" }, { "id": "TR-07", "name": "Antalya" },
+        { "id": "TR-16", "name": "Bursa" }, { "id": "TR-01", "name": "Adana" }, { "id": "TR-61", "name": "Trabzon" }, { "id": "TR-27", "name": "Gaziantep" }
+      ]
+    }
+  ]
+}

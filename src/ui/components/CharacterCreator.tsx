@@ -1,0 +1,147 @@
+import { useMemo, useState } from 'react';
+import { randomSeed } from '../../core';
+import { EYE_COLORS, randomCharacterOptions, type CharacterOptions } from '../../life';
+import { WORLD, CITY_SIZE_LABEL, citiesOf, citySize, type Appearance, type Gender, type HairColor, type SkinTone } from '../../world';
+import { avatarEmoji } from '../emoji';
+
+const GENDERS: [Gender, string, string][] = [
+  ['female', '👩', 'Weiblich'],
+  ['male', '👨', 'Männlich'],
+  ['diverse', '🧑', 'Divers'],
+];
+const SKIN_HANDS = ['✋🏻', '✋🏼', '✋🏽', '✋🏾', '✋🏿'];
+const HAIR: [HairColor, string][] = [['schwarz', 'Schwarz'], ['braun', 'Braun'], ['blond', 'Blond'], ['rot', 'Rot']];
+const EYES: Record<Appearance['eyes'], string> = { braun: 'Braun', blau: 'Blau', 'grün': 'Grün', grau: 'Grau' };
+
+function populationLabel(p: number) {
+  return p >= 1_000_000 ? `${(p / 1_000_000).toFixed(1).replace('.', ',')} Mio.` : `${Math.round(p / 1000)} Tsd.`;
+}
+
+function costLabel(cost: number) {
+  return cost >= 1.3 ? '💸 sehr teuer' : cost >= 1.1 ? 'teuer' : cost <= 0.8 ? 'günstig' : 'mittel';
+}
+
+type Draft = ReturnType<typeof randomCharacterOptions>;
+
+/** Vor dem Spielstart: Name, Aussehen und Geburtsort wählen oder würfeln. */
+export function CharacterCreator({ onCreate }: { onCreate: (o: CharacterOptions) => void }) {
+  const [draft, setDraft] = useState<Draft>(() => randomCharacterOptions(randomSeed()));
+  const cities = useMemo(() => citiesOf(draft.countryId), [draft.countryId]);
+  const city = cities.find((c) => c.id === draft.cityId) ?? cities[0];
+
+  const look = (patch: Partial<Appearance>) => setDraft((d) => ({ ...d, appearance: { ...d.appearance, ...patch } }));
+  const reroll = (keep: CharacterOptions = {}) => setDraft(randomCharacterOptions(randomSeed(), keep));
+  // Neues Geschlecht: passender Vorname (und in Polen die weibliche/männliche Form des Nachnamens).
+  const changeGender = (gender: Gender) => {
+    if (gender === draft.appearance.gender) return;
+    const r = randomCharacterOptions(randomSeed(), { countryId: draft.countryId, cityId: draft.cityId, appearance: { ...draft.appearance, gender } });
+    setDraft((d) => ({ ...d, firstName: r.firstName, lastName: d.countryId === 'PL' ? r.lastName : d.lastName, appearance: { ...d.appearance, gender } }));
+  };
+  const rerollName = () => {
+    const r = randomCharacterOptions(randomSeed(), { countryId: draft.countryId, cityId: draft.cityId, appearance: draft.appearance });
+    setDraft((d) => ({ ...d, firstName: r.firstName, lastName: r.lastName }));
+  };
+
+  return (
+    <div className="app creator">
+      <header className="topbar">
+        <span className="brand"><span className="brand-mark" aria-hidden="true">🌱</span>ByteLife</span>
+        <button type="button" className="btn btn-ghost" onClick={() => reroll()}>🎲 Alles würfeln</button>
+      </header>
+
+      <main className="creator-body">
+        <section className="panel creator-preview">
+          <span key={`${draft.appearance.gender}${draft.appearance.skinTone}${draft.appearance.hair}`} className="creator-avatar" aria-hidden="true">
+            {avatarEmoji(30, true, draft.appearance)}
+          </span>
+          <div>
+            <h1 className="character-name">{draft.firstName || '…'} {draft.lastName}</h1>
+            <p className="character-meta">
+              {WORLD.countries.find((c) => c.id === draft.countryId)?.emoji} Geboren in {city.name}
+            </p>
+          </div>
+        </section>
+
+        <section className="panel creator-section">
+          <h2 className="section-title">✍️ Name</h2>
+          <div className="creator-names">
+            <input className="input" aria-label="Vorname" value={draft.firstName} maxLength={30} onChange={(e) => setDraft({ ...draft, firstName: e.target.value })} />
+            <input className="input" aria-label="Nachname" value={draft.lastName} maxLength={30} onChange={(e) => setDraft({ ...draft, lastName: e.target.value })} />
+            <button type="button" className="btn btn-secondary btn-small" aria-label="Namen würfeln" onClick={rerollName}>🎲</button>
+          </div>
+        </section>
+
+        <section className="panel creator-section">
+          <h2 className="section-title">🪞 Aussehen</h2>
+          <div className="chip-row" role="radiogroup" aria-label="Geschlecht">
+            {GENDERS.map(([g, emoji, label]) => (
+              <button key={g} type="button" role="radio" aria-checked={draft.appearance.gender === g} className="chip" onClick={() => changeGender(g)}>
+                {emoji} {label}
+              </button>
+            ))}
+          </div>
+          <div className="chip-row" role="radiogroup" aria-label="Hautton">
+            {SKIN_HANDS.map((hand, i) => (
+              <button key={hand} type="button" role="radio" aria-checked={draft.appearance.skinTone === i + 1} aria-label={`Hautton ${i + 1}`} className="chip chip-emoji" onClick={() => look({ skinTone: (i + 1) as SkinTone })}>
+                {hand}
+              </button>
+            ))}
+          </div>
+          <div className="chip-row" role="radiogroup" aria-label="Haarfarbe">
+            {HAIR.map(([h, label]) => (
+              <button key={h} type="button" role="radio" aria-checked={draft.appearance.hair === h} className="chip" onClick={() => look({ hair: h })}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="chip-row" role="radiogroup" aria-label="Augenfarbe">
+            {EYE_COLORS.map((e) => (
+              <button key={e} type="button" role="radio" aria-checked={draft.appearance.eyes === e} className="chip" onClick={() => look({ eyes: e })}>
+                👁️ {EYES[e]}
+              </button>
+            ))}
+          </div>
+          <label className="creator-height">
+            <span>📏 Größe als Erwachsene/r: <strong>{draft.appearance.height} cm</strong></span>
+            <input type="range" min={145} max={210} value={draft.appearance.height} onChange={(e) => look({ height: Number(e.target.value) })} />
+          </label>
+        </section>
+
+        <section className="panel creator-section">
+          <h2 className="section-title">🌍 Geburtsort</h2>
+          <div className="chip-row" role="radiogroup" aria-label="Land">
+            {WORLD.countries.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                role="radio"
+                aria-checked={draft.countryId === c.id}
+                className="chip"
+                onClick={() => c.id !== draft.countryId && reroll({ countryId: c.id, appearance: draft.appearance })}
+              >
+                {c.emoji} {c.name}
+              </button>
+            ))}
+          </div>
+          <select className="input" aria-label="Stadt" value={city.id} onChange={(e) => setDraft({ ...draft, cityId: e.target.value })}>
+            {cities.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name} · {populationLabel(c.population)} · {costLabel(c.cost)}
+              </option>
+            ))}
+          </select>
+          <p className="muted small">
+            {WORLD.countries.find((c) => c.id === draft.countryId)!.regions.find((r) => r.id === city.region)?.name} · {CITY_SIZE_LABEL[citySize(city.population)]}. Der Ort bestimmt Schulsystem, Hochschulen, Löhne und Preise.
+          </p>
+        </section>
+      </main>
+
+      <footer className="actionbar">
+        <button type="button" className="btn btn-primary btn-age" disabled={!draft.firstName.trim() || !draft.lastName.trim()} onClick={() => onCreate(draft)}>
+          <span className="btn-emoji" aria-hidden="true">🐣</span>
+          Leben starten
+        </button>
+      </footer>
+    </div>
+  );
+}

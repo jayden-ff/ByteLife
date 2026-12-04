@@ -2,15 +2,24 @@ import {
   ageUp,
   clampStat,
   createCatalog,
-  newLife,
   Rng,
-  randomSeed,
   type EventCatalog,
   type GameState,
   type StatKey,
   type TurnResult,
 } from '../core';
 import type { CareerEntry, EducationLevel, JobDef, LifeContent, LifeData } from './types';
+import { formatLocalMoney, localPrice, localSalary, yearlySavings } from '../world';
+import { createCharacter, migrateWorld, type CharacterOptions } from './character';
+import {
+  canLeaveEducation,
+  currentStage,
+  educationOptions,
+  educationYear,
+  leaveEducation,
+  skipEducation,
+  startEducation,
+} from './education';
 
 /*
  * Lebensmodul: Schule, Ausbildung, Studium, Jobs, Rente und Schnellaktionen.
@@ -18,7 +27,8 @@ import type { CareerEntry, EducationLevel, JobDef, LifeContent, LifeData } from 
  * Alle Funktionen geben einen neuen Zustand zurück.
  *
  * Annahmen (bewusst einfach, bitte prüfen):
- * - Vom Gehalt bleiben pro Jahr 15 % als Erspartes übrig (Steuern und Lebenshaltung sind schon abgezogen).
+ * - Vom Gehalt bleibt, was nach Steuern, Abgaben und Lebenshaltung im Land und in der Stadt übrig ist (src/world/economy.ts).
+ * - Jobgehälter in jobs.json sind Euro auf deutschem Niveau und werden beim Einstieg auf Land und Stadt umgerechnet.
  * - Kinder und junge Erwachsene erholen sich leicht (Gesundheit +0 bis 2 pro Jahr bis 25).
  * - Erwachsene ohne Job, Ausbildung, Studium oder Rente verlieren 1.500 pro Jahr und etwas Glück.
  * - Rente: mit 67 automatisch, freiwillig ab 60. Rente pro Jahr = 40 % des letzten Ersparten-Anteils.
@@ -92,138 +102,53 @@ export function createLifeCatalog(events: unknown): EventCatalog {
   });
 }
 
-export interface StartOptions {
-  seed?: number;
-  firstName?: string;
-  lastName?: string;
+export interface StartOptions extends CharacterOptions {}
+
+/** Neues Leben. Ohne Angaben werden Name, Aussehen und Geburtsort (Deutschland) gewürfelt. */
+export function startLife(_content: LifeContent, options: StartOptions = {}): GameState {
+  return createCharacter(options);
 }
 
-/** Neues Leben mit zufälligem Namen und Wohnort aus content/de/names.json. */
-export function startLife(content: LifeContent, options: StartOptions = {}): GameState {
-  const seed = (options.seed ?? randomSeed()) >>> 0;
-  const nameRng = new Rng(seed ^ 0x9e3779b9);
-  const pool = nameRng.chance(0.5) ? content.names.firstNames.female : content.names.firstNames.male;
-  const firstName = options.firstName ?? nameRng.pick(pool);
-  const lastName = options.lastName ?? nameRng.pick(content.names.lastNames);
-  const city = nameRng.pick(content.names.cities);
-
-  const state = newLife({ seed, firstName, lastName });
-  const data: LifeData = {
-    city,
-    education: 'none',
-    stage: null,
-    grades: clampStat(state.character.stats.smarts),
-    job: null,
-    career: [],
-    retired: false,
-    pension: 0,
-    decision: null,
-    actionsThisYear: [],
-    peakMoney: 0,
-    completedStages: [],
-  };
-  state.extra.life = data;
-  state.character.log[0] = { age: 0, text: `Du wurdest in ${city} geboren. Dein Name ist ${firstName} ${lastName}.` };
-  return state;
+/** Spielstand auf den aktuellen Stand bringen (z. B. Weltzustand für alte Stände). */
+export function migrateState(state: GameState): GameState {
+  return migrateWorld(state);
 }
 
 // ---------------------------------------------------------------------------
-// Bildung
+// Bildung (Logik in ./education.ts, Daten in content/world/schools.json und universities.json)
 
-function stageDef(content: LifeContent, id: string) {
-  const def = content.stages.find((s) => s.id === id);
-  if (!def) throw new Error(`Unbekannte Bildungsstufe "${id}".`);
-  return def;
-}
-
-const STAGE_FLAG: Record<string, string> = {
-  grundschule: 'inSchool',
-  weiterfuehrend: 'inSchool',
-  ausbildung: 'inAusbildung',
-  studium: 'inStudium',
-};
-
-function enterStage(state: GameState, content: LifeContent, id: string, age: number) {
-  const l = life(state);
-  l.stage = { id, yearsDone: 0 };
-  setFlag(state, STAGE_FLAG[id] ?? `in_${id}`, true);
-  log(state, `Du beginnst: ${stageDef(content, id).title}.`, age);
-}
-
-function finishStage(state: GameState, content: LifeContent, age: number) {
-  const l = life(state);
-  if (!l.stage) return;
-  const def = stageDef(content, l.stage.id);
-  l.completedStages.push(def.id);
-  setFlag(state, STAGE_FLAG[def.id] ?? `in_${def.id}`, false);
-  l.stage = null;
-  if (def.grants && levelRank(content, def.grants) > levelRank(content, l.education)) l.education = def.grants;
-
-  if (def.id === 'grundschule') {
-    enterStage(state, content, 'weiterfuehrend', age);
-  } else if (def.id === 'weiterfuehrend') {
-    log(state, `Du hast die Schule abgeschlossen (Notenschnitt ${gradeLabel(l.grades)}).`, age);
-    l.decision = 'nachDerSchule';
-  } else {
-    log(state, `Abschluss geschafft: ${def.title}.`, age);
-    addStat(state, 'happiness', 8);
-  }
-}
-
-/** Schulnote 1 bis 6 aus dem Notenwert 0 bis 100 (für die Anzeige). */
 export function gradeLabel(grades: number): string {
   const note = 1 + (100 - grades) / 20;
   return Math.min(6, Math.max(1, note)).toFixed(1).replace('.', ',');
 }
 
-export type AfterSchoolChoice = 'ausbildung' | 'studium' | 'arbeiten';
+/** Nach der Schule: ein Bildungsweg (Stufen-Id) oder direkt arbeiten. */
+export type AfterSchoolChoice = string;
 
-export function afterSchoolOptions(state: GameState, content: LifeContent) {
-  const l = life(state);
-  const studium = stageDef(content, 'studium');
-  const minGrades = studium.requires?.minGrades ?? 0;
+/** Optionen nach der Schule: alle Bildungswege des Landes plus direkt arbeiten. */
+export function afterSchoolOptions(state: GameState, _content?: LifeContent) {
   return [
-    { id: 'ausbildung' as const, label: 'Ausbildung beginnen', enabled: true, hint: '3 Jahre, mit Vergütung' },
-    {
-      id: 'studium' as const,
-      label: 'Studieren',
-      enabled: l.grades >= minGrades,
-      hint: l.grades >= minGrades ? '5 Jahre, kostet Geld' : `Notenschnitt ${gradeLabel(minGrades)} oder besser nötig`,
-    },
-    { id: 'arbeiten' as const, label: 'Direkt arbeiten', enabled: true, hint: 'Jobs ohne Abschluss' },
+    ...educationOptions(state).map((o) => ({ id: o.stage.id, label: o.stage.name, emoji: o.stage.emoji, enabled: o.eligible, hint: o.eligible ? o.hint : (o.reason ?? ''), pick: o.stage.pick })),
+    { id: 'arbeiten', label: 'Direkt arbeiten', emoji: '💼', enabled: true, hint: 'Jobs ohne weiteren Abschluss', pick: undefined },
   ];
 }
 
-export function decideAfterSchool(state: GameState, content: LifeContent, choice: AfterSchoolChoice): GameState {
-  const next = clone(state);
-  const l = life(next);
-  if (l.decision !== 'nachDerSchule') throw new Error('Gerade steht keine Entscheidung nach der Schule an.');
-  const option = afterSchoolOptions(next, content).find((o) => o.id === choice);
-  if (!option?.enabled) throw new Error(`"${choice}" ist gerade nicht möglich.`);
-  l.decision = null;
-  if (choice === 'arbeiten') log(next, 'Du willst direkt Geld verdienen.');
-  else enterStage(next, content, choice, next.character.age);
-  return next;
+/** Nach der Schule entscheiden. Für Studium und Ausbildung mit Berufswahl die Funktionen aus ./education nutzen. */
+export function decideAfterSchool(state: GameState, _content: LifeContent, choice: AfterSchoolChoice, vocationId?: string): GameState {
+  if (life(state).decision !== 'nachDerSchule') throw new Error('Gerade steht keine Entscheidung nach der Schule an.');
+  if (choice === 'arbeiten') return skipEducation(state);
+  const r = startEducation(state, choice, vocationId);
+  if (!r.success) throw new Error(r.text);
+  return r.state;
 }
 
-/** Ab 16 darf man die weiterführende Schule verlassen, ohne Abschluss. */
-export function canDropOut(state: GameState, content: LifeContent): boolean {
-  const l = life(state);
-  if (!l.stage || !state.character.alive) return false;
-  const def = stageDef(content, l.stage.id);
-  return def.dropoutFromAge !== undefined ? state.character.age >= def.dropoutFromAge : !def.automatic;
+/** Laufende Schule, Ausbildung oder Studium abbrechen (Schule ab dem Alter, das das Land erlaubt). */
+export function canDropOut(state: GameState, _content?: LifeContent): boolean {
+  return canLeaveEducation(state);
 }
 
-export function dropOut(state: GameState, content: LifeContent): GameState {
-  if (!canDropOut(state, content)) throw new Error('Abbrechen ist gerade nicht möglich.');
-  const next = clone(state);
-  const l = life(next);
-  const def = stageDef(content, l.stage!.id);
-  setFlag(next, STAGE_FLAG[def.id] ?? `in_${def.id}`, false);
-  l.stage = null;
-  addStat(next, 'happiness', -3);
-  log(next, `Du hast abgebrochen: ${def.title}.`);
-  return next;
+export function dropOut(state: GameState, _content?: LifeContent): GameState {
+  return leaveEducation(state);
 }
 
 // ---------------------------------------------------------------------------
@@ -242,7 +167,7 @@ export function canWork(state: GameState): string | null {
   if (!state.character.alive) return 'Die Figur lebt nicht mehr.';
   if (age < WORK_MIN_AGE) return `Arbeiten geht erst ab ${WORK_MIN_AGE}.`;
   if (l.retired) return 'Du bist in Rente.';
-  if (l.stage) return 'Erst die laufende Ausbildung beenden oder abbrechen.';
+  if (l.stage && !currentStage(state)?.stage.parallelWork) return 'Erst die laufende Ausbildung beenden oder abbrechen.';
   if (l.decision) return 'Entscheide zuerst, wie es nach der Schule weitergeht.';
   return null;
 }
@@ -321,11 +246,12 @@ export function applyForJob(state: GameState, content: LifeContent, jobId: strin
     return { state: next, success, text };
   }
   if (l.job) endJob(next, 'gekündigt');
+  const salary = localSalary(next, offer.job.salary);
   l.job = {
     id: offer.job.id,
     title: offer.job.title,
-    salary: offer.job.salary,
-    maxSalary: Math.round(offer.job.salary * MAX_SALARY_FACTOR),
+    salary,
+    maxSalary: Math.round(salary * MAX_SALARY_FACTOR),
     performance: 50,
     sinceAge: next.character.age,
   };
@@ -357,7 +283,7 @@ function startRetirement(state: GameState) {
   l.retired = true;
   l.pension = Math.round(lastSalary * SAVINGS_RATE * 0.4);
   setFlag(state, 'retired', true);
-  log(state, l.pension > 0 ? `Du gehst in Rente. Pro Jahr bleiben dir ${formatMoney(l.pension)}.` : 'Du gehst in Rente.');
+  log(state, l.pension > 0 ? `Du gehst in Rente. Pro Jahr bleiben dir ${formatLocalMoney(state, l.pension)}.` : 'Du gehst in Rente.');
 }
 
 export function retire(state: GameState): GameState {
@@ -386,18 +312,24 @@ export const QUICK_ACTIONS: QuickAction[] = [
   { id: 'lernen', label: 'Lernen', hint: 'Intelligenz und Noten', minAge: 5 },
   { id: 'sport', label: 'Sport treiben', hint: 'Fitness und Gesundheit', minAge: 4 },
   { id: 'entspannen', label: 'Entspannen', hint: 'Glück', minAge: 3 },
-  { id: 'styling', label: 'Neuer Look', hint: 'Aussehen, kostet 150 €', minAge: 14, cost: 150 },
-  { id: 'arzt', label: 'Zum Arzt', hint: 'Gesundheit, kostet 80 €', minAge: 18, cost: 80 },
+  { id: 'styling', label: 'Neuer Look', hint: 'Aussehen', minAge: 14, cost: 150 },
+  { id: 'arzt', label: 'Zum Arzt', hint: 'Gesundheit', minAge: 18, cost: 80 },
 ];
 
 export function quickActions(state: GameState) {
   const l = life(state);
   const ch = state.character;
-  return QUICK_ACTIONS.filter((a) => ch.age >= a.minAge).map((a) => ({
+  return QUICK_ACTIONS.filter((a) => ch.age >= a.minAge).map((a) => {
+    // Kosten in QUICK_ACTIONS sind Euro auf deutschem Niveau und gelten vor Ort umgerechnet.
+    const cost = a.cost ? localPrice(state, a.cost) : undefined;
+    return {
     ...a,
+    cost,
+    hint: cost ? `${a.hint}, kostet ${formatLocalMoney(state, cost)}` : a.hint,
     used: l.actionsThisYear.includes(a.id),
-    enabled: ch.alive && !l.actionsThisYear.includes(a.id) && !state.pendingEvent && (a.cost ?? 0) <= Math.max(0, ch.money),
-  }));
+    enabled: ch.alive && !l.actionsThisYear.includes(a.id) && !state.pendingEvent && (cost ?? 0) <= Math.max(0, ch.money),
+    };
+  });
 }
 
 export function doQuickAction(state: GameState, actionId: string): ActionResult {
@@ -452,22 +384,14 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   l.actionsThisYear = [];
   if (age <= 25) addStat(state, 'health', rng.int(0, 2));
 
-  // Bildung
-  if (!l.stage && l.education === 'none' && age === 6 && !l.completedStages.includes('grundschule')) {
-    enterStage(state, content, 'grundschule', age);
-  } else if (l.stage) {
-    const def = stageDef(content, l.stage.id);
-    l.stage.yearsDone += 1;
-    l.grades = clampStat(l.grades + (ch.stats.smarts - l.grades) * 0.2 + rng.int(-3, 3));
-    if (def.yearlyMoney) ch.money += def.yearlyMoney;
-    if (l.stage.yearsDone >= def.years) finishStage(state, content, age);
-  }
+  // Bildung (Einschulung, Noten, Abschlüsse, Ausbildungsvergütung, Studiengebühren)
+  educationYear(state, rng, age);
 
   // Arbeit und Rente
   if (l.job) {
     const def = content.jobs.find((j) => j.id === l.job!.id);
     const stress = def?.stress ?? 5;
-    ch.money += Math.round(l.job.salary * SAVINGS_RATE);
+    ch.money += yearlySavings(state, l.job.salary);
     l.job.salary = Math.min(l.job.maxSalary ?? Infinity, Math.round(l.job.salary * YEARLY_RAISE));
     l.job.performance = clampStat(l.job.performance + rng.int(-6, 6) + (ch.stats.smarts - 50) / 25);
     addStat(state, 'happiness', -Math.round(stress / 4));
@@ -484,7 +408,7 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
 
   const idle = age >= ADULT_AGE && !l.job && !l.stage && !l.retired;
   if (idle) {
-    ch.money -= LIVING_COST_WITHOUT_INCOME;
+    ch.money -= localPrice(state, LIVING_COST_WITHOUT_INCOME, 'living');
     addStat(state, 'happiness', -2);
   }
 }

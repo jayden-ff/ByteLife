@@ -1,11 +1,13 @@
-import type { Character } from '../../core';
+import type { GameState } from '../../core';
 import { useT } from '../../i18n/useT';
+import { formatLocalMoney, place, world } from '../../world';
 import { avatarEmoji } from '../emoji';
-import { formatMoney } from '../format';
 
-export function CharacterHeader({ character }: { character: Character }) {
+export function CharacterHeader({ state }: { state: GameState }) {
   const t = useT();
-  const avatar = avatarEmoji(character.age, character.alive);
+  const { character } = state;
+  const { country } = place(state);
+  const avatar = avatarEmoji(character.age, character.alive, world(state).appearance);
   return (
     <div className="character">
       <div className="avatar" aria-hidden="true">
@@ -16,12 +18,13 @@ export function CharacterHeader({ character }: { character: Character }) {
           {character.firstName} {character.lastName}
         </h1>
         <p className="character-meta">
+          <span aria-label={country.name}>{country.emoji}</span>{' '}
           {character.alive ? t('label.age', { age: character.age }) : t('label.dead', { age: character.age })}
         </p>
       </div>
       <div className={`money${character.money < 0 ? ' money-debt' : ''}`} title={t('label.money')}>
-        <span className="money-label">💶 {t('label.money')}</span>
-        <span key={character.money} className="money-value">{formatMoney(character.money)}</span>
+        <span className="money-label">{country.currency === 'EUR' ? '💶' : country.currency === 'USD' ? '💵' : country.currency === 'GBP' ? '💷' : '💰'} {t('label.money')}</span>
+        <span key={character.money} className="money-value">{formatLocalMoney(state, character.money)}</span>
       </div>
     </div>
   );

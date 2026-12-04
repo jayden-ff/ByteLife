@@ -1,13 +1,16 @@
 import { STAT_KEYS, type GameState } from '../../core';
-import { life, summarizeLife } from '../../life';
+import { summarizeLife } from '../../life';
 import { useT } from '../../i18n/useT';
 import { statEmoji } from '../emoji';
-import { formatMoney } from '../format';
+import { formatLocalMoney, getCity, highestQualification, qualificationName, world } from '../../world';
 
 /** Lebensbilanz am Ende: Eckdaten, Berufsweg, Erfolge und ein paar Momente. */
 export function LifeSummaryView({ state }: { state: GameState }) {
   const t = useT();
   const s = summarizeLife(state);
+  const w = world(state);
+  const best = highestQualification(state);
+  const formatMoney = (v: number) => formatLocalMoney(state, v);
 
   return (
     <section className="summary" aria-labelledby="summary-title">
@@ -15,8 +18,10 @@ export function LifeSummaryView({ state }: { state: GameState }) {
       <dl className="summary-grid">
         <dt>🪦 {t('label.causeOfDeath')}</dt>
         <dd>{s.causeOfDeath}</dd>
+        <dt>🐣 Geboren in</dt>
+        <dd>{getCity(w.birthCityId).name}</dd>
         <dt>🎓 {t('label.education')}</dt>
-        <dd>{t(`education.${life(state).education}`)}</dd>
+        <dd>{best ? qualificationName(best.def.id, best.record.countryId) : t('education.none')}</dd>
         <dt>💶 {t('label.finalMoney')}</dt>
         <dd>{formatMoney(s.money)}</dd>
         <dt>📈 {t('label.peakMoney')}</dt>

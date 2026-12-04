@@ -1,5 +1,6 @@
 import type { LogEntry, StatKey } from '../core';
 import { catalog } from '../content';
+import type { Appearance } from '../world';
 
 /** Emojis als Bildsprache der Oberfläche. Ereignisse, Jobs und Schulstufen bringen ihr Emoji aus den Inhaltsdaten mit. */
 
@@ -17,13 +18,27 @@ export function statEmoji(key: StatKey, value: number): string {
   return value >= 70 ? high : value >= 35 ? mid : low;
 }
 
-/** Figur nach Lebensphase. */
-export function avatarEmoji(age: number, alive: boolean): string {
+const SKIN = ['', '\u{1F3FB}', '\u{1F3FC}', '\u{1F3FD}', '\u{1F3FE}', '\u{1F3FF}'];
+const ZWJ = '\u200D';
+
+/**
+ * Figur nach Lebensphase, Geschlecht, Haarfarbe und Hautton (Emoji-Hautton-Modifikatoren).
+ * Ohne Aussehen (alte Spielstände) neutral.
+ */
+export function avatarEmoji(age: number, alive: boolean, look?: Appearance): string {
   if (!alive) return '🪦';
-  if (age < 3) return '👶';
-  if (age < 13) return '🧒';
-  if (age < 65) return '🧑';
-  return '🧓';
+  const tone = SKIN[look?.skinTone ?? 0] ?? '';
+  const g = look?.gender ?? 'diverse';
+  const pick = (f: string, m: string, d: string) => (g === 'female' ? f : g === 'male' ? m : d);
+  if (age < 3) return `👶${tone}`;
+  if (age < 13) return pick('👧', '👦', '🧒') + tone;
+  if (age >= 65) return pick('👵', '👴', '🧓') + tone;
+  const hair = age >= 55 ? 'grau' : look?.hair;
+  const base = pick('👩', '👨', '🧑');
+  if (hair === 'blond') return `👱${tone}${g === 'female' ? `${ZWJ}♀️` : g === 'male' ? `${ZWJ}♂️` : ''}`;
+  if (hair === 'rot') return `${base}${tone}${ZWJ}🦰`;
+  if (hair === 'grau') return `${base}${tone}${ZWJ}🦳`;
+  return base + tone;
 }
 
 /** Lebensphase für die Zeitleiste. */

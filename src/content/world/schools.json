@@ -1,0 +1,2296 @@
+{
+ "version": 1,
+ "note": "Abschlüsse und Schulsysteme. Abschluss-Ids gelten länderübergreifend (z. B. hochschulreife = Abitur/Matura/A-Levels/Bac), Anzeigenamen je Land in names; groups = welche Abschlüsse damit ebenfalls erfüllt sind. Stufen: untilClass = Ende nach Klassenstufe (Zahl oder Regionsfeld primaryYears/abiturYears), years = feste Dauer, next = automatischer Übergang nach Noten (erste passende Regel, chance optional), requires = Zugang (anyOf/noneOf: Abschluss- oder Gruppen-Ids, minGrades, minAge, maxAge), passGrades = Mindestnote 0–100 für den Abschluss, partial = Abschluss bei vorzeitigem Abgang. wage und cost: Euro pro Jahr auf deutschem Niveau, werden mit Lohn- bzw. Preisniveau von Land und Stadt umgerechnet. vocations: Ausbildungsberufe mit Mindestabschluss (Gruppen gelten) und wageFactor auf die Ausbildungsvergütung. In Ländern ohne Pflichtschulabschluss-Unterschied (alles außer DE) zählt mittlere_reife als pflichtschule.",
+ "qualifications": [
+  {
+   "id": "pflichtschule",
+   "name": "Pflichtschulabschluss",
+   "emoji": "📄",
+   "isced": 2,
+   "names": {
+    "DE": "Hauptschulabschluss",
+    "AT": "Pflichtschulabschluss",
+    "CH": "Sekundarabschluss",
+    "US": "Middle School",
+    "GB": "GCSEs",
+    "FR": "Diplôme national du brevet",
+    "IT": "Licenza media",
+    "ES": "Graduado en ESO",
+    "NL": "VMBO-diploma",
+    "PL": "Świadectwo szkoły podstawowej",
+    "TR": "Ortaokul diploması"
+   }
+  },
+  {
+   "id": "mittlere_reife",
+   "name": "Mittlere Reife",
+   "emoji": "📃",
+   "isced": 2,
+   "groups": [
+    "pflichtschule"
+   ],
+   "names": {
+    "DE": "Mittlere Reife (Realschulabschluss)"
+   }
+  },
+  {
+   "id": "fachhochschulreife",
+   "name": "Fachhochschulreife",
+   "emoji": "📜",
+   "isced": 3,
+   "groups": [
+    "pflichtschule",
+    "mittlere_reife"
+   ],
+   "names": {
+    "DE": "Fachabitur",
+    "CH": "Berufsmaturität",
+    "NL": "HAVO-diploma"
+   }
+  },
+  {
+   "id": "hochschulreife",
+   "name": "Hochschulreife",
+   "emoji": "🎓",
+   "isced": 3,
+   "groups": [
+    "pflichtschule",
+    "mittlere_reife",
+    "fachhochschulreife"
+   ],
+   "names": {
+    "DE": "Abitur",
+    "AT": "Matura",
+    "CH": "Gymnasiale Maturität",
+    "US": "High School Diploma",
+    "GB": "A-Levels",
+    "FR": "Baccalauréat",
+    "IT": "Diploma di maturità",
+    "ES": "Bachillerato",
+    "NL": "VWO-diploma",
+    "PL": "Matura",
+    "TR": "Lise diploması"
+   }
+  },
+  {
+   "id": "ged",
+   "name": "GED",
+   "emoji": "📜",
+   "isced": 3,
+   "groups": [
+    "pflichtschule",
+    "hochschulreife"
+   ],
+   "names": {
+    "US": "GED (nachgeholter High-School-Abschluss)"
+   }
+  },
+  {
+   "id": "ausbildung",
+   "name": "Berufsausbildung",
+   "emoji": "🛠️",
+   "isced": 3,
+   "names": {
+    "DE": "Abgeschlossene Ausbildung",
+    "AT": "Lehrabschluss",
+    "CH": "EFZ (Berufslehre)",
+    "US": "Trade Certificate",
+    "GB": "Apprenticeship",
+    "FR": "CAP / Bac pro",
+    "IT": "Qualifica professionale",
+    "ES": "Técnico (FP)",
+    "NL": "MBO-diploma",
+    "PL": "Szkoła branżowa",
+    "TR": "Meslek lisesi"
+   }
+  },
+  {
+   "id": "meister",
+   "name": "Meister/Techniker",
+   "emoji": "🏅",
+   "isced": 6,
+   "groups": [
+    "ausbildung",
+    "fachhochschulreife"
+   ],
+   "names": {
+    "DE": "Meisterbrief",
+    "AT": "Meisterprüfung",
+    "CH": "Eidg. Diplom (HFP)"
+   }
+  },
+  {
+   "id": "associate",
+   "name": "Associate Degree",
+   "emoji": "📘",
+   "isced": 5,
+   "names": {
+    "US": "Associate Degree",
+    "ES": "Técnico Superior (FP)"
+   }
+  },
+  {
+   "id": "bachelor",
+   "name": "Bachelor",
+   "emoji": "🎓",
+   "isced": 6,
+   "names": {
+    "FR": "Licence",
+    "IT": "Laurea triennale",
+    "ES": "Grado",
+    "PL": "Licencjat"
+   }
+  },
+  {
+   "id": "master",
+   "name": "Master",
+   "emoji": "🎓",
+   "isced": 7,
+   "groups": [
+    "bachelor"
+   ],
+   "names": {
+    "IT": "Laurea magistrale",
+    "PL": "Magister"
+   }
+  },
+  {
+   "id": "staatsexamen",
+   "name": "Staatsexamen",
+   "emoji": "⚖️",
+   "isced": 7,
+   "groups": [
+    "bachelor"
+   ],
+   "names": {}
+  },
+  {
+   "id": "mba",
+   "name": "MBA",
+   "emoji": "💼",
+   "isced": 7,
+   "groups": [
+    "bachelor",
+    "master"
+   ],
+   "names": {}
+  },
+  {
+   "id": "jd",
+   "name": "Juris Doctor (J.D.)",
+   "emoji": "⚖️",
+   "isced": 7,
+   "groups": [
+    "bachelor"
+   ],
+   "names": {}
+  },
+  {
+   "id": "md",
+   "name": "Doctor of Medicine (M.D.)",
+   "emoji": "🩺",
+   "isced": 7,
+   "groups": [
+    "bachelor"
+   ],
+   "names": {}
+  },
+  {
+   "id": "doktor",
+   "name": "Doktor",
+   "emoji": "🧪",
+   "isced": 8,
+   "groups": [
+    "bachelor",
+    "master"
+   ],
+   "names": {
+    "US": "Ph.D.",
+    "GB": "PhD"
+   }
+  }
+ ],
+ "systems": {
+  "de": {
+   "name": "Deutschland",
+   "startAge": 6,
+   "stages": [
+    {
+     "id": "grundschule",
+     "name": "Grundschule",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": "primaryYears",
+     "next": [
+      {
+       "stage": "gymnasium",
+       "minGrades": 58
+      },
+      {
+       "stage": "gymnasium",
+       "minGrades": 48,
+       "chance": 0.4
+      },
+      {
+       "stage": "realschule",
+       "minGrades": 35
+      },
+      {
+       "stage": "hauptschule"
+      }
+     ]
+    },
+    {
+     "id": "gymnasium",
+     "name": "Gymnasium",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": "abiturYears",
+     "grants": "hochschulreife",
+     "passGrades": 18,
+     "dropoutFromAge": 16,
+     "partial": [
+      {
+       "minClass": 10,
+       "grants": "mittlere_reife"
+      },
+      {
+       "minClass": 9,
+       "grants": "pflichtschule"
+      }
+     ]
+    },
+    {
+     "id": "realschule",
+     "name": "Realschule",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 10,
+     "grants": "mittlere_reife",
+     "passGrades": 15,
+     "dropoutFromAge": 16,
+     "partial": [
+      {
+       "minClass": 9,
+       "grants": "pflichtschule"
+      }
+     ]
+    },
+    {
+     "id": "hauptschule",
+     "name": "Hauptschule",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 9,
+     "grants": "pflichtschule",
+     "passGrades": 12,
+     "dropoutFromAge": 15
+    },
+    {
+     "id": "realschule_nachholen",
+     "name": "Berufsfachschule (Mittlere Reife)",
+     "emoji": "📚",
+     "kind": "school",
+     "years": 2,
+     "grants": "mittlere_reife",
+     "passGrades": 30,
+     "requires": {
+      "anyOf": [
+       "pflichtschule"
+      ],
+      "noneOf": [
+       "mittlere_reife"
+      ],
+      "maxAge": 25
+     }
+    },
+    {
+     "id": "fos",
+     "name": "Fachoberschule",
+     "emoji": "📚",
+     "kind": "school",
+     "years": 2,
+     "grants": "fachhochschulreife",
+     "passGrades": 30,
+     "requires": {
+      "anyOf": [
+       "mittlere_reife"
+      ],
+      "noneOf": [
+       "fachhochschulreife"
+      ],
+      "maxAge": 25
+     }
+    },
+    {
+     "id": "berufliches_gymnasium",
+     "name": "Berufliches Gymnasium",
+     "emoji": "🏫",
+     "kind": "school",
+     "years": 3,
+     "grants": "hochschulreife",
+     "passGrades": 25,
+     "requires": {
+      "anyOf": [
+       "mittlere_reife"
+      ],
+      "noneOf": [
+       "hochschulreife"
+      ],
+      "minGrades": 50,
+      "maxAge": 21
+     }
+    },
+    {
+     "id": "abendgymnasium",
+     "name": "Abendgymnasium",
+     "emoji": "🌙",
+     "kind": "school",
+     "years": 3,
+     "grants": "hochschulreife",
+     "passGrades": 30,
+     "requires": {
+      "anyOf": [
+       "ausbildung"
+      ],
+      "noneOf": [
+       "hochschulreife"
+      ],
+      "minAge": 19
+     },
+     "parallelWork": true
+    },
+    {
+     "id": "ausbildung",
+     "name": "Ausbildung",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 3,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "wage": 12500,
+     "requires": {
+      "minAge": 15
+     }
+    },
+    {
+     "id": "meisterschule",
+     "name": "Meisterschule",
+     "emoji": "🏅",
+     "kind": "vocational",
+     "years": 2,
+     "grants": "meister",
+     "cost": 12000,
+     "requires": {
+      "anyOf": [
+       "ausbildung"
+      ],
+      "minAge": 21
+     }
+    },
+    {
+     "id": "studium",
+     "name": "Studium",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "fachhochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Masterstudium",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 2,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 45
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "Promotion",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 4,
+     "wage": 32000,
+     "requires": {
+      "anyOf": [
+       "master",
+       "staatsexamen"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 70
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Freiwilliges Jahr (FSJ / Work & Travel)",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 16,
+      "maxAge": 30
+     },
+     "wage": 5000
+    }
+   ]
+  },
+  "at": {
+   "name": "Österreich",
+   "startAge": 6,
+   "stages": [
+    {
+     "id": "volksschule",
+     "name": "Volksschule",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 4,
+     "next": [
+      {
+       "stage": "ahs",
+       "minGrades": 60
+      },
+      {
+       "stage": "ahs",
+       "minGrades": 50,
+       "chance": 0.35
+      },
+      {
+       "stage": "mittelschule"
+      }
+     ]
+    },
+    {
+     "id": "ahs",
+     "name": "AHS (Gymnasium)",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 12,
+     "grants": "hochschulreife",
+     "passGrades": 18,
+     "dropoutFromAge": 15,
+     "partial": [
+      {
+       "minClass": 9,
+       "grants": "pflichtschule"
+      }
+     ]
+    },
+    {
+     "id": "mittelschule",
+     "name": "Mittelschule",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 8,
+     "next": [
+      {
+       "stage": "bhs",
+       "minGrades": 55
+      },
+      {
+       "stage": "polytechnische"
+      }
+     ]
+    },
+    {
+     "id": "polytechnische",
+     "name": "Polytechnische Schule",
+     "emoji": "🔧",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 9,
+     "grants": "pflichtschule",
+     "passGrades": 10
+    },
+    {
+     "id": "bhs",
+     "name": "BHS (HTL/HAK/HLW)",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 13,
+     "grants": "hochschulreife",
+     "alsoGrants": [
+      "ausbildung"
+     ],
+     "passGrades": 22,
+     "dropoutFromAge": 15,
+     "partial": [
+      {
+       "minClass": 9,
+       "grants": "pflichtschule"
+      }
+     ]
+    },
+    {
+     "id": "ausbildung",
+     "name": "Lehre",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 3,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "wage": 11000,
+     "requires": {
+      "minAge": 15
+     }
+    },
+    {
+     "id": "berufsreifepruefung",
+     "name": "Berufsreifeprüfung",
+     "emoji": "📚",
+     "kind": "school",
+     "years": 2,
+     "grants": "hochschulreife",
+     "passGrades": 30,
+     "requires": {
+      "anyOf": [
+       "ausbildung"
+      ],
+      "noneOf": [
+       "hochschulreife"
+      ],
+      "minAge": 17
+     },
+     "parallelWork": true
+    },
+    {
+     "id": "meisterschule",
+     "name": "Meisterprüfung",
+     "emoji": "🏅",
+     "kind": "vocational",
+     "years": 1,
+     "grants": "meister",
+     "cost": 8000,
+     "requires": {
+      "anyOf": [
+       "ausbildung"
+      ],
+      "minAge": 20
+     }
+    },
+    {
+     "id": "studium",
+     "name": "Studium",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "hochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Masterstudium",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 2,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 45
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "Doktorat",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 4,
+     "wage": 30000,
+     "requires": {
+      "anyOf": [
+       "master",
+       "staatsexamen"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 70
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Zivildienst / Auslandsjahr",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 17,
+      "maxAge": 30
+     },
+     "wage": 6000
+    }
+   ]
+  },
+  "ch": {
+   "name": "Schweiz",
+   "startAge": 6,
+   "stages": [
+    {
+     "id": "primarschule",
+     "name": "Primarschule",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 6,
+     "next": [
+      {
+       "stage": "gymnasium",
+       "minGrades": 72
+      },
+      {
+       "stage": "sekundarschule"
+      }
+     ]
+    },
+    {
+     "id": "gymnasium",
+     "name": "Gymnasium (Kantonsschule)",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 12,
+     "grants": "hochschulreife",
+     "passGrades": 25,
+     "dropoutFromAge": 15,
+     "partial": [
+      {
+       "minClass": 9,
+       "grants": "pflichtschule"
+      }
+     ]
+    },
+    {
+     "id": "sekundarschule",
+     "name": "Sekundarschule",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 9,
+     "grants": "pflichtschule",
+     "passGrades": 10
+    },
+    {
+     "id": "ausbildung",
+     "name": "Berufslehre (EFZ)",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 3,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "wage": 11000,
+     "requires": {
+      "minAge": 15
+     }
+    },
+    {
+     "id": "berufsmatura",
+     "name": "Berufsmaturität",
+     "emoji": "📚",
+     "kind": "school",
+     "years": 1,
+     "grants": "fachhochschulreife",
+     "passGrades": 35,
+     "requires": {
+      "anyOf": [
+       "ausbildung"
+      ],
+      "noneOf": [
+       "fachhochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "passerelle",
+     "name": "Passerelle",
+     "emoji": "🌉",
+     "kind": "school",
+     "years": 1,
+     "grants": "hochschulreife",
+     "passGrades": 45,
+     "requires": {
+      "anyOf": [
+       "fachhochschulreife"
+      ],
+      "noneOf": [
+       "hochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "meisterschule",
+     "name": "Höhere Fachprüfung",
+     "emoji": "🏅",
+     "kind": "vocational",
+     "years": 2,
+     "grants": "meister",
+     "cost": 9000,
+     "requires": {
+      "anyOf": [
+       "ausbildung"
+      ],
+      "minAge": 22
+     }
+    },
+    {
+     "id": "studium",
+     "name": "Studium",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "fachhochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Masterstudium",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 2,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 45
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "Doktorat",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 4,
+     "wage": 30000,
+     "requires": {
+      "anyOf": [
+       "master",
+       "staatsexamen"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 70
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Zwischenjahr",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 16,
+      "maxAge": 30
+     },
+     "wage": 6000
+    }
+   ]
+  },
+  "us": {
+   "name": "USA",
+   "startAge": 6,
+   "stages": [
+    {
+     "id": "elementary",
+     "name": "Elementary School",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 5,
+     "next": [
+      {
+       "stage": "middle"
+      }
+     ]
+    },
+    {
+     "id": "middle",
+     "name": "Middle School",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 8,
+     "grants": "pflichtschule",
+     "passGrades": 0,
+     "next": [
+      {
+       "stage": "high_school"
+      }
+     ]
+    },
+    {
+     "id": "high_school",
+     "name": "High School",
+     "emoji": "🏈",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 12,
+     "grants": "hochschulreife",
+     "passGrades": 22,
+     "dropoutFromAge": 16,
+     "test": "sat"
+    },
+    {
+     "id": "ged",
+     "name": "GED-Kurs",
+     "emoji": "📚",
+     "kind": "school",
+     "years": 1,
+     "grants": "ged",
+     "passGrades": 20,
+     "requires": {
+      "noneOf": [
+       "hochschulreife"
+      ],
+      "minAge": 16
+     }
+    },
+    {
+     "id": "ausbildung",
+     "name": "Trade School",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 2,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "cost": 8000,
+     "requires": {
+      "anyOf": [
+       "hochschulreife"
+      ],
+      "minAge": 17
+     }
+    },
+    {
+     "id": "community_college",
+     "name": "Community College",
+     "emoji": "🏫",
+     "kind": "higher",
+     "years": 2,
+     "grants": "associate",
+     "cost": 4500,
+     "passGrades": 20,
+     "requires": {
+      "anyOf": [
+       "hochschulreife"
+      ],
+      "noneOf": [
+       "associate",
+       "bachelor"
+      ]
+     }
+    },
+    {
+     "id": "studium",
+     "name": "College",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "hochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Graduate School (Master)",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 2,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 50
+     }
+    },
+    {
+     "id": "mba",
+     "name": "Business School (MBA)",
+     "emoji": "💼",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "mba",
+     "years": 2,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "mba"
+      ],
+      "minAge": 24,
+      "minGrades": 55
+     }
+    },
+    {
+     "id": "law_school",
+     "name": "Law School",
+     "emoji": "⚖️",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "jd",
+     "field": "jura",
+     "years": 3,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "jd"
+      ],
+      "minGrades": 60
+     }
+    },
+    {
+     "id": "med_school",
+     "name": "Medical School",
+     "emoji": "🩺",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "md",
+     "field": "medizin",
+     "years": 4,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "md"
+      ],
+      "minGrades": 80
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "PhD-Programm",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 5,
+     "wage": 30000,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 72
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Gap Year",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 17,
+      "maxAge": 30
+     },
+     "wage": 4000
+    }
+   ]
+  },
+  "gb": {
+   "name": "Vereinigtes Königreich",
+   "startAge": 5,
+   "stages": [
+    {
+     "id": "primary",
+     "name": "Primary School",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 6,
+     "next": [
+      {
+       "stage": "secondary"
+      }
+     ]
+    },
+    {
+     "id": "secondary",
+     "name": "Secondary School",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 11,
+     "grants": "pflichtschule",
+     "passGrades": 10,
+     "next": [
+      {
+       "stage": "sixth_form",
+       "minGrades": 40
+      }
+     ]
+    },
+    {
+     "id": "sixth_form",
+     "name": "Sixth Form (A-Levels)",
+     "emoji": "📚",
+     "kind": "school",
+     "automatic": true,
+     "years": 2,
+     "grants": "hochschulreife",
+     "passGrades": 20,
+     "dropoutFromAge": 16
+    },
+    {
+     "id": "ausbildung",
+     "name": "Apprenticeship",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 3,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "wage": 10000,
+     "requires": {
+      "minAge": 16
+     }
+    },
+    {
+     "id": "college_alevels",
+     "name": "Sixth Form College",
+     "emoji": "📚",
+     "kind": "school",
+     "years": 2,
+     "grants": "hochschulreife",
+     "passGrades": 25,
+     "requires": {
+      "anyOf": [
+       "pflichtschule"
+      ],
+      "noneOf": [
+       "hochschulreife"
+      ],
+      "maxAge": 25
+     }
+    },
+    {
+     "id": "studium",
+     "name": "University",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "hochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Master’s Degree",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 1,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 50
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "PhD",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 4,
+     "wage": 22000,
+     "requires": {
+      "anyOf": [
+       "master",
+       "bachelor"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 72
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Gap Year",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 17,
+      "maxAge": 30
+     },
+     "wage": 4000
+    }
+   ]
+  },
+  "fr": {
+   "name": "Frankreich",
+   "startAge": 6,
+   "stages": [
+    {
+     "id": "ecole",
+     "name": "École élémentaire",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 5,
+     "next": [
+      {
+       "stage": "college"
+      }
+     ]
+    },
+    {
+     "id": "college",
+     "name": "Collège",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 9,
+     "grants": "pflichtschule",
+     "passGrades": 10,
+     "next": [
+      {
+       "stage": "lycee",
+       "minGrades": 32
+      },
+      {
+       "stage": "lycee_pro"
+      }
+     ]
+    },
+    {
+     "id": "lycee",
+     "name": "Lycée général",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 12,
+     "grants": "hochschulreife",
+     "passGrades": 20,
+     "dropoutFromAge": 16
+    },
+    {
+     "id": "lycee_pro",
+     "name": "Lycée professionnel",
+     "emoji": "🔧",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 12,
+     "grants": "ausbildung",
+     "alsoGrants": [
+      "hochschulreife"
+     ],
+     "passGrades": 15,
+     "dropoutFromAge": 16
+    },
+    {
+     "id": "ausbildung",
+     "name": "Apprentissage (CAP)",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 2,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "wage": 9000,
+     "requires": {
+      "minAge": 16
+     }
+    },
+    {
+     "id": "studium",
+     "name": "Université / Grande école",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "hochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Master",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 2,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 50
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "Doctorat",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 3,
+     "wage": 25000,
+     "requires": {
+      "anyOf": [
+       "master"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 70
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Année de césure",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 17,
+      "maxAge": 30
+     },
+     "wage": 4000
+    }
+   ]
+  },
+  "it": {
+   "name": "Italien",
+   "startAge": 6,
+   "stages": [
+    {
+     "id": "primaria",
+     "name": "Scuola primaria",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 5,
+     "next": [
+      {
+       "stage": "media"
+      }
+     ]
+    },
+    {
+     "id": "media",
+     "name": "Scuola media",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 8,
+     "grants": "pflichtschule",
+     "passGrades": 10,
+     "next": [
+      {
+       "stage": "liceo",
+       "minGrades": 45
+      },
+      {
+       "stage": "tecnico",
+       "minGrades": 25
+      },
+      {
+       "stage": "professionale"
+      }
+     ]
+    },
+    {
+     "id": "liceo",
+     "name": "Liceo",
+     "emoji": "🏛️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 13,
+     "grants": "hochschulreife",
+     "passGrades": 18,
+     "dropoutFromAge": 16
+    },
+    {
+     "id": "tecnico",
+     "name": "Istituto tecnico",
+     "emoji": "⚙️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 13,
+     "grants": "hochschulreife",
+     "passGrades": 18,
+     "dropoutFromAge": 16
+    },
+    {
+     "id": "professionale",
+     "name": "Istituto professionale",
+     "emoji": "🔧",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 11,
+     "grants": "ausbildung",
+     "passGrades": 12,
+     "dropoutFromAge": 16
+    },
+    {
+     "id": "ausbildung",
+     "name": "Apprendistato",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 3,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "wage": 9000,
+     "requires": {
+      "minAge": 16
+     }
+    },
+    {
+     "id": "studium",
+     "name": "Università",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "hochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Laurea magistrale",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 2,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 45
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "Dottorato",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 3,
+     "wage": 17000,
+     "requires": {
+      "anyOf": [
+       "master"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 70
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Anno sabbatico",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 17,
+      "maxAge": 30
+     },
+     "wage": 3000
+    }
+   ]
+  },
+  "es": {
+   "name": "Spanien",
+   "startAge": 6,
+   "stages": [
+    {
+     "id": "primaria",
+     "name": "Educación Primaria",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 6,
+     "next": [
+      {
+       "stage": "eso"
+      }
+     ]
+    },
+    {
+     "id": "eso",
+     "name": "ESO",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 10,
+     "grants": "pflichtschule",
+     "passGrades": 15,
+     "dropoutFromAge": 16,
+     "next": [
+      {
+       "stage": "bachillerato",
+       "minGrades": 40
+      }
+     ]
+    },
+    {
+     "id": "bachillerato",
+     "name": "Bachillerato",
+     "emoji": "📚",
+     "kind": "school",
+     "automatic": true,
+     "years": 2,
+     "grants": "hochschulreife",
+     "passGrades": 22,
+     "dropoutFromAge": 16
+    },
+    {
+     "id": "ausbildung",
+     "name": "Formación Profesional",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 2,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "wage": 3000,
+     "requires": {
+      "anyOf": [
+       "pflichtschule"
+      ],
+      "minAge": 16
+     }
+    },
+    {
+     "id": "fp_superior",
+     "name": "FP Grado Superior",
+     "emoji": "🔧",
+     "kind": "vocational",
+     "years": 2,
+     "grants": "associate",
+     "requires": {
+      "anyOf": [
+       "hochschulreife",
+       "ausbildung"
+      ],
+      "noneOf": [
+       "associate"
+      ]
+     }
+    },
+    {
+     "id": "bachillerato_adultos",
+     "name": "Bachillerato para adultos",
+     "emoji": "🌙",
+     "kind": "school",
+     "years": 2,
+     "grants": "hochschulreife",
+     "passGrades": 30,
+     "requires": {
+      "anyOf": [
+       "pflichtschule"
+      ],
+      "noneOf": [
+       "hochschulreife"
+      ],
+      "minAge": 18
+     },
+     "parallelWork": true
+    },
+    {
+     "id": "studium",
+     "name": "Universidad",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "hochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Máster",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 1,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 45
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "Doctorado",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 4,
+     "wage": 18000,
+     "requires": {
+      "anyOf": [
+       "master"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 70
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Año sabático",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 17,
+      "maxAge": 30
+     },
+     "wage": 3000
+    }
+   ]
+  },
+  "nl": {
+   "name": "Niederlande",
+   "startAge": 4,
+   "stages": [
+    {
+     "id": "basisschool",
+     "name": "Basisschool",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 8,
+     "next": [
+      {
+       "stage": "vwo",
+       "minGrades": 70
+      },
+      {
+       "stage": "havo",
+       "minGrades": 50
+      },
+      {
+       "stage": "vmbo"
+      }
+     ]
+    },
+    {
+     "id": "vwo",
+     "name": "VWO",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "years": 6,
+     "grants": "hochschulreife",
+     "passGrades": 20,
+     "dropoutFromAge": 16,
+     "partial": [
+      {
+       "minYears": 3,
+       "grants": "pflichtschule"
+      }
+     ]
+    },
+    {
+     "id": "havo",
+     "name": "HAVO",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "years": 5,
+     "grants": "fachhochschulreife",
+     "passGrades": 20,
+     "dropoutFromAge": 16,
+     "partial": [
+      {
+       "minYears": 3,
+       "grants": "pflichtschule"
+      }
+     ]
+    },
+    {
+     "id": "vmbo",
+     "name": "VMBO",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "years": 4,
+     "grants": "pflichtschule",
+     "passGrades": 10
+    },
+    {
+     "id": "ausbildung",
+     "name": "MBO",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 3,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "wage": 6000,
+     "requires": {
+      "anyOf": [
+       "pflichtschule"
+      ],
+      "minAge": 16
+     }
+    },
+    {
+     "id": "vwo_aanvulling",
+     "name": "VWO-Aufbaujahr",
+     "emoji": "📚",
+     "kind": "school",
+     "years": 2,
+     "grants": "hochschulreife",
+     "passGrades": 35,
+     "requires": {
+      "anyOf": [
+       "fachhochschulreife"
+      ],
+      "noneOf": [
+       "hochschulreife"
+      ],
+      "maxAge": 25
+     }
+    },
+    {
+     "id": "studium",
+     "name": "Studium (WO/HBO)",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "fachhochschulreife",
+       "ausbildung"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Master",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 1,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 45
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "Promotie",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 4,
+     "wage": 36000,
+     "requires": {
+      "anyOf": [
+       "master"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 70
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Tussenjaar",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 17,
+      "maxAge": 30
+     },
+     "wage": 4000
+    }
+   ]
+  },
+  "pl": {
+   "name": "Polen",
+   "startAge": 7,
+   "stages": [
+    {
+     "id": "podstawowa",
+     "name": "Szkoła podstawowa",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 8,
+     "grants": "pflichtschule",
+     "passGrades": 0,
+     "next": [
+      {
+       "stage": "liceum",
+       "minGrades": 50
+      },
+      {
+       "stage": "technikum",
+       "minGrades": 25
+      },
+      {
+       "stage": "branzowa"
+      }
+     ]
+    },
+    {
+     "id": "liceum",
+     "name": "Liceum ogólnokształcące",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "years": 4,
+     "grants": "hochschulreife",
+     "passGrades": 22,
+     "dropoutFromAge": 16
+    },
+    {
+     "id": "technikum",
+     "name": "Technikum",
+     "emoji": "⚙️",
+     "kind": "school",
+     "automatic": true,
+     "years": 5,
+     "grants": "hochschulreife",
+     "alsoGrants": [
+      "ausbildung"
+     ],
+     "passGrades": 25,
+     "dropoutFromAge": 16
+    },
+    {
+     "id": "branzowa",
+     "name": "Szkoła branżowa",
+     "emoji": "🔧",
+     "kind": "school",
+     "automatic": true,
+     "years": 3,
+     "grants": "ausbildung",
+     "passGrades": 10,
+     "dropoutFromAge": 16
+    },
+    {
+     "id": "ausbildung",
+     "name": "Kurs zawodowy",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 2,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "wage": 10000,
+     "requires": {
+      "minAge": 16
+     }
+    },
+    {
+     "id": "liceum_dorosli",
+     "name": "Liceum dla dorosłych",
+     "emoji": "🌙",
+     "kind": "school",
+     "years": 3,
+     "grants": "hochschulreife",
+     "passGrades": 30,
+     "requires": {
+      "anyOf": [
+       "pflichtschule"
+      ],
+      "noneOf": [
+       "hochschulreife"
+      ],
+      "minAge": 18
+     },
+     "parallelWork": true
+    },
+    {
+     "id": "studium",
+     "name": "Studia",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "hochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Studia magisterskie",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 2,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 45
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "Doktorat",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 4,
+     "wage": 30000,
+     "requires": {
+      "anyOf": [
+       "master"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 70
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Rok przerwy",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 17,
+      "maxAge": 30
+     },
+     "wage": 4000
+    }
+   ]
+  },
+  "tr": {
+   "name": "Türkei",
+   "startAge": 6,
+   "stages": [
+    {
+     "id": "ilkokul",
+     "name": "İlkokul",
+     "emoji": "✏️",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 4,
+     "next": [
+      {
+       "stage": "ortaokul"
+      }
+     ]
+    },
+    {
+     "id": "ortaokul",
+     "name": "Ortaokul",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 8,
+     "grants": "pflichtschule",
+     "passGrades": 0,
+     "next": [
+      {
+       "stage": "anadolu_lisesi",
+       "minGrades": 45
+      },
+      {
+       "stage": "meslek_lisesi"
+      }
+     ]
+    },
+    {
+     "id": "anadolu_lisesi",
+     "name": "Anadolu Lisesi",
+     "emoji": "🏫",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 12,
+     "grants": "hochschulreife",
+     "passGrades": 18,
+     "dropoutFromAge": 16,
+     "test": "yks"
+    },
+    {
+     "id": "meslek_lisesi",
+     "name": "Meslek Lisesi",
+     "emoji": "🔧",
+     "kind": "school",
+     "automatic": true,
+     "untilClass": 12,
+     "grants": "hochschulreife",
+     "alsoGrants": [
+      "ausbildung"
+     ],
+     "passGrades": 15,
+     "dropoutFromAge": 16,
+     "test": "yks"
+    },
+    {
+     "id": "ausbildung",
+     "name": "Çıraklık",
+     "emoji": "🛠️",
+     "kind": "vocational",
+     "years": 3,
+     "grants": "ausbildung",
+     "pick": "vocation",
+     "wage": 8000,
+     "requires": {
+      "minAge": 15
+     }
+    },
+    {
+     "id": "studium",
+     "name": "Üniversite",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "bachelor",
+     "requires": {
+      "anyOf": [
+       "hochschulreife"
+      ]
+     }
+    },
+    {
+     "id": "master",
+     "name": "Yüksek Lisans",
+     "emoji": "🎓",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "master",
+     "years": 2,
+     "requires": {
+      "anyOf": [
+       "bachelor"
+      ],
+      "noneOf": [
+       "master"
+      ],
+      "minGrades": 45
+     }
+    },
+    {
+     "id": "promotion",
+     "name": "Doktora",
+     "emoji": "🧪",
+     "kind": "higher",
+     "pick": "university",
+     "degree": "doktor",
+     "years": 4,
+     "wage": 30000,
+     "requires": {
+      "anyOf": [
+       "master"
+      ],
+      "noneOf": [
+       "doktor"
+      ],
+      "minGrades": 70
+     }
+    },
+    {
+     "id": "gapyear",
+     "name": "Ara yıl",
+     "emoji": "🌍",
+     "kind": "gap",
+     "years": 1,
+     "requires": {
+      "minAge": 17,
+      "maxAge": 30
+     },
+     "wage": 4000
+    }
+   ]
+  }
+ },
+ "vocations": [
+  {
+   "id": "kfz",
+   "name": "Kfz-Mechatroniker/in",
+   "emoji": "🔧",
+   "requires": {
+    "anyOf": [
+     "pflichtschule"
+    ],
+    "minGrades": 0
+   },
+   "wageFactor": 1.0
+  },
+  {
+   "id": "elektro",
+   "name": "Elektroniker/in",
+   "emoji": "⚡",
+   "requires": {
+    "anyOf": [
+     "pflichtschule"
+    ],
+    "minGrades": 30
+   },
+   "wageFactor": 1.05
+  },
+  {
+   "id": "bank",
+   "name": "Bankkaufmann/-frau",
+   "emoji": "🏦",
+   "requires": {
+    "anyOf": [
+     "mittlere_reife"
+    ],
+    "minGrades": 55
+   },
+   "wageFactor": 1.25
+  },
+  {
+   "id": "industriekaufmann",
+   "name": "Industriekaufmann/-frau",
+   "emoji": "🏢",
+   "requires": {
+    "anyOf": [
+     "mittlere_reife"
+    ],
+    "minGrades": 45
+   },
+   "wageFactor": 1.15
+  },
+  {
+   "id": "fachinformatiker",
+   "name": "Fachinformatiker/in",
+   "emoji": "💻",
+   "requires": {
+    "anyOf": [
+     "mittlere_reife"
+    ],
+    "minGrades": 45
+   },
+   "wageFactor": 1.1
+  },
+  {
+   "id": "koch",
+   "name": "Koch/Köchin",
+   "emoji": "👨‍🍳",
+   "requires": {
+    "anyOf": [
+     "pflichtschule"
+    ],
+    "minGrades": 0
+   },
+   "wageFactor": 0.9
+  },
+  {
+   "id": "friseur",
+   "name": "Friseur/in",
+   "emoji": "💇",
+   "requires": {
+    "anyOf": [
+     "pflichtschule"
+    ],
+    "minGrades": 0
+   },
+   "wageFactor": 0.75
+  },
+  {
+   "id": "tischler",
+   "name": "Tischler/in",
+   "emoji": "🪚",
+   "requires": {
+    "anyOf": [
+     "pflichtschule"
+    ],
+    "minGrades": 15
+   },
+   "wageFactor": 0.9
+  },
+  {
+   "id": "einzelhandel",
+   "name": "Kaufmann/-frau im Einzelhandel",
+   "emoji": "🛒",
+   "requires": {
+    "anyOf": [
+     "pflichtschule"
+    ],
+    "minGrades": 10
+   },
+   "wageFactor": 0.95
+  },
+  {
+   "id": "mfa",
+   "name": "Medizinische/r Fachangestellte/r",
+   "emoji": "🩺",
+   "requires": {
+    "anyOf": [
+     "pflichtschule"
+    ],
+    "minGrades": 25
+   },
+   "wageFactor": 0.9
+  },
+  {
+   "id": "pflege",
+   "name": "Pflegefachmann/-frau",
+   "emoji": "🏥",
+   "requires": {
+    "anyOf": [
+     "mittlere_reife"
+    ],
+    "minGrades": 25
+   },
+   "wageFactor": 1.25
+  },
+  {
+   "id": "erzieher",
+   "name": "Erzieher/in",
+   "emoji": "🧸",
+   "requires": {
+    "anyOf": [
+     "mittlere_reife"
+    ],
+    "minGrades": 35
+   },
+   "wageFactor": 0.6
+  },
+  {
+   "id": "polizei",
+   "name": "Polizeivollzugsdienst",
+   "emoji": "👮",
+   "requires": {
+    "anyOf": [
+     "mittlere_reife"
+    ],
+    "minGrades": 45,
+    "stats": {
+     "fitness": {
+      "min": 50
+     }
+    }
+   },
+   "wageFactor": 1.3
+  },
+  {
+   "id": "baecker",
+   "name": "Bäcker/in",
+   "emoji": "🥐",
+   "requires": {
+    "anyOf": [
+     "pflichtschule"
+    ],
+    "minGrades": 0
+   },
+   "wageFactor": 0.85
+  },
+  {
+   "id": "maurer",
+   "name": "Maurer/in",
+   "emoji": "🧱",
+   "requires": {
+    "anyOf": [
+     "pflichtschule"
+    ],
+    "minGrades": 0
+   },
+   "wageFactor": 1.1
+  }
+ ]
+}

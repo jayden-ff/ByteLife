@@ -1,3 +1,4 @@
+import { world as worldState } from '../world';
 import type { GameState, Stats } from '../core';
 import { EDUCATION_LABEL, life } from './life';
 import type { CareerEntry, LifeData } from './types';
@@ -14,7 +15,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'achtzig', title: 'Goldene Jahre', description: 'Mindestens 80 Jahre alt geworden.', check: (s) => s.character.age >= 80 },
   { id: 'hundert', title: 'Ein Jahrhundert', description: 'Den 100. Geburtstag gefeiert.', check: (s) => s.character.age >= 100 },
   { id: 'abschluss', title: 'Schule geschafft', description: 'Die Schule mit Abschluss beendet.', check: (_s, l) => l.completedStages.includes('weiterfuehrend') },
-  { id: 'einserschnitt', title: 'Musterschüler', description: 'Die Schule mit sehr guten Noten beendet.', check: (_s, l) => l.completedStages.includes('weiterfuehrend') && l.grades >= 85 },
+  { id: 'einserschnitt', title: 'Musterschüler', description: 'Die Schule mit sehr guten Noten beendet.', check: (s) => schoolLeavingGrade(s) >= 85 },
   { id: 'ausbildung', title: 'Handwerk mit Zukunft', description: 'Eine Ausbildung abgeschlossen.', check: (_s, l) => l.completedStages.includes('ausbildung') },
   { id: 'studium', title: 'Akademische Würden', description: 'Ein Studium abgeschlossen.', check: (_s, l) => l.completedStages.includes('studium') },
   { id: 'treue', title: 'Treue Seele', description: '20 Jahre oder länger im selben Job.', check: (_s, l) => allJobs(l).some((j) => j.toAge - j.fromAge >= 20) },
@@ -68,4 +69,12 @@ export function summarizeLife(state: GameState): LifeSummary {
     achievements: ACHIEVEMENTS.filter((a) => a.check(state, l)).map(({ id, title, description }) => ({ id, title, description })),
     highlights: eventLog.filter((_, i) => i % step === 0).slice(0, 6).map(({ age, text }) => ({ age, text })),
   };
+}
+
+/** Note des Schulabschlusses (Hochschulreife oder sonst höchster Schulabschluss), -1 ohne Abschluss. */
+function schoolLeavingGrade(state: GameState): number {
+  const quals = (state.extra.world ? worldState(state).qualifications : []).filter((q) =>
+    ['hochschulreife', 'fachhochschulreife', 'mittlere_reife', 'pflichtschule'].includes(q.id),
+  );
+  return Math.max(-1, ...quals.map((q) => q.grade ?? -1));
 }

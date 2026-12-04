@@ -1,27 +1,37 @@
 import type { GameState } from '../../core';
 import type { LifeContent } from '../../life';
-import { gradeLabel, life } from '../../life';
+import { enrollmentLabel, life } from '../../life';
 import { useT } from '../../i18n/useT';
-import { formatMoney } from '../format';
+import { CITY_SIZE_LABEL, citySize, formatLocalMoney, gradeFor, highestQualification, place, qualificationName } from '../../world';
 
 /** Kurzüberblick unter den Werten: Wohnort, Bildung, Job. */
 export function LifeInfo({ state, content }: { state: GameState; content: LifeContent }) {
   const t = useT();
   const l = life(state);
-  const stage = l.stage ? content.stages.find((s) => s.id === l.stage!.id) : null;
+  const stage = enrollmentLabel(state);
+  const { country, city, region } = place(state);
+  const best = highestQualification(state);
+  const formatMoney = (v: number) => formatLocalMoney(state, v);
   const job = l.job ? content.jobs.find((j) => j.id === l.job!.id) : null;
 
   return (
     <dl className="life-info">
       <div>
         <dt><span className="info-emoji" aria-hidden="true">📍</span>{t('label.city')}</dt>
-        <dd>{l.city}</dd>
+        <dd>
+          {city.name}
+          <span className="life-info-sub">{country.emoji} {region.name} · {CITY_SIZE_LABEL[citySize(city.population)]}</span>
+        </dd>
       </div>
       <div>
         <dt><span className="info-emoji" aria-hidden="true">{stage?.emoji ?? '🎓'}</span>{t('label.education')}</dt>
         <dd>
-          {stage ? `${stage.title}, ${l.stage!.yearsDone + 1}. Jahr` : t(`education.${l.education}`)}
-          {stage && <span className="life-info-sub">{t('label.grades', { grade: gradeLabel(l.grades) })}</span>}
+          {stage ? stage.title : best ? qualificationName(best.def.id, country.id) : t('education.none')}
+          {stage?.sub && <span className="life-info-sub">{stage.sub}</span>}
+          {stage && <span className="life-info-sub">{t('label.grades', { grade: gradeFor(state, l.grades) })}</span>}
+          {!stage && best?.record.grade !== undefined && (
+            <span className="life-info-sub">{t('label.grades', { grade: gradeFor(state, best.record.grade) })}</span>
+          )}
         </dd>
       </div>
       <div>
