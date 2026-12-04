@@ -15,6 +15,7 @@ import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
 import type { EducationLevel, LifeContent } from './types';
 import { addStat, clone, life, log, withRng } from './util';
 import { autoScene } from './scenes';
+import { yearDynasty } from './dynasty';
 
 /*
  * Lebensmodul: Charakter, Bildung (education.ts), Schnellaktionen und der Jahreslauf.
@@ -65,7 +66,9 @@ export interface StartOptions extends CharacterOptions {}
 export function startLife(content: LifeContent, options: StartOptions = {}): GameState {
   const state = createCharacter(options);
   const g = (state.extra.world as { appearance?: { gender?: string } } | undefined)?.appearance?.gender;
-  withRng(state, (rng) => initFamily(state, content, rng, g === 'f' || g === 'm' ? g : rng.chance(0.5) ? 'f' : 'm'));
+  // Aussehen speichert female/male/diverse; Beziehungen kennen f/m. Divers wird gewürfelt.
+  const pg = g === 'female' || g === 'f' ? 'f' : g === 'male' || g === 'm' ? 'm' : undefined;
+  withRng(state, (rng) => initFamily(state, content, rng, pg ?? (rng.chance(0.5) ? 'f' : 'm')));
   return state;
 }
 
@@ -206,6 +209,7 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   if (!l.retired && age >= RETIREMENT_AGE) startRetirement(state);
   yearInvesting(state, content, rng, age, gross);
   yearPeople(state, content, rng, age);
+  yearDynasty(state, age);
   yearHobbies(state, content, rng);
   yearGambling(state, rng);
   yearHealth(state, content, rng, age);

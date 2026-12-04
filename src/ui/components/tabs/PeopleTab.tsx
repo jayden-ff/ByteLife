@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
 import { startDate, interact, life, interactionsFor, partnerOf, people, personAge, ROLE_EMOJI, roleLabel, type Person, type Role, formatMoney } from '../../../life';
 
-const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'mutter', 'vater', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
+const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'mutter', 'vater', 'grosseltern', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
 
 export function PeopleTab({ game }: { game: Game }) {
   const { state, content } = game;

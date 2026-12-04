@@ -4,6 +4,7 @@ import jobEvents from './de/events-job.json';
 import peopleEvents from './de/events-people.json';
 import miscEvents from './de/events-misc.json';
 import socialEvents from './de/events-social.json';
+import dynastyEvents from './de/events-dynasty.json';
 import jobs from './de/jobs.json';
 import education from './de/education.json';
 import names from './de/names.json';
@@ -33,6 +34,6 @@ export const lifeContent: LifeContent = {
 };
 
 /** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */
-export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events, ...miscEvents.events, ...socialEvents.events];
+export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events, ...miscEvents.events, ...socialEvents.events, ...dynastyEvents.events];
 
 export const catalog = createLifeCatalog(allEvents, lifeContent);

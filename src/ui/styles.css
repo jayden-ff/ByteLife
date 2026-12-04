@@ -517,3 +517,27 @@ h1, h2, h3, p { margin: 0; }
 .stat-line-trend.up { color: var(--good); }
 .stat-line-trend.down { color: var(--low); }
 .sell-note { align-self: center; margin-left: 4px; }
+
+/* --- Dynastie: Erbe, Stammbaum, Generationen --- */
+.heir { transition: background-color 160ms ease, box-shadow 160ms ease, transform 120ms var(--ease-out); }
+.heir:active { transform: scale(0.98); }
+.heir.is-selected { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.estate .estate-total dt, .estate .estate-total dd { font-weight: 800; padding-top: 6px; border-top: 1px solid var(--border); }
+.estate dd { text-align: right; font-variant-numeric: tabular-nums; }
+.heir-go { width: 100%; margin-top: 14px; }
+.dynasty-badges { font-size: 16px; letter-spacing: 2px; }
+.gen-list { margin-top: 10px; }
+.gen-list .is-current { box-shadow: inset 0 0 0 2px var(--accent); }
+.gen-worth { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.achievement.is-locked { background: var(--surface-2); opacity: 0.7; animation: none; }
+.tree { list-style: none; margin: 4px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--border); display: grid; gap: 14px; }
+.tree-gen { position: relative; animation: rise-in 300ms var(--ease-out) both; }
+.tree-gen::before { content: ''; position: absolute; left: -20px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+.tree-gen.is-current::before { background: var(--accent); }
+.tree-person { display: flex; align-items: center; gap: 8px; }
+.tree-face { font-size: 24px; }
+.tree-kids { margin-top: 6px; }
+.tree-kid { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); font-size: 14px; }
+.tree-kid.is-heir { background: var(--accent); color: var(--accent-text); font-weight: 700; }
+.tree-kid.is-gone { opacity: 0.5; text-decoration: line-through; }
+.actionbar-row .btn-new { flex: none; }

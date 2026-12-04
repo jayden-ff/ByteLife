@@ -5,6 +5,7 @@ import { registerContactBonus, registerHouseholdCost } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { heirTax } from './inheritance';
 
 /*
  * Beziehungen: Familie ab Geburt, Freunde aus Schule, Job und Hobby, Partner, Ehe, Kinder.
@@ -21,7 +22,7 @@ import { world } from './world';
 
 export type Role =
   | 'mutter' | 'vater' | 'geschwister' | 'partner' | 'ehepartner' | 'ex' | 'kind'
-  | 'freund' | 'kollege' | 'chef' | 'bekannt';
+  | 'freund' | 'kollege' | 'chef' | 'bekannt' | 'grosseltern';
 export type Gender = 'f' | 'm';
 export type FamilyWealth = 'arm' | 'mittel' | 'wohlhabend' | 'reich';
 
@@ -45,6 +46,10 @@ export interface Person {
   /** Nur für ein Ereignis angelegt; verschwindet zum Jahreswechsel, wenn daraus nichts wird. */
   temp?: boolean;
   diedAge?: number;
+  /** Nur Kinder: der andere Elternteil (Person-Id), für die Dynastie. */
+  otherParentId?: string;
+  /** Eigenes Vermögen, das beim Tod vererbt wird (z. B. Erbteil des verwitweten Elternteils). Ersetzt die Schätzung nach Familienwohlstand. */
+  estate?: number;
 }
 
 export interface PeopleData {
@@ -58,15 +63,15 @@ export interface PeopleData {
 
 export const ROLE_LABEL: Record<Role, string> = {
   mutter: 'Mutter', vater: 'Vater', geschwister: 'Geschwister', partner: 'Beziehung', ehepartner: 'Ehe',
-  ex: 'Ex', kind: 'Kind', freund: 'Freundschaft', kollege: 'Kollegium', chef: 'Vorgesetzte', bekannt: 'Bekanntschaft',
+  ex: 'Ex', kind: 'Kind', freund: 'Freundschaft', kollege: 'Kollegium', chef: 'Vorgesetzte', bekannt: 'Bekanntschaft', grosseltern: 'Großeltern',
 };
 
 export const ROLE_EMOJI: Record<Role, string> = {
   mutter: '👩', vater: '👨', geschwister: '🧑‍🤝‍🧑', partner: '💕', ehepartner: '💍', ex: '💔', kind: '🧒',
-  freund: '🫂', kollege: '💼', chef: '🧑‍💼', bekannt: '👋',
+  freund: '🫂', kollege: '💼', chef: '🧑‍💼', bekannt: '👋', grosseltern: '👵',
 };
 
-const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind'];
+const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind', 'grosseltern'];
 const MAX_FRIENDS = 10;
 
 export function people(state: GameState): PeopleData {
@@ -241,11 +246,17 @@ export function personDies(state: GameState, p: Person, age: number, cause: stri
   if ((p.role === 'mutter' || p.role === 'vater') && living(state, 'mutter', 'vater').length === 0) {
     const [min, max] = WEALTH_ESTATE[pd.wealth];
     const heirs = 1 + living(state, 'geschwister').filter((s) => age + s.ageOffset >= 0).length;
-    const estate = Math.round(world.localPrice(state, rng ? rng.int(min, max) : (min + max) / 2) / heirs);
+    // Wer zuletzt stirbt, vererbt auch das Vermögen des anderen Elternteils, falls es bekannt ist (Dynastie).
+    const known = pd.list.filter((x) => (x.role === 'mutter' || x.role === 'vater') && x.estate !== undefined);
+    const total = known.length ? known.reduce((s, x) => s + Math.max(0, x.estate ?? 0), 0) : world.localPrice(state, rng ? rng.int(min, max) : (min + max) / 2);
+    for (const x of known) x.estate = 0;
+    const estate = Math.round(total / heirs);
     if (estate > 0) {
-      state.character.money += estate;
+      // Bekanntes Familienvermögen (Dynastie) wird wie beim Erbe des Elternteils besteuert.
+      const tax = known.length ? heirTax(world.countryId(state), estate) : 0;
+      state.character.money += estate - tax;
       setFlag(state, 'geerbt', true);
-      log(state, `Du erbst ${formatMoney(estate, state)}.`, age);
+      log(state, tax > 0 ? `Du erbst ${formatMoney(estate - tax, state)} (nach ${formatMoney(tax, state)} Erbschaftssteuer).` : `Du erbst ${formatMoney(estate, state)}.`, age);
     }
   }
 }
@@ -323,7 +334,7 @@ const ROLE_WORD: Record<Role, [f: string, m: string]> = {
   mutter: ['deine Mutter', 'deine Mutter'], vater: ['dein Vater', 'dein Vater'], geschwister: ['deine Schwester', 'dein Bruder'],
   partner: ['deine Freundin', 'dein Freund'], ehepartner: ['deine Frau', 'dein Mann'], ex: ['deine Ex', 'dein Ex'],
   kind: ['deine Tochter', 'dein Sohn'], freund: ['deine Freundin', 'dein Freund'], kollege: ['deine Kollegin', 'dein Kollege'],
-  chef: ['deine Chefin', 'dein Chef'], bekannt: ['eine Bekannte', 'ein Bekannter'],
+  chef: ['deine Chefin', 'dein Chef'], bekannt: ['eine Bekannte', 'ein Bekannter'], grosseltern: ['deine Oma', 'dein Opa'],
 };
 
 /** Rolle als Wort für die Personenliste, z. B. "Ehefrau" oder "Kollege". */
@@ -342,6 +353,8 @@ export function roleLabel(p: Pick<Person, 'role' | 'gender'>): string {
  * {sie} sie/er, {Sie} Sie/Er, {ihr} ihr/ihm, {ihre} ihre/seine, {partner} Name des Partners, {job} Jobtitel,
  * {firma} Arbeitgeber, {stadt} Wohnort, {beruf} Beruf der Person.
  * {g:weiblich|männlich} wählt nach dem Geschlecht der Spielfigur, {s:weiblich|männlich} nach dem der Person.
+ * Dynastie: {elternteil} "deine Mutter"/"dein Vater" (verstorbener Elternteil), {ahn} dessen Vorname,
+ * {familie} Familienname der Dynastie, {erbstueck} z. B. "die alte Taschenuhr".
  * {€5000} ist ein Betrag in deutschen Euro, umgerechnet und formatiert in der Währung vor Ort.
  */
 export function formatLifeText(state: GameState, text: string): string {
@@ -364,6 +377,7 @@ export function formatLifeText(state: GameState, text: string): string {
     job: l.job?.title ?? 'Job',
     firma: l.job?.employer ?? 'deiner Firma',
     stadt: l.city,
+    ...dynastyWords(state),
   };
   const pg = playerGender(state) === 'f';
   return text
@@ -491,6 +505,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
         if (rng.chance(childChance(next, p))) {
           const kid = addPerson(next, content, rng, { role: 'kind', age: next.character.age, origin: 'familie', lastName: next.character.lastName, bond: rng.int(80, 100) });
           kid.ageOffset = -next.character.age; // geboren in diesem Jahr: Alter 0
+          kid.otherParentId = p.id;
           addStat(next, 'happiness', 15);
           p.bond = clampStat(p.bond + 8);
           setFlag(next, 'elternteil', true);
@@ -664,3 +679,18 @@ registerContactBonus((state, sector) => {
   const contact = l?.people?.list.some((p) => p.alive && !p.temp && p.sector === sector && p.bond >= 50 && p.role !== 'ex');
   return contact ? 1.3 : 1;
 });
+
+/** Platzhalter der Dynastie (siehe formatLifeText). Liest state.extra.dynasty direkt, ohne Import von dynasty.ts. */
+function dynastyWords(state: GameState): Record<string, string> {
+  const d = state.extra.dynasty as { name?: string; ancestor?: { firstName: string; gender: Gender; heirloom: string } | null } | undefined;
+  const a = d?.ancestor;
+  const parent = a ? (a.gender === 'm' ? 'dein Vater' : 'deine Mutter') : 'deine Familie';
+  return {
+    elternteil: parent,
+    Elternteil: parent.charAt(0).toUpperCase() + parent.slice(1),
+    ahn: a?.firstName ?? 'deine Eltern',
+    familie: d?.name ?? state.character.lastName,
+    erbstueck: a?.heirloom ?? 'das alte Familienfoto',
+    Erbstueck: (a?.heirloom ?? 'das alte Familienfoto').replace(/^./, (c) => c.toUpperCase()),
+  };
+}

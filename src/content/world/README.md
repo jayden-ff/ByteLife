@@ -10,6 +10,7 @@ Länder, Städte, Schulsysteme, Hochschulen, Autos und Namen. Gelesen von `src/w
 | `universities.json` | 25 Studienfächer (NC über `demand`), Hochschularten, 280 Hochschulen mit Prestige, Gebühren, Mindestnote, Zulassungsquote, SAT |
 | `cars.json` | 29 Marken, 84 Modelle, Fahrzeugklassen mit Unterhalt |
 | `names.json` | Vor- und Nachnamen je Land |
+| `inheritance.json` | Erbschaftssteuer je Land: Freibeträge für Kinder und Ehepartner, Tarif (Stufen- oder Staffeltarif), Besteuerung je Kind oder des ganzen Nachlasses, Verschonung von Betriebsvermögen |
 
 ## Abschluss-Ids (für Jobs und Ereignisse)
 
@@ -34,3 +35,15 @@ Namen von Hochschulen, Städten und Automarken sind Fakten. **Logos werden nicht
 - Fach-NC = `demand` × `strictness` des Landes; Medizin mindestens 0,95.
 - Schulformen nach Noten (Deutschland: Gymnasium ab Note 58/100, mit Elternwunsch ab 48 zu 40 %).
 - Stipendien an teuren Privatunis zufällig 0 bis 70 % (+20 % bei sehr guten Noten).
+
+## Erbschaftssteuer (`inheritance.json`, Stand 2026, gerundet)
+
+- Deutschland: Freibetrag je Kind 400.000 €, Ehepartner 500.000 €, Steuerklasse I mit 7 bis 30 % auf den ganzen Betrag; Firmen zu 85 % verschont (Regelverschonung).
+- Österreich (seit 2008), Schweiz (fast alle Kantone für Kinder) und Polen (nächste Angehörige mit Meldung): für Kinder keine Steuer.
+- USA: Bundes-Nachlasssteuer 40 % über 15 Mio. $ je Person (ab 2026). Bundesstaaten mit eigener Steuer sind nicht abgebildet.
+- Großbritannien: 40 % über 325.000 £ plus 175.000 £, wenn das Wohnhaus an Kinder geht; Ehepartner frei; Betriebe vereinfacht zu 75 % verschont.
+- Frankreich: 100.000 € je Kind, 5 bis 45 % gestaffelt; Ehepartner frei; Pacte Dutreil 75 %.
+- Italien: 1 Mio. € je Kind, 4 % darüber; Firmen bei Fortführung frei.
+- Spanien: stark regional; vereinfacht wie in den Regionen mit 99 % Bonus für Kinder (100.000 € frei, 1 %).
+- Niederlande: 26.230 € je Kind, Partner 828.035 €, 10 % bis 158.669 €, darüber 20 % (Belastingdienst 2026); Firmen vereinfacht zu 90 % verschont.
+- Türkei: 1 bis 10 % gestaffelt, Freibetrag je Kind etwa 3 Mio. TRY. Werte geschätzt, weil keine amtliche Tabelle für 2026 erreichbar war. Bitte prüfen.

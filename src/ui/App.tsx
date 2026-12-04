@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { answerMarketPrompt, choiceOdds, life, marketPrompt, sceneView } from '../life';
+import { answerMarketPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView } from '../life';
 import { createTranslator } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
@@ -9,6 +9,8 @@ import { AfterSchoolSheet } from './components/AfterSchoolSheet';
 import { CharacterHeader } from './components/CharacterHeader';
 import { CharacterCreator } from './components/CharacterCreator';
 import { DecisionSheet } from './components/DecisionSheet';
+import { DynastyCard } from './components/DynastyCard';
+import { HeirSheet } from './components/HeirSheet';
 import { HistoryCard } from './components/HistoryCard';
 import { SceneSheet } from './components/SceneSheet';
 import { LifeInfo } from './components/LifeInfo';
@@ -33,6 +35,7 @@ export function App() {
 
 function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType<typeof createTranslator> }) {
   const [activitiesOpen, setActivitiesOpen] = useState(false);
+  const [heirOpen, setHeirOpen] = useState(false);
   const { character } = game.state;
   const open = pendingChoices(game.state, game.catalog);
   const afterSchool = character.alive && life(game.state).decision === 'nachDerSchule';
@@ -45,9 +48,11 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
     return odds.uncertain ? { ...c, chance: odds.good } : c;
   });
 
+  const heirs = character.alive ? [] : heirOptions(game.state);
   const handleRestart = () => {
     if (!character.alive || window.confirm(t('action.confirmNewLife'))) {
       setActivitiesOpen(false);
+      setHeirOpen(false);
       game.restart();
     }
   };
@@ -65,9 +70,11 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
         <main className="layout">
           <section className="panel panel-character">
             <CharacterHeader state={game.state} />
-            <StatPanel stats={character.stats} />
+            {/* Neuer Schlüssel je Figur: Beim Weiterspielen als Kind keine Sprünge gegenüber dem Elternteil anzeigen. */}
+            <StatPanel key={`${character.firstName}-${(game.state.extra.dynasty as { generation?: number } | undefined)?.generation ?? 1}`} stats={character.stats} />
             <LifeInfo state={game.state} content={game.content} />
             <HistoryCard state={game.state} />
+            <DynastyCard state={game.state} />
             {!character.alive && <LifeSummaryView state={game.state} />}
           </section>
 
@@ -92,6 +99,17 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
               <button type="button" className="btn btn-primary btn-age" onClick={game.ageUp} disabled={blocked}>
                 <span key={character.age} className="btn-emoji btn-age-emoji" aria-hidden="true">🎂</span>
                 {t('action.ageUp')}
+              </button>
+            </div>
+          ) : heirs.length > 0 ? (
+            <div className="actionbar-row">
+              <button type="button" className="btn btn-secondary btn-new" onClick={handleRestart}>
+                <span className="btn-emoji" aria-hidden="true">🐣</span>
+                {t('action.newLife')}
+              </button>
+              <button type="button" className="btn btn-primary btn-age" onClick={() => setHeirOpen(true)}>
+                <span className="btn-emoji" aria-hidden="true">🌳</span>
+                Als Kind weiterspielen
               </button>
             </div>
           ) : (
@@ -120,6 +138,16 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
         )}
         {!open && afterSchool && (
           <AfterSchoolSheet game={game} />
+        )}
+        {heirOpen && !character.alive && heirs.length > 0 && (
+          <HeirSheet
+            state={game.state}
+            onClose={() => setHeirOpen(false)}
+            onContinue={(id, will) => {
+              setHeirOpen(false);
+              game.continueAs(id, will);
+            }}
+          />
         )}
         {/* Bleibt unter einer Szene geöffnet, damit der Reiter danach erhalten bleibt. */}
         {activitiesOpen && character.alive && !open && !afterSchool && (

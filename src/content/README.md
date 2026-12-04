@@ -65,3 +65,8 @@ Länder, Städte, Preise, Schulsysteme, Hochschulen, Autos, Namen. Siehe `world/
 `npm run sim` spielt je 500 Leben mit aktiver und passiver Spielweise und druckt Verteilungen (Lebensdauer, Vermögen, Karrierestufen, Todesursachen, nie gesehene Ereignisse). `src/sim/balance.test.ts` hält grobe Leitplanken in der normalen Testsuite.
 
 Alle Texte sind eigene Inhalte.
+
+## Dynastie (`de/events-dynasty.json`)
+
+Familienereignisse über Generationen. `src/life/dynasty.ts` setzt beim Weiterspielen als Kind die Flags `dynastie` (ab 2. Generation), `dynastie3` (ab 3.), `erbstreit` (Alleinerbe mit lebenden Geschwistern), `erbstueck`, `familienfirma` und `reicheFamilie`. Neue Rolle `grosseltern` (`hasRole`, `subject`).
+Zusätzliche Platzhalter: `{elternteil}` / `{Elternteil}` („deine Mutter“, „dein Vater“, der verstorbene Elternteil), `{ahn}` (dessen Vorname), `{familie}` (Familienname der Dynastie), `{erbstueck}` / `{Erbstueck}`.

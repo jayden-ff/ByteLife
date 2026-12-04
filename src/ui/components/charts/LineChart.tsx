@@ -23,11 +23,13 @@ interface Props {
   label: string;
   /** Kleine Ansicht ohne Achsen und ohne Tooltip. */
   compact?: boolean;
+  /** Beschriftung der x-Werte, Standard "mit 30" (Tooltip) und "30 J." (Achse). */
+  xLabel?: (x: number, where: 'tip' | 'axis') => string;
 }
 
 const W = 320;
 
-export function LineChart({ ages, values, format, height = 140, tone = 'accent', area = true, domain, label, compact = false }: Props) {
+export function LineChart({ ages, values, format, height = 140, tone = 'accent', area = true, domain, label, compact = false, xLabel }: Props) {
   const gradId = useId();
   const [hover, setHover] = useState<number | null>(null);
   const n = values.length;
@@ -87,15 +89,15 @@ export function LineChart({ ages, values, format, height = 140, tone = 'accent',
             {hover !== null && <span className="chart-cross" style={{ left: `${pctX(hover)}%` }} />}
             <span className="chart-dot" style={{ left: `${pctX(shown)}%`, top: `${pctY(values[shown])}%` }} />
             <span className={`chart-tip${pctX(shown) > 60 ? ' is-left' : ''}`} style={{ left: `${pctX(shown)}%`, top: `${pctY(values[shown])}%` }}>
-              <strong>{format(values[shown])}</strong> mit {ages[shown]}
+              <strong>{format(values[shown])}</strong> {xLabel ? xLabel(ages[shown], 'tip') : `mit ${ages[shown]}`}
             </span>
           </>
         )}
       </div>
       {!compact && n > 1 && (
         <figcaption className="chart-axis">
-          <span>{ages[0]} J.</span>
-          <span>{ages[last]} J.</span>
+          <span>{xLabel ? xLabel(ages[0], 'axis') : `${ages[0]} J.`}</span>
+          <span>{xLabel ? xLabel(ages[last], 'axis') : `${ages[last]} J.`}</span>
         </figcaption>
       )}
     </figure>
