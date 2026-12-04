@@ -12,7 +12,9 @@ describe('Balance-Leitplanken', () => {
     const r = runSimulation(80, catalog, lifeContent, 'aktiv', 5000);
     expect(r.lifespan.p50).toBeGreaterThanOrEqual(70);
     expect(r.lifespan.p50).toBeLessThanOrEqual(88);
-    expect(r.peakMoney.millionaires).toBeLessThan(0.6);
+    expect(r.peakMoney.millionaires).toBeLessThan(0.25);
+    expect(r.netWorthAtDeath.p50).toBeGreaterThan(30_000);
+    expect(r.netWorthAtDeath.p50).toBeLessThan(450_000);
     expect(r.money.negativeShare).toBeLessThan(0.25);
     expect(r.prison).toBeLessThan(0.2);
     expect(r.married).toBeGreaterThan(0.4);

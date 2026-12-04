@@ -1,5 +1,6 @@
 import type { Game } from '../../../app/useGame';
-import { buyCar, buyHome, carOffers, homeOffers, invest, life, netWorth, sellCar, sellHome, withdraw, formatMoney } from '../../../life';
+import { buyCar, buyHome, carOffers, homeOffers, life, netWorth, sellCar, sellHome, formatMoney, worthSeries } from '../../../life';
+import { LineChart } from '../charts/LineChart';
 
 /** Geldübersicht, Geldanlagen, Autos und Immobilien. */
 export function AssetsTab({ game }: { game: Game }) {
@@ -10,14 +11,14 @@ export function AssetsTab({ game }: { game: Game }) {
   const adult = state.character.age >= 18;
   const cars = adult ? carOffers(state, content) : [];
   const homes = adult ? homeOffers(state, content) : [];
-  const steps = [1_000, 10_000, Math.floor(money / 2)].filter((v, i, arr) => v >= 100 && v <= money && arr.indexOf(v) === i);
+  const worth = worthSeries(state);
 
   return (
     <>
       <section className="activity-section">
         <h3 className="section-title">💶 Finanzen</h3>
         <div className="row"><span>Kontostand</span><strong>{formatMoney(money, state)}</strong></div>
-        <div className="row"><span>Vermögen gesamt</span><strong>{formatMoney(netWorth(state), state)}</strong></div>
+        <div className="row"><span>Vermögen gesamt (mit Depot, Firma, Besitz)</span><strong>{formatMoney(netWorth(state), state)}</strong></div>
         {l.lastYear && (
           <>
             <div className="row"><span className="muted">Einnahmen letztes Jahr (netto)</span><span>{formatMoney(l.lastYear.income, state)}</span></div>
@@ -25,37 +26,9 @@ export function AssetsTab({ game }: { game: Game }) {
           </>
         )}
         {money < 0 && <p className="muted small">Du hast Schulden. Darauf fallen jedes Jahr Zinsen an.</p>}
+        {worth.values.length > 1 && <LineChart ages={worth.ages} values={worth.values} format={(v) => formatMoney(v, state)} height={120} label="Vermögen im Verlauf" />}
+        {adult && <p className="muted small">Aktien, ETFs, Krypto und eigene Firma findest du unter 📈 Anlegen.</p>}
       </section>
-
-      {adult && (
-        <section className="activity-section">
-          <h3 className="section-title">📈 Geld anlegen</h3>
-          <ul className="job-list">
-            {content.assets.investments.map((inv) => {
-              const held = a.investments.find((h) => h.id === inv.id)?.value ?? 0;
-              return (
-                <li key={inv.id} className="person">
-                  <div className="person-head">
-                    <span className="job-emoji" aria-hidden="true">{inv.emoji}</span>
-                    <span className="job-info">
-                      <span className="job-title">{inv.name}</span>
-                      <span className="muted small">{held > 0 ? `Angelegt: ${formatMoney(held, state)}` : riskLabel(inv.sd)}</span>
-                    </span>
-                  </div>
-                  <div className="chip-row">
-                    {steps.map((v) => (
-                      <button key={v} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => invest(s, content, inv.id, v))}>+ {formatMoney(v, state)}</button>
-                    ))}
-                    {held > 0 && (
-                      <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run((s) => withdraw(s, content, inv.id))}>Alles abziehen</button>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
 
       {adult && (
         <section className="activity-section">
@@ -121,11 +94,4 @@ export function AssetsTab({ game }: { game: Game }) {
       {!adult && <p className="muted small">Autos, Wohnungen und Geldanlagen gibt es ab 18.</p>}
     </>
   );
-}
-
-function riskLabel(sd: number): string {
-  if (sd < 0.02) return 'Sicher, kaum Rendite';
-  if (sd < 0.1) return 'Wenig Schwankung';
-  if (sd < 0.2) return 'Mittleres Risiko';
-  return 'Hohes Risiko';
 }

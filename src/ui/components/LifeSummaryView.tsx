@@ -1,5 +1,6 @@
 import { STAT_KEYS, type GameState } from '../../core';
-import { summarizeLife } from '../../life';
+import { statSeries, summarizeLife, worthSeries } from '../../life';
+import { LineChart } from './charts/LineChart';
 import { useT } from '../../i18n/useT';
 import { statEmoji } from '../emoji';
 import { formatLocalMoney, getCity, highestQualification, qualificationName, world } from '../../world';
@@ -29,6 +30,15 @@ export function LifeSummaryView({ state }: { state: GameState }) {
         <dt>🎲 {t('label.eventsExperienced')}</dt>
         <dd>{s.eventsExperienced}</dd>
       </dl>
+
+      {worthSeries(state).values.length > 1 && (
+        <>
+          <h3 className="summary-subtitle">📈 Vermögen im Leben</h3>
+          <LineChart {...worthSeries(state)} format={formatMoney} height={130} label="Vermögen im Verlauf" />
+          <h3 className="summary-subtitle">😊 Glück im Leben</h3>
+          <LineChart {...statSeries(state, 'happiness')} format={(v) => `Glück ${v}`} domain={[0, 100]} height={90} tone="good" label="Glück im Verlauf" />
+        </>
+      )}
 
       <h3 className="summary-subtitle">📊 {t('label.finalStats')}</h3>
       <dl className="summary-grid">

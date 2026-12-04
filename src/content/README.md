@@ -36,6 +36,11 @@ Studien- und Ausbildungsfächer. Die Welt nutzt die Ids als `qualifications[].fi
 ## diseases.json, crimes.json, hobbies.json, assets.json
 Krankheiten (Grundrisiko, Altersverdopplung, Risikofaktoren, Behandlung), Straftaten (Erfolg, Entdeckung, Schwere), Hobbys (Werte, Kosten, Talent ab Können 70), Autoklassen, Immobilien, Geldanlagen und Kreditbedingungen. Preise sind deutsche Euro und werden regional umgerechnet.
 
+### assets.json: Geldanlagen und Firmen
+- `investments`: `kind` (cash, bond, fund, stock, gold, crypto), `mean` (erwartete reale Rendite pro Jahr), `beta` (wie stark die Anlage dem Markt folgt, 1 = wie der Markt, negativ = gegenläufig), `idio` (eigene Schwankung), `buyFee` (Kaufgebühr als Anteil), optional `sector` und `desc`. Die Jahresrendite ist `mean + beta * (Marktrendite - Marktschnitt) + idio * Zufall`, die Marktrendite kommt aus den Marktphasen in `src/life/market.ts`. Firmen und Coins sind erfunden.
+- `businesses`: eigene Firmen mit `startCost`, typischem Jahresgewinn `profit` bei mittlerer Qualität, Schwankung `sd`, Konjunkturabhängigkeit `beta`, optional `minSmarts`, `qualificationsAny` und `startup` (verbrennt erst Geld, baut Traktion auf). Logik in `src/life/business.ts`.
+- Geld-Entscheidungen im Jahreslauf (Crash, Hype, heißer Tipp, Startup-Beteiligung, Bankberater, Mieter, Sanierung, Firmenmomente) stehen in `src/life/prompts.ts`, weil sie mit echten Depot- und Firmenbeträgen rechnen.
+
 ## education.json
 Nur noch die alten Bildungsstufen (`levels`) für Jobanforderungen. Schulformen, Abschlüsse und Hochschulen je Land liegen in `world/` (siehe `world/README.md`).
 

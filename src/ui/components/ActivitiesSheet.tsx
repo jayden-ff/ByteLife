@@ -4,17 +4,19 @@ import { hasFlag } from '../../life';
 import { useT } from '../../i18n/useT';
 import { AssetsTab } from './tabs/AssetsTab';
 import { CareerTab } from './tabs/CareerTab';
+import { InvestTab } from './tabs/InvestTab';
 import { PeopleTab } from './tabs/PeopleTab';
 import { RiskTab } from './tabs/RiskTab';
 import { SelfTab } from './tabs/SelfTab';
 
-type TabId = 'du' | 'menschen' | 'karriere' | 'besitz' | 'risiko';
+type TabId = 'du' | 'menschen' | 'karriere' | 'besitz' | 'anlegen' | 'risiko';
 
 const TABS: { id: TabId; label: string; emoji: string; minAge: number }[] = [
   { id: 'du', label: 'Du', emoji: '🌟', minAge: 0 },
   { id: 'menschen', label: 'Menschen', emoji: '👥', minAge: 0 },
   { id: 'karriere', label: 'Karriere', emoji: '💼', minAge: 13 },
   { id: 'besitz', label: 'Geld', emoji: '🏠', minAge: 16 },
+  { id: 'anlegen', label: 'Anlegen', emoji: '📈', minAge: 18 },
   { id: 'risiko', label: 'Risiko', emoji: '🎲', minAge: 10 },
 ];
 
@@ -47,6 +49,7 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
         {tab === 'menschen' && <PeopleTab game={game} />}
         {tab === 'karriere' && <CareerTab game={game} />}
         {tab === 'besitz' && <AssetsTab game={game} />}
+        {tab === 'anlegen' && <InvestTab game={game} />}
         {tab === 'risiko' && <RiskTab game={game} />}
       </div>
     </div>
