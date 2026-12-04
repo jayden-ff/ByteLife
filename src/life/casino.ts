@@ -99,14 +99,14 @@ export function gamble(state: GameState, game: Game, stake: number): { state: Ga
   if (won > amount * 20) {
     addStat(next, 'happiness', 20);
     setFlag(next, 'lottogewinn', true);
-    text = `${def.emoji} JACKPOT! Du gewinnst ${formatMoney(won)}.`;
+    text = `${def.emoji} JACKPOT! Du gewinnst ${formatMoney(won, next)}.`;
   } else if (won > amount) {
     addStat(next, 'happiness', 4);
-    text = `${def.emoji} Gewonnen: ${formatMoney(won)}.`;
-  } else if (won > 0) text = `${def.emoji} Ein kleiner Gewinn: ${formatMoney(won)}.`;
+    text = `${def.emoji} Gewonnen: ${formatMoney(won, next)}.`;
+  } else if (won > 0) text = `${def.emoji} Ein kleiner Gewinn: ${formatMoney(won, next)}.`;
   else {
     addStat(next, 'happiness', -2);
-    text = `${def.emoji} Verloren: ${formatMoney(amount)}.`;
+    text = `${def.emoji} Verloren: ${formatMoney(amount, next)}.`;
   }
   if (vars.spiel >= 8 && !hasFlag(next, 'spielsucht')) {
     setFlag(next, 'spielsucht', true);

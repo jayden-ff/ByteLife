@@ -12,10 +12,8 @@ import {
   sideJobOffers,
   takeSideJob,
   WORK_MIN_AGE,
-  workHard,
-} from '../../../life';
+  workHard, formatMoney } from '../../../life';
 import { useT } from '../../../i18n/useT';
-import { formatMoney } from '../../format';
 
 /** Job, Aufstieg, Nebenjob und Bewerbungen. */
 export function CareerTab({ game }: { game: Game }) {
@@ -46,7 +44,7 @@ export function CareerTab({ game }: { game: Game }) {
               <span className="job-info">
                 <span className="job-title">{job.title}</span>
                 <span className="muted small">
-                  {job.employer ?? def?.title ?? ''} · {formatMoney(job.salary)} brutto · seit {age - job.sinceAge} J.
+                  {job.employer ?? def?.title ?? ''} · {formatMoney(job.salary, state)} brutto · seit {age - job.sinceAge} J.
                 </span>
                 {def && def.levels.length > 1 && (
                   <span className="muted small">Stufe {(job.level ?? 0) + 1} von {def.levels.length}{ready && !ready.ok ? ` · ${ready.reason}` : ready?.ok ? ' · bereit für mehr' : ''}</span>
@@ -78,7 +76,7 @@ export function CareerTab({ game }: { game: Game }) {
           <h3 className="section-title">🧃 Nebenjob</h3>
           {l.sideJob && (
             <div className="row">
-              <span>{l.sideJob.title} · {formatMoney(l.sideJob.salary)} im Jahr</span>
+              <span>{l.sideJob.title} · {formatMoney(l.sideJob.salary, state)} im Jahr</span>
               <button type="button" className="btn btn-ghost btn-danger" onClick={() => game.apply(quitSideJob)}>Aufhören</button>
             </div>
           )}
@@ -86,7 +84,7 @@ export function CareerTab({ game }: { game: Game }) {
             <div className="chip-row">
               {sideJobs.map(({ job: sj }) => (
                 <button key={sj.id} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => takeSideJob(s, content, sj.id))}>
-                  {sj.emoji ?? '🧃'} {sj.title} · {formatMoney(sj.salary)}
+                  {sj.emoji ?? '🧃'} {sj.title} · {formatMoney(sj.salary, state)}
                 </button>
               ))}
             </div>
@@ -106,7 +104,7 @@ export function CareerTab({ game }: { game: Game }) {
                   <span className="job-emoji" aria-hidden="true">{j.emoji ?? '💼'}</span>
                   <div className="job-info">
                     <span className="job-title">{title}</span>
-                    <span className="muted small">{j.title} · {ok ? `${formatMoney(salary)} · ${chanceLabel(chance)}` : reason}</span>
+                    <span className="muted small">{j.title} · {ok ? `${formatMoney(salary, state)} · ${chanceLabel(chance)}` : reason}</span>
                   </div>
                   <button type="button" className="btn btn-primary btn-small" disabled={!ok} onClick={() => game.applyForJob(j.id)}>
                     {t('action.apply')}

@@ -167,7 +167,7 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
   if (age === 18 && WEALTH_START[pd.wealth] > 0 && living(state, 'mutter', 'vater').length > 0) {
     const gift = world.localPrice(state, WEALTH_START[pd.wealth]);
     state.character.money += gift;
-    log(state, `Zum 18. Geburtstag schenken dir deine Eltern ${formatMoney(gift)} als Starthilfe.`, age);
+    log(state, `Zum 18. Geburtstag schenken dir deine Eltern ${formatMoney(gift, state)} als Starthilfe.`, age);
   }
 
   for (const p of pd.list) {
@@ -228,7 +228,7 @@ export function personDies(state: GameState, p: Person, age: number, cause: stri
     if (estate > 0) {
       state.character.money += estate;
       setFlag(state, 'geerbt', true);
-      log(state, `Du erbst ${formatMoney(estate)}.`, age);
+      log(state, `Du erbst ${formatMoney(estate, state)}.`, age);
     }
   }
 }
@@ -245,7 +245,7 @@ export function breakUp(state: GameState, p: Person, text: string) {
     const loss = state.character.money > 0 ? Math.round(state.character.money / 3) : 0;
     state.character.money -= loss + world.localPrice(state, 3000);
     setFlag(state, 'geschieden', true);
-    log(state, `${text} Die Scheidung kostet dich ${formatMoney(loss + world.localPrice(state, 3000))}.`);
+    log(state, `${text} Die Scheidung kostet dich ${formatMoney(loss + world.localPrice(state, 3000), state)}.`);
   } else {
     log(state, text);
   }
@@ -325,6 +325,7 @@ export function roleLabel(p: Pick<Person, 'role' | 'gender'>): string {
  * {sie} sie/er, {Sie} Sie/Er, {ihr} ihr/ihm, {ihre} ihre/seine, {partner} Name des Partners, {job} Jobtitel,
  * {firma} Arbeitgeber, {stadt} Wohnort, {beruf} Beruf der Person.
  * {g:weiblich|männlich} wählt nach dem Geschlecht der Spielfigur, {s:weiblich|männlich} nach dem der Person.
+ * {€5000} ist ein Betrag in deutschen Euro, umgerechnet und formatiert in der Währung vor Ort.
  */
 export function formatLifeText(state: GameState, text: string): string {
   if (!text.includes('{')) return text;
@@ -351,6 +352,7 @@ export function formatLifeText(state: GameState, text: string): string {
   return text
     .replace(/\{g:([^|}]*)\|([^}]*)\}/g, (_m, a: string, b: string) => (pg ? a : b))
     .replace(/\{s:([^|}]*)\|([^}]*)\}/g, (_m, a: string, b: string) => (f ? a : b))
+    .replace(/\{€(\d+)\}/g, (_m, eur: string) => formatMoney(world.localPrice(state, Number(eur)), state))
     .replace(/\{(\w+)\}/g, (m, key: string) => map[key] ?? m);
 }
 
@@ -429,7 +431,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
           const amount = world.localPrice(next, Math.round(ask * rng.int(5, 15) / 10));
           next.character.money += amount;
           p.bond = clampStat(p.bond - 3);
-          return { success: true, text: `${n} gibt dir ${formatMoney(amount)}.` };
+          return { success: true, text: `${n} gibt dir ${formatMoney(amount, next)}.` };
         }
         p.bond = clampStat(p.bond - 6);
         return { success: false, text: `${n} sagt nein.` };
@@ -443,7 +445,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
           setFlag(next, 'inBeziehung', true);
           addStat(next, 'happiness', 12);
           next.character.money -= world.localPrice(next, 8000);
-          return { success: true, text: `${n} hat Ja gesagt! Die Hochzeit kostet ${formatMoney(world.localPrice(next, 8000))}.` };
+          return { success: true, text: `${n} hat Ja gesagt! Die Hochzeit kostet ${formatMoney(world.localPrice(next, 8000), next)}.` };
         }
         p.bond = clampStat(p.bond - 15);
         addStat(next, 'happiness', -8);

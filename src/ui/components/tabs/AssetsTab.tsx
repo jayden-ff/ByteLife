@@ -1,6 +1,5 @@
 import type { Game } from '../../../app/useGame';
-import { buyCar, buyHome, carOffers, homeOffers, invest, life, netWorth, sellCar, sellHome, withdraw } from '../../../life';
-import { formatMoney } from '../../format';
+import { buyCar, buyHome, carOffers, homeOffers, invest, life, netWorth, sellCar, sellHome, withdraw, formatMoney } from '../../../life';
 
 /** Geldübersicht, Geldanlagen, Autos und Immobilien. */
 export function AssetsTab({ game }: { game: Game }) {
@@ -17,12 +16,12 @@ export function AssetsTab({ game }: { game: Game }) {
     <>
       <section className="activity-section">
         <h3 className="section-title">💶 Finanzen</h3>
-        <div className="row"><span>Kontostand</span><strong>{formatMoney(money)}</strong></div>
-        <div className="row"><span>Vermögen gesamt</span><strong>{formatMoney(netWorth(state))}</strong></div>
+        <div className="row"><span>Kontostand</span><strong>{formatMoney(money, state)}</strong></div>
+        <div className="row"><span>Vermögen gesamt</span><strong>{formatMoney(netWorth(state), state)}</strong></div>
         {l.lastYear && (
           <>
-            <div className="row"><span className="muted">Einnahmen letztes Jahr (netto)</span><span>{formatMoney(l.lastYear.income)}</span></div>
-            <div className="row"><span className="muted">Ausgaben letztes Jahr</span><span>{formatMoney(l.lastYear.expenses)}</span></div>
+            <div className="row"><span className="muted">Einnahmen letztes Jahr (netto)</span><span>{formatMoney(l.lastYear.income, state)}</span></div>
+            <div className="row"><span className="muted">Ausgaben letztes Jahr</span><span>{formatMoney(l.lastYear.expenses, state)}</span></div>
           </>
         )}
         {money < 0 && <p className="muted small">Du hast Schulden. Darauf fallen jedes Jahr Zinsen an.</p>}
@@ -40,12 +39,12 @@ export function AssetsTab({ game }: { game: Game }) {
                     <span className="job-emoji" aria-hidden="true">{inv.emoji}</span>
                     <span className="job-info">
                       <span className="job-title">{inv.name}</span>
-                      <span className="muted small">{held > 0 ? `Angelegt: ${formatMoney(held)}` : riskLabel(inv.sd)}</span>
+                      <span className="muted small">{held > 0 ? `Angelegt: ${formatMoney(held, state)}` : riskLabel(inv.sd)}</span>
                     </span>
                   </div>
                   <div className="chip-row">
                     {steps.map((v) => (
-                      <button key={v} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => invest(s, content, inv.id, v))}>+ {formatMoney(v)}</button>
+                      <button key={v} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => invest(s, content, inv.id, v))}>+ {formatMoney(v, state)}</button>
                     ))}
                     {held > 0 && (
                       <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run((s) => withdraw(s, content, inv.id))}>Alles abziehen</button>
@@ -68,7 +67,7 @@ export function AssetsTab({ game }: { game: Game }) {
                   <span className="job-emoji" aria-hidden="true">{content.assets.cars.find((d) => d.id === c.id)?.emoji ?? '🚗'}</span>
                   <div className="job-info">
                     <span className="job-title">{c.name}</span>
-                    <span className="muted small">Wert {formatMoney(c.value)}{c.loan > 0 ? ` · Kredit ${formatMoney(c.loan)}` : ''}</span>
+                    <span className="muted small">Wert {formatMoney(c.value, state)}{c.loan > 0 ? ` · Kredit ${formatMoney(c.loan, state)}` : ''}</span>
                   </div>
                   <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run((s) => sellCar(s, c.uid))}>Verkaufen</button>
                 </li>
@@ -78,7 +77,7 @@ export function AssetsTab({ game }: { game: Game }) {
           <div className="chip-row">
             {cars.map(({ car, price, eligible, cash }) => (
               <button key={car.id} type="button" className="btn btn-secondary btn-small" disabled={!eligible} onClick={() => game.run((s) => buyCar(s, content, car.id))}>
-                {car.emoji} {car.name} · {formatMoney(price)}{eligible && !cash ? ' (Kredit)' : ''}
+                {car.emoji} {car.name} · {formatMoney(price, state)}{eligible && !cash ? ' (Kredit)' : ''}
               </button>
             ))}
           </div>
@@ -96,7 +95,7 @@ export function AssetsTab({ game }: { game: Game }) {
                   <div className="job-info">
                     <span className="job-title">{h.name}</span>
                     <span className="muted small">
-                      Wert {formatMoney(h.value)}{h.debt > 0 ? ` · Restschuld ${formatMoney(h.debt)}` : ' · abbezahlt'}{h.rentIncome > 0 ? ` · Miete ${formatMoney(h.rentIncome)}/J.` : ''}
+                      Wert {formatMoney(h.value, state)}{h.debt > 0 ? ` · Restschuld ${formatMoney(h.debt, state)}` : ' · abbezahlt'}{h.rentIncome > 0 ? ` · Miete ${formatMoney(h.rentIncome, state)}/J.` : ''}
                     </span>
                   </div>
                   <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run((s) => sellHome(s, h.uid))}>Verkaufen</button>
@@ -109,8 +108,8 @@ export function AssetsTab({ game }: { game: Game }) {
               <li key={home.id} className="job">
                 <span className="job-emoji" aria-hidden="true">{home.emoji}</span>
                 <div className="job-info">
-                  <span className="job-title">{home.name} · {formatMoney(price)}</span>
-                  <span className="muted small">{eligible ? (cash ? 'Bar bezahlbar' : `Eigenkapital ${formatMoney(down)} · Rate ${formatMoney(payment)}/J.`) : reason}</span>
+                  <span className="job-title">{home.name} · {formatMoney(price, state)}</span>
+                  <span className="muted small">{eligible ? (cash ? 'Bar bezahlbar' : `Eigenkapital ${formatMoney(down, state)} · Rate ${formatMoney(payment, state)}/J.`) : reason}</span>
                 </div>
                 <button type="button" className="btn btn-primary btn-small" disabled={!eligible} onClick={() => game.run((s) => buyHome(s, content, home.id))}>Kaufen</button>
               </li>

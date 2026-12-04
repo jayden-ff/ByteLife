@@ -72,7 +72,7 @@ function sentence(state: GameState, severity: number, rng: Rng): string {
   if (severity === 1 || (severity === 2 && priors === 0 && rng.chance(0.7))) {
     const fine = world.localPrice(state, severity * rng.int(300, 1200));
     ch.money -= fine;
-    return `Geldstrafe: ${formatMoney(fine)}.`;
+    return `Geldstrafe: ${formatMoney(fine, state)}.`;
   }
   const base = severity <= 2 ? rng.int(1, 2) : severity === 3 ? rng.int(1, 4) : rng.int(3, 4 + severity);
   const years = base + priors;
@@ -102,7 +102,7 @@ export function commitCrime(state: GameState, content: LifeContent, id: string):
       const loot = c.lootSalary && l.job ? Math.round(l.job.salary * c.lootSalary) : c.loot ? world.localPrice(next, rng.int(c.loot[0], c.loot[1])) : 0;
       next.character.money += loot;
       if (c.happiness) addStat(next, 'happiness', c.happiness);
-      text = loot > 0 ? `${c.emoji} ${c.name}: Es hat geklappt. Beute: ${formatMoney(loot)}.` : `${c.emoji} ${c.name}: Niemand hat dich gesehen.`;
+      text = loot > 0 ? `${c.emoji} ${c.name}: Es hat geklappt. Beute: ${formatMoney(loot, next)}.` : `${c.emoji} ${c.name}: Niemand hat dich gesehen.`;
     } else text = `${c.emoji} ${c.name}: Es ging schief.`;
     const caught = rng.chance(success ? c.caught / 3 : c.caught);
     if (caught) {

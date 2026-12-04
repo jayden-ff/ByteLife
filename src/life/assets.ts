@@ -68,7 +68,7 @@ export function buyCar(state: GameState, content: LifeContent, id: string) {
   a.cars.push({ uid: `c${a.nextId++}`, id, name: offer.car.name, value: offer.price, upkeep: world.localPrice(next, offer.car.upkeep, 'car'), boughtAge: next.character.age, loan: offer.price - down });
   addStat(next, 'happiness', offer.car.happiness);
   if (offer.car.looks) addStat(next, 'looks', offer.car.looks);
-  const text = offer.cash ? `${offer.car.emoji} Gekauft: ${offer.car.name} für ${formatMoney(offer.price)}.` : `${offer.car.emoji} ${offer.car.name} auf Kredit gekauft. Anzahlung ${formatMoney(down)}.`;
+  const text = offer.cash ? `${offer.car.emoji} Gekauft: ${offer.car.name} für ${formatMoney(offer.price, next)}.` : `${offer.car.emoji} ${offer.car.name} auf Kredit gekauft. Anzahlung ${formatMoney(down, next)}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -80,7 +80,7 @@ export function sellCar(state: GameState, uid: string) {
   if (!car) throw new Error('Dieses Auto hast du nicht.');
   a.cars = a.cars.filter((c) => c !== car);
   next.character.money += car.value - car.loan;
-  const text = `Du verkaufst ${car.name} für ${formatMoney(car.value)}.`;
+  const text = `Du verkaufst ${car.name} für ${formatMoney(car.value, next)}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -98,7 +98,7 @@ export function homeOffers(state: GameState, content: LifeContent) {
     const cash = ch.money >= price;
     if (ch.age < 18) reason = 'Ab 18.';
     else if (hasFlag(state, 'inHaft')) reason = 'Nicht in Haft.';
-    else if (!cash && ch.money < down) reason = `Du brauchst ${formatMoney(down)} Eigenkapital.`;
+    else if (!cash && ch.money < down) reason = `Du brauchst ${formatMoney(down, state)} Eigenkapital.`;
     else if (!cash && payment > netIncome * 0.4) reason = 'Die Bank hält die Rate für zu hoch für dein Einkommen.';
     return { home, price, down, payment, cash, eligible: !reason, reason };
   });
@@ -128,7 +128,7 @@ export function buyHome(state: GameState, content: LifeContent, id: string) {
   if (a.homes.at(-1)!.rentIncome > 0) setFlag(next, 'vermieter', true);
   setFlag(next, 'immobilieGekauft', true);
   addStat(next, 'happiness', 6 + (offer.home.happiness ?? 0));
-  const text = `${offer.home.emoji} ${offer.home.name} gekauft für ${formatMoney(offer.price)}${offer.cash ? '' : `, Rate ${formatMoney(offer.payment)} im Jahr`}.`;
+  const text = `${offer.home.emoji} ${offer.home.name} gekauft für ${formatMoney(offer.price, next)}${offer.cash ? '' : `, Rate ${formatMoney(offer.payment, next)} im Jahr`}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -141,7 +141,7 @@ export function sellHome(state: GameState, uid: string) {
   a.homes = a.homes.filter((h) => h !== home);
   const fees = Math.round(home.value * 0.06);
   next.character.money += home.value - home.debt - fees;
-  const text = `Verkauft: ${home.name} für ${formatMoney(home.value)} (Makler und Notar: ${formatMoney(fees)}).`;
+  const text = `Verkauft: ${home.name} für ${formatMoney(home.value, next)} (Makler und Notar: ${formatMoney(fees, next)}).`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -156,7 +156,7 @@ export function invest(state: GameState, content: LifeContent, id: string, amoun
   h.value += Math.round(amount);
   next.character.money -= Math.round(amount);
   const def = content.assets.investments.find((i) => i.id === id)!;
-  const text = `${def.emoji} ${formatMoney(amount)} angelegt in ${def.name}.`;
+  const text = `${def.emoji} ${formatMoney(amount, next)} angelegt in ${def.name}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -171,7 +171,7 @@ export function withdraw(state: GameState, content: LifeContent, id: string, amo
   next.character.money += take;
   a.investments = a.investments.filter((x) => x.value > 0);
   const def = content.assets.investments.find((i) => i.id === id);
-  const text = `${formatMoney(take)} aus ${def?.name ?? id} abgezogen.`;
+  const text = `${formatMoney(take, next)} aus ${def?.name ?? id} abgezogen.`;
   log(next, text);
   return { state: next, success: true, text };
 }

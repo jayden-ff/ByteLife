@@ -2,6 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { choose, type GameState } from '../core';
 import { catalog, lifeContent } from '../content';
 import {
+  applyToUniversity,
+  migrateState,
+  startEducation,
+  type CharacterOptions,
   applyForJob,
   decideAfterSchool,
   doQuickAction,
@@ -15,20 +19,29 @@ import {
 } from '../life';
 import { loadGame, saveGame } from './storage';
 
-function newGame(): GameState {
-  return startLife(lifeContent);
+function loadMigrated(): GameState | null {
+  const saved = loadGame();
+  try {
+    return saved ? migrateState(saved) : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Verbindet Spielkern, Lebensmodul und UI. Die UI ruft nur diese Aktionen auf und zeigt den Zustand an. */
 export function useGame() {
-  const [state, setState] = useState<GameState>(() => loadGame() ?? newGame());
+  // null = Charaktererstellung läuft (kein Spielstand oder neues Leben).
+  const [state, setState] = useState<GameState | null>(loadMigrated);
   /** Kurze Rückmeldung auf die letzte Aktion (z. B. Bewerbung). */
   const [notice, setNotice] = useState<string | null>(null);
 
-  useEffect(() => saveGame(state), [state]);
+  useEffect(() => {
+    if (state) saveGame(state);
+  }, [state]);
 
   const update = useCallback((fn: (s: GameState) => GameState) => {
     setState((s) => {
+      if (!s) return s;
       try {
         return fn(s);
       } catch (err) {
@@ -50,7 +63,13 @@ export function useGame() {
   );
 
   return {
-    state,
+    /** Nur gesetzt, wenn ein Leben läuft. Sonst zeigt die App die Charaktererstellung. */
+    state: state as GameState,
+    creating: state === null,
+    create: useCallback((options: CharacterOptions) => {
+      setNotice(null);
+      setState(startLife(lifeContent, options));
+    }, []),
     catalog,
     content: lifeContent,
     notice,
@@ -72,7 +91,15 @@ export function useGame() {
     run: useCallback((fn: (s: GameState) => { state: GameState; text: string }) => withNotice(fn), [withNotice]),
     /** Beliebige Aktion ohne Rückmeldung. */
     apply: useCallback((fn: (s: GameState) => GameState) => update(fn), [update]),
-    afterSchool: useCallback((choice: AfterSchoolChoice) => update((s) => decideAfterSchool(s, lifeContent, choice)), [update]),
+    afterSchool: useCallback(
+      (choice: AfterSchoolChoice, vocationId?: string) => update((s) => decideAfterSchool(s, lifeContent, choice, vocationId)),
+      [update],
+    ),
+    startEducation: useCallback((stageId: string, vocationId?: string) => withNotice((s) => startEducation(s, stageId, vocationId)), [withNotice]),
+    applyToUniversity: useCallback(
+      (stageId: string, universityId: string, fieldId: string) => withNotice((s) => applyToUniversity(s, stageId, universityId, fieldId)),
+      [withNotice],
+    ),
     quickAction: useCallback((id: string) => withNotice((s) => doQuickAction(s, id)), [withNotice]),
     applyForJob: useCallback((jobId: string) => withNotice((s) => applyForJob(s, lifeContent, jobId)), [withNotice]),
     quitJob: useCallback(() => update(quitJob), [update]),
@@ -80,7 +107,7 @@ export function useGame() {
     dropOut: useCallback(() => update((s) => dropOut(s, lifeContent)), [update]),
     restart: useCallback(() => {
       setNotice(null);
-      setState(newGame());
+      setState(null);
     }, []),
   };
 }

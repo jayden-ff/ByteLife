@@ -37,10 +37,13 @@ Studien- und Ausbildungsfächer. Die Welt nutzt die Ids als `qualifications[].fi
 Krankheiten (Grundrisiko, Altersverdopplung, Risikofaktoren, Behandlung), Straftaten (Erfolg, Entdeckung, Schwere), Hobbys (Werte, Kosten, Talent ab Können 70), Autoklassen, Immobilien, Geldanlagen und Kreditbedingungen. Preise sind deutsche Euro und werden regional umgerechnet.
 
 ## education.json
-Bildungsstufen. Grundschule und weiterführende Schule laufen automatisch, danach wählt der Spieler.
+Nur noch die alten Bildungsstufen (`levels`) für Jobanforderungen. Schulformen, Abschlüsse und Hochschulen je Land liegen in `world/` (siehe `world/README.md`).
 
 ## names.json
-Vornamen, Nachnamen und Städte für neue Figuren.
+Alt. Namen und Städte kommen jetzt aus `world/names.json` und `world/cities.json`.
+
+## world/
+Länder, Städte, Preise, Schulsysteme, Hochschulen, Autos, Namen. Siehe `world/README.md`.
 
 ## Balance prüfen
 `npm run sim` spielt je 500 Leben mit aktiver und passiver Spielweise und druckt Verteilungen (Lebensdauer, Vermögen, Karrierestufen, Todesursachen, nie gesehene Ereignisse). `src/sim/balance.test.ts` hält grobe Leitplanken in der normalen Testsuite.

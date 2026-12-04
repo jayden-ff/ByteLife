@@ -1,4 +1,5 @@
 import { clampStat, Rng, type GameState, type StatKey } from '../core';
+import { formatLocalMoney, hasWorld } from '../world';
 import type { LifeData } from './types';
 
 /** Gemeinsame Helfer der Lebensmodule. Alle verändern den übergebenen Zustand direkt. */
@@ -40,7 +41,9 @@ export function withRng<T>(state: GameState, fn: (rng: Rng) => T): T {
 
 export const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
 
-export function formatMoney(value: number): string {
+/** Betrag in der Währung der Figur (mit Spielstand) oder in Euro. */
+export function formatMoney(value: number, state?: GameState): string {
+  if (state && hasWorld(state)) return formatLocalMoney(state, Math.round(value));
   return `${Math.round(value).toLocaleString('de-DE')} €`;
 }
 

@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { afterSchoolOptions, life } from '../life';
+import { life } from '../life';
 import { createTranslator } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
 import { AfterSchoolSheet } from './components/AfterSchoolSheet';
 import { CharacterHeader } from './components/CharacterHeader';
+import { CharacterCreator } from './components/CharacterCreator';
 import { DecisionSheet } from './components/DecisionSheet';
 import { LifeInfo } from './components/LifeInfo';
 import { LifeLog } from './components/LifeLog';
@@ -18,6 +19,17 @@ export function App() {
   // Annahme: vorerst nur Deutsch. Englisch wird später über eine Spracheinstellung zugeschaltet.
   const t = useMemo(() => createTranslator('de'), []);
   const game = useGame();
+  if (game.creating) {
+    return (
+      <TranslateContext.Provider value={t}>
+        <CharacterCreator onCreate={game.create} />
+      </TranslateContext.Provider>
+    );
+  }
+  return <GameView game={game} t={t} />;
+}
+
+function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType<typeof createTranslator> }) {
   const [activitiesOpen, setActivitiesOpen] = useState(false);
   const { character } = game.state;
   const open = pendingChoices(game.state, game.catalog);
@@ -43,7 +55,7 @@ export function App() {
 
         <main className="layout">
           <section className="panel panel-character">
-            <CharacterHeader character={character} />
+            <CharacterHeader state={game.state} />
             <StatPanel stats={character.stats} />
             <LifeInfo state={game.state} content={game.content} />
             {!character.alive && <LifeSummaryView state={game.state} />}
@@ -84,7 +96,7 @@ export function App() {
           <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={open.choices} onChoose={game.choose} />
         )}
         {!open && afterSchool && (
-          <AfterSchoolSheet options={afterSchoolOptions(game.state, game.content)} onChoose={game.afterSchool} />
+          <AfterSchoolSheet game={game} />
         )}
         {activitiesOpen && character.alive && !blocked && (
           <ActivitiesSheet game={game} onClose={() => { setActivitiesOpen(false); game.clearNotice(); }} />

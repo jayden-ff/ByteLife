@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { attemptEscape, commitCrime, crimeOptions, gamble, GAMES, gamesLeft, hasFlag, life, prisonRemaining } from '../../../life';
-import { formatMoney } from '../../format';
+import { attemptEscape, commitCrime, crimeOptions, gamble, GAMES, gamesLeft, hasFlag, life, prisonRemaining, formatMoney } from '../../../life';
 
 /** Casino, Wetten, Straftaten und Haft. */
 export function RiskTab({ game }: { game: Game }) {
@@ -41,7 +40,7 @@ export function RiskTab({ game }: { game: Game }) {
             <div className="stake" role="radiogroup" aria-label="Einsatz">
               {stakes.map((v) => (
                 <button key={v} type="button" role="radio" aria-checked={stake === v} className={`btn tab${stake === v ? ' is-active' : ''}`} onClick={() => setStake(v)}>
-                  {formatMoney(v)}
+                  {formatMoney(v, state)}
                 </button>
               ))}
             </div>

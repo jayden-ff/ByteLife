@@ -1,10 +1,24 @@
 import type { GameState } from '../core';
+import {
+  getQualification,
+  hasWorld,
+  iscedLevel as worldIsced,
+  livingCost as worldLivingCost,
+  localPrice as worldLocalPrice,
+  localSalary as worldLocalSalary,
+  localWage as worldLocalWage,
+  netIncome as worldNetIncome,
+  world as worldState,
+  WORLD,
+} from '../world';
 import { life } from './util';
 
 /*
- * Brücke zum Welt-Modul (Orte, Abschlüsse, Preise). Das Welt-Modul registriert seine Funktionen
- * mit setWorldApi(). Bis dahin gelten die Rückfallwerte unten: Deutschland, Preise und Löhne wie
- * in den Daten, Abschlüsse aus der alten Bildungsstufe abgeleitet.
+ * Brücke zum Welt-Modul (src/world: Orte, Abschlüsse, Preise, Steuern). Hat ein Spielstand einen
+ * Weltzustand (state.extra.world), rechnen Löhne, Preise, Netto und Abschlüsse mit dem Land und der
+ * Stadt der Figur. Ohne Weltzustand (sehr alte Stände, einzelne Tests) gelten die Rückfallwerte:
+ * Deutschland, Preise und Löhne wie in den Daten, Abschlüsse aus der alten Bildungsstufe.
+ * setWorldApi() kann einzelne Funktionen ersetzen (z. B. in Tests).
  */
 
 export interface Qualification {
@@ -27,6 +41,8 @@ export interface WorldApi {
   countryId(state: GameState): string;
   /** Lohn aus deutschem Euro-Basiswert, mit Lohnniveau von Land und Stadt. */
   localWage(state: GameState, baseEurDE: number): number;
+  /** Vollzeitgehalt: wie localWage, aber nie unter dem gesetzlichen Mindestlohn. */
+  localSalary(state: GameState, baseEurDE: number): number;
   localPrice(state: GameState, baseEurDE: number, kind: PriceKind): number;
   /** Netto aus Brutto (Steuern und Abgaben des Landes). */
   netIncome(state: GameState, gross: number): number;
@@ -86,16 +102,47 @@ const fallback: WorldApi = {
   iscedLevel: (state) => Math.max(1, ...legacyQualifications(state).map((q) => QUAL_ISCED[q.id] ?? 0)),
   countryId: () => 'DE',
   localWage: (_s, base) => base,
+  localSalary: (_s, base) => Math.max(base, 21_800),
   localPrice: (_s, base) => base,
   netIncome: (_s, gross) => germanNetIncome(gross),
   livingCost: () => 14000,
 };
 
-let api: WorldApi = fallback;
+/** Ansehen einer Hochschule (45 bis 99 in den Weltdaten) auf der Skala 1 bis 5 der Arbeitgeber. */
+function uniPrestige(institutionId: string | undefined): number | undefined {
+  const u = institutionId ? WORLD.universities.find((x) => x.id === institutionId) : undefined;
+  return u ? Math.round((1 + (4 * (u.prestige - 45)) / 54) * 10) / 10 : undefined;
+}
 
-/** Vom Welt-Modul aufzurufen. Fehlende Funktionen bleiben beim Rückfallwert. */
+/** Abschlüsse aus dem Weltzustand, inklusive der Gruppen, die sie einschließen (Abitur erfüllt auch die mittlere Reife). */
+function worldQualifications(state: GameState): Qualification[] {
+  const out: Qualification[] = [];
+  for (const r of worldState(state).qualifications) {
+    const base = { field: r.field, grade: r.grade, age: r.age, institutionId: r.institutionId, prestige: uniPrestige(r.institutionId) };
+    out.push({ id: r.id, ...base });
+    for (const g of getQualification(r.id).groups ?? []) if (g !== r.id) out.push({ id: g, ...base });
+  }
+  return out;
+}
+
+const PRICE_KIND = { goods: 'goods', rent: 'rent', car: 'car', property: 'rent' } as const;
+
+const real: WorldApi = {
+  qualifications: (s) => (hasWorld(s) ? worldQualifications(s) : fallback.qualifications(s)),
+  iscedLevel: (s) => (hasWorld(s) ? worldIsced(s) : fallback.iscedLevel(s)),
+  countryId: (s) => (hasWorld(s) ? worldState(s).countryId : 'DE'),
+  localWage: (s, base) => (hasWorld(s) ? worldLocalWage(s, base) : base),
+  localSalary: (s, base) => (hasWorld(s) ? worldLocalSalary(s, base) : fallback.localSalary(s, base)),
+  localPrice: (s, base, kind) => (hasWorld(s) ? worldLocalPrice(s, base, PRICE_KIND[kind]) : base),
+  netIncome: (s, gross) => (hasWorld(s) ? worldNetIncome(s, gross) : germanNetIncome(gross)),
+  livingCost: (s) => (hasWorld(s) ? worldLivingCost(s) : fallback.livingCost(s)),
+};
+
+let api: WorldApi = real;
+
+/** Ersetzt einzelne Funktionen (z. B. in Tests). Fehlende Funktionen bleiben bei der echten Welt. */
 export function setWorldApi(partial: Partial<WorldApi>) {
-  api = { ...fallback, ...partial };
+  api = { ...real, ...partial };
 }
 
 export const world = {
@@ -103,6 +150,7 @@ export const world = {
   iscedLevel: (s: GameState) => api.iscedLevel(s),
   countryId: (s: GameState) => api.countryId(s),
   localWage: (s: GameState, base: number) => Math.round(api.localWage(s, base)),
+  localSalary: (s: GameState, base: number) => Math.round(api.localSalary(s, base)),
   localPrice: (s: GameState, base: number, kind: PriceKind = 'goods') => Math.round(api.localPrice(s, base, kind)),
   netIncome: (s: GameState, gross: number) => Math.round(api.netIncome(s, gross)),
   livingCost: (s: GameState) => Math.round(api.livingCost(s)),

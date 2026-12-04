@@ -60,7 +60,7 @@ export function yearFinance(state: GameState, age: number, workGross: number) {
   l.vars ??= {};
   l.vars.schuldenJahre = ch.money < 0 ? (l.vars.schuldenJahre ?? 0) + 1 : 0;
   if (l.vars.schuldenJahre >= 10) {
-    log(state, `Privatinsolvenz: Nach Jahren im Minus werden dir ${formatMoney(-ch.money)} Schulden erlassen.`, age);
+    log(state, `Privatinsolvenz: Nach Jahren im Minus werden dir ${formatMoney(-ch.money, state)} Schulden erlassen.`, age);
     ch.money = 0;
     l.vars.schuldenJahre = 0;
     setFlag(state, 'insolvenz', true);

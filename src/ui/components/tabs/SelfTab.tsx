@@ -1,15 +1,16 @@
 import type { Game } from '../../../app/useGame';
-import { activeIllnesses, canDropOut, doHealthAction, healthActions, hobbyOptions, life, practiceHobby, quickActions, startHobby, stopHobby, treat, treatmentCost } from '../../../life';
+import { useState } from 'react';
+import { activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, practiceHobby, quickActions, startHobby, stopHobby, treat, treatmentCost } from '../../../life';
 import { useT } from '../../../i18n/useT';
 import { QUICK_ACTION_EMOJI } from '../../emoji';
-import { formatMoney } from '../../format';
+import { EducationPicker } from '../EducationPicker';
 
 export function SelfTab({ game }: { game: Game }) {
   const t = useT();
   const { state, content } = game;
-  const l = life(state);
+  const [showEducation, setShowEducation] = useState(false);
   const actions = quickActions(state);
-  const stage = l.stage ? content.stages.find((s) => s.id === l.stage!.id) : null;
+  const stage = enrollmentLabel(state);
   const ills = activeIllnesses(state, content);
   const health = healthActions(state);
   const hobbies = hobbyOptions(state, content);
@@ -52,7 +53,7 @@ export function SelfTab({ game }: { game: Game }) {
             <div className="chip-row">
               {available.map(({ hobby, cost }) => (
                 <button key={hobby.id} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => startHobby(s, content, hobby.id))}>
-                  {hobby.emoji} {hobby.name}{cost > 0 && state.character.age >= 18 ? ` · ${formatMoney(cost)}/J.` : ''}
+                  {hobby.emoji} {hobby.name}{cost > 0 && state.character.age >= 18 ? ` · ${formatMoney(cost, state)}/J.` : ''}
                 </button>
               ))}
             </div>
@@ -70,7 +71,7 @@ export function SelfTab({ game }: { game: Game }) {
                   <span className="job-emoji" aria-hidden="true">{i.def.emoji}</span>
                   <div className="job-info">
                     <span className="job-title">{i.def.name}</span>
-                    <span className="muted small">{i.treated ? 'In Behandlung' : i.def.treat ? `${i.def.treat.label} · ${formatMoney(treatmentCost(state, i.def.treat.cost))}` : 'Keine Behandlung bekannt'}</span>
+                    <span className="muted small">{i.treated ? 'In Behandlung' : i.def.treat ? `${i.def.treat.label} · ${formatMoney(treatmentCost(state, i.def.treat.cost), state)}` : 'Keine Behandlung bekannt'}</span>
                   </div>
                   {i.def.treat && !i.treated && (
                     <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => treat(s, content, i.id))}>Behandeln</button>
@@ -82,20 +83,29 @@ export function SelfTab({ game }: { game: Game }) {
           <div className="chip-row">
             {health.map((a) => (
               <button key={a.id} type="button" className="btn btn-secondary btn-small" disabled={a.used} onClick={() => game.run((s) => doHealthAction(s, content, a.id))}>
-                {a.emoji} {a.label}{a.cost ? ` · ${formatMoney(a.cost)}` : ''}
+                {a.emoji} {a.label}{a.cost ? ` · ${formatMoney(a.cost, state)}` : ''}
               </button>
             ))}
           </div>
         </section>
       )}
 
-      {stage && canDropOut(state, content) && (
+      {(stage || state.character.age >= 15) && (
         <section className="activity-section">
           <h3 className="section-title">🎓 {t('label.education')}</h3>
-          <div className="row">
-            <span>{stage.emoji} {stage.title}</span>
-            <button type="button" className="btn btn-ghost btn-danger" onClick={game.dropOut}>{t('action.dropOut')}</button>
-          </div>
+          {stage && (
+            <div className="row">
+              <span>{stage.emoji} {stage.title}{stage.sub ? ` · ${stage.sub}` : ''}</span>
+              {canDropOut(state, content) && (
+                <button type="button" className="btn btn-ghost btn-danger" onClick={game.dropOut}>{t('action.dropOut')}</button>
+              )}
+            </div>
+          )}
+          {!stage && (showEducation ? (
+            <EducationPicker state={state} onStart={game.startEducation} onApply={game.applyToUniversity} />
+          ) : (
+            <button type="button" className="btn btn-ghost" onClick={() => setShowEducation(true)}>Bildungsweg wählen</button>
+          ))}
         </section>
       )}
     </>

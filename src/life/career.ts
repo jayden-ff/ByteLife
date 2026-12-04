@@ -154,7 +154,9 @@ export function applicationChance(state: GameState, content: LifeContent, job: J
 }
 
 function levelSalary(state: GameState, job: JobDef, level: number, prestige = 3): number {
-  return world.localWage(state, job.levels[level].salary * (0.85 + 0.06 * prestige));
+  const base = job.levels[level].salary * (0.85 + 0.06 * prestige);
+  // Mindestlohn gilt für normale Vollzeitstellen, nicht für Talentberufe oder Ausbildungsstufen mit kleinem Entgelt.
+  return job.talent || job.levels[level].salary < 15_000 ? world.localWage(state, base) : world.localSalary(state, base);
 }
 
 /** Gehaltsdeckel auf einer Stufe: höchstens 15 % über dem Stufengehalt und unter dem der nächsten Stufe. */
@@ -278,7 +280,7 @@ export function promote(state: GameState, content: LifeContent): boolean {
   l.job.performance = clampStat(l.job.performance - 10);
   if (level === job.levels.length - 1) setFlag(state, 'karrierespitze', true);
   addStat(state, 'happiness', 8);
-  log(state, `Beförderung! Du bist jetzt ${l.job.title} (${formatMoney(l.job.salary)} im Jahr).`);
+  log(state, `Beförderung! Du bist jetzt ${l.job.title} (${formatMoney(l.job.salary, state)} im Jahr).`);
   return true;
 }
 
@@ -390,7 +392,7 @@ export function askForRaise(state: GameState): ActionResult {
     if (rng.chance(p)) {
       const pct = rng.int(3, 8);
       job.salary = Math.min(job.maxSalary ?? Infinity, Math.round(job.salary * (1 + pct / 100)));
-      return `Gehaltserhöhung um ${pct} %. Neues Gehalt: ${formatMoney(job.salary)}.`;
+      return `Gehaltserhöhung um ${pct} %. Neues Gehalt: ${formatMoney(job.salary, next)}.`;
     }
     job.performance = clampStat(job.performance - 3);
     if (job.performance < 35 && rng.chance(0.15)) {
@@ -480,7 +482,7 @@ export function startRetirement(state: GameState) {
   l.retired = true;
   l.pension = Math.round(points * world.localWage(state, PENSION_PER_POINT) * (1 - 0.036 * early));
   setFlag(state, 'retired', true);
-  log(state, l.pension > 0 ? `Du gehst in Rente. Brutto gibt es ${formatMoney(l.pension)} im Jahr.` : 'Du gehst in Rente.');
+  log(state, l.pension > 0 ? `Du gehst in Rente. Brutto gibt es ${formatMoney(l.pension, state)} im Jahr.` : 'Du gehst in Rente.');
 }
 
 export function retire(state: GameState): GameState {

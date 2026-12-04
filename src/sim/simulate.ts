@@ -1,6 +1,10 @@
 import { choose, pendingChoices, Rng, type EventCatalog, type GameState } from '../core';
 import {
   afterSchoolOptions,
+  applyToUniversity,
+  fieldOptions,
+  universityOptions,
+  vocationOptions,
   applyForJob,
   askForPromotion,
   decideAfterSchool,
@@ -29,6 +33,7 @@ import {
   startLife,
   takeSideJob,
   workHard,
+  world,
   type LifeContent,
 } from '../life';
 
@@ -58,6 +63,40 @@ export interface LifeStats {
   events: string[];
 }
 
+/** Nach der Schule: Studium, wenn eine Hochschule zusagt (bevorzugt die beste erreichbare), sonst Ausbildung, sonst arbeiten. */
+function decideAfterSchoolBot(s: GameState, content: LifeContent, bot: Rng, preferStudy: boolean): GameState {
+  const options = afterSchoolOptions(s, content).filter((o) => o.enabled);
+  const study = preferStudy && options.find((o) => o.pick === 'university');
+  if (study) {
+    const fields = fieldOptions(s, study.id).filter((x) => x.eligible);
+    const start = fields.length ? bot.int(0, fields.length - 1) : 0;
+    for (const f of [...fields.slice(start), ...fields.slice(0, start)]) {
+      const uni = universityOptions(s, study.id, f.field.id).filter((u) => u.eligible).sort((a, b) => b.chance - a.chance)[0];
+      if (!uni) continue;
+      const r = applyToUniversity(s, study.id, uni.university.id, f.field.id);
+      s = r.state;
+      if (r.success) return s;
+    }
+  }
+  const voc = options.find((o) => o.pick === 'vocation');
+  const jobs = voc ? vocationOptions(s).filter((v) => v.eligible) : [];
+  if (voc && jobs.length) return decideAfterSchool(s, content, voc.id, bot.pick(jobs).vocation.id);
+  const plain = options.find((o) => !o.pick && o.id !== 'arbeiten');
+  if (plain && bot.chance(0.5)) return decideAfterSchool(s, content, plain.id);
+  return decideAfterSchool(s, content, 'arbeiten');
+}
+
+/** Höchster Abschluss grob eingeteilt, für den Bericht. */
+function educationLabel(s: GameState): string {
+  const ids = world.qualifications(s).map((q) => q.id);
+  const isced = world.iscedLevel(s);
+  if (isced >= 8) return 'doktor';
+  if (isced >= 6 && !ids.includes('meister')) return 'hochschule';
+  if (ids.includes('ausbildung') || ids.includes('meister')) return 'ausbildung';
+  if (ids.includes('hochschulreife') || ids.includes('fachhochschulreife')) return 'abitur';
+  return isced >= 2 ? 'schule' : 'ohne';
+}
+
 /** Spielweise des Bots. "aktiv" nutzt alle Möglichkeiten, "passiv" altert nur und reagiert. */
 export type Policy = 'aktiv' | 'passiv';
 
@@ -79,12 +118,7 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     const l = life(s);
     const age = s.character.age;
 
-    if (l.decision) {
-      const opts = afterSchoolOptions(s, content).filter((o) => o.enabled);
-      const study = opts.find((o) => o.id === 'studium');
-      const pick = study && s.character.stats.smarts > 50 && bot.chance(0.7) ? study : opts.find((o) => o.id === 'ausbildung') ?? opts[0];
-      s = decideAfterSchool(s, content, pick.id);
-    }
+    if (l.decision) s = decideAfterSchoolBot(s, content, bot, s.character.stats.smarts > 50 && bot.chance(0.7));
 
     if (policy === 'aktiv') {
       const qa = quickActions(s).filter((a) => a.enabled);
@@ -160,7 +194,7 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     money: s.character.money,
     peakMoney: l.peakMoney,
     netWorth: netWorth(s),
-    education: l.completedStages.includes('studium') ? 'studium' : l.completedStages.includes('ausbildung') ? 'ausbildung' : l.completedStages.includes('weiterfuehrend') ? 'schule' : 'ohne',
+    education: educationLabel(s),
     jobs: [...new Set(all.map((c) => c.id))],
     topJob: top?.id ?? null,
     topLevel: Math.max(0, ...all.map((c) => c.level ?? 0)),

@@ -165,7 +165,7 @@ export function treat(state: GameState, content: LifeContent, illnessId: string)
   const slot = `behandlung:${illnessId}`;
   if (life(state).actionsThisYear.includes(slot)) return { state, success: false, text: 'Dieses Jahr schon versucht.' };
   const cost = treatmentCost(state, def.treat.cost);
-  if (state.character.money < cost) return { state, success: false, text: `Die Behandlung kostet ${formatMoney(cost)}. Das hast du nicht.` };
+  if (state.character.money < cost) return { state, success: false, text: `Die Behandlung kostet ${formatMoney(cost, state)}. Das hast du nicht.` };
   const next = clone(state);
   life(next).actionsThisYear.push(slot);
   next.character.money -= cost;

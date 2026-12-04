@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { findPartner, interact, life, interactionsFor, partnerOf, people, personAge, ROLE_EMOJI, roleLabel, type Person, type Role } from '../../../life';
-import { formatMoney } from '../../format';
+import { findPartner, interact, life, interactionsFor, partnerOf, people, personAge, ROLE_EMOJI, roleLabel, type Person, type Role, formatMoney } from '../../../life';
 
 const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'mutter', 'vater', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
 
@@ -59,7 +58,7 @@ function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onTo
         <div className="chip-row">
           {acts.map((a) => (
             <button key={a.id} type="button" className={`btn btn-secondary btn-small${['trennen', 'streit', 'abbrechen'].includes(a.id) ? ' btn-danger' : ''}`} disabled={!!used} onClick={() => game.run((s) => interact(s, content, p.id, a.id))}>
-              {a.emoji} {a.label}{a.cost ? ` · ${formatMoney(a.cost)}` : ''}
+              {a.emoji} {a.label}{a.cost ? ` · ${formatMoney(a.cost, state)}` : ''}
             </button>
           ))}
           {used && <span className="muted small">Dieses Jahr schon etwas zusammen gemacht.</span>}
