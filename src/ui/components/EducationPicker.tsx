@@ -1,0 +1,140 @@
+import { useState } from 'react';
+import type { GameState } from '../../core';
+import { educationOptions, fieldOptions, universityOptions, vocationOptions } from '../../life';
+import { WORLD, formatLocalMoney, qualificationName, world } from '../../world';
+
+interface Props {
+  state: GameState;
+  /** Nach der Schule gibt es zusätzlich "Direkt arbeiten". */
+  showWork?: boolean;
+  onStart: (stageId: string, vocationId?: string) => void;
+  onApply: (stageId: string, universityId: string, fieldId: string) => void;
+  onWork?: () => void;
+}
+
+type Step = { kind: 'list' } | { kind: 'vocation'; stageId: string } | { kind: 'field'; stageId: string } | { kind: 'uni'; stageId: string; fieldId: string };
+
+const percent = (p: number) => (p >= 0.95 ? 'sicher' : `${Math.max(1, Math.round(p * 100))} %`);
+
+/** Bildungsweg wählen: Schule, Ausbildung (mit Beruf) oder Studium (Fach, dann Hochschule). */
+export function EducationPicker({ state, showWork, onStart, onApply, onWork }: Props) {
+  const [step, setStep] = useState<Step>({ kind: 'list' });
+  const money = (v: number) => formatLocalMoney(state, v);
+  const back = (
+    <button type="button" className="btn btn-ghost" onClick={() => setStep({ kind: 'list' })}>
+      ← Zurück
+    </button>
+  );
+
+  if (step.kind === 'vocation') {
+    return (
+      <div className="picker">
+        {back}
+        <ul className="job-list">
+          {vocationOptions(state).map(({ vocation: v, eligible, reason, wage }) => (
+            <li key={v.id} className="job">
+              <span className="job-emoji" aria-hidden="true">{v.emoji}</span>
+              <div className="job-info">
+                <span className="job-title">{v.name}</span>
+                <span className="muted small">{eligible ? `${money(wage)} brutto im Jahr` : reason}</span>
+              </div>
+              <button type="button" className="btn btn-primary btn-small" disabled={!eligible} onClick={() => onStart(step.stageId, v.id)}>
+                Starten
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (step.kind === 'field') {
+    const fields = fieldOptions(state, step.stageId);
+    return (
+      <div className="picker">
+        {back}
+        <ul className="job-list">
+          {fields.map((f) => (
+            <li key={f.field.id}>
+              <button type="button" className="job job-button" disabled={!f.eligible} onClick={() => setStep({ kind: 'uni', stageId: step.stageId, fieldId: f.field.id })}>
+                <span className="job-emoji" aria-hidden="true">{f.field.emoji}</span>
+                <span className="job-info">
+                  <span className="job-title">{f.field.name}</span>
+                  <span className="muted small">
+                    {f.eligible ? `${f.open} von ${f.offered} Hochschulen möglich · beste Chance ${percent(f.bestChance)}` : 'Note reicht nirgends'}
+                  </span>
+                </span>
+                <span aria-hidden="true">›</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (step.kind === 'uni') {
+    const countryId = world(state).countryId;
+    return (
+      <div className="picker">
+        <button type="button" className="btn btn-ghost" onClick={() => setStep({ kind: 'field', stageId: step.stageId })}>
+          ← Fächer
+        </button>
+        <ul className="job-list">
+          {universityOptions(state, step.stageId, step.fieldId).map((o) => (
+            <li key={o.university.id} className="job">
+              <span className="job-emoji" aria-hidden="true">{WORLD.universityKinds[o.university.kind]?.emoji ?? '🏛️'}</span>
+              <div className="job-info">
+                <span className="job-title">{o.university.name}</span>
+                <span className="muted small">
+                  {o.cityName} · {o.years} J. · {qualificationName(o.degree, countryId)} · {o.tuition > 0 ? `${money(o.tuition)}/Jahr` : 'gebührenfrei'}
+                </span>
+                <span className="muted small">{o.eligible ? `Chance ${percent(o.chance)}` : o.reason}</span>
+              </div>
+              <button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => onApply(step.stageId, o.university.id, step.fieldId)}>
+                Bewerben
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  const options = educationOptions(state).filter((o) => !o.redundant);
+  return (
+    <div className="sheet-choices">
+      {options.map((o, i) => (
+        <button
+          key={o.stage.id}
+          type="button"
+          className="btn btn-choice btn-choice-icon"
+          style={{ animationDelay: `${80 + i * 30}ms` }}
+          disabled={!o.eligible}
+          onClick={() =>
+            o.stage.pick === 'vocation'
+              ? setStep({ kind: 'vocation', stageId: o.stage.id })
+              : o.stage.pick === 'university'
+                ? setStep({ kind: 'field', stageId: o.stage.id })
+                : onStart(o.stage.id)
+          }
+        >
+          <span className="choice-emoji" aria-hidden="true">{o.stage.emoji}</span>
+          <span>
+            {o.stage.name}
+            <span className="btn-hint">{o.eligible ? o.hint : o.reason}</span>
+          </span>
+        </button>
+      ))}
+      {showWork && onWork && (
+        <button type="button" className="btn btn-choice btn-choice-icon" onClick={onWork}>
+          <span className="choice-emoji" aria-hidden="true">💼</span>
+          <span>
+            Direkt arbeiten
+            <span className="btn-hint">Jobs ohne weiteren Abschluss</span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}

@@ -1,21 +1,24 @@
 import { useState } from 'react';
 import type { Game } from '../../app/useGame';
-import { canDropOut, canRetire, jobOffers, life, quickActions } from '../../life';
+import { canDropOut, canRetire, enrollmentLabel, jobOffers, life, quickActions } from '../../life';
 import { useT } from '../../i18n/useT';
+import { formatLocalMoney, localSalary } from '../../world';
 import { QUICK_ACTION_EMOJI } from '../emoji';
-import { formatMoney } from '../format';
+import { EducationPicker } from './EducationPicker';
 
 /** Alles, was man außer Altern tun kann: Schnellaktionen, Bildung, Karriere. */
 export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => void }) {
   const t = useT();
   const [showAll, setShowAll] = useState(false);
+  const [showEducation, setShowEducation] = useState(false);
   const { state, content } = game;
   const l = life(state);
   const actions = quickActions(state);
   const offers = jobOffers(state, content);
   const eligible = offers.filter((o) => o.eligible);
   const shown = showAll ? offers : eligible;
-  const stage = l.stage ? content.stages.find((s) => s.id === l.stage!.id) : null;
+  const stage = enrollmentLabel(state);
+  const formatMoney = (v: number) => formatLocalMoney(state, v);
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
@@ -47,13 +50,22 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
           <p className="muted small">{t('label.quickActionsHint')}</p>
         </section>
 
-        {stage && canDropOut(state, content) && (
+        {(stage || state.character.age >= 15) && (
           <section className="activity-section">
             <h3 className="section-title">🎓 {t('label.education')}</h3>
-            <div className="row">
-              <span>{stage.emoji} {stage.title}</span>
-              <button type="button" className="btn btn-ghost btn-danger" onClick={game.dropOut}>{t('action.dropOut')}</button>
-            </div>
+            {stage && (
+              <div className="row">
+                <span>{stage.emoji} {stage.title}{stage.sub ? ` · ${stage.sub}` : ''}</span>
+                {canDropOut(state, content) && (
+                  <button type="button" className="btn btn-ghost btn-danger" onClick={game.dropOut}>{t('action.dropOut')}</button>
+                )}
+              </div>
+            )}
+            {!stage && (showEducation ? (
+              <EducationPicker state={state} onStart={game.startEducation} onApply={game.applyToUniversity} />
+            ) : (
+              <button type="button" className="btn btn-ghost" onClick={() => setShowEducation(true)}>Bildungsweg wählen</button>
+            ))}
           </section>
         )}
 
@@ -81,7 +93,7 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
                     <span className="job-emoji" aria-hidden="true">{job.emoji ?? '💼'}</span>
                     <div className="job-info">
                       <span className="job-title">{job.title}</span>
-                      <span className="muted small">{ok ? formatMoney(job.salary) : reason}</span>
+                      <span className="muted small">{ok ? `ab ${formatMoney(localSalary(state, job.salary))}` : reason}</span>
                     </div>
                     <button type="button" className="btn btn-primary btn-small" disabled={!ok} onClick={() => game.applyForJob(job.id)}>
                       {t('action.apply')}

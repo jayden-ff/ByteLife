@@ -17,9 +17,12 @@ Stats: `happiness`, `smarts`, `looks`, `health`, `fitness` (0 bis 100), `money` 
 `requires.education` ist die Mindeststufe aus `education.json` → `levels` (Reihenfolge zählt). `stress` (1 bis 10) senkt jährlich Glück und Gesundheit.
 
 ## education.json
-Bildungsstufen. Grundschule und weiterführende Schule laufen automatisch, danach wählt der Spieler.
+Nur noch die alten Bildungsstufen (`levels`) für Jobanforderungen. Schulformen, Abschlüsse und Hochschulen je Land liegen in `world/` (siehe `world/README.md`).
 
 ## names.json
-Vornamen, Nachnamen und Städte für neue Figuren.
+Alt. Namen und Städte kommen jetzt aus `world/names.json` und `world/cities.json`.
+
+## world/
+Länder, Städte, Preise, Schulsysteme, Hochschulen, Autos, Namen. Siehe `world/README.md`.
 
 Alle Texte sind eigene Inhalte.

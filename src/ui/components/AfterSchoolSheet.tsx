@@ -1,38 +1,31 @@
-import type { AfterSchoolChoice } from '../../life';
+import type { Game } from '../../app/useGame';
 import { useT } from '../../i18n/useT';
-import { AFTER_SCHOOL_EMOJI } from '../emoji';
+import { highestQualification, gradeFor, qualificationName, world } from '../../world';
+import { EducationPicker } from './EducationPicker';
 
-interface Props {
-  options: { id: AfterSchoolChoice; label: string; hint: string; enabled: boolean }[];
-  onChoose: (choice: AfterSchoolChoice) => void;
-}
-
-export function AfterSchoolSheet({ options, onChoose }: Props) {
+/** Entscheidung nach der Schule: Bildungsweg des Landes oder direkt arbeiten. */
+export function AfterSchoolSheet({ game }: { game: Game }) {
   const t = useT();
+  const { state } = game;
+  const best = highestQualification(state);
   return (
     <div className="sheet-backdrop">
-      <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="after-school-title">
+      <div className="sheet sheet-tall" role="dialog" aria-modal="true" aria-labelledby="after-school-title">
         <div className="sheet-emoji" aria-hidden="true">🎓</div>
         <p className="sheet-kicker">{t('label.decision')} · {t('label.afterSchool')}</p>
-        <h2 id="after-school-title" className="sheet-text">{t('label.afterSchoolText')}</h2>
-        <div className="sheet-choices">
-          {options.map((o, i) => (
-            <button
-              key={o.id}
-              type="button"
-              className="btn btn-choice btn-choice-icon"
-              style={{ animationDelay: `${80 + i * 40}ms` }}
-              disabled={!o.enabled}
-              onClick={() => onChoose(o.id)}
-            >
-              <span className="choice-emoji" aria-hidden="true">{AFTER_SCHOOL_EMOJI[o.id] ?? '➡️'}</span>
-              <span>
-                {o.label}
-                <span className="btn-hint">{o.hint}</span>
-              </span>
-            </button>
-          ))}
-        </div>
+        <h2 id="after-school-title" className="sheet-text">
+          {best
+            ? `Du hast ${qualificationName(best.def.id, world(state).countryId)}${best.record.grade !== undefined ? ` (Note ${gradeFor(state, best.record.grade)})` : ''}. Wie geht es weiter?`
+            : t('label.afterSchoolText')}
+        </h2>
+        {game.notice && <p className="notice" role="status">{game.notice}</p>}
+        <EducationPicker
+          state={state}
+          showWork
+          onStart={(stageId, vocationId) => game.afterSchool(stageId, vocationId)}
+          onApply={game.applyToUniversity}
+          onWork={() => game.afterSchool('arbeiten')}
+        />
       </div>
     </div>
   );

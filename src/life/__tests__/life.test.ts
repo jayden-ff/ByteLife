@@ -15,8 +15,12 @@ import {
   retire,
   startLife,
   summarizeLife,
-  type AfterSchoolChoice,
+  vocationOptions,
+  fieldOptions,
+  universityOptions,
+  applyToUniversity,
 } from '..';
+import { citiesOf } from '../../world';
 
 function step(state: GameState): GameState {
   let s = lifeAgeUp(state, catalog, lifeContent).state;
@@ -28,10 +32,29 @@ function step(state: GameState): GameState {
   return s;
 }
 
-function ageTo(state: GameState, age: number, afterSchool: AfterSchoolChoice = 'ausbildung'): GameState {
+/** Nach der Schule: Studium, wenn eine Hochschule zusagt, sonst Ausbildung, sonst arbeiten. */
+function decide(s: GameState, preferStudy = true): GameState {
+  const options = afterSchoolOptions(s).filter((o) => o.enabled);
+  const study = preferStudy && options.find((o) => o.pick === 'university');
+  if (study) {
+    for (const f of fieldOptions(s, study.id).filter((x) => x.eligible)) {
+      const uni = universityOptions(s, study.id, f.field.id).find((u) => u.eligible);
+      if (!uni) continue;
+      const r = applyToUniversity(s, study.id, uni.university.id, f.field.id);
+      s = r.state;
+      if (r.success) return s;
+    }
+  }
+  const voc = options.find((o) => o.pick === 'vocation');
+  const job = voc && vocationOptions(s).find((v) => v.eligible);
+  if (voc && job) return decideAfterSchool(s, lifeContent, voc.id, job.vocation.id);
+  return decideAfterSchool(s, lifeContent, 'arbeiten');
+}
+
+function ageTo(state: GameState, age: number, preferStudy = false): GameState {
   let s = state;
   while (s.character.alive && s.character.age < age) {
-    if (life(s).decision) s = decideAfterSchool(s, lifeContent, afterSchool);
+    if (life(s).decision) s = decide(s, preferStudy);
     s = step(s);
   }
   return s;
@@ -44,10 +67,7 @@ function playLife(seed: number): GameState {
   while (s.character.alive) {
     if (guard++ > 200) throw new Error('Leben endet nicht');
     const l = life(s);
-    if (l.decision) {
-      const option = afterSchoolOptions(s, lifeContent).find((o) => o.enabled && o.id !== 'arbeiten')!;
-      s = decideAfterSchool(s, lifeContent, option.id);
-    }
+    if (l.decision) s = decide(s, seed % 2 === 0);
     if (!life(s).job && !life(s).retired) {
       const offer = jobOffers(s, lifeContent).find((o) => o.eligible);
       if (offer) s = applyForJob(s, lifeContent, offer.job.id).state;
@@ -64,7 +84,7 @@ describe('startLife', () => {
     const a = startLife(lifeContent, { seed: 7 });
     const b = startLife(lifeContent, { seed: 7 });
     expect(a).toEqual(b);
-    expect(lifeContent.names.cities).toContain(life(a).city);
+    expect(citiesOf('DE').map((c) => c.name)).toContain(life(a).city);
     expect(life(a).education).toBe('none');
   });
 });
@@ -77,11 +97,12 @@ describe('Schule', () => {
     expect(s.character.flags).toContain('inSchool');
   });
 
-  it('führt mit 18 zum Schulabschluss und einer Entscheidung', () => {
+  it('führt je nach Schulform mit 15 bis 19 zum Schulabschluss und einer Entscheidung', () => {
     let s = startLife(lifeContent, { seed: 11 });
     while (s.character.alive && !life(s).decision) s = step(s);
     expect(s.character.alive).toBe(true);
-    expect(s.character.age).toBe(18);
+    expect(s.character.age).toBeGreaterThanOrEqual(15);
+    expect(s.character.age).toBeLessThanOrEqual(19);
     expect(life(s).education).toBe('schulabschluss');
     expect(s.character.flags).not.toContain('inSchool');
     expect(() => lifeAgeUp(s, catalog, lifeContent)).toThrow();
@@ -90,17 +111,17 @@ describe('Schule', () => {
   it('Ausbildung dauert drei Jahre und gibt den Abschluss', () => {
     let s = startLife(lifeContent, { seed: 11 });
     while (s.character.alive && !life(s).decision) s = step(s);
-    s = decideAfterSchool(s, lifeContent, 'ausbildung');
-    s = ageTo(s, 21);
+    const voc = vocationOptions(s).find((v) => v.eligible)!;
+    s = decideAfterSchool(s, lifeContent, 'ausbildung', voc.vocation.id);
+    const start = s.character.age;
+    s = ageTo(s, start + 3);
     expect(life(s).education).toBe('ausbildung');
     expect(life(s).stage).toBeNull();
   });
 
-  it('Studium braucht gute Noten', () => {
+  it('Studium läuft über die Hochschulbewerbung', () => {
     let s = startLife(lifeContent, { seed: 11 });
     while (s.character.alive && !life(s).decision) s = step(s);
-    life(s).grades = 10;
-    expect(afterSchoolOptions(s, lifeContent).find((o) => o.id === 'studium')!.enabled).toBe(false);
     expect(() => decideAfterSchool(s, lifeContent, 'studium')).toThrow();
   });
 
@@ -196,7 +217,7 @@ describe('Ganzes Leben', () => {
     const lives = Array.from({ length: 30 }, (_, i) => playLife(100 + i)).filter((s) => s.character.age >= 40);
     expect(lives.length).toBeGreaterThan(20);
     for (const s of lives) {
-      expect(life(s).completedStages).toContain('weiterfuehrend');
+      expect(life(s).completedStages.some((id) => ['gymnasium', 'realschule', 'hauptschule'].includes(id))).toBe(true);
       expect(s.seenEvents.length).toBeGreaterThan(8);
     }
     expect(lives.some((s) => life(s).career.length > 0)).toBe(true);
