@@ -96,7 +96,9 @@ function decideAfterSchoolBot(s: GameState, content: LifeContent, bot: Rng, pref
     const fields = fieldOptions(s, study.id).filter((x) => x.eligible);
     const start = fields.length ? bot.int(0, fields.length - 1) : 0;
     for (const f of [...fields.slice(start), ...fields.slice(0, start)]) {
-      const uni = universityOptions(s, study.id, f.field.id).filter((u) => u.eligible).sort((a, b) => b.chance - a.chance)[0];
+      // Wie echte Spieler: mal die beste Uni, mal eine beliebige (Heimatnähe, Zufall).
+      const open = universityOptions(s, study.id, f.field.id).filter((u) => u.eligible && u.chance > 0);
+      const uni = bot.chance(0.5) ? open.sort((a, b) => b.university.prestige * b.chance - a.university.prestige * a.chance)[0] : open.length ? bot.pick(open) : undefined;
       if (!uni) continue;
       const r = applyToUniversity(s, study.id, uni.university.id, f.field.id);
       s = r.state;
@@ -174,6 +176,13 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
         if (life(s).job!.performance < 65) try_(() => workHard(s).state);
         try_(() => askForPromotion(s, content).state);
         if (life(s).job && bot.chance(0.25)) try_(() => scene(openRaiseTalk(s, content).state));
+        // Gute Leute schauen sich ab und zu nach etwas Besserem um.
+        if (life(s).job && life(s).job!.performance >= 65 && bot.chance(0.1)) {
+          const better = jobOffers(s, content)
+            .filter((o) => o.eligible && (o.switchBonus ?? 0) >= 0.08)
+            .sort((a, b) => b.salary * b.chance - a.salary * a.chance)[0];
+          if (better) try_(() => scene(startApplication(s, content, better.job.id).state));
+        }
       } else if (!life(s).sideJob && age >= 13 && age < 18) {
         const side = sideJobOffers(s, content).find((o) => o.eligible);
         if (side && bot.chance(0.3)) try_(() => takeSideJob(s, content, side.job.id).state);

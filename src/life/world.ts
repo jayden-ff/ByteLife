@@ -109,7 +109,7 @@ const fallback: WorldApi = {
 };
 
 /** Ansehen einer Hochschule (45 bis 99 in den Weltdaten) auf der Skala 1 bis 5 der Arbeitgeber. */
-function uniPrestige(institutionId: string | undefined): number | undefined {
+export function uniPrestige(institutionId: string | undefined): number | undefined {
   const u = institutionId ? WORLD.universities.find((x) => x.id === institutionId) : undefined;
   return u ? Math.round((1 + (4 * (u.prestige - 45)) / 54) * 10) / 10 : undefined;
 }
@@ -181,4 +181,32 @@ export function meetsQualification(state: GameState, req: QualRequirement): bool
   if (req.minIsced !== undefined && world.iscedLevel(state) < req.minIsced) return false;
   if (!req.qualificationsAny && !req.fields) return true;
   return matchingQualifications(state, req).length > 0;
+}
+
+/** Ab diesem Ansehen (Skala 1 bis 5, entspricht etwa 85 von 100) gilt eine Hochschule als Target-Uni. */
+export const TARGET_PRESTIGE = 4;
+
+/** Bestes Hochschul-Ansehen aus Abschlüssen und laufendem Studium (1 bis 5), 0 ohne Hochschule. */
+export function bestUniPrestige(state: GameState): number {
+  const fromQuals = world.qualifications(state).map((q) => q.prestige ?? 0);
+  const current = hasWorld(state) ? uniPrestige(worldState(state).enrollment?.universityId) ?? 0 : 0;
+  return Math.max(0, current, ...fromQuals);
+}
+
+/** Name der besten Hochschule (für Texte), falls vorhanden. */
+export function bestUniName(state: GameState): string | undefined {
+  if (!hasWorld(state)) return undefined;
+  const w = worldState(state);
+  const ids = [...w.qualifications.map((q) => q.institutionId), w.enrollment?.universityId].filter((x): x is string => !!x);
+  const best = ids.sort((a, b) => (uniPrestige(b) ?? 0) - (uniPrestige(a) ?? 0))[0];
+  const u = best ? WORLD.universities.find((x) => x.id === best) : undefined;
+  return u ? (u.short ?? u.name) : undefined;
+}
+
+/** Laufendes Studium: Fach und Ansehen der Hochschule (1 bis 5), sonst null. */
+export function currentStudy(state: GameState): { field?: string; prestige: number } | null {
+  if (!hasWorld(state)) return null;
+  const e = worldState(state).enrollment;
+  if (!e?.universityId) return null;
+  return { field: e.field, prestige: uniPrestige(e.universityId) ?? 3 };
 }

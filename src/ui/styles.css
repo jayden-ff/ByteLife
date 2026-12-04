@@ -558,3 +558,4 @@ h1, h2, h3, p { margin: 0; }
 .cap-inv { background: var(--mid-soft); }
 .cap-team { background: var(--good-soft); }
 .section-title.small { font-size: 15px; margin-top: 14px; }
+.job-perks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }

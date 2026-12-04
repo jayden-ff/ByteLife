@@ -1,7 +1,7 @@
 import { clampStat, type GameState, type Rng, type StatKey } from '../core';
 import type { CareerEntry, Employer, JobDef, LifeContent, SideJobDef } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
-import { gradeScore, matchingQualifications, meetsQualification, world } from './world';
+import { gradeScore, matchingQualifications, meetsQualification, TARGET_PRESTIGE, world } from './world';
 import { contactBonus } from './hooks';
 
 /*
@@ -76,11 +76,96 @@ export function startLevel(state: GameState, content: LifeContent, job: JobDef):
     if (years < needed || (req && !meetsQualification(state, req))) break;
     level = i;
   }
+  if (level === 0 && fastTrack(state, job)) level = 1;
   return level;
+}
+
+/** Bester passender Abschluss für einen Job: Ansehen der Hochschule (0 ohne) und Note 0 bis 100. */
+function bestCredentials(state: GameState, job: JobDef): { prestige: number; grade: number; matched: boolean } {
+  const r = job.requires;
+  if (!r.qualificationsAny && !r.fields) return { prestige: 0, grade: 60, matched: false };
+  const quals = matchingQualifications(state, r);
+  const grades = quals.map((q) => gradeScore(q.grade)).filter((g): g is number => g !== undefined);
+  return { prestige: Math.max(0, ...quals.map((q) => q.prestige ?? 0)), grade: grades.length ? Math.max(...grades) : 60, matched: quals.length > 0 };
+}
+
+/**
+ * Fast Track: Mit Abschluss einer Target-Uni (Ansehen ab 4 von 5) und guter Note startet man in akademischen Jobs
+ * mit mindestens vier Stufen direkt auf Stufe 2 (Traineeprogramm).
+ */
+export function fastTrack(state: GameState, job: JobDef): boolean {
+  if (job.talent || job.levels.length < 4 || !isAcademic(job)) return false;
+  const req = job.levels[1].requires;
+  if (req && !meetsQualification(state, req)) return false;
+  const c = bestCredentials(state, job);
+  return c.prestige >= TARGET_PRESTIGE && c.grade >= 65;
+}
+
+/**
+ * Bildungsbonus aufs Gehalt (Faktor) für Jobs mit Abschlussvoraussetzung.
+ * Note: 100 Punkte +8 %, 30 Punkte −6 %. Nur in akademischen Berufen: Ansehen der Hochschule je Punkt über/unter 3 (von 5) 6 %,
+ * Master/Staatsexamen +3 %, Doktor/MBA +6 %. In Ausbildungsberufen: Meister +5 %. Gesamt 0,88 bis 1,22.
+ */
+export function educationPremium(state: GameState, job: JobDef): number {
+  const c = bestCredentials(state, job);
+  if (!c.matched) return 1;
+  let bonus = (c.grade - 60) / 500;
+  const ids = new Set(world.qualifications(state).map((q) => q.id));
+  if (isAcademic(job)) {
+    if (c.prestige > 0) bonus += 0.06 * (c.prestige - 3);
+    if (['doktor', 'md', 'jd', 'mba'].some((q) => ids.has(q))) bonus += 0.06;
+    else if (ids.has('master') || ids.has('staatsexamen')) bonus += 0.03;
+  } else if (ids.has('meister')) bonus += 0.05;
+  return clamp(1 + bonus, 0.88, 1.22);
+}
+
+/** Akademischer Beruf: verlangt einen Hochschulabschluss (und keine Ausbildung reicht). */
+const ACADEMIC = ['bachelor', 'master', 'staatsexamen', 'doktor', 'mba', 'jd', 'md'];
+function isAcademic(job: JobDef): boolean {
+  const q = job.requires.qualificationsAny;
+  return !!q && q.some((x) => ACADEMIC.includes(x)) && !q.includes('ausbildung');
+}
+
+/**
+ * Wechselprämie: Wer im aktuellen Job gut ist (Leistung ab 60), bekommt beim Wechsel mehr als bisher.
+ * Gleicher Beruf oder gleiche Branche: 3 bis 8 % mehr, Branchenwechsel die Hälfte. Schlechte Leistung: nichts.
+ */
+export function switchPremium(state: GameState, content: LifeContent, job: JobDef): number {
+  const cur = life(state).job;
+  if (!cur || cur.performance < 60) return 0;
+  const def = jobDef(content, cur.id);
+  const base = 0.03 + 0.05 * clamp((cur.performance - 60) / 40, 0, 1);
+  return cur.id === job.id || def?.sector === job.sector ? base : base / 2;
+}
+
+/**
+ * Höchstgehalt beim Wechsel oder Abwerben auf einer Stufe: knapp unter dem Gehalt der nächsthöheren Stufe (mit Bildungsbonus).
+ * Die Stufe selbst steigt nur durch Beförderung, Erfahrung oder Angebote eine Stufe höher (Headhunter, Alumni).
+ * So lohnt sich ein Wechsel, aber Gehälter schaukeln sich nicht über die Karrierestufen hinaus hoch.
+ */
+export function switchCeiling(state: GameState, job: JobDef, level: number, prestige = 3): number {
+  const next = job.levels[level + 1] ? level + 1 : level;
+  return levelSalary(state, job, next, prestige) * (next > level ? 0.95 : 1.15) * educationPremium(state, job);
+}
+
+/** Gehalt und Gehaltsdeckel für eine neue Stelle: Stufe, Arbeitgeber, Bildungsbonus und Wechselprämie. */
+export function offerSalary(state: GameState, content: LifeContent, job: JobDef, level: number, prestige = 3, salaryMul = 1): { salary: number; cap: number } {
+  const edu = educationPremium(state, job);
+  const cap = levelCap(state, job, level, prestige) * edu;
+  let salary = Math.min(cap, levelSalary(state, job, level, prestige) * edu * salaryMul);
+  const prem = switchPremium(state, content, job);
+  const cur = life(state).job;
+  if (prem > 0 && cur) salary = Math.max(salary, Math.min(switchCeiling(state, job, level, prestige), cur.salary * (1 + prem)));
+  return { salary: Math.round(salary), cap: Math.round(Math.max(cap, salary * 1.08)) };
 }
 
 export interface JobOffer {
   job: JobDef;
+  /** Gehaltsbonus durch Abschluss, Hochschule und Note (0,12 = +12 %). */
+  eduBonus?: number;
+  /** Gehalt gegenüber dem aktuellen Job (0,15 = +15 %). Gute Leistung bringt beim Wechsel eine Prämie (switchPremium). */
+  switchBonus?: number;
+  fastTrack?: boolean;
   eligible: boolean;
   /** Warum der Job (noch) nicht geht. */
   reason?: string;
@@ -174,7 +259,18 @@ export function jobOffers(state: GameState, content: LifeContent): JobOffer[] {
   const blocked = canWork(state);
   return content.jobs.map((job) => {
     const level = startLevel(state, content, job);
-    const base = { job, title: job.levels[level].title, salary: levelSalary(state, job, level), level, chance: 0 };
+    const { salary } = offerSalary(state, content, job, level);
+    const cur = l.job?.salary ?? 0;
+    const base = {
+      job,
+      title: job.levels[level].title,
+      salary,
+      level,
+      chance: 0,
+      eduBonus: educationPremium(state, job) - 1,
+      switchBonus: cur > 0 ? salary / cur - 1 : undefined,
+      fastTrack: level === 1 && fastTrack(state, job),
+    };
     if (blocked) return { ...base, eligible: false, reason: blocked };
     if (l.job?.id === job.id) return { ...base, eligible: false, reason: 'Das ist dein aktueller Job.' };
     const reason = jobBlocker(state, content, job);
@@ -219,17 +315,20 @@ export function pickEmployer(content: LifeContent, job: JobDef, rng: Rng): Emplo
  * Einstellen: Job antreten (alter Job und Nebenjob enden). Verändert state direkt, gibt den Logtext zurück.
  * salaryMul verändert das Einstiegsgehalt (Verhandlung im Gespräch, Angebot über Kontakte).
  */
-export function hire(state: GameState, _content: LifeContent, job: JobDef, level: number, employer?: Employer, salaryMul = 1): string {
+export function hire(state: GameState, content: LifeContent, job: JobDef, level: number, employer?: Employer, salaryMul = 1, fixedSalary?: number): string {
   const l = life(state);
+  // Gehalt vor dem Kündigen berechnen: Die Wechselprämie hängt am alten Job.
+  const before = l.job?.salary ?? 0;
+  const pay = offerSalary(state, content, job, level, employer?.prestige ?? 3, salaryMul);
+  const salary = fixedSalary !== undefined ? Math.round(fixedSalary) : pay.salary;
+  const cap = Math.max(pay.cap, Math.round(salary * 1.08));
   if (l.job) endJob(state, 'gekündigt');
   if (l.sideJob) l.sideJob = null;
   l.offers = (l.offers ?? []).filter((o) => o.jobId !== job.id);
-  const prestige = employer?.prestige ?? 3;
-  const cap = levelCap(state, job, level, prestige);
   l.job = {
     id: job.id,
     title: job.levels[level].title,
-    salary: Math.round(Math.min(cap, levelSalary(state, job, level, prestige) * salaryMul)),
+    salary,
     maxSalary: cap,
     performance: 50,
     sinceAge: state.character.age,
@@ -241,7 +340,8 @@ export function hire(state: GameState, _content: LifeContent, job: JobDef, level
   setFlag(state, 'hasJob', true);
   addStat(state, 'happiness', 5);
   const where = employer ? ` bei ${employer.emoji} ${employer.name}` : '';
-  const text = `Zusage! Du arbeitest jetzt als ${l.job.title}${where} (${formatMoney(l.job.salary, state)} im Jahr).`;
+  const jump = before > 0 && salary > before ? ` Das sind ${Math.round((salary / before - 1) * 100)} % mehr als vorher.` : '';
+  const text = `Zusage! Du arbeitest jetzt als ${l.job.title}${where} (${formatMoney(l.job.salary, state)} im Jahr).${jump}`;
   log(state, text);
   return text;
 }
@@ -303,19 +403,40 @@ export interface MakeOfferOptions {
   levelUp?: number;
   salaryMul?: number;
   from?: string;
+  /** Abwerben: Das Angebot liegt über dem aktuellen Gehalt, je nach Leistung 4 bis 12 %. */
+  beat?: boolean;
+}
+
+/** Mindestgehalt eines Abwerbe-Angebots: 4 % (Leistung 55) bis 12 % (Leistung 100) über dem aktuellen Gehalt. */
+export function poachTarget(state: GameState): number {
+  const j = life(state).job;
+  if (!j) return 0;
+  return Math.round(j.salary * (1.04 + 0.08 * clamp((j.performance - 55) / 45, 0, 1)));
 }
 
 /** Erstellt ein passendes Angebot (oder null, wenn gerade nichts passt) und legt es in life.offers ab. */
 export function makeJobOffer(state: GameState, content: LifeContent, rng: Rng, opts: MakeOfferOptions = {}): JobOfferData | null {
   const l = life(state);
   if (canWork(state) || l.retired) return null;
-  const fits = (j: JobDef) => !jobBlocker(state, content, j) && !(l.job?.id === j.id && startLevel(state, content, j) + (opts.levelUp ?? 0) <= (l.job.level ?? 0));
-  let pool = content.jobs.filter((j) => (!opts.jobIds || opts.jobIds.includes(j.id)) && (!opts.sector || j.sector === opts.sector) && fits(j));
-  if (!pool.length && opts.sector) pool = content.jobs.filter((j) => !j.talent && fits(j) && j.selectivity >= 0.5);
+  // Gleicher Beruf auf gleicher Stufe nur beim Abwerben (dann bei einem anderen Arbeitgeber für mehr Geld).
+  const fits = (j: JobDef) => !jobBlocker(state, content, j) && (!!opts.beat || !(l.job?.id === j.id && startLevel(state, content, j) + (opts.levelUp ?? 0) <= (l.job.level ?? 0)));
+  // Abwerben lohnt sich nur bei guter Leistung.
+  if (opts.beat && l.job && l.job.performance < 55) return null;
+  const target = opts.beat ? poachTarget(state) : 0;
+  // Beim Abwerben nur Berufe, die das Zielgehalt überhaupt zahlen können.
+  const offerLevel = (j: JobDef) => {
+    const own = l.job?.id === j.id ? (l.job.level ?? 0) : 0;
+    return Math.max(0, Math.min(j.levels.length - 2, Math.max(own, startLevel(state, content, j) + (opts.levelUp ?? 0))));
+  };
+  const canPay = (j: JobDef) => !target || switchCeiling(state, j, offerLevel(j)) >= target;
+  let pool = content.jobs.filter((j) => (!opts.jobIds || opts.jobIds.includes(j.id)) && (!opts.sector || j.sector === opts.sector) && fits(j) && canPay(j));
+  if (!pool.length && opts.sector && !target) pool = content.jobs.filter((j) => !j.talent && fits(j) && j.selectivity >= 0.5);
   if (!pool.length) return null;
   const job = pool[rng.weightedIndex(pool.map((j) => 1 + j.levels[0].salary / 40_000))];
-  const level = Math.max(0, Math.min(job.levels.length - 2, startLevel(state, content, job) + (opts.levelUp ?? 0)));
-  const employer = pickEmployer(content, job, rng);
+  const level = offerLevel(job);
+  let employer = pickEmployer(content, job, rng);
+  // Abwerben kommt von einem anderen Arbeitgeber.
+  for (let i = 0; i < 3 && employer && employer.id === l.job?.employerId; i++) employer = pickEmployer(content, job, rng);
   const offer: JobOfferData = {
     id: `o${state.character.age}_${job.id}_${rng.int(100, 999)}`,
     jobId: job.id,
@@ -323,7 +444,7 @@ export function makeJobOffer(state: GameState, content: LifeContent, rng: Rng, o
     employerId: employer?.id,
     employer: employer?.name,
     title: job.levels[level].title,
-    salary: Math.round(Math.min(levelCap(state, job, level, employer?.prestige), levelSalary(state, job, level, employer?.prestige) * (opts.salaryMul ?? 1))),
+    salary: Math.max(Math.min(target, Math.round(switchCeiling(state, job, level, employer?.prestige))), offerSalary(state, content, job, level, employer?.prestige, opts.salaryMul ?? 1).salary),
     ...(opts.from ? { from: opts.from } : {}),
     untilAge: state.character.age + 1,
   };
@@ -342,8 +463,7 @@ export function acceptOffer(state: GameState, content: LifeContent, offerId: str
   const l = life(next);
   l.offers = (l.offers ?? []).filter((x) => x.id !== offerId);
   const employer = content.employers.find((e) => e.id === o.employerId);
-  const base = levelSalary(next, job, o.level, employer?.prestige);
-  const text = hire(next, content, job, o.level, employer, o.salary / Math.max(1, base));
+  const text = hire(next, content, job, o.level, employer, 1, o.salary);
   return { state: next, success: true, text };
 }
 
@@ -376,8 +496,9 @@ export function promote(state: GameState, content: LifeContent): boolean {
   l.job.level = level;
   l.job.levelSinceAge = state.character.age;
   l.job.title = job.levels[level].title;
-  l.job.salary = Math.max(l.job.salary, levelSalary(state, job, level, prestige));
-  l.job.maxSalary = levelCap(state, job, level, prestige);
+  const edu = educationPremium(state, job);
+  l.job.salary = Math.max(l.job.salary, Math.round(levelSalary(state, job, level, prestige) * edu));
+  l.job.maxSalary = Math.max(Math.round(levelCap(state, job, level, prestige) * edu), l.job.salary);
   l.job.performance = clampStat(l.job.performance - 10);
   if (level === job.levels.length - 1) setFlag(state, 'karrierespitze', true);
   addStat(state, 'happiness', 8);

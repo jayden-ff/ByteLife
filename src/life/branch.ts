@@ -2,14 +2,15 @@ import type { GameState, Rng } from '../core';
 import { businessHistory, currentBusiness } from './business';
 import { canWork, jobDef, jobOffers, makeJobOffer, type JobOffer } from './career';
 import type { LifeContent } from './types';
-import { life, log } from './util';
+import { clamp, life, log } from './util';
 
 /*
  * Branchenerfahrung: Wer in einer Branche gearbeitet oder dort eine Firma geführt hat, bekommt Jobs aus dieser
  * Branche vorgeschlagen (Reiter "Deine Branche") und gelegentlich Angebote von Headhuntern.
  * - Jahre zählen aus Jobs (voll) und eigenen Firmen (voll). Bei der Bewerbung zählt eine eigene Firma in derselben Branche
  *   wie Berufserfahrung zu drei Vierteln (career.ts → experienceYears), das hebt Chance und Einstiegsstufe.
- * - Headhunter: ab einem Jahr Branchenerfahrung, Chance pro Jahr 10 % mit Job, 30 % ohne Job, 60 % direkt nach dem
+ * - Headhunter: ab einem Jahr Branchenerfahrung, Chance pro Jahr mit Job je nach Leistung 2 bis 10 % (unter 55 nie, Angebot
+ *   über dem aktuellen Gehalt), 30 % ohne Job, 60 % direkt nach dem
  *   Verkauf oder Ende der eigenen Firma. Wer eine Firma mit mindestens 10 (50) Leuten geführt hat, steigt 1 (2) Stufen höher ein.
  */
 
@@ -62,7 +63,9 @@ export function headhunterChance(state: GameState, content: LifeContent): number
   if (b && !b.ousted) return 0.04;
   const last = businessHistory(state).at(-1);
   if (last && age - last.toAge <= 1) return 0.6;
-  return l.job ? 0.1 : 0.3;
+  if (!l.job) return 0.3;
+  // Mit Job melden sich Headhunter nur bei guter Leistung: 2 % (Leistung 55) bis 10 % (Leistung 100).
+  return l.job.performance < 55 ? 0 : 0.02 + 0.08 * clamp((l.job.performance - 55) / 45, 0, 1);
 }
 
 /** Im Jahreslauf: vielleicht meldet sich ein Headhunter aus deiner Branche. */
@@ -73,7 +76,7 @@ export function yearHeadhunter(state: GameState, content: LifeContent, rng: Rng,
   const pick = exp[rng.weightedIndex(exp.map((e) => e.years + (e.founder ? 3 : 0)))];
   const levelUp = pick.peakStaff >= 50 ? 2 : pick.peakStaff >= 10 ? 1 : 0;
   const who = rng.pick(['Eine Headhunterin', 'Ein Headhunter', 'Eine Personalberatung']);
-  const offer = makeJobOffer(state, content, rng, { sector: pick.sector, levelUp, salaryMul: 1.05, from: who });
+  const offer = makeJobOffer(state, content, rng, { sector: pick.sector, levelUp, salaryMul: 1.05, from: who, beat: !!life(state).job });
   if (!offer) return;
-  log(state, `📞 ${who} meldet sich: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. „Mit Ihrer Erfahrung in der Branche sind Sie genau richtig.“`, age);
+  log(state, `📞 ${who} meldet sich: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. „Mit Ihrer Erfahrung in der Branche sind Sie genau richtig.“${life(state).job ? ` Das wären ${Math.round((offer.salary / life(state).job!.salary - 1) * 100)} % mehr als jetzt.` : ''}`, age);
 }
