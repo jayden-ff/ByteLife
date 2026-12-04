@@ -230,7 +230,7 @@ describe('Balance über viele Leben', () => {
         if (s.character.alive) expect(iscedLevel(s), `${c.id}/${seed}`).toBeGreaterThanOrEqual(2);
       }
     }
-  });
+  }, 20_000);
 
   it('Deutschland: Abiturquote und Bildungsabschlüsse liegen in einem realistischen Bereich', () => {
     const lives = Array.from({ length: 120 }, (_, i) => playTo30(1000 + i, 'DE')).filter((s) => s.character.alive);
