@@ -6,6 +6,7 @@ export type EducationLevel = 'none' | 'schulabschluss' | 'ausbildung' | 'studium
 export interface JobDef {
   id: string;
   title: string;
+  emoji?: string;
   /** Bruttojahresgehalt zum Einstieg. */
   salary: number;
   requires: { minAge?: number; education?: EducationLevel; stats?: Partial<Record<StatKey, Range>> };
@@ -16,6 +17,7 @@ export interface JobDef {
 export interface EducationStageDef {
   id: string;
   title: string;
+  emoji?: string;
   startAge?: number;
   years: number;
   automatic?: boolean;

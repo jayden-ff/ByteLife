@@ -1,6 +1,7 @@
 import { STAT_KEYS, type GameState } from '../../core';
 import { life, summarizeLife } from '../../life';
 import { useT } from '../../i18n/useT';
+import { statEmoji } from '../emoji';
 import { formatMoney } from '../format';
 
 /** Lebensbilanz am Ende: Eckdaten, Berufsweg, Erfolge und ein paar Momente. */
@@ -10,31 +11,31 @@ export function LifeSummaryView({ state }: { state: GameState }) {
 
   return (
     <section className="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title" className="section-title">{t('label.summary')}</h2>
+      <h2 id="summary-title" className="section-title">📜 {t('label.summary')}</h2>
       <dl className="summary-grid">
-        <dt>{t('label.causeOfDeath')}</dt>
+        <dt>🪦 {t('label.causeOfDeath')}</dt>
         <dd>{s.causeOfDeath}</dd>
-        <dt>{t('label.education')}</dt>
+        <dt>🎓 {t('label.education')}</dt>
         <dd>{t(`education.${life(state).education}`)}</dd>
-        <dt>{t('label.finalMoney')}</dt>
+        <dt>💶 {t('label.finalMoney')}</dt>
         <dd>{formatMoney(s.money)}</dd>
-        <dt>{t('label.peakMoney')}</dt>
+        <dt>📈 {t('label.peakMoney')}</dt>
         <dd>{formatMoney(s.peakMoney)}</dd>
-        <dt>{t('label.eventsExperienced')}</dt>
+        <dt>🎲 {t('label.eventsExperienced')}</dt>
         <dd>{s.eventsExperienced}</dd>
       </dl>
 
-      <h3 className="summary-subtitle">{t('label.finalStats')}</h3>
+      <h3 className="summary-subtitle">📊 {t('label.finalStats')}</h3>
       <dl className="summary-grid">
         {STAT_KEYS.map((k) => (
           <div key={k} className="summary-pair">
-            <dt>{t(`stat.${k}`)}</dt>
+            <dt>{statEmoji(k, s.stats[k])} {t(`stat.${k}`)}</dt>
             <dd>{s.stats[k]}%</dd>
           </div>
         ))}
       </dl>
 
-      <h3 className="summary-subtitle">{t('label.jobs')}</h3>
+      <h3 className="summary-subtitle">💼 {t('label.jobs')}</h3>
       {s.career.length === 0 ? (
         <p className="muted">{t('label.noCareer')}</p>
       ) : (
@@ -47,14 +48,14 @@ export function LifeSummaryView({ state }: { state: GameState }) {
         </ul>
       )}
 
-      <h3 className="summary-subtitle">{t('label.achievements')}</h3>
+      <h3 className="summary-subtitle">🏆 {t('label.achievements')}</h3>
       {s.achievements.length === 0 ? (
         <p className="muted">{t('label.noAchievements')}</p>
       ) : (
         <ul className="achievements">
           {s.achievements.map((a) => (
             <li key={a.id} className="achievement">
-              <span className="achievement-title">{a.title}</span>
+              <span className="achievement-title">🏅 {a.title}</span>
               <span className="muted small">{a.description}</span>
             </li>
           ))}
@@ -63,7 +64,7 @@ export function LifeSummaryView({ state }: { state: GameState }) {
 
       {s.highlights.length > 0 && (
         <>
-          <h3 className="summary-subtitle">{t('label.highlights')}</h3>
+          <h3 className="summary-subtitle">✨ {t('label.highlights')}</h3>
           <ul className="summary-list">
             {s.highlights.map((h, i) => (
               <li key={i}>

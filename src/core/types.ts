@@ -76,6 +76,8 @@ export interface GameEvent {
   id: string;
   title: string;
   text: string;
+  /** Symbol für Lebenslauf und Entscheidungen, z. B. "🎂". */
+  emoji?: string;
   conditions?: Conditions;
   /** Relatives Gewicht bei der Auswahl, Standard 1. */
   weight?: number;

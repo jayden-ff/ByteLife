@@ -2,10 +2,10 @@
   "version": 1,
   "note": "Stufen in fester Reihenfolge. Die Schulpflicht beginnt mit 6. Nach dem Schulabschluss wählt der Spieler Ausbildung, Studium oder direkt Arbeit.",
   "stages": [
-    { "id": "grundschule", "title": "Grundschule", "startAge": 6, "years": 4, "automatic": true },
-    { "id": "weiterfuehrend", "title": "Weiterführende Schule", "startAge": 10, "years": 8, "automatic": true, "dropoutFromAge": 16, "grants": "schulabschluss" },
-    { "id": "ausbildung", "title": "Ausbildung", "years": 3, "requires": { "education": "schulabschluss" }, "grants": "ausbildung", "yearlyMoney": 9000 },
-    { "id": "studium", "title": "Studium", "years": 5, "requires": { "education": "schulabschluss", "minGrades": 60 }, "grants": "studium", "yearlyMoney": -3000 }
+    { "id": "grundschule", "title": "Grundschule", "emoji": "✏️", "startAge": 6, "years": 4, "automatic": true },
+    { "id": "weiterfuehrend", "title": "Weiterführende Schule", "emoji": "🎒", "startAge": 10, "years": 8, "automatic": true, "dropoutFromAge": 16, "grants": "schulabschluss" },
+    { "id": "ausbildung", "title": "Ausbildung", "emoji": "🛠️", "years": 3, "requires": { "education": "schulabschluss" }, "grants": "ausbildung", "yearlyMoney": 9000 },
+    { "id": "studium", "title": "Studium", "emoji": "🎓", "years": 5, "requires": { "education": "schulabschluss", "minGrades": 60 }, "grants": "studium", "yearlyMoney": -3000 }
   ],
   "levels": ["none", "schulabschluss", "ausbildung", "studium"]
 }

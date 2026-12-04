@@ -5,6 +5,7 @@
       "id": "baby_erstes_wort",
       "title": "Das erste Wort",
       "text": "Deine Familie sitzt beim Abendessen, als du plötzlich mit fester Stimme \"Löffel\" sagst. Alle sind sprachlos.",
+      "emoji": "🗣️",
       "conditions": {
         "minAge": 1,
         "maxAge": 2
@@ -28,6 +29,7 @@
       "id": "baby_fieber",
       "title": "Hohes Fieber",
       "text": "Du hast seit zwei Tagen Fieber und quengelst die ganze Nacht.",
+      "emoji": "🤒",
       "conditions": {
         "minAge": 0,
         "maxAge": 4
@@ -59,6 +61,7 @@
       "id": "kind_haustier_wunsch",
       "title": "Ein eigenes Haustier?",
       "text": "Im Tierheim um die Ecke sitzt ein zerzauster Kater, der dich nicht mehr aus den Augen lässt. Bettelst du deine Eltern an?",
+      "emoji": "🐱",
       "conditions": {
         "minAge": 5,
         "maxAge": 11,
@@ -116,6 +119,7 @@
       "id": "kind_baumhaus",
       "title": "Das Baumhaus",
       "text": "Mit den Nachbarskindern willst du ein Baumhaus im alten Apfelbaum bauen.",
+      "emoji": "🌳",
       "conditions": {
         "minAge": 6,
         "maxAge": 12
@@ -169,6 +173,7 @@
       "id": "kind_flohmarkt",
       "title": "Flohmarkt",
       "text": "Am Wochenende ist Flohmarkt. Du könntest deine alten Spielsachen verkaufen.",
+      "emoji": "🧸",
       "conditions": {
         "minAge": 7,
         "maxAge": 13
@@ -217,6 +222,7 @@
       "id": "schule_einschulung",
       "title": "Erster Schultag",
       "text": "Mit einer riesigen Schultüte stehst du vor der Grundschule.",
+      "emoji": "🎒",
       "conditions": {
         "minAge": 6,
         "maxAge": 6,
@@ -262,6 +268,7 @@
       "id": "schule_mathetest",
       "title": "Mathetest morgen",
       "text": "Morgen schreibt ihr einen Mathetest, aber im Fernsehen läuft dein Lieblingsfilm.",
+      "emoji": "📐",
       "conditions": {
         "minAge": 8,
         "maxAge": 18,
@@ -315,6 +322,7 @@
       "id": "schule_spickzettel",
       "title": "Der Spickzettel",
       "text": "Dein Sitznachbar schiebt dir während der Klausur einen Zettel mit allen Lösungen zu.",
+      "emoji": "📝",
       "conditions": {
         "minAge": 11,
         "maxAge": 18,
@@ -385,6 +393,7 @@
       "id": "schule_ag",
       "title": "Arbeitsgemeinschaften",
       "text": "Die Schule bietet neue AGs an. Wofür meldest du dich an?",
+      "emoji": "🎭",
       "conditions": {
         "minAge": 10,
         "maxAge": 16,
@@ -466,6 +475,7 @@
       "id": "schule_mobbing",
       "title": "Ärger auf dem Schulhof",
       "text": "Eine Gruppe älterer Schüler macht sich jeden Tag über deine Schuhe lustig.",
+      "emoji": "😣",
       "conditions": {
         "minAge": 9,
         "maxAge": 16,
@@ -530,6 +540,7 @@
       "id": "teen_party",
       "title": "Die große Party",
       "text": "Alle aus deinem Jahrgang gehen am Freitag auf eine Party. Deine Eltern haben es dir verboten.",
+      "emoji": "🎉",
       "conditions": {
         "minAge": 14,
         "maxAge": 17
@@ -579,6 +590,7 @@
       "id": "teen_erste_liebe",
       "title": "Schmetterlinge",
       "text": "Jemand aus der Parallelklasse lächelt dich seit Wochen an.",
+      "emoji": "💘",
       "conditions": {
         "minAge": 13,
         "maxAge": 19,
@@ -638,6 +650,7 @@
       "id": "teen_nebenjob",
       "title": "Zeitungen austragen",
       "text": "Der Kiosk sucht jemanden, der morgens Zeitungen austrägt.",
+      "emoji": "🛵",
       "conditions": {
         "minAge": 13,
         "maxAge": 17,
@@ -682,6 +695,7 @@
       "id": "erwachsen_fuehrerschein",
       "title": "Führerscheinprüfung",
       "text": "Heute ist deine praktische Fahrprüfung.",
+      "emoji": "🚗",
       "conditions": {
         "minAge": 18,
         "maxAge": 30,
@@ -735,6 +749,7 @@
       "id": "erwachsen_wg",
       "title": "Ausziehen?",
       "text": "Ein Freund sucht noch jemanden für seine WG in der Stadt.",
+      "emoji": "🏠",
       "conditions": {
         "minAge": 18,
         "maxAge": 26,
@@ -784,6 +799,7 @@
       "id": "erwachsen_lotto",
       "title": "Rubbellos",
       "text": "An der Supermarktkasse liegen Rubbellose für 5 Euro.",
+      "emoji": "🎟️",
       "conditions": {
         "minAge": 18
       },
@@ -840,6 +856,7 @@
       "id": "erwachsen_marathon",
       "title": "Stadtmarathon",
       "text": "Kollegen fragen, ob du beim Stadtlauf mitmachst.",
+      "emoji": "🏃",
       "conditions": {
         "minAge": 18,
         "maxAge": 65
@@ -892,6 +909,7 @@
       "id": "erwachsen_befoerderung",
       "title": "Die Chefin ruft an",
       "text": "Deine Vorgesetzte bietet dir mehr Verantwortung an. Dafür würdest du oft länger arbeiten.",
+      "emoji": "📈",
       "conditions": {
         "minAge": 20,
         "maxAge": 64,
@@ -935,6 +953,7 @@
       "id": "erwachsen_kollege_fehler",
       "title": "Ein Fehler im Projekt",
       "text": "Ein Kollege hat einen teuren Fehler gemacht, und die Chefin glaubt, es war deiner.",
+      "emoji": "😬",
       "conditions": {
         "minAge": 18,
         "maxAge": 66,
@@ -984,6 +1003,7 @@
       "id": "erwachsen_kochkurs",
       "title": "Kochkurs an der Volkshochschule",
       "text": "Ein Flyer wirbt für einen Kochkurs: \"Gemüse, das schmeckt\".",
+      "emoji": "🍳",
       "conditions": {
         "minAge": 18
       },
@@ -1029,6 +1049,7 @@
       "id": "erwachsen_erbe",
       "title": "Ein Brief vom Notar",
       "text": "Eine Großtante, die du kaum kanntest, hat dir etwas vermacht.",
+      "emoji": "💰",
       "conditions": {
         "minAge": 20,
         "maxAge": 70
@@ -1061,6 +1082,7 @@
       "id": "erwachsen_arztbesuch",
       "title": "Vorsorgeuntersuchung",
       "text": "Deine Krankenkasse erinnert dich an die Vorsorgeuntersuchung.",
+      "emoji": "🩺",
       "conditions": {
         "minAge": 35
       },
@@ -1115,6 +1137,7 @@
       "id": "erwachsen_burnout",
       "title": "Alles zu viel",
       "text": "Du schläfst schlecht und freust dich auf nichts mehr.",
+      "emoji": "🥵",
       "conditions": {
         "minAge": 25,
         "maxAge": 66,
@@ -1164,6 +1187,7 @@
       "id": "erwachsen_fundsache",
       "title": "Ein Portemonnaie auf dem Gehweg",
       "text": "Darin: 200 Euro und ein Ausweis.",
+      "emoji": "👛",
       "conditions": {
         "minAge": 12
       },
@@ -1227,6 +1251,7 @@
       "id": "alter_enkel",
       "title": "Besuch der Familie",
       "text": "Die jüngere Verwandtschaft kommt zu Besuch und will deine alten Geschichten hören.",
+      "emoji": "👶",
       "conditions": {
         "minAge": 60
       },
@@ -1247,6 +1272,7 @@
       "id": "alter_sturz",
       "title": "Glatteis",
       "text": "Auf dem Weg zum Bäcker rutschst du auf dem Gehweg aus.",
+      "emoji": "🩹",
       "conditions": {
         "minAge": 65
       },
@@ -1278,6 +1304,7 @@
       "id": "alter_ehrenamt",
       "title": "Ehrenamt",
       "text": "Die Stadtbibliothek sucht Vorlesepaten für Kinder.",
+      "emoji": "🤝",
       "conditions": {
         "minAge": 60,
         "hasJob": false
@@ -1321,6 +1348,7 @@
       "id": "alter_smartphone",
       "title": "Das neue Smartphone",
       "text": "Du bekommst ein Smartphone geschenkt. Die vielen Knöpfe verwirren dich.",
+      "emoji": "📱",
       "conditions": {
         "minAge": 70
       },

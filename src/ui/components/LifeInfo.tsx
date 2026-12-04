@@ -9,22 +9,23 @@ export function LifeInfo({ state, content }: { state: GameState; content: LifeCo
   const t = useT();
   const l = life(state);
   const stage = l.stage ? content.stages.find((s) => s.id === l.stage!.id) : null;
+  const job = l.job ? content.jobs.find((j) => j.id === l.job!.id) : null;
 
   return (
     <dl className="life-info">
       <div>
-        <dt>{t('label.city')}</dt>
+        <dt><span className="info-emoji" aria-hidden="true">📍</span>{t('label.city')}</dt>
         <dd>{l.city}</dd>
       </div>
       <div>
-        <dt>{t('label.education')}</dt>
+        <dt><span className="info-emoji" aria-hidden="true">{stage?.emoji ?? '🎓'}</span>{t('label.education')}</dt>
         <dd>
           {stage ? `${stage.title}, ${l.stage!.yearsDone + 1}. Jahr` : t(`education.${l.education}`)}
           {stage && <span className="life-info-sub">{t('label.grades', { grade: gradeLabel(l.grades) })}</span>}
         </dd>
       </div>
       <div>
-        <dt>{t('label.job')}</dt>
+        <dt><span className="info-emoji" aria-hidden="true">{l.retired ? '🌅' : job?.emoji ?? '💼'}</span>{t('label.job')}</dt>
         <dd>
           {l.job ? l.job.title : l.retired ? t('label.retired') : t('label.noJob')}
           {l.job && (
