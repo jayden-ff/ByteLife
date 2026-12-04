@@ -45,6 +45,6 @@ if (open) state = choose(state, catalog, open.choices[0].index).state;
 ## Annahmen (bitte prüfen)
 
 - Startwerte gleichverteilt 10 bis 90, Glück 50 bis 100.
-- Natürliche Drift pro Jahr: Fitness sinkt ab 30, Gesundheit ab 50, Aussehen ab 60; Intelligenz steigt bis 18; Glück schwankt um ±2.
-- Sterblichkeit: `0,00005 · e^(0,095 · Alter)`, skaliert mit `1,5 − Gesundheit/100`. Gesundheit 0 ist sofort tödlich, mit 120 ist Schluss.
+- Natürliche Drift pro Jahr: Fitness sinkt ab 30, Gesundheit ab 50 (ab 70 schneller), Aussehen ab 60; Intelligenz steigt bis 18; Glück schwankt um ±2.
+- Sterblichkeit: `0,000028 · e^(0,0956 · Alter)` (an die deutsche Sterbetafel angelehnt), skaliert mit `1,5 − Gesundheit/100`. Gesundheit 0 ist sofort tödlich, mit 120 ist Schluss.
 - Höchstens ein Ereignis pro Jahr; passt keins, passiert nichts.

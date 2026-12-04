@@ -42,11 +42,12 @@ export interface TurnResult {
 
 /**
  * Annahme zur Sterblichkeit: jährliche Wahrscheinlichkeit wächst exponentiell mit dem Alter
- * (etwa 0,6 % mit 50, 10 % mit 80, 26 % mit 90) und wird mit der Gesundheit skaliert
+ * (Gompertz, an die deutsche Sterbetafel angelehnt: etwa 0,3 % mit 50, 2,2 % mit 70, 5,8 % mit 80, 15 % mit 90)
+ * und wird mit der Gesundheit skaliert
  * (Gesundheit 100 halbiert sie, Gesundheit 1 macht sie etwa 1,5-fach, Gesundheit 0 ist sofort tödlich).
  */
 export function deathChance(age: number, health: number): number {
-  const base = 0.00005 * Math.exp(0.095 * age);
+  const base = 0.000028 * Math.exp(0.0956 * age);
   const healthFactor = 1.5 - health / 100;
   return Math.min(1, base * healthFactor);
 }
@@ -55,7 +56,7 @@ export function deathChance(age: number, health: number): number {
 function naturalDrift(ch: Character, rng: Rng): void {
   const s = ch.stats;
   if (ch.age > 30) s.fitness = clampStat(s.fitness - rng.int(0, 2));
-  if (ch.age > 50) s.health = clampStat(s.health - rng.int(0, 3));
+  if (ch.age > 50) s.health = clampStat(s.health - rng.int(0, ch.age > 70 ? 3 : 2));
   if (ch.age > 60) s.looks = clampStat(s.looks - rng.int(0, 2));
   if (ch.age <= 18) s.smarts = clampStat(s.smarts + rng.int(0, 2));
   s.happiness = clampStat(s.happiness + rng.int(-2, 2));

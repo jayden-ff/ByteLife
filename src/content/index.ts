@@ -1,5 +1,7 @@
 import { createLifeCatalog, type EducationLevel, type LifeContent } from '../life';
 import events from './de/events.json';
+import jobEvents from './de/events-job.json';
+import peopleEvents from './de/events-people.json';
 import jobs from './de/jobs.json';
 import education from './de/education.json';
 import names from './de/names.json';
@@ -18,4 +20,6 @@ export const lifeContent: LifeContent = {
 };
 
 /** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */
-export const catalog = createLifeCatalog(events.events, lifeContent);
+export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events];
+
+export const catalog = createLifeCatalog(allEvents, lifeContent);

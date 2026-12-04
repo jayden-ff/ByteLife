@@ -59,13 +59,22 @@ export function germanNetIncome(gross: number): number {
   return Math.round(gross * NET_TABLE.at(-1)![1]);
 }
 
+/** Fächer für den Rückfall, solange das Welt-Modul keine echten Abschlüsse liefert. */
+const LEGACY_STUDY = ['medizin', 'jura', 'informatik', 'bwl', 'maschinenbau', 'lehramt', 'psychologie', 'biologie', 'medien', 'soziale_arbeit', 'wirtschaftsinformatik', 'architektur', 'pharmazie', 'chemie', 'elektrotechnik', 'geisteswissenschaften', 'vwl', 'bauingenieurwesen', 'mathematik', 'kunst'];
+const LEGACY_APPRENTICE = ['kfz', 'elektro', 'bank', 'industriekaufmann', 'fachinformatiker', 'koch', 'friseur', 'tischler', 'einzelhandel', 'mfa', 'pflege', 'erzieher', 'polizei', 'baecker', 'maurer'];
+const STAATSEXAMEN = ['medizin', 'jura', 'pharmazie', 'zahnmedizin', 'lehramt'];
+
+/** Alte Bildungsstufen als Abschlüsse. Das Fach ergibt sich fest aus dem Seed, damit es stabil bleibt. */
 function legacyQualifications(state: GameState): Qualification[] {
   const l = life(state);
   const q: Qualification[] = [];
   const done = l.completedStages;
   if (done.includes('weiterfuehrend')) q.push({ id: l.grades >= 60 ? 'abitur' : 'mittlere_reife', grade: l.grades });
-  if (done.includes('ausbildung')) q.push({ id: 'ausbildung', grade: l.grades });
-  if (done.includes('studium')) q.push({ id: 'bachelor', grade: l.grades }, { id: 'master', grade: l.grades }, { id: 'staatsexamen', grade: l.grades });
+  if (done.includes('ausbildung')) q.push({ id: 'ausbildung', field: LEGACY_APPRENTICE[state.seed % LEGACY_APPRENTICE.length], grade: l.grades });
+  if (done.includes('studium')) {
+    const field = LEGACY_STUDY[(state.seed >>> 3) % LEGACY_STUDY.length];
+    q.push({ id: 'bachelor', field, grade: l.grades }, { id: STAATSEXAMEN.includes(field) ? 'staatsexamen' : 'master', field, grade: l.grades });
+  }
   return q;
 }
 
@@ -76,7 +85,7 @@ const fallback: WorldApi = {
   localWage: (_s, base) => base,
   localPrice: (_s, base) => base,
   netIncome: (_s, gross) => germanNetIncome(gross),
-  livingCost: () => 9000,
+  livingCost: () => 14000,
 };
 
 let api: WorldApi = fallback;

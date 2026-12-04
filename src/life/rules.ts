@@ -193,4 +193,5 @@ export function sendToPrison(s: GameState, years: number) {
 }
 
 export const LIFE_EFFECT_KEYS = Object.keys(lifeEffectHandlers({} as LifeContent));
+export const LIFE_CONDITION_KEYS = Object.keys(lifeConditionHandlers({} as LifeContent));
 

@@ -313,6 +313,7 @@ const ROLE_WORD: Record<Role, [f: string, m: string]> = {
  * {name} Vorname der Person, {voll} Vor- und Nachname, {rolle} z. B. "deine Kollegin", {Rolle} großgeschrieben,
  * {sie} sie/er, {Sie} Sie/Er, {ihr} ihr/ihm, {ihre} ihre/seine, {partner} Name des Partners, {job} Jobtitel,
  * {firma} Arbeitgeber, {stadt} Wohnort, {beruf} Beruf der Person.
+ * {g:weiblich|männlich} wählt nach dem Geschlecht der Spielfigur, {s:weiblich|männlich} nach dem der Person.
  */
 export function formatLifeText(state: GameState, text: string): string {
   if (!text.includes('{')) return text;
@@ -335,7 +336,11 @@ export function formatLifeText(state: GameState, text: string): string {
     firma: l.job?.employer ?? 'deiner Firma',
     stadt: l.city,
   };
-  return text.replace(/\{(\w+)\}/g, (m, key: string) => map[key] ?? m);
+  const pg = playerGender(state) === 'f';
+  return text
+    .replace(/\{g:([^|}]*)\|([^}]*)\}/g, (_m, a: string, b: string) => (pg ? a : b))
+    .replace(/\{s:([^|}]*)\|([^}]*)\}/g, (_m, a: string, b: string) => (f ? a : b))
+    .replace(/\{(\w+)\}/g, (m, key: string) => map[key] ?? m);
 }
 
 // ---------------------------------------------------------------------------

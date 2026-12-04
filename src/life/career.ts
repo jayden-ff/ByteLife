@@ -407,7 +407,7 @@ export function askForPromotion(state: GameState, content: LifeContent): ActionR
     promote(next, content);
     return { state: next, success: true, text: `Geschafft! Du bist jetzt ${life(next).job!.title}.` };
   }
-  const text = 'Deine Chefin will noch ein Jahr abwarten.';
+  const text = 'Die Führung will noch ein Jahr abwarten.';
   log(next, text);
   return { state: next, success: false, text };
 }
