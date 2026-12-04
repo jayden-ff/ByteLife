@@ -1,0 +1,3746 @@
+{
+ "parties": [
+  {
+   "id": "buergerbund",
+   "name": "Bürgerbund",
+   "short": "BB",
+   "emoji": "🏛️",
+   "lean": [
+    0.4,
+    -0.4
+   ],
+   "desc": "Bewährtes bewahren, solide Finanzen, starke Sicherheit."
+  },
+  {
+   "id": "sozialunion",
+   "name": "Soziale Union",
+   "short": "SU",
+   "emoji": "🤝",
+   "lean": [
+    -0.5,
+    0.3
+   ],
+   "desc": "Gute Löhne, bezahlbares Wohnen, ein starker Sozialstaat."
+  },
+  {
+   "id": "blattwerk",
+   "name": "Blattwerk",
+   "short": "BW",
+   "emoji": "🌿",
+   "lean": [
+    -0.2,
+    0.7
+   ],
+   "desc": "Klima, Natur und eine offene Gesellschaft zuerst."
+  },
+  {
+   "id": "freiraum",
+   "name": "Liste Freiraum",
+   "short": "LF",
+   "emoji": "🕊️",
+   "lean": [
+    0.8,
+    0.5
+   ],
+   "desc": "Weniger Staat, niedrige Steuern, mehr Freiheit für alle."
+  },
+  {
+   "id": "klartext",
+   "name": "Klartext-Bewegung",
+   "short": "KB",
+   "emoji": "📢",
+   "lean": [
+    0.0,
+    -0.8
+   ],
+   "desc": "Gegen „die da oben“. Laut, einfach, umstritten."
+  },
+  {
+   "id": "gerechtigkeit",
+   "name": "Gerechtigkeitsliste",
+   "short": "GL",
+   "emoji": "✊",
+   "lean": [
+    -0.9,
+    0.4
+   ],
+   "desc": "Umverteilen, Mieten deckeln, Konzerne in die Pflicht."
+  },
+  {
+   "id": "bruecke",
+   "name": "Brückenpartei",
+   "short": "BP",
+   "emoji": "🌉",
+   "lean": [
+    0.1,
+    0.1
+   ],
+   "desc": "Pragmatisch in der Mitte, Kompromiss statt Krawall."
+  }
+ ],
+ "offices": [
+  {
+   "id": "gemeinderat",
+   "emoji": "🏘️",
+   "level": "kommunal",
+   "scope": "city",
+   "kind": "list",
+   "term": 5,
+   "minAge": 18,
+   "salary": 4000,
+   "fullTime": false,
+   "weight": 1,
+   "rank": 1,
+   "need": {
+    "partyRank": 0,
+    "experience": 0
+   }
+  },
+  {
+   "id": "buergermeister",
+   "emoji": "🏅",
+   "level": "kommunal",
+   "scope": "city",
+   "kind": "direct",
+   "term": 6,
+   "minAge": 21,
+   "salary": 65000,
+   "fullTime": true,
+   "weight": 2,
+   "rank": 2,
+   "exec": true,
+   "need": {
+    "partyRank": 30,
+    "experience": 0
+   }
+  },
+  {
+   "id": "landtag",
+   "emoji": "🏛️",
+   "level": "land",
+   "scope": "region",
+   "kind": "list",
+   "term": 5,
+   "minAge": 18,
+   "salary": 90000,
+   "fullTime": true,
+   "weight": 2,
+   "rank": 2,
+   "need": {
+    "partyRank": 45,
+    "experience": 3
+   }
+  },
+  {
+   "id": "landeschef",
+   "emoji": "🗺️",
+   "level": "land",
+   "scope": "region",
+   "kind": "parliament",
+   "tiedTo": "landtag",
+   "term": 5,
+   "minAge": 25,
+   "salary": 160000,
+   "fullTime": true,
+   "weight": 3,
+   "rank": 4,
+   "exec": true,
+   "need": {
+    "partyRank": 72,
+    "experience": 10,
+    "fame": 40,
+    "prior": 2
+   }
+  },
+  {
+   "id": "parlament",
+   "emoji": "🏛️",
+   "level": "bund",
+   "scope": "country",
+   "kind": "list",
+   "term": 4,
+   "minAge": 18,
+   "salary": 115000,
+   "fullTime": true,
+   "weight": 2,
+   "rank": 3,
+   "need": {
+    "partyRank": 55,
+    "experience": 5
+   }
+  },
+  {
+   "id": "senat",
+   "emoji": "⚖️",
+   "level": "bund",
+   "scope": "country",
+   "kind": "direct",
+   "term": 6,
+   "minAge": 30,
+   "salary": 150000,
+   "fullTime": true,
+   "weight": 3,
+   "rank": 4,
+   "need": {
+    "partyRank": 60,
+    "experience": 9,
+    "fame": 40,
+    "prior": 3
+   },
+   "disabled": true
+  },
+  {
+   "id": "minister",
+   "emoji": "💼",
+   "level": "bund",
+   "scope": "country",
+   "kind": "appointed",
+   "term": 4,
+   "minAge": 25,
+   "salary": 180000,
+   "fullTime": true,
+   "weight": 3,
+   "rank": 5,
+   "exec": true,
+   "need": {
+    "partyRank": 70,
+    "experience": 9,
+    "prior": 3,
+    "fame": 40
+   }
+  },
+  {
+   "id": "regierungschef",
+   "emoji": "⭐",
+   "level": "bund",
+   "scope": "country",
+   "kind": "parliament",
+   "tiedTo": "parlament",
+   "term": 4,
+   "minAge": 30,
+   "salary": 250000,
+   "fullTime": true,
+   "weight": 4,
+   "rank": 6,
+   "exec": true,
+   "need": {
+    "partyRank": 78,
+    "experience": 15,
+    "fame": 55,
+    "leader": true,
+    "prior": 3
+   }
+  },
+  {
+   "id": "praesident",
+   "emoji": "🎖️",
+   "level": "staat",
+   "scope": "country",
+   "kind": "direct",
+   "term": 5,
+   "limit": 2,
+   "minAge": 35,
+   "salary": 230000,
+   "fullTime": true,
+   "weight": 4,
+   "rank": 7,
+   "exec": true,
+   "need": {
+    "partyRank": 60,
+    "experience": 18,
+    "fame": 60,
+    "prior": 4
+   }
+  }
+ ],
+ "ministries": [
+  {
+   "id": "finanzen",
+   "name": "Finanzen",
+   "emoji": "💶"
+  },
+  {
+   "id": "inneres",
+   "name": "Inneres",
+   "emoji": "🛡️"
+  },
+  {
+   "id": "aeusseres",
+   "name": "Äußeres",
+   "emoji": "🌍"
+  },
+  {
+   "id": "wirtschaft",
+   "name": "Wirtschaft",
+   "emoji": "🏭"
+  },
+  {
+   "id": "gesundheit",
+   "name": "Gesundheit",
+   "emoji": "🏥"
+  },
+  {
+   "id": "umwelt",
+   "name": "Umwelt",
+   "emoji": "🌿"
+  },
+  {
+   "id": "bildung",
+   "name": "Bildung",
+   "emoji": "🎓"
+  },
+  {
+   "id": "verkehr",
+   "name": "Verkehr",
+   "emoji": "🚆"
+  },
+  {
+   "id": "arbeit",
+   "name": "Arbeit und Soziales",
+   "emoji": "🧰"
+  },
+  {
+   "id": "justiz",
+   "name": "Justiz",
+   "emoji": "⚖️"
+  }
+ ],
+ "indicators": [
+  {
+   "id": "wirtschaft",
+   "name": "Wirtschaft",
+   "emoji": "💼"
+  },
+  {
+   "id": "soziales",
+   "name": "Soziales",
+   "emoji": "🤝"
+  },
+  {
+   "id": "umwelt",
+   "name": "Umwelt",
+   "emoji": "🌿"
+  },
+  {
+   "id": "sicherheit",
+   "name": "Sicherheit",
+   "emoji": "🛡️"
+  },
+  {
+   "id": "haushalt",
+   "name": "Haushalt",
+   "emoji": "💰"
+  }
+ ],
+ "countries": {
+  "DE": {
+   "executive": "parliament",
+   "electoral": "proportional",
+   "threshold": 0.05,
+   "parties": {
+    "buergerbund": 0.28,
+    "sozialunion": 0.2,
+    "blattwerk": 0.12,
+    "freiraum": 0.06,
+    "klartext": 0.18,
+    "gerechtigkeit": 0.06,
+    "bruecke": 0.1
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Stadträtin|Stadtrat}",
+     "body": "Stadtrat"
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "titleBig": "{g:Oberbürgermeisterin|Oberbürgermeister}",
+     "term": 6
+    },
+    "landtag": {
+     "title": "{g:Landtagsabgeordnete|Landtagsabgeordneter}",
+     "body": "Landtag"
+    },
+    "landeschef": {
+     "title": "{g:Ministerpräsidentin|Ministerpräsident}"
+    },
+    "parlament": {
+     "title": "{g:Bundestagsabgeordnete|Bundestagsabgeordneter}",
+     "body": "Bundestag",
+     "term": 4
+    },
+    "minister": {
+     "title": "{g:Bundesministerin|Bundesminister}"
+    },
+    "regierungschef": {
+     "title": "{g:Bundeskanzlerin|Bundeskanzler}"
+    },
+    "praesident": {
+     "title": "{g:Bundespräsidentin|Bundespräsident}",
+     "kind": "assembly",
+     "term": 5,
+     "limit": 2,
+     "minAge": 40,
+     "salary": 260000,
+     "ceremonial": true
+    }
+   }
+  },
+  "AT": {
+   "executive": "parliament",
+   "electoral": "proportional",
+   "threshold": 0.04,
+   "parties": {
+    "buergerbund": 0.25,
+    "sozialunion": 0.21,
+    "blattwerk": 0.09,
+    "freiraum": 0.08,
+    "klartext": 0.27,
+    "gerechtigkeit": 0.03,
+    "bruecke": 0.07
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Gemeinderätin|Gemeinderat}",
+     "body": "Gemeinderat"
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "term": 5
+    },
+    "landtag": {
+     "title": "{g:Landtagsabgeordnete|Landtagsabgeordneter}",
+     "body": "Landtag"
+    },
+    "landeschef": {
+     "title": "{g:Landeshauptfrau|Landeshauptmann}"
+    },
+    "parlament": {
+     "title": "{g:Nationalrätin|Nationalrat}",
+     "body": "Nationalrat",
+     "term": 5
+    },
+    "minister": {
+     "title": "{g:Bundesministerin|Bundesminister}"
+    },
+    "regierungschef": {
+     "title": "{g:Bundeskanzlerin|Bundeskanzler}",
+     "term": 5
+    },
+    "praesident": {
+     "title": "{g:Bundespräsidentin|Bundespräsident}",
+     "term": 6,
+     "limit": 2,
+     "minAge": 35,
+     "salary": 250000,
+     "ceremonial": true
+    }
+   }
+  },
+  "CH": {
+   "executive": "parliament",
+   "electoral": "proportional",
+   "threshold": 0.0,
+   "parties": {
+    "buergerbund": 0.27,
+    "sozialunion": 0.18,
+    "blattwerk": 0.12,
+    "freiraum": 0.14,
+    "klartext": 0.1,
+    "gerechtigkeit": 0.03,
+    "bruecke": 0.16
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Gemeinderätin|Gemeinderat}",
+     "body": "Gemeinderat",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Gemeindepräsidentin|Gemeindepräsident}",
+     "titleBig": "{g:Stadtpräsidentin|Stadtpräsident}",
+     "term": 4
+    },
+    "landtag": {
+     "title": "{g:Kantonsrätin|Kantonsrat}",
+     "body": "Kantonsrat",
+     "term": 4
+    },
+    "landeschef": {
+     "title": "{g:Regierungsrätin|Regierungsrat}",
+     "kind": "direct",
+     "term": 4
+    },
+    "parlament": {
+     "title": "{g:Nationalrätin|Nationalrat}",
+     "body": "Nationalrat",
+     "term": 4
+    },
+    "senat": {
+     "title": "{g:Ständerätin|Ständerat}",
+     "body": "Ständerat",
+     "term": 4,
+     "disabled": false
+    },
+    "minister": {
+     "title": "{g:Bundesrätin|Bundesrat}",
+     "kind": "assembly",
+     "term": 4,
+     "salary": 230000
+    },
+    "regierungschef": {
+     "disabled": true
+    },
+    "praesident": {
+     "title": "{g:Bundespräsidentin|Bundespräsident}",
+     "kind": "honor",
+     "honorOf": "minister",
+     "term": 1,
+     "ceremonial": true
+    }
+   }
+  },
+  "US": {
+   "executive": "president",
+   "electoral": "majority",
+   "threshold": 0.0,
+   "primaries": true,
+   "twoParty": [
+    "buergerbund",
+    "sozialunion"
+   ],
+   "parties": {
+    "buergerbund": 0.47,
+    "sozialunion": 0.47,
+    "freiraum": 0.03,
+    "blattwerk": 0.02,
+    "klartext": 0.01
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Stadträtin|Stadtrat}",
+     "body": "City Council",
+     "kind": "direct",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "term": 4
+    },
+    "landtag": {
+     "title": "{g:Staatsabgeordnete|Staatsabgeordneter}",
+     "body": "Staatsparlament",
+     "kind": "direct",
+     "term": 2
+    },
+    "landeschef": {
+     "title": "{g:Gouverneurin|Gouverneur}",
+     "kind": "direct",
+     "term": 4,
+     "minAge": 30
+    },
+    "parlament": {
+     "title": "{g:Kongressabgeordnete|Kongressabgeordneter}",
+     "body": "Repräsentantenhaus",
+     "kind": "direct",
+     "term": 2,
+     "minAge": 25
+    },
+    "senat": {
+     "title": "{g:Senatorin|Senator}",
+     "body": "Senat",
+     "term": 6,
+     "disabled": false
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister} im Kabinett"
+    },
+    "regierungschef": {
+     "disabled": true
+    },
+    "praesident": {
+     "title": "{g:Präsidentin|Präsident} der Vereinigten Staaten",
+     "term": 4,
+     "limit": 2,
+     "minAge": 35,
+     "salary": 360000
+    }
+   }
+  },
+  "GB": {
+   "executive": "parliament",
+   "electoral": "majority",
+   "threshold": 0.0,
+   "parties": {
+    "buergerbund": 0.27,
+    "sozialunion": 0.33,
+    "blattwerk": 0.08,
+    "freiraum": 0.12,
+    "klartext": 0.15,
+    "bruecke": 0.05
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Gemeinderätin|Gemeinderat}",
+     "body": "Council",
+     "kind": "direct",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "term": 4
+    },
+    "landtag": {
+     "title": "{g:Abgeordnete|Abgeordneter} im Regionalparlament",
+     "body": "Regionalparlament",
+     "term": 5,
+     "regions": [
+      "GB-SCT",
+      "GB-WLS",
+      "GB-NIR"
+     ]
+    },
+    "landeschef": {
+     "title": "{g:Erste Ministerin|Erster Minister}",
+     "regions": [
+      "GB-SCT",
+      "GB-WLS",
+      "GB-NIR"
+     ]
+    },
+    "parlament": {
+     "title": "{g:Unterhausabgeordnete|Unterhausabgeordneter}",
+     "body": "Unterhaus",
+     "kind": "direct",
+     "term": 5
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "title": "{g:Premierministerin|Premierminister}",
+     "term": 5
+    },
+    "praesident": {
+     "disabled": true
+    }
+   }
+  },
+  "FR": {
+   "executive": "parliament",
+   "electoral": "majority",
+   "threshold": 0.0,
+   "parties": {
+    "buergerbund": 0.18,
+    "sozialunion": 0.17,
+    "blattwerk": 0.08,
+    "freiraum": 0.06,
+    "klartext": 0.3,
+    "gerechtigkeit": 0.1,
+    "bruecke": 0.11
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Gemeinderätin|Gemeinderat}",
+     "body": "Gemeinderat",
+     "term": 6
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "term": 6
+    },
+    "landtag": {
+     "title": "{g:Regionalrätin|Regionalrat}",
+     "body": "Regionalrat",
+     "term": 6
+    },
+    "landeschef": {
+     "title": "{g:Präsidentin|Präsident} des Regionalrats",
+     "term": 6
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} der Nationalversammlung",
+     "body": "Nationalversammlung",
+     "kind": "direct",
+     "term": 5
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "title": "{g:Premierministerin|Premierminister}",
+     "kind": "appointed"
+    },
+    "praesident": {
+     "title": "{g:Präsidentin|Präsident} der Republik",
+     "term": 5,
+     "limit": 2,
+     "minAge": 18,
+     "salary": 190000
+    }
+   }
+  },
+  "IT": {
+   "executive": "parliament",
+   "electoral": "proportional",
+   "threshold": 0.03,
+   "parties": {
+    "buergerbund": 0.22,
+    "sozialunion": 0.22,
+    "blattwerk": 0.06,
+    "freiraum": 0.08,
+    "klartext": 0.27,
+    "gerechtigkeit": 0.05,
+    "bruecke": 0.1
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Gemeinderätin|Gemeinderat}",
+     "body": "Gemeinderat",
+     "term": 5
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "term": 5,
+     "limit": 2
+    },
+    "landtag": {
+     "title": "{g:Regionalrätin|Regionalrat}",
+     "body": "Regionalrat",
+     "term": 5
+    },
+    "landeschef": {
+     "title": "{g:Regionalpräsidentin|Regionalpräsident}",
+     "kind": "direct",
+     "term": 5,
+     "limit": 2
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} der Kammer",
+     "body": "Abgeordnetenkammer",
+     "term": 5,
+     "minAge": 25
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "title": "{g:Ministerpräsidentin|Ministerpräsident}",
+     "term": 5
+    },
+    "praesident": {
+     "title": "{g:Staatspräsidentin|Staatspräsident}",
+     "kind": "assembly",
+     "term": 7,
+     "minAge": 50,
+     "salary": 240000,
+     "ceremonial": true
+    }
+   }
+  },
+  "ES": {
+   "executive": "parliament",
+   "electoral": "proportional",
+   "threshold": 0.03,
+   "parties": {
+    "buergerbund": 0.32,
+    "sozialunion": 0.3,
+    "blattwerk": 0.04,
+    "freiraum": 0.05,
+    "klartext": 0.13,
+    "gerechtigkeit": 0.1,
+    "bruecke": 0.06
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Stadträtin|Stadtrat}",
+     "body": "Stadtrat",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "term": 4
+    },
+    "landtag": {
+     "title": "{g:Abgeordnete|Abgeordneter} im Regionalparlament",
+     "body": "Regionalparlament",
+     "term": 4
+    },
+    "landeschef": {
+     "title": "{g:Regionalpräsidentin|Regionalpräsident}",
+     "term": 4
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} im Kongress",
+     "body": "Abgeordnetenkongress",
+     "term": 4
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "title": "{g:Ministerpräsidentin|Ministerpräsident}",
+     "term": 4
+    },
+    "praesident": {
+     "disabled": true
+    }
+   }
+  },
+  "NL": {
+   "executive": "parliament",
+   "electoral": "proportional",
+   "threshold": 0.0067,
+   "parties": {
+    "buergerbund": 0.16,
+    "sozialunion": 0.15,
+    "blattwerk": 0.1,
+    "freiraum": 0.15,
+    "klartext": 0.2,
+    "gerechtigkeit": 0.06,
+    "bruecke": 0.18
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Gemeinderätin|Gemeinderat}",
+     "body": "Gemeinderat",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "kind": "appointed",
+     "term": 6,
+     "need": {
+      "experience": 6,
+      "partyRank": 40
+     }
+    },
+    "landtag": {
+     "title": "{g:Provinzialrätin|Provinzialrat}",
+     "body": "Provinzialstaaten",
+     "term": 4
+    },
+    "landeschef": {
+     "disabled": true
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} der Zweiten Kammer",
+     "body": "Zweite Kammer",
+     "term": 4
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "title": "{g:Ministerpräsidentin|Ministerpräsident}",
+     "term": 4
+    },
+    "praesident": {
+     "disabled": true
+    }
+   }
+  },
+  "PL": {
+   "executive": "parliament",
+   "electoral": "proportional",
+   "threshold": 0.05,
+   "parties": {
+    "buergerbund": 0.33,
+    "sozialunion": 0.1,
+    "blattwerk": 0.04,
+    "freiraum": 0.08,
+    "klartext": 0.14,
+    "gerechtigkeit": 0.06,
+    "bruecke": 0.25
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Gemeinderätin|Gemeinderat}",
+     "body": "Gemeinderat",
+     "term": 5
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "titleBig": "{g:Stadtpräsidentin|Stadtpräsident}",
+     "term": 5,
+     "limit": 2
+    },
+    "landtag": {
+     "title": "{g:Abgeordnete|Abgeordneter} im Woiwodschaftsrat",
+     "body": "Woiwodschaftsrat",
+     "term": 5
+    },
+    "landeschef": {
+     "title": "{g:Marschallin|Marschall} der Woiwodschaft",
+     "term": 5
+    },
+    "parlament": {
+     "title": "{g:Sejm-Abgeordnete|Sejm-Abgeordneter}",
+     "body": "Sejm",
+     "term": 4,
+     "minAge": 21
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "title": "{g:Ministerpräsidentin|Ministerpräsident}",
+     "term": 4
+    },
+    "praesident": {
+     "title": "{g:Präsidentin|Präsident} der Republik",
+     "term": 5,
+     "limit": 2,
+     "minAge": 35,
+     "salary": 150000
+    }
+   }
+  },
+  "TR": {
+   "executive": "president",
+   "electoral": "proportional",
+   "threshold": 0.07,
+   "parties": {
+    "buergerbund": 0.34,
+    "sozialunion": 0.26,
+    "blattwerk": 0.03,
+    "freiraum": 0.04,
+    "klartext": 0.14,
+    "gerechtigkeit": 0.09,
+    "bruecke": 0.1
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Stadträtin|Stadtrat}",
+     "body": "Stadtrat",
+     "term": 5
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "titleBig": "{g:Oberbürgermeisterin|Oberbürgermeister}",
+     "term": 5
+    },
+    "landtag": {
+     "title": "{g:Provinzrätin|Provinzrat}",
+     "body": "Provinzrat",
+     "term": 5
+    },
+    "landeschef": {
+     "disabled": true
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} der Nationalversammlung",
+     "body": "Große Nationalversammlung",
+     "term": 5
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "disabled": true
+    },
+    "praesident": {
+     "title": "{g:Staatspräsidentin|Staatspräsident}",
+     "term": 5,
+     "limit": 2,
+     "minAge": 40,
+     "salary": 150000
+    }
+   }
+  }
+ },
+ "issues": [
+  {
+   "id": "hallenbad",
+   "emoji": "🏊",
+   "levels": [
+    "kommunal"
+   ],
+   "role": "exec",
+   "title": "Das alte Hallenbad",
+   "text": "Das Hallenbad von {stadt} ist marode. Die Sanierung würde ein Loch in den Haushalt reißen, aber die Schulen brauchen es für den Schwimmunterricht.",
+   "options": [
+    {
+     "label": "Teuer sanieren",
+     "lean": [
+      -0.3,
+      0.1
+     ],
+     "approval": 5,
+     "ind": {
+      "haushalt": -7,
+      "soziales": 5
+     },
+     "reply": "Das Bad wird saniert. Eltern und Vereine sind begeistert, der Kämmerer weniger.",
+     "law": "Hallenbad saniert"
+    },
+    {
+     "label": "Schließen",
+     "lean": [
+      0.5,
+      0
+     ],
+     "approval": -6,
+     "ind": {
+      "haushalt": 6,
+      "soziales": -4
+     },
+     "reply": "Das Bad schließt. Vor dem Rathaus demonstrieren Kinder mit Schwimmflügeln."
+    },
+    {
+     "label": "Einen Investor suchen",
+     "chance": 0.5,
+     "lean": [
+      0.6,
+      0
+     ],
+     "approval": 3,
+     "ind": {
+      "wirtschaft": 3
+     },
+     "reply": "Ein Freizeitbetreiber übernimmt und baut sogar eine Rutsche an.",
+     "fail": {
+      "approval": -3,
+      "reply": "Kein Investor will das Bad. Es bleibt monatelang zu."
+     }
+    }
+   ]
+  },
+  {
+   "id": "radwege",
+   "emoji": "🚲",
+   "levels": [
+    "kommunal"
+   ],
+   "role": "exec",
+   "title": "Radwege oder Parkplätze?",
+   "text": "Auf der Hauptstraße ist nur Platz für eins: geschützte Radwege oder die Parkplätze, an denen die Geschäfte hängen.",
+   "options": [
+    {
+     "label": "Radwege bauen",
+     "lean": [
+      -0.1,
+      0.6
+     ],
+     "approval": 1,
+     "ind": {
+      "umwelt": 6,
+      "wirtschaft": -2
+     },
+     "reply": "Die neuen Radwege sind voll. Die Ladenbesitzer schimpfen trotzdem.",
+     "law": "Radwegenetz"
+    },
+    {
+     "label": "Parkplätze behalten",
+     "lean": [
+      0.3,
+      -0.4
+     ],
+     "approval": 1,
+     "ind": {
+      "wirtschaft": 2,
+      "umwelt": -3
+     },
+     "reply": "Alles bleibt, wie es ist. Der Einzelhandel atmet auf."
+    },
+    {
+     "label": "Bürger abstimmen lassen",
+     "approval": 3,
+     "fame": 1,
+     "ind": {
+      "haushalt": -1
+     },
+     "reply": "Die Bürgerbefragung ist knapp. Aber alle fühlen sich gehört."
+    }
+   ]
+  },
+  {
+   "id": "mietbremse",
+   "emoji": "🏠",
+   "levels": [
+    "kommunal",
+    "land"
+   ],
+   "role": "exec",
+   "title": "Mieten explodieren",
+   "text": "Die Mieten in {stadt} steigen jedes Jahr. Eine Initiative fordert eine strenge Mietbremse. Vermieter drohen, nicht mehr zu bauen.",
+   "options": [
+    {
+     "label": "Strenge Mietbremse",
+     "lean": [
+      -0.7,
+      0.3
+     ],
+     "approval": 6,
+     "ind": {
+      "soziales": 6,
+      "wirtschaft": -4
+     },
+     "policy": {
+      "rentFactor": 0.92,
+      "buildFactor": 1.03
+     },
+     "reply": "Die Mietbremse gilt. Mieter jubeln, Neubauprojekte stocken.",
+     "law": "Mietbremse"
+    },
+    {
+     "label": "Bauoffensive statt Bremse",
+     "lean": [
+      0.5,
+      0
+     ],
+     "approval": 2,
+     "ind": {
+      "wirtschaft": 4,
+      "haushalt": -3,
+      "umwelt": -2
+     },
+     "policy": {
+      "buildFactor": 0.94,
+      "rentFactor": 0.97
+     },
+     "reply": "Neue Baugebiete werden ausgewiesen. In ein paar Jahren soll es entspannter werden.",
+     "law": "Bauoffensive",
+     "follow": {
+      "issue": "baustelle",
+      "inYears": 3
+     }
+    },
+    {
+     "label": "Nichts tun",
+     "lean": [
+      0.7,
+      0
+     ],
+     "approval": -5,
+     "ind": {
+      "soziales": -4
+     },
+     "reply": "Du hältst dich raus. Die Initiative sammelt jetzt Unterschriften gegen dich."
+    }
+   ]
+  },
+  {
+   "id": "baustelle",
+   "emoji": "🏗️",
+   "levels": [
+    "kommunal",
+    "land"
+   ],
+   "role": "exec",
+   "weight": 0,
+   "title": "Kostenexplosion im Neubaugebiet",
+   "text": "Das Neubaugebiet wird doppelt so teuer wie geplant. Die Baufirmen wollen nachverhandeln.",
+   "options": [
+    {
+     "label": "Nachzahlen",
+     "approval": -2,
+     "ind": {
+      "haushalt": -8,
+      "wirtschaft": 3
+     },
+     "policy": {
+      "buildFactor": 0.97
+     },
+     "reply": "Die Häuser werden fertig, das Budget nicht."
+    },
+    {
+     "label": "Projekt halbieren",
+     "approval": -3,
+     "ind": {
+      "haushalt": -2
+     },
+     "reply": "Nur die Hälfte wird gebaut. Viele Wartende gehen leer aus."
+    },
+    {
+     "label": "Vor Gericht gehen",
+     "chance": 0.45,
+     "approval": 2,
+     "ind": {
+      "haushalt": 2
+     },
+     "reply": "Das Gericht gibt der Stadt recht. Die Firmen müssen zum alten Preis bauen.",
+     "fail": {
+      "approval": -5,
+      "ind": {
+       "haushalt": -6
+      },
+      "reply": "Verloren. Jetzt kommen noch die Anwaltskosten dazu."
+     }
+    }
+   ]
+  },
+  {
+   "id": "grundsteuer",
+   "emoji": "🧾",
+   "levels": [
+    "kommunal"
+   ],
+   "role": "exec",
+   "title": "Loch in der Stadtkasse",
+   "text": "Der Haushalt von {stadt} ist im Minus. Der Kämmerer schlägt vor, die Grundsteuer zu erhöhen.",
+   "when": {
+    "indicatorBelow": {
+     "haushalt": 55
+    }
+   },
+   "options": [
+    {
+     "label": "Grundsteuer erhöhen",
+     "lean": [
+      -0.3,
+      0
+     ],
+     "approval": -5,
+     "ind": {
+      "haushalt": 9
+     },
+     "policy": {
+      "propertyTaxFactor": 1.15
+     },
+     "reply": "Die Grundsteuer steigt. Hausbesitzer und Mieter zahlen mehr, die Kasse erholt sich.",
+     "law": "Höhere Grundsteuer"
+    },
+    {
+     "label": "Sparen bei der Verwaltung",
+     "lean": [
+      0.5,
+      0
+     ],
+     "approval": 1,
+     "ind": {
+      "haushalt": 4,
+      "soziales": -2
+     },
+     "reply": "Die Ämter haben kürzere Öffnungszeiten. Die Wartezeiten werden länger."
+    },
+    {
+     "label": "Grundsteuer senken",
+     "lean": [
+      0.7,
+      -0.1
+     ],
+     "approval": 4,
+     "ind": {
+      "haushalt": -6,
+      "wirtschaft": 2
+     },
+     "policy": {
+      "propertyTaxFactor": 0.9
+     },
+     "reply": "Die Grundsteuer sinkt. Beliebt, aber das Loch wird größer.",
+     "law": "Niedrigere Grundsteuer"
+    }
+   ]
+  },
+  {
+   "id": "stadtfest",
+   "emoji": "🎡",
+   "levels": [
+    "kommunal"
+   ],
+   "role": "exec",
+   "title": "Das große Stadtfest",
+   "text": "Zum Stadtjubiläum soll es ein großes Fest geben. Die Frage ist nur, wie groß.",
+   "options": [
+    {
+     "label": "Riesig, mit Feuerwerk",
+     "approval": 5,
+     "fame": 3,
+     "ind": {
+      "haushalt": -4,
+      "umwelt": -1
+     },
+     "stats": {
+      "happiness": 3
+     },
+     "reply": "Ein Fest, von dem die ganze Region spricht. Du hältst die Eröffnungsrede."
+    },
+    {
+     "label": "Bescheiden",
+     "approval": 1,
+     "ind": {
+      "haushalt": -1
+     },
+     "reply": "Ein nettes Fest mit Blasmusik und Bratwurst."
+    },
+    {
+     "label": "Absagen, kein Geld",
+     "lean": [
+      0.4,
+      0
+     ],
+     "approval": -4,
+     "ind": {
+      "haushalt": 2
+     },
+     "reply": "Die Absage kommt schlecht an. Ein Spaßvogel plakatiert dein Foto als „Festverhinderer“."
+    }
+   ]
+  },
+  {
+   "id": "polizeiwache",
+   "emoji": "🚓",
+   "levels": [
+    "kommunal",
+    "land"
+   ],
+   "role": "exec",
+   "title": "Unsicherheit im Bahnhofsviertel",
+   "text": "Nach mehreren Überfällen fühlen sich viele im Bahnhofsviertel nicht mehr sicher.",
+   "options": [
+    {
+     "label": "Mehr Polizei und Kameras",
+     "lean": [
+      0.2,
+      -0.6
+     ],
+     "approval": 4,
+     "ind": {
+      "sicherheit": 7,
+      "haushalt": -3
+     },
+     "policy": {
+      "policeFactor": 1.12
+     },
+     "reply": "Mehr Streifen, mehr Kameras. Die Zahl der Überfälle sinkt.",
+     "law": "Sicherheitspaket"
+    },
+    {
+     "label": "Sozialarbeit und Licht",
+     "lean": [
+      -0.5,
+      0.5
+     ],
+     "approval": 1,
+     "ind": {
+      "soziales": 5,
+      "sicherheit": 3,
+      "haushalt": -2
+     },
+     "reply": "Streetworker und bessere Beleuchtung. Langsam wird es ruhiger."
+    },
+    {
+     "label": "Abwarten",
+     "approval": -4,
+     "ind": {
+      "sicherheit": -3
+     },
+     "reply": "Die Lokalzeitung titelt: „Wo ist eigentlich die Politik?“"
+    }
+   ]
+  },
+  {
+   "id": "industriegebiet",
+   "emoji": "🏭",
+   "levels": [
+    "kommunal",
+    "land"
+   ],
+   "role": "exec",
+   "title": "Ein Konzern will kommen",
+   "text": "Ein großer Hersteller will ein Werk bauen: 2.000 Arbeitsplätze, aber auf einer Wiese, auf der seltene Vögel brüten.",
+   "options": [
+    {
+     "label": "Ansiedeln, mit Auflagen",
+     "lean": [
+      0.4,
+      0
+     ],
+     "approval": 4,
+     "ind": {
+      "wirtschaft": 9,
+      "umwelt": -6,
+      "haushalt": 4
+     },
+     "reply": "Das Werk kommt. Die Gewerbesteuer sprudelt, der Naturschutzbund klagt.",
+     "law": "Werksansiedlung"
+    },
+    {
+     "label": "Ablehnen",
+     "lean": [
+      -0.2,
+      0.6
+     ],
+     "approval": -3,
+     "ind": {
+      "umwelt": 3,
+      "wirtschaft": -3
+     },
+     "reply": "Der Konzern baut im Nachbarort. Die Vögel bleiben."
+    },
+    {
+     "label": "Anderen Standort anbieten",
+     "chance": 0.55,
+     "approval": 5,
+     "ind": {
+      "wirtschaft": 7,
+      "umwelt": -1
+     },
+     "reply": "Der Konzern nimmt die alte Industriebrache. Alle sind zufrieden.",
+     "fail": {
+      "approval": -2,
+      "ind": {
+       "wirtschaft": -2
+      },
+      "reply": "Der Konzern winkt ab und geht ganz woanders hin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kita",
+   "emoji": "🧸",
+   "levels": [
+    "kommunal",
+    "land"
+   ],
+   "role": "exec",
+   "title": "Zu wenig Kitaplätze",
+   "text": "Hunderte Familien in {stadt} warten auf einen Kitaplatz.",
+   "options": [
+    {
+     "label": "Kitas bauen, Gebühren frei",
+     "lean": [
+      -0.5,
+      0.3
+     ],
+     "approval": 6,
+     "ind": {
+      "soziales": 7,
+      "haushalt": -7
+     },
+     "reply": "Neue Kitas, keine Gebühren. Junge Familien lieben dich.",
+     "law": "Gebührenfreie Kita"
+    },
+    {
+     "label": "Kitas bauen, Gebühren bleiben",
+     "approval": 3,
+     "ind": {
+      "soziales": 4,
+      "haushalt": -3
+     },
+     "reply": "Mehr Plätze, gleiche Preise. Ein solider Schritt."
+    },
+    {
+     "label": "Private Träger holen",
+     "lean": [
+      0.6,
+      0
+     ],
+     "approval": 0,
+     "ind": {
+      "soziales": 2,
+      "wirtschaft": 1
+     },
+     "reply": "Private Kitas eröffnen. Gut für alle, die sie sich leisten können."
+    }
+   ]
+  },
+  {
+   "id": "stadion",
+   "emoji": "🏟️",
+   "levels": [
+    "kommunal"
+   ],
+   "role": "exec",
+   "when": {
+    "citysize": [
+     "grossstadt",
+     "metropole"
+    ]
+   },
+   "title": "Ein neues Stadion",
+   "text": "Der örtliche Fußballverein will ein neues Stadion. Die Stadt soll die Hälfte zahlen.",
+   "options": [
+    {
+     "label": "Mitfinanzieren",
+     "approval": 4,
+     "fame": 3,
+     "ind": {
+      "haushalt": -8,
+      "wirtschaft": 3
+     },
+     "reply": "Das Stadion wird gebaut. Bei der Eröffnung skandieren 40.000 Fans deinen Namen. Fast.",
+     "law": "Stadionneubau",
+     "follow": {
+      "issue": "baustelle",
+      "inYears": 2
+     }
+    },
+    {
+     "label": "Nur das Grundstück geben",
+     "approval": 2,
+     "ind": {
+      "haushalt": -2,
+      "wirtschaft": 1
+     },
+     "reply": "Der Verein baut selbst, kleiner als geplant."
+    },
+    {
+     "label": "Nein, die Stadt hat andere Sorgen",
+     "lean": [
+      0.3,
+      0
+     ],
+     "approval": -3,
+     "ind": {
+      "haushalt": 1
+     },
+     "reply": "Die Fankurve zeigt ein wenig schmeichelhaftes Banner über dich."
+    }
+   ]
+  },
+  {
+   "id": "nahverkehr",
+   "emoji": "🚋",
+   "levels": [
+    "kommunal",
+    "land"
+   ],
+   "role": "exec",
+   "title": "Bus und Bahn",
+   "text": "Der Nahverkehr ist teuer und unzuverlässig. Was soll passieren?",
+   "options": [
+    {
+     "label": "Ticket fürs halbe Geld",
+     "lean": [
+      -0.5,
+      0.4
+     ],
+     "approval": 6,
+     "ind": {
+      "umwelt": 4,
+      "soziales": 3,
+      "haushalt": -6
+     },
+     "reply": "Busse und Bahnen sind voll wie nie.",
+     "law": "Günstiges Nahverkehrsticket"
+    },
+    {
+     "label": "Takt verdichten",
+     "approval": 3,
+     "ind": {
+      "umwelt": 3,
+      "wirtschaft": 2,
+      "haushalt": -4
+     },
+     "reply": "Alle zehn Minuten eine Bahn. Pendler sind zufrieden."
+    },
+    {
+     "label": "Linien streichen",
+     "lean": [
+      0.6,
+      0
+     ],
+     "approval": -5,
+     "ind": {
+      "haushalt": 5,
+      "umwelt": -3
+     },
+     "reply": "Wer auf dem Land wohnt, steht jetzt öfter an der leeren Haltestelle."
+    }
+   ]
+  },
+  {
+   "id": "fluechtlinge",
+   "emoji": "🧳",
+   "levels": [
+    "kommunal",
+    "land",
+    "bund"
+   ],
+   "role": "exec",
+   "title": "Neue Unterkünfte",
+   "text": "Hunderte Geflüchtete müssen untergebracht werden. In der Bürgerversammlung wird es laut.",
+   "options": [
+    {
+     "label": "Unterkünfte und Integration",
+     "lean": [
+      -0.2,
+      0.7
+     ],
+     "approval": -2,
+     "ind": {
+      "soziales": 4,
+      "haushalt": -4
+     },
+     "reply": "Sprachkurse, Wohnungen, Patenschaften. Viele packen mit an, manche sind wütend."
+    },
+    {
+     "label": "Nur das Nötigste",
+     "lean": [
+      0.2,
+      -0.5
+     ],
+     "approval": 1,
+     "ind": {
+      "haushalt": -1,
+      "soziales": -2
+     },
+     "reply": "Container am Stadtrand. Es funktioniert, irgendwie."
+    },
+    {
+     "label": "Bürgerrat einberufen",
+     "approval": 2,
+     "fame": 1,
+     "ind": {
+      "soziales": 2,
+      "haushalt": -2
+     },
+     "reply": "Am runden Tisch kühlen die Gemüter ab. Ein Kompromiss steht."
+    }
+   ]
+  },
+  {
+   "id": "schulreform",
+   "emoji": "🎓",
+   "levels": [
+    "land"
+   ],
+   "role": "exec",
+   "title": "Schulreform",
+   "text": "Lehrkräfte fehlen, die Ergebnisse sinken. {land} braucht eine Bildungsoffensive.",
+   "options": [
+    {
+     "label": "Mehr Lehrkräfte, kleinere Klassen",
+     "lean": [
+      -0.3,
+      0.2
+     ],
+     "approval": 5,
+     "ind": {
+      "soziales": 5,
+      "haushalt": -7
+     },
+     "reply": "Tausende neue Stellen. In ein paar Jahren soll man den Unterschied sehen.",
+     "law": "Bildungsoffensive"
+    },
+    {
+     "label": "Digitalisierung zuerst",
+     "lean": [
+      0.3,
+      0.3
+     ],
+     "approval": 2,
+     "ind": {
+      "wirtschaft": 3,
+      "haushalt": -4
+     },
+     "reply": "Tablets für alle. Das WLAN reicht nur für die Hälfte."
+    },
+    {
+     "label": "Leistungstests verschärfen",
+     "lean": [
+      0.3,
+      -0.4
+     ],
+     "approval": -2,
+     "ind": {
+      "soziales": -2
+     },
+     "reply": "Strengere Prüfungen. Eltern- und Schülervertreter sind auf den Barrikaden."
+    }
+   ]
+  },
+  {
+   "id": "studiengebuehren",
+   "emoji": "🏫",
+   "levels": [
+    "land"
+   ],
+   "role": "exec",
+   "title": "Studiengebühren?",
+   "text": "Die Hochschulen in {land} sind klamm. Sollen Studierende zahlen?",
+   "options": [
+    {
+     "label": "Gebühren einführen",
+     "lean": [
+      0.6,
+      -0.1
+     ],
+     "approval": -6,
+     "ind": {
+      "haushalt": 6,
+      "soziales": -4
+     },
+     "reply": "Die Gebühren kommen. Studierende besetzen den Hörsaal.",
+     "law": "Studiengebühren"
+    },
+    {
+     "label": "Mehr Geld aus dem Haushalt",
+     "lean": [
+      -0.4,
+      0.2
+     ],
+     "approval": 3,
+     "ind": {
+      "haushalt": -6,
+      "soziales": 3
+     },
+     "reply": "Die Unis bekommen mehr Geld. Der Finanzminister seufzt."
+    },
+    {
+     "label": "Kooperation mit der Wirtschaft",
+     "lean": [
+      0.4,
+      0
+     ],
+     "approval": 1,
+     "ind": {
+      "wirtschaft": 3,
+      "haushalt": -1
+     },
+     "reply": "Stiftungsprofessuren werden eingerichtet. Kritiker sprechen von Käuflichkeit."
+    }
+   ]
+  },
+  {
+   "id": "flughafen",
+   "emoji": "✈️",
+   "levels": [
+    "land"
+   ],
+   "role": "exec",
+   "title": "Der Flughafen",
+   "text": "Der neue Flughafen von {land} ist Jahre zu spät. Die Bauleitung sagt: noch ein Jahr, versprochen.",
+   "options": [
+    {
+     "label": "Neue Bauleitung, mehr Geld",
+     "chance": 0.55,
+     "approval": 4,
+     "fame": 3,
+     "ind": {
+      "haushalt": -6,
+      "wirtschaft": 6
+     },
+     "reply": "Der Flughafen eröffnet tatsächlich! Du schneidest das Band durch.",
+     "fail": {
+      "approval": -6,
+      "ind": {
+       "haushalt": -8
+      },
+      "reply": "Wieder verschoben. Satiresendungen haben ein neues Lieblingsthema."
+     }
+    },
+    {
+     "label": "Projekt einfrieren",
+     "lean": [
+      0.3,
+      0.2
+     ],
+     "approval": -2,
+     "ind": {
+      "haushalt": 3,
+      "wirtschaft": -3
+     },
+     "reply": "Das Projekt ruht. Eine Bauruine mehr."
+    },
+    {
+     "label": "Untersuchungsausschuss",
+     "approval": 2,
+     "fame": 2,
+     "partyRank": -2,
+     "reply": "Der Ausschuss findet viel Schlamperei. Auch in deiner Partei."
+    }
+   ]
+  },
+  {
+   "id": "windkraft",
+   "emoji": "🌬️",
+   "levels": [
+    "land",
+    "bund"
+   ],
+   "role": "exec",
+   "title": "Windräder",
+   "text": "Für die Energiewende braucht es mehr Windräder. Aber niemand will sie vor der eigenen Haustür.",
+   "options": [
+    {
+     "label": "Abstandsregeln lockern",
+     "lean": [
+      -0.1,
+      0.6
+     ],
+     "approval": -2,
+     "ind": {
+      "umwelt": 8,
+      "wirtschaft": 2
+     },
+     "reply": "Überall entstehen Windparks. Bürgerinitiativen gründen sich im Wochentakt.",
+     "law": "Windkraftgesetz"
+    },
+    {
+     "label": "Bürger finanziell beteiligen",
+     "approval": 3,
+     "ind": {
+      "umwelt": 5,
+      "haushalt": -2
+     },
+     "reply": "Wer ein Windrad in Sichtweite hat, bekommt Geld. Plötzlich sind viele dafür."
+    },
+    {
+     "label": "Lieber Gaskraftwerke",
+     "lean": [
+      0.4,
+      -0.3
+     ],
+     "approval": 1,
+     "ind": {
+      "umwelt": -6,
+      "wirtschaft": 3
+     },
+     "reply": "Neue Gaskraftwerke. Der Strom fließt, die Klimabilanz leidet."
+    }
+   ]
+  },
+  {
+   "id": "steuerreform",
+   "emoji": "💶",
+   "levels": [
+    "bund"
+   ],
+   "role": "exec",
+   "ministry": "finanzen",
+   "title": "Große Steuerreform",
+   "text": "Alle reden über Steuern. Jetzt liegt es an dir, wohin es geht.",
+   "options": [
+    {
+     "label": "Steuern für alle senken",
+     "lean": [
+      0.8,
+      0
+     ],
+     "approval": 6,
+     "ind": {
+      "haushalt": -9,
+      "wirtschaft": 5
+     },
+     "policy": {
+      "taxFactor": 0.95
+     },
+     "reply": "Alle haben mehr Netto. Der Haushalt hat weniger von allem.",
+     "law": "Steuersenkung"
+    },
+    {
+     "label": "Reiche stärker besteuern",
+     "lean": [
+      -0.8,
+      0.2
+     ],
+     "approval": 3,
+     "ind": {
+      "haushalt": 7,
+      "soziales": 4,
+      "wirtschaft": -3
+     },
+     "policy": {
+      "taxFactor": 1.03
+     },
+     "reply": "Höhere Steuern für Spitzenverdiener. Ein paar Unternehmer drohen mit Wegzug.",
+     "law": "Reichensteuer"
+    },
+    {
+     "label": "Vereinfachen, aufkommensneutral",
+     "lean": [
+      0.2,
+      0.1
+     ],
+     "approval": 2,
+     "fame": 2,
+     "ind": {
+      "wirtschaft": 2
+     },
+     "reply": "Die Steuererklärung passt jetzt auf einen Bierdeckel. Fast."
+    }
+   ]
+  },
+  {
+   "id": "rente",
+   "emoji": "👵",
+   "levels": [
+    "bund"
+   ],
+   "role": "exec",
+   "ministry": "arbeit",
+   "title": "Die Rente",
+   "text": "Immer mehr Ältere, immer weniger Junge. Die Rentenkasse wird knapp.",
+   "options": [
+    {
+     "label": "Rentenalter anheben",
+     "lean": [
+      0.5,
+      0
+     ],
+     "approval": -8,
+     "ind": {
+      "haushalt": 8
+     },
+     "reply": "Länger arbeiten. Die Gewerkschaften rufen zum Generalstreik.",
+     "law": "Rente mit 69"
+    },
+    {
+     "label": "Beiträge erhöhen",
+     "lean": [
+      -0.3,
+      0
+     ],
+     "approval": -3,
+     "ind": {
+      "haushalt": 4,
+      "wirtschaft": -2
+     },
+     "policy": {
+      "taxFactor": 1.02
+     },
+     "reply": "Die Beiträge steigen. Weniger Netto, aber die Rente ist sicher. Vorerst."
+    },
+    {
+     "label": "Aktienrente aufbauen",
+     "lean": [
+      0.6,
+      0.2
+     ],
+     "approval": 1,
+     "ind": {
+      "haushalt": -3,
+      "wirtschaft": 3
+     },
+     "reply": "Ein Staatsfonds investiert für die Rente. Ob das klappt, weiß man in 30 Jahren.",
+     "law": "Aktienrente"
+    }
+   ]
+  },
+  {
+   "id": "mindestlohn",
+   "emoji": "🧰",
+   "levels": [
+    "bund"
+   ],
+   "role": "exec",
+   "ministry": "arbeit",
+   "title": "Mindestlohn",
+   "text": "Die Gewerkschaften fordern einen deutlich höheren Mindestlohn.",
+   "options": [
+    {
+     "label": "Kräftig erhöhen",
+     "lean": [
+      -0.7,
+      0.1
+     ],
+     "approval": 6,
+     "ind": {
+      "soziales": 6,
+      "wirtschaft": -3
+     },
+     "reply": "Millionen bekommen mehr Lohn. Manche kleine Betriebe stöhnen.",
+     "law": "Höherer Mindestlohn"
+    },
+    {
+     "label": "Moderat erhöhen",
+     "approval": 2,
+     "ind": {
+      "soziales": 2
+     },
+     "reply": "Ein Kompromiss. Niemand jubelt, niemand protestiert."
+    },
+    {
+     "label": "Einfrieren",
+     "lean": [
+      0.7,
+      0
+     ],
+     "approval": -5,
+     "ind": {
+      "wirtschaft": 2,
+      "soziales": -4
+     },
+     "reply": "Der Mindestlohn bleibt. Die Gewerkschaften nennen dich „kalt wie ein Kühlhaus“."
+    }
+   ]
+  },
+  {
+   "id": "klimagesetz",
+   "emoji": "🌍",
+   "levels": [
+    "bund"
+   ],
+   "role": "exec",
+   "ministry": "umwelt",
+   "title": "Klimaschutzgesetz",
+   "text": "Die Klimaziele werden verfehlt. Junge Menschen demonstrieren jeden Freitag.",
+   "options": [
+    {
+     "label": "Ehrgeiziges Klimagesetz",
+     "lean": [
+      -0.2,
+      0.7
+     ],
+     "approval": 1,
+     "ind": {
+      "umwelt": 10,
+      "wirtschaft": -4,
+      "haushalt": -3
+     },
+     "reply": "Das Gesetz ist streng. Die Industrie klagt, die Jugend applaudiert.",
+     "law": "Klimaschutzgesetz"
+    },
+    {
+     "label": "CO₂-Preis mit Klimageld",
+     "lean": [
+      0.2,
+      0.4
+     ],
+     "approval": 3,
+     "ind": {
+      "umwelt": 6,
+      "soziales": 2
+     },
+     "reply": "Wer wenig CO₂ verbraucht, bekommt am Ende Geld zurück. Ein kluger Kompromiss.",
+     "law": "Klimageld"
+    },
+    {
+     "label": "Ziele verschieben",
+     "lean": [
+      0.4,
+      -0.4
+     ],
+     "approval": -2,
+     "ind": {
+      "umwelt": -6,
+      "wirtschaft": 2
+     },
+     "reply": "Die Ziele rutschen nach hinten. Das Verfassungsgericht schaut schon genau hin."
+    }
+   ]
+  },
+  {
+   "id": "gesundheitsreform",
+   "emoji": "🏥",
+   "levels": [
+    "bund"
+   ],
+   "role": "exec",
+   "ministry": "gesundheit",
+   "title": "Krankenhäuser in Not",
+   "text": "Kleine Krankenhäuser schreiben rote Zahlen, Pflegekräfte kündigen.",
+   "options": [
+    {
+     "label": "Pflege besser bezahlen",
+     "lean": [
+      -0.5,
+      0.2
+     ],
+     "approval": 7,
+     "ind": {
+      "soziales": 6,
+      "haushalt": -7
+     },
+     "reply": "Pflegekräfte verdienen deutlich mehr. Einige kommen in den Beruf zurück.",
+     "law": "Pflegereform"
+    },
+    {
+     "label": "Kliniken zusammenlegen",
+     "lean": [
+      0.5,
+      0
+     ],
+     "approval": -4,
+     "ind": {
+      "haushalt": 5,
+      "soziales": -3
+     },
+     "reply": "Weniger, aber größere Kliniken. Auf dem Land wird der Weg weiter."
+    },
+    {
+     "label": "Kommission einsetzen",
+     "approval": 0,
+     "fame": 1,
+     "reply": "Eine Kommission soll bis nächstes Jahr Vorschläge machen. Ein Klassiker."
+    }
+   ]
+  },
+  {
+   "id": "polizeigesetz",
+   "emoji": "🛡️",
+   "levels": [
+    "bund",
+    "land"
+   ],
+   "role": "exec",
+   "ministry": "inneres",
+   "title": "Mehr Befugnisse für die Polizei?",
+   "text": "Nach einer Anschlagsserie fordern viele mehr Überwachung.",
+   "options": [
+    {
+     "label": "Befugnisse ausweiten",
+     "lean": [
+      0.3,
+      -0.7
+     ],
+     "approval": 3,
+     "ind": {
+      "sicherheit": 8,
+      "soziales": -2
+     },
+     "policy": {
+      "policeFactor": 1.15
+     },
+     "reply": "Mehr Kameras, mehr Befugnisse. Datenschützer ziehen vor Gericht.",
+     "law": "Neues Polizeigesetz"
+    },
+    {
+     "label": "Mehr Personal, gleiche Regeln",
+     "approval": 3,
+     "ind": {
+      "sicherheit": 5,
+      "haushalt": -4
+     },
+     "policy": {
+      "policeFactor": 1.06
+     },
+     "reply": "Tausende neue Stellen bei der Polizei."
+    },
+    {
+     "label": "Prävention stärken",
+     "lean": [
+      -0.4,
+      0.5
+     ],
+     "approval": -1,
+     "ind": {
+      "soziales": 4,
+      "sicherheit": 2
+     },
+     "reply": "Aussteigerprogramme und Jugendarbeit. Wirkt langsam, aber nachhaltig."
+    }
+   ]
+  },
+  {
+   "id": "infrastruktur",
+   "emoji": "🚆",
+   "levels": [
+    "bund"
+   ],
+   "role": "exec",
+   "ministry": "verkehr",
+   "title": "Marode Brücken",
+   "text": "Hunderte Brücken müssen saniert werden. Die Bahn ist ständig zu spät.",
+   "options": [
+    {
+     "label": "Milliarden-Investitionspaket",
+     "lean": [
+      -0.3,
+      0
+     ],
+     "approval": 4,
+     "ind": {
+      "wirtschaft": 6,
+      "haushalt": -8
+     },
+     "reply": "Überall Baustellen. Erst wird es schlimmer, dann besser.",
+     "law": "Infrastrukturpaket"
+    },
+    {
+     "label": "Maut für alle",
+     "lean": [
+      0.3,
+      0.1
+     ],
+     "approval": -6,
+     "ind": {
+      "haushalt": 6,
+      "umwelt": 2
+     },
+     "reply": "Die Maut kommt. Autofahrerverbände toben.",
+     "law": "Pkw-Maut"
+    },
+    {
+     "label": "Private Investoren",
+     "chance": 0.5,
+     "lean": [
+      0.7,
+      0
+     ],
+     "approval": 1,
+     "ind": {
+      "wirtschaft": 4
+     },
+     "reply": "Ein Fonds finanziert neue Strecken. Die Ticketpreise steigen ein bisschen.",
+     "fail": {
+      "approval": -4,
+      "ind": {
+       "haushalt": -5
+      },
+      "reply": "Das Investorenmodell platzt. Am Ende zahlt doch der Staat, nur teurer."
+     }
+    }
+   ]
+  },
+  {
+   "id": "auslandseinsatz",
+   "emoji": "🌐",
+   "levels": [
+    "bund"
+   ],
+   "role": "exec",
+   "ministry": "aeusseres",
+   "title": "Krise im Ausland",
+   "text": "In einem fernen Land eskaliert ein Konflikt. Verbündete bitten um Unterstützung.",
+   "options": [
+    {
+     "label": "Diplomatisch vermitteln",
+     "chance": 0.4,
+     "approval": 3,
+     "fame": 6,
+     "reply": "Deine Vermittlung bringt einen Waffenstillstand. Die Welt schaut auf dich.",
+     "fail": {
+      "approval": 0,
+      "fame": 2,
+      "reply": "Die Gespräche scheitern. Immerhin hast du es versucht."
+     }
+    },
+    {
+     "label": "Hilfsgüter schicken",
+     "lean": [
+      -0.2,
+      0.4
+     ],
+     "approval": 2,
+     "ind": {
+      "haushalt": -2
+     },
+     "reply": "Flugzeuge mit Medikamenten und Zelten heben ab."
+    },
+    {
+     "label": "Sich raushalten",
+     "lean": [
+      0.1,
+      -0.5
+     ],
+     "approval": -1,
+     "fame": -1,
+     "reply": "Die Verbündeten sind verstimmt. Zuhause interessiert es kaum jemanden."
+    }
+   ]
+  },
+  {
+   "id": "digital",
+   "emoji": "📶",
+   "levels": [
+    "bund",
+    "land"
+   ],
+   "role": "exec",
+   "ministry": "wirtschaft",
+   "title": "Funklöcher",
+   "text": "Auf dem Land bricht jedes Telefonat ab. Firmen wandern ab.",
+   "options": [
+    {
+     "label": "Staatlicher Netzausbau",
+     "lean": [
+      -0.3,
+      0
+     ],
+     "approval": 4,
+     "ind": {
+      "wirtschaft": 6,
+      "haushalt": -6
+     },
+     "reply": "Glasfaser bis ins letzte Dorf. Endlich.",
+     "law": "Glasfaser für alle"
+    },
+    {
+     "label": "Anbieter verpflichten",
+     "approval": 3,
+     "ind": {
+      "wirtschaft": 3
+     },
+     "reply": "Die Mobilfunkanbieter müssen nachrüsten. Sie tun es. Langsam."
+    },
+    {
+     "label": "Dem Markt überlassen",
+     "lean": [
+      0.7,
+      0
+     ],
+     "approval": -3,
+     "ind": {
+      "wirtschaft": -1
+     },
+     "reply": "Nichts passiert. Die Funklöcher bleiben."
+    }
+   ]
+  },
+  {
+   "id": "justizreform",
+   "emoji": "⚖️",
+   "levels": [
+    "bund"
+   ],
+   "role": "exec",
+   "ministry": "justiz",
+   "title": "Überlastete Gerichte",
+   "text": "Verfahren dauern Jahre, Verdächtige kommen frei, weil Fristen ablaufen.",
+   "options": [
+    {
+     "label": "Mehr Richterstellen",
+     "approval": 3,
+     "ind": {
+      "sicherheit": 4,
+      "haushalt": -4
+     },
+     "policy": {
+      "policeFactor": 1.05
+     },
+     "reply": "Neue Stellen, kürzere Verfahren.",
+     "law": "Justizoffensive"
+    },
+    {
+     "label": "Strafen verschärfen",
+     "lean": [
+      0.2,
+      -0.6
+     ],
+     "approval": 2,
+     "ind": {
+      "sicherheit": 3,
+      "soziales": -2
+     },
+     "reply": "Härtere Strafen. Die Gefängnisse werden voll."
+    },
+    {
+     "label": "Kleinkram entkriminalisieren",
+     "lean": [
+      0.2,
+      0.7
+     ],
+     "approval": -1,
+     "ind": {
+      "sicherheit": 1,
+      "haushalt": 2
+     },
+     "reply": "Schwarzfahren ist jetzt nur noch eine Ordnungswidrigkeit. Die Gerichte atmen auf."
+    }
+   ]
+  },
+  {
+   "id": "haushaltskrise",
+   "emoji": "📉",
+   "levels": [
+    "kommunal",
+    "land",
+    "bund"
+   ],
+   "role": "exec",
+   "title": "Haushaltskrise",
+   "text": "Die Kassen sind leer. Die Rating-Agenturen werden nervös.",
+   "when": {
+    "indicatorBelow": {
+     "haushalt": 30
+    }
+   },
+   "weight": 3,
+   "options": [
+    {
+     "label": "Harter Sparkurs",
+     "lean": [
+      0.6,
+      0
+     ],
+     "approval": -7,
+     "ind": {
+      "haushalt": 12,
+      "soziales": -6,
+      "wirtschaft": -2
+     },
+     "reply": "Überall wird gekürzt. Es tut weh, aber die Zahlen werden besser."
+    },
+    {
+     "label": "Steuern erhöhen",
+     "lean": [
+      -0.6,
+      0
+     ],
+     "approval": -5,
+     "ind": {
+      "haushalt": 10,
+      "wirtschaft": -3
+     },
+     "policy": {
+      "taxFactor": 1.02
+     },
+     "reply": "Höhere Steuern. Niemand freut sich, aber die Lücke schließt sich."
+    },
+    {
+     "label": "Neue Schulden",
+     "lean": [
+      -0.2,
+      0
+     ],
+     "approval": 1,
+     "ind": {
+      "haushalt": -4,
+      "wirtschaft": 2
+     },
+     "reply": "Neue Kredite. Das Problem wird vertagt."
+    }
+   ]
+  },
+  {
+   "id": "boom",
+   "emoji": "📈",
+   "levels": [
+    "kommunal",
+    "land",
+    "bund"
+   ],
+   "role": "exec",
+   "title": "Unerwartete Mehreinnahmen",
+   "text": "Die Wirtschaft brummt, die Steuereinnahmen übertreffen alle Prognosen.",
+   "when": {
+    "indicatorAbove": {
+     "wirtschaft": 60
+    }
+   },
+   "options": [
+    {
+     "label": "Schulden tilgen",
+     "lean": [
+      0.5,
+      0
+     ],
+     "approval": 0,
+     "ind": {
+      "haushalt": 8
+     },
+     "reply": "Vorbildlich. Nur bei der nächsten Wahl erinnert sich keiner daran."
+    },
+    {
+     "label": "Entlastung für alle",
+     "lean": [
+      0.3,
+      0
+     ],
+     "approval": 6,
+     "ind": {
+      "haushalt": 2
+     },
+     "policy": {
+      "taxFactor": 0.98
+     },
+     "reply": "Eine Steuerentlastung zum Jahresende. Sehr beliebt."
+    },
+    {
+     "label": "In Schulen und Kliniken investieren",
+     "lean": [
+      -0.4,
+      0.2
+     ],
+     "approval": 4,
+     "ind": {
+      "soziales": 6
+     },
+     "reply": "Neue Turnhallen, neue OP-Säle. Man sieht, wo das Geld hinfließt."
+    }
+   ]
+  },
+  {
+   "id": "gnadengesuch",
+   "emoji": "🕊️",
+   "levels": [
+    "staat"
+   ],
+   "role": "ceremonial",
+   "title": "Ein Gnadengesuch",
+   "text": "Ein verurteilter Aktivist bittet dich um Begnadigung. Das Land ist gespalten.",
+   "options": [
+    {
+     "label": "Begnadigen",
+     "lean": [
+      -0.2,
+      0.6
+     ],
+     "approval": -2,
+     "fame": 3,
+     "reply": "Du begnadigst ihn. Die eine Hälfte des Landes jubelt, die andere tobt."
+    },
+    {
+     "label": "Ablehnen",
+     "lean": [
+      0.2,
+      -0.4
+     ],
+     "approval": 1,
+     "reply": "Du lehnst ab. Recht bleibt Recht."
+    },
+    {
+     "label": "Zur Versöhnung aufrufen",
+     "approval": 3,
+     "fame": 2,
+     "reply": "Deine Rede zur Versöhnung wird millionenfach geteilt."
+    }
+   ]
+  },
+  {
+   "id": "gesetzpruefen",
+   "emoji": "✍️",
+   "levels": [
+    "staat"
+   ],
+   "role": "ceremonial",
+   "title": "Ein umstrittenes Gesetz",
+   "text": "Das Parlament hat ein Gesetz beschlossen, das viele für verfassungswidrig halten. Unterschreibst du?",
+   "options": [
+    {
+     "label": "Unterschreiben",
+     "approval": -1,
+     "partyRank": 2,
+     "reply": "Du unterschreibst. Das Verfassungsgericht wird sich trotzdem damit befassen."
+    },
+    {
+     "label": "Nicht unterschreiben",
+     "approval": 3,
+     "fame": 4,
+     "partyRank": -3,
+     "reply": "Du stoppst das Gesetz. Ein seltener Schritt, der Schlagzeilen macht."
+    },
+    {
+     "label": "Mit Bedenken unterschreiben",
+     "approval": 1,
+     "fame": 1,
+     "reply": "Du unterschreibst, mahnst aber Nachbesserungen an. Diplomatisch."
+    }
+   ]
+  },
+  {
+   "id": "staatsbesuch",
+   "emoji": "🤝",
+   "levels": [
+    "staat",
+    "bund"
+   ],
+   "role": "exec",
+   "title": "Staatsbesuch",
+   "text": "Ein Staatsoberhaupt mit zweifelhaftem Ruf kommt zu Besuch. Wichtige Handelsverträge stehen an.",
+   "options": [
+    {
+     "label": "Roter Teppich, Verträge unterschreiben",
+     "lean": [
+      0.5,
+      -0.2
+     ],
+     "approval": -2,
+     "ind": {
+      "wirtschaft": 5
+     },
+     "reply": "Milliardenaufträge für die heimische Industrie. Menschenrechtler sind empört."
+    },
+    {
+     "label": "Menschenrechte offen ansprechen",
+     "lean": [
+      -0.1,
+      0.6
+     ],
+     "approval": 4,
+     "fame": 3,
+     "ind": {
+      "wirtschaft": -1
+     },
+     "reply": "Die Pressekonferenz wird frostig. Zu Hause bekommst du viel Respekt."
+    },
+    {
+     "label": "Besuch kurzfristig absagen",
+     "approval": 1,
+     "fame": 2,
+     "ind": {
+      "wirtschaft": -3
+     },
+     "reply": "Ein diplomatischer Eklat. Die Handelsverträge liegen auf Eis."
+    }
+   ]
+  },
+  {
+   "id": "katastrophe",
+   "emoji": "🌊",
+   "levels": [
+    "kommunal",
+    "land",
+    "bund",
+    "staat"
+   ],
+   "role": "any",
+   "weight": 0.6,
+   "title": "Hochwasser",
+   "text": "Nach tagelangem Regen stehen ganze Straßenzüge unter Wasser.",
+   "options": [
+    {
+     "label": "In Gummistiefeln hinfahren",
+     "approval": 4,
+     "fame": 4,
+     "stats": {
+      "health": -1
+     },
+     "reply": "Die Bilder von dir im Schlamm gehen durchs Land. Die Menschen fühlen sich gesehen."
+    },
+    {
+     "label": "Schnelle Soforthilfe",
+     "approval": 6,
+     "ind": {
+      "haushalt": -5,
+      "soziales": 3
+     },
+     "reply": "Das Geld kommt unbürokratisch an. Selten so viel Lob bekommen."
+    },
+    {
+     "label": "Erst mal Urlaub zu Ende machen",
+     "approval": -12,
+     "fame": 5,
+     "reply": "Ein Foto von dir am Strand macht die Runde. Ein Desaster."
+    }
+   ]
+  },
+  {
+   "id": "abstimmung_haushalt",
+   "emoji": "🗳️",
+   "levels": [
+    "kommunal",
+    "land",
+    "bund"
+   ],
+   "role": "leg",
+   "title": "Abstimmung über den Haushalt",
+   "text": "Der neue Haushalt steht zur Abstimmung. Deine Fraktion erwartet Zustimmung, aber er kürzt bei Projekten in deinem Wahlkreis.",
+   "options": [
+    {
+     "label": "Mit der Fraktion stimmen",
+     "partyRank": 4,
+     "approval": -2,
+     "reply": "Du stimmst zu. Die Fraktionsspitze nickt dir anerkennend zu."
+    },
+    {
+     "label": "Dagegen stimmen",
+     "partyRank": -6,
+     "approval": 4,
+     "fame": 2,
+     "reply": "Du stimmst dagegen. Die Lokalpresse feiert dich, die Fraktion schneidet dich."
+    },
+    {
+     "label": "Nachverhandeln",
+     "check": "smarts",
+     "min": 55,
+     "partyRank": 2,
+     "approval": 3,
+     "reply": "Du holst Geld für deinen Wahlkreis heraus und stimmst zu. Meisterhaft.",
+     "fail": {
+      "partyRank": -2,
+      "approval": -1,
+      "reply": "Die Verhandlungen scheitern. Du stimmst am Ende doch zu, mit leeren Händen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "antrag",
+   "emoji": "📝",
+   "levels": [
+    "kommunal",
+    "land",
+    "bund"
+   ],
+   "role": "leg",
+   "title": "Ein eigener Antrag",
+   "text": "Du hast die Chance, einen eigenen Antrag einzubringen. Welches Thema?",
+   "options": [
+    {
+     "label": "Bezahlbares Wohnen",
+     "vote": true,
+     "lean": [
+      -0.5,
+      0.2
+     ],
+     "approval": 3,
+     "ind": {
+      "soziales": 3
+     },
+     "policy": {
+      "rentFactor": 0.97
+     },
+     "reply": "Dein Antrag wird angenommen. Dein Name steht unter einem Gesetz.",
+     "law": "Wohnraumgesetz",
+     "fail": {
+      "approval": 1,
+      "reply": "Der Antrag scheitert an der Mehrheit, aber du hast dich profiliert."
+     }
+    },
+    {
+     "label": "Steuern für Kleinbetriebe senken",
+     "vote": true,
+     "lean": [
+      0.6,
+      0
+     ],
+     "approval": 2,
+     "ind": {
+      "wirtschaft": 3,
+      "haushalt": -2
+     },
+     "reply": "Angenommen! Der Mittelstand bedankt sich mit einem Präsentkorb.",
+     "law": "Mittelstandsentlastung",
+     "fail": {
+      "approval": 1,
+      "reply": "Abgelehnt. Die Mehrheit sieht es anders."
+     }
+    },
+    {
+     "label": "Mehr Grünflächen",
+     "vote": true,
+     "lean": [
+      -0.1,
+      0.5
+     ],
+     "approval": 2,
+     "ind": {
+      "umwelt": 4
+     },
+     "reply": "Angenommen. Es wird gepflanzt.",
+     "law": "Grünflächenprogramm",
+     "fail": {
+      "approval": 1,
+      "reply": "Knapp abgelehnt."
+     }
+    }
+   ]
+  },
+  {
+   "id": "fraktionszwang",
+   "emoji": "🧭",
+   "levels": [
+    "land",
+    "bund"
+   ],
+   "role": "leg",
+   "title": "Gewissensfrage",
+   "text": "Bei einer ethischen Frage zur Sterbehilfe wird die Abstimmung freigegeben. Alle Augen sind auf dich gerichtet.",
+   "options": [
+    {
+     "label": "Für eine liberale Regelung",
+     "lean": [
+      0,
+      0.6
+     ],
+     "approval": 1,
+     "fame": 2,
+     "reply": "Du hältst eine bewegende Rede. Viele schreiben dir danach."
+    },
+    {
+     "label": "Für eine strenge Regelung",
+     "lean": [
+      0,
+      -0.6
+     ],
+     "approval": 1,
+     "fame": 2,
+     "reply": "Du argumentierst mit dem Schutz des Lebens. Respekt auch von der Gegenseite."
+    },
+    {
+     "label": "Enthalten",
+     "approval": -1,
+     "reply": "Du enthältst dich. Ein Kommentator nennt es „feige“."
+    }
+   ]
+  },
+  {
+   "id": "ausschuss",
+   "emoji": "🔍",
+   "levels": [
+    "land",
+    "bund"
+   ],
+   "role": "leg",
+   "title": "Untersuchungsausschuss",
+   "text": "Du darfst in einem Untersuchungsausschuss zu einer Affäre der Regierung Fragen stellen.",
+   "options": [
+    {
+     "label": "Scharf nachhaken",
+     "check": "smarts",
+     "min": 60,
+     "fame": 6,
+     "approval": 3,
+     "partyRank": 2,
+     "reply": "Deine Fragen bringen den Minister ins Schwitzen. Abends bist du in allen Nachrichten.",
+     "fail": {
+      "fame": 2,
+      "approval": -1,
+      "reply": "Du verhedderst dich in Akten. Der Minister lächelt."
+     }
+    },
+    {
+     "label": "Sachlich bleiben",
+     "fame": 2,
+     "approval": 1,
+     "reply": "Gründlich und fair. Fachleute loben deine Arbeit."
+    },
+    {
+     "label": "Die eigene Partei schonen",
+     "partyRank": 4,
+     "approval": -3,
+     "reply": "Du stellst nur harmlose Fragen. Die Opposition spricht von Vertuschung."
+    }
+   ]
+  },
+  {
+   "id": "seitenwechsel",
+   "emoji": "🎭",
+   "levels": [
+    "kommunal",
+    "land",
+    "bund"
+   ],
+   "role": "leg",
+   "title": "Ein unmoralisches Angebot",
+   "text": "Eine andere Fraktion bietet dir einen wichtigen Posten, wenn du zu ihr wechselst.",
+   "options": [
+    {
+     "label": "Ablehnen",
+     "partyRank": 5,
+     "reply": "Du bleibst. Deine Partei rechnet dir die Treue hoch an."
+    },
+    {
+     "label": "Wechseln",
+     "switchParty": true,
+     "fame": 4,
+     "approval": -4,
+     "reply": "Du wechselst die Fraktion. Ein politisches Erdbeben, zumindest im Ortsverband."
+    },
+    {
+     "label": "Öffentlich machen",
+     "fame": 3,
+     "partyRank": 3,
+     "approval": 2,
+     "reply": "Du machst das Angebot öffentlich. Die andere Fraktion ist blamiert."
+    }
+   ]
+  }
+ ],
+ "scandals": [
+  {
+   "id": "plagiat",
+   "emoji": "📚",
+   "title": "Plagiatsvorwurf",
+   "text": "Ein Blog behauptet, deine Doktorarbeit sei in großen Teilen abgeschrieben.",
+   "when": {
+    "minFame": 25,
+    "qual": [
+     "doktor"
+    ]
+   },
+   "once": true,
+   "options": [
+    {
+     "label": "Unabhängige Prüfung fordern",
+     "chance": 0.6,
+     "approval": 2,
+     "reply": "Die Prüfung entlastet dich. Ein paar Fußnoten fehlten, mehr nicht.",
+     "fail": {
+      "approval": -10,
+      "partyRank": -8,
+      "reply": "Die Uni entzieht dir den Titel. Peinlich.",
+      "loseDoctor": true
+     }
+    },
+    {
+     "label": "Alles abstreiten",
+     "chance": 0.35,
+     "approval": 0,
+     "reply": "Der Vorwurf verläuft im Sand.",
+     "fail": {
+      "approval": -15,
+      "partyRank": -12,
+      "reply": "Es wird immer schlimmer. Neue Stellen tauchen jeden Tag auf.",
+      "loseDoctor": true
+     }
+    },
+    {
+     "label": "Den Titel freiwillig abgeben",
+     "approval": -4,
+     "fame": 2,
+     "reply": "Du gibst den Titel zurück und entschuldigst dich. Respekt für die Ehrlichkeit, aber es bleibt hängen.",
+     "loseDoctor": true
+    }
+   ]
+  },
+  {
+   "id": "affaere",
+   "emoji": "💋",
+   "title": "Eine Affäre?",
+   "text": "Ein Boulevardblatt hat Fotos von dir mit einer Person, die nicht {partner} ist.",
+   "when": {
+    "minFame": 30,
+    "hasPartner": true
+   },
+   "options": [
+    {
+     "label": "Pressekonferenz geben",
+     "scene": "presse",
+     "approval": 0,
+     "reply": "Du stellst dich den Fragen."
+    },
+    {
+     "label": "Alles abstreiten",
+     "chance": 0.5,
+     "approval": -1,
+     "reply": "Die Fotos waren tatsächlich harmlos. Die Zeitung muss eine Gegendarstellung drucken.",
+     "fail": {
+      "approval": -8,
+      "partnerBond": -25,
+      "reply": "Weitere Fotos tauchen auf. {partner} packt die Koffer."
+     }
+    },
+    {
+     "label": "Kein Kommentar",
+     "approval": -4,
+     "partnerBond": -10,
+     "reply": "Du schweigst. Die Gerüchte wuchern weiter."
+    }
+   ]
+  },
+  {
+   "id": "dienstwagen",
+   "emoji": "🚘",
+   "title": "Der Dienstwagen",
+   "text": "Herausgekommen: Du hast den Dienstwagen für den Familienurlaub genutzt.",
+   "when": {
+    "minRank": 2
+   },
+   "options": [
+    {
+     "label": "Kosten zurückzahlen",
+     "money": -3000,
+     "approval": -1,
+     "reply": "Du zahlst alles zurück und entschuldigst dich. Nach einer Woche redet keiner mehr darüber."
+    },
+    {
+     "label": "„Ich war dienstlich erreichbar“",
+     "chance": 0.4,
+     "approval": 0,
+     "reply": "Die Ausrede zieht erstaunlicherweise.",
+     "fail": {
+      "approval": -7,
+      "fame": 3,
+      "reply": "Die Ausrede wird zum Running Gag in den Satiresendungen."
+     }
+    },
+    {
+     "label": "Gegenangriff auf die Presse",
+     "approval": -5,
+     "partyRank": 1,
+     "reply": "Du wetterst gegen die „Lügenpresse“. Deine Fans jubeln, alle anderen sind entsetzt."
+    }
+   ]
+  },
+  {
+   "id": "alte_posts",
+   "emoji": "📱",
+   "title": "Alte Posts",
+   "text": "Jemand hat peinliche Posts aus deiner Jugend ausgegraben.",
+   "when": {
+    "minFame": 20
+   },
+   "options": [
+    {
+     "label": "Mit Humor nehmen",
+     "check": "smarts",
+     "min": 50,
+     "approval": 3,
+     "fame": 3,
+     "reply": "Du postest selbst das peinlichste Foto. Das Netz liebt dich.",
+     "fail": {
+      "approval": -3,
+      "reply": "Der Witz kommt falsch an."
+     }
+    },
+    {
+     "label": "Ernsthaft entschuldigen",
+     "approval": -1,
+     "reply": "Du entschuldigst dich. Die meisten akzeptieren es."
+    },
+    {
+     "label": "Ignorieren",
+     "chance": 0.5,
+     "approval": 0,
+     "reply": "Nach drei Tagen hat das Netz ein neues Thema.",
+     "fail": {
+      "approval": -5,
+      "reply": "Es kommen immer mehr Posts ans Licht."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lobby",
+   "emoji": "🍾",
+   "title": "Bezahlte Reise",
+   "text": "Ein Magazin berichtet, dass ein Konzern deinen Luxusurlaub bezahlt hat.",
+   "when": {
+    "minRank": 2,
+    "minFame": 25
+   },
+   "options": [
+    {
+     "label": "Offenlegen und zurückzahlen",
+     "money": -6000,
+     "approval": -2,
+     "reply": "Du legst alles offen. Es bleibt ein Schatten, aber kein Skandal."
+    },
+    {
+     "label": "„Das war privat“",
+     "chance": 0.4,
+     "approval": -1,
+     "heat": 10,
+     "reply": "Die Geschichte verliert an Fahrt.",
+     "fail": {
+      "approval": -9,
+      "heat": 15,
+      "reply": "Die Staatsanwaltschaft interessiert sich jetzt auch dafür."
+     }
+    },
+    {
+     "label": "Zurücktreten",
+     "resign": true,
+     "approval": 4,
+     "partyRank": 3,
+     "reply": "Du trittst zurück, um Schaden von der Partei abzuwenden."
+    }
+   ]
+  },
+  {
+   "id": "versprecher",
+   "emoji": "🎙️",
+   "title": "Ein fataler Versprecher",
+   "text": "In einer Talkshow ist dir ein Satz herausgerutscht, der dir jetzt überall um die Ohren fliegt.",
+   "when": {
+    "minFame": 35
+   },
+   "options": [
+    {
+     "label": "Zur Pressekonferenz",
+     "scene": "presse",
+     "approval": 0,
+     "reply": "Du stellst dich."
+    },
+    {
+     "label": "Klarstellung posten",
+     "approval": -2,
+     "reply": "Ein ausführlicher Post. Die Hälfte liest nur die Überschrift."
+    },
+    {
+     "label": "Dabei bleiben",
+     "lean": [
+      0,
+      -0.6
+     ],
+     "approval": -4,
+     "fame": 4,
+     "partyRank": -2,
+     "reply": "Du rudert nicht zurück. Einige feiern dich dafür, viele nicht."
+    }
+   ]
+  },
+  {
+   "id": "spendenaffaere",
+   "emoji": "💼",
+   "title": "Spendenaffäre",
+   "text": "Journalisten haben Unregelmäßigkeiten bei Spenden an dich und deine Partei entdeckt.",
+   "when": {
+    "minHeat": 20
+   },
+   "options": [
+    {
+     "label": "Alles offenlegen",
+     "approval": -6,
+     "partyRank": -6,
+     "heat": -15,
+     "reply": "Du legst die Bücher offen. Ein paar Spender sind wütend, aber du bist aus der Schusslinie."
+    },
+    {
+     "label": "Abstreiten",
+     "chance": 0.45,
+     "heat": 5,
+     "reply": "Die Recherche bleibt dünn. Glück gehabt.",
+     "fail": {
+      "approval": -12,
+      "heat": 20,
+      "reply": "Die Journalisten legen Belege vor. Jetzt wird ermittelt."
+     }
+    },
+    {
+     "label": "Einen Mitarbeiter opfern",
+     "chance": 0.6,
+     "approval": -3,
+     "partyRank": -2,
+     "reply": "Dein Büroleiter nimmt alles auf sich. Moralisch fragwürdig, aber wirksam.",
+     "fail": {
+      "approval": -10,
+      "heat": 15,
+      "reply": "Der Mitarbeiter packt aus. Gegen dich."
+     }
+    }
+   ]
+  },
+  {
+   "id": "shitstorm",
+   "emoji": "🌪️",
+   "title": "Shitstorm",
+   "text": "Ein aus dem Zusammenhang gerissenes Video von dir geht viral.",
+   "when": {
+    "minFame": 15
+   },
+   "options": [
+    {
+     "label": "Ganzes Video veröffentlichen",
+     "chance": 0.65,
+     "approval": 2,
+     "reply": "Im Zusammenhang wirkt alles ganz anders. Der Sturm dreht sich gegen die Verbreiter.",
+     "fail": {
+      "approval": -4,
+      "reply": "Auch das ganze Video hilft nicht viel."
+     }
+    },
+    {
+     "label": "Abwarten",
+     "approval": -3,
+     "reply": "Nach einer Woche ist es vorbei. Ein paar Prozentpunkte hat es gekostet."
+    },
+    {
+     "label": "Zurückschießen",
+     "approval": -2,
+     "fame": 4,
+     "reply": "Ein Schlagabtausch im Netz. Du bist jetzt bekannter, aber nicht beliebter."
+    }
+   ]
+  },
+  {
+   "id": "parteistreit",
+   "emoji": "🥊",
+   "title": "Streit in der Partei",
+   "text": "Ein Parteikollege wirft dir öffentlich vor, nur an deine Karriere zu denken.",
+   "when": {},
+   "options": [
+    {
+     "label": "Aussprache unter vier Augen",
+     "check": "smarts",
+     "min": 45,
+     "partyRank": 4,
+     "reply": "Ihr räumt den Streit aus. Er wird sogar ein Verbündeter.",
+     "fail": {
+      "partyRank": -3,
+      "reply": "Das Gespräch eskaliert. Jetzt hast du einen Feind."
+     }
+    },
+    {
+     "label": "Öffentlich kontern",
+     "partyRank": -4,
+     "fame": 3,
+     "approval": 1,
+     "reply": "Du teilst aus. Die Presse liebt es, die Parteispitze nicht."
+    },
+    {
+     "label": "Ignorieren",
+     "partyRank": -1,
+     "reply": "Du schweigst. Es bleibt ein leises Grummeln."
+    }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "id": "bauauftrag",
+   "emoji": "🏗️",
+   "title": "Ein diskretes Angebot",
+   "text": "Ein Bauunternehmer will den Zuschlag für ein großes Projekt. Er schiebt dir einen Umschlag über den Tisch: {betrag}.",
+   "minRank": 1,
+   "amount": 15000,
+   "options": [
+    {
+     "label": "Umschlag einstecken",
+     "take": true,
+     "heat": 25,
+     "reply": "Du steckst das Geld ein. Der Zuschlag geht an ihn."
+    },
+    {
+     "label": "Ablehnen",
+     "reply": "Du lehnst ab. Er zuckt mit den Schultern und geht."
+    },
+    {
+     "label": "Anzeigen",
+     "approval": 4,
+     "fame": 3,
+     "partyRank": -1,
+     "reply": "Du erstattest Anzeige. Die Presse feiert dich als unbestechlich."
+    }
+   ]
+  },
+  {
+   "id": "beratervertrag",
+   "emoji": "📄",
+   "title": "Ein lukrativer Beratervertrag",
+   "text": "Ein Konzern bietet dir einen „Beratervertrag“ über {betrag} im Jahr. Die Gegenleistung: ein offenes Ohr bei einem Gesetz.",
+   "minRank": 3,
+   "amount": 60000,
+   "options": [
+    {
+     "label": "Unterschreiben",
+     "take": true,
+     "heat": 30,
+     "reply": "Das Geld fließt aufs Konto. Beim nächsten Gesetz stimmst du „richtig“ ab."
+    },
+    {
+     "label": "Ablehnen",
+     "reply": "Du lehnst ab."
+    },
+    {
+     "label": "Öffentlich machen",
+     "approval": 5,
+     "fame": 4,
+     "partyRank": -2,
+     "reply": "Du machst das Angebot publik. Der Konzern dementiert hastig."
+    }
+   ]
+  },
+  {
+   "id": "parteispende",
+   "emoji": "💰",
+   "title": "Eine großzügige Spende",
+   "text": "Ein Unternehmer will {betrag} spenden, aufgeteilt in viele kleine Beträge, damit nichts im Rechenschaftsbericht auftaucht.",
+   "minRank": 0,
+   "amount": 30000,
+   "options": [
+    {
+     "label": "Annehmen (für die Wahlkampfkasse)",
+     "takeFunds": true,
+     "heat": 15,
+     "partyRank": 2,
+     "reply": "Die Wahlkampfkasse ist prall gefüllt."
+    },
+    {
+     "label": "Nur offiziell annehmen",
+     "fundsShare": 0.4,
+     "reply": "Er spendet offiziell, aber deutlich weniger."
+    },
+    {
+     "label": "Ablehnen",
+     "reply": "Du lehnst ab."
+    }
+   ]
+  },
+  {
+   "id": "postenschacher",
+   "emoji": "🪑",
+   "title": "Ein Posten für einen Freund",
+   "text": "Ein alter Freund will einen gut bezahlten Posten in der Verwaltung. Qualifiziert ist er nicht. Dafür würde er sich mit {betrag} erkenntlich zeigen.",
+   "minRank": 2,
+   "amount": 10000,
+   "options": [
+    {
+     "label": "Posten vergeben",
+     "take": true,
+     "heat": 20,
+     "approval": -1,
+     "reply": "Er bekommt den Job. Im Amt wird getuschelt."
+    },
+    {
+     "label": "Ablehnen",
+     "reply": "Du lehnst ab. Die Freundschaft kühlt ab."
+    },
+    {
+     "label": "Faires Bewerbungsverfahren",
+     "approval": 1,
+     "reply": "Er darf sich bewerben wie alle. Er bekommt den Job nicht."
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "kind": "debate",
+   "title": "TV-Duell",
+   "emoji": "📺",
+   "moods": [
+    "😤",
+    "😬",
+    "😐",
+    "🙂",
+    "😎"
+   ],
+   "flow": [
+    [
+     "eroeffnung"
+    ],
+    [
+     "thema"
+    ],
+    [
+     "thema"
+    ],
+    [
+     "angriff"
+    ],
+    [
+     "schluss"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "d_start1",
+     "group": "eroeffnung",
+     "text": "Die Moderatorin lächelt in die Kamera: „Warum sollten die Menschen Sie wählen und nicht {sprecher}?“",
+     "choices": [
+      {
+       "label": "Mit einer persönlichen Geschichte beginnen",
+       "check": {
+        "stat": "looks",
+        "min": 45
+       },
+       "pass": 5,
+       "fail": 1,
+       "reply": "Das Publikum hängt an deinen Lippen.",
+       "replyFail": "Die Geschichte zieht sich etwas."
+      },
+      {
+       "label": "Drei klare Versprechen",
+       "score": 3,
+       "reply": "Klar und einprägsam. Die Zuschauer nicken."
+      },
+      {
+       "label": "Direkt {sprecher} angreifen",
+       "chance": 0.45,
+       "pass": 5,
+       "fail": 0,
+       "reply": "Ein Treffer. {sprecher} wirkt kurz verunsichert.",
+       "replyFail": "Zu früh, zu aggressiv. Das kommt schlecht an."
+      }
+     ]
+    },
+    {
+     "id": "d_start2",
+     "group": "eroeffnung",
+     "text": "Die erste Frage: „Was ist Ihr Plan für die nächsten Jahre, in einem Satz?“",
+     "choices": [
+      {
+       "label": "Einen Satz, auf den Punkt",
+       "check": {
+        "stat": "smarts",
+        "min": 50
+       },
+       "pass": 5,
+       "fail": 1,
+       "reply": "Ein Satz, der hängen bleibt.",
+       "replyFail": "Der Satz hat leider vier Nebensätze."
+      },
+      {
+       "label": "Lieber ausführlich erklären",
+       "score": 2,
+       "reply": "Gründlich, aber die Moderatorin unterbricht dich."
+      },
+      {
+       "label": "Einen Witz machen",
+       "chance": 0.5,
+       "pass": 4,
+       "fail": 0,
+       "reply": "Gelächter im Studio. Das Eis ist gebrochen.",
+       "replyFail": "Niemand lacht. Unangenehme Stille."
+      }
+     ]
+    },
+    {
+     "id": "d_mieten",
+     "group": "thema",
+     "text": "„Die Mieten sind für viele unbezahlbar. Was tun Sie konkret?“",
+     "choices": [
+      {
+       "label": "Mit Zahlen und einem Plan antworten",
+       "check": {
+        "stat": "smarts",
+        "min": 55
+       },
+       "pass": 5,
+       "fail": 1,
+       "reply": "Du nennst konkrete Zahlen. Selbst {sprecher} nickt widerwillig.",
+       "replyFail": "Bei den Zahlen verhedderst du dich."
+      },
+      {
+       "label": "Eine Geschichte aus dem Wahlkreis erzählen",
+       "score": 3,
+       "reply": "Die Rentnerin mit der Mieterhöhung berührt viele Zuschauer."
+      },
+      {
+       "label": "Die Schuld der Gegenseite geben",
+       "score": 1,
+       "reply": "{sprecher} kontert mit eigenen Vorwürfen. Ein Unentschieden."
+      }
+     ]
+    },
+    {
+     "id": "d_wirtschaft",
+     "group": "thema",
+     "text": "„Die Wirtschaft schwächelt. Wie schaffen Sie Arbeitsplätze?“",
+     "choices": [
+      {
+       "label": "Steuern runter, Bürokratie weg",
+       "score": 3,
+       "reply": "Ein Klassiker. Funktioniert bei deinen Anhängern."
+      },
+      {
+       "label": "In Zukunftstechnik investieren",
+       "check": {
+        "stat": "smarts",
+        "min": 50
+       },
+       "pass": 5,
+       "fail": 1,
+       "reply": "Du klingst nach Zukunft. Das kommt an.",
+       "replyFail": "Du verlierst dich in Fachbegriffen."
+      },
+      {
+       "label": "Ehrlich sein: Es wird dauern",
+       "chance": 0.5,
+       "pass": 5,
+       "fail": 0,
+       "reply": "Die Ehrlichkeit überrascht. Viele finden sie erfrischend.",
+       "replyFail": "Ehrlich, aber es klingt mutlos."
+      }
+     ]
+    },
+    {
+     "id": "d_klima",
+     "group": "thema",
+     "text": "„Beim Klimaschutz wird zu wenig getan. Ihre Antwort?“",
+     "choices": [
+      {
+       "label": "Mutige Ziele versprechen",
+       "score": 3,
+       "reply": "Die Jüngeren im Publikum applaudieren."
+      },
+      {
+       "label": "Klimaschutz mit Augenmaß",
+       "score": 3,
+       "reply": "Ein solider Mittelweg."
+      },
+      {
+       "label": "{sprecher} Heuchelei vorwerfen",
+       "chance": 0.5,
+       "pass": 5,
+       "fail": 0,
+       "reply": "Du zitierst einen alten Flug von {sprecher}. Volltreffer.",
+       "replyFail": "Der Angriff verpufft."
+      }
+     ]
+    },
+    {
+     "id": "d_sicherheit",
+     "group": "thema",
+     "text": "„Viele Menschen fühlen sich nachts nicht mehr sicher. Was sagen Sie ihnen?“",
+     "choices": [
+      {
+       "label": "Mehr Polizei, klare Kante",
+       "score": 3,
+       "reply": "Klare Worte. Bei vielen kommt das an."
+      },
+      {
+       "label": "Ursachen bekämpfen",
+       "check": {
+        "stat": "smarts",
+        "min": 50
+       },
+       "pass": 4,
+       "fail": 1,
+       "reply": "Du erklärst überzeugend, warum Prävention wirkt.",
+       "replyFail": "Es klingt nach Ausrede."
+      },
+      {
+       "label": "Persönlich werden",
+       "check": {
+        "stat": "looks",
+        "min": 50
+       },
+       "pass": 5,
+       "fail": 1,
+       "reply": "Du erzählst, wie du selbst überfallen wurdest. Es wird sehr still im Studio.",
+       "replyFail": "Die Geschichte wirkt einstudiert."
+      }
+     ]
+    },
+    {
+     "id": "d_angriff1",
+     "group": "angriff",
+     "text": "{sprecher} greift dich an: „Sie haben doch noch nie etwas zu Ende gebracht!“",
+     "choices": [
+      {
+       "label": "Ruhig mit Fakten kontern",
+       "check": {
+        "stat": "smarts",
+        "min": 55
+       },
+       "pass": 6,
+       "fail": 1,
+       "reply": "Du zählst deine Erfolge auf. {sprecher} wird blass.",
+       "replyFail": "Dir fällt auf die Schnelle nichts ein."
+      },
+      {
+       "label": "Schlagfertig zurückschießen",
+       "chance": 0.5,
+       "pass": 6,
+       "fail": -1,
+       "reply": "Dein Konter wird der Clip des Abends.",
+       "replyFail": "Der Konter geht nach hinten los."
+      },
+      {
+       "label": "Über den Dingen stehen",
+       "score": 3,
+       "reply": "„Ich rede lieber über die Zukunft.“ Souverän."
+      }
+     ]
+    },
+    {
+     "id": "d_angriff2",
+     "group": "angriff",
+     "text": "Die Moderatorin hakt nach: „Man wirft Ihnen vor, Ihre Versprechen seien nicht bezahlbar.“",
+     "choices": [
+      {
+       "label": "Gegenfinanzierung erklären",
+       "check": {
+        "stat": "smarts",
+        "min": 60
+       },
+       "pass": 6,
+       "fail": 0,
+       "reply": "Du rechnest es live vor. Beeindruckend.",
+       "replyFail": "Die Rechnung geht nicht auf. Peinlich."
+      },
+      {
+       "label": "„Das ist eine Frage des Willens“",
+       "score": 2,
+       "reply": "Eine Floskel, aber eine bekannte."
+      },
+      {
+       "label": "Den Spieß umdrehen",
+       "chance": 0.45,
+       "pass": 5,
+       "fail": 0,
+       "reply": "Du zeigst, dass {sprecher} noch mehr verspricht. Treffer.",
+       "replyFail": "Ein Ablenkungsmanöver, das alle durchschauen."
+      }
+     ]
+    },
+    {
+     "id": "d_schluss1",
+     "group": "schluss",
+     "text": "Zum Schluss hast du 60 Sekunden direkt in die Kamera.",
+     "choices": [
+      {
+       "label": "Emotional und persönlich",
+       "check": {
+        "stat": "looks",
+        "min": 50
+       },
+       "pass": 6,
+       "fail": 1,
+       "reply": "Gänsehaut. Das Studio applaudiert.",
+       "replyFail": "Es wirkt etwas zu dick aufgetragen."
+      },
+      {
+       "label": "Nüchtern zusammenfassen",
+       "score": 3,
+       "reply": "Sachlich und glaubwürdig."
+      },
+      {
+       "label": "Zum Wählen aufrufen, egal wen",
+       "score": 4,
+       "reply": "Staatstragend. Viele Kommentatoren loben dich dafür."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "presse",
+   "title": "Pressekonferenz",
+   "emoji": "🎙️",
+   "moods": [
+    "😡",
+    "🤨",
+    "😐",
+    "🙂",
+    "👏"
+   ],
+   "flow": [
+    [
+     "einstieg"
+    ],
+    [
+     "frage"
+    ],
+    [
+     "frage"
+    ],
+    [
+     "ende"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "p_start1",
+     "group": "einstieg",
+     "text": "Blitzlichter. Dutzende Mikrofone sind auf dich gerichtet. {sprecher} stellt die erste Frage.",
+     "choices": [
+      {
+       "label": "Mit einem Statement beginnen",
+       "check": {
+        "stat": "smarts",
+        "min": 50
+       },
+       "pass": 5,
+       "fail": 1,
+       "reply": "Ein klares Statement. Die Fragen werden sachlicher.",
+       "replyFail": "Das Statement ist zu lang. Die Journalisten werden ungeduldig."
+      },
+      {
+       "label": "Sofort Fragen zulassen",
+       "score": 3,
+       "reply": "Offen und direkt. Das gefällt der Presse."
+      },
+      {
+       "label": "Erst mal einen Scherz",
+       "chance": 0.4,
+       "pass": 5,
+       "fail": -1,
+       "reply": "Gelächter. Die Stimmung lockert sich.",
+       "replyFail": "Der Scherz kommt in dieser Lage gar nicht gut an."
+      }
+     ]
+    },
+    {
+     "id": "p_frage1",
+     "group": "frage",
+     "text": "{sprecher}: „Können Sie ausschließen, dass weitere Details ans Licht kommen?“",
+     "choices": [
+      {
+       "label": "„Ja, das kann ich.“",
+       "chance": 0.5,
+       "pass": 5,
+       "fail": -2,
+       "reply": "Du wirkst überzeugend.",
+       "replyFail": "Am Abend tauchen neue Details auf. Autsch."
+      },
+      {
+       "label": "„Ich werde alles offenlegen.“",
+       "score": 4,
+       "reply": "Transparenz. Das kommt an."
+      },
+      {
+       "label": "Ausweichen",
+       "score": 0,
+       "reply": "Die Ausweichantwort wird zum Zitat des Tages."
+      }
+     ]
+    },
+    {
+     "id": "p_frage2",
+     "group": "frage",
+     "text": "{sprecher}: „Ihre eigene Partei rückt von Ihnen ab. Wie lange halten Sie sich noch?“",
+     "choices": [
+      {
+       "label": "Rückhalt betonen",
+       "check": {
+        "stat": "smarts",
+        "min": 45
+       },
+       "pass": 4,
+       "fail": 1,
+       "reply": "Du nennst Namen von Unterstützern. Das wirkt.",
+       "replyFail": "Kurz danach widerspricht einer der Genannten."
+      },
+      {
+       "label": "Kampfgeist zeigen",
+       "check": {
+        "stat": "looks",
+        "min": 50
+       },
+       "pass": 5,
+       "fail": 1,
+       "reply": "Du wirkst entschlossen. Die Kameras lieben es.",
+       "replyFail": "Es wirkt trotzig."
+      },
+      {
+       "label": "Ehrlich sein: Es ist schwer",
+       "score": 3,
+       "reply": "Ein menschlicher Moment. Viele zeigen Verständnis."
+      }
+     ]
+    },
+    {
+     "id": "p_frage3",
+     "group": "frage",
+     "text": "{sprecher} fragt nach deinen Plänen für die nächsten Monate.",
+     "choices": [
+      {
+       "label": "Ein neues Projekt ankündigen",
+       "check": {
+        "stat": "smarts",
+        "min": 50
+       },
+       "pass": 5,
+       "fail": 1,
+       "reply": "Du setzt ein neues Thema. Clever.",
+       "replyFail": "Die Ankündigung wirkt wie ein Ablenkungsmanöver."
+      },
+      {
+       "label": "„Weiterarbeiten wie bisher“",
+       "score": 2,
+       "reply": "Solide, unspektakulär."
+      },
+      {
+       "label": "Mit Gegenangriff kontern",
+       "chance": 0.4,
+       "pass": 5,
+       "fail": -1,
+       "reply": "Du drehst den Spieß um. Die Schlagzeilen gehören dir.",
+       "replyFail": "Es wirkt dünnhäutig."
+      }
+     ]
+    },
+    {
+     "id": "p_ende1",
+     "group": "ende",
+     "text": "Letzte Frage. Dein Pressesprecher signalisiert: Schluss machen.",
+     "choices": [
+      {
+       "label": "Ruhig bedanken und gehen",
+       "score": 3,
+       "reply": "Ein sauberer Abgang."
+      },
+      {
+       "label": "Noch eine Frage zulassen",
+       "chance": 0.5,
+       "pass": 5,
+       "fail": -1,
+       "reply": "Eine faire Frage, eine gute Antwort. Starker Schluss.",
+       "replyFail": "Ausgerechnet die gemeinste Frage kommt zum Schluss."
+      },
+      {
+       "label": "Einen Satz für die Geschichtsbücher",
+       "check": {
+        "stat": "looks",
+        "min": 55
+       },
+       "pass": 6,
+       "fail": 0,
+       "reply": "Der Satz läuft in allen Abendnachrichten.",
+       "replyFail": "Der Satz klingt eher nach Kalenderspruch."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

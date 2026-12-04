@@ -116,6 +116,8 @@ export interface LifeContent {
   scenes?: import('./scenes').SceneDef[];
   /** Firmenarten, Finanzierungsrunden, Rollen und Firmen-Ereignisse (business.json, events-business.json). */
   business?: import('./business').BusinessContent;
+  /** Parteien, Ämter je Land, Gesetzesvorhaben, Skandale (politics.json). */
+  politics?: import('./politics').PoliticsContent;
   names: { firstNames: { female: string[]; male: string[] }; lastNames: string[]; cities: string[] };
 }
 
@@ -203,6 +205,8 @@ export interface LifeData {
   business?: import('./business').Business | null;
   /** Frühere eigene Firmen (für Jobvorschläge, Erfolge und die Familienchronik). */
   businessHistory?: import('./business').BusinessRecord[];
+  /** Politik: Partei, Ämter, Wahlkampf, Gesetze (src/life/politics.ts). */
+  politics?: import('./politics').PoliticsData;
   /** Jahresverlauf für Graphen (src/life/history.ts). */
   history?: import('./history').HistoryEntry[];
   /** Justiz: Ermittlungen, Führungszeugnis, Haft, Unterwelt (src/life/justice.ts). */

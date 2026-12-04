@@ -19,6 +19,7 @@ import { autoScene } from './scenes';
 import { yearDynasty } from './dynasty';
 import { yearHome } from './relocation';
 import { housing } from './housing';
+import { yearPolitics } from './politics';
 
 /*
  * Lebensmodul: Charakter, Bildung (education.ts), Schnellaktionen und der Jahreslauf.
@@ -215,7 +216,7 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
 
   // Haft, Arbeit, Rente und Geld
   yearJustice(state, content, rng, age);
-  const gross = workYear(state, content, rng, age);
+  const gross = workYear(state, content, rng, age) + yearPolitics(state, content, rng, age);
   if (!l.retired && age >= RETIREMENT_AGE) startRetirement(state);
   yearInvesting(state, content, rng, age, gross);
   yearHome(state, content, rng, age);
