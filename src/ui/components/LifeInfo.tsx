@@ -1,6 +1,6 @@
 import type { GameState } from '../../core';
 import type { LifeContent } from '../../life';
-import { enrollmentLabel, life } from '../../life';
+import { enrollmentLabel, hasFlag, life, prisonRemaining } from '../../life';
 import { useT } from '../../i18n/useT';
 import { CITY_SIZE_LABEL, citySize, formatLocalMoney, gradeFor, highestQualification, place, qualificationName } from '../../world';
 
@@ -13,6 +13,8 @@ export function LifeInfo({ state, content }: { state: GameState; content: LifeCo
   const best = highestQualification(state);
   const formatMoney = (v: number) => formatLocalMoney(state, v);
   const job = l.job ? content.jobs.find((j) => j.id === l.job!.id) : null;
+  const employer = l.job?.employerId ? content.employers.find((e) => e.id === l.job!.employerId) : null;
+  const inPrison = hasFlag(state, 'inHaft');
 
   return (
     <dl className="life-info">
@@ -35,9 +37,10 @@ export function LifeInfo({ state, content }: { state: GameState; content: LifeCo
         </dd>
       </div>
       <div>
-        <dt><span className="info-emoji" aria-hidden="true">{l.retired ? '🌅' : job?.emoji ?? '💼'}</span>{t('label.job')}</dt>
+        <dt><span className="info-emoji" aria-hidden="true">{inPrison ? '🔒' : l.retired ? '🌅' : employer?.emoji ?? job?.emoji ?? '💼'}</span>{t('label.job')}</dt>
         <dd>
-          {l.job ? l.job.title : l.retired ? t('label.retired') : t('label.noJob')}
+          {inPrison ? `In Haft, noch ${prisonRemaining(state)} J.` : l.job ? l.job.title : l.retired ? t('label.retired') : t('label.noJob')}
+          {l.job && employer && <span className="life-info-sub">{employer.name}</span>}
           {l.job && (
             <span className="life-info-sub">
               {t('label.salary', { salary: formatMoney(l.job.salary) })} · {t('label.performance', { value: l.job.performance })}

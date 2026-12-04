@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "note": "Eigene Annahmen. success: Grundchance (plus Wert skill); caught: Chance, bei Misserfolg erwischt zu werden (bei Erfolg ein Drittel davon); severity 1 bis 5 bestimmt die Strafe.",
+  "crimes": [
+    {"id": "ladendiebstahl", "name": "Ladendiebstahl", "emoji": "🛍️", "minAge": 10, "loot": [10, 120], "success": 0.75, "skill": "fitness", "caught": 0.25, "severity": 1},
+    {"id": "graffiti", "name": "Graffiti sprühen", "emoji": "🎨", "minAge": 12, "loot": [0, 0], "success": 0.85, "caught": 0.2, "severity": 1, "happiness": 4},
+    {"id": "taschendiebstahl", "name": "Taschendiebstahl", "emoji": "👛", "minAge": 14, "loot": [30, 400], "success": 0.6, "skill": "fitness", "caught": 0.3, "severity": 2},
+    {"id": "drogen", "name": "Drogen verkaufen", "emoji": "💊", "minAge": 15, "loot": [500, 6000], "success": 0.7, "skill": "smarts", "caught": 0.2, "severity": 3, "var": "kriminell"},
+    {"id": "einbruch", "name": "Einbruch", "emoji": "🏚️", "minAge": 16, "loot": [300, 9000], "success": 0.55, "skill": "fitness", "caught": 0.35, "severity": 3},
+    {"id": "autodiebstahl", "name": "Auto knacken", "emoji": "🚘", "minAge": 16, "loot": [2000, 15000], "success": 0.45, "skill": "smarts", "caught": 0.4, "severity": 3},
+    {"id": "betrug", "name": "Online-Betrug", "emoji": "💻", "minAge": 18, "loot": [1000, 30000], "success": 0.5, "skill": "smarts", "minStat": 55, "caught": 0.3, "severity": 3},
+    {"id": "steuerbetrug", "name": "Steuern hinterziehen", "emoji": "🧾", "minAge": 20, "lootSalary": 0.15, "success": 0.75, "skill": "smarts", "caught": 0.15, "severity": 2, "needsJob": true},
+    {"id": "bankraub", "name": "Banküberfall", "emoji": "🏦", "minAge": 18, "loot": [20000, 250000], "success": 0.25, "skill": "fitness", "caught": 0.75, "severity": 5}
+  ]
+}

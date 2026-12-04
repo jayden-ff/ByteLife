@@ -3,7 +3,6 @@ import { choose, type GameState } from '../core';
 import { catalog, lifeContent } from '../content';
 import {
   applyToUniversity,
-  createCharacter,
   migrateState,
   startEducation,
   type CharacterOptions,
@@ -15,6 +14,7 @@ import {
   lifeAgeUp,
   quitJob,
   retire,
+  startLife,
   type AfterSchoolChoice,
 } from '../life';
 import { loadGame, saveGame } from './storage';
@@ -68,7 +68,7 @@ export function useGame() {
     creating: state === null,
     create: useCallback((options: CharacterOptions) => {
       setNotice(null);
-      setState(createCharacter(options));
+      setState(startLife(lifeContent, options));
     }, []),
     catalog,
     content: lifeContent,
@@ -87,6 +87,10 @@ export function useGame() {
         }),
       [update],
     ),
+    /** Beliebige Aktion mit Rückmeldung, z. B. run((s) => interact(s, content, id, 'zeit')). */
+    run: useCallback((fn: (s: GameState) => { state: GameState; text: string }) => withNotice(fn), [withNotice]),
+    /** Beliebige Aktion ohne Rückmeldung. */
+    apply: useCallback((fn: (s: GameState) => GameState) => update(fn), [update]),
     afterSchool: useCallback(
       (choice: AfterSchoolChoice, vocationId?: string) => update((s) => decideAfterSchool(s, lifeContent, choice, vocationId)),
       [update],

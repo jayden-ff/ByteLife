@@ -1,0 +1,69 @@
+import { useState } from 'react';
+import type { Game } from '../../../app/useGame';
+import { findPartner, interact, life, interactionsFor, partnerOf, people, personAge, ROLE_EMOJI, roleLabel, type Person, type Role, formatMoney } from '../../../life';
+
+const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'mutter', 'vater', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
+
+export function PeopleTab({ game }: { game: Game }) {
+  const { state, content } = game;
+  const [open, setOpen] = useState<string | null>(null);
+  const pd = people(state);
+  const list = pd.list
+    .filter((p) => p.alive && !p.temp && personAge(state, p) >= 0)
+    .sort((a, b) => ORDER.indexOf(a.role) - ORDER.indexOf(b.role) || b.bond - a.bond);
+  const lost = pd.list.filter((p) => !p.alive);
+  const age = state.character.age;
+
+  return (
+    <>
+      {age >= 16 && !partnerOf(state) && (
+        <section className="activity-section">
+          <h3 className="section-title">💘 Liebe</h3>
+          <div className="chip-row">
+            <button type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => findPartner(s, content, 'ausgehen'))}>🍸 Ausgehen</button>
+            <button type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => findPartner(s, content, 'app'))}>📱 Dating-App</button>
+          </div>
+        </section>
+      )}
+
+      <section className="activity-section">
+        <h3 className="section-title">👥 Deine Menschen</h3>
+        <ul className="job-list">
+          {list.map((p) => (
+            <PersonRow key={p.id} p={p} open={open === p.id} onToggle={() => setOpen(open === p.id ? null : p.id)} game={game} />
+          ))}
+        </ul>
+        {list.length === 0 && <p className="muted small">Noch niemand. Das ändert sich.</p>}
+        {lost.length > 0 && <p className="muted small" style={{ marginTop: 10 }}>🕯️ In Erinnerung: {lost.map((p) => p.firstName).join(', ')}</p>}
+      </section>
+    </>
+  );
+}
+
+function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onToggle: () => void; game: Game }) {
+  const { state, content } = game;
+  const acts = interactionsFor(state, p);
+  const used = life(state).actionsThisYear.includes(`p:${p.id}`);
+  return (
+    <li className="person">
+      <button type="button" className="person-head" onClick={onToggle} aria-expanded={open}>
+        <span className="job-emoji" aria-hidden="true">{ROLE_EMOJI[p.role]}</span>
+        <span className="job-info">
+          <span className="job-title">{p.firstName} {p.lastName}</span>
+          <span className="muted small">{roleLabel(p)} · {personAge(state, p)} Jahre{p.occupation ? ` · ${p.occupation}` : ''}</span>
+          <span className="bond" aria-label={`Bindung ${p.bond} von 100`}><span style={{ transform: `scaleX(${p.bond / 100})` }} /></span>
+        </span>
+      </button>
+      {open && (
+        <div className="chip-row">
+          {acts.map((a) => (
+            <button key={a.id} type="button" className={`btn btn-secondary btn-small${['trennen', 'streit', 'abbrechen'].includes(a.id) ? ' btn-danger' : ''}`} disabled={!!used} onClick={() => game.run((s) => interact(s, content, p.id, a.id))}>
+              {a.emoji} {a.label}{a.cost ? ` · ${formatMoney(a.cost, state)}` : ''}
+            </button>
+          ))}
+          {used && <span className="muted small">Dieses Jahr schon etwas zusammen gemacht.</span>}
+        </div>
+      )}
+    </li>
+  );
+}

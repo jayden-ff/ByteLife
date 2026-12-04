@@ -1,1386 +1,1384 @@
 {
-  "version": 1,
-  "events": [
+ "version": 1,
+ "events": [
+  {
+   "id": "baby_erstes_wort",
+   "title": "Das erste Wort",
+   "text": "Deine Familie sitzt beim Abendessen, als du plötzlich mit fester Stimme \"Löffel\" sagst. Alle sind sprachlos.",
+   "emoji": "🗣️",
+   "conditions": {
+    "minAge": 1,
+    "maxAge": 2
+   },
+   "weight": 3,
+   "once": true,
+   "outcomes": [
     {
-      "id": "baby_erstes_wort",
-      "title": "Das erste Wort",
-      "text": "Deine Familie sitzt beim Abendessen, als du plötzlich mit fester Stimme \"Löffel\" sagst. Alle sind sprachlos.",
-      "emoji": "🗣️",
-      "conditions": {
-        "minAge": 1,
-        "maxAge": 2
-      },
-      "weight": 3,
-      "once": true,
-      "outcomes": [
-        {
-          "chance": 1,
-          "text": "Deine Eltern erzählen die Geschichte noch Jahre später.",
-          "effects": {
-            "stats": {
-              "happiness": 5,
-              "smarts": 2
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "baby_fieber",
-      "title": "Hohes Fieber",
-      "text": "Du hast seit zwei Tagen Fieber und quengelst die ganze Nacht.",
-      "emoji": "🤒",
-      "conditions": {
-        "minAge": 0,
-        "maxAge": 4
-      },
-      "weight": 2,
-      "outcomes": [
-        {
-          "chance": 0.8,
-          "text": "Nach ein paar Tagen bist du wieder fit.",
-          "effects": {
-            "stats": {
-              "health": -3
-            }
-          }
-        },
-        {
-          "chance": 0.2,
-          "text": "Ein Besuch im Krankenhaus war nötig, aber jetzt geht es dir besser.",
-          "effects": {
-            "stats": {
-              "health": -10,
-              "happiness": -3
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "kind_haustier_wunsch",
-      "title": "Ein eigenes Haustier?",
-      "text": "Im Tierheim um die Ecke sitzt ein zerzauster Kater, der dich nicht mehr aus den Augen lässt. Bettelst du deine Eltern an?",
-      "emoji": "🐱",
-      "conditions": {
-        "minAge": 5,
-        "maxAge": 11,
-        "flagsNone": [
-          "hat_haustier"
-        ]
-      },
-      "weight": 2,
-      "once": true,
-      "choices": [
-        {
-          "label": "Ja, ich bettle so lange, bis sie nachgeben",
-          "outcomes": [
-            {
-              "chance": 0.6,
-              "text": "Deine Eltern geben nach. Der Kater heißt ab jetzt Brösel.",
-              "effects": {
-                "stats": {
-                  "happiness": 12
-                },
-                "setFlags": [
-                  "hat_haustier"
-                ]
-              }
-            },
-            {
-              "chance": 0.4,
-              "text": "Die Antwort bleibt ein klares Nein. Du bist eine Woche lang beleidigt.",
-              "effects": {
-                "stats": {
-                  "happiness": -6
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Nein, ich besuche ihn einfach ab und zu",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Du hilfst ehrenamtlich im Tierheim und lernst viel über Tiere.",
-              "effects": {
-                "stats": {
-                  "happiness": 4,
-                  "smarts": 2
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "kind_baumhaus",
-      "title": "Das Baumhaus",
-      "text": "Mit den Nachbarskindern willst du ein Baumhaus im alten Apfelbaum bauen.",
-      "emoji": "🌳",
-      "conditions": {
-        "minAge": 6,
-        "maxAge": 12
-      },
-      "weight": 2,
-      "once": true,
-      "choices": [
-        {
-          "label": "Mitbauen und ganz nach oben klettern",
-          "outcomes": [
-            {
-              "chance": 0.75,
-              "text": "Das Baumhaus wird zum Hauptquartier des Sommers.",
-              "effects": {
-                "stats": {
-                  "happiness": 8,
-                  "fitness": 5
-                }
-              }
-            },
-            {
-              "chance": 0.25,
-              "text": "Du fällst vom Ast und brichst dir den Arm.",
-              "effects": {
-                "stats": {
-                  "health": -12,
-                  "happiness": -4
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Lieber die Pläne zeichnen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Deine Skizzen sind erstaunlich genau. Die anderen nennen dich \"die Architektur\".",
-              "effects": {
-                "stats": {
-                  "smarts": 5,
-                  "happiness": 3
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "kind_flohmarkt",
-      "title": "Flohmarkt",
-      "text": "Am Wochenende ist Flohmarkt. Du könntest deine alten Spielsachen verkaufen.",
-      "emoji": "🧸",
-      "conditions": {
-        "minAge": 7,
-        "maxAge": 13
-      },
-      "weight": 2,
-      "choices": [
-        {
-          "label": "Stand aufbauen und verhandeln",
-          "outcomes": [
-            {
-              "chance": 0.7,
-              "text": "Du verkaufst fast alles und hast richtig Spaß am Feilschen.",
-              "effects": {
-                "money": 40,
-                "stats": {
-                  "happiness": 5,
-                  "smarts": 2
-                }
-              }
-            },
-            {
-              "chance": 0.3,
-              "text": "Es regnet, kaum jemand kommt. Wenigstens hast du es versucht.",
-              "effects": {
-                "money": 5,
-                "stats": {
-                  "happiness": -2
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Alles behalten",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Dein Kinderzimmer bleibt voll. Irgendwie gemütlich.",
-              "effects": {}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "schule_einschulung",
-      "title": "Erster Schultag",
-      "text": "Mit einer riesigen Schultüte stehst du vor der Grundschule.",
-      "emoji": "🎒",
-      "conditions": {
-        "minAge": 6,
-        "maxAge": 6,
-        "inSchool": true
-      },
-      "weight": 10,
-      "once": true,
-      "choices": [
-        {
-          "label": "Neugierig auf die anderen Kinder zugehen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Du findest gleich am ersten Tag eine beste Freundin.",
-              "effects": {
-                "stats": {
-                  "happiness": 8
-                },
-                "setFlags": [
-                  "hat_freundschaft"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Erst einmal abwarten",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Der Tag vergeht ruhig. Du beobachtest lieber.",
-              "effects": {
-                "stats": {
-                  "smarts": 2
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "schule_mathetest",
-      "title": "Mathetest morgen",
-      "text": "Morgen schreibt ihr einen Mathetest, aber im Fernsehen läuft dein Lieblingsfilm.",
-      "emoji": "📐",
-      "conditions": {
-        "minAge": 8,
-        "maxAge": 18,
-        "inSchool": true
-      },
-      "weight": 3,
-      "choices": [
-        {
-          "label": "Lernen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Die Mühe zahlt sich aus, du schreibst eine gute Note.",
-              "effects": {
-                "stats": {
-                  "smarts": 4,
-                  "happiness": -1
-                },
-                "grades": 6
-              }
-            }
-          ]
-        },
-        {
-          "label": "Film schauen",
-          "outcomes": [
-            {
-              "chance": 0.4,
-              "text": "Glück gehabt, der Test war leicht.",
-              "effects": {
-                "stats": {
-                  "happiness": 4
-                }
-              }
-            },
-            {
-              "chance": 0.6,
-              "text": "Der Test geht ordentlich daneben.",
-              "effects": {
-                "stats": {
-                  "happiness": 2
-                },
-                "grades": -6
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "schule_spickzettel",
-      "title": "Der Spickzettel",
-      "text": "Dein Sitznachbar schiebt dir während der Klausur einen Zettel mit allen Lösungen zu.",
-      "emoji": "📝",
-      "conditions": {
-        "minAge": 11,
-        "maxAge": 18,
-        "inSchool": true
-      },
-      "weight": 2,
-      "choices": [
-        {
-          "label": "Abschreiben",
-          "outcomes": [
-            {
-              "chance": 0.65,
-              "text": "Niemand merkt etwas. Die Note ist super, das Gewissen weniger.",
-              "effects": {
-                "grades": 5,
-                "stats": {
-                  "happiness": -1
-                }
-              }
-            },
-            {
-              "chance": 0.35,
-              "text": "Die Lehrerin erwischt euch beide. Es gibt einen Verweis.",
-              "effects": {
-                "grades": -10,
-                "stats": {
-                  "happiness": -6
-                },
-                "setFlags": [
-                  "verweis"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Zettel zurückschieben",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Du schreibst die Klausur aus eigener Kraft.",
-              "effects": {
-                "stats": {
-                  "smarts": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Der Lehrerin Bescheid sagen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Die Lehrerin lobt dich, dein Sitznachbar redet nie wieder mit dir.",
-              "effects": {
-                "grades": 2,
-                "stats": {
-                  "happiness": -3
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "schule_ag",
-      "title": "Arbeitsgemeinschaften",
-      "text": "Die Schule bietet neue AGs an. Wofür meldest du dich an?",
-      "emoji": "🎭",
-      "conditions": {
-        "minAge": 10,
-        "maxAge": 16,
-        "inSchool": true
-      },
-      "weight": 2,
-      "once": true,
-      "choices": [
-        {
-          "label": "Theater-AG",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Auf der Bühne blühst du auf.",
-              "effects": {
-                "stats": {
-                  "happiness": 6,
-                  "looks": 3
-                },
-                "setFlags": [
-                  "hobby_theater"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Robotik-AG",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Euer Roboter fährt zwar nur im Kreis, aber du bist begeistert.",
-              "effects": {
-                "stats": {
-                  "smarts": 7
-                },
-                "setFlags": [
-                  "hobby_technik"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Leichtathletik",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Du wirst jeden Monat schneller.",
-              "effects": {
-                "stats": {
-                  "fitness": 8,
-                  "health": 3
-                },
-                "setFlags": [
-                  "hobby_sport"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Gar keine",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Mehr Freizeit für dich.",
-              "effects": {
-                "stats": {
-                  "happiness": 2
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "schule_mobbing",
-      "title": "Ärger auf dem Schulhof",
-      "text": "Eine Gruppe älterer Schüler macht sich jeden Tag über deine Schuhe lustig.",
-      "emoji": "😣",
-      "conditions": {
-        "minAge": 9,
-        "maxAge": 16,
-        "inSchool": true
-      },
-      "weight": 2,
-      "choices": [
-        {
-          "label": "Selbstbewusst kontern",
-          "outcomes": [
-            {
-              "chance": 0.5,
-              "text": "Dein Spruch sitzt. Die Gruppe lässt dich ab jetzt in Ruhe.",
-              "effects": {
-                "stats": {
-                  "happiness": 6
-                }
-              }
-            },
-            {
-              "chance": 0.5,
-              "text": "Es wird nur schlimmer.",
-              "effects": {
-                "stats": {
-                  "happiness": -8
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Mit einer Vertrauenslehrerin reden",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Die Schule greift ein. Es dauert, aber es wird besser.",
-              "effects": {
-                "stats": {
-                  "happiness": 2
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Ignorieren",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Du schluckst es runter. Es nagt an dir.",
-              "effects": {
-                "stats": {
-                  "happiness": -5
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "teen_party",
-      "title": "Die große Party",
-      "text": "Alle aus deinem Jahrgang gehen am Freitag auf eine Party. Deine Eltern haben es dir verboten.",
-      "emoji": "🎉",
-      "conditions": {
-        "minAge": 14,
-        "maxAge": 17
-      },
-      "weight": 2,
-      "choices": [
-        {
-          "label": "Heimlich hingehen",
-          "outcomes": [
-            {
-              "chance": 0.6,
-              "text": "Es wird die Nacht des Jahres.",
-              "effects": {
-                "stats": {
-                  "happiness": 10
-                }
-              }
-            },
-            {
-              "chance": 0.4,
-              "text": "Deine Eltern erwischen dich beim Reinschleichen. Hausarrest.",
-              "effects": {
-                "stats": {
-                  "happiness": -8
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Zuhause bleiben",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Montag reden alle nur von der Party. Du hörst zu.",
-              "effects": {
-                "stats": {
-                  "happiness": -3
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "teen_erste_liebe",
-      "title": "Schmetterlinge",
-      "text": "Jemand aus der Parallelklasse lächelt dich seit Wochen an.",
-      "emoji": "💘",
-      "conditions": {
-        "minAge": 13,
-        "maxAge": 19,
-        "flagsNone": [
-          "hatte_erste_liebe"
-        ]
-      },
-      "weight": 2,
-      "once": true,
-      "choices": [
-        {
-          "label": "Ansprechen",
-          "outcomes": [
-            {
-              "chance": 0.55,
-              "text": "Ihr geht ein halbes Jahr miteinander. Eine schöne Zeit.",
-              "effects": {
-                "stats": {
-                  "happiness": 12
-                },
-                "setFlags": [
-                  "hatte_erste_liebe"
-                ]
-              }
-            },
-            {
-              "chance": 0.45,
-              "text": "Ein höflicher Korb. Autsch.",
-              "effects": {
-                "stats": {
-                  "happiness": -6
-                },
-                "setFlags": [
-                  "hatte_erste_liebe"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Nur zurücklächeln",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Es bleibt beim Lächeln. Vielleicht besser so.",
-              "effects": {
-                "stats": {
-                  "happiness": 1
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "teen_nebenjob",
-      "title": "Zeitungen austragen",
-      "text": "Der Kiosk sucht jemanden, der morgens Zeitungen austrägt.",
-      "emoji": "🛵",
-      "conditions": {
-        "minAge": 13,
-        "maxAge": 17,
-        "hasJob": false
-      },
-      "weight": 2,
-      "once": true,
-      "choices": [
-        {
-          "label": "Zusagen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Früh aufstehen ist hart, aber das Taschengeld wächst.",
-              "effects": {
-                "money": 600,
-                "stats": {
-                  "fitness": 3,
-                  "happiness": -1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Absagen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Du schläfst lieber aus.",
-              "effects": {
-                "stats": {
-                  "happiness": 2
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_fuehrerschein",
-      "title": "Führerscheinprüfung",
-      "text": "Heute ist deine praktische Fahrprüfung.",
-      "emoji": "🚗",
-      "conditions": {
-        "minAge": 18,
-        "maxAge": 30,
-        "flagsNone": [
-          "fuehrerschein"
-        ]
-      },
-      "weight": 4,
-      "choices": [
-        {
-          "label": "Ruhig bleiben und losfahren",
-          "outcomes": [
-            {
-              "chance": 0.75,
-              "text": "Bestanden! Die Welt steht dir offen.",
-              "effects": {
-                "money": -1500,
-                "stats": {
-                  "happiness": 10
-                },
-                "setFlags": [
-                  "fuehrerschein"
-                ]
-              }
-            },
-            {
-              "chance": 0.25,
-              "text": "Beim Einparken touchierst du einen Poller. Durchgefallen.",
-              "effects": {
-                "money": -1500,
-                "stats": {
-                  "happiness": -6
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Prüfung verschieben",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Nächstes Jahr ist auch noch ein Jahr.",
-              "effects": {}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_wg",
-      "title": "Ausziehen?",
-      "text": "Ein Freund sucht noch jemanden für seine WG in der Stadt.",
-      "emoji": "🏠",
-      "conditions": {
-        "minAge": 18,
-        "maxAge": 26,
-        "flagsNone": [
-          "eigene_wohnung"
-        ]
-      },
-      "weight": 3,
-      "once": true,
-      "choices": [
-        {
-          "label": "Einziehen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Endlich selbstständig! Die Küche ist allerdings ein Abenteuer.",
-              "effects": {
-                "stats": {
-                  "happiness": 8
-                },
-                "money": -800,
-                "setFlags": [
-                  "eigene_wohnung"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Bei den Eltern bleiben",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Du sparst Miete und isst gut.",
-              "effects": {
-                "money": 1000,
-                "stats": {
-                  "happiness": -2
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_lotto",
-      "title": "Rubbellos",
-      "text": "An der Supermarktkasse liegen Rubbellose für 5 Euro.",
-      "emoji": "🎟️",
-      "conditions": {
-        "minAge": 18
-      },
-      "weight": 2,
-      "choices": [
-        {
-          "label": "Eins kaufen",
-          "outcomes": [
-            {
-              "chance": 0.85,
-              "text": "Niete.",
-              "effects": {
-                "money": -5
-              }
-            },
-            {
-              "chance": 0.14,
-              "text": "Du gewinnst 50 Euro!",
-              "effects": {
-                "money": 45,
-                "stats": {
-                  "happiness": 4
-                }
-              }
-            },
-            {
-              "chance": 0.01,
-              "text": "Unglaublich: 25.000 Euro Gewinn!",
-              "effects": {
-                "money": 24995,
-                "stats": {
-                  "happiness": 20
-                },
-                "setFlags": [
-                  "lottogewinn"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Liegen lassen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Das Geld bleibt in der Tasche.",
-              "effects": {}
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_marathon",
-      "title": "Stadtmarathon",
-      "text": "Kollegen fragen, ob du beim Stadtlauf mitmachst.",
-      "emoji": "🏃",
-      "conditions": {
-        "minAge": 18,
-        "maxAge": 65
-      },
-      "weight": 2,
-      "choices": [
-        {
-          "label": "Anmelden und trainieren",
-          "outcomes": [
-            {
-              "chance": 0.7,
-              "text": "Du kommst ins Ziel und bist stolz wie nie.",
-              "effects": {
-                "stats": {
-                  "fitness": 10,
-                  "health": 4,
-                  "happiness": 6
-                }
-              }
-            },
-            {
-              "chance": 0.3,
-              "text": "Bei Kilometer 30 streikt das Knie.",
-              "effects": {
-                "stats": {
-                  "fitness": 4,
-                  "health": -6
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Lieber vom Rand anfeuern",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Mit Bratwurst in der Hand feuerst du alle an.",
-              "effects": {
-                "stats": {
-                  "happiness": 2
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_befoerderung",
-      "title": "Die Chefin ruft an",
-      "text": "Deine Vorgesetzte bietet dir mehr Verantwortung an. Dafür würdest du oft länger arbeiten.",
-      "emoji": "📈",
-      "conditions": {
-        "minAge": 20,
-        "maxAge": 64,
-        "hasJob": true
-      },
-      "weight": 1,
-      "choices": [
-        {
-          "label": "Annehmen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Mehr Gehalt, weniger Freizeit.",
-              "effects": {
-                "salaryPercent": 15,
-                "stats": {
-                  "happiness": -2,
-                  "health": -2
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Ablehnen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Du behältst deine Feierabende.",
-              "effects": {
-                "stats": {
-                  "happiness": 3
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_kollege_fehler",
-      "title": "Ein Fehler im Projekt",
-      "text": "Ein Kollege hat einen teuren Fehler gemacht, und die Chefin glaubt, es war deiner.",
-      "emoji": "😬",
-      "conditions": {
-        "minAge": 18,
-        "maxAge": 66,
-        "hasJob": true
-      },
-      "weight": 2,
-      "choices": [
-        {
-          "label": "Die Wahrheit sagen",
-          "outcomes": [
-            {
-              "chance": 0.7,
-              "text": "Die Sache wird geklärt. Man schätzt deine Ehrlichkeit.",
-              "effects": {
-                "jobPerformance": 5
-              }
-            },
-            {
-              "chance": 0.3,
-              "text": "Die Stimmung im Team ist danach eisig.",
-              "effects": {
-                "stats": {
-                  "happiness": -5
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Die Schuld auf dich nehmen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Der Kollege ist dir ewig dankbar, deine Leistungsbewertung leidet.",
-              "effects": {
-                "jobPerformance": -8,
-                "stats": {
-                  "happiness": 1
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_kochkurs",
-      "title": "Kochkurs an der Volkshochschule",
-      "text": "Ein Flyer wirbt für einen Kochkurs: \"Gemüse, das schmeckt\".",
-      "emoji": "🍳",
-      "conditions": {
-        "minAge": 18
-      },
-      "weight": 1,
-      "once": true,
-      "choices": [
-        {
-          "label": "Anmelden (120 Euro)",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Du kochst jetzt richtig gut. Freunde kommen gern zum Essen.",
-              "effects": {
-                "money": -120,
-                "stats": {
-                  "health": 4,
-                  "happiness": 5
-                },
-                "setFlags": [
-                  "kann_kochen"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Weiter Tiefkühlpizza",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Bewährt ist bewährt.",
-              "effects": {
-                "stats": {
-                  "health": -1
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_erbe",
-      "title": "Ein Brief vom Notar",
-      "text": "Eine Großtante, die du kaum kanntest, hat dir etwas vermacht.",
-      "emoji": "💰",
-      "conditions": {
-        "minAge": 20,
-        "maxAge": 70
-      },
-      "weight": 1,
-      "once": true,
-      "outcomes": [
-        {
-          "chance": 0.7,
-          "text": "Du erbst 3.000 Euro und eine Kiste alter Schallplatten.",
-          "effects": {
-            "money": 3000,
-            "stats": {
-              "happiness": 4
-            }
-          }
-        },
-        {
-          "chance": 0.3,
-          "text": "Du erbst ihren Ohrensessel. Er ist erstaunlich bequem.",
-          "effects": {
-            "stats": {
-              "happiness": 2
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_arztbesuch",
-      "title": "Vorsorgeuntersuchung",
-      "text": "Deine Krankenkasse erinnert dich an die Vorsorgeuntersuchung.",
-      "emoji": "🩺",
-      "conditions": {
-        "minAge": 35
-      },
-      "weight": 2,
-      "choices": [
-        {
-          "label": "Hingehen",
-          "outcomes": [
-            {
-              "chance": 0.85,
-              "text": "Alles in Ordnung. Beruhigend.",
-              "effects": {
-                "stats": {
-                  "health": 3,
-                  "happiness": 2
-                }
-              }
-            },
-            {
-              "chance": 0.15,
-              "text": "Man findet etwas früh genug und behandelt es erfolgreich.",
-              "effects": {
-                "stats": {
-                  "health": 6
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Keine Zeit",
-          "outcomes": [
-            {
-              "chance": 0.8,
-              "text": "Nichts passiert. Diesmal.",
-              "effects": {}
-            },
-            {
-              "chance": 0.2,
-              "text": "Ein Jahr später machen dir Beschwerden zu schaffen.",
-              "effects": {
-                "stats": {
-                  "health": -10
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_burnout",
-      "title": "Alles zu viel",
-      "text": "Du schläfst schlecht und freust dich auf nichts mehr.",
-      "emoji": "🥵",
-      "conditions": {
-        "minAge": 25,
-        "maxAge": 66,
-        "hasJob": true,
-        "stats": {
-          "happiness": {
-            "max": 35
-          }
-        }
-      },
-      "weight": 3,
-      "choices": [
-        {
-          "label": "Hilfe suchen und eine Auszeit nehmen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Die Auszeit kostet Geld, aber es geht langsam bergauf.",
-              "effects": {
-                "money": -2000,
-                "stats": {
-                  "happiness": 15,
-                  "health": 5
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Weitermachen wie bisher",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Es wird nicht besser.",
-              "effects": {
-                "stats": {
-                  "happiness": -6,
-                  "health": -8
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erwachsen_fundsache",
-      "title": "Ein Portemonnaie auf dem Gehweg",
-      "text": "Darin: 200 Euro und ein Ausweis.",
-      "emoji": "👛",
-      "conditions": {
-        "minAge": 12
-      },
-      "weight": 1,
-      "choices": [
-        {
-          "label": "Zum Fundbüro bringen",
-          "outcomes": [
-            {
-              "chance": 0.5,
-              "text": "Die Besitzerin schickt dir 20 Euro Finderlohn und eine nette Karte.",
-              "effects": {
-                "money": 20,
-                "stats": {
-                  "happiness": 5
-                }
-              }
-            },
-            {
-              "chance": 0.5,
-              "text": "Du hörst nie wieder davon, fühlst dich aber gut.",
-              "effects": {
-                "stats": {
-                  "happiness": 3
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Das Geld behalten",
-          "outcomes": [
-            {
-              "chance": 0.85,
-              "text": "200 Euro mehr, ein bisschen schlechtes Gewissen.",
-              "effects": {
-                "money": 200,
-                "stats": {
-                  "happiness": -2
-                }
-              }
-            },
-            {
-              "chance": 0.15,
-              "text": "Eine Kamera hat dich gefilmt. Das gibt eine Anzeige.",
-              "effects": {
-                "money": -500,
-                "stats": {
-                  "happiness": -10
-                },
-                "setFlags": [
-                  "vorbestraft"
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "alter_enkel",
-      "title": "Besuch der Familie",
-      "text": "Die jüngere Verwandtschaft kommt zu Besuch und will deine alten Geschichten hören.",
-      "emoji": "👶",
-      "conditions": {
-        "minAge": 60
-      },
-      "weight": 2,
-      "outcomes": [
-        {
-          "chance": 1,
-          "text": "Ein warmer Nachmittag voller Lachen.",
-          "effects": {
-            "stats": {
-              "happiness": 8
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "alter_sturz",
-      "title": "Glatteis",
-      "text": "Auf dem Weg zum Bäcker rutschst du auf dem Gehweg aus.",
-      "emoji": "🩹",
-      "conditions": {
-        "minAge": 65
-      },
-      "weight": 2,
-      "outcomes": [
-        {
-          "chance": 0.6,
-          "text": "Nur ein blauer Fleck.",
-          "effects": {
-            "stats": {
-              "health": -3
-            }
-          }
-        },
-        {
-          "chance": 0.4,
-          "text": "Die Hüfte ist gebrochen. Die Reha dauert Monate.",
-          "effects": {
-            "stats": {
-              "health": -18,
-              "fitness": -10,
-              "happiness": -6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "alter_ehrenamt",
-      "title": "Ehrenamt",
-      "text": "Die Stadtbibliothek sucht Vorlesepaten für Kinder.",
-      "emoji": "🤝",
-      "conditions": {
-        "minAge": 60,
-        "hasJob": false
-      },
-      "weight": 2,
-      "once": true,
-      "choices": [
-        {
-          "label": "Mitmachen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Jeden Dienstag liest du vor. Die Kinder lieben dich.",
-              "effects": {
-                "stats": {
-                  "happiness": 10,
-                  "smarts": 2
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "Lieber den Garten pflegen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Deine Tomaten sind die besten der Straße.",
-              "effects": {
-                "stats": {
-                  "happiness": 5,
-                  "fitness": 2
-                }
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "alter_smartphone",
-      "title": "Das neue Smartphone",
-      "text": "Du bekommst ein Smartphone geschenkt. Die vielen Knöpfe verwirren dich.",
-      "emoji": "📱",
-      "conditions": {
-        "minAge": 70
-      },
-      "weight": 1,
-      "once": true,
-      "choices": [
-        {
-          "label": "Einen Kurs belegen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Jetzt schickst du jeden Morgen Fotos von deinem Frühstück in die Familiengruppe.",
-              "effects": {
-                "stats": {
-                  "smarts": 4,
-                  "happiness": 4
-                }
-              }
-            }
-          ]
-        },
-        {
-          "label": "In die Schublade legen",
-          "outcomes": [
-            {
-              "chance": 1,
-              "text": "Das Festnetz tut es auch.",
-              "effects": {}
-            }
-          ]
-        }
-      ]
+     "chance": 1,
+     "text": "Deine Eltern erzählen die Geschichte noch Jahre später.",
+     "effects": {
+      "stats": {
+       "happiness": 5,
+       "smarts": 2
+      }
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "baby_fieber",
+   "title": "Hohes Fieber",
+   "text": "Du hast seit zwei Tagen Fieber und quengelst die ganze Nacht.",
+   "emoji": "🤒",
+   "conditions": {
+    "minAge": 0,
+    "maxAge": 4
+   },
+   "weight": 2,
+   "outcomes": [
+    {
+     "chance": 0.8,
+     "text": "Nach ein paar Tagen bist du wieder fit.",
+     "effects": {
+      "stats": {
+       "health": -3
+      }
+     }
+    },
+    {
+     "chance": 0.2,
+     "text": "Ein Besuch im Krankenhaus war nötig, aber jetzt geht es dir besser.",
+     "effects": {
+      "stats": {
+       "health": -10,
+       "happiness": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kind_haustier_wunsch",
+   "title": "Ein eigenes Haustier?",
+   "text": "Im Tierheim um die Ecke sitzt ein zerzauster Kater, der dich nicht mehr aus den Augen lässt. Bettelst du deine Eltern an?",
+   "emoji": "🐱",
+   "conditions": {
+    "minAge": 5,
+    "maxAge": 11,
+    "flagsNone": [
+     "hat_haustier"
+    ]
+   },
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {
+     "label": "Ja, ich bettle so lange, bis sie nachgeben",
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "Deine Eltern geben nach. Der Kater heißt ab jetzt Brösel.",
+       "effects": {
+        "stats": {
+         "happiness": 12
+        },
+        "setFlags": [
+         "hat_haustier"
+        ]
+       }
+      },
+      {
+       "chance": 0.4,
+       "text": "Die Antwort bleibt ein klares Nein. Du bist eine Woche lang beleidigt.",
+       "effects": {
+        "stats": {
+         "happiness": -6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nein, ich besuche ihn einfach ab und zu",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du hilfst ehrenamtlich im Tierheim und lernst viel über Tiere.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_baumhaus",
+   "title": "Das Baumhaus",
+   "text": "Mit den Nachbarskindern willst du ein Baumhaus im alten Apfelbaum bauen.",
+   "emoji": "🌳",
+   "conditions": {
+    "minAge": 6,
+    "maxAge": 12
+   },
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {
+     "label": "Mitbauen und ganz nach oben klettern",
+     "outcomes": [
+      {
+       "chance": 0.75,
+       "text": "Das Baumhaus wird zum Hauptquartier des Sommers.",
+       "effects": {
+        "stats": {
+         "happiness": 8,
+         "fitness": 5
+        }
+       }
+      },
+      {
+       "chance": 0.25,
+       "text": "Du fällst vom Ast und brichst dir den Arm.",
+       "effects": {
+        "stats": {
+         "health": -12,
+         "happiness": -4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Lieber die Pläne zeichnen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Deine Skizzen sind erstaunlich genau. Die anderen nennen dich \"die Architektur\".",
+       "effects": {
+        "stats": {
+         "smarts": 5,
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kind_flohmarkt",
+   "title": "Flohmarkt",
+   "text": "Am Wochenende ist Flohmarkt. Du könntest deine alten Spielsachen verkaufen.",
+   "emoji": "🧸",
+   "conditions": {
+    "minAge": 7,
+    "maxAge": 13
+   },
+   "weight": 2,
+   "choices": [
+    {
+     "label": "Stand aufbauen und verhandeln",
+     "outcomes": [
+      {
+       "chance": 0.7,
+       "text": "Du verkaufst fast alles und hast richtig Spaß am Feilschen.",
+       "effects": {
+        "money": 40,
+        "stats": {
+         "happiness": 5,
+         "smarts": 2
+        }
+       }
+      },
+      {
+       "chance": 0.3,
+       "text": "Es regnet, kaum jemand kommt. Wenigstens hast du es versucht.",
+       "effects": {
+        "money": 5,
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Alles behalten",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Dein Kinderzimmer bleibt voll. Irgendwie gemütlich.",
+       "effects": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schule_einschulung",
+   "title": "Erster Schultag",
+   "text": "Mit einer riesigen Schultüte stehst du vor der Grundschule.",
+   "emoji": "🎒",
+   "conditions": {
+    "minAge": 6,
+    "maxAge": 6,
+    "inSchool": true
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Neugierig auf die anderen Kinder zugehen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du findest gleich am ersten Tag eine beste Freundin.",
+       "effects": {
+        "stats": {
+         "happiness": 8
+        },
+        "setFlags": [
+         "hat_freundschaft"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Erst einmal abwarten",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Der Tag vergeht ruhig. Du beobachtest lieber.",
+       "effects": {
+        "stats": {
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schule_mathetest",
+   "title": "Mathetest morgen",
+   "text": "Morgen schreibt ihr einen Mathetest, aber im Fernsehen läuft dein Lieblingsfilm.",
+   "emoji": "📐",
+   "conditions": {
+    "minAge": 8,
+    "maxAge": 18,
+    "inSchool": true
+   },
+   "weight": 3,
+   "choices": [
+    {
+     "label": "Lernen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Die Mühe zahlt sich aus, du schreibst eine gute Note.",
+       "effects": {
+        "stats": {
+         "smarts": 4,
+         "happiness": -1
+        },
+        "grades": 6
+       }
+      }
+     ]
+    },
+    {
+     "label": "Film schauen",
+     "outcomes": [
+      {
+       "chance": 0.4,
+       "text": "Glück gehabt, der Test war leicht.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      },
+      {
+       "chance": 0.6,
+       "text": "Der Test geht ordentlich daneben.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        },
+        "grades": -6
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schule_spickzettel",
+   "title": "Der Spickzettel",
+   "text": "Dein Sitznachbar schiebt dir während der Klausur einen Zettel mit allen Lösungen zu.",
+   "emoji": "📝",
+   "conditions": {
+    "minAge": 11,
+    "maxAge": 18,
+    "inSchool": true
+   },
+   "weight": 2,
+   "choices": [
+    {
+     "label": "Abschreiben",
+     "outcomes": [
+      {
+       "chance": 0.65,
+       "text": "Niemand merkt etwas. Die Note ist super, das Gewissen weniger.",
+       "effects": {
+        "grades": 5,
+        "stats": {
+         "happiness": -1
+        }
+       }
+      },
+      {
+       "chance": 0.35,
+       "text": "Die Lehrerin erwischt euch beide. Es gibt einen Verweis.",
+       "effects": {
+        "grades": -10,
+        "stats": {
+         "happiness": -6
+        },
+        "setFlags": [
+         "verweis"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zettel zurückschieben",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du schreibst die Klausur aus eigener Kraft.",
+       "effects": {
+        "stats": {
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Der Lehrerin Bescheid sagen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Die Lehrerin lobt dich, dein Sitznachbar redet nie wieder mit dir.",
+       "effects": {
+        "grades": 2,
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schule_ag",
+   "title": "Arbeitsgemeinschaften",
+   "text": "Die Schule bietet neue AGs an. Wofür meldest du dich an?",
+   "emoji": "🎭",
+   "conditions": {
+    "minAge": 10,
+    "maxAge": 16,
+    "inSchool": true
+   },
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {
+     "label": "Theater-AG",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Auf der Bühne blühst du auf.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "looks": 3
+        },
+        "setFlags": [
+         "hobby_theater"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Robotik-AG",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Euer Roboter fährt zwar nur im Kreis, aber du bist begeistert.",
+       "effects": {
+        "stats": {
+         "smarts": 7
+        },
+        "setFlags": [
+         "hobby_technik"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Leichtathletik",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du wirst jeden Monat schneller.",
+       "effects": {
+        "stats": {
+         "fitness": 8,
+         "health": 3
+        },
+        "setFlags": [
+         "hobby_sport"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Gar keine",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Mehr Freizeit für dich.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schule_mobbing",
+   "title": "Ärger auf dem Schulhof",
+   "text": "Eine Gruppe älterer Schüler macht sich jeden Tag über deine Schuhe lustig.",
+   "emoji": "😣",
+   "conditions": {
+    "minAge": 9,
+    "maxAge": 16,
+    "inSchool": true
+   },
+   "weight": 2,
+   "choices": [
+    {
+     "label": "Selbstbewusst kontern",
+     "outcomes": [
+      {
+       "chance": 0.5,
+       "text": "Dein Spruch sitzt. Die Gruppe lässt dich ab jetzt in Ruhe.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 0.5,
+       "text": "Es wird nur schlimmer.",
+       "effects": {
+        "stats": {
+         "happiness": -8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit einer Vertrauenslehrerin reden",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Die Schule greift ein. Es dauert, aber es wird besser.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ignorieren",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du schluckst es runter. Es nagt an dir.",
+       "effects": {
+        "stats": {
+         "happiness": -5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teen_party",
+   "title": "Die große Party",
+   "text": "Alle aus deinem Jahrgang gehen am Freitag auf eine Party. Deine Eltern haben es dir verboten.",
+   "emoji": "🎉",
+   "conditions": {
+    "minAge": 14,
+    "maxAge": 17
+   },
+   "weight": 2,
+   "choices": [
+    {
+     "label": "Heimlich hingehen",
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "Es wird die Nacht des Jahres.",
+       "effects": {
+        "stats": {
+         "happiness": 10
+        }
+       }
+      },
+      {
+       "chance": 0.4,
+       "text": "Deine Eltern erwischen dich beim Reinschleichen. Hausarrest.",
+       "effects": {
+        "stats": {
+         "happiness": -8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zuhause bleiben",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Montag reden alle nur von der Party. Du hörst zu.",
+       "effects": {
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teen_erste_liebe",
+   "title": "Schmetterlinge",
+   "text": "Jemand aus der Parallelklasse lächelt dich seit Wochen an.",
+   "emoji": "💘",
+   "conditions": {
+    "minAge": 13,
+    "maxAge": 19,
+    "flagsNone": [
+     "hatte_erste_liebe"
+    ]
+   },
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {
+     "label": "Ansprechen",
+     "outcomes": [
+      {
+       "chance": 0.55,
+       "text": "Ihr geht ein halbes Jahr miteinander. Eine schöne Zeit.",
+       "effects": {
+        "stats": {
+         "happiness": 12
+        },
+        "setFlags": [
+         "hatte_erste_liebe"
+        ]
+       }
+      },
+      {
+       "chance": 0.45,
+       "text": "Ein höflicher Korb. Autsch.",
+       "effects": {
+        "stats": {
+         "happiness": -6
+        },
+        "setFlags": [
+         "hatte_erste_liebe"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nur zurücklächeln",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Es bleibt beim Lächeln. Vielleicht besser so.",
+       "effects": {
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teen_nebenjob",
+   "title": "Zeitungen austragen",
+   "text": "Der Kiosk sucht jemanden, der morgens Zeitungen austrägt.",
+   "emoji": "🛵",
+   "conditions": {
+    "minAge": 13,
+    "maxAge": 17,
+    "hasJob": false
+   },
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {
+     "label": "Zusagen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Früh aufstehen ist hart, aber das Taschengeld wächst.",
+       "effects": {
+        "money": 600,
+        "stats": {
+         "fitness": 3,
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Absagen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du schläfst lieber aus.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_fuehrerschein",
+   "title": "Führerscheinprüfung",
+   "text": "Heute ist deine praktische Fahrprüfung.",
+   "emoji": "🚗",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 30,
+    "flagsNone": [
+     "fuehrerschein"
+    ]
+   },
+   "weight": 4,
+   "choices": [
+    {
+     "label": "Ruhig bleiben und losfahren",
+     "outcomes": [
+      {
+       "chance": 0.75,
+       "text": "Bestanden! Die Welt steht dir offen.",
+       "effects": {
+        "money": -1500,
+        "stats": {
+         "happiness": 10
+        },
+        "setFlags": [
+         "fuehrerschein"
+        ]
+       }
+      },
+      {
+       "chance": 0.25,
+       "text": "Beim Einparken touchierst du einen Poller. Durchgefallen.",
+       "effects": {
+        "money": -1500,
+        "stats": {
+         "happiness": -6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Prüfung verschieben",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Nächstes Jahr ist auch noch ein Jahr.",
+       "effects": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_wg",
+   "title": "Ausziehen?",
+   "text": "Ein Freund sucht noch jemanden für seine WG in der Stadt.",
+   "emoji": "🏠",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 26,
+    "flagsNone": [
+     "eigene_wohnung"
+    ]
+   },
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {
+     "label": "Einziehen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Endlich selbstständig! Die Küche ist allerdings ein Abenteuer.",
+       "effects": {
+        "stats": {
+         "happiness": 8
+        },
+        "money": -800,
+        "setFlags": [
+         "eigene_wohnung"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Bei den Eltern bleiben",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du sparst Miete und isst gut.",
+       "effects": {
+        "money": 1000,
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_lotto",
+   "title": "Rubbellos",
+   "text": "An der Supermarktkasse liegen Rubbellose für 5 Euro.",
+   "emoji": "🎟️",
+   "conditions": {
+    "minAge": 18
+   },
+   "weight": 2,
+   "choices": [
+    {
+     "label": "Eins kaufen",
+     "outcomes": [
+      {
+       "chance": 0.85,
+       "text": "Niete.",
+       "effects": {
+        "money": -5
+       }
+      },
+      {
+       "chance": 0.14,
+       "text": "Du gewinnst 50 Euro!",
+       "effects": {
+        "money": 45,
+        "stats": {
+         "happiness": 4
+        }
+       }
+      },
+      {
+       "chance": 0.01,
+       "text": "Unglaublich: 25.000 Euro Gewinn!",
+       "effects": {
+        "money": 24995,
+        "stats": {
+         "happiness": 20
+        },
+        "setFlags": [
+         "lottogewinn"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Liegen lassen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Das Geld bleibt in der Tasche.",
+       "effects": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_marathon",
+   "title": "Stadtmarathon",
+   "text": "Kollegen fragen, ob du beim Stadtlauf mitmachst.",
+   "emoji": "🏃",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 65
+   },
+   "weight": 2,
+   "choices": [
+    {
+     "label": "Anmelden und trainieren",
+     "outcomes": [
+      {
+       "chance": 0.7,
+       "text": "Du kommst ins Ziel und bist stolz wie nie.",
+       "effects": {
+        "stats": {
+         "fitness": 10,
+         "health": 4,
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 0.3,
+       "text": "Bei Kilometer 30 streikt das Knie.",
+       "effects": {
+        "stats": {
+         "fitness": 4,
+         "health": -6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Lieber vom Rand anfeuern",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Mit Bratwurst in der Hand feuerst du alle an.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_befoerderung",
+   "title": "Die Chefin ruft an",
+   "text": "Deine Vorgesetzte bietet dir mehr Verantwortung an. Dafür würdest du oft länger arbeiten.",
+   "emoji": "📈",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 64,
+    "hasJob": true
+   },
+   "weight": 1,
+   "choices": [
+    {
+     "label": "Annehmen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Mehr Verantwortung, weniger Freizeit. Die nächste Beförderung rückt näher.",
+       "effects": {
+        "jobPerformance": 12,
+        "stats": {
+         "happiness": -2,
+         "health": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ablehnen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du behältst deine Feierabende.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_kollege_fehler",
+   "title": "Ein Fehler im Projekt",
+   "text": "Ein Kollege hat einen teuren Fehler gemacht, und die Chefin glaubt, es war deiner.",
+   "emoji": "😬",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 66,
+    "hasJob": true
+   },
+   "weight": 2,
+   "choices": [
+    {
+     "label": "Die Wahrheit sagen",
+     "outcomes": [
+      {
+       "chance": 0.7,
+       "text": "Die Sache wird geklärt. Man schätzt deine Ehrlichkeit.",
+       "effects": {
+        "jobPerformance": 5
+       }
+      },
+      {
+       "chance": 0.3,
+       "text": "Die Stimmung im Team ist danach eisig.",
+       "effects": {
+        "stats": {
+         "happiness": -5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Schuld auf dich nehmen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Der Kollege ist dir ewig dankbar, deine Leistungsbewertung leidet.",
+       "effects": {
+        "jobPerformance": -8,
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_kochkurs",
+   "title": "Kochkurs an der Volkshochschule",
+   "text": "Ein Flyer wirbt für einen Kochkurs: \"Gemüse, das schmeckt\".",
+   "emoji": "🍳",
+   "conditions": {
+    "minAge": 18
+   },
+   "weight": 1,
+   "once": true,
+   "choices": [
+    {
+     "label": "Anmelden (120 Euro)",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du kochst jetzt richtig gut. Freunde kommen gern zum Essen.",
+       "effects": {
+        "money": -120,
+        "stats": {
+         "health": 4,
+         "happiness": 5
+        },
+        "setFlags": [
+         "kann_kochen"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Weiter Tiefkühlpizza",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Bewährt ist bewährt.",
+       "effects": {
+        "stats": {
+         "health": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_erbe",
+   "title": "Ein Brief vom Notar",
+   "text": "Eine Großtante, die du kaum kanntest, hat dir etwas vermacht.",
+   "emoji": "💰",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 70
+   },
+   "weight": 1,
+   "once": true,
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "Du erbst 3.000 Euro und eine Kiste alter Schallplatten.",
+     "effects": {
+      "money": 3000,
+      "stats": {
+       "happiness": 4
+      }
+     }
+    },
+    {
+     "chance": 0.3,
+     "text": "Du erbst ihren Ohrensessel. Er ist erstaunlich bequem.",
+     "effects": {
+      "stats": {
+       "happiness": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_arztbesuch",
+   "title": "Vorsorgeuntersuchung",
+   "text": "Deine Krankenkasse erinnert dich an die Vorsorgeuntersuchung.",
+   "emoji": "🩺",
+   "conditions": {
+    "minAge": 35
+   },
+   "weight": 2,
+   "choices": [
+    {
+     "label": "Hingehen",
+     "outcomes": [
+      {
+       "chance": 0.85,
+       "text": "Alles in Ordnung. Beruhigend.",
+       "effects": {
+        "stats": {
+         "health": 3,
+         "happiness": 2
+        }
+       }
+      },
+      {
+       "chance": 0.15,
+       "text": "Man findet etwas früh genug und behandelt es erfolgreich.",
+       "effects": {
+        "stats": {
+         "health": 6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Keine Zeit",
+     "outcomes": [
+      {
+       "chance": 0.8,
+       "text": "Nichts passiert. Diesmal.",
+       "effects": {}
+      },
+      {
+       "chance": 0.2,
+       "text": "Ein Jahr später machen dir Beschwerden zu schaffen.",
+       "effects": {
+        "stats": {
+         "health": -10
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_burnout",
+   "title": "Alles zu viel",
+   "text": "Du schläfst schlecht und freust dich auf nichts mehr.",
+   "emoji": "🥵",
+   "conditions": {
+    "minAge": 25,
+    "maxAge": 66,
+    "hasJob": true,
+    "stats": {
+     "happiness": {
+      "max": 35
+     }
+    }
+   },
+   "weight": 3,
+   "choices": [
+    {
+     "label": "Hilfe suchen und eine Auszeit nehmen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Die Auszeit kostet Geld, aber es geht langsam bergauf.",
+       "effects": {
+        "money": -2000,
+        "stats": {
+         "happiness": 15,
+         "health": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Weitermachen wie bisher",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Es wird nicht besser.",
+       "effects": {
+        "stats": {
+         "happiness": -6,
+         "health": -8
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erwachsen_fundsache",
+   "title": "Ein Portemonnaie auf dem Gehweg",
+   "text": "Darin: 200 Euro und ein Ausweis.",
+   "emoji": "👛",
+   "conditions": {
+    "minAge": 12
+   },
+   "weight": 1,
+   "choices": [
+    {
+     "label": "Zum Fundbüro bringen",
+     "outcomes": [
+      {
+       "chance": 0.5,
+       "text": "Die Besitzerin schickt dir 20 Euro Finderlohn und eine nette Karte.",
+       "effects": {
+        "money": 20,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      },
+      {
+       "chance": 0.5,
+       "text": "Du hörst nie wieder davon, fühlst dich aber gut.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Das Geld behalten",
+     "outcomes": [
+      {
+       "chance": 0.85,
+       "text": "200 Euro mehr, ein bisschen schlechtes Gewissen.",
+       "effects": {
+        "money": 200,
+        "stats": {
+         "happiness": -2
+        }
+       }
+      },
+      {
+       "chance": 0.15,
+       "text": "Eine Kamera hat dich gefilmt. Fundunterschlagung: Das Verfahren wird gegen eine Geldauflage eingestellt.",
+       "effects": {
+        "money": -500,
+        "stats": {
+         "happiness": -8
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "cooldown": 8
+  },
+  {
+   "id": "alter_enkel",
+   "title": "Besuch der Familie",
+   "text": "Die jüngere Verwandtschaft kommt zu Besuch und will deine alten Geschichten hören.",
+   "emoji": "👶",
+   "conditions": {
+    "minAge": 60
+   },
+   "weight": 2,
+   "outcomes": [
+    {
+     "chance": 1,
+     "text": "Ein warmer Nachmittag voller Lachen.",
+     "effects": {
+      "stats": {
+       "happiness": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "alter_sturz",
+   "title": "Glatteis",
+   "text": "Auf dem Weg zum Bäcker rutschst du auf dem Gehweg aus.",
+   "emoji": "🩹",
+   "conditions": {
+    "minAge": 65
+   },
+   "weight": 2,
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "Nur ein blauer Fleck.",
+     "effects": {
+      "stats": {
+       "health": -3
+      }
+     }
+    },
+    {
+     "chance": 0.4,
+     "text": "Die Hüfte ist gebrochen. Die Reha dauert Monate.",
+     "effects": {
+      "stats": {
+       "health": -18,
+       "fitness": -10,
+       "happiness": -6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "alter_ehrenamt",
+   "title": "Ehrenamt",
+   "text": "Die Stadtbibliothek sucht Vorlesepaten für Kinder.",
+   "emoji": "🤝",
+   "conditions": {
+    "minAge": 60,
+    "hasJob": false
+   },
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {
+     "label": "Mitmachen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Jeden Dienstag liest du vor. Die Kinder lieben dich.",
+       "effects": {
+        "stats": {
+         "happiness": 10,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Lieber den Garten pflegen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Deine Tomaten sind die besten der Straße.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "fitness": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alter_smartphone",
+   "title": "Das neue Smartphone",
+   "text": "Du bekommst ein Smartphone geschenkt. Die vielen Knöpfe verwirren dich.",
+   "emoji": "📱",
+   "conditions": {
+    "minAge": 70
+   },
+   "weight": 1,
+   "once": true,
+   "choices": [
+    {
+     "label": "Einen Kurs belegen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Jetzt schickst du jeden Morgen Fotos von deinem Frühstück in die Familiengruppe.",
+       "effects": {
+        "stats": {
+         "smarts": 4,
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "In die Schublade legen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Das Festnetz tut es auch.",
+       "effects": {}
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,203 @@
+import { clampStat, inRange, type ConditionHandlers, type EffectHandlers, type GameState, type Range, type Rng } from '../core';
+import { endJob, jobDef, promote } from './career';
+import { addPerson, breakUp, living, partnerOf, people, personAge, personById, personDies, type Role } from './people';
+import type { LifeContent, LifeData } from './types';
+import { addStat, log, setFlag } from './util';
+import { world } from './world';
+
+/*
+ * Zusatzbedingungen und -effekte für Ereignisse. Alle Schlüssel sind in content/README.md beschrieben.
+ */
+
+const lifeOf = (state: GameState) => state.extra.life as LifeData | undefined;
+const asArr = (v: unknown): string[] => (Array.isArray(v) ? v.map(String) : [String(v)]);
+
+export function lifeConditionHandlers(content: LifeContent): ConditionHandlers {
+  return {
+    /** Job-Ids, z. B. ["medizin", "pflege"]. */
+    job: (s, v) => !!lifeOf(s)?.job && asArr(v).includes(lifeOf(s)!.job!.id),
+    /** Branchen, z. B. ["it", "finanzen"]. */
+    sector: (s, v) => {
+      const j = lifeOf(s)?.job;
+      return !!j && asArr(v).includes(jobDef(content, j.id)?.sector ?? '');
+    },
+    /** Karrierestufe { min, max } (0 = Einstieg). */
+    jobLevel: (s, v) => {
+      const j = lifeOf(s)?.job;
+      return !!j && inRange(j.level ?? 0, v as Range);
+    },
+    /** Jahre im aktuellen Job { min, max }. */
+    jobYears: (s, v) => {
+      const j = lifeOf(s)?.job;
+      return !!j && inRange(s.character.age - j.sinceAge, v as Range);
+    },
+    /** Jobleistung { min, max }. */
+    performance: (s, v) => {
+      const j = lifeOf(s)?.job;
+      return !!j && inRange(j.performance, v as Range);
+    },
+    /** Hat einen Nebenjob. */
+    sideJob: (s, v) => !!lifeOf(s)?.sideJob === Boolean(v),
+    retired: (s, v) => !!lifeOf(s)?.retired === Boolean(v),
+    /** Jemals in einem dieser Jobs gearbeitet (auch früher). */
+    everJob: (s, v) => {
+      const l = lifeOf(s);
+      const ids = asArr(v);
+      return !!l && (ids.includes(l.job?.id ?? '') || l.career.some((c) => ids.includes(c.id)));
+    },
+    /** Land (Welt-Id), z. B. ["DE", "AT"]. */
+    country: (s, v) => asArr(v).includes(world.countryId(s)),
+    minIsced: (s, v) => world.iscedLevel(s) >= Number(v),
+    /** Hat einen der Abschlüsse. */
+    qual: (s, v) => world.qualifications(s).some((q) => asArr(v).includes(q.id)),
+    /** Lebt eine Person mit einer dieser Rollen? */
+    hasRole: (s, v) => living(s, ...(asArr(v) as Role[])).some((p) => personAge(s, p) >= 0),
+    hasPartner: (s, v) => !!partnerOf(s) === Boolean(v),
+    married: (s, v) => living(s, 'ehepartner').length > 0 === Boolean(v),
+    /** Anzahl lebender Kinder { min, max }. */
+    children: (s, v) => inRange(living(s, 'kind').filter((p) => personAge(s, p) >= 0).length, v as Range),
+    /** Alter des jüngsten Kindes { min, max }. */
+    youngestChild: (s, v) => {
+      const ages = living(s, 'kind').map((p) => personAge(s, p)).filter((a) => a >= 0);
+      return ages.length > 0 && inRange(Math.min(...ages), v as Range);
+    },
+    /** Bindung zur beteiligten Person { min, max }. */
+    subjectBond: (s, v) => {
+      const p = personById(s, s.subjectId);
+      return !!p && inRange(p.bond, v as Range);
+    },
+    /** Familienwohlstand, z. B. ["arm"]. */
+    familyWealth: (s, v) => asArr(v).includes(people(s).wealth),
+    /** Zähler, z. B. { "sucht": { "min": 3 } }. */
+    vars: (s, v) => Object.entries(v as Record<string, Range>).every(([k, r]) => inRange(lifeOf(s)?.vars?.[k] ?? 0, r)),
+    /** Spieler-Geschlecht "f" oder "m". */
+    gender: (s, v) => people(s).playerGender === v,
+  };
+}
+
+function subject(s: GameState) {
+  return personById(s, s.subjectId);
+}
+
+export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
+  const num = (v: unknown, rng: Rng) => (Array.isArray(v) ? rng.int(Number(v[0]), Number(v[1])) : Number(v));
+  return {
+    grades: (s, v, rng) => {
+      const l = lifeOf(s);
+      if (l) l.grades = clampStat(l.grades + num(v, rng));
+    },
+    jobPerformance: (s, v, rng) => {
+      const l = lifeOf(s);
+      if (l?.job) l.job.performance = clampStat(l.job.performance + num(v, rng));
+    },
+    salaryPercent: (s, v, rng) => {
+      const l = lifeOf(s);
+      if (l?.job) l.job.salary = Math.min(l.job.maxSalary ?? Infinity, Math.round(l.job.salary * (1 + num(v, rng) / 100)));
+    },
+    /** Einmalzahlung in Prozent des Jahresgehalts (Bonus, Abfindung). */
+    salaryBonus: (s, v, rng) => {
+      const l = lifeOf(s);
+      if (l?.job) s.character.money += Math.round((l.job.salary * num(v, rng)) / 100);
+    },
+    /** Geldbetrag in deutschen Euro, regional umgerechnet. */
+    moneyLocal: (s, v, rng) => {
+      s.character.money += world.localPrice(s, num(v, rng));
+    },
+    /** Anteil des Guthabens in Prozent (z. B. -20 bei einem Betrug). Wirkt nur auf positives Guthaben. */
+    moneyPercent: (s, v, rng) => {
+      if (s.character.money > 0) s.character.money += Math.round((s.character.money * num(v, rng)) / 100);
+    },
+    promote: (s) => {
+      promote(s, content);
+    },
+    /** Jobverlust. Wert: true oder Grund. */
+    fire: (s) => {
+      if (lifeOf(s)?.job) endJob(s, 'entlassen');
+    },
+    /** Bindung zur beteiligten Person ändern. */
+    bond: (s, v, rng) => {
+      const p = subject(s);
+      if (p) p.bond = clampStat(p.bond + num(v, rng));
+    },
+    /** Bindung aller Personen einer Rolle ändern: { "role": "kind", "delta": 5 }. */
+    bondAll: (s, v, rng) => {
+      const { role, delta } = v as { role: Role; delta: number | [number, number] };
+      for (const p of living(s, role)) p.bond = clampStat(p.bond + num(delta, rng));
+    },
+    /** Beteiligte Person bekommt eine neue Rolle (z. B. aus "bekannt" wird "freund" oder "partner"). */
+    subjectRole: (s, v) => {
+      const p = subject(s);
+      if (!p) return;
+      const role = v as Role;
+      if (role === 'partner') {
+        const current = partnerOf(s);
+        if (current && current.id !== p.id) breakUp(s, current, `Für ${p.firstName} hast du ${current.firstName} verlassen.`);
+        setFlag(s, 'inBeziehung', true);
+      }
+      if (role === 'ehepartner') {
+        setFlag(s, 'verheiratet', true);
+        setFlag(s, 'warVerheiratet', true);
+        setFlag(s, 'inBeziehung', true);
+      }
+      p.role = role;
+      p.temp = false;
+    },
+    /** Beteiligte Person verschwindet aus dem Leben (zieht weg, Kontakt bricht ab). */
+    subjectLeaves: (s) => {
+      const p = subject(s);
+      if (!p) return;
+      if (p.role === 'partner' || p.role === 'ehepartner') breakUp(s, p, `${p.firstName} ist weg.`);
+      people(s).list = people(s).list.filter((x) => x.id !== p.id);
+    },
+    /** Beteiligte Person stirbt. Wert: Ursache. */
+    subjectDies: (s, v) => {
+      const p = subject(s);
+      if (p) personDies(s, p, s.character.age, String(v === true ? 'unbekannt' : v));
+    },
+    /** Trennung von der beteiligten Person (Partner). */
+    breakUp: (s) => {
+      const p = subject(s) ?? partnerOf(s);
+      if (p && (p.role === 'partner' || p.role === 'ehepartner')) breakUp(s, p, `Trennung von ${p.firstName}.`);
+    },
+    /** Neue Person: { "role": "freund", "origin": "hobby:musik", "ageRange": [-3, 3] } (Alter relativ). */
+    addPerson: (s, v, rng) => {
+      const o = v as { role: Role; origin?: string; ageRange?: [number, number] };
+      const age = s.character.age;
+      const range: [number, number] = o.ageRange ? [Math.max(0, age + o.ageRange[0]), Math.max(0, age + o.ageRange[1])] : [Math.max(0, age - 3), age + 3];
+      addPerson(s, content, rng, { role: o.role, origin: o.origin, ageRange: range });
+    },
+    /** Zähler ändern: { "sucht": 1, "ruf": -2 }. */
+    vars: (s, v, rng) => {
+      const l = lifeOf(s);
+      if (!l) return;
+      l.vars ??= {};
+      for (const [k, d] of Object.entries(v as Record<string, number>)) l.vars[k] = (l.vars[k] ?? 0) + num(d, rng);
+    },
+    /** Haft in Jahren (Zahl oder [min, max]). */
+    jail: (s, v, rng) => {
+      sendToPrison(s, num(v, rng));
+    },
+  };
+}
+
+/** Haft: Job weg, Vorstrafe, Flag inHaft bis zur Entlassung. */
+export function sendToPrison(s: GameState, years: number) {
+  const l = lifeOf(s);
+  if (!l) return;
+  if (l.job) endJob(s, 'haft');
+  if (l.sideJob) l.sideJob = null;
+  setFlag(s, 'vorbestraft', true);
+  setFlag(s, 'inHaft', true);
+  l.vars ??= {};
+  l.vars.haftBis = s.character.age + years;
+  l.vars.haftJahre = (l.vars.haftJahre ?? 0) + years;
+  l.vars.haftGesamt = (l.vars.haftGesamt ?? 0) + years;
+  addStat(s, 'happiness', -15);
+  const partner = partnerOf(s);
+  if (partner && partner.bond < 60) breakUp(s, partner, `${partner.firstName} trennt sich, als du ins Gefängnis musst.`);
+  log(s, `Du musst für ${years} Jahr${years === 1 ? '' : 'e'} ins Gefängnis.`);
+}
+
+export const LIFE_EFFECT_KEYS = Object.keys(lifeEffectHandlers({} as LifeContent));
+export const LIFE_CONDITION_KEYS = Object.keys(lifeConditionHandlers({} as LifeContent));
+

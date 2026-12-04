@@ -1,0 +1,273 @@
+import { choose, pendingChoices, Rng, type EventCatalog, type GameState } from '../core';
+import {
+  afterSchoolOptions,
+  applyToUniversity,
+  fieldOptions,
+  universityOptions,
+  vocationOptions,
+  applyForJob,
+  askForPromotion,
+  decideAfterSchool,
+  doQuickAction,
+  findPartner,
+  finishYear,
+  interact,
+  invest,
+  jobOffers,
+  hobbyOptions,
+  practiceHobby,
+  startHobby,
+  activeIllnesses,
+  treat,
+  gamble,
+  commitCrime,
+  netWorth,
+  life,
+  lifeAgeUp,
+  living,
+  partnerOf,
+  people,
+  personAge,
+  quickActions,
+  sideJobOffers,
+  startLife,
+  takeSideJob,
+  workHard,
+  world,
+  type LifeContent,
+} from '../life';
+
+/*
+ * Balance-Simulation: spielt viele Leben mit einer einfachen, halbwegs vernünftigen Spielweise
+ * und misst Verteilungen (Lebensdauer, Vermögen, Bildung, Karriere, Familie, Ereignisabdeckung).
+ * Läuft als Test (src/sim/balance.test.ts) und als Bericht: npm run sim
+ */
+
+export interface LifeStats {
+  seed: number;
+  age: number;
+  cause: string;
+  money: number;
+  peakMoney: number;
+  netWorth: number;
+  education: string;
+  jobs: string[];
+  topJob: string | null;
+  topLevel: number;
+  topSalary: number;
+  married: boolean;
+  children: number;
+  friends: number;
+  unemployedYears: number;
+  prison: boolean;
+  events: string[];
+}
+
+/** Nach der Schule: Studium, wenn eine Hochschule zusagt (bevorzugt die beste erreichbare), sonst Ausbildung, sonst arbeiten. */
+function decideAfterSchoolBot(s: GameState, content: LifeContent, bot: Rng, preferStudy: boolean): GameState {
+  const options = afterSchoolOptions(s, content).filter((o) => o.enabled);
+  const study = preferStudy && options.find((o) => o.pick === 'university');
+  if (study) {
+    const fields = fieldOptions(s, study.id).filter((x) => x.eligible);
+    const start = fields.length ? bot.int(0, fields.length - 1) : 0;
+    for (const f of [...fields.slice(start), ...fields.slice(0, start)]) {
+      const uni = universityOptions(s, study.id, f.field.id).filter((u) => u.eligible).sort((a, b) => b.chance - a.chance)[0];
+      if (!uni) continue;
+      const r = applyToUniversity(s, study.id, uni.university.id, f.field.id);
+      s = r.state;
+      if (r.success) return s;
+    }
+  }
+  const voc = options.find((o) => o.pick === 'vocation');
+  const jobs = voc ? vocationOptions(s).filter((v) => v.eligible) : [];
+  if (voc && jobs.length) return decideAfterSchool(s, content, voc.id, bot.pick(jobs).vocation.id);
+  const plain = options.find((o) => !o.pick && o.id !== 'arbeiten');
+  if (plain && bot.chance(0.5)) return decideAfterSchool(s, content, plain.id);
+  return decideAfterSchool(s, content, 'arbeiten');
+}
+
+/** Höchster Abschluss grob eingeteilt, für den Bericht. */
+function educationLabel(s: GameState): string {
+  const ids = world.qualifications(s).map((q) => q.id);
+  const isced = world.iscedLevel(s);
+  if (isced >= 8) return 'doktor';
+  if (isced >= 6 && !ids.includes('meister')) return 'hochschule';
+  if (ids.includes('ausbildung') || ids.includes('meister')) return 'ausbildung';
+  if (ids.includes('hochschulreife') || ids.includes('fachhochschulreife')) return 'abitur';
+  return isced >= 2 ? 'schule' : 'ohne';
+}
+
+/** Spielweise des Bots. "aktiv" nutzt alle Möglichkeiten, "passiv" altert nur und reagiert. */
+export type Policy = 'aktiv' | 'passiv';
+
+export function playLife(seed: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv'): { state: GameState; stats: LifeStats } {
+  const bot = new Rng(seed * 7919 + 1);
+  let s = startLife(content, { seed });
+  let unemployed = 0;
+  let guard = 0;
+  const try_ = (fn: () => GameState) => {
+    try {
+      s = fn();
+    } catch {
+      /* Aktion gerade nicht möglich */
+    }
+  };
+
+  while (s.character.alive) {
+    if (guard++ > 130) throw new Error(`Leben ${seed} endet nicht`);
+    const l = life(s);
+    const age = s.character.age;
+
+    if (l.decision) s = decideAfterSchoolBot(s, content, bot, s.character.stats.smarts > 50 && bot.chance(0.7));
+
+    if (policy === 'aktiv') {
+      const qa = quickActions(s).filter((a) => a.enabled);
+      const want = l.stage ? 'lernen' : bot.chance(0.5) ? 'sport' : 'entspannen';
+      if (qa.some((a) => a.id === want)) try_(() => doQuickAction(s, want).state);
+
+      if (!life(s).job && !life(s).retired && age >= 16) {
+        const offers = jobOffers(s, content)
+          .filter((o) => o.eligible)
+          .sort((a, b) => b.salary * b.chance - a.salary * a.chance)
+          .slice(0, 3);
+        for (const o of offers) {
+          if (life(s).job) break;
+          try_(() => applyForJob(s, content, o.job.id).state);
+        }
+        if (!life(s).job && !life(s).sideJob && age >= 13) {
+          const side = sideJobOffers(s, content).find((o) => o.eligible);
+          if (side && bot.chance(0.4)) try_(() => takeSideJob(s, content, side.job.id).state);
+        }
+      } else if (life(s).job) {
+        if (life(s).job!.performance < 65) try_(() => workHard(s).state);
+        try_(() => askForPromotion(s, content).state);
+      } else if (!life(s).sideJob && age >= 13 && age < 18) {
+        const side = sideJobOffers(s, content).find((o) => o.eligible);
+        if (side && bot.chance(0.3)) try_(() => takeSideJob(s, content, side.job.id).state);
+      }
+
+      if (age >= 18 && !partnerOf(s) && bot.chance(0.6)) try_(() => findPartner(s, content, bot.chance(0.5) ? 'app' : 'ausgehen').state);
+      const partner = partnerOf(s);
+      if (partner) {
+        const kids = living(s, 'kind').length;
+        if (partner.role === 'partner' && age >= 25 && partner.bond > 70 && bot.chance(0.4)) try_(() => interact(s, content, partner.id, 'antrag').state);
+        else if (age >= 26 && age <= 40 && kids < 2 && partner.bond > 50 && bot.chance(0.5)) try_(() => interact(s, content, partner.id, 'kind').state);
+        else try_(() => interact(s, content, partner.id, 'zeit').state);
+      }
+      for (const p of living(s, 'mutter', 'vater').slice(0, 1)) if (bot.chance(0.5)) try_(() => interact(s, content, p.id, 'zeit').state);
+
+      // Hobbys: mit 8 eins anfangen, jedes Jahr üben.
+      if (age >= 6 && (life(s).hobbies ?? []).length < 2 && bot.chance(0.3)) {
+        const opts = hobbyOptions(s, content).filter((o) => o.eligible);
+        if (opts.length) try_(() => startHobby(s, content, bot.pick(opts).hobby.id).state);
+      }
+      for (const h of life(s).hobbies ?? []) try_(() => practiceHobby(s, content, h.id).state);
+
+      // Krankheiten behandeln lassen, wenn bezahlbar.
+      for (const ill of activeIllnesses(s, content)) if (!ill.treated) try_(() => treat(s, content, ill.id).state);
+
+      // Ein Drittel der Ersparnisse über 20.000 € in einen ETF.
+      if (age >= 25 && s.character.money > 30000 && bot.chance(0.5)) try_(() => invest(s, content, 'etf', Math.round((s.character.money - 20000) / 3)).state);
+
+      // Gelegentlich Glücksspiel oder eine kleine Tat (realistische Mischung von Spielern).
+      if (age >= 18 && bot.chance(0.1)) try_(() => gamble(s, 'roulette_farbe', Math.min(200, Math.max(0, s.character.money))).state);
+      if (age >= 14 && age < 30 && bot.chance(0.03)) try_(() => commitCrime(s, content, 'ladendiebstahl').state);
+    }
+
+    if (age >= 18 && !life(s).job && !life(s).stage && !life(s).retired) unemployed++;
+
+    s = lifeAgeUp(s, catalog, content).state;
+    const open = pendingChoices(s, catalog);
+    if (open) {
+      s = choose(s, catalog, bot.pick(open.choices).index).state;
+      finishYear(s);
+    }
+  }
+
+  const l = life(s);
+  const all = [...l.career];
+  const top = all.reduce<(typeof all)[number] | null>((b, c) => (!b || c.lastSalary > b.lastSalary ? c : b), null);
+  const stats: LifeStats = {
+    seed,
+    age: s.character.age,
+    cause: s.character.causeOfDeath ?? '?',
+    money: s.character.money,
+    peakMoney: l.peakMoney,
+    netWorth: netWorth(s),
+    education: educationLabel(s),
+    jobs: [...new Set(all.map((c) => c.id))],
+    topJob: top?.id ?? null,
+    topLevel: Math.max(0, ...all.map((c) => c.level ?? 0)),
+    topSalary: top?.lastSalary ?? 0,
+    married: s.character.flags.includes('verheiratet') || people(s).list.some((p) => p.role === 'ehepartner'),
+    children: people(s).list.filter((p) => p.role === 'kind' && personAge(s, p) >= 0).length,
+    friends: living(s, 'freund').length,
+    unemployedYears: unemployed,
+    prison: (l.vars?.haftGesamt ?? 0) > 0,
+    events: [...new Set(s.character.log.filter((e) => e.eventId).map((e) => e.eventId!))],
+  };
+  return { state: s, stats };
+}
+
+export function quantile(values: number[], q: number): number {
+  if (!values.length) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+}
+
+export function share(values: boolean[]): number {
+  return values.filter(Boolean).length / Math.max(1, values.length);
+}
+
+function count<T extends string>(values: T[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const v of values) out[v] = (out[v] ?? 0) + 1;
+  return Object.fromEntries(Object.entries(out).sort((a, b) => b[1] - a[1]));
+}
+
+export interface Report {
+  n: number;
+  lifespan: { mean: number; p10: number; p50: number; p90: number };
+  money: { p10: number; p50: number; p90: number; negativeShare: number };
+  peakMoney: { p50: number; p90: number; millionaires: number };
+  netWorthAtDeath: { p10: number; p50: number; p90: number };
+  topSalary: { p10: number; p50: number; p90: number };
+  education: Record<string, number>;
+  causes: Record<string, number>;
+  topJobs: Record<string, number>;
+  levels: Record<string, number>;
+  married: number;
+  childrenMean: number;
+  friendsMean: number;
+  unemployedYearsMean: number;
+  prison: number;
+  eventsSeen: number;
+  eventsTotal: number;
+  neverSeen: string[];
+}
+
+export function runSimulation(n: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv', firstSeed = 1): Report {
+  const lives = Array.from({ length: n }, (_, i) => playLife(firstSeed + i, catalog, content, policy).stats);
+  const seen = new Set(lives.flatMap((l) => l.events));
+  const ages = lives.map((l) => l.age);
+  return {
+    n,
+    lifespan: { mean: Math.round(ages.reduce((a, b) => a + b, 0) / n), p10: quantile(ages, 0.1), p50: quantile(ages, 0.5), p90: quantile(ages, 0.9) },
+    money: { p10: quantile(lives.map((l) => l.money), 0.1), p50: quantile(lives.map((l) => l.money), 0.5), p90: quantile(lives.map((l) => l.money), 0.9), negativeShare: share(lives.map((l) => l.money < 0)) },
+    peakMoney: { p50: quantile(lives.map((l) => l.peakMoney), 0.5), p90: quantile(lives.map((l) => l.peakMoney), 0.9), millionaires: share(lives.map((l) => l.peakMoney >= 1_000_000)) },
+    netWorthAtDeath: { p10: quantile(lives.map((l) => l.netWorth), 0.1), p50: quantile(lives.map((l) => l.netWorth), 0.5), p90: quantile(lives.map((l) => l.netWorth), 0.9) },
+    topSalary: { p10: quantile(lives.map((l) => l.topSalary), 0.1), p50: quantile(lives.map((l) => l.topSalary), 0.5), p90: quantile(lives.map((l) => l.topSalary), 0.9) },
+    education: count(lives.map((l) => l.education)),
+    causes: count(lives.map((l) => l.cause)),
+    topJobs: count(lives.map((l) => l.topJob ?? '—')),
+    levels: count(lives.map((l) => String(l.topLevel))),
+    married: share(lives.map((l) => l.married)),
+    childrenMean: lives.reduce((a, l) => a + l.children, 0) / n,
+    friendsMean: lives.reduce((a, l) => a + l.friends, 0) / n,
+    unemployedYearsMean: lives.reduce((a, l) => a + l.unemployedYears, 0) / n,
+    prison: share(lives.map((l) => l.prison)),
+    eventsSeen: seen.size,
+    eventsTotal: catalog.list.length,
+    neverSeen: catalog.list.map((e) => e.id).filter((id) => !seen.has(id)),
+  };
+}

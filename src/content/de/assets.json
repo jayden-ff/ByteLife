@@ -1,0 +1,159 @@
+{
+ "version": 1,
+ "note": "Preise in deutschen Euro, werden regional umgerechnet. Renditen real (nach Inflation), pro Jahr normalverteilt mit mean und sd. Automarken und Modelle liefert das Welt-Modul.",
+ "cars": [
+  {
+   "id": "gebraucht",
+   "name": "Gebrauchtwagen",
+   "emoji": "🚙",
+   "price": 6000,
+   "upkeep": 2200,
+   "happiness": 3,
+   "depreciation": 0.1
+  },
+  {
+   "id": "kleinwagen",
+   "name": "Kleinwagen",
+   "emoji": "🚗",
+   "price": 18000,
+   "upkeep": 2400,
+   "happiness": 4,
+   "depreciation": 0.15
+  },
+  {
+   "id": "kompakt",
+   "name": "Kompaktwagen",
+   "emoji": "🚗",
+   "price": 30000,
+   "upkeep": 3000,
+   "happiness": 5,
+   "depreciation": 0.15
+  },
+  {
+   "id": "elektro",
+   "name": "Elektroauto",
+   "emoji": "🔋",
+   "price": 40000,
+   "upkeep": 1800,
+   "happiness": 6,
+   "depreciation": 0.17
+  },
+  {
+   "id": "suv",
+   "name": "SUV",
+   "emoji": "🚙",
+   "price": 50000,
+   "upkeep": 4200,
+   "happiness": 6,
+   "depreciation": 0.16
+  },
+  {
+   "id": "oberklasse",
+   "name": "Oberklasse-Limousine",
+   "emoji": "🚘",
+   "price": 90000,
+   "upkeep": 6500,
+   "happiness": 8,
+   "looks": 2,
+   "depreciation": 0.18
+  },
+  {
+   "id": "sportwagen",
+   "name": "Sportwagen",
+   "emoji": "🏎️",
+   "price": 160000,
+   "upkeep": 10000,
+   "happiness": 10,
+   "looks": 4,
+   "depreciation": 0.12
+  }
+ ],
+ "homes": [
+  {
+   "id": "wohnung_klein",
+   "name": "Eigentumswohnung (2 Zimmer)",
+   "emoji": "🏢",
+   "price": 240000,
+   "rentSaved": 9000,
+   "upkeep": 2500
+  },
+  {
+   "id": "wohnung_gross",
+   "name": "Eigentumswohnung (4 Zimmer)",
+   "emoji": "🏢",
+   "price": 420000,
+   "rentSaved": 15000,
+   "upkeep": 4000
+  },
+  {
+   "id": "reihenhaus",
+   "name": "Reihenhaus",
+   "emoji": "🏘️",
+   "price": 450000,
+   "rentSaved": 16000,
+   "upkeep": 4500
+  },
+  {
+   "id": "haus",
+   "name": "Einfamilienhaus",
+   "emoji": "🏡",
+   "price": 650000,
+   "rentSaved": 20000,
+   "upkeep": 6500
+  },
+  {
+   "id": "villa",
+   "name": "Villa",
+   "emoji": "🏰",
+   "price": 2200000,
+   "rentSaved": 45000,
+   "upkeep": 25000,
+   "happiness": 6
+  },
+  {
+   "id": "ferienhaus",
+   "name": "Ferienhaus an der See",
+   "emoji": "🏖️",
+   "price": 380000,
+   "rentSaved": 0,
+   "rentIncome": 9000,
+   "upkeep": 5000,
+   "happiness": 4
+  }
+ ],
+ "investments": [
+  {
+   "id": "tagesgeld",
+   "name": "Tagesgeld",
+   "emoji": "🏦",
+   "mean": 0.0,
+   "sd": 0.005
+  },
+  {
+   "id": "etf",
+   "name": "Weltweiter ETF",
+   "emoji": "🌍",
+   "mean": 0.05,
+   "sd": 0.16
+  },
+  {
+   "id": "aktien",
+   "name": "Einzelaktien",
+   "emoji": "📈",
+   "mean": 0.05,
+   "sd": 0.3
+  },
+  {
+   "id": "krypto",
+   "name": "Kryptowährung",
+   "emoji": "🪙",
+   "mean": 0.04,
+   "sd": 0.7
+  }
+ ],
+ "mortgage": {
+  "downPayment": 0.2,
+  "rate": 0.037,
+  "years": 25
+ }
+}

@@ -3,15 +3,83 @@ import type { Conditions, Range, StatKey } from '../core';
 /** Bildungsstufen, in aufsteigender Reihenfolge (siehe content/de/education.json → levels). */
 export type EducationLevel = 'none' | 'schulabschluss' | 'ausbildung' | 'studium';
 
+export interface JobLevel {
+  title: string;
+  /** Bruttojahresgehalt in Euro (deutscher Basiswert, wird regional umgerechnet). */
+  salary: number;
+  /** Jahre auf der vorigen Stufe, bevor diese erreichbar ist. */
+  years?: number;
+  /** Mindestleistung für die Beförderung auf diese Stufe. */
+  minPerformance?: number;
+  /** Zusätzlicher Abschluss für diese Stufe (z. B. Meister, Doktor). */
+  requires?: { qualificationsAny?: string[] };
+}
+
+export interface JobRequirements {
+  minAge?: number;
+  /** Höchstalter beim Einstieg (z. B. Polizei, Profisport). */
+  maxAge?: number;
+  /** Abschluss-Ids (Welt-Modul), mindestens einer davon. */
+  qualificationsAny?: string[];
+  /** Fach-Ids aus fields.json, der Abschluss muss in einem davon sein. */
+  fields?: string[];
+  /** Mindest-ISCED-Stufe des höchsten Abschlusses. */
+  minIsced?: number;
+  stats?: Partial<Record<StatKey, Range>>;
+  flagsAll?: string[];
+  flagsAny?: string[];
+  /** Keine Vorstrafe erlaubt. */
+  cleanRecord?: boolean;
+  /** Alte Bildungsstufe (nur noch für alte Inhalte). */
+  education?: EducationLevel;
+}
+
+/** Ein Berufsweg mit Karrierestufen. */
 export interface JobDef {
   id: string;
   title: string;
   emoji?: string;
-  /** Bruttojahresgehalt zum Einstieg. */
-  salary: number;
-  requires: { minAge?: number; education?: EducationLevel; stats?: Partial<Record<StatKey, Range>> };
+  sector: string;
+  tags?: string[];
+  requires: JobRequirements;
+  /** Grundchance einer Bewerbung (0 bis 1), bevor Noten, Werte und Kontakte wirken. */
+  selectivity: number;
   /** 1 bis 10, senkt jährlich Glück (und ab 7 Gesundheit). */
   stress: number;
+  levels: JobLevel[];
+  /** Gewichtung der Werte für Bewerbung und Leistung, Standard { smarts: 1 }. */
+  skills?: Partial<Record<StatKey, number>>;
+  /** Mindestnote (0 bis 100) im passenden Abschluss, sonst nur sehr geringe Chance. */
+  minGrade?: number;
+  /** Nur in diesen Ländern (Welt-Ids). */
+  countries?: string[];
+  /** Talentberuf: Aufstieg hängt stärker vom Glück und den Werten ab als von Jahren. */
+  talent?: boolean;
+  /** Mit diesem Alter endet der Job (z. B. Profisport). */
+  maxAgeInJob?: number;
+  /** Alte Inhalte: Einstiegsgehalt. Wird aus levels[0] befüllt. */
+  salary?: number;
+}
+
+export interface SideJobDef {
+  id: string;
+  title: string;
+  emoji?: string;
+  salary: number;
+  minAge: number;
+  stats?: Partial<Record<StatKey, Range>>;
+  requiresFlag?: string;
+}
+
+export interface Employer {
+  id: string;
+  name: string;
+  /** Logo-Slot. */
+  emoji: string;
+  sector: string;
+  prestige: number;
+  /** Nur für diese Berufe (Job-Ids). Ohne Angabe für alle Berufe der Branche. */
+  jobs?: string[];
 }
 
 export interface EducationStageDef {
@@ -30,6 +98,14 @@ export interface EducationStageDef {
 
 export interface LifeContent {
   jobs: JobDef[];
+  sideJobs: SideJobDef[];
+  employers: Employer[];
+  diseases: import('./health').DiseaseDef[];
+  crimes: import('./crime').CrimeDef[];
+  hobbies: import('./hobbies').HobbyDef[];
+  assets: import('./assets').AssetContent;
+  /** Fach-Ids mit Titeln (Studium und Ausbildung). */
+  fields: { study: Record<string, string>; apprenticeship: Record<string, string> };
   stages: EducationStageDef[];
   levels: EducationLevel[];
   names: { firstNames: { female: string[]; male: string[] }; lastNames: string[]; cities: string[] };
@@ -37,12 +113,26 @@ export interface LifeContent {
 
 export interface CurrentJob {
   id: string;
+  /** Titel der aktuellen Stufe. */
   title: string;
+  /** Bruttojahresgehalt in Landeswährung. */
   salary: number;
-  /** Obergrenze für Gehaltserhöhungen in diesem Job. */
+  /** Obergrenze für Gehaltserhöhungen auf dieser Stufe. */
   maxSalary?: number;
   /** Leistung im Job, 0 bis 100. */
   performance: number;
+  sinceAge: number;
+  /** Karrierestufe (Index in JobDef.levels). */
+  level?: number;
+  levelSinceAge?: number;
+  employerId?: string;
+  employer?: string;
+}
+
+export interface SideJob {
+  id: string;
+  title: string;
+  salary: number;
   sinceAge: number;
 }
 
@@ -52,8 +142,11 @@ export interface CareerEntry {
   fromAge: number;
   toAge: number;
   lastSalary: number;
+  employer?: string;
+  /** Höchste erreichte Stufe. */
+  level?: number;
   /** Wie die Stelle endete. */
-  reason: 'gekündigt' | 'entlassen' | 'rente' | 'tod';
+  reason: 'gekündigt' | 'entlassen' | 'rente' | 'tod' | 'karriereende' | 'haft';
 }
 
 /** Entscheidung, die das Lebensmodul vom Spieler braucht (z. B. nach dem Schulabschluss). */
@@ -77,6 +170,21 @@ export interface LifeData {
   peakMoney: number;
   /** Abgeschlossene Bildungsstufen (Ids) für die Zusammenfassung. */
   completedStages: string[];
+  /** Nebenjob neben Schule oder Studium. */
+  sideJob?: SideJob | null;
+  /** Rentenpunkte (ein Punkt = ein Jahr Durchschnittsverdienst). */
+  pensionPoints?: number;
+  /** Letztes Jahr: Einnahmen und Ausgaben, für die Anzeige. */
+  lastYear?: { income: number; expenses: number };
+  /** Gesamtverdienst über das Leben (brutto). */
+  lifetimeEarnings?: number;
+  /** Beziehungen (src/life/people.ts). */
+  people?: import('./people').PeopleData;
+  /** Zähler für Ereignisse, z. B. ruf, sucht, karma. */
+  vars?: Record<string, number>;
+  illnesses?: import('./health').Illness[];
+  hobbies?: import('./hobbies').Hobby[];
+  assets?: import('./assets').Assets;
 }
 
 export type { Conditions };

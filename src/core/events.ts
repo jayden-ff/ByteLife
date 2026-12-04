@@ -1,46 +1,112 @@
-import { checkConditions } from './conditions';
+import { checkConditions, CORE_CONDITION_KEYS, type ConditionContext, type ConditionHandlers } from './conditions';
 import type { Rng } from './rng';
 import { CORE_EFFECT_KEYS, type EffectHandlers } from './effects';
-import { STAT_KEYS, type Amount, type Character, type Conditions, type GameEvent, type Outcome } from './types';
+import { STAT_KEYS, type Amount, type Character, type GameEvent, type GameState, type Outcome } from './types';
+
+/**
+ * Findet die beteiligte Person eines Ereignisses (siehe GameEvent.subject) und gibt ihre Id zurück.
+ * null heißt: niemand passt, das Ereignis fällt aus. Darf state verändern (z. B. eine neue Person anlegen).
+ */
+export type SubjectResolver = (state: GameState, spec: unknown, rng: Rng) => string | null;
+/** Ersetzt Platzhalter wie {partner} in Texten. */
+export type TextFormatter = (state: GameState, text: string) => string;
 
 export interface EventCatalog {
   list: readonly GameEvent[];
   byId: ReadonlyMap<string, GameEvent>;
   effectHandlers: EffectHandlers;
+  conditionHandlers: ConditionHandlers;
+  subjectResolver?: SubjectResolver;
+  formatText?: TextFormatter;
+  eventFilter?: EventFilter;
 }
+
+/** Zusätzlicher Filter für die Zufallsziehung (z. B. in Haft nur Haft-Ereignisse). */
+export type EventFilter = (state: GameState, event: GameEvent) => boolean;
 
 export interface CatalogOptions {
   /** Zusatzeffekte, z. B. { grades: (state, value) => ... }. Nur registrierte Schlüssel sind in effects erlaubt. */
   effectHandlers?: EffectHandlers;
+  /** Zusatzbedingungen, z. B. { job: (state, value) => ... }. Nur registrierte Schlüssel sind in conditions erlaubt. */
+  conditionHandlers?: ConditionHandlers;
+  subjectResolver?: SubjectResolver;
+  formatText?: TextFormatter;
+  eventFilter?: EventFilter;
 }
 
 /** Prüft die Ereignisdaten und baut einen Katalog. Wirft bei Fehlern mit allen Meldungen auf einmal. */
 export function createCatalog(data: unknown, options: CatalogOptions = {}): EventCatalog {
   const effectHandlers = options.effectHandlers ?? {};
-  const errors = validateEvents(data, { extraEffectKeys: Object.keys(effectHandlers) });
+  const conditionHandlers = options.conditionHandlers ?? {};
+  const errors = validateEvents(data, {
+    extraEffectKeys: Object.keys(effectHandlers),
+    extraConditionKeys: Object.keys(conditionHandlers),
+    allowSubject: !!options.subjectResolver,
+  });
   if (errors.length > 0) throw new Error(`Ungültige Ereignisdaten:\n- ${errors.join('\n- ')}`);
   const list = data as GameEvent[];
-  return { list, byId: new Map(list.map((e) => [e.id, e])), effectHandlers };
+  return {
+    list,
+    byId: new Map(list.map((e) => [e.id, e])),
+    effectHandlers,
+    conditionHandlers,
+    subjectResolver: options.subjectResolver,
+    formatText: options.formatText,
+    eventFilter: options.eventFilter,
+  };
 }
 
-/** Darf das Ereignis für diese Figur gezogen werden? */
-export function isEligible(event: GameEvent, ch: Character, seen: readonly string[]): boolean {
+export function conditionContext(catalog: EventCatalog, state: GameState): ConditionContext {
+  return { state, handlers: catalog.conditionHandlers };
+}
+
+/** Darf das Ereignis für diese Figur gezogen werden? ctx wird für Zusatzbedingungen gebraucht. */
+export function isEligible(event: GameEvent, ch: Character, seen: readonly string[], ctx?: ConditionContext): boolean {
   if (event.once && seen.includes(event.id)) return false;
-  if (!checkConditions(event.conditions, ch)) return false;
+  if (event.cooldown && ctx) {
+    const last = ctx.state.eventAges?.[event.id];
+    if (last !== undefined && ch.age - last < event.cooldown) return false;
+  }
+  if (!checkConditions(event.conditions, ch, ctx)) return false;
   // Ein Auswahlereignis ohne eine einzige erlaubte Wahl wäre eine Sackgasse.
-  if (event.choices && availableChoiceIndexes(event, ch).length === 0) return false;
+  if (event.choices && availableChoiceIndexes(event, ch, ctx).length === 0) return false;
   return true;
 }
 
-export function availableChoiceIndexes(event: GameEvent, ch: Character): number[] {
-  return (event.choices ?? []).flatMap((c, i) => (checkConditions(c.conditions, ch) ? [i] : []));
+export function availableChoiceIndexes(event: GameEvent, ch: Character, ctx?: ConditionContext): number[] {
+  return (event.choices ?? []).flatMap((c, i) => (checkConditions(c.conditions, ch, ctx) ? [i] : []));
 }
 
-/** Zieht gewichtet ein passendes Ereignis, oder null wenn keins passt. */
-export function drawEvent(catalog: EventCatalog, ch: Character, seen: readonly string[], rng: Rng): GameEvent | null {
-  const candidates = catalog.list.filter((e) => isEligible(e, ch, seen));
-  const idx = rng.weightedIndex(candidates.map((e) => e.weight ?? 1));
-  return idx < 0 ? null : candidates[idx];
+/**
+ * Zieht gewichtet ein passendes Ereignis, oder null wenn keins passt. Mit state werden Zusatzbedingungen,
+ * cooldown und beteiligte Personen berücksichtigt (state.subjectId wird dann gesetzt).
+ */
+export function drawEvent(catalog: EventCatalog, ch: Character, seen: readonly string[], rng: Rng, state?: GameState): GameEvent | null {
+  const ctx = state ? conditionContext(catalog, state) : undefined;
+  const filter = state && catalog.eventFilter;
+  let candidates = catalog.list.filter((e) => (e.weight ?? 1) > 0 && (!filter || filter(state, e)) && isEligible(e, ch, seen, ctx));
+  // Ereignisse mit Person: findet sich niemand, wird ohne dieses Ereignis neu gezogen.
+  for (let tries = 0; tries < 8; tries++) {
+    const idx = rng.weightedIndex(candidates.map((e) => e.weight ?? 1));
+    if (idx < 0) return null;
+    const event = candidates[idx];
+    if (event.subject === undefined || !state) {
+      if (state) state.subjectId = null;
+      return event;
+    }
+    const subjectId = catalog.subjectResolver?.(state, event.subject, rng) ?? null;
+    if (subjectId) {
+      state.subjectId = subjectId;
+      // Wahlbedingungen können von der Person abhängen, also erneut prüfen.
+      if (!event.choices || availableChoiceIndexes(event, ch, ctx).length > 0) return event;
+    }
+    candidates = candidates.filter((e) => e !== event);
+  }
+  return null;
+}
+
+export function formatText(catalog: EventCatalog, state: GameState, text: string): string {
+  return catalog.formatText ? catalog.formatText(state, text) : text;
 }
 
 export function pickOutcome(outcomes: readonly Outcome[], rng: Rng): Outcome | null {
@@ -71,11 +137,10 @@ function validateRange(v: unknown, where: string, errors: string[]) {
   if (isNum(v.min) && isNum(v.max) && v.min > v.max) errors.push(`${where}: min ist größer als max`);
 }
 
-function validateConditions(c: unknown, where: string, errors: string[]) {
+function validateConditions(c: unknown, where: string, errors: string[], extraKeys: readonly string[]) {
   if (c === undefined) return;
   if (!isObj(c)) return void errors.push(`${where}: erwartet ein Objekt`);
-  const keys: (keyof Conditions)[] = ['minAge', 'maxAge', 'stats', 'money', 'flagsAll', 'flagsNone', 'inSchool', 'hasJob'];
-  checkKeys(c, keys, where, errors);
+  checkKeys(c, [...CORE_CONDITION_KEYS, ...extraKeys], where, errors);
   for (const k of ['minAge', 'maxAge'] as const) if (c[k] !== undefined && !isNum(c[k])) errors.push(`${where}.${k}: keine Zahl`);
   if (isNum(c.minAge) && isNum(c.maxAge) && c.minAge > c.maxAge) errors.push(`${where}: minAge ist größer als maxAge`);
   if (c.stats !== undefined) {
@@ -86,7 +151,7 @@ function validateConditions(c: unknown, where: string, errors: string[]) {
     }
   }
   if (c.money !== undefined) validateRange(c.money, `${where}.money`, errors);
-  for (const k of ['flagsAll', 'flagsNone'] as const) if (c[k] !== undefined && !isStrArr(c[k])) errors.push(`${where}.${k}: erwartet string[]`);
+  for (const k of ['flagsAll', 'flagsNone', 'flagsAny'] as const) if (c[k] !== undefined && !isStrArr(c[k])) errors.push(`${where}.${k}: erwartet string[]`);
   for (const k of ['inSchool', 'hasJob'] as const) if (c[k] !== undefined && typeof c[k] !== 'boolean') errors.push(`${where}.${k}: erwartet true/false`);
 }
 
@@ -104,7 +169,21 @@ function validateEffects(e: unknown, where: string, errors: string[], extraKeys:
   if (e.money !== undefined) validateAmount(e.money, `${where}.money`, errors);
   for (const k of ['setFlags', 'clearFlags'] as const) if (e[k] !== undefined && !isStrArr(e[k])) errors.push(`${where}.${k}: erwartet string[]`);
   if (e.death !== undefined && typeof e.death !== 'string' && typeof e.death !== 'boolean') errors.push(`${where}.death: erwartet Text oder true/false`);
+  if (e.followUp !== undefined) {
+    const list = Array.isArray(e.followUp) ? e.followUp : [e.followUp];
+    list.forEach((f, i) => {
+      const w = `${where}.followUp[${i}]`;
+      if (!isObj(f)) return void errors.push(`${w}: erwartet { event, inYears }`);
+      checkKeys(f, ['event', 'inYears', 'keepSubject'], w, errors);
+      if (typeof f.event !== 'string') errors.push(`${w}.event: fehlt`);
+      else followUpRefs.push({ where: w, id: f.event });
+      validateAmount(f.inYears, `${w}.inYears`, errors);
+    });
+  }
 }
+
+/** Sammelt Verweise auf Folgeereignisse während der Prüfung, damit unbekannte Ids auffallen. */
+let followUpRefs: { where: string; id: string }[] = [];
 
 function validateOutcomes(v: unknown, where: string, errors: string[], extraKeys: readonly string[]) {
   if (!Array.isArray(v) || v.length === 0) return void errors.push(`${where}: erwartet mindestens ein Ergebnis`);
@@ -121,18 +200,26 @@ function validateOutcomes(v: unknown, where: string, errors: string[], extraKeys
 export interface ValidateOptions {
   /** Zusätzlich erlaubte Schlüssel in effects (Werte prüft dann das jeweilige Modul). */
   extraEffectKeys?: readonly string[];
+  /** Zusätzlich erlaubte Schlüssel in conditions. */
+  extraConditionKeys?: readonly string[];
+  /** Ist ein SubjectResolver registriert, darf ein Ereignis subject haben. */
+  allowSubject?: boolean;
 }
 
 /** Gibt eine Liste lesbarer Fehlermeldungen zurück (leer = alles gut). */
 export function validateEvents(data: unknown, options: ValidateOptions = {}): string[] {
   const errors: string[] = [];
   const extraKeys = options.extraEffectKeys ?? [];
+  const condKeys = options.extraConditionKeys ?? [];
   if (!Array.isArray(data)) return ['Ereignisdaten: erwartet ein Array'];
+  followUpRefs = [];
   const ids = new Set<string>();
   data.forEach((ev, i) => {
     const where = isObj(ev) && typeof ev.id === 'string' ? `Ereignis "${ev.id}"` : `Ereignis [${i}]`;
     if (!isObj(ev)) return void errors.push(`${where}: erwartet ein Objekt`);
-    checkKeys(ev, ['id', 'title', 'text', 'emoji', 'conditions', 'weight', 'once', 'choices', 'outcomes'], where, errors);
+    checkKeys(ev, ['id', 'title', 'text', 'emoji', 'conditions', 'weight', 'once', 'cooldown', 'subject', 'choices', 'outcomes'], where, errors);
+    if (ev.cooldown !== undefined && (!isNum(ev.cooldown) || ev.cooldown < 0)) errors.push(`${where}.cooldown: erwartet Zahl >= 0`);
+    if (ev.subject !== undefined && !options.allowSubject) errors.push(`${where}.subject: kein SubjectResolver registriert`);
     if (ev.emoji !== undefined && (typeof ev.emoji !== 'string' || ev.emoji === '')) errors.push(`${where}.emoji: erwartet ein Emoji`);
     if (typeof ev.id !== 'string' || ev.id === '') errors.push(`${where}: id fehlt`);
     else if (ids.has(ev.id)) errors.push(`${where}: id doppelt`);
@@ -141,7 +228,7 @@ export function validateEvents(data: unknown, options: ValidateOptions = {}): st
     if (typeof ev.text !== 'string') errors.push(`${where}: text fehlt`);
     if (ev.weight !== undefined && (!isNum(ev.weight) || ev.weight < 0)) errors.push(`${where}.weight: erwartet Zahl >= 0`);
     if (ev.once !== undefined && typeof ev.once !== 'boolean') errors.push(`${where}.once: erwartet true/false`);
-    validateConditions(ev.conditions, `${where}.conditions`, errors);
+    validateConditions(ev.conditions, `${where}.conditions`, errors, condKeys);
     const hasChoices = ev.choices !== undefined;
     const hasOutcomes = ev.outcomes !== undefined;
     if (hasChoices === hasOutcomes) errors.push(`${where}: braucht entweder choices oder outcomes (genau eins von beiden)`);
@@ -160,11 +247,13 @@ export function validateEvents(data: unknown, options: ValidateOptions = {}): st
             else if (choiceIds.has(c.id)) errors.push(`${w}.id: doppelt`);
             else choiceIds.add(c.id);
           }
-          validateConditions(c.conditions, `${w}.conditions`, errors);
+          validateConditions(c.conditions, `${w}.conditions`, errors, condKeys);
           validateOutcomes(c.outcomes, `${w}.outcomes`, errors, extraKeys);
         });
       }
     }
   });
+  for (const ref of followUpRefs) if (!ids.has(ref.id)) errors.push(`${ref.where}: unbekanntes Ereignis "${ref.id}"`);
+  followUpRefs = [];
   return errors;
 }

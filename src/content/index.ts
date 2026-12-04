@@ -1,16 +1,34 @@
 import { createLifeCatalog, type EducationLevel, type LifeContent } from '../life';
 import events from './de/events.json';
+import jobEvents from './de/events-job.json';
+import peopleEvents from './de/events-people.json';
+import miscEvents from './de/events-misc.json';
 import jobs from './de/jobs.json';
 import education from './de/education.json';
 import names from './de/names.json';
+import fields from './de/fields.json';
+import employers from './de/employers.json';
+import diseases from './de/diseases.json';
+import crimes from './de/crimes.json';
+import hobbies from './de/hobbies.json';
+import assets from './de/assets.json';
 
-/** Ereigniskatalog inklusive Zusatzeffekten für Schule und Job. Wird beim Laden geprüft. */
-export const catalog = createLifeCatalog(events.events);
-
-/** Jobs, Bildungsstufen und Namen für das Lebensmodul. */
+/** Jobs, Bildungsstufen, Namen, Fächer und Arbeitgeber für das Lebensmodul. */
 export const lifeContent: LifeContent = {
-  jobs: jobs.jobs as LifeContent['jobs'],
+  jobs: (jobs.jobs as LifeContent['jobs']).map((j) => ({ ...j, salary: j.levels[0].salary })),
+  sideJobs: jobs.sideJobs as LifeContent['sideJobs'],
+  employers: employers.employers,
+  fields: { study: fields.study, apprenticeship: fields.apprenticeship },
+  diseases: diseases.diseases as LifeContent['diseases'],
+  crimes: crimes.crimes as LifeContent['crimes'],
+  hobbies: hobbies.hobbies as LifeContent['hobbies'],
+  assets: assets as LifeContent['assets'],
   stages: education.stages as LifeContent['stages'],
   levels: education.levels as EducationLevel[],
   names,
 };
+
+/** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */
+export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events, ...miscEvents.events];
+
+export const catalog = createLifeCatalog(allEvents, lifeContent);

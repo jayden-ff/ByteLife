@@ -177,8 +177,8 @@ describe('Andere Länder', () => {
       while (s.character.age < 18) s = step(s, 60);
       s.character.stats = { ...s.character.stats, smarts: 100, looks: 100, happiness: 100 };
       for (let i = 0; i < 20 && !life(s).job; i++) {
-        const offer = jobOffers(s, lifeContent).find((o) => o.eligible && o.job.id === 'kassierer');
-        if (offer) s = applyForJob(s, lifeContent, 'kassierer').state;
+        const offer = jobOffers(s, lifeContent).find((o) => o.eligible && o.job.id === 'supermarkt');
+        if (offer) s = applyForJob(s, lifeContent, 'supermarkt').state;
         if (!life(s).job) s = step(s, 60);
       }
       return life(s).job!.salary;

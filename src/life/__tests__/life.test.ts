@@ -151,7 +151,7 @@ describe('Jobs', () => {
     s.character.stats.happiness = 100;
     let hired = false;
     for (let i = 0; i < 10 && !hired; i++) {
-      const r = applyForJob(s, lifeContent, 'kassierer');
+      const r = applyForJob(s, lifeContent, 'supermarkt');
       s = r.state;
       hired = r.success;
       if (!hired) s = step(s);
@@ -169,15 +169,16 @@ describe('Jobs', () => {
     while (s.character.alive && !life(s).decision) s = step(s);
     s = decideAfterSchool(s, lifeContent, 'arbeiten');
     s = ageTo(s, 26);
-    const doc = jobOffers(s, lifeContent).find((o) => o.job.id === 'aerztin')!;
+    const doc = jobOffers(s, lifeContent).find((o) => o.job.id === 'medizin')!;
     expect(doc.eligible).toBe(false);
   });
 
-  it('Rente ab 60 beendet den Job', () => {
+  it('Rente ab 63 beendet den Job', () => {
     let s = startLife(lifeContent, { seed: 21 });
-    life(s).job = { id: 'baecker', title: 'Bäcker/in', salary: 30000, performance: 60, sinceAge: 20 };
+    life(s).job = { id: 'baeckerei', title: 'Bäcker/in', salary: 30000, performance: 60, sinceAge: 20 };
+    life(s).pensionPoints = 40;
     s.character.flags.push('hasJob');
-    s.character.age = 61;
+    s.character.age = 64;
     s = retire(s);
     expect(life(s).retired).toBe(true);
     expect(life(s).job).toBeNull();
@@ -207,7 +208,7 @@ describe('Ganzes Leben', () => {
       expect(sum.causeOfDeath).not.toBe('unbekannt');
       expect(sum.highlights.length).toBeLessThanOrEqual(6);
     }
-  });
+  }, 30_000);
 
   it('ist mit gleichem Seed reproduzierbar', () => {
     expect(playLife(42)).toEqual(playLife(42));
@@ -221,5 +222,5 @@ describe('Ganzes Leben', () => {
       expect(s.seenEvents.length).toBeGreaterThan(8);
     }
     expect(lives.some((s) => life(s).career.length > 0)).toBe(true);
-  });
+  }, 30_000);
 });

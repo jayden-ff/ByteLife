@@ -2,19 +2,39 @@
 
 Alle Spielinhalte liegen als JSON unter `src/content/<sprache>/`. `index.ts` baut daraus den Ereigniskatalog (geprüft mit `validateEvents`) und die Daten für das Lebensmodul (`src/life`). Das Ereignisformat steht auch in `src/core/README.md`.
 
-## events.json
-Ereignis: `{ id, title, text, conditions?, weight?, once?, choices?, outcomes? }`
+## Ereignisse
+`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter).
 
-- `conditions`: `minAge`, `maxAge`, `stats: { smarts: { min, max } }`, `money: { min, max }`, `flagsAll`, `flagsNone`, `inSchool`, `hasJob`
-- `choices`: `[{ id?, label, conditions?, outcomes }]`. Ohne `choices` ist das Ereignis rein informativ und hat direkt `outcomes`.
+Ereignis: `{ id, title, text, emoji?, conditions?, weight?, once?, cooldown?, subject?, choices?, outcomes? }`
+
+- `weight: 0` heißt: kommt nur als Folgeereignis (`followUp`), nie zufällig.
+- `cooldown`: frühestens nach so vielen Jahren wieder (statt `once`).
+- `subject`: eine beteiligte Person. Vorhandene Person `{ role: "freund", minBond: 40 }`, mehrere Rollen `{ roles: ["kollege", "chef"] }` oder neue Person `{ new: "bekannt", ageRange: [-5, 10] }`. Weitere Felder: `origin`, `maxBond`, `minAge`, `maxAge`, `gender: "partner"`.
+- `choices`: `[{ id?, label, conditions?, outcomes }]`. Ohne `choices` hat das Ereignis direkt `outcomes`.
 - `outcomes`: `[{ chance, text, effects }]`. `chance` ist ein relatives Gewicht.
-- `effects`: `stats: { happiness: 5 }` (Delta oder `[min, max]`), `money`, `setFlags`, `clearFlags`, `death`.
-  Zusätzlich für Schule und Job: `grades` (Delta auf Schulnoten 0 bis 100), `jobPerformance` (Delta), `salaryPercent` (Gehalt in Prozent ändern).
 
-Stats: `happiness`, `smarts`, `looks`, `health`, `fitness` (0 bis 100), `money` (frei).
+### Bedingungen
+Kern: `minAge`, `maxAge`, `stats`, `money`, `flagsAll`, `flagsAny`, `flagsNone`, `inSchool`, `hasJob`.
+Lebensmodul: `job` (Job-Ids), `sector`, `jobLevel {min,max}`, `jobYears`, `performance`, `sideJob`, `retired`, `everJob`, `country`, `minIsced`, `qual`, `hasRole`, `hasPartner`, `married`, `children`, `youngestChild`, `subjectBond`, `familyWealth`, `vars: { ruf: { min: 2 } }`, `gender`.
+
+### Effekte
+Kern: `stats` (Delta oder `[min, max]`), `money`, `setFlags`, `clearFlags`, `death`, `followUp: { event, inYears, keepSubject? }`.
+Lebensmodul: `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Monatsgehälter), `moneyLocal` (deutsche Euro, regional umgerechnet), `moneyPercent`, `promote`, `fire`, `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `vars` (Zähler addieren), `jail` (Jahre).
+
+### Platzhalter in Texten
+`{name}` `{voll}` `{rolle}` `{Rolle}` `{sie}` `{Sie}` `{ihr}` `{ihre}` `{beruf}` der beteiligten Person, `{partner}`, `{job}`, `{firma}`, `{stadt}`. Geschlechtsformen: `{g:weiblich|männlich}` für die Spielfigur, `{s:weiblich|männlich}` für die beteiligte Person.
 
 ## jobs.json
-`requires.education` ist die Mindeststufe aus `education.json` → `levels` (Reihenfolge zählt). `stress` (1 bis 10) senkt jährlich Glück und Gesundheit.
+Berufe mit `sector`, `requires` (Abschlüsse `qualificationsAny`, Fächer `fields`, `minIsced`, `cleanRecord`, Alter, Flags), `selectivity` (Grundchance einer Bewerbung), `stress` (1 bis 10), `skills` (Gewichtung der Werte) und `levels` (Karrierestufen mit Titel, deutschem Euro-Grundgehalt, Mindestjahren und optionalem Abschluss). Gehälter werden über die Welt regional umgerechnet. `sideJobs` sind Nebenjobs ab 13.
+
+## employers.json
+Fiktive Arbeitgeber mit Emoji als Logo-Slot, Branche, Ansehen 1 bis 5 und optional `jobs` (nur diese Berufe). Keine echten Firmennamen oder Logos.
+
+## fields.json
+Studien- und Ausbildungsfächer. Die Welt nutzt die Ids als `qualifications[].field`.
+
+## diseases.json, crimes.json, hobbies.json, assets.json
+Krankheiten (Grundrisiko, Altersverdopplung, Risikofaktoren, Behandlung), Straftaten (Erfolg, Entdeckung, Schwere), Hobbys (Werte, Kosten, Talent ab Können 70), Autoklassen, Immobilien, Geldanlagen und Kreditbedingungen. Preise sind deutsche Euro und werden regional umgerechnet.
 
 ## education.json
 Nur noch die alten Bildungsstufen (`levels`) für Jobanforderungen. Schulformen, Abschlüsse und Hochschulen je Land liegen in `world/` (siehe `world/README.md`).
@@ -24,5 +44,8 @@ Alt. Namen und Städte kommen jetzt aus `world/names.json` und `world/cities.jso
 
 ## world/
 Länder, Städte, Preise, Schulsysteme, Hochschulen, Autos, Namen. Siehe `world/README.md`.
+
+## Balance prüfen
+`npm run sim` spielt je 500 Leben mit aktiver und passiver Spielweise und druckt Verteilungen (Lebensdauer, Vermögen, Karrierestufen, Todesursachen, nie gesehene Ereignisse). `src/sim/balance.test.ts` hält grobe Leitplanken in der normalen Testsuite.
 
 Alle Texte sind eigene Inhalte.

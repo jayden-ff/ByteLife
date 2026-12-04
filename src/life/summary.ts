@@ -1,6 +1,9 @@
 import { world as worldState } from '../world';
 import type { GameState, Stats } from '../core';
+import { netWorth } from './assets';
 import { EDUCATION_LABEL, life } from './life';
+import { people } from './people';
+import { world as lifeWorld } from './world';
 import type { CareerEntry, LifeData } from './types';
 
 export interface Achievement {
@@ -14,21 +17,35 @@ export interface Achievement {
 export const ACHIEVEMENTS: Achievement[] = [
   { id: 'achtzig', title: 'Goldene Jahre', description: 'Mindestens 80 Jahre alt geworden.', check: (s) => s.character.age >= 80 },
   { id: 'hundert', title: 'Ein Jahrhundert', description: 'Den 100. Geburtstag gefeiert.', check: (s) => s.character.age >= 100 },
-  { id: 'abschluss', title: 'Schule geschafft', description: 'Die Schule mit Abschluss beendet.', check: (_s, l) => l.completedStages.includes('weiterfuehrend') },
+  { id: 'abschluss', title: 'Schule geschafft', description: 'Die Schule mit Abschluss beendet.', check: (s) => hasQual(s, ['pflichtschule', 'mittlere_reife', 'fachhochschulreife', 'hochschulreife', 'ged']) },
   { id: 'einserschnitt', title: 'Musterschüler', description: 'Die Schule mit sehr guten Noten beendet.', check: (s) => schoolLeavingGrade(s) >= 85 },
-  { id: 'ausbildung', title: 'Handwerk mit Zukunft', description: 'Eine Ausbildung abgeschlossen.', check: (_s, l) => l.completedStages.includes('ausbildung') },
-  { id: 'studium', title: 'Akademische Würden', description: 'Ein Studium abgeschlossen.', check: (_s, l) => l.completedStages.includes('studium') },
+  { id: 'ausbildung', title: 'Handwerk mit Zukunft', description: 'Eine Ausbildung abgeschlossen.', check: (s) => hasQual(s, ['ausbildung', 'meister']) },
+  { id: 'studium', title: 'Akademische Würden', description: 'Ein Studium abgeschlossen.', check: (s) => hasQual(s, ['associate', 'bachelor', 'master', 'staatsexamen', 'mba', 'jd', 'md', 'doktor']) },
+  { id: 'doktor', title: 'Doktorhut', description: 'Promoviert.', check: (s) => hasQual(s, ['doktor']) },
   { id: 'treue', title: 'Treue Seele', description: '20 Jahre oder länger im selben Job.', check: (_s, l) => allJobs(l).some((j) => j.toAge - j.fromAge >= 20) },
   { id: 'jobhopper', title: 'Viel gesehen', description: 'In mindestens vier verschiedenen Jobs gearbeitet.', check: (_s, l) => new Set(allJobs(l).map((j) => j.id)).size >= 4 },
-  { id: 'aerztin', title: 'Halbgott in Weiß', description: 'Als Ärztin oder Arzt gearbeitet.', check: (_s, l) => allJobs(l).some((j) => j.id === 'aerztin') },
-  { id: 'sparfuchs', title: 'Sparfuchs', description: 'Mindestens 100.000 € auf dem Konto gehabt.', check: (_s, l) => l.peakMoney >= 100_000 },
-  { id: 'millionaer', title: 'Siebenstellig', description: 'Eine Million € auf dem Konto gehabt.', check: (_s, l) => l.peakMoney >= 1_000_000 },
-  { id: 'lotto', title: 'Glückspilz', description: 'Den großen Rubbellos-Gewinn gezogen.', check: (s) => s.character.flags.includes('lottogewinn') },
+  { id: 'aerztin', title: 'Halbgott in Weiß', description: 'Als Ärztin oder Arzt gearbeitet.', check: (_s, l) => allJobs(l).some((j) => j.id === 'medizin') },
+  { id: 'spitze', title: 'Ganz oben', description: 'Die höchste Stufe einer Karriere erreicht.', check: (s) => s.character.flags.includes('karrierespitze') },
+  { id: 'sparfuchs', title: 'Sparfuchs', description: 'Mindestens 100.000 € Vermögen gehabt.', check: (_s, l) => l.peakMoney >= 100_000 },
+  { id: 'millionaer', title: 'Siebenstellig', description: 'Eine Million € Vermögen gehabt.', check: (_s, l) => l.peakMoney >= 1_000_000 },
+  { id: 'eigenheim', title: 'Eigene vier Wände', description: 'Eine Immobilie besessen.', check: (s) => s.character.flags.includes('immobilieGekauft') },
+  { id: 'lotto', title: 'Glückspilz', description: 'Einen großen Gewinn im Glücksspiel gemacht.', check: (s) => s.character.flags.includes('lottogewinn') },
+  { id: 'ehe', title: 'Ja, ich will', description: 'Geheiratet.', check: (s) => s.character.flags.includes('warVerheiratet') || s.character.flags.includes('verheiratet') },
+  { id: 'grossfamilie', title: 'Großfamilie', description: 'Drei oder mehr Kinder bekommen.', check: (s) => people(s).list.filter((p) => p.role === 'kind').length >= 3 },
+  { id: 'freundeskreis', title: 'Nie allein', description: 'Mit mindestens fünf engen Freunden.', check: (s) => people(s).list.filter((p) => p.alive && p.role === 'freund' && p.bond >= 60).length >= 5 },
+  { id: 'talent', title: 'Naturtalent', description: 'In einem Hobby richtig gut geworden.', check: (s) => s.character.flags.some((f) => f.startsWith('talent_')) },
+  { id: 'erbe', title: 'Das Erbe', description: 'Ein Erbe angetreten.', check: (s) => s.character.flags.includes('geerbt') },
+  { id: 'knast', title: 'Hinter Gittern', description: 'Im Gefängnis gesessen.', check: (_s, l) => (l.vars?.haftGesamt ?? 0) > 0 },
   { id: 'haustier', title: 'Tierfreund', description: 'Ein eigenes Haustier gehabt.', check: (s) => s.character.flags.includes('hat_haustier') },
   { id: 'sonnenschein', title: 'Sonnenschein', description: 'Mit Glück über 85 gestorben.', check: (s) => s.character.stats.happiness >= 85 },
   { id: 'sportskanone', title: 'Sportskanone', description: 'Mit Fitness über 75 gestorben.', check: (s) => s.character.stats.fitness >= 75 },
   { id: 'saubere_weste', title: 'Saubere Weste', description: 'Nie vorbestraft gewesen und mindestens 40 geworden.', check: (s) => s.character.age >= 40 && !s.character.flags.includes('vorbestraft') },
 ];
+
+/** Abschluss vorhanden (Welt-Abschlüsse oder alte Bildungsstufen). */
+function hasQual(state: GameState, ids: string[]): boolean {
+  return lifeWorld.qualifications(state).some((q) => ids.includes(q.id));
+}
 
 function allJobs(l: LifeData): Pick<CareerEntry, 'id' | 'title' | 'fromAge' | 'toAge'>[] {
   return l.career;
@@ -61,11 +78,11 @@ export function summarizeLife(state: GameState): LifeSummary {
     age: ch.age,
     causeOfDeath: ch.causeOfDeath ?? 'unbekannt',
     stats: { ...ch.stats },
-    money: ch.money,
+    money: netWorth(state),
     peakMoney: l.peakMoney,
     education: EDUCATION_LABEL[l.education],
     career: [...l.career],
-    eventsExperienced: state.seenEvents.length,
+    eventsExperienced: eventLog.length,
     achievements: ACHIEVEMENTS.filter((a) => a.check(state, l)).map(({ id, title, description }) => ({ id, title, description })),
     highlights: eventLog.filter((_, i) => i % step === 0).slice(0, 6).map(({ age, text }) => ({ age, text })),
   };
