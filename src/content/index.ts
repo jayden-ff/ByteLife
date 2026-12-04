@@ -3,6 +3,7 @@ import events from './de/events.json';
 import jobEvents from './de/events-job.json';
 import peopleEvents from './de/events-people.json';
 import miscEvents from './de/events-misc.json';
+import socialEvents from './de/events-social.json';
 import jobs from './de/jobs.json';
 import education from './de/education.json';
 import names from './de/names.json';
@@ -12,11 +13,13 @@ import diseases from './de/diseases.json';
 import crimes from './de/crimes.json';
 import hobbies from './de/hobbies.json';
 import assets from './de/assets.json';
+import scenes from './de/scenes.json';
 
 /** Jobs, Bildungsstufen, Namen, Fächer und Arbeitgeber für das Lebensmodul. */
 export const lifeContent: LifeContent = {
   jobs: (jobs.jobs as LifeContent['jobs']).map((j) => ({ ...j, salary: j.levels[0].salary })),
   sideJobs: jobs.sideJobs as LifeContent['sideJobs'],
+  jobCategories: jobs.categories,
   employers: employers.employers,
   fields: { study: fields.study, apprenticeship: fields.apprenticeship },
   diseases: diseases.diseases as LifeContent['diseases'],
@@ -26,9 +29,10 @@ export const lifeContent: LifeContent = {
   stages: education.stages as LifeContent['stages'],
   levels: education.levels as EducationLevel[],
   names,
+  scenes: scenes.scenes as LifeContent['scenes'],
 };
 
 /** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */
-export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events, ...miscEvents.events];
+export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events, ...miscEvents.events, ...socialEvents.events];
 
 export const catalog = createLifeCatalog(allEvents, lifeContent);

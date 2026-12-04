@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { life } from '../life';
+import { life, sceneView } from '../life';
 import { createTranslator } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
@@ -9,6 +9,7 @@ import { AfterSchoolSheet } from './components/AfterSchoolSheet';
 import { CharacterHeader } from './components/CharacterHeader';
 import { CharacterCreator } from './components/CharacterCreator';
 import { DecisionSheet } from './components/DecisionSheet';
+import { SceneSheet } from './components/SceneSheet';
 import { LifeInfo } from './components/LifeInfo';
 import { LifeLog } from './components/LifeLog';
 import { LifeSummaryView } from './components/LifeSummaryView';
@@ -34,7 +35,8 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
   const { character } = game.state;
   const open = pendingChoices(game.state, game.catalog);
   const afterSchool = character.alive && life(game.state).decision === 'nachDerSchule';
-  const blocked = !!open || afterSchool;
+  const scene = sceneView(game.state, game.content);
+  const blocked = !!open || afterSchool || !!scene;
 
   const handleRestart = () => {
     if (!character.alive || window.confirm(t('action.confirmNewLife'))) {
@@ -92,13 +94,17 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
           )}
         </footer>
 
+        {scene && !open && (
+          <SceneSheet view={scene} state={game.state} onAnswer={game.answerScene} onClose={game.closeScene} />
+        )}
         {open && (
           <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={open.choices} onChoose={game.choose} />
         )}
         {!open && afterSchool && (
           <AfterSchoolSheet game={game} />
         )}
-        {activitiesOpen && character.alive && !blocked && (
+        {/* Bleibt unter einer Szene geöffnet, damit der Reiter danach erhalten bleibt. */}
+        {activitiesOpen && character.alive && !open && !afterSchool && (
           <ActivitiesSheet game={game} onClose={() => { setActivitiesOpen(false); game.clearNotice(); }} />
         )}
       </div>

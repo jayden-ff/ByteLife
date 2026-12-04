@@ -13,6 +13,7 @@ import { yearHobbies } from './hobbies';
 import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
 import type { EducationLevel, LifeContent } from './types';
 import { addStat, clone, life, log, withRng } from './util';
+import { autoScene } from './scenes';
 
 /*
  * Lebensmodul: Charakter, Bildung (education.ts), Schnellaktionen und der Jahreslauf.
@@ -218,6 +219,8 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
   if (life(state).decision) throw new Error('Erst entscheiden, wie es nach der Schule weitergeht.');
   if (!state.character.alive) throw new Error('Die Figur ist bereits tot.');
   if (state.pendingEvent) throw new Error('Erst die offene Entscheidung treffen.');
+  // Eine offene Szene läuft ohne Spieler zu Ende (die UI lässt das nicht zu, Tests und Simulation schon).
+  if (life(state).scene) state = autoScene(state, content, 'first');
 
   const next = clone(state);
   withRng(next, (rng) => yearStart(next, content, rng, next.character.age + 1));

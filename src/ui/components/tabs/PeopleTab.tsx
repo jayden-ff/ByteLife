@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { findPartner, interact, life, interactionsFor, partnerOf, people, personAge, ROLE_EMOJI, roleLabel, type Person, type Role, formatMoney } from '../../../life';
+import { startDate, interact, life, interactionsFor, partnerOf, people, personAge, ROLE_EMOJI, roleLabel, type Person, type Role, formatMoney } from '../../../life';
 
 const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'mutter', 'vater', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
 
@@ -20,8 +20,8 @@ export function PeopleTab({ game }: { game: Game }) {
         <section className="activity-section">
           <h3 className="section-title">💘 Liebe</h3>
           <div className="chip-row">
-            <button type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => findPartner(s, content, 'ausgehen'))}>🍸 Ausgehen</button>
-            <button type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => findPartner(s, content, 'app'))}>📱 Dating-App</button>
+            <button type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => startDate(s, content, 'ausgehen'))}>🍸 Ausgehen</button>
+            <button type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => startDate(s, content, 'app'))}>📱 Dating-App</button>
           </div>
         </section>
       )}

@@ -5,11 +5,15 @@ import {
   fieldOptions,
   universityOptions,
   vocationOptions,
-  applyForJob,
+  acceptOffer,
+  autoScene,
+  openRaiseTalk,
+  startApplication,
+  startDate,
+  startParty,
   askForPromotion,
   decideAfterSchool,
   doQuickAction,
-  findPartner,
   finishYear,
   interact,
   invest,
@@ -105,6 +109,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
   let s = startLife(content, { seed });
   let unemployed = 0;
   let guard = 0;
+  // Szenen beantwortet der Bot wie ein durchschnittlicher Spieler: zufällig, aber nie absichtlich schlecht.
+  const scene = (st: GameState) => autoScene(st, content, bot.chance(0.5) ? 'best' : 'random', (n) => bot.int(0, n - 1));
   const try_ = (fn: () => GameState) => {
     try {
       s = fn();
@@ -125,6 +131,11 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
       const want = l.stage ? 'lernen' : bot.chance(0.5) ? 'sport' : 'entspannen';
       if (qa.some((a) => a.id === want)) try_(() => doQuickAction(s, want).state);
 
+      // Angebote von Freunden annehmen, wenn sie besser bezahlt sind.
+      for (const o of life(s).offers ?? []) {
+        if (!life(s).retired && (!life(s).job || o.salary > life(s).job!.salary * 1.1)) try_(() => acceptOffer(s, content, o.id).state);
+      }
+
       if (!life(s).job && !life(s).retired && age >= 16) {
         const offers = jobOffers(s, content)
           .filter((o) => o.eligible)
@@ -132,7 +143,7 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
           .slice(0, 3);
         for (const o of offers) {
           if (life(s).job) break;
-          try_(() => applyForJob(s, content, o.job.id).state);
+          try_(() => scene(startApplication(s, content, o.job.id).state));
         }
         if (!life(s).job && !life(s).sideJob && age >= 13) {
           const side = sideJobOffers(s, content).find((o) => o.eligible);
@@ -141,12 +152,14 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
       } else if (life(s).job) {
         if (life(s).job!.performance < 65) try_(() => workHard(s).state);
         try_(() => askForPromotion(s, content).state);
+        if (life(s).job && bot.chance(0.25)) try_(() => scene(openRaiseTalk(s, content).state));
       } else if (!life(s).sideJob && age >= 13 && age < 18) {
         const side = sideJobOffers(s, content).find((o) => o.eligible);
         if (side && bot.chance(0.3)) try_(() => takeSideJob(s, content, side.job.id).state);
       }
 
-      if (age >= 18 && !partnerOf(s) && bot.chance(0.6)) try_(() => findPartner(s, content, bot.chance(0.5) ? 'app' : 'ausgehen').state);
+      if (age >= 18 && !partnerOf(s) && bot.chance(0.6)) try_(() => scene(startDate(s, content, bot.chance(0.5) ? 'app' : 'ausgehen').state));
+      if (age >= 16 && age < 40 && bot.chance(0.15)) try_(() => scene(startParty(s, content).state));
       const partner = partnerOf(s);
       if (partner) {
         const kids = living(s, 'kind').length;

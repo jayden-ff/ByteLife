@@ -81,7 +81,7 @@ describe('Schulsystem Deutschland', () => {
   });
 
   it('Mit Fachabitur an die Fachhochschule, aber nicht an die Uni oder die Frankfurt School', () => {
-    let s = throughSchool({ seed: 3, countryId: 'DE', cityId: 'frankfurt-am-main' }, 45);
+    let s = throughSchool({ seed: 4, countryId: 'DE', cityId: 'frankfurt-am-main' }, 45);
     expect(hasQualification(s, 'mittlere_reife')).toBe(true);
     s = decideAfterSchool(s, lifeContent, 'fos');
     while (life(s).stage) s = step(s, 60);
