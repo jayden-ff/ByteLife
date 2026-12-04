@@ -1,0 +1,204 @@
+import { describe, expect, it } from 'vitest';
+import { choose, pendingChoices, type GameState } from '../../core';
+import { catalog, lifeContent } from '../../content';
+import {
+  afterSchoolOptions,
+  applyForJob,
+  decideAfterSchool,
+  doQuickAction,
+  dropOut,
+  finishYear,
+  jobOffers,
+  life,
+  lifeAgeUp,
+  quickActions,
+  retire,
+  startLife,
+  summarizeLife,
+  type AfterSchoolChoice,
+} from '..';
+
+function step(state: GameState): GameState {
+  let s = lifeAgeUp(state, catalog, lifeContent).state;
+  const open = pendingChoices(s, catalog);
+  if (open) {
+    s = choose(s, catalog, open.choices[0].index).state;
+    finishYear(s);
+  }
+  return s;
+}
+
+function ageTo(state: GameState, age: number, afterSchool: AfterSchoolChoice = 'ausbildung'): GameState {
+  let s = state;
+  while (s.character.alive && s.character.age < age) {
+    if (life(s).decision) s = decideAfterSchool(s, lifeContent, afterSchool);
+    s = step(s);
+  }
+  return s;
+}
+
+/** Spielt ein ganzes Leben: nach der Schule Ausbildung, danach immer auf passende Jobs bewerben. */
+function playLife(seed: number): GameState {
+  let s = startLife(lifeContent, { seed });
+  let guard = 0;
+  while (s.character.alive) {
+    if (guard++ > 200) throw new Error('Leben endet nicht');
+    const l = life(s);
+    if (l.decision) {
+      const option = afterSchoolOptions(s, lifeContent).find((o) => o.enabled && o.id !== 'arbeiten')!;
+      s = decideAfterSchool(s, lifeContent, option.id);
+    }
+    if (!life(s).job && !life(s).retired) {
+      const offer = jobOffers(s, lifeContent).find((o) => o.eligible);
+      if (offer) s = applyForJob(s, lifeContent, offer.job.id).state;
+    }
+    const sport = quickActions(s).find((a) => a.id === 'sport' && a.enabled);
+    if (sport) s = doQuickAction(s, 'sport').state;
+    s = step(s);
+  }
+  return s;
+}
+
+describe('startLife', () => {
+  it('setzt Name, Wohnort und Lebensmodul reproduzierbar', () => {
+    const a = startLife(lifeContent, { seed: 7 });
+    const b = startLife(lifeContent, { seed: 7 });
+    expect(a).toEqual(b);
+    expect(lifeContent.names.cities).toContain(life(a).city);
+    expect(life(a).education).toBe('none');
+  });
+});
+
+describe('Schule', () => {
+  it('beginnt mit 6 und setzt inSchool schon im ersten Schuljahr', () => {
+    const s = ageTo(startLife(lifeContent, { seed: 3 }), 6);
+    if (!s.character.alive) return;
+    expect(life(s).stage?.id).toBe('grundschule');
+    expect(s.character.flags).toContain('inSchool');
+  });
+
+  it('führt mit 18 zum Schulabschluss und einer Entscheidung', () => {
+    let s = startLife(lifeContent, { seed: 11 });
+    while (s.character.alive && !life(s).decision) s = step(s);
+    expect(s.character.alive).toBe(true);
+    expect(s.character.age).toBe(18);
+    expect(life(s).education).toBe('schulabschluss');
+    expect(s.character.flags).not.toContain('inSchool');
+    expect(() => lifeAgeUp(s, catalog, lifeContent)).toThrow();
+  });
+
+  it('Ausbildung dauert drei Jahre und gibt den Abschluss', () => {
+    let s = startLife(lifeContent, { seed: 11 });
+    while (s.character.alive && !life(s).decision) s = step(s);
+    s = decideAfterSchool(s, lifeContent, 'ausbildung');
+    s = ageTo(s, 21);
+    expect(life(s).education).toBe('ausbildung');
+    expect(life(s).stage).toBeNull();
+  });
+
+  it('Studium braucht gute Noten', () => {
+    let s = startLife(lifeContent, { seed: 11 });
+    while (s.character.alive && !life(s).decision) s = step(s);
+    life(s).grades = 10;
+    expect(afterSchoolOptions(s, lifeContent).find((o) => o.id === 'studium')!.enabled).toBe(false);
+    expect(() => decideAfterSchool(s, lifeContent, 'studium')).toThrow();
+  });
+
+  it('Abbrechen geht erst ab 16', () => {
+    const s = ageTo(startLife(lifeContent, { seed: 5 }), 12);
+    expect(() => dropOut(s, lifeContent)).toThrow();
+    const older = ageTo(s, 16);
+    if (!older.character.alive || !life(older).stage) return;
+    const out = dropOut(older, lifeContent);
+    expect(life(out).stage).toBeNull();
+    expect(out.character.flags).not.toContain('inSchool');
+  });
+});
+
+describe('Jobs', () => {
+  it('Kinder können nicht arbeiten', () => {
+    const s = ageTo(startLife(lifeContent, { seed: 2 }), 10);
+    expect(jobOffers(s, lifeContent).every((o) => !o.eligible)).toBe(true);
+  });
+
+  it('eine Zusage setzt hasJob, Gehalt fließt jährlich', () => {
+    let s = startLife(lifeContent, { seed: 21 });
+    while (s.character.alive && !life(s).decision) s = step(s);
+    s = decideAfterSchool(s, lifeContent, 'arbeiten');
+    s.character.stats.smarts = 100;
+    s.character.stats.looks = 100;
+    s.character.stats.happiness = 100;
+    let hired = false;
+    for (let i = 0; i < 10 && !hired; i++) {
+      const r = applyForJob(s, lifeContent, 'kassierer');
+      s = r.state;
+      hired = r.success;
+      if (!hired) s = step(s);
+    }
+    expect(hired).toBe(true);
+    expect(s.character.flags).toContain('hasJob');
+    const before = s.character.money;
+    s = lifeAgeUp(s, catalog, lifeContent).state;
+    // Gehaltsanteil fließt, Ereignisse können Geld kosten, aber nicht 6.000 auf einmal.
+    expect(s.character.money).toBeGreaterThan(before);
+  });
+
+  it('Jobs mit Studium sind ohne Studium gesperrt', () => {
+    let s = startLife(lifeContent, { seed: 21 });
+    while (s.character.alive && !life(s).decision) s = step(s);
+    s = decideAfterSchool(s, lifeContent, 'arbeiten');
+    s = ageTo(s, 26);
+    const doc = jobOffers(s, lifeContent).find((o) => o.job.id === 'aerztin')!;
+    expect(doc.eligible).toBe(false);
+  });
+
+  it('Rente ab 60 beendet den Job', () => {
+    let s = startLife(lifeContent, { seed: 21 });
+    life(s).job = { id: 'baecker', title: 'Bäcker/in', salary: 30000, performance: 60, sinceAge: 20 };
+    s.character.flags.push('hasJob');
+    s.character.age = 61;
+    s = retire(s);
+    expect(life(s).retired).toBe(true);
+    expect(life(s).job).toBeNull();
+    expect(life(s).pension).toBeGreaterThan(0);
+    expect(life(s).career.at(-1)?.reason).toBe('rente');
+  });
+});
+
+describe('Schnellaktionen', () => {
+  it('jede Aktion nur einmal pro Jahr', () => {
+    let s = ageTo(startLife(lifeContent, { seed: 9 }), 8);
+    s = doQuickAction(s, 'lernen').state;
+    const again = doQuickAction(s, 'lernen');
+    expect(again.success).toBe(false);
+    s = step(s);
+    if (s.character.alive) expect(doQuickAction(s, 'lernen').success).toBe(true);
+  });
+});
+
+describe('Ganzes Leben', () => {
+  it('läuft für viele Seeds von Geburt bis Tod durch', () => {
+    for (let seed = 1; seed <= 60; seed++) {
+      const s = playLife(seed);
+      expect(s.character.alive).toBe(false);
+      const sum = summarizeLife(s);
+      expect(sum.age).toBe(s.character.age);
+      expect(sum.causeOfDeath).not.toBe('unbekannt');
+      expect(sum.highlights.length).toBeLessThanOrEqual(6);
+    }
+  });
+
+  it('ist mit gleichem Seed reproduzierbar', () => {
+    expect(playLife(42)).toEqual(playLife(42));
+  });
+
+  it('erlebt typischerweise Schule, Job und mehrere Ereignisse', () => {
+    const lives = Array.from({ length: 30 }, (_, i) => playLife(100 + i)).filter((s) => s.character.age >= 40);
+    expect(lives.length).toBeGreaterThan(20);
+    for (const s of lives) {
+      expect(life(s).completedStages).toContain('weiterfuehrend');
+      expect(s.seenEvents.length).toBeGreaterThan(8);
+    }
+    expect(lives.some((s) => life(s).career.length > 0)).toBe(true);
+  });
+});

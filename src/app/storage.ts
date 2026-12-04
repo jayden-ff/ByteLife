@@ -8,7 +8,8 @@ export function loadGame(): GameState | null {
     const raw = localStorage.getItem(KEY);
     if (!raw) return null;
     const data = JSON.parse(raw) as Partial<GameState>;
-    return data.version === 1 && data.character ? (data as GameState) : null;
+    // Stände ohne Lebensmodul (aus dem Grundgerüst) werden verworfen.
+    return data.version === 1 && data.character && data.extra?.life ? (data as GameState) : null;
   } catch {
     return null;
   }

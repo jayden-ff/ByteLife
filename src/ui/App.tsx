@@ -1,26 +1,34 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
+import { afterSchoolOptions, life } from '../life';
 import { createTranslator } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
+import { ActivitiesSheet } from './components/ActivitiesSheet';
+import { AfterSchoolSheet } from './components/AfterSchoolSheet';
 import { CharacterHeader } from './components/CharacterHeader';
 import { DecisionSheet } from './components/DecisionSheet';
+import { LifeInfo } from './components/LifeInfo';
 import { LifeLog } from './components/LifeLog';
+import { LifeSummaryView } from './components/LifeSummaryView';
 import { StatPanel } from './components/StatPanel';
 
-/**
- * App-Hülle: Kopfzeile, Figur, Lebenslauf, Aktionsleiste.
- * Die spielbare Lebensansicht aus dem Inhalts-Branch kann einzelne Bereiche ersetzen.
- */
+/** App-Hülle: Kopfzeile, Figur mit Lebensüberblick, Lebenslauf, Aktionsleiste. */
 export function App() {
   // Annahme: vorerst nur Deutsch. Englisch wird später über eine Spracheinstellung zugeschaltet.
   const t = useMemo(() => createTranslator('de'), []);
   const game = useGame();
+  const [activitiesOpen, setActivitiesOpen] = useState(false);
   const { character } = game.state;
   const open = pendingChoices(game.state, game.catalog);
+  const afterSchool = character.alive && life(game.state).decision === 'nachDerSchule';
+  const blocked = !!open || afterSchool;
 
   const handleRestart = () => {
-    if (!character.alive || window.confirm(t('action.confirmNewLife'))) game.restart();
+    if (!character.alive || window.confirm(t('action.confirmNewLife'))) {
+      setActivitiesOpen(false);
+      game.restart();
+    }
   };
 
   return (
@@ -37,6 +45,8 @@ export function App() {
           <section className="panel panel-character">
             <CharacterHeader character={character} />
             <StatPanel stats={character.stats} />
+            <LifeInfo state={game.state} content={game.content} />
+            {!character.alive && <LifeSummaryView state={game.state} />}
           </section>
 
           <section className="panel panel-log">
@@ -44,26 +54,38 @@ export function App() {
           </section>
         </main>
 
+        {game.notice && !activitiesOpen && (
+          <p className="toast" role="status" onClick={game.clearNotice}>
+            {game.notice}
+          </p>
+        )}
+
         <footer className="actionbar">
           {character.alive ? (
-            <button type="button" className="btn btn-primary btn-age" onClick={game.ageUp} disabled={!!open}>
-              <span className="btn-age-plus" aria-hidden="true">+</span>
-              {t('action.ageUp')}
-            </button>
+            <div className="actionbar-row">
+              <button type="button" className="btn btn-secondary btn-activities" onClick={() => setActivitiesOpen(true)} disabled={blocked}>
+                {t('action.activities')}
+              </button>
+              <button type="button" className="btn btn-primary btn-age" onClick={game.ageUp} disabled={blocked}>
+                <span className="btn-age-plus" aria-hidden="true">+</span>
+                {t('action.ageUp')}
+              </button>
+            </div>
           ) : (
-            <button type="button" className="btn btn-primary btn-age" onClick={game.restart}>
+            <button type="button" className="btn btn-primary btn-age" onClick={handleRestart}>
               {t('action.newLife')}
             </button>
           )}
         </footer>
 
         {open && (
-          <DecisionSheet
-            title={open.event.title}
-            text={open.event.text}
-            choices={open.choices}
-            onChoose={game.choose}
-          />
+          <DecisionSheet title={open.event.title} text={open.event.text} choices={open.choices} onChoose={game.choose} />
+        )}
+        {!open && afterSchool && (
+          <AfterSchoolSheet options={afterSchoolOptions(game.state, game.content)} onChoose={game.afterSchool} />
+        )}
+        {activitiesOpen && character.alive && !blocked && (
+          <ActivitiesSheet game={game} onClose={() => { setActivitiesOpen(false); game.clearNotice(); }} />
         )}
       </div>
     </TranslateContext.Provider>

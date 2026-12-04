@@ -236,3 +236,49 @@ h1, h2, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* --- Lebensüberblick, Aktivitäten, Lebensbilanz (Inhalts-Branch) --- */
+.life-info { display: grid; gap: 10px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--border); }
+.life-info > div { display: grid; grid-template-columns: 90px 1fr; gap: 8px; font-size: 15px; }
+.life-info dt { color: var(--text-muted); }
+.life-info dd { margin: 0; font-weight: 600; }
+.life-info-sub { display: block; font-weight: 400; font-size: 13px; color: var(--text-muted); }
+
+.actionbar-row { display: flex; gap: 10px; width: 100%; max-width: 480px; }
+.actionbar-row .btn-age { flex: 1; }
+.btn-secondary { background: var(--surface-2); color: var(--text); }
+.btn-activities { min-height: 56px; padding: 10px 18px; font-size: 16px; }
+.btn-small { min-height: 40px; padding: 8px 14px; font-size: 15px; }
+.btn-danger { color: var(--low); }
+.btn-hint { display: block; font-weight: 400; font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+.sheet-tall { max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sheet-title { font-size: 20px; }
+.activity-section { margin-top: 16px; }
+.action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 520px) { .action-grid { grid-template-columns: repeat(3, 1fr); } }
+.btn-tile { min-height: 64px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.job-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.job { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; background: var(--surface-2); border-radius: 12px; }
+.job-info { display: grid; min-width: 0; }
+.job-title { font-weight: 600; }
+.muted { color: var(--text-muted); }
+.small { font-size: 13px; }
+.notice { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin: 4px 0 8px; animation: fade-in 200ms ease both; }
+
+.toast {
+  position: fixed; z-index: 15; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--actionbar-h) + var(--safe-bottom) + 10px);
+  width: min(480px, calc(100% - 32px)); margin: 0;
+  background: var(--text); color: var(--bg); border-radius: 12px; padding: 10px 14px;
+  box-shadow: var(--shadow); animation: fade-in 200ms ease both; cursor: pointer;
+}
+
+.summary-subtitle { font-size: 15px; margin: 16px 0 6px; }
+.summary-pair { display: contents; }
+.summary-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+.achievements { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.achievement { display: grid; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--good) 14%, var(--surface)); }
+.achievement-title { font-weight: 700; }
