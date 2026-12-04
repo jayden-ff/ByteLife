@@ -1,0 +1,21 @@
+[
+  {
+    "id": "platzhalter-erstes-wort",
+    "title": "Erstes Wort",
+    "text": "Platzhalter, bis die echten Inhalte kommen.",
+    "conditions": { "minAge": 1, "maxAge": 2 },
+    "once": true,
+    "outcomes": [{ "text": "Du sagst „Nochmal!“. Alle lachen.", "effects": { "stats": { "happiness": 5 } } }]
+  },
+  {
+    "id": "platzhalter-portemonnaie",
+    "title": "Fundstück",
+    "text": "Auf dem Gehweg liegt ein Portemonnaie mit 300 € darin.",
+    "conditions": { "minAge": 12 },
+    "weight": 1,
+    "choices": [
+      { "id": "abgeben", "label": "Zum Fundbüro bringen", "outcomes": [{ "text": "Du bekommst 30 € Finderlohn.", "effects": { "money": 30, "stats": { "happiness": 4 } } }] },
+      { "id": "behalten", "label": "Das Geld behalten", "outcomes": [{ "text": "Das schlechte Gewissen bleibt.", "effects": { "money": 300, "stats": { "happiness": -3 } } }] }
+    ]
+  }
+]

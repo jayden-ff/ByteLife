@@ -1,0 +1,238 @@
+/* Mobile first, auf iPhone ausgelegt. Ab 820px zweispaltig für Tablet und Desktop. */
+
+:root {
+  --bg: #f4f2ee;
+  --surface: #ffffff;
+  --surface-2: #ebe8e2;
+  --text: #1b1c1f;
+  --text-muted: #6a6c72;
+  --border: #dcd8d0;
+  --accent: #e2531f;
+  --accent-text: #ffffff;
+  --good: #2f9e64;
+  --mid: #d9a21b;
+  --low: #d64545;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.05);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --actionbar-h: 76px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111215;
+    --surface: #1b1d22;
+    --surface-2: #262930;
+    --text: #f1efe9;
+    --text-muted: #9a9ca3;
+    --border: #2e3139;
+    --accent: #ff6a33;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.45 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* kein Gummiband-Effekt hinter der festen Aktionsleiste */
+  overscroll-behavior-y: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  /* verhindert die 300ms-Verzögerung und Doppeltipp-Zoom auf iOS */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, p { margin: 0; }
+
+.app {
+  /* Feste Höhe: Werte bleiben sichtbar, nur der Lebenslauf scrollt. */
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-left: max(16px, var(--safe-left));
+  padding-right: max(16px, var(--safe-right));
+  padding-bottom: calc(var(--actionbar-h) + var(--safe-bottom) + 12px);
+}
+
+/* --- Kopfzeile --- */
+.topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 calc(-1 * max(16px, var(--safe-right))) 0 calc(-1 * max(16px, var(--safe-left)));
+  padding: calc(var(--safe-top) + 8px) max(16px, var(--safe-right)) 8px max(16px, var(--safe-left));
+}
+
+.brand { font-weight: 800; letter-spacing: -0.02em; font-size: 20px; }
+
+/* --- Layout --- */
+.layout {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  max-width: 1080px;
+  margin: 8px auto 0;
+}
+
+.panel-log {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Auf dem Handy Werte zweispaltig, damit mehr Platz für den Lebenslauf bleibt. */
+@media (max-width: 819px) {
+  .stats { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .character { margin-bottom: 12px; }
+}
+
+@media (min-width: 820px) {
+  .layout { grid-template-columns: 340px 1fr; grid-template-rows: minmax(0, 1fr); gap: 16px; }
+  .panel-character { align-self: start; max-height: 100%; overflow-y: auto; }
+}
+
+.panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* --- Figur --- */
+.character { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.avatar {
+  flex: none;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-text);
+  font-weight: 700; font-size: 19px;
+}
+.character-info { flex: 1; min-width: 0; }
+.character-name { font-size: 20px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.character-meta { color: var(--text-muted); font-size: 15px; }
+.money { text-align: right; }
+.money-label { display: block; font-size: 12px; color: var(--text-muted); }
+.money-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* --- Werte --- */
+.stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.stat { display: grid; grid-template-columns: 1fr auto; row-gap: 4px; font-size: 15px; }
+.stat-value { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.stat-bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.stat-fill { height: 100%; border-radius: inherit; transition: width 400ms ease; }
+.stat-good { background: var(--good); }
+.stat-mid { background: var(--mid); }
+.stat-low { background: var(--low); }
+
+/* --- Lebenslauf --- */
+.log-years { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.log-year { display: grid; grid-template-columns: 72px 1fr; gap: 8px; animation: fade-in 300ms ease both; }
+.log-age { font-size: 13px; font-weight: 600; color: var(--accent); padding-top: 2px; }
+.log-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+
+/* --- Aktionsleiste (Daumenbereich) --- */
+.actionbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 10px max(16px, var(--safe-right)) calc(10px + var(--safe-bottom)) max(16px, var(--safe-left));
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-top: 1px solid var(--border);
+}
+
+/* --- Buttons --- */
+.btn {
+  border: 0;
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+.btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; }
+.btn-ghost { background: transparent; color: var(--accent); padding: 8px 4px; }
+.btn-primary { background: var(--accent); color: var(--accent-text); }
+.btn-age {
+  width: 100%;
+  max-width: 480px;
+  min-height: 56px;
+  font-size: 19px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-age-plus { font-size: 24px; line-height: 1; }
+
+/* --- Entscheidungs-Sheet --- */
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgb(0 0 0 / 0.4);
+  animation: fade-in 200ms ease both;
+}
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  padding: 20px max(20px, var(--safe-right)) calc(20px + var(--safe-bottom)) max(20px, var(--safe-left));
+  animation: slide-up 260ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@media (min-width: 820px) {
+  .sheet-backdrop { align-items: center; }
+  .sheet { border-radius: 22px; padding-bottom: 20px; }
+}
+.sheet-kicker { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+.sheet-text { font-size: 20px; line-height: 1.35; margin: 6px 0 18px; }
+.sheet-choices { display: grid; gap: 10px; }
+.btn-choice { background: var(--surface-2); text-align: left; min-height: 52px; padding: 14px 16px; }
+
+/* --- Lebensbilanz --- */
+.summary { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.summary-grid { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; }
+.summary-grid dt { color: var(--text-muted); }
+.summary-grid dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
