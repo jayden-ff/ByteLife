@@ -559,3 +559,29 @@ h1, h2, h3, p { margin: 0; }
 .cap-team { background: var(--good-soft); }
 .section-title.small { font-size: 15px; margin-top: 14px; }
 .job-perks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+
+/* --- Kriminalität und Haft (Thread „Crime Overhaul“) --- */
+.crime-cat { margin-top: 10px; }
+.crime-cat-title { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+.crime { background: var(--surface-2); border-radius: 16px; overflow: hidden; }
+.crime.is-locked .crime-head { opacity: 0.6; }
+.crime-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.crime-sev { flex: none; font-size: 9px; letter-spacing: 1px; color: var(--low); }
+.crime-sev-off { color: var(--border); }
+.crime-plan { display: grid; gap: 10px; padding: 0 12px 12px; animation: rise-in 240ms var(--ease-out) both; }
+.crime-plan .segmented { background: var(--surface); margin-bottom: 0; }
+.crime-plan .segmented > button.is-active { background: var(--surface-2); }
+.crime-plan .chip { background: var(--surface); }
+.crime-plan .chip[aria-checked='true'] { background: var(--accent); color: var(--accent-text); }
+.crime-odds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; }
+.crime-odds > div { display: grid; gap: 2px; padding: 8px 10px; border-radius: 12px; background: var(--surface); }
+.crime-odds dt { font-size: 12px; color: var(--text-muted); }
+.crime-odds dd { margin: 0; font-weight: 700; font-size: 14px; justify-self: start; font-variant-numeric: tabular-nums; }
+.crime-go { width: 100%; }
+.wanted { display: inline-flex; gap: 2px; font-size: 16px; }
+.wanted > span { opacity: 0.18; filter: grayscale(1); transition: opacity 200ms ease; }
+.wanted > span.is-on { opacity: 1; filter: none; animation: pop 380ms var(--spring) both; }
+.evidence > span { background: var(--low); }
+@media (prefers-reduced-motion: reduce) {
+  .crime-plan, .wanted > span.is-on { animation: none; }
+}

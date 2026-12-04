@@ -4,7 +4,8 @@ import { addPerson, formatLifeText, partnerOf, people, playerGender, type Gender
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
-import { sentence } from './crime';
+import { afterSceneClosed, courtSceneChance, finishCourt, finishInterrogation, finishParole, interrogationChance, openTrialScene, paroleChance } from './justice';
+import { escaped } from './crime';
 import { closePitch } from './business-finance';
 
 /*
@@ -20,7 +21,7 @@ import { closePitch } from './business-finance';
  *   dem bisherigen Sofortergebnis, damit die Balance gleich bleibt. Gute Antworten heben sie deutlich.
  */
 
-export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch';
+export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch' | 'verhoer' | 'anhoerung';
 
 type Range = { min?: number; max?: number };
 
@@ -270,20 +271,18 @@ const KINDS: Record<SceneKind, KindDef> = {
   },
   court: {
     label: 'Chance auf Freispruch',
-    chance: (_s, sc, perf) => (ctxNum(sc, 'confess') > 0 ? 0 : clamp((perf - 0.35) * 0.9 + ctxNum(sc, 'bonus') - ctxNum(sc, 'severity') * 0.04, 0, 0.75)),
-    finish: (state, _content, sc, perf, rng) => {
-      if (rng.chance(KINDS.court.chance(state, sc, perf))) {
-        const text = 'Freispruch! Aus Mangel an Beweisen. Du verlässt den Saal als freier Mensch.';
-        log(state, text);
-        addStat(state, 'happiness', 6);
-        return { text, emoji: '🕊️', good: true };
-      }
-      // Gute Verteidigung und ein Geständnis mildern die Strafe.
-      const mult = clamp(1.45 - perf * 0.9, 0.5, 1.45) * (ctxNum(sc, 'confess') > 0 ? 0.7 : 1);
-      const text = `Schuldig. ${sentence(state, ctxNum(sc, 'severity'), rng, mult)}`;
-      log(state, text);
-      return { text, emoji: hasFlag(state, 'inHaft') ? '🔒' : '⚖️', good: false };
-    },
+    chance: (s, sc, perf) => courtSceneChance(s, sc, perf),
+    finish: (state, content, sc, perf, rng) => finishCourt(state, content, sc, perf, rng),
+  },
+  verhoer: {
+    label: 'Chance, ohne Anklage freizukommen',
+    chance: (s, sc, perf) => interrogationChance(s, sc, perf),
+    finish: (state, content, sc, perf, rng) => finishInterrogation(state, content, sc, perf, rng),
+  },
+  anhoerung: {
+    label: 'Chance auf vorzeitige Entlassung',
+    chance: (s, sc, perf) => paroleChance(s, sc, perf),
+    finish: (state, content, sc, perf, rng) => finishParole(state, content, sc, perf, rng),
   },
   license: {
     label: 'Chance zu bestehen',
@@ -341,9 +340,7 @@ const KINDS: Record<SceneKind, KindDef> = {
     finish: (state, _content, sc, perf, rng) => {
       const vars = (life(state).vars ??= {});
       if (rng.chance(KINDS.escape.chance(state, sc, perf))) {
-        setFlag(state, 'inHaft', false);
-        setFlag(state, 'gesucht', true);
-        vars.haftJahre = 0;
+        escaped(state);
         const text = 'Du bist draußen! Ab jetzt lebst du auf der Flucht.';
         log(state, text);
         return { text, emoji: '🏃', good: true };
@@ -352,6 +349,8 @@ const KINDS: Record<SceneKind, KindDef> = {
       vars.haftJahre = (vars.haftJahre ?? 0) + 2;
       vars.haftGesamt = (vars.haftGesamt ?? 0) + 2;
       vars.fuehrung = (vars.fuehrung ?? 0) - 1;
+      const pr = (life(state).justice?.prison);
+      if (pr) pr.prep = 0;
       const text = 'Geschnappt. Zwei Jahre mehr und ein Eintrag in die Akte.';
       log(state, text);
       return { text, emoji: '🚨', good: false };
@@ -392,6 +391,8 @@ function sceneText(state: GameState, sc: SceneState, text: string): string {
     .replace(/\{stelle\}/g, String(sc.ctx.title ?? 'die Stelle'))
     .replace(/\{firma\}/g, String(sc.ctx.employer ?? sc.ctx.firma ?? life(state).job?.employer ?? 'die Firma'))
     .replace(/\{tat\}/g, String(sc.ctx.crime ?? 'die Tat'))
+    .replace(/\{gericht\}/g, String(sc.ctx.court ?? 'Gericht'))
+    .replace(/\{anstalt\}/g, String(sc.ctx.prison ?? 'Haftanstalt'))
     .replace(/\{investor\}/g, String(sc.ctx.investor ?? 'die Investoren'))
     .replace(/\{runde\}/g, String(sc.ctx.roundName ?? 'die Runde'));
   return formatLifeText(typeof sc.ctx.personId === 'string' ? { ...state, subjectId: sc.ctx.personId } : state, t);
@@ -511,11 +512,12 @@ export function answerScene(state: GameState, content: LifeContent, choiceIndex:
   return next;
 }
 
-/** Ergebnis gelesen: Szene schließen. */
-export function closeScene(state: GameState): GameState {
+/** Ergebnis gelesen: Szene schließen. Mit content kann eine Folgeszene starten (Anklage nach dem Verhör). */
+export function closeScene(state: GameState, content?: LifeContent): GameState {
   if (!currentScene(state)) return state;
   const next = clone(state);
   delete life(next).scene;
+  afterSceneClosed(next, content);
   return next;
 }
 
@@ -541,7 +543,7 @@ export function autoScene(state: GameState, content: LifeContent, mode: 'best' |
     } else if (mode === 'random') i = pick ? pick(choices.length) : withRng(s, (rng) => rng.int(0, choices.length - 1));
     s = answerScene(s, content, i);
   }
-  return closeScene(s);
+  return closeScene(s, content);
 }
 
 /** Effekt für Ereignisse: { "scene": "license" } oder { "scene": { "kind": "date", ... } }. */
@@ -693,12 +695,13 @@ export function startEscape(state: GameState, content: LifeContent): SceneStart 
   if (life(state).actionsThisYear.includes('ausbruch')) return { state, success: false, text: 'Dieses Jahr schon versucht.' };
   const next = clone(state);
   life(next).actionsThisYear.push('ausbruch');
-  withRng(next, (rng) => openScene(next, content, rng, 'escape'));
+  const prep = life(next).justice?.prison?.prep ?? 0;
+  withRng(next, (rng) => openScene(next, content, rng, 'escape', { bonus: prep * 0.06, prep }));
   return { state: next, success: true, text: 'Der Plan steht. Heute Nacht.' };
 }
 
 /** Gerichtsverhandlung nach einer Tat (aus crime.ts). */
 export function openTrial(state: GameState, content: LifeContent, rng: Rng, severity: number, crime: string) {
-  openScene(state, content, rng, 'court', { severity, crime });
+  openTrialScene(state, content, rng, { severity, crime });
 }
 

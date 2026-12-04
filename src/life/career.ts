@@ -1,5 +1,6 @@
 import { clampStat, type GameState, type Rng, type StatKey } from '../core';
 import type { CareerEntry, Employer, JobDef, LifeContent, SideJobDef } from './types';
+import { recordPenalty } from './justice';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { gradeScore, matchingQualifications, meetsQualification, TARGET_PRESTIGE, world } from './world';
 import { contactBonus } from './hooks';
@@ -235,7 +236,7 @@ export function applicationChance(state: GameState, content: LifeContent, job: J
   }
   p *= 1 + Math.min(0.3, 0.05 * experienceYears(state, content, job));
   p *= contactBonus(state, job.sector);
-  if (hasFlag(state, 'vorbestraft')) p *= 0.5;
+  p *= recordPenalty(state);
   if (ch.age > 58) p *= 0.5;
   else if (ch.age > 50) p *= 0.75;
   return clamp(p, 0.02, 0.95);
