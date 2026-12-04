@@ -40,21 +40,8 @@ export interface InvestmentDef {
   sector?: string;
   desc?: string;
 }
-export interface BusinessDef {
-  id: string;
-  name: string;
-  emoji: string;
-  startCost: number;
-  /** Typischer Jahresgewinn bei mittlerer Qualität (deutsche Euro). */
-  profit: number;
-  /** Schwankung des Gewinns relativ zu |profit|. */
-  sd: number;
-  beta: number;
-  minSmarts?: number;
-  qualificationsAny?: string[];
-  startup?: boolean;
-  desc?: string;
-}
+export type { BusinessDef } from './business';
+import type { BusinessDef } from './business';
 export interface AssetContent { cars: CarDef[]; homes: HomeDef[]; investments: InvestmentDef[]; businesses: BusinessDef[]; mortgage: { downPayment: number; rate: number; years: number } }
 
 export interface OwnedCar { uid: string; id: string; name: string; value: number; upkeep: number; boughtAge: number; loan: number }

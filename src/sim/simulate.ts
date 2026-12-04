@@ -18,12 +18,20 @@ import {
   interact,
   invest,
   withdraw,
+  continueAsHeir,
+  dynastyView,
+  estatePlan,
+  heirOptions,
   setSavingsPlan,
   currentBusiness,
   businessOffers,
   foundBusiness,
   businessActions,
   businessAction,
+  businessPrompt,
+  answerBusinessPrompt,
+  roundOffers,
+  startPitch,
   marketPrompt,
   answerMarketPrompt,
   jobOffers,
@@ -76,6 +84,8 @@ export interface LifeStats {
   events: string[];
   founded: boolean;
   bankrupt: boolean;
+  ipo: boolean;
+  exitMillion: boolean;
 }
 
 /** Nach der Schule: Studium, wenn eine Hochschule zusagt (bevorzugt die beste erreichbare), sonst Ausbildung, sonst arbeiten. */
@@ -115,9 +125,9 @@ function educationLabel(s: GameState): string {
 /** Spielweise des Bots. "aktiv" nutzt alle Möglichkeiten, "passiv" altert nur und reagiert. */
 export type Policy = 'aktiv' | 'passiv';
 
-export function playLife(seed: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv'): { state: GameState; stats: LifeStats } {
+export function playLife(seed: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv', start?: GameState): { state: GameState; stats: LifeStats } {
   const bot = new Rng(seed * 7919 + 1);
-  let s = startLife(content, { seed });
+  let s = start ?? startLife(content, { seed });
   let unemployed = 0;
   let guard = 0;
   // Szenen beantwortet der Bot wie ein durchschnittlicher Spieler: zufällig, aber nie absichtlich schlecht.
@@ -206,6 +216,9 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
       }
       if (currentBusiness(s)) {
         for (const a of businessActions(s, content).filter((x) => x.enabled && (x.id === 'einsatz' || x.id === 'werbung'))) try_(() => businessAction(s, content, a.id).state);
+        // Investoren: wer kann, pitcht ab und zu (Antworten wie ein guter Spieler).
+        const round = roundOffers(s, content).find((o) => o.eligible);
+        if (round && bot.chance(0.5)) try_(() => autoScene(startPitch(s, content, round.round.id).state, content, 'best'));
       }
 
       // Gelegentlich Glücksspiel oder eine kleine Tat (realistische Mischung von Spielern).
@@ -218,6 +231,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     s = lifeAgeUp(s, catalog, content).state;
     const mp = marketPrompt(s);
     if (mp && policy === 'aktiv') s = answerMarketPrompt(s, content, bot.int(0, mp.options.length - 1)).state;
+    const bp = businessPrompt(s);
+    if (bp && policy === 'aktiv') s = answerBusinessPrompt(s, content, bot.int(0, bp.options.length - 1)).state;
     const open = pendingChoices(s, catalog);
     if (open) {
       s = choose(s, catalog, bot.pick(open.choices).index).state;
@@ -248,6 +263,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     events: [...new Set(s.character.log.filter((e) => e.eventId).map((e) => e.eventId!))],
     founded: s.character.flags.includes('gruender'),
     bankrupt: s.character.flags.includes('firmaPleite'),
+    ipo: s.character.flags.includes('boersengang'),
+    exitMillion: s.character.flags.includes('firmaVerkauftMillion'),
   };
   return { state: s, stats };
 }
@@ -289,6 +306,11 @@ export interface Report {
   neverSeen: string[];
   founders: number;
   founderBankrupt: number;
+  /** Mittleres Vermögen beim Tod: Gründer gegen alle anderen. */
+  founderNetWorthP50: number;
+  othersNetWorthP50: number;
+  ipo: number;
+  exitMillion: number;
 }
 
 export function runSimulation(n: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv', firstSeed = 1): Report {
@@ -316,5 +338,101 @@ export function runSimulation(n: number, catalog: EventCatalog, content: LifeCon
     neverSeen: catalog.list.map((e) => e.id).filter((id) => !seen.has(id)),
     founders: share(lives.map((l) => l.founded)),
     founderBankrupt: share(lives.filter((l) => l.founded).map((l) => l.bankrupt)),
+    founderNetWorthP50: quantile(lives.filter((l) => l.founded).map((l) => l.netWorth), 0.5),
+    othersNetWorthP50: quantile(lives.filter((l) => !l.founded).map((l) => l.netWorth), 0.5),
+    ipo: share(lives.map((l) => l.ipo)),
+    exitMillion: share(lives.map((l) => l.exitMillion)),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Dynastien: mehrere Generationen hintereinander
+
+export interface GenerationStats {
+  gen: number;
+  age: number;
+  /** Alter beim Start der Generation (0 beim Gründer). */
+  startAge: number;
+  netWorth: number;
+  inherited: number;
+  tax: number;
+  children: number;
+  firm: boolean;
+  minor: boolean;
+}
+
+export interface DynastyStats {
+  seed: number;
+  generations: GenerationStats[];
+  achievements: string[];
+  /** Endete, weil es keine Kinder gab (nicht durch das Limit). */
+  extinct: boolean;
+}
+
+/**
+ * Spielt eine Familie über bis zu maxGen Generationen. Der Bot wählt das älteste volljährige Kind
+ * (sonst das älteste) und teilt meist gerecht, in 30 % der Fälle macht er es zum Alleinerben.
+ */
+export function playDynasty(seed: number, catalog: EventCatalog, content: LifeContent, maxGen = 5): DynastyStats {
+  const bot = new Rng(seed * 104729 + 7);
+  const generations: GenerationStats[] = [];
+  let start: GameState | undefined;
+  let inherited = 0;
+  let tax = 0;
+  let minor = false;
+  for (let gen = 1; gen <= maxGen; gen++) {
+    const startAge = start?.character.age ?? 0;
+    const { state, stats } = playLife(seed * 1000 + gen, catalog, content, 'aktiv', start);
+    generations.push({ gen, age: stats.age, startAge, netWorth: Math.round(netWorth(state)), inherited, tax, children: stats.children, firm: !!life(state).business, minor });
+    const heirs = heirOptions(state);
+    if (!heirs.length) return { seed, generations, achievements: dynastyView(state).achievements.map((a) => a.id), extinct: true };
+    if (gen === maxGen) return { seed, generations, achievements: dynastyView(state).achievements.map((a) => a.id), extinct: false };
+    const heir = heirs.find((h) => !h.minor) ?? heirs[0];
+    const will = bot.chance(0.3) ? 'alleinerbe' : 'gerecht';
+    const plan = estatePlan(state, heir.person.id, will);
+    inherited = Math.max(0, plan.net);
+    tax = plan.tax;
+    minor = plan.minor;
+    start = continueAsHeir(state, content, heir.person.id, will);
+  }
+  throw new Error('unerreichbar');
+}
+
+export interface DynastyReport {
+  n: number;
+  maxGen: number;
+  /** Anteil der Familien, die Generation g erreichen (Index 0 = Generation 1). */
+  reached: number[];
+  extinct: number;
+  /** Median-Vermögen am Lebensende je Generation. */
+  worthP50: number[];
+  worthP90: number[];
+  inheritedP50: number[];
+  taxShare: number;
+  startAgeP50: number[];
+  minorHeirs: number;
+  firmsPassed: number;
+  achievements: Record<string, number>;
+}
+
+export function runDynastySimulation(n: number, catalog: EventCatalog, content: LifeContent, maxGen = 5, firstSeed = 1): DynastyReport {
+  const all = Array.from({ length: n }, (_, i) => playDynasty(firstSeed + i, catalog, content, maxGen));
+  const byGen = (g: number) => all.map((d) => d.generations[g]).filter(Boolean);
+  const gens = Array.from({ length: maxGen }, (_, g) => byGen(g));
+  const later = all.flatMap((d) => d.generations.slice(1));
+  const inheritedTotal = later.reduce((a, x) => a + x.inherited + x.tax, 0);
+  return {
+    n,
+    maxGen,
+    reached: gens.map((g) => g.length / n),
+    extinct: share(all.map((d) => d.extinct)),
+    worthP50: gens.map((g) => quantile(g.map((x) => x.netWorth), 0.5)),
+    worthP90: gens.map((g) => quantile(g.map((x) => x.netWorth), 0.9)),
+    inheritedP50: gens.map((g) => quantile(g.map((x) => x.inherited), 0.5)),
+    taxShare: inheritedTotal > 0 ? later.reduce((a, x) => a + x.tax, 0) / inheritedTotal : 0,
+    startAgeP50: gens.map((g) => quantile(g.map((x) => x.startAge), 0.5)),
+    minorHeirs: share(later.map((x) => x.minor)),
+    firmsPassed: later.filter((x, i) => x.firm && i >= 0).length,
+    achievements: count(all.flatMap((d) => d.achievements)),
   };
 }

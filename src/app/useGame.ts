@@ -18,6 +18,8 @@ import {
   retire,
   startLife,
   type AfterSchoolChoice,
+  continueAsHeir,
+  type Will,
 } from '../life';
 import { loadGame, saveGame } from './storage';
 
@@ -111,6 +113,11 @@ export function useGame() {
     quitJob: useCallback(() => update(quitJob), [update]),
     retire: useCallback(() => update(retire), [update]),
     dropOut: useCallback(() => update((s) => dropOut(s, lifeContent)), [update]),
+    /** Nach dem Tod als Kind weiterspielen (Dynastie). */
+    continueAs: useCallback((heirId: string, will: Will) => {
+      setNotice(null);
+      update((s) => continueAsHeir(s, lifeContent, heirId, will));
+    }, [update]),
     restart: useCallback(() => {
       setNotice(null);
       setState(null);

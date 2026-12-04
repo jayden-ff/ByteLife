@@ -1,0 +1,231 @@
+{
+  "note": "Familienereignisse über Generationen. Flags setzt src/life/dynasty.ts beim Weiterspielen als Kind: dynastie (ab 2. Generation), dynastie3 (ab 3.), erbstreit (Alleinerbe mit Geschwistern), erbstueck, familienfirma, reicheFamilie. Platzhalter: {elternteil}, {Elternteil}, {ahn}, {familie}, {erbstueck}, {Erbstueck}.",
+  "events": [
+    {
+      "id": "dyn_erbstreit",
+      "title": "Erbstreit",
+      "emoji": "⚖️",
+      "text": "{name} fühlt sich beim Testament von {ahn} übergangen und schreibt dir einen langen, wütenden Brief.",
+      "conditions": { "flagsAll": ["erbstreit"], "minAge": 18 },
+      "subject": { "role": "geschwister", "minAge": 18 },
+      "weight": 6,
+      "cooldown": 2,
+      "choices": [
+        {
+          "label": "Freiwillig etwas abgeben",
+          "outcomes": [
+            { "chance": 3, "text": "{name} nimmt das Geld an. Am Telefon klingt {sie} zum ersten Mal wieder freundlich.", "effects": { "moneyPercent": -15, "bond": 30, "stats": { "happiness": 4 }, "clearFlags": ["erbstreit"] } },
+            { "chance": 1, "text": "{name} nimmt das Geld und bleibt trotzdem eingeschnappt.", "effects": { "moneyPercent": -15, "bond": 10, "clearFlags": ["erbstreit"] } }
+          ]
+        },
+        {
+          "label": "Vor Gericht ziehen lassen",
+          "outcomes": [
+            { "chance": 2, "text": "Das Gericht bestätigt das Testament. Gewonnen hast du trotzdem nicht viel: {name} redet nicht mehr mit dir.", "effects": { "moneyLocal": -6000, "bond": -30, "stats": { "happiness": -5 }, "clearFlags": ["erbstreit"] } },
+            { "chance": 1, "text": "Ein Formfehler im Testament. {name} bekommt mehr, du zahlst Anwalt und Nachschlag.", "effects": { "moneyPercent": -25, "moneyLocal": -8000, "bond": -15, "stats": { "happiness": -8 }, "clearFlags": ["erbstreit"] } }
+          ]
+        },
+        {
+          "label": "Gar nicht antworten",
+          "outcomes": [
+            { "text": "Funkstille. Zu Weihnachten bleibt ein Stuhl leer.", "effects": { "bond": -15, "stats": { "happiness": -3 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyn_erbstueck",
+      "title": "Ein Erbstück",
+      "emoji": "🕰️",
+      "text": "Beim Aufräumen findest du {erbstueck} von {ahn}. Ein Händler will es dir sofort abkaufen.",
+      "conditions": { "flagsAll": ["erbstueck"], "minAge": 12 },
+      "once": true,
+      "weight": 4,
+      "choices": [
+        {
+          "label": "Behalten",
+          "outcomes": [ { "text": "{Erbstueck} bekommt einen Ehrenplatz. Jedes Mal, wenn du es siehst, denkst du an {ahn}.", "effects": { "stats": { "happiness": 5 }, "clearFlags": ["erbstueck"], "setFlags": ["erbstueckBehalten"] } } ]
+        },
+        {
+          "label": "Verkaufen",
+          "outcomes": [
+            { "chance": 3, "text": "Der Händler zahlt ordentlich. Ein bisschen fühlt es sich falsch an.", "effects": { "moneyLocal": [800, 3000], "stats": { "happiness": -2 }, "clearFlags": ["erbstueck"] } },
+            { "chance": 1, "text": "Später erfährst du, dass es ein Vielfaches wert war. Autsch.", "effects": { "moneyLocal": 500, "stats": { "happiness": -6 }, "clearFlags": ["erbstueck"] } }
+          ]
+        },
+        {
+          "label": "Schätzen lassen",
+          "outcomes": [
+            { "chance": 4, "text": "Der Gutachter lächelt höflich: hübsch, aber nichts wert. Du behältst es trotzdem.", "effects": { "moneyLocal": -150, "stats": { "happiness": 2 }, "clearFlags": ["erbstueck"], "setFlags": ["erbstueckBehalten"] } },
+            { "chance": 1, "text": "Ein seltenes Stück! Ein Museum zahlt dir eine stattliche Summe.", "effects": { "moneyLocal": [15000, 40000], "stats": { "happiness": 8 }, "clearFlags": ["erbstueck"] } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dyn_grab",
+      "title": "Am Grab",
+      "emoji": "🕯️",
+      "text": "Heute wäre {ahn} Geburtstag gehabt. Du stehst am Grab und erzählst, was sich alles getan hat.",
+      "conditions": { "flagsAll": ["dynastie"], "minAge": 8 },
+      "cooldown": 9,
+      "weight": 2,
+      "outcomes": [
+        { "chance": 2, "text": "Es tut weh und gut zugleich.", "effects": { "stats": { "happiness": 2 } } },
+        { "chance": 1, "text": "Ein alter Freund von {ahn} steht plötzlich neben dir und erzählt Geschichten, die du nie gehört hast.", "effects": { "stats": { "happiness": 5 } } }
+      ]
+    },
+    {
+      "id": "dyn_tagebuch",
+      "title": "Das Tagebuch",
+      "emoji": "📔",
+      "text": "In einer Kiste auf dem Dachboden liegt ein Tagebuch von {ahn}. Willst du es lesen?",
+      "conditions": { "flagsAll": ["dynastie"], "minAge": 14 },
+      "once": true,
+      "weight": 2,
+      "choices": [
+        {
+          "label": "Lesen",
+          "outcomes": [
+            { "chance": 3, "text": "{Elternteil} hatte dieselben Zweifel wie du. Das tröstet.", "effects": { "stats": { "happiness": 6, "smarts": 2 } } },
+            { "chance": 1, "text": "Du erfährst ein Familiengeheimnis, das du lieber nicht kennen würdest.", "effects": { "stats": { "happiness": -6 }, "setFlags": ["familiengeheimnis"] } }
+          ]
+        },
+        { "label": "Ungelesen verbrennen", "outcomes": [ { "text": "Manche Dinge bleiben besser privat.", "effects": { "stats": { "happiness": 1 } } } ] }
+      ]
+    },
+    {
+      "id": "dyn_geheimnis",
+      "title": "Das Familiengeheimnis",
+      "emoji": "🤫",
+      "text": "Das Geheimnis aus dem Tagebuch lässt dich nicht los. Erzählst du es deinen Geschwistern?",
+      "conditions": { "flagsAll": ["familiengeheimnis"], "minAge": 16 },
+      "subject": { "role": "geschwister", "minAge": 14 },
+      "once": true,
+      "weight": 5,
+      "choices": [
+        { "label": "Ja, alle sollen es wissen", "outcomes": [ { "chance": 1, "text": "{name} ist erst geschockt, dann dankbar. Ihr steht euch jetzt näher.", "effects": { "bond": 15, "clearFlags": ["familiengeheimnis"] } }, { "chance": 1, "text": "{name} will davon nichts hören und wirft dir vor, alte Wunden aufzureißen.", "effects": { "bond": -12, "clearFlags": ["familiengeheimnis"] } } ] },
+        { "label": "Für mich behalten", "outcomes": [ { "text": "Du trägst es allein. Es wird mit den Jahren leichter.", "effects": { "stats": { "happiness": -2 }, "clearFlags": ["familiengeheimnis"] } } ] }
+      ]
+    },
+    {
+      "id": "dyn_familientreffen",
+      "title": "Familientreffen",
+      "emoji": "👨‍👩‍👧‍👦",
+      "text": "Die ganze Familie {familie} trifft sich zum ersten Mal seit Jahren. Wer organisiert?",
+      "conditions": { "flagsAll": ["dynastie"], "minAge": 25, "hasRole": ["geschwister", "kind", "grosseltern"] },
+      "cooldown": 8,
+      "weight": 2,
+      "choices": [
+        { "label": "Ich lade alle ein", "outcomes": [ { "chance": 3, "text": "Ein langer Abend mit viel Lachen und alten Fotos.", "effects": { "moneyLocal": -600, "stats": { "happiness": 7 }, "bondAll": { "role": "geschwister", "delta": 8 } } }, { "chance": 1, "text": "Beim Nachtisch kocht ein alter Streit hoch. Trotzdem: Es war schön, alle zu sehen.", "effects": { "moneyLocal": -600, "stats": { "happiness": 2 }, "bondAll": { "role": "geschwister", "delta": -3 } } } ] },
+        { "label": "Ich komme nur vorbei", "outcomes": [ { "text": "Kurz, aber herzlich.", "effects": { "stats": { "happiness": 3 }, "bondAll": { "role": "geschwister", "delta": 3 } } } ] },
+        { "label": "Absagen", "outcomes": [ { "text": "Auf den Fotos fehlst du.", "effects": { "bondAll": { "role": "geschwister", "delta": -5 } } } ] }
+      ]
+    },
+    {
+      "id": "dyn_vergleich",
+      "title": "Wie aus dem Gesicht geschnitten",
+      "emoji": "🪞",
+      "text": "Eine alte Nachbarin sagt: Du bist {elternteil} wie aus dem Gesicht geschnitten.",
+      "conditions": { "flagsAll": ["dynastie"], "minAge": 20 },
+      "once": true,
+      "weight": 2,
+      "outcomes": [
+        { "chance": 2, "text": "Du nimmst das als Kompliment.", "effects": { "stats": { "happiness": 3 } } },
+        { "chance": 1, "text": "Du weißt nicht, ob das ein Kompliment war.", "effects": { "stats": { "happiness": -1 } } }
+      ]
+    },
+    {
+      "id": "dyn_ahnenforschung",
+      "title": "Ahnenforschung",
+      "emoji": "🔎",
+      "text": "Du willst wissen, woher die Familie {familie} eigentlich kommt. Ein Wochenende im Archiv?",
+      "conditions": { "flagsAll": ["dynastie3"], "minAge": 30 },
+      "once": true,
+      "weight": 2,
+      "choices": [
+        { "label": "Ab ins Archiv", "outcomes": [ { "chance": 2, "text": "Du findest Kirchenbücher, Auswanderer und einen Urahnen mit einem erstaunlich ähnlichen Gesicht.", "effects": { "stats": { "smarts": 3, "happiness": 5 } } }, { "chance": 1, "text": "Staubige Akten, keine Spur. Aber ein netter Archivar.", "effects": { "stats": { "smarts": 1 } } } ] },
+        { "label": "Einen DNA-Test bestellen", "outcomes": [ { "chance": 3, "text": "Das Ergebnis: eine bunte Mischung. Die Familie diskutiert wochenlang.", "effects": { "moneyLocal": -100, "stats": { "happiness": 3 } } }, { "chance": 1, "text": "Plötzlich meldet sich ein Cousin dritten Grades, von dem niemand wusste.", "effects": { "moneyLocal": -100, "stats": { "happiness": 4 }, "addPerson": { "role": "bekannt", "origin": "familie" } } } ] }
+      ]
+    },
+    {
+      "id": "dyn_name_oeffnet_tueren",
+      "title": "Ein Name mit Gewicht",
+      "emoji": "🎩",
+      "text": "Im Bewerbungsgespräch fragt der Chef: Sind Sie verwandt mit den {familie}s? Plötzlich ist die Stimmung anders.",
+      "conditions": { "flagsAll": ["reicheFamilie"], "minAge": 20, "hasJob": true },
+      "once": true,
+      "weight": 2,
+      "choices": [
+        { "label": "Den Namen ausspielen", "outcomes": [ { "chance": 3, "text": "Türen gehen auf. Ein paar Kollegen tuscheln.", "effects": { "jobPerformance": 10, "stats": { "happiness": 2 } } }, { "chance": 1, "text": "Der Chef mochte {elternteil} nie. Das spürst du jetzt.", "effects": { "jobPerformance": -8 } } ] },
+        { "label": "Auf eigene Leistung setzen", "outcomes": [ { "text": "Du sagst: Zufall. Der Respekt kommt langsamer, aber er gehört dir.", "effects": { "jobPerformance": 4, "stats": { "happiness": 3 } } } ] }
+      ]
+    },
+    {
+      "id": "dyn_firmenjubilaeum",
+      "title": "Firmenjubiläum",
+      "emoji": "🎉",
+      "text": "Die Familienfirma feiert ein rundes Jubiläum. Die Belegschaft erwartet eine Rede von dir.",
+      "conditions": { "flagsAll": ["familienfirma"], "minAge": 22 },
+      "cooldown": 10,
+      "weight": 3,
+      "choices": [
+        { "label": "Großes Fest für alle", "outcomes": [ { "chance": 3, "text": "Alle reden noch Wochen später davon. Die Stimmung im Betrieb steigt.", "effects": { "moneyLocal": -15000, "stats": { "happiness": 6 } } }, { "chance": 1, "text": "Teuer und verregnet. Immerhin war das Buffet gut.", "effects": { "moneyLocal": -15000, "stats": { "happiness": 1 } } } ] },
+        { "label": "Kurze Rede, dann weiterarbeiten", "outcomes": [ { "text": "{Elternteil} hätte es genauso gemacht.", "effects": { "stats": { "happiness": 2 } } } ] }
+      ]
+    },
+    {
+      "id": "dyn_firma_rat",
+      "title": "Wie hätte {ahn} entschieden?",
+      "emoji": "🧭",
+      "text": "Eine schwere Entscheidung in der Familienfirma. Ein alter Weggefährte von {ahn} bietet dir Rat an.",
+      "conditions": { "flagsAll": ["familienfirma"], "minAge": 20 },
+      "once": true,
+      "weight": 2,
+      "choices": [
+        { "label": "Zuhören", "outcomes": [ { "chance": 2, "text": "Der Rat ist Gold wert.", "effects": { "stats": { "smarts": 3, "happiness": 3 } } }, { "chance": 1, "text": "Der Rat ist von 1990. Du bedankst dich höflich.", "effects": { "stats": { "happiness": 1 } } } ] },
+        { "label": "Eigenen Weg gehen", "outcomes": [ { "text": "Es ist jetzt deine Firma.", "effects": { "stats": { "happiness": 2 } } } ] }
+      ]
+    },
+    {
+      "id": "dyn_stiftung",
+      "title": "Familienstiftung",
+      "emoji": "🏛️",
+      "text": "Die Familie {familie} hat genug Geld für mehrere Leben. Gründest du eine Stiftung in Erinnerung an {ahn}?",
+      "conditions": { "flagsAll": ["reicheFamilie"], "minAge": 45, "money": { "min": 300000 } },
+      "once": true,
+      "weight": 3,
+      "choices": [
+        { "label": "Ja, für Stipendien", "outcomes": [ { "text": "Jedes Jahr studieren junge Leute mit dem Namen {familie} auf dem Bescheid. Das fühlt sich richtig an.", "effects": { "moneyPercent": -10, "stats": { "happiness": 10 }, "setFlags": ["stiftung"] } } ] },
+        { "label": "Lieber nicht", "outcomes": [ { "text": "Das Geld bleibt in der Familie.", "effects": {} } ] }
+      ]
+    },
+    {
+      "id": "dyn_rezept",
+      "title": "Das Familienrezept",
+      "emoji": "🍲",
+      "text": "Du findest das handgeschriebene Rezept, mit dem {ahn} jeden Sonntag gekocht hat.",
+      "conditions": { "flagsAll": ["dynastie"], "minAge": 16 },
+      "once": true,
+      "weight": 2,
+      "choices": [
+        { "label": "Nachkochen", "outcomes": [ { "chance": 2, "text": "Es schmeckt fast genau wie früher. Fast.", "effects": { "stats": { "happiness": 6 } } }, { "chance": 1, "text": "Angebrannt. Du lachst trotzdem, {ahn} hätte auch gelacht.", "effects": { "stats": { "happiness": 3 } } } ] },
+        { "label": "Für später aufheben", "outcomes": [ { "text": "Es liegt jetzt sicher in deiner Schublade.", "effects": {} } ] }
+      ]
+    },
+    {
+      "id": "dyn_oma_opa",
+      "title": "Besuch bei {name}",
+      "emoji": "👵",
+      "text": "{name} wird nicht jünger und freut sich über jeden Besuch. Seit {ahn} tot ist, bist du {ihre} wichtigste Verbindung.",
+      "conditions": { "minAge": 6, "hasRole": ["grosseltern"] },
+      "subject": { "role": "grosseltern" },
+      "cooldown": 4,
+      "weight": 2,
+      "choices": [
+        { "label": "Das Wochenende dort verbringen", "outcomes": [ { "text": "Kuchen, alte Geschichten und ein Umschlag mit Geld beim Abschied.", "effects": { "bond": 12, "moneyLocal": [20, 200], "stats": { "happiness": 4 } } } ] },
+        { "label": "Kurz anrufen", "outcomes": [ { "text": "{name} freut sich trotzdem.", "effects": { "bond": 4 } } ] }
+      ]
+    }
+  ]
+}

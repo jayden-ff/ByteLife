@@ -1,11 +1,9 @@
 import type { GameState, Rng } from '../core';
 import { buyInto, investmentDef, sellFrom, assets } from './assets';
-import { businessDef, currentBusiness, type Business } from './business';
 import { assetOdds, market } from './market';
 import { living } from './people';
-import { percent } from './random';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { addStat, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 
 /*
@@ -360,119 +358,6 @@ const PROMPTS: PromptDef[] = [
         market(s).pending.push({ atAge: s.character.age + rng.int(1, 3), amount: -cost * 2, text: `🛠️ Der aufgeschobene Schaden wird schlimmer. Die Reparatur kostet jetzt {money}.` });
       }
       return '⏳ Wird schon noch halten.';
-    },
-  },
-  {
-    kind: 'grossauftrag',
-    cooldown: 3,
-    weight: (s, c) => {
-      const b = currentBusiness(s);
-      return b && !businessDef(c, b.id)?.startup ? 1.5 : 0;
-    },
-    make: (s, c) => {
-      const b = currentBusiness(s)!;
-      const def = businessDef(c, b.id)!;
-      const chance = percent(clamp(0.25 + b.quality / 120, 0.2, 0.9));
-      const reward = roundNice(Math.abs(local(s, def.profit)) * b.scale * 0.8);
-      return {
-        kind: 'grossauftrag',
-        emoji: '📋',
-        title: 'Großauftrag',
-        text: `${b.emoji} ${b.name}: Ein Großkunde will einen riesigen Auftrag vergeben. Bringt ${formatMoney(reward, s)}, wenn alles klappt. Wenn nicht, ist der Ruf angekratzt.`,
-        options: [
-          { label: '💪 Annehmen', chance, hint: 'Chance, dass ihr es schafft (hängt an der Qualität)' },
-          { label: '🙅 Ablehnen' },
-        ],
-        defaultIndex: 1,
-        data: { chance, reward },
-      };
-    },
-    resolve: (s, _c, rng, p, i) => {
-      const b = currentBusiness(s);
-      if (!b || i === 1) return '🙅 Du lehnst ab. Lieber klein und gut.';
-      if (rng.chance(Number(p.data.chance) / 100)) {
-        s.character.money += Number(p.data.reward);
-        b.quality = clamp(b.quality + 5, 0, 100);
-        addStat(s, 'happiness', 5);
-        return `🎉 Auftrag geschafft! ${formatMoney(Number(p.data.reward), s)} mehr in der Kasse.`;
-      }
-      b.quality = clamp(b.quality - 15, 0, 100);
-      addStat(s, 'happiness', -5);
-      return '😬 Der Auftrag geht schief. Der Kunde schimpft überall über euch.';
-    },
-  },
-  {
-    kind: 'bewertung',
-    cooldown: 4,
-    weight: (s) => {
-      const b = currentBusiness(s);
-      return b && ['cafe', 'restaurant', 'foodtruck', 'onlineshop'].includes(b.id) ? 1.2 : 0;
-    },
-    make: (s) => {
-      const b = currentBusiness(s)!;
-      return {
-        kind: 'bewertung',
-        emoji: '⭐',
-        title: 'Ein-Stern-Bewertung',
-        text: `${b.emoji} Jemand schreibt über ${b.name}: „Schlimmster Laden der Stadt. ${b.id === 'onlineshop' ? 'Paket kam zerdrückt an.' : 'Kaffee kalt, Bedienung frech.'}“ Die Bewertung geht viral.`,
-        options: [
-          { label: '😊 Freundlich antworten', chance: 75, hint: 'Chance, dass es gut ankommt' },
-          { label: '😤 Zurückschießen', chance: 25, hint: 'Chance, dass das Internet auf deiner Seite ist' },
-          { label: '🙈 Ignorieren' },
-        ],
-        defaultIndex: 2,
-        data: {},
-      };
-    },
-    resolve: (s, _c, rng, _p, i) => {
-      const b = currentBusiness(s);
-      if (!b) return '';
-      if (i === 2) {
-        b.quality = clamp(b.quality - 4, 0, 100);
-        return '🙈 Du ignorierst es. Ein paar Kunden bleiben weg.';
-      }
-      const ok = rng.chance(i === 0 ? 0.75 : 0.25);
-      b.quality = clamp(b.quality + (ok ? (i === 0 ? 4 : 10) : i === 0 ? -2 : -12), 0, 100);
-      if (i === 1 && ok) return '😤 Deine bissige Antwort wird zum Meme. Plötzlich kommen alle, um den frechen Laden zu sehen!';
-      if (i === 1) return '😤 Shitstorm. Das ging nach hinten los.';
-      return ok ? '😊 Deine Antwort kommt super an. Neue Stammkunden!' : '😊 Hat leider niemanden interessiert.';
-    },
-  },
-  {
-    kind: 'uebernahme',
-    cooldown: 3,
-    weight: (s) => ((currentBusiness(s)?.traction ?? 0) >= 50 ? 3 : 0),
-    make: (s, _c, rng) => {
-      const b = currentBusiness(s)!;
-      const price = roundNice(b.invested * ((b.traction ?? 50) / 10) * (0.7 + rng.next() * 0.8));
-      return {
-        kind: 'uebernahme',
-        emoji: '🏢',
-        title: 'Übernahmeangebot',
-        text: `Ein großer Konzern will ${b.name} kaufen und bietet ${formatMoney(price, s)}. Du könntest auch weitermachen und auf mehr hoffen.`,
-        options: [
-          { label: '🤝 Verkaufen' },
-          { label: '🚀 Weitermachen', chance: percent(clamp(((b.traction ?? 50) - 20) / 100, 0.15, 0.8)), hint: 'Chance, dass die Firma weiter wächst' },
-        ],
-        defaultIndex: 1,
-        data: { price },
-      };
-    },
-    resolve: (s, _c, rng, p, i) => {
-      const b = currentBusiness(s);
-      if (!b) return '';
-      if (i === 0) {
-        const price = Number(p.data.price);
-        const tax = Math.round(Math.max(0, price - b.invested) * 0.25);
-        s.character.money += price - tax;
-        (life(s) as { business?: Business | null }).business = null;
-        addStat(s, 'happiness', 12);
-        if (price >= local(s, 1_000_000)) setFlag(s, 'firmaVerkauftMillion', true);
-        return `🏢 Exit! ${b.name} gehört jetzt dem Konzern. Nach Steuern bleiben dir ${formatMoney(price - tax, s)}.`;
-      }
-      const ok = rng.chance(((b.traction ?? 50) - 20) / 100);
-      b.traction = clamp((b.traction ?? 50) + (ok ? 12 : -20), 0, 100);
-      return ok ? '🚀 Du machst weiter, und die Zahlen geben dir recht.' : '📉 Kurz nach deiner Absage verliert ihr den größten Kunden.';
     },
   },
 ];
