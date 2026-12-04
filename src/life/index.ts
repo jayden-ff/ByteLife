@@ -27,3 +27,6 @@ export * from './history';
 export * from './odds';
 export { normCdf, percent } from './random';
 export * from './dynasty';
+export * from './housing';
+export * from './relocation';
+export { registerMoveHook, type MoveInfo } from './hooks';

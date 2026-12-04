@@ -351,7 +351,10 @@ const PROMPTS: PromptDef[] = [
       const home = assets(s).homes.find((h) => h.uid === p.data.uid);
       if (i === 0) {
         s.character.money -= cost;
-        if (home) home.value += Math.round(cost * 0.7);
+        if (home) {
+          home.value += Math.round(cost * 0.7);
+          home.condition = Math.min(100, (home.condition ?? 70) + 12);
+        }
         return `🔨 Saniert für ${formatMoney(cost, s)}. Fühlt sich gut an.`;
       }
       if (!rng.chance(0.4)) {

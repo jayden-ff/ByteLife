@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "note": "Wohnen, Immobilien, Renovierung und Umzug. Beträge in deutschen Euro pro Jahr (Mieten: Warmmiete), werden über Land und Stadt umgerechnet. Mieten mit Preisart rent, Handwerk mit goods. Annahmen und Quellen in src/life/housing.ts und src/life/relocation.ts.",
+  "standardRent": 6000,
+  "rentals": [
+    { "id": "eltern", "name": "Bei den Eltern", "emoji": "👨‍👩‍👧", "rent": 2400, "space": 1, "happiness": -1, "desc": "Nur Kostgeld statt Miete. Ab 25 nervt es." },
+    { "id": "wg", "name": "WG-Zimmer", "emoji": "🛏️", "rent": 4200, "space": 1, "happiness": -1, "desc": "Günstig, gesellig, wenig Platz." },
+    { "id": "klein", "name": "1-Zimmer-Wohnung", "emoji": "🚪", "rent": 6000, "space": 2, "happiness": 0, "desc": "Der Normalfall für Singles." },
+    { "id": "mittel", "name": "3-Zimmer-Wohnung", "emoji": "🏠", "rent": 9000, "space": 3, "happiness": 2, "desc": "Platz für zwei oder ein Kind." },
+    { "id": "familie", "name": "Familienwohnung", "emoji": "🏡", "rent": 12500, "space": 5, "happiness": 3, "desc": "Vier Zimmer, Balkon, Abstellraum." },
+    { "id": "haus", "name": "Haus zur Miete", "emoji": "🏘️", "rent": 17000, "space": 6, "happiness": 4, "desc": "Eigener Garten ohne Kredit." },
+    { "id": "luxus", "name": "Penthouse", "emoji": "🌆", "rent": 38000, "space": 4, "happiness": 7, "desc": "Dachterrasse und Concierge." }
+  ],
+  "homeSpace": { "wohnung_klein": 2, "wohnung_gross": 4, "reihenhaus": 5, "haus": 6, "villa": 8, "ferienhaus": 3 },
+  "homeSqm": { "wohnung_klein": 55, "wohnung_gross": 100, "reihenhaus": 125, "haus": 150, "villa": 380, "ferienhaus": 80 },
+  "houses": ["reihenhaus", "haus", "villa", "ferienhaus"],
+  "locations": [
+    { "id": "einfach", "name": "Randlage", "emoji": "🌾", "price": 0.75, "rent": 0.82, "growth": -0.004, "happiness": -1, "desc": "Günstig, aber weit draußen." },
+    { "id": "normal", "name": "Normale Lage", "emoji": "🏘️", "price": 1, "rent": 1, "growth": 0, "happiness": 0, "desc": "Solide Wohngegend." },
+    { "id": "gut", "name": "Gute Lage", "emoji": "🌳", "price": 1.3, "rent": 1.18, "growth": 0.004, "happiness": 1, "desc": "Grün, ruhig, gute Schulen." },
+    { "id": "top", "name": "Toplage", "emoji": "💎", "price": 1.75, "rent": 1.4, "growth": 0.008, "happiness": 2, "desc": "Begehrt. Wertet am stärksten auf, schwankt aber auch." }
+  ],
+  "financing": [
+    { "id": "f10", "label": "10 % Eigenkapital", "down": 0.1, "spread": 0.007, "years": 30 },
+    { "id": "f20", "label": "20 % Eigenkapital", "down": 0.2, "spread": 0, "years": 25 },
+    { "id": "f40", "label": "40 % Eigenkapital", "down": 0.4, "spread": -0.003, "years": 20 },
+    { "id": "bar", "label": "Bar bezahlen", "down": 1, "spread": 0, "years": 0 }
+  ],
+  "rateAdjust": { "CH": -0.015, "US": 0.025, "GB": 0.012, "PL": 0.02, "TR": 0.04, "NL": 0.002, "IT": 0.003, "ES": 0.002 },
+  "fixedYears": 10,
+  "purchaseCosts": 0.08,
+  "saleCosts": 0.06,
+  "rentalTax": 0.3,
+  "speculationYears": 10,
+  "speculationTax": 0.25,
+  "insurance": 0.0012,
+  "deductible": 1000,
+  "propertyTax": { "DE": 0.002, "AT": 0.001, "CH": 0.003, "US": 0.011, "GB": 0.005, "FR": 0.008, "IT": 0.004, "ES": 0.005, "NL": 0.0015, "PL": 0.001, "TR": 0.002 },
+  "renovations": [
+    { "id": "maler", "name": "Streichen und Böden", "emoji": "🎨", "perSqm": 60, "condition": 10, "value": 0.7, "happiness": 1, "self": true, "rent": 0.02, "desc": "Frische Wände, neue Böden." },
+    { "id": "bad", "name": "Bad sanieren", "emoji": "🛁", "fixed": 18000, "condition": 12, "value": 0.85, "happiness": 2, "self": false, "rent": 0.04, "desc": "Fliesen, Dusche, Leitungen." },
+    { "id": "kueche", "name": "Neue Küche", "emoji": "🍳", "fixed": 15000, "condition": 6, "value": 0.6, "happiness": 3, "self": true, "rent": 0.03, "desc": "Einbauküche mit Geräten." },
+    { "id": "fenster", "name": "Fenster und Dämmung", "emoji": "🪟", "perSqm": 170, "condition": 12, "value": 0.8, "upkeep": -0.12, "happiness": 1, "self": false, "rent": 0.03, "desc": "Spart Heizkosten, weniger Zugluft." },
+    { "id": "heizung", "name": "Wärmepumpe", "emoji": "♨️", "fixed": 30000, "subsidy": 0.3, "condition": 8, "value": 0.7, "upkeep": -0.15, "happiness": 1, "self": false, "rent": 0.02, "desc": "Neue Heizung, 30 % Förderung." },
+    { "id": "solar", "name": "Solaranlage", "emoji": "☀️", "fixed": 16000, "condition": 2, "value": 0.6, "upkeep": -0.12, "happiness": 1, "self": false, "houseOnly": true, "desc": "Eigener Strom vom Dach." },
+    { "id": "dach", "name": "Dach erneuern", "emoji": "🏠", "perSqm": 140, "condition": 18, "value": 0.9, "happiness": 0, "self": false, "houseOnly": true, "desc": "Neue Ziegel, keine Wasserschäden mehr." },
+    { "id": "smarthome", "name": "Smart Home", "emoji": "📱", "fixed": 7000, "condition": 0, "value": 0.35, "upkeep": -0.03, "happiness": 1, "self": true, "desc": "Licht, Heizung und Türen per App." },
+    { "id": "garten", "name": "Garten und Terrasse", "emoji": "🌷", "fixed": 12000, "condition": 2, "value": 0.6, "happiness": 2, "self": true, "houseOnly": true, "rent": 0.02, "desc": "Draußen sitzen, Kräuter, Grill." },
+    { "id": "pool", "name": "Pool", "emoji": "🏊", "fixed": 45000, "condition": 0, "value": 0.45, "upkeepAdd": 2000, "happiness": 4, "self": false, "houseOnly": true, "rent": 0.04, "desc": "Teuer im Unterhalt, schön im Sommer." },
+    { "id": "ausbau", "name": "Dachgeschoss ausbauen", "emoji": "🏗️", "perSqm": 330, "condition": 4, "value": 1.25, "happiness": 3, "space": 1, "sqm": 0.25, "self": false, "houseOnly": true, "permit": 0.85, "rent": 0.15, "desc": "Ein Viertel mehr Wohnfläche. Braucht eine Baugenehmigung." },
+    { "id": "kern", "name": "Kernsanierung", "emoji": "🧱", "perSqm": 900, "condition": 100, "value": 0.95, "upkeep": -0.2, "happiness": 4, "self": false, "rent": 0.12, "desc": "Alles neu bis auf die Mauern. Zustand danach wie neu." },
+    { "id": "luxus", "name": "Luxusausstattung", "emoji": "💎", "perSqm": 700, "condition": 15, "value": 0.75, "happiness": 4, "self": false, "rent": 0.2, "desc": "Naturstein, Designerbad, Fußbodenheizung." }
+  ],
+  "contractors": [
+    { "id": "selbst", "name": "Selbst machen", "emoji": "🔨", "cost": 0.35, "fail": 0.45, "overrun": 0.1, "valueBonus": 0, "desc": "Nur Material. Gelingt mit Geschick, sonst Pfusch. Verletzungsgefahr." },
+    { "id": "billig", "name": "Billigfirma", "emoji": "🧰", "cost": 0.7, "fail": 0.3, "overrun": 0.45, "valueBonus": 0, "desc": "Günstiges Angebot, oft Nachträge und Mängel." },
+    { "id": "normal", "name": "Handwerksbetrieb", "emoji": "👷", "cost": 1, "fail": 0.1, "overrun": 0.2, "valueBonus": 0, "desc": "Solide Arbeit zum üblichen Preis." },
+    { "id": "meister", "name": "Meisterbetrieb", "emoji": "🏅", "cost": 1.3, "fail": 0.03, "overrun": 0.08, "valueBonus": 0.1, "desc": "Teuer, dafür fast immer einwandfrei." }
+  ],
+  "damages": [
+    { "id": "rohr", "name": "Rohrbruch", "emoji": "💧", "cost": 0.02, "condition": -8, "insured": true, "text": "Ein Rohr ist geplatzt und hat den Boden aufgeweicht." },
+    { "id": "sturm", "name": "Sturmschaden", "emoji": "🌪️", "cost": 0.025, "condition": -6, "insured": true, "houseOnly": true, "text": "Ein Sturm hat Teile des Dachs abgedeckt." },
+    { "id": "schimmel", "name": "Schimmel", "emoji": "🍄", "cost": 0.012, "condition": -10, "insured": false, "text": "Im Bad und im Schlafzimmer wächst Schimmel." },
+    { "id": "heizung", "name": "Heizungsausfall", "emoji": "🥶", "cost": 0.015, "condition": -5, "insured": false, "text": "Die Heizung ist mitten im Winter ausgefallen." },
+    { "id": "feuer", "name": "Brand", "emoji": "🔥", "cost": 0.15, "condition": -35, "insured": true, "rare": true, "text": "Ein Kabelbrand hat einen Teil der Wohnung zerstört." },
+    { "id": "pfusch", "name": "Pfusch kommt ans Licht", "emoji": "🪛", "cost": 0.03, "condition": -10, "insured": false, "text": "Ein Mangel aus der letzten Renovierung zeigt sich jetzt." }
+  ],
+  "tenantLevels": [
+    { "id": "fair", "name": "Faire Miete", "emoji": "🤝", "factor": 0.9, "find": 0.95, "quality": 75, "desc": "Zuverlässige Mieter, bleiben lange." },
+    { "id": "markt", "name": "Marktmiete", "emoji": "⚖️", "factor": 1, "find": 0.85, "quality": 60, "desc": "Üblich vor Ort." },
+    { "id": "hoch", "name": "Hohe Miete", "emoji": "💰", "factor": 1.15, "find": 0.6, "quality": 45, "desc": "Mehr Einnahmen, öfter Leerstand und Ärger." }
+  ],
+  "moving": { "sameCity": 1200, "domestic": 3500, "abroad": 9000, "perPerson": 0.3 },
+  "languages": {
+    "de": { "name": "Deutsch", "emoji": "🇩🇪" },
+    "en": { "name": "Englisch", "emoji": "🇬🇧" },
+    "fr": { "name": "Französisch", "emoji": "🇫🇷" },
+    "it": { "name": "Italienisch", "emoji": "🇮🇹" },
+    "es": { "name": "Spanisch", "emoji": "🇪🇸" },
+    "nl": { "name": "Niederländisch", "emoji": "🇳🇱" },
+    "pl": { "name": "Polnisch", "emoji": "🇵🇱" },
+    "tr": { "name": "Türkisch", "emoji": "🇹🇷" }
+  },
+  "countryLanguage": { "DE": "de", "AT": "de", "CH": "de", "US": "en", "GB": "en", "FR": "fr", "IT": "it", "ES": "es", "NL": "nl", "PL": "pl", "TR": "tr" },
+  "englishFriendly": ["NL"],
+  "freeMovement": ["DE", "AT", "CH", "FR", "IT", "ES", "NL", "PL"],
+  "visa": {
+    "US": { "base": 0.06, "degree": 0.3, "master": 0.15, "wealth": 0.25, "language": 0.05, "desc": "Green-Card-Lotterie oder Arbeitsvisum mit Studium" },
+    "GB": { "base": 0.12, "degree": 0.35, "master": 0.1, "wealth": 0.2, "language": 0.1, "desc": "Punktesystem: Abschluss, Englisch, Einkommen" },
+    "CH": { "base": 0.1, "degree": 0.35, "master": 0.1, "wealth": 0.25, "language": 0.05, "desc": "Kontingente für Fachkräfte aus Drittstaaten" },
+    "TR": { "base": 0.6, "degree": 0.15, "master": 0.05, "wealth": 0.15, "language": 0.05, "desc": "Aufenthaltserlaubnis ist meist Formsache" },
+    "EU": { "base": 0.18, "degree": 0.3, "master": 0.1, "wealth": 0.2, "language": 0.1, "desc": "Blaue Karte EU für Fachkräfte" }
+  },
+  "citizenshipYears": 8
+}

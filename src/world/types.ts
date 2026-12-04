@@ -270,6 +270,12 @@ export interface WorldState {
   cityId: string;
   /** Geburtsort, bleibt bei Umzügen erhalten. */
   birthCityId: string;
+  /** Wohnt seit diesem Alter in der Stadt (fehlt: seit Geburt). Setzt der Umzug (src/life/relocation.ts). */
+  residenceSinceAge?: number;
+  /** Wohnt seit diesem Alter im Land (fehlt: seit Geburt). */
+  countrySinceAge?: number;
+  /** Staatsangehörigkeiten (fehlt: Land des Geburtsorts). */
+  citizenships?: CountryId[];
   appearance: Appearance;
   qualifications: QualificationRecord[];
   /** Absolvierte Klassenstufen an allgemeinbildenden Schulen. */

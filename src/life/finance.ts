@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { householdCosts } from './hooks';
+import { commitments, householdCosts } from './hooks';
 import { formatMoney, hasFlag, life, log, setFlag } from './util';
 import { world } from './world';
 
@@ -19,6 +19,7 @@ import { world } from './world';
  * - Guthaben bringt 1,5 % Zinsen (real). Schulden kosten 9 %, aber nicht, solange man von Grundsicherung lebt
  *   (Pfändungsschutz). Wer über 10 Jahre im Minus ist, bekommt nach der Privatinsolvenz die Restschuld erlassen.
  * - Kinder, Partner und Besitz melden ihre Kosten über householdCosts().
+ * - Kreditraten für Immobilien (commitments()) schmälern den Lebensstil: Wer abbezahlt, gibt weniger für anderes aus.
  */
 
 export const SAVINGS_INTEREST = 0.015;
@@ -53,7 +54,8 @@ export function yearFinance(state: GameState, age: number, workGross: number, bu
       // Lebenshaltung in Schule, Ausbildung und Studium bucht das Bildungsmodul (Vergütung, Gebühren, Lücke).
       expenses = 0;
     } else {
-      const excess = Math.max(0, income - base);
+      // Kreditraten (Immobilien) gehen vom frei verfügbaren Geld ab, nicht vom Grundbedarf.
+      const excess = Math.max(0, income - base - commitments(state));
       // Wer viel verdient, gibt auch anteilig mehr aus (bis +10 Prozentpunkte ab dem Vierfachen des Grundbedarfs).
       const share = l.retired ? 0.9 : LIFESTYLE_SHARE + 0.1 * Math.min(1, excess / (4 * Math.max(base, 1000)));
       // Im Ruhestand gönnt man sich etwas vom Ersparten (höchstens 5 % des Kontos im Jahr).
