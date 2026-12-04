@@ -21,7 +21,7 @@ import { closePitch } from './business-finance';
  *   dem bisherigen Sofortergebnis, damit die Balance gleich bleibt. Gute Antworten heben sie deutlich.
  */
 
-export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch' | 'verhoer' | 'anhoerung';
+export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch' | 'verhoer' | 'anhoerung' | 'debate' | 'presse';
 
 type Range = { min?: number; max?: number };
 
@@ -180,14 +180,14 @@ export function scenePerformance(sc: SceneState): number {
 // ---------------------------------------------------------------------------
 // Arten: Erfolgschance und Ausgang
 
-interface KindDef {
+export interface KindDef {
   /** Beschriftung der Chance in der Anzeige. */
   label: string;
   chance: (state: GameState, sc: SceneState, perf: number) => number;
   finish: (state: GameState, content: LifeContent, sc: SceneState, perf: number, rng: Rng) => { text: string; emoji: string; good: boolean };
 }
 
-const KINDS: Record<SceneKind, KindDef> = {
+const KINDS: Record<string, KindDef> = {
   pitch: {
     label: 'Chance auf den Deal',
     // Gleiche Formel wie pitchChance (business-finance.ts): Grundchance der Runde und Firmenbonus stehen im Kontext.
@@ -358,6 +358,17 @@ const KINDS: Record<SceneKind, KindDef> = {
   },
 };
 
+/** Weitere Szenenarten aus anderen Modulen (z. B. Politik: TV-Duell, Pressekonferenz). */
+export function registerSceneKind(kind: SceneKind, def: KindDef) {
+  KINDS[kind] = def;
+}
+
+function kindOf(kind: SceneKind): KindDef {
+  const k = KINDS[kind];
+  if (!k) throw new Error(`Szenenart "${kind}" ist nicht registriert.`);
+  return k;
+}
+
 // ---------------------------------------------------------------------------
 // Ablauf
 
@@ -375,7 +386,7 @@ export function openScene(state: GameState, content: LifeContent, rng: Rng, kind
     const step = pool[rng.weightedIndex(pool.map((s) => (s.weight ?? 1) * (s.when?.sectors || s.when?.jobs ? 4 : 1)))];
     sc.steps.push(step.id);
   }
-  sc.startChance = KINDS[kind].chance(state, sc, 0.5);
+  sc.startChance = kindOf(kind).chance(state, sc, 0.5);
   life(state).scene = sc;
   return sc;
 }
@@ -456,8 +467,8 @@ export function sceneView(state: GameState, content: LifeContent): SceneView | n
       : [],
     step: Math.min(sc.index + 1, sc.steps.length),
     steps: sc.steps.length,
-    chanceLabel: KINDS[sc.kind].label,
-    chance: KINDS[sc.kind].chance(state, sc, perf),
+    chanceLabel: kindOf(sc.kind).label,
+    chance: kindOf(sc.kind).chance(state, sc, perf),
     startChance: sc.startChance,
     last: sc.last,
     result: sc.result,
@@ -484,7 +495,7 @@ export function answerScene(state: GameState, content: LifeContent, choiceIndex:
       lo = Math.min(lo, a);
       hi = Math.max(hi, b);
     }
-    const before = KINDS[sc.kind].chance(next, sc, scenePerformance(sc));
+    const before = kindOf(sc.kind).chance(next, sc, scenePerformance(sc));
     sc.lo += lo;
     sc.hi += hi;
     if (c.cost) next.character.money -= world.localPrice(next, c.cost);
@@ -506,7 +517,7 @@ export function answerScene(state: GameState, content: LifeContent, choiceIndex:
     if (ok ? c.end : c.endFail ?? c.end) sc.index = sc.steps.length;
     if (sc.index >= sc.steps.length) {
       // Übersprungene Fragen zählen als mittelmäßig, damit ein früher Abbruch nicht automatisch perfekt ist.
-      sc.result = KINDS[sc.kind].finish(next, content, sc, scenePerformance({ ...sc, index: sc.steps.length }), rng);
+      sc.result = kindOf(sc.kind).finish(next, content, sc, scenePerformance({ ...sc, index: sc.steps.length }), rng);
     }
   });
   return next;
