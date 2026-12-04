@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Preise in deutschen Euro, werden regional umgerechnet. Renditen real (nach Inflation), pro Jahr normalverteilt mit mean und sd. Automarken und Modelle liefert das Welt-Modul.",
+ "note": "Preise in deutschen Euro, werden regional umgerechnet. Renditen real (nach Inflation) pro Jahr: mean + beta * (Markt - Marktschnitt) + idio * Zufall. Firmen und Coins sind erfunden. Erklärung in src/life/market.ts.",
  "cars": [
   {
    "id": "gebraucht",
@@ -126,34 +126,246 @@
    "id": "tagesgeld",
    "name": "Tagesgeld",
    "emoji": "🏦",
-   "mean": 0.0,
-   "sd": 0.005
+   "kind": "cash",
+   "mean": -0.005,
+   "beta": 0,
+   "idio": 0.01,
+   "buyFee": 0,
+   "desc": "Sicher und jederzeit verfügbar. Die Inflation frisst die Zinsen meist auf."
+  },
+  {
+   "id": "anleihen",
+   "name": "Staatsanleihen",
+   "emoji": "📜",
+   "kind": "bond",
+   "mean": 0.01,
+   "beta": -0.08,
+   "idio": 0.05,
+   "buyFee": 0.002,
+   "desc": "Wenig Schwankung. Steigen oft, wenn Aktien fallen."
   },
   {
    "id": "etf",
-   "name": "Weltweiter ETF",
+   "name": "Welt-ETF",
    "emoji": "🌍",
-   "mean": 0.05,
-   "sd": 0.16
+   "kind": "fund",
+   "mean": 0.045,
+   "beta": 1,
+   "idio": 0.03,
+   "buyFee": 0.002,
+   "desc": "Tausende Firmen weltweit in einem Topf. Der Klassiker für langfristiges Sparen."
   },
   {
-   "id": "aktien",
-   "name": "Einzelaktien",
-   "emoji": "📈",
+   "id": "etf_em",
+   "name": "Schwellenländer-ETF",
+   "emoji": "🌏",
+   "kind": "fund",
    "mean": 0.05,
-   "sd": 0.3
+   "beta": 1.25,
+   "idio": 0.1,
+   "buyFee": 0.003,
+   "desc": "Mehr Wachstum, mehr Achterbahn."
+  },
+  {
+   "id": "gold",
+   "name": "Gold",
+   "emoji": "🥇",
+   "kind": "gold",
+   "mean": 0.008,
+   "beta": -0.25,
+   "idio": 0.14,
+   "buyFee": 0.02,
+   "desc": "Krisenwährung. Bringt keine Zinsen, glänzt aber im Crash."
+  },
+  {
+   "id": "nordwind",
+   "name": "Nordwind Energie",
+   "emoji": "🌬️",
+   "kind": "stock",
+   "sector": "Energie",
+   "mean": 0.04,
+   "beta": 0.7,
+   "idio": 0.24,
+   "buyFee": 0.01,
+   "desc": "Windparks an der Küste. Solide, aber abhängig von der Politik."
+  },
+  {
+   "id": "pixelfabrik",
+   "name": "Pixelfabrik",
+   "emoji": "🎮",
+   "kind": "stock",
+   "sector": "Spiele",
+   "mean": 0.05,
+   "beta": 1.3,
+   "idio": 0.4,
+   "buyFee": 0.01,
+   "desc": "Spielestudio mit einem Welthit. Der nächste muss erst noch kommen."
+  },
+  {
+   "id": "medivita",
+   "name": "Medivita",
+   "emoji": "💊",
+   "kind": "stock",
+   "sector": "Pharma",
+   "mean": 0.045,
+   "beta": 0.6,
+   "idio": 0.3,
+   "buyFee": 0.01,
+   "desc": "Forscht an neuen Medikamenten. Eine Zulassung kann alles ändern."
+  },
+  {
+   "id": "kugelblitz",
+   "name": "Kugelblitz Motoren",
+   "emoji": "🚗",
+   "kind": "stock",
+   "sector": "Autos",
+   "mean": 0.03,
+   "beta": 1.2,
+   "idio": 0.28,
+   "buyFee": 0.01,
+   "desc": "Traditioneller Autobauer im Umbruch."
+  },
+  {
+   "id": "brotzeit",
+   "name": "Brotzeit AG",
+   "emoji": "🥨",
+   "kind": "stock",
+   "sector": "Lebensmittel",
+   "mean": 0.035,
+   "beta": 0.5,
+   "idio": 0.15,
+   "buyFee": 0.01,
+   "desc": "Backwaren in jedem Supermarkt. Langweilig, aber stabil."
+  },
+  {
+   "id": "quantenwerk",
+   "name": "Quantenwerk",
+   "emoji": "🧮",
+   "kind": "stock",
+   "sector": "Technik",
+   "mean": 0.06,
+   "beta": 1.6,
+   "idio": 0.5,
+   "buyFee": 0.01,
+   "desc": "Baut Quantencomputer. Entweder die Zukunft oder ein teurer Traum."
+  },
+  {
+   "id": "hafenbank",
+   "name": "Hafenstadt Bank",
+   "emoji": "⚓",
+   "kind": "stock",
+   "sector": "Banken",
+   "mean": 0.035,
+   "beta": 1.5,
+   "idio": 0.25,
+   "buyFee": 0.01,
+   "desc": "Verdient gut in guten Zeiten, leidet in Krisen doppelt."
   },
   {
    "id": "krypto",
-   "name": "Kryptowährung",
+   "name": "Bytecoin",
    "emoji": "🪙",
-   "mean": 0.04,
-   "sd": 0.7
+   "kind": "crypto",
+   "mean": 0.02,
+   "beta": 1.8,
+   "idio": 0.6,
+   "buyFee": 0.015,
+   "desc": "Die bekannteste Kryptowährung im Spiel. Wilde Ausschläge in beide Richtungen."
+  },
+  {
+   "id": "memecoin",
+   "name": "Froschmünze",
+   "emoji": "🐸",
+   "kind": "crypto",
+   "mean": -0.25,
+   "beta": 2.2,
+   "idio": 0.9,
+   "buyFee": 0.03,
+   "desc": "Ein Internet-Witz als Coin. Meist wertlos, selten absurd viel wert."
   }
  ],
  "mortgage": {
   "downPayment": 0.2,
   "rate": 0.037,
   "years": 25
- }
+ },
+ "businesses": [
+  {
+   "id": "foodtruck",
+   "name": "Foodtruck",
+   "emoji": "🚚",
+   "startCost": 25000,
+   "profit": 18000,
+   "sd": 0.6,
+   "beta": 0.6,
+   "desc": "Klein anfangen, auf Festivals groß verdienen."
+  },
+  {
+   "id": "onlineshop",
+   "name": "Onlineshop",
+   "emoji": "📦",
+   "startCost": 8000,
+   "profit": 12000,
+   "sd": 0.9,
+   "beta": 0.8,
+   "desc": "Wenig Startkapital, viel Konkurrenz."
+  },
+  {
+   "id": "cafe",
+   "name": "Café",
+   "emoji": "☕",
+   "startCost": 60000,
+   "profit": 28000,
+   "sd": 0.55,
+   "beta": 0.7,
+   "desc": "Stammgäste sind Gold wert."
+  },
+  {
+   "id": "agentur",
+   "name": "Digitalagentur",
+   "emoji": "💡",
+   "startCost": 15000,
+   "profit": 35000,
+   "sd": 0.6,
+   "beta": 1.0,
+   "minSmarts": 55,
+   "desc": "Webseiten und Kampagnen für Firmen. Braucht Köpfchen."
+  },
+  {
+   "id": "handwerk",
+   "name": "Handwerksbetrieb",
+   "emoji": "🔧",
+   "startCost": 40000,
+   "profit": 45000,
+   "sd": 0.4,
+   "beta": 0.5,
+   "qualificationsAny": [
+    "ausbildung",
+    "meister"
+   ],
+   "desc": "Volle Auftragsbücher, wenn man sein Handwerk kann."
+  },
+  {
+   "id": "restaurant",
+   "name": "Restaurant",
+   "emoji": "🍝",
+   "startCost": 120000,
+   "profit": 55000,
+   "sd": 0.7,
+   "beta": 0.9,
+   "desc": "Großer Traum, hohe Fixkosten."
+  },
+  {
+   "id": "startup",
+   "name": "App-Startup",
+   "emoji": "📱",
+   "startCost": 50000,
+   "profit": -15000,
+   "sd": 1.2,
+   "beta": 1.4,
+   "minSmarts": 60,
+   "startup": true,
+   "desc": "Verbrennt erst Geld. Mit Glück kauft dich ein Konzern für Millionen."
+  }
+ ]
 }

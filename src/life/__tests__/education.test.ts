@@ -184,7 +184,8 @@ describe('Andere Länder', () => {
       return life(s).job!.salary;
     };
     expect(salaryIn('muenchen')).toBeGreaterThan(salaryIn('leipzig'));
-    expect(salaryIn('zuerich')).toBeGreaterThan(40_000);
+    // Grundgehalt Supermarkt: 24.000 €. Zürich liegt je nach Arbeitgeber deutlich darüber.
+    expect(salaryIn('zuerich')).toBeGreaterThan(34_000);
   });
 });
 

@@ -193,6 +193,12 @@ export interface LifeData {
   offers?: import('./career').JobOfferData[];
   /** Laufende Szene, z. B. Bewerbungsgespräch (scenes.ts). */
   scene?: import('./scenes').SceneState;
+  /** Börse, Sparplan, offene Geld-Entscheidung (src/life/market.ts). */
+  market?: import('./market').MarketData;
+  /** Eigene Firma (src/life/business.ts). */
+  business?: import('./business').Business | null;
+  /** Jahresverlauf für Graphen (src/life/history.ts). */
+  history?: import('./history').HistoryEntry[];
 }
 
 export type { Conditions };

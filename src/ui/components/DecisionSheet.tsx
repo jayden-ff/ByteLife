@@ -4,12 +4,15 @@ interface Props {
   title: string;
   text: string;
   emoji?: string;
-  choices: { index: number; label: string }[];
+  /** chance: Erfolgschance in Prozent (wird als Balken angezeigt), hint: kurze Erklärung darunter. */
+  choices: { index: number; label: string; chance?: number; hint?: string }[];
+  /** Bezeichnung für die Chance, z. B. "geht gut". */
+  chanceLabel?: string;
   onChoose: (index: number) => void;
 }
 
 /** Entscheidungen als Bottom-Sheet: auf dem Handy im Daumenbereich, auf dem Desktop mittig. */
-export function DecisionSheet({ title, text, emoji, choices, onChoose }: Props) {
+export function DecisionSheet({ title, text, emoji, choices, onChoose, chanceLabel = 'Chance' }: Props) {
   const t = useT();
   return (
     <div className="sheet-backdrop">
@@ -26,7 +29,18 @@ export function DecisionSheet({ title, text, emoji, choices, onChoose }: Props) 
               style={{ animationDelay: `${80 + i * 40}ms` }}
               onClick={() => onChoose(choice.index)}
             >
-              {choice.label}
+              <span className="choice-label">{choice.label}</span>
+              {(choice.chance !== undefined || choice.hint) && (
+                <span className="choice-meta">
+                  {choice.chance !== undefined && (
+                    <span className={`choice-chance chance-${choice.chance >= 65 ? 'good' : choice.chance >= 40 ? 'mid' : 'low'}`}>
+                      <span className="chance-track" aria-hidden="true"><span style={{ transform: `scaleX(${choice.chance / 100})` }} /></span>
+                      🎲 {choice.chance} % {chanceLabel}
+                    </span>
+                  )}
+                  {choice.hint && <span className="btn-hint">{choice.hint}</span>}
+                </span>
+              )}
             </button>
           ))}
         </div>

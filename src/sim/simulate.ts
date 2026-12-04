@@ -17,6 +17,15 @@ import {
   finishYear,
   interact,
   invest,
+  withdraw,
+  setSavingsPlan,
+  currentBusiness,
+  businessOffers,
+  foundBusiness,
+  businessActions,
+  businessAction,
+  marketPrompt,
+  answerMarketPrompt,
   jobOffers,
   hobbyOptions,
   practiceHobby,
@@ -65,6 +74,8 @@ export interface LifeStats {
   unemployedYears: number;
   prison: boolean;
   events: string[];
+  founded: boolean;
+  bankrupt: boolean;
 }
 
 /** Nach der Schule: Studium, wenn eine Hochschule zusagt (bevorzugt die beste erreichbare), sonst Ausbildung, sonst arbeiten. */
@@ -179,8 +190,23 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
       // Krankheiten behandeln lassen, wenn bezahlbar.
       for (const ill of activeIllnesses(s, content)) if (!ill.treated) try_(() => treat(s, content, ill.id).state);
 
-      // Ein Drittel der Ersparnisse über 20.000 € in einen ETF.
-      if (age >= 25 && s.character.money > 30000 && bot.chance(0.5)) try_(() => invest(s, content, 'etf', Math.round((s.character.money - 20000) / 3)).state);
+      // Anlegen wie ein disziplinierter Sparer: Sparplan in den Welt-ETF, Überschuss über drei Monatsgehälter anlegen.
+      if (age >= 22 && life(s).job && !life(s).market?.plan) try_(() => setSavingsPlan(s, content, 'etf', Math.round(life(s).job!.salary * 0.08)).state);
+      const cushion = world.localPrice(s, 15000);
+      if (age >= 25 && s.character.money > cushion * 2 && bot.chance(0.6)) try_(() => invest(s, content, bot.chance(0.8) ? 'etf' : 'etf_em', Math.round((s.character.money - cushion) / 2)).state);
+      // Im Alter (oder bei Schulden) Depot abbauen, um davon zu leben.
+      if ((life(s).retired && s.character.money < cushion / 3) || s.character.money < 0) {
+        const h = life(s).assets?.investments.find((x) => x.value > 0);
+        if (h) try_(() => withdraw(s, content, h.id, cushion).state);
+      }
+      // Manche gründen eine Firma.
+      if (age >= 25 && age <= 50 && !currentBusiness(s) && bot.chance(0.03)) {
+        const offer = businessOffers(s, content).filter((o) => o.eligible);
+        if (offer.length) try_(() => foundBusiness(s, content, bot.pick(offer).def.id).state);
+      }
+      if (currentBusiness(s)) {
+        for (const a of businessActions(s, content).filter((x) => x.enabled && (x.id === 'einsatz' || x.id === 'werbung'))) try_(() => businessAction(s, content, a.id).state);
+      }
 
       // Gelegentlich Glücksspiel oder eine kleine Tat (realistische Mischung von Spielern).
       if (age >= 18 && bot.chance(0.1)) try_(() => gamble(s, 'roulette_farbe', Math.min(200, Math.max(0, s.character.money))).state);
@@ -190,6 +216,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     if (age >= 18 && !life(s).job && !life(s).stage && !life(s).retired) unemployed++;
 
     s = lifeAgeUp(s, catalog, content).state;
+    const mp = marketPrompt(s);
+    if (mp && policy === 'aktiv') s = answerMarketPrompt(s, content, bot.int(0, mp.options.length - 1)).state;
     const open = pendingChoices(s, catalog);
     if (open) {
       s = choose(s, catalog, bot.pick(open.choices).index).state;
@@ -218,6 +246,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     unemployedYears: unemployed,
     prison: (l.vars?.haftGesamt ?? 0) > 0,
     events: [...new Set(s.character.log.filter((e) => e.eventId).map((e) => e.eventId!))],
+    founded: s.character.flags.includes('gruender'),
+    bankrupt: s.character.flags.includes('firmaPleite'),
   };
   return { state: s, stats };
 }
@@ -257,6 +287,8 @@ export interface Report {
   eventsSeen: number;
   eventsTotal: number;
   neverSeen: string[];
+  founders: number;
+  founderBankrupt: number;
 }
 
 export function runSimulation(n: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv', firstSeed = 1): Report {
@@ -282,5 +314,7 @@ export function runSimulation(n: number, catalog: EventCatalog, content: LifeCon
     eventsSeen: seen.size,
     eventsTotal: catalog.list.length,
     neverSeen: catalog.list.map((e) => e.id).filter((id) => !seen.has(id)),
+    founders: share(lives.map((l) => l.founded)),
+    founderBankrupt: share(lives.filter((l) => l.founded).map((l) => l.bankrupt)),
   };
 }
