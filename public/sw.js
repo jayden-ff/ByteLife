@@ -1,46 +1,87 @@
-// Einfacher Offline-Cache. Seiten: erst Netz, dann Cache. Dateien: Cache sofort, im Hintergrund aktualisieren.
-const CACHE = 'boltdrive-v1';
+// Offline-Cache für ByteLife. Beim Build trägt vite.config.ts die Build-Kennung und alle Dateien ein.
+const VERSION = '__BUILD_VERSION__';
+const PRECACHE = [/* __PRECACHE_FILES__ */];
+const PREFIX = 'bytelife-';
+const CACHE = PREFIX + VERSION;
+// Ältere Caches, die beim Aktivieren gelöscht werden.
+const LEGACY = ['boltdrive-v1'];
+// Wie lange eine Seitenanfrage aufs Netz wartet, bevor die gespeicherte Seite kommt.
+const NAVIGATION_TIMEOUT_MS = 2500;
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(['./', './manifest.webmanifest'])));
-  self.skipWaiting();
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(['./', './manifest.webmanifest', ...PRECACHE]))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))),
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys.filter((k) => (k.startsWith(PREFIX) && k !== CACHE) || LEGACY.includes(k)).map((k) => caches.delete(k)),
+        ),
+      )
+      .then(() => self.clients.claim()),
   );
-  self.clients.claim();
 });
+
+function fromNetwork(request, cacheKey) {
+  return fetch(request).then((response) => {
+    if (response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE).then((cache) => cache.put(cacheKey ?? request, copy));
+    }
+    return response;
+  });
+}
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
+  // Seite: bevorzugt frisch aus dem Netz, bei Funkloch oder langsamer Verbindung aus dem Cache.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put('./', copy));
-          return response;
-        })
-        .catch(() => caches.match('./')),
+      new Promise((resolve) => {
+        let done = false;
+        const finish = (response) => {
+          if (!done && response) {
+            done = true;
+            resolve(response);
+          }
+        };
+        const cached = () => caches.match('./', { cacheName: CACHE }).then((r) => r ?? caches.match('./'));
+        const timer = setTimeout(() => cached().then(finish), NAVIGATION_TIMEOUT_MS);
+        fromNetwork(request, './')
+          .then((response) => {
+            clearTimeout(timer);
+            finish(response);
+          })
+          .catch(() => {
+            clearTimeout(timer);
+            cached().then((r) => finish(r ?? Response.error()));
+          });
+      }),
     );
     return;
   }
 
+  // Gehashte Build-Dateien ändern sich nie: Cache zuerst, ohne erneute Anfrage.
+  if (url.pathname.includes('/assets/')) {
+    event.respondWith(caches.match(request).then((cached) => cached ?? fromNetwork(request)));
+    return;
+  }
+
+  // Übrige Dateien (Icons, Manifest): sofort aus dem Cache, im Hintergrund aktualisieren.
   event.respondWith(
     caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
+      const network = fromNetwork(request).catch(() => cached);
       return cached ?? network;
     }),
   );
