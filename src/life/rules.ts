@@ -3,8 +3,9 @@ import { endJob, jobDef, makeJobOffer, promote } from './career';
 import { sceneEffect } from './scenes';
 import { addPerson, breakUp, living, partnerOf, people, personAge, personById, personDies, type Role } from './people';
 import type { LifeContent, LifeData } from './types';
-import { addStat, log, setFlag } from './util';
+import { log, setFlag } from './util';
 import { world } from './world';
+import { addRecord, arrest, hasVisibleRecord, imprison, justice, openCase, wantedLevel } from './justice';
 
 /*
  * Zusatzbedingungen und -effekte für Ereignisse. Alle Schlüssel sind in content/README.md beschrieben.
@@ -73,6 +74,16 @@ export function lifeConditionHandlers(content: LifeContent): ConditionHandlers {
     vars: (s, v) => Object.entries(v as Record<string, Range>).every(([k, r]) => inRange(lifeOf(s)?.vars?.[k] ?? 0, r)),
     /** Spieler-Geschlecht "f" oder "m". */
     gender: (s, v) => people(s).playerGender === v,
+    /** Ruf in der Unterwelt { min, max }. */
+    underworld: (s, v) => inRange(lifeOf(s)?.justice?.rep ?? 0, v as Range),
+    /** Fahndungsstufe 0 bis 5 { min, max }. */
+    wanted: (s, v) => inRange(lifeOf(s) ? wantedLevel(s) : 0, v as Range),
+    /** Laufende Ermittlung gegen die Figur (true/false). */
+    openCase: (s, v) => ((lifeOf(s)?.justice?.cases.length ?? 0) > 0) === Boolean(v),
+    /** Mitglied einer Organisation (true/false). */
+    inOrg: (s, v) => !!lifeOf(s)?.justice?.org === Boolean(v),
+    /** Eintrag im Führungszeugnis (true/false). */
+    record: (s, v) => (lifeOf(s) ? hasVisibleRecord(s) : false) === Boolean(v),
   };
 }
 
@@ -194,25 +205,66 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
     jail: (s, v, rng) => {
       sendToPrison(s, num(v, rng));
     },
+    /** Ruf in der Unterwelt ändern. */
+    underworld: (s, v, rng) => {
+      if (!lifeOf(s)) return;
+      const j = justice(s);
+      j.rep = Math.max(0, Math.min(100, j.rep + num(v, rng)));
+    },
+    /** Fahndungsdruck ändern. */
+    heat: (s, v, rng) => {
+      if (!lifeOf(s)) return;
+      const j = justice(s);
+      j.heat = Math.max(0, Math.min(100, j.heat + num(v, rng)));
+    },
+    /** Beweislage aller offenen Ermittlungen ändern. */
+    evidence: (s, v, rng) => {
+      if (!lifeOf(s)) return;
+      const d = num(v, rng);
+      for (const c of justice(s).cases) c.evidence = Math.max(0, Math.min(100, c.evidence + d));
+    },
+    /** Ermittlung starten: { "crime": "steuerbetrug", "evidence": 40 } (Titel und Schwere aus crimes.json). */
+    investigate: (s, v, rng) => {
+      if (!lifeOf(s)) return;
+      const o = (typeof v === 'string' ? { crime: v } : v) as { crime: string; evidence?: number | [number, number]; title?: string; severity?: number };
+      const def = content.crimes.find((c) => c.id === o.crime);
+      openCase(s, content, rng, { crimeId: o.crime, title: o.title ?? def?.name ?? 'Straftat', emoji: def?.emoji, severity: o.severity ?? def?.severity ?? 2, evidence: o.evidence === undefined ? 35 : num(o.evidence, rng) });
+    },
+    /** Festnahme wegen der Akte mit der höchsten Beweislage (Verhör als Szene). */
+    arrest: (s, _v, rng) => {
+      if (!lifeOf(s)) return;
+      const c = [...justice(s).cases].sort((a, b) => b.evidence - a.evidence)[0];
+      if (c) arrest(s, content, rng, c);
+    },
+    /** Alle Ermittlungen einstellen. */
+    closeCases: (s) => {
+      if (lifeOf(s)) justice(s).cases = [];
+    },
+    /** Einer Organisation beitreten: Id oder true (zufällig). */
+    joinOrg: (s, v, rng) => {
+      if (!lifeOf(s)) return;
+      const j = justice(s);
+      const orgs = content.crimeData?.organizations ?? [];
+      const o = orgs.find((x) => x.id === v) ?? (orgs.length ? rng.pick(orgs) : undefined);
+      if (!o || j.org) return;
+      j.org = { id: o.id, rank: 0, since: s.character.age };
+      j.rep = Math.max(j.rep, content.crimeData?.ranks[0]?.minRep ?? 15);
+      setFlag(s, 'unterwelt', true);
+      log(s, `${o.emoji} Du gehörst jetzt zu ${o.name}.`);
+    },
+    /** Aus der Organisation ausscheiden (ohne Folgen). */
+    leaveOrg: (s) => {
+      if (lifeOf(s)) justice(s).org = null;
+      setFlag(s, 'unterwelt', false);
+    },
   };
 }
 
-/** Haft: Job weg, Vorstrafe, Flag inHaft bis zur Entlassung. */
-export function sendToPrison(s: GameState, years: number) {
-  const l = lifeOf(s);
-  if (!l) return;
-  if (l.job) endJob(s, 'haft');
-  if (l.sideJob) l.sideJob = null;
-  setFlag(s, 'vorbestraft', true);
-  setFlag(s, 'inHaft', true);
-  l.vars ??= {};
-  l.vars.haftBis = s.character.age + years;
-  l.vars.haftJahre = (l.vars.haftJahre ?? 0) + years;
-  l.vars.haftGesamt = (l.vars.haftGesamt ?? 0) + years;
-  addStat(s, 'happiness', -15);
-  const partner = partnerOf(s);
-  if (partner && partner.bond < 60) breakUp(s, partner, `${partner.firstName} trennt sich, als du ins Gefängnis musst.`);
-  log(s, `Du musst für ${years} Jahr${years === 1 ? '' : 'e'} ins Gefängnis.`);
+/** Haft: Job weg, Eintrag ins Führungszeugnis, Flag inHaft bis zur Entlassung (siehe justice.ts). */
+export function sendToPrison(s: GameState, years: number, info?: { crimeId?: string; title?: string; severity?: number }) {
+  if (!lifeOf(s)) return;
+  addRecord(s, { crimeId: info?.crimeId ?? 'unbekannt', title: info?.title ?? 'Straftat', outcome: 'haft', years, severity: info?.severity ?? 3 });
+  imprison(s, years);
 }
 
 export const LIFE_EFFECT_KEYS = Object.keys(lifeEffectHandlers({} as LifeContent));

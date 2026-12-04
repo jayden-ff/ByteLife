@@ -39,7 +39,13 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'haustier', title: 'Tierfreund', description: 'Ein eigenes Haustier gehabt.', check: (s) => s.character.flags.includes('hat_haustier') },
   { id: 'sonnenschein', title: 'Sonnenschein', description: 'Mit Glück über 85 gestorben.', check: (s) => s.character.stats.happiness >= 85 },
   { id: 'sportskanone', title: 'Sportskanone', description: 'Mit Fitness über 75 gestorben.', check: (s) => s.character.stats.fitness >= 75 },
-  { id: 'saubere_weste', title: 'Saubere Weste', description: 'Nie vorbestraft gewesen und mindestens 40 geworden.', check: (s) => s.character.age >= 40 && !s.character.flags.includes('vorbestraft') },
+  { id: 'saubere_weste', title: 'Saubere Weste', description: 'Nie vorbestraft gewesen und mindestens 40 geworden.', check: (s) => s.character.age >= 40 && !s.character.flags.includes('vorbestraft') && !s.character.flags.includes('warVorbestraft') },
+  { id: 'freispruch', title: 'Im Zweifel für dich', description: 'Vor Gericht freigesprochen worden.', check: (_s, l) => (l.justice?.stats.acquittals ?? 0) > 0 },
+  { id: 'phantom', title: 'Phantom', description: 'Zehn Taten gelungen und nie verurteilt.', check: (_s, l) => (l.justice?.stats.success ?? 0) >= 10 && (l.justice?.stats.convictions ?? 0) === 0 },
+  { id: 'ausbrecher', title: 'Über alle Mauern', description: 'Aus dem Gefängnis ausgebrochen.', check: (_s, l) => (l.justice?.stats.escapes ?? 0) > 0 },
+  { id: 'pate', title: 'Ganz oben in der Unterwelt', description: 'Boss einer Organisation geworden.', check: (s) => s.character.flags.includes('pate') },
+  { id: 'kronzeuge', title: 'Kronzeuge', description: 'Im Verhör ausgepackt.', check: (_s, l) => (l.justice?.stats.snitched ?? 0) > 0 },
+  { id: 'zweite_chance', title: 'Zweite Chance', description: 'Vorzeitig auf Bewährung entlassen worden.', check: (_s, l) => (l.justice?.stats.paroles ?? 0) > 0 },
 ];
 
 /** Abschluss vorhanden (Welt-Abschlüsse oder alte Bildungsstufen). */

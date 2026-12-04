@@ -3,7 +3,7 @@
 Alle Spielinhalte liegen als JSON unter `src/content/<sprache>/`. `index.ts` baut daraus den Ereigniskatalog (geprüft mit `validateEvents`) und die Daten für das Lebensmodul (`src/life`). Das Ereignisformat steht auch in `src/core/README.md`.
 
 ## Ereignisse
-`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter), `events-social.json` (Freunde, Kollegen, lustige und situative Ereignisse). Jedes Ereignis mit Auswahl hat mindestens drei Antworten.
+`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter), `events-social.json` (Freunde, Kollegen, lustige und situative Ereignisse), `events-crime.json` (Ermittlungen, Unterwelt, Haft, Bewährung). Jedes Ereignis mit Auswahl hat mindestens drei Antworten.
 
 Ereignis: `{ id, title, text, emoji?, conditions?, weight?, once?, cooldown?, subject?, choices?, outcomes? }`
 
@@ -16,10 +16,12 @@ Ereignis: `{ id, title, text, emoji?, conditions?, weight?, once?, cooldown?, su
 ### Bedingungen
 Kern: `minAge`, `maxAge`, `stats`, `money`, `flagsAll`, `flagsAny`, `flagsNone`, `inSchool`, `hasJob`.
 Lebensmodul: `job` (Job-Ids), `sector`, `jobLevel {min,max}`, `jobYears`, `performance`, `sideJob`, `retired`, `everJob`, `country`, `minIsced`, `qual`, `hasRole`, `hasPartner`, `married`, `children`, `youngestChild`, `subjectBond`, `familyWealth`, `vars: { ruf: { min: 2 } }`, `gender`.
+Kriminalität: `underworld {min,max}` (Ruf in der Unterwelt 0 bis 100), `wanted {min,max}` (Fahndungsstufe 0 bis 5), `openCase` (laufende Ermittlung), `inOrg` (Mitglied einer Organisation), `record` (Eintrag im Führungszeugnis).
 
 ### Effekte
 Kern: `stats` (Delta oder `[min, max]`), `money`, `setFlags`, `clearFlags`, `death`, `followUp: { event, inYears, keepSubject? }`.
 Lebensmodul: `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Monatsgehälter), `moneyLocal` (deutsche Euro, regional umgerechnet), `moneyPercent`, `promote`, `fire`, `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `vars` (Zähler addieren), `jail` (Jahre), `scene` (öffnet eine Szene: `{ kind: "party" }`, siehe `scenes.json`), `jobOffer` (`{ sector: "subject" | "current" | <sektor>, jobs?, levelUp?, salary? }`: Jobangebot ohne Bewerbungsgespräch, ein Jahr gültig).
+Kriminalität: `underworld` (Ruf addieren), `heat` (Fahndungsdruck), `evidence` (Beweislage aller offenen Akten), `investigate` (`{ crime, evidence? }`: Ermittlung starten), `arrest` (Festnahme wegen der stärksten Akte, öffnet das Verhör), `closeCases`, `joinOrg` (Id oder `true`), `leaveOrg`.
 
 ### Platzhalter in Texten
 `{name}` `{voll}` `{rolle}` `{Rolle}` `{sie}` `{Sie}` `{ihr}` `{ihre}` `{beruf}` der beteiligten Person, `{partner}`, `{job}`, `{firma}`, `{stadt}`. Geschlechtsformen: `{g:weiblich|männlich}` für die Spielfigur, `{s:weiblich|männlich}` für die beteiligte Person.
@@ -30,13 +32,13 @@ Berufe mit `sector`, `requires` (Abschlüsse `qualificationsAny`, Fächer `field
 `categories` ordnet die Sektoren in Berufsfelder (Reiter im Karriere-Menü): `{ id, name, emoji, sectors }`.
 
 ## scenes.json
-Interaktive Szenen, Frage für Frage: `interview` (Bewerbungsgespräch), `date`, `raise` (Gehaltsgespräch), `court` (Gericht), `license` (Führerscheinprüfung), `party`, `escape` (Ausbruch). Logik in `src/life/scenes.ts`.
+Interaktive Szenen, Frage für Frage: `interview` (Bewerbungsgespräch), `date`, `raise` (Gehaltsgespräch), `court` (Gericht, mit Deal-Angebot), `verhoer` (Verhör nach einer Festnahme), `anhoerung` (Anhörung zur vorzeitigen Entlassung), `license` (Führerscheinprüfung), `party`, `escape` (Ausbruch). Logik in `src/life/scenes.ts`.
 
 - Szene: `{ kind, flow: [[stepId, ...], ...] }`. Pro Slot im `flow` wird eine Frage gezogen; Fragen mit passendem `sector` oder `jobs` kommen viermal so oft.
 - Frage: `{ id, text, mood?, when?, sector?, jobs?, choices }`. `when` filtert wie Bedingungen (Alter, Werte, Sektor, Flags).
 - Antwort: `{ label, score, when?, check?: { stat, min }, chance?, pass?, fail?, reply, replyFail?, cost?, stats?, statsFail?, ctx?, ctxFail?, end?, endFail? }`. `check` würfelt gegen einen Wert (Chance 0,5 + (Wert − min)/50, begrenzt auf 8 bis 92 %), `chance` ist reines Glück. Bei Erfolg zählt `pass` statt `score`, sonst `fail`.
 - Die Summe der Punkte ergibt die Leistung (0 bis 1); jede Szenenart rechnet sie in ihre Erfolgschance um. `ctx` sammelt Folgen (z. B. `salary` beim Gespräch, `hangover` auf der Party).
-- Platzhalter: `{sprecher}`, `{stelle}`, `{firma}`, `{tat}` und alle Ereignis-Platzhalter.
+- Platzhalter: `{sprecher}`, `{stelle}`, `{firma}`, `{tat}`, `{gericht}`, `{anstalt}` und alle Ereignis-Platzhalter.
 
 ## employers.json
 Fiktive Arbeitgeber mit Emoji als Logo-Slot, Branche, Ansehen 1 bis 5 und optional `jobs` (nur diese Berufe). Keine echten Firmennamen oder Logos.
@@ -45,12 +47,18 @@ Fiktive Arbeitgeber mit Emoji als Logo-Slot, Branche, Ansehen 1 bis 5 und option
 Studien- und Ausbildungsfächer. Die Welt nutzt die Ids als `qualifications[].field`.
 
 ## diseases.json, crimes.json, hobbies.json, assets.json
-Krankheiten (Grundrisiko, Altersverdopplung, Risikofaktoren, Behandlung), Straftaten (Erfolg, Entdeckung, Schwere), Hobbys (Werte, Kosten, Talent ab Können 70), Autoklassen, Immobilien, Geldanlagen und Kreditbedingungen. Preise sind deutsche Euro und werden regional umgerechnet.
+Krankheiten (Grundrisiko, Altersverdopplung, Risikofaktoren, Behandlung), Straftaten (siehe unten), Hobbys (Werte, Kosten, Talent ab Können 70), Autoklassen, Immobilien, Geldanlagen und Kreditbedingungen. Preise sind deutsche Euro und werden regional umgerechnet.
 
 ### assets.json: Geldanlagen und Firmen
 - `investments`: `kind` (cash, bond, fund, stock, gold, crypto), `mean` (erwartete reale Rendite pro Jahr), `beta` (wie stark die Anlage dem Markt folgt, 1 = wie der Markt, negativ = gegenläufig), `idio` (eigene Schwankung), `buyFee` (Kaufgebühr als Anteil), optional `sector` und `desc`. Die Jahresrendite ist `mean + beta * (Marktrendite - Marktschnitt) + idio * Zufall`, die Marktrendite kommt aus den Marktphasen in `src/life/market.ts`. Firmen und Coins sind erfunden.
 - `businesses`: eigene Firmen mit `startCost`, typischem Jahresgewinn `profit` bei mittlerer Qualität, Schwankung `sd`, Konjunkturabhängigkeit `beta`, optional `minSmarts`, `qualificationsAny` und `startup` (verbrennt erst Geld, baut Traktion auf). Logik in `src/life/business.ts`.
 - Geld-Entscheidungen im Jahreslauf (Crash, Hype, heißer Tipp, Startup-Beteiligung, Bankberater, Mieter, Sanierung, Firmenmomente) stehen in `src/life/prompts.ts`, weil sie mit echten Depot- und Firmenbeträgen rechnen.
+
+### crimes.json: Kriminalität
+- `crimes`: `{ id, category, name, emoji, desc, minAge, loot | lootSalary, success, skill, minStat?, caught, severity (1 bis 5), evidence: [min, max], plan?, crew?, minRep?, rep?, needsJob?, sectors?, needsBusiness?, requiresFlag?, hidden? }`. `hidden` taucht nicht in der Liste auf (z. B. `bestechung`, `vorteilsnahme` für die Politik).
+- `categories` (mit `flagrant`: Anteil der Entdeckungen auf frischer Tat), `organizations` (Gruppen der Unterwelt mit ihren Taten), `ranks` (Rang, nötiger Ruf, Jahreseinkommen in deutschen Euro), `factions` (Gruppen in der Haft).
+- Logik: `src/life/crime.ts` (Taten, Planung, Unterwelt), `src/life/justice.ts` (Ermittlung, Verhör, Gericht, Strafmaß, Bewährung, Führungszeugnis, Schwarzgeld), `src/life/prison.ts` (Haftalltag). Strafrecht je Land in `world/justice.json`.
+- Flags für andere Module: `inHaft`, `gesucht`, `bewaehrung`, `vorbestraft` (sichtbarer Eintrag), `warVorbestraft`, `verraeter`, `unterwelt`, `pate`.
 
 ## education.json
 Nur noch die alten Bildungsstufen (`levels`) für Jobanforderungen. Schulformen, Abschlüsse und Hochschulen je Land liegen in `world/` (siehe `world/README.md`).
@@ -62,7 +70,7 @@ Alt. Namen und Städte kommen jetzt aus `world/names.json` und `world/cities.jso
 Länder, Städte, Preise, Schulsysteme, Hochschulen, Autos, Namen. Siehe `world/README.md`.
 
 ## Balance prüfen
-`npm run sim` spielt je 500 Leben mit aktiver und passiver Spielweise und druckt Verteilungen (Lebensdauer, Vermögen, Karrierestufen, Todesursachen, nie gesehene Ereignisse). `src/sim/balance.test.ts` hält grobe Leitplanken in der normalen Testsuite.
+`npm run sim` spielt je 500 Leben mit aktiver und passiver Spielweise und druckt Verteilungen (Lebensdauer, Vermögen, Karrierestufen, Todesursachen, nie gesehene Ereignisse). `src/sim/balance.test.ts` hält grobe Leitplanken in der normalen Testsuite, `src/sim/crime.test.ts` die für einen Bot, der fast jedes Jahr eine Tat begeht (Bericht: `CSIM=200 npx vitest run src/sim/crime-quick.test.ts --silent=false`).
 
 Alle Texte sind eigene Inhalte.
 
