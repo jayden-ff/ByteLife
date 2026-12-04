@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { life } from '../life';
+import { answerMarketPrompt, choiceOdds, life, marketPrompt } from '../life';
 import { createTranslator } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
@@ -9,6 +9,7 @@ import { AfterSchoolSheet } from './components/AfterSchoolSheet';
 import { CharacterHeader } from './components/CharacterHeader';
 import { CharacterCreator } from './components/CharacterCreator';
 import { DecisionSheet } from './components/DecisionSheet';
+import { HistoryCard } from './components/HistoryCard';
 import { LifeInfo } from './components/LifeInfo';
 import { LifeLog } from './components/LifeLog';
 import { LifeSummaryView } from './components/LifeSummaryView';
@@ -34,7 +35,13 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
   const { character } = game.state;
   const open = pendingChoices(game.state, game.catalog);
   const afterSchool = character.alive && life(game.state).decision === 'nachDerSchule';
-  const blocked = !!open || afterSchool;
+  const prompt = character.alive && !open && !afterSchool ? marketPrompt(game.state) : null;
+  const blocked = !!open || afterSchool || !!prompt;
+  // Chancen je Antwort aus den Gewichten der Ausgänge (nur wo wirklich Zufall drin ist).
+  const eventChoices = open?.choices.map((c) => {
+    const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
+    return odds.uncertain ? { ...c, chance: odds.good } : c;
+  });
 
   const handleRestart = () => {
     if (!character.alive || window.confirm(t('action.confirmNewLife'))) {
@@ -58,6 +65,7 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
             <CharacterHeader state={game.state} />
             <StatPanel stats={character.stats} />
             <LifeInfo state={game.state} content={game.content} />
+            <HistoryCard state={game.state} />
             {!character.alive && <LifeSummaryView state={game.state} />}
           </section>
 
@@ -93,7 +101,17 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
         </footer>
 
         {open && (
-          <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={open.choices} onChoose={game.choose} />
+          <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel="geht gut" onChoose={game.choose} />
+        )}
+        {prompt && (
+          <DecisionSheet
+            title={prompt.title}
+            text={prompt.text}
+            emoji={prompt.emoji}
+            choices={prompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
+            chanceLabel=""
+            onChoose={(i) => game.run((s) => answerMarketPrompt(s, game.content, i))}
+          />
         )}
         {!open && afterSchool && (
           <AfterSchoolSheet game={game} />

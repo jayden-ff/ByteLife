@@ -4,10 +4,11 @@ import { endJob, RETIREMENT_AGE, startRetirement, workYear, type ActionResult } 
 import { createCharacter, migrateWorld, type CharacterOptions } from './character';
 import { canLeaveEducation, educationOptions, educationYear, leaveEducation, skipEducation, startEducation } from './education';
 import { formatLifeText, initFamily, makeSubjectResolver, yearPeople } from './people';
-import { netWorth, yearAssets } from './assets';
+import { netWorth } from './assets';
 import { yearGambling } from './casino';
 import { yearPrison } from './crime';
-import { yearFinance } from './finance';
+import { recordHistory } from './history';
+import { yearInvesting } from './investing';
 import { yearHealth } from './health';
 import { yearHobbies } from './hobbies';
 import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
@@ -202,8 +203,7 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   yearPrison(state, rng, age);
   const gross = workYear(state, content, rng, age);
   if (!l.retired && age >= RETIREMENT_AGE) startRetirement(state);
-  yearAssets(state, content, rng);
-  yearFinance(state, age, gross);
+  yearInvesting(state, content, rng, age, gross);
   yearPeople(state, content, rng, age);
   yearHobbies(state, content, rng);
   yearGambling(state, rng);
@@ -238,6 +238,7 @@ export function finishYear(state: GameState) {
   const l = life(state);
   l.peakMoney = Math.max(l.peakMoney, netWorth(state));
   if (!state.character.alive && l.job) endJob(state, 'tod');
+  recordHistory(state);
 }
 
 

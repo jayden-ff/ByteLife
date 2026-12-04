@@ -185,6 +185,12 @@ export interface LifeData {
   illnesses?: import('./health').Illness[];
   hobbies?: import('./hobbies').Hobby[];
   assets?: import('./assets').Assets;
+  /** Börse, Sparplan, offene Geld-Entscheidung (src/life/market.ts). */
+  market?: import('./market').MarketData;
+  /** Eigene Firma (src/life/business.ts). */
+  business?: import('./business').Business | null;
+  /** Jahresverlauf für Graphen (src/life/history.ts). */
+  history?: import('./history').HistoryEntry[];
 }
 
 export type { Conditions };

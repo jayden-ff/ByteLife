@@ -1,8 +1,13 @@
 import type { GameState, Rng } from '../core';
+import { businessValue } from './business';
+import { homeReturn, market, peekMarket } from './market';
 import { registerHouseholdCost } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clone, formatMoney, hasFlag, life, log, setFlag } from './util';
 import { world } from './world';
+
+export const CAPITAL_TAX = 0.25;
+export const TAX_ALLOWANCE = 1000;
 
 /*
  * Besitz und Geldanlage. Daten: content/de/assets.json (Preise in deutschen Euro, regional umgerechnet).
@@ -10,18 +15,58 @@ import { world } from './world';
  * - Immobilien: 20 % Eigenkapital, Rest Kredit über 25 Jahre zu 3,7 % (Annuität). Die Rate darf höchstens
  *   40 % des Nettoeinkommens sein. Die erste selbst genutzte Immobilie spart Miete. Wertentwicklung real
  *   im Schnitt +1 % pro Jahr mit Schwankung.
- * - Geldanlage: reale Rendite pro Jahr normalverteilt (ETF im Schnitt 5 %, Schwankung 16 %).
+ * - Geldanlage: Rendite je Jahr aus dem Marktmodell (market.ts) mit Marktphasen und Crashs.
+ *   Kauf kostet eine Gebühr (buyFee), Gewinne werden beim Verkauf mit 25 % besteuert, 1.000 € Freibetrag im Jahr
+ *   (vereinfachte Abgeltungssteuer, gilt im Spiel für alle Länder).
  * Autos und Modelle mit Marken liefert später das Welt-Modul; bis dahin gibt es Fahrzeugklassen.
  */
 
 export interface CarDef { id: string; name: string; emoji: string; price: number; upkeep: number; happiness: number; looks?: number; depreciation: number }
 export interface HomeDef { id: string; name: string; emoji: string; price: number; rentSaved: number; rentIncome?: number; upkeep: number; happiness?: number }
-export interface InvestmentDef { id: string; name: string; emoji: string; mean: number; sd: number }
-export interface AssetContent { cars: CarDef[]; homes: HomeDef[]; investments: InvestmentDef[]; mortgage: { downPayment: number; rate: number; years: number } }
+export type InvestmentKind = 'cash' | 'bond' | 'fund' | 'stock' | 'gold' | 'crypto';
+export interface InvestmentDef {
+  id: string;
+  name: string;
+  emoji: string;
+  kind: InvestmentKind;
+  /** Erwartete reale Rendite pro Jahr. */
+  mean: number;
+  /** Wie stark die Anlage dem Markt folgt (1 = wie der Markt). */
+  beta: number;
+  /** Eigene Schwankung unabhängig vom Markt. */
+  idio: number;
+  /** Kaufgebühr als Anteil. */
+  buyFee?: number;
+  sector?: string;
+  desc?: string;
+}
+export interface BusinessDef {
+  id: string;
+  name: string;
+  emoji: string;
+  startCost: number;
+  /** Typischer Jahresgewinn bei mittlerer Qualität (deutsche Euro). */
+  profit: number;
+  /** Schwankung des Gewinns relativ zu |profit|. */
+  sd: number;
+  beta: number;
+  minSmarts?: number;
+  qualificationsAny?: string[];
+  startup?: boolean;
+  desc?: string;
+}
+export interface AssetContent { cars: CarDef[]; homes: HomeDef[]; investments: InvestmentDef[]; businesses: BusinessDef[]; mortgage: { downPayment: number; rate: number; years: number } }
 
 export interface OwnedCar { uid: string; id: string; name: string; value: number; upkeep: number; boughtAge: number; loan: number }
 export interface OwnedHome { uid: string; id: string; name: string; value: number; debt: number; payment: number; rentSaved: number; rentIncome: number; upkeep: number; boughtAge: number }
-export interface Holding { id: string; value: number }
+export interface Holding {
+  id: string;
+  value: number;
+  /** Eingezahlt (Einstandswert), für Gewinn und Steuer. Fehlt bei alten Spielständen. */
+  invested?: number;
+  /** Alter beim ersten Kauf. */
+  sinceAge?: number;
+}
 export interface Assets { cars: OwnedCar[]; homes: OwnedHome[]; investments: Holding[]; nextId: number }
 
 export function assets(state: GameState): Assets {
@@ -37,7 +82,8 @@ export function netWorth(state: GameState): number {
     state.character.money +
     a.cars.reduce((s, c) => s + c.value - c.loan, 0) +
     a.homes.reduce((s, h) => s + h.value - h.debt, 0) +
-    a.investments.reduce((s, i) => s + i.value, 0)
+    a.investments.reduce((s, i) => s + i.value, 0) +
+    businessValue(state)
   );
 }
 
@@ -146,41 +192,83 @@ export function sellHome(state: GameState, uid: string) {
   return { state: next, success: true, text };
 }
 
+export function investmentDef(content: LifeContent, id: string): InvestmentDef | undefined {
+  return content.assets.investments.find((i) => i.id === id);
+}
+
+/** Bucht einen Kauf direkt in state (ohne Kopie). Gibt die Gebühr zurück. */
+export function buyInto(state: GameState, def: InvestmentDef, amount: number): number {
+  const a = assets(state);
+  const fee = Math.round(amount * (def.buyFee ?? 0));
+  let h = a.investments.find((x) => x.id === def.id);
+  if (!h) {
+    h = { id: def.id, value: 0, invested: 0, sinceAge: state.character.age };
+    a.investments.push(h);
+  }
+  h.invested = (h.invested ?? h.value) + amount;
+  h.value += amount - fee;
+  state.character.money -= amount;
+  return fee;
+}
+
 export function invest(state: GameState, content: LifeContent, id: string, amount: number) {
-  if (!content.assets.investments.some((i) => i.id === id)) throw new Error(`Unbekannte Anlage "${id}".`);
+  const def = investmentDef(content, id);
+  if (!def) throw new Error(`Unbekannte Anlage "${id}".`);
+  amount = Math.round(amount);
   if (amount <= 0 || state.character.money < amount) return { state, success: false, text: 'So viel Geld hast du nicht.' };
   if (state.character.age < 18) return { state, success: false, text: 'Ab 18.' };
   const next = clone(state);
-  const a = assets(next);
-  const h = a.investments.find((x) => x.id === id) ?? (a.investments.push({ id, value: 0 }), a.investments.at(-1)!);
-  h.value += Math.round(amount);
-  next.character.money -= Math.round(amount);
-  const def = content.assets.investments.find((i) => i.id === id)!;
-  const text = `${def.emoji} ${formatMoney(amount, next)} angelegt in ${def.name}.`;
+  const fee = buyInto(next, def, amount);
+  const text = `${def.emoji} ${formatMoney(amount, next)} angelegt in ${def.name}${fee > 0 ? ` (Gebühr ${formatMoney(fee, next)})` : ''}.`;
   log(next, text);
   return { state: next, success: true, text };
+}
+
+/** Was ein Verkauf bringt: Gewinnanteil, Steuer, Auszahlung. Rechnet nur, ändert nichts. */
+export function saleQuote(state: GameState, h: Holding, amount = h.value) {
+  const take = Math.max(0, Math.min(h.value, Math.round(amount)));
+  const invested = h.invested ?? h.value;
+  const basis = h.value > 0 ? (invested * take) / h.value : 0;
+  const gain = take - basis;
+  const allowance = Math.max(0, world.localPrice(state, TAX_ALLOWANCE) - (peekMarket(state)?.allowanceUsed ?? 0));
+  const taxable = Math.max(0, gain - allowance);
+  const tax = Math.round(taxable * CAPITAL_TAX);
+  return { take, basis: Math.round(basis), gain: Math.round(gain), tax, payout: take - tax, allowanceUsed: Math.min(allowance, Math.max(0, gain)) };
+}
+
+/** Bucht einen Verkauf direkt in state. Gibt das Ergebnis zurück. */
+export function sellFrom(state: GameState, id: string, amount?: number) {
+  const a = assets(state);
+  const h = a.investments.find((x) => x.id === id);
+  if (!h) throw new Error('Diese Anlage hast du nicht.');
+  const q = saleQuote(state, h, amount ?? h.value);
+  const invested = h.invested ?? h.value;
+  h.invested = Math.max(0, invested - q.basis);
+  h.value -= q.take;
+  state.character.money += q.payout;
+  market(state).allowanceUsed += q.allowanceUsed;
+  a.investments = a.investments.filter((x) => x.value > 0);
+  return q;
 }
 
 export function withdraw(state: GameState, content: LifeContent, id: string, amount?: number) {
   const next = clone(state);
-  const a = assets(next);
-  const h = a.investments.find((x) => x.id === id);
-  if (!h) throw new Error('Diese Anlage hast du nicht.');
-  const take = Math.min(h.value, Math.round(amount ?? h.value));
-  h.value -= take;
-  next.character.money += take;
-  a.investments = a.investments.filter((x) => x.value > 0);
-  const def = content.assets.investments.find((i) => i.id === id);
-  const text = `${formatMoney(take, next)} aus ${def?.name ?? id} abgezogen.`;
+  const q = sellFrom(next, id, amount);
+  const def = investmentDef(content, id);
+  const result = q.gain >= 0 ? `Gewinn ${formatMoney(q.gain, next)}` : `Verlust ${formatMoney(-q.gain, next)}`;
+  const text = `${def?.emoji ?? '💶'} ${formatMoney(q.take, next)} aus ${def?.name ?? id} verkauft. ${result}${q.tax > 0 ? `, Steuer ${formatMoney(q.tax, next)}` : ''}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
 
-/** Normalverteilte Zufallszahl (Box-Muller). */
-function gauss(rng: Rng): number {
-  const u = Math.max(1e-9, rng.next());
-  const v = rng.next();
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+/** Sparplan setzen (Betrag pro Jahr, 0 beendet ihn). */
+export function setSavingsPlan(state: GameState, content: LifeContent, id: string, amount: number) {
+  const def = investmentDef(content, id);
+  if (!def) throw new Error(`Unbekannte Anlage "${id}".`);
+  const next = clone(state);
+  market(next).plan = amount > 0 ? { id, amount: Math.round(amount) } : null;
+  const text = amount > 0 ? `🔁 Sparplan: jedes Jahr ${formatMoney(amount, next)} in ${def.name}.` : '🔁 Sparplan beendet.';
+  return { state: next, success: true, text };
 }
 
 /** Jährlich: Wertverlust, Wertentwicklung, Raten. Geld fließt direkt, Unterhalt über householdCosts. */
@@ -198,7 +286,7 @@ export function yearAssets(state: GameState, content: LifeContent, rng: Rng) {
     }
   }
   for (const home of a.homes) {
-    home.value = Math.round(home.value * (1 + 0.01 + 0.05 * gauss(rng)));
+    home.value = Math.round(home.value * (1 + homeReturn(state, rng)));
     if (home.debt > 0) {
       const interest = Math.round(home.debt * content.assets.mortgage.rate);
       const pay = Math.min(home.payment, home.debt + interest);
@@ -208,11 +296,23 @@ export function yearAssets(state: GameState, content: LifeContent, rng: Rng) {
     }
     ch.money += home.rentIncome;
   }
+  const returns = peekMarket(state)?.lastReturns ?? {};
   for (const h of a.investments) {
-    const def = content.assets.investments.find((i) => i.id === h.id);
-    if (!def) continue;
-    h.value = Math.max(0, Math.round(h.value * (1 + def.mean + def.sd * gauss(rng))));
+    h.invested ??= h.value;
+    // Unbekannte (alte) Anlagen laufen mit dem Markt.
+    const r = returns[h.id] ?? peekMarket(state)?.lastMarket;
+    if (r === undefined) continue;
+    h.value = Math.max(0, Math.round(h.value * (1 + r)));
   }
+  a.investments = a.investments.filter((h) => h.value > 0);
+
+}
+
+/** Sparplan: nach der Wertentwicklung einzahlen, wenn genug Geld da ist. */
+export function yearSavingsPlan(state: GameState, content: LifeContent) {
+  const plan = peekMarket(state)?.plan;
+  const def = plan && content.assets.investments.find((i) => i.id === plan.id);
+  if (plan && def && state.character.age >= 18 && state.character.money >= plan.amount && !hasFlag(state, 'inHaft')) buyInto(state, def, plan.amount);
 }
 
 registerHouseholdCost((state) => {
