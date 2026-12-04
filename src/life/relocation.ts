@@ -3,6 +3,7 @@ import { citiesOf, getCity, getCountry, hasWorld, syncWorldFlags, WORLD, world a
 import type { CityDef, CountryDef } from '../world';
 import type { Assets } from './assets';
 import { endJob } from './career';
+import { hasVisibleRecord } from './justice';
 import { HOUSING, housing, householdSize, peekHousing, yearHousing } from './housing';
 import { registerContactBonus, runMoveHooks, type MoveInfo } from './hooks';
 import { breakUp, partnerOf, people, personAge } from './people';
@@ -110,7 +111,7 @@ export function visaChance(state: GameState, countryId: string): { chance: numbe
   if (isced >= 7) (p += r.master), parts.push('Master');
   if (worth >= world.localPrice(state, 500_000)) (p += r.wealth), parts.push('Vermögen');
   if (workLanguage(state, countryId) >= 60) (p += r.language), parts.push('Sprache');
-  if (hasFlag(state, 'vorbestraft')) (p *= 0.4), parts.push('Vorstrafe');
+  if (hasVisibleRecord(state)) (p *= 0.4), parts.push('Vorstrafe');
   const chance = clamp(p, 0.03, 0.95);
   return { chance, hint: `${r.desc}${parts.length ? ` (zählt: ${parts.join(', ')})` : ''}` };
 }
@@ -531,7 +532,7 @@ function yearAbroad(state: GameState, rng: Rng, age: number) {
   }
   // Staatsbürgerschaft
   const since = w.countrySinceAge ?? 0;
-  if (!isCitizen(state, w.countryId) && age - since >= HOUSING.citizenshipYears && workLanguage(state) >= 60 && !hasFlag(state, 'vorbestraft') && age >= 18) {
+  if (!isCitizen(state, w.countryId) && age - since >= HOUSING.citizenshipYears && workLanguage(state) >= 60 && !hasVisibleRecord(state) && age >= 18) {
     w.citizenships = [...citizenships(state), w.countryId];
     const c = getCountry(w.countryId);
     log(state, `🛂 Nach ${age - since} Jahren bekommst du den Pass von ${c.emoji} ${c.name}.`, age);

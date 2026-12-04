@@ -6,6 +6,8 @@ export * from './finance';
 export * from './rules';
 export * from './health';
 export * from './crime';
+export * from './justice';
+export * from './prison';
 export * from './casino';
 export * from './hobbies';
 export * from './assets';

@@ -66,8 +66,11 @@ import {
   moveDestinations,
   moveBlocker,
   relocate,
+  currentScene,
+  hasVisibleRecord,
   type LifeContent,
 } from '../life';
+import { crimeYear } from './crime-bot';
 
 /*
  * Balance-Simulation: spielt viele Leben mit einer einfachen, halbwegs vernünftigen Spielweise
@@ -97,6 +100,14 @@ export interface LifeStats {
   bankrupt: boolean;
   ipo: boolean;
   exitMillion: boolean;
+  /** Kriminalität (src/life/justice.ts). */
+  prisonYears: number;
+  crimes: number;
+  crimeSuccess: number;
+  convictions: number;
+  acquittals: number;
+  orgRank: number;
+  recordAtDeath: boolean;
   owner: boolean;
   ownsAtDeath: boolean;
   foreclosed: boolean;
@@ -198,7 +209,7 @@ function educationLabel(s: GameState): string {
 }
 
 /** Spielweise des Bots. "aktiv" nutzt alle Möglichkeiten, "passiv" altert nur und reagiert. */
-export type Policy = 'aktiv' | 'passiv';
+export type Policy = 'aktiv' | 'passiv' | 'kriminell';
 
 export function playLife(seed: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv', start?: GameState): { state: GameState; stats: LifeStats } {
   const bot = new Rng(seed * 7919 + 1);
@@ -222,7 +233,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
 
     if (l.decision) s = decideAfterSchoolBot(s, content, bot, s.character.stats.smarts > 50 && bot.chance(0.7));
 
-    if (policy === 'aktiv') {
+    if (policy === 'kriminell') for (let i = 0; i < 3 && currentScene(s); i++) s = scene(s);
+    if (policy !== 'passiv') {
       const qa = quickActions(s).filter((a) => a.enabled);
       const want = l.stage ? 'lernen' : bot.chance(0.5) ? 'sport' : 'entspannen';
       if (qa.some((a) => a.id === want)) try_(() => doQuickAction(s, want).state);
@@ -309,17 +321,18 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
 
       // Gelegentlich Glücksspiel oder eine kleine Tat (realistische Mischung von Spielern).
       if (age >= 18 && bot.chance(0.1)) try_(() => gamble(s, 'roulette_farbe', Math.min(200, Math.max(0, s.character.money))).state);
-      if (age >= 14 && age < 30 && bot.chance(0.03)) try_(() => commitCrime(s, content, 'ladendiebstahl').state);
+      if (policy === 'aktiv' && age >= 14 && age < 30 && bot.chance(0.03)) try_(() => commitCrime(s, content, 'ladendiebstahl').state);
     }
+    if (policy === 'kriminell') s = crimeYear(s, content, bot, scene);
 
     if (age >= 18 && !life(s).job && !life(s).stage && !life(s).retired) unemployed++;
 
     s = lifeAgeUp(s, catalog, content).state;
     const mp = marketPrompt(s);
     // Ein Kaufangebot fürs eigene Zuhause nimmt der Bot selten an; sonst antwortet er zufällig.
-    if (mp && policy === 'aktiv') s = answerMarketPrompt(s, content, mp.kind === 'kaufangebot_haus' ? (bot.chance(0.2) ? 0 : 1) : bot.int(0, mp.options.length - 1)).state;
+    if (mp && policy !== 'passiv') s = answerMarketPrompt(s, content, mp.kind === 'kaufangebot_haus' ? (bot.chance(0.2) ? 0 : 1) : bot.int(0, mp.options.length - 1)).state;
     const bp = businessPrompt(s);
-    if (bp && policy === 'aktiv') s = answerBusinessPrompt(s, content, bot.int(0, bp.options.length - 1)).state;
+    if (bp && policy !== 'passiv') s = answerBusinessPrompt(s, content, bot.int(0, bp.options.length - 1)).state;
     const open = pendingChoices(s, catalog);
     if (open) {
       s = choose(s, catalog, bot.pick(open.choices).index).state;
@@ -357,6 +370,13 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     foreclosed: s.character.flags.includes('zwangsversteigert'),
     moved: (peekHousing(s)?.moves ?? 0) > 0 && s.character.flags.includes('umgezogen'),
     abroad: s.character.flags.includes('ausgewandert'),
+    prisonYears: l.vars?.haftGesamt ?? 0,
+    crimes: l.justice?.stats.committed ?? 0,
+    crimeSuccess: l.justice?.stats.success ?? 0,
+    convictions: l.justice?.stats.convictions ?? 0,
+    acquittals: l.justice?.stats.acquittals ?? 0,
+    orgRank: l.justice?.org ? l.justice.org.rank : -1,
+    recordAtDeath: hasVisibleRecord(s),
   };
   return { state: s, stats };
 }
@@ -404,6 +424,17 @@ export interface Report {
   ipo: number;
   exitMillion: number;
   housing: { owner: number; ownsAtDeath: number; foreclosed: number; moved: number; abroad: number };
+  crime: {
+    prisonYearsP50: number;
+    prisonYearsP90: number;
+    convicted: number;
+    crimesMean: number;
+    successRate: number;
+    acquittals: number;
+    inOrg: number;
+    bosses: number;
+    recordAtDeath: number;
+  };
 }
 
 export function runSimulation(n: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv', firstSeed = 1): Report {
@@ -441,6 +472,17 @@ export function runSimulation(n: number, catalog: EventCatalog, content: LifeCon
       foreclosed: share(lives.map((l) => l.foreclosed)),
       moved: share(lives.map((l) => l.moved)),
       abroad: share(lives.map((l) => l.abroad)),
+    },
+    crime: {
+      prisonYearsP50: quantile(lives.map((l) => l.prisonYears), 0.5),
+      prisonYearsP90: quantile(lives.map((l) => l.prisonYears), 0.9),
+      convicted: share(lives.map((l) => l.convictions > 0)),
+      crimesMean: lives.reduce((a, l) => a + l.crimes, 0) / n,
+      successRate: lives.reduce((a, l) => a + l.crimeSuccess, 0) / Math.max(1, lives.reduce((a, l) => a + l.crimes, 0)),
+      acquittals: lives.reduce((a, l) => a + l.acquittals, 0) / n,
+      inOrg: share(lives.map((l) => l.orgRank >= 0)),
+      bosses: share(lives.map((l) => l.orgRank >= 4)),
+      recordAtDeath: share(lives.map((l) => l.recordAtDeath)),
     },
   };
 }

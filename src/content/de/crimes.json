@@ -1,15 +1,69 @@
 {
-  "version": 1,
-  "note": "Eigene Annahmen. success: Grundchance (plus Wert skill); caught: Chance, bei Misserfolg erwischt zu werden (bei Erfolg ein Drittel davon); severity 1 bis 5 bestimmt die Strafe.",
+  "version": 2,
+  "note": "Eigene Annahmen. category gruppiert die Anzeige. loot: Beute in deutschen Euro (regional umgerechnet), lootSalary: Anteil des Jahresgehalts. success: Grundchance, skill: Wert, der sie hebt. caught: Grundrisiko, entdeckt zu werden (bei Erfolg ein Drittel). severity 1 bis 5 bestimmt das Strafmaß. evidence: Beweislage, wenn eine Ermittlung beginnt. plan: Planung mit Auskundschaften und Ausrüstung möglich, crew: Komplizen möglich. minRep: nötiger Ruf in der Unterwelt, rep: Ruf bei Erfolg. hidden: nicht in der Liste, nur für Ereignisse und Politik.",
+  "categories": [
+    { "id": "klein", "name": "Kleinkram", "emoji": "🧢", "flagrant": 0.8 },
+    { "id": "eigentum", "name": "Diebstahl und Einbruch", "emoji": "🧤", "flagrant": 0.6 },
+    { "id": "strasse", "name": "Straße", "emoji": "🌃", "flagrant": 0.55 },
+    { "id": "organisiert", "name": "Organisiert", "emoji": "🕴️", "flagrant": 0.45 },
+    { "id": "wirtschaft", "name": "Wirtschaft und Steuern", "emoji": "🧾", "flagrant": 0.1 },
+    { "id": "cyber", "name": "Cyber", "emoji": "💻", "flagrant": 0.15 }
+  ],
   "crimes": [
-    {"id": "ladendiebstahl", "name": "Ladendiebstahl", "emoji": "🛍️", "minAge": 10, "loot": [10, 120], "success": 0.75, "skill": "fitness", "caught": 0.25, "severity": 1},
-    {"id": "graffiti", "name": "Graffiti sprühen", "emoji": "🎨", "minAge": 12, "loot": [0, 0], "success": 0.85, "caught": 0.2, "severity": 1, "happiness": 4},
-    {"id": "taschendiebstahl", "name": "Taschendiebstahl", "emoji": "👛", "minAge": 14, "loot": [30, 400], "success": 0.6, "skill": "fitness", "caught": 0.3, "severity": 2},
-    {"id": "drogen", "name": "Drogen verkaufen", "emoji": "💊", "minAge": 15, "loot": [500, 6000], "success": 0.7, "skill": "smarts", "caught": 0.2, "severity": 3, "var": "kriminell"},
-    {"id": "einbruch", "name": "Einbruch", "emoji": "🏚️", "minAge": 16, "loot": [300, 9000], "success": 0.55, "skill": "fitness", "caught": 0.35, "severity": 3},
-    {"id": "autodiebstahl", "name": "Auto knacken", "emoji": "🚘", "minAge": 16, "loot": [2000, 15000], "success": 0.45, "skill": "smarts", "caught": 0.4, "severity": 3},
-    {"id": "betrug", "name": "Online-Betrug", "emoji": "💻", "minAge": 18, "loot": [1000, 30000], "success": 0.5, "skill": "smarts", "minStat": 55, "caught": 0.3, "severity": 3},
-    {"id": "steuerbetrug", "name": "Steuern hinterziehen", "emoji": "🧾", "minAge": 20, "lootSalary": 0.15, "success": 0.75, "skill": "smarts", "caught": 0.15, "severity": 2, "needsJob": true},
-    {"id": "bankraub", "name": "Banküberfall", "emoji": "🏦", "minAge": 18, "loot": [20000, 250000], "success": 0.25, "skill": "fitness", "caught": 0.75, "severity": 5}
+    {"id": "ladendiebstahl", "category": "klein", "name": "Ladendiebstahl", "emoji": "🛍️", "desc": "Schnell etwas in die Jackentasche.", "minAge": 10, "loot": [10, 120], "success": 0.75, "skill": "fitness", "caught": 0.25, "severity": 1, "evidence": [30, 60]},
+    {"id": "graffiti", "category": "klein", "name": "Graffiti sprühen", "emoji": "🎨", "desc": "Die Brücke braucht dringend Farbe.", "minAge": 12, "loot": [0, 0], "success": 0.85, "caught": 0.2, "severity": 1, "happiness": 4, "rep": 1},
+    {"id": "schwarzfahren", "category": "klein", "name": "Schwarzfahren", "emoji": "🚋", "desc": "Ein Jahr ohne Ticket.", "minAge": 12, "loot": [40, 300], "success": 0.8, "skill": "smarts", "caught": 0.3, "severity": 1, "rep": 0},
+    {"id": "zechprellerei", "category": "klein", "name": "Zechprellerei", "emoji": "🍝", "desc": "Gut essen, schnell gehen.", "minAge": 16, "loot": [30, 150], "success": 0.7, "skill": "fitness", "caught": 0.3, "severity": 1},
+    {"id": "fahrrad", "category": "klein", "name": "Fahrrad klauen", "emoji": "🚲", "desc": "Das Schloss sieht billig aus.", "minAge": 13, "loot": [50, 600], "success": 0.65, "skill": "fitness", "caught": 0.25, "severity": 1, "rep": 1},
+
+    {"id": "taschendiebstahl", "category": "eigentum", "name": "Taschendiebstahl", "emoji": "👛", "desc": "Volle Bahn, offene Taschen.", "minAge": 14, "loot": [30, 400], "success": 0.6, "skill": "fitness", "caught": 0.3, "severity": 2, "rep": 2},
+    {"id": "einbruch", "category": "eigentum", "name": "Einbruch", "emoji": "🏚️", "desc": "Die Nachbarn sind im Urlaub.", "minAge": 16, "loot": [300, 9000], "success": 0.55, "skill": "fitness", "caught": 0.35, "severity": 3, "plan": true, "crew": true, "evidence": [20, 50], "rep": 4},
+    {"id": "autodiebstahl", "category": "eigentum", "name": "Auto knacken", "emoji": "🚘", "desc": "Keyless-Go hat auch Nachteile.", "minAge": 16, "loot": [2000, 15000], "success": 0.45, "skill": "smarts", "caught": 0.4, "severity": 3, "plan": true, "crew": true, "evidence": [20, 50], "rep": 4},
+    {"id": "hehlerei", "category": "eigentum", "name": "Hehlerware verkaufen", "emoji": "📦", "desc": "Fragt nicht, woher die Handys kommen.", "minAge": 18, "loot": [500, 6000], "success": 0.7, "skill": "smarts", "caught": 0.2, "severity": 2, "minRep": 10, "evidence": [15, 40], "rep": 3},
+    {"id": "juwelier", "category": "eigentum", "name": "Juwelier ausräumen", "emoji": "💎", "desc": "Nachts, wenn die Vitrinen schlafen.", "minAge": 20, "loot": [15000, 90000], "success": 0.35, "skill": "fitness", "caught": 0.55, "severity": 4, "plan": true, "crew": true, "minRep": 25, "evidence": [30, 60], "rep": 8},
+    {"id": "kunstraub", "category": "eigentum", "name": "Kunstraub", "emoji": "🖼️", "desc": "Ein Gemälde, ein Sammler, keine Fragen.", "minAge": 25, "loot": [30000, 180000], "success": 0.2, "skill": "smarts", "minStat": 60, "caught": 0.5, "severity": 4, "plan": true, "crew": true, "minRep": 45, "evidence": [30, 60], "rep": 12},
+
+    {"id": "drogen", "category": "strasse", "name": "Drogen verkaufen", "emoji": "💊", "desc": "Kleine Tütchen, großer Ärger.", "minAge": 15, "loot": [500, 6000], "success": 0.7, "skill": "smarts", "caught": 0.2, "severity": 3, "evidence": [20, 50], "rep": 4},
+    {"id": "zigaretten", "category": "strasse", "name": "Schmuggelzigaretten verkaufen", "emoji": "🚬", "desc": "Stangenweise aus dem Kofferraum.", "minAge": 16, "loot": [400, 3000], "success": 0.7, "skill": "smarts", "caught": 0.2, "severity": 2, "evidence": [15, 40], "rep": 2},
+    {"id": "strassenrennen", "category": "strasse", "name": "Illegales Straßenrennen", "emoji": "🏁", "desc": "Ampel rot, Puls hoch.", "minAge": 18, "requiresFlag": "fuehrerschein", "loot": [0, 3000], "success": 0.5, "skill": "fitness", "caught": 0.25, "severity": 2, "happiness": 5, "evidence": [30, 60], "rep": 3},
+    {"id": "falschgeld", "category": "strasse", "name": "Falschgeld in Umlauf bringen", "emoji": "💵", "desc": "Druckfrisch, fast echt.", "minAge": 18, "loot": [2000, 12000], "success": 0.5, "skill": "smarts", "minStat": 50, "caught": 0.35, "severity": 3, "plan": true, "evidence": [25, 55], "rep": 5},
+
+    {"id": "pokerrunde", "category": "organisiert", "name": "Illegale Spielhölle", "emoji": "🃏", "desc": "Hinterzimmer, grüner Filz, Bargeld.", "minAge": 21, "loot": [5000, 40000], "success": 0.65, "skill": "smarts", "caught": 0.25, "severity": 3, "minRep": 25, "crew": true, "evidence": [20, 45], "rep": 6},
+    {"id": "schutzgeld", "category": "organisiert", "name": "Schutzgeld kassieren", "emoji": "🧾", "desc": "Freundlich fragen, deutlich meinen.", "minAge": 20, "loot": [5000, 30000], "success": 0.6, "skill": "fitness", "caught": 0.3, "severity": 4, "minRep": 35, "crew": true, "evidence": [25, 55], "rep": 7},
+    {"id": "schmuggel", "category": "organisiert", "name": "Schmuggelfahrt", "emoji": "🚚", "desc": "Ein Lkw, eine Grenze, keine Papiere.", "minAge": 21, "loot": [10000, 60000], "success": 0.55, "skill": "smarts", "caught": 0.3, "severity": 4, "plan": true, "crew": true, "minRep": 30, "evidence": [25, 55], "rep": 8},
+    {"id": "geldwaesche", "category": "organisiert", "name": "Geld waschen", "emoji": "🧺", "desc": "Aus schmutzigem Geld wird eine Pizzeria.", "minAge": 25, "loot": [8000, 50000], "success": 0.6, "skill": "smarts", "minStat": 55, "caught": 0.2, "severity": 4, "minRep": 40, "evidence": [20, 45], "rep": 7},
+    {"id": "bankraub", "category": "organisiert", "name": "Banküberfall", "emoji": "🏦", "desc": "Der Klassiker. Selten eine gute Idee.", "minAge": 18, "loot": [15000, 150000], "success": 0.25, "skill": "fitness", "caught": 0.75, "severity": 5, "plan": true, "crew": true, "evidence": [40, 70], "rep": 15},
+    {"id": "geldtransporter", "category": "organisiert", "name": "Geldtransporter abfangen", "emoji": "🚛", "desc": "Monate Planung für vier Minuten.", "minAge": 21, "loot": [60000, 300000], "success": 0.15, "skill": "smarts", "caught": 0.8, "severity": 5, "plan": true, "crew": true, "minRep": 60, "evidence": [40, 70], "rep": 20},
+
+    {"id": "steuerbetrug", "category": "wirtschaft", "name": "Steuern hinterziehen", "emoji": "🧾", "desc": "Ein paar Belege vergessen.", "minAge": 20, "lootSalary": 0.15, "success": 0.75, "skill": "smarts", "caught": 0.15, "severity": 2, "needsJob": true, "evidence": [30, 60]},
+    {"id": "versicherungsbetrug", "category": "wirtschaft", "name": "Versicherungsbetrug", "emoji": "📄", "desc": "Der Laptop war plötzlich kaputt. Ganz plötzlich.", "minAge": 20, "loot": [2000, 20000], "success": 0.6, "skill": "smarts", "caught": 0.3, "severity": 2, "evidence": [25, 55]},
+    {"id": "untreue", "category": "wirtschaft", "name": "Firmengeld abzweigen", "emoji": "🏧", "desc": "Niemand prüft die Reisekosten so genau.", "minAge": 22, "lootSalary": 0.6, "success": 0.6, "skill": "smarts", "caught": 0.35, "severity": 3, "needsJob": true, "evidence": [35, 65]},
+    {"id": "insider", "category": "wirtschaft", "name": "Insiderhandel", "emoji": "📈", "desc": "Du weißt von der Übernahme vor allen anderen.", "minAge": 23, "loot": [5000, 80000], "success": 0.65, "skill": "smarts", "minStat": 60, "caught": 0.25, "severity": 3, "needsJob": true, "sectors": ["finanzen", "beratung", "recht"], "evidence": [30, 60]},
+    {"id": "bilanzfaelschung", "category": "wirtschaft", "name": "Bilanz fälschen", "emoji": "📊", "desc": "Die eigene Firma sieht auf dem Papier prächtig aus.", "minAge": 25, "loot": [40000, 250000], "success": 0.5, "skill": "smarts", "caught": 0.3, "severity": 4, "needsBusiness": true, "evidence": [35, 65]},
+    {"id": "bestechung", "category": "wirtschaft", "name": "Bestechung", "emoji": "🤝", "desc": "Ein Umschlag für eine Unterschrift.", "minAge": 21, "loot": [0, 0], "success": 0.7, "skill": "smarts", "caught": 0.25, "severity": 3, "hidden": true, "evidence": [30, 60]},
+    {"id": "vorteilsnahme", "category": "wirtschaft", "name": "Bestechlichkeit im Amt", "emoji": "🏛️", "desc": "Geld nehmen, Gefallen tun.", "minAge": 21, "loot": [0, 0], "success": 0.7, "skill": "smarts", "caught": 0.25, "severity": 3, "hidden": true, "evidence": [30, 60]},
+
+    {"id": "phishing", "category": "cyber", "name": "Phishing-Mails", "emoji": "🎣", "desc": "„Ihr Konto wurde gesperrt.“", "minAge": 16, "loot": [500, 8000], "success": 0.6, "skill": "smarts", "minStat": 45, "caught": 0.2, "severity": 2, "evidence": [15, 40], "rep": 2},
+    {"id": "betrug", "category": "cyber", "name": "Online-Betrug", "emoji": "🛒", "desc": "Ein Shop, der nie liefert.", "minAge": 18, "loot": [1000, 30000], "success": 0.5, "skill": "smarts", "minStat": 55, "caught": 0.3, "severity": 3, "evidence": [20, 50], "rep": 3},
+    {"id": "hacking", "category": "cyber", "name": "Firmennetz knacken", "emoji": "🔓", "desc": "Kundendaten bringen im Darknet gutes Geld.", "minAge": 18, "loot": [5000, 60000], "success": 0.4, "skill": "smarts", "minStat": 65, "caught": 0.3, "severity": 3, "plan": true, "evidence": [20, 50], "rep": 6},
+    {"id": "kryptobetrug", "category": "cyber", "name": "Fake-Kryptowährung", "emoji": "🪙", "desc": "Ein Whitepaper, ein Hype, ein Abgang.", "minAge": 21, "loot": [8000, 80000], "success": 0.35, "skill": "smarts", "minStat": 60, "caught": 0.45, "severity": 4, "plan": true, "evidence": [25, 55], "rep": 6},
+    {"id": "erpressungstrojaner", "category": "cyber", "name": "Erpressungstrojaner", "emoji": "🦠", "desc": "Daten verschlüsseln, Lösegeld in Krypto.", "minAge": 21, "loot": [15000, 120000], "success": 0.25, "skill": "smarts", "minStat": 75, "caught": 0.45, "severity": 4, "plan": true, "crew": true, "minRep": 30, "evidence": [25, 55], "rep": 10}
+  ],
+  "organizations": [
+    {"id": "nachtschicht", "name": "Die Nachtschicht", "emoji": "🌙", "desc": "Einbrecher und Hehler, gut vernetzt, wenig Glamour.", "crimes": ["einbruch", "autodiebstahl", "hehlerei", "juwelier", "kunstraub"]},
+    {"id": "hafen", "name": "Das Hafenkartell", "emoji": "⚓", "desc": "Alles, was über Kaimauern und Grenzen kommt.", "crimes": ["schmuggel", "zigaretten", "drogen", "geldtransporter", "schutzgeld"]},
+    {"id": "kreis", "name": "Der Graue Kreis", "emoji": "🎩", "desc": "Anzüge, Briefkastenfirmen, Laptops.", "crimes": ["geldwaesche", "pokerrunde", "kryptobetrug", "erpressungstrojaner", "hacking", "falschgeld"]}
+  ],
+  "ranks": [
+    {"title": "Laufbursche", "minRep": 15, "income": 3000},
+    {"title": "Mitglied", "minRep": 35, "income": 9000},
+    {"title": "Vertraute Hand", "minRep": 55, "income": 20000},
+    {"title": "Rechte Hand", "minRep": 75, "income": 40000},
+    {"title": "Boss", "minRep": 90, "income": 90000}
+  ],
+  "factions": [
+    {"id": "hof", "name": "Die Hofkönige", "emoji": "💪", "desc": "Regieren den Hof und die Hantelbank. Schutz gegen Respekt."},
+    {"id": "basar", "name": "Der Basar", "emoji": "📦", "desc": "Handeln mit allem, was durch die Mauern kommt. Bringt Geld und Ärger."},
+    {"id": "leise", "name": "Die Leisen", "emoji": "🤫", "desc": "Ältere, die einfach ihre Zeit absitzen. Gut für die Führungsakte."}
   ]
 }
