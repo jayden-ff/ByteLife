@@ -7,7 +7,7 @@ import { applyToUniversity, educationOptions, educationYear, fieldOptions, skipE
 import { recordHistory } from './history';
 import { addPerson, people, personAge, playerGender, type FamilyWealth, type Gender, type PeopleData, type Person } from './people';
 import { ACHIEVEMENTS } from './summary';
-import type { Business } from './business';
+import { businessEstate, inheritBusiness } from './business-year';
 import type { LifeContent, LifeData } from './types';
 import { formatMoney, life, log, setFlag, withRng } from './util';
 import { world } from './world';
@@ -360,15 +360,6 @@ function copyPerson(p: Person, id: string, over: Partial<Person>): Person {
   return { ...rest, id, ...over };
 }
 
-/** Firma übernehmen: Altersangaben auf das Kind umrechnen, kleiner Dämpfer durch den Führungswechsel. */
-function takeOverBusiness(b: Business, delta: number): Business {
-  const next = structuredClone(b);
-  next.foundedAge += delta;
-  next.profits = (next.profits ?? []).map(([a, p]) => [a + delta, p] as [number, number]);
-  next.quality = clampStat(next.quality - 5);
-  return next;
-}
-
 /** Holding anteilig übernehmen. */
 function scaleHolding(h: Holding, f: number, delta: number): Holding {
   return { ...h, value: Math.round(h.value * f), ...(h.invested !== undefined ? { invested: Math.round(h.invested * f) } : {}), ...(h.sinceAge !== undefined ? { sinceAge: h.sinceAge + delta } : {}) };
@@ -494,7 +485,7 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   life(s).actionsThisYear = [];
 
   // 5. Erbe
-  const ls = life(s);
+
   const heirName = `${kid.firstName}`;
   log(s, `🕯️ ${parent.firstName} ${parent.lastName} ist mit ${parent.age} gestorben (${member.cause}). Du führst die Familie ${dyn.name} weiter.`);
   let receivedLocal = 0;
@@ -533,7 +524,8 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
       a.investments = a.investments.filter((h) => h.value > 0);
     }
     if (parentLife.business) {
-      ls.business = takeOverBusiness(parentLife.business, delta);
+      // Übergabe über das Firmenmodul: verschiebt alle Altersangaben, Führungswechsel wirkt auf Team und Stimmung.
+      s = inheritBusiness(s, content, businessEstate(state)!, 'fuehren').state;
       setFlag(s, 'familienfirma', true);
       setFlag(s, 'gruender', false);
       const since = dyn.firm && dyn.firm.id === parentLife.business.id ? dyn.firm.since : dyn.generation;
@@ -542,7 +534,7 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
     } else dyn.firm = null;
     if (parentLife.market) {
       // Die Börse läuft weiter wie gehabt, nur ohne Sparplan und offene Entscheidung.
-      ls.market = { ...structuredClone(parentLife.market), plan: null, prompt: null, pending: [], allowanceUsed: 0, indexHistory: [], promptAges: {} };
+      life(s).market = { ...structuredClone(parentLife.market), plan: null, prompt: null, pending: [], allowanceUsed: 0, indexHistory: [], promptAges: {} };
     }
     receivedLocal = Math.max(0, plan.net);
     const parts = [`Du erbst ${formatMoney(plan.net, s)}`];
@@ -564,7 +556,7 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   dyn.lastTaxEur = toEur(state, plan.tax);
   dyn.generation += 1;
   dyn.ancestor = { firstName: parent.firstName, gender: pGender, heirloom: bot.pick(HEIRLOOMS) };
-  const unlocked = checkDynastyAchievements(dyn, { firmPassed: !!ls.business && !plan.minor });
+  const unlocked = checkDynastyAchievements(dyn, { firmPassed: !!life(s).business && !plan.minor });
   for (const id of unlocked) dyn.achievements.push({ id, gen: dyn.generation });
   s.extra.dynasty = dyn;
   setFlag(s, 'dynastie', true);
@@ -577,8 +569,8 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   }
   log(s, `🌳 Du spielst jetzt als ${heirName} weiter, ${dyn.generation}. Generation der Familie ${dyn.name}.`);
 
-  ls.peakMoney = Math.max(ls.peakMoney, netWorth(s));
-  ls.history = [];
+  life(s).peakMoney = Math.max(life(s).peakMoney, netWorth(s));
+  life(s).history = [];
   recordHistory(s);
   return s;
 }

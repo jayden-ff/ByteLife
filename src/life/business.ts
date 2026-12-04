@@ -1,127 +1,620 @@
 import { Rng, type GameState } from '../core';
-import type { BusinessDef } from './assets';
 import { MARKET_MEAN, MARKET_SD, peekMarket } from './market';
+import type { MarketPrompt } from './prompts';
 import { gauss, normCdf, percent } from './random';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, useYearlySlot, withRng } from './util';
+import { clamp, formatMoney, hasFlag, life, log } from './util';
+import { jobDef } from './career';
 import { meetsQualification, world } from './world';
 
 /*
- * Eigene Firma. Daten: content/de/assets.json → businesses (Beträge in deutschen Euro, regional umgerechnet).
+ * Eigene Firma: Kern-Modell. Daten: content/de/business.json (Firmenarten, Runden, Rollen), Beträge in deutschen Euro.
+ * Weitere Teile: business-team.ts (Personal, Schlüsselpersonen), business-finance.ts (Kredit, Investoren, Börse, Verkauf),
+ * business-events.ts (Ereignisse je Branche), business-year.ts (Jahreslauf).
  *
- * Modell:
- * - Qualität 0 bis 100 bestimmt den Gewinn: erwarteter Gewinn = profit * Größe * (0,2 + Qualität / 50 * 0,8 ...),
- *   siehe expectedProfit(). Bei Qualität 50 gibt es den typischen Gewinn, bei 20 meist Verlust.
- * - Der echte Gewinn schwankt (sd) und hängt an der Konjunktur (beta * Marktlage).
- * - Wer nebenbei noch einen Job hat, verliert jedes Jahr Qualität (keine Zeit), Vollzeit-Gründer gewinnen etwas.
- * - Verluste zahlt man selbst. Ist das Konto dadurch tiefer im Minus als die Startkosten, ist die Firma pleite.
- * - In echt gibt etwa die Hälfte kleiner Firmen in den ersten fünf Jahren auf. Die angezeigte Überlebenschance
- *   wird mit genau diesen Regeln simuliert (survivalChance).
- * - Startups verbrennen Geld, bauen aber "Traktion" auf. Mit Traktion kommen Kaufangebote (prompts.ts).
- * - Gewinne werden wie Einkommen versteuert (finance.ts), Verluste mindern das Konto direkt.
- * - Firmenwert = 3 Jahresgewinne (geglättet), bei Startups Traktion mal Startkosten.
+ * Modell pro Geschäftsjahr (simulateYear):
+ * - Nachfrage = Markt · Reichweite^0,95 · Marke (0,5 + Marke/100) · Qualität (0,6 + Qualität/125) · Preiswirkung
+ *   · Konjunktur (1 + beta · (Börsenjahr − Schnitt)) · Vertrieb · Zufall (lognormal, sd).
+ * - Kapazität = Köpfe (Personal + du, wenn du mitarbeitest) · Umsatz je Kopf · Produktivität (0,7 + Stimmung/250 + Schlüsselpersonen).
+ * - Umsatz = min(Nachfrage, Kapazität) · Preisfaktor. Kosten: Wareneinsatz (1 − Marge), Gehälter, Schlüsselpersonen,
+ *   Fixkosten je Standort, Marketing (Anteil vom Umsatz), dein Gehalt, Zinsen. Gewinnsteuer 30 % mit Verlustvortrag.
+ * - Danach bewegen sich Qualität, Marke, Stimmung und (bei skalierbaren Firmen) die Reichweite. Mit "Personal automatisch"
+ *   passt sich das Team an die Nachfrage an (Einstellen kostet, Kündigen kostet Abfindung und Stimmung).
+ * - Ist die Firmenkasse im Minus, springt zuerst der Kreditrahmen ein, dann (wenn erlaubt) dein privates Geld. Sonst Insolvenz.
+ * - Firmenwert = max(Umsatz · Branchenmultiplikator · Wachstum, Gewinn · 4 (skalierbar 10)) + Kasse − Kredit; an der Börse mal Stimmung.
+ *   Dein Anteil daran ist businessValue() und zählt zum Vermögen und zum Erbe.
+ *
+ * Alle angezeigten Chancen (Gewinn nächstes Jahr, Überleben) werden mit genau diesem Modell simuliert, sind also echt.
  */
 
-export interface Business {
+export type Focus = 'ausgewogen' | 'wachstum' | 'qualitaet' | 'effizienz';
+export type Price = 'guenstig' | 'normal' | 'premium';
+export type OwnerPay = 'keins' | 'wenig' | 'normal' | 'hoch';
+export type RoleId = 'technik' | 'vertrieb' | 'marketing' | 'finanzen' | 'betrieb' | 'ceo';
+
+export interface BusinessDef {
   id: string;
   name: string;
   emoji: string;
+  /** Branche wie bei den Jobs (jobs.json → sector). */
+  sector: string;
+  desc?: string;
+  /** Kosten für Einrichtung und Start (Ausstattung, Kaution, Ware). Mindestkapital. */
+  startCost: number;
+  startStaff: number;
+  /** Umsatz, den eine Vollzeitkraft bei voller Auslastung schafft. */
+  revenuePerHead: number;
+  /** Rohmarge (Anteil vom Umsatz nach Wareneinsatz). */
+  margin: number;
+  /** Jahresbrutto einer normalen Kraft. */
+  wage: number;
+  /** Fixkosten pro Jahr am ersten Standort. */
+  fixed: number;
+  /** Fixkosten je weiterer Reichweite relativ zu fixed (Standorte 1, digitale Firmen wenig). */
+  fixedPerReach?: number;
+  /** Nachfrage in Euro bei Reichweite 1, Marke 50 und mittlerer Qualität. */
+  market: number;
+  /** Skalierbar: Reichweite wächst von selbst (Kundschaft, Nutzer), statt über neue Standorte. */
+  scalable?: boolean;
+  virality?: number;
+  maxReach: number;
+  /** Kosten eines neuen Standorts (nur nicht skalierbare Firmen). */
+  expandCost?: number;
+  /** Schwankung der Nachfrage (lognormal). */
+  sd: number;
+  /** Konjunkturabhängigkeit. */
+  beta: number;
+  /** Umsatzmultiplikator für den Firmenwert. */
+  multiple: number;
+  /** Risikokapital möglich (Seed bis Serie C). */
+  vc?: boolean;
+  /** Mindestbewertung vor Umsatz (nur vc). */
+  preMoney?: number;
+  minSmarts?: number;
+  qualificationsAny?: string[];
+  flagsAll?: string[];
+  names?: string[];
+  unit?: string;
+}
+
+export interface RoundDef {
+  id: string;
+  name: string;
+  emoji: string;
+  /** Anteil, den die Investoren bekommen. */
+  share: number;
+  vc?: boolean;
+  minRevenue?: number;
+  minGrowth?: number;
+  minProfit?: number;
+  minValuation?: number;
+  maxValuation?: number;
+  minQuality?: number;
+  minYears?: number;
+  /** Vorher nötige Runde. */
+  after?: string;
+  /** Grundchance auf einen Deal bei mittelmäßigem Pitch. */
+  base: number;
+  who: string[];
+}
+
+export interface RoleDef {
+  id: RoleId;
+  name: string;
+  emoji: string;
+  effect: string;
+  /** Gehalt relativ zum Branchengehalt. */
+  pay: number;
+}
+
+export interface BusinessContent {
+  types: BusinessDef[];
+  rounds: RoundDef[];
+  roles: RoleDef[];
+  events: import('./business-events').BizEventDef[];
+}
+
+export interface KeyPerson {
+  id: string;
+  role: RoleId;
+  name: string;
+  /** 0 bis 100. */
+  skill: number;
+  /** Jahresgehalt in Landeswährung. */
+  salary: number;
+  /** 0 bis 100: Unter 35 droht Kündigung. */
+  loyalty: number;
+  sinceAge: number;
+  /** Anteil an der Firma (Mitarbeiterbeteiligung). */
+  equity?: number;
+}
+
+export interface Investor {
+  name: string;
+  round: string;
+  share: number;
+  invested: number;
+  age: number;
+}
+
+export interface BusinessPlan {
+  focus: Focus;
+  price: Price;
+  /** Marketing als Anteil vom Umsatz. */
+  marketing: number;
+  /** Gehaltsniveau relativ zum Markt. */
+  wageLevel: number;
+  ownerPay: OwnerPay;
+  /** Anteil des Gewinns nach Steuern, der ausgeschüttet wird. */
+  payout: number;
+  /** Personal automatisch an die Nachfrage anpassen. */
+  autoStaff: boolean;
+  /** Fehlt Geld, aus deinem privaten Konto nachschießen. */
+  backstop: boolean;
+}
+
+/** [Alter, Umsatz, Gewinn, Firmenwert, Personal, Kasse] */
+export type BizYear = [number, number, number, number, number, number];
+
+export interface Business {
+  id: string;
+  /** Branche (wie bei den Jobs). */
+  sector?: string;
+  name: string;
+  emoji: string;
   foundedAge: number;
-  /** Selbst hineingestecktes Geld (Landeswährung). */
+  /** Selbst hineingestecktes Geld (Einstand deines Anteils, für Steuer auf Gewinne). */
   invested: number;
   quality: number;
-  /** Größe, 1 = Start; Expansion erhöht sie. */
-  scale: number;
-  /** Gewinn letztes Jahr (Landeswährung, vor Steuern). */
+  brand: number;
+  morale: number;
+  /** Angestellte (ohne dich und ohne Schlüsselpersonen). */
+  staff: number;
+  /** Standorte oder Marktgröße. */
+  reach: number;
+  /**
+   * Wie gut Idee und Standort ankommen (Marktresonanz), bei der Gründung gewürfelt. Lokale Firmen: Nachfrage mal fit.
+   * Skalierbare Firmen (Produkt-Markt-Passung): Nachfrage mal fit^0,5, Wachstum mal fit^1,5. Nach dem ersten Jahr sichtbar.
+   */
+  fit?: number;
+  cash: number;
+  debt: number;
+  rate: number;
+  /** Dein Anteil 0 bis 1. */
+  ownership: number;
+  investors: Investor[];
+  team: KeyPerson[];
+  plan: BusinessPlan;
+  lastRevenue: number;
+  /** Geglättetes Umsatzwachstum. */
+  growth: number;
+  /** Gewinn letztes Jahr (vor Steuern, nach deinem Gehalt). */
   lastProfit: number;
-  /** Geglätteter Gewinn für den Firmenwert. */
   avgProfit: number;
   /** Gewinne je Jahr seit Gründung, für den Graphen. */
   profits: [number, number][];
-  /** Nur Startups: 0 bis 100. */
+  years: BizYear[];
+  valuation: number;
+  /** Nachfrage / Kapazität im letzten Jahr. */
+  utilization: number;
+  lossCarry: number;
+  rounds: string[];
+  lastRoundAge?: number;
+  /** An der Börse. */
+  listed?: { ipoAge: number; sentiment: number };
+  /** Du führst die Firma nicht mehr selbst (Beirat oder freiwillig). */
+  ousted?: boolean;
+  /** Offene Firmen-Entscheidung. */
+  prompt?: MarketPrompt | null;
+  promptAges?: Record<string, number>;
+  peakValue?: number;
+  peakStaff?: number;
+  /** Laufende Nummer für Ids. */
+  nextId?: number;
+  /** Altdaten (vor Version 2). */
+  scale?: number;
   traction?: number;
+  v?: number;
+}
+
+export interface BusinessRecord {
+  id: string;
+  name: string;
+  emoji: string;
+  sector: string;
+  fromAge: number;
+  toAge: number;
+  outcome: 'verkauft' | 'pleite' | 'geschlossen' | 'vererbt' | 'uebergeben';
+  peakValue: number;
+  peakStaff: number;
+  /** Was du am Ende bekommen hast. */
+  payout?: number;
+}
+
+// ---------------------------------------------------------------------------
+// Zugriff
+
+export function businessTypes(content: LifeContent): BusinessDef[] {
+  return content.business?.types ?? (content.assets.businesses as BusinessDef[]);
 }
 
 export function businessDef(content: LifeContent, id: string): BusinessDef | undefined {
-  return content.assets.businesses.find((b) => b.id === id);
+  return businessTypes(content).find((b) => b.id === id);
 }
 
 export function currentBusiness(state: GameState): Business | null {
   return (state.extra.life as { business?: Business | null } | undefined)?.business ?? null;
 }
 
-function base(state: GameState, def: BusinessDef, b: Pick<Business, 'scale'>): number {
-  return world.localPrice(state, def.profit) * b.scale;
+export function businessHistory(state: GameState): BusinessRecord[] {
+  return (state.extra.life as { businessHistory?: BusinessRecord[] } | undefined)?.businessHistory ?? [];
 }
 
-/** Erwarteter Gewinn im nächsten Jahr bei aktueller Qualität (ohne Konjunktur). */
-export function expectedProfit(state: GameState, def: BusinessDef, b: Pick<Business, 'quality' | 'traction' | 'scale'>): number {
-  return expectedFor(def, b, base(state, def, b));
+/** Preise (Miete, Ware) und Löhne in Landeswährung je deutschem Euro. */
+export function localFactors(state: GameState): { k: number; kw: number } {
+  return { k: world.localPrice(state, 1_000_000) / 1_000_000, kw: world.localWage(state, 1_000_000) / 1_000_000 };
 }
 
-function expectedFor(def: BusinessDef, b: Pick<Business, 'quality' | 'traction'>, p: number): number {
-  if (def.startup) return p * (1 - (b.traction ?? 0) / 60);
-  // Qualität 50 → typischer Gewinn, 0 → etwa minus 60 %, 100 → plus 160 %.
-  const factor = -0.6 + (b.quality / 50) * 1.6;
-  return p >= 0 ? p * factor : p;
+export const FOCUS: Record<Focus, { label: string; emoji: string; hint: string; quality: number; growth: number; morale: number; cost: number; brand: number }> = {
+  ausgewogen: { label: 'Ausgewogen', emoji: '⚖️', hint: 'Von allem etwas.', quality: 1, growth: 1, morale: 0, cost: 1, brand: 0 },
+  wachstum: { label: 'Wachstum', emoji: '🚀', hint: 'Mehr Kundschaft, mehr Personal vorab. Qualität leidet etwas.', quality: -1.5, growth: 1.5, morale: -3, cost: 1.04, brand: 2 },
+  qualitaet: { label: 'Qualität', emoji: '💎', hint: 'Besseres Angebot, kostet etwas mehr.', quality: 4, growth: 0.8, morale: 4, cost: 1.04, brand: 0 },
+  effizienz: { label: 'Sparen', emoji: '✂️', hint: 'Weniger Kosten, das Team murrt.', quality: -2, growth: 0.5, morale: -8, cost: 0.92, brand: -1 },
+};
+
+export const PRICE: Record<Price, { label: string; emoji: string; factor: number }> = {
+  guenstig: { label: 'Günstig', emoji: '🏷️', factor: 0.85 },
+  normal: { label: 'Normal', emoji: '🙂', factor: 1 },
+  premium: { label: 'Premium', emoji: '💎', factor: 1.22 },
+};
+
+export const OWNER_PAY: Record<OwnerPay, { label: string; factor: number }> = {
+  keins: { label: 'Kein Gehalt', factor: 0 },
+  wenig: { label: 'Wenig', factor: 0.6 },
+  normal: { label: 'Normal', factor: 1.2 },
+  hoch: { label: 'Hoch', factor: 2.2 },
+};
+
+export const MARKETING_STEPS = [0, 0.03, 0.08, 0.15];
+export const WAGE_STEPS = [0.85, 1, 1.15, 1.3];
+export const PAYOUT_STEPS = [0, 0.3, 0.6, 1];
+export const PROFIT_TAX = 0.3;
+export const GAIN_TAX = 0.25;
+
+export function defaultPlan(def: BusinessDef): BusinessPlan {
+  return {
+    focus: def.vc ? 'wachstum' : 'ausgewogen',
+    price: 'normal',
+    marketing: def.scalable ? 0.08 : 0.03,
+    wageLevel: 1,
+    ownerPay: def.vc ? 'wenig' : 'normal',
+    payout: def.vc ? 0 : 0.3,
+    autoStaff: true,
+    backstop: true,
+  };
 }
 
-/** Ein Geschäftsjahr: Qualität driftet, Gewinn wird gewürfelt. Verändert b. Gibt den Gewinn zurück. */
-function step(def: BusinessDef, b: Pick<Business, 'quality' | 'traction'>, p: number, sideline: boolean, m: number, rng: Rng): number {
-  b.quality = clamp(b.quality + (sideline ? -4 : 1) + rng.int(-4, 4), 0, 100);
-  let profit = expectedFor(def, b, p) + Math.abs(p) * (def.sd * gauss(rng) + def.beta * 2 * (m - MARKET_MEAN));
-  if (sideline && profit > 0) profit *= 0.6;
-  if (b.traction !== undefined) b.traction = clamp(b.traction + (b.quality - 45) / 8 + rng.int(-6, 8), 0, 100);
-  return Math.round(profit);
+/** Effekt der Schlüsselpersonen je Rolle, 0 bis 1 (Können / 100). */
+export function teamBonus(b: Pick<Business, 'team'>): Record<RoleId, number> {
+  const out: Record<RoleId, number> = { technik: 0, vertrieb: 0, marketing: 0, finanzen: 0, betrieb: 0, ceo: 0 };
+  for (const p of b.team) out[p.role] = Math.max(out[p.role], p.skill / 100);
+  return out;
 }
 
-/** Pleite, wenn das Konto tiefer im Minus ist als das Startkapital oder die Qualität am Boden ist und Verlust anfällt. */
-function isBankrupt(money: number, cost: number, quality: number, profit: number): boolean {
-  return money < -cost || (quality < 8 && profit < 0);
+/** Arbeitest du selbst in der Firma mit? Nicht mit Job, nicht in Haft, nicht nach Ablösung. */
+export function ownerWorks(state: GameState, b: Business): boolean {
+  return !b.ousted && !life(state).job && !hasFlag(state, 'inHaft') && !life(state).retired;
 }
 
-/**
- * Chance, nach fünf Jahren noch im Geschäft zu sein, ohne weitere Aktionen.
- * Wird mit genau den Regeln aus yearBusiness() simuliert (300 Durchläufe, fester Seed), ist also echt.
- */
-export function survivalChance(state: GameState, def: BusinessDef, years = 5, runs = 300): number {
-  const cost = world.localPrice(state, def.startCost);
-  const p = world.localPrice(state, def.profit);
-  const sideline = !!life(state).job;
-  const q0 = startQuality(state, def);
-  let seed = state.seed >>> 0;
-  for (const ch of def.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-  const rng = new Rng(seed);
-  let alive = 0;
-  for (let r = 0; r < runs; r++) {
-    const b = { quality: q0, traction: def.startup ? 5 : undefined };
-    let money = Math.max(0, state.character.money - cost);
-    let ok = true;
-    for (let y = 0; y < years && ok; y++) {
-      const profit = step(def, b, p, sideline, MARKET_MEAN + MARKET_SD * gauss(rng), rng);
-      money += profit > 0 ? profit * 0.3 : profit;
-      if (isBankrupt(money, cost, b.quality, profit)) ok = false;
-    }
-    if (ok) alive++;
+export function ownerSalary(def: BusinessDef, b: Pick<Business, 'plan' | 'staff'>, kw: number): number {
+  const size = 1 + Math.min(3, Math.sqrt(b.staff) / 5);
+  return Math.round(def.wage * kw * OWNER_PAY[b.plan.ownerPay].factor * size);
+}
+
+// ---------------------------------------------------------------------------
+// Ein Geschäftsjahr (rein rechnerisch, ohne Spielstand)
+
+export interface YearEnv {
+  def: BusinessDef;
+  k: number;
+  kw: number;
+  /** Börsenrendite des Jahres (Konjunktur). */
+  m: number;
+  /** Du arbeitest mit (zählt als Kopf). */
+  works: boolean;
+  /** Du bist nebenher beschäftigt (Job, Haft): Qualität leidet, außer es gibt eine Geschäftsführung. */
+  absent: boolean;
+  /** Deine Intelligenz 0 bis 100. */
+  smarts: number;
+}
+
+export interface YearResult {
+  demand: number;
+  capacity: number;
+  revenue: number;
+  costs: { goods: number; staff: number; team: number; fixed: number; marketing: number; owner: number; interest: number; hiring: number };
+  profit: number;
+  tax: number;
+  /** An alle Eigentümer ausgeschüttet. */
+  dividend: number;
+  /** Dein Gehalt (brutto). */
+  ownerPay: number;
+  hired: number;
+  fired: number;
+  quit: number;
+}
+
+export function productivity(b: Pick<Business, 'morale' | 'team'>): number {
+  const t = teamBonus(b);
+  return 0.7 + b.morale / 250 + t.betrieb * 0.15 + t.technik * 0.1;
+}
+
+export function capacityOf(def: BusinessDef, b: Pick<Business, 'staff' | 'morale' | 'team'>, works: boolean): number {
+  const heads = b.staff + (works ? 1 : 0) + b.team.filter((p) => p.role !== 'finanzen' && p.role !== 'ceo').length * 0.5;
+  return Math.max(0.3, heads) * def.revenuePerHead * productivity(b);
+}
+
+/** Erwartete Nachfrage ohne Zufall und bei normaler Konjunktur, in deutschen Euro. */
+export function baseDemand(def: BusinessDef, b: Pick<Business, 'reach' | 'brand' | 'quality' | 'plan' | 'team'>): number {
+  const t = teamBonus(b);
+  const price = b.plan.price === 'guenstig' ? 1.2 : b.plan.price === 'premium' ? 0.62 + b.quality / 200 : 1;
+  return def.market * Math.pow(b.reach, 0.95) * (0.5 + b.brand / 100) * (0.6 + b.quality / 125) * price * (1 + t.vertrieb * 0.3);
+}
+
+export function fixedCost(def: BusinessDef, b: Pick<Business, 'reach' | 'plan' | 'team'>, k: number): number {
+  const t = teamBonus(b);
+  return def.fixed * k * (1 + (b.reach - 1) * (def.fixedPerReach ?? 1)) * FOCUS[b.plan.focus].cost * (1 - t.finanzen * 0.1);
+}
+
+export function staffWage(def: BusinessDef, b: Pick<Business, 'plan'>, kw: number): number {
+  return def.wage * kw * b.plan.wageLevel;
+}
+
+/** Verändert b. Gibt die Jahreszahlen zurück. */
+export function simulateYear(b: Business, env: YearEnv, rng: Rng): YearResult {
+  const { def, k, kw } = env;
+  const t = teamBonus(b);
+  const plan = b.plan;
+  const ceo = t.ceo > 0;
+  const absent = env.absent && !ceo;
+
+  const noise = Math.exp(def.sd * gauss(rng) - (def.sd * def.sd) / 2);
+  const cycle = Math.max(0.3, 1 + def.beta * (env.m - MARKET_MEAN));
+  const fit = b.fit ?? 1;
+  const demand = baseDemand(def, b) * k * cycle * noise * (def.scalable ? Math.sqrt(fit) : fit);
+  const capacity = capacityOf(def, b, env.works || ceo) * k;
+  const sales = Math.min(demand, capacity);
+  const util = capacity > 0 ? demand / capacity : 2;
+  const revenue = Math.round(sales * PRICE[plan.price].factor);
+
+  const goods = revenue * (1 - def.margin);
+  const wage = staffWage(def, b, kw);
+  const staffCost = b.staff * wage;
+  const teamCost = b.team.reduce((s, p) => s + p.salary, 0);
+  const fixed = fixedCost(def, b, k);
+  const marketing = revenue * plan.marketing;
+  const owner = env.works ? ownerSalary(def, b, kw) : 0;
+  const interest = b.debt * b.rate;
+
+  // Personal für das nächste Jahr anpassen (Kosten fallen dieses Jahr an).
+  let hired = 0;
+  let fired = 0;
+  let hiring = 0;
+  if (plan.autoStaff) {
+    const perHead = def.revenuePerHead * productivity(b) * k;
+    const ahead = def.scalable && plan.focus === 'wachstum' ? 1.35 : plan.focus === 'effizienz' ? 0.95 : 1.05;
+    const own = (env.works || ceo ? 1 : 0) + b.team.filter((p) => p.role !== 'finanzen' && p.role !== 'ceo').length * 0.5;
+    const target = Math.max(0, Math.ceil((demand * ahead) / Math.max(1, perHead) - own));
+    if (target > b.staff) hired = Math.min(target - b.staff, Math.max(1, Math.ceil(b.staff * 0.6)));
+    else if (target < b.staff - 1) fired = Math.min(b.staff - target, Math.max(1, Math.floor(b.staff * 0.2)));
+    hiring = hired * wage * 0.15 + fired * wage * 0.3;
   }
-  return percent(alive / runs);
+
+  const profit = Math.round(revenue - goods - staffCost - teamCost - fixed - marketing - owner - interest - hiring);
+  let taxable = profit;
+  if (profit > 0 && b.lossCarry > 0) {
+    const use = Math.min(b.lossCarry, profit);
+    taxable -= use;
+    b.lossCarry -= use;
+  } else if (profit < 0) b.lossCarry += -profit;
+  const tax = Math.round(Math.max(0, taxable) * PROFIT_TAX);
+  b.cash += profit - tax;
+
+  // Tilgung: 15 % im Jahr, wenn die Kasse es hergibt.
+  if (b.debt > 0) {
+    const pay = Math.min(b.debt, Math.max(b.debt * 0.15, Math.min(b.debt, k * 1000)));
+    if (b.cash >= pay) {
+      b.cash -= pay;
+      b.debt = Math.round(b.debt - pay);
+    }
+  }
+
+  // Ausschüttung
+  let dividend = 0;
+  const after = profit - tax;
+  if (plan.payout > 0 && after > 0) {
+    const reserve = (staffCost + teamCost + fixed) * 0.25;
+    dividend = Math.round(Math.max(0, Math.min(after * plan.payout, b.cash - reserve)));
+    b.cash -= dividend;
+  }
+
+  // Entwicklung
+  const f = FOCUS[plan.focus];
+  const overload = util > 1.15;
+  // Qualität und Bekanntheit bewegen sich auf einen Zielwert zu (30 % pro Jahr), plus Zufall.
+  const qTarget = 48 + (env.smarts - 50) * 0.3 + f.quality * 3 + t.technik * 20 + (b.morale - 50) * 0.2 - (absent ? 20 : 0) - (overload ? 10 : 0);
+  b.quality = clamp(b.quality + (qTarget - b.quality) * 0.3 + rng.int(-4, 4), 0, 100);
+  const bTarget = 20 + b.quality * 0.45 + plan.marketing * 300 * (1 + t.marketing * 0.6) + (plan.price === 'guenstig' ? 5 : 0) + f.brand * 3 - (overload ? 8 : 0);
+  b.brand = clamp(b.brand + (bTarget - b.brand) * 0.3 + rng.int(-3, 3), 0, 100);
+  const targetMorale = 55 + (plan.wageLevel - 1) * 100 + f.morale + t.betrieb * 15 - (util > 1.1 ? 12 : 0) + (profit > 0 ? 3 : -5) - (fired > 0 ? 8 : 0);
+  b.morale = clamp(b.morale + (targetMorale - b.morale) * 0.5 + rng.int(-4, 4), 0, 100);
+
+  if (def.scalable) {
+    const g = (def.virality ?? 0.2) * Math.pow(fit, 1.5) * Math.pow(Math.max(0, b.quality) / 55, 1.5) * f.growth * (0.6 + plan.marketing * 5) * (1 + t.marketing * 0.3) * (util > 1.2 ? 0.7 : 1) * Math.exp(0.45 * gauss(rng) - 0.1);
+    const churn = b.quality < 35 ? (35 - b.quality) / 60 : 0.03;
+    b.reach = clamp(b.reach * (1 + g - churn), 1, def.maxReach);
+  }
+
+  b.staff = Math.max(0, b.staff + hired - fired);
+  let quit = 0;
+  if (b.morale < 30 && b.staff > 0) {
+    quit = Math.max(1, Math.round(b.staff * 0.12));
+    b.staff -= quit;
+  }
+
+  b.utilization = Math.round(util * 100) / 100;
+  const growth = b.lastRevenue > 0 ? revenue / b.lastRevenue - 1 : 0;
+  b.growth = clamp(b.lastRevenue > 0 ? b.growth * 0.4 + growth * 0.6 : 0, -0.9, 5);
+  b.lastRevenue = revenue;
+  b.lastProfit = profit;
+  b.avgProfit = Math.round(b.profits.length ? b.avgProfit * 0.6 + profit * 0.4 : profit);
+  b.valuation = valuationOf(def, b, k);
+
+  return {
+    demand: Math.round(demand),
+    capacity: Math.round(capacity),
+    revenue,
+    costs: { goods: Math.round(goods), staff: Math.round(staffCost), team: Math.round(teamCost), fixed: Math.round(fixed), marketing: Math.round(marketing), owner, interest: Math.round(interest), hiring: Math.round(hiring) },
+    profit,
+    tax,
+    dividend,
+    ownerPay: owner,
+    hired,
+    fired,
+    quit,
+  };
 }
 
-export function businessSpread(state: GameState, def: BusinessDef, b: Business): number {
-  return Math.abs(base(state, def, b)) * Math.sqrt(def.sd ** 2 + (def.beta * MARKET_SD * 2) ** 2);
+/** Firmenwert (100 %) in Landeswährung. */
+export function valuationOf(def: BusinessDef, b: Pick<Business, 'lastRevenue' | 'growth' | 'avgProfit' | 'cash' | 'debt' | 'quality' | 'reach' | 'listed'>, k: number): number {
+  const growthAdj = clamp(1 + 1.5 * b.growth, 0.5, 3);
+  // Kleine Firmen werden für etwa 4 Jahresgewinne verkauft, skalierbare für mehr.
+  let op = Math.max(b.lastRevenue * def.multiple * growthAdj * (0.7 + b.quality / 170), b.avgProfit * (def.scalable ? 10 : 4), 0);
+  // Vor dem großen Umsatz bewerten Investoren die Idee und das Team (Mindestbewertung), mit wachsendem Umsatz zählen die Zahlen.
+  if (def.vc && !b.listed) {
+    const pre = (def.preMoney ?? 1_000_000) * k;
+    const fade = clamp(1 - b.lastRevenue / (pre * 0.5), 0, 1);
+    op = Math.max(op, pre * Math.pow(Math.max(0.1, b.quality / 50), 1.5) * Math.min(2, Math.sqrt(b.reach)) * 0.8 * fade);
+  }
+  const equity = Math.max(0, op + b.cash - b.debt);
+  return Math.round(equity * (b.listed?.sentiment ?? 1));
 }
 
-/** Chance auf Gewinn im nächsten Jahr (Prozent). */
-export function profitChance(state: GameState, def: BusinessDef, b: Business): number {
-  const sd = businessSpread(state, def, b);
-  return percent(normCdf(expectedProfit(state, def, b) / Math.max(1, sd)));
-}
-
+/** Dein Anteil am Firmenwert (zählt zum Vermögen und zum Erbe). */
 export function businessValue(state: GameState): number {
   const b = currentBusiness(state);
   if (!b) return 0;
-  if (b.traction !== undefined) return Math.round(b.invested * (b.traction / 25));
-  return Math.max(0, Math.round(b.avgProfit * 3));
+  if (b.v !== 2) return Math.max(0, Math.round(b.avgProfit * 3));
+  return Math.max(0, Math.round(b.valuation * b.ownership));
+}
+
+/** Kreditrahmen der Firma (insgesamt, inklusive schon genutzt). */
+export function creditLimit(def: BusinessDef, b: Business, k: number): number {
+  const t = teamBonus(b);
+  const base = Math.max(def.startCost * k, b.lastRevenue * 0.35 + Math.max(0, b.avgProfit) * 3);
+  return Math.round(base * (1 + t.finanzen * 0.3) * (b.quality < 25 ? 0.5 : 1));
+}
+
+export function loanRate(b: Business): number {
+  const t = teamBonus(b);
+  return Math.round((0.055 + (b.quality < 40 ? 0.025 : 0) + (b.debt > b.lastRevenue * 0.6 ? 0.02 : 0) - t.finanzen * 0.01) * 1000) / 1000;
+}
+
+// ---------------------------------------------------------------------------
+// Prognosen (Monte Carlo mit genau dem Modell oben)
+
+function envFor(state: GameState, def: BusinessDef, b: Business): Omit<YearEnv, 'm'> {
+  const { k, kw } = localFactors(state);
+  const works = ownerWorks(state, b);
+  return { def, k, kw, works, absent: !works && !b.ousted, smarts: state.character.stats.smarts };
+}
+
+function seedFor(state: GameState, salt: string): number {
+  let seed = (state.seed ^ (state.character.age * 7919)) >>> 0;
+  for (const ch of salt) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  return seed;
+}
+
+export interface BusinessForecast {
+  /** Chance auf Gewinn nächstes Jahr (Prozent). */
+  profitChance: number;
+  /** Umsatz und Gewinn: schlechtes (1 von 10), mittleres und gutes Jahr. */
+  revenue: [number, number, number];
+  profit: [number, number, number];
+  /** Chance, die nächsten drei Jahre ohne Insolvenz zu überstehen (Prozent). */
+  survive3: number;
+  /** Wie lange die Kasse bei mittlerem Verlauf reicht (Jahre, Infinity bei Gewinn). */
+  runway: number;
+}
+
+function quant(v: number[], q: number) {
+  const s = [...v].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.floor(q * s.length))];
+}
+
+/** Kann die Firma ein Minus decken? (Kreditrahmen, dann dein Geld.) Verändert b und gibt das verbrauchte Privatgeld zurück. */
+export function coverCash(def: BusinessDef, b: Business, k: number, privateMoney: number): { ok: boolean; borrowed: number; fromOwner: number } {
+  let borrowed = 0;
+  let fromOwner = 0;
+  if (b.cash < 0) {
+    const room = Math.max(0, creditLimit(def, b, k) - b.debt);
+    borrowed = Math.min(room, -b.cash);
+    if (borrowed > 0) {
+      if (b.debt === 0) b.rate = loanRate(b) + 0.02;
+      b.debt += borrowed;
+      b.cash += borrowed;
+    }
+  }
+  if (b.cash < 0 && b.plan.backstop && privateMoney > 0) {
+    fromOwner = Math.min(privateMoney, -b.cash);
+    b.cash += fromOwner;
+  }
+  return { ok: b.cash >= 0, borrowed, fromOwner };
+}
+
+export function forecast(state: GameState, content: LifeContent, b: Business, runs = 250): BusinessForecast {
+  const def = businessDef(content, b.id)!;
+  const env = envFor(state, def, b);
+  const rng = new Rng(seedFor(state, b.id + 'f'));
+  const revs: number[] = [];
+  const profs: number[] = [];
+  let alive = 0;
+  for (let r = 0; r < runs; r++) {
+    const x = structuredClone(b);
+    let money = Math.max(0, state.character.money);
+    let ok = true;
+    for (let y = 0; y < 3 && ok; y++) {
+      const res = simulateYear(x, { ...env, m: MARKET_MEAN + MARKET_SD * gauss(rng) }, rng);
+      if (y === 0) {
+        revs.push(res.revenue);
+        profs.push(res.profit);
+      }
+      const c = coverCash(def, x, env.k, money);
+      money -= c.fromOwner;
+      ok = c.ok;
+    }
+    if (ok) alive++;
+  }
+  const mid = quant(profs, 0.5);
+  return {
+    profitChance: percent(profs.filter((p) => p > 0).length / runs),
+    revenue: [quant(revs, 0.1), quant(revs, 0.5), quant(revs, 0.9)],
+    profit: [quant(profs, 0.1), mid, quant(profs, 0.9)],
+    survive3: percent(alive / runs),
+    runway: mid >= 0 ? Infinity : Math.max(0, Math.round(((b.cash + Math.max(0, creditLimit(def, b, env.k) - b.debt)) / -mid) * 10) / 10),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Gründung
+
+export interface CapitalOption {
+  id: 'knapp' | 'solide' | 'gross';
+  label: string;
+  /** Eigenes Geld. */
+  own: number;
+  /** Gründerkredit. */
+  loan: number;
 }
 
 export interface BusinessOffer {
@@ -129,195 +622,217 @@ export interface BusinessOffer {
   cost: number;
   eligible: boolean;
   reason?: string;
-  /** Chance, nach fünf Jahren noch im Geschäft zu sein (Prozent), siehe survivalChance(). */
+  /** Chance, nach fünf Jahren noch im Geschäft zu sein (Prozent), mit der kleinsten möglichen Kapitalausstattung. */
   survival: number;
+  options: (CapitalOption & { survival: number; affordable: boolean })[];
 }
 
-/** Startqualität aus Werten, für Angebote und Gründung. */
-function startQuality(state: GameState, def: BusinessDef): number {
+export function startQuality(state: GameState, def: BusinessDef, content?: LifeContent): number {
   const st = state.character.stats;
-  const skill = def.qualificationsAny ? 10 : 0;
-  return clamp(20 + st.smarts * 0.3 + st.happiness * 0.1 + st.looks * 0.05 + skill, 10, 75);
+  const skill = def.qualificationsAny ? 8 : 0;
+  // Wer in der Branche gearbeitet oder schon gegründet hat, startet besser (bis +12).
+  const exp = content ? Math.min(12, sectorYears(state, content, def.sector) * 1.2) : 0;
+  return clamp(22 + st.smarts * 0.28 + st.happiness * 0.08 + st.looks * 0.04 + skill + exp, 10, 80);
+}
+
+/** Jahre in einer Branche: Jobs zählen voll, eigene Firmen auch. */
+export function sectorYears(state: GameState, content: LifeContent, sector: string): number {
+  const l = life(state);
+  let years = 0;
+  for (const e of l.career) if (jobDef(content, e.id)?.sector === sector) years += e.toAge - e.fromAge;
+  if (l.job && jobDef(content, l.job.id)?.sector === sector) years += state.character.age - l.job.sinceAge;
+  for (const r of businessHistory(state)) if (r.sector === sector) years += r.toAge - r.fromAge;
+  const b = currentBusiness(state);
+  if (b && b.sector === sector) years += state.character.age - b.foundedAge;
+  return years;
+}
+
+export function newBusiness(state: GameState, def: BusinessDef, cash: number, loan: number, name?: string, content?: LifeContent, fit?: number): Business {
+  const { k } = localFactors(state);
+  const q = Math.round(startQuality(state, def, content));
+  const b: Business = {
+    id: def.id,
+    sector: def.sector,
+    name: name?.trim() || def.name,
+    emoji: def.emoji,
+    foundedAge: state.character.age,
+    invested: cash - loan + def.startCost * k,
+    quality: q,
+    brand: 18,
+    morale: 62,
+    staff: def.startStaff,
+    reach: 1,
+    fit: fit ?? 1,
+    cash,
+    debt: loan,
+    rate: loan > 0 ? 0.05 : 0,
+    ownership: 1,
+    investors: [],
+    team: [],
+    plan: defaultPlan(def),
+    lastRevenue: 0,
+    growth: 0,
+    lastProfit: 0,
+    avgProfit: 0,
+    profits: [],
+    years: [],
+    valuation: 0,
+    utilization: 1,
+    lossCarry: 0,
+    rounds: [],
+    v: 2,
+  };
+  b.valuation = valuationOf(def, b, k);
+  return b;
+}
+
+/** Marktresonanz würfeln: lokal um 0,9 (sd 0,35), skalierbar meist schwach, selten ein Volltreffer (Median 0,6, über 1 bei etwa jeder fünften). */
+export function rollFit(def: BusinessDef, rng: Rng): number {
+  const g = gauss(rng);
+  return Math.round(clamp(def.scalable ? Math.exp(0.65 * g - 0.5) : Math.exp(0.35 * g - 0.1), 0.2, 4) * 100) / 100;
+}
+
+export function fitLabel(fit: number, scalable?: boolean): { label: string; emoji: string } {
+  const f = scalable ? fit / 0.6 : fit;
+  if (f < 0.75) return { label: 'Schwach', emoji: '🥶' };
+  if (f < 1.1) return { label: 'Ordentlich', emoji: '🙂' };
+  if (f < 1.5) return { label: 'Gut', emoji: '😃' };
+  return { label: 'Begeistert', emoji: '🤩' };
+}
+
+/** Chance, nach `years` Jahren noch im Geschäft zu sein, mit Standardplan. Simuliert mit simulateYear(). */
+export function survivalChance(state: GameState, def: BusinessDef, years = 5, runs = 200, own?: number, loan = 0, content?: LifeContent): number {
+  const { k, kw } = localFactors(state);
+  const cost = def.startCost * k;
+  const ownMoney = own ?? cost;
+  const works = !life(state).job;
+  const rng = new Rng(seedFor(state, def.id + 's'));
+  let alive = 0;
+  for (let r = 0; r < runs; r++) {
+    const b = newBusiness(state, def, ownMoney + loan - cost, loan, undefined, content, rollFit(def, rng));
+    let money = Math.max(0, state.character.money - ownMoney);
+    let ok = true;
+    for (let y = 0; y < years && ok; y++) {
+      simulateYear(b, { def, k, kw, works, absent: !works, smarts: state.character.stats.smarts, m: MARKET_MEAN + MARKET_SD * gauss(rng) }, rng);
+      b.profits.push([y, b.lastProfit]);
+      const c = coverCash(def, b, k, money);
+      money -= c.fromOwner;
+      ok = c.ok;
+    }
+    if (ok) alive++;
+  }
+  return percent(alive / runs);
+}
+
+export function capitalOptions(state: GameState, def: BusinessDef): CapitalOption[] {
+  const { k } = localFactors(state);
+  const cost = Math.round(def.startCost * k);
+  const money = Math.max(0, state.character.money);
+  const loanMax = cost;
+  return [
+    { id: 'knapp', label: 'Knapp', own: cost, loan: 0 },
+    { id: 'solide', label: 'Solide', own: Math.round(cost * 1.6), loan: 0 },
+    { id: 'gross', label: 'Mit Polster', own: Math.round(cost * 2.5), loan: 0 },
+    // Mit Gründerkredit: Wer nicht genug hat, leiht bis zu den Startkosten.
+    ...(money < cost && money >= cost * 0.3 ? [{ id: 'knapp' as const, label: 'Mit Gründerkredit', own: Math.round(money), loan: Math.min(loanMax, Math.round(cost * 1.3 - money)) }] : []),
+  ];
 }
 
 export function businessOffers(state: GameState, content: LifeContent): BusinessOffer[] {
   const ch = state.character;
   const own = currentBusiness(state);
-  return content.assets.businesses.map((def) => {
-    const cost = world.localPrice(state, def.startCost);
+  const { k } = localFactors(state);
+  return businessTypes(content).map((def) => {
+    const cost = Math.round(def.startCost * k);
     let reason: string | undefined;
     if (ch.age < 18) reason = 'Ab 18.';
     else if (hasFlag(state, 'inHaft')) reason = 'Nicht in Haft.';
     else if (own) reason = 'Du hast schon eine Firma.';
     else if (def.minSmarts && ch.stats.smarts < def.minSmarts) reason = `Braucht mehr Köpfchen (Intelligenz ${def.minSmarts}).`;
-    else if (def.qualificationsAny && !meetsQualification(state, { qualificationsAny: def.qualificationsAny })) reason = 'Braucht eine abgeschlossene Ausbildung.';
-    else if (ch.money < cost) reason = `Du brauchst ${formatMoney(cost, state)} Startkapital.`;
-    const survival = survivalChance(state, def);
-    return { def, cost, eligible: !reason, reason, survival };
+    else if (def.qualificationsAny && !meetsQualification(state, { qualificationsAny: def.qualificationsAny })) reason = 'Braucht einen passenden Abschluss.';
+    else if (def.flagsAll && !def.flagsAll.every((f) => ch.flags.includes(f))) reason = def.flagsAll.includes('fuehrerschein') ? 'Braucht einen Führerschein.' : 'Voraussetzung fehlt.';
+    const raw = capitalOptions(state, def).map((o) => ({ ...o, affordable: ch.money >= o.own, survival: 0 }));
+    if (!reason && !raw.some((o) => o.affordable)) reason = `Du brauchst ${formatMoney(cost, state)} Startkapital (oder ein Drittel davon für einen Gründerkredit).`;
+    // Chancen nur für das, was man auch wählen kann (spart Rechenzeit).
+    const options = raw.map((o) => (reason || !o.affordable ? o : { ...o, survival: survivalChance(state, def, 5, 120, o.own, o.loan, content) }));
+    const first = options.find((o) => o.affordable && o.survival > 0) ?? options[0];
+    const survival = first.survival || survivalChance(state, def, 5, 120, first.own, first.loan, content);
+    return { def, cost, eligible: !reason, reason, survival, options };
   });
 }
 
-export function foundBusiness(state: GameState, content: LifeContent, id: string) {
-  const offer = businessOffers(state, content).find((o) => o.def.id === id);
-  if (!offer) throw new Error(`Unbekannte Firma "${id}".`);
-  if (!offer.eligible) return { state, success: false, text: offer.reason ?? 'Nicht möglich.' };
-  const next = clone(state);
-  const def = offer.def;
-  next.character.money -= offer.cost;
-  (life(next) as { business?: Business | null }).business = {
-    id: def.id,
-    name: def.name,
-    emoji: def.emoji,
-    foundedAge: next.character.age,
-    invested: offer.cost,
-    quality: Math.round(startQuality(next, def)),
-    scale: 1,
-    lastProfit: 0,
-    avgProfit: 0,
-    profits: [],
-    traction: def.startup ? 5 : undefined,
-  };
-  setFlag(next, 'gruender', true);
-  addStat(next, 'happiness', 5);
-  const text = `${def.emoji} Du gründest: ${def.name}! Startkapital ${formatMoney(offer.cost, next)}.`;
-  log(next, text);
-  return { state: next, success: true, text };
+// ---------------------------------------------------------------------------
+// Altdaten und Lebensalter
+
+/** Bringt eine Firma aus älteren Spielständen auf das neue Modell. Verändert b. */
+export function migrateBusiness(state: GameState, def: BusinessDef, b: Business) {
+  if (b.v === 2) return;
+  const { k } = localFactors(state);
+  const scale = b.scale ?? 1;
+  b.sector ??= def.sector;
+  b.brand ??= clamp(Math.round(b.quality * 0.6), 5, 80);
+  b.morale ??= 60;
+  b.fit ??= 1;
+  b.staff ??= Math.round(def.startStaff * scale);
+  b.reach ??= def.scalable ? 1 + (b.traction ?? 0) / 8 : Math.max(1, Math.round(scale));
+  b.cash ??= Math.max(0, Math.round(b.avgProfit * 0.5));
+  b.debt ??= 0;
+  b.rate ??= 0;
+  b.ownership ??= 1;
+  b.investors ??= [];
+  b.team ??= [];
+  b.plan ??= defaultPlan(def);
+  b.lastRevenue ??= Math.round(baseDemand(def, b) * k);
+  b.growth ??= 0;
+  b.years ??= [];
+  b.utilization ??= 1;
+  b.lossCarry ??= 0;
+  b.rounds ??= [];
+  b.v = 2;
+  b.valuation = valuationOf(def, b, k);
 }
 
-export type BusinessAction = 'einsatz' | 'werbung' | 'expandieren' | 'verkaufen' | 'schliessen';
-
-export interface BusinessActionInfo {
-  id: BusinessAction;
-  label: string;
-  hint: string;
-  cost?: number;
-  /** Erfolgschance in Prozent, wenn es eine gibt. */
-  chance?: number;
-  enabled: boolean;
+/** Alle Altersangaben verschieben (z. B. beim Erben auf das Alter des Kindes). */
+export function shiftBusinessAges(b: Business, delta: number) {
+  b.foundedAge += delta;
+  b.profits = b.profits.map(([a, p]) => [a + delta, p]);
+  b.years = (b.years ?? []).map(([a, ...rest]) => [a + delta, ...rest] as BizYear);
+  for (const i of b.investors ?? []) i.age += delta;
+  for (const p of b.team ?? []) p.sinceAge += delta;
+  if (b.lastRoundAge !== undefined) b.lastRoundAge += delta;
+  if (b.listed) b.listed.ipoAge += delta;
+  if (b.promptAges) for (const key of Object.keys(b.promptAges)) b.promptAges[key] += delta;
 }
 
-export function businessActions(state: GameState, content: LifeContent): BusinessActionInfo[] {
-  const b = currentBusiness(state);
-  if (!b) return [];
-  const def = businessDef(content, b.id)!;
-  const l = life(state);
-  const done = (id: string) => l.actionsThisYear.includes(`firma:${id}`);
-  const money = state.character.money;
-  const ad = Math.round(world.localPrice(state, def.startCost) * 0.1 * b.scale);
-  const grow = Math.round(world.localPrice(state, def.startCost) * 0.8 * b.scale);
-  const value = businessValue(state);
-  return [
-    { id: 'einsatz', label: '💪 Voll reinhängen', hint: 'Qualität rauf, kostet Kraft', enabled: !done('einsatz') },
-    { id: 'werbung', label: '📣 Werbung', hint: `Kostet ${formatMoney(ad, state)}`, cost: ad, chance: 65, enabled: !done('werbung') && money >= ad },
-    { id: 'expandieren', label: '🏗️ Expandieren', hint: `Kostet ${formatMoney(grow, state)}, Gewinn und Risiko ×1,5`, cost: grow, chance: percent(clamp(b.quality / 100 + 0.1, 0.1, 0.9)), enabled: !done('expandieren') && money >= grow && b.lastProfit > 0 && !def.startup },
-    { id: 'verkaufen', label: '🤝 Verkaufen', hint: value > 0 ? `Bringt etwa ${formatMoney(value, state)}` : 'Gerade will niemand kaufen', enabled: value > 0 },
-    { id: 'schliessen', label: '🚪 Schließen', hint: 'Restwert etwa 10 % des Startkapitals', enabled: true },
-  ];
-}
-
-export function businessAction(state: GameState, content: LifeContent, action: BusinessAction) {
-  const info = businessActions(state, content).find((a) => a.id === action);
-  if (!info) throw new Error('Du hast keine Firma.');
-  if (!info.enabled) return { state, success: false, text: 'Gerade nicht möglich.' };
-  const next = clone(state);
-  const b = currentBusiness(next)!;
-  const def = businessDef(content, b.id)!;
-  const l = life(next) as { business?: Business | null };
-  if (action !== 'verkaufen' && action !== 'schliessen' && !useYearlySlot(next, `firma:${action}`)) return { state, success: false, text: 'Dieses Jahr schon gemacht.' };
-  let text = '';
-  let success = true;
-  switch (action) {
-    case 'einsatz': {
-      const gain = 4 + Math.round(next.character.stats.smarts / 20);
-      b.quality = clamp(b.quality + gain, 0, 100);
-      if (b.traction !== undefined) b.traction = clamp(b.traction + 3, 0, 100);
-      addStat(next, 'health', -2);
-      addStat(next, 'happiness', -1);
-      text = `${b.emoji} Nächte durchgearbeitet. Qualität +${gain}.`;
-      break;
-    }
-    case 'werbung': {
-      next.character.money -= info.cost!;
-      const hit = withRng(next, (x) => x.chance(0.65));
-      const gain = hit ? 8 : 1;
-      b.quality = clamp(b.quality + gain, 0, 100);
-      if (b.traction !== undefined) b.traction = clamp(b.traction + (hit ? 6 : 1), 0, 100);
-      success = hit;
-      text = hit ? `📣 Die Kampagne zündet! Mehr Kundschaft (Qualität +${gain}).` : '📣 Die Werbung verpufft. Kaum jemand hat sie bemerkt.';
-      break;
-    }
-    case 'expandieren': {
-      next.character.money -= info.cost!;
-      b.invested += info.cost!;
-      const ok = withRng(next, (x) => x.chance((info.chance ?? 50) / 100));
-      b.scale = Math.round((b.scale + 0.5) * 10) / 10;
-      b.quality = clamp(b.quality + (ok ? 2 : -12), 0, 100);
-      success = ok;
-      text = ok ? `🏗️ Zweiter Standort eröffnet. Alles läuft rund.` : `🏗️ Expansion mit Wachstumsschmerzen: Personal fehlt, Qualität leidet.`;
-      break;
-    }
-    case 'verkaufen': {
-      const value = businessValue(next);
-      const gain = Math.max(0, value - b.invested);
-      const tax = Math.round(gain * 0.25);
-      next.character.money += value - tax;
-      l.business = null;
-      addStat(next, 'happiness', value > b.invested ? 8 : 2);
-      if (value >= world.localPrice(next, 1_000_000)) setFlag(next, 'firmaVerkauftMillion', true);
-      text = `🤝 ${b.name} verkauft für ${formatMoney(value, next)}${tax > 0 ? ` (Steuer ${formatMoney(tax, next)})` : ''}.`;
-      break;
-    }
-    case 'schliessen': {
-      const rest = Math.round(world.localPrice(next, def.startCost) * 0.1);
-      next.character.money += rest;
-      l.business = null;
-      addStat(next, 'happiness', -4);
-      text = `🚪 Du schließt ${b.name}. Aus dem Inventar bleiben ${formatMoney(rest, next)}.`;
-      break;
-    }
-  }
-  log(next, text);
-  return { state: next, success, text };
-}
-
-/**
- * Einmal im Jahr: Gewinn oder Verlust, Qualität driftet, Pleite möglich. Verändert state direkt.
- * Gibt den Gewinn zurück (positiv wird in finance.ts als Einkommen versteuert, negativ ist schon abgebucht).
- */
-export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, age: number): number {
-  const l = life(state) as { business?: Business | null; job?: unknown };
+/** Firma beenden und in der Firmengeschichte vermerken. Verändert state. */
+export function endBusiness(state: GameState, outcome: BusinessRecord['outcome'], payout?: number) {
+  const l = life(state) as { business?: Business | null; businessHistory?: BusinessRecord[] };
   const b = l.business;
-  if (!b) return 0;
-  const def = businessDef(content, b.id);
-  if (!def) return 0;
-  if (hasFlag(state, 'inHaft')) {
-    b.quality = clamp(b.quality - 15, 0, 100);
-  }
-  // Nebenher oder Vollzeit?
-  const sideline = !!l.job;
-  const m = peekMarket(state)?.lastMarket ?? MARKET_MEAN;
-  const profit = step(def, b, base(state, def, b), sideline, m, rng);
+  if (!b) return;
+  (l.businessHistory ??= []).push({
+    id: b.id,
+    name: b.name,
+    emoji: b.emoji,
+    sector: b.sector ?? '',
+    fromAge: b.foundedAge,
+    toAge: state.character.age,
+    outcome,
+    peakValue: Math.round(Math.max(b.peakValue ?? 0, b.valuation * b.ownership)),
+    peakStaff: Math.max(b.peakStaff ?? 0, b.staff + b.team.length),
+    ...(payout !== undefined ? { payout: Math.round(payout) } : {}),
+  });
+  l.business = null;
+}
 
-  b.lastProfit = profit;
-  b.avgProfit = Math.round(b.profits.length ? b.avgProfit * 0.6 + profit * 0.4 : profit);
-  b.profits.push([age, profit]);
-  if (b.profits.length > 80) b.profits.shift();
+export function businessLog(state: GameState, b: Business, text: string, age?: number) {
+  log(state, text.replace(/\{firma\}/g, b.name), age);
+}
 
-  addStat(state, 'happiness', profit > 0 ? 1 : -2);
-  if (!sideline) addStat(state, 'health', -1);
+export function marketReturn(state: GameState): number {
+  return peekMarket(state)?.lastMarket ?? MARKET_MEAN;
+}
 
-  if (profit < 0) state.character.money += profit;
-
-  // Pleite: tiefer im Minus als das Startkapital, oder Qualität am Boden und Verlust.
-  const cost = world.localPrice(state, def.startCost);
-  if (isBankrupt(state.character.money, cost, b.quality, profit)) {
-    log(state, `💸 ${b.name} ist pleite. Du musst Insolvenz anmelden.`, age);
-    l.business = null;
-    setFlag(state, 'firmaPleite', true);
-    addStat(state, 'happiness', -12);
-    return 0;
-  }
-  if (profit > 0 && b.profits.length === 1) log(state, `${b.emoji} Erstes Geschäftsjahr mit Gewinn: ${formatMoney(profit, state)}.`, age);
-  if (profit < 0 && b.profits.length === 1) log(state, `${b.emoji} Erstes Geschäftsjahr: ${formatMoney(-profit, state)} Verlust. Anfangen ist teuer.`, age);
-  return Math.max(0, profit);
+/** Chance einer Normalverteilung, dass x > 0 (für schnelle Anzeigen ohne Simulation). */
+export function chanceAbove(mean: number, sd: number): number {
+  return percent(normCdf(mean / Math.max(1, sd)));
 }

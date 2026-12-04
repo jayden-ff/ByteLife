@@ -5,6 +5,7 @@ import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 import { sentence } from './crime';
+import { closePitch } from './business-finance';
 
 /*
  * Szenen: kleine interaktive Situationen mit mehreren Fragen hintereinander, z. B. ein Bewerbungsgespräch.
@@ -19,7 +20,7 @@ import { sentence } from './crime';
  *   dem bisherigen Sofortergebnis, damit die Balance gleich bleibt. Gute Antworten heben sie deutlich.
  */
 
-export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape';
+export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch';
 
 type Range = { min?: number; max?: number };
 
@@ -186,6 +187,12 @@ interface KindDef {
 }
 
 const KINDS: Record<SceneKind, KindDef> = {
+  pitch: {
+    label: 'Chance auf den Deal',
+    // Gleiche Formel wie pitchChance (business-finance.ts): Grundchance der Runde und Firmenbonus stehen im Kontext.
+    chance: (_s, sc, perf) => clamp(ctxNum(sc, 'base') * (0.3 + 1.4 * perf) + ctxNum(sc, 'firmBonus') + ctxNum(sc, 'bonus'), 0.03, 0.95),
+    finish: (state, content, sc, perf, rng) => closePitch(state, content, sc.ctx, perf, rng),
+  },
   interview: {
     label: 'Chance auf Zusage',
     chance: (_s, sc, perf) => clamp(ctxNum(sc, 'base') * (0.3 + 1.4 * perf) + ctxNum(sc, 'bonus'), 0.02, 0.97),
@@ -383,8 +390,10 @@ function sceneText(state: GameState, sc: SceneState, text: string): string {
   const t = text
     .replace(/\{sprecher\}/g, String(sc.ctx.speaker ?? 'Jemand'))
     .replace(/\{stelle\}/g, String(sc.ctx.title ?? 'die Stelle'))
-    .replace(/\{firma\}/g, String(sc.ctx.employer ?? life(state).job?.employer ?? 'die Firma'))
-    .replace(/\{tat\}/g, String(sc.ctx.crime ?? 'die Tat'));
+    .replace(/\{firma\}/g, String(sc.ctx.employer ?? sc.ctx.firma ?? life(state).job?.employer ?? 'die Firma'))
+    .replace(/\{tat\}/g, String(sc.ctx.crime ?? 'die Tat'))
+    .replace(/\{investor\}/g, String(sc.ctx.investor ?? 'die Investoren'))
+    .replace(/\{runde\}/g, String(sc.ctx.roundName ?? 'die Runde'));
   return formatLifeText(typeof sc.ctx.personId === 'string' ? { ...state, subjectId: sc.ctx.personId } : state, t);
 }
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { answerMarketPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView } from '../life';
+import { answerBusinessPrompt, answerMarketPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView } from '../life';
 import { createTranslator } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
@@ -41,7 +41,8 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
   const afterSchool = character.alive && life(game.state).decision === 'nachDerSchule';
   const scene = sceneView(game.state, game.content);
   const prompt = character.alive && !open && !afterSchool && !scene ? marketPrompt(game.state) : null;
-  const blocked = !!open || afterSchool || !!prompt || !!scene;
+  const bizPrompt = character.alive && !open && !afterSchool && !scene && !prompt ? businessPrompt(game.state) : null;
+  const blocked = !!open || afterSchool || !!prompt || !!bizPrompt || !!scene;
   // Chancen je Antwort aus den Gewichten der Ausgänge (nur wo wirklich Zufall drin ist).
   const eventChoices = open?.choices.map((c) => {
     const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
@@ -134,6 +135,16 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
             choices={prompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
             chanceLabel=""
             onChoose={(i) => game.run((s) => answerMarketPrompt(s, game.content, i))}
+          />
+        )}
+        {bizPrompt && (
+          <DecisionSheet
+            title={bizPrompt.title}
+            text={bizPrompt.text}
+            emoji={bizPrompt.emoji}
+            choices={bizPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
+            chanceLabel=""
+            onChoose={(i) => game.run((s) => answerBusinessPrompt(s, game.content, i))}
           />
         )}
         {!open && afterSchool && (

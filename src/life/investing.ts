@@ -1,6 +1,6 @@
 import type { GameState, Rng } from '../core';
 import { assets, investmentDef, sellFrom, yearAssets, yearSavingsPlan } from './assets';
-import { yearBusiness } from './business';
+import { yearBusiness } from './business-year';
 import { yearFinance } from './finance';
 import { yearMarket } from './market';
 import { yearPrompts } from './prompts';

@@ -112,6 +112,8 @@ export interface LifeContent {
   jobCategories?: { id: string; name: string; emoji: string; sectors: string[] }[];
   /** Interaktive Szenen (scenes.json). */
   scenes?: import('./scenes').SceneDef[];
+  /** Firmenarten, Finanzierungsrunden, Rollen und Firmen-Ereignisse (business.json, events-business.json). */
+  business?: import('./business').BusinessContent;
   names: { firstNames: { female: string[]; male: string[] }; lastNames: string[]; cities: string[] };
 }
 
@@ -197,6 +199,8 @@ export interface LifeData {
   market?: import('./market').MarketData;
   /** Eigene Firma (src/life/business.ts). */
   business?: import('./business').Business | null;
+  /** Frühere eigene Firmen (für Jobvorschläge, Erfolge und die Familienchronik). */
+  businessHistory?: import('./business').BusinessRecord[];
   /** Jahresverlauf für Graphen (src/life/history.ts). */
   history?: import('./history').HistoryEntry[];
 }

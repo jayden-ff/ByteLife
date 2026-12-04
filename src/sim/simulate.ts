@@ -28,6 +28,10 @@ import {
   foundBusiness,
   businessActions,
   businessAction,
+  businessPrompt,
+  answerBusinessPrompt,
+  roundOffers,
+  startPitch,
   marketPrompt,
   answerMarketPrompt,
   jobOffers,
@@ -80,6 +84,8 @@ export interface LifeStats {
   events: string[];
   founded: boolean;
   bankrupt: boolean;
+  ipo: boolean;
+  exitMillion: boolean;
 }
 
 /** Nach der Schule: Studium, wenn eine Hochschule zusagt (bevorzugt die beste erreichbare), sonst Ausbildung, sonst arbeiten. */
@@ -210,6 +216,9 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
       }
       if (currentBusiness(s)) {
         for (const a of businessActions(s, content).filter((x) => x.enabled && (x.id === 'einsatz' || x.id === 'werbung'))) try_(() => businessAction(s, content, a.id).state);
+        // Investoren: wer kann, pitcht ab und zu (Antworten wie ein guter Spieler).
+        const round = roundOffers(s, content).find((o) => o.eligible);
+        if (round && bot.chance(0.5)) try_(() => autoScene(startPitch(s, content, round.round.id).state, content, 'best'));
       }
 
       // Gelegentlich Glücksspiel oder eine kleine Tat (realistische Mischung von Spielern).
@@ -222,6 +231,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     s = lifeAgeUp(s, catalog, content).state;
     const mp = marketPrompt(s);
     if (mp && policy === 'aktiv') s = answerMarketPrompt(s, content, bot.int(0, mp.options.length - 1)).state;
+    const bp = businessPrompt(s);
+    if (bp && policy === 'aktiv') s = answerBusinessPrompt(s, content, bot.int(0, bp.options.length - 1)).state;
     const open = pendingChoices(s, catalog);
     if (open) {
       s = choose(s, catalog, bot.pick(open.choices).index).state;
@@ -252,6 +263,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     events: [...new Set(s.character.log.filter((e) => e.eventId).map((e) => e.eventId!))],
     founded: s.character.flags.includes('gruender'),
     bankrupt: s.character.flags.includes('firmaPleite'),
+    ipo: s.character.flags.includes('boersengang'),
+    exitMillion: s.character.flags.includes('firmaVerkauftMillion'),
   };
   return { state: s, stats };
 }
@@ -293,6 +306,11 @@ export interface Report {
   neverSeen: string[];
   founders: number;
   founderBankrupt: number;
+  /** Mittleres Vermögen beim Tod: Gründer gegen alle anderen. */
+  founderNetWorthP50: number;
+  othersNetWorthP50: number;
+  ipo: number;
+  exitMillion: number;
 }
 
 export function runSimulation(n: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv', firstSeed = 1): Report {
@@ -320,6 +338,10 @@ export function runSimulation(n: number, catalog: EventCatalog, content: LifeCon
     neverSeen: catalog.list.map((e) => e.id).filter((id) => !seen.has(id)),
     founders: share(lives.map((l) => l.founded)),
     founderBankrupt: share(lives.filter((l) => l.founded).map((l) => l.bankrupt)),
+    founderNetWorthP50: quantile(lives.filter((l) => l.founded).map((l) => l.netWorth), 0.5),
+    othersNetWorthP50: quantile(lives.filter((l) => !l.founded).map((l) => l.netWorth), 0.5),
+    ipo: share(lives.map((l) => l.ipo)),
+    exitMillion: share(lives.map((l) => l.exitMillion)),
   };
 }
 

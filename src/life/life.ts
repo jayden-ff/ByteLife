@@ -9,6 +9,7 @@ import { yearGambling } from './casino';
 import { yearPrison } from './crime';
 import { recordHistory } from './history';
 import { yearInvesting } from './investing';
+import { yearHeadhunter } from './branch';
 import { yearHealth } from './health';
 import { yearHobbies } from './hobbies';
 import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
@@ -208,6 +209,7 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   const gross = workYear(state, content, rng, age);
   if (!l.retired && age >= RETIREMENT_AGE) startRetirement(state);
   yearInvesting(state, content, rng, age, gross);
+  yearHeadhunter(state, content, rng, age);
   yearPeople(state, content, rng, age);
   yearDynasty(state, age);
   yearHobbies(state, content, rng);

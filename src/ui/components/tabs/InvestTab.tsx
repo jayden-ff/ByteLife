@@ -2,28 +2,19 @@ import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
 import {
   assetOdds,
-  businessAction,
-  businessActions,
-  businessDef,
-  businessOffers,
-  businessValue,
-  currentBusiness,
   depotSeries,
-  expectedProfit,
   formatMoney,
-  foundBusiness,
   invest,
   life,
   PHASES,
   peekMarket,
   phaseOutlook,
-  profitChance,
   saleQuote,
   setSavingsPlan,
   withdraw,
   type InvestmentKind,
 } from '../../../life';
-import { BarChart, ChanceBar, LineChart, RiskDots } from '../charts/LineChart';
+import { ChanceBar, LineChart, RiskDots } from '../charts/LineChart';
 
 const GROUPS: { id: string; label: string; kinds: InvestmentKind[] }[] = [
   { id: 'sicher', label: '🛡️ Sicher', kinds: ['cash', 'bond', 'gold'] },
@@ -167,76 +158,7 @@ export function InvestTab({ game }: { game: Game }) {
         {m?.plan && <p className="muted small">🔁 Dein Sparplan legt jedes Jahr {fmt(m.plan.amount)} in {def(m.plan.id)?.name} an, wenn genug auf dem Konto ist.</p>}
       </section>
 
-      <BusinessSection game={game} />
+      <p className="muted small activity-section">🏢 Deine eigene Firma findest du im Reiter Firma.</p>
     </>
-  );
-}
-
-function BusinessSection({ game }: { game: Game }) {
-  const { state, content } = game;
-  const b = currentBusiness(state);
-  const fmt = (v: number) => formatMoney(v, state);
-
-  if (b) {
-    const def = businessDef(content, b.id)!;
-    const chance = profitChance(state, def, b);
-    const expected = expectedProfit(state, def, b);
-    return (
-      <section className="activity-section">
-        <h3 className="section-title">🏢 Deine Firma</h3>
-        <div className="person">
-          <div className="person-head">
-            <span className="job-emoji" aria-hidden="true">{b.emoji}</span>
-            <span className="job-info">
-              <span className="job-title">{b.name}{b.scale > 1 ? ` · ${b.scale.toLocaleString('de-DE')}× Größe` : ''}</span>
-              <span className="muted small">Seit {state.character.age - b.foundedAge} J. · Wert etwa {fmt(businessValue(state))}{life(state).job ? ' · nebenher' : ''}</span>
-              <span className="muted small">Qualität {Math.round(b.quality)}{b.traction !== undefined ? ` · Traktion ${Math.round(b.traction)}` : ''}</span>
-              <span className="bond" aria-label={`Qualität ${Math.round(b.quality)} von 100`}><span style={{ transform: `scaleX(${b.quality / 100})` }} /></span>
-            </span>
-          </div>
-          {b.profits.length > 0 && <BarChart labels={b.profits.map((x) => x[0])} values={b.profits.map((x) => x[1])} format={(v) => (v >= 0 ? `Gewinn ${fmt(v)}` : `Verlust ${fmt(-v)}`)} label="Gewinn je Jahr" />}
-          <ChanceBar percent={chance} label="Gewinn nächstes Jahr" />
-          <p className="muted small">Erwartet: {expected >= 0 ? `etwa ${fmt(expected)} Gewinn` : `etwa ${fmt(-expected)} Verlust`}{life(state).job ? '. Neben dem Job bleibt wenig Zeit, die Qualität sinkt.' : '.'}</p>
-          <div className="chip-row">
-            {businessActions(state, content).map((a) => (
-              <button
-                key={a.id}
-                type="button"
-                className={`btn btn-small ${a.id === 'schliessen' ? 'btn-ghost btn-danger' : a.id === 'verkaufen' ? 'btn-ghost' : 'btn-secondary'}`}
-                disabled={!a.enabled}
-                title={a.hint}
-                onClick={() => game.run((s) => businessAction(s, content, a.id))}
-              >
-                {a.label}{a.chance !== undefined ? ` · ${a.chance} %` : ''}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  const offers = businessOffers(state, content);
-  return (
-    <section className="activity-section">
-      <h3 className="section-title">🏢 Firma gründen</h3>
-      <ul className="job-list">
-        {offers.map((o) => (
-          <li key={o.def.id} className="person">
-            <div className="person-head">
-              <span className="job-emoji" aria-hidden="true">{o.def.emoji}</span>
-              <span className="job-info">
-                <span className="job-title">{o.def.name} · {fmt(o.cost)}</span>
-                <span className="muted small">{o.eligible ? o.def.desc : o.reason}</span>
-              </span>
-            </div>
-            <ChanceBar percent={o.survival} label="Nach 5 Jahren noch da" />
-            <div className="chip-row">
-              <button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => foundBusiness(s, content, o.def.id))}>Gründen</button>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

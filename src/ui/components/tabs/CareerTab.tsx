@@ -15,7 +15,7 @@ import {
   sideJobOffers,
   takeSideJob,
   WORK_MIN_AGE,
-  workHard, formatMoney } from '../../../life';
+  workHard, formatMoney, branchExperience } from '../../../life';
 import { useT } from '../../../i18n/useT';
 
 /** Job, Aufstieg, Nebenjob und Bewerbungen. */
@@ -37,10 +37,16 @@ export function CareerTab({ game }: { game: Game }) {
     const list = offers.filter((o) => c.sectors.includes(o.job.sector));
     return { ...c, list, open: list.filter((o) => o.eligible).length };
   });
+  // Branchen, in denen du gearbeitet oder eine Firma geführt hast.
+  const branches = age >= WORK_MIN_AGE ? branchExperience(state, content) : [];
+  const branchYears = new Map(branches.map((b) => [b.sector, b.years]));
+  const branchList = offers.filter((o) => branchYears.has(o.job.sector));
   const current = categories.find((c) => c.id === cat);
-  const shown = current
-    ? [...current.list].sort((a, b) => Number(b.eligible) - Number(a.eligible) || b.chance - a.chance)
-    : [...eligible].sort((a, b) => b.salary - a.salary);
+  const shown = cat === 'branche'
+    ? [...branchList].sort((a, b) => Number(b.eligible) - Number(a.eligible) || (branchYears.get(b.job.sector) ?? 0) - (branchYears.get(a.job.sector) ?? 0) || b.chance - a.chance)
+    : current
+      ? [...current.list].sort((a, b) => Number(b.eligible) - Number(a.eligible) || b.chance - a.chance)
+      : [...eligible].sort((a, b) => b.salary - a.salary);
   const pending = l.offers ?? [];
   const sideJobs = !job && age >= 13 ? sideJobOffers(state, content).filter((o) => o.eligible) : [];
 
@@ -140,6 +146,11 @@ export function CareerTab({ game }: { game: Game }) {
               <button type="button" role="tab" aria-selected={cat === 'passend'} className={`btn tab${cat === 'passend' ? ' is-active' : ''}`} onClick={() => setCat('passend')}>
                 ✅ Passt ({eligible.length})
               </button>
+              {branchList.length > 0 && (
+                <button type="button" role="tab" aria-selected={cat === 'branche'} className={`btn tab${cat === 'branche' ? ' is-active' : ''}`} onClick={() => setCat('branche')}>
+                  ⭐ Deine Branche <span className="tab-count">{branchList.filter((o) => o.eligible).length}/{branchList.length}</span>
+                </button>
+              )}
               {categories.map((c) => (
                 <button key={c.id} type="button" role="tab" aria-selected={cat === c.id} className={`btn tab${cat === c.id ? ' is-active' : ''}`} onClick={() => setCat(c.id)}>
                   {c.emoji} {c.name} <span className="tab-count">{c.open}/{c.list.length}</span>
@@ -157,6 +168,7 @@ export function CareerTab({ game }: { game: Game }) {
                       {j.levels.length > 1 ? ` · bis ${formatMoney(levelSalary(state, j, j.levels.length - 1), state)}` : ''}
                       {j.talent ? ' · Talent' : ''}
                     </span>
+                    {branchYears.has(j.sector) && <span className="muted small">⭐ {Math.round(branchYears.get(j.sector)!)} J. Erfahrung in der Branche{branches.find((b) => b.sector === j.sector)?.founder ? ' (auch als Chef)' : ''}</span>}
                     {ok ? (
                       <span className="muted small"><span className={`scene-badge ${chance >= 0.6 ? 'is-good' : chance >= 0.3 ? 'is-mid' : 'is-bad'}`}>🎲 {Math.round(chance * 100)} %</span> Chance, mit Gespräch</span>
                     ) : (
@@ -169,6 +181,7 @@ export function CareerTab({ game }: { game: Game }) {
                 </li>
               ))}
             </ul>
+            {cat === 'branche' && <p className="muted small">Erfahrung aus Jobs und eigenen Firmen zählt bei der Bewerbung: bessere Chance und höhere Einstiegsstufe. Headhunter aus diesen Branchen melden sich ab und zu.</p>}
             {shown.length === 0 && <p className="muted small">{cat === 'passend' ? 'Gerade passt kein Job. Schau in die Berufsfelder: Dort steht, was dir noch fehlt.' : 'In diesem Feld gibt es nichts.'}</p>}
             <p className="muted small">Die Chance gilt bei einem durchschnittlichen Gespräch. Gute Antworten im Bewerbungsgespräch heben sie deutlich.</p>
           </>
