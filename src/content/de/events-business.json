@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "_doc": "Firmen-Ereignisse (src/life/business-events.ts). when: Bedingungen an die Firma. amount: {betrag} = max(min, Umsatz × revenue), min in deutschen Euro. Folgen (ok/fail): quality, brand, morale (Punkte), cash (Vielfaches von {betrag}, negativ = zahlen), staffPct (Personal in %), reachPct (Reichweite in %), keyLeaves (eine Schlüsselperson geht), keyLoyalty, happiness, health. chance (0 bis 1) oder check (Wert des Spielers oder der Firma) entscheidet zwischen ok und fail; die Chance wird angezeigt und genau so gewürfelt.",
+  "events": [
+    {
+      "id": "grossauftrag", "emoji": "📋", "title": "Großauftrag", "weight": 1.2,
+      "when": {"notScalable": true},
+      "amount": {"revenue": 0.35, "min": 15000},
+      "text": "Ein Großkunde will {firma} einen riesigen Auftrag geben: {betrag}. Schafft ihr das nicht pünktlich, spricht sich das herum.",
+      "options": [
+        {"label": "💪 Annehmen", "check": {"company": "quality", "min": 45}, "hint": "Hängt an der Qualität", "ok": {"cash": 0.4, "brand": 6, "morale": -3}, "fail": {"brand": -10, "quality": -6, "morale": -8}, "reply": "Geschafft! Der Kunde will mehr. Es bleibt ein schöner Gewinn.", "replyFail": "Termin gerissen. Der Kunde schimpft in der ganzen Branche."},
+        {"label": "🧑‍🤝‍🧑 Annehmen und Aushilfen holen", "check": {"company": "quality", "min": 30}, "hint": "Sicherer, aber weniger Gewinn", "ok": {"cash": 0.15, "brand": 4}, "fail": {"brand": -5, "cash": -0.05}, "reply": "Mit Aushilfen klappt es. Kleiner Gewinn, zufriedener Kunde.", "replyFail": "Die Aushilfen pfuschen. Ihr müsst nachbessern."},
+        {"label": "🙅 Ablehnen", "ok": {}, "reply": "Lieber klein und gut."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "bewertung", "emoji": "⭐", "title": "Ein-Stern-Bewertung", "weight": 1,
+      "when": {"sectors": ["gastro", "handel", "sport", "dienstleistung", "unterhaltung"]},
+      "text": "Jemand schreibt über {firma}: „Schlimmster Laden der Stadt. Nie wieder!“ Die Bewertung wird überall geteilt.",
+      "options": [
+        {"label": "😊 Freundlich antworten", "chance": 0.75, "ok": {"brand": 4}, "fail": {"brand": -2}, "reply": "Deine Antwort kommt super an. Neue Stammkunden!", "replyFail": "Hat leider niemanden interessiert."},
+        {"label": "😤 Bissig zurückschreiben", "chance": 0.25, "ok": {"brand": 12}, "fail": {"brand": -12}, "reply": "Deine Antwort wird zum Meme. Plötzlich wollen alle den frechen Laden sehen!", "replyFail": "Shitstorm. Das ging nach hinten los."},
+        {"label": "🙈 Ignorieren", "ok": {"brand": -4}, "reply": "Ein paar Kunden bleiben weg."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "hygiene", "emoji": "🧑‍🔬", "title": "Kontrolle vom Amt", "weight": 0.9,
+      "when": {"sectors": ["gastro"]},
+      "amount": {"revenue": 0.03, "min": 2000},
+      "text": "Die Lebensmittelkontrolle steht unangemeldet in der Küche von {firma}. Der Kühlschrank ist nicht ganz so kalt, wie er sein sollte.",
+      "options": [
+        {"label": "🧽 Ehrlich sein und sofort nachbessern", "ok": {"cash": -1, "quality": 3}, "reply": "Neue Kühlung, sauberer Bericht. Kostet {betrag}, aber jetzt ist alles top."},
+        {"label": "🗣️ Charmant herausreden", "check": {"stat": "looks", "min": 55}, "ok": {}, "fail": {"cash": -2, "brand": -8}, "reply": "Die Kontrolleurin lächelt und schreibt „geringfügig“.", "replyFail": "Bußgeld und ein Eintrag im Internet. Autsch."}
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "festival", "emoji": "🎪", "title": "Festival-Saison", "weight": 1.4,
+      "when": {"types": ["foodtruck", "event"]},
+      "amount": {"revenue": 0.1, "min": 3000},
+      "text": "Ein großes Festival sucht noch Stände und Partner. Die Standgebühr beträgt {betrag}, aber dort ist richtig was los.",
+      "options": [
+        {"label": "🎶 Dabei sein", "chance": 0.65, "ok": {"cash": 2.5, "brand": 8, "health": -2}, "fail": {"cash": -1, "brand": 1}, "reply": "Drei Tage Ausnahmezustand. Die Kasse ist voll!", "replyFail": "Es regnet drei Tage durch. Kaum jemand kommt vorbei."},
+        {"label": "🏠 Lieber zu Hause bleiben", "ok": {}, "reply": "Ein ruhiges Wochenende."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "influencer", "emoji": "🤳", "title": "Influencer-Anfrage", "weight": 1,
+      "when": {"sectors": ["gastro", "handel", "sport", "unterhaltung"]},
+      "amount": {"revenue": 0.04, "min": 1500},
+      "text": "Eine Influencerin mit vielen Followern bietet einen Beitrag über {firma} an. Kostet {betrag}.",
+      "options": [
+        {"label": "📸 Machen", "chance": 0.5, "ok": {"cash": -1, "brand": 14, "reachPct": 8}, "fail": {"cash": -1, "brand": 2}, "reply": "Der Beitrag geht viral. Die Schlange reicht bis um die Ecke!", "replyFail": "Ein paar Likes, kaum Kundschaft. Das Geld ist weg."},
+        {"label": "🙅 Nein danke", "ok": {}, "reply": "Ihr setzt auf echte Empfehlungen."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "lieferant", "emoji": "🚛", "title": "Lieferant erhöht die Preise", "weight": 1,
+      "when": {"sectors": ["gastro", "handel", "bau", "handwerk", "natur"]},
+      "amount": {"revenue": 0.05, "min": 2000},
+      "text": "Euer wichtigster Lieferant will ab sofort deutlich mehr Geld. Das kostet {firma} etwa {betrag} im Jahr.",
+      "options": [
+        {"label": "🤝 Nachverhandeln", "check": {"stat": "smarts", "min": 55}, "ok": {"cash": -0.3}, "fail": {"cash": -1}, "reply": "Ihr einigt euch auf die Hälfte. Gut verhandelt!", "replyFail": "Der Lieferant bleibt hart."},
+        {"label": "🔄 Neuen Lieferanten suchen", "chance": 0.6, "ok": {"cash": 0.2}, "fail": {"quality": -8}, "reply": "Der neue ist sogar günstiger.", "replyFail": "Der neue liefert schlechte Ware. Die Kundschaft merkt es."},
+        {"label": "💸 Zähneknirschend zahlen", "ok": {"cash": -1}, "reply": "Es gibt Schlimmeres."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "nachbarbaustelle", "emoji": "🚧", "title": "Baustelle vor der Tür", "weight": 0.7,
+      "when": {"notScalable": true, "sectors": ["gastro", "handel", "sport", "dienstleistung", "bildung", "gesundheit"]},
+      "amount": {"revenue": 0.08, "min": 2500},
+      "text": "Vor {firma} wird die Straße aufgerissen, für mindestens ein Jahr. Die Laufkundschaft bleibt aus.",
+      "options": [
+        {"label": "📣 Baustellen-Rabatt und Aktion", "chance": 0.6, "ok": {"brand": 6}, "fail": {"cash": -1}, "reply": "„Wir bleiben offen!“ Die Aktion zieht, die Leute kommen trotzdem.", "replyFail": "Die Aktion verpufft. Es bleibt ein mageres Jahr."},
+        {"label": "😮‍💨 Aussitzen", "ok": {"cash": -1}, "reply": "Ein mageres Jahr."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "fachkraefte", "emoji": "🧑‍🔧", "title": "Fachkräfte gesucht", "weight": 1.2,
+      "when": {"sectors": ["handwerk", "bau", "gesundheit", "logistik"], "minStaff": 2},
+      "text": "Bei {firma} bleiben Aufträge liegen, weil Leute fehlen. Die Konkurrenz zahlt besser.",
+      "options": [
+        {"label": "💶 Gehälter erhöhen", "ok": {"morale": 10, "staffPct": 10}, "reply": "Ihr zahlt mehr. Zwei Bewerbungen kommen sofort.", "plan": {"wageLevel": 0.1}},
+        {"label": "🎓 Selbst ausbilden", "chance": 0.7, "ok": {"quality": 4, "morale": 4}, "fail": {"morale": -2}, "reply": "Die Azubis sind motiviert. In ein paar Jahren zahlt sich das aus.", "replyFail": "Der Azubi bricht nach drei Monaten ab."},
+        {"label": "🤷 Weiter so", "ok": {"brand": -4, "morale": -5}, "reply": "Die Kundschaft wartet länger, das Team ist überlastet."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "unfall_baustelle", "emoji": "⛑️", "title": "Unfall auf der Baustelle", "weight": 0.7,
+      "when": {"sectors": ["bau", "handwerk"]},
+      "amount": {"revenue": 0.04, "min": 5000},
+      "text": "Ein Mitarbeiter von {firma} stürzt vom Gerüst. Zum Glück nur ein gebrochener Arm. Die Berufsgenossenschaft prüft die Sicherheit.",
+      "options": [
+        {"label": "🦺 In Sicherheit investieren", "ok": {"cash": -1, "morale": 8, "quality": 2}, "reply": "Neue Gerüste, Schulungen. Das Team weiß das zu schätzen."},
+        {"label": "📄 Nur das Nötigste tun", "chance": 0.6, "ok": {}, "fail": {"cash": -3, "brand": -6, "morale": -6}, "reply": "Die Prüfung geht gerade so durch.", "replyFail": "Die Prüfung findet Mängel. Hohe Strafe und schlechte Presse."}
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "zinswende", "emoji": "🏦", "title": "Die Bank wird nervös", "weight": 1,
+      "when": {"hasDebt": true},
+      "amount": {"debt": 0.25, "min": 5000},
+      "text": "Die Bank will einen Teil des Kredits von {firma} früher zurück: {betrag}. Sonst steigen die Zinsen.",
+      "options": [
+        {"label": "💸 Zurückzahlen", "ok": {"cash": -1, "debtPct": -25}, "reply": "Bezahlt. Die Bank ist wieder freundlich."},
+        {"label": "🧾 Mit Zahlen überzeugen", "check": {"company": "quality", "min": 55}, "ok": {}, "fail": {"rate": 0.02}, "reply": "Euer Plan überzeugt. Alles bleibt, wie es ist.", "replyFail": "Die Bank bleibt skeptisch. Die Zinsen steigen um 2 Prozentpunkte."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "konkurrenz", "emoji": "🥊", "title": "Konkurrenz eröffnet", "weight": 1.2,
+      "when": {"notScalable": true},
+      "text": "Direkt neben {firma} macht ein großer Konkurrent auf, mit Kampfpreisen.",
+      "options": [
+        {"label": "🏷️ Preise senken", "ok": {"brand": 2}, "reply": "Ihr haltet mit. Die Marge ist dünner, die Kundschaft bleibt.", "plan": {"price": "guenstig"}},
+        {"label": "💎 Auf Qualität setzen", "check": {"company": "quality", "min": 55}, "ok": {"brand": 6}, "fail": {"brand": -8}, "reply": "Die Leute merken den Unterschied. Ihr seid das Original.", "replyFail": "Die Kundschaft wandert ab. Billig schlägt gut."},
+        {"label": "😬 Abwarten", "ok": {"brand": -6}, "reply": "Ein Teil der Kundschaft probiert den Neuen aus."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "abwerbung", "emoji": "🎣", "title": "Abwerbeversuch", "weight": 1.5,
+      "when": {"hasKey": true},
+      "amount": {"keySalary": 0.25, "min": 5000},
+      "text": "Ein Konkurrent will {key} abwerben und bietet deutlich mehr Gehalt. {key} fragt, was du dazu sagst.",
+      "options": [
+        {"label": "💶 Gehalt erhöhen", "ok": {"keySalaryPct": 25, "keyLoyalty": 20}, "reply": "{key} bleibt. „Ich wollte eigentlich gar nicht weg.“"},
+        {"label": "📜 Anteile anbieten (1 %)", "ok": {"keyEquity": 0.01, "keyLoyalty": 30}, "reply": "{key} bekommt einen Anteil an der Firma und bleibt mit vollem Einsatz."},
+        {"label": "🫡 Ziehen lassen", "chance": 0.3, "ok": {"keyLoyalty": 10}, "fail": {"keyLeaves": true}, "reply": "{key} bleibt am Ende doch. Aus Loyalität.", "replyFail": "{key} geht. Die Lücke ist groß."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "burnout_team", "emoji": "🥵", "title": "Das Team ist am Limit", "weight": 1.5,
+      "when": {"maxMorale": 40, "minStaff": 2},
+      "text": "Bei {firma} häufen sich Krankmeldungen. Im Pausenraum wird nur noch geflüstert.",
+      "options": [
+        {"label": "🍕 Teamtag und Bonus", "amountOverride": {"staffWage": 0.05, "min": 1000}, "ok": {"cash": -1, "morale": 15}, "reply": "Ein Tag am See, ein kleiner Bonus. Die Stimmung dreht."},
+        {"label": "🗣️ Offenes Gespräch", "check": {"stat": "happiness", "min": 50}, "ok": {"morale": 10}, "fail": {"morale": -3}, "reply": "Das Team fühlt sich gehört.", "replyFail": "Es wird ein Abend voller Vorwürfe."},
+        {"label": "📈 Durchziehen", "ok": {"morale": -8, "staffPct": -10}, "reply": "Zwei Leute kündigen."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "betriebsfeier", "emoji": "🥂", "title": "Weihnachtsfeier", "weight": 0.8,
+      "when": {"minStaff": 3},
+      "amount": {"staffWage": 0.02, "min": 800},
+      "text": "Die Weihnachtsfeier von {firma} steht an. Wie groß soll sie werden?",
+      "options": [
+        {"label": "🎉 Richtig feiern ({betrag})", "ok": {"cash": -1, "morale": 8, "happiness": 3}, "reply": "Karaoke bis drei Uhr früh. Montag reden alle noch davon."},
+        {"label": "🍪 Plätzchen im Büro", "ok": {"morale": 1}, "reply": "Gemütlich. Nicht mehr, nicht weniger."},
+        {"label": "🚫 Fällt dieses Jahr aus", "ok": {"morale": -6}, "reply": "Das Team ist enttäuscht."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "datenleck", "emoji": "🔓", "title": "Datenleck", "weight": 1,
+      "when": {"sectors": ["it", "handel", "medien"]},
+      "amount": {"revenue": 0.06, "min": 4000},
+      "text": "Bei {firma} sind Kundendaten im Netz aufgetaucht. Noch weiß es kaum jemand.",
+      "options": [
+        {"label": "📢 Sofort offen melden", "ok": {"cash": -1, "brand": -4, "quality": 4}, "reply": "Ehrlichkeit kostet {betrag} und etwas Ruf, aber die Kundschaft verzeiht."},
+        {"label": "🤫 Leise flicken", "chance": 0.55, "ok": {"quality": 2}, "fail": {"cash": -3, "brand": -18}, "reply": "Niemand bemerkt etwas.", "replyFail": "Die Presse findet es heraus. Bußgeld und Skandal."}
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "server_down", "emoji": "🔥", "title": "Alles ist down", "weight": 1,
+      "when": {"scalable": true},
+      "text": "Mitten im größten Ansturm fallen die Server von {firma} aus. Im Netz wird gespottet.",
+      "options": [
+        {"label": "🌙 Nachtschicht mit dem Team", "check": {"company": "quality", "min": 50}, "ok": {"brand": 3, "morale": -4, "health": -2}, "fail": {"brand": -8, "morale": -6}, "reply": "Nach sechs Stunden läuft alles. Die Kundschaft lobt die schnelle Reaktion.", "replyFail": "Zwei Tage offline. Viele kommen nicht wieder."},
+        {"label": "📝 Lustige Entschuldigung posten", "chance": 0.5, "ok": {"brand": 8}, "fail": {"brand": -5}, "reply": "Die Entschuldigung wird gefeiert. Gratis-Werbung!", "replyFail": "Niemand findet es lustig."}
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "viral", "emoji": "🚀", "title": "Plötzlich viral", "weight": 0.8,
+      "when": {"scalable": true, "minQuality": 45},
+      "text": "Ein Video über {firma} geht durch die Decke. Die Server glühen, die Kundschaft strömt.",
+      "options": [
+        {"label": "🧑‍💻 Schnell Leute einstellen", "ok": {"reachPct": 35, "staffPct": 20, "morale": -3}, "reply": "Ihr wachst über Nacht. Chaotisch, aber großartig."},
+        {"label": "🧘 Ruhig bleiben", "ok": {"reachPct": 15, "brand": 5}, "reply": "Ein Teil der neuen Kundschaft bleibt."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "patentklage", "emoji": "📜", "title": "Klage wegen Patent", "weight": 0.7,
+      "when": {"sectors": ["it", "forschung"], "minRevenue": 300000},
+      "amount": {"revenue": 0.1, "min": 20000},
+      "text": "Eine Firma, die nur von Patenten lebt, verklagt {firma}. Ein Vergleich kostet {betrag}.",
+      "options": [
+        {"label": "🤝 Vergleich zahlen", "ok": {"cash": -1}, "reply": "Ärgerlich, aber erledigt."},
+        {"label": "⚖️ Vor Gericht kämpfen", "chance": 0.55, "ok": {"brand": 6}, "fail": {"cash": -2.5}, "reply": "Gewonnen! Die Klage war Unsinn.", "replyFail": "Verloren. Jetzt kommen auch noch die Anwaltskosten dazu."}
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "konzernkunde", "emoji": "🏢", "title": "Konzern als Kunde", "weight": 1,
+      "when": {"sectors": ["it", "medien", "recht"], "minQuality": 40},
+      "amount": {"revenue": 0.25, "min": 20000},
+      "text": "Ein Konzern will {firma} als Dienstleister. Viel Geld, aber er verlangt Sonderwünsche und zahlt spät.",
+      "options": [
+        {"label": "✍️ Unterschreiben", "check": {"company": "quality", "min": 55}, "ok": {"cash": 0.5, "brand": 10, "morale": -4}, "fail": {"cash": -0.2, "morale": -8}, "reply": "Ein großer Name auf eurer Kundenliste! Das öffnet Türen.", "replyFail": "Die Sonderwünsche fressen alles auf. Ein Verlustgeschäft."},
+        {"label": "🙅 Absagen", "ok": {}, "reply": "Ihr bleibt unabhängig."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "pflegeskandal", "emoji": "📰", "title": "Bericht über Pflegenotstand", "weight": 1,
+      "when": {"sectors": ["gesundheit"]},
+      "text": "Eine Zeitung berichtet über schlechte Bedingungen in der Pflege. Auch {firma} wird angefragt.",
+      "options": [
+        {"label": "🎤 Interview geben und Einblick zeigen", "check": {"company": "morale", "min": 55}, "ok": {"brand": 10}, "fail": {"brand": -10}, "reply": "Dein Team erzählt begeistert. Ihr seid das positive Beispiel.", "replyFail": "Ein Pfleger packt aus. Kein gutes Bild."},
+        {"label": "🙊 Kein Kommentar", "ok": {"brand": -2}, "reply": "Ihr werdet in einem Nebensatz erwähnt."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "kasse_vertrag", "emoji": "📑", "title": "Vertrag mit der Krankenkasse", "weight": 1,
+      "when": {"sectors": ["gesundheit"]},
+      "amount": {"revenue": 0.15, "min": 10000},
+      "text": "Die Krankenkasse verhandelt die Sätze für {firma} neu.",
+      "options": [
+        {"label": "📊 Hart verhandeln", "check": {"stat": "smarts", "min": 60}, "ok": {"cash": 0.6}, "fail": {"cash": -0.3}, "reply": "Bessere Sätze! Das macht im Jahr einiges aus.", "replyFail": "Die Kasse sitzt am längeren Hebel."},
+        {"label": "✍️ Annehmen", "ok": {}, "reply": "Alles bleibt beim Alten."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "promi_mandant", "emoji": "🕶️", "title": "Prominenter Mandant", "weight": 1,
+      "when": {"sectors": ["recht"]},
+      "amount": {"revenue": 0.2, "min": 15000},
+      "text": "Ein bekannter Fernsehkoch will von {firma} vertreten werden. Der Fall ist heikel, die Presse schaut zu.",
+      "options": [
+        {"label": "⚖️ Mandat annehmen", "check": {"stat": "smarts", "min": 60}, "ok": {"cash": 1, "brand": 15}, "fail": {"cash": 0.3, "brand": -8}, "reply": "Gewonnen! Dein Name steht in allen Zeitungen.", "replyFail": "Verloren, vor laufender Kamera."},
+        {"label": "🙅 Ablehnen", "ok": {}, "reply": "Ruhig und seriös bleibt ihr."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "unwetter", "emoji": "⛈️", "title": "Hagel", "weight": 1.3,
+      "when": {"sectors": ["natur"]},
+      "amount": {"revenue": 0.2, "min": 5000},
+      "text": "Ein Hagelsturm zieht über den Hof von {firma}. Die halbe Ernte liegt am Boden.",
+      "options": [
+        {"label": "🛡️ Versicherung einschalten", "chance": 0.6, "ok": {"cash": -0.2}, "fail": {"cash": -1}, "reply": "Die Versicherung zahlt das meiste.", "replyFail": "„Höhere Gewalt, nicht versichert.“"},
+        {"label": "🧺 Solidaritätsaktion im Hofladen", "check": {"company": "brand", "min": 40}, "ok": {"brand": 10, "cash": -0.3}, "fail": {"cash": -1}, "reply": "Die Stammkundschaft kauft extra viel. Das rührt dich.", "replyFail": "Kaum jemand bekommt es mit."}
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "fitness_trend", "emoji": "🧘", "title": "Neuer Fitness-Trend", "weight": 1,
+      "when": {"sectors": ["sport"]},
+      "amount": {"revenue": 0.06, "min": 8000},
+      "text": "Alle reden über einen neuen Kurs-Trend. {firma} könnte dafür einen Raum umbauen, für {betrag}.",
+      "options": [
+        {"label": "🔨 Umbauen", "chance": 0.6, "ok": {"cash": -1, "brand": 12, "quality": 4}, "fail": {"cash": -1, "brand": 1}, "reply": "Die Kurse sind ausgebucht. Neue Mitglieder kommen.", "replyFail": "Der Trend ist nach drei Monaten wieder vorbei."},
+        {"label": "🏋️ Beim Klassiker bleiben", "ok": {}, "reply": "Eisen bleibt Eisen."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "pruefungsstress", "emoji": "📝", "title": "Abi-Jahrgang", "weight": 1,
+      "when": {"sectors": ["bildung"]},
+      "text": "Ein riesiger Abschlussjahrgang. Bei {firma} klingelt das Telefon ohne Pause.",
+      "options": [
+        {"label": "📚 Zusatzkurse anbieten", "ok": {"brand": 6, "morale": -4, "staffPct": 15}, "reply": "Volle Räume, glückliche Eltern."},
+        {"label": "⏳ Warteliste", "ok": {"brand": -2}, "reply": "Einige Familien gehen woanders hin."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "makler_boom", "emoji": "🏘️", "title": "Neubaugebiet", "weight": 1,
+      "when": {"sectors": ["immobilien", "bau"]},
+      "amount": {"revenue": 0.3, "min": 20000},
+      "text": "Die Stadt weist ein Neubaugebiet aus. Ein Bauträger sucht Partner und will von {firma} einen exklusiven Vertrag.",
+      "options": [
+        {"label": "🤝 Exklusiv zusagen", "chance": 0.55, "ok": {"cash": 0.8, "brand": 6}, "fail": {"cash": -0.2, "brand": -4}, "reply": "Alle Einheiten sind in Rekordzeit weg!", "replyFail": "Der Bauträger geht pleite. Ihr bleibt auf Kosten sitzen."},
+        {"label": "🙅 Unabhängig bleiben", "ok": {}, "reply": "Sicher ist sicher."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "fahrzeug_kaputt", "emoji": "🛠️", "title": "Motorschaden", "weight": 1.1,
+      "when": {"types": ["foodtruck", "kurier"]},
+      "amount": {"revenue": 0.06, "min": 3000},
+      "text": "Ein Fahrzeug von {firma} bleibt mit Motorschaden liegen. Reparatur: {betrag}.",
+      "options": [
+        {"label": "🔧 Reparieren", "ok": {"cash": -1}, "reply": "Läuft wieder."},
+        {"label": "🚐 Gebraucht ersetzen", "chance": 0.5, "ok": {"cash": -0.8, "quality": 2}, "fail": {"cash": -1.5}, "reply": "Gutes Schnäppchen!", "replyFail": "Der Gebrauchte ist auch nicht besser."}
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "kollektion", "emoji": "🧵", "title": "Neue Kollektion", "weight": 1.3,
+      "when": {"types": ["modelabel"]},
+      "amount": {"revenue": 0.15, "min": 5000},
+      "text": "Die neue Kollektion von {firma} steht an. Mutig oder sicher?",
+      "options": [
+        {"label": "🔥 Mutig und schrill", "chance": 0.35, "ok": {"brand": 18, "reachPct": 25}, "fail": {"cash": -1, "brand": -5}, "reply": "Ein Hit! Stars tragen eure Teile.", "replyFail": "Ladenhüter. Der Lagerverkauf tut weh."},
+        {"label": "👕 Klassiker neu aufgelegt", "ok": {"brand": 2}, "reply": "Verkauft sich solide."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "kopie", "emoji": "🧑‍🎨", "title": "Billig kopiert", "weight": 0.9,
+      "when": {"types": ["modelabel", "onlineshop", "startup"]},
+      "text": "Ein Großkonzern bringt eine dreiste Kopie des Bestsellers von {firma} heraus, zum halben Preis.",
+      "options": [
+        {"label": "📣 Öffentlich anprangern", "chance": 0.5, "ok": {"brand": 12}, "fail": {"brand": -2}, "reply": "Das Netz steht hinter euch. Das Original verkauft sich besser denn je.", "replyFail": "Kaum Echo."},
+        {"label": "💡 Einfach das Nächste erfinden", "check": {"company": "quality", "min": 50}, "ok": {"quality": 6}, "fail": {"brand": -6}, "reply": "Die Kopie ist schon alt, bevor sie im Laden liegt.", "replyFail": "Die Kopie frisst euren Umsatz."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "praktikant_idee", "emoji": "💡", "title": "Idee vom Praktikanten", "weight": 0.8,
+      "when": {"minStaff": 2},
+      "amount": {"revenue": 0.05, "min": 2000},
+      "text": "Ein Praktikant bei {firma} hat eine verrückte Idee für ein neues Angebot. Umsetzen kostet {betrag}.",
+      "options": [
+        {"label": "🚀 Ausprobieren", "chance": 0.35, "ok": {"cash": -1, "brand": 10, "quality": 6, "morale": 4}, "fail": {"cash": -1, "morale": 2}, "reply": "Volltreffer! Der Praktikant bekommt einen festen Vertrag.", "replyFail": "War doch nichts. Aber das Team fand es toll, dass du es versucht hast."},
+        {"label": "🙂 Loben, aber nicht umsetzen", "ok": {"morale": -1}, "reply": "Vielleicht ein andermal."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "steuerpruefung", "emoji": "🧾", "title": "Betriebsprüfung", "weight": 0.7,
+      "when": {"minYears": 3},
+      "amount": {"revenue": 0.04, "min": 3000},
+      "text": "Das Finanzamt kündigt eine Betriebsprüfung bei {firma} an. Die Belege der letzten Jahre sind … nun ja, irgendwo.",
+      "options": [
+        {"label": "🗂️ Steuerberatung holen", "ok": {"cash": -0.5}, "reply": "Alles sauber sortiert. Keine Nachzahlung."},
+        {"label": "📦 Selbst durchwühlen", "check": {"stat": "smarts", "min": 55}, "ok": {"health": -2}, "fail": {"cash": -2}, "reply": "Drei Wochenenden später: alles gefunden.", "replyFail": "Nachzahlung plus Zinsen."}
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "nachhaltig", "emoji": "♻️", "title": "Grün werden?", "weight": 0.8,
+      "when": {"minYears": 2},
+      "amount": {"revenue": 0.05, "min": 3000},
+      "text": "Kundschaft fragt immer öfter nach Nachhaltigkeit. {firma} könnte umstellen, für {betrag}.",
+      "options": [
+        {"label": "🌱 Umstellen", "ok": {"cash": -1, "brand": 7, "morale": 4}, "reply": "Neue Verpackung, Ökostrom. Das kommt gut an."},
+        {"label": "🙃 Kein Thema für uns", "ok": {"brand": -2}, "reply": "Ein paar Leute kaufen jetzt woanders."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "beirat_druck", "emoji": "🪑", "title": "Druck vom Beirat", "weight": 3,
+      "when": {"ownershipBelow": 0.5, "hasInvestors": true, "maxQuality": 45},
+      "text": "Die Investoren im Beirat von {firma} sind unzufrieden. Sie wollen eine neue Geschäftsführung, damit du nur noch Gesellschafter bist.",
+      "options": [
+        {"label": "🎤 Um deinen Posten kämpfen", "check": {"stat": "smarts", "min": 65}, "ok": {"quality": 4}, "fail": {"ousted": true}, "reply": "Dein Plan überzeugt. Du bleibst am Steuer.", "replyFail": "Abgestimmt. Du bist raus aus der Geschäftsführung, behältst aber deine Anteile."},
+        {"label": "🤝 Freiwillig abgeben", "ok": {"ousted": true, "happiness": 2}, "reply": "Ein Profi übernimmt. Du bleibst Gesellschafter und hast plötzlich viel Freizeit."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "aktionaere", "emoji": "📣", "title": "Hauptversammlung", "weight": 2,
+      "when": {"public": true},
+      "text": "Hauptversammlung von {firma}. Die Aktionäre wollen eine höhere Dividende statt weiterer Investitionen.",
+      "options": [
+        {"label": "💰 Dividende erhöhen", "ok": {"sentiment": 0.08}, "reply": "Applaus im Saal, der Kurs steigt.", "plan": {"payout": 0.6}},
+        {"label": "🚀 Weiter investieren", "check": {"stat": "smarts", "min": 55}, "ok": {"sentiment": 0.04, "quality": 3}, "fail": {"sentiment": -0.1}, "reply": "Deine Rede überzeugt. Die Aktie zieht an.", "replyFail": "Pfiffe im Saal. Der Kurs fällt."}
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "leerverkaeufer", "emoji": "🐻", "title": "Angriff von Leerverkäufern", "weight": 1,
+      "when": {"public": true},
+      "text": "Ein Hedgefonds veröffentlicht einen Bericht: {firma} sei maßlos überbewertet. Der Kurs bricht ein.",
+      "options": [
+        {"label": "📊 Mit Zahlen kontern", "check": {"company": "quality", "min": 55}, "ok": {"sentiment": 0.05}, "fail": {"sentiment": -0.15}, "reply": "Eure Zahlen sind sauber. Der Kurs erholt sich schnell.", "replyFail": "Die Antwort wirkt hilflos. Der Kurs fällt weiter."},
+        {"label": "🧘 Nichts sagen", "ok": {"sentiment": -0.08}, "reply": "Der Kurs erholt sich nur langsam."}
+      ],
+      "defaultIndex": 1
+    }
+  ]
+}

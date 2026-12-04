@@ -59,6 +59,9 @@ export function experienceYears(state: GameState, content: LifeContent, job: Job
     if (e.id === job.id) years += d;
     else if (jobDef(content, e.id)?.sector === job.sector) years += d / 2;
   }
+  // Eine eigene Firma in derselben Branche zählt zu drei Vierteln (branch.ts).
+  const firms = [...(l.businessHistory ?? []), ...(l.business ? [{ sector: l.business.sector, fromAge: l.business.foundedAge, toAge: state.character.age }] : [])];
+  for (const f of firms) if (f.sector === job.sector) years += (f.toAge - f.fromAge) * 0.75;
   return years;
 }
 

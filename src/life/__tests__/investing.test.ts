@@ -4,6 +4,7 @@ import {
   answerMarketPrompt,
   assets,
   businessAction,
+  closeBusiness,
   businessOffers,
   currentBusiness,
   forcePrompt,
@@ -63,8 +64,6 @@ describe('Anlegen', () => {
       let base = adult();
       base = invest(base, content, 'etf', 20_000).state;
       base = foundBusiness(base, content, 'onlineshop').state;
-      const b = currentBusiness(base)!;
-      b.traction = 70;
       base.character.money = 100_000;
       life(base).assets!.homes.push({ uid: 'h1', id: 'haus', name: 'Haus', value: 300_000, debt: 0, payment: 0, rentSaved: 0, rentIncome: 9_000, upkeep: 1_000, boughtAge: 30 });
       const s = forcePrompt(base, content, kind);
@@ -98,7 +97,7 @@ describe('Firma', () => {
     expect(historyOf(s).length).toBeGreaterThan(0);
     if (currentBusiness(s)) {
       expect(currentBusiness(s)!.profits.length).toBe(4);
-      s = businessAction(s, content, 'schliessen').state;
+      s = closeBusiness(s, content).state;
       expect(currentBusiness(s)).toBeNull();
     }
   });

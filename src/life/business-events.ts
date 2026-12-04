@@ -1,0 +1,294 @@
+import type { GameState, Rng, StatKey } from '../core';
+import { businessDef, businessLog, currentBusiness, localFactors, staffWage, type Business, type BusinessDef, type BusinessPlan } from './business';
+import { buyerPrompt, saleOffer, sellBusinessFor } from './business-finance';
+import { applyEquity, keyLeaves } from './business-team';
+import type { MarketPrompt } from './prompts';
+import { percent } from './random';
+import type { LifeContent } from './types';
+import { addStat, clamp, clone, formatMoney, withRng } from './util';
+
+/*
+ * Firmen-Ereignisse: höchstens eines pro Jahr (Chance 65 %), passend zu Branche, Größe und Lage der Firma.
+ * Texte und Folgen in content/de/events-business.json, Logik hier. Dazu kommen Momente, die mit echten Beträgen rechnen
+ * (Übernahmeangebot), direkt im Code.
+ *
+ * Jede Antwort mit Zufall zeigt ihre Chance. Die Chance ist echt: genau so wird gewürfelt.
+ * Wertproben: Chance = 50 % + (Wert − min) / 50, begrenzt auf 8 % bis 92 % (wie in den Szenen).
+ * Unbeantwortet gilt beim nächsten Altern defaultIndex.
+ */
+
+export interface BizEffects {
+  quality?: number;
+  brand?: number;
+  morale?: number;
+  /** Vielfaches von {betrag}: negativ zahlen, positiv einnehmen. */
+  cash?: number;
+  staffPct?: number;
+  reachPct?: number;
+  debtPct?: number;
+  /** Zinsaufschlag in Prozentpunkten / 100. */
+  rate?: number;
+  keyLeaves?: boolean;
+  keyLoyalty?: number;
+  keySalaryPct?: number;
+  keyEquity?: number;
+  /** Börsenstimmung. */
+  sentiment?: number;
+  /** Du wirst als Geschäftsführung abgelöst. */
+  ousted?: boolean;
+  happiness?: number;
+  health?: number;
+  smarts?: number;
+}
+
+export interface BizOptionDef {
+  label: string;
+  hint?: string;
+  chance?: number;
+  check?: { stat?: StatKey; company?: 'quality' | 'brand' | 'morale'; min: number };
+  ok: BizEffects;
+  fail?: BizEffects;
+  reply: string;
+  replyFail?: string;
+  /** Jahresplan dauerhaft ändern (z. B. Preise senken). wageLevel/payout addieren bzw. setzen. */
+  plan?: { price?: BusinessPlan['price']; wageLevel?: number; payout?: number };
+  amountOverride?: BizAmount;
+}
+
+export interface BizAmount {
+  revenue?: number;
+  debt?: number;
+  keySalary?: number;
+  staffWage?: number;
+  /** Mindestbetrag in deutschen Euro. */
+  min: number;
+}
+
+export interface BizWhen {
+  types?: string[];
+  sectors?: string[];
+  scalable?: boolean;
+  notScalable?: boolean;
+  minStaff?: number;
+  minQuality?: number;
+  maxQuality?: number;
+  maxMorale?: number;
+  minRevenue?: number;
+  minYears?: number;
+  hasKey?: boolean;
+  hasDebt?: boolean;
+  hasInvestors?: boolean;
+  ownershipBelow?: number;
+  public?: boolean;
+}
+
+export interface BizEventDef {
+  id: string;
+  emoji: string;
+  title: string;
+  weight?: number;
+  when?: BizWhen;
+  amount?: BizAmount;
+  text: string;
+  options: BizOptionDef[];
+  defaultIndex: number;
+}
+
+export const BIZ_EVENT_CHANCE = 0.65;
+const COOLDOWN = 4;
+
+function events(content: LifeContent): BizEventDef[] {
+  return content.business?.events ?? [];
+}
+
+export function businessPrompt(state: GameState): MarketPrompt | null {
+  return currentBusiness(state)?.prompt ?? null;
+}
+
+function fits(state: GameState, def: BusinessDef, b: Business, w: BizWhen | undefined): boolean {
+  if (!w) return true;
+  const { k } = localFactors(state);
+  if (w.types && !w.types.includes(def.id)) return false;
+  if (w.sectors && !w.sectors.includes(def.sector)) return false;
+  if (w.scalable && !def.scalable) return false;
+  if (w.notScalable && def.scalable) return false;
+  if (w.minStaff !== undefined && b.staff < w.minStaff) return false;
+  if (w.minQuality !== undefined && b.quality < w.minQuality) return false;
+  if (w.maxQuality !== undefined && b.quality > w.maxQuality) return false;
+  if (w.maxMorale !== undefined && b.morale > w.maxMorale) return false;
+  if (w.minRevenue !== undefined && b.lastRevenue < w.minRevenue * k) return false;
+  if (w.minYears !== undefined && state.character.age - b.foundedAge < w.minYears) return false;
+  if (w.hasKey && !b.team.length) return false;
+  if (w.hasDebt && b.debt <= 0) return false;
+  if (w.hasInvestors && !b.investors.length) return false;
+  if (w.ownershipBelow !== undefined && b.ownership >= w.ownershipBelow) return false;
+  if (w.public !== undefined && !!b.listed !== w.public) return false;
+  if (b.ousted && w.ownershipBelow === undefined && !w.public) return false;
+  return true;
+}
+
+function amountOf(state: GameState, def: BusinessDef, b: Business, a: BizAmount | undefined): number {
+  if (!a) return 0;
+  const { k, kw } = localFactors(state);
+  const key = b.team[0];
+  const v = Math.max(
+    a.min * k,
+    (a.revenue ?? 0) * b.lastRevenue,
+    (a.debt ?? 0) * b.debt,
+    (a.keySalary ?? 0) * (key?.salary ?? 0),
+    (a.staffWage ?? 0) * b.staff * staffWage(def, b, kw),
+  );
+  const mag = Math.pow(10, Math.max(2, Math.floor(Math.log10(Math.max(1, v))) - 1));
+  return Math.round(v / mag) * mag;
+}
+
+export function optionChance(state: GameState, b: Business, o: BizOptionDef): number | null {
+  if (o.check) {
+    const v = o.check.company ? b[o.check.company] : state.character.stats[o.check.stat ?? 'smarts'];
+    return clamp(0.5 + (v - o.check.min) / 50, 0.08, 0.92);
+  }
+  return o.chance ?? null;
+}
+
+const STAT_NAME: Record<string, string> = { smarts: 'Intelligenz', looks: 'Aussehen', happiness: 'Glück', quality: 'Qualität', brand: 'Bekanntheit', morale: 'Stimmung' };
+
+function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b: Business, e: BizEventDef, rng: Rng): MarketPrompt {
+  const amount = amountOf(state, def, b, e.amount);
+  const key = b.team.length ? rng.pick(b.team) : undefined;
+  const fill = (t: string, amt = amount) => t.replace(/\{firma\}/g, b.name).replace(/\{betrag\}/g, formatMoney(amt, state)).replace(/\{key\}/g, key?.name ?? 'Jemand');
+  const amounts: number[] = [];
+  return {
+    kind: `biz:${e.id}`,
+    emoji: e.emoji,
+    title: e.title,
+    text: fill(e.text),
+    options: e.options.map((o, i) => {
+      const amt = o.amountOverride ? amountOf(state, def, b, o.amountOverride) : amount;
+      amounts[i] = amt;
+      const p = optionChance(state, b, o);
+      const by = o.check ? STAT_NAME[o.check.company ?? o.check.stat ?? 'smarts'] : undefined;
+      return {
+        label: fill(o.label, amt),
+        ...(p !== null ? { chance: percent(p) } : {}),
+        ...(o.hint || by ? { hint: o.hint ?? `Hängt an ${by}` } : {}),
+      };
+    }),
+    defaultIndex: e.defaultIndex,
+    data: { amount, key: key?.id ?? '', ...Object.fromEntries(amounts.map((a, i) => [`a${i}`, a])) },
+  };
+}
+
+function applyEffects(state: GameState, content: LifeContent, b: Business, fx: BizEffects, amount: number, keyId: string): string[] {
+  const extra: string[] = [];
+  if (fx.quality) b.quality = clamp(b.quality + fx.quality, 0, 100);
+  if (fx.brand) b.brand = clamp(b.brand + fx.brand, 0, 100);
+  if (fx.morale) b.morale = clamp(b.morale + fx.morale, 0, 100);
+  if (fx.cash) b.cash += Math.round(amount * fx.cash);
+  if (fx.staffPct) b.staff = Math.max(0, Math.round(b.staff * (1 + fx.staffPct / 100)));
+  if (fx.reachPct) {
+    const def = businessDef(content, b.id);
+    b.reach = clamp(b.reach * (1 + fx.reachPct / 100), 1, def?.maxReach ?? 100);
+  }
+  if (fx.debtPct) b.debt = Math.max(0, Math.round(b.debt * (1 + fx.debtPct / 100)));
+  if (fx.rate) b.rate = Math.round((b.rate + fx.rate) * 1000) / 1000;
+  const key = b.team.find((p) => p.id === keyId) ?? b.team[0];
+  if (key && fx.keyLoyalty) key.loyalty = clamp(key.loyalty + fx.keyLoyalty, 0, 100);
+  if (key && fx.keySalaryPct) key.salary = Math.round(key.salary * (1 + fx.keySalaryPct / 100));
+  if (key && fx.keyEquity) applyEquity(b, key, fx.keyEquity);
+  if (fx.keyLeaves) keyLeaves(b, key?.id);
+  if (fx.sentiment && b.listed) b.listed.sentiment = clamp(b.listed.sentiment * (1 + fx.sentiment), 0.3, 3);
+  if (fx.ousted) b.ousted = true;
+  for (const s of ['happiness', 'health', 'smarts'] as const) if (fx[s]) addStat(state, s, fx[s]!);
+  return extra;
+}
+
+/** Löst die offene Firmen-Entscheidung auf. Verändert state. */
+function resolve(state: GameState, content: LifeContent, rng: Rng, index: number): string {
+  const b = currentBusiness(state);
+  const p = b?.prompt;
+  if (!b || !p) return '';
+  b.prompt = null;
+  if (p.kind === 'kaufangebot') {
+    if (index === 0) return sellBusinessFor(state, b, Number(p.data.price));
+    return `🙅 Du lehnst das Angebot für ${b.name} ab.`;
+  }
+  const e = events(content).find((x) => `biz:${x.id}` === p.kind);
+  if (!e) return '';
+  const o = e.options[index];
+  if (!o) return '';
+  const chance = optionChance(state, b, o);
+  const ok = chance === null ? true : rng.chance(chance);
+  const amount = Number(p.data[`a${index}`] ?? p.data.amount) || 0;
+  applyEffects(state, content, b, ok ? o.ok : o.fail ?? o.ok, amount, String(p.data.key ?? ''));
+  if (o.plan) {
+    if (o.plan.price) b.plan.price = o.plan.price;
+    if (o.plan.wageLevel) b.plan.wageLevel = clamp(Math.round((b.plan.wageLevel + o.plan.wageLevel) * 100) / 100, 0.85, 1.3);
+    if (o.plan.payout !== undefined) b.plan.payout = o.plan.payout;
+  }
+  const key = b.team.find((x) => x.id === p.data.key)?.name ?? 'Die Person';
+  const reply = (ok ? o.reply : o.replyFail ?? o.reply).replace(/\{betrag\}/g, formatMoney(amount, state)).replace(/\{key\}/g, key).replace(/\{firma\}/g, b.name);
+  return `${e.emoji} ${reply}`;
+}
+
+/** Im Jahreslauf: offene Entscheidung vom Vorjahr mit Standard auflösen. */
+export function resolvePendingBusinessPrompt(state: GameState, content: LifeContent, rng: Rng, age: number) {
+  const b = currentBusiness(state);
+  if (!b?.prompt) return;
+  const text = resolve(state, content, rng, b.prompt.defaultIndex);
+  const after = currentBusiness(state);
+  if (text && after) businessLog(state, after, text, age);
+}
+
+/** Im Jahreslauf: vielleicht eine neue Firmen-Entscheidung würfeln. */
+export function rollBusinessEvent(state: GameState, content: LifeContent, rng: Rng, age: number) {
+  const nb = currentBusiness(state);
+  if (!nb || nb.prompt) return;
+  const def = businessDef(content, nb.id);
+  if (!def) return;
+
+  // Übernahmeangebot: wächst die Firma stark, klopfen Käufer von selbst an.
+  if (!nb.listed && nb.valuation > 0 && nb.growth > 0.3 && nb.lastRevenue > 0 && age - (nb.promptAges?.kaufangebot ?? -99) >= 3 && rng.chance(0.25)) {
+    (nb.promptAges ??= {}).kaufangebot = age;
+    nb.prompt = buyerPrompt(state, nb, saleOffer(nb, rng), rng.pick(['Ein großer Konzern', 'Ein ausländischer Konkurrent', 'Ein Finanzinvestor']));
+    return;
+  }
+
+  if (!rng.chance(BIZ_EVENT_CHANCE)) return;
+  const ages = (nb.promptAges ??= {});
+  const pool = events(content).filter((e) => age - (ages[e.id] ?? -99) >= COOLDOWN && fits(state, def, nb, e.when));
+  if (!pool.length) return;
+  const e = pool[rng.weightedIndex(pool.map((x) => (x.weight ?? 1) * (x.when?.types || x.when?.sectors ? 1.5 : 1)))];
+  ages[e.id] = age;
+  nb.prompt = makePrompt(state, content, def, nb, e, rng);
+}
+
+/** Spieler beantwortet die offene Firmen-Entscheidung. */
+export function answerBusinessPrompt(state: GameState, content: LifeContent, index: number) {
+  const next = clone(state);
+  const b = currentBusiness(next);
+  if (!b?.prompt) throw new Error('Gerade steht keine Firmen-Entscheidung an.');
+  const text = withRng(next, (rng) => resolve(next, content, rng, index));
+  const after = currentBusiness(next);
+  if (text && after) businessLog(next, after, text);
+  return { state: next, success: true, text };
+}
+
+/** Für Tests: ein bestimmtes Ereignis erzwingen. */
+export function forceBusinessEvent(state: GameState, content: LifeContent, id: string): GameState {
+  const next = clone(state);
+  const b = currentBusiness(next);
+  const def = b && businessDef(content, b.id);
+  const e = events(content).find((x) => x.id === id);
+  if (!b || !def || !e) throw new Error(`Ereignis "${id}" nicht möglich.`);
+  withRng(next, (rng) => {
+    b.prompt = makePrompt(next, content, def, b, e, rng);
+  });
+  return next;
+}
+
+export function businessEventFits(state: GameState, content: LifeContent, id: string): boolean {
+  const b = currentBusiness(state);
+  const def = b && businessDef(content, b.id);
+  const e = events(content).find((x) => x.id === id);
+  return !!(b && def && e && fits(state, def, b, e.when));
+}
