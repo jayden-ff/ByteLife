@@ -132,7 +132,8 @@ export function validateEvents(data: unknown, options: ValidateOptions = {}): st
   data.forEach((ev, i) => {
     const where = isObj(ev) && typeof ev.id === 'string' ? `Ereignis "${ev.id}"` : `Ereignis [${i}]`;
     if (!isObj(ev)) return void errors.push(`${where}: erwartet ein Objekt`);
-    checkKeys(ev, ['id', 'title', 'text', 'conditions', 'weight', 'once', 'choices', 'outcomes'], where, errors);
+    checkKeys(ev, ['id', 'title', 'text', 'emoji', 'conditions', 'weight', 'once', 'choices', 'outcomes'], where, errors);
+    if (ev.emoji !== undefined && (typeof ev.emoji !== 'string' || ev.emoji === '')) errors.push(`${where}.emoji: erwartet ein Emoji`);
     if (typeof ev.id !== 'string' || ev.id === '') errors.push(`${where}: id fehlt`);
     else if (ids.has(ev.id)) errors.push(`${where}: id doppelt`);
     else ids.add(ev.id);

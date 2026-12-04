@@ -1,17 +1,17 @@
 {
   "version": 1,
   "jobs": [
-    { "id": "kassierer", "title": "Kassierer/in im Supermarkt", "salary": 24000, "requires": { "minAge": 16, "education": "none" }, "stress": 3 },
-    { "id": "kellner", "title": "Kellner/in im Café", "salary": 22000, "requires": { "minAge": 16, "education": "none", "stats": { "looks": { "min": 30 } } }, "stress": 4 },
-    { "id": "lagerist", "title": "Lagerist/in", "salary": 27000, "requires": { "minAge": 18, "education": "none", "stats": { "fitness": { "min": 35 } } }, "stress": 4 },
-    { "id": "kurier", "title": "Fahrradkurier/in", "salary": 23000, "requires": { "minAge": 18, "education": "none", "stats": { "fitness": { "min": 50 } } }, "stress": 5 },
-    { "id": "baecker", "title": "Bäcker/in", "salary": 30000, "requires": { "minAge": 18, "education": "ausbildung" }, "stress": 4 },
-    { "id": "elektriker", "title": "Elektriker/in", "salary": 38000, "requires": { "minAge": 19, "education": "ausbildung", "stats": { "smarts": { "min": 40 } } }, "stress": 4 },
-    { "id": "pflegekraft", "title": "Pflegefachkraft", "salary": 36000, "requires": { "minAge": 19, "education": "ausbildung" }, "stress": 7 },
-    { "id": "buerokaufmann", "title": "Kaufmann/Kauffrau für Büromanagement", "salary": 35000, "requires": { "minAge": 19, "education": "ausbildung" }, "stress": 4 },
-    { "id": "grundschullehrer", "title": "Grundschullehrer/in", "salary": 50000, "requires": { "minAge": 23, "education": "studium", "stats": { "smarts": { "min": 50 } } }, "stress": 6 },
-    { "id": "softwareentwickler", "title": "Softwareentwickler/in", "salary": 58000, "requires": { "minAge": 22, "education": "studium", "stats": { "smarts": { "min": 60 } } }, "stress": 5 },
-    { "id": "architekt", "title": "Architekt/in", "salary": 55000, "requires": { "minAge": 24, "education": "studium", "stats": { "smarts": { "min": 60 } } }, "stress": 6 },
-    { "id": "aerztin", "title": "Ärztin/Arzt", "salary": 80000, "requires": { "minAge": 25, "education": "studium", "stats": { "smarts": { "min": 75 } } }, "stress": 8 }
+    { "id": "kassierer", "title": "Kassierer/in im Supermarkt", "emoji": "🛒", "salary": 24000, "requires": { "minAge": 16, "education": "none" }, "stress": 3 },
+    { "id": "kellner", "title": "Kellner/in im Café", "emoji": "☕", "salary": 22000, "requires": { "minAge": 16, "education": "none", "stats": { "looks": { "min": 30 } } }, "stress": 4 },
+    { "id": "lagerist", "title": "Lagerist/in", "emoji": "📦", "salary": 27000, "requires": { "minAge": 18, "education": "none", "stats": { "fitness": { "min": 35 } } }, "stress": 4 },
+    { "id": "kurier", "title": "Fahrradkurier/in", "emoji": "🚲", "salary": 23000, "requires": { "minAge": 18, "education": "none", "stats": { "fitness": { "min": 50 } } }, "stress": 5 },
+    { "id": "baecker", "title": "Bäcker/in", "emoji": "🥐", "salary": 30000, "requires": { "minAge": 18, "education": "ausbildung" }, "stress": 4 },
+    { "id": "elektriker", "title": "Elektriker/in", "emoji": "🔌", "salary": 38000, "requires": { "minAge": 19, "education": "ausbildung", "stats": { "smarts": { "min": 40 } } }, "stress": 4 },
+    { "id": "pflegekraft", "title": "Pflegefachkraft", "emoji": "🏥", "salary": 36000, "requires": { "minAge": 19, "education": "ausbildung" }, "stress": 7 },
+    { "id": "buerokaufmann", "title": "Kaufmann/Kauffrau für Büromanagement", "emoji": "🗂️", "salary": 35000, "requires": { "minAge": 19, "education": "ausbildung" }, "stress": 4 },
+    { "id": "grundschullehrer", "title": "Grundschullehrer/in", "emoji": "🍎", "salary": 50000, "requires": { "minAge": 23, "education": "studium", "stats": { "smarts": { "min": 50 } } }, "stress": 6 },
+    { "id": "softwareentwickler", "title": "Softwareentwickler/in", "emoji": "💻", "salary": 58000, "requires": { "minAge": 22, "education": "studium", "stats": { "smarts": { "min": 60 } } }, "stress": 5 },
+    { "id": "architekt", "title": "Architekt/in", "emoji": "📐", "salary": 55000, "requires": { "minAge": 24, "education": "studium", "stats": { "smarts": { "min": 60 } } }, "stress": 6 },
+    { "id": "aerztin", "title": "Ärztin/Arzt", "emoji": "🩺", "salary": 80000, "requires": { "minAge": 25, "education": "studium", "stats": { "smarts": { "min": 75 } } }, "stress": 8 }
   ]
 }

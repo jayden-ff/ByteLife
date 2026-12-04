@@ -35,7 +35,7 @@ export function App() {
     <TranslateContext.Provider value={t}>
       <div className="app">
         <header className="topbar">
-          <span className="brand">{t('app.title')}</span>
+          <span className="brand"><span className="brand-mark" aria-hidden="true">🌱</span>{t('app.title')}</span>
           <button type="button" className="btn btn-ghost" onClick={handleRestart}>
             {t('action.newLife')}
           </button>
@@ -50,7 +50,7 @@ export function App() {
           </section>
 
           <section className="panel panel-log">
-            <LifeLog entries={character.log} />
+            <LifeLog entries={character.log} count={character.log.length} />
           </section>
         </main>
 
@@ -64,22 +64,24 @@ export function App() {
           {character.alive ? (
             <div className="actionbar-row">
               <button type="button" className="btn btn-secondary btn-activities" onClick={() => setActivitiesOpen(true)} disabled={blocked}>
+                <span className="btn-emoji" aria-hidden="true">🧭</span>
                 {t('action.activities')}
               </button>
               <button type="button" className="btn btn-primary btn-age" onClick={game.ageUp} disabled={blocked}>
-                <span className="btn-age-plus" aria-hidden="true">+</span>
+                <span key={character.age} className="btn-emoji btn-age-emoji" aria-hidden="true">🎂</span>
                 {t('action.ageUp')}
               </button>
             </div>
           ) : (
             <button type="button" className="btn btn-primary btn-age" onClick={handleRestart}>
+              <span className="btn-emoji" aria-hidden="true">🐣</span>
               {t('action.newLife')}
             </button>
           )}
         </footer>
 
         {open && (
-          <DecisionSheet title={open.event.title} text={open.event.text} choices={open.choices} onChoose={game.choose} />
+          <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={open.choices} onChoose={game.choose} />
         )}
         {!open && afterSchool && (
           <AfterSchoolSheet options={afterSchoolOptions(game.state, game.content)} onChoose={game.afterSchool} />

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Game } from '../../app/useGame';
 import { canDropOut, canRetire, jobOffers, life, quickActions } from '../../life';
 import { useT } from '../../i18n/useT';
+import { QUICK_ACTION_EMOJI } from '../emoji';
 import { formatMoney } from '../format';
 
 /** Alles, was man außer Altern tun kann: Schnellaktionen, Bildung, Karriere. */
@@ -33,12 +34,13 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
         {game.notice && <p className="notice" role="status">{game.notice}</p>}
 
         <section className="activity-section">
-          <h3 className="section-title">{t('label.quickActions')}</h3>
+          <h3 className="section-title">🌟 {t('label.quickActions')}</h3>
           <div className="action-grid">
             {actions.map((a) => (
-              <button key={a.id} type="button" className="btn btn-choice btn-tile" disabled={!a.enabled} onClick={() => game.quickAction(a.id)}>
+              <button key={a.id} type="button" className={`btn btn-choice btn-tile${a.used ? ' is-done' : ''}`} disabled={!a.enabled} onClick={() => game.quickAction(a.id)}>
+                <span className="tile-emoji" aria-hidden="true">{a.used ? '✅' : QUICK_ACTION_EMOJI[a.id] ?? '⭐'}</span>
                 {a.label}
-                <span className="btn-hint">{a.used ? '✓' : a.hint}</span>
+                <span className="btn-hint">{a.used ? 'Erledigt' : a.hint}</span>
               </button>
             ))}
           </div>
@@ -47,16 +49,16 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
 
         {stage && canDropOut(state, content) && (
           <section className="activity-section">
-            <h3 className="section-title">{t('label.education')}</h3>
+            <h3 className="section-title">🎓 {t('label.education')}</h3>
             <div className="row">
-              <span>{stage.title}</span>
+              <span>{stage.emoji} {stage.title}</span>
               <button type="button" className="btn btn-ghost btn-danger" onClick={game.dropOut}>{t('action.dropOut')}</button>
             </div>
           </section>
         )}
 
         <section className="activity-section">
-          <h3 className="section-title">{t('label.career')}</h3>
+          <h3 className="section-title">💼 {t('label.career')}</h3>
           {l.job && (
             <div className="row">
               <span>{l.job.title}</span>
@@ -76,6 +78,7 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
               <ul className="job-list">
                 {shown.map(({ job, eligible: ok, reason }) => (
                   <li key={job.id} className="job">
+                    <span className="job-emoji" aria-hidden="true">{job.emoji ?? '💼'}</span>
                     <div className="job-info">
                       <span className="job-title">{job.title}</span>
                       <span className="muted small">{ok ? formatMoney(job.salary) : reason}</span>
