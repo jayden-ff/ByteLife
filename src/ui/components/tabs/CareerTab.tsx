@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
 import {
+  acceptOffer,
+  declineOffer,
+  levelSalary,
+  openRaiseTalk,
   askForPromotion,
-  askForRaise,
   canRetire,
   jobDef,
   jobOffers,
@@ -18,7 +21,7 @@ import { useT } from '../../../i18n/useT';
 /** Job, Aufstieg, Nebenjob und Bewerbungen. */
 export function CareerTab({ game }: { game: Game }) {
   const t = useT();
-  const [showAll, setShowAll] = useState(false);
+  const [cat, setCat] = useState<string>('passend');
   const { state, content } = game;
   const l = life(state);
   const age = state.character.age;
@@ -30,7 +33,15 @@ export function CareerTab({ game }: { game: Game }) {
   const atTop = !def || (job?.level ?? 0) >= def.levels.length - 1;
   const offers = age >= WORK_MIN_AGE ? jobOffers(state, content) : [];
   const eligible = offers.filter((o) => o.eligible);
-  const shown = showAll ? offers : eligible;
+  const categories = (content.jobCategories ?? []).map((c) => {
+    const list = offers.filter((o) => c.sectors.includes(o.job.sector));
+    return { ...c, list, open: list.filter((o) => o.eligible).length };
+  });
+  const current = categories.find((c) => c.id === cat);
+  const shown = current
+    ? [...current.list].sort((a, b) => Number(b.eligible) - Number(a.eligible) || b.chance - a.chance)
+    : [...eligible].sort((a, b) => b.salary - a.salary);
+  const pending = l.offers ?? [];
   const sideJobs = !job && age >= 13 ? sideJobOffers(state, content).filter((o) => o.eligible) : [];
 
   return (
@@ -54,11 +65,38 @@ export function CareerTab({ game }: { game: Game }) {
             </div>
             <div className="chip-row">
               <button type="button" className="btn btn-secondary btn-small" disabled={done('job:hart')} onClick={() => game.run(workHard)}>💪 Reinhängen</button>
-              <button type="button" className="btn btn-secondary btn-small" disabled={done('job:gehalt')} onClick={() => game.run(askForRaise)}>💶 Mehr Gehalt</button>
+              <button type="button" className="btn btn-secondary btn-small" disabled={done('job:gehalt')} onClick={() => game.run((s) => openRaiseTalk(s, content))}>💶 Gehaltsgespräch</button>
               <button type="button" className="btn btn-secondary btn-small" disabled={atTop || done('job:befoerderung')} onClick={() => game.run((s) => askForPromotion(s, content))}>📈 Beförderung</button>
               <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={game.quitJob}>{t('action.quitJob')}</button>
             </div>
           </div>
+        </section>
+      )}
+
+      {pending.length > 0 && (
+        <section className="activity-section">
+          <h3 className="section-title">📬 Jobangebote</h3>
+          <ul className="job-list">
+            {pending.map((o) => {
+              const jd = jobDef(content, o.jobId);
+              return (
+                <li key={o.id} className="person">
+                  <div className="person-head">
+                    <span className="job-emoji" aria-hidden="true">{jd?.emoji ?? '💼'}</span>
+                    <span className="job-info">
+                      <span className="job-title">{o.title}</span>
+                      <span className="muted small">{o.employer ?? jd?.title} · {formatMoney(o.salary, state)} brutto</span>
+                      <span className="muted small">{o.from ? `Über ${o.from}` : 'Angebot'} · gilt bis {o.untilAge} · ohne Bewerbungsgespräch</span>
+                    </span>
+                  </div>
+                  <div className="chip-row">
+                    <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => acceptOffer(s, content, o.id))}>✅ Annehmen</button>
+                    <button type="button" className="btn btn-ghost btn-small" onClick={() => game.apply((s) => declineOffer(s, o.id))}>Ablehnen</button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
 
@@ -98,13 +136,32 @@ export function CareerTab({ game }: { game: Game }) {
           <p className="muted small">{t('label.noJobsYet')}</p>
         ) : (
           <>
+            <div className="tabs job-cats" role="tablist" aria-label="Berufsfelder">
+              <button type="button" role="tab" aria-selected={cat === 'passend'} className={`btn tab${cat === 'passend' ? ' is-active' : ''}`} onClick={() => setCat('passend')}>
+                ✅ Passt ({eligible.length})
+              </button>
+              {categories.map((c) => (
+                <button key={c.id} type="button" role="tab" aria-selected={cat === c.id} className={`btn tab${cat === c.id ? ' is-active' : ''}`} onClick={() => setCat(c.id)}>
+                  {c.emoji} {c.name} <span className="tab-count">{c.open}/{c.list.length}</span>
+                </button>
+              ))}
+            </div>
             <ul className="job-list">
               {shown.map(({ job: j, eligible: ok, reason, title, salary, chance }) => (
-                <li key={j.id} className="job">
+                <li key={j.id} className={`job${ok ? '' : ' is-locked'}`}>
                   <span className="job-emoji" aria-hidden="true">{j.emoji ?? '💼'}</span>
                   <div className="job-info">
                     <span className="job-title">{title}</span>
-                    <span className="muted small">{j.title} · {ok ? `${formatMoney(salary, state)} · ${chanceLabel(chance)}` : reason}</span>
+                    <span className="muted small">
+                      {j.title} · {formatMoney(salary, state)}
+                      {j.levels.length > 1 ? ` · bis ${formatMoney(levelSalary(state, j, j.levels.length - 1), state)}` : ''}
+                      {j.talent ? ' · Talent' : ''}
+                    </span>
+                    {ok ? (
+                      <span className="muted small"><span className={`scene-badge ${chance >= 0.6 ? 'is-good' : chance >= 0.3 ? 'is-mid' : 'is-bad'}`}>🎲 {Math.round(chance * 100)} %</span> Chance, mit Gespräch</span>
+                    ) : (
+                      <span className="muted small">🔒 {reason}</span>
+                    )}
                   </div>
                   <button type="button" className="btn btn-primary btn-small" disabled={!ok} onClick={() => game.applyForJob(j.id)}>
                     {t('action.apply')}
@@ -112,22 +169,11 @@ export function CareerTab({ game }: { game: Game }) {
                 </li>
               ))}
             </ul>
-            {shown.length === 0 && <p className="muted small">Gerade passt kein Job. Mit Abschluss, Erfahrung oder besseren Werten öffnen sich neue Türen.</p>}
-            {offers.length !== eligible.length && (
-              <button type="button" className="btn btn-ghost" onClick={() => setShowAll((v) => !v)}>
-                {showAll ? t('action.showEligibleJobs') : t('action.showAllJobs')}
-              </button>
-            )}
+            {shown.length === 0 && <p className="muted small">{cat === 'passend' ? 'Gerade passt kein Job. Schau in die Berufsfelder: Dort steht, was dir noch fehlt.' : 'In diesem Feld gibt es nichts.'}</p>}
+            <p className="muted small">Die Chance gilt bei einem durchschnittlichen Gespräch. Gute Antworten im Bewerbungsgespräch heben sie deutlich.</p>
           </>
         )}
       </section>
     </>
   );
-}
-
-function chanceLabel(chance: number): string {
-  if (chance >= 0.6) return 'gute Chancen';
-  if (chance >= 0.3) return 'mittlere Chancen';
-  if (chance >= 0.12) return 'geringe Chancen';
-  return 'kaum Chancen';
 }

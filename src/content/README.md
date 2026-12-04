@@ -3,7 +3,7 @@
 Alle Spielinhalte liegen als JSON unter `src/content/<sprache>/`. `index.ts` baut daraus den Ereigniskatalog (geprüft mit `validateEvents`) und die Daten für das Lebensmodul (`src/life`). Das Ereignisformat steht auch in `src/core/README.md`.
 
 ## Ereignisse
-`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter).
+`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter), `events-social.json` (Freunde, Kollegen, lustige und situative Ereignisse). Jedes Ereignis mit Auswahl hat mindestens drei Antworten.
 
 Ereignis: `{ id, title, text, emoji?, conditions?, weight?, once?, cooldown?, subject?, choices?, outcomes? }`
 
@@ -19,13 +19,24 @@ Lebensmodul: `job` (Job-Ids), `sector`, `jobLevel {min,max}`, `jobYears`, `perfo
 
 ### Effekte
 Kern: `stats` (Delta oder `[min, max]`), `money`, `setFlags`, `clearFlags`, `death`, `followUp: { event, inYears, keepSubject? }`.
-Lebensmodul: `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Monatsgehälter), `moneyLocal` (deutsche Euro, regional umgerechnet), `moneyPercent`, `promote`, `fire`, `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `vars` (Zähler addieren), `jail` (Jahre).
+Lebensmodul: `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Monatsgehälter), `moneyLocal` (deutsche Euro, regional umgerechnet), `moneyPercent`, `promote`, `fire`, `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `vars` (Zähler addieren), `jail` (Jahre), `scene` (öffnet eine Szene: `{ kind: "party" }`, siehe `scenes.json`), `jobOffer` (`{ sector: "subject" | "current" | <sektor>, jobs?, levelUp?, salary? }`: Jobangebot ohne Bewerbungsgespräch, ein Jahr gültig).
 
 ### Platzhalter in Texten
 `{name}` `{voll}` `{rolle}` `{Rolle}` `{sie}` `{Sie}` `{ihr}` `{ihre}` `{beruf}` der beteiligten Person, `{partner}`, `{job}`, `{firma}`, `{stadt}`. Geschlechtsformen: `{g:weiblich|männlich}` für die Spielfigur, `{s:weiblich|männlich}` für die beteiligte Person.
 
 ## jobs.json
 Berufe mit `sector`, `requires` (Abschlüsse `qualificationsAny`, Fächer `fields`, `minIsced`, `cleanRecord`, Alter, Flags), `selectivity` (Grundchance einer Bewerbung), `stress` (1 bis 10), `skills` (Gewichtung der Werte) und `levels` (Karrierestufen mit Titel, deutschem Euro-Grundgehalt, Mindestjahren und optionalem Abschluss). Gehälter werden über die Welt regional umgerechnet. `sideJobs` sind Nebenjobs ab 13.
+
+`categories` ordnet die Sektoren in Berufsfelder (Reiter im Karriere-Menü): `{ id, name, emoji, sectors }`.
+
+## scenes.json
+Interaktive Szenen, Frage für Frage: `interview` (Bewerbungsgespräch), `date`, `raise` (Gehaltsgespräch), `court` (Gericht), `license` (Führerscheinprüfung), `party`, `escape` (Ausbruch). Logik in `src/life/scenes.ts`.
+
+- Szene: `{ kind, flow: [[stepId, ...], ...] }`. Pro Slot im `flow` wird eine Frage gezogen; Fragen mit passendem `sector` oder `jobs` kommen viermal so oft.
+- Frage: `{ id, text, mood?, when?, sector?, jobs?, choices }`. `when` filtert wie Bedingungen (Alter, Werte, Sektor, Flags).
+- Antwort: `{ label, score, when?, check?: { stat, min }, chance?, pass?, fail?, reply, replyFail?, cost?, stats?, statsFail?, ctx?, ctxFail?, end?, endFail? }`. `check` würfelt gegen einen Wert (Chance 0,5 + (Wert − min)/50, begrenzt auf 8 bis 92 %), `chance` ist reines Glück. Bei Erfolg zählt `pass` statt `score`, sonst `fail`.
+- Die Summe der Punkte ergibt die Leistung (0 bis 1); jede Szenenart rechnet sie in ihre Erfolgschance um. `ctx` sammelt Folgen (z. B. `salary` beim Gespräch, `hangover` auf der Party).
+- Platzhalter: `{sprecher}`, `{stelle}`, `{firma}`, `{tat}` und alle Ereignis-Platzhalter.
 
 ## employers.json
 Fiktive Arbeitgeber mit Emoji als Logo-Slot, Branche, Ansehen 1 bis 5 und optional `jobs` (nur diese Berufe). Keine echten Firmennamen oder Logos.

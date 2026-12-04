@@ -153,14 +153,14 @@ export function applicationChance(state: GameState, content: LifeContent, job: J
   return clamp(p, 0.02, 0.95);
 }
 
-function levelSalary(state: GameState, job: JobDef, level: number, prestige = 3): number {
+export function levelSalary(state: GameState, job: JobDef, level: number, prestige = 3): number {
   const base = job.levels[level].salary * (0.85 + 0.06 * prestige);
   // Mindestlohn gilt für normale Vollzeitstellen, nicht für Talentberufe oder Ausbildungsstufen mit kleinem Entgelt.
   return job.talent || job.levels[level].salary < 15_000 ? world.localWage(state, base) : world.localSalary(state, base);
 }
 
 /** Gehaltsdeckel auf einer Stufe: höchstens 15 % über dem Stufengehalt und unter dem der nächsten Stufe. */
-function levelCap(state: GameState, job: JobDef, level: number, prestige = 3): number {
+export function levelCap(state: GameState, job: JobDef, level: number, prestige = 3): number {
   const own = levelSalary(state, job, level, prestige) * 1.15;
   const next = job.levels[level + 1];
   return Math.round(next ? Math.min(own, levelSalary(state, job, level + 1, prestige) * 0.95) : own);
@@ -204,7 +204,7 @@ export function endJob(state: GameState, reason: CareerEntry['reason']) {
   setFlag(state, 'hasJob', false);
 }
 
-function pickEmployer(content: LifeContent, job: JobDef, rng: Rng): Employer | undefined {
+export function pickEmployer(content: LifeContent, job: JobDef, rng: Rng): Employer | undefined {
   const sector = content.employers.filter((e) => e.sector === job.sector);
   const specific = sector.filter((e) => e.jobs?.includes(job.id));
   const list = specific.length ? specific : sector.filter((e) => !e.jobs);
@@ -212,7 +212,48 @@ function pickEmployer(content: LifeContent, job: JobDef, rng: Rng): Employer | u
   return list[rng.weightedIndex(list.map((e) => 6 - e.prestige))];
 }
 
-/** Bewerbung bei einem zufälligen Arbeitgeber der Branche. Angesehene Arbeitgeber sagen seltener zu. */
+/**
+ * Einstellen: Job antreten (alter Job und Nebenjob enden). Verändert state direkt, gibt den Logtext zurück.
+ * salaryMul verändert das Einstiegsgehalt (Verhandlung im Gespräch, Angebot über Kontakte).
+ */
+export function hire(state: GameState, _content: LifeContent, job: JobDef, level: number, employer?: Employer, salaryMul = 1): string {
+  const l = life(state);
+  if (l.job) endJob(state, 'gekündigt');
+  if (l.sideJob) l.sideJob = null;
+  l.offers = (l.offers ?? []).filter((o) => o.jobId !== job.id);
+  const prestige = employer?.prestige ?? 3;
+  const cap = levelCap(state, job, level, prestige);
+  l.job = {
+    id: job.id,
+    title: job.levels[level].title,
+    salary: Math.round(Math.min(cap, levelSalary(state, job, level, prestige) * salaryMul)),
+    maxSalary: cap,
+    performance: 50,
+    sinceAge: state.character.age,
+    level,
+    levelSinceAge: state.character.age,
+    employerId: employer?.id,
+    employer: employer?.name,
+  };
+  setFlag(state, 'hasJob', true);
+  addStat(state, 'happiness', 5);
+  const where = employer ? ` bei ${employer.emoji} ${employer.name}` : '';
+  const text = `Zusage! Du arbeitest jetzt als ${l.job.title}${where} (${formatMoney(l.job.salary, state)} im Jahr).`;
+  log(state, text);
+  return text;
+}
+
+/** Chance, dass ein Arbeitgeber die Bewerbung annimmt (Bewerbungschance mal Arbeitgeberfaktor). */
+export function employerChance(chance: number, employer?: Employer): number {
+  return clamp(chance * (employer ? 1.2 - 0.08 * employer.prestige : 1), 0.02, 0.95);
+}
+
+/** Chance, nach den Unterlagen zum Gespräch eingeladen zu werden. Im Gespräch entscheidet sich der Rest. */
+export function screeningChance(chance: number): number {
+  return Math.min(0.95, chance * 1.6 + 0.1);
+}
+
+/** Sofort-Bewerbung ohne Gespräch (Simulation, Tests). Gesamtchance wie Einladung mal mittelmäßiges Gespräch. */
 export function applyForJob(state: GameState, content: LifeContent, jobId: string): ActionResult {
   const offer = jobOffers(state, content).find((o) => o.job.id === jobId);
   if (!offer) throw new Error(`Unbekannter Job "${jobId}".`);
@@ -224,35 +265,92 @@ export function applyForJob(state: GameState, content: LifeContent, jobId: strin
   l.actionsThisYear.push(`bewerbung:${jobId}`);
   const { employer, success } = withRng(next, (rng) => {
     const employer = pickEmployer(content, job, rng);
-    const factor = employer ? 1.2 - 0.08 * employer.prestige : 1;
-    return { employer, success: rng.chance(clamp(offer.chance * factor, 0.02, 0.95)) };
+    return { employer, success: rng.chance(employerChance(offer.chance, employer)) };
   });
-  const where = employer ? ` bei ${employer.emoji} ${employer.name}` : '';
   if (!success) {
-    const text = `Absage als ${offer.title}${where}.`;
+    const text = `Absage als ${offer.title}${employer ? ` bei ${employer.emoji} ${employer.name}` : ''}.`;
     log(next, text);
     return { state: next, success, text };
   }
-  if (l.job) endJob(next, 'gekündigt');
-  if (l.sideJob) l.sideJob = null;
-  const prestige = employer?.prestige ?? 3;
-  l.job = {
-    id: job.id,
-    title: job.levels[offer.level].title,
-    salary: levelSalary(next, job, offer.level, prestige),
-    maxSalary: levelCap(next, job, offer.level, prestige),
-    performance: 50,
-    sinceAge: next.character.age,
-    level: offer.level,
-    levelSinceAge: next.character.age,
+  const text = hire(next, content, job, offer.level, employer);
+  return { state: next, success, text };
+}
+
+// ---------------------------------------------------------------------------
+// Jobangebote (von Freunden, Headhuntern, Ereignissen). Gelten bis zum Ende des nächsten Lebensjahrs.
+
+export interface JobOfferData {
+  id: string;
+  jobId: string;
+  level: number;
+  employerId?: string;
+  employer?: string;
+  title: string;
+  salary: number;
+  /** Wer das Angebot vermittelt hat. */
+  from?: string;
+  untilAge: number;
+}
+
+export interface MakeOfferOptions {
+  /** Branche, aus der das Angebot kommt. */
+  sector?: string;
+  jobIds?: string[];
+  /** Stufen über der Einstiegsstufe. */
+  levelUp?: number;
+  salaryMul?: number;
+  from?: string;
+}
+
+/** Erstellt ein passendes Angebot (oder null, wenn gerade nichts passt) und legt es in life.offers ab. */
+export function makeJobOffer(state: GameState, content: LifeContent, rng: Rng, opts: MakeOfferOptions = {}): JobOfferData | null {
+  const l = life(state);
+  if (canWork(state) || l.retired) return null;
+  const fits = (j: JobDef) => !jobBlocker(state, content, j) && !(l.job?.id === j.id && startLevel(state, content, j) + (opts.levelUp ?? 0) <= (l.job.level ?? 0));
+  let pool = content.jobs.filter((j) => (!opts.jobIds || opts.jobIds.includes(j.id)) && (!opts.sector || j.sector === opts.sector) && fits(j));
+  if (!pool.length && opts.sector) pool = content.jobs.filter((j) => !j.talent && fits(j) && j.selectivity >= 0.5);
+  if (!pool.length) return null;
+  const job = pool[rng.weightedIndex(pool.map((j) => 1 + j.levels[0].salary / 40_000))];
+  const level = Math.max(0, Math.min(job.levels.length - 2, startLevel(state, content, job) + (opts.levelUp ?? 0)));
+  const employer = pickEmployer(content, job, rng);
+  const offer: JobOfferData = {
+    id: `o${state.character.age}_${job.id}_${rng.int(100, 999)}`,
+    jobId: job.id,
+    level,
     employerId: employer?.id,
     employer: employer?.name,
+    title: job.levels[level].title,
+    salary: Math.round(Math.min(levelCap(state, job, level, employer?.prestige), levelSalary(state, job, level, employer?.prestige) * (opts.salaryMul ?? 1))),
+    ...(opts.from ? { from: opts.from } : {}),
+    untilAge: state.character.age + 1,
   };
-  setFlag(next, 'hasJob', true);
-  addStat(next, 'happiness', 5);
-  const text = `Zusage! Du arbeitest jetzt als ${l.job.title}${where}.`;
-  log(next, text);
-  return { state: next, success, text };
+  l.offers = [...(l.offers ?? []).filter((o) => o.jobId !== job.id), offer].slice(-4);
+  return offer;
+}
+
+export function acceptOffer(state: GameState, content: LifeContent, offerId: string): ActionResult {
+  const o = life(state).offers?.find((x) => x.id === offerId);
+  if (!o) throw new Error('Das Angebot gibt es nicht mehr.');
+  const blocked = canWork(state);
+  if (blocked) return { state, success: false, text: blocked };
+  const job = jobDef(content, o.jobId);
+  if (!job) throw new Error('Unbekannter Job.');
+  const next = clone(state);
+  const l = life(next);
+  l.offers = (l.offers ?? []).filter((x) => x.id !== offerId);
+  const employer = content.employers.find((e) => e.id === o.employerId);
+  const base = levelSalary(next, job, o.level, employer?.prestige);
+  const text = hire(next, content, job, o.level, employer, o.salary / Math.max(1, base));
+  return { state: next, success: true, text };
+}
+
+export function declineOffer(state: GameState, offerId: string): GameState {
+  const next = clone(state);
+  const l = life(next);
+  const o = l.offers?.find((x) => x.id === offerId);
+  l.offers = (l.offers ?? []).filter((x) => x.id !== offerId);
+  if (o) log(next, `Du lehnst das Angebot als ${o.title} ab.`);
+  return next;
 }
 
 export function quitJob(state: GameState): GameState {
@@ -302,6 +400,7 @@ export function workYear(state: GameState, content: LifeContent, rng: Rng, age: 
   const l = life(state);
   const ch = state.character;
   let gross = 0;
+  if (l.offers?.length) l.offers = l.offers.filter((o) => o.untilAge >= age);
 
   if (l.sideJob) {
     const def = content.sideJobs.find((s) => s.id === l.sideJob!.id);

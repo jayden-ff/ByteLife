@@ -14,6 +14,7 @@ export { life, formatMoney, hasFlag } from './util';
 export * from './summary';
 export * from './character';
 export * from './education';
+export * from './scenes';
 export * from './market';
 export * from './business';
 export * from './prompts';

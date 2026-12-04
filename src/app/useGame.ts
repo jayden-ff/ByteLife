@@ -6,7 +6,9 @@ import {
   migrateState,
   startEducation,
   type CharacterOptions,
-  applyForJob,
+  answerScene,
+  closeScene,
+  startApplication,
   decideAfterSchool,
   doQuickAction,
   dropOut,
@@ -101,7 +103,11 @@ export function useGame() {
       [withNotice],
     ),
     quickAction: useCallback((id: string) => withNotice((s) => doQuickAction(s, id)), [withNotice]),
-    applyForJob: useCallback((jobId: string) => withNotice((s) => applyForJob(s, lifeContent, jobId)), [withNotice]),
+    /** Bewerbung mit Vorstellungsgespräch (Szene). */
+    applyForJob: useCallback((jobId: string) => withNotice((s) => startApplication(s, lifeContent, jobId)), [withNotice]),
+    /** Antwort in einer laufenden Szene. */
+    answerScene: useCallback((index: number) => update((s) => answerScene(s, lifeContent, index)), [update]),
+    closeScene: useCallback(() => update(closeScene), [update]),
     quitJob: useCallback(() => update(quitJob), [update]),
     retire: useCallback(() => update(retire), [update]),
     dropOut: useCallback(() => update((s) => dropOut(s, lifeContent)), [update]),

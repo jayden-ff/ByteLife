@@ -4,6 +4,7 @@ import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRn
 import { sendToPrison } from './rules';
 import { world } from './world';
 import { partnerOf } from './people';
+import { openTrial } from './scenes';
 
 /*
  * Kriminalität und Justiz, angelehnt an das deutsche Strafrecht (stark vereinfacht):
@@ -46,7 +47,8 @@ export function crimeOptions(state: GameState, content: LifeContent) {
   });
 }
 
-function sentence(state: GameState, severity: number, rng: Rng): string {
+/** Urteil nach einer Tat. mult verlängert oder verkürzt die Strafe (Verteidigung, Geständnis). */
+export function sentence(state: GameState, severity: number, rng: Rng, mult = 1): string {
   const ch = state.character;
   const l = life(state);
   const vars = (l.vars ??= {});
@@ -60,9 +62,9 @@ function sentence(state: GameState, severity: number, rng: Rng): string {
   if (ch.age < 18) {
     setFlag(state, 'jugendakte', true);
     if (severity <= 2 && priors === 0) return `Das Jugendgericht verurteilt dich zu ${rng.int(4, 12) * 10} Sozialstunden.`;
-    const years = Math.max(1, Math.round(severity / 2 + priors * 0.5));
+    const years = Math.max(1, Math.round((severity / 2 + priors * 0.5) * mult));
     vars.vorstrafen = priors + 1;
-    if (years <= 2 && rng.chance(0.7)) {
+    if (years <= 2 && rng.chance(mult < 1 ? 0.85 : 0.7)) {
       setFlag(state, 'bewaehrung', true);
       return `Jugendstrafe von ${years} Jahr${years > 1 ? 'en' : ''} auf Bewährung.`;
     }
@@ -70,14 +72,14 @@ function sentence(state: GameState, severity: number, rng: Rng): string {
     return `Jugendstrafe: ${years} Jahr${years > 1 ? 'e' : ''} Jugendhaft.`;
   }
   if (severity === 1 || (severity === 2 && priors === 0 && rng.chance(0.7))) {
-    const fine = world.localPrice(state, severity * rng.int(300, 1200));
+    const fine = world.localPrice(state, Math.round(severity * rng.int(300, 1200) * mult));
     ch.money -= fine;
     return `Geldstrafe: ${formatMoney(fine, state)}.`;
   }
   const base = severity <= 2 ? rng.int(1, 2) : severity === 3 ? rng.int(1, 4) : rng.int(3, 4 + severity);
-  const years = base + priors;
+  const years = Math.max(1, Math.round((base + priors) * mult));
   vars.vorstrafen = priors + 1;
-  if (years <= 2 && priors === 0 && rng.chance(0.65)) {
+  if (years <= 2 && priors === 0 && rng.chance(mult < 1 ? 0.8 : 0.65)) {
     setFlag(state, 'vorbestraft', true);
     setFlag(state, 'bewaehrung', true);
     return `${years} Jahr${years > 1 ? 'e' : ''} auf Bewährung. Du bist jetzt vorbestraft.`;
@@ -86,7 +88,11 @@ function sentence(state: GameState, severity: number, rng: Rng): string {
   return `Urteil: ${years} Jahre Haft.`;
 }
 
-export function commitCrime(state: GameState, content: LifeContent, id: string): { state: GameState; success: boolean; text: string } {
+/**
+ * Tat begehen. Mit trial: true kommt es bei Erwischen ab 14 zur Gerichtsverhandlung als Szene
+ * (scenes.ts), sonst fällt das Urteil sofort.
+ */
+export function commitCrime(state: GameState, content: LifeContent, id: string, opts: { trial?: boolean } = {}): { state: GameState; success: boolean; text: string } {
   const opt = crimeOptions(state, content).find((o) => o.crime.id === id);
   if (!opt) throw new Error(`Unbekannte Tat "${id}".`);
   if (!opt.eligible) return { state, success: false, text: opt.reason ?? 'Nicht möglich.' };
@@ -106,7 +112,10 @@ export function commitCrime(state: GameState, content: LifeContent, id: string):
     } else text = `${c.emoji} ${c.name}: Es ging schief.`;
     const caught = rng.chance(success ? c.caught / 3 : c.caught);
     if (caught) {
-      text += ` Du wirst erwischt. ${sentence(next, c.severity, rng)}`;
+      if (opts.trial && next.character.age >= 14 && c.severity >= 2) {
+        text += ' Du wirst erwischt. Es kommt zur Verhandlung.';
+        openTrial(next, content, rng, c.severity, c.name);
+      } else text += ` Du wirst erwischt. ${sentence(next, c.severity, rng)}`;
       const partner = partnerOf(next);
       if (partner) partner.bond = Math.max(0, partner.bond - 20);
     }

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { answerMarketPrompt, choiceOdds, life, marketPrompt } from '../life';
+import { answerMarketPrompt, choiceOdds, life, marketPrompt, sceneView } from '../life';
 import { createTranslator } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
@@ -10,6 +10,7 @@ import { CharacterHeader } from './components/CharacterHeader';
 import { CharacterCreator } from './components/CharacterCreator';
 import { DecisionSheet } from './components/DecisionSheet';
 import { HistoryCard } from './components/HistoryCard';
+import { SceneSheet } from './components/SceneSheet';
 import { LifeInfo } from './components/LifeInfo';
 import { LifeLog } from './components/LifeLog';
 import { LifeSummaryView } from './components/LifeSummaryView';
@@ -35,8 +36,9 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
   const { character } = game.state;
   const open = pendingChoices(game.state, game.catalog);
   const afterSchool = character.alive && life(game.state).decision === 'nachDerSchule';
-  const prompt = character.alive && !open && !afterSchool ? marketPrompt(game.state) : null;
-  const blocked = !!open || afterSchool || !!prompt;
+  const scene = sceneView(game.state, game.content);
+  const prompt = character.alive && !open && !afterSchool && !scene ? marketPrompt(game.state) : null;
+  const blocked = !!open || afterSchool || !!prompt || !!scene;
   // Chancen je Antwort aus den Gewichten der Ausgänge (nur wo wirklich Zufall drin ist).
   const eventChoices = open?.choices.map((c) => {
     const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
@@ -100,6 +102,9 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
           )}
         </footer>
 
+        {scene && !open && (
+          <SceneSheet view={scene} state={game.state} onAnswer={game.answerScene} onClose={game.closeScene} />
+        )}
         {open && (
           <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel="geht gut" onChoose={game.choose} />
         )}
@@ -116,7 +121,8 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
         {!open && afterSchool && (
           <AfterSchoolSheet game={game} />
         )}
-        {activitiesOpen && character.alive && !blocked && (
+        {/* Bleibt unter einer Szene geöffnet, damit der Reiter danach erhalten bleibt. */}
+        {activitiesOpen && character.alive && !open && !afterSchool && (
           <ActivitiesSheet game={game} onClose={() => { setActivitiesOpen(false); game.clearNotice(); }} />
         )}
       </div>

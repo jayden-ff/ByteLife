@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { attemptEscape, commitCrime, crimeOptions, gamble, GAMES, gamesLeft, hasFlag, life, prisonRemaining, formatMoney } from '../../../life';
+import { startEscape, commitCrime, crimeOptions, gamble, GAMES, gamesLeft, hasFlag, life, prisonRemaining, formatMoney } from '../../../life';
 
 /** Casino, Wetten, Straftaten und Haft. */
 export function RiskTab({ game }: { game: Game }) {
@@ -21,7 +21,7 @@ export function RiskTab({ game }: { game: Game }) {
         <h3 className="section-title">🔒 Haft</h3>
         <p>Noch {rest} Jahr{rest === 1 ? '' : 'e'} bis zur Entlassung. Gute Führung kann die Zeit verkürzen.</p>
         <div className="chip-row">
-          <button type="button" className="btn btn-secondary btn-small btn-danger" disabled={l.actionsThisYear.includes('ausbruch')} onClick={() => game.run(attemptEscape)}>
+          <button type="button" className="btn btn-secondary btn-small btn-danger" disabled={l.actionsThisYear.includes('ausbruch')} onClick={() => game.run((s) => startEscape(s, content))}>
             🪢 Ausbruch wagen
           </button>
         </div>
@@ -67,10 +67,11 @@ export function RiskTab({ game }: { game: Game }) {
                   <span className="job-title">{crime.name}</span>
                   <span className="muted small">{eligible ? severityLabel(crime.severity) : reason}</span>
                 </div>
-                <button type="button" className="btn btn-ghost btn-danger btn-small" disabled={!eligible} onClick={() => game.run((s) => commitCrime(s, content, crime.id))}>Tun</button>
+                <button type="button" className="btn btn-ghost btn-danger btn-small" disabled={!eligible} onClick={() => game.run((s) => commitCrime(s, content, crime.id, { trial: true }))}>Tun</button>
               </li>
             ))}
           </ul>
+          <p className="muted small">Wer erwischt wird, kommt vor Gericht. Dort zählen Anwalt, Aussage und Auftreten.</p>
           {(hasFlag(state, 'vorbestraft') || hasFlag(state, 'bewaehrung')) && (
             <p className="muted small">{hasFlag(state, 'bewaehrung') ? '⚖️ Du stehst unter Bewährung.' : '📁 Du bist vorbestraft. Das schreckt manche Arbeitgeber ab.'}</p>
           )}

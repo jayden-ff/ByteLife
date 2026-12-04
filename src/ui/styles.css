@@ -325,7 +325,7 @@ h1, h2, h3, p { margin: 0; }
 .btn-tile.is-done { background: var(--good-soft); opacity: 1; }
 .btn-tile.is-done .tile-emoji { animation: pop 380ms var(--spring) both; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
-.job-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.job-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .job { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--surface-2); border-radius: 16px; }
 .job-emoji { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); font-size: 22px; }
 .job-info { flex: 1; display: grid; min-width: 0; }
@@ -381,6 +381,47 @@ h1, h2, h3, p { margin: 0; }
 .person-head { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; width: 100%; }
 .stake { display: flex; gap: 6px; flex-wrap: wrap; }
 
+/* --- Szenen (Bewerbungsgespräch, Date, Gericht ...) --- */
+.scene-backdrop { z-index: 30; }
+.scene .sheet-kicker { margin-bottom: 10px; }
+.scene-top { display: flex; align-items: center; gap: 14px; }
+.scene-face { flex: none; width: 64px; height: 64px; border-radius: 20px; background: var(--surface-2); display: grid; place-items: center; }
+.scene-mood { font-size: 40px; line-height: 1; display: inline-block; animation: pop 420ms var(--spring) both; }
+.scene-meter { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.scene-chance { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 8px; }
+.scene-delta { font-size: 13px; font-weight: 700; padding: 2px 6px; border-radius: 999px; animation: rise-in 300ms var(--ease-out) both; }
+.scene-delta.is-up { color: var(--good); background: var(--good-soft); }
+.scene-delta.is-down { color: var(--low); background: var(--low-soft); }
+.scene-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.scene-bar > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform 500ms var(--ease-out); }
+.scene-dots { display: flex; gap: 6px; margin: 14px 0 4px; }
+.scene-dots > span { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-2); transition: background-color 300ms ease; }
+.scene-dots > span.is-done { background: var(--accent); }
+.scene-dots > span.is-now { background: var(--accent-soft); }
+.scene-reply { margin-top: 12px; padding: 10px 12px; border-radius: 16px; background: var(--surface-2); animation: rise-in 300ms var(--ease-out) both; }
+.scene-reply p { margin: 0; }
+.scene-reply p + p { margin-top: 4px; }
+.scene-roll { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
+.scene-roll.is-ok { color: var(--good); background: var(--good-soft); }
+.scene-roll.is-fail { color: var(--low); background: var(--low-soft); }
+.scene-question, .scene-result { margin-top: 14px; animation: rise-in 300ms var(--ease-out) both; }
+.scene-choice { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.scene-choice-label { flex: 1; min-width: 0; }
+.scene-badges { flex: none; display: flex; gap: 4px; }
+.scene-badge { font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scene-badge.is-good { color: var(--good); background: var(--good-soft); }
+.scene-badge.is-mid { color: var(--mid); background: var(--mid-soft); }
+.scene-badge.is-bad { color: var(--low); background: var(--low-soft); }
+.scene-badge.is-cost { color: var(--text-muted); background: var(--surface); }
+.scene-hint { margin-top: 10px; }
+.scene-next { width: 100%; animation: rise-in 300ms var(--ease-out) 120ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-mood, .scene-delta, .scene-reply, .scene-question, .scene-result, .scene-next { animation: none; }
+}
+.job-cats { margin-top: 2px; }
+.tab-count { font-size: 12px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.job.is-locked { opacity: 0.6; }
+.job .scene-badge { padding: 1px 6px; font-size: 12px; }
 /* --- Graphen und Anlagen (Thread „Investieren und Graphen“) --- */
 .up { color: var(--good); }
 .down { color: var(--low); }

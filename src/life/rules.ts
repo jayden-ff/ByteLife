@@ -1,5 +1,6 @@
 import { clampStat, inRange, type ConditionHandlers, type EffectHandlers, type GameState, type Range, type Rng } from '../core';
-import { endJob, jobDef, promote } from './career';
+import { endJob, jobDef, makeJobOffer, promote } from './career';
+import { sceneEffect } from './scenes';
 import { addPerson, breakUp, living, partnerOf, people, personAge, personById, personDies, type Role } from './people';
 import type { LifeContent, LifeData } from './types';
 import { addStat, log, setFlag } from './util';
@@ -122,7 +123,8 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
     /** Bindung aller Personen einer Rolle ändern: { "role": "kind", "delta": 5 }. */
     bondAll: (s, v, rng) => {
       const { role, delta } = v as { role: Role; delta: number | [number, number] };
-      for (const p of living(s, role)) p.bond = clampStat(p.bond + num(delta, rng));
+      const roles: Role[] = role === 'partner' ? ['partner', 'ehepartner'] : [role];
+      for (const r of roles) for (const p of living(s, r)) p.bond = clampStat(p.bond + num(delta, rng));
     },
     /** Beteiligte Person bekommt eine neue Rolle (z. B. aus "bekannt" wird "freund" oder "partner"). */
     subjectRole: (s, v) => {
@@ -172,6 +174,21 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       if (!l) return;
       l.vars ??= {};
       for (const [k, d] of Object.entries(v as Record<string, number>)) l.vars[k] = (l.vars[k] ?? 0) + num(d, rng);
+    },
+    /** Interaktive Szene starten: "license", "party", "date" (mit der beteiligten Person) usw. */
+    scene: (s, v, rng) => sceneEffect(content)(s, v, rng),
+    /**
+     * Jobangebot: { "sector": "subject" } (Branche der beteiligten Person), "current" (eigene Branche),
+     * eine Branchen-Id oder { "jobs": [...] }. Dazu "levelUp" (Stufen höher) und "salary" (Faktor).
+     */
+    jobOffer: (s, v, rng) => {
+      const o = (v && typeof v === 'object' ? v : {}) as { sector?: string; jobs?: string[]; levelUp?: number; salary?: number };
+      const p = subject(s);
+      const l = lifeOf(s);
+      const sector = o.sector === 'subject' ? p?.sector : o.sector === 'current' ? (l?.job ? jobDef(content, l.job.id)?.sector : undefined) : o.sector;
+      const offer = makeJobOffer(s, content, rng, { sector, jobIds: o.jobs, levelUp: o.levelUp, salaryMul: o.salary, from: p ? `${p.firstName} ${p.lastName}` : undefined });
+      if (offer) log(s, `Jobangebot: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Du findest es im Reiter Karriere.`);
+      else log(s, 'Leider passt gerade keine Stelle zu dir.');
     },
     /** Haft in Jahren (Zahl oder [min, max]). */
     jail: (s, v, rng) => {

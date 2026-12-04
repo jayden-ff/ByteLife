@@ -1,5 +1,6 @@
 import { clampStat, deathChance, type GameState, type Rng } from '../core';
-import { jobDef } from './career';
+import { canWork, jobDef, makeJobOffer } from './career';
+import { openScene } from './scenes';
 import { registerContactBonus, registerHouseholdCost } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
@@ -193,6 +194,22 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
     if (!l.job || p.origin !== `job:${l.job.id}`) p.role = p.bond >= 60 ? 'freund' : 'bekannt';
   }
 
+  // Enge Freunde machen glücklich, Einsamkeit drückt. Gute Kontakte vermitteln Jobs.
+  if (age >= 10) {
+    const close = living(state, 'freund').filter((p) => p.bond >= 70).length;
+    if (close > 0) addStat(state, 'happiness', Math.min(3, close));
+    else if (age >= 14 && !partnerOf(state) && !living(state, 'freund').some((p) => p.bond >= 40)) addStat(state, 'happiness', -2);
+  }
+  if (age >= 17 && !l.retired && !canWork(state)) {
+    const contacts = living(state, 'freund', 'bekannt', 'geschwister', 'mutter', 'vater', 'kollege', 'ex').filter((p) => p.sector && p.bond >= 65 && age + p.ageOffset >= 18);
+    const chance = l.job ? 0.04 : 0.14;
+    const helper = contacts.find(() => rng.chance(chance));
+    if (helper) {
+      const offer = makeJobOffer(state, content, rng, { sector: helper.sector, from: `${helper.firstName} ${helper.lastName}` });
+      if (offer) log(state, `${helper.firstName} erzählt dir von einer freien Stelle: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Das Angebot liegt im Reiter Karriere.`, age);
+    }
+  }
+
   const friends = living(state, 'freund').length;
   if (friends < MAX_FRIENDS) {
     const inSchool = hasFlag(state, 'inSchool') || hasFlag(state, 'inStudium') || hasFlag(state, 'inAusbildung');
@@ -371,8 +388,23 @@ export function interactionsFor(state: GameState, p: Person): Interaction[] {
   const pAge = personAge(state, p);
   if (!p.alive || pAge < 0) return [];
   const list: Interaction[] = [{ id: 'zeit', label: 'Zeit verbringen', emoji: '☕' }];
+  const l = life(state);
+  const romantic = p.role === 'partner' || p.role === 'ehepartner';
+  const family = FAMILY.includes(p.role);
   if (age >= 4 && pAge >= 4) list.push({ id: 'reden', label: 'Gespräch', emoji: '💬' });
   if (age >= 10) list.push({ id: 'geschenk', label: 'Geschenk', emoji: '🎁', cost: world.localPrice(state, age >= 18 ? 80 : 15) });
+  if (age >= 16 && pAge >= 16 && p.role !== 'kind' && p.role !== 'chef') list.push({ id: 'ausgehen', label: romantic ? 'Date-Abend' : 'Feiern gehen', emoji: romantic ? '🕯️' : '🍻', cost: world.localPrice(state, 60) });
+  if (age >= 18 && pAge >= 4 && (romantic || p.role === 'freund' || family)) list.push({ id: 'urlaub', label: 'Gemeinsamer Urlaub', emoji: '🏝️', cost: world.localPrice(state, 1500) });
+  if (age >= 6 && pAge >= 6 && pAge < 70) list.push({ id: 'sport', label: 'Zusammen Sport', emoji: '🏃' });
+  if (l.stage && (p.role === 'freund' || p.role === 'geschwister') && Math.abs(pAge - age) <= 3) list.push({ id: 'lernen', label: 'Zusammen lernen', emoji: '📖' });
+  if (age >= 8 && pAge >= age + 8) list.push({ id: 'rat', label: 'Um Rat fragen', emoji: '🦉' });
+  if (age >= 16 && pAge >= 18 && p.sector && !l.retired && !canWork(state)) list.push({ id: 'jobtipp', label: 'Nach Job fragen', emoji: '💼' });
+  if (p.role === 'kind' && pAge < 14) list.push({ id: 'spielen', label: pAge < 6 ? 'Vorlesen' : 'Spielen', emoji: pAge < 6 ? '📚' : '🧩' });
+  if (age >= 6 && pAge >= 4) list.push({ id: 'kompliment', label: 'Kompliment', emoji: '🌷' });
+  if (age >= 6 && pAge >= 6 && p.role !== 'chef') list.push({ id: 'streich', label: 'Streich spielen', emoji: '🃏' });
+  if (age >= 18 && pAge >= 16 && p.role !== 'kind') list.push({ id: 'helfen', label: 'Mit Geld helfen', emoji: '🤝', cost: world.localPrice(state, 500) });
+  if (age >= 16 && pAge >= 18 && (p.role === 'freund' || p.role === 'geschwister')) list.push({ id: 'leihen', label: 'Geld leihen', emoji: '🪙' });
+  if (age >= 16 && pAge >= 16 && p.role === 'freund' && !partnerOf(state) && !l.actionsThisYear.includes('dating')) list.push({ id: 'verkuppeln', label: 'Verkuppeln lassen', emoji: '💘' });
   if ((p.role === 'mutter' || p.role === 'vater') && age >= 8) list.push({ id: 'geld', label: 'Um Geld bitten', emoji: '💶' });
   if (p.role === 'partner' && age >= 18) list.push({ id: 'antrag', label: 'Heiratsantrag', emoji: '💍', cost: world.localPrice(state, 1500) });
   if ((p.role === 'partner' || p.role === 'ehepartner') && age >= 18 && age <= 55) list.push({ id: 'kind', label: 'Kinderwunsch', emoji: '👶' });
@@ -465,6 +497,111 @@ export function interact(state: GameState, content: LifeContent, personId: strin
           return { success: true, text: `Ihr bekommt ein Baby: ${kid.firstName}!` };
         }
         return { success: false, text: 'Diesmal hat es nicht geklappt.' };
+      }
+      case 'ausgehen': {
+        p.bond = clampStat(p.bond + rng.int(6, 12));
+        addStat(next, 'happiness', rng.int(3, 6));
+        const romantic = p.role === 'partner' || p.role === 'ehepartner';
+        const lines = romantic
+          ? [`Kerzenlicht, gutes Essen, ${n} und du. Wie am Anfang.`, `Ihr habt bis Mitternacht geredet, ${n} und du.`, `Der Kellner hält euch für frisch verliebt. Ihr widersprecht nicht.`]
+          : [`Ein legendärer Abend mit ${n}. Die Fotos bleiben besser privat.`, `${n} und du habt die halbe Stadt unsicher gemacht.`, `Ihr landet um 4 Uhr beim Dönerladen. Tradition.`, `${n} hat auf dem Tisch getanzt. Du hast gefilmt.`];
+        if (rng.chance(0.12)) {
+          addStat(next, 'health', -2);
+          return { success: true, text: `${rng.pick(lines)} Der Kater am nächsten Tag ist brutal.` };
+        }
+        return { success: true, text: rng.pick(lines) };
+      }
+      case 'urlaub': {
+        p.bond = clampStat(p.bond + rng.int(10, 18));
+        addStat(next, 'happiness', rng.int(6, 10));
+        addStat(next, 'health', rng.int(1, 3));
+        const place = rng.pick(['Mallorca', 'an der Ostsee', 'in Rom', 'in den Alpen', 'in Lissabon', 'auf Kreta', 'in Kopenhagen', 'am Gardasee']);
+        if (rng.chance(0.15)) {
+          p.bond = clampStat(p.bond - 8);
+          return { success: true, text: `Urlaub mit ${n} ${place}. Leider Dauerregen und zwei Tage Streit ums Programm.` };
+        }
+        return { success: true, text: `Traumurlaub mit ${n} ${place}. Ihr kommt erholt und braun zurück.` };
+      }
+      case 'sport': {
+        p.bond = clampStat(p.bond + rng.int(3, 7));
+        addStat(next, 'fitness', rng.int(2, 4));
+        return { success: true, text: rng.pick([`Joggen mit ${n}. ${n} war schneller.`, `Ihr habt zusammen Tennis gespielt. Unentschieden, sagt ihr beide.`, `Fitnessstudio mit ${n}. Ihr motiviert euch gegenseitig.`]) };
+      }
+      case 'lernen': {
+        const l = life(next);
+        l.grades = clampStat(l.grades + rng.int(3, 6));
+        addStat(next, 'smarts', rng.int(1, 2));
+        p.bond = clampStat(p.bond + rng.int(2, 5));
+        return { success: true, text: `${n} und du habt zusammen gelernt. Es hat sich gelohnt.` };
+      }
+      case 'rat': {
+        p.bond = clampStat(p.bond + rng.int(2, 5));
+        if (rng.chance(0.5)) {
+          addStat(next, 'smarts', rng.int(1, 3));
+          return { success: true, text: `${n} rät dir: „${rng.pick(['Spar zuerst, dann gib aus.', 'Lies jeden Vertrag zweimal.', 'Sei freundlich zu allen, du weißt nie, wer später dein Chef ist.', 'Lern etwas, das dir keiner nehmen kann.'])}“ Klingt klug.` };
+        }
+        addStat(next, 'happiness', rng.int(2, 4));
+        return { success: true, text: `${n} hört dir zu und sagt: „${rng.pick(['Das wird schon.', 'Mach dir nicht so viele Gedanken.', 'Ich war in deinem Alter genauso.', 'Iss erst mal was.'])}“ Das tut gut.` };
+      }
+      case 'jobtipp': {
+        if (rng.chance(clamp((p.bond - 20) / 90, 0.1, 0.75))) {
+          const offer = makeJobOffer(next, content, rng, { sector: p.sector, from: `${p.firstName} ${p.lastName}` });
+          if (offer) {
+            p.bond = clampStat(p.bond + 2);
+            return { success: true, text: `${n} legt ein gutes Wort für dich ein: Angebot als ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Schau in den Reiter Karriere.` };
+          }
+        }
+        return { success: false, text: `${n} hört sich um, aber gerade ist nichts frei.` };
+      }
+      case 'spielen': {
+        p.bond = clampStat(p.bond + rng.int(6, 12));
+        addStat(next, 'happiness', rng.int(2, 5));
+        return { success: true, text: rng.pick([`${n} will die Geschichte noch fünfmal hören.`, `Ihr habt eine Burg aus Sofakissen gebaut.`, `${n} hat dich bei Memory haushoch geschlagen.`, `Ihr habt zusammen Pfannkuchen gemacht. Die Küche sieht aus wie nach einem Sturm.`]) };
+      }
+      case 'kompliment': {
+        if (!FAMILY.includes(p.role) && p.role !== 'partner' && p.role !== 'ehepartner' && rng.chance(0.15)) {
+          p.bond = clampStat(p.bond + 2);
+          return { success: true, text: `${n} wird rot und hält das für einen Flirt. Etwas peinlich.` };
+        }
+        p.bond = clampStat(p.bond + rng.int(3, 7));
+        return { success: true, text: `${n} freut sich sichtlich über das Kompliment.` };
+      }
+      case 'streich': {
+        if (rng.chance(0.6)) {
+          p.bond = clampStat(p.bond + rng.int(2, 5));
+          addStat(next, 'happiness', rng.int(2, 5));
+          return { success: true, text: rng.pick([`Frischhaltefolie über der Klobrille. ${n} lacht Tränen.`, `Du hast ${n}s Handy auf Klingonisch umgestellt. ${n} findet es lustig. Irgendwann.`, `Salz statt Zucker im Kaffee. ${n} schwört Rache.`]) };
+        }
+        p.bond = clampStat(p.bond - rng.int(6, 12));
+        return { success: false, text: rng.pick([`${n} findet den Streich gar nicht lustig.`, `Der Streich geht schief. ${n} redet eine Woche nicht mit dir.`]) };
+      }
+      case 'helfen': {
+        p.bond = clampStat(p.bond + rng.int(10, 15));
+        addStat(next, 'happiness', 2);
+        const l = life(next);
+        l.vars = { ...(l.vars ?? {}), karma: (l.vars?.karma ?? 0) + 1 };
+        return { success: true, text: `Du hilfst ${n} mit Geld aus. ${n} ist dir sehr dankbar.` };
+      }
+      case 'leihen': {
+        if (rng.chance(clamp((p.bond - 30) / 80, 0.05, 0.8))) {
+          const amount = world.localPrice(next, rng.int(3, 20) * 100);
+          next.character.money += amount;
+          p.bond = clampStat(p.bond - 4);
+          return { success: true, text: `${n} leiht dir ${formatMoney(amount, next)}. „Aber ich will es wiederhaben!“` };
+        }
+        p.bond = clampStat(p.bond - 3);
+        return { success: false, text: `${n} ist selbst knapp bei Kasse.` };
+      }
+      case 'verkuppeln': {
+        life(next).actionsThisYear.push('dating');
+        if (rng.chance(clamp(p.bond / 110, 0.2, 0.85))) {
+          const age = next.character.age;
+          const gender = people(next).partnerGender ?? (playerGender(next) === 'f' ? 'm' : 'f');
+          const date = addPerson(next, content, rng, { role: 'bekannt', gender, ageRange: [Math.max(16, age - 5), age + 5], origin: 'verkuppelt', temp: true, ...(age >= 20 ? randomOccupation(content, rng) : {}) });
+          openScene(next, content, rng, 'date', { personId: date.id, bonus: 0.05 });
+          return { success: true, text: `${n} kennt da jemanden: ${date.firstName}. Ein Date ist ausgemacht!` };
+        }
+        return { success: false, text: `${n} kennt leider niemanden, der passt.` };
       }
       case 'trennen': {
         breakUp(next, p, `Du hast dich von ${n} getrennt.`);

@@ -1,6 +1,6 @@
 import type { Game } from '../../../app/useGame';
 import { useState } from 'react';
-import { activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, practiceHobby, quickActions, startHobby, stopHobby, treat, treatmentCost } from '../../../life';
+import { licenseOption, partyOption, startLicense, startParty, activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, practiceHobby, quickActions, startHobby, stopHobby, treat, treatmentCost } from '../../../life';
 import { useT } from '../../../i18n/useT';
 import { QUICK_ACTION_EMOJI } from '../../emoji';
 import { EducationPicker } from '../EducationPicker';
@@ -16,6 +16,9 @@ export function SelfTab({ game }: { game: Game }) {
   const hobbies = hobbyOptions(state, content);
   const mine = hobbies.filter((h) => h.own);
   const available = hobbies.filter((h) => !h.own && h.eligible);
+  const party = partyOption(state);
+  const license = licenseOption(state);
+  const showLicense = state.character.age >= 17 && !state.character.flags.includes('fuehrerschein');
 
   return (
     <>
@@ -32,6 +35,24 @@ export function SelfTab({ game }: { game: Game }) {
         </div>
         <p className="muted small">{t('label.quickActionsHint')}</p>
       </section>
+
+      {(state.character.age >= 14 || showLicense) && (
+        <section className="activity-section">
+          <h3 className="section-title">🎟️ Erlebnisse</h3>
+          <div className="chip-row">
+            {state.character.age >= 14 && (
+              <button type="button" className="btn btn-secondary btn-small" disabled={!party.eligible} onClick={() => game.run((s) => startParty(s, content))}>
+                🎉 Auf eine Party{party.eligible ? '' : ` · ${party.reason}`}
+              </button>
+            )}
+            {showLicense && (
+              <button type="button" className="btn btn-secondary btn-small" disabled={!license.eligible} onClick={() => game.run((s) => startLicense(s, content))}>
+                🚗 Führerscheinprüfung · {license.eligible ? formatMoney(license.cost, state) : license.reason}
+              </button>
+            )}
+          </div>
+        </section>
+      )}
 
       {(mine.length > 0 || available.length > 0) && (
         <section className="activity-section">

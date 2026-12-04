@@ -108,6 +108,10 @@ export interface LifeContent {
   fields: { study: Record<string, string>; apprenticeship: Record<string, string> };
   stages: EducationStageDef[];
   levels: EducationLevel[];
+  /** Berufsfelder für die Jobsuche: fassen Branchen zusammen (jobs.json → categories). */
+  jobCategories?: { id: string; name: string; emoji: string; sectors: string[] }[];
+  /** Interaktive Szenen (scenes.json). */
+  scenes?: import('./scenes').SceneDef[];
   names: { firstNames: { female: string[]; male: string[] }; lastNames: string[]; cities: string[] };
 }
 
@@ -185,6 +189,10 @@ export interface LifeData {
   illnesses?: import('./health').Illness[];
   hobbies?: import('./hobbies').Hobby[];
   assets?: import('./assets').Assets;
+  /** Offene Jobangebote (career.ts). */
+  offers?: import('./career').JobOfferData[];
+  /** Laufende Szene, z. B. Bewerbungsgespräch (scenes.ts). */
+  scene?: import('./scenes').SceneState;
   /** Börse, Sparplan, offene Geld-Entscheidung (src/life/market.ts). */
   market?: import('./market').MarketData;
   /** Eigene Firma (src/life/business.ts). */
