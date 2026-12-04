@@ -1,0 +1,18 @@
+{
+  "app.title": "BoltDrive",
+  "app.tagline": "Ein Leben, Jahr für Jahr.",
+  "action.ageUp": "Altern",
+  "action.newLife": "Neues Leben",
+  "action.confirmNewLife": "Aktuelles Leben verwerfen und neu beginnen?",
+  "label.age": "{age} Jahre",
+  "label.ageShort": "Alter {age}",
+  "label.money": "Geld",
+  "label.dead": "Verstorben mit {age} Jahren",
+  "label.lifeLog": "Lebenslauf",
+  "label.decision": "Entscheidung",
+  "stat.happiness": "Glück",
+  "stat.smarts": "Intelligenz",
+  "stat.looks": "Aussehen",
+  "stat.health": "Gesundheit",
+  "stat.fitness": "Fitness"
+}
