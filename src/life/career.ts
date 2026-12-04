@@ -1,0 +1,479 @@
+import { clampStat, type GameState, type Rng, type StatKey } from '../core';
+import type { CareerEntry, Employer, JobDef, LifeContent, SideJobDef } from './types';
+import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { gradeScore, matchingQualifications, meetsQualification, world } from './world';
+import { contactBonus } from './hooks';
+
+/*
+ * Karriere: Bewerbung mit realistischen Voraussetzungen, Karrierestufen, Beförderung, Gehalt, Rente.
+ *
+ * Rechenweg (Annahmen, per Simulation geprüft, siehe scripts/simulate.ts):
+ * - Bewerbungschance = selectivity · (0,55 + 0,9 · Werte) · Note · Hochschulansehen · Erfahrung · Kontakte · Vorstrafe · Alter,
+ *   begrenzt auf 2 % bis 95 %. "Werte" ist der gewichtete Schnitt der für den Job wichtigen Stats (0 bis 1).
+ * - Leistung ändert sich jährlich um Zufall ±5, plus (Werte − 50 %)·0,3, plus Glück-Einfluss. Unter 20 droht Kündigung.
+ * - Gehalt steigt jährlich um 1 % bis 3 % je nach Leistung, gedeckelt knapp unter der nächsten Stufe.
+ * - Beförderung, sobald die Jahre auf der Stufe reichen und die Leistung stimmt: Chance 35 % + Leistungsüberschuss.
+ * - Rentenpunkte: Brutto / Durchschnittslohn (50.000 €), höchstens 2 pro Jahr. Rente = Punkte · 490 € pro Jahr (brutto).
+ */
+
+export const WORK_MIN_AGE = 16;
+export const RETIREMENT_AGE = 67;
+export const EARLY_RETIREMENT_AGE = 63;
+export const AVERAGE_WAGE = 50_000;
+export const PENSION_PER_POINT = 490;
+
+export const STAT_LABEL: Record<StatKey, string> = {
+  happiness: 'Glück',
+  smarts: 'Intelligenz',
+  looks: 'Aussehen',
+  health: 'Gesundheit',
+  fitness: 'Fitness',
+};
+
+export function jobDef(content: LifeContent, id: string): JobDef | undefined {
+  return content.jobs.find((j) => j.id === id);
+}
+
+/** Gewichteter Schnitt der für den Job wichtigen Werte, 0 bis 1. */
+export function skillScore(state: GameState, job: Pick<JobDef, 'skills'>): number {
+  const skills = job.skills ?? { smarts: 1 };
+  let sum = 0;
+  let weight = 0;
+  for (const [k, w] of Object.entries(skills) as [StatKey, number][]) {
+    sum += state.character.stats[k] * w;
+    weight += w;
+  }
+  return weight > 0 ? sum / weight / 100 : 0.5;
+}
+
+/** Jahre Berufserfahrung im selben Beruf (voll) und in derselben Branche (halb). */
+export function experienceYears(state: GameState, content: LifeContent, job: JobDef): number {
+  const l = life(state);
+  const entries: Pick<CareerEntry, 'id' | 'fromAge' | 'toAge'>[] = [...l.career];
+  if (l.job) entries.push({ id: l.job.id, fromAge: l.job.sinceAge, toAge: state.character.age });
+  let years = 0;
+  for (const e of entries) {
+    const d = e.toAge - e.fromAge;
+    if (e.id === job.id) years += d;
+    else if (jobDef(content, e.id)?.sector === job.sector) years += d / 2;
+  }
+  return years;
+}
+
+/** Einstiegsstufe: Wer Erfahrung mitbringt, steigt höher ein (nie auf der obersten Stufe). */
+export function startLevel(state: GameState, content: LifeContent, job: JobDef): number {
+  const years = experienceYears(state, content, job) * 0.8;
+  let level = 0;
+  let needed = 0;
+  for (let i = 1; i < job.levels.length - 1; i++) {
+    needed += job.levels[i].years ?? 3;
+    const req = job.levels[i].requires;
+    if (years < needed || (req && !meetsQualification(state, req))) break;
+    level = i;
+  }
+  return level;
+}
+
+export interface JobOffer {
+  job: JobDef;
+  eligible: boolean;
+  /** Warum der Job (noch) nicht geht. */
+  reason?: string;
+  /** Titel und Bruttogehalt der Einstiegsstufe (regional umgerechnet). */
+  title: string;
+  salary: number;
+  level: number;
+  /** Geschätzte Chance der Bewerbung, 0 bis 1. */
+  chance: number;
+}
+
+export function canWork(state: GameState): string | null {
+  const l = life(state);
+  const age = state.character.age;
+  if (!state.character.alive) return 'Die Figur lebt nicht mehr.';
+  if (age < WORK_MIN_AGE) return `Arbeiten geht erst ab ${WORK_MIN_AGE}.`;
+  if (l.retired) return 'Du bist in Rente.';
+  if (hasFlag(state, 'inHaft')) return 'Aus dem Gefängnis heraus geht das nicht.';
+  if (l.stage) return 'Erst die laufende Ausbildung beenden oder abbrechen.';
+  if (l.decision) return 'Entscheide zuerst, wie es nach der Schule weitergeht.';
+  return null;
+}
+
+/** Prüft die Voraussetzungen. null heißt: erfüllt. */
+export function jobBlocker(state: GameState, content: LifeContent, job: JobDef): string | null {
+  const ch = state.character;
+  const r = job.requires;
+  if (r.minAge !== undefined && ch.age < r.minAge) return `Ab ${r.minAge} Jahren.`;
+  if (r.maxAge !== undefined && ch.age > r.maxAge) return `Einstieg nur bis ${r.maxAge} Jahre.`;
+  if (job.countries && !job.countries.includes(world.countryId(state))) return 'Gibt es in deinem Land nicht.';
+  if (r.cleanRecord && hasFlag(state, 'vorbestraft')) return 'Nur mit sauberem Führungszeugnis.';
+  if (!meetsQualification(state, r)) return `Braucht ${qualificationLabel(content, job)}.`;
+  for (const [key, range] of Object.entries(r.stats ?? {}) as [StatKey, { min?: number; max?: number }][]) {
+    if (range.min !== undefined && ch.stats[key] < range.min) return `${STAT_LABEL[key]} zu niedrig.`;
+  }
+  if (r.flagsAll && !r.flagsAll.every((f) => ch.flags.includes(f))) return r.flagsAll.includes('fuehrerschein') ? 'Braucht einen Führerschein.' : 'Voraussetzung fehlt.';
+  if (r.flagsAny && !r.flagsAny.some((f) => ch.flags.includes(f))) return 'Dafür fehlt dir die Erfahrung (Hobby).';
+  return null;
+}
+
+const QUAL_LABEL: Record<string, string> = {
+  ausbildung: 'Ausbildung', lehre: 'Lehre', meister: 'Meister', bachelor: 'Bachelor', master: 'Master', staatsexamen: 'Staatsexamen',
+  doktor: 'Doktor', mba: 'MBA', abitur: 'Abitur', fachabitur: 'Fachabitur', matura: 'Matura', a_levels: 'A-Levels', high_school: 'High-School-Abschluss',
+};
+
+export function qualificationLabel(content: LifeContent, job: JobDef): string {
+  const r = job.requires;
+  const quals = r.qualificationsAny ? [...new Set(r.qualificationsAny.map((q) => QUAL_LABEL[q] ?? q))].slice(0, 3).join(' oder ') : 'einen Abschluss';
+  if (!r.fields) return quals;
+  const names = r.fields.slice(0, 3).map((f) => content.fields.study[f] ?? content.fields.apprenticeship[f] ?? f);
+  return `${quals} in ${names.join(', ')}${r.fields.length > 3 ? ' o. ä.' : ''}`;
+}
+
+/** Geschätzte Chance einer Bewerbung (ohne Arbeitgeber-Ansehen). */
+export function applicationChance(state: GameState, content: LifeContent, job: JobDef): number {
+  const ch = state.character;
+  let p = job.selectivity * (0.55 + 0.9 * skillScore(state, job));
+  const quals = matchingQualifications(state, job.requires);
+  if (job.requires.qualificationsAny || job.requires.fields) {
+    const grades = quals.map((q) => gradeScore(q.grade)).filter((g): g is number => g !== undefined);
+    const best = grades.length ? Math.max(...grades) : 60;
+    if (job.minGrade !== undefined && best < job.minGrade) p *= 0.25;
+    p *= 0.8 + (0.4 * best) / 100;
+    const prestige = Math.max(0, ...quals.map((q) => q.prestige ?? 0));
+    if (prestige > 0) p *= 1 + 0.12 * (prestige - 3);
+  }
+  p *= 1 + Math.min(0.3, 0.05 * experienceYears(state, content, job));
+  p *= contactBonus(state, job.sector);
+  if (hasFlag(state, 'vorbestraft')) p *= 0.5;
+  if (ch.age > 58) p *= 0.5;
+  else if (ch.age > 50) p *= 0.75;
+  return clamp(p, 0.02, 0.95);
+}
+
+function levelSalary(state: GameState, job: JobDef, level: number, prestige = 3): number {
+  return world.localWage(state, job.levels[level].salary * (0.85 + 0.06 * prestige));
+}
+
+function levelCap(state: GameState, job: JobDef, level: number, prestige = 3): number {
+  const next = job.levels[level + 1];
+  return next ? Math.round(levelSalary(state, job, level + 1, prestige) * 0.95) : Math.round(levelSalary(state, job, level, prestige) * 1.3);
+}
+
+export function jobOffers(state: GameState, content: LifeContent): JobOffer[] {
+  const l = life(state);
+  const blocked = canWork(state);
+  return content.jobs.map((job) => {
+    const level = startLevel(state, content, job);
+    const base = { job, title: job.levels[level].title, salary: levelSalary(state, job, level), level, chance: 0 };
+    if (blocked) return { ...base, eligible: false, reason: blocked };
+    if (l.job?.id === job.id) return { ...base, eligible: false, reason: 'Das ist dein aktueller Job.' };
+    const reason = jobBlocker(state, content, job);
+    if (reason) return { ...base, eligible: false, reason };
+    if (l.actionsThisYear.includes(`bewerbung:${job.id}`)) return { ...base, eligible: false, reason: 'Dieses Jahr schon beworben.' };
+    return { ...base, eligible: true, chance: applicationChance(state, content, job) };
+  });
+}
+
+export interface ActionResult {
+  state: GameState;
+  success: boolean;
+  text: string;
+}
+
+export function endJob(state: GameState, reason: CareerEntry['reason']) {
+  const l = life(state);
+  if (!l.job) return;
+  l.career.push({
+    id: l.job.id,
+    title: l.job.title,
+    fromAge: l.job.sinceAge,
+    toAge: state.character.age,
+    lastSalary: l.job.salary,
+    employer: l.job.employer,
+    level: l.job.level,
+    reason,
+  });
+  l.job = null;
+  setFlag(state, 'hasJob', false);
+}
+
+function pickEmployer(content: LifeContent, sector: string, rng: Rng): Employer | undefined {
+  const list = content.employers.filter((e) => e.sector === sector);
+  if (!list.length) return undefined;
+  return list[rng.weightedIndex(list.map((e) => 6 - e.prestige))];
+}
+
+/** Bewerbung bei einem zufälligen Arbeitgeber der Branche. Angesehene Arbeitgeber sagen seltener zu. */
+export function applyForJob(state: GameState, content: LifeContent, jobId: string): ActionResult {
+  const offer = jobOffers(state, content).find((o) => o.job.id === jobId);
+  if (!offer) throw new Error(`Unbekannter Job "${jobId}".`);
+  if (!offer.eligible) return { state, success: false, text: offer.reason ?? 'Nicht möglich.' };
+
+  const next = clone(state);
+  const l = life(next);
+  const job = offer.job;
+  l.actionsThisYear.push(`bewerbung:${jobId}`);
+  const { employer, success } = withRng(next, (rng) => {
+    const employer = pickEmployer(content, job.sector, rng);
+    const factor = employer ? 1.2 - 0.08 * employer.prestige : 1;
+    return { employer, success: rng.chance(clamp(offer.chance * factor, 0.02, 0.95)) };
+  });
+  const where = employer ? ` bei ${employer.emoji} ${employer.name}` : '';
+  if (!success) {
+    const text = `Absage als ${offer.title}${where}.`;
+    log(next, text);
+    return { state: next, success, text };
+  }
+  if (l.job) endJob(next, 'gekündigt');
+  if (l.sideJob) l.sideJob = null;
+  const prestige = employer?.prestige ?? 3;
+  l.job = {
+    id: job.id,
+    title: job.levels[offer.level].title,
+    salary: levelSalary(next, job, offer.level, prestige),
+    maxSalary: levelCap(next, job, offer.level, prestige),
+    performance: 50,
+    sinceAge: next.character.age,
+    level: offer.level,
+    levelSinceAge: next.character.age,
+    employerId: employer?.id,
+    employer: employer?.name,
+  };
+  setFlag(next, 'hasJob', true);
+  addStat(next, 'happiness', 5);
+  const text = `Zusage! Du arbeitest jetzt als ${l.job.title}${where}.`;
+  log(next, text);
+  return { state: next, success, text };
+}
+
+export function quitJob(state: GameState): GameState {
+  if (!life(state).job) throw new Error('Du hast keinen Job.');
+  const next = clone(state);
+  const title = life(next).job!.title;
+  endJob(next, 'gekündigt');
+  log(next, `Du hast als ${title} gekündigt.`);
+  return next;
+}
+
+/** Befördert auf die nächste Stufe (aus Ereignis oder Jahreslauf). Gibt false zurück, wenn es keine gibt. */
+export function promote(state: GameState, content: LifeContent): boolean {
+  const l = life(state);
+  const job = l.job && jobDef(content, l.job.id);
+  if (!l.job || !job) return false;
+  const level = (l.job.level ?? 0) + 1;
+  if (level >= job.levels.length) return false;
+  const prestige = content.employers.find((e) => e.id === l.job!.employerId)?.prestige ?? 3;
+  l.job.level = level;
+  l.job.levelSinceAge = state.character.age;
+  l.job.title = job.levels[level].title;
+  l.job.salary = Math.max(l.job.salary, levelSalary(state, job, level, prestige));
+  l.job.maxSalary = levelCap(state, job, level, prestige);
+  l.job.performance = clampStat(l.job.performance - 10);
+  addStat(state, 'happiness', 8);
+  log(state, `Beförderung! Du bist jetzt ${l.job.title} (${formatMoney(l.job.salary)} im Jahr).`);
+  return true;
+}
+
+export function promotionReady(state: GameState, content: LifeContent): { ok: boolean; reason?: string } {
+  const l = life(state);
+  const job = l.job && jobDef(content, l.job.id);
+  if (!l.job || !job) return { ok: false, reason: 'Kein Job.' };
+  const next = job.levels[(l.job.level ?? 0) + 1];
+  if (!next) return { ok: false, reason: 'Du bist schon ganz oben.' };
+  const years = state.character.age - (l.job.levelSinceAge ?? l.job.sinceAge);
+  if (years < (next.years ?? 3)) return { ok: false, reason: `Noch ${(next.years ?? 3) - years} Jahr(e) Erfahrung nötig.` };
+  if (next.requires && !meetsQualification(state, next.requires)) return { ok: false, reason: 'Dafür fehlt ein Abschluss.' };
+  if (l.job.performance < (next.minPerformance ?? 55)) return { ok: false, reason: 'Deine Leistung reicht noch nicht.' };
+  return { ok: true };
+}
+
+/** Jährliche Arbeit: Gehalt, Leistung, Beförderung, Kündigung, Rentenpunkte. Gibt das Bruttoeinkommen zurück. */
+export function workYear(state: GameState, content: LifeContent, rng: Rng, age: number): number {
+  const l = life(state);
+  const ch = state.character;
+  let gross = 0;
+
+  if (l.sideJob) {
+    const def = content.sideJobs.find((s) => s.id === l.sideJob!.id);
+    if (def?.requiresFlag && !ch.flags.includes(def.requiresFlag)) {
+      log(state, `Dein Nebenjob (${l.sideJob.title}) endet.`, age);
+      l.sideJob = null;
+    } else {
+      gross += l.sideJob.salary;
+      addStat(state, 'happiness', -1);
+    }
+  }
+
+  if (!l.job) return gross;
+  const job = jobDef(content, l.job.id);
+  const stress = job?.stress ?? 5;
+  gross += l.job.salary;
+  l.pensionPoints = (l.pensionPoints ?? 0) + Math.min(2, l.job.salary / world.localWage(state, AVERAGE_WAGE));
+
+  const skill = job ? skillScore(state, job) : 0.5;
+  l.job.performance = clampStat(l.job.performance + rng.int(-5, 5) + (skill - 0.5) * 30 * 0.3 + (ch.stats.happiness - 50) / 25);
+  const raise = 1.01 + 0.02 * Math.max(0, (l.job.performance - 50) / 50);
+  l.job.salary = Math.min(l.job.maxSalary ?? Infinity, Math.round(l.job.salary * raise));
+
+  addStat(state, 'happiness', -Math.round(stress / 4));
+  if (stress >= 7) addStat(state, 'health', -1);
+  if (stress >= 9 && rng.chance(0.3)) addStat(state, 'health', -2);
+
+  if (job?.maxAgeInJob && age >= job.maxAgeInJob) {
+    const title = l.job.title;
+    endJob(state, 'karriereende');
+    log(state, `Mit ${age} ist Schluss als ${title}. Deine aktive Karriere endet.`, age);
+    return gross;
+  }
+
+  if (l.job.performance < 20 && rng.chance(0.45)) {
+    const title = l.job.title;
+    endJob(state, 'entlassen');
+    addStat(state, 'happiness', -10);
+    log(state, `Du wurdest als ${title} entlassen.`, age);
+    return gross;
+  }
+
+  const ready = promotionReady(state, content);
+  if (ready.ok && job) {
+    const next = job.levels[(l.job.level ?? 0) + 1];
+    const over = l.job.performance - (next.minPerformance ?? 55);
+    const chance = job.talent ? 0.1 + 0.3 * skill + over / 200 : 0.35 + over / 100;
+    if (rng.chance(clamp(chance, 0.05, 0.9))) promote(state, content);
+  }
+  return gross;
+}
+
+// ---------------------------------------------------------------------------
+// Aktionen im Job (je einmal pro Jahr)
+
+export function workHard(state: GameState): ActionResult {
+  const l = life(state);
+  if (!l.job) throw new Error('Du hast keinen Job.');
+  if (l.actionsThisYear.includes('job:hart')) return { state, success: false, text: 'Dieses Jahr schon gemacht.' };
+  const next = clone(state);
+  const nl = life(next);
+  nl.actionsThisYear.push('job:hart');
+  withRng(next, (rng) => {
+    nl.job!.performance = clampStat(nl.job!.performance + rng.int(5, 12));
+    addStat(next, 'happiness', -rng.int(1, 4));
+    if (rng.chance(0.2)) addStat(next, 'health', -2);
+  });
+  const text = 'Du hast Überstunden gemacht und richtig reingehauen.';
+  log(next, text);
+  return { state: next, success: true, text };
+}
+
+export function askForRaise(state: GameState): ActionResult {
+  const l = life(state);
+  if (!l.job) throw new Error('Du hast keinen Job.');
+  if (l.actionsThisYear.includes('job:gehalt')) return { state, success: false, text: 'Dieses Jahr schon gefragt.' };
+  const next = clone(state);
+  const nl = life(next);
+  nl.actionsThisYear.push('job:gehalt');
+  const job = nl.job!;
+  const text = withRng(next, (rng) => {
+    const p = clamp(0.1 + (job.performance - 50) / 60, 0.03, 0.8);
+    if (job.salary >= (job.maxSalary ?? Infinity)) return 'Mehr ist auf deiner Stufe nicht drin. Dafür brauchst du eine Beförderung.';
+    if (rng.chance(p)) {
+      const pct = rng.int(3, 8);
+      job.salary = Math.min(job.maxSalary ?? Infinity, Math.round(job.salary * (1 + pct / 100)));
+      return `Gehaltserhöhung um ${pct} %. Neues Gehalt: ${formatMoney(job.salary)}.`;
+    }
+    job.performance = clampStat(job.performance - 3);
+    if (job.performance < 35 && rng.chance(0.15)) {
+      endJob(next, 'entlassen');
+      return 'Die Frage kam schlecht an. Kurz darauf wurdest du entlassen.';
+    }
+    return 'Abgelehnt. Erst mal mehr Leistung zeigen.';
+  });
+  log(next, text);
+  return { state: next, success: text.startsWith('Gehaltserhöhung'), text };
+}
+
+export function askForPromotion(state: GameState, content: LifeContent): ActionResult {
+  const l = life(state);
+  if (!l.job) throw new Error('Du hast keinen Job.');
+  if (l.actionsThisYear.includes('job:befoerderung')) return { state, success: false, text: 'Dieses Jahr schon gefragt.' };
+  const ready = promotionReady(state, content);
+  const next = clone(state);
+  life(next).actionsThisYear.push('job:befoerderung');
+  if (!ready.ok) {
+    const text = `Noch keine Beförderung: ${ready.reason}`;
+    return { state: next, success: false, text };
+  }
+  const ok = withRng(next, (rng) => rng.chance(clamp(0.3 + (life(next).job!.performance - 60) / 80, 0.1, 0.85)));
+  if (ok) {
+    promote(next, content);
+    return { state: next, success: true, text: `Geschafft! Du bist jetzt ${life(next).job!.title}.` };
+  }
+  const text = 'Deine Chefin will noch ein Jahr abwarten.';
+  log(next, text);
+  return { state: next, success: false, text };
+}
+
+// ---------------------------------------------------------------------------
+// Nebenjobs (neben Schule oder Studium, ab 13)
+
+export function sideJobOffers(state: GameState, content: LifeContent): { job: SideJobDef; eligible: boolean; reason?: string }[] {
+  const ch = state.character;
+  const l = life(state);
+  return content.sideJobs.map((job) => {
+    if (l.job) return { job, eligible: false, reason: 'Du hast schon einen richtigen Job.' };
+    if (l.sideJob?.id === job.id) return { job, eligible: false, reason: 'Machst du schon.' };
+    if (ch.age < job.minAge) return { job, eligible: false, reason: `Ab ${job.minAge} Jahren.` };
+    if (job.requiresFlag && !ch.flags.includes(job.requiresFlag)) return { job, eligible: false, reason: 'Nur während des Studiums.' };
+    for (const [key, range] of Object.entries(job.stats ?? {}) as [StatKey, { min?: number }][]) {
+      if (range.min !== undefined && ch.stats[key] < range.min) return { job, eligible: false, reason: `${STAT_LABEL[key]} zu niedrig.` };
+    }
+    if (hasFlag(state, 'inHaft')) return { job, eligible: false, reason: 'Nicht aus der Haft heraus.' };
+    return { job, eligible: true };
+  });
+}
+
+export function takeSideJob(state: GameState, content: LifeContent, id: string): ActionResult {
+  const offer = sideJobOffers(state, content).find((o) => o.job.id === id);
+  if (!offer) throw new Error(`Unbekannter Nebenjob "${id}".`);
+  if (!offer.eligible) return { state, success: false, text: offer.reason ?? 'Nicht möglich.' };
+  const next = clone(state);
+  life(next).sideJob = { id, title: offer.job.title, salary: world.localWage(next, offer.job.salary), sinceAge: next.character.age };
+  const text = `Neuer Nebenjob: ${offer.job.title}.`;
+  log(next, text);
+  return { state: next, success: true, text };
+}
+
+export function quitSideJob(state: GameState): GameState {
+  const next = clone(state);
+  const l = life(next);
+  if (!l.sideJob) throw new Error('Du hast keinen Nebenjob.');
+  log(next, `Du hörst mit dem Nebenjob auf (${l.sideJob.title}).`);
+  l.sideJob = null;
+  return next;
+}
+
+// ---------------------------------------------------------------------------
+// Rente
+
+export function canRetire(state: GameState): boolean {
+  const l = life(state);
+  return state.character.alive && !l.retired && state.character.age >= EARLY_RETIREMENT_AGE;
+}
+
+export function startRetirement(state: GameState) {
+  const l = life(state);
+  if (l.job) endJob(state, 'rente');
+  const early = Math.max(0, RETIREMENT_AGE - state.character.age);
+  // Abschlag bei Frührente: 3,6 % pro Jahr (wie in Deutschland).
+  const points = l.pensionPoints ?? 0;
+  l.retired = true;
+  l.pension = Math.round(points * world.localWage(state, PENSION_PER_POINT) * (1 - 0.036 * early));
+  setFlag(state, 'retired', true);
+  log(state, l.pension > 0 ? `Du gehst in Rente. Brutto gibt es ${formatMoney(l.pension)} im Jahr.` : 'Du gehst in Rente.');
+}
+
+export function retire(state: GameState): GameState {
+  if (!canRetire(state)) throw new Error(`Rente ist erst ab ${EARLY_RETIREMENT_AGE} möglich.`);
+  const next = clone(state);
+  startRetirement(next);
+  return next;
+}

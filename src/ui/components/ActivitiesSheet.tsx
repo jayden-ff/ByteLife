@@ -76,12 +76,12 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
           ) : (
             <>
               <ul className="job-list">
-                {shown.map(({ job, eligible: ok, reason }) => (
+                {shown.map(({ job, eligible: ok, reason, title, salary, chance }) => (
                   <li key={job.id} className="job">
                     <span className="job-emoji" aria-hidden="true">{job.emoji ?? '💼'}</span>
                     <div className="job-info">
-                      <span className="job-title">{job.title}</span>
-                      <span className="muted small">{ok ? formatMoney(job.salary) : reason}</span>
+                      <span className="job-title">{title}</span>
+                      <span className="muted small">{job.title} · {ok ? `${formatMoney(salary)} · ${chanceLabel(chance)}` : reason}</span>
                     </div>
                     <button type="button" className="btn btn-primary btn-small" disabled={!ok} onClick={() => game.applyForJob(job.id)}>
                       {t('action.apply')}
@@ -100,4 +100,11 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
       </div>
     </div>
   );
+}
+
+function chanceLabel(chance: number): string {
+  if (chance >= 0.6) return 'gute Chancen';
+  if (chance >= 0.3) return 'mittlere Chancen';
+  if (chance >= 0.12) return 'geringe Chancen';
+  return 'kaum Chancen';
 }

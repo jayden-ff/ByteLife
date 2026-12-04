@@ -41,10 +41,14 @@ export interface Conditions {
   money?: Range;
   flagsAll?: string[];
   flagsNone?: string[];
+  /** Mindestens eins der Flags muss gesetzt sein. */
+  flagsAny?: string[];
   /** Prüft das Flag "inSchool". */
   inSchool?: boolean;
   /** Prüft das Flag "hasJob". */
   hasJob?: boolean;
+  /** Zusätzliche Bedingungen (z. B. job, partner), die über ConditionHandlers registriert sind. */
+  [extra: string]: unknown;
 }
 
 export interface Effects {
@@ -54,8 +58,18 @@ export interface Effects {
   clearFlags?: string[];
   /** Todesursache als Text, oder true für eine allgemeine Ursache. */
   death?: string | boolean;
+  /** Plant ein Folgeereignis in einigen Jahren (z. B. Spätfolgen einer Entscheidung). */
+  followUp?: FollowUp | FollowUp[];
   /** Zusätzliche Effekte (z. B. grades, jobPerformance), die über EffectHandlers registriert sind. */
   [extra: string]: unknown;
+}
+
+export interface FollowUp {
+  event: string;
+  /** In wie vielen Jahren (Zahl oder [min, max]); 0 heißt nächstes Jahr wie 1. */
+  inYears: Amount;
+  /** Gleiche Person wie im auslösenden Ereignis (siehe GameEvent.subject). */
+  keepSubject?: boolean;
 }
 
 export interface Outcome {
@@ -83,6 +97,13 @@ export interface GameEvent {
   weight?: number;
   /** Ereignis höchstens einmal pro Leben. */
   once?: boolean;
+  /** Frühestens nach so vielen Jahren wieder. */
+  cooldown?: number;
+  /**
+   * Beteiligte Person, z. B. "partner", "friend", { "role": "colleague", "minBond": 50 }.
+   * Wird vom registrierten SubjectResolver aufgelöst; findet er niemanden, fällt das Ereignis aus.
+   */
+  subject?: unknown;
   /** Mit choices muss der Spieler wählen. */
   choices?: Choice[];
   /** Ohne choices: Ereignis ist informativ und wirkt sofort. */
@@ -93,6 +114,13 @@ export interface PendingEvent {
   eventId: string;
   /** Indizes der Auswahlmöglichkeiten, die bei Ziehung erlaubt waren. */
   choiceIndexes: number[];
+  subjectId?: string;
+}
+
+export interface ScheduledEvent {
+  eventId: string;
+  atAge: number;
+  subjectId?: string;
 }
 
 export interface GameState {
@@ -104,6 +132,12 @@ export interface GameState {
   /** Ids bereits erlebter Ereignisse (für once). */
   seenEvents: string[];
   pendingEvent: PendingEvent | null;
+  /** Alter, in dem ein Ereignis zuletzt kam (für cooldown). */
+  eventAges?: Record<string, number>;
+  /** Geplante Folgeereignisse. */
+  scheduled?: ScheduledEvent[];
+  /** Person des zuletzt gezogenen Ereignisses (für Effekte und Platzhalter). */
+  subjectId?: string | null;
   /** Freies Feld für Module außerhalb des Kerns (Schule, Job, ...). Der Kern liest es nicht. */
   extra: Record<string, unknown>;
 }

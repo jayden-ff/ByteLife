@@ -1,0 +1,510 @@
+import { clampStat, deathChance, type GameState, type Rng } from '../core';
+import { jobDef } from './career';
+import { registerContactBonus, registerHouseholdCost } from './hooks';
+import type { LifeContent } from './types';
+import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { world } from './world';
+
+/*
+ * Beziehungen: Familie ab Geburt, Freunde aus Schule, Job und Hobby, Partner, Ehe, Kinder.
+ * Jede Person hat eine Bindung (0 bis 100), die ohne Pflege langsam sinkt.
+ *
+ * Annahmen:
+ * - Familienwohlstand bei Geburt: arm 20 %, mittel 55 %, wohlhabend 20 %, reich 5 %. Er bestimmt Startgeld mit 18,
+ *   Taschengeld-Bitten und das Erbe.
+ * - Bindung sinkt jährlich um 1 bis 3 (Familie 0 bis 2). Unter 15 droht bei Partnern die Trennung (40 %).
+ * - Neue Bekanntschaften: Schulzeit 35 % pro Jahr, im Job 25 %, mit Hobby 20 %. Höchstens 10 Freunde.
+ * - Ein Kind kostet bis 18 jährlich 4.200 € (abzüglich Kindergeld, regional umgerechnet).
+ * - Kinderwunsch: Chance 45 % bis 35, danach sinkend, ab 45 (Frau) sehr gering.
+ */
+
+export type Role =
+  | 'mutter' | 'vater' | 'geschwister' | 'partner' | 'ehepartner' | 'ex' | 'kind'
+  | 'freund' | 'kollege' | 'chef' | 'bekannt';
+export type Gender = 'f' | 'm';
+export type FamilyWealth = 'arm' | 'mittel' | 'wohlhabend' | 'reich';
+
+export interface Person {
+  id: string;
+  firstName: string;
+  lastName: string;
+  gender: Gender;
+  role: Role;
+  /** Alter der Person = Alter der Figur + ageOffset. */
+  ageOffset: number;
+  bond: number;
+  alive: boolean;
+  /** Woher man sich kennt: familie, schule, job:<jobId>, hobby:<id>, dating, nachbarschaft. */
+  origin: string;
+  /** Branche, in der die Person arbeitet (für Kontakte bei Bewerbungen). */
+  sector?: string;
+  /** Berufsbezeichnung für die Anzeige. */
+  occupation?: string;
+  sinceAge: number;
+  /** Nur für ein Ereignis angelegt; verschwindet zum Jahreswechsel, wenn daraus nichts wird. */
+  temp?: boolean;
+  diedAge?: number;
+}
+
+export interface PeopleData {
+  list: Person[];
+  nextId: number;
+  wealth: FamilyWealth;
+  /** Bevorzugtes Geschlecht von Partnern; Standard ist das jeweils andere. */
+  partnerGender?: Gender;
+  playerGender?: Gender;
+}
+
+export const ROLE_LABEL: Record<Role, string> = {
+  mutter: 'Mutter', vater: 'Vater', geschwister: 'Geschwister', partner: 'Beziehung', ehepartner: 'Ehe',
+  ex: 'Ex', kind: 'Kind', freund: 'Freundschaft', kollege: 'Kollegium', chef: 'Vorgesetzte', bekannt: 'Bekanntschaft',
+};
+
+export const ROLE_EMOJI: Record<Role, string> = {
+  mutter: '👩', vater: '👨', geschwister: '🧑‍🤝‍🧑', partner: '💕', ehepartner: '💍', ex: '💔', kind: '🧒',
+  freund: '🫂', kollege: '💼', chef: '🧑‍💼', bekannt: '👋',
+};
+
+const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind'];
+const MAX_FRIENDS = 10;
+
+export function people(state: GameState): PeopleData {
+  const l = life(state);
+  l.people ??= { list: [], nextId: 1, wealth: 'mittel' };
+  return l.people;
+}
+
+export function personAge(state: GameState, p: Person): number {
+  return state.character.age + p.ageOffset;
+}
+
+export function personById(state: GameState, id: string | null | undefined): Person | undefined {
+  return id ? people(state).list.find((p) => p.id === id) : undefined;
+}
+
+export function living(state: GameState, ...roles: Role[]): Person[] {
+  return people(state).list.filter((p) => p.alive && !p.temp && (roles.length === 0 || roles.includes(p.role)));
+}
+
+export function partnerOf(state: GameState): Person | undefined {
+  return living(state, 'ehepartner', 'partner')[0];
+}
+
+export function playerGender(state: GameState): Gender {
+  return people(state).playerGender ?? 'f';
+}
+
+interface NewPerson {
+  role: Role;
+  gender?: Gender;
+  age?: number;
+  ageRange?: [number, number];
+  origin?: string;
+  lastName?: string;
+  bond?: number;
+  sector?: string;
+  occupation?: string;
+  temp?: boolean;
+}
+
+export function addPerson(state: GameState, content: LifeContent, rng: Rng, opts: NewPerson): Person {
+  const pd = people(state);
+  const gender = opts.gender ?? (rng.chance(0.5) ? 'f' : 'm');
+  const pool = gender === 'f' ? content.names.firstNames.female : content.names.firstNames.male;
+  const age = opts.age ?? (opts.ageRange ? rng.int(opts.ageRange[0], opts.ageRange[1]) : state.character.age);
+  const p: Person = {
+    id: `p${pd.nextId++}`,
+    firstName: rng.pick(pool),
+    lastName: opts.lastName ?? rng.pick(content.names.lastNames),
+    gender,
+    role: opts.role,
+    ageOffset: age - state.character.age,
+    bond: opts.bond ?? rng.int(40, 70),
+    alive: true,
+    origin: opts.origin ?? 'nachbarschaft',
+    sinceAge: state.character.age,
+    ...(opts.sector ? { sector: opts.sector } : {}),
+    ...(opts.occupation ? { occupation: opts.occupation } : {}),
+    ...(opts.temp ? { temp: true } : {}),
+  };
+  pd.list.push(p);
+  return p;
+}
+
+function randomOccupation(content: LifeContent, rng: Rng): { sector: string; occupation: string } {
+  const job = rng.pick(content.jobs.filter((j) => !j.talent));
+  return { sector: job.sector, occupation: job.levels[Math.min(job.levels.length - 1, rng.int(0, 2))].title };
+}
+
+/** Eltern und Geschwister bei Geburt. */
+export function initFamily(state: GameState, content: LifeContent, rng: Rng, gender: Gender) {
+  const pd = people(state);
+  pd.playerGender = gender;
+  pd.wealth = (['arm', 'mittel', 'wohlhabend', 'reich'] as const)[rng.weightedIndex([20, 55, 20, 5])];
+  const last = state.character.lastName;
+  const motherAge = rng.int(21, 40);
+  addPerson(state, content, rng, { role: 'mutter', gender: 'f', age: motherAge, origin: 'familie', lastName: last, bond: rng.int(70, 95), ...randomOccupation(content, rng) });
+  if (rng.chance(0.9)) {
+    addPerson(state, content, rng, { role: 'vater', gender: 'm', age: motherAge + rng.int(-3, 6), origin: 'familie', lastName: last, bond: rng.int(60, 95), ...randomOccupation(content, rng) });
+  }
+  const siblings = rng.weightedIndex([30, 40, 20, 10]);
+  for (let i = 0; i < siblings; i++) {
+    const age = rng.chance(0.6) ? rng.int(1, Math.min(14, motherAge - 19)) : -rng.int(1, 8);
+    addPerson(state, content, rng, { role: 'geschwister', age: Math.max(-12, age), origin: 'familie', lastName: last, bond: rng.int(50, 85) });
+  }
+  // Geschwister mit negativem Alter kommen erst später zur Welt; sie zählen ab Alter 0.
+}
+
+const WEALTH_START: Record<FamilyWealth, number> = { arm: 0, mittel: 2500, wohlhabend: 12000, reich: 60000 };
+const WEALTH_ESTATE: Record<FamilyWealth, [number, number]> = { arm: [0, 5000], mittel: [20000, 90000], wohlhabend: [200000, 600000], reich: [1500000, 6000000] };
+
+/** Jährliche Pflege: Bindung, Alter, Tod, neue Bekanntschaften, Trennungen. */
+export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age: number) {
+  const pd = people(state);
+  const l = life(state);
+  pd.list = pd.list.filter((p) => !p.temp);
+
+  if (age === 18 && WEALTH_START[pd.wealth] > 0 && living(state, 'mutter', 'vater').length > 0) {
+    const gift = world.localPrice(state, WEALTH_START[pd.wealth]);
+    state.character.money += gift;
+    log(state, `Zum 18. Geburtstag schenken dir deine Eltern ${formatMoney(gift)} als Starthilfe.`, age);
+  }
+
+  for (const p of pd.list) {
+    if (!p.alive) continue;
+    const pAge = age + p.ageOffset;
+    if (pAge < 0) continue;
+    if (pAge === 0 && p.role === 'geschwister') log(state, `Du hast ein Geschwisterchen bekommen: ${p.firstName}.`, age);
+    p.bond = clampStat(p.bond - (FAMILY.includes(p.role) ? rng.int(0, 2) : rng.int(1, 3)));
+    if (p.role === 'chef' || p.role === 'kollege') p.bond = clampStat(p.bond + 1);
+    if (pAge > 0 && rng.chance(deathChance(pAge, 65))) personDies(state, p, age, 'Altersgründe', rng);
+  }
+
+  const partner = partnerOf(state);
+  if (partner && partner.bond < 15 && rng.chance(0.4)) {
+    breakUp(state, partner, `${partner.firstName} hat sich von dir getrennt.`);
+  }
+
+  // Kinder werden erwachsen und ziehen aus.
+  for (const k of living(state, 'kind')) if (age + k.ageOffset === 18) log(state, `${k.firstName} wird volljährig und zieht aus.`, age);
+
+  // Kollegen, die nicht mehr zum aktuellen Job passen, werden zu losen Bekanntschaften.
+  for (const p of living(state, 'kollege', 'chef')) {
+    if (!l.job || p.origin !== `job:${l.job.id}`) p.role = p.bond >= 60 ? 'freund' : 'bekannt';
+  }
+
+  const friends = living(state, 'freund').length;
+  if (friends < MAX_FRIENDS) {
+    const inSchool = hasFlag(state, 'inSchool') || hasFlag(state, 'inStudium') || hasFlag(state, 'inAusbildung');
+    if (inSchool && age >= 6 && rng.chance(0.35)) {
+      const f = addPerson(state, content, rng, { role: 'freund', ageRange: [age - 1, age + 1], origin: hasFlag(state, 'inStudium') ? 'studium' : 'schule', bond: rng.int(45, 70) });
+      log(state, `Du hast dich mit ${f.firstName} angefreundet.`, age);
+    } else if (l.job && rng.chance(0.25)) {
+      const job = jobDef(content, l.job.id);
+      const role: Role = rng.chance(0.2) && living(state, 'chef').length === 0 ? 'chef' : 'kollege';
+      const p = addPerson(state, content, rng, { role, ageRange: [Math.max(18, age - 10), age + (role === 'chef' ? 15 : 10)], origin: `job:${l.job.id}`, sector: job?.sector, occupation: job?.levels[Math.min(job.levels.length - 1, (l.job.level ?? 0) + (role === 'chef' ? 1 : 0))].title, bond: rng.int(35, 60) });
+      log(state, role === 'chef' ? `Neue Führungskraft im Job: ${p.firstName} ${p.lastName}.` : `Neu im Team: ${p.firstName}.`, age);
+    } else if (age >= 12 && state.character.flags.some((f) => f.startsWith('hobby_')) && rng.chance(0.2)) {
+      const hobby = rng.pick(state.character.flags.filter((f) => f.startsWith('hobby_')));
+      const f = addPerson(state, content, rng, { role: 'freund', ageRange: [Math.max(10, age - 8), age + 8], origin: `hobby:${hobby.slice(6)}`, bond: rng.int(40, 65), ...(age >= 18 ? randomOccupation(content, rng) : {}) });
+      log(state, `Beim Hobby lernst du ${f.firstName} kennen.`, age);
+    }
+  }
+}
+
+export function personDies(state: GameState, p: Person, age: number, cause: string, rng?: Rng) {
+  if (!p.alive) return;
+  p.alive = false;
+  p.diedAge = age;
+  const pd = people(state);
+  const hit = Math.round(p.bond / 6) + (['mutter', 'vater', 'ehepartner', 'kind'].includes(p.role) ? 8 : 0);
+  addStat(state, 'happiness', -hit);
+  log(state, `${p.firstName} (${ROLE_LABEL[p.role]}) ist gestorben (${cause}).`, age);
+  if (p.role === 'ehepartner' || p.role === 'partner') setFlag(state, 'verwitwet', true);
+  if ((p.role === 'mutter' || p.role === 'vater') && living(state, 'mutter', 'vater').length === 0) {
+    const [min, max] = WEALTH_ESTATE[pd.wealth];
+    const heirs = 1 + living(state, 'geschwister').filter((s) => age + s.ageOffset >= 0).length;
+    const estate = Math.round(world.localPrice(state, rng ? rng.int(min, max) : (min + max) / 2) / heirs);
+    if (estate > 0) {
+      state.character.money += estate;
+      log(state, `Du erbst ${formatMoney(estate)}.`, age);
+    }
+  }
+}
+
+export function breakUp(state: GameState, p: Person, text: string) {
+  const wasMarried = p.role === 'ehepartner';
+  p.role = 'ex';
+  p.bond = Math.min(p.bond, 20);
+  addStat(state, 'happiness', wasMarried ? -15 : -8);
+  setFlag(state, 'verheiratet', false);
+  setFlag(state, 'inBeziehung', false);
+  if (wasMarried) {
+    // Zugewinnausgleich und Anwalt: grob ein Drittel des Guthabens.
+    const loss = state.character.money > 0 ? Math.round(state.character.money / 3) : 0;
+    state.character.money -= loss + world.localPrice(state, 3000);
+    setFlag(state, 'geschieden', true);
+    log(state, `${text} Die Scheidung kostet dich ${formatMoney(loss + world.localPrice(state, 3000))}.`);
+  } else {
+    log(state, text);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Ereignis-Personen und Platzhalter
+
+export interface SubjectSpec {
+  role?: Role;
+  roles?: Role[];
+  /** Neue Person anlegen (vorläufig), z. B. { "new": "bekannt", "origin": "job" }. */
+  new?: Role;
+  origin?: string;
+  minBond?: number;
+  maxBond?: number;
+  minAge?: number;
+  maxAge?: number;
+  ageRange?: [number, number];
+  gender?: Gender | 'partner';
+}
+
+/** Wählt die Person eines Ereignisses. Spezifikation als Rolle ("partner") oder Objekt (SubjectSpec). */
+export function makeSubjectResolver(content: LifeContent) {
+  return (state: GameState, raw: unknown, rng: Rng): string | null => {
+    const spec: SubjectSpec = typeof raw === 'string' ? { role: raw as Role } : (raw as SubjectSpec);
+    const age = state.character.age;
+    if (spec.new) {
+      const l = life(state);
+      const origin = spec.origin === 'job' && l.job ? `job:${l.job.id}` : spec.origin;
+      const job = l.job ? jobDef(content, l.job.id) : undefined;
+      const range = spec.ageRange ? ([age + spec.ageRange[0], age + spec.ageRange[1]] as [number, number]) : ([Math.max(0, age - 5), age + 5] as [number, number]);
+      const gender = spec.gender === 'partner' ? people(state).partnerGender ?? (playerGender(state) === 'f' ? 'm' : 'f') : spec.gender;
+      const p = addPerson(state, content, rng, {
+        role: spec.new,
+        ageRange: [Math.max(0, range[0]), Math.max(0, range[1])],
+        origin,
+        gender,
+        temp: true,
+        ...(spec.origin === 'job' && job ? { sector: job.sector, occupation: job.levels[0].title } : age >= 18 ? randomOccupation(content, rng) : {}),
+      });
+      return p.id;
+    }
+    const roles = spec.roles ?? (spec.role ? [spec.role === ('partner' as Role) ? 'partner' : spec.role] : []);
+    const wantPartner = roles.includes('partner');
+    const list = living(state).filter((p) => {
+      const pAge = age + p.ageOffset;
+      if (pAge < 0) return false;
+      const roleOk = roles.length === 0 || roles.includes(p.role) || (wantPartner && p.role === 'ehepartner');
+      return roleOk && (spec.minBond === undefined || p.bond >= spec.minBond) && (spec.maxBond === undefined || p.bond <= spec.maxBond) &&
+        (spec.minAge === undefined || pAge >= spec.minAge) && (spec.maxAge === undefined || pAge <= spec.maxAge);
+    });
+    return list.length ? rng.pick(list).id : null;
+  };
+}
+
+const ROLE_WORD: Record<Role, [f: string, m: string]> = {
+  mutter: ['deine Mutter', 'deine Mutter'], vater: ['dein Vater', 'dein Vater'], geschwister: ['deine Schwester', 'dein Bruder'],
+  partner: ['deine Freundin', 'dein Freund'], ehepartner: ['deine Frau', 'dein Mann'], ex: ['deine Ex', 'dein Ex'],
+  kind: ['deine Tochter', 'dein Sohn'], freund: ['deine Freundin', 'dein Freund'], kollege: ['deine Kollegin', 'dein Kollege'],
+  chef: ['deine Chefin', 'dein Chef'], bekannt: ['eine Bekannte', 'ein Bekannter'],
+};
+
+/**
+ * Platzhalter in Ereignistexten:
+ * {name} Vorname der Person, {voll} Vor- und Nachname, {rolle} z. B. "deine Kollegin", {Rolle} großgeschrieben,
+ * {sie} sie/er, {Sie} Sie/Er, {ihr} ihr/ihm, {ihre} ihre/seine, {partner} Name des Partners, {job} Jobtitel,
+ * {firma} Arbeitgeber, {stadt} Wohnort, {beruf} Beruf der Person.
+ */
+export function formatLifeText(state: GameState, text: string): string {
+  if (!text.includes('{')) return text;
+  const p = personById(state, state.subjectId);
+  const l = life(state);
+  const f = p?.gender !== 'm';
+  const role = p ? ROLE_WORD[p.role][f ? 0 : 1] : 'jemand';
+  const map: Record<string, string> = {
+    name: p?.firstName ?? 'Jemand',
+    voll: p ? `${p.firstName} ${p.lastName}` : 'Jemand',
+    rolle: role,
+    Rolle: role.charAt(0).toUpperCase() + role.slice(1),
+    sie: f ? 'sie' : 'er',
+    Sie: f ? 'Sie' : 'Er',
+    ihr: f ? 'ihr' : 'ihm',
+    ihre: f ? 'ihre' : 'seine',
+    beruf: p?.occupation ?? 'ohne Job',
+    partner: partnerOf(state)?.firstName ?? 'dein Schatz',
+    job: l.job?.title ?? 'Job',
+    firma: l.job?.employer ?? 'deiner Firma',
+    stadt: l.city,
+  };
+  return text.replace(/\{(\w+)\}/g, (m, key: string) => map[key] ?? m);
+}
+
+// ---------------------------------------------------------------------------
+// Interaktionen (je Person einmal pro Jahr)
+
+export interface Interaction {
+  id: string;
+  label: string;
+  emoji: string;
+  cost?: number;
+}
+
+export function interactionsFor(state: GameState, p: Person): Interaction[] {
+  const age = state.character.age;
+  const pAge = personAge(state, p);
+  if (!p.alive || pAge < 0) return [];
+  const list: Interaction[] = [{ id: 'zeit', label: 'Zeit verbringen', emoji: '☕' }];
+  if (age >= 4 && pAge >= 4) list.push({ id: 'reden', label: 'Gespräch', emoji: '💬' });
+  if (age >= 10) list.push({ id: 'geschenk', label: 'Geschenk', emoji: '🎁', cost: world.localPrice(state, age >= 18 ? 80 : 15) });
+  if ((p.role === 'mutter' || p.role === 'vater') && age >= 8) list.push({ id: 'geld', label: 'Um Geld bitten', emoji: '💶' });
+  if (p.role === 'partner' && age >= 18) list.push({ id: 'antrag', label: 'Heiratsantrag', emoji: '💍', cost: world.localPrice(state, 1500) });
+  if ((p.role === 'partner' || p.role === 'ehepartner') && age >= 18 && age <= 55) list.push({ id: 'kind', label: 'Kinderwunsch', emoji: '👶' });
+  if (p.role === 'partner' || p.role === 'ehepartner') list.push({ id: 'trennen', label: p.role === 'ehepartner' ? 'Scheidung' : 'Trennen', emoji: '💔' });
+  if (age >= 6) list.push({ id: 'streit', label: 'Streit anfangen', emoji: '😤' });
+  if (!FAMILY.includes(p.role) && p.role !== 'ehepartner') list.push({ id: 'abbrechen', label: 'Kontakt abbrechen', emoji: '🚫' });
+  return list;
+}
+
+function childChance(state: GameState, p: Person): number {
+  const gender = playerGender(state);
+  const femaleAge = gender === 'f' ? state.character.age : p.gender === 'f' ? personAge(state, p) : null;
+  if (femaleAge === null) return 0; // zwei Männer: Adoption später
+  if (femaleAge > 47) return 0.01;
+  if (femaleAge > 40) return 0.15;
+  if (femaleAge > 35) return 0.3;
+  return 0.45;
+}
+
+export function interact(state: GameState, content: LifeContent, personId: string, actionId: string): { state: GameState; success: boolean; text: string } {
+  const p0 = personById(state, personId);
+  if (!p0) throw new Error('Unbekannte Person.');
+  const action = interactionsFor(state, p0).find((a) => a.id === actionId);
+  if (!action) throw new Error('Das geht mit dieser Person gerade nicht.');
+  const l0 = life(state);
+  const slot = `p:${personId}`;
+  if (l0.actionsThisYear.includes(slot)) return { state, success: false, text: `Mit ${p0.firstName} hast du dieses Jahr schon etwas unternommen.` };
+  if (action.cost && state.character.money < action.cost) return { state, success: false, text: 'Dafür reicht dein Geld nicht.' };
+
+  const next = clone(state);
+  const p = personById(next, personId)!;
+  life(next).actionsThisYear.push(slot);
+  if (action.cost) next.character.money -= action.cost;
+  const n = p.firstName;
+
+  const result = withRng(next, (rng): { success: boolean; text: string } => {
+    switch (actionId) {
+      case 'zeit': {
+        p.bond = clampStat(p.bond + rng.int(4, 10));
+        addStat(next, 'happiness', rng.int(1, 4));
+        return { success: true, text: `Schöne Zeit mit ${n}.` };
+      }
+      case 'reden': {
+        p.bond = clampStat(p.bond + rng.int(1, 6));
+        return { success: true, text: `Ein langes Gespräch mit ${n}.` };
+      }
+      case 'geschenk': {
+        p.bond = clampStat(p.bond + rng.int(5, 12));
+        return { success: true, text: `${n} freut sich über dein Geschenk.` };
+      }
+      case 'geld': {
+        const wealth = people(next).wealth;
+        const base = { arm: 20, mittel: 150, wohlhabend: 800, reich: 5000 }[wealth];
+        const ask = next.character.age < 18 ? base / 5 : base;
+        if (rng.chance(clamp(p.bond / 120 - (wealth === 'arm' ? 0.3 : 0), 0.05, 0.85))) {
+          const amount = world.localPrice(next, Math.round(ask * rng.int(5, 15) / 10));
+          next.character.money += amount;
+          p.bond = clampStat(p.bond - 3);
+          return { success: true, text: `${n} gibt dir ${formatMoney(amount)}.` };
+        }
+        p.bond = clampStat(p.bond - 6);
+        return { success: false, text: `${n} sagt nein.` };
+      }
+      case 'antrag': {
+        if (rng.chance(clamp((p.bond - 30) / 60, 0.05, 0.92))) {
+          p.role = 'ehepartner';
+          p.bond = clampStat(p.bond + 10);
+          setFlag(next, 'verheiratet', true);
+          setFlag(next, 'inBeziehung', true);
+          addStat(next, 'happiness', 12);
+          next.character.money -= world.localPrice(next, 8000);
+          return { success: true, text: `${n} hat Ja gesagt! Die Hochzeit kostet ${formatMoney(world.localPrice(next, 8000))}.` };
+        }
+        p.bond = clampStat(p.bond - 15);
+        addStat(next, 'happiness', -8);
+        return { success: false, text: `${n} ist noch nicht so weit und sagt Nein.` };
+      }
+      case 'kind': {
+        if (p.bond < 40) {
+          p.bond = clampStat(p.bond - 5);
+          return { success: false, text: `${n} will mit dir gerade kein Kind.` };
+        }
+        if (rng.chance(childChance(next, p))) {
+          const kid = addPerson(next, content, rng, { role: 'kind', age: next.character.age, origin: 'familie', lastName: next.character.lastName, bond: rng.int(80, 100) });
+          kid.ageOffset = -next.character.age; // geboren in diesem Jahr: Alter 0
+          addStat(next, 'happiness', 15);
+          p.bond = clampStat(p.bond + 8);
+          setFlag(next, 'elternteil', true);
+          return { success: true, text: `Ihr bekommt ein Baby: ${kid.firstName}!` };
+        }
+        return { success: false, text: 'Diesmal hat es nicht geklappt.' };
+      }
+      case 'trennen': {
+        breakUp(next, p, `Du hast dich von ${n} getrennt.`);
+        return { success: true, text: `Du gehst getrennte Wege mit ${n}.` };
+      }
+      case 'streit': {
+        p.bond = clampStat(p.bond - rng.int(8, 20));
+        addStat(next, 'happiness', rng.int(-3, 2));
+        return { success: true, text: `Ihr habt euch heftig gestritten, ${n} und du.` };
+      }
+      case 'abbrechen': {
+        p.role = 'bekannt';
+        p.bond = 0;
+        people(next).list = people(next).list.filter((x) => x.id !== p.id);
+        return { success: true, text: `Du hast den Kontakt zu ${n} abgebrochen.` };
+      }
+      default:
+        throw new Error(`Unbekannte Aktion "${actionId}".`);
+    }
+  });
+  if (result.text) log(next, result.text);
+  return { state: next, ...result };
+}
+
+/** Partnersuche: Erfolg hängt von Aussehen, Glück und Alter ab. */
+export function findPartner(state: GameState, content: LifeContent, via: 'ausgehen' | 'app'): { state: GameState; success: boolean; text: string } {
+  const ch = state.character;
+  if (ch.age < 16) return { state, success: false, text: 'Dafür bist du noch zu jung.' };
+  if (partnerOf(state)) return { state, success: false, text: 'Du bist schon vergeben.' };
+  if (life(state).actionsThisYear.includes('dating')) return { state, success: false, text: 'Dieses Jahr hast du schon gesucht.' };
+  const next = clone(state);
+  life(next).actionsThisYear.push('dating');
+  const pd = people(next);
+  const gender = pd.partnerGender ?? (playerGender(next) === 'f' ? 'm' : 'f');
+  const res = withRng(next, (rng) => {
+    const appeal = ch.stats.looks * 0.6 + ch.stats.happiness * 0.25 + Math.min(100, Math.max(0, ch.money / 1000)) * 0.15;
+    const p = clamp(0.15 + appeal / 140 - (ch.age > 50 ? 0.15 : 0), 0.05, 0.85);
+    if (!rng.chance(p)) return { success: false, text: via === 'app' ? 'Viele Matches, aber kein Funke.' : 'Ein netter Abend, mehr nicht.' };
+    const partner = addPerson(next, content, rng, { role: 'partner', gender, ageRange: [Math.max(16, ch.age - 5), ch.age + 5], origin: via === 'app' ? 'dating' : 'ausgehen', bond: rng.int(50, 75), ...(ch.age >= 20 ? randomOccupation(content, rng) : {}) });
+    setFlag(next, 'inBeziehung', true);
+    addStat(next, 'happiness', 8);
+    return { success: true, text: `Du bist jetzt mit ${partner.firstName} zusammen.` };
+  });
+  log(next, res.text);
+  return { state: next, ...res };
+}
+
+// ---------------------------------------------------------------------------
+// Beiträge zu anderen Modulen
+
+registerHouseholdCost((state, age) => {
+  const l = state.extra.life as { people?: PeopleData } | undefined;
+  if (!l?.people) return 0;
+  const kids = l.people.list.filter((p) => p.role === 'kind' && p.alive && age + p.ageOffset >= 0 && age + p.ageOffset < 18).length;
+  return kids * world.localPrice(state, 4200);
+});
+
+registerContactBonus((state, sector) => {
+  const l = state.extra.life as { people?: PeopleData } | undefined;
+  const contact = l?.people?.list.some((p) => p.alive && !p.temp && p.sector === sector && p.bond >= 50 && p.role !== 'ex');
+  return contact ? 1.3 : 1;
+});

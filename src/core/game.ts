@@ -1,5 +1,5 @@
 import { applyEffects, clampStat, kill } from './effects';
-import { availableChoiceIndexes, drawEvent, pickOutcome, type EventCatalog } from './events';
+import { availableChoiceIndexes, conditionContext, drawEvent, formatText, isEligible, pickOutcome, type EventCatalog } from './events';
 import { Rng, randomSeed } from './rng';
 import { STAT_KEYS, type Character, type GameEvent, type GameState, type Outcome, type Stats } from './types';
 
@@ -65,8 +65,27 @@ function cloneState(state: GameState): GameState {
   return structuredClone(state);
 }
 
-function logOutcome(ch: Character, event: GameEvent, outcome: Outcome | null) {
-  ch.log.push({ age: ch.age, eventId: event.id, text: outcome?.text ? `${event.title}: ${outcome.text}` : event.title });
+function logOutcome(state: GameState, catalog: EventCatalog, event: GameEvent, outcome: Outcome | null) {
+  const ch = state.character;
+  const text = outcome?.text ? `${event.title}: ${outcome.text}` : event.title;
+  ch.log.push({ age: ch.age, eventId: event.id, text: formatText(catalog, state, text) });
+}
+
+/** Fälliges Folgeereignis, falls eins ansteht und noch passt. Abgelaufene, unpassende werden verworfen. */
+function takeScheduled(state: GameState, catalog: EventCatalog): GameEvent | null {
+  const ch = state.character;
+  const list = state.scheduled;
+  if (!list?.length) return null;
+  const ctx = conditionContext(catalog, state);
+  const dueIndex = list.findIndex((s) => s.atAge <= ch.age);
+  if (dueIndex < 0) return null;
+  const [due] = list.splice(dueIndex, 1);
+  const event = catalog.byId.get(due.eventId);
+  if (!event) return null;
+  state.subjectId = due.subjectId ?? null;
+  // Folgeereignisse ignorieren weight und cooldown, prüfen aber Bedingungen (z. B. Person lebt noch).
+  if (!isEligible({ ...event, cooldown: undefined }, ch, state.seenEvents, ctx)) return null;
+  return event;
 }
 
 /**
@@ -93,15 +112,20 @@ export function ageUp(state: GameState, catalog: EventCatalog): TurnResult {
   let outcome: Outcome | null = null;
 
   if (ch.alive) {
-    event = drawEvent(catalog, ch, next.seenEvents, rng);
+    event = takeScheduled(next, catalog) ?? drawEvent(catalog, ch, next.seenEvents, rng, next);
     if (event) {
-      next.seenEvents.push(event.id);
+      if (!next.seenEvents.includes(event.id)) next.seenEvents.push(event.id);
+      next.eventAges = { ...next.eventAges, [event.id]: ch.age };
       if (event.choices) {
-        next.pendingEvent = { eventId: event.id, choiceIndexes: availableChoiceIndexes(event, ch) };
+        next.pendingEvent = {
+          eventId: event.id,
+          choiceIndexes: availableChoiceIndexes(event, ch, conditionContext(catalog, next)),
+          ...(next.subjectId ? { subjectId: next.subjectId } : {}),
+        };
       } else {
         outcome = pickOutcome(event.outcomes ?? [], rng);
         applyEffects(next, outcome?.effects, rng, catalog.effectHandlers);
-        logOutcome(ch, event, outcome);
+        logOutcome(next, catalog, event, outcome);
       }
     }
   }
@@ -125,9 +149,10 @@ export function choose(state: GameState, catalog: EventCatalog, choice: string |
   const ch = next.character;
   const rng = new Rng(next.rngState);
 
+  next.subjectId = pending.subjectId ?? null;
   const outcome = pickOutcome(event.choices[index].outcomes, rng);
   applyEffects(next, outcome?.effects, rng, catalog.effectHandlers);
-  logOutcome(ch, event, outcome);
+  logOutcome(next, catalog, event, outcome);
   if (!ch.alive) ch.log.push({ age: ch.age, text: `Du bist gestorben (${ch.causeOfDeath}).` });
 
   next.pendingEvent = null;
@@ -135,10 +160,13 @@ export function choose(state: GameState, catalog: EventCatalog, choice: string |
   return { state: next, event, outcome };
 }
 
-/** Die Wahlmöglichkeiten des offenen Ereignisses, für die Anzeige. */
+/** Die Wahlmöglichkeiten des offenen Ereignisses, für die Anzeige (Platzhalter bereits ersetzt). */
 export function pendingChoices(state: GameState, catalog: EventCatalog) {
   const p = state.pendingEvent;
   if (!p) return null;
-  const event = catalog.byId.get(p.eventId)!;
-  return { event, choices: p.choiceIndexes.map((i) => ({ index: i, id: event.choices![i].id, label: event.choices![i].label })) };
+  const raw = catalog.byId.get(p.eventId)!;
+  const view = { ...state, subjectId: p.subjectId ?? null };
+  const fmt = (t: string) => formatText(catalog, view, t);
+  const event = { ...raw, title: fmt(raw.title), text: fmt(raw.text) };
+  return { event, choices: p.choiceIndexes.map((i) => ({ index: i, id: raw.choices![i].id, label: fmt(raw.choices![i].label) })) };
 }

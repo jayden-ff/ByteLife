@@ -3,14 +3,19 @@ import events from './de/events.json';
 import jobs from './de/jobs.json';
 import education from './de/education.json';
 import names from './de/names.json';
+import fields from './de/fields.json';
+import employers from './de/employers.json';
 
-/** Ereigniskatalog inklusive Zusatzeffekten für Schule und Job. Wird beim Laden geprüft. */
-export const catalog = createLifeCatalog(events.events);
-
-/** Jobs, Bildungsstufen und Namen für das Lebensmodul. */
+/** Jobs, Bildungsstufen, Namen, Fächer und Arbeitgeber für das Lebensmodul. */
 export const lifeContent: LifeContent = {
-  jobs: jobs.jobs as LifeContent['jobs'],
+  jobs: (jobs.jobs as LifeContent['jobs']).map((j) => ({ ...j, salary: j.levels[0].salary })),
+  sideJobs: jobs.sideJobs as LifeContent['sideJobs'],
+  employers: employers.employers,
+  fields: { study: fields.study, apprenticeship: fields.apprenticeship },
   stages: education.stages as LifeContent['stages'],
   levels: education.levels as EducationLevel[],
   names,
 };
+
+/** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */
+export const catalog = createLifeCatalog(events.events, lifeContent);
