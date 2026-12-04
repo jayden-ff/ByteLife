@@ -1,10 +1,10 @@
 import { clampStat, deathChance, type GameState, type Rng } from '../core';
-import { canWork, jobDef, makeJobOffer } from './career';
+import { canWork, jobDef, makeJobOffer, type JobOfferData } from './career';
 import { openScene } from './scenes';
 import { registerContactBonus, registerHouseholdCost } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
-import { world } from './world';
+import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
 import { heirTax } from './inheritance';
 
 /*
@@ -205,21 +205,23 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
     if (close > 0) addStat(state, 'happiness', Math.min(3, close));
     else if (age >= 14 && !partnerOf(state) && !living(state, 'freund').some((p) => p.bond >= 40)) addStat(state, 'happiness', -2);
   }
-  if (age >= 17 && !l.retired && !canWork(state)) {
-    const contacts = living(state, 'freund', 'bekannt', 'geschwister', 'mutter', 'vater', 'kollege', 'ex').filter((p) => p.sector && p.bond >= 65 && age + p.ageOffset >= 18);
-    const chance = l.job ? 0.04 : 0.14;
-    const helper = contacts.find(() => rng.chance(chance));
-    if (helper) {
-      const offer = makeJobOffer(state, content, rng, { sector: helper.sector, from: `${helper.firstName} ${helper.lastName}` });
-      if (offer) log(state, `${helper.firstName} erzählt dir von einer freien Stelle: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Das Angebot liegt im Reiter Karriere.`, age);
-    }
-  }
+  if (age >= 17 && !l.retired && !canWork(state)) yearOffers(state, content, rng, age);
 
   const friends = living(state, 'freund').length;
   if (friends < MAX_FRIENDS) {
     const inSchool = hasFlag(state, 'inSchool') || hasFlag(state, 'inStudium') || hasFlag(state, 'inAusbildung');
-    if (inSchool && age >= 6 && rng.chance(0.35)) {
-      const f = addPerson(state, content, rng, { role: 'freund', ageRange: [age - 1, age + 1], origin: hasFlag(state, 'inStudium') ? 'studium' : 'schule', bond: rng.int(45, 70) });
+    // Im Studium: Kommilitonen landen später in der Branche des Fachs. An Target-Unis knüpft man mehr und engere Kontakte.
+    const study = hasFlag(state, 'inStudium') ? currentStudy(state) : null;
+    const target = !!study && study.prestige >= TARGET_PRESTIGE;
+    const sector = study?.field ? fieldSector(content, study.field) : undefined;
+    if (inSchool && age >= 6 && rng.chance(target ? 0.6 : 0.35)) {
+      const f = addPerson(state, content, rng, {
+        role: 'freund',
+        ageRange: [age - 1, age + 1],
+        origin: study ? 'studium' : 'schule',
+        bond: target ? rng.int(60, 80) : rng.int(45, 70),
+        ...(sector ? { sector } : {}),
+      });
       log(state, `Du hast dich mit ${f.firstName} angefreundet.`, age);
     } else if (l.job && rng.chance(0.25)) {
       const job = jobDef(content, l.job.id);
@@ -230,6 +232,55 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
       const hobby = rng.pick(state.character.flags.filter((f) => f.startsWith('hobby_')));
       const f = addPerson(state, content, rng, { role: 'freund', ageRange: [Math.max(10, age - 8), age + 8], origin: `hobby:${hobby.slice(6)}`, bond: rng.int(40, 65), ...(age >= 18 ? randomOccupation(content, rng) : {}) });
       log(state, `Beim Hobby lernst du ${f.firstName} kennen.`, age);
+    }
+  }
+}
+
+/** Typische Branche eines Studienfachs: die Branche, in der die meisten Jobs dieses Fach verlangen. */
+function fieldSector(content: LifeContent, field: string): string | undefined {
+  const count = new Map<string, number>();
+  for (const j of content.jobs) if (j.requires.fields?.includes(field)) count.set(j.sector, (count.get(j.sector) ?? 0) + 1);
+  return [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+
+/**
+ * Jobangebote im Jahreslauf (höchstens eins pro Jahr):
+ * - Kontakte (Bindung ab 65, mit Branche). Ohne Job 14 %, mit Job nur bei guter Leistung (ab 55): 1,5 bis 6,5 %.
+ * - Alumni-Netzwerk einer Target-Uni: ohne Job 20 %, mit Job 3 bis 8 %, je besser die Uni, desto öfter (bis doppelt).
+ * Headhunter kommen aus branch.ts (yearHeadhunter).
+ * Wer schon einen Job hat, bekommt nur Angebote über dem aktuellen Gehalt (4 bis 12 %, siehe poachTarget).
+ */
+function yearOffers(state: GameState, content: LifeContent, rng: Rng, age: number) {
+  const l = life(state);
+  const job = l.job;
+  const perf = job?.performance ?? 0;
+  if (job && perf < 55) return;
+  const pf = job ? clamp((perf - 55) / 45, 0, 1) : 0;
+  const sector = job ? jobDef(content, job.id)?.sector : undefined;
+  const say = (offer: JobOfferData | null, text: (o: JobOfferData) => string) => {
+    if (!offer) return false;
+    const plus = job ? ` Das wären ${Math.round((offer.salary / job.salary - 1) * 100)} % mehr.` : '';
+    log(state, `${text(offer)}${plus} Das Angebot liegt im Reiter Karriere.`, age);
+    return true;
+  };
+  const where = (o: JobOfferData) => `${o.title}${o.employer ? ` bei ${o.employer}` : ''} für ${formatMoney(o.salary, state)}`;
+
+  const contacts = living(state, 'freund', 'bekannt', 'geschwister', 'mutter', 'vater', 'kollege', 'ex').filter((p) => p.sector && p.bond >= 65 && age + p.ageOffset >= 18);
+  const chance = job ? 0.015 + 0.05 * pf : 0.14;
+  const helper = contacts.find(() => rng.chance(chance));
+  if (helper) {
+    const from = `${helper.firstName} ${helper.lastName}`;
+    const offer = makeJobOffer(state, content, rng, { sector: helper.sector, from, beat: !!job });
+    if (say(offer, (o) => (job ? `${helper.firstName} will dich abwerben: ${where(o)}.` : `${helper.firstName} erzählt dir von einer freien Stelle: ${where(o)}.`))) return;
+  }
+
+  const prestige = bestUniPrestige(state);
+  if (prestige >= TARGET_PRESTIGE && age >= 21) {
+    const p = (job ? 0.03 + 0.05 * pf : 0.2) * (1 + (prestige - TARGET_PRESTIGE));
+    if (rng.chance(p)) {
+      const uni = bestUniName(state) ?? 'deiner Uni';
+      const offer = makeJobOffer(state, content, rng, { sector, beat: !!job, from: `Alumni ${uni}` });
+      say(offer, (o) => `Über das Alumni-Netzwerk der ${uni} meldet sich jemand: ${where(o)}.`);
     }
   }
 }
@@ -560,7 +611,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
       }
       case 'jobtipp': {
         if (rng.chance(clamp((p.bond - 20) / 90, 0.1, 0.75))) {
-          const offer = makeJobOffer(next, content, rng, { sector: p.sector, from: `${p.firstName} ${p.lastName}` });
+          const offer = makeJobOffer(next, content, rng, { sector: p.sector, from: `${p.firstName} ${p.lastName}`, beat: !!life(next).job });
           if (offer) {
             p.bond = clampStat(p.bond + 2);
             return { success: true, text: `${n} legt ein gutes Wort für dich ein: Angebot als ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Schau in den Reiter Karriere.` };

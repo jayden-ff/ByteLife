@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { GameState } from '../../core';
-import { educationOptions, fieldOptions, universityOptions, vocationOptions } from '../../life';
+import { educationOptions, fieldOptions, TARGET_PRESTIGE, universityOptions, vocationOptions } from '../../life';
 import { WORLD, formatLocalMoney, qualificationName, world } from '../../world';
 
 interface Props {
@@ -90,6 +90,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
                   {o.cityName} · {o.years} J. · {qualificationName(o.degree, countryId)} · {o.tuition > 0 ? `${money(o.tuition)}/Jahr` : 'gebührenfrei'}
                 </span>
                 <span className="muted small">{o.eligible ? `Chance ${percent(o.chance)}` : o.reason}</span>
+                <UniPerks prestige={o.university.prestige} />
               </div>
               <button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => onApply(step.stageId, o.university.id, step.fieldId)}>
                 Bewerben
@@ -136,5 +137,18 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
         </button>
       )}
     </div>
+  );
+}
+
+/** Was eine Hochschule später bringt: Ansehen in Sternen, bei Target-Unis Gehaltsplus, Fast Track und Alumni-Netzwerk. */
+function UniPerks({ prestige }: { prestige: number }) {
+  const scale = 1 + (4 * (prestige - 45)) / 54;
+  const stars = Math.max(1, Math.round(scale));
+  const pay = Math.round(Math.max(-12, Math.min(12, 6 * (scale - 3))));
+  return (
+    <span className="muted small">
+      {'⭐'.repeat(stars)} {pay !== 0 ? `${pay > 0 ? '+' : ''}${pay} % Gehalt` : 'normales Gehalt'}
+      {scale >= TARGET_PRESTIGE && <span className="scene-badge is-good"> 🎯 Target-Uni: Fast Track, Alumni-Netzwerk</span>}
+    </span>
   );
 }

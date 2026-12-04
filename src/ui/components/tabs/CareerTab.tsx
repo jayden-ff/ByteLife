@@ -158,7 +158,7 @@ export function CareerTab({ game }: { game: Game }) {
               ))}
             </div>
             <ul className="job-list">
-              {shown.map(({ job: j, eligible: ok, reason, title, salary, chance }) => (
+              {shown.map(({ job: j, eligible: ok, reason, title, salary, chance, eduBonus, switchBonus, fastTrack }) => (
                 <li key={j.id} className={`job${ok ? '' : ' is-locked'}`}>
                   <span className="job-emoji" aria-hidden="true">{j.emoji ?? '💼'}</span>
                   <div className="job-info">
@@ -168,6 +168,13 @@ export function CareerTab({ game }: { game: Game }) {
                       {j.levels.length > 1 ? ` · bis ${formatMoney(levelSalary(state, j, j.levels.length - 1), state)}` : ''}
                       {j.talent ? ' · Talent' : ''}
                     </span>
+                    {ok && (Math.abs(eduBonus ?? 0) >= 0.02 || Math.abs(switchBonus ?? 0) >= 0.02 || fastTrack) && (
+                      <span className="muted small job-perks">
+                        {Math.abs(eduBonus ?? 0) >= 0.02 && <span className={`scene-badge ${eduBonus! > 0 ? 'is-good' : 'is-bad'}`} title="Bildungsbonus: Abschluss, Hochschule, Note">🎓 {eduBonus! > 0 ? '+' : ''}{Math.round(eduBonus! * 100)} %</span>}
+                        {Math.abs(switchBonus ?? 0) >= 0.02 && <span className={`scene-badge ${switchBonus! > 0 ? 'is-good' : 'is-bad'}`}>🔁 {switchBonus! > 0 ? '+' : ''}{Math.round(switchBonus! * 100)} % zu jetzt</span>}
+                        {fastTrack && <span className="scene-badge is-good">🚀 Fast Track</span>}
+                      </span>
+                    )}
                     {branchYears.has(j.sector) && <span className="muted small">⭐ {Math.round(branchYears.get(j.sector)!)} J. Erfahrung in der Branche{branches.find((b) => b.sector === j.sector)?.founder ? ' (auch als Chef)' : ''}</span>}
                     {ok ? (
                       <span className="muted small"><span className={`scene-badge ${chance >= 0.6 ? 'is-good' : chance >= 0.3 ? 'is-mid' : 'is-bad'}`}>🎲 {Math.round(chance * 100)} %</span> Chance, mit Gespräch</span>
@@ -181,6 +188,7 @@ export function CareerTab({ game }: { game: Game }) {
                 </li>
               ))}
             </ul>
+            {job && <p className="muted small">{job.performance >= 60 ? '🔁 Deine Leistung ist gut: Ein Wechsel bringt dir eine Prämie obendrauf, und Kontakte, Alumni und Headhunter wollen dich abwerben.' : '🔁 Mit Leistung ab 60 bringt ein Wechsel eine Prämie, und andere Firmen versuchen dich abzuwerben.'}</p>}
             {cat === 'branche' && <p className="muted small">Erfahrung aus Jobs und eigenen Firmen zählt bei der Bewerbung: bessere Chance und höhere Einstiegsstufe. Headhunter aus diesen Branchen melden sich ab und zu.</p>}
             {shown.length === 0 && <p className="muted small">{cat === 'passend' ? 'Gerade passt kein Job. Schau in die Berufsfelder: Dort steht, was dir noch fehlt.' : 'In diesem Feld gibt es nichts.'}</p>}
             <p className="muted small">Die Chance gilt bei einem durchschnittlichen Gespräch. Gute Antworten im Bewerbungsgespräch heben sie deutlich.</p>

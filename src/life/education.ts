@@ -413,7 +413,9 @@ export function requiredGrade(state: GameState, stage: StageDef, u: UniversityDe
   if (stage.degree !== 'bachelor') return Math.max(stage.requires?.minGrades ?? 0, Math.round((u.minGrade ?? 0) * 0.9));
   let strict = data.strictness[countryId] ?? 0.5;
   if (MEDICAL_FIELDS.includes(fieldId)) strict = Math.max(strict, 0.95);
-  return Math.max(u.minGrade ?? 0, Math.round(field(fieldId, data).demand * strict));
+  // Target-Unis (Ansehen ab 85) wollen bessere Noten: je Punkt darüber 2,5 Notenpunkte mehr (TUM 95: +25).
+  const elite = u.acceptance === undefined && u.prestige > 85 ? (u.prestige - 85) * 2.5 : 0;
+  return Math.min(95, Math.max(u.minGrade ?? 0, Math.round(field(fieldId, data).demand * strict + elite)));
 }
 
 export interface UniversityOption {

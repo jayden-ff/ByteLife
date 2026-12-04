@@ -54,8 +54,8 @@ export function yearFinance(state: GameState, age: number, workGross: number, bu
       expenses = 0;
     } else {
       const excess = Math.max(0, income - base);
-      // Wer viel verdient, gibt auch anteilig mehr aus (bis +8 Prozentpunkte ab dem Fünffachen des Grundbedarfs).
-      const share = l.retired ? 0.9 : LIFESTYLE_SHARE + 0.08 * Math.min(1, excess / (5 * Math.max(base, 1000)));
+      // Wer viel verdient, gibt auch anteilig mehr aus (bis +10 Prozentpunkte ab dem Vierfachen des Grundbedarfs).
+      const share = l.retired ? 0.9 : LIFESTYLE_SHARE + 0.1 * Math.min(1, excess / (4 * Math.max(base, 1000)));
       // Im Ruhestand gönnt man sich etwas vom Ersparten (höchstens 5 % des Kontos im Jahr).
       const retireExtra = l.retired ? Math.min(RETIREMENT_EXTRA * base, 0.05 * Math.max(0, ch.money)) : 0;
       expenses = base + retireExtra + share * excess;
