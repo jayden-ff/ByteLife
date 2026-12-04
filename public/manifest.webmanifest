@@ -1,10 +1,11 @@
 {
-  "name": "BoltDrive",
-  "short_name": "BoltDrive",
+  "name": "ByteLife",
+  "short_name": "ByteLife",
   "description": "Textbasierter Lebenssimulator",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
+  "id": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#111215",

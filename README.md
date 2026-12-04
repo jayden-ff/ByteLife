@@ -27,6 +27,8 @@ npm run preview    # Build lokal ansehen
 
 Die App ist eine PWA. In Safari öffnen, dann **Teilen → Zum Home-Bildschirm**. Sie startet danach im Vollbild mit eigenem Icon und funktioniert offline.
 
+Live-Version: **https://jayden-ff.github.io/ByteLife/**. Jeder Push auf `main` baut und veröffentlicht sie über `.github/workflows/pages.yml` (in den Repo-Einstellungen unter Pages muss als Quelle „GitHub Actions“ gewählt sein).
+
 Zum Ausprobieren im WLAN: `npm run build && npm run preview` und die angezeigte Netzwerkadresse auf dem iPhone öffnen. Offline-Modus und „Zum Home-Bildschirm“ brauchen HTTPS, also eine gehostete Version (z. B. GitHub Pages, Netlify oder Vercel).
 
 Später lässt sich dieselbe App mit [Capacitor](https://capacitorjs.com) als native iOS-App verpacken und über TestFlight verteilen. Dafür braucht es einen Mac mit Xcode und einen Apple-Developer-Account.
