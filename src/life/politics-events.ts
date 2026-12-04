@@ -4,7 +4,7 @@ import { sentence } from './crime';
 import { formatLifeText, partnerOf } from './people';
 import type { MarketPrompt, PromptOption } from './prompts';
 import { percent } from './random';
-import { openTrial } from './scenes';
+import { openCase } from './justice';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, life, setFlag, withRng } from './util';
 import { world } from './world';
@@ -202,11 +202,11 @@ function investigationPrompt(state: GameState): MarketPrompt {
 }
 
 /**
- * Strafverfahren wegen Korruption. Solange das Strafrecht-Modul kein openCase anbietet, geht es direkt
- * vor Gericht (Gerichtsszene), Schwere 3.
+ * Strafverfahren wegen Korruption: eröffnet eine Akte im Justizmodul (Vorteilsnahme, Schwere 3).
+ * Die Beweislage ist nach der Anklage hoch, Festnahme, Verhör und Prozess laufen über justice.ts.
  */
-function corruptionCase(state: GameState, content: LifeContent, rng: Rng) {
-  openTrial(state, content, rng, 3, 'Bestechlichkeit im Amt');
+function corruptionCase(state: GameState, content: LifeContent, rng: Rng, evidence: number) {
+  openCase(state, content, rng, { crimeId: 'vorteilsnahme', title: 'Bestechlichkeit im Amt', emoji: '🏛️', severity: 3, evidence });
 }
 
 function resolveInvestigation(state: GameState, content: LifeContent, rng: Rng, prompt: MarketPrompt, index: number): string {
@@ -233,8 +233,8 @@ function resolveInvestigation(state: GameState, content: LifeContent, rng: Rng, 
   p.partyRank = clamp(p.partyRank - 30, 0, 100);
   p.approval = clamp(p.approval - 20, 0, 100);
   p.heat = 0;
-  corruptionCase(state, content, rng);
-  return `🚨 Anklage wegen Bestechlichkeit!${had ? ` Du verlierst dein Amt als ${had}.` : ''} Es kommt zum Prozess.`;
+  corruptionCase(state, content, rng, 60 + Math.min(30, p.bribes * 8));
+  return `🚨 Anklage wegen Bestechlichkeit!${had ? ` Du verlierst dein Amt als ${had}.` : ''} Die Staatsanwaltschaft führt jetzt eine Akte gegen dich.`;
 }
 
 function appointmentPrompt(state: GameState, content: LifeContent, def: OfficeDef, rng: Rng): MarketPrompt {

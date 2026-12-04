@@ -1,0 +1,99 @@
+import type { Game } from '../../../app/useGame';
+import {
+  chooseFaction,
+  doPrisonAction,
+  factionOptions,
+  justiceRule,
+  life,
+  paroleOption,
+  prisonActions,
+  prisonRemaining,
+  startEscape,
+  startParole,
+} from '../../../life';
+
+const PREP_LABEL = ['Noch kein Plan', 'Wachwechsel notiert', 'Werkzeug besorgt', 'Fluchtweg steht'];
+
+/** Haftalltag: Aktionen, Fraktionen, Anhörung und Ausbruch. */
+export function PrisonSection({ game }: { game: Game }) {
+  const { state, content } = game;
+  const l = life(state);
+  const rest = prisonRemaining(state);
+  const rule = justiceRule(state);
+  const conduct = l.vars?.fuehrung ?? 0;
+  const prison = l.justice?.prison;
+  const parole = paroleOption(state);
+  const actions = prisonActions(state);
+  const factions = factionOptions(state, content);
+  const factionUsed = l.actionsThisYear.includes('haft:fraktion');
+  const prep = prison?.prep ?? 0;
+
+  return (
+    <>
+      <section className="activity-section">
+        <h3 className="section-title">🔒 {rule.prison}</h3>
+        <div className="row"><span>Bis zur Entlassung</span><strong>{rest} Jahr{rest === 1 ? '' : 'e'}</strong></div>
+        <div className="row"><span>Führung</span><strong>{conduct > 0 ? `👍 gut (+${conduct})` : conduct < 0 ? `👎 schlecht (${conduct})` : '😐 unauffällig'}</strong></div>
+        <p className="muted small">Vorzeitige Entlassung ist hier ab {Math.round(rule.release * 100)} % der Strafe möglich.</p>
+        <div className="chip-row">
+          <button type="button" className="btn btn-primary btn-small" disabled={!parole.eligible} onClick={() => game.run((s) => startParole(s, content))}>
+            📋 Anhörung beantragen
+          </button>
+        </div>
+        {!parole.eligible && parole.reason && <p className="muted small">{parole.reason}</p>}
+      </section>
+
+      <section className="activity-section">
+        <h3 className="section-title">🗓️ Dein Jahr hinter Gittern</h3>
+        <ul className="job-list">
+          {actions.filter((a) => a.action.id !== 'vorbereiten').map(({ action, eligible, reason }) => (
+            <li key={action.id} className={`job${eligible ? '' : ' is-locked'}`}>
+              <span className="job-emoji" aria-hidden="true">{action.emoji}</span>
+              <div className="job-info">
+                <span className="job-title">{action.label}</span>
+                <span className="muted small">{eligible ? action.hint : reason}</span>
+              </div>
+              <button type="button" className="btn btn-ghost btn-small" disabled={!eligible} onClick={() => game.run((s) => doPrisonAction(s, action.id))}>Los</button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="activity-section">
+        <h3 className="section-title">🤝 Gruppen im Haus</h3>
+        <ul className="job-list">
+          {factions.map(({ faction, joined }) => (
+            <li key={faction.id} className="job">
+              <span className="job-emoji" aria-hidden="true">{faction.emoji}</span>
+              <div className="job-info">
+                <span className="job-title">{faction.name}{joined ? ' · dabei' : ''}</span>
+                <span className="muted small">{faction.desc}</span>
+              </div>
+              <button type="button" className="btn btn-ghost btn-small" disabled={factionUsed} onClick={() => game.run((s) => chooseFaction(s, content, joined ? null : faction.id))}>
+                {joined ? 'Verlassen' : 'Anschließen'}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="muted small">Ohne Gruppe bist du allein, wenn es im Hof Ärger gibt. Mit Gruppe leidet oft die Führungsakte.</p>
+      </section>
+
+      <section className="activity-section">
+        <h3 className="section-title">🪢 Ausbruch</h3>
+        <div className="row"><span>Vorbereitung</span><strong>{PREP_LABEL[prep]}</strong></div>
+        <div className="bond" aria-hidden="true"><span style={{ transform: `scaleX(${prep / 3})` }} /></div>
+        <div className="chip-row">
+          {actions.filter((a) => a.action.id === 'vorbereiten').map(({ action, eligible }) => (
+            <button key={action.id} type="button" className="btn btn-secondary btn-small" disabled={!eligible} onClick={() => game.run((s) => doPrisonAction(s, action.id))}>
+              🗺️ Vorbereiten
+            </button>
+          ))}
+          <button type="button" className="btn btn-secondary btn-small btn-danger" disabled={l.actionsThisYear.includes('ausbruch')} onClick={() => game.run((s) => startEscape(s, content))}>
+            🏃 Ausbruch wagen
+          </button>
+        </div>
+        <p className="muted small">Jede Stufe Vorbereitung erhöht die Fluchtchance. Ein gescheiterter Ausbruch bringt zwei Jahre mehr. Wer flieht, wird gesucht.</p>
+      </section>
+    </>
+  );
+}

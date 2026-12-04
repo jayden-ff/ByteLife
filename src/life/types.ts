@@ -102,6 +102,8 @@ export interface LifeContent {
   employers: Employer[];
   diseases: import('./health').DiseaseDef[];
   crimes: import('./crime').CrimeDef[];
+  /** Kategorien, Organisationen, Ränge und Haft-Fraktionen (crimes.json). */
+  crimeData?: import('./crime').CrimeContent;
   hobbies: import('./hobbies').HobbyDef[];
   assets: import('./assets').AssetContent;
   /** Fach-Ids mit Titeln (Studium und Ausbildung). */
@@ -207,6 +209,8 @@ export interface LifeData {
   politics?: import('./politics').PoliticsData;
   /** Jahresverlauf für Graphen (src/life/history.ts). */
   history?: import('./history').HistoryEntry[];
+  /** Justiz: Ermittlungen, Führungszeugnis, Haft, Unterwelt (src/life/justice.ts). */
+  justice?: import('./justice').JusticeData;
 }
 
 export type { Conditions };

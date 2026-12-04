@@ -1,0 +1,283 @@
+import { useState } from 'react';
+import type { Game } from '../../../app/useGame';
+import {
+  APPROACHES,
+  canUseCrew,
+  caseActions,
+  commitCrime,
+  crimeOdds,
+  crimeOptions,
+  crimeStatus,
+  doCaseAction,
+  formatMoney,
+  hasFlag,
+  hireLawyer,
+  joinOrg,
+  lawyerOptions,
+  leaveOrg,
+  life,
+  orgOptions,
+  orgStatus,
+  visibleRecord,
+  WANTED_STARS,
+  wipeChance,
+  type Approach,
+  type CrimeDef,
+  type CrimePlan,
+} from '../../../life';
+
+const pct = (v: number) => `${Math.round(v * 100)} %`;
+const tone = (good: number) => (good >= 0.66 ? 'is-good' : good >= 0.4 ? 'is-mid' : 'is-bad');
+
+/** Kriminalität: Fahndung, offene Akten, Unterwelt, Straftaten mit Planung und Führungszeugnis. */
+export function CrimeSection({ game }: { game: Game }) {
+  const { state, content } = game;
+  const age = state.character.age;
+  const status = crimeStatus(state);
+  const options = crimeOptions(state, content).filter((o) => age >= o.crime.minAge);
+  const cats = content.crimeData?.categories ?? [];
+  const [open, setOpen] = useState<string | null>(null);
+  if (age < 10) return null;
+
+  const grouped = cats
+    .map((cat) => ({ cat, items: options.filter((o) => (o.crime.category ?? 'klein') === cat.id) }))
+    .filter((g) => g.items.length > 0);
+
+  return (
+    <>
+      <WantedCard game={game} />
+      {status.cases.length > 0 && <CasesCard game={game} />}
+      {age >= 16 && <UnderworldCard game={game} />}
+
+      <section className="activity-section">
+        <h3 className="section-title">🕶️ Straftaten</h3>
+        <p className="muted small">Eine Tat pro Jahr. Tippe auf eine Tat, um sie zu planen. Alle Chancen siehst du vorher.</p>
+        {grouped.map(({ cat, items }) => (
+          <div key={cat.id} className="crime-cat">
+            <p className="crime-cat-title">
+              <span aria-hidden="true">{cat.emoji}</span> {cat.name}
+            </p>
+            <ul className="job-list">
+              {items.map(({ crime, eligible, reason }) => (
+                <li key={crime.id} className={`crime${open === crime.id ? ' is-open' : ''}${eligible ? '' : ' is-locked'}`}>
+                  <button type="button" className="crime-head" aria-expanded={open === crime.id} onClick={() => setOpen(open === crime.id ? null : crime.id)}>
+                    <span className="job-emoji" aria-hidden="true">{crime.emoji}</span>
+                    <span className="job-info">
+                      <span className="job-title">{crime.name}</span>
+                      <span className="muted small">{eligible ? crime.desc ?? '' : reason}</span>
+                    </span>
+                    <span className="crime-sev" aria-label={`Schwere ${crime.severity} von 5`}>{'●'.repeat(crime.severity)}<span className="crime-sev-off">{'●'.repeat(5 - crime.severity)}</span></span>
+                  </button>
+                  {open === crime.id && <PlanPanel game={game} crime={crime} eligible={eligible} onDone={() => setOpen(null)} />}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <RecordCard game={game} />
+    </>
+  );
+}
+
+function PlanPanel({ game, crime, eligible, onDone }: { game: Game; crime: CrimeDef; eligible: boolean; onDone: () => void }) {
+  const { state, content } = game;
+  const [plan, setPlan] = useState<CrimePlan>({ approach: 'normal' });
+  const odds = crimeOdds(state, content, crime.id, plan);
+  const crewOk = canUseCrew(state);
+  const toggle = (k: 'scout' | 'gear' | 'crew') => setPlan((p) => ({ ...p, [k]: !p[k] }));
+  const loot = odds.loot[1] > 0 ? (odds.loot[0] === odds.loot[1] ? formatMoney(odds.loot[0], state) : `${formatMoney(odds.loot[0], state)} bis ${formatMoney(odds.loot[1], state)}`) : 'keine';
+
+  return (
+    <div className="crime-plan">
+      <div className="segmented" role="radiogroup" aria-label="Vorgehen">
+        {APPROACHES.map((a) => (
+          <button key={a.id} type="button" role="radio" aria-checked={plan.approach === a.id} className={plan.approach === a.id ? 'is-active' : ''} onClick={() => setPlan((p) => ({ ...p, approach: a.id as Approach }))}>
+            {a.emoji} {a.label}
+          </button>
+        ))}
+      </div>
+      {(crime.plan || crime.crew) && (
+        <div className="chip-row">
+          {crime.plan && (
+            <button type="button" role="checkbox" aria-checked={!!plan.scout} className="chip" onClick={() => toggle('scout')}>🔭 Auskundschaften</button>
+          )}
+          {crime.plan && (
+            <button type="button" role="checkbox" aria-checked={!!plan.gear} className="chip" onClick={() => toggle('gear')}>🧰 Ausrüstung</button>
+          )}
+          {crime.crew && (
+            <button type="button" role="checkbox" aria-checked={!!plan.crew} className="chip" disabled={!crewOk} title={crewOk ? undefined : 'Braucht Ruf 10 in der Unterwelt'} onClick={() => toggle('crew')}>👥 Komplizen</button>
+          )}
+        </div>
+      )}
+      <dl className="crime-odds">
+        <div><dt>✅ Gelingt</dt><dd className={`scene-badge ${tone(odds.success)}`}>{pct(odds.success)}</dd></div>
+        <div><dt>👀 Wird entdeckt</dt><dd className={`scene-badge ${tone(1 - odds.detection * 1.6)}`}>{pct(odds.detection)}</dd></div>
+        <div><dt>🚨 Auf frischer Tat</dt><dd className={`scene-badge ${tone(1 - odds.flagrant * 3)}`}>{pct(odds.flagrant)}</dd></div>
+        <div><dt>💰 Beute</dt><dd>{loot}{odds.share < 1 ? ' (dein Anteil)' : ''}</dd></div>
+        <div><dt>⚖️ Strafrahmen</dt><dd>{odds.hint}</dd></div>
+        {odds.cost > 0 && <div><dt>🧾 Vorbereitung</dt><dd>{formatMoney(odds.cost, state)}</dd></div>}
+      </dl>
+      <button
+        type="button"
+        className="btn btn-primary btn-small crime-go"
+        disabled={!eligible || odds.cost > state.character.money}
+        onClick={() => {
+          game.run((s) => commitCrime(s, content, crime.id, { trial: true, plan }));
+          onDone();
+        }}
+      >
+        {crime.emoji} Durchziehen
+      </button>
+    </div>
+  );
+}
+
+function WantedCard({ game }: { game: Game }) {
+  const { state } = game;
+  const s = crimeStatus(state);
+  const gesucht = hasFlag(state, 'gesucht');
+  if (s.stars === 0 && s.rep === 0 && !gesucht) return null;
+  return (
+    <section className="activity-section">
+      <h3 className="section-title">🚨 Fahndung</h3>
+      <div className="row">
+        <span>{gesucht ? 'Du wirst gesucht' : 'Fahndungsstufe'}</span>
+        <strong className="wanted" aria-label={`${s.stars} von ${WANTED_STARS}`}>
+          {Array.from({ length: WANTED_STARS }, (_, i) => (
+            <span key={i} className={i < s.stars ? 'is-on' : ''}>🚨</span>
+          ))}
+        </strong>
+      </div>
+      <div className="row">
+        <span>Ruf in der Unterwelt</span>
+        <strong>{s.rep} / 100</strong>
+      </div>
+      <div className="bond" aria-hidden="true"><span style={{ transform: `scaleX(${s.rep / 100})` }} /></div>
+      <p className="muted small">Der Fahndungsdruck sinkt jedes Jahr. Wer untertaucht, wird schneller vergessen.</p>
+    </section>
+  );
+}
+
+function CasesCard({ game }: { game: Game }) {
+  const { state, content } = game;
+  const s = crimeStatus(state);
+  const l = life(state);
+  const actions = caseActions(state);
+  const lawyers = lawyerOptions(state);
+  return (
+    <section className="activity-section">
+      <h3 className="section-title">📁 Ermittlungen gegen dich</h3>
+      <ul className="job-list">
+        {s.cases.map((c) => (
+          <li key={c.id} className="job">
+            <span className="job-emoji" aria-hidden="true">{c.emoji}</span>
+            <div className="job-info">
+              <span className="job-title">{c.title}</span>
+              <span className="muted small">Beweislage {c.evidence} % · seit {c.years} Jahr{c.years === 1 ? '' : 'en'} · Verjährung nach {c.statute}</span>
+              <div className="bond evidence" aria-hidden="true"><span style={{ transform: `scaleX(${c.evidence / 100})` }} /></div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="muted small">Ab etwa 60 % Beweislage droht die Festnahme.</p>
+      <div className="chip-row">
+        {actions.map((a) => (
+          <button key={a.id} type="button" className="btn btn-secondary btn-small" disabled={!a.eligible} title={a.hint} onClick={() => game.run((st) => doCaseAction(st, content, a.id))}>
+            {a.emoji} {a.label}{a.id === 'vernichten' && a.eligible ? ` (${pct(wipeChance(state))})` : ''}
+          </button>
+        ))}
+      </div>
+      <p className="muted small">{actions.find((a) => a.id === 'untertauchen')?.hint}</p>
+      <div className="row">
+        <span>⚖️ Anwalt</span>
+        <strong>{['keiner', 'Strafverteidigung', 'Spitzenkanzlei'][l.justice?.lawyer ?? 0]}</strong>
+      </div>
+      <div className="chip-row">
+        {lawyers.filter((o) => o.reason !== 'Schon beauftragt.').map((o) => (
+          <button key={o.tier} type="button" className="btn btn-secondary btn-small" disabled={!o.eligible} onClick={() => game.run((st) => hireLawyer(st, o.tier))}>
+            {o.label} · {formatMoney(o.fee, state)}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function UnderworldCard({ game }: { game: Game }) {
+  const { state, content } = game;
+  const status = orgStatus(state, content);
+  const opts = orgOptions(state, content);
+  const rep = life(state).justice?.rep ?? 0;
+  if (!status && rep < 5) return null;
+  return (
+    <section className="activity-section">
+      <h3 className="section-title">🕴️ Unterwelt</h3>
+      {status ? (
+        <>
+          <div className="row">
+            <span>{status.def?.emoji} {status.def?.name}</span>
+            <strong>{status.rank?.title}</strong>
+          </div>
+          <p className="muted small">
+            Jährlich {formatMoney(status.rank?.income ?? 0, state)} grob gerechnet, dafür steigt der Fahndungsdruck.
+            {status.next ? ` Nächster Rang „${status.next.title}“ ab Ruf ${status.next.minRep}.` : ' Höher geht es nicht.'}
+          </p>
+          <div className="chip-row">
+            <button type="button" className="btn btn-ghost btn-small btn-danger" onClick={() => game.run((s) => leaveOrg(s, content))}>🚪 Aussteigen</button>
+          </div>
+        </>
+      ) : (
+        <ul className="job-list">
+          {opts.map(({ org, eligible, reason }) => (
+            <li key={org.id} className={`job${eligible ? '' : ' is-locked'}`}>
+              <span className="job-emoji" aria-hidden="true">{org.emoji}</span>
+              <div className="job-info">
+                <span className="job-title">{org.name}</span>
+                <span className="muted small">{eligible ? org.desc : reason}</span>
+              </div>
+              <button type="button" className="btn btn-ghost btn-small" disabled={!eligible} onClick={() => game.run((s) => joinOrg(s, content, org.id))}>Beitreten</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+const OUTCOME_LABEL: Record<string, string> = {
+  verwarnung: 'Verwarnung',
+  sozialstunden: 'Sozialstunden',
+  geldstrafe: 'Geldstrafe',
+  bewaehrung: 'Bewährung',
+  haft: 'Haft',
+  jugendstrafe: 'Jugendstrafe',
+};
+
+function RecordCard({ game }: { game: Game }) {
+  const { state } = game;
+  const rec = visibleRecord(state);
+  const prob = life(state).justice?.probation;
+  if (!rec.length && !prob) return null;
+  return (
+    <section className="activity-section">
+      <h3 className="section-title">📄 Führungszeugnis</h3>
+      <ul className="job-list">
+        {rec.map((r, i) => (
+          <li key={i} className="job">
+            <span className="job-emoji" aria-hidden="true">{r.outcome === 'haft' || r.outcome === 'jugendstrafe' ? '🔒' : '⚖️'}</span>
+            <div className="job-info">
+              <span className="job-title">{r.title}</span>
+              <span className="muted small">
+                {OUTCOME_LABEL[r.outcome]}{r.years ? ` (${r.years} J.)` : ''} mit {r.age} · {r.clearAge === null ? 'wird nie getilgt' : `getilgt mit ${r.clearAge}`}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {prob && <p className="muted small">⚖️ Bewährung bis {prob.until}. Eine neue Verurteilung bringt {prob.suspended} Jahr{prob.suspended === 1 ? '' : 'e'} Haft dazu.</p>}
+      {rec.length > 0 && <p className="muted small">Einträge senken Bewerbungschancen. Manche Berufe verlangen ein sauberes Führungszeugnis.</p>}
+    </section>
+  );
+}

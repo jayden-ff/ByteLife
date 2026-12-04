@@ -6,7 +6,7 @@ import { canLeaveEducation, educationOptions, educationYear, leaveEducation, ski
 import { formatLifeText, initFamily, makeSubjectResolver, yearPeople } from './people';
 import { netWorth } from './assets';
 import { yearGambling } from './casino';
-import { yearPrison } from './crime';
+import { yearJustice } from './justice';
 import { recordHistory } from './history';
 import { yearInvesting } from './investing';
 import { yearHeadhunter } from './branch';
@@ -206,7 +206,7 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   educationYear(state, rng, age);
 
   // Haft, Arbeit, Rente und Geld
-  yearPrison(state, rng, age);
+  yearJustice(state, content, rng, age);
   const gross = workYear(state, content, rng, age) + yearPolitics(state, content, rng, age);
   if (!l.retired && age >= RETIREMENT_AGE) startRetirement(state);
   yearInvesting(state, content, rng, age, gross);
@@ -227,7 +227,7 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
   if (!state.character.alive) throw new Error('Die Figur ist bereits tot.');
   if (state.pendingEvent) throw new Error('Erst die offene Entscheidung treffen.');
   // Eine offene Szene läuft ohne Spieler zu Ende (die UI lässt das nicht zu, Tests und Simulation schon).
-  if (life(state).scene) state = autoScene(state, content, 'first');
+  for (let i = 0; i < 3 && life(state).scene; i++) state = autoScene(state, content, 'first');
 
   const next = clone(state);
   withRng(next, (rng) => yearStart(next, content, rng, next.character.age + 1));

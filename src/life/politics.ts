@@ -6,6 +6,7 @@ import { formatLifeText } from './people';
 import type { MarketPrompt, PromptOption } from './prompts';
 import { gauss, normCdf, percent } from './random';
 import { openScene, registerSceneKind } from './scenes';
+import { hasVisibleRecord } from './justice';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
@@ -382,10 +383,6 @@ function hadOffice(p: PoliticsData, ids: string[]): boolean {
   return (!!p.office && ids.includes(p.office.id)) || p.history.some((r) => ids.includes(r.id));
 }
 
-/** Vorstrafe sichtbar (bis das Strafrecht-Modul ein Führungszeugnis kennt: Flag vorbestraft). */
-function visibleRecord(state: GameState): boolean {
-  return hasFlag(state, 'vorbestraft');
-}
 
 function residenceYears(state: GameState): number {
   const w = state.extra.world as { residenceSinceAge?: number } | undefined;
@@ -654,7 +651,7 @@ function needReason(state: GameState, content: LifeContent, def: OfficeDef): str
   const partyless = !p.party;
   const directOk = def.kind === 'direct' && def.level === 'kommunal';
   if (partyless && !directOk) return 'Nur mit Partei.';
-  if (visibleRecord(state) && def.rank >= 2) return 'Mit Vorstrafe stellt dich keine Partei auf.';
+  if (hasVisibleRecord(state) && def.rank >= 2) return 'Mit Vorstrafe stellt dich keine Partei auf.';
   const n = def.need;
   if (!partyless && n.partyRank && p.partyRank < n.partyRank) return `Rückhalt in der Partei ${Math.round(p.partyRank)}/${n.partyRank}.`;
   const exp = experience(state, content);

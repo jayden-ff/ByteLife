@@ -10,6 +10,7 @@ Länder, Städte, Schulsysteme, Hochschulen, Autos und Namen. Gelesen von `src/w
 | `universities.json` | 25 Studienfächer (NC über `demand`), Hochschularten, 280 Hochschulen mit Prestige, Gebühren, Mindestnote, Zulassungsquote, SAT |
 | `cars.json` | 29 Marken, 84 Modelle, Fahrzeugklassen mit Unterhalt |
 | `names.json` | Vor- und Nachnamen je Land |
+| `justice.json` | Strafrecht je Land: Strafmündigkeit, Erwachsenenstrafrecht, Strafmaß-Faktor, Höchststrafe, Bewährung, vorzeitige Entlassung, Deals, Tilgungsfristen im Führungszeugnis, Ermittlungsstärke, Anwaltskosten (eigene, gerundete Annahmen) |
 | `inheritance.json` | Erbschaftssteuer je Land: Freibeträge für Kinder und Ehepartner, Tarif (Stufen- oder Staffeltarif), Besteuerung je Kind oder des ganzen Nachlasses, Verschonung von Betriebsvermögen |
 
 ## Abschluss-Ids (für Jobs und Ereignisse)
