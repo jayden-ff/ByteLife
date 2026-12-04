@@ -1,4 +1,4 @@
-# BoltDrive
+# ByteLife
 
 Textbasierter Lebenssimulator im Browser. Eine Figur lebt von der Geburt bis zum Tod, jedes Jahr ist eine Runde mit Ereignissen und Entscheidungen. Eigene Inhalte, keine Werbung, für das iPhone optimiert.
 
