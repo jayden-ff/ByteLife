@@ -3,7 +3,7 @@
   "note": "Wohnen, Immobilien, Renovierung und Umzug. Beträge in deutschen Euro pro Jahr (Mieten: Warmmiete), werden über Land und Stadt umgerechnet. Mieten mit Preisart rent, Handwerk mit goods. Annahmen und Quellen in src/life/housing.ts und src/life/relocation.ts.",
   "standardRent": 6000,
   "rentals": [
-    { "id": "eltern", "name": "Bei den Eltern", "emoji": "👨‍👩‍👧", "rent": 2400, "space": 1, "happiness": -1, "desc": "Nur Kostgeld statt Miete. Ab 25 nervt es." },
+    { "id": "eltern", "name": "Bei den Eltern", "emoji": "👨‍👩‍👧", "rent": 3600, "space": 1, "happiness": -1, "desc": "Kostgeld statt Miete. Ab 23 nervt es." },
     { "id": "wg", "name": "WG-Zimmer", "emoji": "🛏️", "rent": 4200, "space": 1, "happiness": -1, "desc": "Günstig, gesellig, wenig Platz." },
     { "id": "klein", "name": "1-Zimmer-Wohnung", "emoji": "🚪", "rent": 6000, "space": 2, "happiness": 0, "desc": "Der Normalfall für Singles." },
     { "id": "mittel", "name": "3-Zimmer-Wohnung", "emoji": "🏠", "rent": 9000, "space": 3, "happiness": 2, "desc": "Platz für zwei oder ein Kind." },

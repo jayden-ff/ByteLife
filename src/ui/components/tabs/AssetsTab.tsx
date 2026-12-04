@@ -1,5 +1,5 @@
 import type { Game } from '../../../app/useGame';
-import { buyCar, buyHome, carOffers, homeOffers, life, netWorth, sellCar, sellHome, formatMoney, worthSeries } from '../../../life';
+import { buyCar, carOffers, life, netWorth, sellCar, formatMoney, worthSeries } from '../../../life';
 import { LineChart } from '../charts/LineChart';
 
 /** Geldübersicht, Geldanlagen, Autos und Immobilien. */
@@ -10,7 +10,6 @@ export function AssetsTab({ game }: { game: Game }) {
   const a = l.assets ?? { cars: [], homes: [], investments: [], nextId: 1 };
   const adult = state.character.age >= 18;
   const cars = adult ? carOffers(state, content) : [];
-  const homes = adult ? homeOffers(state, content) : [];
   const worth = worthSeries(state);
 
   return (
@@ -57,39 +56,7 @@ export function AssetsTab({ game }: { game: Game }) {
         </section>
       )}
 
-      {adult && (
-        <section className="activity-section">
-          <h3 className="section-title">🏠 Immobilien</h3>
-          {a.homes.length > 0 && (
-            <ul className="job-list">
-              {a.homes.map((h) => (
-                <li key={h.uid} className="job">
-                  <span className="job-emoji" aria-hidden="true">{content.assets.homes.find((d) => d.id === h.id)?.emoji ?? '🏠'}</span>
-                  <div className="job-info">
-                    <span className="job-title">{h.name}</span>
-                    <span className="muted small">
-                      Wert {formatMoney(h.value, state)}{h.debt > 0 ? ` · Restschuld ${formatMoney(h.debt, state)}` : ' · abbezahlt'}{h.rentIncome > 0 ? ` · Miete ${formatMoney(h.rentIncome, state)}/J.` : ''}
-                    </span>
-                  </div>
-                  <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run((s) => sellHome(s, h.uid))}>Verkaufen</button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <ul className="job-list">
-            {homes.map(({ home, price, down, payment, cash, eligible, reason }) => (
-              <li key={home.id} className="job">
-                <span className="job-emoji" aria-hidden="true">{home.emoji}</span>
-                <div className="job-info">
-                  <span className="job-title">{home.name} · {formatMoney(price, state)}</span>
-                  <span className="muted small">{eligible ? (cash ? 'Bar bezahlbar' : `Eigenkapital ${formatMoney(down, state)} · Rate ${formatMoney(payment, state)}/J.`) : reason}</span>
-                </div>
-                <button type="button" className="btn btn-primary btn-small" disabled={!eligible} onClick={() => game.run((s) => buyHome(s, content, home.id))}>Kaufen</button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {adult && <p className="muted small">Wohnungen, Häuser, Renovierungen und Umzüge findest du unter 🏡 Wohnen.</p>}
 
       {!adult && <p className="muted small">Autos, Wohnungen und Geldanlagen gibt es ab 18.</p>}
     </>

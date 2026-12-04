@@ -24,7 +24,7 @@ import { world } from './world';
  * - Hypothek: Annuität, Zins = Basiszins 3,7 % + Marktphase + Land + Eigenkapital-Aufschlag, 10 Jahre fest,
  *   danach gilt der Zins von dann. Rate höchstens 40 % des Nettoeinkommens, Laufzeit endet spätestens mit 75.
  * - Preisindex je Land: jährlich +0,8 % real im Schnitt, folgt zu einem Viertel der Börse, dazu eigene Schwankung.
- * - Zustand 0–100 sinkt um 0–2 Punkte im Jahr. Jeder Punkt ist 0,3 % Wert. Schlechter Zustand macht Schäden
+ * - Zustand 0–100 sinkt um 0–2 Punkte im Jahr. Jeder Punkt ist 0,2 % Wert. Schlechter Zustand macht Schäden
  *   wahrscheinlicher (4 % bis 16 % im Jahr). Die Gebäudeversicherung (0,12 % vom Wert) zahlt Wasser, Sturm und
  *   Feuer bis auf 1.000 € Selbstbehalt.
  * - Vermieten: Miete aus Vergleichsmiete × Lage × Zustand × Renovierungen. Gewinn (Miete − Unterhalt − Zinsen)
@@ -741,7 +741,7 @@ export function renovationQuote(state: GameState, uid: string, renoId: string, c
   const cost = Math.round(base * contractor.cost);
   const fail = contractor.id === 'selbst' ? selfFail(state) : contractor.fail;
   const condGain = def.condition >= 100 ? 100 - (h.condition ?? 70) : Math.min(def.condition, 100 - (h.condition ?? 70));
-  const valueGain = Math.round(base * def.value * (1 + contractor.valueBonus) + h.value * 0.003 * condGain);
+  const valueGain = Math.round(base * def.value * (1 + contractor.valueBonus) + h.value * 0.002 * condGain);
   const isHouse = HOUSING.houses.includes(h.id);
   const last = h.renovations?.[def.id];
   let reason: string | undefined;
@@ -846,7 +846,7 @@ export function yearHomes(state: GameState, content: LifeContent, rng: Rng) {
     const ret = (hd.lastReturn[h.countryId ?? countryOf(state)] ?? 0.008) + lage.growth + 0.015 * gauss(rng);
     const decay = rng.int(0, 2);
     h.condition = clamp((h.condition ?? 70) - decay, 0, 100);
-    h.value = Math.max(0, Math.round(h.value * (1 + ret) * (1 - 0.003 * decay)));
+    h.value = Math.max(0, Math.round(h.value * (1 + ret) * (1 - 0.002 * decay)));
     if (h.debt > 0) {
       // Zinsbindung endet: neuer Zins zum Marktpreis von heute.
       if (h.fixedUntil !== undefined && age >= h.fixedUntil) {
@@ -977,7 +977,7 @@ export function yearHousing(state: GameState, _content: LifeContent, rng: Rng, a
       if (!parentsNearby(state)) {
         hd.rental = 'klein';
         log(state, '🚪 Bei den Eltern geht es nicht mehr. Du ziehst in eine kleine Wohnung.', age);
-      } else if (age >= 25) addStat(state, 'happiness', -2);
+      } else if (age >= 23) addStat(state, 'happiness', age >= 27 ? -3 : -2);
     }
     if (!hd.homeUid) addStat(state, 'happiness', Math.sign(rentalDef(hd.rental).happiness) * (rng.chance(0.5) ? 1 : 0));
     else addStat(state, 'happiness', rng.chance(0.5) ? 1 : 0);
