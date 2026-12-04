@@ -68,6 +68,10 @@ export function useGame() {
         }),
       [update],
     ),
+    /** Beliebige Aktion mit Rückmeldung, z. B. run((s) => interact(s, content, id, 'zeit')). */
+    run: useCallback((fn: (s: GameState) => { state: GameState; text: string }) => withNotice(fn), [withNotice]),
+    /** Beliebige Aktion ohne Rückmeldung. */
+    apply: useCallback((fn: (s: GameState) => GameState) => update(fn), [update]),
     afterSchool: useCallback((choice: AfterSchoolChoice) => update((s) => decideAfterSchool(s, lifeContent, choice)), [update]),
     quickAction: useCallback((id: string) => withNotice((s) => doQuickAction(s, id)), [withNotice]),
     applyForJob: useCallback((jobId: string) => withNotice((s) => applyForJob(s, lifeContent, jobId)), [withNotice]),

@@ -8,7 +8,16 @@ import {
   findPartner,
   finishYear,
   interact,
+  invest,
   jobOffers,
+  hobbyOptions,
+  practiceHobby,
+  startHobby,
+  activeIllnesses,
+  treat,
+  gamble,
+  commitCrime,
+  netWorth,
   life,
   lifeAgeUp,
   living,
@@ -35,6 +44,7 @@ export interface LifeStats {
   cause: string;
   money: number;
   peakMoney: number;
+  netWorth: number;
   education: string;
   jobs: string[];
   topJob: string | null;
@@ -111,6 +121,23 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
         else try_(() => interact(s, content, partner.id, 'zeit').state);
       }
       for (const p of living(s, 'mutter', 'vater').slice(0, 1)) if (bot.chance(0.5)) try_(() => interact(s, content, p.id, 'zeit').state);
+
+      // Hobbys: mit 8 eins anfangen, jedes Jahr üben.
+      if (age >= 6 && (life(s).hobbies ?? []).length < 2 && bot.chance(0.3)) {
+        const opts = hobbyOptions(s, content).filter((o) => o.eligible);
+        if (opts.length) try_(() => startHobby(s, content, bot.pick(opts).hobby.id).state);
+      }
+      for (const h of life(s).hobbies ?? []) try_(() => practiceHobby(s, content, h.id).state);
+
+      // Krankheiten behandeln lassen, wenn bezahlbar.
+      for (const ill of activeIllnesses(s, content)) if (!ill.treated) try_(() => treat(s, content, ill.id).state);
+
+      // Ein Drittel der Ersparnisse über 20.000 € in einen ETF.
+      if (age >= 25 && s.character.money > 30000 && bot.chance(0.5)) try_(() => invest(s, content, 'etf', Math.round((s.character.money - 20000) / 3)).state);
+
+      // Gelegentlich Glücksspiel oder eine kleine Tat (realistische Mischung von Spielern).
+      if (age >= 18 && bot.chance(0.1)) try_(() => gamble(s, 'roulette_farbe', Math.min(200, Math.max(0, s.character.money))).state);
+      if (age >= 14 && age < 30 && bot.chance(0.03)) try_(() => commitCrime(s, content, 'ladendiebstahl').state);
     }
 
     if (age >= 18 && !life(s).job && !life(s).stage && !life(s).retired) unemployed++;
@@ -132,6 +159,7 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     cause: s.character.causeOfDeath ?? '?',
     money: s.character.money,
     peakMoney: l.peakMoney,
+    netWorth: netWorth(s),
     education: l.completedStages.includes('studium') ? 'studium' : l.completedStages.includes('ausbildung') ? 'ausbildung' : l.completedStages.includes('weiterfuehrend') ? 'schule' : 'ohne',
     jobs: [...new Set(all.map((c) => c.id))],
     topJob: top?.id ?? null,
@@ -141,7 +169,7 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     children: people(s).list.filter((p) => p.role === 'kind' && personAge(s, p) >= 0).length,
     friends: living(s, 'freund').length,
     unemployedYears: unemployed,
-    prison: s.character.flags.includes('vorbestraft'),
+    prison: (l.vars?.haftGesamt ?? 0) > 0,
     events: [...new Set(s.character.log.filter((e) => e.eventId).map((e) => e.eventId!))],
   };
   return { state: s, stats };
@@ -168,6 +196,7 @@ export interface Report {
   lifespan: { mean: number; p10: number; p50: number; p90: number };
   money: { p10: number; p50: number; p90: number; negativeShare: number };
   peakMoney: { p50: number; p90: number; millionaires: number };
+  netWorthAtDeath: { p10: number; p50: number; p90: number };
   topSalary: { p10: number; p50: number; p90: number };
   education: Record<string, number>;
   causes: Record<string, number>;
@@ -192,6 +221,7 @@ export function runSimulation(n: number, catalog: EventCatalog, content: LifeCon
     lifespan: { mean: Math.round(ages.reduce((a, b) => a + b, 0) / n), p10: quantile(ages, 0.1), p50: quantile(ages, 0.5), p90: quantile(ages, 0.9) },
     money: { p10: quantile(lives.map((l) => l.money), 0.1), p50: quantile(lives.map((l) => l.money), 0.5), p90: quantile(lives.map((l) => l.money), 0.9), negativeShare: share(lives.map((l) => l.money < 0)) },
     peakMoney: { p50: quantile(lives.map((l) => l.peakMoney), 0.5), p90: quantile(lives.map((l) => l.peakMoney), 0.9), millionaires: share(lives.map((l) => l.peakMoney >= 1_000_000)) },
+    netWorthAtDeath: { p10: quantile(lives.map((l) => l.netWorth), 0.1), p50: quantile(lives.map((l) => l.netWorth), 0.5), p90: quantile(lives.map((l) => l.netWorth), 0.9) },
     topSalary: { p10: quantile(lives.map((l) => l.topSalary), 0.1), p50: quantile(lives.map((l) => l.topSalary), 0.5), p90: quantile(lives.map((l) => l.topSalary), 0.9) },
     education: count(lives.map((l) => l.education)),
     causes: count(lives.map((l) => l.cause)),

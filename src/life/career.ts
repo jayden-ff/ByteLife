@@ -10,9 +10,11 @@ import { contactBonus } from './hooks';
  * Rechenweg (Annahmen, per Simulation geprüft, siehe scripts/simulate.ts):
  * - Bewerbungschance = selectivity · (0,55 + 0,9 · Werte) · Note · Hochschulansehen · Erfahrung · Kontakte · Vorstrafe · Alter,
  *   begrenzt auf 2 % bis 95 %. "Werte" ist der gewichtete Schnitt der für den Job wichtigen Stats (0 bis 1).
- * - Leistung ändert sich jährlich um Zufall ±5, plus (Werte − 50 %)·0,3, plus Glück-Einfluss. Unter 20 droht Kündigung.
- * - Gehalt steigt jährlich um 1 % bis 3 % je nach Leistung, gedeckelt knapp unter der nächsten Stufe.
- * - Beförderung, sobald die Jahre auf der Stufe reichen und die Leistung stimmt: Chance 35 % + Leistungsüberschuss.
+ * - Leistung bewegt sich jährlich um 30 % auf einen Zielwert zu (25 + 55 · Werte + Glückseinfluss), plus Zufall ±6.
+ *   Einsatz (Überstunden, Ereignisse) hebt sie kurzfristig. Unter 20 droht Kündigung.
+ * - Gehalt steigt jährlich um 1 % bis 3 % je nach Leistung, höchstens 15 % über das Stufengehalt.
+ * - Beförderung, sobald die Jahre auf der Stufe reichen und die Leistung stimmt: Chance 35 % + Leistungsüberschuss,
+ *   mal 0,6 je bereits erreichter Stufe (Pyramide: oben gibt es weniger Stellen).
  * - Rentenpunkte: Brutto / Durchschnittslohn (50.000 €), höchstens 2 pro Jahr. Rente = Punkte · 490 € pro Jahr (brutto).
  */
 
@@ -117,8 +119,9 @@ export function jobBlocker(state: GameState, content: LifeContent, job: JobDef):
 }
 
 const QUAL_LABEL: Record<string, string> = {
-  ausbildung: 'Ausbildung', lehre: 'Lehre', meister: 'Meister', bachelor: 'Bachelor', master: 'Master', staatsexamen: 'Staatsexamen',
-  doktor: 'Doktor', mba: 'MBA', abitur: 'Abitur', fachabitur: 'Fachabitur', matura: 'Matura', a_levels: 'A-Levels', high_school: 'High-School-Abschluss',
+  pflichtschule: 'Schulabschluss', mittlere_reife: 'mittlere Reife', fachhochschulreife: 'Fachhochschulreife', hochschulreife: 'Abitur',
+  ausbildung: 'Ausbildung', meister: 'Meister', associate: 'Associate', bachelor: 'Bachelor', master: 'Master', staatsexamen: 'Staatsexamen',
+  mba: 'MBA', jd: 'J.D.', md: 'M.D.', doktor: 'Doktor',
 };
 
 export function qualificationLabel(content: LifeContent, job: JobDef): string {
@@ -154,9 +157,11 @@ function levelSalary(state: GameState, job: JobDef, level: number, prestige = 3)
   return world.localWage(state, job.levels[level].salary * (0.85 + 0.06 * prestige));
 }
 
+/** Gehaltsdeckel auf einer Stufe: höchstens 15 % über dem Stufengehalt und unter dem der nächsten Stufe. */
 function levelCap(state: GameState, job: JobDef, level: number, prestige = 3): number {
+  const own = levelSalary(state, job, level, prestige) * 1.15;
   const next = job.levels[level + 1];
-  return next ? Math.round(levelSalary(state, job, level + 1, prestige) * 0.95) : Math.round(levelSalary(state, job, level, prestige) * 1.3);
+  return Math.round(next ? Math.min(own, levelSalary(state, job, level + 1, prestige) * 0.95) : own);
 }
 
 export function jobOffers(state: GameState, content: LifeContent): JobOffer[] {
@@ -197,8 +202,10 @@ export function endJob(state: GameState, reason: CareerEntry['reason']) {
   setFlag(state, 'hasJob', false);
 }
 
-function pickEmployer(content: LifeContent, sector: string, rng: Rng): Employer | undefined {
-  const list = content.employers.filter((e) => e.sector === sector);
+function pickEmployer(content: LifeContent, job: JobDef, rng: Rng): Employer | undefined {
+  const sector = content.employers.filter((e) => e.sector === job.sector);
+  const specific = sector.filter((e) => e.jobs?.includes(job.id));
+  const list = specific.length ? specific : sector.filter((e) => !e.jobs);
   if (!list.length) return undefined;
   return list[rng.weightedIndex(list.map((e) => 6 - e.prestige))];
 }
@@ -214,7 +221,7 @@ export function applyForJob(state: GameState, content: LifeContent, jobId: strin
   const job = offer.job;
   l.actionsThisYear.push(`bewerbung:${jobId}`);
   const { employer, success } = withRng(next, (rng) => {
-    const employer = pickEmployer(content, job.sector, rng);
+    const employer = pickEmployer(content, job, rng);
     const factor = employer ? 1.2 - 0.08 * employer.prestige : 1;
     return { employer, success: rng.chance(clamp(offer.chance * factor, 0.02, 0.95)) };
   });
@@ -269,6 +276,7 @@ export function promote(state: GameState, content: LifeContent): boolean {
   l.job.salary = Math.max(l.job.salary, levelSalary(state, job, level, prestige));
   l.job.maxSalary = levelCap(state, job, level, prestige);
   l.job.performance = clampStat(l.job.performance - 10);
+  if (level === job.levels.length - 1) setFlag(state, 'karrierespitze', true);
   addStat(state, 'happiness', 8);
   log(state, `Beförderung! Du bist jetzt ${l.job.title} (${formatMoney(l.job.salary)} im Jahr).`);
   return true;
@@ -311,7 +319,9 @@ export function workYear(state: GameState, content: LifeContent, rng: Rng, age: 
   l.pensionPoints = (l.pensionPoints ?? 0) + Math.min(2, l.job.salary / world.localWage(state, AVERAGE_WAGE));
 
   const skill = job ? skillScore(state, job) : 0.5;
-  l.job.performance = clampStat(l.job.performance + rng.int(-5, 5) + (skill - 0.5) * 30 * 0.3 + (ch.stats.happiness - 50) / 25);
+  // Leistung strebt zu einem Zielwert, der von den passenden Werten und der Laune abhängt.
+  const target = 25 + 55 * skill + (ch.stats.happiness - 50) / 5;
+  l.job.performance = clampStat(l.job.performance + (target - l.job.performance) * 0.3 + rng.int(-6, 6));
   const raise = 1.01 + 0.02 * Math.max(0, (l.job.performance - 50) / 50);
   l.job.salary = Math.min(l.job.maxSalary ?? Infinity, Math.round(l.job.salary * raise));
 
@@ -338,7 +348,9 @@ export function workYear(state: GameState, content: LifeContent, rng: Rng, age: 
   if (ready.ok && job) {
     const next = job.levels[(l.job.level ?? 0) + 1];
     const over = l.job.performance - (next.minPerformance ?? 55);
-    const chance = job.talent ? 0.1 + 0.3 * skill + over / 200 : 0.35 + over / 100;
+    // Pyramide: Je höher die Stufe, desto weniger Stellen gibt es. Pro Stufe sinkt die Chance um 40 %.
+    const pyramid = Math.pow(0.6, l.job.level ?? 0);
+    const chance = (job.talent ? 0.1 + 0.3 * skill + over / 200 : 0.35 + over / 100) * pyramid;
     if (rng.chance(clamp(chance, 0.05, 0.9))) promote(state, content);
   }
   return gross;
@@ -402,7 +414,7 @@ export function askForPromotion(state: GameState, content: LifeContent): ActionR
     const text = `Noch keine Beförderung: ${ready.reason}`;
     return { state: next, success: false, text };
   }
-  const ok = withRng(next, (rng) => rng.chance(clamp(0.3 + (life(next).job!.performance - 60) / 80, 0.1, 0.85)));
+  const ok = withRng(next, (rng) => rng.chance(clamp((0.3 + (life(next).job!.performance - 60) / 80) * Math.pow(0.6, life(next).job!.level ?? 0), 0.05, 0.85)));
   if (ok) {
     promote(next, content);
     return { state: next, success: true, text: `Geschafft! Du bist jetzt ${life(next).job!.title}.` };

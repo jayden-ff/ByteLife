@@ -10,18 +10,24 @@ import { world } from './world';
  * - Lebenshaltung eines Erwachsenen = Grundbedarf am Wohnort (Welt-Modul, Rückfall 14.000 €) + 75 % von allem,
  *   was darüber hinaus netto reinkommt (wer mehr verdient, lebt teurer). Sparquote damit etwa 5 % bei
  *   30.000 € brutto, 15 % bei 60.000 € und 20 % bei 120.000 €; die deutsche Sparquote liegt bei rund 11 %.
- * - Bis 18 zahlen die Eltern. In Schule, Ausbildung oder Studium kosten Miete und Essen 4.000 € im Jahr.
+ * - Bis 18 zahlen die Eltern. In Schule, Ausbildung, Studium oder Freiwilligenjahr bucht das Bildungsmodul
+ *   die Lebenshaltung (Vergütung, Gebühren); hier wird dann nichts zusätzlich abgezogen.
  * - Ohne Einkommen gibt es Grundsicherung in Höhe des Grundbedarfs, solange weniger als 15.000 € auf dem Konto sind.
  * - Guthaben bringt 1,5 % Zinsen (real). Schulden kosten 9 %, aber nicht, solange man von Grundsicherung lebt
  *   (Pfändungsschutz). Wer über 10 Jahre im Minus ist, bekommt nach der Privatinsolvenz die Restschuld erlassen.
  * - Kinder, Partner und Besitz melden ihre Kosten über householdCosts().
  */
 
-export const STUDENT_LIVING = 4000;
 export const SAVINGS_INTEREST = 0.015;
 export const DEBT_INTEREST = 0.09;
 export const WELFARE_LIMIT = 15_000;
 export const LIFESTYLE_SHARE = 0.75;
+
+const EDUCATION_FLAGS = ['inSchool', 'inAusbildung', 'inStudium', 'inGapYear'];
+
+export function inEducation(state: GameState): boolean {
+  return !!life(state).stage || EDUCATION_FLAGS.some((f) => state.character.flags.includes(f));
+}
 
 export function yearFinance(state: GameState, age: number, workGross: number) {
   const l = life(state);
@@ -34,8 +40,9 @@ export function yearFinance(state: GameState, age: number, workGross: number) {
 
   if (age >= 18 && !hasFlag(state, 'inHaft')) {
     const base = world.livingCost(state);
-    if (l.stage && income < base) {
-      expenses = world.localPrice(state, STUDENT_LIVING);
+    if (inEducation(state) && income < base) {
+      // Lebenshaltung in Schule, Ausbildung und Studium bucht das Bildungsmodul (Vergütung, Gebühren, Lücke).
+      expenses = 0;
     } else {
       expenses = base + LIFESTYLE_SHARE * Math.max(0, income - base);
       if (income < base && ch.money < WELFARE_LIMIT) {

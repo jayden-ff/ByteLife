@@ -18,7 +18,11 @@ export interface EventCatalog {
   conditionHandlers: ConditionHandlers;
   subjectResolver?: SubjectResolver;
   formatText?: TextFormatter;
+  eventFilter?: EventFilter;
 }
+
+/** Zusätzlicher Filter für die Zufallsziehung (z. B. in Haft nur Haft-Ereignisse). */
+export type EventFilter = (state: GameState, event: GameEvent) => boolean;
 
 export interface CatalogOptions {
   /** Zusatzeffekte, z. B. { grades: (state, value) => ... }. Nur registrierte Schlüssel sind in effects erlaubt. */
@@ -27,6 +31,7 @@ export interface CatalogOptions {
   conditionHandlers?: ConditionHandlers;
   subjectResolver?: SubjectResolver;
   formatText?: TextFormatter;
+  eventFilter?: EventFilter;
 }
 
 /** Prüft die Ereignisdaten und baut einen Katalog. Wirft bei Fehlern mit allen Meldungen auf einmal. */
@@ -47,6 +52,7 @@ export function createCatalog(data: unknown, options: CatalogOptions = {}): Even
     conditionHandlers,
     subjectResolver: options.subjectResolver,
     formatText: options.formatText,
+    eventFilter: options.eventFilter,
   };
 }
 
@@ -77,7 +83,8 @@ export function availableChoiceIndexes(event: GameEvent, ch: Character, ctx?: Co
  */
 export function drawEvent(catalog: EventCatalog, ch: Character, seen: readonly string[], rng: Rng, state?: GameState): GameEvent | null {
   const ctx = state ? conditionContext(catalog, state) : undefined;
-  let candidates = catalog.list.filter((e) => (e.weight ?? 1) > 0 && isEligible(e, ch, seen, ctx));
+  const filter = state && catalog.eventFilter;
+  let candidates = catalog.list.filter((e) => (e.weight ?? 1) > 0 && (!filter || filter(state, e)) && isEligible(e, ch, seen, ctx));
   // Ereignisse mit Person: findet sich niemand, wird ohne dieses Ereignis neu gezogen.
   for (let tries = 0; tries < 8; tries++) {
     const idx = rng.weightedIndex(candidates.map((e) => e.weight ?? 1));

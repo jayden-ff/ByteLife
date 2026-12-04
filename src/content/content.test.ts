@@ -24,6 +24,16 @@ describe('Inhaltsdaten (de)', () => {
     }
   });
 
+  it('Jeder Beruf hat mindestens einen passenden Arbeitgeber', () => {
+    const jobIds = new Set(lifeContent.jobs.map((j) => j.id));
+    for (const e of lifeContent.employers) for (const id of e.jobs ?? []) expect(jobIds.has(id), `${e.id}: Job ${id}`).toBe(true);
+    for (const job of lifeContent.jobs) {
+      const sector = lifeContent.employers.filter((e) => e.sector === job.sector);
+      const ok = sector.some((e) => e.jobs?.includes(job.id)) || sector.some((e) => !e.jobs);
+      expect(ok, `${job.id}: kein Arbeitgeber`).toBe(true);
+    }
+  });
+
   it('Folgeereignisse und Job-Bedingungen verweisen auf vorhandene Jobs', () => {
     const jobIds = new Set(lifeContent.jobs.map((j) => j.id));
     for (const e of allEvents as GameEvent[]) {

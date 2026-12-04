@@ -37,9 +37,8 @@ export interface WorldApi {
 
 /** ISCED-Stufen der bekannten Abschluss-Ids (für die Rückfallberechnung). */
 export const QUAL_ISCED: Record<string, number> = {
-  hauptschulabschluss: 2, mittlere_reife: 2, gcse: 2,
-  fachabitur: 3, abitur: 3, matura: 3, high_school: 3, ged: 3, a_levels: 3, baccalaureat: 3, ausbildung: 3, lehre: 3,
-  associate: 5, meister: 6, bachelor: 6, master: 7, staatsexamen: 7, mba: 7, doktor: 8,
+  pflichtschule: 2, mittlere_reife: 2, fachhochschulreife: 3, hochschulreife: 3, ged: 3, ausbildung: 3,
+  associate: 5, meister: 6, bachelor: 6, master: 7, staatsexamen: 7, mba: 7, jd: 7, md: 7, doktor: 8,
 };
 
 /** Deutsche Netto-Quote nach Bruttojahresgehalt (Steuerklasse I, gerundet, Stand 2025). */
@@ -69,7 +68,11 @@ function legacyQualifications(state: GameState): Qualification[] {
   const l = life(state);
   const q: Qualification[] = [];
   const done = l.completedStages;
-  if (done.includes('weiterfuehrend')) q.push({ id: l.grades >= 60 ? 'abitur' : 'mittlere_reife', grade: l.grades });
+  if (done.includes('weiterfuehrend')) {
+    // Gruppen wie im Welt-Modul: Hochschulreife erfüllt auch Fachhochschulreife, mittlere Reife und Pflichtschule.
+    const ids = l.grades >= 60 ? ['hochschulreife', 'fachhochschulreife', 'mittlere_reife', 'pflichtschule'] : ['mittlere_reife', 'pflichtschule'];
+    for (const id of ids) q.push({ id, grade: l.grades });
+  }
   if (done.includes('ausbildung')) q.push({ id: 'ausbildung', field: LEGACY_APPRENTICE[state.seed % LEGACY_APPRENTICE.length], grade: l.grades });
   if (done.includes('studium')) {
     const field = LEGACY_STUDY[(state.seed >>> 3) % LEGACY_STUDY.length];

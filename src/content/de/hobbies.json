@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "note": "cost pro Jahr in deutschen Euro. stats wirken pro geübtem Jahr. flag wird gesetzt, solange das Hobby läuft (für Jobs und Ereignisse).",
+  "hobbies": [
+    {"id": "fussball", "name": "Fußballverein", "emoji": "⚽", "minAge": 5, "cost": 200, "stats": {"fitness": 3, "happiness": 2}, "flag": "hobby_sport"},
+    {"id": "kampfsport", "name": "Kampfsport", "emoji": "🥋", "minAge": 6, "cost": 400, "stats": {"fitness": 4, "health": 1}, "flag": "hobby_sport"},
+    {"id": "laufen", "name": "Laufen", "emoji": "🏃", "minAge": 10, "cost": 100, "stats": {"fitness": 4, "health": 2}, "flag": "hobby_sport"},
+    {"id": "schwimmen", "name": "Schwimmen", "emoji": "🏊", "minAge": 5, "cost": 250, "stats": {"fitness": 3, "health": 2}, "flag": "hobby_sport"},
+    {"id": "yoga", "name": "Yoga", "emoji": "🧘", "minAge": 14, "cost": 500, "stats": {"fitness": 2, "happiness": 3, "health": 1}},
+    {"id": "gitarre", "name": "Gitarre", "emoji": "🎸", "minAge": 7, "cost": 300, "stats": {"happiness": 3, "smarts": 1}, "flag": "hobby_musik"},
+    {"id": "klavier", "name": "Klavier", "emoji": "🎹", "minAge": 5, "cost": 900, "stats": {"smarts": 2, "happiness": 2}, "flag": "hobby_musik"},
+    {"id": "gesang", "name": "Chor und Gesang", "emoji": "🎤", "minAge": 6, "cost": 150, "stats": {"happiness": 3, "looks": 1}, "flag": "hobby_musik"},
+    {"id": "theater", "name": "Theatergruppe", "emoji": "🎭", "minAge": 8, "cost": 150, "stats": {"happiness": 3, "looks": 1}, "flag": "hobby_theater"},
+    {"id": "malen", "name": "Malen", "emoji": "🖌️", "minAge": 4, "cost": 150, "stats": {"happiness": 3}},
+    {"id": "schach", "name": "Schach", "emoji": "♟️", "minAge": 6, "cost": 60, "stats": {"smarts": 3}},
+    {"id": "programmieren", "name": "Programmieren", "emoji": "⌨️", "minAge": 10, "cost": 0, "stats": {"smarts": 3, "happiness": 1}, "flag": "hobby_technik"},
+    {"id": "gaming", "name": "Gaming", "emoji": "🎮", "minAge": 6, "cost": 250, "stats": {"happiness": 3, "fitness": -1}},
+    {"id": "lesen", "name": "Lesen", "emoji": "📖", "minAge": 6, "cost": 120, "stats": {"smarts": 2, "happiness": 2}},
+    {"id": "fotografie", "name": "Fotografie", "emoji": "📷", "minAge": 12, "cost": 600, "stats": {"happiness": 3}},
+    {"id": "garten", "name": "Gärtnern", "emoji": "🪴", "minAge": 20, "cost": 300, "stats": {"happiness": 3, "health": 1}},
+    {"id": "kochen", "name": "Kochen", "emoji": "🍳", "minAge": 12, "cost": 400, "stats": {"happiness": 2, "health": 1}, "flag": "kann_kochen"},
+    {"id": "social_media", "name": "Social Media", "emoji": "🤳", "minAge": 12, "cost": 0, "stats": {"happiness": 1, "looks": 1}, "flag": "hobby_social"}
+  ]
+}

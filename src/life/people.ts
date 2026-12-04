@@ -227,6 +227,7 @@ export function personDies(state: GameState, p: Person, age: number, cause: stri
     const estate = Math.round(world.localPrice(state, rng ? rng.int(min, max) : (min + max) / 2) / heirs);
     if (estate > 0) {
       state.character.money += estate;
+      setFlag(state, 'geerbt', true);
       log(state, `Du erbst ${formatMoney(estate)}.`, age);
     }
   }
@@ -307,6 +308,16 @@ const ROLE_WORD: Record<Role, [f: string, m: string]> = {
   kind: ['deine Tochter', 'dein Sohn'], freund: ['deine Freundin', 'dein Freund'], kollege: ['deine Kollegin', 'dein Kollege'],
   chef: ['deine Chefin', 'dein Chef'], bekannt: ['eine Bekannte', 'ein Bekannter'],
 };
+
+/** Rolle als Wort für die Personenliste, z. B. "Ehefrau" oder "Kollege". */
+export function roleLabel(p: Pick<Person, 'role' | 'gender'>): string {
+  if (p.role === 'mutter' || p.role === 'vater' || p.role === 'ex') return ROLE_LABEL[p.role];
+  if (p.role === 'bekannt') return p.gender === 'm' ? 'Bekannter' : 'Bekannte';
+  if (p.role === 'partner') return p.gender === 'm' ? 'Partner' : 'Partnerin';
+  if (p.role === 'ehepartner') return p.gender === 'm' ? 'Ehemann' : 'Ehefrau';
+  const word = ROLE_WORD[p.role][p.gender === 'm' ? 1 : 0];
+  return word.charAt(word.indexOf(' ') + 1).toUpperCase() + word.slice(word.indexOf(' ') + 2);
+}
 
 /**
  * Platzhalter in Ereignistexten:
@@ -428,6 +439,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
           p.role = 'ehepartner';
           p.bond = clampStat(p.bond + 10);
           setFlag(next, 'verheiratet', true);
+          setFlag(next, 'warVerheiratet', true);
           setFlag(next, 'inBeziehung', true);
           addStat(next, 'happiness', 12);
           next.character.money -= world.localPrice(next, 8000);

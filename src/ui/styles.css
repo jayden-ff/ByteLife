@@ -349,3 +349,15 @@ h1, h2, h3, p { margin: 0; }
 .achievement { display: grid; padding: 10px 12px; border-radius: 16px; background: var(--good-soft); animation: rise-in 300ms var(--ease-out) both; }
 .achievement-title { font-weight: 800; }
 .action-grid + .muted { margin-top: 8px; }
+
+/* --- Reiter im Aktivitäten-Sheet --- */
+.tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -4px 6px; padding: 2px 4px 6px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; min-height: 40px; padding: 8px 12px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-size: 15px; }
+.tab.is-active { background: var(--accent); color: var(--accent-text); }
+.bond { height: 6px; border-radius: 3px; background: var(--surface); overflow: hidden; margin-top: 4px; }
+.bond > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform 300ms var(--ease-out); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.person { display: grid; gap: 4px; padding: 10px 12px; background: var(--surface-2); border-radius: 16px; }
+.person-head { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.stake { display: flex; gap: 6px; flex-wrap: wrap; }

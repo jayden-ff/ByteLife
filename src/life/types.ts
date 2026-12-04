@@ -78,6 +78,8 @@ export interface Employer {
   emoji: string;
   sector: string;
   prestige: number;
+  /** Nur für diese Berufe (Job-Ids). Ohne Angabe für alle Berufe der Branche. */
+  jobs?: string[];
 }
 
 export interface EducationStageDef {
@@ -98,6 +100,10 @@ export interface LifeContent {
   jobs: JobDef[];
   sideJobs: SideJobDef[];
   employers: Employer[];
+  diseases: import('./health').DiseaseDef[];
+  crimes: import('./crime').CrimeDef[];
+  hobbies: import('./hobbies').HobbyDef[];
+  assets: import('./assets').AssetContent;
   /** Fach-Ids mit Titeln (Studium und Ausbildung). */
   fields: { study: Record<string, string>; apprenticeship: Record<string, string> };
   stages: EducationStageDef[];
@@ -176,6 +182,9 @@ export interface LifeData {
   people?: import('./people').PeopleData;
   /** Zähler für Ereignisse, z. B. ruf, sucht, karma. */
   vars?: Record<string, number>;
+  illnesses?: import('./health').Illness[];
+  hobbies?: import('./hobbies').Hobby[];
+  assets?: import('./assets').Assets;
 }
 
 export type { Conditions };

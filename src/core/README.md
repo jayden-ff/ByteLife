@@ -40,7 +40,12 @@ if (open) state = choose(state, catalog, open.choices[0].index).state;
 - Effektwerte sind eine Zahl oder `[min, max]` (gewürfelt).
 - `effects`: `stats`, `money`, `setFlags`, `clearFlags`, `death` (Ursache als Text oder `true`), plus registrierte Zusatzeffekte.
 - `inSchool` / `hasJob` prüfen die gleichnamigen Flags.
-- `validateEvents(data, { extraEffectKeys })` liefert alle Fehler als lesbare Liste.
+- `flagsAny`: mindestens eines der Flags muss gesetzt sein.
+- `cooldown`: Ereignis frühestens nach so vielen Jahren wieder. `weight: 0`: nur als Folgeereignis.
+- `followUp: { event, inYears, keepSubject? }` plant ein Ereignis für später; geplante Ereignisse haben Vorrang vor dem Zufall.
+- `subject`: wird über den `subjectResolver` des Katalogs aufgelöst (beteiligte Person). Texte laufen durch `formatText` des Katalogs.
+- Zusätzliche Bedingungsschlüssel prüft `conditionHandlers` mit Zugriff auf den Zustand. `eventFilter` kann Ereignisse ganz ausblenden (z. B. in Haft).
+- `validateEvents(data, { extraEffectKeys, extraConditionKeys, allowSubject })` liefert alle Fehler als lesbare Liste, auch Folgeereignisse ohne Ziel.
 
 ## Annahmen (bitte prüfen)
 

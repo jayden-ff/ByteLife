@@ -6,12 +6,18 @@ import {
   randomSeed,
   Rng,
   type EventCatalog,
+  type GameEvent,
   type GameState,
   type TurnResult,
 } from '../core';
 import { endJob, RETIREMENT_AGE, startRetirement, workYear, type ActionResult } from './career';
 import { formatLifeText, initFamily, makeSubjectResolver, yearPeople } from './people';
+import { netWorth, yearAssets } from './assets';
+import { yearGambling } from './casino';
+import { yearPrison } from './crime';
 import { yearFinance } from './finance';
+import { yearHealth } from './health';
+import { yearHobbies } from './hobbies';
 import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
 import type { EducationLevel, LifeContent, LifeData } from './types';
 import { addStat, clone, life, log, setFlag, withRng } from './util';
@@ -39,6 +45,13 @@ export function levelRank(content: LifeContent, level: EducationLevel): number {
   return content.levels.indexOf(level);
 }
 
+/** In Haft kommen nur Ereignisse, die ausdrücklich für die Haft gedacht sind (inHaft in flagsAll oder flagsAny). */
+function prisonFilter(state: GameState, event: GameEvent): boolean {
+  if (!state.character.flags.includes('inHaft')) return !(event.conditions?.flagsAll ?? []).includes('inHaft');
+  const c = event.conditions;
+  return !!c && ((c.flagsAll ?? []).includes('inHaft') || (c.flagsAny ?? []).includes('inHaft'));
+}
+
 /** Ereigniskatalog mit den Zusatzeffekten und -bedingungen der Lebensmodule. */
 export function createLifeCatalog(events: unknown, content: LifeContent): EventCatalog {
   return createCatalog(events, {
@@ -46,6 +59,7 @@ export function createLifeCatalog(events: unknown, content: LifeContent): EventC
     conditionHandlers: lifeConditionHandlers(content),
     subjectResolver: makeSubjectResolver(content),
     formatText: formatLifeText,
+    eventFilter: prisonFilter,
   });
 }
 
@@ -277,11 +291,16 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
     if (l.stage.yearsDone >= def.years) finishStage(state, content, age);
   }
 
-  // Arbeit, Rente und Geld
+  // Haft, Arbeit, Rente und Geld
+  yearPrison(state, rng, age);
   const gross = workYear(state, content, rng, age);
   if (!l.retired && age >= RETIREMENT_AGE) startRetirement(state);
+  yearAssets(state, content, rng);
   yearFinance(state, age, gross);
   yearPeople(state, content, rng, age);
+  yearHobbies(state, content, rng);
+  yearGambling(state, rng);
+  yearHealth(state, content, rng, age);
 }
 
 /**
@@ -295,6 +314,13 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
 
   const next = clone(state);
   withRng(next, (rng) => yearStart(next, content, rng, next.character.age + 1));
+  if (!next.character.alive) {
+    // Im Jahreslauf gestorben (z. B. an einer Krankheit): Das neue Lebensjahr wird noch erreicht.
+    next.character.age += 1;
+    next.character.log.push({ age: next.character.age, text: `Du bist gestorben (${next.character.causeOfDeath}).` });
+    finishYear(next);
+    return { state: next, event: null, outcome: null };
+  }
   const result = ageUp(next, catalog);
   finishYear(result.state);
   return result;
@@ -303,7 +329,7 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
 /** Nach jedem Schritt aufrufen, der die Figur sterben lassen kann. Verändert state direkt. */
 export function finishYear(state: GameState) {
   const l = life(state);
-  l.peakMoney = Math.max(l.peakMoney, state.character.money);
+  l.peakMoney = Math.max(l.peakMoney, netWorth(state));
   if (!state.character.alive && l.job) endJob(state, 'tod');
 }
 

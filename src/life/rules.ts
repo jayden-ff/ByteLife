@@ -134,6 +134,11 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
         if (current && current.id !== p.id) breakUp(s, current, `Für ${p.firstName} hast du ${current.firstName} verlassen.`);
         setFlag(s, 'inBeziehung', true);
       }
+      if (role === 'ehepartner') {
+        setFlag(s, 'verheiratet', true);
+        setFlag(s, 'warVerheiratet', true);
+        setFlag(s, 'inBeziehung', true);
+      }
       p.role = role;
       p.temp = false;
     },
@@ -186,6 +191,7 @@ export function sendToPrison(s: GameState, years: number) {
   l.vars ??= {};
   l.vars.haftBis = s.character.age + years;
   l.vars.haftJahre = (l.vars.haftJahre ?? 0) + years;
+  l.vars.haftGesamt = (l.vars.haftGesamt ?? 0) + years;
   addStat(s, 'happiness', -15);
   const partner = partnerOf(s);
   if (partner && partner.bond < 60) breakUp(s, partner, `${partner.firstName} trennt sich, als du ins Gefängnis musst.`);
