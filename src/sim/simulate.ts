@@ -127,7 +127,10 @@ function educationLabel(s: GameState): string {
 /** Spielweise des Bots. "aktiv" nutzt alle Möglichkeiten, "passiv" altert nur und reagiert. */
 export type Policy = 'aktiv' | 'passiv';
 
-export function playLife(seed: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv', start?: GameState): { state: GameState; stats: LifeStats } {
+/** Zusätzliche Spielweise pro Jahr (z. B. Politik), wird vor dem Altern aufgerufen. */
+export type BotHook = (s: GameState, bot: Rng) => GameState;
+
+export function playLife(seed: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv', start?: GameState, hook?: BotHook): { state: GameState; stats: LifeStats } {
   const bot = new Rng(seed * 7919 + 1);
   let s = start ?? startLife(content, { seed });
   let unemployed = 0;
@@ -235,6 +238,7 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
       if (age >= 14 && age < 30 && bot.chance(0.03)) try_(() => commitCrime(s, content, 'ladendiebstahl').state);
     }
 
+    if (hook) s = hook(s, bot);
     if (age >= 18 && !life(s).job && !life(s).stage && !life(s).retired) unemployed++;
 
     s = lifeAgeUp(s, catalog, content).state;

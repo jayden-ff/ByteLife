@@ -5,6 +5,7 @@ import { EDUCATION_LABEL, life } from './life';
 import { people } from './people';
 import { world as lifeWorld } from './world';
 import type { CareerEntry, LifeData } from './types';
+import { heldOffice } from './politics';
 
 export interface Achievement {
   id: string;
@@ -39,6 +40,13 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'haustier', title: 'Tierfreund', description: 'Ein eigenes Haustier gehabt.', check: (s) => s.character.flags.includes('hat_haustier') },
   { id: 'sonnenschein', title: 'Sonnenschein', description: 'Mit Glück über 85 gestorben.', check: (s) => s.character.stats.happiness >= 85 },
   { id: 'sportskanone', title: 'Sportskanone', description: 'Mit Fitness über 75 gestorben.', check: (s) => s.character.stats.fitness >= 75 },
+  { id: 'mandat', title: 'Volksvertreter', description: 'Ein politisches Amt gewonnen.', check: (s) => s.character.flags.includes('warImAmt') },
+  { id: 'rathaus', title: 'Chef im Rathaus', description: 'Bürgermeister geworden.', check: (s) => heldOffice(s, ['buergermeister']) },
+  { id: 'parlament', title: 'Hohes Haus', description: 'Ins nationale Parlament gewählt.', check: (s) => heldOffice(s, ['parlament', 'senat']) },
+  { id: 'kabinett', title: 'Am Kabinettstisch', description: 'Ministerin oder Minister gewesen.', check: (s) => heldOffice(s, ['minister']) },
+  { id: 'regierungschef', title: 'Regierungsspitze', description: 'Ein Land regiert.', check: (s) => heldOffice(s, ['regierungschef', 'landeschef']) },
+  { id: 'staatsoberhaupt', title: 'Staatsoberhaupt', description: 'Präsidentin oder Präsident geworden.', check: (s) => heldOffice(s, ['praesident']) },
+  { id: 'korrupt', title: 'Hand aufgehalten', description: 'Im Amt Geld angenommen.', check: (s) => s.character.flags.includes('bestechlich') },
   { id: 'saubere_weste', title: 'Saubere Weste', description: 'Nie vorbestraft gewesen und mindestens 40 geworden.', check: (s) => s.character.age >= 40 && !s.character.flags.includes('vorbestraft') },
 ];
 

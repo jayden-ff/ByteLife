@@ -17,6 +17,7 @@ import assets from './de/assets.json';
 import scenes from './de/scenes.json';
 import business from './de/business.json';
 import businessEvents from './de/events-business.json';
+import politics from './de/politics.json';
 
 /** Jobs, Bildungsstufen, Namen, Fächer und Arbeitgeber für das Lebensmodul. */
 export const lifeContent: LifeContent = {
@@ -38,7 +39,8 @@ export const lifeContent: LifeContent = {
   stages: education.stages as LifeContent['stages'],
   levels: education.levels as EducationLevel[],
   names,
-  scenes: scenes.scenes as LifeContent['scenes'],
+  scenes: [...scenes.scenes, ...politics.scenes] as LifeContent['scenes'],
+  politics: politics as unknown as LifeContent['politics'],
 };
 
 /** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */

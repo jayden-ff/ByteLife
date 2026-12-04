@@ -1,6 +1,6 @@
 import type { GameState } from '../../core';
 import type { LifeContent } from '../../life';
-import { enrollmentLabel, hasFlag, life, prisonRemaining } from '../../life';
+import { enrollmentLabel, hasFlag, life, partyDef, politics, prisonRemaining } from '../../life';
 import { useT } from '../../i18n/useT';
 import { CITY_SIZE_LABEL, citySize, formatLocalMoney, gradeFor, highestQualification, place, qualificationName } from '../../world';
 
@@ -15,6 +15,8 @@ export function LifeInfo({ state, content }: { state: GameState; content: LifeCo
   const job = l.job ? content.jobs.find((j) => j.id === l.job!.id) : null;
   const employer = l.job?.employerId ? content.employers.find((e) => e.id === l.job!.employerId) : null;
   const inPrison = hasFlag(state, 'inHaft');
+  const pol = politics(state);
+  const party = partyDef(content, pol?.party);
 
   return (
     <dl className="life-info">
@@ -49,6 +51,15 @@ export function LifeInfo({ state, content }: { state: GameState; content: LifeCo
           {l.retired && l.pension > 0 && <span className="life-info-sub">{t('label.pension', { pension: formatMoney(l.pension) })}</span>}
         </dd>
       </div>
+      {(pol?.office || party) && (
+        <div>
+          <dt><span className="info-emoji" aria-hidden="true">{pol?.office ? '🏛️' : party?.emoji}</span>Politik</dt>
+          <dd>
+            {pol?.office ? pol.office.title : party?.name}
+            <span className="life-info-sub">{pol?.office ? `${pol.office.placeName}${party ? ` · ${party.name}` : ''}` : `Beliebtheit ${Math.round(pol?.approval ?? 0)} · Rückhalt ${Math.round(pol?.partyRank ?? 0)}`}</span>
+          </dd>
+        </div>
+      )}
     </dl>
   );
 }

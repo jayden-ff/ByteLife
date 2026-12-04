@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { answerBusinessPrompt, answerMarketPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView } from '../life';
+import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView } from '../life';
 import { createTranslator } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
@@ -42,7 +42,8 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
   const scene = sceneView(game.state, game.content);
   const prompt = character.alive && !open && !afterSchool && !scene ? marketPrompt(game.state) : null;
   const bizPrompt = character.alive && !open && !afterSchool && !scene && !prompt ? businessPrompt(game.state) : null;
-  const blocked = !!open || afterSchool || !!prompt || !!bizPrompt || !!scene;
+  const polPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt ? politicsPrompt(game.state) : null;
+  const blocked = !!open || afterSchool || !!prompt || !!bizPrompt || !!polPrompt || !!scene;
   // Chancen je Antwort aus den Gewichten der Ausgänge (nur wo wirklich Zufall drin ist).
   const eventChoices = open?.choices.map((c) => {
     const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
@@ -145,6 +146,16 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
             choices={bizPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
             chanceLabel=""
             onChoose={(i) => game.run((s) => answerBusinessPrompt(s, game.content, i))}
+          />
+        )}
+        {polPrompt && (
+          <DecisionSheet
+            title={polPrompt.title}
+            text={polPrompt.text}
+            emoji={polPrompt.emoji}
+            choices={polPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
+            chanceLabel=""
+            onChoose={(i) => game.run((s) => answerPoliticsPrompt(s, game.content, i))}
           />
         )}
         {!open && afterSchool && (
