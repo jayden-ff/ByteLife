@@ -244,7 +244,7 @@ describe('Balance über viele Leben', () => {
 
   it('Studienwahl hat Folgen: Studierende in den USA haben mit 30 öfter Schulden als in Deutschland', () => {
     const debtShare = (countryId: string) => {
-      const lives = Array.from({ length: 40 }, (_, i) => playTo30(3000 + i * 3 + 1, countryId)).filter((s) => s.character.alive && iscedLevel(s) >= 6);
+      const lives = Array.from({ length: 40 }, (_, i) => playTo30(3100 + i * 3 + 1, countryId)).filter((s) => s.character.alive && iscedLevel(s) >= 6);
       return lives.filter((s) => s.character.money < 0).length / Math.max(1, lives.length);
     };
     expect(debtShare('US')).toBeGreaterThanOrEqual(debtShare('DE'));

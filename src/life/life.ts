@@ -17,6 +17,8 @@ import type { EducationLevel, LifeContent } from './types';
 import { addStat, clone, life, log, withRng } from './util';
 import { autoScene } from './scenes';
 import { yearDynasty } from './dynasty';
+import { yearHome } from './relocation';
+import { housing } from './housing';
 import { yearPolitics } from './politics';
 
 /*
@@ -76,7 +78,14 @@ export function startLife(content: LifeContent, options: StartOptions = {}): Gam
 
 /** Spielstand auf den aktuellen Stand bringen (z. B. Weltzustand für alte Stände). */
 export function migrateState(state: GameState): GameState {
-  return migrateWorld(state);
+  const next = migrateWorld(state);
+  // Wohnen und Immobilien (housing.ts) ab 18: Zustand anlegen, alte Immobilien ergänzen.
+  if (next.extra.life && next.character.age >= 18) {
+    const copy = next === state ? structuredClone(next) : next;
+    housing(copy);
+    return copy;
+  }
+  return next;
 }
 
 // ---------------------------------------------------------------------------
@@ -210,6 +219,7 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   const gross = workYear(state, content, rng, age) + yearPolitics(state, content, rng, age);
   if (!l.retired && age >= RETIREMENT_AGE) startRetirement(state);
   yearInvesting(state, content, rng, age, gross);
+  yearHome(state, content, rng, age);
   yearHeadhunter(state, content, rng, age);
   yearPeople(state, content, rng, age);
   yearDynasty(state, age);

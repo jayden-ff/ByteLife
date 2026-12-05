@@ -1,9 +1,10 @@
 import type { GameState, Rng } from '../core';
 import { businessValue } from './business';
-import { homeReturn, market, peekMarket } from './market';
+import { buyProperty, propertyOffers, sellProperty, yearHomes } from './housing';
+import { market, peekMarket } from './market';
 import { registerHouseholdCost } from './hooks';
 import type { LifeContent } from './types';
-import { addStat, clone, formatMoney, hasFlag, life, log, setFlag } from './util';
+import { addStat, clone, formatMoney, hasFlag, life, log } from './util';
 import { world } from './world';
 
 export const CAPITAL_TAX = 0.25;
@@ -12,9 +13,7 @@ export const TAX_ALLOWANCE = 1000;
 /*
  * Besitz und Geldanlage. Daten: content/de/assets.json (Preise in deutschen Euro, regional umgerechnet).
  * - Autos verlieren jährlich an Wert (depreciation) und kosten Unterhalt (Versicherung, Steuer, Sprit).
- * - Immobilien: 20 % Eigenkapital, Rest Kredit über 25 Jahre zu 3,7 % (Annuität). Die Rate darf höchstens
- *   40 % des Nettoeinkommens sein. Die erste selbst genutzte Immobilie spart Miete. Wertentwicklung real
- *   im Schnitt +1 % pro Jahr mit Schwankung.
+ * - Immobilien, Wohnen, Hypotheken und Renovierungen: siehe housing.ts.
  * - Geldanlage: Rendite je Jahr aus dem Marktmodell (market.ts) mit Marktphasen und Crashs.
  *   Kauf kostet eine Gebühr (buyFee), Gewinne werden beim Verkauf mit 25 % besteuert, 1.000 € Freibetrag im Jahr
  *   (vereinfachte Abgeltungssteuer, gilt im Spiel für alle Länder).
@@ -45,7 +44,48 @@ import type { BusinessDef } from './business';
 export interface AssetContent { cars: CarDef[]; homes: HomeDef[]; investments: InvestmentDef[]; businesses: BusinessDef[]; mortgage: { downPayment: number; rate: number; years: number } }
 
 export interface OwnedCar { uid: string; id: string; name: string; value: number; upkeep: number; boughtAge: number; loan: number }
-export interface OwnedHome { uid: string; id: string; name: string; value: number; debt: number; payment: number; rentSaved: number; rentIncome: number; upkeep: number; boughtAge: number }
+export interface OwnedHome {
+  uid: string;
+  id: string;
+  name: string;
+  value: number;
+  debt: number;
+  /** Rate pro Jahr. */
+  payment: number;
+  /** Vergleichsmiete pro Jahr (was eine solche Wohnung zur Miete kostet). */
+  rentSaved: number;
+  /** Miete, die Mieter gerade zahlen (0 bei Leerstand oder Eigennutzung). */
+  rentIncome: number;
+  upkeep: number;
+  boughtAge: number;
+  // Ab dem Immobilien-Ausbau (housing.ts). Fehlen bei alten Spielständen und werden von normalizeHome ergänzt.
+  countryId?: string;
+  cityId?: string;
+  lage?: string;
+  /** Zustand 0 bis 100. */
+  condition?: number;
+  sqm?: number;
+  /** Platz für so viele Personen. */
+  space?: number;
+  /** Kreditzins. */
+  rate?: number;
+  /** Zinsbindung bis zu diesem Alter. */
+  fixedUntil?: number;
+  /** Kredit läuft bis zu diesem Alter. */
+  termEnd?: number;
+  insured?: boolean;
+  /** Einstand: Kaufpreis, Nebenkosten und Renovierungen (für die Steuer beim Verkauf). */
+  price?: number;
+  /** Renovierungen: Id → Alter. */
+  renovations?: Record<string, number>;
+  /** Mietaufschlag durch Renovierungen (0 bis 0,4). */
+  rentBonus?: number;
+  /** Vermietung: Mietniveau oder null (nicht vermietet). */
+  letting?: import('./housing').TenantLevel | null;
+  tenant?: import('./housing').Tenant | null;
+  /** Je selbst bewohnt (keine Spekulationssteuer). */
+  selfUsed?: boolean;
+}
 export interface Holding {
   id: string;
   value: number;
@@ -72,10 +112,6 @@ export function netWorth(state: GameState): number {
     a.investments.reduce((s, i) => s + i.value, 0) +
     businessValue(state)
   );
-}
-
-function annuity(principal: number, rate: number, years: number): number {
-  return Math.round((principal * rate) / (1 - Math.pow(1 + rate, -years)));
 }
 
 export function carOffers(state: GameState, content: LifeContent) {
@@ -118,65 +154,24 @@ export function sellCar(state: GameState, uid: string) {
   return { state: next, success: true, text };
 }
 
+/** Kaufangebote in normaler Lage (Kurzform von propertyOffers). */
 export function homeOffers(state: GameState, content: LifeContent) {
-  const ch = state.character;
-  const l = life(state);
-  const m = content.assets.mortgage;
-  const netIncome = l.job ? world.netIncome(state, l.job.salary) : 0;
-  return content.assets.homes.map((home) => {
-    const price = world.localPrice(state, home.price, 'property');
-    const down = Math.round(price * m.downPayment);
-    const payment = annuity(price - down, m.rate, m.years);
-    let reason: string | undefined;
-    const cash = ch.money >= price;
-    if (ch.age < 18) reason = 'Ab 18.';
-    else if (hasFlag(state, 'inHaft')) reason = 'Nicht in Haft.';
-    else if (!cash && ch.money < down) reason = `Du brauchst ${formatMoney(down, state)} Eigenkapital.`;
-    else if (!cash && payment > netIncome * 0.4) reason = 'Die Bank hält die Rate für zu hoch für dein Einkommen.';
-    return { home, price, down, payment, cash, eligible: !reason, reason };
+  return propertyOffers(state, content).map((o) => {
+    const fin = o.financing.find((f) => f.def.id === 'bar' && f.eligible) ?? o.financing.find((f) => f.def.id === 'f20')!;
+    const home = content.assets.homes.find((h) => h.id === o.id)!;
+    return { home, price: o.price, down: fin.cash, payment: fin.payment, cash: fin.def.id === 'bar', eligible: fin.eligible, reason: fin.reason };
   });
 }
 
+/** Kauf in normaler Lage: bar, wenn möglich, sonst mit 20 % Eigenkapital. */
 export function buyHome(state: GameState, content: LifeContent, id: string) {
-  const offer = homeOffers(state, content).find((o) => o.home.id === id);
-  if (!offer) throw new Error(`Unbekannte Immobilie "${id}".`);
-  if (!offer.eligible) return { state, success: false, text: offer.reason ?? 'Nicht möglich.' };
-  const next = clone(state);
-  const a = assets(next);
-  const selfUse = !a.homes.some((h) => h.rentSaved > 0);
-  const paid = offer.cash ? offer.price : offer.down;
-  next.character.money -= paid;
-  a.homes.push({
-    uid: `h${a.nextId++}`,
-    id,
-    name: offer.home.name,
-    value: offer.price,
-    debt: offer.price - paid,
-    payment: offer.cash ? 0 : offer.payment,
-    rentSaved: selfUse ? world.localPrice(next, offer.home.rentSaved, 'rent') : 0,
-    rentIncome: world.localPrice(next, offer.home.rentIncome ?? (selfUse ? 0 : offer.home.rentSaved * 0.8), 'rent'),
-    upkeep: world.localPrice(next, offer.home.upkeep),
-    boughtAge: next.character.age,
-  });
-  if (a.homes.at(-1)!.rentIncome > 0) setFlag(next, 'vermieter', true);
-  setFlag(next, 'immobilieGekauft', true);
-  addStat(next, 'happiness', 6 + (offer.home.happiness ?? 0));
-  const text = `${offer.home.emoji} ${offer.home.name} gekauft für ${formatMoney(offer.price, next)}${offer.cash ? '' : `, Rate ${formatMoney(offer.payment, next)} im Jahr`}.`;
-  log(next, text);
-  return { state: next, success: true, text };
+  const offer = propertyOffers(state, content).find((o) => o.id === id);
+  const bar = offer?.financing.find((f) => f.def.id === 'bar')?.eligible;
+  return buyProperty(state, content, id, { financing: bar ? 'bar' : 'f20' });
 }
 
 export function sellHome(state: GameState, uid: string) {
-  const next = clone(state);
-  const a = assets(next);
-  const home = a.homes.find((h) => h.uid === uid);
-  if (!home) throw new Error('Diese Immobilie hast du nicht.');
-  a.homes = a.homes.filter((h) => h !== home);
-  const fees = Math.round(home.value * 0.06);
-  next.character.money += home.value - home.debt - fees;
-  const text = `Verkauft: ${home.name} für ${formatMoney(home.value, next)} (Makler und Notar: ${formatMoney(fees, next)}).`;
-  log(next, text);
-  return { state: next, success: true, text };
+  return sellProperty(state, uid);
 }
 
 export function investmentDef(content: LifeContent, id: string): InvestmentDef | undefined {
@@ -272,17 +267,7 @@ export function yearAssets(state: GameState, content: LifeContent, rng: Rng) {
       ch.money -= Math.round(pay * 1.06);
     }
   }
-  for (const home of a.homes) {
-    home.value = Math.round(home.value * (1 + homeReturn(state, rng)));
-    if (home.debt > 0) {
-      const interest = Math.round(home.debt * content.assets.mortgage.rate);
-      const pay = Math.min(home.payment, home.debt + interest);
-      ch.money -= pay;
-      home.debt = Math.max(0, home.debt + interest - pay);
-      if (home.debt === 0) log(state, `${home.name} ist abbezahlt!`);
-    }
-    ch.money += home.rentIncome;
-  }
+  yearHomes(state, content, rng);
   const returns = peekMarket(state)?.lastReturns ?? {};
   for (const h of a.investments) {
     h.invested ??= h.value;
@@ -305,6 +290,7 @@ export function yearSavingsPlan(state: GameState, content: LifeContent) {
 registerHouseholdCost((state) => {
   const a = (state.extra.life as { assets?: Assets } | undefined)?.assets;
   if (!a) return 0;
-  return a.cars.reduce((s, c) => s + c.upkeep, 0) + a.homes.reduce((s, h) => s + h.upkeep - h.rentSaved, 0);
+  // Wohnkosten der Immobilien meldet housing.ts.
+  return a.cars.reduce((s, c) => s + c.upkeep, 0);
 });
 

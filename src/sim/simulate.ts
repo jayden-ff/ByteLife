@@ -55,6 +55,17 @@ import {
   takeSideJob,
   workHard,
   world,
+  housing,
+  peekHousing,
+  chooseRental,
+  householdSize,
+  propertyOffers,
+  buyProperty,
+  renovationQuote,
+  renovate,
+  moveDestinations,
+  moveBlocker,
+  relocate,
   currentScene,
   hasVisibleRecord,
   type LifeContent,
@@ -97,6 +108,68 @@ export interface LifeStats {
   acquittals: number;
   orgRank: number;
   recordAtDeath: boolean;
+  owner: boolean;
+  ownsAtDeath: boolean;
+  foreclosed: boolean;
+  moved: boolean;
+  abroad: boolean;
+}
+
+/** Wohnen des Bots (verändert s über apply). */
+function botHousing(s: GameState, content: LifeContent, bot: Rng, age: number, apply: (fn: () => GameState) => void, again = true) {
+  const hd = housing(s);
+  const off = (process.env.HOFF ?? '').split(',');
+  if (off.includes('all')) return;
+  if (!off.includes('eltern') && age === 18 && bot.chance(0.3)) apply(() => chooseRental(s, 'eltern').state);
+  if (hd.rental === 'eltern' && !hd.homeUid && age >= 23 && bot.chance(0.4)) {
+    apply(() => chooseRental(s, 'klein').state);
+    housing(s).auto = true;
+  }
+  const size = householdSize(s);
+  // Kaufen: 28 bis 50 mit Job, passend zur Haushaltsgröße.
+  if (!off.includes('buy') && !hd.homeUid && age >= 28 && age <= 50 && life(s).job && bot.chance(0.3)) {
+    const wanted = size >= 3 ? ['reihenhaus', 'wohnung_gross', 'wohnung_klein'] : ['wohnung_klein', 'wohnung_gross'];
+    const offers = propertyOffers(s, content, bot.chance(0.7) ? 'normal' : bot.pick(['einfach', 'gut']));
+    for (const id of wanted) {
+      const o = offers.find((x) => x.id === id);
+      if (!o) continue;
+      // Für das Eigenkapital verkauft der Bot notfalls Anlagen.
+      const f20 = o.financing.find((f) => f.def.id === 'f20')!;
+      const depot = (life(s).assets?.investments ?? []).reduce((a, i) => a + i.value, 0);
+      const need = f20.cash - s.character.money;
+      if (again && need > 0 && depot > need * 1.4 && f20.reason?.startsWith('Du brauchst')) {
+        for (const h of [...(life(s).assets?.investments ?? [])]) if (s.character.money < f20.cash * 1.05) apply(() => withdraw(s, content, h.id, Math.min(h.value, (f20.cash * 1.05 - s.character.money) * 1.35)).state);
+        return botHousing(s, content, bot, age, apply, false);
+      }
+      const fin = o.financing.find((f) => f.eligible && f.def.id !== 'bar' && f.def.id !== 'f10') ?? o.financing.find((f) => f.eligible);
+      if (fin) {
+        apply(() => buyProperty(s, content, o.id, { lage: o.lage.id, financing: fin.def.id, moveIn: true }).state);
+        break;
+      }
+    }
+  }
+  // Renovieren, wenn es abgewohnt ist.
+  for (const h of life(s).assets?.homes ?? []) {
+    if ((h.condition ?? 70) < 50) {
+      const who = s.character.stats.smarts > 55 ? 'selbst' : 'normal';
+      const q = renovationQuote(s, h.uid, 'maler', who);
+      if (q.eligible && s.character.money > q.maxCost * 3) apply(() => renovate(s, h.uid, 'maler', who).state);
+      else {
+        const b = renovationQuote(s, h.uid, 'bad', 'normal');
+        if (b.eligible && s.character.money > b.maxCost * 3) apply(() => renovate(s, h.uid, 'bad', 'normal').state);
+      }
+    }
+  }
+  // Umziehen: wer keinen Job findet, zieht manchmal in eine größere Stadt; ganz selten aus Lust.
+  const job = !!life(s).job;
+  if (!off.includes('move') && age < 60 && !life(s).retired && bot.chance(job ? 0.004 : 0.15)) {
+    const abroad = bot.chance(0.12);
+    const here = world.countryId(s);
+    const dest = moveDestinations().filter((d) => (abroad ? d.country.id !== here : d.country.id === here));
+    const d = dest.length ? bot.pick(dest) : undefined;
+    const city = d ? bot.pick(d.cities.slice(0, 5)) : undefined;
+    if (city && !moveBlocker(s, city)) apply(() => relocate(s, content, city.id).state);
+  }
 }
 
 /** Nach der Schule: Studium, wenn eine Hochschule zusagt (bevorzugt die beste erreichbare), sonst Ausbildung, sonst arbeiten. */
@@ -245,6 +318,10 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
         if (round && bot.chance(0.5)) try_(() => autoScene(startPitch(s, content, round.round.id).state, content, 'best'));
       }
 
+      // Wohnen wie ein durchschnittlicher Spieler: bei Enge größer mieten, mit Job und Eigenkapital kaufen,
+      // abgewohnte Immobilien renovieren, selten umziehen.
+      if (age >= 18) botHousing(s, content, bot, age, (fn) => try_(fn));
+
       // Gelegentlich Glücksspiel oder eine kleine Tat (realistische Mischung von Spielern).
       if (age >= 18 && bot.chance(0.1)) try_(() => gamble(s, 'roulette_farbe', Math.min(200, Math.max(0, s.character.money))).state);
       if (policy === 'aktiv' && age >= 14 && age < 30 && bot.chance(0.03)) try_(() => commitCrime(s, content, 'ladendiebstahl').state);
@@ -256,7 +333,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
 
     s = lifeAgeUp(s, catalog, content).state;
     const mp = marketPrompt(s);
-    if (mp && policy !== 'passiv') s = answerMarketPrompt(s, content, bot.int(0, mp.options.length - 1)).state;
+    // Ein Kaufangebot fürs eigene Zuhause nimmt der Bot selten an; sonst antwortet er zufällig.
+    if (mp && policy !== 'passiv') s = answerMarketPrompt(s, content, mp.kind === 'kaufangebot_haus' ? (bot.chance(0.2) ? 0 : 1) : bot.int(0, mp.options.length - 1)).state;
     const bp = businessPrompt(s);
     if (bp && policy !== 'passiv') s = answerBusinessPrompt(s, content, bot.int(0, bp.options.length - 1)).state;
     const open = pendingChoices(s, catalog);
@@ -291,6 +369,11 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     bankrupt: s.character.flags.includes('firmaPleite'),
     ipo: s.character.flags.includes('boersengang'),
     exitMillion: s.character.flags.includes('firmaVerkauftMillion'),
+    owner: s.character.flags.includes('immobilieGekauft'),
+    ownsAtDeath: (l.assets?.homes.length ?? 0) > 0,
+    foreclosed: s.character.flags.includes('zwangsversteigert'),
+    moved: (peekHousing(s)?.moves ?? 0) > 0 && s.character.flags.includes('umgezogen'),
+    abroad: s.character.flags.includes('ausgewandert'),
     prisonYears: l.vars?.haftGesamt ?? 0,
     crimes: l.justice?.stats.committed ?? 0,
     crimeSuccess: l.justice?.stats.success ?? 0,
@@ -344,6 +427,7 @@ export interface Report {
   othersNetWorthP50: number;
   ipo: number;
   exitMillion: number;
+  housing: { owner: number; ownsAtDeath: number; foreclosed: number; moved: number; abroad: number };
   crime: {
     prisonYearsP50: number;
     prisonYearsP90: number;
@@ -386,6 +470,13 @@ export function runSimulation(n: number, catalog: EventCatalog, content: LifeCon
     othersNetWorthP50: quantile(lives.filter((l) => !l.founded).map((l) => l.netWorth), 0.5),
     ipo: share(lives.map((l) => l.ipo)),
     exitMillion: share(lives.map((l) => l.exitMillion)),
+    housing: {
+      owner: share(lives.map((l) => l.owner)),
+      ownsAtDeath: share(lives.map((l) => l.ownsAtDeath)),
+      foreclosed: share(lives.map((l) => l.foreclosed)),
+      moved: share(lives.map((l) => l.moved)),
+      abroad: share(lives.map((l) => l.abroad)),
+    },
     crime: {
       prisonYearsP50: quantile(lives.map((l) => l.prisonYears), 0.5),
       prisonYearsP90: quantile(lives.map((l) => l.prisonYears), 0.9),
