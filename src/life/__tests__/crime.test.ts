@@ -3,6 +3,7 @@ import { Rng, type GameState } from '../../core';
 import { catalog, lifeContent } from '../../content';
 import {
   answerScene,
+  applyMove,
   arrest,
   autoScene,
   chooseFaction,
@@ -288,5 +289,44 @@ describe('Alte Spielstände', () => {
     let s = adult(32);
     s = lifeAgeUp(s, catalog, content).state;
     expect(life(s).justice).toBeUndefined();
+  });
+});
+
+describe('Flucht ins Ausland', () => {
+  it('Erfolg: neues Land, Akten im Exil, Rückkehr öffnet sie wieder; Misserfolg: Festnahme', () => {
+    let fled = 0;
+    let caught = 0;
+    for (let seed = 1; seed < 30; seed++) {
+      const s = adult(seed, 'DE');
+      openCase(s, content, undefined, { crimeId: 'einbruch', title: 'Einbruch', severity: 3, evidence: 50, loot: 1000 });
+      justice(s).dirty = 1000;
+      const r = doCaseAction(s, content, 'absetzen');
+      const j = justice(r.state);
+      if (j.exile) {
+        fled++;
+        expect(j.cases).toHaveLength(0);
+        expect(j.exile.country).toBe('DE');
+        expect(hasFlag(r.state, 'exil')).toBe(true);
+        expect(life(r.state).city).not.toBe(life(s).city);
+        const back = applyMove(r.state, content, citiesOf('DE')[1].id, { flight: true });
+        expect(back.abroad).toBe(true);
+        expect(justice(r.state).cases).toHaveLength(1);
+        expect(justice(r.state).cases[0].loot).toBe(1000);
+      } else {
+        caught++;
+        expect(currentScene(r.state)?.kind).toBe('verhoer');
+      }
+    }
+    expect(fled).toBeGreaterThan(0);
+    expect(caught).toBeGreaterThan(0);
+  });
+
+  it('rechnet Schwarzgeld und Beute in die neue Währung um', () => {
+    const s = adult(4, 'DE');
+    openCase(s, content, undefined, { crimeId: 'einbruch', title: 'Einbruch', severity: 3, evidence: 50, loot: 1000 });
+    justice(s).dirty = 1000;
+    applyMove(s, content, citiesOf('PL')[0].id, { flight: true });
+    expect(justice(s).dirty).toBeGreaterThan(3000);
+    expect(justice(s).cases[0].loot).toBeGreaterThan(3000);
   });
 });
