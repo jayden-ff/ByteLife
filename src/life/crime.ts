@@ -5,6 +5,8 @@ import { sendToPrison } from './rules';
 import { world } from './world';
 import { jobDef } from './career';
 import { currentBusiness } from './business';
+import { applyMove } from './relocation';
+import { citiesOf, WORLD } from '../world';
 import {
   addLoot,
   arrest,
@@ -267,7 +269,7 @@ function quickVerdict(state: GameState, rng: Rng, c: CrimeDef, loot: number) {
 // Ermittlungen: was man tun kann
 
 export interface CaseActionOption {
-  id: 'untertauchen' | 'vernichten' | 'stellen';
+  id: 'untertauchen' | 'vernichten' | 'stellen' | 'absetzen';
   label: string;
   emoji: string;
   hint: string;
@@ -285,7 +287,27 @@ export function caseActions(state: GameState): CaseActionOption[] {
     { id: 'untertauchen', label: 'Untertauchen', emoji: '🫥', hint: 'Ein Jahr lang unauffällig leben: Die Ermittlungen kommen kaum voran, Fahndungsdruck sinkt. Kostet Glück und Jobleistung.', eligible: !(blocked ?? used('justiz:untertauchen')), reason: blocked ?? used('justiz:untertauchen') },
     { id: 'vernichten', label: 'Spuren beseitigen', emoji: '🧽', hint: 'Klug angestellt sinkt die Beweislage deutlich. Geht es schief, wächst sie.', eligible: !(blocked ?? used('justiz:vernichten')), reason: blocked ?? used('justiz:vernichten') },
     { id: 'stellen', label: 'Dich stellen', emoji: '🙋', hint: 'Geständnis direkt vor Gericht. Kein Freispruch, aber deutlich mildere Strafe.', eligible: !blocked, reason: blocked },
+    (() => {
+      const f = flightOption(state);
+      return { id: 'absetzen' as const, label: 'Ins Ausland absetzen', emoji: '🛫', hint: `Neues Land, neues Leben: Job, Freunde und Zuhause bleiben zurück. Kostet ${formatMoney(f.cost, state)}. An der Grenze geschnappt zu werden, heißt Festnahme.`, eligible: f.eligible, reason: f.reason };
+    })(),
   ];
+}
+
+/** Flucht ins Ausland: Kosten (falsche Papiere, Helfer) und Chance, unbemerkt über die Grenze zu kommen. */
+export function flightOption(state: GameState): { eligible: boolean; reason?: string; cost: number; chance: number } {
+  const l = life(state);
+  const j = l.justice;
+  const cost = world.localPrice(state, 6000);
+  const stars = wantedLevel(state);
+  const chance = clamp(0.85 - stars * 0.08 - (hasFlag(state, 'gesucht') ? 0.1 : 0), 0.35, 0.85);
+  let reason: string | undefined;
+  if (hasFlag(state, 'inHaft')) reason = 'Nicht aus der Haft.';
+  else if (!(j?.cases.length) && !hasFlag(state, 'gesucht')) reason = 'Niemand sucht dich.';
+  else if (state.character.age < 18) reason = 'Ab 18.';
+  else if (l.actionsThisYear.includes('justiz:absetzen')) reason = 'Dieses Jahr schon.';
+  else if (state.character.money < cost) reason = `Kostet ${formatMoney(cost, state)}.`;
+  return { eligible: !reason, reason, cost, chance };
 }
 
 /** Chance, Spuren erfolgreich zu beseitigen. */
@@ -319,6 +341,35 @@ export function doCaseAction(state: GameState, content: LifeContent, action: Cas
         j.heat = clamp(j.heat + 10, 0, 100);
         text = `🧽 Dabei hast du neue Spuren hinterlassen. Beweislage zu ${target.title}: ${target.evidence} %.`;
       }
+    } else if (action === 'absetzen') {
+      l.actionsThisYear.push('justiz:absetzen');
+      const f = flightOption(next);
+      next.character.money -= f.cost;
+      const strongest = [...j.cases].sort((a, b) => b.evidence - a.evidence)[0];
+      if (!rng.chance(f.chance)) {
+        j.heat = clamp(j.heat + 20, 0, 100);
+        text = '🛂 An der Grenze ist Schluss. Dein Pass wird geprüft, dann klicken die Handschellen.';
+        if (strongest) {
+          strongest.evidence = clamp(strongest.evidence + 15, 0, 100);
+          log(next, text);
+          arrest(next, content, rng, strongest, { flagrant: true });
+          text = '';
+        }
+        return;
+      }
+      const from = world.countryId(next);
+      const countries = WORLD.countries.filter((c) => c.id !== from);
+      const country = rng.pick(countries);
+      const city = rng.pick(citiesOf(country.id));
+      const until = next.character.age + Math.max(10, ...j.cases.map((c) => statuteYears(c.severity) - c.years));
+      const cases = j.cases;
+      j.cases = [];
+      j.exile = { country: from, until, cases };
+      j.heat = 10;
+      setFlag(next, 'gesucht', false);
+      setFlag(next, 'exil', true);
+      const report = applyMove(next, content, city.id, { flight: true, reason: 'Flucht' });
+      text = [`🛫 Mit falschen Papieren über die Grenze. Neues Leben in ${city.name}, ${country.name}.`, ...report.lines].join(' ');
     } else {
       const target = [...j.cases].sort((a, b) => b.severity - a.severity)[0];
       j.cases = j.cases.filter((c) => c.id !== target.id);
@@ -327,8 +378,8 @@ export function doCaseAction(state: GameState, content: LifeContent, action: Cas
       openTrialScene(next, content, rng, { severity: target.severity, crime: target.title, crimeId: target.crimeId, evidence: Math.max(70, target.evidence), confess: 1, mult: 0.85, loot: target.loot ?? 0 });
     }
   });
-  log(next, text);
-  return { state: next, text };
+  if (text) log(next, text);
+  return { state: next, text: text || 'An der Grenze festgenommen.' };
 }
 
 /** Anwalt dauerhaft beauftragen (zahlt sich bei Verhör und Gericht aus). */

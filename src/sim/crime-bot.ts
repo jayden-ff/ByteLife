@@ -56,7 +56,8 @@ export function crimeYear(s: GameState, content: LifeContent, bot: Rng, scene: (
     const law = lawyerOptions(s).find((o) => o.eligible && o.fee * 3 < s.character.money);
     if (law) run(() => hireLawyer(s, law.tier).state);
     if (maxEv >= 40 && s.character.stats.smarts >= 50) run(() => doCaseAction(s, content, 'vernichten').state);
-    if (maxEv >= 50 && caseActions(s).find((a) => a.id === 'untertauchen')?.eligible) run(() => doCaseAction(s, content, 'untertauchen').state);
+    if (maxEv >= 70 && bot.chance(0.25) && caseActions(s).find((a) => a.id === 'absetzen')?.eligible) run(() => doCaseAction(s, content, 'absetzen').state);
+    else if (maxEv >= 50 && caseActions(s).find((a) => a.id === 'untertauchen')?.eligible) run(() => doCaseAction(s, content, 'untertauchen').state);
   }
 
   if (age >= 18 && !life(s).justice?.org && bot.chance(0.4)) {

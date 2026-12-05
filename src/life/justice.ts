@@ -7,6 +7,7 @@ import { breakUp, partnerOf } from './people';
 import { endJob } from './career';
 import { openScene, currentScene } from './scenes';
 import type { SceneState } from './scenes';
+import { registerMoveHook } from './hooks';
 
 /*
  * Justiz: Ermittlungen, Fahndung, Verhör, Gericht, Strafmaß je Land, Bewährung und Führungszeugnis.
@@ -143,6 +144,8 @@ export interface JusticeData {
   /** In diesem Jahr untergetaucht. */
   lowAge?: number;
   pending?: PendingTrial | null;
+  /** Ins Ausland geflohen: Rückkehr in dieses Land öffnet die Akten wieder (bis zur Verjährung). */
+  exile?: { country: string; until: number; cases: CrimeCase[] } | null;
   /** Schwarzgeld in Landeswährung: Beute, die noch nicht ausgegeben oder gewaschen ist (steckt im Kontostand). */
   dirty?: number;
   nextId: number;
@@ -703,6 +706,12 @@ export function yearJustice(state: GameState, content: LifeContent, rng: Rng, ag
     }
   }
 
+  if (j.exile && age >= j.exile.until) {
+    j.exile = null;
+    setFlag(state, 'exil', false);
+    log(state, '📜 Die Taten in deiner alten Heimat sind verjährt. Du könntest zurück.', age);
+  }
+
   yearOrganization(state, content, rng, age);
   syncRecordFlags(state);
 }
@@ -828,3 +837,30 @@ export const LAWYER_LABEL = ['Kein Anwalt', 'Erfahrene Strafverteidigung', 'Spit
 export function lawyerFee(state: GameState, tier: number): number {
   return world.localPrice(state, Math.round(LAWYER_FEES[tier] * justiceRule(state).lawyerCost));
 }
+
+// ---------------------------------------------------------------------------
+// Umzug: Geldbeträge umrechnen, Exil
+
+registerMoveHook((state, move) => {
+  const j = life(state).justice;
+  if (!j) return;
+  const r = (v: number | undefined) => (v === undefined ? v : Math.round(v * move.rate));
+  if (move.rate !== 1) {
+    j.dirty = r(j.dirty);
+    j.stats.loot = r(j.stats.loot);
+    j.stats.confiscated = r(j.stats.confiscated);
+    for (const c of j.cases) c.loot = r(c.loot);
+    for (const c of j.exile?.cases ?? []) c.loot = r(c.loot);
+  }
+  // Zurück im Land, aus dem man geflohen ist: Die alten Akten liegen noch da.
+  const ex = j.exile;
+  if (ex && move.toCountry === ex.country) {
+    j.exile = null;
+    setFlag(state, 'exil', false);
+    if (move.age < ex.until && ex.cases.length) {
+      for (const c of ex.cases) j.cases.push({ ...c, evidence: clamp(c.evidence + 10, 0, 100), quietUntil: undefined });
+      j.heat = Math.max(j.heat, 50);
+      log(state, '🛂 An der Grenze fällt dein Name auf. Die alten Ermittlungen laufen wieder.');
+    }
+  }
+});

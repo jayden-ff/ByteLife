@@ -9,6 +9,7 @@ import {
   crimeOptions,
   crimeStatus,
   doCaseAction,
+  flightOption,
   formatMoney,
   hasFlag,
   hireLawyer,
@@ -138,7 +139,8 @@ function WantedCard({ game }: { game: Game }) {
   const { state } = game;
   const s = crimeStatus(state);
   const gesucht = hasFlag(state, 'gesucht');
-  if (s.stars === 0 && s.rep === 0 && !gesucht) return null;
+  const exile = life(state).justice?.exile;
+  if (s.stars === 0 && s.rep === 0 && !gesucht && !exile) return null;
   return (
     <section className="activity-section">
       <h3 className="section-title">🚨 Fahndung</h3>
@@ -156,6 +158,7 @@ function WantedCard({ game }: { game: Game }) {
       </div>
       <div className="bond" aria-hidden="true"><span style={{ transform: `scaleX(${s.rep / 100})` }} /></div>
       <p className="muted small">Der Fahndungsdruck sinkt jedes Jahr. Wer untertaucht, wird schneller vergessen.</p>
+      {exile && <p className="muted small">🛫 Im Exil: Kehrst du vor {exile.until} Jahren in dein altes Land zurück, laufen die alten Ermittlungen wieder.</p>}
     </section>
   );
 }
@@ -185,7 +188,7 @@ function CasesCard({ game }: { game: Game }) {
       <div className="chip-row">
         {actions.map((a) => (
           <button key={a.id} type="button" className="btn btn-secondary btn-small" disabled={!a.eligible} title={a.hint} onClick={() => game.run((st) => doCaseAction(st, content, a.id))}>
-            {a.emoji} {a.label}{a.id === 'vernichten' && a.eligible ? ` (${pct(wipeChance(state))})` : ''}
+            {a.emoji} {a.label}{a.id === 'vernichten' && a.eligible ? ` (${pct(wipeChance(state))})` : ''}{a.id === 'absetzen' && a.eligible ? ` (${pct(flightOption(state).chance)})` : ''}
           </button>
         ))}
       </div>
