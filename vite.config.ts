@@ -56,5 +56,8 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}'],
+    // Viele Tests simulieren ganze Leben. Auf dem GitHub-Runner (2 Kerne, Tests parallel) dauern sie
+    // deutlich länger als lokal, daher mehr Luft als die Standard-5-Sekunden.
+    testTimeout: 30_000,
   },
 });
