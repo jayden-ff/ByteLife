@@ -1,6 +1,7 @@
 import de from './locales/de.json';
 import en from './locales/en.json';
 import { EN_TEXTS } from './en';
+import { looksLikeText } from './text';
 
 /*
  * Mehrsprachigkeit. Deutsch ist die Referenzsprache, Englisch die zweite Sprache.
@@ -132,7 +133,7 @@ const ID_FIELDS = new Set([
   'id', 'ids', 'kind', 'event', 'country', 'countries', 'region', 'regions', 'origin', 'markets', 'freeMovement',
   'flags', 'setFlags', 'clearFlags', 'flagsAll', 'flagsAny', 'flagsNone', 'requiresFlag', 'job', 'jobs', 'role', 'roles',
   'stat', 'field', 'fields', 'qualificationsAny', 'male', 'female', 'last', 'lastNames', 'names', 'cities', 'currency',
-  'note', '_doc', 'locale', 'who', 'symbol',
+  'note', '_doc', 'locale', 'who', 'symbol', 'familyWealth',
 ]);
 
 /** Übersetzt alle Texte einer Inhaltsdatei in die aktuelle Sprache (Deutsch: unverändert). keepFields: Eigennamen. */
@@ -147,7 +148,8 @@ function isIdValue(x: unknown): boolean {
 }
 
 function localizeValue(v: unknown, textField: boolean, skip: Set<string>): unknown {
-  if (typeof v === 'string') return textField ? (EN_TEXTS.get(v) ?? v) : v;
+  // Nur Texte für Menschen übersetzen, nie etwas, das wie eine Id aussieht (z. B. "mittel" in familyWealth).
+  if (typeof v === 'string') return textField && looksLikeText(v) ? (EN_TEXTS.get(v) ?? v) : v;
   if (Array.isArray(v)) return v.map((x) => localizeValue(x, textField, skip));
   if (v && typeof v === 'object') {
     const out: Record<string, unknown> = {};

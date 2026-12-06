@@ -9,6 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { looksLikeText } from './text.ts';
 
 export interface Extracted {
   /** Zieldatei (relativ zum Projekt) → deutsche Schlüssel */
@@ -24,7 +25,7 @@ export const SKIP_FIELDS = new Set([
   'id', 'ids', 'kind', 'event', 'country', 'countries', 'region', 'regions', 'origin', 'markets', 'freeMovement',
   'flags', 'setFlags', 'clearFlags', 'flagsAll', 'flagsAny', 'flagsNone', 'requiresFlag', 'job', 'jobs', 'role', 'roles',
   'stat', 'field', 'fields', 'qualificationsAny', 'male', 'female', 'last', 'lastNames', 'names', 'cities', 'currency',
-  'note', '_doc', 'locale', 'who', 'symbol',
+  'note', '_doc', 'locale', 'who', 'symbol', 'familyWealth',
 ]);
 /** Je Datei zusätzlich ausgelassene Felder (Eigennamen). */
 const SKIP_FIELDS_BY_FILE: Record<string, string[]> = {
@@ -116,15 +117,7 @@ export function codeKeys(src: string): string[] {
   return keys;
 }
 
-/** Sieht nach Text für Menschen aus (nicht nach Id, Code oder Zahl). */
-export function looksLikeText(s: string): boolean {
-  const t = s.trim();
-  if (!/[A-Za-zÄÖÜäöüß]{2}/.test(t)) return false;
-  if (/^[a-zäöüß0-9_.:\/-]+$/.test(t)) return false;
-  if (/^[a-z][A-Za-z0-9]*$/.test(t)) return false;
-  if (/^[A-Z0-9_-]+$/.test(t) && t.length <= 6) return false;
-  return true;
-}
+export { looksLikeText };
 
 /** Wie in index.ts: Ids sind Strings, String-Listen oder flache String-Objekte. */
 function isIdValue(x: unknown): boolean {

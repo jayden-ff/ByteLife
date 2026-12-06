@@ -15,7 +15,7 @@ interface Props {
 
 type Step = { kind: 'list' } | { kind: 'vocation'; stageId: string } | { kind: 'field'; stageId: string } | { kind: 'uni'; stageId: string; fieldId: string };
 
-const percent = (p: number) => (p >= 0.95 ? 'sicher' : `${Math.max(1, Math.round(p * 100))} %`);
+const percent = (p: number) => (p >= 0.95 ? tr`sicher` : `${Math.max(1, Math.round(p * 100))} %`);
 
 /** Bildungsweg wählen: Schule, Ausbildung (mit Beruf) oder Studium (Fach, dann Hochschule). */
 export function EducationPicker({ state, showWork, onStart, onApply, onWork }: Props) {

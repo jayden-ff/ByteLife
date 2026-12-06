@@ -20,7 +20,7 @@ function populationLabel(p: number) {
 }
 
 function costLabel(cost: number) {
-  return cost >= 1.3 ? tr`💸 sehr teuer` : cost >= 1.1 ? 'teuer' : cost <= 0.8 ? 'günstig' : 'mittel';
+  return cost >= 1.3 ? tr`💸 sehr teuer` : cost >= 1.1 ? tr`teuer` : cost <= 0.8 ? tr`günstig` : tr`mittel`;
 }
 
 type Draft = ReturnType<typeof randomCharacterOptions>;

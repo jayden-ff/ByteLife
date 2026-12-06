@@ -6,8 +6,9 @@ describe('translate', () => {
     expect(translate('de', 'label.age', { age: 7 })).toBe('7 Jahre');
   });
 
-  it('fällt bei fehlendem englischen Text auf Deutsch zurück', () => {
-    expect(translate('en', 'action.ageUp')).toBe('Altern');
+  it('übersetzt ins Englische', () => {
+    expect(translate('en', 'action.ageUp')).toBe('Age up');
+    expect(translate('en', 'label.age', { age: 7 })).toMatch(/7/);
   });
 
   it('zeigt bei unbekanntem Schlüssel den Schlüssel', () => {
