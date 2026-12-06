@@ -132,20 +132,26 @@ const ID_FIELDS = new Set([
   'id', 'ids', 'kind', 'event', 'country', 'countries', 'region', 'regions', 'origin', 'markets', 'freeMovement',
   'flags', 'setFlags', 'clearFlags', 'flagsAll', 'flagsAny', 'flagsNone', 'requiresFlag', 'job', 'jobs', 'role', 'roles',
   'stat', 'field', 'fields', 'qualificationsAny', 'male', 'female', 'last', 'lastNames', 'names', 'cities', 'currency',
+  'note', '_doc', 'locale', 'who', 'symbol',
 ]);
 
-/** Übersetzt alle Texte einer Inhaltsdatei in die aktuelle Sprache (Deutsch: unverändert). */
-export function localize<T>(data: T): T {
+/** Übersetzt alle Texte einer Inhaltsdatei in die aktuelle Sprache (Deutsch: unverändert). keepFields: Eigennamen. */
+export function localize<T>(data: T, keepFields: string[] = []): T {
   if (current === 'de') return data;
-  return localizeValue(data, true) as T;
+  return localizeValue(data, true, new Set([...ID_FIELDS, ...keepFields])) as T;
 }
 
-function localizeValue(v: unknown, textField: boolean): unknown {
+/** Ids sind Strings oder Listen von Strings; Objekte unter gleichem Feldnamen (z. B. "jobs": [{…}]) enthalten Texte. */
+function isIdValue(x: unknown): boolean {
+  return typeof x === 'string' || (Array.isArray(x) && x.every((y) => typeof y === 'string')) || (!!x && typeof x === 'object' && !Array.isArray(x) && Object.values(x).every((y) => typeof y === 'string'));
+}
+
+function localizeValue(v: unknown, textField: boolean, skip: Set<string>): unknown {
   if (typeof v === 'string') return textField ? (EN_TEXTS.get(v) ?? v) : v;
-  if (Array.isArray(v)) return v.map((x) => localizeValue(x, textField));
+  if (Array.isArray(v)) return v.map((x) => localizeValue(x, textField, skip));
   if (v && typeof v === 'object') {
     const out: Record<string, unknown> = {};
-    for (const [k, x] of Object.entries(v)) out[k] = localizeValue(x, !ID_FIELDS.has(k));
+    for (const [k, x] of Object.entries(v)) out[k] = localizeValue(x, textField && !(skip.has(k) && isIdValue(x)), skip);
     return out;
   }
   return v;

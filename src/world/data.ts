@@ -8,11 +8,11 @@ import type { WorldData } from './types';
 import { localize } from '../i18n';
 
 const countries = localize(countriesRaw);
-const cities = localize(citiesRaw);
+const cities = localize(citiesRaw, ['name']);
 const schools = localize(schoolsRaw);
-const universities = localize(universitiesRaw);
+const universities = localize(universitiesRaw, ['name', 'short']);
 const cars = localize(carsRaw);
-const names = localize(namesRaw);
+const names = namesRaw;
 
 /** Alle Weltdaten. Funktionen nehmen sie als optionalen letzten Parameter, Standard ist dieser Datensatz. */
 export const WORLD: WorldData = {
