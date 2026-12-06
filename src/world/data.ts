@@ -1,10 +1,18 @@
-import countries from '../content/world/countries.json';
-import cities from '../content/world/cities.json';
-import schools from '../content/world/schools.json';
-import universities from '../content/world/universities.json';
-import cars from '../content/world/cars.json';
-import names from '../content/world/names.json';
+import countriesRaw from '../content/world/countries.json';
+import citiesRaw from '../content/world/cities.json';
+import schoolsRaw from '../content/world/schools.json';
+import universitiesRaw from '../content/world/universities.json';
+import carsRaw from '../content/world/cars.json';
+import namesRaw from '../content/world/names.json';
 import type { WorldData } from './types';
+import { localize } from '../i18n';
+
+const countries = localize(countriesRaw);
+const cities = localize(citiesRaw);
+const schools = localize(schoolsRaw);
+const universities = localize(universitiesRaw);
+const cars = localize(carsRaw);
+const names = localize(namesRaw);
 
 /** Alle Weltdaten. Funktionen nehmen sie als optionalen letzten Parameter, Standard ist dieser Datensatz. */
 export const WORLD: WorldData = {

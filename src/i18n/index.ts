@@ -150,3 +150,8 @@ function localizeValue(v: unknown, textField: boolean): unknown {
   }
   return v;
 }
+
+/** Dezimaltrennzeichen der aktuellen Sprache. */
+export function decimalSep(): string {
+  return current === 'en' ? '.' : ',';
+}

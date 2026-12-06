@@ -3,7 +3,8 @@ import { randomSeed } from '../../core';
 import { EYE_COLORS, randomCharacterOptions, type CharacterOptions } from '../../life';
 import { WORLD, CITY_SIZE_LABEL, citiesOf, citySize, type Appearance, type Gender, type HairColor, type SkinTone } from '../../world';
 import { avatarEmoji } from '../emoji';
-import { tr } from '../../i18n';
+import { LanguagePicker, SettingsSheet } from './SettingsSheet';
+import { tr, decimalSep } from '../../i18n';
 
 const GENDERS: [Gender, string, string][] = [
   ['female', '👩', tr`Weiblich`],
@@ -15,7 +16,7 @@ const HAIR: [HairColor, string][] = [['schwarz', tr`Schwarz`], ['braun', tr`Brau
 const EYES: Record<Appearance['eyes'], string> = { braun: tr`Braun`, blau: tr`Blau`, 'grün': tr`Grün`, grau: tr`Grau` };
 
 function populationLabel(p: number) {
-  return p >= 1_000_000 ? tr`${(p / 1_000_000).toFixed(1).replace('.', ',')} Mio.` : tr`${Math.round(p / 1000)} Tsd.`;
+  return p >= 1_000_000 ? tr`${(p / 1_000_000).toFixed(1).replace('.', decimalSep())} Mio.` : tr`${Math.round(p / 1000)} Tsd.`;
 }
 
 function costLabel(cost: number) {
@@ -27,6 +28,7 @@ type Draft = ReturnType<typeof randomCharacterOptions>;
 /** Vor dem Spielstart: Name, Aussehen und Geburtsort wählen oder würfeln. */
 export function CharacterCreator({ onCreate }: { onCreate: (o: CharacterOptions) => void }) {
   const [draft, setDraft] = useState<Draft>(() => randomCharacterOptions(randomSeed()));
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const cities = useMemo(() => citiesOf(draft.countryId), [draft.countryId]);
   const city = cities.find((c) => c.id === draft.cityId) ?? cities[0];
 
@@ -47,7 +49,10 @@ export function CharacterCreator({ onCreate }: { onCreate: (o: CharacterOptions)
     <div className="app creator">
       <header className="topbar">
         <span className="brand"><span className="brand-mark" aria-hidden="true">🌱</span>{tr`ByteLife`}</span>
-        <button type="button" className="btn btn-ghost" onClick={() => reroll()}>{tr`🎲 Alles würfeln`}</button>
+        <span className="topbar-actions">
+          <button type="button" className="btn btn-ghost" onClick={() => reroll()}>{tr`🎲 Alles würfeln`}</button>
+          <button type="button" className="btn btn-ghost btn-icon" onClick={() => setSettingsOpen(true)} aria-label={tr`Einstellungen`}>⚙️</button>
+        </span>
       </header>
 
       <main className="creator-body">
@@ -135,7 +140,13 @@ export function CharacterCreator({ onCreate }: { onCreate: (o: CharacterOptions)
             {WORLD.countries.find((c) => c.id === draft.countryId)!.regions.find((r) => r.id === city.region)?.name} · {CITY_SIZE_LABEL[citySize(city.population)]}{tr`. Der Ort bestimmt Schulsystem, Hochschulen, Löhne und Preise.`}
           </p>
         </section>
+
+        <section className="panel creator-section">
+          <h2 className="section-title">🌐 Sprache · Language</h2>
+          <LanguagePicker />
+        </section>
       </main>
+      {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
 
       <footer className="actionbar">
         <button type="button" className="btn btn-primary btn-age" disabled={!draft.firstName.trim() || !draft.lastName.trim()} onClick={() => onCreate(draft)}>

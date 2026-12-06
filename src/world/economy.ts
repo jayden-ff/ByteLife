@@ -1,3 +1,4 @@
+import { numberLocale } from '../i18n';
 import type { GameState } from '../core';
 import { WORLD } from './data';
 import { place, world } from './world';
@@ -111,7 +112,7 @@ export function formatLocalMoney(state: GameState, value: number, data: WorldDat
   const currency = place(state, data).country.currency;
   let f = formatters.get(currency);
   if (!f) {
-    f = new Intl.NumberFormat('de-DE', { style: 'currency', currency, maximumFractionDigits: 0 });
+    f = new Intl.NumberFormat(numberLocale(), { style: 'currency', currency, maximumFractionDigits: 0 });
     formatters.set(currency, f);
   }
   return f.format(value);

@@ -41,7 +41,7 @@ import {
 } from '../../../life';
 import { ChanceBar, LineChart } from '../charts/LineChart';
 import { MoveSection } from './MoveSection';
-import { tr } from '../../../i18n';
+import { tr, numberLocale } from '../../../i18n';
 
 const signed = (v: number, fmt: (x: number) => string) => (v > 0 ? `+${fmt(v)}` : v < 0 ? `−${fmt(-v)}` : '±0');
 
@@ -283,7 +283,7 @@ function MarketSection({ game }: { game: Game }) {
     <section className="activity-section">
       <h3 className="section-title">{tr`🏠 Immobilienmarkt`}</h3>
       <p className="muted small">
-        {tr`Preisindex`} {Math.round(hd?.index[country] ?? 100)}{last !== undefined ? tr` · letztes Jahr ${last >= 0 ? '+' : ''}${(Math.round(last * 1000) / 10).toLocaleString('de-DE')} %` : ''}{tr`. Häuser steigen im Schnitt real um knapp 1 % im Jahr, mit Rückschlägen.`}
+        {tr`Preisindex`} {Math.round(hd?.index[country] ?? 100)}{last !== undefined ? tr` · letztes Jahr ${last >= 0 ? '+' : ''}${(Math.round(last * 1000) / 10).toLocaleString(numberLocale())} %` : ''}{tr`. Häuser steigen im Schnitt real um knapp 1 % im Jahr, mit Rückschlägen.`}
       </p>
       {hist.length > 2 && <LineChart ages={hist.map((x) => x[0])} values={hist.map((x) => x[1])} format={(v) => tr`Index ${Math.round(v)}`} height={80} tone="muted" label={tr`Immobilienpreise`} />}
       <div className="segmented" role="tablist">
@@ -303,7 +303,7 @@ function MarketSection({ game }: { game: Game }) {
                 <span className="job-emoji" aria-hidden="true">{o.emoji}</span>
                 <span className="job-info">
                   <span className="job-title">{o.name} · {fmt(o.price)}</span>
-                  <span className="muted small">{o.sqm} {tr`m² · Platz für`} {o.space} {tr`· Miete dafür`} {fmt(o.rent)}{tr`/J. · Rendite`} {o.yieldPct.toLocaleString('de-DE')} %</span>
+                  <span className="muted small">{o.sqm} {tr`m² · Platz für`} {o.space} {tr`· Miete dafür`} {fmt(o.rent)}{tr`/J. · Rendite`} {o.yieldPct.toLocaleString(numberLocale())} %</span>
                 </span>
               </button>
               {open && (

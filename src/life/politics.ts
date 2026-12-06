@@ -11,7 +11,7 @@ import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 import { politicsEvents } from './politics-events';
-import { tr } from '../i18n';
+import { tr, decimalSep } from '../i18n';
 
 /*
  * Politik: Partei, Ämter von der Gemeinde bis zum Staat, Wahlkampf, Wahlen, Regierungen.
@@ -809,7 +809,7 @@ export function campaignActions(state: GameState, content: LifeContent): Campaig
   for (const b of BUDGET_STEPS) {
     const cost = Math.round(base * b.mul);
     const gain = budgetEffect(camp.spent + cost, base) - budgetEffect(camp.spent, base);
-    out.push({ id: b.id, emoji: '💸', label: b.label, hint: tr`+${(gain * 100).toFixed(1).replace('.', ',')} Punkte, zuerst aus der Wahlkampfkasse`, cost, enabled: !done('budget') && cost <= money, reason: done('budget') ? tr`Schon investiert.` : cost > money ? tr`Zu wenig Geld.` : undefined });
+    out.push({ id: b.id, emoji: '💸', label: b.label, hint: tr`+${(gain * 100).toFixed(1).replace('.', decimalSep())} Punkte, zuerst aus der Wahlkampfkasse`, cost, enabled: !done('budget') && cost <= money, reason: done('budget') ? tr`Schon investiert.` : cost > money ? tr`Zu wenig Geld.` : undefined });
   }
   const tuer = statChance(state, 'fitness', 40);
   out.push({ id: 'tuer', emoji: '🚪', label: tr`Haustürwahlkampf`, hint: tr`Klingeln, reden, zuhören. Kostet Kraft.`, chance: tuer, enabled: !done('tuer') });
@@ -932,10 +932,10 @@ registerSceneKind('debate', {
     if (p) p.fame = clamp(p.fame + 3, 0, 100);
     const who = String(sc.ctx.speaker ?? tr`die Konkurrenz`);
     const text = perf >= 0.65
-      ? tr`📺 Klarer Sieg im TV-Duell gegen ${who}! Die Umfragen springen um ${effect.toFixed(1).replace('.', ',')} Punkte.`
+      ? tr`📺 Klarer Sieg im TV-Duell gegen ${who}! Die Umfragen springen um ${effect.toFixed(1).replace('.', decimalSep())} Punkte.`
       : perf >= 0.4
         ? tr`📺 Ein Unentschieden gegen ${who}. Beide Lager sind zufrieden.`
-        : tr`📺 Das Duell gegen ${who} ging daneben. Die Umfragen sacken um ${Math.abs(effect).toFixed(1).replace('.', ',')} Punkte ab.`;
+        : tr`📺 Das Duell gegen ${who} ging daneben. Die Umfragen sacken um ${Math.abs(effect).toFixed(1).replace('.', decimalSep())} Punkte ab.`;
     plog(state, text);
     return { text, emoji: perf >= 0.65 ? '🏆' : perf >= 0.4 ? '🤝' : '😓', good: perf >= 0.4 };
   },

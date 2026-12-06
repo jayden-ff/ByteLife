@@ -10,7 +10,7 @@ import { breakUp, partnerOf, people, personAge } from './people';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
-import { tr } from '../i18n';
+import { tr, numberLocale } from '../i18n';
 
 /*
  * Umziehen: innerhalb des Landes oder ins Ausland. Wohnungswechsel in derselben Stadt liegen in housing.ts.
@@ -455,7 +455,7 @@ function birthCountryOf(birthCityId: string, fallback: string): string {
 
 function formatMoneyIn(countryId: string, value: number): string {
   const currency = getCountry(countryId).currency;
-  return new Intl.NumberFormat('de-DE', { style: 'currency', currency, maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat(numberLocale(), { style: 'currency', currency, maximumFractionDigits: 0 }).format(value);
 }
 
 /** Umziehen mit allen Prüfungen und Würfen (Visum, Versetzung, Partner). */

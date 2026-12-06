@@ -1,6 +1,6 @@
 import type { GameState, Rng } from '../core';
 import { getCity, getCountry, hasWorld, world as worldState } from '../world';
-import HOUSING_DATA from '../content/de/housing.json';
+import HOUSING_DATARaw from '../content/de/housing.json';
 import type { Assets, OwnedHome } from './assets';
 import { registerCommitment, registerHouseholdCost } from './hooks';
 import { MARKET_MEAN, peekMarket, type Phase } from './market';
@@ -8,7 +8,9 @@ import { gauss } from './random';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
-import { tr } from '../i18n';
+import { localize, tr, numberLocale } from '../i18n';
+
+const HOUSING_DATA = localize(HOUSING_DATARaw);
 
 /*
  * Wohnen und Immobilien. Daten: content/de/housing.json (Beträge in deutschen Euro, vor Ort umgerechnet).
@@ -594,7 +596,7 @@ function rngCondition(state: GameState): number {
 }
 
 export function pct(rate: number): string {
-  return `${(Math.round(rate * 1000) / 10).toLocaleString('de-DE')} %`;
+  return `${(Math.round(rate * 1000) / 10).toLocaleString(numberLocale())} %`;
 }
 
 // ---------------------------------------------------------------------------

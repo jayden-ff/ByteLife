@@ -1,5 +1,5 @@
 import type { GameState, Rng } from '../core';
-import justiceData from '../content/world/justice.json';
+import justiceDataRaw from '../content/world/justice.json';
 import type { LifeContent } from './types';
 import { addStat, clamp, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
@@ -8,7 +8,9 @@ import { endJob } from './career';
 import { openScene, currentScene } from './scenes';
 import type { SceneState } from './scenes';
 import { registerMoveHook } from './hooks';
-import { tr } from '../i18n';
+import { localize, tr } from '../i18n';
+
+const justiceData = localize(justiceDataRaw);
 
 /*
  * Justiz: Ermittlungen, Fahndung, Verhör, Gericht, Strafmaß je Land, Bewährung und Führungszeugnis.

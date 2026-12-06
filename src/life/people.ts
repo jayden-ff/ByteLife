@@ -6,7 +6,7 @@ import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
 import { heirTax } from './inheritance';
-import { tr } from '../i18n';
+import { getLocale, tr } from '../i18n';
 
 /*
  * Beziehungen: Familie ab Geburt, Freunde aus Schule, Job und Hobby, Partner, Ehe, Kinder.
@@ -382,12 +382,20 @@ export function makeSubjectResolver(content: LifeContent) {
   };
 }
 
-const ROLE_WORD: Record<Role, [f: string, m: string]> = {
-  mutter: [tr`deine Mutter`, tr`deine Mutter`], vater: [tr`dein Vater`, tr`dein Vater`], geschwister: [tr`deine Schwester`, tr`dein Bruder`],
-  partner: [tr`deine Freundin`, tr`dein Freund`], ehepartner: [tr`deine Frau`, tr`dein Mann`], ex: [tr`deine Ex`, tr`dein Ex`],
-  kind: [tr`deine Tochter`, tr`dein Sohn`], freund: [tr`deine Freundin`, tr`dein Freund`], kollege: [tr`deine Kollegin`, tr`dein Kollege`],
-  chef: [tr`deine Chefin`, tr`dein Chef`], bekannt: [tr`eine Bekannte`, tr`ein Bekannter`], grosseltern: [tr`deine Oma`, tr`dein Opa`],
+const ROLE_WORD_DE: Record<Role, [f: string, m: string]> = {
+  mutter: ['deine Mutter', 'deine Mutter'], vater: ['dein Vater', 'dein Vater'], geschwister: ['deine Schwester', 'dein Bruder'],
+  partner: ['deine Freundin', 'dein Freund'], ehepartner: ['deine Frau', 'dein Mann'], ex: ['deine Ex', 'dein Ex'],
+  kind: ['deine Tochter', 'dein Sohn'], freund: ['deine Freundin', 'dein Freund'], kollege: ['deine Kollegin', 'dein Kollege'],
+  chef: ['deine Chefin', 'dein Chef'], bekannt: ['eine Bekannte', 'ein Bekannter'], grosseltern: ['deine Oma', 'dein Opa'],
 };
+// Eigene Tabelle statt Wörterbuch: "deine Freundin" heißt je nach Rolle "your girlfriend" oder "your friend".
+const ROLE_WORD_EN: Record<Role, [f: string, m: string]> = {
+  mutter: ['your mother', 'your mother'], vater: ['your father', 'your father'], geschwister: ['your sister', 'your brother'],
+  partner: ['your girlfriend', 'your boyfriend'], ehepartner: ['your wife', 'your husband'], ex: ['your ex', 'your ex'],
+  kind: ['your daughter', 'your son'], freund: ['your friend', 'your friend'], kollege: ['your colleague', 'your colleague'],
+  chef: ['your boss', 'your boss'], bekannt: ['an acquaintance', 'an acquaintance'], grosseltern: ['your grandma', 'your grandpa'],
+};
+const ROLE_WORD = getLocale() === 'en' ? ROLE_WORD_EN : ROLE_WORD_DE;
 
 /** Rolle als Wort für die Personenliste, z. B. "Ehefrau" oder "Kollege". */
 export function roleLabel(p: Pick<Person, 'role' | 'gender'>): string {
@@ -414,16 +422,17 @@ export function formatLifeText(state: GameState, text: string): string {
   const p = personById(state, state.subjectId);
   const l = life(state);
   const f = p?.gender !== 'm';
-  const role = p ? ROLE_WORD[p.role][f ? 0 : 1] : 'jemand';
+  const en = getLocale() === 'en';
+  const role = p ? ROLE_WORD[p.role][f ? 0 : 1] : en ? 'someone' : 'jemand';
   const map: Record<string, string> = {
     name: p?.firstName ?? tr`Jemand`,
     voll: p ? `${p.firstName} ${p.lastName}` : tr`Jemand`,
     rolle: role,
     Rolle: role.charAt(0).toUpperCase() + role.slice(1),
-    sie: f ? 'sie' : 'er',
-    Sie: f ? tr`Sie` : 'Er',
-    ihr: f ? 'ihr' : 'ihm',
-    ihre: f ? 'ihre' : 'seine',
+    sie: en ? (f ? 'she' : 'he') : f ? 'sie' : 'er',
+    Sie: en ? (f ? 'She' : 'He') : f ? 'Sie' : 'Er',
+    ihr: en ? (f ? 'her' : 'him') : f ? 'ihr' : 'ihm',
+    ihre: en ? (f ? 'her' : 'his') : f ? 'ihre' : 'seine',
     beruf: p?.occupation ?? tr`ohne Job`,
     partner: partnerOf(state)?.firstName ?? tr`dein Schatz`,
     job: l.job?.title ?? tr`Job`,

@@ -22,7 +22,7 @@ import { percent } from './random';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, life, log, setFlag, useYearlySlot, withRng } from './util';
 import { world } from './world';
-import { tr } from '../i18n';
+import { tr, numberLocale } from '../i18n';
 
 /*
  * Geld rund um die Firma: Gründung, Einlage und Entnahme, Bankkredit, Investoren (Business Angel, Seed bis Serie C,
@@ -142,7 +142,7 @@ export function takeLoan(state: GameState, content: LifeContent, amount: number)
   b.rate = b.debt > 0 ? Math.round(((b.rate * b.debt + loanRate(b) * a) / (b.debt + a)) * 1000) / 1000 : loanRate(b);
   b.debt += a;
   b.cash += a;
-  const text = tr`🏦 Kredit für ${b.name}: ${formatMoney(a, next)} zu ${(b.rate * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })} % Zinsen. Tilgung 15 % im Jahr.`;
+  const text = tr`🏦 Kredit für ${b.name}: ${formatMoney(a, next)} zu ${(b.rate * 100).toLocaleString(numberLocale(), { maximumFractionDigits: 1 })} % Zinsen. Tilgung 15 % im Jahr.`;
   businessLog(next, b, text);
   return { state: next, success: true, text };
 }
@@ -319,7 +319,7 @@ export function applyRound(state: GameState, content: LifeContent, b: Business, 
   return text;
 }
 
-export const pctText = (x: number) => `${(Math.round(x * 1000) / 10).toLocaleString('de-DE')} %`;
+export const pctText = (x: number) => `${(Math.round(x * 1000) / 10).toLocaleString(numberLocale())} %`;
 
 /** Aktien der eigenen Firma verkaufen (nur nach Börsengang). fraction: Anteil an der ganzen Firma. */
 export function sellShares(state: GameState, content: LifeContent, fraction: number) {

@@ -15,7 +15,7 @@ import {
   type InvestmentKind,
 } from '../../../life';
 import { ChanceBar, LineChart, RiskDots } from '../charts/LineChart';
-import { tr } from '../../../i18n';
+import { tr, decimalSep } from '../../../i18n';
 
 const GROUPS: { id: string; label: string; kinds: InvestmentKind[] }[] = [
   { id: 'sicher', label: tr`🛡️ Sicher`, kinds: ['cash', 'bond', 'gold'] },
@@ -132,7 +132,7 @@ export function InvestTab({ game }: { game: Game }) {
                     {inv.desc && <p className="small">{inv.desc}</p>}
                     <ChanceBar percent={odds.gain1} label={tr`Plus nach 1 Jahr`} />
                     <ChanceBar percent={odds.gain10} label={tr`Plus nach 10 Jahren`} />
-                    <p className="muted small">{tr`Schlechtes Jahr (1 von 10):`} <span className="down">{odds.badYear} %</span> {tr`· Gutes Jahr:`} <span className="up">+{odds.goodYear} %</span>{inv.buyFee ? tr` · Gebühr ${String(Math.round(inv.buyFee * 1000) / 10).replace('.', ',')} %` : ''}</p>
+                    <p className="muted small">{tr`Schlechtes Jahr (1 von 10):`} <span className="down">{odds.badYear} %</span> {tr`· Gutes Jahr:`} <span className="up">+{odds.goodYear} %</span>{inv.buyFee ? tr` · Gebühr ${String(Math.round(inv.buyFee * 1000) / 10).replace('.', decimalSep())} %` : ''}</p>
                     <div className="chip-row">
                       {steps.map((v) => (
                         <button key={v} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => invest(s, content, inv.id, v))}>+ {fmt(v)}</button>

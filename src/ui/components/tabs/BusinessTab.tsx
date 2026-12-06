@@ -46,7 +46,7 @@ import {
   type RoleId,
 } from '../../../life';
 import { BarChart, ChanceBar, LineChart } from '../charts/LineChart';
-import { tr } from '../../../i18n';
+import { tr, numberLocale } from '../../../i18n';
 
 type Pane = 'plan' | 'team' | 'geld' | 'aktionen';
 type Chart = 'umsatz' | 'wert' | 'team';
@@ -229,7 +229,7 @@ function RunningBusiness({ game, b }: { game: Game; b: Business }) {
         <ChanceBar percent={fc.survive3} label={tr`Übersteht 3 Jahre`} />
         <p className="muted small">
           {tr`Umsatz wahrscheinlich`} {fmt(fc.revenue[0])} {tr`bis`} {fmt(fc.revenue[2])}{tr`. Ergebnis im Mittel`} {fc.profit[1] >= 0 ? tr`${fmt(fc.profit[1])} Gewinn` : tr`${fmt(-fc.profit[1])} Verlust`}.
-          {Number.isFinite(fc.runway) && tr` Kasse und Kreditrahmen reichen dann noch etwa ${fc.runway.toLocaleString('de-DE')} Jahre.`}
+          {Number.isFinite(fc.runway) && tr` Kasse und Kreditrahmen reichen dann noch etwa ${fc.runway.toLocaleString(numberLocale())} Jahre.`}
         </p>
       </section>
 
@@ -379,7 +379,7 @@ function MoneyPane({ game, b }: { game: Game; b: Business }) {
   return (
     <>
       <h4 className="section-title small">{tr`🏦 Kredit`}</h4>
-      <p className="small">{tr`Rahmen`} {fmt(loan.limit)} {tr`· offen`} {fmt(b.debt)} {tr`· Zins`} {(loan.rate * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })} %</p>
+      <p className="small">{tr`Rahmen`} {fmt(loan.limit)} {tr`· offen`} {fmt(b.debt)} {tr`· Zins`} {(loan.rate * 100).toLocaleString(numberLocale(), { maximumFractionDigits: 1 })} %</p>
       <div className="chip-row">
         {steps(loan.room).map((v) => <button key={v} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => takeLoan(s, content, v))}>+ {fmt(v)}</button>)}
         {b.debt > 0 && b.cash > 0 && <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run((s) => repayLoan(s, content, Math.min(b.debt, b.cash)))}>{tr`Tilgen`} {fmt(Math.min(b.debt, b.cash))}</button>}

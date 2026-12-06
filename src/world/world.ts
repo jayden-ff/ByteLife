@@ -1,7 +1,7 @@
 import type { GameState } from '../core';
 import { WORLD } from './data';
 import type { CityDef, CountryDef, QualificationDef, RegionDef, WorldData, WorldState } from './types';
-import { tr } from '../i18n';
+import { tr, decimalSep } from '../i18n';
 
 /*
  * Welt: Ort, Preise, Löhne, Abschlüsse. Zustand liegt in state.extra.world.
@@ -108,7 +108,7 @@ export function qualificationName(id: string, countryId: string, data: WorldData
 /** Note im Landesformat aus dem internen Wert 0 bis 100 (höher ist besser). */
 export function formatGrade(grades: number, scale: string): string {
   const g = Math.max(0, Math.min(100, grades));
-  const comma = (n: number, d = 1) => n.toFixed(d).replace('.', ',');
+  const comma = (n: number, d = 1) => n.toFixed(d).replace('.', decimalSep());
   switch (scale) {
     case 'de':
       return comma(Math.min(6, Math.max(1, 1 + (100 - g) / 20)));

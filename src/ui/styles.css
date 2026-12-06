@@ -585,3 +585,8 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .crime-plan, .wanted > span.is-on { animation: none; }
 }
+
+/* Einstellungen */
+.topbar-actions { display: flex; align-items: center; gap: 4px; }
+.btn-icon { font-size: 20px; padding: 8px; min-width: 40px; }
+.settings-note { margin-top: 14px; }

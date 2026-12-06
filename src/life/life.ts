@@ -20,7 +20,7 @@ import { yearDynasty } from './dynasty';
 import { yearHome } from './relocation';
 import { housing } from './housing';
 import { yearPolitics } from './politics';
-import { tr } from '../i18n';
+import { tr, decimalSep } from '../i18n';
 
 /*
  * Lebensmodul: Charakter, Bildung (education.ts), Schnellaktionen und der Jahreslauf.
@@ -94,7 +94,7 @@ export function migrateState(state: GameState): GameState {
 
 export function gradeLabel(grades: number): string {
   const note = 1 + (100 - grades) / 20;
-  return Math.min(6, Math.max(1, note)).toFixed(1).replace('.', ',');
+  return Math.min(6, Math.max(1, note)).toFixed(1).replace('.', decimalSep());
 }
 
 /** Nach der Schule: ein Bildungsweg (Stufen-Id) oder direkt arbeiten. */
