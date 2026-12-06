@@ -1,6 +1,6 @@
 {
- "Ausbildung": "",
- "Grundschule": "",
- "Studium": "",
- "Weiterführende Schule": ""
+ "Ausbildung": "Apprenticeship",
+ "Grundschule": "Primary school",
+ "Studium": "University",
+ "Weiterführende Schule": "Secondary school"
 }
