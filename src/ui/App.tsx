@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
 import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView } from '../life';
-import { createTranslator } from '../i18n';
+import { createTranslator, getLocale } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
 import { AfterSchoolSheet } from './components/AfterSchoolSheet';
@@ -13,15 +13,17 @@ import { DynastyCard } from './components/DynastyCard';
 import { HeirSheet } from './components/HeirSheet';
 import { HistoryCard } from './components/HistoryCard';
 import { SceneSheet } from './components/SceneSheet';
+import { SettingsSheet } from './components/SettingsSheet';
 import { LifeInfo } from './components/LifeInfo';
 import { LifeLog } from './components/LifeLog';
 import { LifeSummaryView } from './components/LifeSummaryView';
 import { StatPanel } from './components/StatPanel';
+import { tr } from '../i18n';
 
 /** App-Hülle: Kopfzeile, Figur mit Lebensüberblick, Lebenslauf, Aktionsleiste. */
 export function App() {
-  // Annahme: vorerst nur Deutsch. Englisch wird später über eine Spracheinstellung zugeschaltet.
-  const t = useMemo(() => createTranslator('de'), []);
+  // Sprache gilt für die ganze Sitzung (siehe src/i18n); ein Wechsel lädt die Seite neu.
+  const t = useMemo(() => createTranslator(getLocale()), []);
   const game = useGame();
   if (game.creating) {
     return (
@@ -36,6 +38,7 @@ export function App() {
 function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType<typeof createTranslator> }) {
   const [activitiesOpen, setActivitiesOpen] = useState(false);
   const [heirOpen, setHeirOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const { character } = game.state;
   const open = pendingChoices(game.state, game.catalog);
   const afterSchool = character.alive && life(game.state).decision === 'nachDerSchule';
@@ -64,9 +67,14 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
       <div className="app">
         <header className="topbar">
           <span className="brand"><span className="brand-mark" aria-hidden="true">🌱</span>{t('app.title')}</span>
-          <button type="button" className="btn btn-ghost" onClick={handleRestart}>
-            {t('action.newLife')}
-          </button>
+          <span className="topbar-actions">
+            <button type="button" className="btn btn-ghost" onClick={handleRestart}>
+              {t('action.newLife')}
+            </button>
+            <button type="button" className="btn btn-ghost btn-icon" onClick={() => setSettingsOpen(true)} aria-label={tr`Einstellungen`}>
+              ⚙️
+            </button>
+          </span>
         </header>
 
         <main className="layout">
@@ -111,7 +119,7 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
               </button>
               <button type="button" className="btn btn-primary btn-age" onClick={() => setHeirOpen(true)}>
                 <span className="btn-emoji" aria-hidden="true">🌳</span>
-                Als Kind weiterspielen
+                {tr`Als Kind weiterspielen`}
               </button>
             </div>
           ) : (
@@ -126,7 +134,7 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
           <SceneSheet view={scene} state={game.state} onAnswer={game.answerScene} onClose={game.closeScene} />
         )}
         {open && (
-          <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel="geht gut" onChoose={game.choose} />
+          <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />
         )}
         {prompt && (
           <DecisionSheet
@@ -175,6 +183,7 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
         {activitiesOpen && character.alive && !open && !afterSchool && (
           <ActivitiesSheet game={game} onClose={() => { setActivitiesOpen(false); game.clearNotice(); }} />
         )}
+        {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
       </div>
     </TranslateContext.Provider>
   );

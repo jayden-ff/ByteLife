@@ -1,3 +1,4 @@
+import { numberLocale } from '../i18n';
 import { clampStat, Rng, type GameState, type StatKey } from '../core';
 import { formatLocalMoney, hasWorld } from '../world';
 import type { LifeData } from './types';
@@ -44,7 +45,7 @@ export const clamp = (v: number, min: number, max: number) => Math.max(min, Math
 /** Betrag in der Währung der Figur (mit Spielstand) oder in Euro. */
 export function formatMoney(value: number, state?: GameState): string {
   if (state && hasWorld(state)) return formatLocalMoney(state, Math.round(value));
-  return `${Math.round(value).toLocaleString('de-DE')} €`;
+  return `${Math.round(value).toLocaleString(numberLocale())} €`;
 }
 
 /** Aktion einmal pro Lebensjahr: true, wenn sie noch frei war (und markiert sie). */

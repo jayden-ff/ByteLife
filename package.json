@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "sim": "SIM=1 vitest run src/sim/report.test.ts"
+    "sim": "SIM=1 vitest run src/sim/report.test.ts",
+    "i18n": "node src/i18n/extract.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

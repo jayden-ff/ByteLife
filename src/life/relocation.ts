@@ -10,6 +10,7 @@ import { breakUp, partnerOf, people, personAge } from './people';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { tr, numberLocale } from '../i18n';
 
 /*
  * Umziehen: innerhalb des Landes oder ins Ausland. Wohnungswechsel in derselben Stadt liegen in housing.ts.
@@ -100,20 +101,20 @@ export function visaRule(countryId: string): VisaRule {
 
 /** Chance auf ein Visum (0 bis 1) und kurze Begründung. */
 export function visaChance(state: GameState, countryId: string): { chance: number; hint: string } {
-  if (freeToMove(state, countryId)) return { chance: 1, hint: isCitizen(state, countryId) ? 'Du hast den Pass.' : 'Freizügigkeit, kein Visum nötig.' };
-  if (hasFlag(state, 'gesucht')) return { chance: 0, hint: 'Mit Haftbefehl gibt es kein Visum.' };
+  if (freeToMove(state, countryId)) return { chance: 1, hint: isCitizen(state, countryId) ? tr`Du hast den Pass.` : tr`Freizügigkeit, kein Visum nötig.` };
+  if (hasFlag(state, 'gesucht')) return { chance: 0, hint: tr`Mit Haftbefehl gibt es kein Visum.` };
   const r = visaRule(countryId);
   const isced = world.iscedLevel(state);
   const worth = state.character.money + ((state.extra.life as { assets?: Assets }).assets?.investments.reduce((s, i) => s + i.value, 0) ?? 0);
   let p = r.base;
   const parts: string[] = [];
-  if (isced >= 6) (p += r.degree), parts.push('Studium');
-  if (isced >= 7) (p += r.master), parts.push('Master');
-  if (worth >= world.localPrice(state, 500_000)) (p += r.wealth), parts.push('Vermögen');
-  if (workLanguage(state, countryId) >= 60) (p += r.language), parts.push('Sprache');
-  if (hasVisibleRecord(state)) (p *= 0.4), parts.push('Vorstrafe');
+  if (isced >= 6) (p += r.degree), parts.push(tr`Studium`);
+  if (isced >= 7) (p += r.master), parts.push(tr`Master`);
+  if (worth >= world.localPrice(state, 500_000)) (p += r.wealth), parts.push(tr`Vermögen`);
+  if (workLanguage(state, countryId) >= 60) (p += r.language), parts.push(tr`Sprache`);
+  if (hasVisibleRecord(state)) (p *= 0.4), parts.push(tr`Vorstrafe`);
   const chance = clamp(p, 0.03, 0.95);
-  return { chance, hint: `${r.desc}${parts.length ? ` (zählt: ${parts.join(', ')})` : ''}` };
+  return { chance, hint: `${r.desc}${parts.length ? tr` (zählt: ${parts.join(', ')})` : ''}` };
 }
 
 function rateOf(countryId: string): number {
@@ -156,18 +157,18 @@ export function moveCost(state: GameState, target: CityDef): number {
 /** Warum gerade kein Umzug geht (oder undefined). */
 export function moveBlocker(state: GameState, target?: CityDef): string | undefined {
   const ch = state.character;
-  if (!hasWorld(state)) return 'Dieser Spielstand kennt keine Orte.';
-  if (ch.age < 18) return 'Als Kind ziehst du mit deinen Eltern um.';
-  if (hasFlag(state, 'inHaft')) return 'Nicht in Haft.';
+  if (!hasWorld(state)) return tr`Dieser Spielstand kennt keine Orte.`;
+  if (ch.age < 18) return tr`Als Kind ziehst du mit deinen Eltern um.`;
+  if (hasFlag(state, 'inHaft')) return tr`Nicht in Haft.`;
   const w = worldState(state);
-  if (target && target.id === w.cityId) return 'Hier wohnst du schon. Eine andere Wohnung findest du unter Wohnen.';
-  if (w.enrollment) return 'Erst Schule, Ausbildung oder Studium beenden oder abbrechen.';
+  if (target && target.id === w.cityId) return tr`Hier wohnst du schon. Eine andere Wohnung findest du unter Wohnen.`;
+  if (w.enrollment) return tr`Erst Schule, Ausbildung oder Studium beenden oder abbrechen.`;
   const abroad = target && target.country !== w.countryId;
-  if (abroad && hasFlag(state, 'gesucht')) return 'Mit Haftbefehl kommst du nicht über die Grenze.';
+  if (abroad && hasFlag(state, 'gesucht')) return tr`Mit Haftbefehl kommst du nicht über die Grenze.`;
   const biz = (state.extra.life as { business?: { ousted?: boolean } | null }).business;
-  if (abroad && biz) return 'Deine Firma bleibt hier. Verkaufe sie vorher oder schließe sie.';
-  if (abroad && !freeToMove(state, target!.country) && life(state).actionsThisYear.includes('visum')) return 'Dieses Jahr hast du schon ein Visum beantragt.';
-  if (target && ch.money < moveCost(state, target)) return 'Für den Umzug fehlt das Geld.';
+  if (abroad && biz) return tr`Deine Firma bleibt hier. Verkaufe sie vorher oder schließe sie.`;
+  if (abroad && !freeToMove(state, target!.country) && life(state).actionsThisYear.includes('visum')) return tr`Dieses Jahr hast du schon ein Visum beantragt.`;
+  if (target && ch.money < moveCost(state, target)) return tr`Für den Umzug fehlt das Geld.`;
   return undefined;
 }
 
@@ -364,9 +365,9 @@ export function applyMove(state: GameState, _content: LifeContent, cityId: strin
       const f = (toCountry.wageIndex * target.wage * toCountry.eurRate) / (fromCountry.wageIndex * fromCity.wage * fromCountry.eurRate);
       l.job.salary = Math.round(l.job.salary * f);
       if (l.job.maxSalary !== undefined) l.job.maxSalary = Math.round(l.job.maxSalary * f);
-      lines.push(`💼 Deine Versetzung klappt. Neues Gehalt ${formatMoneyIn(target.country, l.job.salary)}.`);
+      lines.push(tr`💼 Deine Versetzung klappt. Neues Gehalt ${formatMoneyIn(target.country, l.job.salary)}.`);
     } else {
-      lines.push(`💼 Du kündigst als ${l.job.title}.`);
+      lines.push(tr`💼 Du kündigst als ${l.job.title}.`);
       endJob(state, 'gekündigt');
     }
   }
@@ -375,7 +376,7 @@ export function applyMove(state: GameState, _content: LifeContent, cityId: strin
   const salary = l.job ? { s: l.job.salary, m: l.job.maxSalary } : null;
   convertCurrency(state, rate);
   if (l.job && salary) (l.job.salary = salary.s), (l.job.maxSalary = salary.m);
-  if (rate !== 1) lines.push(`💱 Dein Geld wird in ${toCountry.currency} umgetauscht: ${formatMoneyIn(target.country, state.character.money)}.`);
+  if (rate !== 1) lines.push(tr`💱 Dein Geld wird in ${toCountry.currency} umgetauscht: ${formatMoneyIn(target.country, state.character.money)}.`);
 
   // Ort
   w.countryId = target.country;
@@ -393,7 +394,7 @@ export function applyMove(state: GameState, _content: LifeContent, cityId: strin
     hd.homeUid = null;
     if (h) {
       h.letting = 'markt';
-      lines.push(`🔑 Dein ${h.name} bleibt dir. Du suchst dort Mieter.`);
+      lines.push(tr`🔑 Dein ${h.name} bleibt dir. Du suchst dort Mieter.`);
     }
   }
   // Menschen
@@ -401,11 +402,11 @@ export function applyMove(state: GameState, _content: LifeContent, cityId: strin
   if (p && opts.partnerStays) {
     if (p.role === 'ehepartner') {
       p.bond = Math.max(0, p.bond - 30);
-      lines.push(`💔 ${p.firstName} bleibt zurück. Eure Ehe wird zur Fernbeziehung.`);
+      lines.push(tr`💔 ${p.firstName} bleibt zurück. Eure Ehe wird zur Fernbeziehung.`);
     } else {
-      breakUp(state, p, `💔 ${p.firstName} will nicht mitkommen. Ihr trennt euch.`);
+      breakUp(state, p, tr`💔 ${p.firstName} will nicht mitkommen. Ihr trennt euch.`);
     }
-  } else if (p) lines.push(`💕 ${p.firstName} kommt mit.`);
+  } else if (p) lines.push(tr`💕 ${p.firstName} kommt mit.`);
   for (const x of people(state).list) {
     if (!x.alive || x === p) continue;
     const xa = personAge(state, x);
@@ -417,7 +418,7 @@ export function applyMove(state: GameState, _content: LifeContent, cityId: strin
     x.bond = Math.max(0, x.bond - loss);
   }
   const kids = people(state).list.filter((x) => x.alive && x.role === 'kind' && personAge(state, x) < 18 && personAge(state, x) >= 6).length;
-  if (kids && abroad) lines.push(`🎒 ${kids === 1 ? 'Dein Kind wechselt' : 'Deine Kinder wechseln'} auf eine Schule in ${toCountry.name} und ${kids === 1 ? 'muss' : 'müssen'} sich erst eingewöhnen.`);
+  if (kids && abroad) lines.push(tr`🎒 ${kids === 1 ? tr`Dein Kind wechselt` : tr`Deine Kinder wechseln`} auf eine Schule in ${toCountry.name} und ${kids === 1 ? 'muss' : 'müssen'} sich erst eingewöhnen.`);
 
   hd.rental = opts.rental ?? rentalForHousehold(householdSize(state));
   hd.auto = !opts.rental;
@@ -428,14 +429,14 @@ export function applyMove(state: GameState, _content: LifeContent, cityId: strin
   if (target.country === home && abroad) {
     hd.homesick = 0;
     addStat(state, 'happiness', 5);
-    lines.push('🏡 Wieder zu Hause. Alles fühlt sich vertraut an.');
+    lines.push(tr`🏡 Wieder zu Hause. Alles fühlt sich vertraut an.`);
   } else {
     const add = abroad ? 30 + (age >= 40 ? 10 : 0) + (p && opts.partnerStays ? 15 : 0) - (p && !opts.partnerStays ? 10 : 0) : 10 + (p && opts.partnerStays ? 10 : 0);
     hd.homesick = clamp(hd.homesick + add, 0, 100);
   }
   const lang = languageOf(target.country);
   hd.languages[lang] ??= languageLevel(state, lang);
-  if (abroad && workLanguage(state) < 40) lines.push(`🗣️ ${languageName(lang)} kannst du kaum. Am Anfang wird alles schwer, auch die Jobsuche.`);
+  if (abroad && workLanguage(state) < 40) lines.push(tr`🗣️ ${languageName(lang)} kannst du kaum. Am Anfang wird alles schwer, auch die Jobsuche.`);
 
   setFlag(state, 'umgezogen', true);
   if (abroad) setFlag(state, 'ausgewandert', target.country !== home);
@@ -454,7 +455,7 @@ function birthCountryOf(birthCityId: string, fallback: string): string {
 
 function formatMoneyIn(countryId: string, value: number): string {
   const currency = getCountry(countryId).currency;
-  return new Intl.NumberFormat('de-DE', { style: 'currency', currency, maximumFractionDigits: 0 }).format(value);
+  return new Intl.NumberFormat(numberLocale(), { style: 'currency', currency, maximumFractionDigits: 0 }).format(value);
 }
 
 /** Umziehen mit allen Prüfungen und Würfen (Visum, Versetzung, Partner). */
@@ -469,7 +470,7 @@ export function relocate(state: GameState, content: LifeContent, cityId: string,
       life(next).actionsThisYear.push('visum');
       next.character.money -= pre.visa.fee;
       if (!rng.chance(pre.visa.chance)) {
-        const t = `🛂 Dein Visum für ${pre.country.emoji} ${pre.country.name} wurde abgelehnt. Die Gebühr von ${formatMoney(pre.visa.fee, next)} ist weg. Nächstes Jahr kannst du es wieder versuchen.`;
+        const t = tr`🛂 Dein Visum für ${pre.country.emoji} ${pre.country.name} wurde abgelehnt. Die Gebühr von ${formatMoney(pre.visa.fee, next)} ist weg. Nächstes Jahr kannst du es wieder versuchen.`;
         log(next, t);
         return t;
       }
@@ -478,7 +479,7 @@ export function relocate(state: GameState, content: LifeContent, cityId: string,
     const keepJob = pre.job.has && rng.chance(pre.job.transfer);
     const partnerStays = !!pre.partner && !rng.chance(pre.partner.chance);
     const report = applyMove(next, content, cityId, { keepJob, partnerStays, rental: opts.rental });
-    const head = `${pre.abroad ? '✈️' : '🚚'} Du ziehst nach ${target.name} (${pre.country.emoji} ${pre.country.name}). Umzug ${formatMoney(Math.round(pre.cost * report.rate), next)}.`;
+    const head = tr`${pre.abroad ? '✈️' : '🚚'} Du ziehst nach ${target.name} (${pre.country.emoji} ${pre.country.name}). Umzug ${formatMoney(Math.round(pre.cost * report.rate), next)}.`;
     const t = [head, ...report.lines].join(' ');
     log(next, t);
     return t;
@@ -497,10 +498,10 @@ export function languageCourseCost(state: GameState): number {
 export function takeLanguageCourse(state: GameState, lang = languageOf(world.countryId(state))) {
   const cost = languageCourseCost(state);
   if (state.character.age < 12) return { state, success: false, text: 'Ab 12.' };
-  if (life(state).actionsThisYear.includes('sprachkurs')) return { state, success: false, text: 'Dieses Jahr schon gemacht.' };
-  if (state.character.money < cost) return { state, success: false, text: 'Dafür reicht dein Geld nicht.' };
+  if (life(state).actionsThisYear.includes('sprachkurs')) return { state, success: false, text: tr`Dieses Jahr schon gemacht.` };
+  if (state.character.money < cost) return { state, success: false, text: tr`Dafür reicht dein Geld nicht.` };
   const now = languageLevel(state, lang);
-  if (now >= 100) return { state, success: false, text: `${languageName(lang)} sprichst du fließend.` };
+  if (now >= 100) return { state, success: false, text: tr`${languageName(lang)} sprichst du fließend.` };
   const next = clone(state);
   const hd = housing(next);
   life(next).actionsThisYear.push('sprachkurs');
@@ -508,7 +509,7 @@ export function takeLanguageCourse(state: GameState, lang = languageOf(world.cou
   const gain = Math.round(12 + next.character.stats.smarts / 8);
   hd.languages[lang] = Math.min(100, now + gain);
   addStat(next, 'smarts', 1);
-  const text = `🗣️ Sprachkurs ${languageName(lang)}: jetzt ${hd.languages[lang]} von 100 (${formatMoney(cost, next)}).`;
+  const text = tr`🗣️ Sprachkurs ${languageName(lang)}: jetzt ${hd.languages[lang]} von 100 (${formatMoney(cost, next)}).`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -528,14 +529,14 @@ function yearAbroad(state: GameState, rng: Rng, age: number) {
     addStat(state, 'happiness', -Math.ceil(hd.homesick / 12));
     const friends = people(state).list.filter((p) => p.alive && p.role === 'freund' && p.bond >= 40).length;
     hd.homesick = Math.max(0, hd.homesick - (6 + Math.round(workLanguage(state) / 10) + Math.min(4, friends) * 2));
-    if (hd.homesick > 25 && rng.chance(0.3)) log(state, '🥲 Du hast Heimweh. Ein Anruf bei der Familie hilft ein bisschen.', age);
+    if (hd.homesick > 25 && rng.chance(0.3)) log(state, tr`🥲 Du hast Heimweh. Ein Anruf bei der Familie hilft ein bisschen.`, age);
   }
   // Staatsbürgerschaft
   const since = w.countrySinceAge ?? 0;
   if (!isCitizen(state, w.countryId) && age - since >= HOUSING.citizenshipYears && workLanguage(state) >= 60 && !hasVisibleRecord(state) && age >= 18) {
     w.citizenships = [...citizenships(state), w.countryId];
     const c = getCountry(w.countryId);
-    log(state, `🛂 Nach ${age - since} Jahren bekommst du den Pass von ${c.emoji} ${c.name}.`, age);
+    log(state, tr`🛂 Nach ${age - since} Jahren bekommst du den Pass von ${c.emoji} ${c.name}.`, age);
     addStat(state, 'happiness', 3);
   }
 }

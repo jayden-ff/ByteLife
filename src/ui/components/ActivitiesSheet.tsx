@@ -11,19 +11,20 @@ import { PeopleTab } from './tabs/PeopleTab';
 import { PoliticsTab } from './tabs/PoliticsTab';
 import { RiskTab } from './tabs/RiskTab';
 import { SelfTab } from './tabs/SelfTab';
+import { tr } from '../../i18n';
 
 type TabId = 'du' | 'menschen' | 'karriere' | 'besitz' | 'wohnen' | 'anlegen' | 'firma' | 'politik' | 'risiko';
 
 const TABS: { id: TabId; label: string; emoji: string; minAge: number }[] = [
   { id: 'du', label: 'Du', emoji: '🌟', minAge: 0 },
-  { id: 'menschen', label: 'Menschen', emoji: '👥', minAge: 0 },
-  { id: 'karriere', label: 'Karriere', emoji: '💼', minAge: 13 },
-  { id: 'besitz', label: 'Geld', emoji: '💶', minAge: 16 },
-  { id: 'wohnen', label: 'Wohnen', emoji: '🏡', minAge: 0 },
-  { id: 'anlegen', label: 'Anlegen', emoji: '📈', minAge: 18 },
-  { id: 'firma', label: 'Firma', emoji: '🏢', minAge: 18 },
-  { id: 'politik', label: 'Politik', emoji: '🏛️', minAge: 16 },
-  { id: 'risiko', label: 'Risiko', emoji: '🎲', minAge: 10 },
+  { id: 'menschen', label: tr`Menschen`, emoji: '👥', minAge: 0 },
+  { id: 'karriere', label: tr`Karriere`, emoji: '💼', minAge: 13 },
+  { id: 'besitz', label: tr`Geld`, emoji: '💶', minAge: 16 },
+  { id: 'wohnen', label: tr`Wohnen`, emoji: '🏡', minAge: 0 },
+  { id: 'anlegen', label: tr`Anlegen`, emoji: '📈', minAge: 18 },
+  { id: 'firma', label: tr`Firma`, emoji: '🏢', minAge: 18 },
+  { id: 'politik', label: tr`Politik`, emoji: '🏛️', minAge: 16 },
+  { id: 'risiko', label: tr`Risiko`, emoji: '🎲', minAge: 10 },
 ];
 
 /** Alles, was man außer Altern tun kann, auf Reiter verteilt. */
@@ -38,7 +39,7 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
     <div className="sheet-backdrop" onClick={onClose}>
       <div className="sheet sheet-tall" role="dialog" aria-modal="true" aria-labelledby="activities-title" onClick={(e) => e.stopPropagation()}>
         <div className="sheet-head">
-          <h2 id="activities-title" className="sheet-title">{inPrison ? '🔒 In Haft' : t('action.activities')}</h2>
+          <h2 id="activities-title" className="sheet-title">{inPrison ? tr`🔒 In Haft` : t('action.activities')}</h2>
           <button type="button" className="btn btn-ghost" onClick={onClose}>{t('action.close')}</button>
         </div>
         <div className="tabs" role="tablist">

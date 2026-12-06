@@ -3,6 +3,7 @@ import { businessHistory, currentBusiness } from './business';
 import { canWork, jobDef, jobOffers, makeJobOffer, type JobOffer } from './career';
 import type { LifeContent } from './types';
 import { clamp, life, log } from './util';
+import { tr } from '../i18n';
 
 /*
  * Branchenerfahrung: Wer in einer Branche gearbeitet oder dort eine Firma geführt hat, bekommt Jobs aus dieser
@@ -75,8 +76,8 @@ export function yearHeadhunter(state: GameState, content: LifeContent, rng: Rng,
   const exp = branchExperience(state, content);
   const pick = exp[rng.weightedIndex(exp.map((e) => e.years + (e.founder ? 3 : 0)))];
   const levelUp = pick.peakStaff >= 50 ? 2 : pick.peakStaff >= 10 ? 1 : 0;
-  const who = rng.pick(['Eine Headhunterin', 'Ein Headhunter', 'Eine Personalberatung']);
+  const who = rng.pick([tr`Eine Headhunterin`, tr`Ein Headhunter`, tr`Eine Personalberatung`]);
   const offer = makeJobOffer(state, content, rng, { sector: pick.sector, levelUp, salaryMul: 1.05, from: who, beat: !!life(state).job });
   if (!offer) return;
-  log(state, `📞 ${who} meldet sich: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. „Mit Ihrer Erfahrung in der Branche sind Sie genau richtig.“${life(state).job ? ` Das wären ${Math.round((offer.salary / life(state).job!.salary - 1) * 100)} % mehr als jetzt.` : ''}`, age);
+  log(state, tr`📞 ${who} meldet sich: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. „Mit Ihrer Erfahrung in der Branche sind Sie genau richtig.“${life(state).job ? tr` Das wären ${Math.round((offer.salary / life(state).job!.salary - 1) * 100)} % mehr als jetzt.` : ''}`, age);
 }

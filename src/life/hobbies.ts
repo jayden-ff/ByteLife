@@ -4,6 +4,7 @@ import { people } from './people';
 import type { LifeContent } from './types';
 import { addStat, clone, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { tr } from '../i18n';
 
 /*
  * Hobbys: höchstens drei gleichzeitig. Üben (einmal pro Jahr und Hobby) steigert Können und Werte.
@@ -55,10 +56,10 @@ export function hobbyOptions(state: GameState, content: LifeContent) {
     let reason: string | undefined;
     if (own) reason = undefined;
     else if (ch.age < h.minAge) reason = `Ab ${h.minAge}.`;
-    else if (mine.length >= MAX_HOBBIES) reason = `Höchstens ${MAX_HOBBIES} Hobbys.`;
-    else if (poor && h.cost > 300) reason = 'Zu teuer für deine Familie.';
-    else if (ch.age >= 18 && ch.money < world.localPrice(state, h.cost)) reason = 'Zu teuer.';
-    else if (hasFlag(state, 'inHaft')) reason = 'Nicht in Haft.';
+    else if (mine.length >= MAX_HOBBIES) reason = tr`Höchstens ${MAX_HOBBIES} Hobbys.`;
+    else if (poor && h.cost > 300) reason = tr`Zu teuer für deine Familie.`;
+    else if (ch.age >= 18 && ch.money < world.localPrice(state, h.cost)) reason = tr`Zu teuer.`;
+    else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
     return { hobby: h, own, eligible: !own && !reason, reason, cost: world.localPrice(state, h.cost) };
   });
 }
@@ -66,11 +67,11 @@ export function hobbyOptions(state: GameState, content: LifeContent) {
 export function startHobby(state: GameState, content: LifeContent, id: string) {
   const opt = hobbyOptions(state, content).find((o) => o.hobby.id === id);
   if (!opt) throw new Error(`Unbekanntes Hobby "${id}".`);
-  if (!opt.eligible) return { state, success: false, text: opt.reason ?? 'Schon dabei.' };
+  if (!opt.eligible) return { state, success: false, text: opt.reason ?? tr`Schon dabei.` };
   const next = clone(state);
   hobbies(next).push({ id, skill: 5, sinceAge: next.character.age, cost: opt.cost });
   syncFlags(next, content);
-  const text = `${opt.hobby.emoji} Neues Hobby: ${opt.hobby.name}.`;
+  const text = tr`${opt.hobby.emoji} Neues Hobby: ${opt.hobby.name}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -81,7 +82,7 @@ export function stopHobby(state: GameState, content: LifeContent, id: string): G
   const def = content.hobbies.find((h) => h.id === id);
   l.hobbies = hobbies(next).filter((h) => h.id !== id);
   syncFlags(next, content);
-  if (def) log(next, `Du hörst mit ${def.name} auf.`);
+  if (def) log(next, tr`Du hörst mit ${def.name} auf.`);
   return next;
 }
 
@@ -89,7 +90,7 @@ export function practiceHobby(state: GameState, content: LifeContent, id: string
   const own = hobbies(state).find((h) => h.id === id);
   const def = content.hobbies.find((h) => h.id === id);
   if (!own || !def) throw new Error('Dieses Hobby hast du nicht.');
-  if (own.practiced) return { state, success: false, text: 'Dieses Jahr schon geübt.' };
+  if (own.practiced) return { state, success: false, text: tr`Dieses Jahr schon geübt.` };
   const next = clone(state);
   const h = hobbies(next).find((x) => x.id === id)!;
   h.practiced = true;
@@ -97,7 +98,7 @@ export function practiceHobby(state: GameState, content: LifeContent, id: string
     const gain = rng.int(4, 10) + Math.round(next.character.stats.smarts / 30);
     h.skill = clampStat(h.skill + gain);
     for (const [k, v] of Object.entries(def.stats) as [StatKey, number][]) addStat(next, k, v > 0 ? rng.int(1, v) : v);
-    return h.skill >= 70 ? `${def.emoji} ${def.name}: Du gehörst zu den Besten (Können ${h.skill}).` : `${def.emoji} ${def.name} geübt (Können ${h.skill}).`;
+    return h.skill >= 70 ? tr`${def.emoji} ${def.name}: Du gehörst zu den Besten (Können ${h.skill}).` : tr`${def.emoji} ${def.name} geübt (Können ${h.skill}).`;
   });
   syncFlags(next, content);
   log(next, text);

@@ -6,6 +6,7 @@ import { yearMarket } from './market';
 import { yearPrompts } from './prompts';
 import type { LifeContent } from './types';
 import { formatMoney, log } from './util';
+import { tr } from '../i18n';
 
 /**
  * Geld im Jahreslauf, in dieser Reihenfolge: Börse bewegt sich, Firma macht Gewinn oder Verlust,
@@ -39,5 +40,5 @@ export function coverShortfall(state: GameState, content: LifeContent, age: numb
     const need = Math.ceil(-state.character.money * 1.35);
     sold += sellFrom(state, h.id, Math.min(h.value, need)).take;
   }
-  if (sold > 0) log(state, `💳 Das Konto war im Minus. Du verkaufst Anlagen für ${formatMoney(sold, state)}.`, age);
+  if (sold > 0) log(state, tr`💳 Das Konto war im Minus. Du verkaufst Anlagen für ${formatMoney(sold, state)}.`, age);
 }

@@ -2,6 +2,7 @@ import { applyEffects, clampStat, kill } from './effects';
 import { availableChoiceIndexes, conditionContext, drawEvent, formatText, isEligible, pickOutcome, type EventCatalog } from './events';
 import { Rng, randomSeed } from './rng';
 import { STAT_KEYS, type Character, type GameEvent, type GameState, type Outcome, type Stats } from './types';
+import { tr } from '../i18n';
 
 /** Höchstalter: wer es erreicht, stirbt sicher. Annahme, kann angepasst werden. */
 export const MAX_AGE = 120;
@@ -20,14 +21,14 @@ export function newLife(options: NewLifeOptions = {}): GameState {
   const stats = Object.fromEntries(STAT_KEYS.map((k) => [k, rng.int(10, 90)])) as Stats;
   stats.happiness = rng.int(50, 100);
   const character: Character = {
-    firstName: options.firstName ?? 'Alex',
-    lastName: options.lastName ?? 'Muster',
+    firstName: options.firstName ?? tr`Alex`,
+    lastName: options.lastName ?? tr`Muster`,
     age: 0,
     alive: true,
     stats,
     money: 0,
     flags: [],
-    log: [{ age: 0, text: 'Du wurdest geboren.' }],
+    log: [{ age: 0, text: tr`Du wurdest geboren.` }],
   };
   return { version: 1, seed, rngState: rng.state, character, seenEvents: [], pendingEvent: null, extra: {} };
 }
@@ -105,9 +106,9 @@ export function ageUp(state: GameState, catalog: EventCatalog): TurnResult {
   ch.age += 1;
   naturalDrift(ch, rng);
 
-  if (ch.stats.health <= 0) kill(ch, 'gesundheitliche Gründe');
-  else if (ch.age >= MAX_AGE) kill(ch, 'Altersschwäche');
-  else if (rng.chance(deathChance(ch.age, ch.stats.health))) kill(ch, 'natürliche Ursachen');
+  if (ch.stats.health <= 0) kill(ch, tr`gesundheitliche Gründe`);
+  else if (ch.age >= MAX_AGE) kill(ch, tr`Altersschwäche`);
+  else if (rng.chance(deathChance(ch.age, ch.stats.health))) kill(ch, tr`natürliche Ursachen`);
 
   let event: GameEvent | null = null;
   let outcome: Outcome | null = null;
@@ -131,7 +132,7 @@ export function ageUp(state: GameState, catalog: EventCatalog): TurnResult {
     }
   }
 
-  if (!ch.alive) ch.log.push({ age: ch.age, text: `Du bist gestorben (${ch.causeOfDeath}).` });
+  if (!ch.alive) ch.log.push({ age: ch.age, text: tr`Du bist gestorben (${ch.causeOfDeath}).` });
   next.rngState = rng.state;
   return { state: next, event, outcome };
 }
@@ -154,7 +155,7 @@ export function choose(state: GameState, catalog: EventCatalog, choice: string |
   const outcome = pickOutcome(event.choices[index].outcomes, rng);
   applyEffects(next, outcome?.effects, rng, catalog.effectHandlers);
   logOutcome(next, catalog, event, outcome);
-  if (!ch.alive) ch.log.push({ age: ch.age, text: `Du bist gestorben (${ch.causeOfDeath}).` });
+  if (!ch.alive) ch.log.push({ age: ch.age, text: tr`Du bist gestorben (${ch.causeOfDeath}).` });
 
   next.pendingEvent = null;
   next.rngState = rng.state;

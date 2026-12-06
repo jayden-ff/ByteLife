@@ -17,6 +17,7 @@ import {
   WORK_MIN_AGE,
   workHard, formatMoney, branchExperience } from '../../../life';
 import { useT } from '../../../i18n/useT';
+import { tr } from '../../../i18n';
 
 /** Job, Aufstieg, Nebenjob und Bewerbungen. */
 export function CareerTab({ game }: { game: Game }) {
@@ -54,25 +55,25 @@ export function CareerTab({ game }: { game: Game }) {
     <>
       {job && (
         <section className="activity-section">
-          <h3 className="section-title">💼 Dein Job</h3>
+          <h3 className="section-title">{tr`💼 Dein Job`}</h3>
           <div className="person">
             <div className="person-head">
               <span className="job-emoji" aria-hidden="true">{employer?.emoji ?? def?.emoji ?? '💼'}</span>
               <span className="job-info">
                 <span className="job-title">{job.title}</span>
                 <span className="muted small">
-                  {job.employer ?? def?.title ?? ''} · {formatMoney(job.salary, state)} brutto · seit {age - job.sinceAge} J.
+                  {job.employer ?? def?.title ?? ''} · {formatMoney(job.salary, state)} {tr`brutto · seit`} {age - job.sinceAge} {tr`J.`}
                 </span>
                 {def && def.levels.length > 1 && (
-                  <span className="muted small">Stufe {(job.level ?? 0) + 1} von {def.levels.length}{ready && !ready.ok ? ` · ${ready.reason}` : ready?.ok ? ' · bereit für mehr' : ''}</span>
+                  <span className="muted small">{tr`Stufe`} {(job.level ?? 0) + 1} {tr`von`} {def.levels.length}{ready && !ready.ok ? ` · ${ready.reason}` : ready?.ok ? tr` · bereit für mehr` : ''}</span>
                 )}
-                <span className="bond" aria-label={`Leistung ${job.performance} von 100`}><span style={{ transform: `scaleX(${job.performance / 100})` }} /></span>
+                <span className="bond" aria-label={tr`Leistung ${job.performance} von 100`}><span style={{ transform: `scaleX(${job.performance / 100})` }} /></span>
               </span>
             </div>
             <div className="chip-row">
-              <button type="button" className="btn btn-secondary btn-small" disabled={done('job:hart')} onClick={() => game.run(workHard)}>💪 Reinhängen</button>
-              <button type="button" className="btn btn-secondary btn-small" disabled={done('job:gehalt')} onClick={() => game.run((s) => openRaiseTalk(s, content))}>💶 Gehaltsgespräch</button>
-              <button type="button" className="btn btn-secondary btn-small" disabled={atTop || done('job:befoerderung')} onClick={() => game.run((s) => askForPromotion(s, content))}>📈 Beförderung</button>
+              <button type="button" className="btn btn-secondary btn-small" disabled={done('job:hart')} onClick={() => game.run(workHard)}>{tr`💪 Reinhängen`}</button>
+              <button type="button" className="btn btn-secondary btn-small" disabled={done('job:gehalt')} onClick={() => game.run((s) => openRaiseTalk(s, content))}>{tr`💶 Gehaltsgespräch`}</button>
+              <button type="button" className="btn btn-secondary btn-small" disabled={atTop || done('job:befoerderung')} onClick={() => game.run((s) => askForPromotion(s, content))}>{tr`📈 Beförderung`}</button>
               <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={game.quitJob}>{t('action.quitJob')}</button>
             </div>
           </div>
@@ -81,7 +82,7 @@ export function CareerTab({ game }: { game: Game }) {
 
       {pending.length > 0 && (
         <section className="activity-section">
-          <h3 className="section-title">📬 Jobangebote</h3>
+          <h3 className="section-title">{tr`📬 Jobangebote`}</h3>
           <ul className="job-list">
             {pending.map((o) => {
               const jd = jobDef(content, o.jobId);
@@ -91,13 +92,13 @@ export function CareerTab({ game }: { game: Game }) {
                     <span className="job-emoji" aria-hidden="true">{jd?.emoji ?? '💼'}</span>
                     <span className="job-info">
                       <span className="job-title">{o.title}</span>
-                      <span className="muted small">{o.employer ?? jd?.title} · {formatMoney(o.salary, state)} brutto</span>
-                      <span className="muted small">{o.from ? `Über ${o.from}` : 'Angebot'} · gilt bis {o.untilAge} · ohne Bewerbungsgespräch</span>
+                      <span className="muted small">{o.employer ?? jd?.title} · {formatMoney(o.salary, state)} {tr`brutto`}</span>
+                      <span className="muted small">{o.from ? tr`Über ${o.from}` : tr`Angebot`} {tr`· gilt bis`} {o.untilAge} {tr`· ohne Bewerbungsgespräch`}</span>
                     </span>
                   </div>
                   <div className="chip-row">
-                    <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => acceptOffer(s, content, o.id))}>✅ Annehmen</button>
-                    <button type="button" className="btn btn-ghost btn-small" onClick={() => game.apply((s) => declineOffer(s, o.id))}>Ablehnen</button>
+                    <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => acceptOffer(s, content, o.id))}>{tr`✅ Annehmen`}</button>
+                    <button type="button" className="btn btn-ghost btn-small" onClick={() => game.apply((s) => declineOffer(s, o.id))}>{tr`Ablehnen`}</button>
                   </div>
                 </li>
               );
@@ -109,7 +110,7 @@ export function CareerTab({ game }: { game: Game }) {
       {canRetire(state) && (
         <section className="activity-section">
           <div className="row">
-            <span>🏖️ Du kannst in Rente gehen{age < 67 ? ' (mit Abschlag)' : ''}.</span>
+            <span>{tr`🏖️ Du kannst in Rente gehen`}{age < 67 ? tr` (mit Abschlag)` : ''}.</span>
             <button type="button" className="btn btn-ghost" onClick={game.retire}>{t('action.retire')}</button>
           </div>
         </section>
@@ -117,11 +118,11 @@ export function CareerTab({ game }: { game: Game }) {
 
       {(l.sideJob || sideJobs.length > 0) && (
         <section className="activity-section">
-          <h3 className="section-title">🧃 Nebenjob</h3>
+          <h3 className="section-title">{tr`🧃 Nebenjob`}</h3>
           {l.sideJob && (
             <div className="row">
-              <span>{l.sideJob.title} · {formatMoney(l.sideJob.salary, state)} im Jahr</span>
-              <button type="button" className="btn btn-ghost btn-danger" onClick={() => game.apply(quitSideJob)}>Aufhören</button>
+              <span>{l.sideJob.title} · {formatMoney(l.sideJob.salary, state)} {tr`im Jahr`}</span>
+              <button type="button" className="btn btn-ghost btn-danger" onClick={() => game.apply(quitSideJob)}>{tr`Aufhören`}</button>
             </div>
           )}
           {!l.sideJob && (
@@ -137,18 +138,18 @@ export function CareerTab({ game }: { game: Game }) {
       )}
 
       <section className="activity-section">
-        <h3 className="section-title">📨 Bewerben</h3>
+        <h3 className="section-title">{tr`📨 Bewerben`}</h3>
         {age < WORK_MIN_AGE ? (
           <p className="muted small">{t('label.noJobsYet')}</p>
         ) : (
           <>
-            <div className="tabs job-cats" role="tablist" aria-label="Berufsfelder">
+            <div className="tabs job-cats" role="tablist" aria-label={tr`Berufsfelder`}>
               <button type="button" role="tab" aria-selected={cat === 'passend'} className={`btn tab${cat === 'passend' ? ' is-active' : ''}`} onClick={() => setCat('passend')}>
-                ✅ Passt ({eligible.length})
+                {tr`✅ Passt (`}{eligible.length})
               </button>
               {branchList.length > 0 && (
                 <button type="button" role="tab" aria-selected={cat === 'branche'} className={`btn tab${cat === 'branche' ? ' is-active' : ''}`} onClick={() => setCat('branche')}>
-                  ⭐ Deine Branche <span className="tab-count">{branchList.filter((o) => o.eligible).length}/{branchList.length}</span>
+                  {tr`⭐ Deine Branche`} <span className="tab-count">{branchList.filter((o) => o.eligible).length}/{branchList.length}</span>
                 </button>
               )}
               {categories.map((c) => (
@@ -165,19 +166,19 @@ export function CareerTab({ game }: { game: Game }) {
                     <span className="job-title">{title}</span>
                     <span className="muted small">
                       {j.title} · {formatMoney(salary, state)}
-                      {j.levels.length > 1 ? ` · bis ${formatMoney(levelSalary(state, j, j.levels.length - 1), state)}` : ''}
-                      {j.talent ? ' · Talent' : ''}
+                      {j.levels.length > 1 ? tr` · bis ${formatMoney(levelSalary(state, j, j.levels.length - 1), state)}` : ''}
+                      {j.talent ? tr` · Talent` : ''}
                     </span>
                     {ok && (Math.abs(eduBonus ?? 0) >= 0.02 || Math.abs(switchBonus ?? 0) >= 0.02 || fastTrack) && (
                       <span className="muted small job-perks">
-                        {Math.abs(eduBonus ?? 0) >= 0.02 && <span className={`scene-badge ${eduBonus! > 0 ? 'is-good' : 'is-bad'}`} title="Bildungsbonus: Abschluss, Hochschule, Note">🎓 {eduBonus! > 0 ? '+' : ''}{Math.round(eduBonus! * 100)} %</span>}
-                        {Math.abs(switchBonus ?? 0) >= 0.02 && <span className={`scene-badge ${switchBonus! > 0 ? 'is-good' : 'is-bad'}`}>🔁 {switchBonus! > 0 ? '+' : ''}{Math.round(switchBonus! * 100)} % zu jetzt</span>}
-                        {fastTrack && <span className="scene-badge is-good">🚀 Fast Track</span>}
+                        {Math.abs(eduBonus ?? 0) >= 0.02 && <span className={`scene-badge ${eduBonus! > 0 ? 'is-good' : 'is-bad'}`} title={tr`Bildungsbonus: Abschluss, Hochschule, Note`}>🎓 {eduBonus! > 0 ? '+' : ''}{Math.round(eduBonus! * 100)} %</span>}
+                        {Math.abs(switchBonus ?? 0) >= 0.02 && <span className={`scene-badge ${switchBonus! > 0 ? 'is-good' : 'is-bad'}`}>🔁 {switchBonus! > 0 ? '+' : ''}{Math.round(switchBonus! * 100)} {tr`% zu jetzt`}</span>}
+                        {fastTrack && <span className="scene-badge is-good">{tr`🚀 Fast Track`}</span>}
                       </span>
                     )}
-                    {branchYears.has(j.sector) && <span className="muted small">⭐ {Math.round(branchYears.get(j.sector)!)} J. Erfahrung in der Branche{branches.find((b) => b.sector === j.sector)?.founder ? ' (auch als Chef)' : ''}</span>}
+                    {branchYears.has(j.sector) && <span className="muted small">⭐ {Math.round(branchYears.get(j.sector)!)} {tr`J. Erfahrung in der Branche`}{branches.find((b) => b.sector === j.sector)?.founder ? tr` (auch als Chef)` : ''}</span>}
                     {ok ? (
-                      <span className="muted small"><span className={`scene-badge ${chance >= 0.6 ? 'is-good' : chance >= 0.3 ? 'is-mid' : 'is-bad'}`}>🎲 {Math.round(chance * 100)} %</span> Chance, mit Gespräch</span>
+                      <span className="muted small"><span className={`scene-badge ${chance >= 0.6 ? 'is-good' : chance >= 0.3 ? 'is-mid' : 'is-bad'}`}>🎲 {Math.round(chance * 100)} %</span> {tr`Chance, mit Gespräch`}</span>
                     ) : (
                       <span className="muted small">🔒 {reason}</span>
                     )}
@@ -188,10 +189,10 @@ export function CareerTab({ game }: { game: Game }) {
                 </li>
               ))}
             </ul>
-            {job && <p className="muted small">{job.performance >= 60 ? '🔁 Deine Leistung ist gut: Ein Wechsel bringt dir eine Prämie obendrauf, und Kontakte, Alumni und Headhunter wollen dich abwerben.' : '🔁 Mit Leistung ab 60 bringt ein Wechsel eine Prämie, und andere Firmen versuchen dich abzuwerben.'}</p>}
-            {cat === 'branche' && <p className="muted small">Erfahrung aus Jobs und eigenen Firmen zählt bei der Bewerbung: bessere Chance und höhere Einstiegsstufe. Headhunter aus diesen Branchen melden sich ab und zu.</p>}
-            {shown.length === 0 && <p className="muted small">{cat === 'passend' ? 'Gerade passt kein Job. Schau in die Berufsfelder: Dort steht, was dir noch fehlt.' : 'In diesem Feld gibt es nichts.'}</p>}
-            <p className="muted small">Die Chance gilt bei einem durchschnittlichen Gespräch. Gute Antworten im Bewerbungsgespräch heben sie deutlich.</p>
+            {job && <p className="muted small">{job.performance >= 60 ? tr`🔁 Deine Leistung ist gut: Ein Wechsel bringt dir eine Prämie obendrauf, und Kontakte, Alumni und Headhunter wollen dich abwerben.` : tr`🔁 Mit Leistung ab 60 bringt ein Wechsel eine Prämie, und andere Firmen versuchen dich abzuwerben.`}</p>}
+            {cat === 'branche' && <p className="muted small">{tr`Erfahrung aus Jobs und eigenen Firmen zählt bei der Bewerbung: bessere Chance und höhere Einstiegsstufe. Headhunter aus diesen Branchen melden sich ab und zu.`}</p>}
+            {shown.length === 0 && <p className="muted small">{cat === 'passend' ? tr`Gerade passt kein Job. Schau in die Berufsfelder: Dort steht, was dir noch fehlt.` : tr`In diesem Feld gibt es nichts.`}</p>}
+            <p className="muted small">{tr`Die Chance gilt bei einem durchschnittlichen Gespräch. Gute Antworten im Bewerbungsgespräch heben sie deutlich.`}</p>
           </>
         )}
       </section>

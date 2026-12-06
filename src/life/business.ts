@@ -6,6 +6,7 @@ import type { LifeContent } from './types';
 import { clamp, formatMoney, hasFlag, life, log } from './util';
 import { jobDef } from './career';
 import { meetsQualification, world } from './world';
+import { tr } from '../i18n';
 
 /*
  * Eigene Firma: Kern-Modell. Daten: content/de/business.json (Firmenarten, Runden, Rollen), Beträge in deutschen Euro.
@@ -256,23 +257,23 @@ export function localFactors(state: GameState): { k: number; kw: number } {
 }
 
 export const FOCUS: Record<Focus, { label: string; emoji: string; hint: string; quality: number; growth: number; morale: number; cost: number; brand: number }> = {
-  ausgewogen: { label: 'Ausgewogen', emoji: '⚖️', hint: 'Von allem etwas.', quality: 1, growth: 1, morale: 0, cost: 1, brand: 0 },
-  wachstum: { label: 'Wachstum', emoji: '🚀', hint: 'Mehr Kundschaft, mehr Personal vorab. Qualität leidet etwas.', quality: -1.5, growth: 1.5, morale: -3, cost: 1.04, brand: 2 },
-  qualitaet: { label: 'Qualität', emoji: '💎', hint: 'Besseres Angebot, kostet etwas mehr.', quality: 4, growth: 0.8, morale: 4, cost: 1.04, brand: 0 },
-  effizienz: { label: 'Sparen', emoji: '✂️', hint: 'Weniger Kosten, das Team murrt.', quality: -2, growth: 0.5, morale: -8, cost: 0.92, brand: -1 },
+  ausgewogen: { label: tr`Ausgewogen`, emoji: '⚖️', hint: tr`Von allem etwas.`, quality: 1, growth: 1, morale: 0, cost: 1, brand: 0 },
+  wachstum: { label: tr`Wachstum`, emoji: '🚀', hint: tr`Mehr Kundschaft, mehr Personal vorab. Qualität leidet etwas.`, quality: -1.5, growth: 1.5, morale: -3, cost: 1.04, brand: 2 },
+  qualitaet: { label: tr`Qualität`, emoji: '💎', hint: tr`Besseres Angebot, kostet etwas mehr.`, quality: 4, growth: 0.8, morale: 4, cost: 1.04, brand: 0 },
+  effizienz: { label: tr`Sparen`, emoji: '✂️', hint: tr`Weniger Kosten, das Team murrt.`, quality: -2, growth: 0.5, morale: -8, cost: 0.92, brand: -1 },
 };
 
 export const PRICE: Record<Price, { label: string; emoji: string; factor: number }> = {
-  guenstig: { label: 'Günstig', emoji: '🏷️', factor: 0.85 },
-  normal: { label: 'Normal', emoji: '🙂', factor: 1 },
-  premium: { label: 'Premium', emoji: '💎', factor: 1.22 },
+  guenstig: { label: tr`Günstig`, emoji: '🏷️', factor: 0.85 },
+  normal: { label: tr`Normal`, emoji: '🙂', factor: 1 },
+  premium: { label: tr`Premium`, emoji: '💎', factor: 1.22 },
 };
 
 export const OWNER_PAY: Record<OwnerPay, { label: string; factor: number }> = {
-  keins: { label: 'Kein Gehalt', factor: 0 },
-  wenig: { label: 'Wenig', factor: 0.6 },
-  normal: { label: 'Normal', factor: 1.2 },
-  hoch: { label: 'Hoch', factor: 2.2 },
+  keins: { label: tr`Kein Gehalt`, factor: 0 },
+  wenig: { label: tr`Wenig`, factor: 0.6 },
+  normal: { label: tr`Normal`, factor: 1.2 },
+  hoch: { label: tr`Hoch`, factor: 2.2 },
 };
 
 export const MARKETING_STEPS = [0, 0.03, 0.08, 0.15];
@@ -694,10 +695,10 @@ export function rollFit(def: BusinessDef, rng: Rng): number {
 
 export function fitLabel(fit: number, scalable?: boolean): { label: string; emoji: string } {
   const f = scalable ? fit / 0.6 : fit;
-  if (f < 0.75) return { label: 'Schwach', emoji: '🥶' };
-  if (f < 1.1) return { label: 'Ordentlich', emoji: '🙂' };
-  if (f < 1.5) return { label: 'Gut', emoji: '😃' };
-  return { label: 'Begeistert', emoji: '🤩' };
+  if (f < 0.75) return { label: tr`Schwach`, emoji: '🥶' };
+  if (f < 1.1) return { label: tr`Ordentlich`, emoji: '🙂' };
+  if (f < 1.5) return { label: tr`Gut`, emoji: '😃' };
+  return { label: tr`Begeistert`, emoji: '🤩' };
 }
 
 /** Chance, nach `years` Jahren noch im Geschäft zu sein, mit Standardplan. Simuliert mit simulateYear(). */
@@ -730,11 +731,11 @@ export function capitalOptions(state: GameState, def: BusinessDef): CapitalOptio
   const money = Math.max(0, state.character.money);
   const loanMax = cost;
   return [
-    { id: 'knapp', label: 'Knapp', own: cost, loan: 0 },
-    { id: 'solide', label: 'Solide', own: Math.round(cost * 1.6), loan: 0 },
-    { id: 'gross', label: 'Mit Polster', own: Math.round(cost * 2.5), loan: 0 },
+    { id: 'knapp', label: tr`Knapp`, own: cost, loan: 0 },
+    { id: 'solide', label: tr`Solide`, own: Math.round(cost * 1.6), loan: 0 },
+    { id: 'gross', label: tr`Mit Polster`, own: Math.round(cost * 2.5), loan: 0 },
     // Mit Gründerkredit: Wer nicht genug hat, leiht bis zu den Startkosten.
-    ...(money < cost && money >= cost * 0.3 ? [{ id: 'knapp' as const, label: 'Mit Gründerkredit', own: Math.round(money), loan: Math.min(loanMax, Math.round(cost * 1.3 - money)) }] : []),
+    ...(money < cost && money >= cost * 0.3 ? [{ id: 'knapp' as const, label: tr`Mit Gründerkredit`, own: Math.round(money), loan: Math.min(loanMax, Math.round(cost * 1.3 - money)) }] : []),
   ];
 }
 
@@ -746,13 +747,13 @@ export function businessOffers(state: GameState, content: LifeContent): Business
     const cost = Math.round(def.startCost * k);
     let reason: string | undefined;
     if (ch.age < 18) reason = 'Ab 18.';
-    else if (hasFlag(state, 'inHaft')) reason = 'Nicht in Haft.';
-    else if (own) reason = 'Du hast schon eine Firma.';
-    else if (def.minSmarts && ch.stats.smarts < def.minSmarts) reason = `Braucht mehr Köpfchen (Intelligenz ${def.minSmarts}).`;
-    else if (def.qualificationsAny && !meetsQualification(state, { qualificationsAny: def.qualificationsAny })) reason = 'Braucht einen passenden Abschluss.';
-    else if (def.flagsAll && !def.flagsAll.every((f) => ch.flags.includes(f))) reason = def.flagsAll.includes('fuehrerschein') ? 'Braucht einen Führerschein.' : 'Voraussetzung fehlt.';
+    else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
+    else if (own) reason = tr`Du hast schon eine Firma.`;
+    else if (def.minSmarts && ch.stats.smarts < def.minSmarts) reason = tr`Braucht mehr Köpfchen (Intelligenz ${def.minSmarts}).`;
+    else if (def.qualificationsAny && !meetsQualification(state, { qualificationsAny: def.qualificationsAny })) reason = tr`Braucht einen passenden Abschluss.`;
+    else if (def.flagsAll && !def.flagsAll.every((f) => ch.flags.includes(f))) reason = def.flagsAll.includes('fuehrerschein') ? tr`Braucht einen Führerschein.` : tr`Voraussetzung fehlt.`;
     const raw = capitalOptions(state, def).map((o) => ({ ...o, affordable: ch.money >= o.own, survival: 0 }));
-    if (!reason && !raw.some((o) => o.affordable)) reason = `Du brauchst ${formatMoney(cost, state)} Startkapital (oder ein Drittel davon für einen Gründerkredit).`;
+    if (!reason && !raw.some((o) => o.affordable)) reason = tr`Du brauchst ${formatMoney(cost, state)} Startkapital (oder ein Drittel davon für einen Gründerkredit).`;
     // Chancen nur für das, was man auch wählen kann (spart Rechenzeit).
     const options = raw.map((o) => (reason || !o.affordable ? o : { ...o, survival: survivalChance(state, def, 5, 120, o.own, o.loan, content) }));
     const first = options.find((o) => o.affordable && o.survival > 0) ?? options[0];

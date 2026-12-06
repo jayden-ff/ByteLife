@@ -2,6 +2,7 @@ import type { GameState, Rng } from '../core';
 import { registerHouseholdCost } from './hooks';
 import { addStat, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { tr } from '../i18n';
 
 /*
  * Glücksspiel mit echten Gewinnwahrscheinlichkeiten (die Bank gewinnt auf Dauer):
@@ -17,13 +18,13 @@ import { world } from './world';
 export type Game = 'lotto' | 'roulette_farbe' | 'roulette_zahl' | 'blackjack' | 'automat' | 'wette_favorit' | 'wette_aussenseiter';
 
 export const GAMES: { id: Game; label: string; emoji: string; minAge: number; fixedStake?: number }[] = [
-  { id: 'lotto', label: 'Lotto (8 Tipps)', emoji: '🎱', minAge: 18, fixedStake: 10 },
-  { id: 'roulette_farbe', label: 'Roulette: Rot', emoji: '🔴', minAge: 18 },
-  { id: 'roulette_zahl', label: 'Roulette: Glückszahl', emoji: '🎯', minAge: 18 },
-  { id: 'blackjack', label: 'Blackjack', emoji: '🃏', minAge: 18 },
-  { id: 'automat', label: 'Spielautomat', emoji: '🎰', minAge: 18 },
-  { id: 'wette_favorit', label: 'Sportwette: Favorit', emoji: '⚽', minAge: 18 },
-  { id: 'wette_aussenseiter', label: 'Sportwette: Außenseiter', emoji: '🐎', minAge: 18 },
+  { id: 'lotto', label: tr`Lotto (8 Tipps)`, emoji: '🎱', minAge: 18, fixedStake: 10 },
+  { id: 'roulette_farbe', label: tr`Roulette: Rot`, emoji: '🔴', minAge: 18 },
+  { id: 'roulette_zahl', label: tr`Roulette: Glückszahl`, emoji: '🎯', minAge: 18 },
+  { id: 'blackjack', label: tr`Blackjack`, emoji: '🃏', minAge: 18 },
+  { id: 'automat', label: tr`Spielautomat`, emoji: '🎰', minAge: 18 },
+  { id: 'wette_favorit', label: tr`Sportwette: Favorit`, emoji: '⚽', minAge: 18 },
+  { id: 'wette_aussenseiter', label: tr`Sportwette: Außenseiter`, emoji: '🐎', minAge: 18 },
 ];
 
 export const MAX_GAMES_PER_YEAR = 3;
@@ -80,12 +81,12 @@ export function gamble(state: GameState, game: Game, stake: number): { state: Ga
   const def = GAMES.find((g) => g.id === game);
   if (!def) throw new Error(`Unbekanntes Spiel "${game}".`);
   const ch = state.character;
-  if (ch.age < def.minAge) return { state, success: false, text: `Glücksspiel erst ab ${def.minAge}.` };
-  if (hasFlag(state, 'inHaft')) return { state, success: false, text: 'Nicht im Gefängnis.' };
-  if (gamesLeft(state) <= 0) return { state, success: false, text: 'Für dieses Jahr hast du genug gespielt.' };
+  if (ch.age < def.minAge) return { state, success: false, text: tr`Glücksspiel erst ab ${def.minAge}.` };
+  if (hasFlag(state, 'inHaft')) return { state, success: false, text: tr`Nicht im Gefängnis.` };
+  if (gamesLeft(state) <= 0) return { state, success: false, text: tr`Für dieses Jahr hast du genug gespielt.` };
   const amount = def.fixedStake ? world.localPrice(state, def.fixedStake) : Math.round(stake);
-  if (amount <= 0) return { state, success: false, text: 'Einsatz fehlt.' };
-  if (ch.money < amount) return { state, success: false, text: 'So viel Geld hast du nicht.' };
+  if (amount <= 0) return { state, success: false, text: tr`Einsatz fehlt.` };
+  if (ch.money < amount) return { state, success: false, text: tr`So viel Geld hast du nicht.` };
 
   const next = clone(state);
   const l = life(next);
@@ -99,18 +100,18 @@ export function gamble(state: GameState, game: Game, stake: number): { state: Ga
   if (won > amount * 20) {
     addStat(next, 'happiness', 20);
     setFlag(next, 'lottogewinn', true);
-    text = `${def.emoji} JACKPOT! Du gewinnst ${formatMoney(won, next)}.`;
+    text = tr`${def.emoji} JACKPOT! Du gewinnst ${formatMoney(won, next)}.`;
   } else if (won > amount) {
     addStat(next, 'happiness', 4);
-    text = `${def.emoji} Gewonnen: ${formatMoney(won, next)}.`;
-  } else if (won > 0) text = `${def.emoji} Ein kleiner Gewinn: ${formatMoney(won, next)}.`;
+    text = tr`${def.emoji} Gewonnen: ${formatMoney(won, next)}.`;
+  } else if (won > 0) text = tr`${def.emoji} Ein kleiner Gewinn: ${formatMoney(won, next)}.`;
   else {
     addStat(next, 'happiness', -2);
-    text = `${def.emoji} Verloren: ${formatMoney(amount, next)}.`;
+    text = tr`${def.emoji} Verloren: ${formatMoney(amount, next)}.`;
   }
   if (vars.spiel >= 8 && !hasFlag(next, 'spielsucht')) {
     setFlag(next, 'spielsucht', true);
-    text += ' Du merkst, dass du nicht mehr aufhören kannst.';
+    text += tr` Du merkst, dass du nicht mehr aufhören kannst.`;
   }
   log(next, text);
   return { state: next, success: won > amount, text };
@@ -123,7 +124,7 @@ export function yearGambling(state: GameState, rng: Rng) {
   vars.spiel = Math.max(0, (vars.spiel ?? 0) - 2);
   if (hasFlag(state, 'spielsucht') && vars.spiel === 0 && rng.chance(0.35)) {
     setFlag(state, 'spielsucht', false);
-    log(state, 'Du hast die Spielsucht hinter dir gelassen.');
+    log(state, tr`Du hast die Spielsucht hinter dir gelassen.`);
   }
 }
 

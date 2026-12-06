@@ -7,6 +7,7 @@ import { world } from './world';
 import { afterSceneClosed, courtSceneChance, finishCourt, finishInterrogation, finishParole, interrogationChance, openTrialScene, paroleChance } from './justice';
 import { escaped } from './crime';
 import { closePitch } from './business-finance';
+import { tr } from '../i18n';
 
 /*
  * Szenen: kleine interaktive Situationen mit mehreren Fragen hintereinander, z. B. ein Bewerbungsgespräch.
@@ -189,20 +190,20 @@ export interface KindDef {
 
 const KINDS: Record<string, KindDef> = {
   pitch: {
-    label: 'Chance auf den Deal',
+    label: tr`Chance auf den Deal`,
     // Gleiche Formel wie pitchChance (business-finance.ts): Grundchance der Runde und Firmenbonus stehen im Kontext.
     chance: (_s, sc, perf) => clamp(ctxNum(sc, 'base') * (0.3 + 1.4 * perf) + ctxNum(sc, 'firmBonus') + ctxNum(sc, 'bonus'), 0.03, 0.95),
     finish: (state, content, sc, perf, rng) => closePitch(state, content, sc.ctx, perf, rng),
   },
   interview: {
-    label: 'Chance auf Zusage',
+    label: tr`Chance auf Zusage`,
     chance: (_s, sc, perf) => clamp(ctxNum(sc, 'base') * (0.3 + 1.4 * perf) + ctxNum(sc, 'bonus'), 0.02, 0.97),
     finish: (state, content, sc, perf, rng) => {
       const job = jobDef(content, String(sc.ctx.jobId));
       const p = KINDS.interview.chance(state, sc, perf);
       const where = sc.ctx.employer ? ` bei ${sc.ctx.employerEmoji ?? ''} ${sc.ctx.employer}`.replace('  ', ' ') : '';
       if (!job || !rng.chance(p)) {
-        const text = perf < 0.3 ? `Absage${where}. Das Gespräch war wohl nichts.` : perf < 0.6 ? `Absage${where}. Knapp daneben, sie haben sich für jemand anderen entschieden.` : `Absage${where}, obwohl es richtig gut lief. Pech gehabt.`;
+        const text = perf < 0.3 ? tr`Absage${where}. Das Gespräch war wohl nichts.` : perf < 0.6 ? tr`Absage${where}. Knapp daneben, sie haben sich für jemand anderen entschieden.` : tr`Absage${where}, obwohl es richtig gut lief. Pech gehabt.`;
         log(state, text);
         return { text, emoji: perf < 0.3 ? '🙈' : '📭', good: false };
       }
@@ -212,46 +213,46 @@ const KINDS: Record<string, KindDef> = {
     },
   },
   date: {
-    label: 'Chance auf ein zweites Date',
+    label: tr`Chance auf ein zweites Date`,
     chance: (s, sc, perf) => clamp(0.12 + 0.8 * perf + (s.character.stats.looks - 50) / 300 + ctxNum(sc, 'bonus'), 0.03, 0.95),
     finish: (state, _content, sc, perf, rng) => {
       const pd = people(state);
       const p = pd.list.find((x) => x.id === sc.ctx.personId);
-      if (!p) return { text: 'Das Date ist vorbei.', emoji: '🌙', good: false };
+      if (!p) return { text: tr`Das Date ist vorbei.`, emoji: '🌙', good: false };
       if (!rng.chance(KINDS.date.chance(state, sc, perf))) {
         pd.list = pd.list.filter((x) => x.id !== p.id);
-        const text = perf < 0.25 ? `${p.firstName} hat dich auf allen Kanälen blockiert.` : perf < 0.55 ? `${p.firstName} schreibt: „Du bist echt nett, aber …“` : `${p.firstName} zieht leider in eine andere Stadt. Schade, es hat gefunkt.`;
+        const text = perf < 0.25 ? tr`${p.firstName} hat dich auf allen Kanälen blockiert.` : perf < 0.55 ? tr`${p.firstName} schreibt: „Du bist echt nett, aber …“` : tr`${p.firstName} zieht leider in eine andere Stadt. Schade, es hat gefunkt.`;
         log(state, text);
         addStat(state, 'happiness', perf < 0.25 ? -4 : -1);
         return { text, emoji: perf < 0.25 ? '🚫' : '💨', good: false };
       }
       const current = partnerOf(state);
-      if (current && current.id !== p.id) return { text: 'Du bist ja schon vergeben.', emoji: '😬', good: false };
+      if (current && current.id !== p.id) return { text: tr`Du bist ja schon vergeben.`, emoji: '😬', good: false };
       p.role = 'partner';
       p.temp = false;
       p.bond = clamp(Math.round(45 + perf * 35), 0, 100);
       setFlag(state, 'inBeziehung', true);
       addStat(state, 'happiness', 8);
-      const text = `Es hat gefunkt! Du bist jetzt mit ${p.firstName} zusammen.`;
+      const text = tr`Es hat gefunkt! Du bist jetzt mit ${p.firstName} zusammen.`;
       log(state, text);
       return { text, emoji: '💘', good: true };
     },
   },
   raise: {
-    label: 'Chance auf mehr Gehalt',
+    label: tr`Chance auf mehr Gehalt`,
     chance: (state, sc, perf) => {
       const perfJob = life(state).job?.performance ?? 50;
       return clamp(0.1 + (perfJob - 50) / 60 + (perf - 0.5) * 0.8 + ctxNum(sc, 'bonus'), 0.03, 0.92);
     },
     finish: (state, _content, sc, perf, rng) => {
       const job = life(state).job;
-      if (!job) return { text: 'Das Gespräch ist vorbei.', emoji: '💼', good: false };
+      if (!job) return { text: tr`Das Gespräch ist vorbei.`, emoji: '💼', good: false };
       if (rng.chance(KINDS.raise.chance(state, sc, perf))) {
         const pct = Math.max(1, Math.round(2 + perf * 7 + ctxNum(sc, 'pct')));
         const before = job.salary;
         job.salary = Math.min(job.maxSalary ?? Infinity, Math.round(job.salary * (1 + pct / 100)));
         const real = Math.round(((job.salary - before) / before) * 100);
-        const text = real > 0 ? `Gehaltserhöhung um ${real} %! Neues Gehalt: ${formatMoney(job.salary, state)}.` : 'Ja, aber mehr gibt deine Stufe nicht her. Für mehr brauchst du eine Beförderung.';
+        const text = real > 0 ? tr`Gehaltserhöhung um ${real} %! Neues Gehalt: ${formatMoney(job.salary, state)}.` : tr`Ja, aber mehr gibt deine Stufe nicht her. Für mehr brauchst du eine Beförderung.`;
         if (ctxNum(sc, 'bonusPay') > 0) state.character.money += Math.round((job.salary * ctxNum(sc, 'bonusPay')) / 100);
         log(state, text);
         return { text, emoji: '💶', good: real > 0 };
@@ -259,89 +260,89 @@ const KINDS: Record<string, KindDef> = {
       job.performance = clamp(job.performance - 3, 0, 100);
       if (ctxNum(sc, 'bluff') > 0 && rng.chance(0.35)) {
         endJob(state, 'entlassen');
-        const text = '„Dann nehmen Sie das andere Angebot doch an.“ Du bist deinen Job los.';
+        const text = tr`„Dann nehmen Sie das andere Angebot doch an.“ Du bist deinen Job los.`;
         log(state, text);
         addStat(state, 'happiness', -8);
         return { text, emoji: '🚪', good: false };
       }
-      const text = perf < 0.3 ? 'Abgelehnt. Und die Stimmung im Büro ist jetzt eher frostig.' : 'Abgelehnt. „Nächstes Jahr reden wir nochmal.“';
+      const text = perf < 0.3 ? tr`Abgelehnt. Und die Stimmung im Büro ist jetzt eher frostig.` : tr`Abgelehnt. „Nächstes Jahr reden wir nochmal.“`;
       log(state, text);
       return { text, emoji: '🙅', good: false };
     },
   },
   court: {
-    label: 'Chance auf Freispruch',
+    label: tr`Chance auf Freispruch`,
     chance: (s, sc, perf) => courtSceneChance(s, sc, perf),
     finish: (state, content, sc, perf, rng) => finishCourt(state, content, sc, perf, rng),
   },
   verhoer: {
-    label: 'Chance, ohne Anklage freizukommen',
+    label: tr`Chance, ohne Anklage freizukommen`,
     chance: (s, sc, perf) => interrogationChance(s, sc, perf),
     finish: (state, content, sc, perf, rng) => finishInterrogation(state, content, sc, perf, rng),
   },
   anhoerung: {
-    label: 'Chance auf vorzeitige Entlassung',
+    label: tr`Chance auf vorzeitige Entlassung`,
     chance: (s, sc, perf) => paroleChance(s, sc, perf),
     finish: (state, content, sc, perf, rng) => finishParole(state, content, sc, perf, rng),
   },
   license: {
-    label: 'Chance zu bestehen',
+    label: tr`Chance zu bestehen`,
     chance: (_s, sc, perf) => clamp(0.08 + perf * 1.0 + ctxNum(sc, 'bonus'), 0.04, 0.97),
     finish: (state, _content, sc, perf, rng) => {
       if (rng.chance(KINDS.license.chance(state, sc, perf))) {
         setFlag(state, 'fuehrerschein', true);
         addStat(state, 'happiness', 6);
-        const text = `Bestanden! ${sc.ctx.speaker} überreicht dir den Führerschein. Ab jetzt bist du mobil.`;
+        const text = tr`Bestanden! ${sc.ctx.speaker} überreicht dir den Führerschein. Ab jetzt bist du mobil.`;
         log(state, text);
         return { text, emoji: '🚗', good: true };
       }
       addStat(state, 'happiness', -3);
-      const text = perf < 0.3 ? `Durchgefallen. ${sc.ctx.speaker} hat sich die ganze Fahrt am Türgriff festgehalten.` : 'Durchgefallen, knapp. Nächstes Jahr klappt es bestimmt.';
+      const text = perf < 0.3 ? tr`Durchgefallen. ${sc.ctx.speaker} hat sich die ganze Fahrt am Türgriff festgehalten.` : tr`Durchgefallen, knapp. Nächstes Jahr klappt es bestimmt.`;
       log(state, text);
       return { text, emoji: '🚧', good: false };
     },
   },
   party: {
-    label: 'Partylaune',
+    label: tr`Partylaune`,
     chance: (_s, sc, perf) => clamp(perf + ctxNum(sc, 'bonus'), 0, 1),
     finish: (state, content, sc, perf, rng) => {
       const parts: string[] = [];
       addStat(state, 'happiness', Math.round(perf * 10 - 2));
       if (ctxNum(sc, 'hangover') > 0) {
         addStat(state, 'health', -ctxNum(sc, 'hangover'));
-        parts.push('Der Kater am nächsten Tag ist legendär.');
+        parts.push(tr`Der Kater am nächsten Tag ist legendär.`);
       }
       if (ctxNum(sc, 'friend') > 0 && rng.chance(clamp(0.3 + perf * 0.6, 0, 0.95))) {
         const age = state.character.age;
         const f = addPerson(state, content, rng, { role: 'freund', ageRange: [Math.max(14, age - 4), age + 4], origin: 'party', bond: rng.int(45, 70) });
-        parts.push(`Du hast ${f.firstName} kennengelernt. Ihr bleibt in Kontakt.`);
+        parts.push(tr`Du hast ${f.firstName} kennengelernt. Ihr bleibt in Kontakt.`);
       }
       if (ctxNum(sc, 'flirt') > 0 && !partnerOf(state) && state.character.age >= 16 && rng.chance(clamp(0.15 + perf * 0.4, 0, 0.7))) {
         const age = state.character.age;
         const gender = people(state).partnerGender ?? (playerGender(state) === 'f' ? 'm' : 'f');
         const p = addPerson(state, content, rng, { role: 'partner', gender, ageRange: [Math.max(16, age - 4), age + 4], origin: 'party', bond: rng.int(45, 65) });
         setFlag(state, 'inBeziehung', true);
-        parts.push(`Aus dem Flirt mit ${p.firstName} wird mehr. Ihr seid zusammen!`);
+        parts.push(tr`Aus dem Flirt mit ${p.firstName} wird mehr. Ihr seid zusammen!`);
       }
       if (ctxNum(sc, 'police') > 0) {
         const fine = world.localPrice(state, 150);
         state.character.money -= fine;
-        parts.push(`Die Polizei verteilt Bußgelder. Dich kostet es ${formatMoney(fine, state)}.`);
+        parts.push(tr`Die Polizei verteilt Bußgelder. Dich kostet es ${formatMoney(fine, state)}.`);
       }
-      const head = perf >= 0.75 ? 'Was für eine Nacht! Darüber redet man noch Jahre.' : perf >= 0.45 ? 'Eine gute Party.' : perf >= 0.2 ? 'Naja. Du bist früh nach Hause gegangen.' : 'Ein Abend zum Vergessen. Leider erinnern sich alle.';
+      const head = perf >= 0.75 ? tr`Was für eine Nacht! Darüber redet man noch Jahre.` : perf >= 0.45 ? tr`Eine gute Party.` : perf >= 0.2 ? tr`Naja. Du bist früh nach Hause gegangen.` : tr`Ein Abend zum Vergessen. Leider erinnern sich alle.`;
       const text = [head, ...parts].join(' ');
       log(state, text);
       return { text, emoji: perf >= 0.75 ? '🪩' : perf >= 0.45 ? '🎉' : '🫠', good: perf >= 0.45 };
     },
   },
   escape: {
-    label: 'Fluchtchance',
+    label: tr`Fluchtchance`,
     chance: (s, sc, perf) => clamp(0.01 + perf * 0.22 + s.character.stats.fitness / 1000 + ctxNum(sc, 'bonus'), 0.02, 0.45),
     finish: (state, _content, sc, perf, rng) => {
       const vars = (life(state).vars ??= {});
       if (rng.chance(KINDS.escape.chance(state, sc, perf))) {
         escaped(state);
-        const text = 'Du bist draußen! Ab jetzt lebst du auf der Flucht.';
+        const text = tr`Du bist draußen! Ab jetzt lebst du auf der Flucht.`;
         log(state, text);
         return { text, emoji: '🏃', good: true };
       }
@@ -351,7 +352,7 @@ const KINDS: Record<string, KindDef> = {
       vars.fuehrung = (vars.fuehrung ?? 0) - 1;
       const pr = (life(state).justice?.prison);
       if (pr) pr.prep = 0;
-      const text = 'Geschnappt. Zwei Jahre mehr und ein Eintrag in die Akte.';
+      const text = tr`Geschnappt. Zwei Jahre mehr und ein Eintrag in die Akte.`;
       log(state, text);
       return { text, emoji: '🚨', good: false };
     },
@@ -378,7 +379,7 @@ export function openScene(state: GameState, content: LifeContent, rng: Rng, kind
   const sc: SceneState = { kind, steps: [], index: 0, score: 0, lo: 0, hi: 0, ctx: { ...ctx }, startChance: 0 };
   if (!sc.ctx.speaker) {
     const g = rng.chance(0.5) ? 'f' : 'm';
-    sc.ctx.speaker = `${g === 'f' ? 'Frau' : 'Herr'} ${rng.pick(content.names.lastNames)}`;
+    sc.ctx.speaker = `${g === 'f' ? tr`Frau` : tr`Herr`} ${rng.pick(content.names.lastNames)}`;
   }
   for (const slot of def.flow) {
     const pool = def.steps.filter((s) => slot.includes(s.group) && !sc.steps.includes(s.id) && meets(state, content, sc, s.when));
@@ -460,7 +461,7 @@ export function sceneView(state: GameState, content: LifeContent): SceneView | n
             index,
             label: sceneText(state, sc, c.label),
             odds,
-            ...(odds !== null ? { oddsIcon: c.check ? STAT_ICON[c.check.stat] : '🎲', oddsLabel: c.check ? STAT_LABEL[c.check.stat] : 'Zufall' } : {}),
+            ...(odds !== null ? { oddsIcon: c.check ? STAT_ICON[c.check.stat] : '🎲', oddsLabel: c.check ? STAT_LABEL[c.check.stat] : tr`Zufall` } : {}),
             ...(c.cost ? { cost: world.localPrice(state, c.cost) } : {}),
           };
         })
@@ -603,7 +604,7 @@ export interface SceneStart {
 export function startApplication(state: GameState, content: LifeContent, jobId: string): SceneStart {
   const offer = jobOffers(state, content).find((o) => o.job.id === jobId);
   if (!offer) throw new Error(`Unbekannter Job "${jobId}".`);
-  if (!offer.eligible) return { state, success: false, text: offer.reason ?? 'Nicht möglich.' };
+  if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   life(next).actionsThisYear.push(`bewerbung:${jobId}`);
   const text = withRng(next, (rng) => {
@@ -611,7 +612,7 @@ export function startApplication(state: GameState, content: LifeContent, jobId: 
     const total = employerChance(offer.chance, employer);
     const invite = screeningChance(total);
     const where = employer ? ` bei ${employer.emoji} ${employer.name}` : '';
-    if (!rng.chance(invite)) return `Absage ohne Gespräch${where}. Deine Unterlagen haben nicht überzeugt.`;
+    if (!rng.chance(invite)) return tr`Absage ohne Gespräch${where}. Deine Unterlagen haben nicht überzeugt.`;
     openScene(next, content, rng, 'interview', {
       jobId,
       level: offer.level,
@@ -620,7 +621,7 @@ export function startApplication(state: GameState, content: LifeContent, jobId: 
       base: total / invite,
       ...(employer ? { employerId: employer.id, employer: employer.name, employerEmoji: employer.emoji, prestige: employer.prestige } : {}),
     });
-    return `Einladung zum Vorstellungsgespräch als ${offer.title}${where}!`;
+    return tr`Einladung zum Vorstellungsgespräch als ${offer.title}${where}!`;
   });
   log(next, text);
   return { state: next, success: !!currentScene(next), text };
@@ -629,18 +630,18 @@ export function startApplication(state: GameState, content: LifeContent, jobId: 
 /** Date statt Sofort-Partnersuche: erst ein Match, dann das Date als Szene. */
 export function startDate(state: GameState, content: LifeContent, via: 'ausgehen' | 'app'): SceneStart {
   const ch = state.character;
-  if (ch.age < 16) return { state, success: false, text: 'Dafür bist du noch zu jung.' };
-  if (partnerOf(state)) return { state, success: false, text: 'Du bist schon vergeben.' };
-  if (life(state).actionsThisYear.includes('dating')) return { state, success: false, text: 'Dieses Jahr hast du schon gesucht.' };
+  if (ch.age < 16) return { state, success: false, text: tr`Dafür bist du noch zu jung.` };
+  if (partnerOf(state)) return { state, success: false, text: tr`Du bist schon vergeben.` };
+  if (life(state).actionsThisYear.includes('dating')) return { state, success: false, text: tr`Dieses Jahr hast du schon gesucht.` };
   const next = clone(state);
   life(next).actionsThisYear.push('dating');
   const text = withRng(next, (rng) => {
     const appeal = ch.stats.looks * 0.6 + ch.stats.happiness * 0.25 + Math.min(100, Math.max(0, ch.money / 1000)) * 0.15;
     const match = clamp(0.35 + appeal / 140 - (ch.age > 50 ? 0.15 : 0), 0.1, 0.95);
-    if (!rng.chance(match)) return via === 'app' ? 'Viel geswiped, kein Match. Morgen vielleicht.' : 'Ein netter Abend, aber niemand hat dich angesprochen.';
+    if (!rng.chance(match)) return via === 'app' ? tr`Viel geswiped, kein Match. Morgen vielleicht.` : tr`Ein netter Abend, aber niemand hat dich angesprochen.`;
     const p = newDatePerson(next, content, rng);
     openScene(next, content, rng, 'date', { personId: p.id, via });
-    return via === 'app' ? `Match mit ${p.firstName}! Ihr trefft euch auf ein erstes Date.` : `Du kommst mit ${p.firstName} ins Gespräch. Ihr verabredet euch.`;
+    return via === 'app' ? tr`Match mit ${p.firstName}! Ihr trefft euch auf ein erstes Date.` : tr`Du kommst mit ${p.firstName} ins Gespräch. Ihr verabredet euch.`;
   });
   log(next, text);
   return { state: next, success: !!currentScene(next), text };
@@ -650,13 +651,13 @@ export function startDate(state: GameState, content: LifeContent, via: 'ausgehen
 export function openRaiseTalk(state: GameState, content: LifeContent): SceneStart {
   const l = life(state);
   if (!l.job) throw new Error('Du hast keinen Job.');
-  if (l.actionsThisYear.includes('job:gehalt')) return { state, success: false, text: 'Dieses Jahr schon gefragt.' };
-  if (l.job.salary >= (l.job.maxSalary ?? Infinity)) return { state, success: false, text: 'Mehr ist auf deiner Stufe nicht drin. Dafür brauchst du eine Beförderung.' };
+  if (l.actionsThisYear.includes('job:gehalt')) return { state, success: false, text: tr`Dieses Jahr schon gefragt.` };
+  if (l.job.salary >= (l.job.maxSalary ?? Infinity)) return { state, success: false, text: tr`Mehr ist auf deiner Stufe nicht drin. Dafür brauchst du eine Beförderung.` };
   const next = clone(state);
   life(next).actionsThisYear.push('job:gehalt');
   const boss = people(next).list.find((p) => p.alive && p.role === 'chef');
   withRng(next, (rng) => openScene(next, content, rng, 'raise', boss ? { personId: boss.id, speaker: `${boss.firstName} ${boss.lastName}` } : {}));
-  return { state: next, success: true, text: 'Termin beim Chef. Jetzt gilt es.' };
+  return { state: next, success: true, text: tr`Termin beim Chef. Jetzt gilt es.` };
 }
 
 export const LICENSE_COST = 2800;
@@ -664,51 +665,51 @@ export const LICENSE_COST = 2800;
 export function licenseOption(state: GameState): { eligible: boolean; reason?: string; cost: number } {
   const ch = state.character;
   const cost = world.localPrice(state, LICENSE_COST);
-  if (hasFlag(state, 'fuehrerschein')) return { eligible: false, reason: 'Hast du schon.', cost };
+  if (hasFlag(state, 'fuehrerschein')) return { eligible: false, reason: tr`Hast du schon.`, cost };
   if (ch.age < 17) return { eligible: false, reason: 'Ab 17.', cost };
-  if (hasFlag(state, 'inHaft')) return { eligible: false, reason: 'Nicht aus der Haft.', cost };
-  if (life(state).actionsThisYear.includes('fuehrerschein')) return { eligible: false, reason: 'Dieses Jahr schon versucht.', cost };
-  if (ch.money < cost) return { eligible: false, reason: `Kostet ${formatMoney(cost, state)}.`, cost };
+  if (hasFlag(state, 'inHaft')) return { eligible: false, reason: tr`Nicht aus der Haft.`, cost };
+  if (life(state).actionsThisYear.includes('fuehrerschein')) return { eligible: false, reason: tr`Dieses Jahr schon versucht.`, cost };
+  if (ch.money < cost) return { eligible: false, reason: tr`Kostet ${formatMoney(cost, state)}.`, cost };
   return { eligible: true, cost };
 }
 
 /** Führerscheinprüfung als Szene. */
 export function startLicense(state: GameState, content: LifeContent): SceneStart {
   const o = licenseOption(state);
-  if (!o.eligible) return { state, success: false, text: o.reason ?? 'Nicht möglich.' };
+  if (!o.eligible) return { state, success: false, text: o.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   life(next).actionsThisYear.push('fuehrerschein');
   next.character.money -= o.cost;
   withRng(next, (rng) => openScene(next, content, rng, 'license'));
-  return { state: next, success: true, text: `Fahrschule bezahlt (${formatMoney(o.cost, next)}). Heute ist Prüfung.` };
+  return { state: next, success: true, text: tr`Fahrschule bezahlt (${formatMoney(o.cost, next)}). Heute ist Prüfung.` };
 }
 
 export function partyOption(state: GameState): { eligible: boolean; reason?: string } {
   if (state.character.age < 14) return { eligible: false, reason: 'Ab 14.' };
-  if (hasFlag(state, 'inHaft')) return { eligible: false, reason: 'Nicht aus der Haft.' };
-  if (life(state).actionsThisYear.includes('party')) return { eligible: false, reason: 'Dieses Jahr schon gefeiert.' };
+  if (hasFlag(state, 'inHaft')) return { eligible: false, reason: tr`Nicht aus der Haft.` };
+  if (life(state).actionsThisYear.includes('party')) return { eligible: false, reason: tr`Dieses Jahr schon gefeiert.` };
   return { eligible: true };
 }
 
 /** Auf eine Party gehen. */
 export function startParty(state: GameState, content: LifeContent): SceneStart {
   const o = partyOption(state);
-  if (!o.eligible) return { state, success: false, text: o.reason ?? 'Nicht möglich.' };
+  if (!o.eligible) return { state, success: false, text: o.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   life(next).actionsThisYear.push('party');
   withRng(next, (rng) => openScene(next, content, rng, 'party'));
-  return { state: next, success: true, text: 'Ab auf die Party!' };
+  return { state: next, success: true, text: tr`Ab auf die Party!` };
 }
 
 /** Ausbruch als Szene. */
 export function startEscape(state: GameState, content: LifeContent): SceneStart {
   if (!hasFlag(state, 'inHaft')) throw new Error('Du bist nicht in Haft.');
-  if (life(state).actionsThisYear.includes('ausbruch')) return { state, success: false, text: 'Dieses Jahr schon versucht.' };
+  if (life(state).actionsThisYear.includes('ausbruch')) return { state, success: false, text: tr`Dieses Jahr schon versucht.` };
   const next = clone(state);
   life(next).actionsThisYear.push('ausbruch');
   const prep = life(next).justice?.prison?.prep ?? 0;
   withRng(next, (rng) => openScene(next, content, rng, 'escape', { bonus: prep * 0.06, prep }));
-  return { state: next, success: true, text: 'Der Plan steht. Heute Nacht.' };
+  return { state: next, success: true, text: tr`Der Plan steht. Heute Nacht.` };
 }
 
 /** Gerichtsverhandlung nach einer Tat (aus crime.ts). */

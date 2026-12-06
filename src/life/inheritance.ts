@@ -1,4 +1,7 @@
-import inheritanceData from '../content/world/inheritance.json';
+import inheritanceDataRaw from '../content/world/inheritance.json';
+import { localize } from '../i18n';
+
+const inheritanceData = localize(inheritanceDataRaw);
 
 /*
  * Erbschaftssteuer je Land (Daten: content/world/inheritance.json). Ohne weitere Abhängigkeiten,

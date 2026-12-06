@@ -1,6 +1,7 @@
 import type { SceneView } from '../../life';
 import { formatMoney } from '../../life';
 import type { GameState } from '../../core';
+import { tr } from '../../i18n';
 
 interface Props {
   view: SceneView;
@@ -25,7 +26,7 @@ export function SceneSheet({ view, state, onAnswer, onClose }: Props) {
       <div className="sheet sheet-tall scene" role="dialog" aria-modal="true" aria-labelledby="scene-title">
         <p className="sheet-kicker">
           {view.emoji} {view.title}
-          {!done && <> · {view.step} von {view.steps}</>}
+          {!done && <> · {view.step} {tr`von`} {view.steps}</>}
         </p>
 
         <div className="scene-top">
@@ -57,7 +58,7 @@ export function SceneSheet({ view, state, onAnswer, onClose }: Props) {
 
         {last && (
           <div key={`${view.step}-${last.label}`} className="scene-reply">
-            <p className="muted small">Du: {last.label}</p>
+            <p className="muted small">{tr`Du:`} {last.label}</p>
             <p>
               {last.roll && (
                 <span className={`scene-roll ${last.roll.ok ? 'is-ok' : 'is-fail'}`}>
@@ -72,7 +73,7 @@ export function SceneSheet({ view, state, onAnswer, onClose }: Props) {
         {done ? (
           <>
             <h2 id="scene-title" className="sheet-text scene-result">{view.result!.text}</h2>
-            <button type="button" className="btn btn-primary scene-next" onClick={onClose}>Weiter</button>
+            <button type="button" className="btn btn-primary scene-next" onClick={onClose}>{tr`Weiter`}</button>
           </>
         ) : (
           <>
@@ -94,7 +95,7 @@ export function SceneSheet({ view, state, onAnswer, onClose }: Props) {
                 </button>
               ))}
             </div>
-            <p className="muted small scene-hint">Antworten mit % sind riskant: Sie hängen von deinen Werten oder vom Zufall ab.</p>
+            <p className="muted small scene-hint">{tr`Antworten mit % sind riskant: Sie hängen von deinen Werten oder vom Zufall ab.`}</p>
           </>
         )}
       </div>

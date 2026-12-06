@@ -2,6 +2,7 @@ import type { Game } from '../../app/useGame';
 import { useT } from '../../i18n/useT';
 import { highestQualification, gradeFor, qualificationName, world } from '../../world';
 import { EducationPicker } from './EducationPicker';
+import { tr } from '../../i18n';
 
 /** Entscheidung nach der Schule: Bildungsweg des Landes oder direkt arbeiten. */
 export function AfterSchoolSheet({ game }: { game: Game }) {
@@ -15,7 +16,7 @@ export function AfterSchoolSheet({ game }: { game: Game }) {
         <p className="sheet-kicker">{t('label.decision')} · {t('label.afterSchool')}</p>
         <h2 id="after-school-title" className="sheet-text">
           {best
-            ? `Du hast ${qualificationName(best.def.id, world(state).countryId)}${best.record.grade !== undefined ? ` (Note ${gradeFor(state, best.record.grade)})` : ''}. Wie geht es weiter?`
+            ? tr`Du hast ${qualificationName(best.def.id, world(state).countryId)}${best.record.grade !== undefined ? tr` (Note ${gradeFor(state, best.record.grade)})` : ''}. Wie geht es weiter?`
             : t('label.afterSchoolText')}
         </h2>
         {game.notice && <p className="notice" role="status">{game.notice}</p>}

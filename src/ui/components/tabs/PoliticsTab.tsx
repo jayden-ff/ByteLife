@@ -25,15 +25,16 @@ import {
   type OfficeOption,
 } from '../../../life';
 import { ChanceBar } from '../charts/LineChart';
+import { tr } from '../../../i18n';
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
-const LEVEL: Record<string, string> = { kommunal: '🏘️ Kommune', land: '🗺️ Land', bund: '🏛️ Staat', staat: '🎖️ Staatsspitze' };
+const LEVEL: Record<string, string> = { kommunal: tr`🏘️ Kommune`, land: tr`🗺️ Land`, bund: tr`🏛️ Staat`, staat: tr`🎖️ Staatsspitze` };
 
 function Meter({ label, value, emoji }: { label: string; value: number; emoji: string }) {
   return (
     <span className="job-info">
       <span className="muted small">{emoji} {label} · {Math.round(value)}</span>
-      <span className="bond" aria-label={`${label} ${Math.round(value)} von 100`}><span style={{ transform: `scaleX(${value / 100})` }} /></span>
+      <span className="bond" aria-label={tr`${label} ${Math.round(value)} von 100`}><span style={{ transform: `scaleX(${value / 100})` }} /></span>
     </span>
   );
 }
@@ -61,36 +62,36 @@ export function PoliticsTab({ game }: { game: Game }) {
   return (
     <>
       <section className="activity-section">
-        <h3 className="section-title">🏛️ Deine Politik</h3>
+        <h3 className="section-title">{tr`🏛️ Deine Politik`}</h3>
         <div className="person">
           <div className="person-head">
             <span className="job-emoji" aria-hidden="true">{party?.emoji ?? '🧍'}</span>
             <span className="job-info">
-              <span className="job-title">{party ? party.name : 'Parteilos'}{p.leader ? ' · 👑 Vorsitz' : ''}</span>
-              <span className="muted small">Wahlkampfkasse {formatMoney(p.funds, state)}</span>
+              <span className="job-title">{party ? party.name : tr`Parteilos`}{p.leader ? tr` · 👑 Vorsitz` : ''}</span>
+              <span className="muted small">{tr`Wahlkampfkasse`} {formatMoney(p.funds, state)}</span>
             </span>
           </div>
-          {party && <Meter emoji="🤝" label="Rückhalt in der Partei" value={p.partyRank} />}
-          <Meter emoji="👍" label="Beliebtheit" value={p.approval} />
-          <Meter emoji="📣" label="Bekanntheit" value={p.fame} />
+          {party && <Meter emoji="🤝" label={tr`Rückhalt in der Partei`} value={p.partyRank} />}
+          <Meter emoji="👍" label={tr`Beliebtheit`} value={p.approval} />
+          <Meter emoji="📣" label={tr`Bekanntheit`} value={p.fame} />
         </div>
       </section>
 
       {office && (
         <section className="activity-section">
-          <h3 className="section-title">{def?.emoji ?? '🏛️'} Dein Amt</h3>
+          <h3 className="section-title">{def?.emoji ?? '🏛️'} {tr`Dein Amt`}</h3>
           <div className="person">
             <div className="person-head">
               <span className="job-emoji" aria-hidden="true">{def?.emoji ?? '🏛️'}</span>
               <span className="job-info">
                 <span className="job-title">{office.title}</span>
                 <span className="muted small">
-                  {office.placeName} · seit {state.character.age - office.sinceAge} J.{office.terms > 1 ? ` · ${office.terms}. Amtszeit` : ''}
-                  {def ? ` · ${formatMoney(officeSalary(state, def), state)} im Jahr` : ''}
+                  {office.placeName} {tr`· seit`} {state.character.age - office.sinceAge} {tr`J.`}{office.terms > 1 ? tr` · ${office.terms}. Amtszeit` : ''}
+                  {def ? tr` · ${formatMoney(officeSalary(state, def), state)} im Jahr` : ''}
                 </span>
                 <span className="muted small">
-                  {toElection !== null ? (toElection <= 1 ? '🗳️ Wahl im nächsten Jahr' : `🗳️ Nächste Wahl in ${toElection} Jahren`) : 'Ernannt, bleibt bis zum Regierungswechsel'}
-                  {office.minority ? ' · ⚖️ Minderheitsregierung' : ''}
+                  {toElection !== null ? (toElection <= 1 ? tr`🗳️ Wahl im nächsten Jahr` : tr`🗳️ Nächste Wahl in ${toElection} Jahren`) : tr`Ernannt, bleibt bis zum Regierungswechsel`}
+                  {office.minority ? tr` · ⚖️ Minderheitsregierung` : ''}
                 </span>
               </span>
             </div>
@@ -102,7 +103,7 @@ export function PoliticsTab({ game }: { game: Game }) {
               </div>
             )}
             <div className="chip-row">
-              <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => window.confirm(`Wirklich als ${office.title} zurücktreten?`) && game.run((s) => resignOffice(s, content))}>🚪 Zurücktreten</button>
+              <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => window.confirm(tr`Wirklich als ${office.title} zurücktreten?`) && game.run((s) => resignOffice(s, content))}>{tr`🚪 Zurücktreten`}</button>
             </div>
           </div>
         </section>
@@ -111,20 +112,20 @@ export function PoliticsTab({ game }: { game: Game }) {
       {p.campaign && <CampaignSection game={game} />}
 
       <section className="activity-section">
-        <h3 className="section-title">🗳️ Ämter und Wahlen</h3>
+        <h3 className="section-title">{tr`🗳️ Ämter und Wahlen`}</h3>
         <ul className="job-list">
           {shownOffices.map((o) => (
             <OfficeRow key={o.def.id} o={o} game={game} />
           ))}
         </ul>
         {offices.length > shownOffices.length && (
-          <button type="button" className="btn btn-ghost btn-small" onClick={() => setShowAll(true)}>Alle Ämter zeigen</button>
+          <button type="button" className="btn btn-ghost btn-small" onClick={() => setShowAll(true)}>{tr`Alle Ämter zeigen`}</button>
         )}
       </section>
 
       {actions.length > 0 && (
         <section className="activity-section">
-          <h3 className="section-title">⚡ Aktionen</h3>
+          <h3 className="section-title">{tr`⚡ Aktionen`}</h3>
           <ul className="job-list">
             {actions.map((a) => (
               <li key={a.id} className="job">
@@ -132,9 +133,9 @@ export function PoliticsTab({ game }: { game: Game }) {
                 <span className="job-info">
                   <span className="job-title">{a.label}</span>
                   <span className="muted small">{a.enabled ? a.hint : a.reason ?? a.hint}</span>
-                  {a.chance !== undefined && a.enabled && <ChanceBar percent={Math.round(a.chance * 100)} label="Chance" />}
+                  {a.chance !== undefined && a.enabled && <ChanceBar percent={Math.round(a.chance * 100)} label={tr`Chance`} />}
                 </span>
-                <button type="button" className="btn btn-secondary btn-small" disabled={!a.enabled} onClick={() => game.run((s) => politicsAction(s, content, a.id))}>Los</button>
+                <button type="button" className="btn btn-secondary btn-small" disabled={!a.enabled} onClick={() => game.run((s) => politicsAction(s, content, a.id))}>{tr`Los`}</button>
               </li>
             ))}
           </ul>
@@ -142,7 +143,7 @@ export function PoliticsTab({ game }: { game: Game }) {
       )}
 
       <section className="activity-section">
-        <h3 className="section-title">📊 Umfragen</h3>
+        <h3 className="section-title">{tr`📊 Umfragen`}</h3>
         <ul className="job-list">
           {polls.map(([id, v]) => {
             const pd = partyDef(content, id);
@@ -150,7 +151,7 @@ export function PoliticsTab({ game }: { game: Game }) {
               <li key={id} className="job">
                 <span className="job-emoji" aria-hidden="true">{pd?.emoji}</span>
                 <span className="job-info">
-                  <span className="job-title">{pd?.name}{id === p.party ? ' · deine Partei' : ''}{gov.includes(id) ? ' · 🏛️ regiert' : ''}</span>
+                  <span className="job-title">{pd?.name}{id === p.party ? tr` · deine Partei` : ''}{gov.includes(id) ? tr` · 🏛️ regiert` : ''}</span>
                   <span className="bond" aria-label={`${pd?.name} ${pct(v)}`}><span style={{ transform: `scaleX(${Math.min(1, v * 2)})` }} /></span>
                 </span>
                 <span className="invest-chance">{pct(v)}</span>
@@ -162,7 +163,7 @@ export function PoliticsTab({ game }: { game: Game }) {
 
       {(p.laws.length > 0 || p.history.length > 0) && (
         <section className="activity-section">
-          <h3 className="section-title">📜 Deine Bilanz</h3>
+          <h3 className="section-title">{tr`📜 Deine Bilanz`}</h3>
           {p.laws.length > 0 && (
             <ul className="job-list">
               {[...p.laws].reverse().slice(0, 8).map((l, i) => (
@@ -170,7 +171,7 @@ export function PoliticsTab({ game }: { game: Game }) {
                   <span className="job-emoji" aria-hidden="true">{l.emoji}</span>
                   <span className="job-info">
                     <span className="job-title">{l.title}</span>
-                    <span className="muted small">{l.placeName} · mit {l.age}</span>
+                    <span className="muted small">{l.placeName} {tr`· mit`} {l.age}</span>
                   </span>
                 </li>
               ))}
@@ -186,7 +187,7 @@ export function PoliticsTab({ game }: { game: Game }) {
 
       {party && (
         <div className="chip-row">
-          <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => window.confirm(`Wirklich aus dem ${party.name} austreten?`) && game.run((s) => leaveParty(s, content))}>Aus der Partei austreten</button>
+          <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => window.confirm(tr`Wirklich aus dem ${party.name} austreten?`) && game.run((s) => leaveParty(s, content))}>{tr`Aus der Partei austreten`}</button>
         </div>
       )}
     </>
@@ -197,10 +198,10 @@ function OfficeRow({ o, game }: { o: OfficeOption; game: Game }) {
   const { state, content } = game;
   const chance = o.odds ? Math.round(o.odds.chance * (o.primary ?? 1) * 100) : null;
   const sub =
-    o.status === 'held' ? '✅ Dein Amt'
-      : o.status === 'campaign' ? '📣 Im Wahlkampf'
-        : o.status === 'open' ? `Wahl nächstes Jahr${o.primary !== undefined && o.primary < 1 ? ` · Vorwahl ${Math.round(o.primary * 100)} %` : ''}`
-          : o.status === 'later' ? (o.reason ?? `Wahl in ${o.inYears} Jahren`)
+    o.status === 'held' ? tr`✅ Dein Amt`
+      : o.status === 'campaign' ? tr`📣 Im Wahlkampf`
+        : o.status === 'open' ? tr`Wahl nächstes Jahr${o.primary !== undefined && o.primary < 1 ? tr` · Vorwahl ${Math.round(o.primary * 100)} %` : ''}`
+          : o.status === 'later' ? (o.reason ?? tr`Wahl in ${o.inYears} Jahren`)
             : `🔒 ${o.reason ?? ''}`;
   return (
     <li className="job">
@@ -208,10 +209,10 @@ function OfficeRow({ o, game }: { o: OfficeOption; game: Game }) {
       <span className="job-info">
         <span className="job-title">{o.title}</span>
         <span className="muted small">{LEVEL[o.def.level]} · {sub}</span>
-        {(o.status === 'open' || o.status === 'later') && chance !== null && <ChanceBar percent={Math.max(1, Math.min(99, chance))} label={o.status === 'open' ? 'Chance' : 'Chance heute'} />}
+        {(o.status === 'open' || o.status === 'later') && chance !== null && <ChanceBar percent={Math.max(1, Math.min(99, chance))} label={o.status === 'open' ? tr`Chance` : tr`Chance heute`} />}
       </span>
       {o.status === 'open' && (
-        <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => declareCandidacy(s, content, o.def.id))}>Kandidieren</button>
+        <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => declareCandidacy(s, content, o.def.id))}>{tr`Kandidieren`}</button>
       )}
       {o.status === 'held' && <span className="invest-chance">{formatMoney(officeSalary(state, o.def), state)}</span>}
     </li>
@@ -229,33 +230,33 @@ function CampaignSection({ game }: { game: Game }) {
   const title = officeOptions(state, content).find((o) => o.def.id === def.id)?.title ?? def.id;
   return (
     <section className="activity-section">
-      <h3 className="section-title">📣 Wahlkampf</h3>
+      <h3 className="section-title">{tr`📣 Wahlkampf`}</h3>
       <div className="person">
         <div className="person-head">
           <span className="job-emoji" aria-hidden="true">{def.emoji}</span>
           <span className="job-info">
-            <span className="job-title">{camp.reelection ? 'Wiederwahl' : 'Kandidatur'}: {title}</span>
-            <span className="muted small">Gewählt wird beim nächsten Geburtstag · {odds.note}</span>
+            <span className="job-title">{camp.reelection ? tr`Wiederwahl` : tr`Kandidatur`}: {title}</span>
+            <span className="muted small">{tr`Gewählt wird beim nächsten Geburtstag ·`} {odds.note}</span>
           </span>
         </div>
-        <ChanceBar percent={Math.max(1, Math.min(99, Math.round(odds.chance * 100)))} label="Wahlchance" />
-        {def.kind === 'direct' && <span className="muted small">Erwartet: {pct(odds.share)} der Stimmen</span>}
-        {def.kind !== 'direct' && odds.partyShare > 0 && <span className="muted small">Deine Partei hier: {pct(odds.partyShare)}</span>}
+        <ChanceBar percent={Math.max(1, Math.min(99, Math.round(odds.chance * 100)))} label={tr`Wahlchance`} />
+        {def.kind === 'direct' && <span className="muted small">{tr`Erwartet:`} {pct(odds.share)} {tr`der Stimmen`}</span>}
+        {def.kind !== 'direct' && odds.partyShare > 0 && <span className="muted small">{tr`Deine Partei hier:`} {pct(odds.partyShare)}</span>}
       </div>
       <ul className="job-list">
         {actions.map((a) => (
           <li key={a.id} className="job">
             <span className="job-emoji" aria-hidden="true">{a.emoji}</span>
             <span className="job-info">
-              <span className="job-title">{a.label}{a.cost ? ` · ${formatMoney(a.cost, state)}` : ''}{a.illegal ? ' · ⚠️ illegal' : ''}</span>
-              <span className="muted small">{a.enabled ? a.hint : a.reason ?? 'Schon gemacht.'}</span>
-              {a.chance !== undefined && a.enabled && <ChanceBar percent={Math.round(a.chance * 100)} label="Klappt" />}
+              <span className="job-title">{a.label}{a.cost ? ` · ${formatMoney(a.cost, state)}` : ''}{a.illegal ? tr` · ⚠️ illegal` : ''}</span>
+              <span className="muted small">{a.enabled ? a.hint : a.reason ?? tr`Schon gemacht.`}</span>
+              {a.chance !== undefined && a.enabled && <ChanceBar percent={Math.round(a.chance * 100)} label={tr`Klappt`} />}
             </span>
-            <button type="button" className={`btn btn-small ${a.illegal ? 'btn-secondary btn-danger' : 'btn-secondary'}`} disabled={!a.enabled} onClick={() => game.run((s) => campaignAction(s, content, a.id))}>Los</button>
+            <button type="button" className={`btn btn-small ${a.illegal ? 'btn-secondary btn-danger' : 'btn-secondary'}`} disabled={!a.enabled} onClick={() => game.run((s) => campaignAction(s, content, a.id))}>{tr`Los`}</button>
           </li>
         ))}
       </ul>
-      <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run(withdrawCandidacy)}>{camp.reelection ? 'Nicht mehr antreten' : 'Kandidatur zurückziehen'}</button>
+      <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run(withdrawCandidacy)}>{camp.reelection ? tr`Nicht mehr antreten` : tr`Kandidatur zurückziehen`}</button>
     </section>
   );
 }
@@ -266,8 +267,8 @@ function JoinParty({ game }: { game: Game }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <section className="activity-section">
-      <h3 className="section-title">🏛️ In die Politik</h3>
-      <p className="muted small">Tritt einer Partei bei und arbeite dich hoch: vom Stadtrat übers Rathaus und das Parlament bis an die Spitze des Staates. Alle Parteien sind erfunden.</p>
+      <h3 className="section-title">{tr`🏛️ In die Politik`}</h3>
+      <p className="muted small">{tr`Tritt einer Partei bei und arbeite dich hoch: vom Stadtrat übers Rathaus und das Parlament bis an die Spitze des Staates. Alle Parteien sind erfunden.`}</p>
       <ul className="job-list">
         {options.map((o) => {
           const isOpen = open === o.party.id;
@@ -283,7 +284,7 @@ function JoinParty({ game }: { game: Game }) {
               </button>
               {isOpen && (
                 <div className="invest-body">
-                  <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => joinParty(s, content, o.party.id))}>Beitreten</button>
+                  <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => joinParty(s, content, o.party.id))}>{tr`Beitreten`}</button>
                 </div>
               )}
             </li>

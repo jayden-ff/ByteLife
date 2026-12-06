@@ -1,5 +1,5 @@
 import type { GameState, Rng } from '../core';
-import justiceData from '../content/world/justice.json';
+import justiceDataRaw from '../content/world/justice.json';
 import type { LifeContent } from './types';
 import { addStat, clamp, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
@@ -8,6 +8,9 @@ import { endJob } from './career';
 import { openScene, currentScene } from './scenes';
 import type { SceneState } from './scenes';
 import { registerMoveHook } from './hooks';
+import { localize, tr } from '../i18n';
+
+const justiceData = localize(justiceDataRaw);
 
 /*
  * Justiz: Ermittlungen, Fahndung, Verhör, Gericht, Strafmaß je Land, Bewährung und Führungszeugnis.
@@ -162,7 +165,7 @@ export function justice(state: GameState): JusticeData {
   const j: JusticeData = { rep: Math.min(40, (vars.kriminell ?? 0) * 5), heat: hasFlag(state, 'gesucht') ? 60 : 0, cases: [], record: [], stats: { ...EMPTY_STATS }, nextId: 1 };
   if (hasFlag(state, 'vorbestraft') || hasFlag(state, 'jugendakte') && (vars.vorstrafen ?? 0) > 0) {
     const years = vars.haftGesamt ?? 0;
-    j.record.push({ crimeId: 'alt', title: 'Frühere Verurteilung', age, outcome: years > 0 ? 'haft' : 'bewaehrung', years: years || undefined, severity: years > 0 ? 3 : 2, country: world.countryId(state), clearAge: age + (years > 1 ? 10 : 5) });
+    j.record.push({ crimeId: 'alt', title: tr`Frühere Verurteilung`, age, outcome: years > 0 ? 'haft' : 'bewaehrung', years: years || undefined, severity: years > 0 ? 3 : 2, country: world.countryId(state), clearAge: age + (years > 1 ? 10 : 5) });
     j.stats.convictions = Math.max(1, vars.vorstrafen ?? 1);
   }
   if (hasFlag(state, 'inHaft')) j.prison = { since: age - Math.max(0, (vars.haftJahre ?? 1) - Math.max(0, (vars.haftBis ?? age) - age)), prep: 0, respect: 20 };
@@ -196,7 +199,7 @@ function confiscate(state: GameState, loot = 0): string {
   if (amount <= 0) return '';
   state.character.money -= amount;
   j.stats.confiscated = (j.stats.confiscated ?? 0) + amount;
-  return ` Die Justiz zieht ${formatMoney(amount, state)} an Taterträgen ein.`;
+  return tr` Die Justiz zieht ${formatMoney(amount, state)} an Taterträgen ein.`;
 }
 
 export const WANTED_STARS = 5;
@@ -277,7 +280,7 @@ export function syncRecordFlags(state: GameState) {
   const age = state.character.age;
   if (hasFlag(state, 'vorbestraft') && !j.record.some((r) => r.clearAge === null || r.clearAge > age)) {
     const rule = justiceRule(state);
-    j.record.push({ crimeId: 'unbekannt', title: 'Verurteilung', age, outcome: 'bewaehrung', severity: 2, country: world.countryId(state), clearAge: clearAgeFor(rule, age, 'bewaehrung') });
+    j.record.push({ crimeId: 'unbekannt', title: tr`Verurteilung`, age, outcome: 'bewaehrung', severity: 2, country: world.countryId(state), clearAge: clearAgeFor(rule, age, 'bewaehrung') });
     setFlag(state, 'warVorbestraft', true);
   }
   setFlag(state, 'vorbestraft', hasVisibleRecord(state));
@@ -350,7 +353,7 @@ export function arrest(state: GameState, content: LifeContent, rng: Rng, c: Crim
     addRecord(state, { crimeId: c.crimeId, title: c.title, outcome: 'verwarnung', severity: c.severity });
     setFlag(state, 'jugendakte', true);
     addStat(state, 'happiness', -5);
-    log(state, `${c.emoji} Die Polizei bringt dich nach Hause. Deine Eltern sind fassungslos.`);
+    log(state, tr`${c.emoji} Die Polizei bringt dich nach Hause. Deine Eltern sind fassungslos.`);
     return;
   }
   // Bagatellen ohne Verhör: Verwarnung oder Strafbefehl.
@@ -365,8 +368,8 @@ export function arrest(state: GameState, content: LifeContent, rng: Rng, c: Crim
     const acquit = rng.chance(courtChance(state, 0.5, c.severity, c.evidence, 0));
     if (acquit) {
       j.stats.acquittals += 1;
-      log(state, `${c.emoji} ${c.title}: Freispruch aus Mangel an Beweisen.`);
-    } else log(state, `${c.emoji} ${c.title}: Schuldig. ${sentence(state, c.severity, rng, 1, { crimeId: c.crimeId, title: c.title, loot: c.loot })}`);
+      log(state, tr`${c.emoji} ${c.title}: Freispruch aus Mangel an Beweisen.`);
+    } else log(state, tr`${c.emoji} ${c.title}: Schuldig. ${sentence(state, c.severity, rng, 1, { crimeId: c.crimeId, title: c.title, loot: c.loot })}`);
     return;
   }
   openScene(state, content, rng, 'verhoer', {
@@ -403,14 +406,14 @@ export function finishInterrogation(state: GameState, _content: LifeContent, sc:
   const j = justice(state);
   const caseId = ctxNum(sc, 'caseId');
   const c = j.cases.find((x) => x.id === caseId);
-  const title = String(sc.ctx.crime ?? c?.title ?? 'die Tat');
+  const title = String(sc.ctx.crime ?? c?.title ?? tr`die Tat`);
   const snitch = ctxNum(sc, 'snitch') > 0;
   if (snitch) {
     j.rep = clamp(j.rep - 35, 0, 100);
     j.stats.snitched += 1;
     setFlag(state, 'verraeter', true);
     if (j.org) {
-      log(state, 'Deine Organisation hat erfahren, dass du geredet hast. Du bist raus.');
+      log(state, tr`Deine Organisation hat erfahren, dass du geredet hast. Du bist raus.`);
       j.org = null;
     }
   }
@@ -421,7 +424,7 @@ export function finishInterrogation(state: GameState, _content: LifeContent, sc:
       c.quietUntil = state.character.age + 2;
     }
     j.heat = clamp(j.heat - 15, 0, 100);
-    const text = 'Mangels Beweisen kommst du wieder frei. Die Akte bleibt aber offen.';
+    const text = tr`Mangels Beweisen kommst du wieder frei. Die Akte bleibt aber offen.`;
     log(state, text);
     return { text, emoji: '🚪', good: true };
   }
@@ -436,7 +439,7 @@ export function finishInterrogation(state: GameState, _content: LifeContent, sc:
     confess: ctxNum(sc, 'confess') > 0 ? 1 : 0,
     loot: c?.loot ?? 0,
   };
-  const text = snitch ? 'Du hast ausgepackt. Die Anklage kommt trotzdem, aber die Staatsanwaltschaft hält Wort.' : ctxNum(sc, 'confess') > 0 ? 'Dein Geständnis ist zu Protokoll genommen. Es kommt zur Verhandlung.' : 'Die Staatsanwaltschaft erhebt Anklage. Es kommt zur Verhandlung.';
+  const text = snitch ? tr`Du hast ausgepackt. Die Anklage kommt trotzdem, aber die Staatsanwaltschaft hält Wort.` : ctxNum(sc, 'confess') > 0 ? tr`Dein Geständnis ist zu Protokoll genommen. Es kommt zur Verhandlung.` : tr`Die Staatsanwaltschaft erhebt Anklage. Es kommt zur Verhandlung.`;
   log(state, text);
   return { text, emoji: '📋', good: false };
 }
@@ -500,11 +503,11 @@ export function courtSceneChance(state: GameState, sc: SceneState, perf: number)
 
 export function finishCourt(state: GameState, _content: LifeContent, sc: SceneState, perf: number, rng: Rng) {
   const j = justice(state);
-  const title = String(sc.ctx.crime ?? 'die Tat');
+  const title = String(sc.ctx.crime ?? tr`die Tat`);
   const crimeId = String(sc.ctx.crimeId ?? 'unbekannt');
   if (rng.chance(courtSceneChance(state, sc, perf))) {
     j.stats.acquittals += 1;
-    const text = 'Freispruch! Aus Mangel an Beweisen. Du verlässt den Saal als freier Mensch.';
+    const text = tr`Freispruch! Aus Mangel an Beweisen. Du verlässt den Saal als freier Mensch.`;
     log(state, text);
     addStat(state, 'happiness', 6);
     return { text, emoji: '🕊️', good: true };
@@ -512,7 +515,7 @@ export function finishCourt(state: GameState, _content: LifeContent, sc: SceneSt
   // Gute Verteidigung, Geständnis, Deal und Kooperation mildern die Strafe.
   const dealTaken = ctxNum(sc, 'deal') >= 2;
   const mult = clamp(1.45 - perf * 0.9, 0.5, 1.45) * (dealTaken ? 0.67 : ctxNum(sc, 'confess') > 0 ? 0.8 : 1) * (ctxNum(sc, 'mult') || 1);
-  const text = `${dealTaken ? 'Deal angenommen.' : 'Schuldig.'} ${sentence(state, ctxNum(sc, 'severity'), rng, mult, { crimeId, title, loot: ctxNum(sc, 'loot') })}`;
+  const text = `${dealTaken ? tr`Deal angenommen.` : tr`Schuldig.`} ${sentence(state, ctxNum(sc, 'severity'), rng, mult, { crimeId, title, loot: ctxNum(sc, 'loot') })}`;
   log(state, text);
   return { text, emoji: hasFlag(state, 'inHaft') ? '🔒' : '⚖️', good: false };
 }
@@ -531,20 +534,20 @@ export interface SentenceInfo {
 export function sentenceHint(state: GameState, severity: number): string {
   const rule = justiceRule(state);
   const age = state.character.age;
-  if (age < rule.juvenileAge) return 'Strafunmündig: Ärger mit den Eltern';
-  if (age < rule.adultAge) return severity <= 2 ? 'Jugendgericht: Sozialstunden' : 'Jugendstrafe möglich';
+  if (age < rule.juvenileAge) return tr`Strafunmündig: Ärger mit den Eltern`;
+  if (age < rule.adultAge) return severity <= 2 ? tr`Jugendgericht: Sozialstunden` : tr`Jugendstrafe möglich`;
   const lo = severity <= 2 ? 0 : Math.max(1, Math.round((severity === 3 ? 1 : 3) * rule.sentenceMult));
   const hi = Math.min(rule.maxYears, Math.round((severity <= 2 ? 2 : severity === 3 ? 4 : 4 + severity) * rule.sentenceMult));
-  if (severity <= 1) return 'Verwarnung oder Geldstrafe';
-  if (lo === 0) return `Geldstrafe bis ${hi} Jahre`;
-  return `${lo} bis ${hi} Jahre Haft`;
+  if (severity <= 1) return tr`Verwarnung oder Geldstrafe`;
+  if (lo === 0) return tr`Geldstrafe bis ${hi} Jahre`;
+  return tr`${lo} bis ${hi} Jahre Haft`;
 }
 
 /**
  * Urteil. mult verlängert oder verkürzt die Strafe (Verteidigung, Geständnis, Deal).
  * Berücksichtigt Landesrecht, Vorstrafen, offene Bewährung und Jugendstrafrecht.
  */
-export function sentence(state: GameState, severity: number, rng: Rng, mult = 1, info: SentenceInfo = { crimeId: 'unbekannt', title: 'Straftat' }): string {
+export function sentence(state: GameState, severity: number, rng: Rng, mult = 1, info: SentenceInfo = { crimeId: 'unbekannt', title: tr`Straftat` }): string {
   const before = justice(state).record.length;
   const text = sentenceCore(state, severity, rng, mult, info);
   const rec = justice(state).record;
@@ -562,7 +565,7 @@ function sentenceCore(state: GameState, severity: number, rng: Rng, mult: number
   vars.kriminell = (vars.kriminell ?? 0) + 1;
   if (rule.lenient?.includes(info.crimeId)) severity = Math.max(1, severity - 1);
   const revoke = j.probation && ch.age <= j.probation.until ? j.probation.suspended : 0;
-  const revokeText = revoke > 0 ? ` Die Bewährung wird widerrufen: ${revoke} Jahr${revoke === 1 ? '' : 'e'} kommen dazu.` : '';
+  const revokeText = revoke > 0 ? tr` Die Bewährung wird widerrufen: ${revoke} Jahr${revoke === 1 ? '' : 'e'} kommen dazu.` : '';
   if (revoke > 0) {
     j.probation = null;
     setFlag(state, 'bewaehrung', false);
@@ -572,30 +575,30 @@ function sentenceCore(state: GameState, severity: number, rng: Rng, mult: number
     addRecord(state, { crimeId: info.crimeId, title: info.title, outcome: 'verwarnung', severity });
     setFlag(state, 'jugendakte', true);
     addStat(state, 'happiness', -5);
-    return 'Die Polizei bringt dich nach Hause. Deine Eltern sind fassungslos.';
+    return tr`Die Polizei bringt dich nach Hause. Deine Eltern sind fassungslos.`;
   }
   if (ch.age < rule.adultAge) {
     setFlag(state, 'jugendakte', true);
     if (severity <= 2 && priors === 0 && revoke === 0) {
       addRecord(state, { crimeId: info.crimeId, title: info.title, outcome: 'sozialstunden', severity });
-      return `Das Jugendgericht verurteilt dich zu ${rng.int(4, 12) * 10} Sozialstunden.`;
+      return tr`Das Jugendgericht verurteilt dich zu ${rng.int(4, 12) * 10} Sozialstunden.`;
     }
     const years = Math.max(1, Math.round((severity / 2 + priors * 0.5) * mult * Math.min(1.5, rule.sentenceMult)));
     vars.vorstrafen = (vars.vorstrafen ?? 0) + 1;
     if (years <= 2 && revoke === 0 && rng.chance(mult < 1 ? 0.85 : 0.7)) {
       startProbation(state, rng, years);
       addRecord(state, { crimeId: info.crimeId, title: info.title, outcome: 'jugendstrafe', years: 0, severity });
-      return `Jugendstrafe von ${years} Jahr${years > 1 ? 'en' : ''} auf Bewährung.`;
+      return tr`Jugendstrafe von ${years} Jahr${years > 1 ? 'en' : ''} auf Bewährung.`;
     }
     addRecord(state, { crimeId: info.crimeId, title: info.title, outcome: 'jugendstrafe', years: years + revoke, severity });
     imprison(state, years + revoke);
-    return `Jugendstrafe: ${years} Jahr${years > 1 ? 'e' : ''} Jugendhaft.${revokeText}`;
+    return tr`Jugendstrafe: ${years} Jahr${years > 1 ? 'e' : ''} Jugendhaft.${revokeText}`;
   }
   if (revoke === 0 && (severity === 1 || (severity === 2 && priors === 0 && rng.chance(0.7)))) {
     const fine = world.localPrice(state, Math.round(severity * rng.int(300, 1200) * mult * (1 + priors * 0.5)));
     ch.money -= fine;
     addRecord(state, { crimeId: info.crimeId, title: info.title, outcome: 'geldstrafe', severity });
-    return `Geldstrafe: ${formatMoney(fine, state)}.`;
+    return tr`Geldstrafe: ${formatMoney(fine, state)}.`;
   }
   const base = severity <= 2 ? rng.int(1, 2) : severity === 3 ? rng.int(1, 4) : rng.int(3, 4 + severity);
   const years = clamp(Math.round((base + Math.min(priors, 6) * 0.5) * mult * rule.sentenceMult), 1, rule.maxYears);
@@ -603,11 +606,11 @@ function sentenceCore(state: GameState, severity: number, rng: Rng, mult: number
   if (revoke === 0 && years <= rule.probationMax && priors <= 1 && rng.chance((mult < 1 ? 0.8 : 0.65) - priors * 0.3)) {
     startProbation(state, rng, years);
     addRecord(state, { crimeId: info.crimeId, title: info.title, outcome: 'bewaehrung', years: 0, severity });
-    return `${years} Jahr${years > 1 ? 'e' : ''} auf Bewährung. Du bist jetzt vorbestraft.`;
+    return tr`${years} Jahr${years > 1 ? 'e' : ''} auf Bewährung. Du bist jetzt vorbestraft.`;
   }
   addRecord(state, { crimeId: info.crimeId, title: info.title, outcome: 'haft', years: years + revoke, severity });
   imprison(state, years + revoke);
-  return `Urteil: ${years} Jahr${years === 1 ? '' : 'e'} Haft.${revokeText}`;
+  return tr`Urteil: ${years} Jahr${years === 1 ? '' : 'e'} Haft.${revokeText}`;
 }
 
 function startProbation(state: GameState, rng: Rng, suspended: number) {
@@ -637,8 +640,8 @@ export function imprison(state: GameState, years: number) {
   j.heat = 0;
   addStat(state, 'happiness', -15);
   const partner = partnerOf(state);
-  if (partner && partner.bond < 60) breakUp(state, partner, `${partner.firstName} trennt sich, als du ins Gefängnis musst.`);
-  log(state, `Du musst für ${years} Jahr${years === 1 ? '' : 'e'} ins Gefängnis (${justiceRule(state).prison}).`);
+  if (partner && partner.bond < 60) breakUp(state, partner, tr`${partner.firstName} trennt sich, als du ins Gefängnis musst.`);
+  log(state, tr`Du musst für ${years} Jahr${years === 1 ? '' : 'e'} ins Gefängnis (${justiceRule(state).prison}).`);
 }
 
 /** Entlassung, optional mit Reststrafe auf Bewährung. */
@@ -672,7 +675,7 @@ export function yearJustice(state: GameState, content: LifeContent, rng: Rng, ag
   else if (j.probation && age > j.probation.until) {
     j.probation = null;
     setFlag(state, 'bewaehrung', false);
-    log(state, 'Die Bewährungszeit ist vorbei. Die Strafe ist erlassen.', age);
+    log(state, tr`Die Bewährungszeit ist vorbei. Die Strafe ist erlassen.`, age);
   } else if (!j.probation && hasFlag(state, 'bewaehrung')) setFlag(state, 'bewaehrung', false);
 
   // Schwarzgeld wird schnell ausgegeben (Lebensstil, Hehler, Schulden bei den falschen Leuten), ein kleiner Teil wird nach und nach sauber.
@@ -693,13 +696,13 @@ export function yearJustice(state: GameState, content: LifeContent, rng: Rng, ag
       c.years += 1;
       if (c.years > statuteYears(c.severity)) {
         closeCase(state, c.id);
-        log(state, `${c.emoji} Die Ermittlungen wegen ${c.title} werden eingestellt.`, age);
+        log(state, tr`${c.emoji} Die Ermittlungen wegen ${c.title} werden eingestellt.`, age);
         continue;
       }
       const grow = rng.int(3, 15) * rule.police * (1 + j.heat / 200) * (low ? 0.4 : 1) * (hasFlag(state, 'imAmt') ? 0.75 : 1);
       c.evidence = clamp(Math.round(c.evidence + grow), 0, 100);
       if (c.evidence >= 60 && (c.quietUntil ?? 0) <= age && rng.chance(0.45 + (c.evidence - 60) / 80)) {
-        log(state, `🚓 Festnahme! Es geht um ${c.title}.`, age);
+        log(state, tr`🚓 Festnahme! Es geht um ${c.title}.`, age);
         arrest(state, content, rng, c);
         break;
       }
@@ -709,7 +712,7 @@ export function yearJustice(state: GameState, content: LifeContent, rng: Rng, ag
   if (j.exile && age >= j.exile.until) {
     j.exile = null;
     setFlag(state, 'exil', false);
-    log(state, '📜 Die Taten in deiner alten Heimat sind verjährt. Du könntest zurück.', age);
+    log(state, tr`📜 Die Taten in deiner alten Heimat sind verjährt. Du könntest zurück.`, age);
   }
 
   yearOrganization(state, content, rng, age);
@@ -740,17 +743,17 @@ function yearInPrison(state: GameState, rng: Rng, age: number) {
     if (rng.chance(0.3)) vars.fuehrung = (vars.fuehrung ?? 0) + 1;
   } else if (rng.chance(0.2)) {
     addStat(state, 'health', -rng.int(2, 6));
-    log(state, 'Ärger im Hof. Ohne Freunde bist du ein leichtes Ziel.', age);
+    log(state, tr`Ärger im Hof. Ohne Freunde bist du ein leichtes Ziel.`, age);
   }
   const served = total - Math.max(0, until - age);
   const releaseAt = Math.ceil(total * rule(state).release);
   if (age >= until) {
-    release(state, rng, 'Du hast deine Strafe abgesessen und bist wieder frei.');
+    release(state, rng, tr`Du hast deine Strafe abgesessen und bist wieder frei.`);
     return;
   }
   // Automatische vorzeitige Entlassung, wenn niemand eine Anhörung beantragt (seltener als mit Anhörung).
   if (served >= releaseAt && (vars.fuehrung ?? 0) >= 1 && rng.chance(0.25)) {
-    release(state, rng, 'Wegen guter Führung wirst du vorzeitig entlassen. Der Rest läuft auf Bewährung.', Math.max(1, until - age));
+    release(state, rng, tr`Wegen guter Führung wirst du vorzeitig entlassen. Der Rest läuft auf Bewährung.`, Math.max(1, until - age));
   }
 }
 
@@ -764,12 +767,12 @@ export function paroleOption(state: GameState): { eligible: boolean; reason?: st
   const total = vars.haftJahre ?? 1;
   const until = vars.haftBis ?? age;
   const fromAge = until - total + Math.ceil(total * rule(state).release);
-  if (!hasFlag(state, 'inHaft')) return { eligible: false, reason: 'Nicht in Haft.', fromAge };
+  if (!hasFlag(state, 'inHaft')) return { eligible: false, reason: tr`Nicht in Haft.`, fromAge };
   const j = justice(state);
-  if (l.actionsThisYear.includes('haft:anhoerung')) return { eligible: false, reason: 'Dieses Jahr schon.', fromAge };
-  if (age < fromAge) return { eligible: false, reason: `Ab ${fromAge} Jahren möglich.`, fromAge };
-  if (j.prison?.hearingAge && age < j.prison.hearingAge) return { eligible: false, reason: `Nächste Anhörung mit ${j.prison.hearingAge}.`, fromAge };
-  if (until - age <= 0) return { eligible: false, reason: 'Die Entlassung steht ohnehin an.', fromAge };
+  if (l.actionsThisYear.includes('haft:anhoerung')) return { eligible: false, reason: tr`Dieses Jahr schon.`, fromAge };
+  if (age < fromAge) return { eligible: false, reason: tr`Ab ${fromAge} Jahren möglich.`, fromAge };
+  if (j.prison?.hearingAge && age < j.prison.hearingAge) return { eligible: false, reason: tr`Nächste Anhörung mit ${j.prison.hearingAge}.`, fromAge };
+  if (until - age <= 0) return { eligible: false, reason: tr`Die Entlassung steht ohnehin an.`, fromAge };
   return { eligible: true, fromAge };
 }
 
@@ -784,11 +787,11 @@ export function finishParole(state: GameState, _content: LifeContent, sc: SceneS
   if (rng.chance(paroleChance(state, sc, perf))) {
     const rest = Math.max(1, (life(state).vars?.haftBis ?? age) - age);
     j.stats.paroles += 1;
-    release(state, rng, `Die Kommission stimmt zu. Du kommst frei, die letzten ${rest} Jahr${rest === 1 ? '' : 'e'} laufen auf Bewährung.`, rest);
-    return { text: 'Entlassung auf Bewährung! Draußen wartet ein neues Leben.', emoji: '🔑', good: true };
+    release(state, rng, tr`Die Kommission stimmt zu. Du kommst frei, die letzten ${rest} Jahr${rest === 1 ? '' : 'e'} laufen auf Bewährung.`, rest);
+    return { text: tr`Entlassung auf Bewährung! Draußen wartet ein neues Leben.`, emoji: '🔑', good: true };
   }
   if (j.prison) j.prison.hearingAge = age + rng.int(1, 2);
-  const text = perf < 0.35 ? 'Abgelehnt. Die Kommission war alles andere als überzeugt.' : 'Abgelehnt, knapp. In einem Jahr darfst du es erneut versuchen.';
+  const text = perf < 0.35 ? tr`Abgelehnt. Die Kommission war alles andere als überzeugt.` : tr`Abgelehnt, knapp. In einem Jahr darfst du es erneut versuchen.`;
   log(state, text);
   return { text, emoji: '📋', good: false };
 }
@@ -812,13 +815,13 @@ function yearOrganization(state: GameState, content: LifeContent, rng: Rng, age:
   const next = ranks[org.rank + 1];
   if (next && j.rep >= next.minRep && rng.chance(0.5)) {
     org.rank += 1;
-    log(state, `${def.emoji} Aufstieg bei ${def.name}: Du bist jetzt ${next.title}.`, age);
+    log(state, tr`${def.emoji} Aufstieg bei ${def.name}: Du bist jetzt ${next.title}.`, age);
     if (org.rank === ranks.length - 1) setFlag(state, 'pate', true);
   }
   // Razzien treffen vor allem die Spitze.
   if (rng.chance(0.05 + org.rank * 0.035)) {
-    log(state, `${def.emoji} Die Polizei ermittelt gegen ${def.name}. Dein Name steht in der Akte.`, age);
-    openCase(state, content, rng, { crimeId: 'organisation', title: `Mitgliedschaft in ${def.name}`, emoji: '🕸️', severity: 3 + Math.min(2, Math.floor(org.rank / 2)), evidence: 15 + org.rank * 8 });
+    log(state, tr`${def.emoji} Die Polizei ermittelt gegen ${def.name}. Dein Name steht in der Akte.`, age);
+    openCase(state, content, rng, { crimeId: 'organisation', title: tr`Mitgliedschaft in ${def.name}`, emoji: '🕸️', severity: 3 + Math.min(2, Math.floor(org.rank / 2)), evidence: 15 + org.rank * 8 });
   }
 }
 
@@ -832,7 +835,7 @@ export function orgDef(content: LifeContent, id: string) {
 export type CaseActionId = 'untertauchen' | 'vernichten' | 'stellen' | 'anwalt';
 
 export const LAWYER_FEES = [0, 6000, 30000];
-export const LAWYER_LABEL = ['Kein Anwalt', 'Erfahrene Strafverteidigung', 'Spitzenkanzlei'];
+export const LAWYER_LABEL = [tr`Kein Anwalt`, tr`Erfahrene Strafverteidigung`, tr`Spitzenkanzlei`];
 
 export function lawyerFee(state: GameState, tier: number): number {
   return world.localPrice(state, Math.round(LAWYER_FEES[tier] * justiceRule(state).lawyerCost));
@@ -860,7 +863,7 @@ registerMoveHook((state, move) => {
     if (move.age < ex.until && ex.cases.length) {
       for (const c of ex.cases) j.cases.push({ ...c, evidence: clamp(c.evidence + 10, 0, 100), quietUntil: undefined });
       j.heat = Math.max(j.heat, 50);
-      log(state, '🛂 An der Grenze fällt dein Name auf. Die alten Ermittlungen laufen wieder.');
+      log(state, tr`🛂 An der Grenze fällt dein Name auf. Die alten Ermittlungen laufen wieder.`);
     }
   }
 });

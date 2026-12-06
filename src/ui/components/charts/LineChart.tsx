@@ -1,4 +1,5 @@
 import { useId, useMemo, useState, type PointerEvent } from 'react';
+import { tr } from '../../../i18n';
 
 /*
  * Leichter Liniengraph als SVG, ohne Bibliothek. Eine Reihe, optional Nulllinie.
@@ -129,7 +130,7 @@ export function BarChart({ labels, values, format, height = 90, label }: { label
         })}
       </div>
       <figcaption className="bars-caption">
-        <span className="muted">Mit {labels[shown]}:</span> <strong>{format(values[shown])}</strong>
+        <span className="muted">{tr`Mit`} {labels[shown]}:</span> <strong>{format(values[shown])}</strong>
       </figcaption>
     </figure>
   );
@@ -150,7 +151,7 @@ export function ChanceBar({ percent, label }: { percent: number; label: string }
 /** Risiko 1 bis 5 als Punkte. */
 export function RiskDots({ risk }: { risk: number }) {
   return (
-    <span className="risk-dots" aria-label={`Risiko ${risk} von 5`} title={`Risiko ${risk} von 5`}>
+    <span className="risk-dots" aria-label={tr`Risiko ${risk} von 5`} title={tr`Risiko ${risk} von 5`}>
       {[1, 2, 3, 4, 5].map((i) => <span key={i} className={i <= risk ? `on r${risk}` : ''} />)}
     </span>
   );

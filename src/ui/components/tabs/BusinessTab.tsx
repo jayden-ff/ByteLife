@@ -46,6 +46,7 @@ import {
   type RoleId,
 } from '../../../life';
 import { BarChart, ChanceBar, LineChart } from '../charts/LineChart';
+import { tr, numberLocale } from '../../../i18n';
 
 type Pane = 'plan' | 'team' | 'geld' | 'aktionen';
 type Chart = 'umsatz' | 'wert' | 'team';
@@ -55,7 +56,7 @@ const pct = (x: number) => `${Math.round(x * 100)} %`;
 /** Eigene Firma: gründen, führen, finanzieren, verkaufen. */
 export function BusinessTab({ game }: { game: Game }) {
   const b = currentBusiness(game.state);
-  if (game.state.character.age < 18) return <p className="muted small">Eine Firma gründen geht ab 18.</p>;
+  if (game.state.character.age < 18) return <p className="muted small">{tr`Eine Firma gründen geht ab 18.`}</p>;
   return b ? <RunningBusiness game={game} b={b} /> : <Founding game={game} />;
 }
 
@@ -75,8 +76,8 @@ function Founding({ game }: { game: Game }) {
   return (
     <>
       <section className="activity-section">
-        <h3 className="section-title">🏢 Firma gründen</h3>
-        <p className="muted small">Startkosten gehen in Ausstattung und Einrichtung. Was du darüber hinaus einlegst, bleibt als Polster in der Firmenkasse.</p>
+        <h3 className="section-title">{tr`🏢 Firma gründen`}</h3>
+        <p className="muted small">{tr`Startkosten gehen in Ausstattung und Einrichtung. Was du darüber hinaus einlegst, bleibt als Polster in der Firmenkasse.`}</p>
         <ul className="job-list">
           {sorted.map((o) => {
             const isOpen = open === o.def.id;
@@ -87,31 +88,31 @@ function Founding({ game }: { game: Game }) {
                   <span className="job-emoji" aria-hidden="true">{o.def.emoji}</span>
                   <span className="job-info">
                     <span className="job-title">{o.def.name}</span>
-                    <span className="muted small">{o.eligible ? `ab ${fmt(o.cost)} · ${o.def.scalable ? 'kann stark wachsen' : 'lokal'}${o.def.vc ? ' · Risikokapital möglich' : ''}` : `🔒 ${o.reason}`}</span>
+                    <span className="muted small">{o.eligible ? tr`ab ${fmt(o.cost)} · ${o.def.scalable ? tr`kann stark wachsen` : 'lokal'}${o.def.vc ? tr` · Risikokapital möglich` : ''}` : `🔒 ${o.reason}`}</span>
                   </span>
-                  {o.eligible && <span className="invest-chance" title="Chance, nach 5 Jahren noch da zu sein">{o.survival} %</span>}
+                  {o.eligible && <span className="invest-chance" title={tr`Chance, nach 5 Jahren noch da zu sein`}>{o.survival} %</span>}
                 </button>
                 {isOpen && (
                   <div className="invest-body">
                     {o.def.desc && <p className="small">{o.def.desc}</p>}
-                    <ChanceBar percent={o.survival} label="Nach 5 Jahren noch da" />
+                    <ChanceBar percent={o.survival} label={tr`Nach 5 Jahren noch da`} />
                     {o.eligible && (
                       <>
-                        <label className="small muted" htmlFor={`name-${o.def.id}`}>Name der Firma</label>
+                        <label className="small muted" htmlFor={`name-${o.def.id}`}>{tr`Name der Firma`}</label>
                         <div className="chip-row">
                           <input id={`name-${o.def.id}`} className="input" value={shownName} maxLength={32} onChange={(e) => setName(e.target.value)} />
-                          <button type="button" className="btn btn-ghost btn-small" onClick={() => { setName(''); setSalt(salt + 1); }} aria-label="Anderer Name">🎲</button>
+                          <button type="button" className="btn btn-ghost btn-small" onClick={() => { setName(''); setSalt(salt + 1); }} aria-label={tr`Anderer Name`}>🎲</button>
                         </div>
-                        <p className="muted small">Wie viel Kapital?</p>
+                        <p className="muted small">{tr`Wie viel Kapital?`}</p>
                         <ul className="job-list">
                           {o.options.map((opt, i) => (
                             <li key={`${opt.id}-${i}`} className="job">
                               <div className="job-info">
                                 <span className="job-title">{opt.label} · {fmt(opt.own)}</span>
-                                <span className="muted small">{opt.loan ? `+ Gründerkredit ${fmt(opt.loan)} · ` : ''}Polster {fmt(Math.max(0, opt.own + opt.loan - o.cost))}</span>
-                                {opt.affordable ? <ChanceBar percent={opt.survival} label="5 Jahre" /> : <span className="muted small">🔒 Zu wenig Geld</span>}
+                                <span className="muted small">{opt.loan ? tr`+ Gründerkredit ${fmt(opt.loan)} · ` : ''}{tr`Polster`} {fmt(Math.max(0, opt.own + opt.loan - o.cost))}</span>
+                                {opt.affordable ? <ChanceBar percent={opt.survival} label={tr`5 Jahre`} /> : <span className="muted small">{tr`🔒 Zu wenig Geld`}</span>}
                               </div>
-                              <button type="button" className="btn btn-primary btn-small" disabled={!opt.affordable} onClick={() => game.run((s) => foundBusiness(s, content, o.def.id, i, shownName))}>Gründen</button>
+                              <button type="button" className="btn btn-primary btn-small" disabled={!opt.affordable} onClick={() => game.run((s) => foundBusiness(s, content, o.def.id, i, shownName))}>{tr`Gründen`}</button>
                             </li>
                           ))}
                         </ul>
@@ -131,17 +132,17 @@ function Founding({ game }: { game: Game }) {
 
 function History({ game }: { game: Game }) {
   const { state } = game;
-  const OUT: Record<string, string> = { verkauft: '🤝 verkauft', pleite: '💸 pleite', geschlossen: '🚪 geschlossen', vererbt: '🧬 vererbt', uebergeben: '🎁 übergeben' };
+  const OUT: Record<string, string> = { verkauft: tr`🤝 verkauft`, pleite: tr`💸 pleite`, geschlossen: tr`🚪 geschlossen`, vererbt: tr`🧬 vererbt`, uebergeben: tr`🎁 übergeben` };
   return (
     <section className="activity-section">
-      <h3 className="section-title">📜 Deine Firmen bisher</h3>
+      <h3 className="section-title">{tr`📜 Deine Firmen bisher`}</h3>
       <ul className="job-list">
         {businessHistory(state).map((r, i) => (
           <li key={i} className="job">
             <span className="job-emoji" aria-hidden="true">{r.emoji}</span>
             <span className="job-info">
               <span className="job-title">{r.name}</span>
-              <span className="muted small">{r.fromAge}–{r.toAge} · {OUT[r.outcome] ?? r.outcome}{r.payout ? ` · ${formatMoney(r.payout, state)}` : ''} · bis {r.peakStaff} Leute</span>
+              <span className="muted small">{r.fromAge}–{r.toAge} · {OUT[r.outcome] ?? r.outcome}{r.payout ? ` · ${formatMoney(r.payout, state)}` : ''} {tr`· bis`} {r.peakStaff} {tr`Leute`}</span>
             </span>
           </li>
         ))}
@@ -185,25 +186,25 @@ function RunningBusiness({ game, b }: { game: Game; b: Business }) {
           <div className="person-head">
             <span className="job-emoji" aria-hidden="true">{b.emoji}</span>
             <span className="job-info">
-              <span className="job-title">{def.name}{b.listed ? ' · 🔔 an der Börse' : ''}</span>
-              <span className="muted small">Seit {years} J. · {team} Leute{def.scalable ? '' : ` · ${Math.round(b.reach)} ${def.unit ?? 'Standort'}${b.reach >= 2 ? 'e' : ''}`}{b.ousted ? ' · du führst nicht mehr' : sideline ? ' · nebenher' : ''}</span>
-              <span className="muted small">Dein Anteil {pctText(b.ownership)} · wert etwa <strong>{fmt(b.valuation * b.ownership)}</strong></span>
+              <span className="job-title">{def.name}{b.listed ? tr` · 🔔 an der Börse` : ''}</span>
+              <span className="muted small">{tr`Seit`} {years} {tr`J. ·`} {team} {tr`Leute`}{def.scalable ? '' : ` · ${Math.round(b.reach)} ${def.unit ?? tr`Standort`}${b.reach >= 2 ? 'e' : ''}`}{b.ousted ? tr` · du führst nicht mehr` : sideline ? tr` · nebenher` : ''}</span>
+              <span className="muted small">{tr`Dein Anteil`} {pctText(b.ownership)} {tr`· wert etwa`} <strong>{fmt(b.valuation * b.ownership)}</strong></span>
             </span>
           </div>
           <dl className="kpi-grid">
-            <div><dt>Umsatz</dt><dd>{fmt(b.lastRevenue)}</dd></div>
-            <div><dt>{b.lastProfit >= 0 ? 'Gewinn' : 'Verlust'}</dt><dd className={b.lastProfit >= 0 ? 'up' : 'down'}>{fmt(Math.abs(b.lastProfit))}</dd></div>
-            <div><dt>Kasse</dt><dd className={b.cash >= 0 ? '' : 'down'}>{fmt(b.cash)}</dd></div>
-            <div><dt>Kredit</dt><dd>{b.debt > 0 ? fmt(b.debt) : '–'}</dd></div>
-            <div><dt>Firmenwert</dt><dd>{fmt(b.valuation)}</dd></div>
-            <div><dt>Wachstum</dt><dd className={b.growth >= 0 ? 'up' : 'down'}>{b.years.length > 1 ? `${b.growth >= 0 ? '+' : ''}${pct(b.growth)}` : '–'}</dd></div>
+            <div><dt>{tr`Umsatz`}</dt><dd>{fmt(b.lastRevenue)}</dd></div>
+            <div><dt>{b.lastProfit >= 0 ? tr`Gewinn` : tr`Verlust`}</dt><dd className={b.lastProfit >= 0 ? 'up' : 'down'}>{fmt(Math.abs(b.lastProfit))}</dd></div>
+            <div><dt>{tr`Kasse`}</dt><dd className={b.cash >= 0 ? '' : 'down'}>{fmt(b.cash)}</dd></div>
+            <div><dt>{tr`Kredit`}</dt><dd>{b.debt > 0 ? fmt(b.debt) : '–'}</dd></div>
+            <div><dt>{tr`Firmenwert`}</dt><dd>{fmt(b.valuation)}</dd></div>
+            <div><dt>{tr`Wachstum`}</dt><dd className={b.growth >= 0 ? 'up' : 'down'}>{b.years.length > 1 ? `${b.growth >= 0 ? '+' : ''}${pct(b.growth)}` : '–'}</dd></div>
           </dl>
-          <Meter label="Qualität" emoji="💎" value={b.quality} />
-          <Meter label="Bekanntheit" emoji="📣" value={b.brand} />
-          <Meter label="Stimmung im Team" emoji="😊" value={b.morale} />
+          <Meter label={tr`Qualität`} emoji="💎" value={b.quality} />
+          <Meter label={tr`Bekanntheit`} emoji="📣" value={b.brand} />
+          <Meter label={tr`Stimmung im Team`} emoji="😊" value={b.morale} />
           <p className="muted small">
-            {b.years.length ? <>Auslastung {util} %{util > 115 ? ' · zu viel Arbeit, Kundschaft wartet' : util < 70 ? ' · zu viele Leute für die Nachfrage' : ''}</> : 'Das erste Geschäftsjahr läuft.'}
-            {fit && <> · Marktresonanz {fit.emoji} {fit.label}</>}
+            {b.years.length ? <>{tr`Auslastung`} {util} %{util > 115 ? tr` · zu viel Arbeit, Kundschaft wartet` : util < 70 ? tr` · zu viele Leute für die Nachfrage` : ''}</> : tr`Das erste Geschäftsjahr läuft.`}
+            {fit && <> {tr`· Marktresonanz`} {fit.emoji} {fit.label}</>}
           </p>
         </div>
       </section>
@@ -211,30 +212,30 @@ function RunningBusiness({ game, b }: { game: Game; b: Business }) {
       {b.years.length > 0 && (
         <section className="activity-section">
           <div className="segmented" role="tablist">
-            {([['umsatz', '📊 Gewinn'], ['wert', '📈 Firmenwert'], ['team', '👥 Team']] as [Chart, string][]).map(([id, label]) => (
+            {([['umsatz', tr`📊 Gewinn`], ['wert', tr`📈 Firmenwert`], ['team', tr`👥 Team`]] as [Chart, string][]).map(([id, label]) => (
               <button key={id} type="button" role="tab" aria-selected={chart === id} className={chart === id ? 'is-active' : ''} onClick={() => setChart(id)}>{label}</button>
             ))}
           </div>
-          {chart === 'umsatz' && <BarChart labels={b.years.map((y) => y[0])} values={b.years.map((y) => y[2])} format={(v) => (v >= 0 ? `Gewinn ${fmt(v)}` : `Verlust ${fmt(-v)}`)} label="Gewinn je Jahr" />}
-          {chart === 'wert' && b.years.length > 1 && <LineChart ages={b.years.map((y) => y[0])} values={b.years.map((y) => y[3])} format={fmt} height={110} tone="good" label="Firmenwert" />}
-          {chart === 'team' && b.years.length > 1 && <LineChart ages={b.years.map((y) => y[0])} values={b.years.map((y) => y[4])} format={(v) => `${Math.round(v)} Leute`} height={110} tone="accent" label="Personal" />}
-          {chart !== 'umsatz' && b.years.length < 2 && <p className="muted small">Nach dem zweiten Jahr gibt es hier einen Verlauf.</p>}
+          {chart === 'umsatz' && <BarChart labels={b.years.map((y) => y[0])} values={b.years.map((y) => y[2])} format={(v) => (v >= 0 ? tr`Gewinn ${fmt(v)}` : tr`Verlust ${fmt(-v)}`)} label={tr`Gewinn je Jahr`} />}
+          {chart === 'wert' && b.years.length > 1 && <LineChart ages={b.years.map((y) => y[0])} values={b.years.map((y) => y[3])} format={fmt} height={110} tone="good" label={tr`Firmenwert`} />}
+          {chart === 'team' && b.years.length > 1 && <LineChart ages={b.years.map((y) => y[0])} values={b.years.map((y) => y[4])} format={(v) => tr`${Math.round(v)} Leute`} height={110} tone="accent" label={tr`Personal`} />}
+          {chart !== 'umsatz' && b.years.length < 2 && <p className="muted small">{tr`Nach dem zweiten Jahr gibt es hier einen Verlauf.`}</p>}
         </section>
       )}
 
       <section className="activity-section">
-        <h3 className="section-title">🔮 Nächstes Jahr</h3>
-        <ChanceBar percent={fc.profitChance} label="Gewinn" />
-        <ChanceBar percent={fc.survive3} label="Übersteht 3 Jahre" />
+        <h3 className="section-title">{tr`🔮 Nächstes Jahr`}</h3>
+        <ChanceBar percent={fc.profitChance} label={tr`Gewinn`} />
+        <ChanceBar percent={fc.survive3} label={tr`Übersteht 3 Jahre`} />
         <p className="muted small">
-          Umsatz wahrscheinlich {fmt(fc.revenue[0])} bis {fmt(fc.revenue[2])}. Ergebnis im Mittel {fc.profit[1] >= 0 ? `${fmt(fc.profit[1])} Gewinn` : `${fmt(-fc.profit[1])} Verlust`}.
-          {Number.isFinite(fc.runway) && ` Kasse und Kreditrahmen reichen dann noch etwa ${fc.runway.toLocaleString('de-DE')} Jahre.`}
+          {tr`Umsatz wahrscheinlich`} {fmt(fc.revenue[0])} {tr`bis`} {fmt(fc.revenue[2])}{tr`. Ergebnis im Mittel`} {fc.profit[1] >= 0 ? tr`${fmt(fc.profit[1])} Gewinn` : tr`${fmt(-fc.profit[1])} Verlust`}.
+          {Number.isFinite(fc.runway) && tr` Kasse und Kreditrahmen reichen dann noch etwa ${fc.runway.toLocaleString(numberLocale())} Jahre.`}
         </p>
       </section>
 
       <section className="activity-section">
         <div className="segmented" role="tablist">
-          {([['plan', '📋 Jahresplan'], ['team', '👥 Team'], ['geld', '💰 Geld'], ['aktionen', '⚡ Aktionen']] as [Pane, string][]).map(([id, label]) => (
+          {([['plan', tr`📋 Jahresplan`], ['team', tr`👥 Team`], ['geld', tr`💰 Geld`], ['aktionen', tr`⚡ Aktionen`]] as [Pane, string][]).map(([id, label]) => (
             <button key={id} type="button" role="tab" aria-selected={pane === id} className={pane === id ? 'is-active' : ''} onClick={() => setPane(id)}>{label}</button>
           ))}
         </div>
@@ -265,22 +266,22 @@ function PlanPane({ game, b }: { game: Game; b: Business }) {
   const p = b.plan;
   return (
     <div className="plan">
-      <p className="muted small">Der Plan gilt ab dem nächsten Geschäftsjahr. Die Prognose oben rechnet ihn schon ein.</p>
-      <Choice label="Fokus" value={p.focus} options={Object.entries(FOCUS).map(([k, v]) => [k as BusinessPlan['focus'], `${v.emoji} ${v.label}`])} onPick={(v) => set({ focus: v })} />
+      <p className="muted small">{tr`Der Plan gilt ab dem nächsten Geschäftsjahr. Die Prognose oben rechnet ihn schon ein.`}</p>
+      <Choice label={tr`Fokus`} value={p.focus} options={Object.entries(FOCUS).map(([k, v]) => [k as BusinessPlan['focus'], `${v.emoji} ${v.label}`])} onPick={(v) => set({ focus: v })} />
       <p className="muted small">{FOCUS[p.focus].hint}</p>
-      <Choice label="Preise" value={p.price} options={Object.entries(PRICE).map(([k, v]) => [k as BusinessPlan['price'], `${v.emoji} ${v.label}`])} onPick={(v) => set({ price: v })} />
-      <p className="muted small">{p.price === 'guenstig' ? 'Mehr Kundschaft, 15 % weniger pro Verkauf.' : p.price === 'premium' ? '22 % mehr pro Verkauf, aber nur mit guter Qualität kommt genug Kundschaft.' : 'Marktübliche Preise.'}</p>
-      <Choice label="Marketing (vom Umsatz)" value={p.marketing} options={MARKETING_STEPS.map((v) => [v, v === 0 ? 'Keins' : pct(v)])} onPick={(v) => set({ marketing: v })} />
-      <Choice label="Gehälter" value={p.wageLevel} options={WAGE_STEPS.map((v) => [v, pct(v)])} onPick={(v) => set({ wageLevel: v })} />
-      <p className="muted small">Höhere Gehälter heben die Stimmung. Unter 100 % kündigen Leute schneller.</p>
-      <Choice label="Dein Gehalt" value={p.ownerPay} options={Object.entries(OWNER_PAY).map(([k, v]) => [k as BusinessPlan['ownerPay'], v.label])} onPick={(v) => set({ ownerPay: v })} />
-      <Choice label="Gewinn ausschütten" value={p.payout} options={PAYOUT_STEPS.map((v) => [v, v === 0 ? 'Nichts' : pct(v)])} onPick={(v) => set({ payout: v })} />
+      <Choice label={tr`Preise`} value={p.price} options={Object.entries(PRICE).map(([k, v]) => [k as BusinessPlan['price'], `${v.emoji} ${v.label}`])} onPick={(v) => set({ price: v })} />
+      <p className="muted small">{p.price === 'guenstig' ? tr`Mehr Kundschaft, 15 % weniger pro Verkauf.` : p.price === 'premium' ? tr`22 % mehr pro Verkauf, aber nur mit guter Qualität kommt genug Kundschaft.` : tr`Marktübliche Preise.`}</p>
+      <Choice label={tr`Marketing (vom Umsatz)`} value={p.marketing} options={MARKETING_STEPS.map((v) => [v, v === 0 ? tr`Keins` : pct(v)])} onPick={(v) => set({ marketing: v })} />
+      <Choice label={tr`Gehälter`} value={p.wageLevel} options={WAGE_STEPS.map((v) => [v, pct(v)])} onPick={(v) => set({ wageLevel: v })} />
+      <p className="muted small">{tr`Höhere Gehälter heben die Stimmung. Unter 100 % kündigen Leute schneller.`}</p>
+      <Choice label={tr`Dein Gehalt`} value={p.ownerPay} options={Object.entries(OWNER_PAY).map(([k, v]) => [k as BusinessPlan['ownerPay'], v.label])} onPick={(v) => set({ ownerPay: v })} />
+      <Choice label={tr`Gewinn ausschütten`} value={p.payout} options={PAYOUT_STEPS.map((v) => [v, v === 0 ? tr`Nichts` : pct(v)])} onPick={(v) => set({ payout: v })} />
       <div className="chip-row">
         <button type="button" className="chip" role="switch" aria-checked={p.autoStaff} onClick={() => set({ autoStaff: !p.autoStaff })}>
-          <span className="chip-emoji" aria-hidden="true">{p.autoStaff ? '✅' : '⬜'}</span> Personal automatisch anpassen
+          <span className="chip-emoji" aria-hidden="true">{p.autoStaff ? '✅' : '⬜'}</span> {tr`Personal automatisch anpassen`}
         </button>
         <button type="button" className="chip" role="switch" aria-checked={p.backstop} onClick={() => set({ backstop: !p.backstop })}>
-          <span className="chip-emoji" aria-hidden="true">{p.backstop ? '✅' : '⬜'}</span> Fehlt Geld, privat nachschießen
+          <span className="chip-emoji" aria-hidden="true">{p.backstop ? '✅' : '⬜'}</span> {tr`Fehlt Geld, privat nachschießen`}
         </button>
       </div>
     </div>
@@ -296,7 +297,7 @@ function TeamPane({ game, b }: { game: Game; b: Business }) {
   return (
     <>
       <div className="row">
-        <span>🧑‍🤝‍🧑 {b.staff} Angestellte · je {fmt(wage)} im Jahr</span>
+        <span>🧑‍🤝‍🧑 {b.staff} {tr`Angestellte · je`} {fmt(wage)} {tr`im Jahr`}</span>
       </div>
       <div className="chip-row">
         {steps.map((d) => {
@@ -308,9 +309,9 @@ function TeamPane({ game, b }: { game: Game; b: Business }) {
           );
         })}
       </div>
-      <p className="muted small">{b.plan.autoStaff ? 'Personal passt sich gerade automatisch an. Wer selbst einstellt, schaltet das ab.' : 'Du stellst selbst ein. Im Jahresplan kannst du wieder auf automatisch stellen.'} Einstellen kostet 15 % eines Jahresgehalts, Kündigen 30 % und Stimmung.</p>
+      <p className="muted small">{b.plan.autoStaff ? tr`Personal passt sich gerade automatisch an. Wer selbst einstellt, schaltet das ab.` : tr`Du stellst selbst ein. Im Jahresplan kannst du wieder auf automatisch stellen.`} {tr`Einstellen kostet 15 % eines Jahresgehalts, Kündigen 30 % und Stimmung.`}</p>
 
-      <h4 className="section-title small">⭐ Schlüsselpersonen</h4>
+      <h4 className="section-title small">{tr`⭐ Schlüsselpersonen`}</h4>
       <ul className="job-list">
         {roles(content).map((r) => {
           const p = b.team.find((x) => x.role === r.id);
@@ -321,13 +322,13 @@ function TeamPane({ game, b }: { game: Game; b: Business }) {
                   <span className="job-emoji" aria-hidden="true">{r.emoji}</span>
                   <span className="job-info">
                     <span className="job-title">{p.name}</span>
-                    <span className="muted small">{r.name} · Können {p.skill} · {fmt(p.salary)}{p.equity ? ` · hält ${pctText(p.equity)}` : ''}</span>
-                    <span className="bond" aria-label={`Loyalität ${Math.round(p.loyalty)} von 100`}><span style={{ transform: `scaleX(${p.loyalty / 100})` }} /></span>
+                    <span className="muted small">{r.name} {tr`· Können`} {p.skill} · {fmt(p.salary)}{p.equity ? tr` · hält ${pctText(p.equity)}` : ''}</span>
+                    <span className="bond" aria-label={tr`Loyalität ${Math.round(p.loyalty)} von 100`}><span style={{ transform: `scaleX(${p.loyalty / 100})` }} /></span>
                   </span>
                 </div>
                 <div className="chip-row">
-                  <button type="button" className="btn btn-secondary btn-small" disabled={b.ownership < 0.07} onClick={() => game.run((s) => giveEquity(s, content, p.id))}>📜 1 % Anteile geben</button>
-                  <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => game.run((s) => fireKeyPerson(s, content, p.id))}>Trennen</button>
+                  <button type="button" className="btn btn-secondary btn-small" disabled={b.ownership < 0.07} onClick={() => game.run((s) => giveEquity(s, content, p.id))}>{tr`📜 1 % Anteile geben`}</button>
+                  <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => game.run((s) => fireKeyPerson(s, content, p.id))}>{tr`Trennen`}</button>
                 </div>
               </li>
             );
@@ -339,7 +340,7 @@ function TeamPane({ game, b }: { game: Game; b: Business }) {
                 <span className="job-emoji" aria-hidden="true">{r.emoji}</span>
                 <span className="job-info">
                   <span className="job-title">{r.name}</span>
-                  <span className="muted small">Unbesetzt · {r.effect}</span>
+                  <span className="muted small">{tr`Unbesetzt ·`} {r.effect}</span>
                 </span>
               </button>
               {open && (
@@ -347,10 +348,10 @@ function TeamPane({ game, b }: { game: Game; b: Business }) {
                   {candidates(state, content, r.id).map((c, i) => (
                     <li key={i} className="job">
                       <div className="job-info">
-                        <span className="job-title">{c.name} · Können {c.skill}</span>
-                        <span className="muted small">{c.note} · {fmt(c.salary)} im Jahr</span>
+                        <span className="job-title">{c.name} {tr`· Können`} {c.skill}</span>
+                        <span className="muted small">{c.note} · {fmt(c.salary)} {tr`im Jahr`}</span>
                       </div>
-                      <button type="button" className="btn btn-primary btn-small" disabled={life(state).actionsThisYear.includes(`team:${r.id}`)} onClick={() => { setSearch(null); game.run((s) => hireKeyPerson(s, content, r.id, i)); }}>Einstellen</button>
+                      <button type="button" className="btn btn-primary btn-small" disabled={life(state).actionsThisYear.includes(`team:${r.id}`)} onClick={() => { setSearch(null); game.run((s) => hireKeyPerson(s, content, r.id, i)); }}>{tr`Einstellen`}</button>
                     </li>
                   ))}
                 </ul>
@@ -359,7 +360,7 @@ function TeamPane({ game, b }: { game: Game; b: Business }) {
           );
         })}
       </ul>
-      <p className="muted small">Die Suche kostet 20 % des ersten Jahresgehalts. Loyalität sinkt bei schlechter Stimmung; unter 35 kann die Person gehen. Anteile binden stark.</p>
+      <p className="muted small">{tr`Die Suche kostet 20 % des ersten Jahresgehalts. Loyalität sinkt bei schlechter Stimmung; unter 35 kann die Person gehen. Anteile binden stark.`}</p>
     </>
   );
 }
@@ -377,34 +378,34 @@ function MoneyPane({ game, b }: { game: Game; b: Business }) {
 
   return (
     <>
-      <h4 className="section-title small">🏦 Kredit</h4>
-      <p className="small">Rahmen {fmt(loan.limit)} · offen {fmt(b.debt)} · Zins {(loan.rate * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })} %</p>
+      <h4 className="section-title small">{tr`🏦 Kredit`}</h4>
+      <p className="small">{tr`Rahmen`} {fmt(loan.limit)} {tr`· offen`} {fmt(b.debt)} {tr`· Zins`} {(loan.rate * 100).toLocaleString(numberLocale(), { maximumFractionDigits: 1 })} %</p>
       <div className="chip-row">
         {steps(loan.room).map((v) => <button key={v} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => takeLoan(s, content, v))}>+ {fmt(v)}</button>)}
-        {b.debt > 0 && b.cash > 0 && <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run((s) => repayLoan(s, content, Math.min(b.debt, b.cash)))}>Tilgen {fmt(Math.min(b.debt, b.cash))}</button>}
-        {loan.room < 100 && b.debt <= 0 && <span className="muted small">Gerade gibt die Bank nichts.</span>}
+        {b.debt > 0 && b.cash > 0 && <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run((s) => repayLoan(s, content, Math.min(b.debt, b.cash)))}>{tr`Tilgen`} {fmt(Math.min(b.debt, b.cash))}</button>}
+        {loan.room < 100 && b.debt <= 0 && <span className="muted small">{tr`Gerade gibt die Bank nichts.`}</span>}
       </div>
 
-      <h4 className="section-title small">💶 Eigenes Geld</h4>
+      <h4 className="section-title small">{tr`💶 Eigenes Geld`}</h4>
       <div className="chip-row">
-        {steps(money).map((v) => <button key={v} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => injectCash(s, content, v))}>Einlegen {fmt(v)}</button>)}
+        {steps(money).map((v) => <button key={v} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => injectCash(s, content, v))}>{tr`Einlegen`} {fmt(v)}</button>)}
       </div>
       <div className="chip-row">
-        {steps(b.cash).map((v) => <button key={v} type="button" className="btn btn-ghost btn-small" onClick={() => game.run((s) => withdrawCash(s, content, v))}>Entnehmen {fmt(v)}</button>)}
+        {steps(b.cash).map((v) => <button key={v} type="button" className="btn btn-ghost btn-small" onClick={() => game.run((s) => withdrawCash(s, content, v))}>{tr`Entnehmen`} {fmt(v)}</button>)}
       </div>
-      <p className="muted small">Entnahmen gehen an alle Eigentümer nach Anteil, deiner wird mit 25 % versteuert.</p>
+      <p className="muted small">{tr`Entnahmen gehen an alle Eigentümer nach Anteil, deiner wird mit 25 % versteuert.`}</p>
 
-      <h4 className="section-title small">🥧 Wem gehört die Firma?</h4>
-      <div className="captable" aria-label="Anteile">
-        <span className="cap-you" style={{ flexGrow: b.ownership }}>Du {pctText(b.ownership)}</span>
-        {others > 0.001 && <span className="cap-inv" style={{ flexGrow: others }}>Investoren {pctText(others)}</span>}
-        {teamEq > 0.001 && <span className="cap-team" style={{ flexGrow: Math.max(teamEq, 0.06) }}>Team {pctText(teamEq)}</span>}
+      <h4 className="section-title small">{tr`🥧 Wem gehört die Firma?`}</h4>
+      <div className="captable" aria-label={tr`Anteile`}>
+        <span className="cap-you" style={{ flexGrow: b.ownership }}>{tr`Du`} {pctText(b.ownership)}</span>
+        {others > 0.001 && <span className="cap-inv" style={{ flexGrow: others }}>{tr`Investoren`} {pctText(others)}</span>}
+        {teamEq > 0.001 && <span className="cap-team" style={{ flexGrow: Math.max(teamEq, 0.06) }}>{tr`Team`} {pctText(teamEq)}</span>}
       </div>
       {b.investors.length > 0 && <p className="muted small">{b.investors.map((i) => `${i.name} (${pctText(i.share)})`).join(' · ')}</p>}
 
       {rounds.length > 0 && (
         <>
-          <h4 className="section-title small">🎤 Investoren</h4>
+          <h4 className="section-title small">{tr`🎤 Investoren`}</h4>
           <ul className="job-list">
             {rounds.map((o) => (
               <li key={o.round.id} className={`job${o.eligible ? '' : ' is-locked'}`}>
@@ -413,47 +414,47 @@ function MoneyPane({ game, b }: { game: Game; b: Business }) {
                   <span className="job-title">{o.round.name}</span>
                   {o.eligible ? (
                     <>
-                      <span className="muted small">etwa {fmt(o.amount)} für {pctText(o.round.share)} · dein Anteil danach {pctText(o.ownershipAfter)}</span>
-                      <span className="muted small"><span className={`scene-badge ${o.chance >= 60 ? 'is-good' : o.chance >= 30 ? 'is-mid' : 'is-bad'}`}>🎲 {o.chance} %</span> Chance bei durchschnittlichem Pitch</span>
+                      <span className="muted small">{tr`etwa`} {fmt(o.amount)} {tr`für`} {pctText(o.round.share)} {tr`· dein Anteil danach`} {pctText(o.ownershipAfter)}</span>
+                      <span className="muted small"><span className={`scene-badge ${o.chance >= 60 ? 'is-good' : o.chance >= 30 ? 'is-mid' : 'is-bad'}`}>🎲 {o.chance} %</span> {tr`Chance bei durchschnittlichem Pitch`}</span>
                     </>
                   ) : (
                     <span className="muted small">🔒 {o.reason}</span>
                   )}
                 </div>
-                <button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => startPitch(s, content, o.round.id))}>{o.round.id === 'ipo' ? 'Roadshow' : 'Pitchen'}</button>
+                <button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => startPitch(s, content, o.round.id))}>{o.round.id === 'ipo' ? tr`Roadshow` : tr`Pitchen`}</button>
               </li>
             ))}
           </ul>
-          <p className="muted small">Ein guter Pitch hebt die Chance und die Bewertung. Investoren verwässern deinen Anteil, bringen aber Geld für Wachstum.</p>
+          <p className="muted small">{tr`Ein guter Pitch hebt die Chance und die Bewertung. Investoren verwässern deinen Anteil, bringen aber Geld für Wachstum.`}</p>
         </>
       )}
 
       {b.listed && (
         <>
-          <h4 className="section-title small">🔔 Deine Aktien</h4>
-          <p className="small">Börsenwert {fmt(b.valuation)} · Stimmung an der Börse {b.listed.sentiment >= 1 ? '📈' : '📉'} {pct(b.listed.sentiment)}</p>
+          <h4 className="section-title small">{tr`🔔 Deine Aktien`}</h4>
+          <p className="small">{tr`Börsenwert`} {fmt(b.valuation)} {tr`· Stimmung an der Börse`} {b.listed.sentiment >= 1 ? '📈' : '📉'} {pct(b.listed.sentiment)}</p>
           <div className="chip-row">
             {[0.02, 0.05, 0.1].filter((f) => f <= b.ownership).map((f) => (
-              <button key={f} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => sellShares(s, content, f))}>{pctText(f)} verkaufen · {fmt(f * b.valuation * 0.97)}</button>
+              <button key={f} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => sellShares(s, content, f))}>{pctText(f)} {tr`verkaufen ·`} {fmt(f * b.valuation * 0.97)}</button>
             ))}
           </div>
-          <p className="muted small">Große Verkäufe drücken den Kurs. Gewinne werden mit 25 % versteuert.</p>
+          <p className="muted small">{tr`Große Verkäufe drücken den Kurs. Gewinne werden mit 25 % versteuert.`}</p>
         </>
       )}
 
-      <h4 className="section-title small">🚪 Ausstieg</h4>
+      <h4 className="section-title small">{tr`🚪 Ausstieg`}</h4>
       <div className="chip-row">
-        {!b.listed && <button type="button" className="btn btn-secondary btn-small" disabled={life(state).actionsThisYear.includes('firma:kaeufer')} onClick={() => game.run((s) => findBuyer(s, content))}>🔍 Käufer suchen</button>}
+        {!b.listed && <button type="button" className="btn btn-secondary btn-small" disabled={life(state).actionsThisYear.includes('firma:kaeufer')} onClick={() => game.run((s) => findBuyer(s, content))}>{tr`🔍 Käufer suchen`}</button>}
         {b.ousted ? (
-          <button type="button" className="btn btn-ghost btn-small" disabled={b.ownership < 0.5} onClick={() => game.run(retakeLead)}>🧭 Wieder selbst führen</button>
+          <button type="button" className="btn btn-ghost btn-small" disabled={b.ownership < 0.5} onClick={() => game.run(retakeLead)}>{tr`🧭 Wieder selbst führen`}</button>
         ) : (
-          <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run(stepDown)}>🪑 Führung abgeben</button>
+          <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run(stepDown)}>{tr`🪑 Führung abgeben`}</button>
         )}
         <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => game.run((s) => closeBusiness(s, content))}>
-          Schließen · {close.personalDebt > 0 ? `du zahlst ${fmt(close.personalDebt)}` : `+${fmt(close.payout)}`}
+          {tr`Schließen ·`} {close.personalDebt > 0 ? tr`du zahlst ${fmt(close.personalDebt)}` : `+${fmt(close.payout)}`}
         </button>
       </div>
-      <p className="muted small">Käufer bieten meist 80 % bis 130 % des Firmenwerts. Ohne Führung leidet die Qualität, außer du hast eine Geschäftsführung eingestellt.</p>
+      <p className="muted small">{tr`Käufer bieten meist 80 % bis 130 % des Firmenwerts. Ohne Führung leidet die Qualität, außer du hast eine Geschäftsführung eingestellt.`}</p>
     </>
   );
 }

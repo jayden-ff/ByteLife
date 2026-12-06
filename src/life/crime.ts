@@ -24,6 +24,7 @@ import {
   statuteYears,
   wantedLevel,
 } from './justice';
+import { tr } from '../i18n';
 
 export { sentence } from './justice';
 
@@ -103,9 +104,9 @@ export interface CrimePlan {
 }
 
 export const APPROACHES: { id: Approach; label: string; emoji: string; hint: string }[] = [
-  { id: 'vorsichtig', label: 'Vorsichtig', emoji: '🐢', hint: 'Weniger Beute, weniger Spuren' },
-  { id: 'normal', label: 'Normal', emoji: '🚶', hint: 'Ausgewogen' },
-  { id: 'riskant', label: 'Riskant', emoji: '🔥', hint: 'Mehr Beute, mehr Spuren' },
+  { id: 'vorsichtig', label: tr`Vorsichtig`, emoji: '🐢', hint: tr`Weniger Beute, weniger Spuren` },
+  { id: 'normal', label: tr`Normal`, emoji: '🚶', hint: tr`Ausgewogen` },
+  { id: 'riskant', label: tr`Riskant`, emoji: '🔥', hint: tr`Mehr Beute, mehr Spuren` },
 ];
 
 export function crimeOptions(state: GameState, content: LifeContent) {
@@ -119,15 +120,15 @@ export function crimeOptions(state: GameState, content: LifeContent) {
     .map((c) => {
       let reason: string | undefined;
       const orgDiscount = inOrg && orgDef(content, inOrg.id)?.crimes.includes(c.id) ? 15 : 0;
-      if (hasFlag(state, 'inHaft')) reason = 'Nicht aus der Haft.';
+      if (hasFlag(state, 'inHaft')) reason = tr`Nicht aus der Haft.`;
       else if (ch.age < c.minAge) reason = `Ab ${c.minAge}.`;
-      else if (c.needsJob && !l.job) reason = 'Nur mit Job.';
-      else if (c.sectors && !(l.job && c.sectors.includes(jobDef(content, l.job.id)?.sector ?? ''))) reason = 'Nur mit Job in Finanzen, Beratung oder Recht.';
-      else if (c.needsBusiness && !currentBusiness(state)) reason = 'Nur mit eigener Firma.';
-      else if (c.requiresFlag && !hasFlag(state, c.requiresFlag)) reason = c.requiresFlag === 'fuehrerschein' ? 'Braucht einen Führerschein.' : 'Voraussetzung fehlt.';
-      else if (c.minStat !== undefined && ch.stats[c.skill ?? 'smarts'] < c.minStat) reason = 'Dafür fehlt dir das Können.';
-      else if (c.minRep !== undefined && rep + orgDiscount < c.minRep) reason = `Braucht mehr Ruf in der Unterwelt (${c.minRep}).`;
-      else if (used) reason = 'Dieses Jahr schon.';
+      else if (c.needsJob && !l.job) reason = tr`Nur mit Job.`;
+      else if (c.sectors && !(l.job && c.sectors.includes(jobDef(content, l.job.id)?.sector ?? ''))) reason = tr`Nur mit Job in Finanzen, Beratung oder Recht.`;
+      else if (c.needsBusiness && !currentBusiness(state)) reason = tr`Nur mit eigener Firma.`;
+      else if (c.requiresFlag && !hasFlag(state, c.requiresFlag)) reason = c.requiresFlag === 'fuehrerschein' ? tr`Braucht einen Führerschein.` : tr`Voraussetzung fehlt.`;
+      else if (c.minStat !== undefined && ch.stats[c.skill ?? 'smarts'] < c.minStat) reason = tr`Dafür fehlt dir das Können.`;
+      else if (c.minRep !== undefined && rep + orgDiscount < c.minRep) reason = tr`Braucht mehr Ruf in der Unterwelt (${c.minRep}).`;
+      else if (used) reason = tr`Dieses Jahr schon.`;
       return { crime: c, eligible: !reason, reason };
     });
 }
@@ -140,7 +141,7 @@ function crimeById(content: LifeContent, id: string): CrimeDef {
 
 function categoryOf(content: LifeContent, c: CrimeDef): CrimeCategoryDef {
   const cats = content.crimeData?.categories ?? [];
-  return cats.find((x) => x.id === c.category) ?? { id: 'klein', name: 'Sonstiges', emoji: '🕶️', flagrant: 0.6 };
+  return cats.find((x) => x.id === c.category) ?? { id: 'klein', name: tr`Sonstiges`, emoji: '🕶️', flagrant: 0.6 };
 }
 
 export function canUseCrew(state: GameState): boolean {
@@ -205,11 +206,11 @@ export function crimeOdds(state: GameState, content: LifeContent, id: string, pl
 export function commitCrime(state: GameState, content: LifeContent, id: string, opts: { trial?: boolean; plan?: CrimePlan } = {}): { state: GameState; success: boolean; text: string } {
   const opt = crimeOptions(state, content).find((o) => o.crime.id === id);
   if (!opt) throw new Error(`Unbekannte Tat "${id}".`);
-  if (!opt.eligible) return { state, success: false, text: opt.reason ?? 'Nicht möglich.' };
+  if (!opt.eligible) return { state, success: false, text: opt.reason ?? tr`Nicht möglich.` };
   const c = opt.crime;
   const plan = opts.plan ?? {};
   const odds = crimeOdds(state, content, id, plan);
-  if (odds.cost > state.character.money) return { state, success: false, text: `Die Vorbereitung kostet ${formatMoney(odds.cost, state)}.` };
+  if (odds.cost > state.character.money) return { state, success: false, text: tr`Die Vorbereitung kostet ${formatMoney(odds.cost, state)}.` };
   const next = clone(state);
   const l = life(next);
   l.actionsThisYear.push('tat');
@@ -229,13 +230,13 @@ export function commitCrime(state: GameState, content: LifeContent, id: string, 
       gained = loot;
       if (c.id === 'geldwaesche') {
         const clean = launder(next, 0.6);
-        if (clean > 0) text0 = ` ${formatMoney(clean, next)} Schwarzgeld sind jetzt sauber.`;
+        if (clean > 0) text0 = tr` ${formatMoney(clean, next)} Schwarzgeld sind jetzt sauber.`;
       }
       if (c.happiness) addStat(next, 'happiness', c.happiness);
       j.rep = clamp(j.rep + (c.rep ?? c.severity), 0, 100);
-      const crewText = odds.share < 1 ? ' (nach Abzug für die Komplizen)' : '';
-      text = (loot > 0 ? `${c.emoji} ${c.name}: Es hat geklappt. Beute: ${formatMoney(loot, next)}${crewText}.` : `${c.emoji} ${c.name}: Niemand hat dich gesehen.`) + text0;
-    } else text = `${c.emoji} ${c.name}: Es ging schief.`;
+      const crewText = odds.share < 1 ? tr` (nach Abzug für die Komplizen)` : '';
+      text = (loot > 0 ? tr`${c.emoji} ${c.name}: Es hat geklappt. Beute: ${formatMoney(loot, next)}${crewText}.` : tr`${c.emoji} ${c.name}: Niemand hat dich gesehen.`) + text0;
+    } else text = tr`${c.emoji} ${c.name}: Es ging schief.`;
     j.heat = clamp(j.heat + c.severity * (success ? 3 : 6), 0, 100);
     const detected = rng.chance(success ? odds.detS : odds.detF);
     if (!detected) return text;
@@ -244,13 +245,13 @@ export function commitCrime(state: GameState, content: LifeContent, id: string, 
     if (rng.chance(flagrantShare)) {
       caught = true;
       const cs = openCase(next, content, rng, { crimeId: c.id, title: c.name, emoji: c.emoji, severity: c.severity, evidence: Math.max(70, evidence + 30), accomplice: odds.share < 1, loot: gained });
-      text += ' Auf frischer Tat ertappt!';
+      text += tr` Auf frischer Tat ertappt!`;
       if (opts.trial) arrest(next, content, rng, cs, { flagrant: true });
       else quickVerdict(next, rng, c, gained);
       return text;
     }
     openCase(next, content, rng, { crimeId: c.id, title: c.name, emoji: c.emoji, severity: c.severity, evidence, accomplice: odds.share < 1, loot: gained });
-    return `${text} Die Polizei hat eine Spur und ermittelt.`;
+    return tr`${text} Die Polizei hat eine Spur und ermittelt.`;
   });
   log(next, text);
   return { state: next, success: !caught && !text.includes('schief'), text };
@@ -281,15 +282,15 @@ export function caseActions(state: GameState): CaseActionOption[] {
   const l = life(state);
   const j = l.justice;
   const open = (j?.cases.length ?? 0) > 0;
-  const blocked = hasFlag(state, 'inHaft') ? 'Nicht aus der Haft.' : !open ? 'Keine Ermittlung gegen dich.' : undefined;
-  const used = (k: string) => (l.actionsThisYear.includes(k) ? 'Dieses Jahr schon.' : undefined);
+  const blocked = hasFlag(state, 'inHaft') ? tr`Nicht aus der Haft.` : !open ? tr`Keine Ermittlung gegen dich.` : undefined;
+  const used = (k: string) => (l.actionsThisYear.includes(k) ? tr`Dieses Jahr schon.` : undefined);
   return [
-    { id: 'untertauchen', label: 'Untertauchen', emoji: '🫥', hint: 'Ein Jahr lang unauffällig leben: Die Ermittlungen kommen kaum voran, Fahndungsdruck sinkt. Kostet Glück und Jobleistung.', eligible: !(blocked ?? used('justiz:untertauchen')), reason: blocked ?? used('justiz:untertauchen') },
-    { id: 'vernichten', label: 'Spuren beseitigen', emoji: '🧽', hint: 'Klug angestellt sinkt die Beweislage deutlich. Geht es schief, wächst sie.', eligible: !(blocked ?? used('justiz:vernichten')), reason: blocked ?? used('justiz:vernichten') },
-    { id: 'stellen', label: 'Dich stellen', emoji: '🙋', hint: 'Geständnis direkt vor Gericht. Kein Freispruch, aber deutlich mildere Strafe.', eligible: !blocked, reason: blocked },
+    { id: 'untertauchen', label: tr`Untertauchen`, emoji: '🫥', hint: tr`Ein Jahr lang unauffällig leben: Die Ermittlungen kommen kaum voran, Fahndungsdruck sinkt. Kostet Glück und Jobleistung.`, eligible: !(blocked ?? used('justiz:untertauchen')), reason: blocked ?? used('justiz:untertauchen') },
+    { id: 'vernichten', label: tr`Spuren beseitigen`, emoji: '🧽', hint: tr`Klug angestellt sinkt die Beweislage deutlich. Geht es schief, wächst sie.`, eligible: !(blocked ?? used('justiz:vernichten')), reason: blocked ?? used('justiz:vernichten') },
+    { id: 'stellen', label: tr`Dich stellen`, emoji: '🙋', hint: tr`Geständnis direkt vor Gericht. Kein Freispruch, aber deutlich mildere Strafe.`, eligible: !blocked, reason: blocked },
     (() => {
       const f = flightOption(state);
-      return { id: 'absetzen' as const, label: 'Ins Ausland absetzen', emoji: '🛫', hint: `Neues Land, neues Leben: Job, Freunde und Zuhause bleiben zurück. Kostet ${formatMoney(f.cost, state)}. An der Grenze geschnappt zu werden, heißt Festnahme.`, eligible: f.eligible, reason: f.reason };
+      return { id: 'absetzen' as const, label: tr`Ins Ausland absetzen`, emoji: '🛫', hint: tr`Neues Land, neues Leben: Job, Freunde und Zuhause bleiben zurück. Kostet ${formatMoney(f.cost, state)}. An der Grenze geschnappt zu werden, heißt Festnahme.`, eligible: f.eligible, reason: f.reason };
     })(),
   ];
 }
@@ -302,11 +303,11 @@ export function flightOption(state: GameState): { eligible: boolean; reason?: st
   const stars = wantedLevel(state);
   const chance = clamp(0.85 - stars * 0.08 - (hasFlag(state, 'gesucht') ? 0.1 : 0), 0.35, 0.85);
   let reason: string | undefined;
-  if (hasFlag(state, 'inHaft')) reason = 'Nicht aus der Haft.';
-  else if (!(j?.cases.length) && !hasFlag(state, 'gesucht')) reason = 'Niemand sucht dich.';
+  if (hasFlag(state, 'inHaft')) reason = tr`Nicht aus der Haft.`;
+  else if (!(j?.cases.length) && !hasFlag(state, 'gesucht')) reason = tr`Niemand sucht dich.`;
   else if (state.character.age < 18) reason = 'Ab 18.';
-  else if (l.actionsThisYear.includes('justiz:absetzen')) reason = 'Dieses Jahr schon.';
-  else if (state.character.money < cost) reason = `Kostet ${formatMoney(cost, state)}.`;
+  else if (l.actionsThisYear.includes('justiz:absetzen')) reason = tr`Dieses Jahr schon.`;
+  else if (state.character.money < cost) reason = tr`Kostet ${formatMoney(cost, state)}.`;
   return { eligible: !reason, reason, cost, chance };
 }
 
@@ -317,7 +318,7 @@ export function wipeChance(state: GameState): number {
 
 export function doCaseAction(state: GameState, content: LifeContent, action: CaseActionOption['id']): { state: GameState; text: string } {
   const opt = caseActions(state).find((a) => a.id === action);
-  if (!opt?.eligible) return { state, text: opt?.reason ?? 'Nicht möglich.' };
+  if (!opt?.eligible) return { state, text: opt?.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   const l = life(next);
   const j = justice(next);
@@ -328,18 +329,18 @@ export function doCaseAction(state: GameState, content: LifeContent, action: Cas
       j.lowAge = next.character.age;
       addStat(next, 'happiness', -4);
       if (l.job) l.job.performance = clamp(l.job.performance - 8, 0, 100);
-      text = '🫥 Du lebst ein Jahr lang so unauffällig wie möglich.';
+      text = tr`🫥 Du lebst ein Jahr lang so unauffällig wie möglich.`;
     } else if (action === 'vernichten') {
       l.actionsThisYear.push('justiz:vernichten');
       const target = [...j.cases].sort((a, b) => b.evidence - a.evidence)[0];
       if (rng.chance(wipeChance(next))) {
         const drop = rng.int(15, 30);
         target.evidence = clamp(target.evidence - drop, 0, 100);
-        text = `🧽 Spuren beseitigt. Die Beweislage zu ${target.title} sinkt auf ${target.evidence} %.`;
+        text = tr`🧽 Spuren beseitigt. Die Beweislage zu ${target.title} sinkt auf ${target.evidence} %.`;
       } else {
         target.evidence = clamp(target.evidence + rng.int(10, 20), 0, 100);
         j.heat = clamp(j.heat + 10, 0, 100);
-        text = `🧽 Dabei hast du neue Spuren hinterlassen. Beweislage zu ${target.title}: ${target.evidence} %.`;
+        text = tr`🧽 Dabei hast du neue Spuren hinterlassen. Beweislage zu ${target.title}: ${target.evidence} %.`;
       }
     } else if (action === 'absetzen') {
       l.actionsThisYear.push('justiz:absetzen');
@@ -348,7 +349,7 @@ export function doCaseAction(state: GameState, content: LifeContent, action: Cas
       const strongest = [...j.cases].sort((a, b) => b.evidence - a.evidence)[0];
       if (!rng.chance(f.chance)) {
         j.heat = clamp(j.heat + 20, 0, 100);
-        text = '🛂 An der Grenze ist Schluss. Dein Pass wird geprüft, dann klicken die Handschellen.';
+        text = tr`🛂 An der Grenze ist Schluss. Dein Pass wird geprüft, dann klicken die Handschellen.`;
         if (strongest) {
           strongest.evidence = clamp(strongest.evidence + 15, 0, 100);
           log(next, text);
@@ -368,18 +369,18 @@ export function doCaseAction(state: GameState, content: LifeContent, action: Cas
       j.heat = 10;
       setFlag(next, 'gesucht', false);
       setFlag(next, 'exil', true);
-      const report = applyMove(next, content, city.id, { flight: true, reason: 'Flucht' });
-      text = [`🛫 Mit falschen Papieren über die Grenze. Neues Leben in ${city.name}, ${country.name}.`, ...report.lines].join(' ');
+      const report = applyMove(next, content, city.id, { flight: true, reason: tr`Flucht` });
+      text = [tr`🛫 Mit falschen Papieren über die Grenze. Neues Leben in ${city.name}, ${country.name}.`, ...report.lines].join(' ');
     } else {
       const target = [...j.cases].sort((a, b) => b.severity - a.severity)[0];
       j.cases = j.cases.filter((c) => c.id !== target.id);
       setFlag(next, 'gesucht', false);
-      text = `🙋 Du stellst dich wegen ${target.title}.`;
+      text = tr`🙋 Du stellst dich wegen ${target.title}.`;
       openTrialScene(next, content, rng, { severity: target.severity, crime: target.title, crimeId: target.crimeId, evidence: Math.max(70, target.evidence), confess: 1, mult: 0.85, loot: target.loot ?? 0 });
     }
   });
   if (text) log(next, text);
-  return { state: next, text: text || 'An der Grenze festgenommen.' };
+  return { state: next, text: text || tr`An der Grenze festgenommen.` };
 }
 
 /** Anwalt dauerhaft beauftragen (zahlt sich bei Verhör und Gericht aus). */
@@ -389,19 +390,19 @@ export function lawyerOptions(state: GameState) {
   return [1, 2].map((tier) => {
     const fee = lawyerFee(state, tier);
     let reason: string | undefined;
-    if (current >= tier) reason = 'Schon beauftragt.';
-    else if (state.character.money < fee) reason = `Kostet ${formatMoney(fee, state)}.`;
+    if (current >= tier) reason = tr`Schon beauftragt.`;
+    else if (state.character.money < fee) reason = tr`Kostet ${formatMoney(fee, state)}.`;
     return { tier, label: LAWYER_LABEL[tier], fee, eligible: !reason, reason };
   });
 }
 
 export function hireLawyer(state: GameState, tier: number): { state: GameState; text: string } {
   const opt = lawyerOptions(state).find((o) => o.tier === tier);
-  if (!opt?.eligible) return { state, text: opt?.reason ?? 'Nicht möglich.' };
+  if (!opt?.eligible) return { state, text: opt?.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   next.character.money -= opt.fee;
   justice(next).lawyer = tier;
-  const text = `⚖️ ${opt.label} ist jetzt für dich da (${formatMoney(opt.fee, next)}).`;
+  const text = tr`⚖️ ${opt.label} ist jetzt für dich da (${formatMoney(opt.fee, next)}).`;
   log(next, text);
   return { state: next, text };
 }
@@ -416,22 +417,22 @@ export function orgOptions(state: GameState, content: LifeContent) {
   const min = ranks[0]?.minRep ?? 15;
   return (content.crimeData?.organizations ?? []).map((o) => {
     let reason: string | undefined;
-    if (hasFlag(state, 'inHaft')) reason = 'Nicht aus der Haft.';
+    if (hasFlag(state, 'inHaft')) reason = tr`Nicht aus der Haft.`;
     else if (state.character.age < 16) reason = 'Ab 16.';
-    else if (j?.org) reason = j.org.id === o.id ? 'Du bist schon dabei.' : 'Du gehörst schon zu einer anderen Gruppe.';
-    else if (hasFlag(state, 'verraeter')) reason = 'Niemand vertraut einem Verräter.';
-    else if (rep < min) reason = `Braucht Ruf ${min} in der Unterwelt.`;
+    else if (j?.org) reason = j.org.id === o.id ? tr`Du bist schon dabei.` : tr`Du gehörst schon zu einer anderen Gruppe.`;
+    else if (hasFlag(state, 'verraeter')) reason = tr`Niemand vertraut einem Verräter.`;
+    else if (rep < min) reason = tr`Braucht Ruf ${min} in der Unterwelt.`;
     return { org: o, eligible: !reason, reason };
   });
 }
 
 export function joinOrg(state: GameState, content: LifeContent, id: string): { state: GameState; text: string } {
   const opt = orgOptions(state, content).find((o) => o.org.id === id);
-  if (!opt?.eligible) return { state, text: opt?.reason ?? 'Nicht möglich.' };
+  if (!opt?.eligible) return { state, text: opt?.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   justice(next).org = { id, rank: 0, since: next.character.age };
   setFlag(next, 'unterwelt', true);
-  const text = `${opt.org.emoji} Du gehörst jetzt zu ${opt.org.name}. Erst mal als ${content.crimeData?.ranks[0]?.title ?? 'Neuling'}.`;
+  const text = tr`${opt.org.emoji} Du gehörst jetzt zu ${opt.org.name}. Erst mal als ${content.crimeData?.ranks[0]?.title ?? tr`Neuling`}.`;
   log(next, text);
   return { state: next, text };
 }
@@ -439,21 +440,21 @@ export function joinOrg(state: GameState, content: LifeContent, id: string): { s
 /** Aussteigen. Je höher der Rang, desto unangenehmer. */
 export function leaveOrg(state: GameState, content: LifeContent): { state: GameState; text: string } {
   const j = life(state).justice;
-  if (!j?.org) return { state, text: 'Du gehörst zu keiner Organisation.' };
+  if (!j?.org) return { state, text: tr`Du gehörst zu keiner Organisation.` };
   const next = clone(state);
   const jn = justice(next);
   const org = jn.org!;
   const def = orgDef(content, org.id);
   jn.org = null;
   setFlag(next, 'unterwelt', false);
-  let text = `${def?.emoji ?? '🚪'} Du steigst bei ${def?.name ?? 'der Organisation'} aus.`;
+  let text = tr`${def?.emoji ?? '🚪'} Du steigst bei ${def?.name ?? tr`der Organisation`} aus.`;
   withRng(next, (rng) => {
     if (rng.chance(0.15 + org.rank * 0.12)) {
       const loss = Math.max(0, Math.round(next.character.money * 0.2));
       next.character.money -= loss;
       addStat(next, 'happiness', -6);
-      text += ` Das kommt nicht gut an: Man verlangt ${formatMoney(loss, next)} für deinen Abschied.`;
-    } else text += ' Man lässt dich ziehen.';
+      text += tr` Das kommt nicht gut an: Man verlangt ${formatMoney(loss, next)} für deinen Abschied.`;
+    } else text += tr` Man lässt dich ziehen.`;
   });
   jn.rep = clamp(jn.rep - 10, 0, 100);
   log(next, text);
@@ -497,7 +498,7 @@ export function yearPrison(_state: GameState, _rng: Rng, _age: number) {}
 /** Ausbruchsversuch ohne Szene: selten erfolgreich, sonst mehr Haft. */
 export function attemptEscape(state: GameState): { state: GameState; success: boolean; text: string } {
   if (!hasFlag(state, 'inHaft')) throw new Error('Du bist nicht in Haft.');
-  if (life(state).actionsThisYear.includes('ausbruch')) return { state, success: false, text: 'Dieses Jahr schon versucht.' };
+  if (life(state).actionsThisYear.includes('ausbruch')) return { state, success: false, text: tr`Dieses Jahr schon versucht.` };
   const next = clone(state);
   const l = life(next);
   l.actionsThisYear.push('ausbruch');
@@ -508,13 +509,13 @@ export function attemptEscape(state: GameState): { state: GameState; success: bo
   let text: string;
   if (ok) {
     escaped(next);
-    text = 'Ausbruch geglückt! Ab jetzt lebst du auf der Flucht.';
+    text = tr`Ausbruch geglückt! Ab jetzt lebst du auf der Flucht.`;
   } else {
     vars.haftBis = (vars.haftBis ?? next.character.age) + 2;
     vars.haftJahre = (vars.haftJahre ?? 0) + 2;
     vars.fuehrung = (vars.fuehrung ?? 0) - 1;
     if (j.prison) j.prison.prep = 0;
-    text = 'Der Ausbruch scheitert. Zwei Jahre mehr.';
+    text = tr`Der Ausbruch scheitert. Zwei Jahre mehr.`;
   }
   log(next, text);
   return { state: next, success: ok, text };
@@ -532,7 +533,7 @@ export function escaped(state: GameState) {
   j.prison = null;
   j.heat = 90;
   j.rep = clamp(j.rep + 10, 0, 100);
-  openCase(state, undefined, undefined, { crimeId: 'flucht', title: 'Gefangenenflucht', emoji: '🏃', severity: Math.min(5, 2 + Math.ceil(rest / 3)), evidence: 75 });
+  openCase(state, undefined, undefined, { crimeId: 'flucht', title: tr`Gefangenenflucht`, emoji: '🏃', severity: Math.min(5, 2 + Math.ceil(rest / 3)), evidence: 75 });
 }
 
 /** Alte Effekt-Funktion für Ereignisse (jail). */

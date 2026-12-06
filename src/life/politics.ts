@@ -11,6 +11,7 @@ import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 import { politicsEvents } from './politics-events';
+import { tr, decimalSep } from '../i18n';
 
 /*
  * Politik: Partei, Ämter von der Gemeinde bis zum Staat, Wahlkampf, Wahlen, Regierungen.
@@ -497,10 +498,10 @@ export interface PolResult {
 }
 
 export function canDoPolitics(state: GameState, content: LifeContent): string | null {
-  if (!countryPolitics(state, content)) return 'Politik gibt es hier noch nicht.';
-  if (state.character.age < PARTY_MIN_AGE) return `Politik geht ab ${PARTY_MIN_AGE}.`;
-  if (hasFlag(state, 'inHaft')) return 'Nicht aus der Haft.';
-  if (hasFlag(state, 'gesucht')) return 'Auf der Flucht ist an Politik nicht zu denken.';
+  if (!countryPolitics(state, content)) return tr`Politik gibt es hier noch nicht.`;
+  if (state.character.age < PARTY_MIN_AGE) return tr`Politik geht ab ${PARTY_MIN_AGE}.`;
+  if (hasFlag(state, 'inHaft')) return tr`Nicht aus der Haft.`;
+  if (hasFlag(state, 'gesucht')) return tr`Auf der Flucht ist an Politik nicht zu denken.`;
   return null;
 }
 
@@ -509,9 +510,9 @@ export function joinParty(state: GameState, content: LifeContent, partyId: strin
   if (block) return { state, success: false, text: block };
   if (!partiesHere(state, content).includes(partyId)) throw new Error(`Partei "${partyId}" gibt es hier nicht.`);
   const cur = politics(state);
-  if (cur?.party === partyId) return { state, success: false, text: 'Da bist du schon Mitglied.' };
-  if (cur?.party) return { state, success: false, text: 'Tritt erst aus deiner Partei aus.' };
-  if (cur?.joinedAge !== undefined && state.character.age - cur.joinedAge < 1) return { state, success: false, text: 'Nicht im selben Jahr wieder eintreten.' };
+  if (cur?.party === partyId) return { state, success: false, text: tr`Da bist du schon Mitglied.` };
+  if (cur?.party) return { state, success: false, text: tr`Tritt erst aus deiner Partei aus.` };
+  if (cur?.joinedAge !== undefined && state.character.age - cur.joinedAge < 1) return { state, success: false, text: tr`Nicht im selben Jahr wieder eintreten.` };
   const next = clone(state);
   const party = partyDef(content, partyId)!;
   withRng(next, (rng) => {
@@ -523,14 +524,14 @@ export function joinParty(state: GameState, content: LifeContent, partyId: strin
     p.leader = false;
   });
   setFlag(next, 'politiker', true);
-  const text = `${party.emoji} Du bist jetzt Mitglied im ${party.name}. Willkommen im Ortsverband!`;
+  const text = tr`${party.emoji} Du bist jetzt Mitglied im ${party.name}. Willkommen im Ortsverband!`;
   plog(next, text);
   return { state: next, success: true, text };
 }
 
 export function leaveParty(state: GameState, content: LifeContent): PolResult {
   const p0 = politics(state);
-  if (!p0?.party) return { state, success: false, text: 'Du bist in keiner Partei.' };
+  if (!p0?.party) return { state, success: false, text: tr`Du bist in keiner Partei.` };
   const next = clone(state);
   const p = politics(next)!;
   const party = partyDef(content, p.party);
@@ -541,7 +542,7 @@ export function leaveParty(state: GameState, content: LifeContent): PolResult {
   if (p.campaign && officeDef(next, content, p.campaign.officeId)?.kind !== 'direct') p.campaign = null;
   setFlag(next, 'politiker', false);
   p.fame = clamp(p.fame + 2, 0, 100);
-  const text = `🚪 Du trittst aus dem ${party?.name ?? 'Partei'} aus.${p.office ? ' Dein Amt behältst du, ab jetzt parteilos.' : ''}`;
+  const text = tr`🚪 Du trittst aus dem ${party?.name ?? tr`Partei`} aus.${p.office ? tr` Dein Amt behältst du, ab jetzt parteilos.` : ''}`;
   plog(next, text);
   return { state: next, success: true, text };
 }
@@ -607,27 +608,27 @@ export function electionOdds(state: GameState, content: LifeContent, def: Office
   const competition = 0.02 * (def.rank - 1);
 
   if (kind === 'list') {
-    if (!p.party) return { chance: 0, share: 0, partyShare: 0, note: 'Nur über eine Partei.' };
+    if (!p.party) return { chance: 0, share: 0, partyShare: 0, note: tr`Nur über eine Partei.` };
     const below = cp.electoral === 'proportional' && mine < cp.threshold;
     const chance = below ? 0.02 : clamp(0.02 + mine * 1.2 + (p.partyRank - LIST_OFFSET[Math.min(3, def.rank)]) / 120 + (personal + c) * 1.5 - competition, 0.02, 0.95);
-    return { chance, share: mine, partyShare: mine, note: below ? 'Deine Partei liegt unter der Sperrklausel.' : `Listenplatz nach Rückhalt in der Partei` };
+    return { chance, share: mine, partyShare: mine, note: below ? tr`Deine Partei liegt unter der Sperrklausel.` : tr`Listenplatz nach Rückhalt in der Partei` };
   }
   if (kind === 'direct') {
     const partyEdge = p.party ? (mine - top) * LIST_DIRECT_WEIGHT[def.level] : -0.12;
     const share = clamp(0.5 + partyEdge + personal + c - competition, 0.03, 0.9);
-    return { chance: normCdf((share - 0.5) / ELECTION_SD), share, partyShare: mine, note: p.party ? 'Direktwahl' : 'Ohne Partei ist es schwer.' };
+    return { chance: normCdf((share - 0.5) / ELECTION_SD), share, partyShare: mine, note: p.party ? tr`Direktwahl` : tr`Ohne Partei ist es schwer.` };
   }
   if (kind === 'parliament') {
     const boosted = mine + (personal + c) * 0.5;
     const largest = normCdf((boosted - top - competition / 2) / 0.04);
     const alone = boosted > 0.5;
-    return { chance: alone ? largest : largest * 0.8, share: boosted, partyShare: mine, note: 'Partei muss stärkste Kraft werden und eine Regierung bilden' };
+    return { chance: alone ? largest : largest * 0.8, share: boosted, partyShare: mine, note: tr`Partei muss stärkste Kraft werden und eine Regierung bilden` };
   }
   if (kind === 'assembly') {
     const chance = clamp((inGovernment(state) ? 0.15 : 0.03) + (p.fame - 65) / 250 + (p.partyRank - 80) / 300 + c * 2, 0.02, 0.4);
-    return { chance, share: chance, partyShare: mine, note: 'Gewählt von den Abgeordneten' };
+    return { chance, share: chance, partyShare: mine, note: tr`Gewählt von den Abgeordneten` };
   }
-  return { chance: 0, share: 0, partyShare: mine, note: 'Wird ernannt' };
+  return { chance: 0, share: 0, partyShare: mine, note: tr`Wird ernannt` };
 }
 
 // ---------------------------------------------------------------------------
@@ -647,23 +648,23 @@ export interface OfficeOption {
 function needReason(state: GameState, content: LifeContent, def: OfficeDef): string | null {
   const p = politics(state)!;
   const ch = state.character;
-  if (ch.age < def.minAge) return `Ab ${def.minAge} Jahren.`;
+  if (ch.age < def.minAge) return tr`Ab ${def.minAge} Jahren.`;
   const partyless = !p.party;
   const directOk = def.kind === 'direct' && def.level === 'kommunal';
-  if (partyless && !directOk) return 'Nur mit Partei.';
-  if (hasVisibleRecord(state) && def.rank >= 2) return 'Mit Vorstrafe stellt dich keine Partei auf.';
+  if (partyless && !directOk) return tr`Nur mit Partei.`;
+  if (hasVisibleRecord(state) && def.rank >= 2) return tr`Mit Vorstrafe stellt dich keine Partei auf.`;
   const n = def.need;
-  if (!partyless && n.partyRank && p.partyRank < n.partyRank) return `Rückhalt in der Partei ${Math.round(p.partyRank)}/${n.partyRank}.`;
+  if (!partyless && n.partyRank && p.partyRank < n.partyRank) return tr`Rückhalt in der Partei ${Math.round(p.partyRank)}/${n.partyRank}.`;
   const exp = experience(state, content);
-  if (n.experience && exp < n.experience) return `Erfahrung ${Math.floor(exp)}/${n.experience} (Jahre im Amt).`;
-  if (n.fame && p.fame < n.fame) return `Bekanntheit ${Math.round(p.fame)}/${n.fame}.`;
-  if (n.leader && !p.leader) return 'Nur als Parteivorsitz.';
-  if (n.prior && highestRank(state, content) < n.prior) return `Erst ein Amt ab Stufe ${n.prior} (z. B. ${PRIOR_EXAMPLE[n.prior] ?? 'Parlament'}).`;
-  if (def.scope !== 'country' && residenceYears(state) < 1) return 'Erst ein Jahr am Ort wohnen.';
+  if (n.experience && exp < n.experience) return tr`Erfahrung ${Math.floor(exp)}/${n.experience} (Jahre im Amt).`;
+  if (n.fame && p.fame < n.fame) return tr`Bekanntheit ${Math.round(p.fame)}/${n.fame}.`;
+  if (n.leader && !p.leader) return tr`Nur als Parteivorsitz.`;
+  if (n.prior && highestRank(state, content) < n.prior) return tr`Erst ein Amt ab Stufe ${n.prior} (z. B. ${PRIOR_EXAMPLE[n.prior] ?? tr`Parlament`}).`;
+  if (def.scope !== 'country' && residenceYears(state) < 1) return tr`Erst ein Jahr am Ort wohnen.`;
   return null;
 }
 
-const PRIOR_EXAMPLE: Record<number, string> = { 2: 'Bürgermeister oder Landtag', 3: 'Parlament', 4: 'Ministerpräsident, Senat oder Ministerium' };
+const PRIOR_EXAMPLE: Record<number, string> = { 2: tr`Bürgermeister oder Landtag`, 3: tr`Parlament`, 4: tr`Ministerpräsident, Senat oder Ministerium` };
 
 /** Höchster Rang aller bisherigen und des aktuellen Amts. */
 export function highestRank(state: GameState, content: LifeContent): number {
@@ -693,15 +694,15 @@ export function officeOptions(state: GameState, content: LifeContent): OfficeOpt
       if (p.office?.id === def.id) return { def, title, status: 'held' };
       if (p.campaign?.officeId === def.id) return { def, title, status: 'campaign', odds: electionOdds(state, content, def) };
       const reason = needReason(state, content, def);
-      if (def.kind === 'appointed') return { def, title, status: 'appointed', reason: reason ?? (def.id === 'minister' || def.id === 'regierungschef' ? 'Wird ernannt, wenn deine Partei regiert.' : 'Wird ernannt.') };
+      if (def.kind === 'appointed') return { def, title, status: 'appointed', reason: reason ?? (def.id === 'minister' || def.id === 'regierungschef' ? tr`Wird ernannt, wenn deine Partei regiert.` : tr`Wird ernannt.`) };
       if (reason) return { def, title, status: 'locked', reason };
-      if (curRank > def.rank) return { def, title, status: 'locked', reason: 'Du hast schon ein höheres Amt.' };
-      if (def.kind === 'parliament' && p.office && p.office.id !== def.tiedTo && curRank > (officeDef(state, content, def.tiedTo ?? '')?.rank ?? 0) && !p.leader) return { def, title, status: 'locked', reason: 'Erst Mandat oder Vorsitz.' };
+      if (curRank > def.rank) return { def, title, status: 'locked', reason: tr`Du hast schon ein höheres Amt.` };
+      if (def.kind === 'parliament' && p.office && p.office.id !== def.tiedTo && curRank > (officeDef(state, content, def.tiedTo ?? '')?.rank ?? 0) && !p.leader) return { def, title, status: 'locked', reason: tr`Erst Mandat oder Vorsitz.` };
       const when = nextElectionAge(state, content, def);
       const inYears = when - age;
       const odds = electionOdds(state, content, def);
-      if (p.campaign) return { def, title, status: 'later', reason: 'Du bist schon im Wahlkampf.', inYears, odds };
-      if (inYears > 1) return { def, title, status: 'later', inYears, odds, reason: `Nächste Wahl in ${inYears} Jahren.` };
+      if (p.campaign) return { def, title, status: 'later', reason: tr`Du bist schon im Wahlkampf.`, inYears, odds };
+      if (inYears > 1) return { def, title, status: 'later', inYears, odds, reason: tr`Nächste Wahl in ${inYears} Jahren.` };
       return { def, title, status: 'open', inYears, odds, primary: primaryChance(state, content, def) };
     });
 }
@@ -711,7 +712,7 @@ export function declareCandidacy(state: GameState, content: LifeContent, officeI
   if (block) return { state, success: false, text: block };
   const opt = officeOptions(state, content).find((o) => o.def.id === officeId);
   if (!opt) throw new Error(`Amt "${officeId}" gibt es hier nicht.`);
-  if (opt.status !== 'open') return { state, success: false, text: opt.reason ?? 'Gerade keine Kandidatur möglich.' };
+  if (opt.status !== 'open') return { state, success: false, text: opt.reason ?? tr`Gerade keine Kandidatur möglich.` };
   const next = clone(state);
   const p = politics(next)!;
   const def = opt.def;
@@ -722,16 +723,16 @@ export function declareCandidacy(state: GameState, content: LifeContent, officeI
       if (!rng.chance(opt.primary)) {
         p.partyRank = clamp(p.partyRank - 4, 0, 100);
         p.fame = clamp(p.fame + 2, 0, 100);
-        text = `🗳️ Vorwahl verloren. Die Partei schickt jemand anderen ins Rennen um das Amt als ${opt.title}.`;
+        text = tr`🗳️ Vorwahl verloren. Die Partei schickt jemand anderen ins Rennen um das Amt als ${opt.title}.`;
         return false;
       }
-      text = '🗳️ Vorwahl gewonnen! ';
+      text = tr`🗳️ Vorwahl gewonnen! `;
     }
     p.campaign = { officeId: def.id, electionAge: nextElectionAge(next, content, def), bonus: 0, spent: 0, done: [] };
     const where = placeOf(next, def.scope).name;
     text += def.kind === 'parliament'
-      ? `📣 Du ziehst als Spitzenkandidat${femaleSuffix(next)} des ${party?.name ?? ''} in den Wahlkampf. Ziel: ${opt.title}.`
-      : `📣 Du kandidierst als ${opt.title} (${where}). Die Wahl ist nächstes Jahr.`;
+      ? tr`📣 Du ziehst als Spitzenkandidat${femaleSuffix(next)} des ${party?.name ?? ''} in den Wahlkampf. Ziel: ${opt.title}.`
+      : tr`📣 Du kandidierst als ${opt.title} (${where}). Die Wahl ist nächstes Jahr.`;
     p.fame = clamp(p.fame + 2, 0, 100);
     return true;
   });
@@ -740,18 +741,18 @@ export function declareCandidacy(state: GameState, content: LifeContent, officeI
 }
 
 function femaleSuffix(state: GameState): string {
-  return formatLifeText(state, '{g:in|}');
+  return formatLifeText(state, tr`{g:in|}`);
 }
 
 export function withdrawCandidacy(state: GameState): PolResult {
   const p0 = politics(state);
-  if (!p0?.campaign) return { state, success: false, text: 'Du bist in keinem Wahlkampf.' };
+  if (!p0?.campaign) return { state, success: false, text: tr`Du bist in keinem Wahlkampf.` };
   const next = clone(state);
   const p = politics(next)!;
   const re = p.campaign!.reelection;
   p.campaign = null;
   p.partyRank = clamp(p.partyRank - 3, 0, 100);
-  const text = re ? '🙅 Du trittst nicht erneut an. Deine Amtszeit endet mit der Wahl.' : '🙅 Du ziehst deine Kandidatur zurück.';
+  const text = re ? tr`🙅 Du trittst nicht erneut an. Deine Amtszeit endet mit der Wahl.` : tr`🙅 Du ziehst deine Kandidatur zurück.`;
   plog(next, text);
   return { state: next, success: true, text };
 }
@@ -775,9 +776,9 @@ const BUDGET_BASE: Record<string, number> = {
   gemeinderat: 1500, buergermeister: 12000, landtag: 20000, landeschef: 150000, parlament: 40000, senat: 120000, regierungschef: 400000, praesident: 800000, minister: 0,
 };
 const BUDGET_STEPS = [
-  { id: 'budget_s', label: 'Kleines Budget', mul: 0.5 },
-  { id: 'budget_m', label: 'Solides Budget', mul: 1 },
-  { id: 'budget_l', label: 'Großes Budget', mul: 2.5 },
+  { id: 'budget_s', label: tr`Kleines Budget`, mul: 0.5 },
+  { id: 'budget_m', label: tr`Solides Budget`, mul: 1 },
+  { id: 'budget_l', label: tr`Großes Budget`, mul: 2.5 },
 ];
 
 function statChance(state: GameState, stat: StatKey, min: number): number {
@@ -808,15 +809,15 @@ export function campaignActions(state: GameState, content: LifeContent): Campaig
   for (const b of BUDGET_STEPS) {
     const cost = Math.round(base * b.mul);
     const gain = budgetEffect(camp.spent + cost, base) - budgetEffect(camp.spent, base);
-    out.push({ id: b.id, emoji: '💸', label: b.label, hint: `+${(gain * 100).toFixed(1).replace('.', ',')} Punkte, zuerst aus der Wahlkampfkasse`, cost, enabled: !done('budget') && cost <= money, reason: done('budget') ? 'Schon investiert.' : cost > money ? 'Zu wenig Geld.' : undefined });
+    out.push({ id: b.id, emoji: '💸', label: b.label, hint: tr`+${(gain * 100).toFixed(1).replace('.', decimalSep())} Punkte, zuerst aus der Wahlkampfkasse`, cost, enabled: !done('budget') && cost <= money, reason: done('budget') ? tr`Schon investiert.` : cost > money ? tr`Zu wenig Geld.` : undefined });
   }
   const tuer = statChance(state, 'fitness', 40);
-  out.push({ id: 'tuer', emoji: '🚪', label: 'Haustürwahlkampf', hint: 'Klingeln, reden, zuhören. Kostet Kraft.', chance: tuer, enabled: !done('tuer') });
-  out.push({ id: 'social', emoji: '📱', label: 'Social-Media-Offensive', hint: 'Kann viral gehen, oder nach hinten los.', chance: statChance(state, 'looks', 45), enabled: !done('social') });
-  if (def.rank >= 2) out.push({ id: 'debatte', emoji: '📺', label: 'TV-Duell', hint: 'Live gegen die Konkurrenz. Gute Antworten bewegen die Umfrage.', enabled: !done('debatte') });
-  out.push({ id: 'promi', emoji: '🌟', label: 'Prominente Unterstützung', hint: 'Bekannte Gesichter werben für dich.', chance: clamp(0.25 + p.fame / 150, 0.1, 0.85), enabled: !done('promi') });
-  out.push({ id: 'schmutz', emoji: '🗞️', label: 'Schmutzkampagne', hint: 'Altes über die Konkurrenz ausgraben. Fliegt sie auf, schadet es dir.', chance: 0.6, enabled: !done('schmutz') });
-  out.push({ id: 'stimmenkauf', emoji: '💰', label: 'Stimmen kaufen', hint: 'Illegal. Wirkt, aber hinterlässt Spuren.', cost: Math.round(base * 0.8), enabled: !done('stimmenkauf') && base * 0.8 <= money, illegal: true });
+  out.push({ id: 'tuer', emoji: '🚪', label: tr`Haustürwahlkampf`, hint: tr`Klingeln, reden, zuhören. Kostet Kraft.`, chance: tuer, enabled: !done('tuer') });
+  out.push({ id: 'social', emoji: '📱', label: tr`Social-Media-Offensive`, hint: tr`Kann viral gehen, oder nach hinten los.`, chance: statChance(state, 'looks', 45), enabled: !done('social') });
+  if (def.rank >= 2) out.push({ id: 'debatte', emoji: '📺', label: tr`TV-Duell`, hint: tr`Live gegen die Konkurrenz. Gute Antworten bewegen die Umfrage.`, enabled: !done('debatte') });
+  out.push({ id: 'promi', emoji: '🌟', label: tr`Prominente Unterstützung`, hint: tr`Bekannte Gesichter werben für dich.`, chance: clamp(0.25 + p.fame / 150, 0.1, 0.85), enabled: !done('promi') });
+  out.push({ id: 'schmutz', emoji: '🗞️', label: tr`Schmutzkampagne`, hint: tr`Altes über die Konkurrenz ausgraben. Fliegt sie auf, schadet es dir.`, chance: 0.6, enabled: !done('schmutz') });
+  out.push({ id: 'stimmenkauf', emoji: '💰', label: tr`Stimmen kaufen`, hint: tr`Illegal. Wirkt, aber hinterlässt Spuren.`, cost: Math.round(base * 0.8), enabled: !done('stimmenkauf') && base * 0.8 <= money, illegal: true });
   return out;
 }
 
@@ -830,7 +831,7 @@ function spend(state: GameState, amount: number) {
 export function campaignAction(state: GameState, content: LifeContent, id: string): PolResult {
   const a = campaignActions(state, content).find((x) => x.id === id);
   if (!a) throw new Error(`Wahlkampfaktion "${id}" gibt es nicht.`);
-  if (!a.enabled) return { state, success: false, text: a.reason ?? 'Schon gemacht.' };
+  if (!a.enabled) return { state, success: false, text: a.reason ?? tr`Schon gemacht.` };
   const next = clone(state);
   const p = politics(next)!;
   const camp = p.campaign!;
@@ -844,7 +845,7 @@ export function campaignAction(state: GameState, content: LifeContent, id: strin
       spend(next, a.cost!);
       camp.bonus += budgetEffect(camp.spent + a.cost!, base) - budgetEffect(camp.spent, base);
       camp.spent += a.cost!;
-      return `💸 Plakate, Anzeigen, Flyer: Du steckst ${formatMoney(a.cost!, next)} in den Wahlkampf.`;
+      return tr`💸 Plakate, Anzeigen, Flyer: Du steckst ${formatMoney(a.cost!, next)} in den Wahlkampf.`;
     }
     camp.done.push(id);
     switch (id) {
@@ -854,40 +855,40 @@ export function campaignAction(state: GameState, content: LifeContent, id: strin
         ok = rng.chance(a.chance!);
         camp.bonus += ok ? 0.015 : 0.005;
         p.approval = clamp(p.approval + (ok ? 2 : 0), 0, 100);
-        return ok ? '🚪 Hunderte Türen, viele gute Gespräche. Die Leute erinnern sich an dich.' : '🚪 Viele Türen blieben zu. Ein Hund hat dich in die Wade gebissen.';
+        return ok ? tr`🚪 Hunderte Türen, viele gute Gespräche. Die Leute erinnern sich an dich.` : tr`🚪 Viele Türen blieben zu. Ein Hund hat dich in die Wade gebissen.`;
       }
       case 'social': {
         ok = rng.chance(a.chance!);
         camp.bonus += ok ? 0.02 : -0.01;
         p.fame = clamp(p.fame + (ok ? 5 : 3), 0, 100);
-        return ok ? '📱 Dein Video geht viral. Millionen Aufrufe!' : '📱 Ein unglücklicher Clip, viel Häme. Das war nichts.';
+        return ok ? tr`📱 Dein Video geht viral. Millionen Aufrufe!` : tr`📱 Ein unglücklicher Clip, viel Häme. Das war nichts.`;
       }
       case 'promi': {
         ok = rng.chance(a.chance!);
         camp.bonus += ok ? 0.02 : 0;
-        return ok ? '🌟 Eine bekannte Schauspielerin tritt bei deiner Kundgebung auf. Die Halle ist voll.' : '🌟 Alle angefragten Promis haben abgesagt.';
+        return ok ? tr`🌟 Eine bekannte Schauspielerin tritt bei deiner Kundgebung auf. Die Halle ist voll.` : tr`🌟 Alle angefragten Promis haben abgesagt.`;
       }
       case 'schmutz': {
         ok = rng.chance(0.6);
         if (ok) {
           camp.bonus += 0.025;
-          return '🗞️ Die Geschichte über die Konkurrenz schlägt ein. Ihre Umfragewerte sacken ab.';
+          return tr`🗞️ Die Geschichte über die Konkurrenz schlägt ein. Ihre Umfragewerte sacken ab.`;
         }
         camp.bonus -= 0.03;
         p.approval = clamp(p.approval - 6, 0, 100);
         p.scandalPenalty = Math.min(0.08, p.scandalPenalty + 0.02);
-        return '🗞️ Aufgeflogen! Alle wissen jetzt, dass die Schmutzkampagne von dir kam.';
+        return tr`🗞️ Aufgeflogen! Alle wissen jetzt, dass die Schmutzkampagne von dir kam.`;
       }
       case 'stimmenkauf': {
         spend(next, a.cost!);
         camp.bonus += 0.03;
         p.heat = clamp(p.heat + 30, 0, 100);
         p.bribes += 1;
-        return `💰 Über Mittelsleute fließen ${formatMoney(a.cost!, next)} an „Wahlhelfer“. Hoffentlich redet niemand.`;
+        return tr`💰 Über Mittelsleute fließen ${formatMoney(a.cost!, next)} an „Wahlhelfer“. Hoffentlich redet niemand.`;
       }
       case 'debatte': {
         openDebate(next, content, rng, def);
-        return '📺 Das Studio ist hell, die Kameras laufen. Gleich geht es los.';
+        return tr`📺 Das Studio ist hell, die Kameras laufen. Gleich geht es los.`;
       }
       default:
         throw new Error(`Unbekannte Aktion "${id}".`);
@@ -895,7 +896,7 @@ export function campaignAction(state: GameState, content: LifeContent, id: strin
   });
   const after = electionOdds(next, content, def).chance;
   const diff = Math.round((after - before) * 100);
-  const full = id === 'debatte' ? text : `${text} Chance jetzt ${percent(after)} %${diff ? ` (${diff > 0 ? '+' : ''}${diff})` : ''}.`;
+  const full = id === 'debatte' ? text : tr`${text} Chance jetzt ${percent(after)} %${diff ? ` (${diff > 0 ? '+' : ''}${diff})` : ''}.`;
   plog(next, text);
   return { state: next, success: ok, text: full };
 }
@@ -918,7 +919,7 @@ function openDebate(state: GameState, content: LifeContent, rng: Rng, def: Offic
 }
 
 registerSceneKind('debate', {
-  label: 'Wahlchance',
+  label: tr`Wahlchance`,
   chance: (_s, sc, perf) => {
     const n = (k: string) => Number(sc.ctx[k]) || 0;
     const t = (perf - 0.5) * 2;
@@ -929,19 +930,19 @@ registerSceneKind('debate', {
     const effect = Math.round((perf - 0.5) * 8 * 10) / 10;
     if (p?.campaign) p.campaign.debate = (perf - 0.5) * 0.08;
     if (p) p.fame = clamp(p.fame + 3, 0, 100);
-    const who = String(sc.ctx.speaker ?? 'die Konkurrenz');
+    const who = String(sc.ctx.speaker ?? tr`die Konkurrenz`);
     const text = perf >= 0.65
-      ? `📺 Klarer Sieg im TV-Duell gegen ${who}! Die Umfragen springen um ${effect.toFixed(1).replace('.', ',')} Punkte.`
+      ? tr`📺 Klarer Sieg im TV-Duell gegen ${who}! Die Umfragen springen um ${effect.toFixed(1).replace('.', decimalSep())} Punkte.`
       : perf >= 0.4
-        ? `📺 Ein Unentschieden gegen ${who}. Beide Lager sind zufrieden.`
-        : `📺 Das Duell gegen ${who} ging daneben. Die Umfragen sacken um ${Math.abs(effect).toFixed(1).replace('.', ',')} Punkte ab.`;
+        ? tr`📺 Ein Unentschieden gegen ${who}. Beide Lager sind zufrieden.`
+        : tr`📺 Das Duell gegen ${who} ging daneben. Die Umfragen sacken um ${Math.abs(effect).toFixed(1).replace('.', decimalSep())} Punkte ab.`;
     plog(state, text);
     return { text, emoji: perf >= 0.65 ? '🏆' : perf >= 0.4 ? '🤝' : '😓', good: perf >= 0.4 };
   },
 });
 
 registerSceneKind('presse', {
-  label: 'Wirkung auf deine Beliebtheit',
+  label: tr`Wirkung auf deine Beliebtheit`,
   chance: (_s, sc, perf) => clamp(0.5 + (perf - 0.5) * 1.2 + (Number(sc.ctx.bonus) || 0), 0.02, 0.98),
   finish: (state, _content, sc, perf) => {
     const p = politics(state);
@@ -952,7 +953,7 @@ registerSceneKind('presse', {
       if (sc.ctx.purpose === 'scandal' && perf >= 0.6) p.scandalPenalty = Math.max(0, p.scandalPenalty - 0.02);
       if (sc.ctx.purpose === 'scandal' && perf < 0.35) p.scandalPenalty = Math.min(0.1, p.scandalPenalty + 0.02);
     }
-    const text = perf >= 0.65 ? `🎙️ Starker Auftritt! Deine Beliebtheit steigt um ${delta} Punkte.` : perf >= 0.4 ? '🎙️ Ein ordentlicher Auftritt. Nichts gewonnen, nichts verloren.' : `🎙️ Ein Debakel vor laufenden Kameras. Beliebtheit ${delta} Punkte.`;
+    const text = perf >= 0.65 ? tr`🎙️ Starker Auftritt! Deine Beliebtheit steigt um ${delta} Punkte.` : perf >= 0.4 ? tr`🎙️ Ein ordentlicher Auftritt. Nichts gewonnen, nichts verloren.` : tr`🎙️ Ein Debakel vor laufenden Kameras. Beliebtheit ${delta} Punkte.`;
     plog(state, text);
     return { text, emoji: perf >= 0.65 ? '👏' : perf >= 0.4 ? '🙂' : '😬', good: perf >= 0.4 };
   },
@@ -960,7 +961,7 @@ registerSceneKind('presse', {
 
 export function openPress(state: GameState, content: LifeContent, rng: Rng, purpose: 'scandal' | 'interview') {
   const names = content.names;
-  openScene(state, content, rng, 'presse' as never, { purpose, speaker: `${rng.chance(0.5) ? 'Frau' : 'Herr'} ${rng.pick(names.lastNames)}` });
+  openScene(state, content, rng, 'presse' as never, { purpose, speaker: `${rng.chance(0.5) ? tr`Frau` : tr`Herr`} ${rng.pick(names.lastNames)}` });
 }
 
 // ---------------------------------------------------------------------------
@@ -986,19 +987,19 @@ export function politicsActions(state: GameState, content: LifeContent): PolActi
   const p = politics(state);
   if (!p) return [];
   const out: PolAction[] = [];
-  const u = (id: string) => (used(state, id) ? 'Dieses Jahr schon.' : undefined);
+  const u = (id: string) => (used(state, id) ? tr`Dieses Jahr schon.` : undefined);
   if (p.party) {
-    out.push({ id: 'basis', emoji: '🗳️', label: 'Parteiarbeit', hint: 'Sitzungen, Infostände, Kuchen backen. Mehr Rückhalt in der Partei.', enabled: !used(state, 'basis'), reason: u('basis') });
-    out.push({ id: 'spenden', emoji: '🍽️', label: 'Spendendinner', hint: 'Geld für die Wahlkampfkasse sammeln.', enabled: !used(state, 'spenden'), reason: u('spenden') });
+    out.push({ id: 'basis', emoji: '🗳️', label: tr`Parteiarbeit`, hint: tr`Sitzungen, Infostände, Kuchen backen. Mehr Rückhalt in der Partei.`, enabled: !used(state, 'basis'), reason: u('basis') });
+    out.push({ id: 'spenden', emoji: '🍽️', label: tr`Spendendinner`, hint: tr`Geld für die Wahlkampfkasse sammeln.`, enabled: !used(state, 'spenden'), reason: u('spenden') });
     if (!p.leader) {
       const cooldown = state.character.age - (p.promptAges.vorsitz ?? -99) < 4;
       const ready = p.partyRank >= 80 && p.fame >= 50 && experience(state, content) >= 12 && !cooldown;
-      out.push({ id: 'vorsitz', emoji: '👑', label: 'Für den Parteivorsitz kandidieren', hint: ready ? 'Wer die Partei führt, kann Regierungschef werden.' : cooldown ? 'Der nächste Parteitag kommt erst noch.' : 'Ab Rückhalt 80, Bekanntheit 50 und 12 Jahren Erfahrung.', chance: ready ? leaderChance(p) : undefined, enabled: ready && !used(state, 'vorsitz'), reason: ready ? u('vorsitz') : 'Noch nicht so weit.' });
+      out.push({ id: 'vorsitz', emoji: '👑', label: tr`Für den Parteivorsitz kandidieren`, hint: ready ? tr`Wer die Partei führt, kann Regierungschef werden.` : cooldown ? tr`Der nächste Parteitag kommt erst noch.` : tr`Ab Rückhalt 80, Bekanntheit 50 und 12 Jahren Erfahrung.`, chance: ready ? leaderChance(p) : undefined, enabled: ready && !used(state, 'vorsitz'), reason: ready ? u('vorsitz') : tr`Noch nicht so weit.` });
     }
   }
-  out.push({ id: 'interview', emoji: '🎙️', label: 'Interview geben', hint: 'Pressekonferenz mit Fragen. Gute Antworten machen dich beliebter.', enabled: (p.fame >= 10 || !!p.office) && !used(state, 'interview'), reason: p.fame < 10 && !p.office ? 'Dich kennt noch niemand.' : u('interview') });
-  if (p.office) out.push({ id: 'sprechstunde', emoji: '☕', label: 'Bürgersprechstunde', hint: 'Zuhören, Sorgen aufnehmen. Etwas beliebter.', enabled: !used(state, 'sprechstunde'), reason: u('sprechstunde') });
-  if (!p.office && p.history.some((r) => (officeRank(content, r.id) ?? 0) >= 4)) out.push({ id: 'vortrag', emoji: '🎤', label: 'Bezahlte Vorträge', hint: 'Ehemalige Amtsträger sind gefragt.', enabled: !used(state, 'vortrag'), reason: u('vortrag') });
+  out.push({ id: 'interview', emoji: '🎙️', label: tr`Interview geben`, hint: tr`Pressekonferenz mit Fragen. Gute Antworten machen dich beliebter.`, enabled: (p.fame >= 10 || !!p.office) && !used(state, 'interview'), reason: p.fame < 10 && !p.office ? tr`Dich kennt noch niemand.` : u('interview') });
+  if (p.office) out.push({ id: 'sprechstunde', emoji: '☕', label: tr`Bürgersprechstunde`, hint: tr`Zuhören, Sorgen aufnehmen. Etwas beliebter.`, enabled: !used(state, 'sprechstunde'), reason: u('sprechstunde') });
+  if (!p.office && p.history.some((r) => (officeRank(content, r.id) ?? 0) >= 4)) out.push({ id: 'vortrag', emoji: '🎤', label: tr`Bezahlte Vorträge`, hint: tr`Ehemalige Amtsträger sind gefragt.`, enabled: !used(state, 'vortrag'), reason: u('vortrag') });
   return out;
 }
 
@@ -1013,7 +1014,7 @@ function leaderChance(p: PoliticsData): number {
 export function politicsAction(state: GameState, content: LifeContent, id: string): PolResult {
   const a = politicsActions(state, content).find((x) => x.id === id);
   if (!a) throw new Error(`Aktion "${id}" gibt es gerade nicht.`);
-  if (!a.enabled) return { state, success: false, text: a.reason ?? 'Gerade nicht möglich.' };
+  if (!a.enabled) return { state, success: false, text: a.reason ?? tr`Gerade nicht möglich.` };
   const next = clone(state);
   life(next).actionsThisYear.push(`pol:${id}`);
   const p = politics(next)!;
@@ -1024,7 +1025,7 @@ export function politicsAction(state: GameState, content: LifeContent, id: strin
         const gain = Math.max(1, Math.round(rng.int(4, 8) * (1 - p.partyRank / 120)));
         p.partyRank = clamp(p.partyRank + gain, 0, 100);
         addStat(next, 'happiness', -1);
-        return `🗳️ Du hast Plakate geklebt und bis spät in Sitzungen gesessen. Rückhalt +${gain}.`;
+        return tr`🗳️ Du hast Plakate geklebt und bis spät in Sitzungen gesessen. Rückhalt +${gain}.`;
       }
       case 'spenden': {
         const s = next.character.stats;
@@ -1032,7 +1033,7 @@ export function politicsAction(state: GameState, content: LifeContent, id: strin
         const amount = world.localPrice(next, eur);
         p.funds += amount;
         p.partyRank = clamp(p.partyRank + 1, 0, 100);
-        return `🍽️ Beim Spendendinner kommen ${formatMoney(amount, next)} für die Wahlkampfkasse zusammen.`;
+        return tr`🍽️ Beim Spendendinner kommen ${formatMoney(amount, next)} für die Wahlkampfkasse zusammen.`;
       }
       case 'vorsitz': {
         p.promptAges.vorsitz = next.character.age;
@@ -1042,24 +1043,24 @@ export function politicsAction(state: GameState, content: LifeContent, id: strin
           p.fame = clamp(p.fame + 8, 0, 100);
           p.partyRank = clamp(p.partyRank + 5, 0, 100);
           setFlag(next, 'parteichef', true);
-          return formatLifeText(next, '👑 Der Parteitag wählt dich {g:zur Vorsitzenden|zum Vorsitzenden}! Du führst jetzt die Partei.');
+          return formatLifeText(next, tr`👑 Der Parteitag wählt dich {g:zur Vorsitzenden|zum Vorsitzenden}! Du führst jetzt die Partei.`);
         }
         p.partyRank = clamp(p.partyRank - 5, 0, 100);
-        return '👑 Knapp verloren. Der Parteitag hat sich für jemand anderen entschieden.';
+        return tr`👑 Knapp verloren. Der Parteitag hat sich für jemand anderen entschieden.`;
       }
       case 'interview': {
         openPress(next, content, rng, 'interview');
-        return '🎙️ Mikrofone, Kameras, Blitzlichter.';
+        return tr`🎙️ Mikrofone, Kameras, Blitzlichter.`;
       }
       case 'sprechstunde': {
         const gain = rng.int(1, 3);
         p.approval = clamp(p.approval + gain, 0, 100);
-        return `☕ Bürgersprechstunde: viel Kaffee, viele Sorgen. Beliebtheit +${gain}.`;
+        return tr`☕ Bürgersprechstunde: viel Kaffee, viele Sorgen. Beliebtheit +${gain}.`;
       }
       case 'vortrag': {
         const amount = world.localPrice(next, Math.round(p.fame * rng.int(100, 300)));
         next.character.money += amount;
-        return `🎤 Ein paar Reden vor Verbänden und Banken bringen ${formatMoney(amount, next)}.`;
+        return tr`🎤 Ein paar Reden vor Verbänden und Banken bringen ${formatMoney(amount, next)}.`;
       }
       default:
         throw new Error(`Unbekannte Aktion "${id}".`);
@@ -1071,14 +1072,14 @@ export function politicsAction(state: GameState, content: LifeContent, id: strin
 
 export function resignOffice(state: GameState, content: LifeContent): PolResult {
   const p0 = politics(state);
-  if (!p0?.office) return { state, success: false, text: 'Du hast kein Amt.' };
+  if (!p0?.office) return { state, success: false, text: tr`Du hast kein Amt.` };
   const next = clone(state);
   const p = politics(next)!;
   const title = p.office!.title;
-  endOffice(next, content, 'Rücktritt');
+  endOffice(next, content, tr`Rücktritt`);
   p.partyRank = clamp(p.partyRank - 5, 0, 100);
   if (p.campaign?.reelection) p.campaign = null;
-  const text = `🚪 Du trittst als ${title} zurück.`;
+  const text = tr`🚪 Du trittst als ${title} zurück.`;
   plog(next, text);
   return { state: next, success: true, text };
 }
@@ -1094,7 +1095,7 @@ export function takeOffice(state: GameState, content: LifeContent, def: OfficeDe
     p.office.termEndAge = def.kind === 'appointed' ? undefined : nextElectionAge(state, content, def);
     return;
   }
-  if (p.office) endOffice(state, content, 'Wechsel ins neue Amt', true);
+  if (p.office) endOffice(state, content, tr`Wechsel ins neue Amt`, true);
   const place = placeOf(state, def.scope);
   const title = officeTitle(state, def);
   p.office = {
@@ -1116,7 +1117,7 @@ export function takeOffice(state: GameState, content: LifeContent, def: OfficeDe
   if (isFullTime(state, def) && l.job) {
     const job = l.job.title;
     endJob(state, 'gekündigt');
-    plog(state, `Für das Amt gibst du deinen Job als ${job} auf.`);
+    plog(state, tr`Für das Amt gibst du deinen Job als ${job} auf.`);
   }
   recomputePolicy(state);
 }
@@ -1131,7 +1132,7 @@ export function endOffice(state: GameState, content: LifeContent, reason: string
   p.office = null;
   // Die Regierung bleibt bei der Partei, bis neu gewählt wird.
   if (p.gov?.head === 'player') p.gov = { ...p.gov, head: p.party ?? p.gov.parties[0] ?? 'keine' };
-  if (!quiet && reason !== 'Rücktritt') plog(state, `Deine Zeit als ${o.title} endet (${reason}).`);
+  if (!quiet && reason !== 'Rücktritt') plog(state, tr`Deine Zeit als ${o.title} endet (${reason}).`);
 }
 
 export function ministryName(content: LifeContent, id: string): string {
@@ -1231,33 +1232,33 @@ function resolveElection(state: GameState, content: LifeContent, rng: Rng, age: 
       if (share > 0.5) {
         takeOffice(state, content, def, { reelected: camp.reelection });
         if (def.scope === 'country') p.gov = { parties: [p.party!], head: 'player', sinceAge: age };
-        return `🎉 Wahlabend: ${pct(share)} für deine Partei, die absolute Mehrheit! Du bist ${title}.`;
+        return tr`🎉 Wahlabend: ${pct(share)} für deine Partei, die absolute Mehrheit! Du bist ${title}.`;
       }
       if (tied && p.office?.id !== def.id) takeOffice(state, content, tied);
       p.prompt = coalitionPrompt(state, content, def, share, camp.reelection);
       return null;
     }
-    if (camp.reelection) endOffice(state, content, 'Wahl verloren');
+    if (camp.reelection) endOffice(state, content, tr`Wahl verloren`);
     if (tied && p.party) takeOffice(state, content, tied);
     if (def.scope === 'country') p.gov = formGovernment(state, content, p.polls, rng, age);
     p.partyRank = clamp(p.partyRank - 8, 0, 100);
     if (p.leader && rng.chance(0.5)) {
       p.leader = false;
       setFlag(state, 'parteichef', false);
-      return `📉 Wahlabend: Nur ${pct(share)} für deine Partei, nicht die stärkste Kraft. Du trittst als Parteichef${femaleSuffix(state)} zurück und gehst in die Opposition.`;
+      return tr`📉 Wahlabend: Nur ${pct(share)} für deine Partei, nicht die stärkste Kraft. Du trittst als Parteichef${femaleSuffix(state)} zurück und gehst in die Opposition.`;
     }
-    return `📉 Wahlabend: ${pct(share)} für deine Partei, es reicht nicht für die Regierung. Du führst die Opposition an.`;
+    return tr`📉 Wahlabend: ${pct(share)} für deine Partei, es reicht nicht für die Regierung. Du führst die Opposition an.`;
   }
 
   if (def.kind === 'list') {
     if (won) {
       p.wins += 1;
       takeOffice(state, content, def, { reelected: camp.reelection });
-      return `🎉 Wahlabend: Deine Partei holt ${pct(odds.partyShare)}, und dein Listenplatz reicht! Du bist ${title} (${where}).`;
+      return tr`🎉 Wahlabend: Deine Partei holt ${pct(odds.partyShare)}, und dein Listenplatz reicht! Du bist ${title} (${where}).`;
     }
-    if (camp.reelection) endOffice(state, content, 'Mandat verloren');
+    if (camp.reelection) endOffice(state, content, tr`Mandat verloren`);
     p.fame = clamp(p.fame + 1, 0, 100);
-    return `😞 Wahlabend: Deine Partei holt ${pct(odds.partyShare)}. Dein Listenplatz war zu weit hinten.`;
+    return tr`😞 Wahlabend: Deine Partei holt ${pct(odds.partyShare)}. Dein Listenplatz war zu weit hinten.`;
   }
 
   // Direkt- und Versammlungswahl
@@ -1268,12 +1269,12 @@ function resolveElection(state: GameState, content: LifeContent, rng: Rng, age: 
     takeOffice(state, content, def, { reelected: camp.reelection });
     if (def.id === 'praesident' && countryPolitics(state, content)?.executive === 'president' && p.party) p.gov = { parties: [p.party], head: 'player', sinceAge: age };
     p.approval = clamp(p.approval + 5, 0, 100);
-    return `🎉 Wahlabend: ${pct(shown)} der Stimmen! ${camp.reelection ? 'Wiedergewählt als' : 'Du bist'} ${title}${def.scope === 'country' ? '' : ` von ${where}`}.`;
+    return tr`🎉 Wahlabend: ${pct(shown)} der Stimmen! ${camp.reelection ? tr`Wiedergewählt als` : tr`Du bist`} ${title}${def.scope === 'country' ? '' : ` von ${where}`}.`;
   }
   if (camp.reelection) endOffice(state, content, 'abgewählt');
   p.fame = clamp(p.fame + 3, 0, 100);
   p.partyRank = clamp(p.partyRank - 3, 0, 100);
-  return `😞 Wahlabend: ${pct(shown)} der Stimmen. Es hat nicht gereicht.`;
+  return tr`😞 Wahlabend: ${pct(shown)} der Stimmen. Es hat nicht gereicht.`;
 }
 
 // Koalition
@@ -1307,16 +1308,16 @@ function coalitionPrompt(state: GameState, content: LifeContent, def: OfficeDef,
     data[`p${i}`] = chance;
     data[`d${i}`] = dist;
     const names = c.map((id) => `${partyDef(content, id)?.emoji ?? ''} ${partyDef(content, id)?.name ?? id}`).join(' und ');
-    return { label: `Koalition mit ${names}`, hint: dist > 0.45 ? 'Schwierige Partner, viele Zugeständnisse' : 'Passt inhaltlich gut', chance: percent(chance) };
+    return { label: tr`Koalition mit ${names}`, hint: dist > 0.45 ? tr`Schwierige Partner, viele Zugeständnisse` : tr`Passt inhaltlich gut`, chance: percent(chance) };
   });
-  options.push({ label: 'Minderheitsregierung wagen', hint: 'Sofort im Amt, aber jedes Jahr kann sie stürzen' });
-  options.push({ label: 'In die Opposition gehen', hint: formatLifeText(state, 'Du bleibst {g:Abgeordnete|Abgeordneter} und sammelst Kräfte') });
+  options.push({ label: tr`Minderheitsregierung wagen`, hint: tr`Sofort im Amt, aber jedes Jahr kann sie stürzen` });
+  options.push({ label: tr`In die Opposition gehen`, hint: formatLifeText(state, tr`Du bleibst {g:Abgeordnete|Abgeordneter} und sammelst Kräfte`) });
   const title = officeTitle(state, def);
   return {
     kind: 'koalition',
     emoji: '🤝',
-    title: 'Koalitionsverhandlungen',
-    text: `Wahlabend: Deine Partei ist mit ${Math.round(share * 100)} % stärkste Kraft, aber ohne eigene Mehrheit. Mit wem willst du regieren? Am Ende könntest du ${title} sein.`,
+    title: tr`Koalitionsverhandlungen`,
+    text: tr`Wahlabend: Deine Partei ist mit ${Math.round(share * 100)} % stärkste Kraft, aber ohne eigene Mehrheit. Mit wem willst du regieren? Am Ende könntest du ${title} sein.`,
     options,
     defaultIndex: 0,
     data,
@@ -1339,28 +1340,28 @@ export function resolveCoalition(state: GameState, content: LifeContent, rng: Rn
       takeOffice(state, content, def, { reelected: prompt.data.reelection === 1 });
       p.partyRank = clamp(p.partyRank - Math.round(dist * 8), 0, 100);
       if (def.scope === 'country') p.gov = { parties: [p.party!, ...partners], head: 'player', sinceAge: age };
-      return `🤝 Der Koalitionsvertrag mit ${names} steht. Du bist ${title}!`;
+      return tr`🤝 Der Koalitionsvertrag mit ${names} steht. Du bist ${title}!`;
     }
     loseChefSeat(state, content, def);
     if (def.scope === 'country') p.gov = formGovernment(state, content, nationalPolls(state, content), rng, age);
-    return `💔 Die Verhandlungen mit ${names} scheitern. Die anderen Parteien bilden eine Regierung ohne euch. Du gehst in die Opposition.`;
+    return tr`💔 Die Verhandlungen mit ${names} scheitern. Die anderen Parteien bilden eine Regierung ohne euch. Du gehst in die Opposition.`;
   }
   if (index === combos) {
     takeOffice(state, content, def, { minority: true, reelected: prompt.data.reelection === 1 });
     if (def.scope === 'country') p.gov = { parties: [p.party!], head: 'player', sinceAge: age, minority: true };
-    return `⚖️ Du wagst eine Minderheitsregierung und bist ${title}. Jede Abstimmung wird ein Krimi.`;
+    return tr`⚖️ Du wagst eine Minderheitsregierung und bist ${title}. Jede Abstimmung wird ein Krimi.`;
   }
   loseChefSeat(state, content, def);
   if (def.scope === 'country') p.gov = formGovernment(state, content, nationalPolls(state, content), rng, age);
   p.fame = clamp(p.fame + 2, 0, 100);
-  return '🪑 Du gehst in die Opposition. Die nächste Wahl kommt bestimmt.';
+  return tr`🪑 Du gehst in die Opposition. Die nächste Wahl kommt bestimmt.`;
 }
 
 /** Bisherige Regierungsspitze ohne Mehrheit: zurück auf den Abgeordnetensitz. */
 function loseChefSeat(state: GameState, content: LifeContent, def: OfficeDef) {
   const p = politics(state)!;
   if (p.office?.id !== def.id) return;
-  endOffice(state, content, 'Koalition gescheitert');
+  endOffice(state, content, tr`Koalition gescheitert`);
   const tied = def.tiedTo ? officeDef(state, content, def.tiedTo) : null;
   if (tied) takeOffice(state, content, tied);
 }
@@ -1395,10 +1396,10 @@ function yearPoliticsInner(state: GameState, content: LifeContent, rng: Rng, age
 
   // In Haft: Amt weg, Partei wendet sich ab.
   if (hasFlag(state, 'inHaft')) {
-    if (p.office) endOffice(state, content, 'Haft');
+    if (p.office) endOffice(state, content, tr`Haft`);
     p.campaign = null;
     if (p.party && p.partyRank > 0) {
-      log(state, 'Deine Partei schließt dich aus.', age);
+      log(state, tr`Deine Partei schließt dich aus.`, age);
       p.party = null;
       p.leader = false;
       setFlag(state, 'politiker', false);
@@ -1414,7 +1415,7 @@ function yearPoliticsInner(state: GameState, content: LifeContent, rng: Rng, age
   // Amtszeit vorbei, ohne erneut anzutreten
   if (p.office?.termEndAge !== undefined && p.office.termEndAge <= age) {
     const def = officeDef(state, content, p.office.id);
-    endOffice(state, content, def?.limit && p.office.terms >= def.limit ? 'Amtszeitbegrenzung' : 'Amtszeit vorbei');
+    endOffice(state, content, def?.limit && p.office.terms >= def.limit ? tr`Amtszeitbegrenzung` : tr`Amtszeit vorbei`);
   }
   // Landesweite Wahl ohne Spielerbeteiligung: neue Regierung.
   nationalElection(state, content, rng, age);
@@ -1461,7 +1462,7 @@ function yearPoliticsInner(state: GameState, content: LifeContent, rng: Rng, age
 
   if (result) {
     // Das Wahlergebnis hat Vorrang vor allen anderen Entscheidungen.
-    if (!p.prompt || p.prompt.kind !== 'koalition') p.prompt = { kind: 'wahl', emoji: result.startsWith('🎉') ? '🎉' : '🗳️', title: 'Wahlabend', text: result.replace(/^\S+\s/, ''), options: [{ label: 'Weiter' }], defaultIndex: 0, data: {} };
+    if (!p.prompt || p.prompt.kind !== 'koalition') p.prompt = { kind: 'wahl', emoji: result.startsWith('🎉') ? '🎉' : '🗳️', title: tr`Wahlabend`, text: result.replace(/^\S+\s/, ''), options: [{ label: tr`Weiter` }], defaultIndex: 0, data: {} };
     log(state, result, age);
   } else if (!p.prompt) {
     politicsEvents.roll(state, content, rng, age);
@@ -1497,9 +1498,9 @@ function nationalElection(state: GameState, content: LifeContent, rng: Rng, age:
   const before = p.gov?.parties.includes(p.party ?? '') ?? false;
   p.gov = formGovernment(state, content, p.polls, rng, age);
   const after = p.gov?.parties.includes(p.party ?? '') ?? false;
-  if (p.office?.id === 'minister' && !after) endOffice(state, content, 'Regierungswechsel');
-  if (p.office?.id === 'regierungschef' && !after) endOffice(state, content, 'Regierungswechsel');
-  if (p.party && before !== after) log(state, after ? '🏛️ Deine Partei ist jetzt an der Regierung beteiligt.' : '🏛️ Deine Partei muss in die Opposition.', age);
+  if (p.office?.id === 'minister' && !after) endOffice(state, content, tr`Regierungswechsel`);
+  if (p.office?.id === 'regierungschef' && !after) endOffice(state, content, tr`Regierungswechsel`);
+  if (p.party && before !== after) log(state, after ? tr`🏛️ Deine Partei ist jetzt an der Regierung beteiligt.` : tr`🏛️ Deine Partei muss in die Opposition.`, age);
 }
 
 function autoReelection(state: GameState, content: LifeContent, age: number) {
@@ -1509,12 +1510,12 @@ function autoReelection(state: GameState, content: LifeContent, age: number) {
   const def = officeDef(state, content, o.id);
   if (!def) return;
   if (def.limit && o.terms >= def.limit) {
-    log(state, `Deine letzte Amtszeit als ${o.title} läuft ab. Erneut antreten darfst du nicht.`, age);
+    log(state, tr`Deine letzte Amtszeit als ${o.title} läuft ab. Erneut antreten darfst du nicht.`, age);
     return;
   }
   if (!p.party && def.kind !== 'direct') return;
   p.campaign = { officeId: o.id, electionAge: o.termEndAge, reelection: true, bonus: 0, spent: 0, done: [] };
-  log(state, `🗳️ Nächstes Jahr wird gewählt. Du trittst als ${o.title} wieder an.`, age);
+  log(state, tr`🗳️ Nächstes Jahr wird gewählt. Du trittst als ${o.title} wieder an.`, age);
 }
 
 function inOfficeTurns(state: GameState, content: LifeContent, rng: Rng, age: number) {
@@ -1525,23 +1526,23 @@ function inOfficeTurns(state: GameState, content: LifeContent, rng: Rng, age: nu
   if (!def) return;
   // Minderheitsregierung kann stürzen.
   if (o.minority && rng.chance(0.18)) {
-    endOffice(state, content, 'Misstrauensvotum');
+    endOffice(state, content, tr`Misstrauensvotum`);
     if (def.scope === 'country') p.gov = formGovernment(state, content, p.polls, rng, age);
-    log(state, '⚖️ Die Opposition stürzt deine Minderheitsregierung per Misstrauensvotum.', age);
+    log(state, tr`⚖️ Die Opposition stürzt deine Minderheitsregierung per Misstrauensvotum.`, age);
     return;
   }
   // Abwahl bei miserablen Werten
   if (def.exec && p.approval < 12 && rng.chance(0.25)) {
-    const what = def.kind === 'parliament' || def.kind === 'appointed' ? 'Deine eigene Partei lässt dich fallen.' : def.id === 'praesident' ? 'Das Parlament leitet ein Amtsenthebungsverfahren ein und setzt dich ab.' : 'Ein Abwahlverfahren hat Erfolg.';
+    const what = def.kind === 'parliament' || def.kind === 'appointed' ? tr`Deine eigene Partei lässt dich fallen.` : def.id === 'praesident' ? tr`Das Parlament leitet ein Amtsenthebungsverfahren ein und setzt dich ab.` : tr`Ein Abwahlverfahren hat Erfolg.`;
     endOffice(state, content, 'abgesetzt');
     p.partyRank = clamp(p.partyRank - 15, 0, 100);
-    log(state, `📉 ${what} Dein Amt ist weg.`, age);
+    log(state, tr`📉 ${what} Dein Amt ist weg.`, age);
     return;
   }
   // Umbildung
   if (o.id === 'minister' && rng.chance(0.08)) {
-    endOffice(state, content, 'Kabinettsumbildung');
-    log(state, '🔄 Bei der Kabinettsumbildung bist du raus.', age);
+    endOffice(state, content, tr`Kabinettsumbildung`);
+    log(state, tr`🔄 Bei der Kabinettsumbildung bist du raus.`, age);
     return;
   }
   // Ehrenamt an der Spitze (Schweiz: Bundespräsidium für ein Jahr)
@@ -1550,7 +1551,7 @@ function inOfficeTurns(state: GameState, content: LifeContent, rng: Rng, age: nu
     const title = officeTitle(state, honor);
     p.history.push({ id: honor.id, title, placeName: o.placeName, fromAge: age, toAge: age + 1, reason: 'turnusgemäß' });
     p.fame = clamp(p.fame + 10, 0, 100);
-    log(state, `🎖️ Turnusgemäß bist du dieses Jahr ${title}.`, age);
+    log(state, tr`🎖️ Turnusgemäß bist du dieses Jahr ${title}.`, age);
   }
 }
 
@@ -1566,20 +1567,20 @@ registerMoveHook((state: GameState, move: MoveInfo) => {
     const scope = contentOffices[o.id] ?? 'country';
     const lost = move.toCountry !== move.fromCountry || (scope === 'region' && move.toRegion !== move.fromRegion) || (scope === 'city' && move.toCity !== move.fromCity);
     if (lost) {
-      p.history.push({ id: o.id, title: o.title, placeName: o.placeName, fromAge: o.sinceAge, toAge: move.age, reason: 'Umzug' });
+      p.history.push({ id: o.id, title: o.title, placeName: o.placeName, fromAge: o.sinceAge, toAge: move.age, reason: tr`Umzug` });
       setFlag(state, `amt:${o.id}`, false);
       setFlag(state, 'imAmt', false);
       p.office = null;
-      plog(state, `Mit dem Umzug endet dein Amt als ${o.title}.`);
+      plog(state, tr`Mit dem Umzug endet dein Amt als ${o.title}.`);
     }
   }
   if (p.campaign) {
     p.campaign = null;
-    plog(state, 'Dein Wahlkampf endet mit dem Umzug.');
+    plog(state, tr`Dein Wahlkampf endet mit dem Umzug.`);
   }
   p.funds = Math.round(p.funds * (move.rate ?? 1));
   if (move.toCountry !== move.fromCountry) {
-    if (p.party) plog(state, 'Im neuen Land gibt es deine Partei nicht. Deine Mitgliedschaft endet.');
+    if (p.party) plog(state, tr`Im neuen Land gibt es deine Partei nicht. Deine Mitgliedschaft endet.`);
     p.party = null;
     p.partyRank = 0;
     p.leader = false;

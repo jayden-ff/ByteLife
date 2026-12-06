@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { GameState } from '../../core';
 import { educationOptions, fieldOptions, TARGET_PRESTIGE, universityOptions, vocationOptions } from '../../life';
 import { WORLD, formatLocalMoney, qualificationName, world } from '../../world';
+import { tr } from '../../i18n';
 
 interface Props {
   state: GameState;
@@ -14,7 +15,7 @@ interface Props {
 
 type Step = { kind: 'list' } | { kind: 'vocation'; stageId: string } | { kind: 'field'; stageId: string } | { kind: 'uni'; stageId: string; fieldId: string };
 
-const percent = (p: number) => (p >= 0.95 ? 'sicher' : `${Math.max(1, Math.round(p * 100))} %`);
+const percent = (p: number) => (p >= 0.95 ? tr`sicher` : `${Math.max(1, Math.round(p * 100))} %`);
 
 /** Bildungsweg wählen: Schule, Ausbildung (mit Beruf) oder Studium (Fach, dann Hochschule). */
 export function EducationPicker({ state, showWork, onStart, onApply, onWork }: Props) {
@@ -22,7 +23,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
   const money = (v: number) => formatLocalMoney(state, v);
   const back = (
     <button type="button" className="btn btn-ghost" onClick={() => setStep({ kind: 'list' })}>
-      ← Zurück
+      {tr`← Zurück`}
     </button>
   );
 
@@ -36,10 +37,10 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
               <span className="job-emoji" aria-hidden="true">{v.emoji}</span>
               <div className="job-info">
                 <span className="job-title">{v.name}</span>
-                <span className="muted small">{eligible ? `${money(wage)} brutto im Jahr` : reason}</span>
+                <span className="muted small">{eligible ? tr`${money(wage)} brutto im Jahr` : reason}</span>
               </div>
               <button type="button" className="btn btn-primary btn-small" disabled={!eligible} onClick={() => onStart(step.stageId, v.id)}>
-                Starten
+                {tr`Starten`}
               </button>
             </li>
           ))}
@@ -61,7 +62,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
                 <span className="job-info">
                   <span className="job-title">{f.field.name}</span>
                   <span className="muted small">
-                    {f.eligible ? `${f.open} von ${f.offered} Hochschulen möglich · beste Chance ${percent(f.bestChance)}` : 'Note reicht nirgends'}
+                    {f.eligible ? tr`${f.open} von ${f.offered} Hochschulen möglich · beste Chance ${percent(f.bestChance)}` : tr`Note reicht nirgends`}
                   </span>
                 </span>
                 <span aria-hidden="true">›</span>
@@ -78,7 +79,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
     return (
       <div className="picker">
         <button type="button" className="btn btn-ghost" onClick={() => setStep({ kind: 'field', stageId: step.stageId })}>
-          ← Fächer
+          {tr`← Fächer`}
         </button>
         <ul className="job-list">
           {universityOptions(state, step.stageId, step.fieldId).map((o) => (
@@ -87,13 +88,13 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
               <div className="job-info">
                 <span className="job-title">{o.university.name}</span>
                 <span className="muted small">
-                  {o.cityName} · {o.years} J. · {qualificationName(o.degree, countryId)} · {o.tuition > 0 ? `${money(o.tuition)}/Jahr` : 'gebührenfrei'}
+                  {o.cityName} · {o.years} {tr`J. ·`} {qualificationName(o.degree, countryId)} · {o.tuition > 0 ? tr`${money(o.tuition)}/Jahr` : 'gebührenfrei'}
                 </span>
-                <span className="muted small">{o.eligible ? `Chance ${percent(o.chance)}` : o.reason}</span>
+                <span className="muted small">{o.eligible ? tr`Chance ${percent(o.chance)}` : o.reason}</span>
                 <UniPerks prestige={o.university.prestige} />
               </div>
               <button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => onApply(step.stageId, o.university.id, step.fieldId)}>
-                Bewerben
+                {tr`Bewerben`}
               </button>
             </li>
           ))}
@@ -131,8 +132,8 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
         <button type="button" className="btn btn-choice btn-choice-icon" onClick={onWork}>
           <span className="choice-emoji" aria-hidden="true">💼</span>
           <span>
-            Direkt arbeiten
-            <span className="btn-hint">Jobs ohne weiteren Abschluss</span>
+            {tr`Direkt arbeiten`}
+            <span className="btn-hint">{tr`Jobs ohne weiteren Abschluss`}</span>
           </span>
         </button>
       )}
@@ -147,8 +148,8 @@ function UniPerks({ prestige }: { prestige: number }) {
   const pay = Math.round(Math.max(-12, Math.min(12, 6 * (scale - 3))));
   return (
     <span className="muted small">
-      {'⭐'.repeat(stars)} {pay !== 0 ? `${pay > 0 ? '+' : ''}${pay} % Gehalt` : 'normales Gehalt'}
-      {scale >= TARGET_PRESTIGE && <span className="scene-badge is-good"> 🎯 Target-Uni: Fast Track, Alumni-Netzwerk</span>}
+      {'⭐'.repeat(stars)} {pay !== 0 ? tr`${pay > 0 ? '+' : ''}${pay} % Gehalt` : tr`normales Gehalt`}
+      {scale >= TARGET_PRESTIGE && <span className="scene-badge is-good"> {tr`🎯 Target-Uni: Fast Track, Alumni-Netzwerk`}</span>}
     </span>
   );
 }

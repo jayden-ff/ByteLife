@@ -5,6 +5,7 @@ import { living } from './people';
 import type { LifeContent } from './types';
 import { addStat, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { tr } from '../i18n';
 
 /*
  * Geld-Entscheidungen, die im Jahreslauf auftauchen: Crash, Hype, heiße Tipps, Startup-Beteiligung,
@@ -83,12 +84,12 @@ const PROMPTS: PromptDef[] = [
       return {
         kind: 'crash',
         emoji: '💥',
-        title: 'Börsencrash',
-        text: `Die Kurse stürzen ab. Dein Depot ist ${formatMoney(value, s)} wert${invested > 0 ? `, ${diff >= 0 ? 'noch ' + diff + ' % im Plus' : Math.abs(diff) + ' % unter dem, was du eingezahlt hast'}` : ''}. Was tust du?`,
+        title: tr`Börsencrash`,
+        text: tr`Die Kurse stürzen ab. Dein Depot ist ${formatMoney(value, s)} wert${invested > 0 ? `, ${diff >= 0 ? 'noch ' + diff + tr` % im Plus` : Math.abs(diff) + tr` % unter dem, was du eingezahlt hast`}` : ''}. Was tust du?`,
         options: [
-          { label: '😱 Alles verkaufen', hint: 'Sichert den Rest. Verluste sind dann endgültig.' },
-          { label: '🧘 Durchhalten', hint: 'Nach einem Crash folgt zu 70 % eine Erholung, oft in 2 bis 5 Jahren.' },
-          ...(buy > 0 ? [{ label: `🛒 Nachkaufen für ${formatMoney(buy, s)}`, hint: 'Billig einsteigen, wenn alle verkaufen.' }] : []),
+          { label: tr`😱 Alles verkaufen`, hint: tr`Sichert den Rest. Verluste sind dann endgültig.` },
+          { label: tr`🧘 Durchhalten`, hint: tr`Nach einem Crash folgt zu 70 % eine Erholung, oft in 2 bis 5 Jahren.` },
+          ...(buy > 0 ? [{ label: tr`🛒 Nachkaufen für ${formatMoney(buy, s)}`, hint: tr`Billig einsteigen, wenn alle verkaufen.` }] : []),
         ],
         defaultIndex: 1,
         data: { buy },
@@ -101,15 +102,15 @@ const PROMPTS: PromptDef[] = [
           if (RISKY.has(investmentDef(c, h.id)?.kind ?? 'fund')) payout += sellFrom(s, h.id).payout;
         }
         addStat(s, 'happiness', 2);
-        return `😱 Panikverkauf: ${formatMoney(payout, s)} zurück aufs Konto. Endlich wieder ruhig schlafen.`;
+        return tr`😱 Panikverkauf: ${formatMoney(payout, s)} zurück aufs Konto. Endlich wieder ruhig schlafen.`;
       }
       if (i === 1) {
         addStat(s, 'happiness', -2);
-        return '🧘 Du schaust nicht mehr ins Depot und wartest ab.';
+        return tr`🧘 Du schaust nicht mehr ins Depot und wartest ab.`;
       }
       const buy = Math.min(Number(p.data.buy), Math.max(0, s.character.money));
       buyInto(s, investmentDef(c, 'etf')!, buy);
-      return `🛒 Du kaufst für ${formatMoney(buy, s)} Welt-ETF zum Schnäppchenpreis.`;
+      return tr`🛒 Du kaufst für ${formatMoney(buy, s)} Welt-ETF zum Schnäppchenpreis.`;
     },
   },
   {
@@ -123,23 +124,23 @@ const PROMPTS: PromptDef[] = [
       return {
         kind: 'hype',
         emoji: '🐸',
-        title: 'Krypto-Hype',
-        text: 'Alle reden von der Froschmünze. Sie hat sich diesen Monat verzehnfacht, und in deinem Gruppenchat posten alle Raketen-Emojis.',
+        title: tr`Krypto-Hype`,
+        text: tr`Alle reden von der Froschmünze. Sie hat sich diesen Monat verzehnfacht, und in deinem Gruppenchat posten alle Raketen-Emojis.`,
         options: [
-          { label: `🚀 Groß einsteigen (${formatMoney(big, s)})`, chance: odds.gain1, hint: 'Chance, nach einem Jahr im Plus zu sein' },
-          { label: `🤏 Nur ein bisschen (${formatMoney(small, s)})`, chance: odds.gain1, hint: 'Chance, nach einem Jahr im Plus zu sein' },
-          { label: '🙅 Finger weg' },
+          { label: tr`🚀 Groß einsteigen (${formatMoney(big, s)})`, chance: odds.gain1, hint: tr`Chance, nach einem Jahr im Plus zu sein` },
+          { label: tr`🤏 Nur ein bisschen (${formatMoney(small, s)})`, chance: odds.gain1, hint: tr`Chance, nach einem Jahr im Plus zu sein` },
+          { label: tr`🙅 Finger weg` },
         ],
         defaultIndex: 2,
         data: { small, big },
       };
     },
     resolve: (s, c, _rng, p, i) => {
-      if (i === 2) return '🙅 Du lässt die Froschmünze links liegen.';
+      if (i === 2) return tr`🙅 Du lässt die Froschmünze links liegen.`;
       const amount = Math.min(Number(i === 0 ? p.data.big : p.data.small), Math.max(0, s.character.money));
       buyInto(s, investmentDef(c, 'memecoin')!, amount);
       addStat(s, 'happiness', 2);
-      return `🐸 Du kaufst Froschmünzen für ${formatMoney(amount, s)}. To the moon?`;
+      return tr`🐸 Du kaufst Froschmünzen für ${formatMoney(amount, s)}. To the moon?`;
     },
   },
   {
@@ -153,19 +154,19 @@ const PROMPTS: PromptDef[] = [
       return {
         kind: 'tipp',
         emoji: '🤫',
-        title: 'Heißer Tipp',
-        text: `Ein Kollege flüstert dir in der Kaffeeküche zu: „${stock.emoji} ${stock.name} wird bald übernommen. Kauf jetzt!“`,
+        title: tr`Heißer Tipp`,
+        text: tr`Ein Kollege flüstert dir in der Kaffeeküche zu: „${stock.emoji} ${stock.name} wird bald übernommen. Kauf jetzt!“`,
         options: [
-          { label: `💸 Voll rein (${formatMoney(amount, s)})`, chance: 35, hint: 'Chance, dass der Tipp stimmt' },
-          { label: `🤏 Ein bisschen (${formatMoney(roundNice(amount / 4), s)})`, chance: 35, hint: 'Chance, dass der Tipp stimmt' },
-          { label: '🙉 Ignorieren' },
+          { label: tr`💸 Voll rein (${formatMoney(amount, s)})`, chance: 35, hint: tr`Chance, dass der Tipp stimmt` },
+          { label: tr`🤏 Ein bisschen (${formatMoney(roundNice(amount / 4), s)})`, chance: 35, hint: tr`Chance, dass der Tipp stimmt` },
+          { label: tr`🙉 Ignorieren` },
         ],
         defaultIndex: 2,
         data: { stock: stock.id, amount },
       };
     },
     resolve: (s, c, rng, p, i) => {
-      if (i === 2) return '🙉 Du ignorierst den Tipp. Kaffeeküchen-Gerüchte sind dir zu heiß.';
+      if (i === 2) return tr`🙉 Du ignorierst den Tipp. Kaffeeküchen-Gerüchte sind dir zu heiß.`;
       const def = investmentDef(c, String(p.data.stock))!;
       const amount = Math.min(i === 0 ? Number(p.data.amount) : roundNice(Number(p.data.amount) / 4), Math.max(0, s.character.money));
       buyInto(s, def, amount);
@@ -174,11 +175,11 @@ const PROMPTS: PromptDef[] = [
       if (rng.chance(0.35)) {
         h.value = Math.round(h.value * (1 + rng.int(40, 110) / 100));
         addStat(s, 'happiness', 4);
-        return `🤑 Der Tipp stimmte! ${def.name} springt nach oben. Deine Aktien sind jetzt ${formatMoney(h.value, s)} wert.`;
+        return tr`🤑 Der Tipp stimmte! ${def.name} springt nach oben. Deine Aktien sind jetzt ${formatMoney(h.value, s)} wert.`;
       }
       h.value = Math.round(h.value * (1 - rng.int(15, 50) / 100));
       addStat(s, 'happiness', -3);
-      return `📉 Nichts dran. ${def.name} fällt, aus ${formatMoney(before, s)} werden ${formatMoney(h.value, s)}.`;
+      return tr`📉 Nichts dran. ${def.name} fällt, aus ${formatMoney(before, s)} werden ${formatMoney(h.value, s)}.`;
     },
   },
   {
@@ -186,17 +187,17 @@ const PROMPTS: PromptDef[] = [
     cooldown: 8,
     weight: (s) => (s.character.age >= 22 && s.character.age <= 65 && s.character.money > local(s, 10000) && living(s, 'freund').length > 0 ? 1 : 0),
     make: (s, _c, rng) => {
-      const name = friendName(s, rng) ?? 'Ein Freund';
+      const name = friendName(s, rng) ?? tr`Ein Freund`;
       const amount = roundNice(Math.min(s.character.money * 0.25, local(s, rng.pick([5000, 10000, 25000]))));
       return {
         kind: 'startup_freund',
         emoji: '🦄',
-        title: 'Startup-Beteiligung',
-        text: `${name} gründet ein Startup (${rng.pick(['eine App für Hundesitter', 'Insektenburger', 'KI für Steuererklärungen', 'Mietroller für Senioren', 'ein Brettspiel-Café-Franchise'])}) und sucht Geldgeber. ${formatMoney(amount, s)} für einen kleinen Anteil?`,
+        title: tr`Startup-Beteiligung`,
+        text: tr`${name} gründet ein Startup (${rng.pick([tr`eine App für Hundesitter`, tr`Insektenburger`, tr`KI für Steuererklärungen`, tr`Mietroller für Senioren`, tr`ein Brettspiel-Café-Franchise`])}) und sucht Geldgeber. ${formatMoney(amount, s)} für einen kleinen Anteil?`,
         options: [
-          { label: `🤝 Einsteigen (${formatMoney(amount, s)})`, chance: 25, hint: 'Chance auf Gewinn, sonst ist das Geld weg' },
-          { label: `🤏 Mit der Hälfte`, chance: 25, hint: 'Chance auf Gewinn, sonst ist das Geld weg' },
-          { label: '🙏 Absagen' },
+          { label: tr`🤝 Einsteigen (${formatMoney(amount, s)})`, chance: 25, hint: tr`Chance auf Gewinn, sonst ist das Geld weg` },
+          { label: tr`🤏 Mit der Hälfte`, chance: 25, hint: tr`Chance auf Gewinn, sonst ist das Geld weg` },
+          { label: tr`🙏 Absagen` },
         ],
         defaultIndex: 2,
         data: { name, amount },
@@ -204,7 +205,7 @@ const PROMPTS: PromptDef[] = [
     },
     resolve: (s, _c, rng, p, i) => {
       const name = String(p.data.name);
-      if (i === 2) return `🙏 Du sagst ${name} ab. Freundschaft und Geld trennt man besser.`;
+      if (i === 2) return tr`🙏 Du sagst ${name} ab. Freundschaft und Geld trennt man besser.`;
       const amount = Math.min(i === 0 ? Number(p.data.amount) : roundNice(Number(p.data.amount) / 2), Math.max(0, s.character.money));
       s.character.money -= amount;
       const roll = rng.next();
@@ -214,10 +215,10 @@ const PROMPTS: PromptDef[] = [
       market(s).pending.push({
         atAge: s.character.age + rng.int(3, 7),
         amount: Math.round(amount * mult),
-        text: mult >= 10 ? `🦄 Das Startup von ${name} wird für viel Geld gekauft! Dein Anteil bringt {money}.` : `🦄 Das Startup von ${name} läuft ordentlich. Du verkaufst deinen Anteil für {money}.`,
-        lossText: `🪦 Das Startup von ${name} ist pleite. Deine ${formatMoney(amount, s)} sind weg.`,
+        text: mult >= 10 ? tr`🦄 Das Startup von ${name} wird für viel Geld gekauft! Dein Anteil bringt {money}.` : tr`🦄 Das Startup von ${name} läuft ordentlich. Du verkaufst deinen Anteil für {money}.`,
+        lossText: tr`🪦 Das Startup von ${name} ist pleite. Deine ${formatMoney(amount, s)} sind weg.`,
       });
-      return `🤝 Du steigst bei ${name} ein. In ein paar Jahren weißt du mehr.`;
+      return tr`🤝 Du steigst bei ${name} ein. In ein paar Jahren weißt du mehr.`;
     },
   },
   {
@@ -229,12 +230,12 @@ const PROMPTS: PromptDef[] = [
       return {
         kind: 'berater',
         emoji: '👔',
-        title: 'Termin bei der Bank',
-        text: `Dein Bankberater empfiehlt den Fonds „Sicher & Plus Premium“: ${formatMoney(amount, s)}, 5 % Ausgabeaufschlag und 2 % Gebühren im Jahr. „Ein Topprodukt!“`,
+        title: tr`Termin bei der Bank`,
+        text: tr`Dein Bankberater empfiehlt den Fonds „Sicher & Plus Premium“: ${formatMoney(amount, s)}, 5 % Ausgabeaufschlag und 2 % Gebühren im Jahr. „Ein Topprodukt!“`,
         options: [
-          { label: '✍️ Unterschreiben', hint: 'Kostet sofort 5 % und dauerhaft Rendite' },
-          { label: '🌍 Lieber selbst einen ETF kaufen', hint: '0,2 % Gebühr, gleiche Börse' },
-          { label: '🚪 Nein danke' },
+          { label: tr`✍️ Unterschreiben`, hint: tr`Kostet sofort 5 % und dauerhaft Rendite` },
+          { label: tr`🌍 Lieber selbst einen ETF kaufen`, hint: tr`0,2 % Gebühr, gleiche Börse` },
+          { label: tr`🚪 Nein danke` },
         ],
         defaultIndex: 2,
         data: { amount },
@@ -242,15 +243,15 @@ const PROMPTS: PromptDef[] = [
     },
     resolve: (s, c, _rng, p, i) => {
       const amount = Math.min(Number(p.data.amount), Math.max(0, s.character.money));
-      if (i === 2) return '🚪 Du gehst mit einem Kugelschreiber als Werbegeschenk nach Hause.';
+      if (i === 2) return tr`🚪 Du gehst mit einem Kugelschreiber als Werbegeschenk nach Hause.`;
       const etf = investmentDef(c, 'etf')!;
       buyInto(s, etf, amount);
-      if (i === 1) return `🌍 Du kaufst den ETF selbst für ${formatMoney(amount, s)}. Der Berater ist etwas beleidigt.`;
+      if (i === 1) return tr`🌍 Du kaufst den ETF selbst für ${formatMoney(amount, s)}. Der Berater ist etwas beleidigt.`;
       const h = assets(s).investments.find((x) => x.id === 'etf')!;
       const fee = Math.round(amount * 0.05);
       h.value -= fee;
       setFlag(s, 'teurerFonds', true);
-      return `✍️ Unterschrieben. ${formatMoney(fee, s)} Ausgabeaufschlag sind sofort weg, die Bank freut sich.`;
+      return tr`✍️ Unterschrieben. ${formatMoney(fee, s)} Ausgabeaufschlag sind sofort weg, die Bank freut sich.`;
     },
   },
   {
@@ -264,21 +265,21 @@ const PROMPTS: PromptDef[] = [
       return {
         kind: 'kaufangebot_haus',
         emoji: '🏷️',
-        title: 'Kaufangebot',
-        text: `Jemand will unbedingt dein ${home.name} kaufen und bietet ${formatMoney(price, s)}. Das sind ${pct} % über dem Schätzwert, ohne Makler.`,
-        options: [{ label: '🤝 Verkaufen' }, { label: '🏡 Behalten' }],
+        title: tr`Kaufangebot`,
+        text: tr`Jemand will unbedingt dein ${home.name} kaufen und bietet ${formatMoney(price, s)}. Das sind ${pct} % über dem Schätzwert, ohne Makler.`,
+        options: [{ label: tr`🤝 Verkaufen` }, { label: tr`🏡 Behalten` }],
         defaultIndex: 1,
         data: { uid: home.uid, price },
       };
     },
     resolve: (s, _c, _rng, p, i) => {
-      if (i === 1) return '🏡 Du behältst dein Zuhause.';
+      if (i === 1) return tr`🏡 Du behältst dein Zuhause.`;
       const a = assets(s);
       const home = a.homes.find((h) => h.uid === p.data.uid);
-      if (!home) return 'Das Angebot hat sich erledigt.';
+      if (!home) return tr`Das Angebot hat sich erledigt.`;
       a.homes = a.homes.filter((h) => h !== home);
       s.character.money += Number(p.data.price) - home.debt;
-      return `🤝 Verkauft für ${formatMoney(Number(p.data.price), s)}.`;
+      return tr`🤝 Verkauft für ${formatMoney(Number(p.data.price), s)}.`;
     },
   },
   {
@@ -291,12 +292,12 @@ const PROMPTS: PromptDef[] = [
       return {
         kind: 'mieter',
         emoji: '🏚️',
-        title: 'Ärger mit Mietern',
-        text: `Die Mieter in deinem ${home.name} zahlen seit Monaten nicht. Es fehlen ${formatMoney(home.rentIncome, s)}.`,
+        title: tr`Ärger mit Mietern`,
+        text: tr`Die Mieter in deinem ${home.name} zahlen seit Monaten nicht. Es fehlen ${formatMoney(home.rentIncome, s)}.`,
         options: [
-          { label: `⚖️ Anwalt einschalten (${formatMoney(lawyer, s)})`, chance: 70, hint: 'Chance, das Geld zurückzubekommen' },
-          { label: '☕ Persönlich reden', chance: 40, hint: 'Chance auf eine Einigung' },
-          { label: '🤷 Abschreiben' },
+          { label: tr`⚖️ Anwalt einschalten (${formatMoney(lawyer, s)})`, chance: 70, hint: tr`Chance, das Geld zurückzubekommen` },
+          { label: tr`☕ Persönlich reden`, chance: 40, hint: tr`Chance auf eine Einigung` },
+          { label: tr`🤷 Abschreiben` },
         ],
         defaultIndex: 2,
         data: { rent: home.rentIncome, lawyer },
@@ -309,21 +310,21 @@ const PROMPTS: PromptDef[] = [
         s.character.money -= Number(p.data.lawyer);
         if (rng.chance(0.7)) {
           s.character.money += rent;
-          return `⚖️ Gewonnen. Die Mieter zahlen nach, ${formatMoney(rent, s)} sind zurück.`;
+          return tr`⚖️ Gewonnen. Die Mieter zahlen nach, ${formatMoney(rent, s)} sind zurück.`;
         }
-        return '⚖️ Verloren. Die Mieter sind über alle Berge, der Anwalt will trotzdem sein Geld.';
+        return tr`⚖️ Verloren. Die Mieter sind über alle Berge, der Anwalt will trotzdem sein Geld.`;
       }
       if (i === 1) {
         if (rng.chance(0.4)) {
           s.character.money += Math.round(rent * 0.8);
           addStat(s, 'happiness', 2);
-          return '☕ Ein gutes Gespräch. Sie zahlen in Raten ab.';
+          return tr`☕ Ein gutes Gespräch. Sie zahlen in Raten ab.`;
         }
         addStat(s, 'happiness', -3);
-        return '☕ Sie knallen dir die Tür vor der Nase zu.';
+        return tr`☕ Sie knallen dir die Tür vor der Nase zu.`;
       }
       addStat(s, 'happiness', -2);
-      return `🤷 Du schreibst ${formatMoney(rent, s)} ab und suchst neue Mieter.`;
+      return tr`🤷 Du schreibst ${formatMoney(rent, s)} ab und suchst neue Mieter.`;
     },
   },
   {
@@ -336,11 +337,11 @@ const PROMPTS: PromptDef[] = [
       return {
         kind: 'sanierung',
         emoji: '🛠️',
-        title: 'Sanierung fällig',
-        text: `Im ${home.name} ist ${rng.pick(['das Dach undicht', 'die Heizung kaputt', 'Schimmel im Keller', 'die Elektrik uralt'])}. Die Reparatur kostet ${formatMoney(cost, s)}.`,
+        title: tr`Sanierung fällig`,
+        text: tr`Im ${home.name} ist ${rng.pick([tr`das Dach undicht`, tr`die Heizung kaputt`, tr`Schimmel im Keller`, tr`die Elektrik uralt`])}. Die Reparatur kostet ${formatMoney(cost, s)}.`,
         options: [
-          { label: '🔨 Jetzt sanieren', hint: 'Steigert auch den Wert etwas' },
-          { label: '⏳ Aufschieben', chance: 40, hint: 'Chance, dass es noch lange hält. Sonst wird es doppelt so teuer.' },
+          { label: tr`🔨 Jetzt sanieren`, hint: tr`Steigert auch den Wert etwas` },
+          { label: tr`⏳ Aufschieben`, chance: 40, hint: tr`Chance, dass es noch lange hält. Sonst wird es doppelt so teuer.` },
         ],
         defaultIndex: 1,
         data: { uid: home.uid, cost },
@@ -355,12 +356,12 @@ const PROMPTS: PromptDef[] = [
           home.value += Math.round(cost * 0.7);
           home.condition = Math.min(100, (home.condition ?? 70) + 12);
         }
-        return `🔨 Saniert für ${formatMoney(cost, s)}. Fühlt sich gut an.`;
+        return tr`🔨 Saniert für ${formatMoney(cost, s)}. Fühlt sich gut an.`;
       }
       if (!rng.chance(0.4)) {
-        market(s).pending.push({ atAge: s.character.age + rng.int(1, 3), amount: -cost * 2, text: `🛠️ Der aufgeschobene Schaden wird schlimmer. Die Reparatur kostet jetzt {money}.` });
+        market(s).pending.push({ atAge: s.character.age + rng.int(1, 3), amount: -cost * 2, text: tr`🛠️ Der aufgeschobene Schaden wird schlimmer. Die Reparatur kostet jetzt {money}.` });
       }
-      return '⏳ Wird schon noch halten.';
+      return tr`⏳ Wird schon noch halten.`;
     },
   },
 ];

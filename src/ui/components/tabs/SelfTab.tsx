@@ -4,6 +4,7 @@ import { licenseOption, partyOption, startLicense, startParty, activeIllnesses, 
 import { useT } from '../../../i18n/useT';
 import { QUICK_ACTION_EMOJI } from '../../emoji';
 import { EducationPicker } from '../EducationPicker';
+import { tr } from '../../../i18n';
 
 export function SelfTab({ game }: { game: Game }) {
   const t = useT();
@@ -29,7 +30,7 @@ export function SelfTab({ game }: { game: Game }) {
             <button key={a.id} type="button" className={`btn btn-choice btn-tile${a.used ? ' is-done' : ''}`} disabled={!a.enabled} onClick={() => game.quickAction(a.id)}>
               <span className="tile-emoji" aria-hidden="true">{a.used ? '✅' : QUICK_ACTION_EMOJI[a.id] ?? '⭐'}</span>
               {a.label}
-              <span className="btn-hint">{a.used ? 'Erledigt' : a.hint}</span>
+              <span className="btn-hint">{a.used ? tr`Erledigt` : a.hint}</span>
             </button>
           ))}
         </div>
@@ -38,16 +39,16 @@ export function SelfTab({ game }: { game: Game }) {
 
       {(state.character.age >= 14 || showLicense) && (
         <section className="activity-section">
-          <h3 className="section-title">🎟️ Erlebnisse</h3>
+          <h3 className="section-title">{tr`🎟️ Erlebnisse`}</h3>
           <div className="chip-row">
             {state.character.age >= 14 && (
               <button type="button" className="btn btn-secondary btn-small" disabled={!party.eligible} onClick={() => game.run((s) => startParty(s, content))}>
-                🎉 Auf eine Party{party.eligible ? '' : ` · ${party.reason}`}
+                {tr`🎉 Auf eine Party`}{party.eligible ? '' : ` · ${party.reason}`}
               </button>
             )}
             {showLicense && (
               <button type="button" className="btn btn-secondary btn-small" disabled={!license.eligible} onClick={() => game.run((s) => startLicense(s, content))}>
-                🚗 Führerscheinprüfung · {license.eligible ? formatMoney(license.cost, state) : license.reason}
+                {tr`🚗 Führerscheinprüfung ·`} {license.eligible ? formatMoney(license.cost, state) : license.reason}
               </button>
             )}
           </div>
@@ -56,16 +57,16 @@ export function SelfTab({ game }: { game: Game }) {
 
       {(mine.length > 0 || available.length > 0) && (
         <section className="activity-section">
-          <h3 className="section-title">🎨 Hobbys</h3>
+          <h3 className="section-title">{tr`🎨 Hobbys`}</h3>
           <ul className="job-list">
             {mine.map(({ hobby, own }) => (
               <li key={hobby.id} className="job">
                 <span className="job-emoji" aria-hidden="true">{hobby.emoji}</span>
                 <div className="job-info">
                   <span className="job-title">{hobby.name}</span>
-                  <span className="muted small">Können {own!.skill}{own!.skill >= 70 ? ' · Talent' : ''}</span>
+                  <span className="muted small">{tr`Können`} {own!.skill}{own!.skill >= 70 ? tr` · Talent` : ''}</span>
                 </div>
-                <button type="button" className="btn btn-primary btn-small" disabled={own!.practiced} onClick={() => game.run((s) => practiceHobby(s, content, hobby.id))}>{own!.practiced ? '✅' : 'Üben'}</button>
+                <button type="button" className="btn btn-primary btn-small" disabled={own!.practiced} onClick={() => game.run((s) => practiceHobby(s, content, hobby.id))}>{own!.practiced ? '✅' : tr`Üben`}</button>
                 <button type="button" className="btn btn-ghost btn-danger" onClick={() => game.apply((s) => stopHobby(s, content, hobby.id))} aria-label={`${hobby.name} aufhören`}>✕</button>
               </li>
             ))}
@@ -84,7 +85,7 @@ export function SelfTab({ game }: { game: Game }) {
 
       {(ills.length > 0 || health.length > 0) && (
         <section className="activity-section">
-          <h3 className="section-title">❤️‍🩹 Gesundheit</h3>
+          <h3 className="section-title">{tr`❤️‍🩹 Gesundheit`}</h3>
           {ills.length > 0 && (
             <ul className="job-list">
               {ills.map((i) => (
@@ -92,10 +93,10 @@ export function SelfTab({ game }: { game: Game }) {
                   <span className="job-emoji" aria-hidden="true">{i.def.emoji}</span>
                   <div className="job-info">
                     <span className="job-title">{i.def.name}</span>
-                    <span className="muted small">{i.treated ? 'In Behandlung' : i.def.treat ? `${i.def.treat.label} · ${formatMoney(treatmentCost(state, i.def.treat.cost), state)}` : 'Keine Behandlung bekannt'}</span>
+                    <span className="muted small">{i.treated ? tr`In Behandlung` : i.def.treat ? `${i.def.treat.label} · ${formatMoney(treatmentCost(state, i.def.treat.cost), state)}` : tr`Keine Behandlung bekannt`}</span>
                   </div>
                   {i.def.treat && !i.treated && (
-                    <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => treat(s, content, i.id))}>Behandeln</button>
+                    <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => treat(s, content, i.id))}>{tr`Behandeln`}</button>
                   )}
                 </li>
               ))}
@@ -125,7 +126,7 @@ export function SelfTab({ game }: { game: Game }) {
           {!stage && (showEducation ? (
             <EducationPicker state={state} onStart={game.startEducation} onApply={game.applyToUniversity} />
           ) : (
-            <button type="button" className="btn btn-ghost" onClick={() => setShowEducation(true)}>Bildungsweg wählen</button>
+            <button type="button" className="btn btn-ghost" onClick={() => setShowEducation(true)}>{tr`Bildungsweg wählen`}</button>
           ))}
         </section>
       )}
