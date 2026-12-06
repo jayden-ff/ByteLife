@@ -31,6 +31,7 @@ import {
   type PolEffects,
   type PolOption,
 } from './politics';
+import { tr } from '../i18n';
 
 /*
  * Entscheidungen im politischen Leben: Gesetzesvorhaben und Abstimmungen im Amt, Skandale,
@@ -106,8 +107,8 @@ function optionHint(state: GameState, content: LifeContent, o: PolOption): strin
   if (o.fame) parts.push(`📣 ${signed(o.fame)}`);
   const inds = polContent(content).indicators;
   for (const [k, v] of Object.entries(o.ind ?? {}).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 2)) parts.push(`${inds.find((i) => i.id === k)?.emoji ?? ''} ${signed(v)}`);
-  if (o.take || o.takeFunds || o.heat && o.heat > 0) parts.push('⚠️ Risiko');
-  if (o.resign) parts.push('🚪 Rücktritt');
+  if (o.take || o.takeFunds || o.heat && o.heat > 0) parts.push(tr`⚠️ Risiko`);
+  if (o.resign) parts.push(tr`🚪 Rücktritt`);
   return parts.join(' · ');
 }
 
@@ -187,14 +188,14 @@ function investigationPrompt(state: GameState): MarketPrompt {
   const p = politics(state)!;
   const lawyer = world.localPrice(state, 40_000);
   const deny = clamp(0.65 - p.heat / 180, 0.15, 0.65);
-  const options: PromptOption[] = [{ label: 'Alles abstreiten', hint: 'Klappt es nicht, kommt es zum Prozess', chance: percent(deny) }];
-  if (state.character.money >= lawyer) options.push({ label: `Top-Kanzlei engagieren (${formatMoney(lawyer, state)})`, hint: 'Teuer, aber die Chancen steigen', chance: percent(deny + 0.2) });
-  options.push({ label: 'Gestehen und zurücktreten', hint: 'Mildes Urteil, aber die Karriere ist vorbei' });
+  const options: PromptOption[] = [{ label: tr`Alles abstreiten`, hint: tr`Klappt es nicht, kommt es zum Prozess`, chance: percent(deny) }];
+  if (state.character.money >= lawyer) options.push({ label: tr`Top-Kanzlei engagieren (${formatMoney(lawyer, state)})`, hint: tr`Teuer, aber die Chancen steigen`, chance: percent(deny + 0.2) });
+  options.push({ label: tr`Gestehen und zurücktreten`, hint: tr`Mildes Urteil, aber die Karriere ist vorbei` });
   return {
     kind: 'ermittlung',
     emoji: '🚔',
-    title: 'Ermittlungen gegen dich',
-    text: 'Die Staatsanwaltschaft ermittelt wegen Bestechlichkeit. Hausdurchsuchung im Büro, Reporter vor der Tür.',
+    title: tr`Ermittlungen gegen dich`,
+    text: tr`Die Staatsanwaltschaft ermittelt wegen Bestechlichkeit. Hausdurchsuchung im Büro, Reporter vor der Tür.`,
     options,
     defaultIndex: 0,
     data: { deny, lawyer: options.length === 3 ? lawyer : 0 },
@@ -206,7 +207,7 @@ function investigationPrompt(state: GameState): MarketPrompt {
  * Die Beweislage ist nach der Anklage hoch, Festnahme, Verhör und Prozess laufen über justice.ts.
  */
 function corruptionCase(state: GameState, content: LifeContent, rng: Rng, evidence: number) {
-  openCase(state, content, rng, { crimeId: 'vorteilsnahme', title: 'Bestechlichkeit im Amt', emoji: '🏛️', severity: 3, evidence });
+  openCase(state, content, rng, { crimeId: 'vorteilsnahme', title: tr`Bestechlichkeit im Amt`, emoji: '🏛️', severity: 3, evidence });
 }
 
 function resolveInvestigation(state: GameState, content: LifeContent, rng: Rng, prompt: MarketPrompt, index: number): string {
@@ -214,11 +215,11 @@ function resolveInvestigation(state: GameState, content: LifeContent, rng: Rng, 
   const hasLawyer = Number(prompt.data.lawyer) > 0;
   const confessIndex = hasLawyer ? 2 : 1;
   if (index === confessIndex) {
-    endOffice(state, content, 'Rücktritt');
+    endOffice(state, content, tr`Rücktritt`);
     p.partyRank = clamp(p.partyRank - 30, 0, 100);
     p.approval = clamp(p.approval - 10, 0, 100);
     p.heat = 0;
-    return `🧾 Du gestehst und trittst zurück. ${sentence(state, 2, rng, 0.7)}`;
+    return tr`🧾 Du gestehst und trittst zurück. ${sentence(state, 2, rng, 0.7)}`;
   }
   if (index === 1 && hasLawyer) state.character.money -= Number(prompt.data.lawyer);
   const chance = Number(prompt.data.deny) + (index === 1 && hasLawyer ? 0.2 : 0);
@@ -226,15 +227,15 @@ function resolveInvestigation(state: GameState, content: LifeContent, rng: Rng, 
     p.heat = 10;
     p.approval = clamp(p.approval - 6, 0, 100);
     p.fame = clamp(p.fame + 4, 0, 100);
-    return '⚖️ Das Verfahren wird mangels Beweisen eingestellt. Ein Schatten bleibt.';
+    return tr`⚖️ Das Verfahren wird mangels Beweisen eingestellt. Ein Schatten bleibt.`;
   }
   const had = p.office?.title;
-  endOffice(state, content, 'Anklage');
+  endOffice(state, content, tr`Anklage`);
   p.partyRank = clamp(p.partyRank - 30, 0, 100);
   p.approval = clamp(p.approval - 20, 0, 100);
   p.heat = 0;
   corruptionCase(state, content, rng, 60 + Math.min(30, p.bribes * 8));
-  return `🚨 Anklage wegen Bestechlichkeit!${had ? ` Du verlierst dein Amt als ${had}.` : ''} Die Staatsanwaltschaft führt jetzt eine Akte gegen dich.`;
+  return tr`🚨 Anklage wegen Bestechlichkeit!${had ? tr` Du verlierst dein Amt als ${had}.` : ''} Die Staatsanwaltschaft führt jetzt eine Akte gegen dich.`;
 }
 
 function appointmentPrompt(state: GameState, content: LifeContent, def: OfficeDef, rng: Rng): MarketPrompt {
@@ -248,9 +249,9 @@ function appointmentPrompt(state: GameState, content: LifeContent, def: OfficeDe
     return {
       kind: 'ernennung',
       emoji: '💼',
-      title: 'Ein Anruf aus der Regierungszentrale',
-      text: `Die Regierung bildet ihr Kabinett um. Du sollst ${title} werden. Welches Ressort willst du?`,
-      options: [...picks.map((m) => ({ label: `${m.emoji} ${m.name}`, hint: 'Vollzeit, dein bisheriges Amt endet' })), { label: 'Ablehnen', hint: 'Du bleibst, wo du bist' }],
+      title: tr`Ein Anruf aus der Regierungszentrale`,
+      text: tr`Die Regierung bildet ihr Kabinett um. Du sollst ${title} werden. Welches Ressort willst du?`,
+      options: [...picks.map((m) => ({ label: `${m.emoji} ${m.name}`, hint: tr`Vollzeit, dein bisheriges Amt endet` })), { label: tr`Ablehnen`, hint: tr`Du bleibst, wo du bist` }],
       defaultIndex: picks.length,
       data,
     };
@@ -258,9 +259,9 @@ function appointmentPrompt(state: GameState, content: LifeContent, def: OfficeDe
   return {
     kind: 'ernennung',
     emoji: def.emoji,
-    title: 'Eine Ernennung',
-    text: `Du wirst gefragt, ob du ${title} werden willst.`,
-    options: [{ label: 'Annehmen', hint: 'Vollzeit, dein bisheriges Amt endet' }, { label: 'Ablehnen' }],
+    title: tr`Eine Ernennung`,
+    text: tr`Du wirst gefragt, ob du ${title} werden willst.`,
+    options: [{ label: tr`Annehmen`, hint: tr`Vollzeit, dein bisheriges Amt endet` }, { label: tr`Ablehnen` }],
     defaultIndex: 1,
     data: { officeId: def.id },
   };
@@ -274,14 +275,14 @@ function resolveAppointment(state: GameState, content: LifeContent, prompt: Mark
   const accepted = def.id === 'minister' ? typeof ministry === 'string' : index === 0;
   if (!accepted) {
     p.partyRank = clamp(p.partyRank - 2, 0, 100);
-    return '🙅 Du lehnst ab. In der Partei wird das registriert.';
+    return tr`🙅 Du lehnst ab. In der Partei wird das registriert.`;
   }
   takeOffice(state, content, def, typeof ministry === 'string' ? { ministry } : {});
   if (typeof ministry === 'string' && p.office) {
     const m = polContent(content).ministries.find((x) => x.id === ministry);
     p.office.title = `${officeTitle(state, def)} (${m?.name ?? ministry})`;
   }
-  return `🎉 Vereidigt! Du bist jetzt ${p.office?.title ?? officeTitle(state, def)}.`;
+  return tr`🎉 Vereidigt! Du bist jetzt ${p.office?.title ?? officeTitle(state, def)}.`;
 }
 
 function appointmentCandidate(state: GameState, content: LifeContent): OfficeDef | null {
@@ -404,7 +405,7 @@ function applyEffects(state: GameState, content: LifeContent, rng: Rng, e: PolEf
     }
   }
   if (e.scene === 'presse') openPress(state, content, rng, 'scandal');
-  if (e.resign) endOffice(state, content, 'Rücktritt');
+  if (e.resign) endOffice(state, content, tr`Rücktritt`);
 }
 
 function resolveIssue(state: GameState, content: LifeContent, rng: Rng, prompt: MarketPrompt, index: number): string {
@@ -416,7 +417,7 @@ function resolveIssue(state: GameState, content: LifeContent, rng: Rng, prompt: 
   const p = politics(state)!;
   const c = polOptionChance(state, o);
   const ok = c === null ? true : rng.chance(c);
-  const e: PolEffects = ok ? o : { ...(o.fail ?? {}), reply: o.fail?.reply ?? 'Es klappt nicht.' };
+  const e: PolEffects = ok ? o : { ...(o.fail ?? {}), reply: o.fail?.reply ?? tr`Es klappt nicht.` };
   const def = currentDef(state, content);
   const legislative = !!def && !def.exec;
   if (p.party) p.partyRank = clamp(p.partyRank + partyShift(state, content, o), 0, 100);

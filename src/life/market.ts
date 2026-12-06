@@ -2,6 +2,7 @@ import type { GameState, Rng } from '../core';
 import type { InvestmentDef } from './assets';
 import { gauss, normCdf, percent } from './random';
 import { life } from './util';
+import { tr } from '../i18n';
 
 /*
  * Finanzmarkt: Marktphasen, Jahresrenditen je Anlage, Schlagzeilen.
@@ -34,11 +35,11 @@ export interface PhaseDef {
 }
 
 export const PHASES: Record<Phase, PhaseDef> = {
-  normal: { label: 'Ruhige Börse', emoji: '🌤️', mean: 0.06, sd: 0.08, next: { boom: 0.2, abschwung: 0.14, crash: 0.04 }, hint: 'Die Kurse steigen gemächlich.' },
-  boom: { label: 'Aufschwung', emoji: '🐂', mean: 0.16, sd: 0.08, next: { normal: 0.3, abschwung: 0.12, crash: 0.1 }, hint: 'Alle verdienen, alle sind euphorisch. Blasen platzen irgendwann.' },
-  abschwung: { label: 'Abschwung', emoji: '🐻', mean: -0.08, sd: 0.08, next: { crash: 0.2, erholung: 0.35, normal: 0.1 }, hint: 'Die Wirtschaft schwächelt, die Kurse bröckeln.' },
-  crash: { label: 'Börsencrash', emoji: '💥', mean: -0.3, sd: 0.1, next: { erholung: 0.7, abschwung: 0.2 }, hint: 'Panik an der Börse. Wer jetzt verkauft, macht Verluste endgültig.' },
-  erholung: { label: 'Erholung', emoji: '🌱', mean: 0.18, sd: 0.1, next: { normal: 0.5, boom: 0.2 }, hint: 'Nach dem Tief geht es wieder aufwärts.' },
+  normal: { label: tr`Ruhige Börse`, emoji: '🌤️', mean: 0.06, sd: 0.08, next: { boom: 0.2, abschwung: 0.14, crash: 0.04 }, hint: tr`Die Kurse steigen gemächlich.` },
+  boom: { label: tr`Aufschwung`, emoji: '🐂', mean: 0.16, sd: 0.08, next: { normal: 0.3, abschwung: 0.12, crash: 0.1 }, hint: tr`Alle verdienen, alle sind euphorisch. Blasen platzen irgendwann.` },
+  abschwung: { label: tr`Abschwung`, emoji: '🐻', mean: -0.08, sd: 0.08, next: { crash: 0.2, erholung: 0.35, normal: 0.1 }, hint: tr`Die Wirtschaft schwächelt, die Kurse bröckeln.` },
+  crash: { label: tr`Börsencrash`, emoji: '💥', mean: -0.3, sd: 0.1, next: { erholung: 0.7, abschwung: 0.2 }, hint: tr`Panik an der Börse. Wer jetzt verkauft, macht Verluste endgültig.` },
+  erholung: { label: tr`Erholung`, emoji: '🌱', mean: 0.18, sd: 0.1, next: { normal: 0.5, boom: 0.2 }, hint: tr`Nach dem Tief geht es wieder aufwärts.` },
 };
 
 export const PHASE_IDS = Object.keys(PHASES) as Phase[];
@@ -105,11 +106,11 @@ export function peekMarket(state: GameState): MarketData | undefined {
 }
 
 const HEADLINES: Record<Phase, string[]> = {
-  normal: ['Börse ohne große Überraschungen.', 'Analysten erwarten ein solides Jahr.', 'Zinsen bleiben stabil, Anleger entspannt.'],
-  boom: ['Rekordhoch an der Börse!', 'Technikwerte ziehen alles nach oben.', 'Dein Nachbar erzählt plötzlich von Aktien.', 'Jeder Taxifahrer hat einen Börsentipp.'],
-  abschwung: ['Konjunktur kühlt ab, Firmen sparen.', 'Zinsen steigen, Kurse fallen.', 'Erste Firmen melden Kurzarbeit.'],
-  crash: ['Börsencrash! Panikverkäufe weltweit.', 'Eine Großbank wankt, die Kurse stürzen.', 'Der schwärzeste Börsentag seit Jahren.'],
-  erholung: ['Die Börse erholt sich schneller als gedacht.', 'Schnäppchenjäger kaufen wieder.', 'Die Notenbank senkt die Zinsen, Kurse springen.'],
+  normal: [tr`Börse ohne große Überraschungen.`, tr`Analysten erwarten ein solides Jahr.`, tr`Zinsen bleiben stabil, Anleger entspannt.`],
+  boom: [tr`Rekordhoch an der Börse!`, tr`Technikwerte ziehen alles nach oben.`, tr`Dein Nachbar erzählt plötzlich von Aktien.`, tr`Jeder Taxifahrer hat einen Börsentipp.`],
+  abschwung: [tr`Konjunktur kühlt ab, Firmen sparen.`, tr`Zinsen steigen, Kurse fallen.`, tr`Erste Firmen melden Kurzarbeit.`],
+  crash: [tr`Börsencrash! Panikverkäufe weltweit.`, tr`Eine Großbank wankt, die Kurse stürzen.`, tr`Der schwärzeste Börsentag seit Jahren.`],
+  erholung: [tr`Die Börse erholt sich schneller als gedacht.`, tr`Schnäppchenjäger kaufen wieder.`, tr`Die Notenbank senkt die Zinsen, Kurse springen.`],
 };
 
 /** Einmal im Jahr: Phase würfeln, Marktrendite und Rendite jeder Anlage bestimmen. Verändert state direkt. */

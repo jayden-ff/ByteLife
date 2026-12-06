@@ -26,6 +26,7 @@ import {
   type CrimeDef,
   type CrimePlan,
 } from '../../../life';
+import { tr } from '../../../i18n';
 
 const pct = (v: number) => `${Math.round(v * 100)} %`;
 const tone = (good: number) => (good >= 0.66 ? 'is-good' : good >= 0.4 ? 'is-mid' : 'is-bad');
@@ -51,8 +52,8 @@ export function CrimeSection({ game }: { game: Game }) {
       {age >= 16 && <UnderworldCard game={game} />}
 
       <section className="activity-section">
-        <h3 className="section-title">🕶️ Straftaten</h3>
-        <p className="muted small">Eine Tat pro Jahr. Tippe auf eine Tat, um sie zu planen. Alle Chancen siehst du vorher.</p>
+        <h3 className="section-title">{tr`🕶️ Straftaten`}</h3>
+        <p className="muted small">{tr`Eine Tat pro Jahr. Tippe auf eine Tat, um sie zu planen. Alle Chancen siehst du vorher.`}</p>
         {grouped.map(({ cat, items }) => (
           <div key={cat.id} className="crime-cat">
             <p className="crime-cat-title">
@@ -67,7 +68,7 @@ export function CrimeSection({ game }: { game: Game }) {
                       <span className="job-title">{crime.name}</span>
                       <span className="muted small">{eligible ? crime.desc ?? '' : reason}</span>
                     </span>
-                    <span className="crime-sev" aria-label={`Schwere ${crime.severity} von 5`}>{'●'.repeat(crime.severity)}<span className="crime-sev-off">{'●'.repeat(5 - crime.severity)}</span></span>
+                    <span className="crime-sev" aria-label={tr`Schwere ${crime.severity} von 5`}>{'●'.repeat(crime.severity)}<span className="crime-sev-off">{'●'.repeat(5 - crime.severity)}</span></span>
                   </button>
                   {open === crime.id && <PlanPanel game={game} crime={crime} eligible={eligible} onDone={() => setOpen(null)} />}
                 </li>
@@ -92,7 +93,7 @@ function PlanPanel({ game, crime, eligible, onDone }: { game: Game; crime: Crime
 
   return (
     <div className="crime-plan">
-      <div className="segmented" role="radiogroup" aria-label="Vorgehen">
+      <div className="segmented" role="radiogroup" aria-label={tr`Vorgehen`}>
         {APPROACHES.map((a) => (
           <button key={a.id} type="button" role="radio" aria-checked={plan.approach === a.id} className={plan.approach === a.id ? 'is-active' : ''} onClick={() => setPlan((p) => ({ ...p, approach: a.id as Approach }))}>
             {a.emoji} {a.label}
@@ -102,23 +103,23 @@ function PlanPanel({ game, crime, eligible, onDone }: { game: Game; crime: Crime
       {(crime.plan || crime.crew) && (
         <div className="chip-row">
           {crime.plan && (
-            <button type="button" role="checkbox" aria-checked={!!plan.scout} className="chip" onClick={() => toggle('scout')}>🔭 Auskundschaften</button>
+            <button type="button" role="checkbox" aria-checked={!!plan.scout} className="chip" onClick={() => toggle('scout')}>{tr`🔭 Auskundschaften`}</button>
           )}
           {crime.plan && (
-            <button type="button" role="checkbox" aria-checked={!!plan.gear} className="chip" onClick={() => toggle('gear')}>🧰 Ausrüstung</button>
+            <button type="button" role="checkbox" aria-checked={!!plan.gear} className="chip" onClick={() => toggle('gear')}>{tr`🧰 Ausrüstung`}</button>
           )}
           {crime.crew && (
-            <button type="button" role="checkbox" aria-checked={!!plan.crew} className="chip" disabled={!crewOk} title={crewOk ? undefined : 'Braucht Ruf 10 in der Unterwelt'} onClick={() => toggle('crew')}>👥 Komplizen</button>
+            <button type="button" role="checkbox" aria-checked={!!plan.crew} className="chip" disabled={!crewOk} title={crewOk ? undefined : tr`Braucht Ruf 10 in der Unterwelt`} onClick={() => toggle('crew')}>{tr`👥 Komplizen`}</button>
           )}
         </div>
       )}
       <dl className="crime-odds">
-        <div><dt>✅ Gelingt</dt><dd className={`scene-badge ${tone(odds.success)}`}>{pct(odds.success)}</dd></div>
-        <div><dt>👀 Wird entdeckt</dt><dd className={`scene-badge ${tone(1 - odds.detection * 1.6)}`}>{pct(odds.detection)}</dd></div>
-        <div><dt>🚨 Auf frischer Tat</dt><dd className={`scene-badge ${tone(1 - odds.flagrant * 3)}`}>{pct(odds.flagrant)}</dd></div>
-        <div><dt>💰 Beute</dt><dd>{loot}{odds.share < 1 ? ' (dein Anteil)' : ''}</dd></div>
-        <div><dt>⚖️ Strafrahmen</dt><dd>{odds.hint}</dd></div>
-        {odds.cost > 0 && <div><dt>🧾 Vorbereitung</dt><dd>{formatMoney(odds.cost, state)}</dd></div>}
+        <div><dt>{tr`✅ Gelingt`}</dt><dd className={`scene-badge ${tone(odds.success)}`}>{pct(odds.success)}</dd></div>
+        <div><dt>{tr`👀 Wird entdeckt`}</dt><dd className={`scene-badge ${tone(1 - odds.detection * 1.6)}`}>{pct(odds.detection)}</dd></div>
+        <div><dt>{tr`🚨 Auf frischer Tat`}</dt><dd className={`scene-badge ${tone(1 - odds.flagrant * 3)}`}>{pct(odds.flagrant)}</dd></div>
+        <div><dt>{tr`💰 Beute`}</dt><dd>{loot}{odds.share < 1 ? tr` (dein Anteil)` : ''}</dd></div>
+        <div><dt>{tr`⚖️ Strafrahmen`}</dt><dd>{odds.hint}</dd></div>
+        {odds.cost > 0 && <div><dt>{tr`🧾 Vorbereitung`}</dt><dd>{formatMoney(odds.cost, state)}</dd></div>}
       </dl>
       <button
         type="button"
@@ -129,7 +130,7 @@ function PlanPanel({ game, crime, eligible, onDone }: { game: Game; crime: Crime
           onDone();
         }}
       >
-        {crime.emoji} Durchziehen
+        {crime.emoji} {tr`Durchziehen`}
       </button>
     </div>
   );
@@ -143,9 +144,9 @@ function WantedCard({ game }: { game: Game }) {
   if (s.stars === 0 && s.rep === 0 && !gesucht && !exile) return null;
   return (
     <section className="activity-section">
-      <h3 className="section-title">🚨 Fahndung</h3>
+      <h3 className="section-title">{tr`🚨 Fahndung`}</h3>
       <div className="row">
-        <span>{gesucht ? 'Du wirst gesucht' : 'Fahndungsstufe'}</span>
+        <span>{gesucht ? tr`Du wirst gesucht` : tr`Fahndungsstufe`}</span>
         <strong className="wanted" aria-label={`${s.stars} von ${WANTED_STARS}`}>
           {Array.from({ length: WANTED_STARS }, (_, i) => (
             <span key={i} className={i < s.stars ? 'is-on' : ''}>🚨</span>
@@ -153,12 +154,12 @@ function WantedCard({ game }: { game: Game }) {
         </strong>
       </div>
       <div className="row">
-        <span>Ruf in der Unterwelt</span>
+        <span>{tr`Ruf in der Unterwelt`}</span>
         <strong>{s.rep} / 100</strong>
       </div>
       <div className="bond" aria-hidden="true"><span style={{ transform: `scaleX(${s.rep / 100})` }} /></div>
-      <p className="muted small">Der Fahndungsdruck sinkt jedes Jahr. Wer untertaucht, wird schneller vergessen.</p>
-      {exile && <p className="muted small">🛫 Im Exil: Kehrst du vor {exile.until} Jahren in dein altes Land zurück, laufen die alten Ermittlungen wieder.</p>}
+      <p className="muted small">{tr`Der Fahndungsdruck sinkt jedes Jahr. Wer untertaucht, wird schneller vergessen.`}</p>
+      {exile && <p className="muted small">{tr`🛫 Im Exil: Kehrst du vor`} {exile.until} {tr`Jahren in dein altes Land zurück, laufen die alten Ermittlungen wieder.`}</p>}
     </section>
   );
 }
@@ -171,20 +172,20 @@ function CasesCard({ game }: { game: Game }) {
   const lawyers = lawyerOptions(state);
   return (
     <section className="activity-section">
-      <h3 className="section-title">📁 Ermittlungen gegen dich</h3>
+      <h3 className="section-title">{tr`📁 Ermittlungen gegen dich`}</h3>
       <ul className="job-list">
         {s.cases.map((c) => (
           <li key={c.id} className="job">
             <span className="job-emoji" aria-hidden="true">{c.emoji}</span>
             <div className="job-info">
               <span className="job-title">{c.title}</span>
-              <span className="muted small">Beweislage {c.evidence} % · seit {c.years} Jahr{c.years === 1 ? '' : 'en'} · Verjährung nach {c.statute}</span>
+              <span className="muted small">{tr`Beweislage`} {c.evidence} {tr`% · seit`} {c.years} {tr`Jahr`}{c.years === 1 ? '' : 'en'} {tr`· Verjährung nach`} {c.statute}</span>
               <div className="bond evidence" aria-hidden="true"><span style={{ transform: `scaleX(${c.evidence / 100})` }} /></div>
             </div>
           </li>
         ))}
       </ul>
-      <p className="muted small">Ab etwa 60 % Beweislage droht die Festnahme.</p>
+      <p className="muted small">{tr`Ab etwa 60 % Beweislage droht die Festnahme.`}</p>
       <div className="chip-row">
         {actions.map((a) => (
           <button key={a.id} type="button" className="btn btn-secondary btn-small" disabled={!a.eligible} title={a.hint} onClick={() => game.run((st) => doCaseAction(st, content, a.id))}>
@@ -194,8 +195,8 @@ function CasesCard({ game }: { game: Game }) {
       </div>
       <p className="muted small">{actions.find((a) => a.id === 'untertauchen')?.hint}</p>
       <div className="row">
-        <span>⚖️ Anwalt</span>
-        <strong>{['keiner', 'Strafverteidigung', 'Spitzenkanzlei'][l.justice?.lawyer ?? 0]}</strong>
+        <span>{tr`⚖️ Anwalt`}</span>
+        <strong>{['keiner', tr`Strafverteidigung`, tr`Spitzenkanzlei`][l.justice?.lawyer ?? 0]}</strong>
       </div>
       <div className="chip-row">
         {lawyers.filter((o) => o.reason !== 'Schon beauftragt.').map((o) => (
@@ -216,7 +217,7 @@ function UnderworldCard({ game }: { game: Game }) {
   if (!status && rep < 5) return null;
   return (
     <section className="activity-section">
-      <h3 className="section-title">🕴️ Unterwelt</h3>
+      <h3 className="section-title">{tr`🕴️ Unterwelt`}</h3>
       {status ? (
         <>
           <div className="row">
@@ -224,11 +225,11 @@ function UnderworldCard({ game }: { game: Game }) {
             <strong>{status.rank?.title}</strong>
           </div>
           <p className="muted small">
-            Jährlich {formatMoney(status.rank?.income ?? 0, state)} grob gerechnet, dafür steigt der Fahndungsdruck.
-            {status.next ? ` Nächster Rang „${status.next.title}“ ab Ruf ${status.next.minRep}.` : ' Höher geht es nicht.'}
+            {tr`Jährlich`} {formatMoney(status.rank?.income ?? 0, state)} {tr`grob gerechnet, dafür steigt der Fahndungsdruck.`}
+            {status.next ? tr` Nächster Rang „${status.next.title}“ ab Ruf ${status.next.minRep}.` : tr` Höher geht es nicht.`}
           </p>
           <div className="chip-row">
-            <button type="button" className="btn btn-ghost btn-small btn-danger" onClick={() => game.run((s) => leaveOrg(s, content))}>🚪 Aussteigen</button>
+            <button type="button" className="btn btn-ghost btn-small btn-danger" onClick={() => game.run((s) => leaveOrg(s, content))}>{tr`🚪 Aussteigen`}</button>
           </div>
         </>
       ) : (
@@ -240,7 +241,7 @@ function UnderworldCard({ game }: { game: Game }) {
                 <span className="job-title">{org.name}</span>
                 <span className="muted small">{eligible ? org.desc : reason}</span>
               </div>
-              <button type="button" className="btn btn-ghost btn-small" disabled={!eligible} onClick={() => game.run((s) => joinOrg(s, content, org.id))}>Beitreten</button>
+              <button type="button" className="btn btn-ghost btn-small" disabled={!eligible} onClick={() => game.run((s) => joinOrg(s, content, org.id))}>{tr`Beitreten`}</button>
             </li>
           ))}
         </ul>
@@ -250,12 +251,12 @@ function UnderworldCard({ game }: { game: Game }) {
 }
 
 const OUTCOME_LABEL: Record<string, string> = {
-  verwarnung: 'Verwarnung',
-  sozialstunden: 'Sozialstunden',
-  geldstrafe: 'Geldstrafe',
-  bewaehrung: 'Bewährung',
-  haft: 'Haft',
-  jugendstrafe: 'Jugendstrafe',
+  verwarnung: tr`Verwarnung`,
+  sozialstunden: tr`Sozialstunden`,
+  geldstrafe: tr`Geldstrafe`,
+  bewaehrung: tr`Bewährung`,
+  haft: tr`Haft`,
+  jugendstrafe: tr`Jugendstrafe`,
 };
 
 function RecordCard({ game }: { game: Game }) {
@@ -265,7 +266,7 @@ function RecordCard({ game }: { game: Game }) {
   if (!rec.length && !prob) return null;
   return (
     <section className="activity-section">
-      <h3 className="section-title">📄 Führungszeugnis</h3>
+      <h3 className="section-title">{tr`📄 Führungszeugnis`}</h3>
       <ul className="job-list">
         {rec.map((r, i) => (
           <li key={i} className="job">
@@ -273,14 +274,14 @@ function RecordCard({ game }: { game: Game }) {
             <div className="job-info">
               <span className="job-title">{r.title}</span>
               <span className="muted small">
-                {OUTCOME_LABEL[r.outcome]}{r.years ? ` (${r.years} J.)` : ''} mit {r.age} · {r.clearAge === null ? 'wird nie getilgt' : `getilgt mit ${r.clearAge}`}
+                {OUTCOME_LABEL[r.outcome]}{r.years ? ` (${r.years} J.)` : ''} {tr`mit`} {r.age} · {r.clearAge === null ? tr`wird nie getilgt` : tr`getilgt mit ${r.clearAge}`}
               </span>
             </div>
           </li>
         ))}
       </ul>
-      {prob && <p className="muted small">⚖️ Bewährung bis {prob.until}. Eine neue Verurteilung bringt {prob.suspended} Jahr{prob.suspended === 1 ? '' : 'e'} Haft dazu.</p>}
-      {rec.length > 0 && <p className="muted small">Einträge senken Bewerbungschancen. Manche Berufe verlangen ein sauberes Führungszeugnis.</p>}
+      {prob && <p className="muted small">{tr`⚖️ Bewährung bis`} {prob.until}{tr`. Eine neue Verurteilung bringt`} {prob.suspended} {tr`Jahr`}{prob.suspended === 1 ? '' : 'e'} {tr`Haft dazu.`}</p>}
+      {rec.length > 0 && <p className="muted small">{tr`Einträge senken Bewerbungschancen. Manche Berufe verlangen ein sauberes Führungszeugnis.`}</p>}
     </section>
   );
 }

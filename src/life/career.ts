@@ -4,6 +4,7 @@ import { recordPenalty } from './justice';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { gradeScore, matchingQualifications, meetsQualification, TARGET_PRESTIGE, world } from './world';
 import { contactBonus } from './hooks';
+import { tr } from '../i18n';
 
 /*
  * Karriere: Bewerbung mit realistischen Voraussetzungen, Karrierestufen, Beförderung, Gehalt, Rente.
@@ -26,11 +27,11 @@ export const AVERAGE_WAGE = 50_000;
 export const PENSION_PER_POINT = 490;
 
 export const STAT_LABEL: Record<StatKey, string> = {
-  happiness: 'Glück',
-  smarts: 'Intelligenz',
-  looks: 'Aussehen',
-  health: 'Gesundheit',
-  fitness: 'Fitness',
+  happiness: tr`Glück`,
+  smarts: tr`Intelligenz`,
+  looks: tr`Aussehen`,
+  health: tr`Gesundheit`,
+  fitness: tr`Fitness`,
 };
 
 export function jobDef(content: LifeContent, id: string): JobDef | undefined {
@@ -181,12 +182,12 @@ export interface JobOffer {
 export function canWork(state: GameState): string | null {
   const l = life(state);
   const age = state.character.age;
-  if (!state.character.alive) return 'Die Figur lebt nicht mehr.';
-  if (age < WORK_MIN_AGE) return `Arbeiten geht erst ab ${WORK_MIN_AGE}.`;
-  if (l.retired) return 'Du bist in Rente.';
-  if (hasFlag(state, 'inHaft')) return 'Aus dem Gefängnis heraus geht das nicht.';
-  if (l.stage) return 'Erst die laufende Ausbildung beenden oder abbrechen.';
-  if (l.decision) return 'Entscheide zuerst, wie es nach der Schule weitergeht.';
+  if (!state.character.alive) return tr`Die Figur lebt nicht mehr.`;
+  if (age < WORK_MIN_AGE) return tr`Arbeiten geht erst ab ${WORK_MIN_AGE}.`;
+  if (l.retired) return tr`Du bist in Rente.`;
+  if (hasFlag(state, 'inHaft')) return tr`Aus dem Gefängnis heraus geht das nicht.`;
+  if (l.stage) return tr`Erst die laufende Ausbildung beenden oder abbrechen.`;
+  if (l.decision) return tr`Entscheide zuerst, wie es nach der Schule weitergeht.`;
   return null;
 }
 
@@ -194,28 +195,28 @@ export function canWork(state: GameState): string | null {
 export function jobBlocker(state: GameState, content: LifeContent, job: JobDef): string | null {
   const ch = state.character;
   const r = job.requires;
-  if (r.minAge !== undefined && ch.age < r.minAge) return `Ab ${r.minAge} Jahren.`;
-  if (r.maxAge !== undefined && ch.age > r.maxAge) return `Einstieg nur bis ${r.maxAge} Jahre.`;
-  if (job.countries && !job.countries.includes(world.countryId(state))) return 'Gibt es in deinem Land nicht.';
-  if (r.cleanRecord && hasFlag(state, 'vorbestraft')) return 'Nur mit sauberem Führungszeugnis.';
-  if (!meetsQualification(state, r)) return `Braucht ${qualificationLabel(content, job)}.`;
+  if (r.minAge !== undefined && ch.age < r.minAge) return tr`Ab ${r.minAge} Jahren.`;
+  if (r.maxAge !== undefined && ch.age > r.maxAge) return tr`Einstieg nur bis ${r.maxAge} Jahre.`;
+  if (job.countries && !job.countries.includes(world.countryId(state))) return tr`Gibt es in deinem Land nicht.`;
+  if (r.cleanRecord && hasFlag(state, 'vorbestraft')) return tr`Nur mit sauberem Führungszeugnis.`;
+  if (!meetsQualification(state, r)) return tr`Braucht ${qualificationLabel(content, job)}.`;
   for (const [key, range] of Object.entries(r.stats ?? {}) as [StatKey, { min?: number; max?: number }][]) {
-    if (range.min !== undefined && ch.stats[key] < range.min) return `${STAT_LABEL[key]} zu niedrig.`;
+    if (range.min !== undefined && ch.stats[key] < range.min) return tr`${STAT_LABEL[key]} zu niedrig.`;
   }
-  if (r.flagsAll && !r.flagsAll.every((f) => ch.flags.includes(f))) return r.flagsAll.includes('fuehrerschein') ? 'Braucht einen Führerschein.' : 'Voraussetzung fehlt.';
-  if (r.flagsAny && !r.flagsAny.some((f) => ch.flags.includes(f))) return 'Dafür fehlt dir die Erfahrung (Hobby).';
+  if (r.flagsAll && !r.flagsAll.every((f) => ch.flags.includes(f))) return r.flagsAll.includes('fuehrerschein') ? tr`Braucht einen Führerschein.` : tr`Voraussetzung fehlt.`;
+  if (r.flagsAny && !r.flagsAny.some((f) => ch.flags.includes(f))) return tr`Dafür fehlt dir die Erfahrung (Hobby).`;
   return null;
 }
 
 const QUAL_LABEL: Record<string, string> = {
-  pflichtschule: 'Schulabschluss', mittlere_reife: 'mittlere Reife', fachhochschulreife: 'Fachhochschulreife', hochschulreife: 'Abitur',
-  ausbildung: 'Ausbildung', meister: 'Meister', associate: 'Associate', bachelor: 'Bachelor', master: 'Master', staatsexamen: 'Staatsexamen',
-  mba: 'MBA', jd: 'J.D.', md: 'M.D.', doktor: 'Doktor',
+  pflichtschule: tr`Schulabschluss`, mittlere_reife: tr`mittlere Reife`, fachhochschulreife: tr`Fachhochschulreife`, hochschulreife: tr`Abitur`,
+  ausbildung: tr`Ausbildung`, meister: tr`Meister`, associate: tr`Associate`, bachelor: tr`Bachelor`, master: tr`Master`, staatsexamen: tr`Staatsexamen`,
+  mba: 'MBA', jd: 'J.D.', md: 'M.D.', doktor: tr`Doktor`,
 };
 
 export function qualificationLabel(content: LifeContent, job: JobDef): string {
   const r = job.requires;
-  const quals = r.qualificationsAny ? [...new Set(r.qualificationsAny.map((q) => QUAL_LABEL[q] ?? q))].slice(0, 3).join(' oder ') : 'einen Abschluss';
+  const quals = r.qualificationsAny ? [...new Set(r.qualificationsAny.map((q) => QUAL_LABEL[q] ?? q))].slice(0, 3).join(' oder ') : tr`einen Abschluss`;
   if (!r.fields) return quals;
   const names = r.fields.slice(0, 3).map((f) => content.fields.study[f] ?? content.fields.apprenticeship[f] ?? f);
   return `${quals} in ${names.join(', ')}${r.fields.length > 3 ? ' o. ä.' : ''}`;
@@ -273,10 +274,10 @@ export function jobOffers(state: GameState, content: LifeContent): JobOffer[] {
       fastTrack: level === 1 && fastTrack(state, job),
     };
     if (blocked) return { ...base, eligible: false, reason: blocked };
-    if (l.job?.id === job.id) return { ...base, eligible: false, reason: 'Das ist dein aktueller Job.' };
+    if (l.job?.id === job.id) return { ...base, eligible: false, reason: tr`Das ist dein aktueller Job.` };
     const reason = jobBlocker(state, content, job);
     if (reason) return { ...base, eligible: false, reason };
-    if (l.actionsThisYear.includes(`bewerbung:${job.id}`)) return { ...base, eligible: false, reason: 'Dieses Jahr schon beworben.' };
+    if (l.actionsThisYear.includes(`bewerbung:${job.id}`)) return { ...base, eligible: false, reason: tr`Dieses Jahr schon beworben.` };
     return { ...base, eligible: true, chance: applicationChance(state, content, job) };
   });
 }
@@ -341,8 +342,8 @@ export function hire(state: GameState, content: LifeContent, job: JobDef, level:
   setFlag(state, 'hasJob', true);
   addStat(state, 'happiness', 5);
   const where = employer ? ` bei ${employer.emoji} ${employer.name}` : '';
-  const jump = before > 0 && salary > before ? ` Das sind ${Math.round((salary / before - 1) * 100)} % mehr als vorher.` : '';
-  const text = `Zusage! Du arbeitest jetzt als ${l.job.title}${where} (${formatMoney(l.job.salary, state)} im Jahr).${jump}`;
+  const jump = before > 0 && salary > before ? tr` Das sind ${Math.round((salary / before - 1) * 100)} % mehr als vorher.` : '';
+  const text = tr`Zusage! Du arbeitest jetzt als ${l.job.title}${where} (${formatMoney(l.job.salary, state)} im Jahr).${jump}`;
   log(state, text);
   return text;
 }
@@ -361,7 +362,7 @@ export function screeningChance(chance: number): number {
 export function applyForJob(state: GameState, content: LifeContent, jobId: string): ActionResult {
   const offer = jobOffers(state, content).find((o) => o.job.id === jobId);
   if (!offer) throw new Error(`Unbekannter Job "${jobId}".`);
-  if (!offer.eligible) return { state, success: false, text: offer.reason ?? 'Nicht möglich.' };
+  if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
 
   const next = clone(state);
   const l = life(next);
@@ -372,7 +373,7 @@ export function applyForJob(state: GameState, content: LifeContent, jobId: strin
     return { employer, success: rng.chance(employerChance(offer.chance, employer)) };
   });
   if (!success) {
-    const text = `Absage als ${offer.title}${employer ? ` bei ${employer.emoji} ${employer.name}` : ''}.`;
+    const text = tr`Absage als ${offer.title}${employer ? ` bei ${employer.emoji} ${employer.name}` : ''}.`;
     log(next, text);
     return { state: next, success, text };
   }
@@ -473,7 +474,7 @@ export function declineOffer(state: GameState, offerId: string): GameState {
   const l = life(next);
   const o = l.offers?.find((x) => x.id === offerId);
   l.offers = (l.offers ?? []).filter((x) => x.id !== offerId);
-  if (o) log(next, `Du lehnst das Angebot als ${o.title} ab.`);
+  if (o) log(next, tr`Du lehnst das Angebot als ${o.title} ab.`);
   return next;
 }
 
@@ -482,7 +483,7 @@ export function quitJob(state: GameState): GameState {
   const next = clone(state);
   const title = life(next).job!.title;
   endJob(next, 'gekündigt');
-  log(next, `Du hast als ${title} gekündigt.`);
+  log(next, tr`Du hast als ${title} gekündigt.`);
   return next;
 }
 
@@ -503,20 +504,20 @@ export function promote(state: GameState, content: LifeContent): boolean {
   l.job.performance = clampStat(l.job.performance - 10);
   if (level === job.levels.length - 1) setFlag(state, 'karrierespitze', true);
   addStat(state, 'happiness', 8);
-  log(state, `Beförderung! Du bist jetzt ${l.job.title} (${formatMoney(l.job.salary, state)} im Jahr).`);
+  log(state, tr`Beförderung! Du bist jetzt ${l.job.title} (${formatMoney(l.job.salary, state)} im Jahr).`);
   return true;
 }
 
 export function promotionReady(state: GameState, content: LifeContent): { ok: boolean; reason?: string } {
   const l = life(state);
   const job = l.job && jobDef(content, l.job.id);
-  if (!l.job || !job) return { ok: false, reason: 'Kein Job.' };
+  if (!l.job || !job) return { ok: false, reason: tr`Kein Job.` };
   const next = job.levels[(l.job.level ?? 0) + 1];
-  if (!next) return { ok: false, reason: 'Du bist schon ganz oben.' };
+  if (!next) return { ok: false, reason: tr`Du bist schon ganz oben.` };
   const years = state.character.age - (l.job.levelSinceAge ?? l.job.sinceAge);
-  if (years < (next.years ?? 3)) return { ok: false, reason: `Noch ${(next.years ?? 3) - years} Jahr(e) Erfahrung nötig.` };
-  if (next.requires && !meetsQualification(state, next.requires)) return { ok: false, reason: 'Dafür fehlt ein Abschluss.' };
-  if (l.job.performance < (next.minPerformance ?? 55)) return { ok: false, reason: 'Deine Leistung reicht noch nicht.' };
+  if (years < (next.years ?? 3)) return { ok: false, reason: tr`Noch ${(next.years ?? 3) - years} Jahr(e) Erfahrung nötig.` };
+  if (next.requires && !meetsQualification(state, next.requires)) return { ok: false, reason: tr`Dafür fehlt ein Abschluss.` };
+  if (l.job.performance < (next.minPerformance ?? 55)) return { ok: false, reason: tr`Deine Leistung reicht noch nicht.` };
   return { ok: true };
 }
 
@@ -530,7 +531,7 @@ export function workYear(state: GameState, content: LifeContent, rng: Rng, age: 
   if (l.sideJob) {
     const def = content.sideJobs.find((s) => s.id === l.sideJob!.id);
     if (def?.requiresFlag && !ch.flags.includes(def.requiresFlag)) {
-      log(state, `Dein Nebenjob (${l.sideJob.title}) endet.`, age);
+      log(state, tr`Dein Nebenjob (${l.sideJob.title}) endet.`, age);
       l.sideJob = null;
     } else {
       gross += l.sideJob.salary;
@@ -558,7 +559,7 @@ export function workYear(state: GameState, content: LifeContent, rng: Rng, age: 
   if (job?.maxAgeInJob && age >= job.maxAgeInJob) {
     const title = l.job.title;
     endJob(state, 'karriereende');
-    log(state, `Mit ${age} ist Schluss als ${title}. Deine aktive Karriere endet.`, age);
+    log(state, tr`Mit ${age} ist Schluss als ${title}. Deine aktive Karriere endet.`, age);
     return gross;
   }
 
@@ -566,7 +567,7 @@ export function workYear(state: GameState, content: LifeContent, rng: Rng, age: 
     const title = l.job.title;
     endJob(state, 'entlassen');
     addStat(state, 'happiness', -10);
-    log(state, `Du wurdest als ${title} entlassen.`, age);
+    log(state, tr`Du wurdest als ${title} entlassen.`, age);
     return gross;
   }
 
@@ -588,7 +589,7 @@ export function workYear(state: GameState, content: LifeContent, rng: Rng, age: 
 export function workHard(state: GameState): ActionResult {
   const l = life(state);
   if (!l.job) throw new Error('Du hast keinen Job.');
-  if (l.actionsThisYear.includes('job:hart')) return { state, success: false, text: 'Dieses Jahr schon gemacht.' };
+  if (l.actionsThisYear.includes('job:hart')) return { state, success: false, text: tr`Dieses Jahr schon gemacht.` };
   const next = clone(state);
   const nl = life(next);
   nl.actionsThisYear.push('job:hart');
@@ -597,7 +598,7 @@ export function workHard(state: GameState): ActionResult {
     addStat(next, 'happiness', -rng.int(1, 4));
     if (rng.chance(0.2)) addStat(next, 'health', -2);
   });
-  const text = 'Du hast Überstunden gemacht und richtig reingehauen.';
+  const text = tr`Du hast Überstunden gemacht und richtig reingehauen.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -605,25 +606,25 @@ export function workHard(state: GameState): ActionResult {
 export function askForRaise(state: GameState): ActionResult {
   const l = life(state);
   if (!l.job) throw new Error('Du hast keinen Job.');
-  if (l.actionsThisYear.includes('job:gehalt')) return { state, success: false, text: 'Dieses Jahr schon gefragt.' };
+  if (l.actionsThisYear.includes('job:gehalt')) return { state, success: false, text: tr`Dieses Jahr schon gefragt.` };
   const next = clone(state);
   const nl = life(next);
   nl.actionsThisYear.push('job:gehalt');
   const job = nl.job!;
   const text = withRng(next, (rng) => {
     const p = clamp(0.1 + (job.performance - 50) / 60, 0.03, 0.8);
-    if (job.salary >= (job.maxSalary ?? Infinity)) return 'Mehr ist auf deiner Stufe nicht drin. Dafür brauchst du eine Beförderung.';
+    if (job.salary >= (job.maxSalary ?? Infinity)) return tr`Mehr ist auf deiner Stufe nicht drin. Dafür brauchst du eine Beförderung.`;
     if (rng.chance(p)) {
       const pct = rng.int(3, 8);
       job.salary = Math.min(job.maxSalary ?? Infinity, Math.round(job.salary * (1 + pct / 100)));
-      return `Gehaltserhöhung um ${pct} %. Neues Gehalt: ${formatMoney(job.salary, next)}.`;
+      return tr`Gehaltserhöhung um ${pct} %. Neues Gehalt: ${formatMoney(job.salary, next)}.`;
     }
     job.performance = clampStat(job.performance - 3);
     if (job.performance < 35 && rng.chance(0.15)) {
       endJob(next, 'entlassen');
-      return 'Die Frage kam schlecht an. Kurz darauf wurdest du entlassen.';
+      return tr`Die Frage kam schlecht an. Kurz darauf wurdest du entlassen.`;
     }
-    return 'Abgelehnt. Erst mal mehr Leistung zeigen.';
+    return tr`Abgelehnt. Erst mal mehr Leistung zeigen.`;
   });
   log(next, text);
   return { state: next, success: text.startsWith('Gehaltserhöhung'), text };
@@ -632,20 +633,20 @@ export function askForRaise(state: GameState): ActionResult {
 export function askForPromotion(state: GameState, content: LifeContent): ActionResult {
   const l = life(state);
   if (!l.job) throw new Error('Du hast keinen Job.');
-  if (l.actionsThisYear.includes('job:befoerderung')) return { state, success: false, text: 'Dieses Jahr schon gefragt.' };
+  if (l.actionsThisYear.includes('job:befoerderung')) return { state, success: false, text: tr`Dieses Jahr schon gefragt.` };
   const ready = promotionReady(state, content);
   const next = clone(state);
   life(next).actionsThisYear.push('job:befoerderung');
   if (!ready.ok) {
-    const text = `Noch keine Beförderung: ${ready.reason}`;
+    const text = tr`Noch keine Beförderung: ${ready.reason}`;
     return { state: next, success: false, text };
   }
   const ok = withRng(next, (rng) => rng.chance(clamp((0.3 + (life(next).job!.performance - 60) / 80) * Math.pow(0.6, life(next).job!.level ?? 0), 0.05, 0.85)));
   if (ok) {
     promote(next, content);
-    return { state: next, success: true, text: `Geschafft! Du bist jetzt ${life(next).job!.title}.` };
+    return { state: next, success: true, text: tr`Geschafft! Du bist jetzt ${life(next).job!.title}.` };
   }
-  const text = 'Die Führung will noch ein Jahr abwarten.';
+  const text = tr`Die Führung will noch ein Jahr abwarten.`;
   log(next, text);
   return { state: next, success: false, text };
 }
@@ -657,14 +658,14 @@ export function sideJobOffers(state: GameState, content: LifeContent): { job: Si
   const ch = state.character;
   const l = life(state);
   return content.sideJobs.map((job) => {
-    if (l.job) return { job, eligible: false, reason: 'Du hast schon einen richtigen Job.' };
-    if (l.sideJob?.id === job.id) return { job, eligible: false, reason: 'Machst du schon.' };
-    if (ch.age < job.minAge) return { job, eligible: false, reason: `Ab ${job.minAge} Jahren.` };
-    if (job.requiresFlag && !ch.flags.includes(job.requiresFlag)) return { job, eligible: false, reason: 'Nur während des Studiums.' };
+    if (l.job) return { job, eligible: false, reason: tr`Du hast schon einen richtigen Job.` };
+    if (l.sideJob?.id === job.id) return { job, eligible: false, reason: tr`Machst du schon.` };
+    if (ch.age < job.minAge) return { job, eligible: false, reason: tr`Ab ${job.minAge} Jahren.` };
+    if (job.requiresFlag && !ch.flags.includes(job.requiresFlag)) return { job, eligible: false, reason: tr`Nur während des Studiums.` };
     for (const [key, range] of Object.entries(job.stats ?? {}) as [StatKey, { min?: number }][]) {
-      if (range.min !== undefined && ch.stats[key] < range.min) return { job, eligible: false, reason: `${STAT_LABEL[key]} zu niedrig.` };
+      if (range.min !== undefined && ch.stats[key] < range.min) return { job, eligible: false, reason: tr`${STAT_LABEL[key]} zu niedrig.` };
     }
-    if (hasFlag(state, 'inHaft')) return { job, eligible: false, reason: 'Nicht aus der Haft heraus.' };
+    if (hasFlag(state, 'inHaft')) return { job, eligible: false, reason: tr`Nicht aus der Haft heraus.` };
     return { job, eligible: true };
   });
 }
@@ -672,10 +673,10 @@ export function sideJobOffers(state: GameState, content: LifeContent): { job: Si
 export function takeSideJob(state: GameState, content: LifeContent, id: string): ActionResult {
   const offer = sideJobOffers(state, content).find((o) => o.job.id === id);
   if (!offer) throw new Error(`Unbekannter Nebenjob "${id}".`);
-  if (!offer.eligible) return { state, success: false, text: offer.reason ?? 'Nicht möglich.' };
+  if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   life(next).sideJob = { id, title: offer.job.title, salary: world.localWage(next, offer.job.salary), sinceAge: next.character.age };
-  const text = `Neuer Nebenjob: ${offer.job.title}.`;
+  const text = tr`Neuer Nebenjob: ${offer.job.title}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -684,7 +685,7 @@ export function quitSideJob(state: GameState): GameState {
   const next = clone(state);
   const l = life(next);
   if (!l.sideJob) throw new Error('Du hast keinen Nebenjob.');
-  log(next, `Du hörst mit dem Nebenjob auf (${l.sideJob.title}).`);
+  log(next, tr`Du hörst mit dem Nebenjob auf (${l.sideJob.title}).`);
   l.sideJob = null;
   return next;
 }
@@ -706,7 +707,7 @@ export function startRetirement(state: GameState) {
   l.retired = true;
   l.pension = Math.round(points * world.localWage(state, PENSION_PER_POINT) * (1 - 0.036 * early));
   setFlag(state, 'retired', true);
-  log(state, l.pension > 0 ? `Du gehst in Rente. Brutto gibt es ${formatMoney(l.pension, state)} im Jahr.` : 'Du gehst in Rente.');
+  log(state, l.pension > 0 ? tr`Du gehst in Rente. Brutto gibt es ${formatMoney(l.pension, state)} im Jahr.` : tr`Du gehst in Rente.`);
 }
 
 export function retire(state: GameState): GameState {

@@ -1,6 +1,7 @@
 import type { GameState } from '../core';
 import { WORLD } from './data';
 import type { CityDef, CountryDef, QualificationDef, RegionDef, WorldData, WorldState } from './types';
+import { tr } from '../i18n';
 
 /*
  * Welt: Ort, Preise, Löhne, Abschlüsse. Zustand liegt in state.extra.world.
@@ -25,12 +26,12 @@ function byId<T extends { id: string }>(list: T[], id: string, what: string): T 
   return item;
 }
 
-export const getCountry = (id: string, data: WorldData = WORLD): CountryDef => byId(data.countries, id, 'Land');
-export const getCity = (id: string, data: WorldData = WORLD): CityDef => byId(data.cities, id, 'Stadt');
-export const getQualification = (id: string, data: WorldData = WORLD): QualificationDef => byId(data.qualifications, id, 'Abschluss');
+export const getCountry = (id: string, data: WorldData = WORLD): CountryDef => byId(data.countries, id, tr`Land`);
+export const getCity = (id: string, data: WorldData = WORLD): CityDef => byId(data.cities, id, tr`Stadt`);
+export const getQualification = (id: string, data: WorldData = WORLD): QualificationDef => byId(data.qualifications, id, tr`Abschluss`);
 
 export function getRegion(countryId: string, regionId: string, data: WorldData = WORLD): RegionDef {
-  return byId(getCountry(countryId, data).regions, regionId, 'Region');
+  return byId(getCountry(countryId, data).regions, regionId, tr`Region`);
 }
 
 export function citiesOf(countryId: string, data: WorldData = WORLD): CityDef[] {
@@ -55,11 +56,11 @@ export function citySize(population: number): CitySize {
 }
 
 export const CITY_SIZE_LABEL: Record<CitySize, string> = {
-  metropole: 'Metropole',
-  grossstadt: 'Großstadt',
-  mittelstadt: 'Mittelstadt',
-  kleinstadt: 'Kleinstadt',
-  dorf: 'Dorf',
+  metropole: tr`Metropole`,
+  grossstadt: tr`Großstadt`,
+  mittelstadt: tr`Mittelstadt`,
+  kleinstadt: tr`Kleinstadt`,
+  dorf: tr`Dorf`,
 };
 
 // ---------------------------------------------------------------------------

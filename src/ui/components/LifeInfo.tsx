@@ -3,6 +3,7 @@ import type { LifeContent } from '../../life';
 import { enrollmentLabel, hasFlag, life, partyDef, politics, prisonRemaining } from '../../life';
 import { useT } from '../../i18n/useT';
 import { CITY_SIZE_LABEL, citySize, formatLocalMoney, gradeFor, highestQualification, place, qualificationName } from '../../world';
+import { tr } from '../../i18n';
 
 /** Kurzüberblick unter den Werten: Wohnort, Bildung, Job. */
 export function LifeInfo({ state, content }: { state: GameState; content: LifeContent }) {
@@ -41,7 +42,7 @@ export function LifeInfo({ state, content }: { state: GameState; content: LifeCo
       <div>
         <dt><span className="info-emoji" aria-hidden="true">{inPrison ? '🔒' : l.retired ? '🌅' : employer?.emoji ?? job?.emoji ?? '💼'}</span>{t('label.job')}</dt>
         <dd>
-          {inPrison ? `In Haft, noch ${prisonRemaining(state)} J.` : l.job ? l.job.title : l.retired ? t('label.retired') : t('label.noJob')}
+          {inPrison ? tr`In Haft, noch ${prisonRemaining(state)} J.` : l.job ? l.job.title : l.retired ? t('label.retired') : t('label.noJob')}
           {l.job && employer && <span className="life-info-sub">{employer.name}</span>}
           {l.job && (
             <span className="life-info-sub">
@@ -53,10 +54,10 @@ export function LifeInfo({ state, content }: { state: GameState; content: LifeCo
       </div>
       {(pol?.office || party) && (
         <div>
-          <dt><span className="info-emoji" aria-hidden="true">{pol?.office ? '🏛️' : party?.emoji}</span>Politik</dt>
+          <dt><span className="info-emoji" aria-hidden="true">{pol?.office ? '🏛️' : party?.emoji}</span>{tr`Politik`}</dt>
           <dd>
             {pol?.office ? pol.office.title : party?.name}
-            <span className="life-info-sub">{pol?.office ? `${pol.office.placeName}${party ? ` · ${party.name}` : ''}` : `Beliebtheit ${Math.round(pol?.approval ?? 0)} · Rückhalt ${Math.round(pol?.partyRank ?? 0)}`}</span>
+            <span className="life-info-sub">{pol?.office ? `${pol.office.placeName}${party ? ` · ${party.name}` : ''}` : tr`Beliebtheit ${Math.round(pol?.approval ?? 0)} · Rückhalt ${Math.round(pol?.partyRank ?? 0)}`}</span>
           </dd>
         </div>
       )}

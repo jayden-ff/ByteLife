@@ -1,4 +1,5 @@
 import { useT } from '../../i18n/useT';
+import { tr } from '../../i18n';
 
 interface Props {
   title: string;
@@ -12,7 +13,7 @@ interface Props {
 }
 
 /** Entscheidungen als Bottom-Sheet: auf dem Handy im Daumenbereich, auf dem Desktop mittig. */
-export function DecisionSheet({ title, text, emoji, choices, onChoose, chanceLabel = 'Chance' }: Props) {
+export function DecisionSheet({ title, text, emoji, choices, onChoose, chanceLabel = tr`Chance` }: Props) {
   const t = useT();
   return (
     <div className="sheet-backdrop">

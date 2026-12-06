@@ -4,6 +4,7 @@ import { addStat, clamp, clone, formatMoney, hasFlag, life, log, withRng } from 
 import { world } from './world';
 import { justice, justiceRule, paroleOption } from './justice';
 import { openScene, type SceneStart } from './scenes';
+import { tr } from '../i18n';
 
 /*
  * Haftalltag: Jede Aktion einmal pro Jahr. Führung (vars.fuehrung) entscheidet über vorzeitige Entlassung,
@@ -20,11 +21,11 @@ export interface PrisonActionDef {
 }
 
 export const PRISON_ACTIONS: PrisonActionDef[] = [
-  { id: 'training', label: 'Im Hof trainieren', emoji: '🏋️', hint: 'Fitness und Respekt' },
-  { id: 'bibliothek', label: 'Bibliothek', emoji: '📚', hint: 'Klugheit, ruhige Stunden' },
-  { id: 'arbeit', label: 'Werkstatt-Schicht', emoji: '🧰', hint: 'Etwas Lohn, gut für die Führungsakte' },
-  { id: 'kurs', label: 'Kurs oder Therapie', emoji: '🧠', hint: 'Glück und Führung, hilft bei der Anhörung' },
-  { id: 'vorbereiten', label: 'Ausbruch vorbereiten', emoji: '🗺️', hint: 'Erhöht die Fluchtchance. Fliegt es auf, gibt es Ärger.' },
+  { id: 'training', label: tr`Im Hof trainieren`, emoji: '🏋️', hint: tr`Fitness und Respekt` },
+  { id: 'bibliothek', label: tr`Bibliothek`, emoji: '📚', hint: tr`Klugheit, ruhige Stunden` },
+  { id: 'arbeit', label: tr`Werkstatt-Schicht`, emoji: '🧰', hint: tr`Etwas Lohn, gut für die Führungsakte` },
+  { id: 'kurs', label: tr`Kurs oder Therapie`, emoji: '🧠', hint: tr`Glück und Führung, hilft bei der Anhörung` },
+  { id: 'vorbereiten', label: tr`Ausbruch vorbereiten`, emoji: '🗺️', hint: tr`Erhöht die Fluchtchance. Fliegt es auf, gibt es Ärger.` },
 ];
 
 export function prisonActions(state: GameState) {
@@ -33,16 +34,16 @@ export function prisonActions(state: GameState) {
   const prep = l.justice?.prison?.prep ?? 0;
   return PRISON_ACTIONS.map((a) => {
     let reason: string | undefined;
-    if (!inside) reason = 'Nur in Haft.';
-    else if (l.actionsThisYear.includes(`haft:${a.id}`)) reason = 'Dieses Jahr schon.';
-    else if (a.id === 'vorbereiten' && prep >= 3) reason = 'Der Plan steht.';
+    if (!inside) reason = tr`Nur in Haft.`;
+    else if (l.actionsThisYear.includes(`haft:${a.id}`)) reason = tr`Dieses Jahr schon.`;
+    else if (a.id === 'vorbereiten' && prep >= 3) reason = tr`Der Plan steht.`;
     return { action: a, eligible: !reason, reason };
   });
 }
 
 export function doPrisonAction(state: GameState, id: PrisonActionId): { state: GameState; text: string } {
   const opt = prisonActions(state).find((o) => o.action.id === id);
-  if (!opt?.eligible) return { state, text: opt?.reason ?? 'Nicht möglich.' };
+  if (!opt?.eligible) return { state, text: opt?.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   const l = life(next);
   l.actionsThisYear.push(`haft:${id}`);
@@ -54,34 +55,34 @@ export function doPrisonAction(state: GameState, id: PrisonActionId): { state: G
       case 'training': {
         addStat(next, 'fitness', rng.int(2, 4));
         p.respect = clamp(p.respect + 4, 0, 100);
-        return '🏋️ Liegestütze, Klimmzüge, Hantelbank. Man nickt dir im Hof zu.';
+        return tr`🏋️ Liegestütze, Klimmzüge, Hantelbank. Man nickt dir im Hof zu.`;
       }
       case 'bibliothek': {
         addStat(next, 'smarts', rng.int(2, 4));
         addStat(next, 'happiness', 1);
-        return '📚 Du liest dich durch das Regal. Die Bibliothekarin kennt schon deinen Geschmack.';
+        return tr`📚 Du liest dich durch das Regal. Die Bibliothekarin kennt schon deinen Geschmack.`;
       }
       case 'arbeit': {
         const pay = world.localPrice(next, rng.int(1200, 2600));
         next.character.money += pay;
         if (rng.chance(0.5)) vars.fuehrung = (vars.fuehrung ?? 0) + 1;
-        return `🧰 Ein Jahr in der Werkstatt. Lohn: ${formatMoney(pay, next)}.`;
+        return tr`🧰 Ein Jahr in der Werkstatt. Lohn: ${formatMoney(pay, next)}.`;
       }
       case 'kurs': {
         addStat(next, 'happiness', 3);
         if (rng.chance(0.6)) vars.fuehrung = (vars.fuehrung ?? 0) + 1;
         if (rng.chance(0.4)) addStat(next, 'smarts', 1);
-        return '🧠 Du sprichst über dich, deine Taten und was danach kommen soll. Es tut gut.';
+        return tr`🧠 Du sprichst über dich, deine Taten und was danach kommen soll. Es tut gut.`;
       }
       case 'vorbereiten': {
         const risk = clamp(0.25 - next.character.stats.smarts / 500 - (p.faction === 'basar' ? 0.05 : 0), 0.05, 0.3);
         if (rng.chance(risk)) {
           p.prep = 0;
           vars.fuehrung = (vars.fuehrung ?? 0) - 2;
-          return '🗺️ Bei einer Zellenkontrolle finden sie deinen Plan. Alles weg, und ein Eintrag in die Akte.';
+          return tr`🗺️ Bei einer Zellenkontrolle finden sie deinen Plan. Alles weg, und ein Eintrag in die Akte.`;
         }
         p.prep = Math.min(3, p.prep + 1);
-        return `🗺️ Der Plan wächst: ${['', 'Wachwechsel notiert', 'Werkzeug besorgt', 'Fluchtweg steht'][p.prep]}.`;
+        return tr`🗺️ Der Plan wächst: ${['', tr`Wachwechsel notiert`, tr`Werkzeug besorgt`, tr`Fluchtweg steht`][p.prep]}.`;
       }
     }
   });
@@ -96,8 +97,8 @@ export function factionOptions(state: GameState, content: LifeContent) {
 
 /** Einer Fraktion anschließen (oder mit null verlassen). */
 export function chooseFaction(state: GameState, content: LifeContent, id: string | null): { state: GameState; text: string } {
-  if (!hasFlag(state, 'inHaft')) return { state, text: 'Nur in Haft.' };
-  if (life(state).actionsThisYear.includes('haft:fraktion')) return { state, text: 'Dieses Jahr schon entschieden.' };
+  if (!hasFlag(state, 'inHaft')) return { state, text: tr`Nur in Haft.` };
+  if (life(state).actionsThisYear.includes('haft:fraktion')) return { state, text: tr`Dieses Jahr schon entschieden.` };
   const next = clone(state);
   const l = life(next);
   l.actionsThisYear.push('haft:fraktion');
@@ -108,12 +109,12 @@ export function chooseFaction(state: GameState, content: LifeContent, id: string
   if (!f) {
     const old = content.crimeData?.factions.find((x) => x.id === p.faction);
     p.faction = undefined;
-    text = old ? `Du gehst ${old.name} ab jetzt aus dem Weg. Das merken sie sich.` : 'Du bleibst für dich.';
+    text = old ? tr`Du gehst ${old.name} ab jetzt aus dem Weg. Das merken sie sich.` : tr`Du bleibst für dich.`;
     if (old) addStat(next, 'happiness', -3);
   } else {
     p.faction = f.id;
     j.rep = clamp(j.rep + 3, 0, 100);
-    text = `${f.emoji} Du gehörst jetzt zu ${f.name}.`;
+    text = tr`${f.emoji} Du gehörst jetzt zu ${f.name}.`;
   }
   log(next, text);
   return { state: next, text };
@@ -122,7 +123,7 @@ export function chooseFaction(state: GameState, content: LifeContent, id: string
 /** Anhörung zur vorzeitigen Entlassung (Szene). */
 export function startParole(state: GameState, content: LifeContent): SceneStart {
   const o = paroleOption(state);
-  if (!o.eligible) return { state, success: false, text: o.reason ?? 'Nicht möglich.' };
+  if (!o.eligible) return { state, success: false, text: o.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   const l = life(next);
   l.actionsThisYear.push('haft:anhoerung');
@@ -137,5 +138,5 @@ export function startParole(state: GameState, content: LifeContent): SceneStart 
       prison: justiceRule(next).prison,
     }),
   );
-  return { state: next, success: true, text: 'Die Kommission erwartet dich.' };
+  return { state: next, success: true, text: tr`Die Kommission erwartet dich.` };
 }

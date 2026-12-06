@@ -22,6 +22,7 @@ import { percent } from './random';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, life, log, setFlag, useYearlySlot, withRng } from './util';
 import { world } from './world';
+import { tr } from '../i18n';
 
 /*
  * Geld rund um die Firma: Gründung, Einlage und Entnahme, Bankkredit, Investoren (Business Angel, Seed bis Serie C,
@@ -49,9 +50,9 @@ function need(state: GameState, content: LifeContent) {
 export function foundBusiness(state: GameState, content: LifeContent, id: string, optionIndex = 0, name?: string) {
   const offer = businessOffers(state, content).find((o) => o.def.id === id);
   if (!offer) throw new Error(`Unbekannte Firma "${id}".`);
-  if (!offer.eligible) return { state, success: false, text: offer.reason ?? 'Nicht möglich.' };
+  if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
   const opt = offer.options[optionIndex] ?? offer.options.find((o) => o.affordable);
-  if (!opt || !opt.affordable) return { state, success: false, text: 'Dafür reicht dein Geld nicht.' };
+  if (!opt || !opt.affordable) return { state, success: false, text: tr`Dafür reicht dein Geld nicht.` };
   const next = clone(state);
   const def = offer.def;
   const { k } = localFactors(next);
@@ -62,7 +63,7 @@ export function foundBusiness(state: GameState, content: LifeContent, id: string
   (life(next) as { business?: Business | null }).business = b;
   setFlag(next, 'gruender', true);
   addStat(next, 'happiness', 5);
-  const text = `${def.emoji} Du gründest ${b.name} (${def.name})! Eigenes Geld ${formatMoney(opt.own, next)}${opt.loan ? `, Gründerkredit ${formatMoney(opt.loan, next)}` : ''}. In der Kasse nach der Einrichtung: ${formatMoney(b.cash, next)}.`;
+  const text = tr`${def.emoji} Du gründest ${b.name} (${def.name})! Eigenes Geld ${formatMoney(opt.own, next)}${opt.loan ? tr`, Gründerkredit ${formatMoney(opt.loan, next)}` : ''}. In der Kasse nach der Einrichtung: ${formatMoney(b.cash, next)}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -70,7 +71,7 @@ export function foundBusiness(state: GameState, content: LifeContent, id: string
 /** Vorschlag für einen Firmennamen. */
 export function suggestName(state: GameState, content: LifeContent, id: string, salt = 0): string {
   const def = businessDef(content, id);
-  if (!def?.names?.length) return def?.name ?? 'Meine Firma';
+  if (!def?.names?.length) return def?.name ?? tr`Meine Firma`;
   const last = state.character.lastName;
   const pool = [...def.names, `${last} ${def.name}`];
   return pool[(state.seed + salt + state.character.age) % pool.length];
@@ -82,7 +83,7 @@ export function suggestName(state: GameState, content: LifeContent, id: string, 
 export function injectCash(state: GameState, content: LifeContent, amount: number) {
   need(state, content);
   const a = Math.min(Math.round(amount), Math.max(0, state.character.money));
-  if (a <= 0) return { state, success: false, text: 'Kein Geld auf deinem Konto.' };
+  if (a <= 0) return { state, success: false, text: tr`Kein Geld auf deinem Konto.` };
   const next = clone(state);
   const b = currentBusiness(next)!;
   next.character.money -= a;
@@ -96,7 +97,7 @@ export function injectCash(state: GameState, content: LifeContent, amount: numbe
     for (const i of b.investors) i.share = (i.share * pre) / (pre + a);
   }
   b.valuation += a;
-  const text = `🏦 Du legst ${formatMoney(a, next)} in ${b.name} ein.`;
+  const text = tr`🏦 Du legst ${formatMoney(a, next)} in ${b.name} ein.`;
   businessLog(next, b, text);
   return { state: next, success: true, text };
 }
@@ -105,7 +106,7 @@ export function injectCash(state: GameState, content: LifeContent, amount: numbe
 export function withdrawCash(state: GameState, content: LifeContent, amount: number) {
   const { b } = need(state, content);
   const a = Math.min(Math.round(amount), Math.max(0, b.cash));
-  if (a <= 0) return { state, success: false, text: 'In der Firmenkasse ist nichts.' };
+  if (a <= 0) return { state, success: false, text: tr`In der Firmenkasse ist nichts.` };
   const next = clone(state);
   const nb = currentBusiness(next)!;
   nb.cash -= a;
@@ -113,7 +114,7 @@ export function withdrawCash(state: GameState, content: LifeContent, amount: num
   const mine = Math.round(a * nb.ownership);
   const tax = Math.round(mine * GAIN_TAX);
   next.character.money += mine - tax;
-  const text = `💶 Ausschüttung aus ${nb.name}: ${formatMoney(mine - tax, next)} für dich nach Steuer${nb.ownership < 1 ? ', der Rest geht an die anderen Gesellschafter' : ''}.`;
+  const text = tr`💶 Ausschüttung aus ${nb.name}: ${formatMoney(mine - tax, next)} für dich nach Steuer${nb.ownership < 1 ? tr`, der Rest geht an die anderen Gesellschafter` : ''}.`;
   businessLog(next, nb, text);
   return { state: next, success: true, text };
 }
@@ -134,14 +135,14 @@ export function loanInfo(state: GameState, content: LifeContent): LoanInfo {
 export function takeLoan(state: GameState, content: LifeContent, amount: number) {
   const info = loanInfo(state, content);
   const a = Math.min(Math.round(amount), info.room);
-  if (a <= 0) return { state, success: false, text: 'Die Bank gibt gerade nicht mehr.' };
+  if (a <= 0) return { state, success: false, text: tr`Die Bank gibt gerade nicht mehr.` };
   const next = clone(state);
   const b = currentBusiness(next)!;
   // Zinssatz: gewichteter Schnitt aus altem und neuem Kredit.
   b.rate = b.debt > 0 ? Math.round(((b.rate * b.debt + loanRate(b) * a) / (b.debt + a)) * 1000) / 1000 : loanRate(b);
   b.debt += a;
   b.cash += a;
-  const text = `🏦 Kredit für ${b.name}: ${formatMoney(a, next)} zu ${(b.rate * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })} % Zinsen. Tilgung 15 % im Jahr.`;
+  const text = tr`🏦 Kredit für ${b.name}: ${formatMoney(a, next)} zu ${(b.rate * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 })} % Zinsen. Tilgung 15 % im Jahr.`;
   businessLog(next, b, text);
   return { state: next, success: true, text };
 }
@@ -149,13 +150,13 @@ export function takeLoan(state: GameState, content: LifeContent, amount: number)
 export function repayLoan(state: GameState, content: LifeContent, amount: number) {
   const { b } = need(state, content);
   const a = Math.min(Math.round(amount), b.debt, Math.max(0, b.cash));
-  if (a <= 0) return { state, success: false, text: b.debt <= 0 ? 'Kein Kredit offen.' : 'Die Kasse reicht nicht.' };
+  if (a <= 0) return { state, success: false, text: b.debt <= 0 ? tr`Kein Kredit offen.` : tr`Die Kasse reicht nicht.` };
   const next = clone(state);
   const nb = currentBusiness(next)!;
   nb.cash -= a;
   nb.debt -= a;
   if (nb.debt <= 0) nb.rate = 0;
-  const text = `✅ ${formatMoney(a, next)} Kredit zurückgezahlt.${nb.debt <= 0 ? ' Schuldenfrei!' : ''}`;
+  const text = tr`✅ ${formatMoney(a, next)} Kredit zurückgezahlt.${nb.debt <= 0 ? tr` Schuldenfrei!` : ''}`;
   businessLog(next, nb, text);
   return { state: next, success: true, text };
 }
@@ -164,7 +165,7 @@ export function repayLoan(state: GameState, content: LifeContent, amount: number
 // Investoren und Börse
 
 export const DEFAULT_ROUNDS: RoundDef[] = [
-  { id: 'angel', name: 'Business Angel', emoji: '😇', share: 0.15, maxValuation: 4_000_000, minQuality: 40, base: 0.55, who: ['Eine Investorin'] },
+  { id: 'angel', name: tr`Business Angel`, emoji: '😇', share: 0.15, maxValuation: 4_000_000, minQuality: 40, base: 0.55, who: [tr`Eine Investorin`] },
 ];
 
 export function rounds(content: LifeContent): RoundDef[] {
@@ -212,17 +213,17 @@ export function roundOffers(state: GameState, content: LifeContent): RoundOffer[
       const amount = Math.round((pre * 1.05 * r.share) / (1 - r.share));
       let reason: string | undefined;
       const rev = b.lastRevenue;
-      if (b.ousted) reason = 'Du führst die Firma nicht mehr.';
-      else if (done) reason = 'Dieses Jahr schon gepitcht.';
-      else if (r.after && !b.rounds.includes(r.after)) reason = `Erst nach der Runde ${rounds(content).find((x) => x.id === r.after)?.name ?? r.after}.`;
-      else if (r.minYears && yearsOf(state, b) < r.minYears) reason = `Firma muss mindestens ${r.minYears} Jahre alt sein.`;
-      else if (r.maxValuation && pre > r.maxValuation * k) reason = 'Dafür ist die Firma schon zu groß.';
-      else if (r.minQuality && b.quality < r.minQuality) reason = `Qualität mindestens ${r.minQuality}.`;
-      else if (r.minRevenue && rev < r.minRevenue * k) reason = `Umsatz mindestens ${formatMoney(r.minRevenue * k, state)}.`;
-      else if (r.minGrowth && b.growth < r.minGrowth) reason = `Wachstum mindestens ${Math.round(r.minGrowth * 100)} % im Jahr.`;
-      else if (r.minProfit && b.avgProfit < r.minProfit) reason = 'Die Firma muss Gewinn machen.';
-      else if (r.minValuation && pre < r.minValuation * k) reason = `Firmenwert mindestens ${formatMoney(r.minValuation * k, state)}.`;
-      else if (b.ownership < 0.12 && r.id !== 'ipo') reason = 'Du hast zu wenig Anteile für eine weitere Runde.';
+      if (b.ousted) reason = tr`Du führst die Firma nicht mehr.`;
+      else if (done) reason = tr`Dieses Jahr schon gepitcht.`;
+      else if (r.after && !b.rounds.includes(r.after)) reason = tr`Erst nach der Runde ${rounds(content).find((x) => x.id === r.after)?.name ?? r.after}.`;
+      else if (r.minYears && yearsOf(state, b) < r.minYears) reason = tr`Firma muss mindestens ${r.minYears} Jahre alt sein.`;
+      else if (r.maxValuation && pre > r.maxValuation * k) reason = tr`Dafür ist die Firma schon zu groß.`;
+      else if (r.minQuality && b.quality < r.minQuality) reason = tr`Qualität mindestens ${r.minQuality}.`;
+      else if (r.minRevenue && rev < r.minRevenue * k) reason = tr`Umsatz mindestens ${formatMoney(r.minRevenue * k, state)}.`;
+      else if (r.minGrowth && b.growth < r.minGrowth) reason = tr`Wachstum mindestens ${Math.round(r.minGrowth * 100)} % im Jahr.`;
+      else if (r.minProfit && b.avgProfit < r.minProfit) reason = tr`Die Firma muss Gewinn machen.`;
+      else if (r.minValuation && pre < r.minValuation * k) reason = tr`Firmenwert mindestens ${formatMoney(r.minValuation * k, state)}.`;
+      else if (b.ownership < 0.12 && r.id !== 'ipo') reason = tr`Du hast zu wenig Anteile für eine weitere Runde.`;
       return {
         round: r,
         eligible: !reason,
@@ -239,7 +240,7 @@ export function roundOffers(state: GameState, content: LifeContent): RoundOffer[
 export function startPitch(state: GameState, content: LifeContent, roundId: string) {
   const offer = roundOffers(state, content).find((o) => o.round.id === roundId);
   if (!offer) throw new Error(`Unbekannte Runde "${roundId}".`);
-  if (!offer.eligible) return { state, success: false, text: offer.reason ?? 'Nicht möglich.' };
+  if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   const b = currentBusiness(next)!;
   const def = businessDef(content, b.id)!;
@@ -260,7 +261,7 @@ export function startPitch(state: GameState, content: LifeContent, roundId: stri
       revenue: b.lastRevenue,
       growth: Math.round(b.growth * 100),
     });
-    return offer.round.id === 'ipo' ? `🔔 Roadshow für den Börsengang von ${b.name}. Die Banken stellen dich den großen Anlegern vor.` : `${offer.round.emoji} Termin bei ${who}: Du pitchst ${b.name}.`;
+    return offer.round.id === 'ipo' ? tr`🔔 Roadshow für den Börsengang von ${b.name}. Die Banken stellen dich den großen Anlegern vor.` : tr`${offer.round.emoji} Termin bei ${who}: Du pitchst ${b.name}.`;
   });
   log(next, text);
   return { state: next, success: true, text };
@@ -270,16 +271,16 @@ export function startPitch(state: GameState, content: LifeContent, roundId: stri
 export function closePitch(state: GameState, content: LifeContent, ctx: Record<string, number | string>, perf: number, rng: Rng): { text: string; emoji: string; good: boolean } {
   const b = currentBusiness(state);
   const round = rounds(content).find((r) => r.id === ctx.round);
-  if (!b || !round) return { text: 'Der Termin ist vorbei.', emoji: '🤝', good: false };
+  if (!b || !round) return { text: tr`Der Termin ist vorbei.`, emoji: '🤝', good: false };
   const p = clamp(Number(ctx.base) * (0.3 + 1.4 * perf) + (Number(ctx.firmBonus) || 0) + (Number(ctx.bonus) || 0), 0.03, 0.95);
   b.lastRoundAge = state.character.age;
   if (!rng.chance(p)) {
     const text =
       round.id === 'ipo'
-        ? `Der Börsengang von ${b.name} wird verschoben. Die Anleger sind noch nicht überzeugt.`
+        ? tr`Der Börsengang von ${b.name} wird verschoben. Die Anleger sind noch nicht überzeugt.`
         : perf < 0.35
-          ? `${ctx.investor} sagt ab: „Das war leider nichts für uns.“`
-          : `${ctx.investor} sagt knapp ab: „Spannend, aber gerade nicht in unserem Fokus.“`;
+          ? tr`${ctx.investor} sagt ab: „Das war leider nichts für uns.“`
+          : tr`${ctx.investor} sagt knapp ab: „Spannend, aber gerade nicht in unserem Fokus.“`;
     log(state, text);
     return { text, emoji: perf < 0.35 ? '🙅' : '📭', good: false };
   }
@@ -308,10 +309,10 @@ export function applyRound(state: GameState, content: LifeContent, b: Business, 
     b.valuation = post;
     setFlag(state, 'boersengang', true);
     addStat(state, 'happiness', 12);
-    text = `🔔 ${b.name} ist an der Börse! Bewertung ${formatMoney(post, state)}. Die Firma bekommt ${formatMoney(amount, state)}, dein Anteil (${pctText(b.ownership)}) ist ${formatMoney(post * b.ownership, state)} wert.`;
+    text = tr`🔔 ${b.name} ist an der Börse! Bewertung ${formatMoney(post, state)}. Die Firma bekommt ${formatMoney(amount, state)}, dein Anteil (${pctText(b.ownership)}) ist ${formatMoney(post * b.ownership, state)} wert.`;
   } else {
     addStat(state, 'happiness', 6);
-    text = `${round.emoji} Deal! ${investor} steigt mit ${formatMoney(amount, state)} bei ${b.name} ein (${round.name}). Bewertung ${formatMoney(post, state)}. Dein Anteil: ${pctText(b.ownership)}.`;
+    text = tr`${round.emoji} Deal! ${investor} steigt mit ${formatMoney(amount, state)} bei ${b.name} ein (${round.name}). Bewertung ${formatMoney(post, state)}. Dein Anteil: ${pctText(b.ownership)}.`;
   }
   if (post >= world.localPrice(state, 1_000_000_000)) setFlag(state, 'einhorn', true);
   log(state, text);
@@ -323,9 +324,9 @@ export const pctText = (x: number) => `${(Math.round(x * 1000) / 10).toLocaleStr
 /** Aktien der eigenen Firma verkaufen (nur nach Börsengang). fraction: Anteil an der ganzen Firma. */
 export function sellShares(state: GameState, content: LifeContent, fraction: number) {
   const { b } = need(state, content);
-  if (!b.listed) return { state, success: false, text: 'Erst nach dem Börsengang.' };
+  if (!b.listed) return { state, success: false, text: tr`Erst nach dem Börsengang.` };
   const f = Math.min(fraction, b.ownership);
-  if (f <= 0) return { state, success: false, text: 'Du hast keine Aktien mehr.' };
+  if (f <= 0) return { state, success: false, text: tr`Du hast keine Aktien mehr.` };
   const next = clone(state);
   const nb = currentBusiness(next)!;
   const proceeds = Math.round(f * nb.valuation * 0.97);
@@ -337,11 +338,11 @@ export function sellShares(state: GameState, content: LifeContent, fraction: num
   nb.listed!.sentiment = clamp(nb.listed!.sentiment - f * 0.6, 0.3, 3);
   next.character.money += proceeds - tax;
   if (proceeds >= world.localPrice(next, 1_000_000)) setFlag(next, 'firmaVerkauftMillion', true);
-  const text = `📉 Du verkaufst ${pctText(f)} von ${nb.name} an der Börse: ${formatMoney(proceeds - tax, next)} nach Steuer. Dir gehören noch ${pctText(nb.ownership)}.`;
+  const text = tr`📉 Du verkaufst ${pctText(f)} von ${nb.name} an der Börse: ${formatMoney(proceeds - tax, next)} nach Steuer. Dir gehören noch ${pctText(nb.ownership)}.`;
   businessLog(next, nb, text);
   if (nb.ownership < 0.001) {
     endBusiness(next, 'verkauft', proceeds - tax);
-    log(next, `👋 Du hast alle Aktien verkauft und bist bei ${nb.name} raus.`);
+    log(next, tr`👋 Du hast alle Aktien verkauft und bist bei ${nb.name} raus.`);
   }
   return { state: next, success: true, text };
 }
@@ -363,7 +364,7 @@ export function sellBusinessFor(state: GameState, b: Business, price: number): s
   if (mine >= world.localPrice(state, 1_000_000)) setFlag(state, 'firmaVerkauftMillion', true);
   b.peakValue = Math.max(b.peakValue ?? 0, mine);
   endBusiness(state, 'verkauft', mine - tax);
-  const text = `🤝 ${b.name} ist verkauft: ${formatMoney(price, state)} für die ganze Firma. Für deinen Anteil bleiben dir ${formatMoney(mine - tax, state)} nach Steuer.`;
+  const text = tr`🤝 ${b.name} ist verkauft: ${formatMoney(price, state)} für die ganze Firma. Für deinen Anteil bleiben dir ${formatMoney(mine - tax, state)} nach Steuer.`;
   log(state, text);
   return text;
 }
@@ -371,16 +372,16 @@ export function sellBusinessFor(state: GameState, b: Business, price: number): s
 /** Käufer suchen: einmal im Jahr. Erzeugt eine Firmen-Entscheidung mit einem Angebot. */
 export function findBuyer(state: GameState, content: LifeContent) {
   const { b } = need(state, content);
-  if (b.listed) return { state, success: false, text: 'An der Börse verkaufst du Aktien statt der ganzen Firma.' };
-  if (b.valuation <= 0) return { state, success: false, text: 'Gerade will niemand kaufen. Die Firma ist nichts wert.' };
+  if (b.listed) return { state, success: false, text: tr`An der Börse verkaufst du Aktien statt der ganzen Firma.` };
+  if (b.valuation <= 0) return { state, success: false, text: tr`Gerade will niemand kaufen. Die Firma ist nichts wert.` };
   const next = clone(state);
-  if (!useYearlySlot(next, 'firma:kaeufer')) return { state, success: false, text: 'Dieses Jahr schon gesucht.' };
+  if (!useYearlySlot(next, 'firma:kaeufer')) return { state, success: false, text: tr`Dieses Jahr schon gesucht.` };
   const nb = currentBusiness(next)!;
   const text = withRng(next, (rng) => {
-    if (!rng.chance(clamp(0.45 + nb.quality / 200 + (nb.lastProfit > 0 ? 0.15 : -0.1), 0.15, 0.9))) return `🔍 Du suchst Käufer für ${nb.name}, aber niemand beißt an.`;
+    if (!rng.chance(clamp(0.45 + nb.quality / 200 + (nb.lastProfit > 0 ? 0.15 : -0.1), 0.15, 0.9))) return tr`🔍 Du suchst Käufer für ${nb.name}, aber niemand beißt an.`;
     const price = saleOffer(nb, rng);
-    nb.prompt = buyerPrompt(next, nb, price, rng.pick(['Ein Konkurrent', 'Ein Konzern', 'Eine Investorengruppe', 'Eine Unternehmerin aus der Region', 'Ein Mitarbeiter mit Bankkredit']));
-    return `🔍 Es gibt ein Angebot für ${nb.name}!`;
+    nb.prompt = buyerPrompt(next, nb, price, rng.pick([tr`Ein Konkurrent`, tr`Ein Konzern`, tr`Eine Investorengruppe`, tr`Eine Unternehmerin aus der Region`, tr`Ein Mitarbeiter mit Bankkredit`]));
+    return tr`🔍 Es gibt ein Angebot für ${nb.name}!`;
   });
   log(next, text);
   return { state: next, success: true, text };
@@ -391,9 +392,9 @@ export function buyerPrompt(state: GameState, b: Business, price: number, who: s
   return {
     kind: 'kaufangebot',
     emoji: '🤝',
-    title: 'Kaufangebot',
-    text: `${who} will ${b.name} kaufen und bietet ${formatMoney(price, state)} für die ganze Firma${b.ownership < 1 ? `. Dein Anteil davon: ${formatMoney(mine, state)}` : ''}. Der aktuelle Firmenwert liegt bei ${formatMoney(b.valuation, state)}.`,
-    options: [{ label: '🤝 Verkaufen' }, { label: '🙅 Ablehnen und weitermachen' }],
+    title: tr`Kaufangebot`,
+    text: tr`${who} will ${b.name} kaufen und bietet ${formatMoney(price, state)} für die ganze Firma${b.ownership < 1 ? tr`. Dein Anteil davon: ${formatMoney(mine, state)}` : ''}. Der aktuelle Firmenwert liegt bei ${formatMoney(b.valuation, state)}.`,
+    options: [{ label: tr`🤝 Verkaufen` }, { label: tr`🙅 Ablehnen und weitermachen` }],
     defaultIndex: 1,
     data: { price },
   };
@@ -420,8 +421,8 @@ export function closeBusiness(state: GameState, content: LifeContent) {
   endBusiness(next, 'geschlossen', q.payout);
   const text =
     q.personalDebt > 0
-      ? `🚪 Du schließt ${b.name}. Für die Bürgschaft zahlst du privat ${formatMoney(q.personalDebt, next)}.`
-      : `🚪 Du schließt ${b.name}. Nach allen Rechnungen bleiben dir ${formatMoney(q.payout, next)}.`;
+      ? tr`🚪 Du schließt ${b.name}. Für die Bürgschaft zahlst du privat ${formatMoney(q.personalDebt, next)}.`
+      : tr`🚪 Du schließt ${b.name}. Nach allen Rechnungen bleiben dir ${formatMoney(q.payout, next)}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -432,6 +433,6 @@ export function goBankrupt(state: GameState, def: BusinessDef, b: Business, age:
   state.character.money -= owe;
   setFlag(state, 'firmaPleite', true);
   addStat(state, 'happiness', -12);
-  log(state, `💸 ${b.name} ist pleite. Du musst Insolvenz anmelden.${owe > 0 ? ` Aus der Bürgschaft zahlst du privat ${formatMoney(owe, state)}.` : ''}`, age);
+  log(state, tr`💸 ${b.name} ist pleite. Du musst Insolvenz anmelden.${owe > 0 ? tr` Aus der Bürgschaft zahlst du privat ${formatMoney(owe, state)}.` : ''}`, age);
   endBusiness(state, 'pleite', 0);
 }

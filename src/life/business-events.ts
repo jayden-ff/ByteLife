@@ -6,6 +6,7 @@ import type { MarketPrompt } from './prompts';
 import { percent } from './random';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, withRng } from './util';
+import { tr } from '../i18n';
 
 /*
  * Firmen-Ereignisse: höchstens eines pro Jahr (Chance 65 %), passend zu Branche, Größe und Lage der Firma.
@@ -150,7 +151,7 @@ export function optionChance(state: GameState, b: Business, o: BizOptionDef): nu
   return o.chance ?? null;
 }
 
-const STAT_NAME: Record<string, string> = { smarts: 'Intelligenz', looks: 'Aussehen', happiness: 'Glück', quality: 'Qualität', brand: 'Bekanntheit', morale: 'Stimmung' };
+const STAT_NAME: Record<string, string> = { smarts: tr`Intelligenz`, looks: tr`Aussehen`, happiness: tr`Glück`, quality: tr`Qualität`, brand: tr`Bekanntheit`, morale: tr`Stimmung` };
 
 function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b: Business, e: BizEventDef, rng: Rng): MarketPrompt {
   const amount = amountOf(state, def, b, e.amount);
@@ -170,7 +171,7 @@ function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b
       return {
         label: fill(o.label, amt),
         ...(p !== null ? { chance: percent(p) } : {}),
-        ...(o.hint || by ? { hint: o.hint ?? `Hängt an ${by}` } : {}),
+        ...(o.hint || by ? { hint: o.hint ?? tr`Hängt an ${by}` } : {}),
       };
     }),
     defaultIndex: e.defaultIndex,
@@ -210,7 +211,7 @@ function resolve(state: GameState, content: LifeContent, rng: Rng, index: number
   b.prompt = null;
   if (p.kind === 'kaufangebot') {
     if (index === 0) return sellBusinessFor(state, b, Number(p.data.price));
-    return `🙅 Du lehnst das Angebot für ${b.name} ab.`;
+    return tr`🙅 Du lehnst das Angebot für ${b.name} ab.`;
   }
   const e = events(content).find((x) => `biz:${x.id}` === p.kind);
   if (!e) return '';
@@ -225,7 +226,7 @@ function resolve(state: GameState, content: LifeContent, rng: Rng, index: number
     if (o.plan.wageLevel) b.plan.wageLevel = clamp(Math.round((b.plan.wageLevel + o.plan.wageLevel) * 100) / 100, 0.85, 1.3);
     if (o.plan.payout !== undefined) b.plan.payout = o.plan.payout;
   }
-  const key = b.team.find((x) => x.id === p.data.key)?.name ?? 'Die Person';
+  const key = b.team.find((x) => x.id === p.data.key)?.name ?? tr`Die Person`;
   const reply = (ok ? o.reply : o.replyFail ?? o.reply).replace(/\{betrag\}/g, formatMoney(amount, state)).replace(/\{key\}/g, key).replace(/\{firma\}/g, b.name);
   return `${e.emoji} ${reply}`;
 }
@@ -249,7 +250,7 @@ export function rollBusinessEvent(state: GameState, content: LifeContent, rng: R
   // Übernahmeangebot: wächst die Firma stark, klopfen Käufer von selbst an.
   if (!nb.listed && nb.valuation > 0 && nb.growth > 0.3 && nb.lastRevenue > 0 && age - (nb.promptAges?.kaufangebot ?? -99) >= 3 && rng.chance(0.25)) {
     (nb.promptAges ??= {}).kaufangebot = age;
-    nb.prompt = buyerPrompt(state, nb, saleOffer(nb, rng), rng.pick(['Ein großer Konzern', 'Ein ausländischer Konkurrent', 'Ein Finanzinvestor']));
+    nb.prompt = buyerPrompt(state, nb, saleOffer(nb, rng), rng.pick([tr`Ein großer Konzern`, tr`Ein ausländischer Konkurrent`, tr`Ein Finanzinvestor`]));
     return;
   }
 

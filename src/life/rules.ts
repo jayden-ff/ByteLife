@@ -6,6 +6,7 @@ import type { LifeContent, LifeData } from './types';
 import { log, setFlag } from './util';
 import { world } from './world';
 import { addRecord, arrest, hasVisibleRecord, imprison, justice, openCase, wantedLevel } from './justice';
+import { tr } from '../i18n';
 
 /*
  * Zusatzbedingungen und -effekte für Ereignisse. Alle Schlüssel sind in content/README.md beschrieben.
@@ -144,7 +145,7 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       const role = v as Role;
       if (role === 'partner') {
         const current = partnerOf(s);
-        if (current && current.id !== p.id) breakUp(s, current, `Für ${p.firstName} hast du ${current.firstName} verlassen.`);
+        if (current && current.id !== p.id) breakUp(s, current, tr`Für ${p.firstName} hast du ${current.firstName} verlassen.`);
         setFlag(s, 'inBeziehung', true);
       }
       if (role === 'ehepartner') {
@@ -159,7 +160,7 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
     subjectLeaves: (s) => {
       const p = subject(s);
       if (!p) return;
-      if (p.role === 'partner' || p.role === 'ehepartner') breakUp(s, p, `${p.firstName} ist weg.`);
+      if (p.role === 'partner' || p.role === 'ehepartner') breakUp(s, p, tr`${p.firstName} ist weg.`);
       people(s).list = people(s).list.filter((x) => x.id !== p.id);
     },
     /** Beteiligte Person stirbt. Wert: Ursache. */
@@ -170,7 +171,7 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
     /** Trennung von der beteiligten Person (Partner). */
     breakUp: (s) => {
       const p = subject(s) ?? partnerOf(s);
-      if (p && (p.role === 'partner' || p.role === 'ehepartner')) breakUp(s, p, `Trennung von ${p.firstName}.`);
+      if (p && (p.role === 'partner' || p.role === 'ehepartner')) breakUp(s, p, tr`Trennung von ${p.firstName}.`);
     },
     /** Neue Person: { "role": "freund", "origin": "hobby:musik", "ageRange": [-3, 3] } (Alter relativ). */
     addPerson: (s, v, rng) => {
@@ -198,8 +199,8 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       const l = lifeOf(s);
       const sector = o.sector === 'subject' ? p?.sector : o.sector === 'current' ? (l?.job ? jobDef(content, l.job.id)?.sector : undefined) : o.sector;
       const offer = makeJobOffer(s, content, rng, { sector, jobIds: o.jobs, levelUp: o.levelUp, salaryMul: o.salary, from: p ? `${p.firstName} ${p.lastName}` : undefined });
-      if (offer) log(s, `Jobangebot: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Du findest es im Reiter Karriere.`);
-      else log(s, 'Leider passt gerade keine Stelle zu dir.');
+      if (offer) log(s, tr`Jobangebot: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Du findest es im Reiter Karriere.`);
+      else log(s, tr`Leider passt gerade keine Stelle zu dir.`);
     },
     /** Haft in Jahren (Zahl oder [min, max]). */
     jail: (s, v, rng) => {
@@ -228,7 +229,7 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       if (!lifeOf(s)) return;
       const o = (typeof v === 'string' ? { crime: v } : v) as { crime: string; evidence?: number | [number, number]; title?: string; severity?: number };
       const def = content.crimes.find((c) => c.id === o.crime);
-      openCase(s, content, rng, { crimeId: o.crime, title: o.title ?? def?.name ?? 'Straftat', emoji: def?.emoji, severity: o.severity ?? def?.severity ?? 2, evidence: o.evidence === undefined ? 35 : num(o.evidence, rng) });
+      openCase(s, content, rng, { crimeId: o.crime, title: o.title ?? def?.name ?? tr`Straftat`, emoji: def?.emoji, severity: o.severity ?? def?.severity ?? 2, evidence: o.evidence === undefined ? 35 : num(o.evidence, rng) });
     },
     /** Festnahme wegen der Akte mit der höchsten Beweislage (Verhör als Szene). */
     arrest: (s, _v, rng) => {
@@ -250,7 +251,7 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       j.org = { id: o.id, rank: 0, since: s.character.age };
       j.rep = Math.max(j.rep, content.crimeData?.ranks[0]?.minRep ?? 15);
       setFlag(s, 'unterwelt', true);
-      log(s, `${o.emoji} Du gehörst jetzt zu ${o.name}.`);
+      log(s, tr`${o.emoji} Du gehörst jetzt zu ${o.name}.`);
     },
     /** Aus der Organisation ausscheiden (ohne Folgen). */
     leaveOrg: (s) => {
@@ -263,7 +264,7 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
 /** Haft: Job weg, Eintrag ins Führungszeugnis, Flag inHaft bis zur Entlassung (siehe justice.ts). */
 export function sendToPrison(s: GameState, years: number, info?: { crimeId?: string; title?: string; severity?: number }) {
   if (!lifeOf(s)) return;
-  addRecord(s, { crimeId: info?.crimeId ?? 'unbekannt', title: info?.title ?? 'Straftat', outcome: 'haft', years, severity: info?.severity ?? 3 });
+  addRecord(s, { crimeId: info?.crimeId ?? 'unbekannt', title: info?.title ?? tr`Straftat`, outcome: 'haft', years, severity: info?.severity ?? 3 });
   imprison(s, years);
 }
 

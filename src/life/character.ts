@@ -14,6 +14,7 @@ import {
 } from '../world';
 import { educationStart, enrollStage } from './education';
 import type { LifeData } from './types';
+import { tr } from '../i18n';
 
 /*
  * Charaktererstellung: Name, Aussehen und Geburtsort vor dem Spielstart.
@@ -79,8 +80,8 @@ export function createCharacter(options: CharacterOptions = {}, data: WorldData 
   const o = randomCharacterOptions(seed, options, data);
   const city = getCity(o.cityId, data);
   if (city.country !== o.countryId) throw new Error(`${city.name} liegt nicht in ${getCountry(o.countryId, data).name}.`);
-  const firstName = o.firstName.trim() || 'Alex';
-  const lastName = o.lastName.trim() || 'Muster';
+  const firstName = o.firstName.trim() || tr`Alex`;
+  const lastName = o.lastName.trim() || tr`Muster`;
 
   const state = newLife({ seed, firstName, lastName });
   const lifeData: LifeData = {
@@ -114,7 +115,7 @@ export function createCharacter(options: CharacterOptions = {}, data: WorldData 
   syncWorldFlags(state, data);
   educationStart(state, data);
   const country = getCountry(o.countryId, data);
-  state.character.log[0] = { age: 0, text: `Du wurdest in ${city.name} (${country.emoji} ${country.name}) geboren. Dein Name ist ${firstName} ${lastName}.` };
+  state.character.log[0] = { age: 0, text: tr`Du wurdest in ${city.name} (${country.emoji} ${country.name}) geboren. Dein Name ist ${firstName} ${lastName}.` };
   return state;
 }
 

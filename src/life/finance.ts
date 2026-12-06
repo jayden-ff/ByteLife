@@ -2,6 +2,7 @@ import type { GameState } from '../core';
 import { commitments, householdCosts } from './hooks';
 import { formatMoney, hasFlag, life, log, setFlag } from './util';
 import { world } from './world';
+import { tr } from '../i18n';
 
 /*
  * Jahresbilanz: Netto aus Arbeit und Rente minus Lebenshaltung, plus Zinsen.
@@ -63,7 +64,7 @@ export function yearFinance(state: GameState, age: number, workGross: number, bu
       expenses = base + retireExtra + share * excess;
       // Pflege im hohen Alter bei schlechter Gesundheit.
       if (age >= 78 && ch.stats.health < 35) {
-        if (!hasFlag(state, 'pflege')) log(state, '🧑‍⚕️ Du brauchst jetzt Pflege. Das kostet jeden Monat einen großen Eigenanteil.', age);
+        if (!hasFlag(state, 'pflege')) log(state, tr`🧑‍⚕️ Du brauchst jetzt Pflege. Das kostet jeden Monat einen großen Eigenanteil.`, age);
         setFlag(state, 'pflege', true);
         // Was man nicht selbst zahlen kann, übernimmt das Sozialamt.
         expenses += Math.min(world.localPrice(state, CARE_COST), Math.max(0, ch.money + income - expenses));
@@ -83,7 +84,7 @@ export function yearFinance(state: GameState, age: number, workGross: number, bu
   l.vars ??= {};
   l.vars.schuldenJahre = ch.money < 0 ? (l.vars.schuldenJahre ?? 0) + 1 : 0;
   if (l.vars.schuldenJahre >= 10) {
-    log(state, `Privatinsolvenz: Nach Jahren im Minus werden dir ${formatMoney(-ch.money, state)} Schulden erlassen.`, age);
+    log(state, tr`Privatinsolvenz: Nach Jahren im Minus werden dir ${formatMoney(-ch.money, state)} Schulden erlassen.`, age);
     ch.money = 0;
     l.vars.schuldenJahre = 0;
     setFlag(state, 'insolvenz', true);

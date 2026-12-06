@@ -12,6 +12,7 @@ import type { LifeContent, LifeData } from './types';
 import { formatMoney, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 import { inheritanceRule, taxOn } from './inheritance';
+import { tr } from '../i18n';
 
 export { inheritanceRule, taxOn, heirTax, type TaxRule } from './inheritance';
 
@@ -242,12 +243,12 @@ export function estatePlan(state: GameState, heirId: string, will: Will = 'gerec
   }
   const net = Math.round(heirShare + business - tax);
   const lines = [
-    { label: 'Nachlass gesamt', value: Math.round(gross) },
-    ...(business > 0 ? [{ label: 'davon Firma (geht an dein Kind)', value: Math.round(business) }] : []),
-    ...(spouseShare > 0 ? [{ label: `an ${spouse?.firstName ?? 'Ehepartner'}`, value: -Math.round(spouseShare) }] : []),
-    ...(siblings > 0 && siblingShare > 0 ? [{ label: `an ${siblings} Geschwister${siblings > 1 ? ' je' : ''}`, value: -Math.round(siblingShare) }] : []),
-    ...(tax > 0 ? [{ label: 'Erbschaftssteuer', value: -tax }] : []),
-    { label: heir.minor ? 'Erbe (Treuhand bis 18)' : 'Erbe nach Steuer', value: net },
+    { label: tr`Nachlass gesamt`, value: Math.round(gross) },
+    ...(business > 0 ? [{ label: tr`davon Firma (geht an dein Kind)`, value: Math.round(business) }] : []),
+    ...(spouseShare > 0 ? [{ label: `an ${spouse?.firstName ?? tr`Ehepartner`}`, value: -Math.round(spouseShare) }] : []),
+    ...(siblings > 0 && siblingShare > 0 ? [{ label: tr`an ${siblings} Geschwister${siblings > 1 ? ' je' : ''}`, value: -Math.round(siblingShare) }] : []),
+    ...(tax > 0 ? [{ label: tr`Erbschaftssteuer`, value: -tax }] : []),
+    { label: heir.minor ? tr`Erbe (Treuhand bis 18)` : tr`Erbe nach Steuer`, value: net },
   ];
   return {
     heirId, will, minor: heir.minor, countryId, gross: Math.round(gross), business: Math.round(business), rest: Math.round(rest),
@@ -267,7 +268,7 @@ function primeStats(state: GameState): Record<StatKey, number> {
   return Object.fromEntries(STAT_KEYS.map((k, i) => [k, entry[3 + i]])) as Record<StatKey, number>;
 }
 
-const HEIRLOOMS = ['die alte Taschenuhr', 'der Siegelring', 'das Ölgemälde vom Dachboden', 'die Briefmarkensammlung', 'die Perlenkette', 'das Klavier', 'die Lederjacke', 'die Schallplattensammlung'];
+const HEIRLOOMS = [tr`die alte Taschenuhr`, tr`der Siegelring`, tr`das Ölgemälde vom Dachboden`, tr`die Briefmarkensammlung`, tr`die Perlenkette`, tr`das Klavier`, tr`die Lederjacke`, tr`die Schallplattensammlung`];
 
 function wealthClass(state: GameState, worth: number): FamilyWealth {
   if (worth >= world.localPrice(state, 2_500_000)) return 'reich';
@@ -307,14 +308,14 @@ function catchUp(s: GameState, content: LifeContent, target: number, plan: Famil
       setFlag(s, 'verheiratet', true);
       setFlag(s, 'warVerheiratet', true);
       setFlag(s, 'inBeziehung', true);
-      log(s, `Du hast ${sp.firstName} geheiratet.`, age);
+      log(s, tr`Du hast ${sp.firstName} geheiratet.`, age);
     }
     for (const _b of plan.births.filter((b) => b === age)) {
       const kid = withRng(s, (rng) => addPerson(s, content, rng, { role: 'kind', age, origin: 'familie', lastName: s.character.lastName, bond: rng.int(70, 95) }));
       kid.ageOffset = -age;
       if (spouseId) kid.otherParentId = spouseId;
       setFlag(s, 'elternteil', true);
-      log(s, `Ihr bekommt ein Baby: ${kid.firstName}!`, age);
+      log(s, tr`Ihr bekommt ein Baby: ${kid.firstName}!`, age);
     }
     withRng(s, (rng) => {
       const st = s.character.stats;
@@ -467,7 +468,7 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   const pd: PeopleData = { list, nextId: n, wealth: wealthClass(state, netWorth(state)), playerGender: kid.gender };
   life(s).people = pd;
   const parentLine = list.filter((p) => p.role === 'mutter' || p.role === 'vater').map((p) => `${p.firstName} ${p.lastName}`).join(' und ');
-  log(s, `Deine Eltern: ${parentLine}.`, 0);
+  log(s, tr`Deine Eltern: ${parentLine}.`, 0);
 
   // 4. Kindheit und Bildung im Zeitraffer
   s = catchUp(s, content, kidAge, planOwnFamily(bot, kidAge));
@@ -487,17 +488,17 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   // 5. Erbe
 
   const heirName = `${kid.firstName}`;
-  log(s, `🕯️ ${parent.firstName} ${parent.lastName} ist mit ${parent.age} gestorben (${member.cause}). Du führst die Familie ${dyn.name} weiter.`);
+  log(s, tr`🕯️ ${parent.firstName} ${parent.lastName} ist mit ${parent.age} gestorben (${member.cause}). Du führst die Familie ${dyn.name} weiter.`);
   let receivedLocal = 0;
   if (plan.declined) {
-    log(s, 'Der Nachlass war überschuldet. Die Familie hat das Erbe ausgeschlagen, die Schulden verfallen.');
+    log(s, tr`Der Nachlass war überschuldet. Die Familie hat das Erbe ausgeschlagen, die Schulden verfallen.`);
   } else if (plan.minor) {
     receivedLocal = Math.max(0, plan.net);
     if (receivedLocal > 0) {
       dyn.trust = { amount: receivedLocal, atAge: 18 };
-      log(s, `Dein Erbe von ${formatMoney(receivedLocal, s)} liegt bis zu deinem 18. Geburtstag in einer Treuhand.`);
+      log(s, tr`Dein Erbe von ${formatMoney(receivedLocal, s)} liegt bis zu deinem 18. Geburtstag in einer Treuhand.`);
     }
-    if (plan.business > 0) log(s, `Die Firma ${parentLife.business?.name ?? ''} wurde verkauft, weil du noch minderjährig bist.`.replace('  ', ' '));
+    if (plan.business > 0) log(s, tr`Die Firma ${parentLife.business?.name ?? ''} wurde verkauft, weil du noch minderjährig bist.`.replace('  ', ' '));
     dyn.firm = null;
   } else {
     const a = assets(s);
@@ -530,24 +531,24 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
       setFlag(s, 'gruender', false);
       const since = dyn.firm && dyn.firm.id === parentLife.business.id ? dyn.firm.since : dyn.generation;
       dyn.firm = { id: parentLife.business.id, name: parentLife.business.name, since };
-      log(s, `${parentLife.business.emoji} Du übernimmst die Familienfirma ${parentLife.business.name}.`);
+      log(s, tr`${parentLife.business.emoji} Du übernimmst die Familienfirma ${parentLife.business.name}.`);
     } else dyn.firm = null;
     if (parentLife.market) {
       // Die Börse läuft weiter wie gehabt, nur ohne Sparplan und offene Entscheidung.
       life(s).market = { ...structuredClone(parentLife.market), plan: null, prompt: null, pending: [], allowanceUsed: 0, indexHistory: [], promptAges: {} };
     }
     receivedLocal = Math.max(0, plan.net);
-    const parts = [`Du erbst ${formatMoney(plan.net, s)}`];
-    if (plan.tax > 0) parts.push(`nach ${formatMoney(plan.tax, s)} Erbschaftssteuer`);
-    if (plan.homesKept.length) parts.push(`${plan.homesKept.length === 1 ? 'eine Immobilie' : `${plan.homesKept.length} Immobilien`} inklusive`);
+    const parts = [tr`Du erbst ${formatMoney(plan.net, s)}`];
+    if (plan.tax > 0) parts.push(tr`nach ${formatMoney(plan.tax, s)} Erbschaftssteuer`);
+    if (plan.homesKept.length) parts.push(`${plan.homesKept.length === 1 ? tr`eine Immobilie` : tr`${plan.homesKept.length} Immobilien`} inklusive`);
     log(s, `${parts.join(', ')}.`);
-    if (plan.homesSold > 0) log(s, plan.homesSold === 1 ? 'Eine Immobilie der Familie wurde für die Erbteilung verkauft.' : `${plan.homesSold} Immobilien der Familie wurden für die Erbteilung verkauft.`);
+    if (plan.homesSold > 0) log(s, plan.homesSold === 1 ? tr`Eine Immobilie der Familie wurde für die Erbteilung verkauft.` : tr`${plan.homesSold} Immobilien der Familie wurden für die Erbteilung verkauft.`);
     if (plan.net > 0) setFlag(s, 'geerbt', true);
   }
-  if (plan.siblings > 0 && plan.siblingShare > 0) log(s, `Deine Geschwister bekommen ${plan.siblings > 1 ? 'je ' : ''}${formatMoney(plan.siblingShare, s)}.`);
+  if (plan.siblings > 0 && plan.siblingShare > 0) log(s, tr`Deine Geschwister bekommen ${plan.siblings > 1 ? 'je ' : ''}${formatMoney(plan.siblingShare, s)}.`);
   if (disinherited && plan.siblings > 0 && kids.some((k) => k.id !== heirId && k.alive)) {
     setFlag(s, 'erbstreit', true);
-    log(s, 'Das Testament macht dich zum Alleinerben. Deine Geschwister sind gekränkt.');
+    log(s, tr`Das Testament macht dich zum Alleinerben. Deine Geschwister sind gekränkt.`);
   }
 
   // 6. Dynastie fortschreiben
@@ -565,9 +566,9 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   setFlag(s, 'reicheFamilie', pd.wealth === 'reich' || pd.wealth === 'wohlhabend');
   for (const id of unlocked) {
     const a = DYNASTY_ACHIEVEMENTS.find((x) => x.id === id)!;
-    log(s, `🏆 Dynastie-Erfolg: ${a.title}.`);
+    log(s, tr`🏆 Dynastie-Erfolg: ${a.title}.`);
   }
-  log(s, `🌳 Du spielst jetzt als ${heirName} weiter, ${dyn.generation}. Generation der Familie ${dyn.name}.`);
+  log(s, tr`🌳 Du spielst jetzt als ${heirName} weiter, ${dyn.generation}. Generation der Familie ${dyn.name}.`);
 
   life(s).peakMoney = Math.max(life(s).peakMoney, netWorth(s));
   life(s).history = [];
@@ -602,7 +603,7 @@ export function yearDynasty(state: GameState, age: number) {
   const dyn = peekDynasty(state);
   if (!dyn?.trust || age < dyn.trust.atAge) return;
   state.character.money += dyn.trust.amount;
-  log(state, `💼 Die Treuhand zahlt dir dein Erbe aus: ${formatMoney(dyn.trust.amount, state)}.`, age);
+  log(state, tr`💼 Die Treuhand zahlt dir dein Erbe aus: ${formatMoney(dyn.trust.amount, state)}.`, age);
   dyn.trust = null;
 }
 
@@ -627,20 +628,20 @@ const streak = (list: boolean[], n: number) => {
 };
 
 export const DYNASTY_ACHIEVEMENTS: DynastyAchievement[] = [
-  { id: 'gen3', emoji: '🌳', title: 'Drei Generationen', description: 'Die dritte Generation der Familie spielt.', check: (d) => d.generation >= 3 },
-  { id: 'gen5', emoji: '🏰', title: 'Fünf Generationen', description: 'Die fünfte Generation der Familie spielt.', check: (d) => d.generation >= 5 },
-  { id: 'gen8', emoji: '👑', title: 'Familienlegende', description: 'Acht Generationen in einer Linie.', check: (d) => d.generation >= 8 },
-  { id: 'familienfirma', emoji: '🏭', title: 'Familienunternehmen', description: 'Eine Firma an das eigene Kind übergeben.', check: (_d, c) => c.firmPassed },
-  { id: 'traditionsfirma', emoji: '🏛️', title: 'Traditionsbetrieb', description: 'Eine Firma drei Generationen lang in der Familie gehalten.', check: (d) => !!d.firm && d.generation - d.firm.since >= 2 },
-  { id: 'millionen', emoji: '💰', title: 'Familienvermögen', description: 'Ein Familienmitglied hinterlässt über eine Million Euro.', check: (d) => d.members.some((m) => m.worthEur >= 1_000_000) },
-  { id: 'tellerwaescher', emoji: '🪜', title: 'Vom Tellerwäscher', description: 'Arm angefangen, Generationen später Millionär.', check: (d) => d.members[0]?.wealth === 'arm' && d.members.some((m) => m.worthEur >= 1_000_000) },
-  { id: 'aufstieg', emoji: '🚀', title: 'Über die Eltern hinaus', description: 'Zehnmal so viel hinterlassen wie der eigene Elternteil.', check: (d) => d.members.some((m, i) => i > 0 && m.worthEur >= 250_000 && m.worthEur >= 10 * Math.max(1, d.members[i - 1].worthEur)) },
-  { id: 'akademiker', emoji: '🎓', title: 'Akademikerfamilie', description: 'Drei Generationen hintereinander mit Hochschulabschluss.', check: (d) => streak(d.members.map((m) => m.isced >= 6), 3) },
-  { id: 'langlebig', emoji: '🧓', title: 'Gute Gene', description: 'Drei Familienmitglieder wurden 80 oder älter.', check: (d) => d.members.filter((m) => m.age >= 80).length >= 3 },
-  { id: 'clan', emoji: '👨‍👩‍👧‍👦', title: 'Großer Clan', description: 'Zusammen mindestens zehn Kinder in der Familie.', check: (d) => d.members.reduce((s, m) => s + m.children.length, 0) >= 10 },
-  { id: 'fiskus', emoji: '🧾', title: 'Lieblinge des Finanzamts', description: 'Über alle Generationen eine Million Euro Erbschaftssteuer gezahlt.', check: (d) => d.totalTaxEur >= 1_000_000 },
-  { id: 'schwarzesschaf', emoji: '🐑', title: 'Das schwarze Schaf', description: 'Ein Familienmitglied saß im Gefängnis.', check: (d) => d.members.some((m) => m.prison) },
-  { id: 'weltfamilie', emoji: '🌍', title: 'In aller Welt', description: 'Familienmitglieder lebten in mindestens zwei Ländern.', check: (d) => new Set(d.members.map((m) => m.countryId)).size >= 2 },
+  { id: 'gen3', emoji: '🌳', title: tr`Drei Generationen`, description: tr`Die dritte Generation der Familie spielt.`, check: (d) => d.generation >= 3 },
+  { id: 'gen5', emoji: '🏰', title: tr`Fünf Generationen`, description: tr`Die fünfte Generation der Familie spielt.`, check: (d) => d.generation >= 5 },
+  { id: 'gen8', emoji: '👑', title: tr`Familienlegende`, description: tr`Acht Generationen in einer Linie.`, check: (d) => d.generation >= 8 },
+  { id: 'familienfirma', emoji: '🏭', title: tr`Familienunternehmen`, description: tr`Eine Firma an das eigene Kind übergeben.`, check: (_d, c) => c.firmPassed },
+  { id: 'traditionsfirma', emoji: '🏛️', title: tr`Traditionsbetrieb`, description: tr`Eine Firma drei Generationen lang in der Familie gehalten.`, check: (d) => !!d.firm && d.generation - d.firm.since >= 2 },
+  { id: 'millionen', emoji: '💰', title: tr`Familienvermögen`, description: tr`Ein Familienmitglied hinterlässt über eine Million Euro.`, check: (d) => d.members.some((m) => m.worthEur >= 1_000_000) },
+  { id: 'tellerwaescher', emoji: '🪜', title: tr`Vom Tellerwäscher`, description: tr`Arm angefangen, Generationen später Millionär.`, check: (d) => d.members[0]?.wealth === 'arm' && d.members.some((m) => m.worthEur >= 1_000_000) },
+  { id: 'aufstieg', emoji: '🚀', title: tr`Über die Eltern hinaus`, description: tr`Zehnmal so viel hinterlassen wie der eigene Elternteil.`, check: (d) => d.members.some((m, i) => i > 0 && m.worthEur >= 250_000 && m.worthEur >= 10 * Math.max(1, d.members[i - 1].worthEur)) },
+  { id: 'akademiker', emoji: '🎓', title: tr`Akademikerfamilie`, description: tr`Drei Generationen hintereinander mit Hochschulabschluss.`, check: (d) => streak(d.members.map((m) => m.isced >= 6), 3) },
+  { id: 'langlebig', emoji: '🧓', title: tr`Gute Gene`, description: tr`Drei Familienmitglieder wurden 80 oder älter.`, check: (d) => d.members.filter((m) => m.age >= 80).length >= 3 },
+  { id: 'clan', emoji: '👨‍👩‍👧‍👦', title: tr`Großer Clan`, description: tr`Zusammen mindestens zehn Kinder in der Familie.`, check: (d) => d.members.reduce((s, m) => s + m.children.length, 0) >= 10 },
+  { id: 'fiskus', emoji: '🧾', title: tr`Lieblinge des Finanzamts`, description: tr`Über alle Generationen eine Million Euro Erbschaftssteuer gezahlt.`, check: (d) => d.totalTaxEur >= 1_000_000 },
+  { id: 'schwarzesschaf', emoji: '🐑', title: tr`Das schwarze Schaf`, description: tr`Ein Familienmitglied saß im Gefängnis.`, check: (d) => d.members.some((m) => m.prison) },
+  { id: 'weltfamilie', emoji: '🌍', title: tr`In aller Welt`, description: tr`Familienmitglieder lebten in mindestens zwei Ländern.`, check: (d) => new Set(d.members.map((m) => m.countryId)).size >= 2 },
 ];
 
 function checkDynastyAchievements(d: DynastyData, ctx: { firmPassed: boolean }): string[] {
@@ -689,7 +690,7 @@ export function ancestorWord(state: GameState): { parent: string; name: string; 
   const d = peekDynasty(state);
   if (!d?.ancestor) return null;
   return {
-    parent: d.ancestor.gender === 'm' ? 'dein Vater' : 'deine Mutter',
+    parent: d.ancestor.gender === 'm' ? tr`dein Vater` : tr`deine Mutter`,
     name: d.ancestor.firstName,
     heirloom: d.ancestor.heirloom,
     family: d.name,

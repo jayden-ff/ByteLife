@@ -4,6 +4,7 @@ import { LineChart } from './charts/LineChart';
 import { useT } from '../../i18n/useT';
 import { statEmoji } from '../emoji';
 import { formatLocalMoney, getCity, highestQualification, qualificationName, world } from '../../world';
+import { tr } from '../../i18n';
 
 /** Lebensbilanz am Ende: Eckdaten, Berufsweg, Erfolge und ein paar Momente. */
 export function LifeSummaryView({ state }: { state: GameState }) {
@@ -19,7 +20,7 @@ export function LifeSummaryView({ state }: { state: GameState }) {
       <dl className="summary-grid">
         <dt>🪦 {t('label.causeOfDeath')}</dt>
         <dd>{s.causeOfDeath}</dd>
-        <dt>🐣 Geboren in</dt>
+        <dt>{tr`🐣 Geboren in`}</dt>
         <dd>{getCity(w.birthCityId).name}</dd>
         <dt>🎓 {t('label.education')}</dt>
         <dd>{best ? qualificationName(best.def.id, best.record.countryId) : t('education.none')}</dd>
@@ -33,10 +34,10 @@ export function LifeSummaryView({ state }: { state: GameState }) {
 
       {worthSeries(state).values.length > 1 && (
         <>
-          <h3 className="summary-subtitle">📈 Vermögen im Leben</h3>
-          <LineChart {...worthSeries(state)} format={formatMoney} height={130} label="Vermögen im Verlauf" />
-          <h3 className="summary-subtitle">😊 Glück im Leben</h3>
-          <LineChart {...statSeries(state, 'happiness')} format={(v) => `Glück ${v}`} domain={[0, 100]} height={90} tone="good" label="Glück im Verlauf" />
+          <h3 className="summary-subtitle">{tr`📈 Vermögen im Leben`}</h3>
+          <LineChart {...worthSeries(state)} format={formatMoney} height={130} label={tr`Vermögen im Verlauf`} />
+          <h3 className="summary-subtitle">{tr`😊 Glück im Leben`}</h3>
+          <LineChart {...statSeries(state, 'happiness')} format={(v) => tr`Glück ${v}`} domain={[0, 100]} height={90} tone="good" label={tr`Glück im Verlauf`} />
         </>
       )}
 

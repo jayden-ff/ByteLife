@@ -4,6 +4,7 @@ import { formatMoney, statSeries, trend, worthSeries } from '../../life';
 import { useT } from '../../i18n/useT';
 import { statEmoji } from '../emoji';
 import { LineChart } from './charts/LineChart';
+import { tr } from '../../i18n';
 
 /**
  * Verlauf auf der Hauptansicht: eine Zeile mit Vermögen, Trend und Mini-Graph.
@@ -25,12 +26,12 @@ export function HistoryCard({ state }: { state: GameState }) {
       <button type="button" className="history-head" aria-haspopup="dialog" onClick={() => setOpen((o) => !o)}>
         <span className="info-emoji" aria-hidden="true">📈</span>
         <span className="history-title">
-          <span className="history-label">Vermögen</span>
+          <span className="history-label">{tr`Vermögen`}</span>
           <strong>{money(now)}</strong>
           {change !== 0 && <span className={`history-change ${change > 0 ? 'up' : 'down'}`}>{change > 0 ? '▲' : '▼'} {money(Math.abs(change))}</span>}
         </span>
         <span className="history-spark">
-          <LineChart ages={worth.ages} values={worth.values} format={money} height={30} compact area={false} label="Vermögen im Verlauf" />
+          <LineChart ages={worth.ages} values={worth.values} format={money} height={30} compact area={false} label={tr`Vermögen im Verlauf`} />
         </span>
         <span className="history-chevron" aria-hidden="true">›</span>
       </button>
@@ -38,15 +39,15 @@ export function HistoryCard({ state }: { state: GameState }) {
         <div className="sheet-backdrop" onClick={() => setOpen(false)}>
         <div className="sheet sheet-tall" role="dialog" aria-modal="true" aria-labelledby="history-title" onClick={(e) => e.stopPropagation()}>
           <div className="sheet-head">
-            <h2 id="history-title" className="sheet-title">📈 Dein Verlauf</h2>
+            <h2 id="history-title" className="sheet-title">{tr`📈 Dein Verlauf`}</h2>
             <button type="button" className="btn btn-ghost" onClick={() => setOpen(false)}>{t('action.close')}</button>
           </div>
           <div className="segmented" role="tablist">
-            <button type="button" role="tab" aria-selected={view === 'geld'} className={view === 'geld' ? 'is-active' : ''} onClick={() => setView('geld')}>💰 Vermögen</button>
-            <button type="button" role="tab" aria-selected={view === 'werte'} className={view === 'werte' ? 'is-active' : ''} onClick={() => setView('werte')}>📊 Werte</button>
+            <button type="button" role="tab" aria-selected={view === 'geld'} className={view === 'geld' ? 'is-active' : ''} onClick={() => setView('geld')}>{tr`💰 Vermögen`}</button>
+            <button type="button" role="tab" aria-selected={view === 'werte'} className={view === 'werte' ? 'is-active' : ''} onClick={() => setView('werte')}>{tr`📊 Werte`}</button>
           </div>
           {view === 'geld' ? (
-            <LineChart ages={worth.ages} values={worth.values} format={money} height={180} label="Vermögen im Verlauf" />
+            <LineChart ages={worth.ages} values={worth.values} format={money} height={180} label={tr`Vermögen im Verlauf`} />
           ) : (
             <ul className="stat-lines">
               {STAT_KEYS.map((k) => {
@@ -60,13 +61,13 @@ export function HistoryCard({ state }: { state: GameState }) {
                       <LineChart ages={s.ages} values={s.values} format={(x) => String(x)} height={30} domain={[0, 100]} compact area={false} tone={v >= 70 ? 'good' : v >= 35 ? 'mid' : 'low'} label={t(`stat.${k}`)} />
                     </span>
                     <span className="stat-line-value">{v}</span>
-                    <span className={`stat-line-trend ${d > 0 ? 'up' : d < 0 ? 'down' : ''}`} title="Veränderung in 5 Jahren">{d > 0 ? `+${d}` : d === 0 ? '±0' : d}</span>
+                    <span className={`stat-line-trend ${d > 0 ? 'up' : d < 0 ? 'down' : ''}`} title={tr`Veränderung in 5 Jahren`}>{d > 0 ? `+${d}` : d === 0 ? '±0' : d}</span>
                   </li>
                 );
               })}
             </ul>
           )}
-          <p className="muted small">Antippen oder darüberfahren zeigt den Wert in jedem Jahr. Die Zahl rechts ist die Veränderung der letzten fünf Jahre.</p>
+          <p className="muted small">{tr`Antippen oder darüberfahren zeigt den Wert in jedem Jahr. Die Zahl rechts ist die Veränderung der letzten fünf Jahre.`}</p>
         </div>
         </div>
       )}

@@ -3,6 +3,7 @@ import type { Game } from '../../../app/useGame';
 import { gamble, GAMES, gamesLeft, hasFlag, formatMoney } from '../../../life';
 import { CrimeSection } from '../crime/CrimeSection';
 import { PrisonSection } from '../crime/PrisonSection';
+import { tr } from '../../../i18n';
 
 /** Casino, Wetten, Straftaten und Haft (Kriminalität in components/crime). */
 export function RiskTab({ game }: { game: Game }) {
@@ -20,10 +21,10 @@ export function RiskTab({ game }: { game: Game }) {
     <>
       {age >= 18 && (
         <section className="activity-section">
-          <h3 className="section-title">🎰 Glücksspiel</h3>
-          <p className="muted small">Noch {left} Spiel{left === 1 ? '' : 'e'} dieses Jahr. Auf Dauer gewinnt die Bank.</p>
+          <h3 className="section-title">{tr`🎰 Glücksspiel`}</h3>
+          <p className="muted small">{tr`Noch`} {left} {tr`Spiel`}{left === 1 ? '' : 'e'} {tr`dieses Jahr. Auf Dauer gewinnt die Bank.`}</p>
           {stakes.length > 0 && (
-            <div className="stake" role="radiogroup" aria-label="Einsatz">
+            <div className="stake" role="radiogroup" aria-label={tr`Einsatz`}>
               {stakes.map((v) => (
                 <button key={v} type="button" role="radio" aria-checked={stake === v} className={`btn tab${stake === v ? ' is-active' : ''}`} onClick={() => setStake(v)}>
                   {formatMoney(v, state)}
@@ -38,13 +39,13 @@ export function RiskTab({ game }: { game: Game }) {
               </button>
             ))}
           </div>
-          {hasFlag(state, 'spielsucht') && <p className="muted small">⚠️ Du bist spielsüchtig. Eine Therapie im Reiter „Du“ kann helfen.</p>}
+          {hasFlag(state, 'spielsucht') && <p className="muted small">{tr`⚠️ Du bist spielsüchtig. Eine Therapie im Reiter „Du“ kann helfen.`}</p>}
         </section>
       )}
 
       <CrimeSection game={game} />
 
-      {age < 10 && <p className="muted small">Hier gibt es noch nichts für dich.</p>}
+      {age < 10 && <p className="muted small">{tr`Hier gibt es noch nichts für dich.`}</p>}
     </>
   );
 }

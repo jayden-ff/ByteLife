@@ -20,6 +20,7 @@ import { yearDynasty } from './dynasty';
 import { yearHome } from './relocation';
 import { housing } from './housing';
 import { yearPolitics } from './politics';
+import { tr } from '../i18n';
 
 /*
  * Lebensmodul: Charakter, Bildung (education.ts), Schnellaktionen und der Jahreslauf.
@@ -36,10 +37,10 @@ export const ADULT_AGE = 18;
 export { life };
 
 export const EDUCATION_LABEL: Record<EducationLevel, string> = {
-  none: 'keinen Abschluss',
-  schulabschluss: 'Schulabschluss',
-  ausbildung: 'abgeschlossene Ausbildung',
-  studium: 'Studium',
+  none: tr`keinen Abschluss`,
+  schulabschluss: tr`Schulabschluss`,
+  ausbildung: tr`abgeschlossene Ausbildung`,
+  studium: tr`Studium`,
 };
 
 export function levelRank(content: LifeContent, level: EducationLevel): number {
@@ -103,7 +104,7 @@ export type AfterSchoolChoice = string;
 export function afterSchoolOptions(state: GameState, _content?: LifeContent) {
   return [
     ...educationOptions(state).map((o) => ({ id: o.stage.id, label: o.stage.name, emoji: o.stage.emoji, enabled: o.eligible, hint: o.eligible ? o.hint : (o.reason ?? ''), pick: o.stage.pick })),
-    { id: 'arbeiten', label: 'Direkt arbeiten', emoji: '💼', enabled: true, hint: 'Jobs ohne weiteren Abschluss', pick: undefined },
+    { id: 'arbeiten', label: tr`Direkt arbeiten`, emoji: '💼', enabled: true, hint: tr`Jobs ohne weiteren Abschluss`, pick: undefined },
   ];
 }
 
@@ -137,11 +138,11 @@ export interface QuickAction {
 }
 
 export const QUICK_ACTIONS: QuickAction[] = [
-  { id: 'lernen', label: 'Lernen', hint: 'Intelligenz und Noten', minAge: 5 },
-  { id: 'sport', label: 'Sport treiben', hint: 'Fitness und Gesundheit', minAge: 4 },
-  { id: 'entspannen', label: 'Entspannen', hint: 'Glück', minAge: 3 },
-  { id: 'styling', label: 'Neuer Look', hint: 'Aussehen', minAge: 14, cost: 150 },
-  { id: 'arzt', label: 'Zum Arzt', hint: 'Gesundheit', minAge: 18, cost: 80 },
+  { id: 'lernen', label: tr`Lernen`, hint: tr`Intelligenz und Noten`, minAge: 5 },
+  { id: 'sport', label: tr`Sport treiben`, hint: tr`Fitness und Gesundheit`, minAge: 4 },
+  { id: 'entspannen', label: tr`Entspannen`, hint: tr`Glück`, minAge: 3 },
+  { id: 'styling', label: tr`Neuer Look`, hint: tr`Aussehen`, minAge: 14, cost: 150 },
+  { id: 'arzt', label: tr`Zum Arzt`, hint: tr`Gesundheit`, minAge: 18, cost: 80 },
 ];
 
 export function quickActions(state: GameState) {
@@ -153,7 +154,7 @@ export function quickActions(state: GameState) {
     return {
     ...a,
     cost,
-    hint: cost ? `${a.hint}, kostet ${formatLocalMoney(state, cost)}` : a.hint,
+    hint: cost ? tr`${a.hint}, kostet ${formatLocalMoney(state, cost)}` : a.hint,
     used: l.actionsThisYear.includes(a.id),
     enabled: ch.alive && !l.actionsThisYear.includes(a.id) && !state.pendingEvent && (cost ?? 0) <= Math.max(0, ch.money),
     };
@@ -163,7 +164,7 @@ export function quickActions(state: GameState) {
 export function doQuickAction(state: GameState, actionId: string): ActionResult {
   const action = quickActions(state).find((a) => a.id === actionId);
   if (!action) throw new Error(`Aktion "${actionId}" gibt es in diesem Alter nicht.`);
-  if (!action.enabled) return { state, success: false, text: action.used ? 'Dieses Jahr schon gemacht.' : 'Gerade nicht möglich.' };
+  if (!action.enabled) return { state, success: false, text: action.used ? tr`Dieses Jahr schon gemacht.` : tr`Gerade nicht möglich.` };
 
   const next = clone(state);
   const l = life(next);
@@ -175,24 +176,24 @@ export function doQuickAction(state: GameState, actionId: string): ActionResult 
       case 'lernen': {
         addStat(next, 'smarts', rng.int(1, 4));
         if (l.stage) l.grades = clampStat(l.grades + rng.int(2, 6));
-        return 'Du hast viel gelernt.';
+        return tr`Du hast viel gelernt.`;
       }
       case 'sport': {
         addStat(next, 'fitness', rng.int(2, 5));
         addStat(next, 'health', rng.int(0, 2));
-        return 'Du warst regelmäßig beim Sport.';
+        return tr`Du warst regelmäßig beim Sport.`;
       }
       case 'entspannen': {
         addStat(next, 'happiness', rng.int(2, 6));
-        return 'Du hast dir Zeit für dich genommen.';
+        return tr`Du hast dir Zeit für dich genommen.`;
       }
       case 'styling': {
         addStat(next, 'looks', rng.int(2, 5));
-        return 'Neue Frisur, neue Kleidung. Steht dir.';
+        return tr`Neue Frisur, neue Kleidung. Steht dir.`;
       }
       case 'arzt': {
         addStat(next, 'health', rng.int(2, 6));
-        return 'Die Ärztin hat dich gründlich durchgecheckt.';
+        return tr`Die Ärztin hat dich gründlich durchgecheckt.`;
       }
       default:
         throw new Error(`Unbekannte Aktion "${actionId}".`);
@@ -244,7 +245,7 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
   if (!next.character.alive) {
     // Im Jahreslauf gestorben (z. B. an einer Krankheit): Das neue Lebensjahr wird noch erreicht.
     next.character.age += 1;
-    next.character.log.push({ age: next.character.age, text: `Du bist gestorben (${next.character.causeOfDeath}).` });
+    next.character.log.push({ age: next.character.age, text: tr`Du bist gestorben (${next.character.causeOfDeath}).` });
     finishYear(next);
     return { state: next, event: null, outcome: null };
   }

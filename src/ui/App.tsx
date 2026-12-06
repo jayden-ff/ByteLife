@@ -17,6 +17,7 @@ import { LifeInfo } from './components/LifeInfo';
 import { LifeLog } from './components/LifeLog';
 import { LifeSummaryView } from './components/LifeSummaryView';
 import { StatPanel } from './components/StatPanel';
+import { tr } from '../i18n';
 
 /** App-Hülle: Kopfzeile, Figur mit Lebensüberblick, Lebenslauf, Aktionsleiste. */
 export function App() {
@@ -111,7 +112,7 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
               </button>
               <button type="button" className="btn btn-primary btn-age" onClick={() => setHeirOpen(true)}>
                 <span className="btn-emoji" aria-hidden="true">🌳</span>
-                Als Kind weiterspielen
+                {tr`Als Kind weiterspielen`}
               </button>
             </div>
           ) : (
@@ -126,7 +127,7 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
           <SceneSheet view={scene} state={game.state} onAnswer={game.answerScene} onClose={game.closeScene} />
         )}
         {open && (
-          <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel="geht gut" onChoose={game.choose} />
+          <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />
         )}
         {prompt && (
           <DecisionSheet

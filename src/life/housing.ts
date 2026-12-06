@@ -8,6 +8,7 @@ import { gauss } from './random';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { tr } from '../i18n';
 
 /*
  * Wohnen und Immobilien. Daten: content/de/housing.json (Beträge in deutschen Euro, vor Ort umgerechnet).
@@ -320,10 +321,10 @@ export function rentalOffers(state: GameState): RentalOffer[] {
     const current = !hd.homeUid && hd.rental === def.id;
     let reason: string | undefined;
     if (state.character.age < 18) reason = 'Ab 18.';
-    else if (hasFlag(state, 'inHaft')) reason = 'Nicht in Haft.';
-    else if (def.id === 'eltern' && !parentsNearby(state)) reason = 'Deine Eltern wohnen nicht hier.';
-    else if (def.id === 'wg' && size > 1) reason = partner ? 'Nicht mit Familie.' : 'Nicht mit Kindern.';
-    else if (!current && rent > 0 && state.character.money < rent / 4) reason = 'Zu wenig Geld für Kaution und Umzug.';
+    else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
+    else if (def.id === 'eltern' && !parentsNearby(state)) reason = tr`Deine Eltern wohnen nicht hier.`;
+    else if (def.id === 'wg' && size > 1) reason = partner ? tr`Nicht mit Familie.` : tr`Nicht mit Kindern.`;
+    else if (!current && rent > 0 && state.character.money < rent / 4) reason = tr`Zu wenig Geld für Kaution und Umzug.`;
     return { def, rent, delta: rent - now, current, eligible: !current && !reason, reason };
   });
 }
@@ -337,7 +338,7 @@ function leaveOwnHome(state: GameState, hd: HousingData) {
   hd.homeUid = null;
   if (h && h.letting === null) {
     h.letting = 'markt';
-    log(state, `🔑 Dein ${h.name} steht jetzt leer. Du suchst Mieter zur Marktmiete.`);
+    log(state, tr`🔑 Dein ${h.name} steht jetzt leer. Du suchst Mieter zur Marktmiete.`);
   }
 }
 
@@ -345,7 +346,7 @@ function leaveOwnHome(state: GameState, hd: HousingData) {
 export function chooseRental(state: GameState, id: string) {
   const offer = rentalOffers(state).find((o) => o.def.id === id);
   if (!offer) throw new Error(`Unbekannte Wohnung "${id}".`);
-  if (!offer.eligible) return { state, success: false, text: offer.current ? 'Da wohnst du schon.' : offer.reason ?? 'Nicht möglich.' };
+  if (!offer.eligible) return { state, success: false, text: offer.current ? tr`Da wohnst du schon.` : offer.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   const hd = housing(next);
   const cost = id === 'eltern' ? 0 : sameCityMoveCost(next);
@@ -355,7 +356,7 @@ export function chooseRental(state: GameState, id: string) {
   hd.auto = false;
   hd.sinceAge = next.character.age;
   hd.moves++;
-  const text = id === 'eltern' ? '👨‍👩‍👧 Du ziehst wieder bei deinen Eltern ein.' : `${offer.def.emoji} Du ziehst in eine ${offer.def.name} für ${formatMoney(offer.rent, next)} im Jahr${cost ? ` (Umzug ${formatMoney(cost, next)})` : ''}.`;
+  const text = id === 'eltern' ? tr`👨‍👩‍👧 Du ziehst wieder bei deinen Eltern ein.` : tr`${offer.def.emoji} Du ziehst in eine ${offer.def.name} für ${formatMoney(offer.rent, next)} im Jahr${cost ? tr` (Umzug ${formatMoney(cost, next)})` : ''}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -366,9 +367,9 @@ export function moveIntoHome(state: GameState, uid: string) {
   const hd = housing(next);
   const h = homesOf(next).find((x) => x.uid === uid);
   if (!h) throw new Error('Diese Immobilie hast du nicht.');
-  if (hd.homeUid === uid) return { state, success: false, text: 'Da wohnst du schon.' };
-  if (h.cityId !== cityOf(next)) return { state, success: false, text: 'Die Immobilie liegt in einer anderen Stadt. Zieh erst dorthin.' };
-  if (hasFlag(next, 'inHaft')) return { state, success: false, text: 'Nicht in Haft.' };
+  if (hd.homeUid === uid) return { state, success: false, text: tr`Da wohnst du schon.` };
+  if (h.cityId !== cityOf(next)) return { state, success: false, text: tr`Die Immobilie liegt in einer anderen Stadt. Zieh erst dorthin.` };
+  if (hasFlag(next, 'inHaft')) return { state, success: false, text: tr`Nicht in Haft.` };
   const cost = sameCityMoveCost(next);
   next.character.money -= cost;
   leaveOwnHome(next, hd);
@@ -381,7 +382,7 @@ export function moveIntoHome(state: GameState, uid: string) {
   hd.sinceAge = next.character.age;
   hd.moves++;
   addStat(next, 'happiness', 4);
-  const text = `🔑 Du ziehst in dein ${h.name}${hadTenant ? ', die Mieter ziehen aus' : ''}. Umzug ${formatMoney(cost, next)}.`;
+  const text = tr`🔑 Du ziehst in dein ${h.name}${hadTenant ? tr`, die Mieter ziehen aus` : ''}. Umzug ${formatMoney(cost, next)}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -493,7 +494,7 @@ export function propertyOffers(state: GameState, content: LifeContent, lageId = 
     const fees = Math.round(price * HOUSING.purchaseCosts);
     let reason: string | undefined;
     if (ch.age < 18) reason = 'Ab 18.';
-    else if (hasFlag(state, 'inHaft')) reason = 'Nicht in Haft.';
+    else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
     const financing = HOUSING.financing.map((f): FinancingOffer => {
       const down = Math.round(price * f.down);
       const loan = price - down;
@@ -501,10 +502,10 @@ export function propertyOffers(state: GameState, content: LifeContent, lageId = 
       const rate = loan > 0 ? rateBase + f.spread : 0;
       const payment = annuity(loan, rate, years);
       let r: string | undefined = reason;
-      if (!r && credit && f.down < 0.3) r = 'Nach Insolvenz oder Zwangsversteigerung nur mit viel Eigenkapital.';
-      else if (!r && ch.money < down + fees) r = `Du brauchst ${formatMoney(down + fees, state)} (mit Nebenkosten).`;
-      else if (!r && loan > 0 && years < 8) r = 'Die Bank gibt in deinem Alter keinen so langen Kredit mehr.';
-      else if (!r && loan > 0 && payment + existing > income * 0.4) r = 'Die Bank hält die Rate für zu hoch für dein Einkommen.';
+      if (!r && credit && f.down < 0.3) r = tr`Nach Insolvenz oder Zwangsversteigerung nur mit viel Eigenkapital.`;
+      else if (!r && ch.money < down + fees) r = tr`Du brauchst ${formatMoney(down + fees, state)} (mit Nebenkosten).`;
+      else if (!r && loan > 0 && years < 8) r = tr`Die Bank gibt in deinem Alter keinen so langen Kredit mehr.`;
+      else if (!r && loan > 0 && payment + existing > income * 0.4) r = tr`Die Bank hält die Rate für zu hoch für dein Einkommen.`;
       return { def: f, down, cash: down + fees, loan, rate, years, payment, totalInterest: Math.max(0, payment * years - loan), eligible: !r, reason: r };
     });
     const ok = financing.find((f) => f.eligible);
@@ -534,7 +535,7 @@ export function buyProperty(state: GameState, content: LifeContent, homeId: stri
   if (!offer) throw new Error(`Unbekannte Immobilie "${homeId}".`);
   const fin = offer.financing.find((f) => f.def.id === (opts.financing ?? 'f20'));
   if (!fin) throw new Error(`Unbekannte Finanzierung "${opts.financing}".`);
-  if (!fin.eligible) return { state, success: false, text: fin.reason ?? 'Nicht möglich.' };
+  if (!fin.eligible) return { state, success: false, text: fin.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   const hd = housing(next);
   const l = life(next);
@@ -581,8 +582,8 @@ export function buyProperty(state: GameState, content: LifeContent, homeId: stri
   } else setFlag(next, 'vermieter', true);
   setFlag(next, 'immobilieGekauft', true);
   addStat(next, 'happiness', 6 + (def.happiness ?? 0) + offer.lage.happiness);
-  const how = fin.loan > 0 ? `, Kredit ${formatMoney(fin.loan, next)} zu ${pct(fin.rate)}, Rate ${formatMoney(fin.payment, next)} im Jahr` : ' bar';
-  const text = `${def.emoji} ${def.name} (${offer.lage.name}) gekauft für ${formatMoney(offer.price, next)}${how}. Kaufnebenkosten ${formatMoney(fin.cash - fin.down, next)}.${moveIn ? ' Du ziehst ein.' : ' Du suchst Mieter.'}`;
+  const how = fin.loan > 0 ? tr`, Kredit ${formatMoney(fin.loan, next)} zu ${pct(fin.rate)}, Rate ${formatMoney(fin.payment, next)} im Jahr` : ' bar';
+  const text = tr`${def.emoji} ${def.name} (${offer.lage.name}) gekauft für ${formatMoney(offer.price, next)}${how}. Kaufnebenkosten ${formatMoney(fin.cash - fin.down, next)}.${moveIn ? tr` Du ziehst ein.` : tr` Du suchst Mieter.`}`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -604,14 +605,14 @@ export function setLetting(state: GameState, uid: string, level: TenantLevel | n
   const hd = housing(next);
   const h = homesOf(next).find((x) => x.uid === uid);
   if (!h) throw new Error('Diese Immobilie hast du nicht.');
-  if (hd.homeUid === uid) return { state, success: false, text: 'Du wohnst selbst darin. Zieh erst aus.' };
+  if (hd.homeUid === uid) return { state, success: false, text: tr`Du wohnst selbst darin. Zieh erst aus.` };
   h.letting = level;
   if (!level) {
     h.tenant = null;
     h.rentIncome = 0;
   } else if (h.tenant) h.rentIncome = Math.round(marketRent(next, h) * tenantLevel(level).factor);
   if (level) setFlag(next, 'vermieter', true);
-  const text = level ? `${tenantLevel(level).emoji} ${h.name}: ${tenantLevel(level).name} (${formatMoney(Math.round(marketRent(next, h) * tenantLevel(level).factor), next)} im Jahr).` : `${h.name} wird nicht mehr vermietet.`;
+  const text = level ? tr`${tenantLevel(level).emoji} ${h.name}: ${tenantLevel(level).name} (${formatMoney(Math.round(marketRent(next, h) * tenantLevel(level).factor), next)} im Jahr).` : tr`${h.name} wird nicht mehr vermietet.`;
   return { state: next, success: true, text };
 }
 
@@ -625,7 +626,7 @@ export function setInsured(state: GameState, uid: string, insured: boolean) {
   const h = homesOf(next).find((x) => x.uid === uid);
   if (!h) throw new Error('Diese Immobilie hast du nicht.');
   h.insured = insured;
-  const text = insured ? `🛡️ ${h.name} ist jetzt versichert (${formatMoney(insuranceCost(h), next)} im Jahr).` : `${h.name} ist nicht mehr versichert.`;
+  const text = insured ? tr`🛡️ ${h.name} ist jetzt versichert (${formatMoney(insuranceCost(h), next)} im Jahr).` : tr`${h.name} ist nicht mehr versichert.`;
   return { state: next, success: true, text };
 }
 
@@ -636,12 +637,12 @@ export function repayMortgage(state: GameState, uid: string, amount: number) {
   const h = homesOf(next).find((x) => x.uid === uid);
   if (!h) throw new Error('Diese Immobilie hast du nicht.');
   const pay = Math.min(Math.round(amount), h.debt, Math.max(0, next.character.money));
-  if (pay <= 0) return { state, success: false, text: h.debt > 0 ? 'Dafür reicht dein Geld nicht.' : 'Schon abbezahlt.' };
+  if (pay <= 0) return { state, success: false, text: h.debt > 0 ? tr`Dafür reicht dein Geld nicht.` : tr`Schon abbezahlt.` };
   next.character.money -= pay;
   h.debt -= pay;
   if (h.debt === 0) h.payment = 0;
   else h.payment = Math.min(h.payment, annuity(h.debt, h.rate ?? 0.037, Math.max(1, (h.termEnd ?? next.character.age + 10) - next.character.age)));
-  const text = h.debt === 0 ? `🎉 ${h.name} ist abbezahlt!` : `💶 Sondertilgung ${formatMoney(pay, next)}. Restschuld ${formatMoney(h.debt, next)}.`;
+  const text = h.debt === 0 ? tr`🎉 ${h.name} ist abbezahlt!` : tr`💶 Sondertilgung ${formatMoney(pay, next)}. Restschuld ${formatMoney(h.debt, next)}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -678,9 +679,9 @@ export function sellProperty(state: GameState, uid: string) {
     hd.homeUid = null;
     hd.rental = rentalFor(h.space ?? 3);
     hd.sinceAge = next.character.age;
-    extra = ` Du ziehst in eine ${rentalDef(hd.rental).name}.`;
+    extra = tr` Du ziehst in eine ${rentalDef(hd.rental).name}.`;
   }
-  const text = `🤝 ${h.name} verkauft für ${formatMoney(q.value, next)}. Makler und Notar ${formatMoney(q.fees, next)}${q.tax ? `, Steuer ${formatMoney(q.tax, next)}` : ''}${q.debt ? `, Kredit abgelöst ${formatMoney(q.debt, next)}` : ''}. Dir bleiben ${formatMoney(q.payout, next)}.${extra}`;
+  const text = tr`🤝 ${h.name} verkauft für ${formatMoney(q.value, next)}. Makler und Notar ${formatMoney(q.fees, next)}${q.tax ? tr`, Steuer ${formatMoney(q.tax, next)}` : ''}${q.debt ? tr`, Kredit abgelöst ${formatMoney(q.debt, next)}` : ''}. Dir bleiben ${formatMoney(q.payout, next)}.${extra}`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -746,12 +747,12 @@ export function renovationQuote(state: GameState, uid: string, renoId: string, c
   const last = h.renovations?.[def.id];
   let reason: string | undefined;
   if (state.character.age < 18) reason = 'Ab 18.';
-  else if (hasFlag(state, 'inHaft')) reason = 'Nicht in Haft.';
-  else if (def.houseOnly && !isHouse) reason = 'Nur bei Häusern.';
-  else if (contractor.id === 'selbst' && !def.self) reason = 'Das darf nur ein Fachbetrieb.';
-  else if (last !== undefined && state.character.age - last < 10) reason = `Erst vor ${state.character.age - last} Jahren gemacht.`;
-  else if (def.id === 'ausbau' && (h.renovations?.ausbau ?? -1) >= 0) reason = 'Schon ausgebaut.';
-  else if (state.character.money < cost) reason = 'Dafür reicht dein Geld nicht.';
+  else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
+  else if (def.houseOnly && !isHouse) reason = tr`Nur bei Häusern.`;
+  else if (contractor.id === 'selbst' && !def.self) reason = tr`Das darf nur ein Fachbetrieb.`;
+  else if (last !== undefined && state.character.age - last < 10) reason = tr`Erst vor ${state.character.age - last} Jahren gemacht.`;
+  else if (def.id === 'ausbau' && (h.renovations?.ausbau ?? -1) >= 0) reason = tr`Schon ausgebaut.`;
+  else if (state.character.money < cost) reason = tr`Dafür reicht dein Geld nicht.`;
   const upkeepSaving = Math.round(-(h.upkeep * (def.upkeep ?? 0)) - (def.upkeepAdd ? world.localPrice(state, def.upkeepAdd) : 0));
   const rentGain = Math.round(h.rentSaved * Math.min(def.rent ?? 0, Math.max(0, 0.4 - (h.rentBonus ?? 0))));
   return {
@@ -763,7 +764,7 @@ export function renovationQuote(state: GameState, uid: string, renoId: string, c
 
 export function renovate(state: GameState, uid: string, renoId: string, contractorId: string) {
   const q = renovationQuote(state, uid, renoId, contractorId);
-  if (!q.eligible) return { state, success: false, text: q.reason ?? 'Nicht möglich.' };
+  if (!q.eligible) return { state, success: false, text: q.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   const hd = housing(next);
   const h = homesOf(next).find((x) => x.uid === uid)!;
@@ -774,7 +775,7 @@ export function renovate(state: GameState, uid: string, renoId: string, contract
     if (q.permit !== undefined && !rng.chance(q.permit / 100)) {
       const fee = world.localPrice(next, 500);
       next.character.money -= fee;
-      text = `🏛️ Das Bauamt lehnt den ${def.name} ab. Die Planung hat ${formatMoney(fee, next)} gekostet.`;
+      text = tr`🏛️ Das Bauamt lehnt den ${def.name} ab. Die Planung hat ${formatMoney(fee, next)} gekostet.`;
       return false;
     }
     const cost = Math.round(q.cost * (1 + rng.next() * q.contractor.overrun));
@@ -791,17 +792,17 @@ export function renovate(state: GameState, uid: string, renoId: string, contract
     if (def.space) h.space = (h.space ?? 3) + def.space;
     if (def.sqm) h.sqm = Math.round((h.sqm ?? 90) * (1 + def.sqm));
     if (hd.homeUid === uid) addStat(next, 'happiness', good ? def.happiness : Math.round(def.happiness / 2) - 2);
-    const over = cost > q.cost ? ` Nachträge: ${formatMoney(cost - q.cost, next)}.` : '';
+    const over = cost > q.cost ? tr` Nachträge: ${formatMoney(cost - q.cost, next)}.` : '';
     if (good) {
-      text = `${def.emoji} ${def.name} fertig (${q.contractor.name}): ${formatMoney(cost, next)}.${over} Wert +${formatMoney(Math.round(q.valueGain), next)}.`;
+      text = tr`${def.emoji} ${def.name} fertig (${q.contractor.name}): ${formatMoney(cost, next)}.${over} Wert +${formatMoney(Math.round(q.valueGain), next)}.`;
     } else {
       if (rng.chance(0.6)) hd.pending.push({ atAge: age + rng.int(1, 4), uid });
-      text = `🪛 ${def.name} ist Pfusch geworden (${q.contractor.name}): ${formatMoney(cost, next)}.${over} Der Wert steigt nur um ${formatMoney(Math.round(q.valueGain * f), next)}.`;
+      text = tr`🪛 ${def.name} ist Pfusch geworden (${q.contractor.name}): ${formatMoney(cost, next)}.${over} Der Wert steigt nur um ${formatMoney(Math.round(q.valueGain * f), next)}.`;
     }
     if (contractorId === 'selbst') {
       if (rng.chance(0.06)) {
         addStat(next, 'health', -rng.int(5, 12));
-        text += ' Dabei hast du dich verletzt. 🤕';
+        text += tr` Dabei hast du dich verletzt. 🤕`;
       } else addStat(next, 'happiness', good ? 2 : -1);
       if (good) addStat(next, 'fitness', 1);
     }
@@ -856,7 +857,7 @@ export function yearHomes(state: GameState, content: LifeContent, rng: Rng) {
         h.rate = baseRate(state, content, h.countryId) + spread;
         h.fixedUntil = age + HOUSING.fixedYears;
         h.payment = annuity(h.debt, h.rate, Math.max(5, (h.termEnd ?? age + 15) - age));
-        if (Math.abs(h.rate - old) >= 0.001) log(state, `🏦 Zinsbindung für ${h.name} ausgelaufen: neuer Zins ${pct(h.rate)} (vorher ${pct(old)}). Rate jetzt ${formatMoney(h.payment, state)} im Jahr.`);
+        if (Math.abs(h.rate - old) >= 0.001) log(state, tr`🏦 Zinsbindung für ${h.name} ausgelaufen: neuer Zins ${pct(h.rate)} (vorher ${pct(old)}). Rate jetzt ${formatMoney(h.payment, state)} im Jahr.`);
       }
       const interest = Math.round(h.debt * (h.rate ?? content.assets.mortgage.rate));
       const pay = Math.min(h.payment, h.debt + interest);
@@ -864,7 +865,7 @@ export function yearHomes(state: GameState, content: LifeContent, rng: Rng) {
       h.debt = Math.max(0, h.debt + interest - pay);
       if (h.debt === 0) {
         h.payment = 0;
-        log(state, `🎉 ${h.name} ist abbezahlt!`);
+        log(state, tr`🎉 ${h.name} ist abbezahlt!`);
       }
     }
     yearTenant(state, h, rng, content);
@@ -886,7 +887,7 @@ function yearTenant(state: GameState, h: OwnedHome, rng: Rng, content: LifeConte
     if (rng.chance(find)) {
       h.tenant = { quality: clamp(level.quality + rng.int(-15, 15), 5, 95), sinceAge: state.character.age };
       income = Math.round(full * (0.3 + 0.5 * rng.next()));
-    } else log(state, `🏚️ Dein ${h.name} steht leer. Niemand will ${formatMoney(full, state)} im Jahr zahlen.`);
+    } else log(state, tr`🏚️ Dein ${h.name} steht leer. Niemand will ${formatMoney(full, state)} im Jahr zahlen.`);
   } else {
     income = full;
     const q = h.tenant.quality;
@@ -896,7 +897,7 @@ function yearTenant(state: GameState, h: OwnedHome, rng: Rng, content: LifeConte
       h.condition = clamp((h.condition ?? 70) - 10, 0, 100);
       income = Math.round(full * 0.3);
       h.tenant = null;
-      log(state, `😤 Mietnomaden in deinem ${h.name}: Miete weg, Wohnung verwüstet. Schaden ${formatMoney(damage, state)}.`);
+      log(state, tr`😤 Mietnomaden in deinem ${h.name}: Miete weg, Wohnung verwüstet. Schaden ${formatMoney(damage, state)}.`);
     } else if (rng.chance(0.08 + (h.letting === 'hoch' ? 0.1 : 0))) {
       income = Math.round(full * (0.5 + 0.4 * rng.next()));
       h.tenant = null;
@@ -925,7 +926,7 @@ function applyDamage(state: GameState, h: OwnedHome, d: (typeof HOUSING.damages)
   h.condition = clamp((h.condition ?? 70) + d.condition, 0, 100);
   if (covered) h.condition = clamp(h.condition - d.condition / 2, 0, 100);
   if (peekHousing(state)?.homeUid === h.uid) addStat(state, 'happiness', -3);
-  log(state, `${d.emoji} ${d.name} im ${h.name}: ${d.text} ${covered ? `Die Versicherung zahlt, du trägst ${formatMoney(pay, state)}.` : `Kosten ${formatMoney(pay, state)}${d.insured ? ' (nicht versichert)' : ''}.`}`);
+  log(state, tr`${d.emoji} ${d.name} im ${h.name}: ${d.text} ${covered ? tr`Die Versicherung zahlt, du trägst ${formatMoney(pay, state)}.` : tr`Kosten ${formatMoney(pay, state)}${d.insured ? tr` (nicht versichert)` : ''}.`}`);
 }
 
 /**
@@ -955,7 +956,7 @@ export function yearHousing(state: GameState, _content: LifeContent, rng: Rng, a
     if (h) applyDamage(state, h, HOUSING.damages.find((d) => d.id === 'pfusch')!);
   }
   // Mit 18: Auszug in die erste eigene Wohnung (bleibt die Standardmiete wie bisher).
-  if (age === 18) log(state, '🏠 Du bist 18. Unter 🏡 Wohnen kannst du eine Wohnung wählen, bei den Eltern bleiben oder umziehen.', age);
+  if (age === 18) log(state, tr`🏠 Du bist 18. Unter 🏡 Wohnen kannst du eine Wohnung wählen, bei den Eltern bleiben oder umziehen.`, age);
   if (age >= 18 && !hasFlag(state, 'inHaft') && !hd.homeUid && hd.auto !== false && hd.rental !== 'eltern') {
     const fit = fittingRental(state);
     if (fit !== hd.rental) {
@@ -963,7 +964,7 @@ export function yearHousing(state: GameState, _content: LifeContent, rng: Rng, a
       hd.rental = fit;
       hd.sinceAge = age;
       state.character.money -= sameCityMoveCost(state);
-      log(state, bigger ? `📦 Ihr braucht mehr Platz und zieht in eine ${rentalDef(fit).name}.` : `📦 Die Wohnung ist zu groß geworden. Du ziehst in eine ${rentalDef(fit).name}.`, age);
+      log(state, bigger ? tr`📦 Ihr braucht mehr Platz und zieht in eine ${rentalDef(fit).name}.` : tr`📦 Die Wohnung ist zu groß geworden. Du ziehst in eine ${rentalDef(fit).name}.`, age);
     }
   }
   if (age >= 18 && !hasFlag(state, 'inHaft')) {
@@ -971,12 +972,12 @@ export function yearHousing(state: GameState, _content: LifeContent, rng: Rng, a
     const crowd = householdSize(state) - space;
     if (crowd > 0) {
       addStat(state, 'happiness', -Math.min(6, 2 * crowd));
-      if (rng.chance(0.3)) log(state, `😣 Es ist eng: ${householdSize(state)} Personen auf ${space === 1 ? 'einem Platz' : `${space} Plätzen`}. Eine größere Wohnung würde helfen.`, age);
+      if (rng.chance(0.3)) log(state, tr`😣 Es ist eng: ${householdSize(state)} Personen auf ${space === 1 ? tr`einem Platz` : tr`${space} Plätzen`}. Eine größere Wohnung würde helfen.`, age);
     }
     if (!hd.homeUid && hd.rental === 'eltern') {
       if (!parentsNearby(state)) {
         hd.rental = 'klein';
-        log(state, '🚪 Bei den Eltern geht es nicht mehr. Du ziehst in eine kleine Wohnung.', age);
+        log(state, tr`🚪 Bei den Eltern geht es nicht mehr. Du ziehst in eine kleine Wohnung.`, age);
       } else if (age >= 23) addStat(state, 'happiness', age >= 27 ? -3 : -2);
     }
     if (!hd.homeUid) addStat(state, 'happiness', Math.sign(rentalDef(hd.rental).happiness) * (rng.chance(0.5) ? 1 : 0));
@@ -996,11 +997,11 @@ function yearArrears(state: GameState, rng: Rng, age: number) {
   }
   hd.arrears++;
   if (hd.arrears === 1) {
-    log(state, '📨 Die Bank mahnt: Du kommst mit der Rate nicht hinterher. Bleibt das Konto im Minus, droht die Zwangsversteigerung.', age);
+    log(state, tr`📨 Die Bank mahnt: Du kommst mit der Rate nicht hinterher. Bleibt das Konto im Minus, droht die Zwangsversteigerung.`, age);
     return;
   }
   if (hd.arrears === 2) {
-    log(state, '📨 Letzte Mahnung der Bank. Verkaufe selbst oder gleiche das Konto aus, sonst wird im nächsten Jahr versteigert.', age);
+    log(state, tr`📨 Letzte Mahnung der Bank. Verkaufe selbst oder gleiche das Konto aus, sonst wird im nächsten Jahr versteigert.`, age);
     return;
   }
   const h = indebted.sort((x, y) => y.debt - x.debt)[0];
@@ -1023,7 +1024,7 @@ export function foreclose(state: GameState, h: OwnedHome, rng: Rng, age = state.
   }
   setFlag(state, 'zwangsversteigert', true);
   addStat(state, 'happiness', -15);
-  log(state, `⚖️ Zwangsversteigerung: Dein ${h.name} geht für ${formatMoney(q.value, state)} weg, nach Abzug des Kredits ${q.value - q.fees - q.debt >= 0 ? `bleiben dir ${formatMoney(q.value - q.fees - q.debt, state)}` : `bleiben ${formatMoney(q.debt + q.fees - q.value, state)} Schulden`}.`, age);
+  log(state, tr`⚖️ Zwangsversteigerung: Dein ${h.name} geht für ${formatMoney(q.value, state)} weg, nach Abzug des Kredits ${q.value - q.fees - q.debt >= 0 ? tr`bleiben dir ${formatMoney(q.value - q.fees - q.debt, state)}` : tr`bleiben ${formatMoney(q.debt + q.fees - q.value, state)} Schulden`}.`, age);
 }
 
 // ---------------------------------------------------------------------------

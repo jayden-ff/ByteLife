@@ -1,5 +1,6 @@
 import type { Rng } from './rng';
 import { STAT_KEYS, STAT_MAX, STAT_MIN, type Amount, type Character, type Effects, type GameState } from './types';
+import { tr } from '../i18n';
 
 /** Kernschlüssel in effects. Alles andere muss als EffectHandler registriert sein. */
 export const CORE_EFFECT_KEYS = ['stats', 'money', 'setFlags', 'clearFlags', 'death', 'followUp'] as const;
@@ -51,7 +52,7 @@ export function applyEffects(state: GameState, effects: Effects | undefined, rng
       });
     }
   }
-  if (effects.death) kill(ch, typeof effects.death === 'string' ? effects.death : 'unbekannte Ursache');
+  if (effects.death) kill(ch, typeof effects.death === 'string' ? effects.death : tr`unbekannte Ursache`);
 }
 
 export function kill(ch: Character, cause: string): void {

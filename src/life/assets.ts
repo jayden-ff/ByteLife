@@ -41,6 +41,7 @@ export interface InvestmentDef {
 }
 export type { BusinessDef } from './business';
 import type { BusinessDef } from './business';
+import { tr } from '../i18n';
 export interface AssetContent { cars: CarDef[]; homes: HomeDef[]; investments: InvestmentDef[]; businesses: BusinessDef[]; mortgage: { downPayment: number; rate: number; years: number } }
 
 export interface OwnedCar { uid: string; id: string; name: string; value: number; upkeep: number; boughtAge: number; loan: number }
@@ -120,8 +121,8 @@ export function carOffers(state: GameState, content: LifeContent) {
     const price = world.localPrice(state, car.price, 'car');
     let reason: string | undefined;
     if (ch.age < 18) reason = 'Ab 18.';
-    else if (hasFlag(state, 'inHaft')) reason = 'Nicht in Haft.';
-    else if (ch.money < price * 0.2) reason = 'Zu wenig Geld, auch für eine Anzahlung.';
+    else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
+    else if (ch.money < price * 0.2) reason = tr`Zu wenig Geld, auch für eine Anzahlung.`;
     return { car, price, eligible: !reason, reason, cash: ch.money >= price };
   });
 }
@@ -129,7 +130,7 @@ export function carOffers(state: GameState, content: LifeContent) {
 export function buyCar(state: GameState, content: LifeContent, id: string) {
   const offer = carOffers(state, content).find((o) => o.car.id === id);
   if (!offer) throw new Error(`Unbekanntes Auto "${id}".`);
-  if (!offer.eligible) return { state, success: false, text: offer.reason ?? 'Nicht möglich.' };
+  if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   const a = assets(next);
   const down = offer.cash ? offer.price : Math.round(offer.price * 0.2);
@@ -137,7 +138,7 @@ export function buyCar(state: GameState, content: LifeContent, id: string) {
   a.cars.push({ uid: `c${a.nextId++}`, id, name: offer.car.name, value: offer.price, upkeep: world.localPrice(next, offer.car.upkeep, 'car'), boughtAge: next.character.age, loan: offer.price - down });
   addStat(next, 'happiness', offer.car.happiness);
   if (offer.car.looks) addStat(next, 'looks', offer.car.looks);
-  const text = offer.cash ? `${offer.car.emoji} Gekauft: ${offer.car.name} für ${formatMoney(offer.price, next)}.` : `${offer.car.emoji} ${offer.car.name} auf Kredit gekauft. Anzahlung ${formatMoney(down, next)}.`;
+  const text = offer.cash ? tr`${offer.car.emoji} Gekauft: ${offer.car.name} für ${formatMoney(offer.price, next)}.` : tr`${offer.car.emoji} ${offer.car.name} auf Kredit gekauft. Anzahlung ${formatMoney(down, next)}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -149,7 +150,7 @@ export function sellCar(state: GameState, uid: string) {
   if (!car) throw new Error('Dieses Auto hast du nicht.');
   a.cars = a.cars.filter((c) => c !== car);
   next.character.money += car.value - car.loan;
-  const text = `Du verkaufst ${car.name} für ${formatMoney(car.value, next)}.`;
+  const text = tr`Du verkaufst ${car.name} für ${formatMoney(car.value, next)}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -197,11 +198,11 @@ export function invest(state: GameState, content: LifeContent, id: string, amoun
   const def = investmentDef(content, id);
   if (!def) throw new Error(`Unbekannte Anlage "${id}".`);
   amount = Math.round(amount);
-  if (amount <= 0 || state.character.money < amount) return { state, success: false, text: 'So viel Geld hast du nicht.' };
+  if (amount <= 0 || state.character.money < amount) return { state, success: false, text: tr`So viel Geld hast du nicht.` };
   if (state.character.age < 18) return { state, success: false, text: 'Ab 18.' };
   const next = clone(state);
   const fee = buyInto(next, def, amount);
-  const text = `${def.emoji} ${formatMoney(amount, next)} angelegt in ${def.name}${fee > 0 ? ` (Gebühr ${formatMoney(fee, next)})` : ''}.`;
+  const text = tr`${def.emoji} ${formatMoney(amount, next)} angelegt in ${def.name}${fee > 0 ? tr` (Gebühr ${formatMoney(fee, next)})` : ''}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -237,8 +238,8 @@ export function withdraw(state: GameState, content: LifeContent, id: string, amo
   const next = clone(state);
   const q = sellFrom(next, id, amount);
   const def = investmentDef(content, id);
-  const result = q.gain >= 0 ? `Gewinn ${formatMoney(q.gain, next)}` : `Verlust ${formatMoney(-q.gain, next)}`;
-  const text = `${def?.emoji ?? '💶'} ${formatMoney(q.take, next)} aus ${def?.name ?? id} verkauft. ${result}${q.tax > 0 ? `, Steuer ${formatMoney(q.tax, next)}` : ''}.`;
+  const result = q.gain >= 0 ? tr`Gewinn ${formatMoney(q.gain, next)}` : tr`Verlust ${formatMoney(-q.gain, next)}`;
+  const text = tr`${def?.emoji ?? '💶'} ${formatMoney(q.take, next)} aus ${def?.name ?? id} verkauft. ${result}${q.tax > 0 ? tr`, Steuer ${formatMoney(q.tax, next)}` : ''}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -249,7 +250,7 @@ export function setSavingsPlan(state: GameState, content: LifeContent, id: strin
   if (!def) throw new Error(`Unbekannte Anlage "${id}".`);
   const next = clone(state);
   market(next).plan = amount > 0 ? { id, amount: Math.round(amount) } : null;
-  const text = amount > 0 ? `🔁 Sparplan: jedes Jahr ${formatMoney(amount, next)} in ${def.name}.` : '🔁 Sparplan beendet.';
+  const text = amount > 0 ? tr`🔁 Sparplan: jedes Jahr ${formatMoney(amount, next)} in ${def.name}.` : tr`🔁 Sparplan beendet.`;
   return { state: next, success: true, text };
 }
 

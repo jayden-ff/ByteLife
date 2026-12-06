@@ -26,6 +26,7 @@ import { MARKET_MEAN } from './market';
 import { gauss, percent } from './random';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, useYearlySlot, withRng } from './util';
+import { tr } from '../i18n';
 
 /*
  * Jahreslauf der Firma und die Aktionen, die man einmal im Jahr machen kann.
@@ -62,9 +63,9 @@ export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, a
   if (c.fromOwner > 0) {
     state.character.money -= c.fromOwner;
     cur.invested += c.fromOwner;
-    businessLog(state, cur, `🏦 Die Kasse von {firma} war leer. Du schießt ${formatMoney(c.fromOwner, state)} aus deinem Ersparten nach.`, age);
+    businessLog(state, cur, tr`🏦 Die Kasse von {firma} war leer. Du schießt ${formatMoney(c.fromOwner, state)} aus deinem Ersparten nach.`, age);
   }
-  if (c.borrowed > 0) businessLog(state, cur, `🏦 {firma} nutzt den Kreditrahmen: ${formatMoney(c.borrowed, state)}.`, age);
+  if (c.borrowed > 0) businessLog(state, cur, tr`🏦 {firma} nutzt den Kreditrahmen: ${formatMoney(c.borrowed, state)}.`, age);
   if (!c.ok) {
     goBankrupt(state, def, cur, age);
     return res.ownerPay;
@@ -90,10 +91,10 @@ export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, a
   if (works) addStat(state, 'health', -1);
 
   const first = cur.years.length === 1;
-  const parts = [`📊 ${cur.emoji} {firma}: Umsatz ${formatMoney(res.revenue, state)}, ${res.profit >= 0 ? `Gewinn ${formatMoney(res.profit, state)}` : `Verlust ${formatMoney(-res.profit, state)}`}`];
-  if (res.hired) parts.push(`${res.hired} neu eingestellt`);
+  const parts = [tr`📊 ${cur.emoji} {firma}: Umsatz ${formatMoney(res.revenue, state)}, ${res.profit >= 0 ? tr`Gewinn ${formatMoney(res.profit, state)}` : tr`Verlust ${formatMoney(-res.profit, state)}`}`];
+  if (res.hired) parts.push(tr`${res.hired} neu eingestellt`);
   if (res.fired) parts.push(`${res.fired} entlassen`);
-  if (res.quit) parts.push(`${res.quit} haben gekündigt`);
+  if (res.quit) parts.push(tr`${res.quit} haben gekündigt`);
   if (first || cur.years.length % 5 === 0 || res.hired + res.fired + res.quit > 0 || Math.abs(res.profit) > cur.lastRevenue * 0.3) businessLog(state, cur, parts.join(', ') + '.', age);
 
   rollBusinessEvent(state, content, rng, age);
@@ -139,17 +140,17 @@ export function businessActions(state: GameState, content: LifeContent): Busines
   const atMax = b.reach >= def.maxReach - 0.01;
   const lead = !b.ousted;
   return [
-    { id: 'einsatz', label: '💪 Voll reinhängen', hint: 'Qualität rauf, kostet Kraft', enabled: lead && !done('einsatz'), reason: !lead ? 'Du führst die Firma nicht mehr.' : undefined },
-    { id: 'werbung', label: '📣 Kampagne', hint: `Kostet ${formatMoney(ad, state)} aus der Kasse`, cost: ad, chance: 65, enabled: lead && !done('werbung') && b.cash >= ad, reason: b.cash < ad ? 'Kasse reicht nicht.' : undefined },
-    { id: 'weiterbildung', label: '🎓 Weiterbildung', hint: `Kostet ${formatMoney(train, state)}, Qualität und Stimmung rauf`, cost: train, enabled: lead && !done('weiterbildung') && b.cash >= train && b.staff + b.team.length > 0 },
+    { id: 'einsatz', label: tr`💪 Voll reinhängen`, hint: tr`Qualität rauf, kostet Kraft`, enabled: lead && !done('einsatz'), reason: !lead ? tr`Du führst die Firma nicht mehr.` : undefined },
+    { id: 'werbung', label: tr`📣 Kampagne`, hint: tr`Kostet ${formatMoney(ad, state)} aus der Kasse`, cost: ad, chance: 65, enabled: lead && !done('werbung') && b.cash >= ad, reason: b.cash < ad ? tr`Kasse reicht nicht.` : undefined },
+    { id: 'weiterbildung', label: tr`🎓 Weiterbildung`, hint: tr`Kostet ${formatMoney(train, state)}, Qualität und Stimmung rauf`, cost: train, enabled: lead && !done('weiterbildung') && b.cash >= train && b.staff + b.team.length > 0 },
     {
       id: 'expandieren',
-      label: def.scalable ? '🌍 Neuer Markt' : `🏗️ Neue ${def.unit ?? 'Filiale'}`,
-      hint: def.scalable ? `Kostet ${formatMoney(grow, state)}, Reichweite +40 %` : `Kostet ${formatMoney(grow, state)}, dann ${Math.round(b.reach) + 1} Standorte`,
+      label: def.scalable ? tr`🌍 Neuer Markt` : tr`🏗️ Neue ${def.unit ?? tr`Filiale`}`,
+      hint: def.scalable ? tr`Kostet ${formatMoney(grow, state)}, Reichweite +40 %` : tr`Kostet ${formatMoney(grow, state)}, dann ${Math.round(b.reach) + 1} Standorte`,
       cost: grow,
       chance: percent(expandChance(b)),
       enabled: lead && !done('expandieren') && b.cash >= grow && !atMax && b.lastRevenue > 0,
-      reason: atMax ? 'Mehr geht in dieser Branche nicht.' : b.cash < grow ? 'Kasse reicht nicht.' : b.lastRevenue <= 0 ? 'Erst ein Jahr Geschäft.' : undefined,
+      reason: atMax ? tr`Mehr geht in dieser Branche nicht.` : b.cash < grow ? tr`Kasse reicht nicht.` : b.lastRevenue <= 0 ? tr`Erst ein Jahr Geschäft.` : undefined,
     },
   ];
 }
@@ -157,11 +158,11 @@ export function businessActions(state: GameState, content: LifeContent): Busines
 export function businessAction(state: GameState, content: LifeContent, action: BusinessAction) {
   const info = businessActions(state, content).find((a) => a.id === action);
   if (!info) throw new Error('Du hast keine Firma.');
-  if (!info.enabled) return { state, success: false, text: info.reason ?? 'Gerade nicht möglich.' };
+  if (!info.enabled) return { state, success: false, text: info.reason ?? tr`Gerade nicht möglich.` };
   const next = clone(state);
   const b = currentBusiness(next)!;
   const def = businessDef(content, b.id)!;
-  if (!useYearlySlot(next, `firma:${action}`)) return { state, success: false, text: 'Dieses Jahr schon gemacht.' };
+  if (!useYearlySlot(next, `firma:${action}`)) return { state, success: false, text: tr`Dieses Jahr schon gemacht.` };
   let text = '';
   let success = true;
   switch (action) {
@@ -171,7 +172,7 @@ export function businessAction(state: GameState, content: LifeContent, action: B
       b.morale = clamp(b.morale + 2, 0, 100);
       addStat(next, 'health', -2);
       addStat(next, 'happiness', -1);
-      text = `${b.emoji} Nächte durchgearbeitet. Qualität +${gain}.`;
+      text = tr`${b.emoji} Nächte durchgearbeitet. Qualität +${gain}.`;
       break;
     }
     case 'werbung': {
@@ -182,14 +183,14 @@ export function businessAction(state: GameState, content: LifeContent, action: B
       b.brand = clamp(b.brand + gain, 0, 100);
       if (hit && def.scalable) b.reach = Math.min(def.maxReach, b.reach * 1.1);
       success = hit;
-      text = hit ? `📣 Die Kampagne zündet! Bekanntheit +${gain}.` : '📣 Die Kampagne verpufft. Kaum jemand hat sie bemerkt.';
+      text = hit ? tr`📣 Die Kampagne zündet! Bekanntheit +${gain}.` : tr`📣 Die Kampagne verpufft. Kaum jemand hat sie bemerkt.`;
       break;
     }
     case 'weiterbildung': {
       b.cash -= info.cost!;
       b.quality = clamp(b.quality + 3, 0, 100);
       b.morale = clamp(b.morale + 6, 0, 100);
-      text = '🎓 Das Team lernt dazu. Qualität und Stimmung steigen.';
+      text = tr`🎓 Das Team lernt dazu. Qualität und Stimmung steigen.`;
       break;
     }
     case 'expandieren': {
@@ -203,8 +204,8 @@ export function businessAction(state: GameState, content: LifeContent, action: B
       }
       success = ok;
       text = def.scalable
-        ? ok ? '🌍 Der neue Markt nimmt euch gut auf!' : '🌍 Der neue Markt ist zäh. Viel Aufwand, wenig Kundschaft, das Team ist erschöpft.'
-        : ok ? `🏗️ ${def.unit ?? 'Standort'} Nummer ${Math.round(b.reach)} ist eröffnet. Alles läuft rund.` : `🏗️ Neuer Standort mit Wachstumsschmerzen: Personal fehlt, Qualität leidet.`;
+        ? ok ? tr`🌍 Der neue Markt nimmt euch gut auf!` : tr`🌍 Der neue Markt ist zäh. Viel Aufwand, wenig Kundschaft, das Team ist erschöpft.`
+        : ok ? tr`🏗️ ${def.unit ?? tr`Standort`} Nummer ${Math.round(b.reach)} ist eröffnet. Alles läuft rund.` : tr`🏗️ Neuer Standort mit Wachstumsschmerzen: Personal fehlt, Qualität leidet.`;
       break;
     }
   }
@@ -226,11 +227,11 @@ export function setBusinessPlan(state: GameState, patch: Partial<BusinessPlan>):
 /** Selbst wieder die Führung übernehmen (nach Ablösung nur, wenn du Mehrheit hast). */
 export function retakeLead(state: GameState) {
   const b = currentBusiness(state);
-  if (!b?.ousted) return { state, success: false, text: 'Du führst die Firma schon.' };
-  if (b.ownership < 0.5) return { state, success: false, text: 'Ohne Mehrheit lässt dich der Beirat nicht zurück.' };
+  if (!b?.ousted) return { state, success: false, text: tr`Du führst die Firma schon.` };
+  if (b.ownership < 0.5) return { state, success: false, text: tr`Ohne Mehrheit lässt dich der Beirat nicht zurück.` };
   const next = clone(state);
   currentBusiness(next)!.ousted = false;
-  const text = `🧭 Du übernimmst wieder die Führung von ${b.name}.`;
+  const text = tr`🧭 Du übernimmst wieder die Führung von ${b.name}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -238,11 +239,11 @@ export function retakeLead(state: GameState) {
 /** Die Führung abgeben (du bleibst Gesellschafter). */
 export function stepDown(state: GameState) {
   const b = currentBusiness(state);
-  if (!b || b.ousted) return { state, success: false, text: 'Geht gerade nicht.' };
+  if (!b || b.ousted) return { state, success: false, text: tr`Geht gerade nicht.` };
   const next = clone(state);
   const nb = currentBusiness(next)!;
   nb.ousted = true;
-  const text = nb.team.some((p) => p.role === 'ceo') ? `🎩 Du gibst die Führung von ${nb.name} ab. Die Geschäftsführung übernimmt.` : `🪑 Du ziehst dich aus dem Tagesgeschäft von ${nb.name} zurück. Ohne Geschäftsführung leidet die Qualität.`;
+  const text = nb.team.some((p) => p.role === 'ceo') ? tr`🎩 Du gibst die Führung von ${nb.name} ab. Die Geschäftsführung übernimmt.` : tr`🪑 Du ziehst dich aus dem Tagesgeschäft von ${nb.name} zurück. Ohne Geschäftsführung leidet die Qualität.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -275,7 +276,7 @@ export function inheritBusiness(heir: GameState, content: LifeContent, estate: B
   const l = life(next) as { business?: Business | null };
   if (mode === 'verkaufen' || l.business) {
     next.character.money += estate.value;
-    const text = `🤝 Der Anteil an ${b.name} wird verkauft. Das Erbe bringt ${formatMoney(estate.value, next)}.`;
+    const text = tr`🤝 Der Anteil an ${b.name} wird verkauft. Das Erbe bringt ${formatMoney(estate.value, next)}.`;
     log(next, text);
     return { state: next, success: true, text };
   }
@@ -299,7 +300,7 @@ export function inheritBusiness(heir: GameState, content: LifeContent, estate: B
   setFlag(next, 'firmaGeerbt', true);
   const def = businessDef(content, b.id);
   if (def) migrateBusiness(next, def, b);
-  const text = `🏢 Du übernimmst ${b.name} (${pctText(b.ownership)}).${left.length ? ` ${left.join(' und ')} ${left.length > 1 ? 'gehen' : 'geht'} beim Führungswechsel.` : ''}`;
+  const text = tr`🏢 Du übernimmst ${b.name} (${pctText(b.ownership)}).${left.length ? tr` ${left.join(' und ')} ${left.length > 1 ? 'gehen' : 'geht'} beim Führungswechsel.` : ''}`;
   log(next, text);
   return { state: next, success: true, text };
 }

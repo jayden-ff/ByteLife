@@ -2,6 +2,7 @@ import { Rng, type GameState } from '../core';
 import { businessDef, businessLog, currentBusiness, localFactors, staffWage, type Business, type KeyPerson, type RoleDef, type RoleId } from './business';
 import type { LifeContent } from './types';
 import { clamp, clone, formatMoney, life } from './util';
+import { tr } from '../i18n';
 
 /*
  * Personal: Angestellte (als Zahl) und Schlüsselpersonen (mit Namen, Können, Gehalt und Loyalität).
@@ -13,12 +14,12 @@ import { clamp, clone, formatMoney, life } from './util';
  */
 
 export const DEFAULT_ROLES: RoleDef[] = [
-  { id: 'technik', name: 'Technik und Produkt', emoji: '🛠️', effect: 'Qualität steigt schneller.', pay: 1.6 },
-  { id: 'vertrieb', name: 'Vertrieb', emoji: '🤝', effect: 'Mehr Nachfrage.', pay: 1.5 },
-  { id: 'marketing', name: 'Marketing', emoji: '📣', effect: 'Werbung wirkt stärker.', pay: 1.4 },
-  { id: 'finanzen', name: 'Finanzen', emoji: '📊', effect: 'Weniger Kosten, bessere Kredite.', pay: 1.6 },
-  { id: 'betrieb', name: 'Betrieb und Personal', emoji: '🧩', effect: 'Bessere Stimmung.', pay: 1.4 },
-  { id: 'ceo', name: 'Geschäftsführung', emoji: '🎩', effect: 'Führt die Firma für dich.', pay: 2.4 },
+  { id: 'technik', name: tr`Technik und Produkt`, emoji: '🛠️', effect: tr`Qualität steigt schneller.`, pay: 1.6 },
+  { id: 'vertrieb', name: tr`Vertrieb`, emoji: '🤝', effect: tr`Mehr Nachfrage.`, pay: 1.5 },
+  { id: 'marketing', name: tr`Marketing`, emoji: '📣', effect: tr`Werbung wirkt stärker.`, pay: 1.4 },
+  { id: 'finanzen', name: tr`Finanzen`, emoji: '📊', effect: tr`Weniger Kosten, bessere Kredite.`, pay: 1.6 },
+  { id: 'betrieb', name: tr`Betrieb und Personal`, emoji: '🧩', effect: tr`Bessere Stimmung.`, pay: 1.4 },
+  { id: 'ceo', name: tr`Geschäftsführung`, emoji: '🎩', effect: tr`Führt die Firma für dich.`, pay: 2.4 },
 ];
 
 export function roles(content: LifeContent): RoleDef[] {
@@ -54,26 +55,26 @@ export function staffQuote(state: GameState, content: LifeContent, delta: number
   const { kw } = localFactors(state);
   const wage = Math.round(staffWage(def, b, kw));
   const cost = Math.round(Math.abs(delta) * wage * (delta > 0 ? 0.15 : 0.3));
-  if (delta < 0 && b.staff + delta < 0) return { cost, wage, enabled: false, reason: 'So viele Leute hast du nicht.' };
-  if (cost > b.cash) return { cost, wage, enabled: false, reason: `Die Firmenkasse reicht nicht (${formatMoney(cost, state)}).` };
+  if (delta < 0 && b.staff + delta < 0) return { cost, wage, enabled: false, reason: tr`So viele Leute hast du nicht.` };
+  if (cost > b.cash) return { cost, wage, enabled: false, reason: tr`Die Firmenkasse reicht nicht (${formatMoney(cost, state)}).` };
   return { cost, wage, enabled: delta !== 0 };
 }
 
 /** Leute einstellen (delta > 0) oder kündigen (delta < 0). Schaltet "Personal automatisch" ab. */
 export function changeStaff(state: GameState, content: LifeContent, delta: number) {
   const q = staffQuote(state, content, delta);
-  if (!q.enabled) return { state, success: false, text: q.reason ?? 'Nicht möglich.' };
+  if (!q.enabled) return { state, success: false, text: q.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   const b = currentBusiness(next)!;
   b.cash -= q.cost;
   b.staff += delta;
   b.plan.autoStaff = false;
   let text: string;
-  if (delta > 0) text = `🧑‍💼 ${delta === 1 ? 'Eine neue Kraft' : `${delta} neue Leute`} bei ${b.name}. Einarbeitung: ${formatMoney(q.cost, next)}.`;
+  if (delta > 0) text = tr`🧑‍💼 ${delta === 1 ? tr`Eine neue Kraft` : tr`${delta} neue Leute`} bei ${b.name}. Einarbeitung: ${formatMoney(q.cost, next)}.`;
   else {
     const share = -delta / Math.max(1, b.staff - delta);
     b.morale = clamp(b.morale - Math.round(4 + share * 30), 0, 100);
-    text = `📦 ${-delta === 1 ? 'Eine Kündigung' : `${-delta} Kündigungen`} bei ${b.name}. Abfindungen: ${formatMoney(q.cost, next)}. Die Stimmung leidet.`;
+    text = tr`📦 ${-delta === 1 ? tr`Eine Kündigung` : tr`${-delta} Kündigungen`} bei ${b.name}. Abfindungen: ${formatMoney(q.cost, next)}. Die Stimmung leidet.`;
   }
   businessLog(next, b, text);
   return { state: next, success: true, text };
@@ -92,12 +93,12 @@ export interface Candidate {
 }
 
 const NOTES: Record<RoleId, string[]> = {
-  technik: ['Hat schon zwei Produkte gebaut.', 'Kommt aus einem Konzern und will etwas bewegen.', 'Tüftelt nachts an eigenen Projekten.', 'Frisch von der Uni, sehr schnell.'],
-  vertrieb: ['Kennt die halbe Branche persönlich.', 'Hat jede Verkaufsprämie abgeräumt.', 'Ruhig, aber hartnäckig.', 'Spricht vier Sprachen.'],
-  marketing: ['Hat eine Kampagne viral gemacht.', 'Denkt in Bildern und Zahlen.', 'Kommt aus einer großen Agentur.', 'Lebt im Netz.'],
-  finanzen: ['War vorher bei einer Bank.', 'Liebt Tabellen mehr als Urlaub.', 'Hat zwei Firmen durch Krisen gebracht.', 'Spricht fließend Investor.'],
-  betrieb: ['Bringt Ruhe in jedes Chaos.', 'Kennt jedes Problem, bevor es passiert.', 'Alle Teams mochten sie bisher.', 'Organisiert alles mit Listen.'],
-  ceo: ['Hat schon eine Firma an die Börse gebracht.', 'Sanierer mit eisernen Nerven.', 'War Geschäftsführer im Mittelstand.', 'Kommt von einem großen Konkurrenten.'],
+  technik: [tr`Hat schon zwei Produkte gebaut.`, tr`Kommt aus einem Konzern und will etwas bewegen.`, tr`Tüftelt nachts an eigenen Projekten.`, tr`Frisch von der Uni, sehr schnell.`],
+  vertrieb: [tr`Kennt die halbe Branche persönlich.`, tr`Hat jede Verkaufsprämie abgeräumt.`, tr`Ruhig, aber hartnäckig.`, tr`Spricht vier Sprachen.`],
+  marketing: [tr`Hat eine Kampagne viral gemacht.`, tr`Denkt in Bildern und Zahlen.`, tr`Kommt aus einer großen Agentur.`, tr`Lebt im Netz.`],
+  finanzen: [tr`War vorher bei einer Bank.`, tr`Liebt Tabellen mehr als Urlaub.`, tr`Hat zwei Firmen durch Krisen gebracht.`, tr`Spricht fließend Investor.`],
+  betrieb: [tr`Bringt Ruhe in jedes Chaos.`, tr`Kennt jedes Problem, bevor es passiert.`, tr`Alle Teams mochten sie bisher.`, tr`Organisiert alles mit Listen.`],
+  ceo: [tr`Hat schon eine Firma an die Börse gebracht.`, tr`Sanierer mit eisernen Nerven.`, tr`War Geschäftsführer im Mittelstand.`, tr`Kommt von einem großen Konkurrenten.`],
 };
 
 function pickName(content: LifeContent, rng: Rng): string {
@@ -125,12 +126,12 @@ export function candidates(state: GameState, content: LifeContent, role: RoleId)
 
 export function hireKeyPerson(state: GameState, content: LifeContent, role: RoleId, index: number) {
   const { b } = need(state, content);
-  if (b.team.some((p) => p.role === role)) return { state, success: false, text: 'Die Rolle ist schon besetzt.' };
-  if (life(state).actionsThisYear.includes(`team:${role}`)) return { state, success: false, text: 'Dieses Jahr schon gesucht.' };
+  if (b.team.some((p) => p.role === role)) return { state, success: false, text: tr`Die Rolle ist schon besetzt.` };
+  if (life(state).actionsThisYear.includes(`team:${role}`)) return { state, success: false, text: tr`Dieses Jahr schon gesucht.` };
   const c = candidates(state, content, role)[index];
   if (!c) throw new Error('Diesen Kandidaten gibt es nicht.');
   const fee = Math.round(c.salary * 0.2);
-  if (b.cash < fee) return { state, success: false, text: `Die Firmenkasse reicht nicht für die Suche (${formatMoney(fee, state)}).` };
+  if (b.cash < fee) return { state, success: false, text: tr`Die Firmenkasse reicht nicht für die Suche (${formatMoney(fee, state)}).` };
   const next = clone(state);
   const nb = currentBusiness(next)!;
   life(next).actionsThisYear.push(`team:${role}`);
@@ -139,7 +140,7 @@ export function hireKeyPerson(state: GameState, content: LifeContent, role: Role
   const person: KeyPerson = { id: `k${nb.nextId}`, role, name: c.name, skill: c.skill, salary: c.salary, loyalty: 65, sinceAge: next.character.age };
   nb.team.push(person);
   const r = roleDef(content, role);
-  const text = `${r.emoji} ${c.name} übernimmt ${r.name} bei ${nb.name}. Gehalt ${formatMoney(c.salary, next)} im Jahr.`;
+  const text = tr`${r.emoji} ${c.name} übernimmt ${r.name} bei ${nb.name}. Gehalt ${formatMoney(c.salary, next)} im Jahr.`;
   businessLog(next, nb, text);
   return { state: next, success: true, text };
 }
@@ -154,7 +155,7 @@ export function fireKeyPerson(state: GameState, content: LifeContent, id: string
   nb.cash -= severance;
   nb.team = nb.team.filter((x) => x.id !== id);
   nb.morale = clamp(nb.morale - 5, 0, 100);
-  const text = `🚪 Du trennst dich von ${p.name}. Abfindung ${formatMoney(severance, next)}.`;
+  const text = tr`🚪 Du trennst dich von ${p.name}. Abfindung ${formatMoney(severance, next)}.`;
   businessLog(next, nb, text);
   return { state: next, success: true, text };
 }
@@ -164,12 +165,12 @@ export function giveEquity(state: GameState, content: LifeContent, id: string, s
   const { b } = need(state, content);
   const p = b.team.find((x) => x.id === id);
   if (!p) throw new Error('Diese Person gibt es nicht.');
-  if (b.ownership <= share + 0.05) return { state, success: false, text: 'Du hast kaum noch Anteile.' };
+  if (b.ownership <= share + 0.05) return { state, success: false, text: tr`Du hast kaum noch Anteile.` };
   const next = clone(state);
   const nb = currentBusiness(next)!;
   const np = nb.team.find((x) => x.id === id)!;
   applyEquity(nb, np, share);
-  const text = `📜 ${np.name} bekommt ${Math.round(share * 100)} % der Firma. „Jetzt ist es auch meine Firma.“`;
+  const text = tr`📜 ${np.name} bekommt ${Math.round(share * 100)} % der Firma. „Jetzt ist es auch meine Firma.“`;
   businessLog(next, nb, text);
   return { state: next, success: true, text };
 }
@@ -191,7 +192,7 @@ export function yearTeam(state: GameState, content: LifeContent, b: Business, rn
     if (p.loyalty < 35 && rng.chance(0.35)) {
       b.team = b.team.filter((x) => x.id !== p.id);
       const r = roleDef(content, p.role);
-      businessLog(state, b, `👋 ${p.name} (${r.name}) kündigt und geht zur Konkurrenz.`, age);
+      businessLog(state, b, tr`👋 ${p.name} (${r.name}) kündigt und geht zur Konkurrenz.`, age);
       // Anteile kauft die Firma zum Buchwert zurück; sie gehen anteilig an dich.
       if (p.equity) b.ownership = Math.min(1, b.ownership + p.equity);
     }

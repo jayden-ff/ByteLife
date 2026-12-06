@@ -23,6 +23,7 @@ import {
   type WorldState,
 } from '../world';
 import type { EducationLevel, LifeData } from './types';
+import { tr } from '../i18n';
 
 /*
  * Bildungsweg je Land: Schulformen, Abschlüsse, Ausbildung und Hochschulen.
@@ -129,15 +130,15 @@ export function checkRequirements(state: GameState, req: Requirements | undefine
   if (!req) return null;
   const ch = state.character;
   const w = world(state);
-  if (req.minAge !== undefined && ch.age < req.minAge) return `Ab ${req.minAge} Jahren.`;
-  if (req.maxAge !== undefined && ch.age > req.maxAge) return `Nur bis ${req.maxAge} Jahre.`;
-  if (req.noneOf?.some((q) => hasQualification(state, q, data))) return 'Diesen Abschluss hast du schon.';
+  if (req.minAge !== undefined && ch.age < req.minAge) return tr`Ab ${req.minAge} Jahren.`;
+  if (req.maxAge !== undefined && ch.age > req.maxAge) return tr`Nur bis ${req.maxAge} Jahre.`;
+  if (req.noneOf?.some((q) => hasQualification(state, q, data))) return tr`Diesen Abschluss hast du schon.`;
   if (req.anyOf && !req.anyOf.some((q) => hasQualification(state, q, data))) {
-    return `Braucht ${req.anyOf.map((q) => qualificationName(q, w.countryId, data)).join(' oder ')}.`;
+    return tr`Braucht ${req.anyOf.map((q) => qualificationName(q, w.countryId, data)).join(' oder ')}.`;
   }
-  if (req.minGrades !== undefined && grades < req.minGrades) return `Note ${gradeFor(state, req.minGrades, data)} oder besser nötig.`;
+  if (req.minGrades !== undefined && grades < req.minGrades) return tr`Note ${gradeFor(state, req.minGrades, data)} oder besser nötig.`;
   for (const [key, range] of Object.entries(req.stats ?? {}) as [StatKey, { min?: number; max?: number }][]) {
-    if (range.min !== undefined && ch.stats[key] < range.min) return 'Körperliche Eignung fehlt.';
+    if (range.min !== undefined && ch.stats[key] < range.min) return tr`Körperliche Eignung fehlt.`;
   }
   return null;
 }
@@ -163,9 +164,9 @@ function enroll(state: GameState, stage: StageDef, details: Partial<NonNullable<
   w.enrollment = { stageId: stage.id, yearsDone: 0, years: details.years ?? stageYears(state, stage, data), ...details };
   l.stage = { id: stage.id, yearsDone: 0 };
   setFlag(state, STAGE_FLAGS[stage.kind], true);
-  const where = details.universityId ? ` an der ${universityName(details.universityId, data)}` : '';
+  const where = details.universityId ? tr` an der ${universityName(details.universityId, data)}` : '';
   const what = details.field ? ` (${fieldName(details.field, data)})` : details.vocationId ? ` als ${vocation(details.vocationId, data).name}` : '';
-  log(state, `Du beginnst: ${stage.name}${what}${where}.`);
+  log(state, tr`Du beginnst: ${stage.name}${what}${where}.`);
 }
 
 function leaveStage(state: GameState, stage: StageDef) {
@@ -182,7 +183,7 @@ function partialGrant(state: GameState, stage: StageDef, data: WorldData) {
   const rule = stage.partial?.find((p) => (p.minClass === undefined || w.schoolYears >= p.minClass) && (p.minYears === undefined || done >= p.minYears));
   if (rule && !hasQualification(state, rule.grants, data)) {
     grantQualification(state, rule.grants, { grade: lifeData(state).grades }, data);
-    log(state, `Du gehst mit ${qualificationName(rule.grants, w.countryId, data)}.`);
+    log(state, tr`Du gehst mit ${qualificationName(rule.grants, w.countryId, data)}.`);
   }
 }
 
@@ -193,10 +194,10 @@ function writeTest(state: GameState, test: string, rng: Rng) {
   const w = world(state);
   if (test === 'sat') {
     w.tests.sat = Math.round((400 + 1200 * share) / 10) * 10;
-    log(state, `SAT geschrieben: ${w.tests.sat} Punkte.`);
+    log(state, tr`SAT geschrieben: ${w.tests.sat} Punkte.`);
   } else {
     w.tests[test] = Math.round(share * 100);
-    log(state, `${test.toUpperCase()} geschrieben: besser als ${w.tests[test]} % der Prüflinge.`);
+    log(state, tr`${test.toUpperCase()} geschrieben: besser als ${w.tests[test]} % der Prüflinge.`);
   }
 }
 
@@ -214,10 +215,10 @@ function finishStage(state: GameState, rng: Rng, data: WorldData) {
     const extra = { grade: l.grades, institutionId: e.universityId, field: e.field ?? e.vocationId };
     grantQualification(state, grants, extra, data);
     for (const q of stage.alsoGrants ?? []) grantQualification(state, q, { grade: l.grades }, data);
-    log(state, `Abschluss geschafft: ${qualificationName(grants, country, data)} (Note ${gradeFor(state, l.grades, data)}).`);
+    log(state, tr`Abschluss geschafft: ${qualificationName(grants, country, data)} (Note ${gradeFor(state, l.grades, data)}).`);
     addStat(state, 'happiness', stage.kind === 'school' ? 4 : 8);
   } else if (grants) {
-    log(state, `Abschlussprüfung nicht bestanden: ${stage.name}.`);
+    log(state, tr`Abschlussprüfung nicht bestanden: ${stage.name}.`);
     addStat(state, 'happiness', -8);
     partialGrant(state, stage, data);
   } else {
@@ -288,7 +289,7 @@ export function leaveEducation(state: GameState, data: WorldData = WORLD): GameS
   partialGrant(next, stage, data);
   leaveStage(next, stage);
   addStat(next, 'happiness', -3);
-  log(next, `Du hast abgebrochen: ${stage.name}.`);
+  log(next, tr`Du hast abgebrochen: ${stage.name}.`);
   return next;
 }
 
@@ -317,16 +318,16 @@ export function educationOptions(state: GameState, data: WorldData = WORLD): Edu
     .map((stage) => {
       const years = stage.pick === 'university' ? (stage.years ?? 0) : stageYears(state, stage, data);
       let reason: string | null = null;
-      if (!state.character.alive) reason = 'Die Figur lebt nicht mehr.';
-      else if (w.enrollment) reason = 'Du bist schon in einer Ausbildung.';
-      else if (working && !stage.parallelWork) reason = 'Erst den Job kündigen.';
+      if (!state.character.alive) reason = tr`Die Figur lebt nicht mehr.`;
+      else if (w.enrollment) reason = tr`Du bist schon in einer Ausbildung.`;
+      else if (working && !stage.parallelWork) reason = tr`Erst den Job kündigen.`;
       else reason = checkRequirements(state, stage.requires, admissionGrade(state, stage, data), data);
-      if (!reason && stage.pick === 'vocation' && !vocationOptions(state, data).some((v) => v.eligible)) reason = 'Kein Ausbildungsberuf passt.';
-      if (!reason && stage.pick === 'university' && !fieldOptions(state, stage.id, data).some((f) => f.eligible)) reason = 'Keine Hochschule nimmt dich mit dieser Note.';
-      const parts = [years ? `${years} Jahre` : 'je nach Fach'];
-      if (stage.wage) parts.push(`${formatLocalMoney(state, localWage(state, stage.wage, data), data)} brutto/Jahr`);
-      if (stage.cost) parts.push(`kostet ${formatLocalMoney(state, localPrice(state, stage.cost, 'goods', data), data)}/Jahr`);
-      if (stage.parallelWork) parts.push('neben dem Job');
+      if (!reason && stage.pick === 'vocation' && !vocationOptions(state, data).some((v) => v.eligible)) reason = tr`Kein Ausbildungsberuf passt.`;
+      if (!reason && stage.pick === 'university' && !fieldOptions(state, stage.id, data).some((f) => f.eligible)) reason = tr`Keine Hochschule nimmt dich mit dieser Note.`;
+      const parts = [years ? tr`${years} Jahre` : tr`je nach Fach`];
+      if (stage.wage) parts.push(tr`${formatLocalMoney(state, localWage(state, stage.wage, data), data)} brutto/Jahr`);
+      if (stage.cost) parts.push(tr`kostet ${formatLocalMoney(state, localPrice(state, stage.cost, 'goods', data), data)}/Jahr`);
+      if (stage.parallelWork) parts.push(tr`neben dem Job`);
       const redundant = !!stage.requires?.noneOf?.some((q) => hasQualification(state, q, data));
       return { stage, eligible: !reason, reason: reason ?? undefined, years, hint: parts.join(' · '), redundant };
     })
@@ -437,7 +438,7 @@ function acceptsEntry(state: GameState, stage: StageDef, u: UniversityDef, data:
   const accepts = data.universityKinds[u.kind]?.accepts ?? ['hochschulreife', 'meister'];
   const nl = world(state).countryId === 'NL' && u.kind === 'fh';
   if (accepts.some((q) => hasQualification(state, q, data)) || (nl && hasQualification(state, 'ausbildung', data))) return null;
-  return `Braucht ${accepts.map((q) => qualificationName(q, world(state).countryId, data)).join(' oder ')}.`;
+  return tr`Braucht ${accepts.map((q) => qualificationName(q, world(state).countryId, data)).join(' oder ')}.`;
 }
 
 /** Studiengebühr pro Jahr für diese Figur (US: in-state/out-of-state, Schottland: gebührenfrei für Schotten). */
@@ -487,7 +488,7 @@ export function universityOptions(state: GameState, stageId: string, fieldId: st
       const entry = acceptsEntry(state, stage, u, data);
       const applied = w.applicationsThisYear.includes(u.id);
       const chance = entry ? 0 : admissionChance(state, stage, u, fieldId, data);
-      const reason = entry ?? (applied ? 'Dieses Jahr schon beworben.' : chance === 0 ? `Note ${gradeFor(state, required, data)} oder besser nötig.` : undefined);
+      const reason = entry ?? (applied ? tr`Dieses Jahr schon beworben.` : chance === 0 ? tr`Note ${gradeFor(state, required, data)} oder besser nötig.` : undefined);
       const { years, degree } = programYears(state, stage, u, f, data);
       return {
         university: u,
@@ -526,10 +527,10 @@ export interface EducationResult {
 export function applyToUniversity(state: GameState, stageId: string, universityId: string, fieldId: string, data: WorldData = WORLD): EducationResult {
   const stage = getStage(state, stageId, data);
   const blocked = educationOptions(state, data).find((o) => o.stage.id === stageId);
-  if (!blocked?.eligible) return { state, success: false, text: blocked?.reason ?? 'Gerade nicht möglich.' };
+  if (!blocked?.eligible) return { state, success: false, text: blocked?.reason ?? tr`Gerade nicht möglich.` };
   const option = universityOptions(state, stageId, fieldId, data).find((o) => o.university.id === universityId);
-  if (!option) return { state, success: false, text: 'Diese Hochschule bietet das Fach nicht an.' };
-  if (!option.eligible) return { state, success: false, text: option.reason ?? 'Gerade nicht möglich.' };
+  if (!option) return { state, success: false, text: tr`Diese Hochschule bietet das Fach nicht an.` };
+  if (!option.eligible) return { state, success: false, text: option.reason ?? tr`Gerade nicht möglich.` };
 
   const next = structuredClone(state);
   const w = world(next);
@@ -538,7 +539,7 @@ export function applyToUniversity(state: GameState, stageId: string, universityI
   const u = option.university;
   const admitted = withRng(next, (rng) => rng.chance(option.chance));
   if (!admitted) {
-    const text = `Absage von der ${u.name}.`;
+    const text = tr`Absage von der ${u.name}.`;
     log(next, text);
     return { state: next, success: false, text };
   }
@@ -546,8 +547,8 @@ export function applyToUniversity(state: GameState, stageId: string, universityI
   const tuition = Math.round(option.tuition * (1 - aid));
   if (l.decision === 'nachDerSchule') l.decision = null;
   enroll(next, stage, { universityId, field: fieldId, years: option.years, degree: option.degree, tuition, aid }, data);
-  const aidText = aid > 0 ? ` Stipendium: ${Math.round(aid * 100)} % der Gebühren.` : '';
-  const text = `Zusage von der ${u.name}!${aidText}`;
+  const aidText = aid > 0 ? tr` Stipendium: ${Math.round(aid * 100)} % der Gebühren.` : '';
+  const text = tr`Zusage von der ${u.name}!${aidText}`;
   log(next, text);
   addStat(next, 'happiness', 6);
   return { state: next, success: true, text };
@@ -569,18 +570,18 @@ function scholarship(tuition: number, grades: number, u: UniversityDef, rng: Rng
 export function startEducation(state: GameState, stageId: string, vocationId?: string, data: WorldData = WORLD): EducationResult {
   const option = educationOptions(state, data).find((o) => o.stage.id === stageId);
   if (!option) throw new Error(`Bildungsweg "${stageId}" gibt es hier nicht.`);
-  if (!option.eligible) return { state, success: false, text: option.reason ?? 'Gerade nicht möglich.' };
+  if (!option.eligible) return { state, success: false, text: option.reason ?? tr`Gerade nicht möglich.` };
   if (option.stage.pick === 'university') throw new Error('Für ein Studium bitte applyToUniversity nutzen.');
   if (option.stage.pick === 'vocation') {
     const v = vocationOptions(state, data).find((x) => x.vocation.id === vocationId);
     if (!v) throw new Error('Bitte einen Ausbildungsberuf wählen.');
-    if (!v.eligible) return { state, success: false, text: v.reason ?? 'Gerade nicht möglich.' };
+    if (!v.eligible) return { state, success: false, text: v.reason ?? tr`Gerade nicht möglich.` };
   }
   const next = structuredClone(state);
   const l = lifeData(next);
   if (l.decision === 'nachDerSchule') l.decision = null;
   enroll(next, option.stage, vocationId ? { vocationId } : {}, data);
-  return { state: next, success: true, text: `Du beginnst: ${option.stage.name}.` };
+  return { state: next, success: true, text: tr`Du beginnst: ${option.stage.name}.` };
 }
 
 /** Nach der Schule direkt arbeiten. */
@@ -589,7 +590,7 @@ export function skipEducation(state: GameState): GameState {
   const l = lifeData(next);
   if (l.decision !== 'nachDerSchule') throw new Error('Gerade steht keine Entscheidung nach der Schule an.');
   l.decision = null;
-  log(next, 'Du willst direkt Geld verdienen.');
+  log(next, tr`Du willst direkt Geld verdienen.`);
   return next;
 }
 
@@ -599,5 +600,5 @@ export function enrollmentLabel(state: GameState, data: WorldData = WORLD): { em
   if (!cur) return null;
   const { enrollment: e, stage } = cur;
   const parts = [e.field ? fieldName(e.field, data) : e.vocationId ? vocation(e.vocationId, data).name : null, e.universityId ? university(e.universityId, data).short : null].filter(Boolean);
-  return { emoji: stage.emoji, title: `${stage.name}, ${e.yearsDone + 1}. Jahr`, sub: parts.length ? parts.join(' · ') : undefined };
+  return { emoji: stage.emoji, title: tr`${stage.name}, ${e.yearsDone + 1}. Jahr`, sub: parts.length ? parts.join(' · ') : undefined };
 }
