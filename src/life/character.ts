@@ -37,6 +37,8 @@ export const EYE_COLORS: Appearance['eyes'][] = ['braun', 'blau', 'grün', 'grau
 const HEIGHT: Record<string, [number, number]> = {
   DE: [166, 180], AT: [166, 179], CH: [165, 178], US: [163, 177], GB: [164, 178], FR: [164, 176],
   IT: [163, 177], ES: [163, 176], NL: [170, 183], PL: [165, 179], TR: [161, 175],
+  CA: [164, 178], MX: [157, 170], BR: [160, 173], AR: [160, 174], JP: [158, 171], KR: [163, 175],
+  CN: [161, 173], IN: [153, 166], AE: [158, 171], ZA: [159, 167], NG: [157, 168], AU: [165, 179],
 };
 
 /** Polnische Nachnamen auf -ski/-cki/-dzki werden für Frauen zu -ska/-cka/-dzka. */

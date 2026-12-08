@@ -79,5 +79,5 @@ export function yearHeadhunter(state: GameState, content: LifeContent, rng: Rng,
   const who = rng.pick([tr`Eine Headhunterin`, tr`Ein Headhunter`, tr`Eine Personalberatung`]);
   const offer = makeJobOffer(state, content, rng, { sector: pick.sector, levelUp, salaryMul: 1.05, from: who, beat: !!life(state).job });
   if (!offer) return;
-  log(state, tr`📞 ${who} meldet sich: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. „Mit Ihrer Erfahrung in der Branche sind Sie genau richtig.“${life(state).job ? tr` Das wären ${Math.round((offer.salary / life(state).job!.salary - 1) * 100)} % mehr als jetzt.` : ''}`, age);
+  log(state, tr`📞 ${who} meldet sich: ${offer.title}${offer.employer ? tr` bei ${offer.employer}` : ''}. „Mit Ihrer Erfahrung in der Branche sind Sie genau richtig.“${life(state).job ? tr` Das wären ${Math.round((offer.salary / life(state).job!.salary - 1) * 100)} % mehr als jetzt.` : ''}`, age);
 }

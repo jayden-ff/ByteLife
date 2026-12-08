@@ -188,6 +188,10 @@ function partialGrant(state: GameState, stage: StageDef, data: WorldData) {
 }
 
 /** Abschlussprüfung (SAT in den USA, YKS in der Türkei): Wert 0 bis 100 bzw. SAT 400 bis 1600. */
+/** Zentrale Aufnahmeprüfungen, die stärker zählen als die Schulnote (Türkei, China, Korea, Japan, Brasilien, Indien, VAE, Nigeria). */
+const CENTRAL_EXAMS = ['yks', 'gaokao', 'suneung', 'kyotsu', 'enem', 'cuet', 'emsat', 'jamb'];
+const EXAM_NAMES: Record<string, string> = { yks: 'YKS', gaokao: 'Gaokao', suneung: 'Suneung', kyotsu: 'Kyōtsū-Test', enem: 'ENEM', cuet: 'CUET', emsat: 'EmSAT', jamb: 'JAMB (UTME)' };
+
 function writeTest(state: GameState, test: string, rng: Rng) {
   const l = lifeData(state);
   const share = Math.max(0, Math.min(1, 0.55 * (l.grades / 100) + 0.45 * (state.character.stats.smarts / 100) + (rng.next() - 0.5) * 0.16));
@@ -197,7 +201,7 @@ function writeTest(state: GameState, test: string, rng: Rng) {
     log(state, tr`SAT geschrieben: ${w.tests.sat} Punkte.`);
   } else {
     w.tests[test] = Math.round(share * 100);
-    log(state, tr`${test.toUpperCase()} geschrieben: besser als ${w.tests[test]} % der Prüflinge.`);
+    log(state, tr`${EXAM_NAMES[test] ?? test.toUpperCase()} geschrieben: besser als ${w.tests[test]} % der Prüflinge.`);
   }
 }
 
@@ -341,8 +345,9 @@ export function admissionGrade(state: GameState, stage: StageDef, data: WorldDat
   const relevant = new Set(stage.requires?.anyOf ?? []);
   const records = w.qualifications.filter((r) => relevant.has(r.id) || (getQualification(r.id, data).groups ?? []).some((g) => relevant.has(g)));
   let grade = records.length ? Math.max(...records.map((r) => r.grade ?? l.grades)) : l.grades;
-  // Türkei: Die Hochschulzulassung hängt vor allem an der zentralen Prüfung YKS.
-  if (stage.pick === 'university' && stage.degree === 'bachelor' && w.tests.yks !== undefined) grade = 0.4 * grade + 0.6 * w.tests.yks;
+  // Türkei, China, Korea …: Die Hochschulzulassung hängt vor allem an der zentralen Prüfung (YKS, Gaokao, Suneung …).
+  const exam = CENTRAL_EXAMS.find((t) => w.tests[t] !== undefined);
+  if (stage.pick === 'university' && stage.degree === 'bachelor' && exam) grade = 0.4 * grade + 0.6 * w.tests[exam]!;
   // USA: Mit Associate Degree vom Community College ist der Wechsel an eine Uni leichter.
   if (stage.degree === 'bachelor' && hasQualification(state, 'associate', data)) grade = Math.min(100, grade + 8);
   return grade;

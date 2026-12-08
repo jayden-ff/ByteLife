@@ -132,7 +132,14 @@ export function formatGrade(grades: number, scale: string): string {
     case 'pl':
       return `${Math.round(g)} %`;
     case 'tr':
+    case 'hundred':
       return `${Math.round(g)}/100`;
+    case 'pct':
+      return `${Math.round(g)} %`;
+    case 'dec':
+      return comma(g / 10);
+    case 'jp':
+      return `${Math.min(5, Math.max(1, Math.round(1 + g / 25)))}/5`;
     default:
       return String(Math.round(g));
   }

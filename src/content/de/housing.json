@@ -26,7 +26,7 @@
     { "id": "f40", "label": "40 % Eigenkapital", "down": 0.4, "spread": -0.003, "years": 20 },
     { "id": "bar", "label": "Bar bezahlen", "down": 1, "spread": 0, "years": 0 }
   ],
-  "rateAdjust": { "CH": -0.015, "US": 0.025, "GB": 0.012, "PL": 0.02, "TR": 0.04, "NL": 0.002, "IT": 0.003, "ES": 0.002 },
+  "rateAdjust": { "CH": -0.015, "US": 0.025, "GB": 0.012, "PL": 0.02, "TR": 0.04, "NL": 0.002, "IT": 0.003, "ES": 0.002, "CA": 0.005, "MX": 0.07, "BR": 0.09, "AR": 0.12, "JP": -0.02, "KR": 0.005, "CN": -0.005, "IN": 0.04, "AE": 0.01, "ZA": 0.06, "NG": 0.15, "AU": 0.015 },
   "fixedYears": 10,
   "purchaseCosts": 0.08,
   "saleCosts": 0.06,
@@ -35,7 +35,7 @@
   "speculationTax": 0.25,
   "insurance": 0.0012,
   "deductible": 1000,
-  "propertyTax": { "DE": 0.002, "AT": 0.001, "CH": 0.003, "US": 0.011, "GB": 0.005, "FR": 0.008, "IT": 0.004, "ES": 0.005, "NL": 0.0015, "PL": 0.001, "TR": 0.002 },
+  "propertyTax": { "DE": 0.002, "AT": 0.001, "CH": 0.003, "US": 0.011, "GB": 0.005, "FR": 0.008, "IT": 0.004, "ES": 0.005, "NL": 0.0015, "PL": 0.001, "TR": 0.002, "CA": 0.01, "MX": 0.001, "BR": 0.006, "AR": 0.005, "JP": 0.014, "KR": 0.003, "CN": 0.0, "IN": 0.002, "AE": 0.0, "ZA": 0.008, "NG": 0.002, "AU": 0.004 },
   "renovations": [
     { "id": "maler", "name": "Streichen und Böden", "emoji": "🎨", "perSqm": 60, "condition": 10, "value": 0.7, "happiness": 1, "self": true, "rent": 0.02, "desc": "Frische Wände, neue Böden." },
     { "id": "bad", "name": "Bad sanieren", "emoji": "🛁", "fixed": 18000, "condition": 12, "value": 0.85, "happiness": 2, "self": false, "rent": 0.04, "desc": "Fliesen, Dusche, Leitungen." },
@@ -79,17 +79,35 @@
     "es": { "name": "Spanisch", "emoji": "🇪🇸" },
     "nl": { "name": "Niederländisch", "emoji": "🇳🇱" },
     "pl": { "name": "Polnisch", "emoji": "🇵🇱" },
-    "tr": { "name": "Türkisch", "emoji": "🇹🇷" }
+    "tr": { "name": "Türkisch", "emoji": "🇹🇷" },
+    "pt": { "name": "Portugiesisch", "emoji": "🇧🇷" },
+    "ja": { "name": "Japanisch", "emoji": "🇯🇵" },
+    "ko": { "name": "Koreanisch", "emoji": "🇰🇷" },
+    "zh": { "name": "Chinesisch", "emoji": "🇨🇳" },
+    "hi": { "name": "Hindi", "emoji": "🇮🇳" },
+    "ar": { "name": "Arabisch", "emoji": "🇦🇪" }
   },
-  "countryLanguage": { "DE": "de", "AT": "de", "CH": "de", "US": "en", "GB": "en", "FR": "fr", "IT": "it", "ES": "es", "NL": "nl", "PL": "pl", "TR": "tr" },
-  "englishFriendly": ["NL"],
+  "countryLanguage": { "DE": "de", "AT": "de", "CH": "de", "US": "en", "GB": "en", "FR": "fr", "IT": "it", "ES": "es", "NL": "nl", "PL": "pl", "TR": "tr", "CA": "en", "MX": "es", "BR": "pt", "AR": "es", "JP": "ja", "KR": "ko", "CN": "zh", "IN": "hi", "AE": "ar", "ZA": "en", "NG": "en", "AU": "en" },
+  "englishFriendly": ["NL", "IN", "AE"],
   "freeMovement": ["DE", "AT", "CH", "FR", "IT", "ES", "NL", "PL"],
   "visa": {
     "US": { "base": 0.06, "degree": 0.3, "master": 0.15, "wealth": 0.25, "language": 0.05, "desc": "Green-Card-Lotterie oder Arbeitsvisum mit Studium" },
     "GB": { "base": 0.12, "degree": 0.35, "master": 0.1, "wealth": 0.2, "language": 0.1, "desc": "Punktesystem: Abschluss, Englisch, Einkommen" },
     "CH": { "base": 0.1, "degree": 0.35, "master": 0.1, "wealth": 0.25, "language": 0.05, "desc": "Kontingente für Fachkräfte aus Drittstaaten" },
     "TR": { "base": 0.6, "degree": 0.15, "master": 0.05, "wealth": 0.15, "language": 0.05, "desc": "Aufenthaltserlaubnis ist meist Formsache" },
-    "EU": { "base": 0.18, "degree": 0.3, "master": 0.1, "wealth": 0.2, "language": 0.1, "desc": "Blaue Karte EU für Fachkräfte" }
+    "EU": { "base": 0.18, "degree": 0.3, "master": 0.1, "wealth": 0.2, "language": 0.1, "desc": "Blaue Karte EU für Fachkräfte" },
+    "CA": { "base": 0.12, "degree": 0.35, "master": 0.1, "wealth": 0.2, "language": 0.1, "desc": "Express Entry: Punkte für Abschluss, Sprache und Alter" },
+    "AU": { "base": 0.12, "degree": 0.35, "master": 0.1, "wealth": 0.2, "language": 0.1, "desc": "Punktesystem für Fachkräfte" },
+    "JP": { "base": 0.08, "degree": 0.3, "master": 0.15, "wealth": 0.2, "language": 0.15, "desc": "Arbeitsvisum mit Jobangebot, Japanisch hilft sehr" },
+    "KR": { "base": 0.08, "degree": 0.3, "master": 0.15, "wealth": 0.2, "language": 0.15, "desc": "E-7-Visum für Fachkräfte" },
+    "CN": { "base": 0.06, "degree": 0.3, "master": 0.15, "wealth": 0.25, "language": 0.1, "desc": "Arbeitserlaubnis nur mit Arbeitgeber und Abschluss" },
+    "AE": { "base": 0.35, "degree": 0.25, "master": 0.05, "wealth": 0.3, "language": 0.0, "desc": "Arbeitsvisum über den Arbeitgeber, Golden Visa für Vermögende" },
+    "MX": { "base": 0.3, "degree": 0.2, "master": 0.05, "wealth": 0.25, "language": 0.1, "desc": "Residencia temporal mit Einkommensnachweis" },
+    "BR": { "base": 0.2, "degree": 0.25, "master": 0.1, "wealth": 0.25, "language": 0.1, "desc": "Arbeitsvisum oder Investorenvisum" },
+    "AR": { "base": 0.35, "degree": 0.2, "master": 0.05, "wealth": 0.2, "language": 0.1, "desc": "Aufenthalt mit Arbeitsvertrag ist meist machbar" },
+    "IN": { "base": 0.15, "degree": 0.3, "master": 0.1, "wealth": 0.2, "language": 0.05, "desc": "Employment Visa mit Mindestgehalt" },
+    "ZA": { "base": 0.15, "degree": 0.3, "master": 0.1, "wealth": 0.2, "language": 0.1, "desc": "Critical-Skills-Visum für gesuchte Berufe" },
+    "NG": { "base": 0.3, "degree": 0.2, "master": 0.05, "wealth": 0.2, "language": 0.05, "desc": "Aufenthalt über den Arbeitgeber (CERPAC)" }
   },
   "citizenshipYears": 8
 }

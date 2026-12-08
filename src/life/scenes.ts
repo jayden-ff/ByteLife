@@ -43,6 +43,8 @@ export interface SceneWhen {
   /** Werte im Szenenkontext, z. B. { "level": { "min": 2 } }. */
   ctx?: Record<string, Range>;
   hasPartner?: boolean;
+  /** Nur in diesen Ländern (Ländercode des Wohnorts). */
+  countries?: string[];
 }
 
 export interface SceneChoiceDef {
@@ -75,6 +77,8 @@ export interface SceneStepDef {
   text: string;
   when?: SceneWhen;
   weight?: number;
+  /** Aus einem größeren Antwort-Pool nur so viele zufällig zeigen (gemischt). */
+  show?: number;
   choices: SceneChoiceDef[];
 }
 
@@ -101,6 +105,8 @@ export interface SceneState {
   result?: { text: string; emoji: string; good: boolean };
   /** Chance beim Start, für den Vergleich in der Anzeige. */
   startChance: number;
+  /** Je Frage die gezogenen Antworten (Index in choices), wenn die Frage einen Pool hat. */
+  picks?: Record<string, number[]>;
 }
 
 export const STAT_ICON: Record<StatKey, string> = { happiness: '😊', smarts: '🧠', looks: '✨', health: '❤️', fitness: '💪' };
@@ -137,6 +143,7 @@ function meets(state: GameState, content: LifeContent, sc: { ctx: Record<string,
   if (w.notFlags && w.notFlags.some((f) => ch.flags.includes(f))) return false;
   if (w.gender && playerGender(state) !== w.gender) return false;
   if (w.hasPartner !== undefined && !!partnerOf(state) !== w.hasPartner) return false;
+  if (w.countries && !w.countries.includes(world.countryId(state))) return false;
   if (w.money !== undefined && ch.money < world.localPrice(state, w.money)) return false;
   for (const [k, r] of Object.entries(w.stats ?? {}) as [StatKey, Range][]) {
     if (r.min !== undefined && ch.stats[k] < r.min) return false;
@@ -168,7 +175,9 @@ function choiceRange(c: SceneChoiceDef): [number, number] {
 }
 
 function visibleChoices(state: GameState, content: LifeContent, sc: SceneState, step: SceneStepDef): SceneChoiceDef[] {
-  return step.choices.filter((c) => meets(state, content, sc, c.when) && (!c.cost || state.character.money >= world.localPrice(state, c.cost)));
+  const picked = sc.picks?.[step.id];
+  const pool = picked ? picked.map((i) => step.choices[i]).filter((c) => !!c) : step.choices;
+  return pool.filter((c) => meets(state, content, sc, c.when) && (!c.cost || state.character.money >= world.localPrice(state, c.cost)));
 }
 
 /** Leistung 0 bis 1. Offene Fragen zählen als Durchschnitt (je Frage 5 Punkte Spanne). */
@@ -201,7 +210,7 @@ const KINDS: Record<string, KindDef> = {
     finish: (state, content, sc, perf, rng) => {
       const job = jobDef(content, String(sc.ctx.jobId));
       const p = KINDS.interview.chance(state, sc, perf);
-      const where = sc.ctx.employer ? ` bei ${sc.ctx.employerEmoji ?? ''} ${sc.ctx.employer}`.replace('  ', ' ') : '';
+      const where = sc.ctx.employer ? tr` bei ${sc.ctx.employerEmoji ?? ''} ${sc.ctx.employer}`.replace('  ', ' ') : '';
       if (!job || !rng.chance(p)) {
         const text = perf < 0.3 ? tr`Absage${where}. Das Gespräch war wohl nichts.` : perf < 0.6 ? tr`Absage${where}. Knapp daneben, sie haben sich für jemand anderen entschieden.` : tr`Absage${where}, obwohl es richtig gut lief. Pech gehabt.`;
         log(state, text);
@@ -381,12 +390,32 @@ export function openScene(state: GameState, content: LifeContent, rng: Rng, kind
     const g = rng.chance(0.5) ? 'f' : 'm';
     sc.ctx.speaker = `${g === 'f' ? tr`Frau` : tr`Herr`} ${rng.pick(content.names.lastNames)}`;
   }
+  // Date: Branche und Beruf des Gegenübers stehen im Kontext (Fragen können sich darauf beziehen).
+  if (kind === 'date' && typeof sc.ctx.personId === 'string') {
+    const p = people(state).list.find((x) => x.id === sc.ctx.personId);
+    sc.ctx.sector = p?.sector ?? 'keiner';
+    if (p?.occupation) sc.ctx.occupation = p.occupation;
+    sc.ctx.olderBy = p?.ageOffset ?? 0;
+  }
+  // Zuletzt gestellte Fragen kommen deutlich seltener dran, damit sich Dates und Gespräche nicht wiederholen.
+  const seenAll = (life(state).sceneSeen ??= {});
+  const seen = new Set(seenAll[kind] ?? []);
   for (const slot of def.flow) {
     const pool = def.steps.filter((s) => slot.includes(s.group) && !sc.steps.includes(s.id) && meets(state, content, sc, s.when));
     if (!pool.length) continue;
-    const step = pool[rng.weightedIndex(pool.map((s) => (s.weight ?? 1) * (s.when?.sectors || s.when?.jobs ? 4 : 1)))];
+    const step = pool[rng.weightedIndex(pool.map((s) => (s.weight ?? 1) * (s.when?.sectors || s.when?.jobs || s.when?.countries ? 4 : 1) * (seen.has(s.id) ? 0.08 : 1)))];
     sc.steps.push(step.id);
+    if (step.show && step.choices.length > step.show) {
+      const open = step.choices.map((c, i) => ({ c, i })).filter(({ c }) => meets(state, content, sc, c.when));
+      if (open.length > step.show) {
+        const picks: number[] = [];
+        while (picks.length < step.show) picks.push(open.splice(rng.int(0, open.length - 1), 1)[0].i);
+        (sc.picks ??= {})[step.id] = picks;
+      }
+    }
   }
+  // Gedächtnis: etwa die letzten drei Szenen dieser Art.
+  seenAll[kind] = [...sc.steps, ...(seenAll[kind] ?? []).filter((id) => !sc.steps.includes(id))].slice(0, def.flow.length * 3);
   sc.startChance = kindOf(kind).chance(state, sc, 0.5);
   life(state).scene = sc;
   return sc;
@@ -406,7 +435,8 @@ function sceneText(state: GameState, sc: SceneState, text: string): string {
     .replace(/\{gericht\}/g, String(sc.ctx.court ?? 'Gericht'))
     .replace(/\{anstalt\}/g, String(sc.ctx.prison ?? 'Haftanstalt'))
     .replace(/\{investor\}/g, String(sc.ctx.investor ?? 'die Investoren'))
-    .replace(/\{runde\}/g, String(sc.ctx.roundName ?? 'die Runde'));
+    .replace(/\{runde\}/g, String(sc.ctx.roundName ?? 'die Runde'))
+    .replace(/\{beruf\}/g, String(sc.ctx.occupation ?? sc.ctx.title ?? ''));
   return formatLifeText(typeof sc.ctx.personId === 'string' ? { ...state, subjectId: sc.ctx.personId } : state, t);
 }
 
@@ -611,7 +641,7 @@ export function startApplication(state: GameState, content: LifeContent, jobId: 
     const employer = pickEmployer(content, offer.job, rng);
     const total = employerChance(offer.chance, employer);
     const invite = screeningChance(total);
-    const where = employer ? ` bei ${employer.emoji} ${employer.name}` : '';
+    const where = employer ? tr` bei ${employer.emoji} ${employer.name}` : '';
     if (!rng.chance(invite)) return tr`Absage ohne Gespräch${where}. Deine Unterlagen haben nicht überzeugt.`;
     openScene(next, content, rng, 'interview', {
       jobId,

@@ -264,7 +264,7 @@ function yearOffers(state: GameState, content: LifeContent, rng: Rng, age: numbe
     log(state, tr`${text(offer)}${plus} Das Angebot liegt im Reiter Karriere.`, age);
     return true;
   };
-  const where = (o: JobOfferData) => `${o.title}${o.employer ? ` bei ${o.employer}` : ''} für ${formatMoney(o.salary, state)}`;
+  const where = (o: JobOfferData) => tr`${o.title}${o.employer ? tr` bei ${o.employer}` : ''} für ${formatMoney(o.salary, state)}`;
 
   const contacts = living(state, 'freund', 'bekannt', 'geschwister', 'mutter', 'vater', 'kollege', 'ex').filter((p) => p.sector && p.bond >= 65 && age + p.ageOffset >= 18);
   const chance = job ? 0.015 + 0.05 * pf : 0.14;
@@ -624,7 +624,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
           const offer = makeJobOffer(next, content, rng, { sector: p.sector, from: `${p.firstName} ${p.lastName}`, beat: !!life(next).job });
           if (offer) {
             p.bond = clampStat(p.bond + 2);
-            return { success: true, text: tr`${n} legt ein gutes Wort für dich ein: Angebot als ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Schau in den Reiter Karriere.` };
+            return { success: true, text: tr`${n} legt ein gutes Wort für dich ein: Angebot als ${offer.title}${offer.employer ? tr` bei ${offer.employer}` : ''}. Schau in den Reiter Karriere.` };
           }
         }
         return { success: false, text: tr`${n} hört sich um, aber gerade ist nichts frei.` };

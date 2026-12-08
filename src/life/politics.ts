@@ -162,6 +162,8 @@ export interface PoliticsContent {
   ministries: { id: string; name: string; emoji: string }[];
   indicators: { id: string; name: string; emoji: string }[];
   countries: Record<string, CountryPolitics>;
+  /** Länder ohne freie Wahlen: Begründung für den Politik-Tab. */
+  closed?: Record<string, string>;
   issues: IssueDef[];
   scandals: IssueDef[];
   offers: IssueDef[];
@@ -498,7 +500,7 @@ export interface PolResult {
 }
 
 export function canDoPolitics(state: GameState, content: LifeContent): string | null {
-  if (!countryPolitics(state, content)) return tr`Politik gibt es hier noch nicht.`;
+  if (!countryPolitics(state, content)) return (hasWorld(state) && content.politics?.closed?.[worldState(state).countryId]) || tr`Politik gibt es hier noch nicht.`;
   if (state.character.age < PARTY_MIN_AGE) return tr`Politik geht ab ${PARTY_MIN_AGE}.`;
   if (hasFlag(state, 'inHaft')) return tr`Nicht aus der Haft.`;
   if (hasFlag(state, 'gesucht')) return tr`Auf der Flucht ist an Politik nicht zu denken.`;
