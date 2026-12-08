@@ -117,4 +117,4 @@ registerHouseholdCost((state, age) => {
   if (age < 18) return 0;
   const l = state.extra.life as { hobbies?: Hobby[] } | undefined;
   return (l?.hobbies ?? []).reduce((sum, h) => sum + (h.cost ?? 0), 0);
-});
+}, 'hobbys');

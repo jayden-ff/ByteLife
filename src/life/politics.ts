@@ -1607,7 +1607,7 @@ registerHouseholdCost((state) => {
   const salary = life(state).job?.salary ?? 0;
   if (tax !== 1 && salary > 0) cost += Math.round((tax - 1) * 0.3 * salary);
   return cost;
-});
+}, 'politik');
 
 /** Wie viele Jahre bis zur nächsten Wahl des eigenen Amts. */
 export function yearsToElection(state: GameState): number | null {

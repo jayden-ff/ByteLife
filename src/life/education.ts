@@ -1,3 +1,4 @@
+import { book } from './hooks';
 import { clampStat, Rng, type GameState, type StatKey } from '../core';
 import {
   WORLD,
@@ -262,9 +263,20 @@ export function educationYear(state: GameState, rng: Rng, age: number, data: Wor
 
   const uni = e.universityId ? university(e.universityId, data) : null;
   const wageBase = (uni?.wage ?? stage.wage ?? 0) * (e.vocationId ? vocation(e.vocationId, data).wageFactor : 1);
-  if (wageBase > 0) state.character.money += Math.round(netIncome(state, localWage(state, wageBase, data), data) * TRAINEE_KEEP_SHARE);
-  if (stage.cost) state.character.money -= localPrice(state, stage.cost, 'goods', data);
-  if (stage.kind === 'higher') state.character.money -= (e.tuition ?? 0) + localPrice(state, STUDENT_LIVING_GAP_DE, 'living', data);
+  if (wageBase > 0) {
+    const pay = Math.round(netIncome(state, localWage(state, wageBase, data), data) * TRAINEE_KEEP_SHARE);
+    state.character.money += pay;
+    book(state, 'verguetung', pay);
+  }
+  if (stage.cost) {
+    state.character.money -= localPrice(state, stage.cost, 'goods', data);
+    book(state, 'bildung', -localPrice(state, stage.cost, 'goods', data));
+  }
+  if (stage.kind === 'higher') {
+    const cost = (e.tuition ?? 0) + localPrice(state, STUDENT_LIVING_GAP_DE, 'living', data);
+    state.character.money -= cost;
+    book(state, 'bildung', -cost);
+  }
 
   if (e.yearsDone >= e.years) finishStage(state, rng, data);
 }
