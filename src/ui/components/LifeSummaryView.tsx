@@ -56,11 +56,26 @@ export function LifeSummaryView({ state }: { state: GameState }) {
         <p className="muted">{t('label.noCareer')}</p>
       ) : (
         <ul className="summary-list">
-          {s.career.map((c, i) => (
-            <li key={i}>
-              {c.title} <span className="muted">({t('label.yearsRange', { from: c.fromAge, to: c.toAge })})</span>
-            </li>
-          ))}
+          {s.career.map((c, i) => {
+            const steps = c.steps ?? [];
+            return (
+              <li key={i}>
+                {c.title}
+                {c.employer ? <span className="muted"> · {c.employer}</span> : null}{' '}
+                <span className="muted">({t('label.yearsRange', { from: c.fromAge, to: c.toAge })})</span>
+                {steps.length > 1 && (
+                  <ol className="career-steps">
+                    {steps.map((st, j) => (
+                      <li key={j}>
+                        {st.title}{' '}
+                        <span className="muted small">({t('label.yearsRange', { from: st.fromAge, to: j + 1 < steps.length ? steps[j + 1].fromAge : c.toAge })})</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
 

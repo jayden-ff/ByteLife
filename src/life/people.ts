@@ -7,6 +7,8 @@ import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRn
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
 import { heirTax } from './inheritance';
 import { getLocale, tr } from '../i18n';
+import { genderTitle } from './gender';
+import { WORLD } from '../world';
 
 /*
  * Beziehungen: Familie ab Geburt, Freunde aus Schule, Job und Hobby, Partner, Ehe, Kinder.
@@ -114,15 +116,40 @@ interface NewPerson {
   temp?: boolean;
 }
 
+/**
+ * Vornamen, die im Leben schon vergeben sind: die Figur selbst und alle bekannten Personen,
+ * auch verstorbene (eine neue Nachbarin soll nicht wie die tote Mutter heißen).
+ */
+export function takenFirstNames(state: GameState): Set<string> {
+  const taken = new Set<string>([state.character.firstName]);
+  for (const p of people(state).list) taken.add(p.firstName);
+  return taken;
+}
+
+/** Vornamen und Nachnamen des Landes, in dem die Figur lebt (Weltdaten), sonst null. */
+function localNames(state: GameState): { female: string[]; male: string[]; last: string[] } | null {
+  if (!state.extra.world) return null;
+  const id = world.countryId(state);
+  return WORLD.names[id] ?? null;
+}
+
+/** Namensliste ohne vergebene Vornamen. Ist alles vergeben, bleibt die volle Liste. */
+export function freeFirstNames(state: GameState, pool: readonly string[]): readonly string[] {
+  const taken = takenFirstNames(state);
+  const free = pool.filter((n) => !taken.has(n));
+  return free.length > 0 ? free : pool;
+}
+
 export function addPerson(state: GameState, content: LifeContent, rng: Rng, opts: NewPerson): Person {
   const pd = people(state);
   const gender = opts.gender ?? (rng.chance(0.5) ? 'f' : 'm');
-  const pool = gender === 'f' ? content.names.firstNames.female : content.names.firstNames.male;
+  const local = localNames(state);
+  const pool = freeFirstNames(state, gender === 'f' ? local?.female ?? content.names.firstNames.female : local?.male ?? content.names.firstNames.male);
   const age = opts.age ?? (opts.ageRange ? rng.int(opts.ageRange[0], opts.ageRange[1]) : state.character.age);
   const p: Person = {
     id: `p${pd.nextId++}`,
     firstName: rng.pick(pool),
-    lastName: opts.lastName ?? rng.pick(content.names.lastNames),
+    lastName: opts.lastName ?? (local && gender === 'f' && world.countryId(state) === 'PL' ? rng.pick(local.last).replace(/(sk|ck|dzk)i$/, '$1a') : rng.pick(local?.last ?? content.names.lastNames)),
     gender,
     role: opts.role,
     ageOffset: age - state.character.age,
@@ -131,7 +158,7 @@ export function addPerson(state: GameState, content: LifeContent, rng: Rng, opts
     origin: opts.origin ?? 'nachbarschaft',
     sinceAge: state.character.age,
     ...(opts.sector ? { sector: opts.sector } : {}),
-    ...(opts.occupation ? { occupation: opts.occupation } : {}),
+    ...(opts.occupation ? { occupation: genderTitle(opts.occupation, gender) } : {}),
     ...(opts.temp ? { temp: true } : {}),
   };
   pd.list.push(p);

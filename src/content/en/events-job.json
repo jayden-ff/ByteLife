@@ -1,6 +1,4 @@
 {
- "… ist pleite. Puh.": "… is bust. Phew.",
- "… wurde gerade für viel Geld verkauft. Hätte, hätte.": "… was just sold for a lot of money. Woulda, coulda.",
  "\"Solide\", schreibt er.": "\"Solid\", he writes.",
  "{firma} bietet dir einen Lehrgang an. Dafür gehen einige Abende drauf.": "{firma} offers you a training course. It'll take up a few evenings.",
  "{firma} streicht Stellen. Dir wird eine Abfindung angeboten, wenn du freiwillig gehst.": "{firma} is cutting jobs. You're offered severance if you leave voluntarily.",
@@ -69,6 +67,8 @@
  "Das nächste Album wird stark.": "The next album will be strong.",
  "Das SEK übernimmt. Alles geht gut.": "The special forces take over. Everything goes fine.",
  "Das Startup": "The startup",
+ "Das Startup von {name}, bei dem du fast eingestiegen wärst, ist pleite. Puh.": "The startup by {name} you almost invested in has gone bust. Phew.",
+ "Das Startup von {name}, bei dem du fast eingestiegen wärst, wurde gerade für viel Geld verkauft. Hätte, hätte.": "The startup by {name} you almost invested in was just sold for a fortune. Oh well.",
  "Das Startup wird gekauft. Deine Anteile bringen {€25000}.": "The startup is bought. Your shares bring {€25000}.",
  "Das Tour-Album wird euer größter Erfolg.": "The tour album becomes your biggest success.",
  "Das Video": "The video",

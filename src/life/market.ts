@@ -90,6 +90,8 @@ export interface MarketData {
   prompt: import('./prompts').MarketPrompt | null;
   /** Alter, in dem eine Entscheidungsart zuletzt kam. */
   promptAges?: Record<string, number>;
+  /** Wie oft jede Geld-Entscheidung schon kam (Wiederholungsschutz). */
+  promptCounts?: Record<string, number>;
   /** Spätere Auszahlungen, z. B. aus einer Startup-Beteiligung. */
   pending: { atAge: number; amount: number; text: string; lossText?: string }[];
 }

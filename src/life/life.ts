@@ -14,6 +14,7 @@ import { yearHeadhunter } from './branch';
 import { yearHealth } from './health';
 import { hobbyIncome, yearHobbies } from './hobbies';
 import { yearAdvisors } from './advisors';
+import { yearWellbeing } from './wellbeing';
 import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
 import type { EducationLevel, LifeContent } from './types';
 import { addStat, clone, life, log, withRng } from './util';
@@ -229,6 +230,8 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   yearHeadhunter(state, content, rng, age);
   yearPeople(state, content, rng, age);
   yearDynasty(state, age);
+  // Grundzufriedenheit vor den Hobbys, damit das Üben im Vorjahr zählt.
+  yearWellbeing(state, content, age);
   yearHobbies(state, content, rng);
   yearGambling(state, rng);
   yearHealth(state, content, rng, age);
@@ -259,12 +262,26 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
   return result;
 }
 
+/** Konto rutscht ins Minus: einmal deutlich im Lebenslauf sagen, warum das teuer ist und was hilft. */
+function warnDebt(state: GameState) {
+  const ch = state.character;
+  if (!ch.alive || ch.age < 16) return;
+  const flagged = ch.flags.includes('kontoMinus');
+  if (ch.money < 0 && !flagged) {
+    ch.flags.push('kontoMinus');
+    log(state, tr`⚠️ Dein Konto ist im Minus (${formatLocalMoney(state, ch.money)}). Schulden kosten 9 % Zinsen. Tipp: Lebensstil senken, Anlagen verkaufen oder mehr verdienen.`);
+  } else if (ch.money >= 0 && flagged) {
+    ch.flags = ch.flags.filter((f) => f !== 'kontoMinus');
+  }
+}
+
 /** Nach jedem Schritt aufrufen, der die Figur sterben lassen kann. Verändert state direkt. */
 export function finishYear(state: GameState) {
   const l = life(state);
   l.peakMoney = Math.max(l.peakMoney, netWorth(state));
   closeLedger(state);
   if (!state.character.alive && l.job) endJob(state, 'tod');
+  warnDebt(state);
   recordHistory(state);
 }
 

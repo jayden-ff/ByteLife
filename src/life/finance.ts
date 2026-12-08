@@ -180,6 +180,15 @@ export function yearFinance(state: GameState, age: number, workGross: number, bu
     expenses += v;
     add(k, -v);
   }
+  // Wer kein Geld mehr hat, gibt es auch nicht für Ausgehen und Reisen aus: Der Lebensstil schrumpft,
+  // bevor er das Konto ins Minus zieht. Feste Kosten (Wohnen, Kinder, Kredite) bleiben.
+  const spentOnStyle = -(lines.lebensstil ?? 0);
+  const projected = ch.money + income - expenses + relief;
+  if (projected < 0 && spentOnStyle > 0) {
+    const cut = Math.min(spentOnStyle, -projected);
+    expenses -= cut;
+    add('lebensstil', cut);
+  }
   if (baseApplied && currentHome(state)) add('mieteGespart', baselineRent(state));
 
   ch.money += Math.round(income - expenses) + relief;

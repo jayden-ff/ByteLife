@@ -118,6 +118,7 @@ export function ageUp(state: GameState, catalog: EventCatalog): TurnResult {
     if (event) {
       if (!next.seenEvents.includes(event.id)) next.seenEvents.push(event.id);
       next.eventAges = { ...next.eventAges, [event.id]: ch.age };
+      next.eventCounts = { ...next.eventCounts, [event.id]: (next.eventCounts?.[event.id] ?? 0) + 1 };
       if (event.choices) {
         next.pendingEvent = {
           eventId: event.id,

@@ -47,7 +47,9 @@ describe('Englisch', () => {
     const texts: string[] = [];
     for (let seed = 1; seed <= 6; seed++) {
       const { state } = en.playLife(seed, en.catalog, en.lifeContent);
-      for (const e of state.character.log) texts.push(e.text);
+      // Personennamen (z. B. „Lina Schröder“) sind Eigennamen und bleiben, wie sie sind.
+      const names = [...((state.extra.life as { people?: { list: { firstName: string; lastName: string }[] } }).people?.list ?? []).flatMap((p) => [p.firstName, p.lastName]), state.character.lastName];
+      for (const e of state.character.log) texts.push(names.reduce((x, n) => x.split(n).join(''), e.text));
     }
     // Arbeitgeber sind Eigennamen (z. B. „Kanzlei für Steuern Weber“) und bleiben deutsch.
     const employers = en.lifeContent.employers.map((e) => e.name).sort((a, b) => b.length - a.length);

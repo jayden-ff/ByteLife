@@ -634,3 +634,36 @@ h1, h2, h3, p { margin: 0; }
 .job.hobby .chip-row { margin-top: 8px; }
 .perk-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
 .hobby-perks { display: block; margin-top: 4px; }
+
+/* Lebensbilanz: Stationen innerhalb einer Stelle */
+.career-steps {
+  margin: 4px 0 2px;
+  padding-left: 18px;
+  font-size: 0.92em;
+  list-style: none;
+  border-left: 2px solid var(--border);
+}
+.career-steps li {
+  margin: 2px 0;
+  padding-left: 8px;
+}
+.career-steps li::before {
+  content: '↗ ';
+  opacity: 0.6;
+}
+
+/* Glück antippen: was die Grundzufriedenheit ausmacht */
+.stat-tappable { cursor: pointer; }
+.stat-tappable:active { transform: scale(0.97); }
+.why-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.why-row { display: grid; grid-template-columns: 1.6em 1fr auto; align-items: start; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--bg); }
+.why-label { display: flex; flex-direction: column; gap: 2px; }
+.why-up { color: var(--good); }
+.why-down { color: var(--low); }
+
+/* Jahresbilanz auf der Hauptansicht */
+.moneyflow.is-debt { background: var(--low-soft); }
+.moneyflow-line { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--text-muted); }
+.moneyflow-line strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.moneyflow-line .up strong { color: var(--good); }
+.moneyflow-line .down strong, .moneyflow .down { color: var(--low); }

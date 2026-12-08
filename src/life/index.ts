@@ -36,3 +36,5 @@ export * from './relocation';
 export { registerMoveHook, type MoveInfo } from './hooks';
 export * from './politics';
 export * from './politics-events';
+export * from './wellbeing';
+export * from './gender';

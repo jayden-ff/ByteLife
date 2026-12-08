@@ -39,6 +39,8 @@ interface PromptDef {
   kind: string;
   /** Mindestabstand in Jahren zwischen zwei gleichen Entscheidungen. */
   cooldown: number;
+  /** Höchstzahl im Leben (Standard MAX_PROMPT_REPEATS, 0 = unbegrenzt). */
+  maxTimes?: number;
   /** Gewicht, 0 = gerade nicht möglich. */
   weight: (state: GameState, content: LifeContent) => number;
   make: (state: GameState, content: LifeContent, rng: Rng) => MarketPrompt;
@@ -73,6 +75,7 @@ const PROMPTS: PromptDef[] = [
   {
     kind: 'crash',
     cooldown: 0,
+    maxTimes: 0,
     weight: (s, c) => {
       const m = market(s);
       return m.phase === 'crash' && m.phaseYears === 0 && riskyValue(s, c) >= local(s, 2000) ? 1000 : 0;
@@ -116,9 +119,9 @@ const PROMPTS: PromptDef[] = [
   },
   {
     kind: 'hype',
-    cooldown: 6,
+    cooldown: 10,
     weight: (s) => (market(s).phase === 'boom' && s.character.money > local(s, 2000) ? 3 : s.character.money > local(s, 2000) ? 0.4 : 0),
-    make: (s, c) => {
+    make: (s, c, rng) => {
       const small = roundNice(s.character.money * 0.05);
       const big = roundNice(s.character.money * 0.3);
       const odds = assetOdds(investmentDef(c, 'memecoin')!);
@@ -126,7 +129,13 @@ const PROMPTS: PromptDef[] = [
         kind: 'hype',
         emoji: '🐸',
         title: tr`Krypto-Hype`,
-        text: tr`Alle reden von der Froschmünze. Sie hat sich diesen Monat verzehnfacht, und in deinem Gruppenchat posten alle Raketen-Emojis.`,
+        text: rng.pick([
+          tr`Alle reden von der Froschmünze. Sie hat sich diesen Monat verzehnfacht, und in deinem Gruppenchat posten alle Raketen-Emojis.`,
+          tr`Dein Nachbar fährt plötzlich einen Sportwagen. Sein Geheimnis: die Froschmünze. Jetzt willst du auch?`,
+          tr`Im Fernsehen erklärt ein Teenager mit Sonnenbrille, warum die Froschmünze „das neue Gold“ ist. Der Kurs steht auf Rekord.`,
+          tr`Bei der Familienfeier redet sogar deine Tante von der Froschmünze. Ein schlechtes Zeichen, oder ein gutes?`,
+          tr`Die Froschmünze hat ein eigenes Maskottchen und ein Werbebanner im Fußballstadion. Alle kaufen.`,
+        ]),
         options: [
           { label: tr`🚀 Groß einsteigen (${formatMoney(big, s)})`, chance: odds.gain1, hint: tr`Chance, nach einem Jahr im Plus zu sein` },
           { label: tr`🤏 Nur ein bisschen (${formatMoney(small, s)})`, chance: odds.gain1, hint: tr`Chance, nach einem Jahr im Plus zu sein` },
@@ -146,7 +155,7 @@ const PROMPTS: PromptDef[] = [
   },
   {
     kind: 'tipp',
-    cooldown: 5,
+    cooldown: 10,
     weight: (s) => (life(s).job && s.character.money > local(s, 3000) ? 1.5 : 0),
     make: (s, c, rng) => {
       const stocks = c.assets.investments.filter((i) => i.kind === 'stock');
@@ -156,7 +165,13 @@ const PROMPTS: PromptDef[] = [
         kind: 'tipp',
         emoji: '🤫',
         title: tr`Heißer Tipp`,
-        text: tr`Ein Kollege flüstert dir in der Kaffeeküche zu: „${stock.emoji} ${stock.name} wird bald übernommen. Kauf jetzt!“`,
+        text: rng.pick([
+          tr`Ein Kollege flüstert dir in der Kaffeeküche zu: „${stock.emoji} ${stock.name} wird bald übernommen. Kauf jetzt!“`,
+          tr`Dein Friseur schwört beim Nachschneiden: „${stock.emoji} ${stock.name} bringt nächsten Monat ein Wunderprodukt raus. Ich bin voll drin.“`,
+          tr`Beim Grillen erzählt dir ein Bekannter, sein Schwager arbeite bei ${stock.emoji} ${stock.name}. „Da kommt was Großes. Glaub mir.“`,
+          tr`In einem Internetforum schreibt jemand in Großbuchstaben: „${stock.emoji} ${stock.name} VERDOPPELT SICH BIS FREITAG!!!“`,
+          tr`Der Taxifahrer dreht sich um: „Wissen Sie, was ich kaufen würde? ${stock.emoji} ${stock.name}. Sagt mein Bauchgefühl.“`,
+        ]),
         options: [
           { label: tr`💸 Voll rein (${formatMoney(amount, s)})`, chance: 35, hint: tr`Chance, dass der Tipp stimmt` },
           { label: tr`🤏 Ein bisschen (${formatMoney(roundNice(amount / 4), s)})`, chance: 35, hint: tr`Chance, dass der Tipp stimmt` },
@@ -390,6 +405,11 @@ export function marketPrompt(state: GameState): MarketPrompt | null {
   return (state.extra.life as { market?: { prompt: MarketPrompt | null } } | undefined)?.market?.prompt ?? null;
 }
 
+/** Faktor je bereits erlebter gleicher Geld-Entscheidung. */
+export const PROMPT_REPEAT_DAMPING = 0.3;
+/** So oft kommt dieselbe Geld-Entscheidung höchstens in einem Leben. */
+export const MAX_PROMPT_REPEATS = 3;
+
 /** Im Jahreslauf: alte Entscheidung mit Standard auflösen, fällige Auszahlungen, neue Entscheidung würfeln. */
 export function yearPrompts(state: GameState, content: LifeContent, rng: Rng, age: number) {
   const m = market(state);
@@ -405,14 +425,21 @@ export function yearPrompts(state: GameState, content: LifeContent, rng: Rng, ag
 
   if (age < 18 || hasFlag(state, 'inHaft') || !state.character.alive) return;
   const ages = (m.promptAges ??= {});
-  const ready = PROMPTS.filter((p) => age - (ages[p.kind] ?? -99) >= p.cooldown);
-  const weights = ready.map((p) => p.weight(state, content));
+  const counts = (m.promptCounts ??= {});
+  // Jede Entscheidung höchstens MAX_PROMPT_REPEATS-mal im Leben (Pflicht-Momente wie der Crash ausgenommen).
+  const ready = PROMPTS.filter((p) => age - (ages[p.kind] ?? -99) >= p.cooldown && (p.maxTimes === 0 || (counts[p.kind] ?? 0) < (p.maxTimes ?? MAX_PROMPT_REPEATS)));
+  // Wiederholungsschutz: jede schon erlebte gleiche Entscheidung senkt das Gewicht deutlich.
+  const weights = ready.map((p) => {
+    const w = p.weight(state, content);
+    return w >= 1000 ? w : w * Math.pow(PROMPT_REPEAT_DAMPING, counts[p.kind] ?? (ages[p.kind] !== undefined ? 1 : 0));
+  });
   const forced = weights.findIndex((w) => w >= 1000);
   if (forced < 0 && !rng.chance(0.4)) return;
   const idx = forced >= 0 ? forced : rng.weightedIndex(weights);
   if (idx < 0) return;
   const def = ready[idx];
   ages[def.kind] = age;
+  counts[def.kind] = (counts[def.kind] ?? 0) + 1;
   m.prompt = def.make(state, content, rng);
   for (const fn of adviceFns) fn(state, content, m.prompt);
 }

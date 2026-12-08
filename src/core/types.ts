@@ -134,6 +134,8 @@ export interface GameState {
   pendingEvent: PendingEvent | null;
   /** Alter, in dem ein Ereignis zuletzt kam (für cooldown). */
   eventAges?: Record<string, number>;
+  /** Wie oft ein Ereignis schon kam (Wiederholungsschutz: jedes Mal sinkt sein Gewicht). */
+  eventCounts?: Record<string, number>;
   /** Geplante Folgeereignisse. */
   scheduled?: ScheduledEvent[];
   /** Person des zuletzt gezogenen Ereignisses (für Effekte und Platzhalter). */
