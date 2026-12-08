@@ -373,7 +373,7 @@ export function applyForJob(state: GameState, content: LifeContent, jobId: strin
     return { employer, success: rng.chance(employerChance(offer.chance, employer)) };
   });
   if (!success) {
-    const text = tr`Absage als ${offer.title}${employer ? ` bei ${employer.emoji} ${employer.name}` : ''}.`;
+    const text = tr`Absage als ${offer.title}${employer ? tr` bei ${employer.emoji} ${employer.name}` : ''}.`;
     log(next, text);
     return { state: next, success, text };
   }

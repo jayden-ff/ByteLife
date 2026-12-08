@@ -35,10 +35,11 @@ Berufe mit `sector`, `requires` (Abschlüsse `qualificationsAny`, Fächer `field
 Interaktive Szenen, Frage für Frage: `interview` (Bewerbungsgespräch), `date`, `raise` (Gehaltsgespräch), `court` (Gericht, mit Deal-Angebot), `verhoer` (Verhör nach einer Festnahme), `anhoerung` (Anhörung zur vorzeitigen Entlassung), `license` (Führerscheinprüfung), `party`, `escape` (Ausbruch). Logik in `src/life/scenes.ts`.
 
 - Szene: `{ kind, flow: [[stepId, ...], ...] }`. Pro Slot im `flow` wird eine Frage gezogen; Fragen mit passendem `sector` oder `jobs` kommen viermal so oft.
-- Frage: `{ id, text, mood?, when?, sector?, jobs?, choices }`. `when` filtert wie Bedingungen (Alter, Werte, Sektor, Flags).
+- Frage: `{ id, text, mood?, when?, sector?, jobs?, show?, choices }`. `when` filtert wie Bedingungen (Alter, Werte, Sektor, Flags, `countries` für Länder, `ctx` für Szenenwerte wie `level` beim Gespräch oder `olderBy` beim Date). `show: 4` zieht aus einem größeren Antwort-Pool vier zufällige Antworten in zufälliger Reihenfolge.
+- Gegen Wiederholungen: Die letzten etwa drei Szenen je Art merkt sich das Spiel (`life.sceneSeen`); diese Fragen kommen nur noch mit 8 % des normalen Gewichts dran. Beim Date stehen Branche (`sector`) und Beruf des Gegenübers im Kontext, `when.sectors` bezieht sich dort also auf das Date.
 - Antwort: `{ label, score, when?, check?: { stat, min }, chance?, pass?, fail?, reply, replyFail?, cost?, stats?, statsFail?, ctx?, ctxFail?, end?, endFail? }`. `check` würfelt gegen einen Wert (Chance 0,5 + (Wert − min)/50, begrenzt auf 8 bis 92 %), `chance` ist reines Glück. Bei Erfolg zählt `pass` statt `score`, sonst `fail`.
 - Die Summe der Punkte ergibt die Leistung (0 bis 1); jede Szenenart rechnet sie in ihre Erfolgschance um. `ctx` sammelt Folgen (z. B. `salary` beim Gespräch, `hangover` auf der Party).
-- Platzhalter: `{sprecher}`, `{stelle}`, `{firma}`, `{tat}`, `{gericht}`, `{anstalt}` und alle Ereignis-Platzhalter.
+- Platzhalter: `{sprecher}`, `{stelle}`, `{firma}`, `{tat}`, `{gericht}`, `{anstalt}`, `{beruf}` (Beruf des Dates) und alle Ereignis-Platzhalter.
 
 ## employers.json
 Fiktive Arbeitgeber mit Emoji als Logo-Slot, Branche, Ansehen 1 bis 5 und optional `jobs` (nur diese Berufe). Keine echten Firmennamen oder Logos.

@@ -8,7 +8,7 @@ import { runDynastySimulation } from './simulate';
  */
 describe('Dynastie-Balance', () => {
   it('Familien überleben Generationen, ohne dass Vermögen explodiert', () => {
-    const r = runDynastySimulation(Number(process.env.SIM_N ?? 40), catalog, lifeContent, 5, 300);
+    const r = runDynastySimulation(Number(process.env.SIM_N ?? 40), catalog, lifeContent, 5, 400);
     if (process.env.SIM) console.log(JSON.stringify(r));
     // Die meisten Familien haben Kinder, viele schaffen drei Generationen.
     expect(r.reached[1]).toBeGreaterThan(0.5);

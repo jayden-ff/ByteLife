@@ -4,12 +4,12 @@ Länder, Städte, Schulsysteme, Hochschulen, Autos und Namen. Gelesen von `src/w
 
 | Datei | Inhalt |
 | --- | --- |
-| `countries.json` | 11 Länder mit Währung, Lohn-, Preis-, Miet- und Autopreisniveau, Steuerkurve, Mindestlohn, Altersgrenzen, Regionen (Bundesländer, Kantone, US-Staaten …) mit Abweichungen (G8/G9, sechsjährige Grundschule, Staatssteuern, Mindestlöhne, gebührenfreies Studium in Schottland) |
-| `cities.json` | 216 Städte mit Region, Einwohnern, Kosten- und Lohnfaktor |
+| `countries.json` | 23 Länder auf allen Kontinenten mit Währung, Lohn-, Preis-, Miet- und Autopreisniveau, Steuerkurve, Mindestlohn, Altersgrenzen, Regionen (Bundesländer, Kantone, US-Staaten …) mit Abweichungen (G8/G9, sechsjährige Grundschule, Staatssteuern, Mindestlöhne, gebührenfreies Studium in Schottland) |
+| `cities.json` | 341 Städte mit Region, Einwohnern, Kosten- und Lohnfaktor |
 | `schools.json` | Abschlüsse (länderübergreifende Ids mit Anzeigenamen je Land, ISCED-Stufe, Gruppen), Schulsysteme je Land, Ausbildungsberufe |
-| `universities.json` | 25 Studienfächer (NC über `demand`), Hochschularten, 280 Hochschulen mit Prestige, Gebühren, Mindestnote, Zulassungsquote, SAT |
+| `universities.json` | 25 Studienfächer (NC über `demand`), Hochschularten, 438 Hochschulen mit Prestige, Gebühren, Mindestnote, Zulassungsquote, SAT |
 | `cars.json` | 29 Marken, 84 Modelle, Fahrzeugklassen mit Unterhalt |
-| `names.json` | Vor- und Nachnamen je Land |
+| `names.json` | Vor- und Nachnamen je Land (in lateinischer Umschrift) |
 | `justice.json` | Strafrecht je Land: Strafmündigkeit, Erwachsenenstrafrecht, Strafmaß-Faktor, Höchststrafe, Bewährung, vorzeitige Entlassung, Deals, Tilgungsfristen im Führungszeugnis, Ermittlungsstärke, Anwaltskosten (eigene, gerundete Annahmen) |
 | `inheritance.json` | Erbschaftssteuer je Land: Freibeträge für Kinder und Ehepartner, Tarif (Stufen- oder Staffeltarif), Besteuerung je Kind oder des ganzen Nachlasses, Verschonung von Betriebsvermögen |
 
@@ -36,6 +36,20 @@ Namen von Hochschulen, Städten und Automarken sind Fakten. **Logos werden nicht
 - Fach-NC = `demand` × `strictness` des Landes; Medizin mindestens 0,95.
 - Schulformen nach Noten (Deutschland: Gymnasium ab Note 58/100, mit Elternwunsch ab 48 zu 40 %).
 - Stipendien an teuren Privatunis zufällig 0 bis 70 % (+20 % bei sehr guten Noten).
+
+## Länder außerhalb Europas (seit Dezember 2026)
+
+Kanada, Mexiko, Brasilien, Argentinien, Japan, Südkorea, China, Indien, Vereinigte Arabische Emirate, Südafrika, Nigeria und Australien. Werte gerundet, Stand etwa 2025/26, ohne Gewähr; aus dieser Umgebung waren nur wenige Quellen direkt abrufbar, viele Zahlen sind Schätzungen.
+
+- Mindestlöhne (Stundenlohn in Landeswährung): Kanada Bund 17,75 CAD (Provinzen eigene Werte), Mexiko 315 MXN/Tag (≈ 39/h, Grenzzone höher), Brasilien 1.621 BRL/Monat (≈ 7,4/h), Argentinien ≈ 330.000 ARS/Monat, Japan Landesschnitt 1.121 JPY (Tokio 1.226), Südkorea 10.320 KRW, China je Provinz (Schanghai, Peking, Guangdong höher), Indien nationale Untergrenze ≈ 178 INR/Tag, Südafrika ≈ 30 ZAR, Nigeria 70.000 NGN/Monat, Australien 24,95 AUD. VAE ohne gesetzlichen Mindestlohn (Untergrenze 10 AED geschätzt).
+- Lohnniveau (`wageIndex`): Medianlöhne nach OECD, ILO und nationalen Statistikämtern, gerundet. Wechselkurse grob Ende 2025 (Argentinien schwankt stark).
+- Preis- und Mietniveau: Für Länder mit niedrigen Löhnen beschreibt `priceIndex` den **lokalen Warenkorb**, nicht den deutschen. Sonst könnte sich in Indien oder Nigeria selbst ein Medianverdiener das Leben nicht leisten. Verhältnis Lebenshaltung zu Medianlohn liegt dadurch zwischen dem deutschen Wert und dem der Türkei.
+- Abgaben: effektive Quoten nach OECD Taxing Wages bzw. Steuertarifen; VAE ohne Einkommensteuer, Indien mit großem Freibetrag.
+- Schulsysteme vereinfacht nach den nationalen Stufen (z. B. Japan 6-3-3, Korea 6-3-3, China 6-3-3 mit Gaokao, Indien 10+2, Südafrika mit Matric, Nigeria 6-3-3 mit WASSCE und JAMB). Zentrale Aufnahmeprüfungen (Gaokao, Suneung, Kyōtsū-Test, ENEM, CUET, EmSAT, JAMB) zählen wie die YKS zu 60 % für die Studienzulassung.
+- Hochschulen: echte Namen, Prestige als eigene Einschätzung (Rankings wie QS/THE als Orientierung), Gebühren für Einheimische an staatlichen Hochschulen (Argentinien, Brasilien, Mexiko öffentlich fast frei; Universität von Buenos Aires ohne Aufnahmeprüfung).
+- Justiz: grobe eigene Annahmen (Strafmündigkeit nach nationalem Recht, Ermittlungsstärke und Anwaltskosten geschätzt). Indien, China und Nigeria ohne Tilgung von Einträgen.
+- Erbschaftssteuer: Japan (10–55 %, Grundfreibetrag geteilt auf die Erben vereinfacht), Südkorea (10–50 % auf den Nachlass, 500 Mio. KRW Pauschalabzug), Südafrika (20 % über 3,5 Mio. ZAR, 25 % über 30 Mio.), Brasilien (ITCMD 4–8 % je Bundesstaat, vereinfacht gestaffelt). Kanada, Australien, Mexiko, Argentinien, China, Indien, VAE und Nigeria ohne Erbschaftssteuer.
+- Politik: Ämter und Wahlsysteme vereinfacht je Land. In China und den VAE gibt es keine freien Wahlen; der Politik-Tab erklärt das statt Ämter anzubieten.
 
 ## Erbschaftssteuer (`inheritance.json`, Stand 2026, gerundet)
 

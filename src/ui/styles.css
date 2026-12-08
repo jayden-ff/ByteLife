@@ -359,6 +359,8 @@ h1, h2, h3, p { margin: 0; }
 .input { font: inherit; color: var(--text); background: var(--surface-2); border: 1px solid transparent; border-radius: 14px; padding: 10px 12px; min-height: 44px; width: 100%; min-width: 0; }
 .input:focus-visible { outline: none; border-color: var(--accent); }
 .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.continent-group + .continent-group { margin-top: 10px; }
+.continent-label { font-size: 0.78rem; font-weight: 600; opacity: 0.6; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
 .chip { border: 0; border-radius: 999px; padding: 8px 12px; min-height: 40px; background: var(--surface-2); cursor: pointer; transition: transform 120ms var(--ease-out), background-color 160ms ease; }
 .chip:active { transform: scale(0.95); }
 .chip[aria-checked='true'] { background: var(--accent); color: var(--accent-text); }

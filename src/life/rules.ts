@@ -199,7 +199,7 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       const l = lifeOf(s);
       const sector = o.sector === 'subject' ? p?.sector : o.sector === 'current' ? (l?.job ? jobDef(content, l.job.id)?.sector : undefined) : o.sector;
       const offer = makeJobOffer(s, content, rng, { sector, jobIds: o.jobs, levelUp: o.levelUp, salaryMul: o.salary, from: p ? `${p.firstName} ${p.lastName}` : undefined });
-      if (offer) log(s, tr`Jobangebot: ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Du findest es im Reiter Karriere.`);
+      if (offer) log(s, tr`Jobangebot: ${offer.title}${offer.employer ? tr` bei ${offer.employer}` : ''}. Du findest es im Reiter Karriere.`);
       else log(s, tr`Leider passt gerade keine Stelle zu dir.`);
     },
     /** Haft in Jahren (Zahl oder [min, max]). */

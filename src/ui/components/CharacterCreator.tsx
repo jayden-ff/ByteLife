@@ -23,6 +23,21 @@ function costLabel(cost: number) {
   return cost >= 1.3 ? tr`💸 sehr teuer` : cost >= 1.1 ? tr`teuer` : cost <= 0.8 ? tr`günstig` : tr`mittel`;
 }
 
+/** Länder nach Kontinent gruppiert, damit die Auswahl übersichtlich bleibt. */
+const CONTINENTS: [string, string[]][] = [
+  [tr`Europa`, ['DE', 'AT', 'CH', 'GB', 'FR', 'IT', 'ES', 'NL', 'PL', 'TR']],
+  [tr`Amerika`, ['US', 'CA', 'MX', 'BR', 'AR']],
+  [tr`Asien`, ['JP', 'KR', 'CN', 'IN', 'AE']],
+  [tr`Afrika`, ['ZA', 'NG']],
+  [tr`Ozeanien`, ['AU']],
+];
+const COUNTRY_GROUPS = (() => {
+  const known = new Set(CONTINENTS.flatMap(([, ids]) => ids));
+  const groups = CONTINENTS.map(([name, ids]) => [name, ids.map((id) => WORLD.countries.find((c) => c.id === id)).filter((c) => !!c)] as const);
+  const rest = WORLD.countries.filter((c) => !known.has(c.id));
+  return rest.length ? [...groups, [tr`Weitere`, rest] as const] : groups;
+})();
+
 type Draft = ReturnType<typeof randomCharacterOptions>;
 
 /** Vor dem Spielstart: Name, Aussehen und Geburtsort wählen oder würfeln. */
@@ -115,20 +130,25 @@ export function CharacterCreator({ onCreate }: { onCreate: (o: CharacterOptions)
 
         <section className="panel creator-section">
           <h2 className="section-title">{tr`🌍 Geburtsort`}</h2>
-          <div className="chip-row" role="radiogroup" aria-label={tr`Land`}>
-            {WORLD.countries.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                role="radio"
-                aria-checked={draft.countryId === c.id}
-                className="chip"
-                onClick={() => c.id !== draft.countryId && reroll({ countryId: c.id, appearance: draft.appearance })}
-              >
-                {c.emoji} {c.name}
-              </button>
-            ))}
-          </div>
+          {COUNTRY_GROUPS.map(([continent, list]) => (
+            <div key={continent} className="continent-group">
+              <div className="continent-label">{continent}</div>
+              <div className="chip-row" role="radiogroup" aria-label={tr`Land`}>
+                {list.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={draft.countryId === c.id}
+                    className="chip"
+                    onClick={() => c.id !== draft.countryId && reroll({ countryId: c.id, appearance: draft.appearance })}
+                  >
+                    {c.emoji} {c.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
           <select className="input" aria-label={tr`Stadt`} value={city.id} onChange={(e) => setDraft({ ...draft, cityId: e.target.value })}>
             {cities.map((c) => (
               <option key={c.id} value={c.id}>

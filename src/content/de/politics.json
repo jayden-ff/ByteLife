@@ -946,6 +946,600 @@
      "salary": 150000
     }
    }
+  },
+  "CA": {
+   "executive": "parliament",
+   "electoral": "majority",
+   "threshold": 0.0,
+   "parties": {
+    "buergerbund": 0.4,
+    "sozialunion": 0.41,
+    "gerechtigkeit": 0.07,
+    "blattwerk": 0.03,
+    "bruecke": 0.06,
+    "klartext": 0.03
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Stadträtin|Stadtrat}",
+     "body": "City Council",
+     "kind": "direct",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "term": 4
+    },
+    "landtag": {
+     "title": "{g:Provinzabgeordnete|Provinzabgeordneter}",
+     "body": "Provinzparlament",
+     "kind": "direct",
+     "term": 4
+    },
+    "landeschef": {
+     "title": "{g:Premierministerin|Premierminister} der Provinz",
+     "term": 4
+    },
+    "parlament": {
+     "title": "{g:Unterhausabgeordnete|Unterhausabgeordneter}",
+     "body": "Unterhaus",
+     "kind": "direct",
+     "term": 4
+    },
+    "minister": {
+     "title": "{g:Bundesministerin|Bundesminister}"
+    },
+    "regierungschef": {
+     "title": "{g:Premierministerin|Premierminister}",
+     "term": 4
+    },
+    "praesident": {
+     "disabled": true
+    }
+   }
+  },
+  "MX": {
+   "executive": "president",
+   "electoral": "proportional",
+   "threshold": 0.03,
+   "parties": {
+    "sozialunion": 0.45,
+    "buergerbund": 0.25,
+    "bruecke": 0.1,
+    "blattwerk": 0.08,
+    "gerechtigkeit": 0.07,
+    "klartext": 0.05
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Regidora|Regidor}",
+     "body": "Ayuntamiento",
+     "term": 3
+    },
+    "buergermeister": {
+     "title": "{g:Presidenta Municipal|Presidente Municipal}",
+     "kind": "direct",
+     "term": 3,
+     "limit": 2
+    },
+    "landtag": {
+     "title": "{g:Abgeordnete|Abgeordneter} im Landeskongress",
+     "body": "Landeskongress",
+     "term": 3
+    },
+    "landeschef": {
+     "title": "{g:Gouverneurin|Gouverneur}",
+     "kind": "direct",
+     "term": 6,
+     "limit": 1
+    },
+    "parlament": {
+     "title": "{g:Bundesabgeordnete|Bundesabgeordneter}",
+     "body": "Abgeordnetenkammer",
+     "term": 3,
+     "minAge": 21
+    },
+    "senat": {
+     "title": "{g:Senatorin|Senator}",
+     "body": "Senat",
+     "term": 6,
+     "disabled": false
+    },
+    "minister": {
+     "title": "{g:Staatssekretärin|Staatssekretär} (Ministerium)"
+    },
+    "regierungschef": {
+     "disabled": true
+    },
+    "praesident": {
+     "title": "{g:Präsidentin|Präsident} von Mexiko",
+     "term": 6,
+     "limit": 1,
+     "minAge": 35,
+     "salary": 2000000
+    }
+   }
+  },
+  "BR": {
+   "executive": "president",
+   "electoral": "proportional",
+   "threshold": 0.02,
+   "parties": {
+    "sozialunion": 0.3,
+    "buergerbund": 0.28,
+    "bruecke": 0.2,
+    "klartext": 0.1,
+    "gerechtigkeit": 0.06,
+    "blattwerk": 0.06
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Vereadora|Vereador}",
+     "body": "Câmara Municipal",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Prefeita|Prefeito}",
+     "kind": "direct",
+     "term": 4,
+     "limit": 2
+    },
+    "landtag": {
+     "title": "{g:Landesabgeordnete|Landesabgeordneter}",
+     "body": "Assembleia Legislativa",
+     "term": 4
+    },
+    "landeschef": {
+     "title": "{g:Gouverneurin|Gouverneur}",
+     "kind": "direct",
+     "term": 4,
+     "limit": 2
+    },
+    "parlament": {
+     "title": "{g:Bundesabgeordnete|Bundesabgeordneter}",
+     "body": "Abgeordnetenkammer",
+     "term": 4,
+     "minAge": 21
+    },
+    "senat": {
+     "title": "{g:Senatorin|Senator}",
+     "body": "Bundessenat",
+     "kind": "direct",
+     "term": 8,
+     "minAge": 35,
+     "disabled": false
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "disabled": true
+    },
+    "praesident": {
+     "title": "{g:Präsidentin|Präsident} der Republik",
+     "term": 4,
+     "limit": 2,
+     "minAge": 35,
+     "salary": 550000
+    }
+   }
+  },
+  "AR": {
+   "executive": "president",
+   "electoral": "proportional",
+   "threshold": 0.03,
+   "parties": {
+    "sozialunion": 0.33,
+    "freiraum": 0.32,
+    "buergerbund": 0.18,
+    "gerechtigkeit": 0.07,
+    "bruecke": 0.08,
+    "blattwerk": 0.02
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Concejala|Concejal}",
+     "body": "Concejo Deliberante",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Intendenta|Intendente}",
+     "kind": "direct",
+     "term": 4
+    },
+    "landtag": {
+     "title": "{g:Provinzabgeordnete|Provinzabgeordneter}",
+     "body": "Provinzlegislative",
+     "term": 4
+    },
+    "landeschef": {
+     "title": "{g:Gouverneurin|Gouverneur}",
+     "kind": "direct",
+     "term": 4,
+     "limit": 2
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} der Nation",
+     "body": "Abgeordnetenkammer",
+     "term": 4,
+     "minAge": 25
+    },
+    "senat": {
+     "title": "{g:Senatorin|Senator}",
+     "body": "Senat",
+     "kind": "direct",
+     "term": 6,
+     "minAge": 30,
+     "disabled": false
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "disabled": true
+    },
+    "praesident": {
+     "title": "{g:Präsidentin|Präsident} der Nation",
+     "term": 4,
+     "limit": 2,
+     "minAge": 30,
+     "salary": 60000000
+    }
+   }
+  },
+  "JP": {
+   "executive": "parliament",
+   "electoral": "proportional",
+   "threshold": 0.02,
+   "parties": {
+    "buergerbund": 0.38,
+    "sozialunion": 0.2,
+    "bruecke": 0.12,
+    "freiraum": 0.12,
+    "klartext": 0.1,
+    "gerechtigkeit": 0.05,
+    "blattwerk": 0.03
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Stadträtin|Stadtrat}",
+     "body": "Stadtversammlung",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "kind": "direct",
+     "term": 4,
+     "minAge": 25
+    },
+    "landtag": {
+     "title": "{g:Präfekturabgeordnete|Präfekturabgeordneter}",
+     "body": "Präfekturversammlung",
+     "term": 4,
+     "minAge": 25
+    },
+    "landeschef": {
+     "title": "{g:Gouverneurin|Gouverneur}",
+     "kind": "direct",
+     "term": 4,
+     "minAge": 30
+    },
+    "parlament": {
+     "title": "{g:Unterhausabgeordnete|Unterhausabgeordneter}",
+     "body": "Shūgiin",
+     "term": 4,
+     "minAge": 25
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "title": "{g:Premierministerin|Premierminister}",
+     "term": 4
+    },
+    "praesident": {
+     "disabled": true
+    }
+   }
+  },
+  "KR": {
+   "executive": "president",
+   "electoral": "majority",
+   "threshold": 0.0,
+   "twoParty": [
+    "buergerbund",
+    "sozialunion"
+   ],
+   "parties": {
+    "sozialunion": 0.45,
+    "buergerbund": 0.4,
+    "gerechtigkeit": 0.05,
+    "bruecke": 0.06,
+    "blattwerk": 0.02,
+    "klartext": 0.02
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Bezirksrätin|Bezirksrat}",
+     "body": "Bezirksrat",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "kind": "direct",
+     "term": 4,
+     "limit": 3
+    },
+    "landtag": {
+     "title": "{g:Abgeordnete|Abgeordneter} im Stadt- und Provinzrat",
+     "body": "Provinzrat",
+     "term": 4
+    },
+    "landeschef": {
+     "title": "{g:Gouverneurin|Gouverneur}",
+     "kind": "direct",
+     "term": 4,
+     "limit": 3
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} der Nationalversammlung",
+     "body": "Nationalversammlung",
+     "kind": "direct",
+     "term": 4
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "disabled": true
+    },
+    "praesident": {
+     "title": "{g:Präsidentin|Präsident} der Republik",
+     "term": 5,
+     "limit": 1,
+     "minAge": 40,
+     "salary": 260000000
+    }
+   }
+  },
+  "IN": {
+   "executive": "parliament",
+   "electoral": "majority",
+   "threshold": 0.0,
+   "parties": {
+    "buergerbund": 0.38,
+    "sozialunion": 0.22,
+    "bruecke": 0.2,
+    "gerechtigkeit": 0.1,
+    "klartext": 0.07,
+    "blattwerk": 0.03
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Stadträtin|Stadtrat}",
+     "body": "Municipal Corporation",
+     "kind": "direct",
+     "term": 5,
+     "minAge": 21
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "kind": "appointed",
+     "term": 5
+    },
+    "landtag": {
+     "title": "{g:Abgeordnete|Abgeordneter} der Vidhan Sabha",
+     "body": "Vidhan Sabha",
+     "kind": "direct",
+     "term": 5,
+     "minAge": 25
+    },
+    "landeschef": {
+     "title": "{g:Chief Minister|Chief Minister}",
+     "term": 5
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} der Lok Sabha",
+     "body": "Lok Sabha",
+     "kind": "direct",
+     "term": 5,
+     "minAge": 25
+    },
+    "minister": {
+     "title": "{g:Unionsministerin|Unionsminister}"
+    },
+    "regierungschef": {
+     "title": "{g:Premierministerin|Premierminister}",
+     "term": 5
+    },
+    "praesident": {
+     "disabled": true
+    }
+   }
+  },
+  "ZA": {
+   "executive": "parliament",
+   "electoral": "proportional",
+   "threshold": 0.0,
+   "parties": {
+    "sozialunion": 0.4,
+    "buergerbund": 0.22,
+    "gerechtigkeit": 0.15,
+    "klartext": 0.1,
+    "bruecke": 0.08,
+    "blattwerk": 0.03,
+    "freiraum": 0.02
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Stadträtin|Stadtrat}",
+     "body": "Municipal Council",
+     "term": 5
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "kind": "appointed",
+     "term": 5
+    },
+    "landtag": {
+     "title": "{g:Abgeordnete|Abgeordneter} im Provinzparlament",
+     "body": "Provinzparlament",
+     "term": 5
+    },
+    "landeschef": {
+     "title": "{g:Premierministerin|Premierminister} der Provinz",
+     "term": 5
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} der Nationalversammlung",
+     "body": "Nationalversammlung",
+     "term": 5
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "disabled": true
+    },
+    "praesident": {
+     "title": "{g:Präsidentin|Präsident} der Republik",
+     "kind": "assembly",
+     "term": 5,
+     "limit": 2,
+     "minAge": 35,
+     "salary": 3300000
+    }
+   }
+  },
+  "NG": {
+   "executive": "president",
+   "electoral": "majority",
+   "threshold": 0.0,
+   "twoParty": [
+    "buergerbund",
+    "sozialunion"
+   ],
+   "parties": {
+    "buergerbund": 0.42,
+    "sozialunion": 0.38,
+    "gerechtigkeit": 0.1,
+    "bruecke": 0.06,
+    "klartext": 0.04
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Councillor|Councillor}",
+     "body": "Local Government Council",
+     "kind": "direct",
+     "term": 3
+    },
+    "buergermeister": {
+     "title": "{g:Local Government Chairwoman|Local Government Chairman}",
+     "kind": "direct",
+     "term": 3
+    },
+    "landtag": {
+     "title": "{g:Abgeordnete|Abgeordneter} im State House of Assembly",
+     "body": "State House of Assembly",
+     "kind": "direct",
+     "term": 4,
+     "minAge": 25
+    },
+    "landeschef": {
+     "title": "{g:Gouverneurin|Gouverneur}",
+     "kind": "direct",
+     "term": 4,
+     "limit": 2,
+     "minAge": 35
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} im Repräsentantenhaus",
+     "body": "Repräsentantenhaus",
+     "kind": "direct",
+     "term": 4,
+     "minAge": 25
+    },
+    "senat": {
+     "title": "{g:Senatorin|Senator}",
+     "body": "Senat",
+     "term": 4,
+     "minAge": 35,
+     "disabled": false
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "disabled": true
+    },
+    "praesident": {
+     "title": "{g:Präsidentin|Präsident} der Bundesrepublik",
+     "term": 4,
+     "limit": 2,
+     "minAge": 40,
+     "salary": 14000000
+    }
+   }
+  },
+  "AU": {
+   "executive": "parliament",
+   "electoral": "majority",
+   "threshold": 0.0,
+   "twoParty": [
+    "buergerbund",
+    "sozialunion"
+   ],
+   "parties": {
+    "sozialunion": 0.4,
+    "buergerbund": 0.36,
+    "blattwerk": 0.12,
+    "bruecke": 0.07,
+    "klartext": 0.05
+   },
+   "offices": {
+    "gemeinderat": {
+     "title": "{g:Stadträtin|Stadtrat}",
+     "body": "City Council",
+     "kind": "direct",
+     "term": 4
+    },
+    "buergermeister": {
+     "title": "{g:Bürgermeisterin|Bürgermeister}",
+     "term": 4
+    },
+    "landtag": {
+     "title": "{g:Abgeordnete|Abgeordneter} im Bundesstaatsparlament",
+     "body": "Bundesstaatsparlament",
+     "kind": "direct",
+     "term": 4
+    },
+    "landeschef": {
+     "title": "{g:Premierministerin|Premierminister} des Bundesstaats",
+     "term": 4
+    },
+    "parlament": {
+     "title": "{g:Abgeordnete|Abgeordneter} im Repräsentantenhaus",
+     "body": "Repräsentantenhaus",
+     "kind": "direct",
+     "term": 3
+    },
+    "senat": {
+     "title": "{g:Senatorin|Senator}",
+     "body": "Senat",
+     "term": 6,
+     "disabled": false
+    },
+    "minister": {
+     "title": "{g:Ministerin|Minister}"
+    },
+    "regierungschef": {
+     "title": "{g:Premierministerin|Premierminister}",
+     "term": 3
+    },
+    "praesident": {
+     "disabled": true
+    }
+   }
   }
  },
  "issues": [
@@ -3742,5 +4336,9 @@
     }
    ]
   }
- ]
+ ],
+ "closed": {
+  "CN": "Politische Ämter vergibt hier die Staatspartei. Freie Wahlen und eigene Parteien gibt es nicht.",
+  "AE": "Die Emirate werden von Herrscherfamilien regiert. Wahlen gibt es nur für einen Teil des beratenden Bundesrats."
+ }
 }

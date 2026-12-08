@@ -215,6 +215,8 @@ export interface LifeData {
   offers?: import('./career').JobOfferData[];
   /** Laufende Szene, z. B. Bewerbungsgespräch (scenes.ts). */
   scene?: import('./scenes').SceneState;
+  /** Zuletzt gestellte Szenenfragen je Art (gegen Wiederholungen). */
+  sceneSeen?: Record<string, string[]>;
   /** Börse, Sparplan, offene Geld-Entscheidung (src/life/market.ts). */
   market?: import('./market').MarketData;
   /** Eigene Firma (src/life/business.ts). */

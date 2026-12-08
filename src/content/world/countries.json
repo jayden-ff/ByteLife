@@ -136,6 +136,132 @@
         { "id": "TR-34", "name": "Istanbul" }, { "id": "TR-06", "name": "Ankara" }, { "id": "TR-35", "name": "Izmir" }, { "id": "TR-07", "name": "Antalya" },
         { "id": "TR-16", "name": "Bursa" }, { "id": "TR-01", "name": "Adana" }, { "id": "TR-61", "name": "Trabzon" }, { "id": "TR-27", "name": "Gaziantep" }
       ]
+    },
+    {
+      "id": "CA", "name": "Kanada", "emoji": "🇨🇦", "currency": "CAD", "symbol": "$", "locale": "en-CA", "eurRate": 1.6,
+      "wageIndex": 0.85, "priceIndex": 0.95, "rentIndex": 1.15, "carIndex": 0.85, "minWageHourly": 17.75,
+      "tax": [[0.3, 0.12], [0.6, 0.2], [1, 0.25], [2, 0.31], [5, 0.42]],
+      "schoolSystem": "ca", "gradeScale": "pct", "legalAge": 18, "drivingAge": 16, "drinkingAge": 19, "retirementAge": 65, "workMinAge": 14,
+      "regions": [
+      { "id": "CA-ON", "name": "Ontario", "minWageHourly": 17.6 }, { "id": "CA-QC", "name": "Québec", "minWageHourly": 16.1, "taxAdjust": 0.03 }, { "id": "CA-BC", "name": "British Columbia", "minWageHourly": 17.85 }, { "id": "CA-AB", "name": "Alberta", "minWageHourly": 15, "taxAdjust": -0.02 },
+      { "id": "CA-MB", "name": "Manitoba", "minWageHourly": 16 }, { "id": "CA-NS", "name": "Neuschottland", "minWageHourly": 16.5 }, { "id": "CA-SK", "name": "Saskatchewan", "minWageHourly": 15.35 }
+      ]
+    },
+    {
+      "id": "MX", "name": "Mexiko", "emoji": "🇲🇽", "currency": "MXN", "symbol": "$", "locale": "es-MX", "eurRate": 21,
+      "wageIndex": 0.17, "priceIndex": 0.32, "rentIndex": 0.25, "carIndex": 0.95, "minWageHourly": 39,
+      "tax": [[0.3, 0.05], [0.6, 0.1], [1, 0.16], [2, 0.22], [5, 0.3]],
+      "schoolSystem": "mx", "gradeScale": "dec", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 65, "workMinAge": 15,
+      "regions": [
+      { "id": "MX-CMX", "name": "Mexiko-Stadt" }, { "id": "MX-JAL", "name": "Jalisco" }, { "id": "MX-NLE", "name": "Nuevo León" }, { "id": "MX-PUE", "name": "Puebla" },
+      { "id": "MX-GUA", "name": "Guanajuato" }, { "id": "MX-ROO", "name": "Quintana Roo" }, { "id": "MX-YUC", "name": "Yucatán" }, { "id": "MX-BCN", "name": "Baja California", "minWageHourly": 59 },
+      { "id": "MX-QUE", "name": "Querétaro" }, { "id": "MX-MEX", "name": "Bundesstaat México" }
+      ]
+    },
+    {
+      "id": "BR", "name": "Brasilien", "emoji": "🇧🇷", "currency": "BRL", "symbol": "R$", "locale": "pt-BR", "eurRate": 6.3,
+      "wageIndex": 0.17, "priceIndex": 0.33, "rentIndex": 0.25, "carIndex": 1.2, "minWageHourly": 7.4,
+      "tax": [[0.3, 0.08], [0.6, 0.1], [1, 0.17], [2, 0.25], [5, 0.3]],
+      "schoolSystem": "br", "gradeScale": "dec", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 65, "workMinAge": 16,
+      "regions": [
+      { "id": "BR-SP", "name": "São Paulo" }, { "id": "BR-RJ", "name": "Rio de Janeiro" }, { "id": "BR-MG", "name": "Minas Gerais" }, { "id": "BR-DF", "name": "Bundesdistrikt" },
+      { "id": "BR-BA", "name": "Bahia" }, { "id": "BR-PR", "name": "Paraná" }, { "id": "BR-RS", "name": "Rio Grande do Sul" }, { "id": "BR-PE", "name": "Pernambuco" },
+      { "id": "BR-CE", "name": "Ceará" }, { "id": "BR-AM", "name": "Amazonas" }, { "id": "BR-SC", "name": "Santa Catarina" }
+      ]
+    },
+    {
+      "id": "AR", "name": "Argentinien", "emoji": "🇦🇷", "currency": "ARS", "symbol": "$", "locale": "es-AR", "eurRate": 1500,
+      "wageIndex": 0.16, "priceIndex": 0.32, "rentIndex": 0.24, "carIndex": 1.4, "minWageHourly": 1650,
+      "tax": [[0.3, 0.17], [0.6, 0.19], [1, 0.22], [2, 0.28], [5, 0.35]],
+      "schoolSystem": "ar", "gradeScale": "dec", "legalAge": 18, "drivingAge": 17, "drinkingAge": 18, "retirementAge": 65, "workMinAge": 16,
+      "regions": [
+      { "id": "AR-C", "name": "Buenos Aires (Stadt)" }, { "id": "AR-B", "name": "Provinz Buenos Aires" }, { "id": "AR-X", "name": "Córdoba" }, { "id": "AR-S", "name": "Santa Fe" },
+      { "id": "AR-M", "name": "Mendoza" }, { "id": "AR-T", "name": "Tucumán" }, { "id": "AR-A", "name": "Salta" }, { "id": "AR-Q", "name": "Neuquén" }
+      ]
+    },
+    {
+      "id": "JP", "name": "Japan", "emoji": "🇯🇵", "currency": "JPY", "symbol": "¥", "locale": "ja-JP", "eurRate": 170,
+      "wageIndex": 0.62, "priceIndex": 0.78, "rentIndex": 0.65, "carIndex": 0.75, "minWageHourly": 1121,
+      "tax": [[0.3, 0.17], [0.6, 0.2], [1, 0.23], [2, 0.29], [5, 0.4]],
+      "schoolSystem": "jp", "gradeScale": "jp", "legalAge": 18, "drivingAge": 18, "drinkingAge": 20, "retirementAge": 65, "workMinAge": 15,
+      "regions": [
+      { "id": "JP-13", "name": "Tokio", "minWageHourly": 1226 }, { "id": "JP-27", "name": "Osaka", "minWageHourly": 1177 }, { "id": "JP-14", "name": "Kanagawa", "minWageHourly": 1225 }, { "id": "JP-23", "name": "Aichi" },
+      { "id": "JP-01", "name": "Hokkaidō" }, { "id": "JP-40", "name": "Fukuoka" }, { "id": "JP-26", "name": "Kyōto" }, { "id": "JP-28", "name": "Hyōgo" },
+      { "id": "JP-04", "name": "Miyagi" }, { "id": "JP-34", "name": "Hiroshima" }
+      ]
+    },
+    {
+      "id": "KR", "name": "Südkorea", "emoji": "🇰🇷", "currency": "KRW", "symbol": "₩", "locale": "ko-KR", "eurRate": 1600,
+      "wageIndex": 0.68, "priceIndex": 0.8, "rentIndex": 0.6, "carIndex": 0.85, "minWageHourly": 10320,
+      "tax": [[0.3, 0.1], [0.6, 0.13], [1, 0.16], [2, 0.23], [5, 0.35]],
+      "schoolSystem": "kr", "gradeScale": "hundred", "legalAge": 19, "drivingAge": 18, "drinkingAge": 19, "retirementAge": 65, "workMinAge": 15,
+      "regions": [
+      { "id": "KR-11", "name": "Seoul" }, { "id": "KR-26", "name": "Busan" }, { "id": "KR-28", "name": "Incheon" }, { "id": "KR-27", "name": "Daegu" },
+      { "id": "KR-30", "name": "Daejeon" }, { "id": "KR-29", "name": "Gwangju" }, { "id": "KR-31", "name": "Ulsan" }, { "id": "KR-41", "name": "Gyeonggi" }
+      ]
+    },
+    {
+      "id": "CN", "name": "China", "emoji": "🇨🇳", "currency": "CNY", "symbol": "¥", "locale": "zh-CN", "eurRate": 8.3,
+      "wageIndex": 0.24, "priceIndex": 0.45, "rentIndex": 0.38, "carIndex": 0.7, "minWageHourly": 20,
+      "tax": [[0.3, 0.11], [0.6, 0.13], [1, 0.16], [2, 0.22], [5, 0.33]],
+      "schoolSystem": "cn", "gradeScale": "hundred", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 63, "workMinAge": 16,
+      "regions": [
+      { "id": "CN-BJ", "name": "Peking", "minWageHourly": 27.7 }, { "id": "CN-SH", "name": "Shanghai", "minWageHourly": 25 }, { "id": "CN-GD", "name": "Guangdong", "minWageHourly": 23.7 }, { "id": "CN-ZJ", "name": "Zhejiang" },
+      { "id": "CN-SC", "name": "Sichuan" }, { "id": "CN-HB", "name": "Hubei" }, { "id": "CN-JS", "name": "Jiangsu" }, { "id": "CN-SN", "name": "Shaanxi" },
+      { "id": "CN-CQ", "name": "Chongqing" }, { "id": "CN-TJ", "name": "Tianjin" }
+      ]
+    },
+    {
+      "id": "IN", "name": "Indien", "emoji": "🇮🇳", "currency": "INR", "symbol": "₹", "locale": "en-IN", "eurRate": 100,
+      "wageIndex": 0.09, "priceIndex": 0.16, "rentIndex": 0.12, "carIndex": 0.6, "minWageHourly": 25,
+      "tax": [[0.3, 0.0], [0.6, 0.02], [1, 0.05], [2, 0.12], [5, 0.25]],
+      "schoolSystem": "in", "gradeScale": "pct", "legalAge": 18, "drivingAge": 18, "drinkingAge": 21, "retirementAge": 60, "workMinAge": 14,
+      "regions": [
+      { "id": "IN-MH", "name": "Maharashtra" }, { "id": "IN-DL", "name": "Delhi" }, { "id": "IN-KA", "name": "Karnataka" }, { "id": "IN-TN", "name": "Tamil Nadu" },
+      { "id": "IN-TG", "name": "Telangana" }, { "id": "IN-WB", "name": "Westbengalen" }, { "id": "IN-GJ", "name": "Gujarat" }, { "id": "IN-UP", "name": "Uttar Pradesh" },
+      { "id": "IN-RJ", "name": "Rajasthan" }
+      ]
+    },
+    {
+      "id": "AE", "name": "Vereinigte Arabische Emirate", "emoji": "🇦🇪", "currency": "AED", "symbol": "AED", "locale": "ar-AE", "eurRate": 4.2,
+      "wageIndex": 0.8, "priceIndex": 0.88, "rentIndex": 1.45, "carIndex": 0.85, "minWageHourly": null, "wageFloorHourly": 10,
+      "tax": [[0.3, 0.0], [0.6, 0.0], [1, 0.0], [2, 0.0], [5, 0.0]],
+      "schoolSystem": "ae", "gradeScale": "pct", "legalAge": 21, "drivingAge": 18, "drinkingAge": 21, "retirementAge": 60, "workMinAge": 15,
+      "regions": [
+      { "id": "AE-DU", "name": "Dubai" }, { "id": "AE-AZ", "name": "Abu Dhabi" }, { "id": "AE-SH", "name": "Schardscha" }, { "id": "AE-AJ", "name": "Adschman" },
+      { "id": "AE-RK", "name": "Ras al-Chaima" }, { "id": "AE-FU", "name": "Fudschaira" }, { "id": "AE-UQ", "name": "Umm al-Qaiwain" }
+      ]
+    },
+    {
+      "id": "ZA", "name": "Südafrika", "emoji": "🇿🇦", "currency": "ZAR", "symbol": "R", "locale": "en-ZA", "eurRate": 20.5,
+      "wageIndex": 0.22, "priceIndex": 0.4, "rentIndex": 0.3, "carIndex": 0.95, "minWageHourly": 30.2,
+      "tax": [[0.3, 0.02], [0.6, 0.08], [1, 0.14], [2, 0.22], [5, 0.33]],
+      "schoolSystem": "za", "gradeScale": "pct", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 60, "workMinAge": 15,
+      "regions": [
+      { "id": "ZA-GP", "name": "Gauteng" }, { "id": "ZA-WC", "name": "Westkap" }, { "id": "ZA-KZN", "name": "KwaZulu-Natal" }, { "id": "ZA-EC", "name": "Ostkap" },
+      { "id": "ZA-FS", "name": "Freistaat" }, { "id": "ZA-LP", "name": "Limpopo" }, { "id": "ZA-NW", "name": "Nordwest" }, { "id": "ZA-MP", "name": "Mpumalanga" }
+      ]
+    },
+    {
+      "id": "NG", "name": "Nigeria", "emoji": "🇳🇬", "currency": "NGN", "symbol": "₦", "locale": "en-NG", "eurRate": 1750,
+      "wageIndex": 0.045, "priceIndex": 0.09, "rentIndex": 0.07, "carIndex": 1.5, "minWageHourly": 400,
+      "tax": [[0.3, 0.08], [0.6, 0.12], [1, 0.15], [2, 0.19], [5, 0.23]],
+      "schoolSystem": "ng", "gradeScale": "pct", "legalAge": 18, "drivingAge": 18, "drinkingAge": 18, "retirementAge": 60, "workMinAge": 15,
+      "regions": [
+      { "id": "NG-LA", "name": "Lagos" }, { "id": "NG-FC", "name": "Hauptstadtterritorium" }, { "id": "NG-KN", "name": "Kano" }, { "id": "NG-OY", "name": "Oyo" },
+      { "id": "NG-RI", "name": "Rivers" }, { "id": "NG-EN", "name": "Enugu" }, { "id": "NG-KD", "name": "Kaduna" }, { "id": "NG-ED", "name": "Edo" },
+      { "id": "NG-OS", "name": "Osun" }, { "id": "NG-OG", "name": "Ogun" }
+      ]
+    },
+    {
+      "id": "AU", "name": "Australien", "emoji": "🇦🇺", "currency": "AUD", "symbol": "$", "locale": "en-AU", "eurRate": 1.75,
+      "wageIndex": 1.0, "priceIndex": 1.0, "rentIndex": 1.25, "carIndex": 0.95, "minWageHourly": 24.95,
+      "tax": [[0.3, 0.05], [0.6, 0.15], [1, 0.22], [2, 0.3], [5, 0.4]],
+      "schoolSystem": "au", "gradeScale": "pct", "legalAge": 18, "drivingAge": 17, "drinkingAge": 18, "retirementAge": 67, "workMinAge": 14,
+      "regions": [
+      { "id": "AU-NSW", "name": "New South Wales" }, { "id": "AU-VIC", "name": "Victoria" }, { "id": "AU-QLD", "name": "Queensland" }, { "id": "AU-WA", "name": "Western Australia" },
+      { "id": "AU-SA", "name": "South Australia" }, { "id": "AU-ACT", "name": "Australisches Hauptstadtterritorium" }, { "id": "AU-TAS", "name": "Tasmanien" }
+      ]
     }
-  ]
+]
 }
