@@ -2,7 +2,7 @@ import type { GameState, Rng } from '../core';
 import { getCity, getCountry, hasWorld, world as worldState } from '../world';
 import HOUSING_DATARaw from '../content/de/housing.json';
 import type { Assets, OwnedHome } from './assets';
-import { book, registerCommitment, registerHouseholdCost } from './hooks';
+import { book, costFactor, registerCommitment, registerHouseholdCost } from './hooks';
 import { MARKET_MEAN, peekMarket, type Phase } from './market';
 import { gauss } from './random';
 import type { LifeContent } from './types';
@@ -486,7 +486,8 @@ export function propertyOffers(state: GameState, content: LifeContent, lageId = 
   const credit = hasFlag(state, 'zwangsversteigert') || hasFlag(state, 'insolvenz');
   return content.assets.homes.map((home) => {
     const local = hasWorld(state) ? factor : world.localPrice(state, 1000, 'property') / 1000;
-    const price = Math.round((home.price * local * lage.price * idx * policy(state, 'buildFactor', city)) / 1000) * 1000;
+    // Makler (advisors.ts) handelt den Preis herunter: costFactor < 1.
+    const price = Math.round((home.price * local * lage.price * idx * policy(state, 'buildFactor', city) * costFactor(state, 'immobilienkauf')) / 1000) * 1000;
     const sqm = (HOUSING.homeSqm as Record<string, number>)[home.id] ?? 90;
     const space = (HOUSING.homeSpace as Record<string, number>)[home.id] ?? 3;
     const baseRent = home.rentSaved || (home.rentIncome ?? 0) / 0.8 || home.price * 0.03;
@@ -551,7 +552,8 @@ export function buyProperty(state: GameState, content: LifeContent, homeId: stri
     uid: `h${a.nextId++}`,
     id: homeId,
     name: def.name,
-    value: offer.price,
+    // Marktwert ohne Makler-Rabatt: Gut verhandelt ist sofort ein kleiner Gewinn.
+    value: Math.round(offer.price / costFactor(next, 'immobilienkauf')),
     debt: fin.loan,
     payment: fin.payment,
     rentSaved: offer.rent,
@@ -741,7 +743,8 @@ export function renovationQuote(state: GameState, uid: string, renoId: string, c
   const contractor = HOUSING.contractors.find((c) => c.id === contractorId);
   if (!h || !def || !contractor) throw new Error('Unbekannte Renovierung.');
   const base = renovationBaseCost(state, h, def);
-  const cost = Math.round(base * contractor.cost);
+  // Heimwerken als Hobby (hobbies.ts) spart Arbeitslohn: costFactor < 1.
+  const cost = Math.round(base * contractor.cost * costFactor(state, 'renovierung'));
   const fail = contractor.id === 'selbst' ? selfFail(state) : contractor.fail;
   const condGain = def.condition >= 100 ? 100 - (h.condition ?? 70) : Math.min(def.condition, 100 - (h.condition ?? 70));
   const valueGain = Math.round(base * def.value * (1 + contractor.valueBonus) + h.value * 0.002 * condGain);

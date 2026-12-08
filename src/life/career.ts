@@ -341,7 +341,7 @@ export function hire(state: GameState, content: LifeContent, job: JobDef, level:
   };
   setFlag(state, 'hasJob', true);
   addStat(state, 'happiness', 5);
-  const where = employer ? ` bei ${employer.emoji} ${employer.name}` : '';
+  const where = employer ? tr` bei ${employer.emoji} ${employer.name}` : '';
   const jump = before > 0 && salary > before ? tr` Das sind ${Math.round((salary / before - 1) * 100)} % mehr als vorher.` : '';
   const text = tr`Zusage! Du arbeitest jetzt als ${l.job.title}${where} (${formatMoney(l.job.salary, state)} im Jahr).${jump}`;
   log(state, text);

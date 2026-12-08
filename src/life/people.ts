@@ -1,7 +1,7 @@
 import { clampStat, deathChance, type GameState, type Rng } from '../core';
 import { canWork, jobDef, makeJobOffer, type JobOfferData } from './career';
 import { openScene } from './scenes';
-import { book, registerContactBonus, registerHouseholdCost } from './hooks';
+import { advisorTier, book, registerContactBonus, registerHouseholdCost } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
@@ -324,10 +324,13 @@ export function breakUp(state: GameState, p: Person, text: string) {
   setFlag(state, 'inBeziehung', false);
   if (wasMarried) {
     // Zugewinnausgleich und Anwalt: grob ein Drittel des Guthabens.
-    const loss = state.character.money > 0 ? Math.round(state.character.money / 3) : 0;
-    state.character.money -= loss + world.localPrice(state, 3000);
+    // Ein eigener Anwalt unter Vertrag (advisors.ts) verhandelt besser und kostet nichts extra.
+    const lawyer = advisorTier(state, 'anwalt');
+    const loss = state.character.money > 0 ? Math.round((state.character.money / 3) * (1 - 0.12 * lawyer)) : 0;
+    const fee = lawyer > 0 ? 0 : world.localPrice(state, 3000);
+    state.character.money -= loss + fee;
     setFlag(state, 'geschieden', true);
-    log(state, tr`${text} Die Scheidung kostet dich ${formatMoney(loss + world.localPrice(state, 3000), state)}.`);
+    log(state, lawyer > 0 ? tr`${text} Dein Anwalt verhandelt hart. Die Scheidung kostet dich ${formatMoney(loss, state)}.` : tr`${text} Die Scheidung kostet dich ${formatMoney(loss + fee, state)}.`);
   } else {
     log(state, text);
   }

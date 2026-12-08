@@ -92,3 +92,22 @@ export function registerMoveHook(fn: MoveFn) {
 export function runMoveHooks(state: GameState, move: MoveInfo) {
   for (const fn of moveFns) fn(state, move);
 }
+
+// ---------------------------------------------------------------------------
+// Berater
+
+/** Stufe eines angestellten Beraters (0 = keiner). Liest den Zustand direkt, damit jedes Modul ohne Kreisimport fragen kann. */
+export function advisorTier(state: GameState, id: string): number {
+  const a = (state.extra.life as { advisors?: { hired: Record<string, { tier: number }> } } | undefined)?.advisors;
+  return a?.hired[id]?.tier ?? 0;
+}
+
+type FactorFn = (state: GameState, kind: string) => number;
+const factorFns: FactorFn[] = [];
+/** Preisfaktoren für Kosten anderer Module, z. B. "renovierung" (Heimwerken) oder "immobilienkauf" (Makler). */
+export function registerCostFactor(fn: FactorFn) {
+  factorFns.push(fn);
+}
+export function costFactor(state: GameState, kind: string): number {
+  return factorFns.reduce((f, fn) => f * fn(state, kind), 1);
+}

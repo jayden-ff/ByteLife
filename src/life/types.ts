@@ -227,6 +227,8 @@ export interface LifeData {
   history?: import('./history').HistoryEntry[];
   /** Justiz: Ermittlungen, Führungszeugnis, Haft, Unterwelt (src/life/justice.ts). */
   justice?: import('./justice').JusticeData;
+  /** Angestellte Berater: Anwalt, Steuerberater … (src/life/advisors.ts). */
+  advisors?: import('./advisors').AdvisorData;
 }
 
 export type { Conditions };

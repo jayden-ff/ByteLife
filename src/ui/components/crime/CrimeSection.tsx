@@ -15,6 +15,7 @@ import {
   hireLawyer,
   joinOrg,
   lawyerOptions,
+  hiredAdvisor,
   leaveOrg,
   life,
   orgOptions,
@@ -167,9 +168,9 @@ function WantedCard({ game }: { game: Game }) {
 function CasesCard({ game }: { game: Game }) {
   const { state, content } = game;
   const s = crimeStatus(state);
-  const l = life(state);
   const actions = caseActions(state);
   const lawyers = lawyerOptions(state);
+  const lawyer = hiredAdvisor(state, 'anwalt');
   return (
     <section className="activity-section">
       <h3 className="section-title">{tr`📁 Ermittlungen gegen dich`}</h3>
@@ -196,12 +197,12 @@ function CasesCard({ game }: { game: Game }) {
       <p className="muted small">{actions.find((a) => a.id === 'untertauchen')?.hint}</p>
       <div className="row">
         <span>{tr`⚖️ Anwalt`}</span>
-        <strong>{['keiner', tr`Strafverteidigung`, tr`Spitzenkanzlei`][l.justice?.lawyer ?? 0]}</strong>
+        <strong>{lawyer ? `${lawyer.person} · ${lawyers.find((o) => o.tier === lawyer.tier)?.label ?? ''}` : tr`keiner`}</strong>
       </div>
       <div className="chip-row">
-        {lawyers.filter((o) => o.reason !== 'Schon beauftragt.').map((o) => (
-          <button key={o.tier} type="button" className="btn btn-secondary btn-small" disabled={!o.eligible} onClick={() => game.run((st) => hireLawyer(st, o.tier))}>
-            {o.label} · {formatMoney(o.fee, state)}
+        {lawyers.filter((o) => o.tier > (lawyer?.tier ?? 0)).map((o) => (
+          <button key={o.tier} type="button" className="btn btn-secondary btn-small" disabled={!o.eligible} onClick={() => game.run((st) => hireLawyer(st, o.tier, content))}>
+            {o.label} · {formatMoney(o.fee, state)}{tr`/Jahr`}
           </button>
         ))}
       </div>

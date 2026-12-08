@@ -12,7 +12,8 @@ import { yearInvesting } from './investing';
 import { closeLedger, openLedger } from './finance';
 import { yearHeadhunter } from './branch';
 import { yearHealth } from './health';
-import { yearHobbies } from './hobbies';
+import { hobbyIncome, yearHobbies } from './hobbies';
+import { yearAdvisors } from './advisors';
 import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
 import type { EducationLevel, LifeContent } from './types';
 import { addStat, clone, life, log, withRng } from './util';
@@ -219,9 +220,11 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
 
   // Haft, Arbeit, Rente und Geld
   yearJustice(state, content, rng, age);
-  const gross = workYear(state, content, rng, age) + yearPolitics(state, content, rng, age);
+  // Nebeneinkommen aus Hobbys zählt wie Lohn (versteuert, Lebensstil).
+  const gross = workYear(state, content, rng, age) + yearPolitics(state, content, rng, age) + hobbyIncome(state, content, rng, age);
   if (!l.retired && age >= RETIREMENT_AGE) startRetirement(state);
   yearInvesting(state, content, rng, age, gross);
+  yearAdvisors(state, content, rng, age);
   yearHome(state, content, rng, age);
   yearHeadhunter(state, content, rng, age);
   yearPeople(state, content, rng, age);

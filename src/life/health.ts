@@ -4,6 +4,7 @@ import { people } from './people';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { costFactor } from './hooks';
 import { tr } from '../i18n';
 
 /*
@@ -154,7 +155,8 @@ export function yearHealth(state: GameState, content: LifeContent, rng: Rng, age
 
 export function treatmentCost(state: GameState, base: number): number {
   const factor = world.countryId(state) === 'US' ? 12 : 1;
-  return world.localPrice(state, base * factor);
+  // Privatarzt (advisors.ts) erkennt Krankheiten früher, die Behandlung wird günstiger.
+  return world.localPrice(state, base * factor * costFactor(state, 'behandlung'));
 }
 
 export function treat(state: GameState, content: LifeContent, illnessId: string): { state: GameState; success: boolean; text: string } {
