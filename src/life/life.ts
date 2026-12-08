@@ -9,6 +9,7 @@ import { yearGambling } from './casino';
 import { yearJustice } from './justice';
 import { recordHistory } from './history';
 import { yearInvesting } from './investing';
+import { closeLedger, openLedger } from './finance';
 import { yearHeadhunter } from './branch';
 import { yearHealth } from './health';
 import { yearHobbies } from './hobbies';
@@ -210,6 +211,7 @@ export function doQuickAction(state: GameState, actionId: string): ActionResult 
 function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number) {
   const l = life(state);
   l.actionsThisYear = [];
+  openLedger(state);
   if (age <= 25) addStat(state, 'health', rng.int(0, 2));
 
   // Bildung (Einschulung, Noten, Abschlüsse, Ausbildungsvergütung, Studiengebühren)
@@ -258,6 +260,7 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
 export function finishYear(state: GameState) {
   const l = life(state);
   l.peakMoney = Math.max(l.peakMoney, netWorth(state));
+  closeLedger(state);
   if (!state.character.alive && l.job) endJob(state, 'tod');
   recordHistory(state);
 }

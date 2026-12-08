@@ -147,6 +147,22 @@ function RentalSection({ game }: { game: Game }) {
   );
 }
 
+/** Was die Immobilie bisher gebracht hat: Wertzuwachs, gesparte Miete, Mieteinnahmen. */
+function HomePayoff({ game, home: h }: { game: Game; home: OwnedHome }) {
+  const fmt = (v: number) => formatMoney(v, game.state);
+  const gain = h.value - (h.price ?? h.value);
+  const saved = h.savedRent ?? 0;
+  const earned = h.earnedRent ?? 0;
+  if (!gain && !saved && !earned) return null;
+  return (
+    <div className="payoff">
+      <span className={gain >= 0 ? 'up' : 'down'}>📈 {signed(gain, fmt)} {tr`Wert`}</span>
+      {saved > 0 && <span className="up">🏠 {fmt(saved)} {tr`Miete gespart`}</span>}
+      {earned > 0 && <span className="up">👥 {fmt(earned)} {tr`Mieteinnahmen`}</span>}
+    </div>
+  );
+}
+
 function OwnedHomeCard({ game, home: h }: { game: Game; home: OwnedHome }) {
   const { state } = game;
   const fmt = (v: number) => formatMoney(v, state);
@@ -179,6 +195,7 @@ function OwnedHomeCard({ game, home: h }: { game: Game; home: OwnedHome }) {
           {view === 'info' ? (
             <>
               <div className="row"><span className="muted">{tr`Wert / Einstand`}</span><span>{fmt(h.value)} / {fmt(h.price ?? h.value)}</span></div>
+              <HomePayoff game={game} home={h} />
               {h.debt > 0 ? (
                 <div className="row"><span className="muted">{tr`Restschuld · Zins`} {pct(h.rate ?? 0.037)} {tr`fest bis`} {h.fixedUntil}</span><span>{fmt(h.debt)} · {fmt(h.payment)}{tr`/J.`}</span></div>
               ) : (

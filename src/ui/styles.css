@@ -590,3 +590,39 @@ h1, h2, h3, p { margin: 0; }
 .topbar-actions { display: flex; align-items: center; gap: 4px; }
 .btn-icon { font-size: 20px; padding: 8px; min-width: 40px; }
 .settings-note { margin-top: 14px; }
+/* --- Jahresbilanz, Lebensstil, Autohaus (Thread „Einnahmen, Ausgaben und Eigentum“) --- */
+.segmented.compact { margin-bottom: 0; }
+.segmented.compact > button { min-height: 30px; padding: 4px 12px; font-size: 13px; }
+.flow { display: grid; gap: 6px; padding: 10px 12px; background: var(--surface-2); border-radius: 16px; margin-bottom: 8px; }
+.flowbar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.flowbar > span { flex-basis: 0; min-width: 2px; animation: grow-x 500ms var(--ease-out) both; transform-origin: left; }
+.flow-net { background: var(--good); }
+.flow-social { background: var(--mid); }
+.flow-tax { background: var(--low); }
+.flow-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.flow-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.ledger { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 2px; }
+.ledger-row { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; column-gap: 6px; min-height: 34px; font-size: 14px; }
+.ledger-emoji { font-size: 18px; text-align: center; }
+.ledger-label { line-height: 1.25; display: flex; flex-direction: column; }
+.ledger-sub { font-size: 12px; color: var(--text-muted); }
+.ledger-value { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.ledger-bar { grid-column: 2 / 4; height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; margin: 3px 0 4px; }
+.ledger-bar > span { display: block; height: 100%; background: color-mix(in srgb, var(--accent) 70%, transparent); transform-origin: left; transition: transform 400ms var(--ease-out); }
+.ledger-title { margin: 12px 0 4px; font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; }
+.ledger-total { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--good-soft); font-size: 16px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.ledger-total.down { background: var(--low-soft); }
+.lifestyle { margin-top: 10px; }
+.lifestyle .segmented { margin-bottom: 6px; border-radius: 18px; }
+.lifestyle .segmented > button { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 15px; font-size: 13px; min-width: 0; }
+.lifestyle-emoji { font-size: 20px; line-height: 1; transition: transform 200ms var(--spring); }
+.lifestyle .segmented > button.is-active .lifestyle-emoji { transform: scale(1.15); }
+.lifestyle-compare { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.payoff { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-muted); margin: 2px 0 4px; }
+.car-shop { display: grid; gap: 8px; margin-top: 8px; animation: rise-in 220ms var(--ease-out) both; }
+.car-shop .chip-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.car-shop .chip-row::-webkit-scrollbar { display: none; }
+.car-shop .segmented { margin-bottom: 0; }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .flowbar > span, .car-shop { animation: none; } }
+.car-shop .btn { white-space: nowrap; flex: none; }

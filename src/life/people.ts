@@ -1,7 +1,7 @@
 import { clampStat, deathChance, type GameState, type Rng } from '../core';
 import { canWork, jobDef, makeJobOffer, type JobOfferData } from './career';
 import { openScene } from './scenes';
-import { registerContactBonus, registerHouseholdCost } from './hooks';
+import { book, registerContactBonus, registerHouseholdCost } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
@@ -174,6 +174,7 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
   if (age === 18 && WEALTH_START[pd.wealth] > 0 && living(state, 'mutter', 'vater').length > 0) {
     const gift = world.localPrice(state, WEALTH_START[pd.wealth]);
     state.character.money += gift;
+    book(state, 'geschenke', gift);
     log(state, tr`Zum 18. Geburtstag schenken dir deine Eltern ${formatMoney(gift, state)} als Starthilfe.`, age);
   }
 
@@ -264,7 +265,7 @@ function yearOffers(state: GameState, content: LifeContent, rng: Rng, age: numbe
     log(state, tr`${text(offer)}${plus} Das Angebot liegt im Reiter Karriere.`, age);
     return true;
   };
-  const where = (o: JobOfferData) => `${o.title}${o.employer ? ` bei ${o.employer}` : ''} für ${formatMoney(o.salary, state)}`;
+  const where = (o: JobOfferData) => (o.employer ? tr`${o.title} bei ${o.employer} für ${formatMoney(o.salary, state)}` : tr`${o.title} für ${formatMoney(o.salary, state)}`);
 
   const contacts = living(state, 'freund', 'bekannt', 'geschwister', 'mutter', 'vater', 'kollege', 'ex').filter((p) => p.sector && p.bond >= 65 && age + p.ageOffset >= 18);
   const chance = job ? 0.015 + 0.05 * pf : 0.14;
@@ -307,6 +308,7 @@ export function personDies(state: GameState, p: Person, age: number, cause: stri
       // Bekanntes Familienvermögen (Dynastie) wird wie beim Erbe des Elternteils besteuert.
       const tax = known.length ? heirTax(world.countryId(state), estate) : 0;
       state.character.money += estate - tax;
+      book(state, 'erbe', estate - tax);
       setFlag(state, 'geerbt', true);
       log(state, tax > 0 ? tr`Du erbst ${formatMoney(estate - tax, state)} (nach ${formatMoney(tax, state)} Erbschaftssteuer).` : tr`Du erbst ${formatMoney(estate, state)}.`, age);
     }
@@ -733,7 +735,7 @@ registerHouseholdCost((state, age) => {
   if (!l?.people) return 0;
   const kids = l.people.list.filter((p) => p.role === 'kind' && p.alive && age + p.ageOffset >= 0 && age + p.ageOffset < 18).length;
   return kids * world.localPrice(state, 4200);
-});
+}, 'kinder');
 
 registerContactBonus((state, sector) => {
   const l = state.extra.life as { people?: PeopleData } | undefined;
