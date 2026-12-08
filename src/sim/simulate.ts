@@ -67,6 +67,11 @@ import {
   moveBlocker,
   relocate,
   currentScene,
+  licenseOption,
+  startLicense,
+  carShop,
+  buyCarModel,
+  hasFlag,
   hasVisibleRecord,
   type LifeContent,
 } from '../life';
@@ -109,6 +114,7 @@ export interface LifeStats {
   orgRank: number;
   recordAtDeath: boolean;
   owner: boolean;
+  carOwner: boolean;
   ownsAtDeath: boolean;
   foreclosed: boolean;
   moved: boolean;
@@ -297,6 +303,21 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
       // Krankheiten behandeln lassen, wenn bezahlbar.
       for (const ill of activeIllnesses(s, content)) if (!ill.treated) try_(() => treat(s, content, ill.id).state);
 
+      // Führerschein und Auto wie die meisten: ein vernünftiger Kleinwagen oder Kompakter, gebraucht, wenn das Geld knapp ist.
+      if (age >= 17 && age < 35 && !hasFlag(s, 'fuehrerschein') && licenseOption(s).eligible && bot.chance(0.4)) try_(() => scene(startLicense(s, content).state));
+      if (age >= 20 && age < 75 && hasFlag(s, 'fuehrerschein') && life(s).job && (life(s).lastYear?.change ?? 0) > 0 && !(life(s).assets?.cars ?? []).length && bot.chance(0.3)) {
+        const money = s.character.money;
+        // Wer viel hat, gönnt sich mehr Auto.
+        const worth = netWorth(s) / Math.max(0.01, world.localPrice(s, 1) || 1);
+        const wanted = worth > 1_500_000 ? ['sport', 'luxus', 'ober'] : worth > 300_000 ? ['mittel', 'suv', 'ober'] : ['klein', 'kompakt'];
+        const offer = carShop(s)
+          .filter((o) => wanted.includes(o.model.class) && o.used === money < 25_000 * (o.price / Math.max(1, o.model.price)))
+          .map((o) => ({ o, fin: o.financing.find((f) => f.eligible && (f.id === 'bar' ? money > o.price * 1.5 : f.id === 'kredit')) }))
+          .filter((x) => x.fin);
+        const pick = offer.length ? offer[bot.int(0, Math.min(5, offer.length) - 1)] : undefined;
+        if (pick) try_(() => buyCarModel(s, pick.o.model.id, { used: pick.o.used, financing: pick.fin!.id, insurance: pick.o.used ? 'haft' : 'voll' }).state);
+      }
+
       // Anlegen wie ein disziplinierter Sparer: Sparplan in den Welt-ETF, Überschuss über drei Monatsgehälter anlegen.
       if (age >= 22 && life(s).job && !life(s).market?.plan) try_(() => setSavingsPlan(s, content, 'etf', Math.round(life(s).job!.salary * 0.08)).state);
       const cushion = world.localPrice(s, 15000);
@@ -370,6 +391,7 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     ipo: s.character.flags.includes('boersengang'),
     exitMillion: s.character.flags.includes('firmaVerkauftMillion'),
     owner: s.character.flags.includes('immobilieGekauft'),
+    carOwner: s.character.flags.includes('autoGekauft'),
     ownsAtDeath: (l.assets?.homes.length ?? 0) > 0,
     foreclosed: s.character.flags.includes('zwangsversteigert'),
     moved: (peekHousing(s)?.moves ?? 0) > 0 && s.character.flags.includes('umgezogen'),
@@ -428,6 +450,7 @@ export interface Report {
   ipo: number;
   exitMillion: number;
   housing: { owner: number; ownsAtDeath: number; foreclosed: number; moved: number; abroad: number };
+  carOwners: number;
   crime: {
     prisonYearsP50: number;
     prisonYearsP90: number;
@@ -477,6 +500,7 @@ export function runSimulation(n: number, catalog: EventCatalog, content: LifeCon
       moved: share(lives.map((l) => l.moved)),
       abroad: share(lives.map((l) => l.abroad)),
     },
+    carOwners: share(lives.map((l) => l.carOwner)),
     crime: {
       prisonYearsP50: quantile(lives.map((l) => l.prisonYears), 0.5),
       prisonYearsP90: quantile(lives.map((l) => l.prisonYears), 0.9),

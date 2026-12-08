@@ -2,9 +2,9 @@ import type { GameState, Rng } from '../core';
 import { businessValue } from './business';
 import { buyProperty, propertyOffers, sellProperty, yearHomes } from './housing';
 import { market, peekMarket } from './market';
-import { registerHouseholdCost } from './hooks';
+import { book } from './hooks';
 import type { LifeContent } from './types';
-import { addStat, clone, formatMoney, hasFlag, life, log } from './util';
+import { clone, formatMoney, hasFlag, life, log } from './util';
 import { world } from './world';
 
 export const CAPITAL_TAX = 0.25;
@@ -44,7 +44,31 @@ import type { BusinessDef } from './business';
 import { tr } from '../i18n';
 export interface AssetContent { cars: CarDef[]; homes: HomeDef[]; investments: InvestmentDef[]; businesses: BusinessDef[]; mortgage: { downPayment: number; rate: number; years: number } }
 
-export interface OwnedCar { uid: string; id: string; name: string; value: number; upkeep: number; boughtAge: number; loan: number }
+export interface OwnedCar {
+  uid: string;
+  /** Fahrzeugklasse aus assets.json (alte Stände) oder Klasse des Modells. */
+  id: string;
+  name: string;
+  value: number;
+  /** Unterhalt pro Jahr mit Haftpflicht (Versicherung, Steuer, Sprit, Wartung). */
+  upkeep: number;
+  boughtAge: number;
+  loan: number;
+  // Ab dem Autohaus (cars.ts). Fehlen bei alten Spielständen (normalizeCar).
+  /** Modell-Id aus content/world/cars.json. */
+  modelId?: string;
+  cls?: string;
+  fuel?: string;
+  /** Alter des Autos in Jahren. */
+  carAge?: number;
+  /** Neupreis (für Vollkasko und Schäden). */
+  newPrice?: number;
+  insurance?: import('./cars').CarInsurance;
+  loanPayment?: number;
+  lease?: { yearsLeft: number; payment: number } | null;
+  /** Kaufpreis. */
+  paid?: number;
+}
 export interface OwnedHome {
   uid: string;
   id: string;
@@ -86,6 +110,9 @@ export interface OwnedHome {
   tenant?: import('./housing').Tenant | null;
   /** Je selbst bewohnt (keine Spekulationssteuer). */
   selfUsed?: boolean;
+  /** Bisher gesparte Miete (selbst bewohnt) und eingenommene Miete, für die Anzeige. */
+  savedRent?: number;
+  earnedRent?: number;
 }
 export interface Holding {
   id: string;
@@ -113,46 +140,6 @@ export function netWorth(state: GameState): number {
     a.investments.reduce((s, i) => s + i.value, 0) +
     businessValue(state)
   );
-}
-
-export function carOffers(state: GameState, content: LifeContent) {
-  const ch = state.character;
-  return content.assets.cars.map((car) => {
-    const price = world.localPrice(state, car.price, 'car');
-    let reason: string | undefined;
-    if (ch.age < 18) reason = 'Ab 18.';
-    else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
-    else if (ch.money < price * 0.2) reason = tr`Zu wenig Geld, auch für eine Anzahlung.`;
-    return { car, price, eligible: !reason, reason, cash: ch.money >= price };
-  });
-}
-
-export function buyCar(state: GameState, content: LifeContent, id: string) {
-  const offer = carOffers(state, content).find((o) => o.car.id === id);
-  if (!offer) throw new Error(`Unbekanntes Auto "${id}".`);
-  if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
-  const next = clone(state);
-  const a = assets(next);
-  const down = offer.cash ? offer.price : Math.round(offer.price * 0.2);
-  next.character.money -= down;
-  a.cars.push({ uid: `c${a.nextId++}`, id, name: offer.car.name, value: offer.price, upkeep: world.localPrice(next, offer.car.upkeep, 'car'), boughtAge: next.character.age, loan: offer.price - down });
-  addStat(next, 'happiness', offer.car.happiness);
-  if (offer.car.looks) addStat(next, 'looks', offer.car.looks);
-  const text = offer.cash ? tr`${offer.car.emoji} Gekauft: ${offer.car.name} für ${formatMoney(offer.price, next)}.` : tr`${offer.car.emoji} ${offer.car.name} auf Kredit gekauft. Anzahlung ${formatMoney(down, next)}.`;
-  log(next, text);
-  return { state: next, success: true, text };
-}
-
-export function sellCar(state: GameState, uid: string) {
-  const next = clone(state);
-  const a = assets(next);
-  const car = a.cars.find((c) => c.uid === uid);
-  if (!car) throw new Error('Dieses Auto hast du nicht.');
-  a.cars = a.cars.filter((c) => c !== car);
-  next.character.money += car.value - car.loan;
-  const text = tr`Du verkaufst ${car.name} für ${formatMoney(car.value, next)}.`;
-  log(next, text);
-  return { state: next, success: true, text };
 }
 
 /** Kaufangebote in normaler Lage (Kurzform von propertyOffers). */
@@ -258,16 +245,6 @@ export function setSavingsPlan(state: GameState, content: LifeContent, id: strin
 export function yearAssets(state: GameState, content: LifeContent, rng: Rng) {
   const a = (state.extra.life as { assets?: Assets } | undefined)?.assets;
   if (!a) return;
-  const ch = state.character;
-  for (const car of a.cars) {
-    const def = content.assets.cars.find((c) => c.id === car.id);
-    car.value = Math.round(car.value * (1 - (def?.depreciation ?? 0.15)));
-    if (car.loan > 0) {
-      const pay = Math.min(car.loan, Math.round(car.loan / 3) + 1);
-      car.loan -= pay;
-      ch.money -= Math.round(pay * 1.06);
-    }
-  }
   yearHomes(state, content, rng);
   const returns = peekMarket(state)?.lastReturns ?? {};
   for (const h of a.investments) {
@@ -285,13 +262,8 @@ export function yearAssets(state: GameState, content: LifeContent, rng: Rng) {
 export function yearSavingsPlan(state: GameState, content: LifeContent) {
   const plan = peekMarket(state)?.plan;
   const def = plan && content.assets.investments.find((i) => i.id === plan.id);
-  if (plan && def && state.character.age >= 18 && state.character.money >= plan.amount && !hasFlag(state, 'inHaft')) buyInto(state, def, plan.amount);
+  if (plan && def && state.character.age >= 18 && state.character.money >= plan.amount && !hasFlag(state, 'inHaft')) {
+    buyInto(state, def, plan.amount);
+    book(state, 'sparplan', -plan.amount);
+  }
 }
-
-registerHouseholdCost((state) => {
-  const a = (state.extra.life as { assets?: Assets } | undefined)?.assets;
-  if (!a) return 0;
-  // Wohnkosten der Immobilien meldet housing.ts.
-  return a.cars.reduce((s, c) => s + c.upkeep, 0);
-});
-

@@ -185,7 +185,23 @@ export interface LifeData {
   /** Rentenpunkte (ein Punkt = ein Jahr Durchschnittsverdienst). */
   pensionPoints?: number;
   /** Letztes Jahr: Einnahmen und Ausgaben, für die Anzeige. */
-  lastYear?: { income: number; expenses: number };
+  lastYear?: {
+    income: number;
+    expenses: number;
+    /** Brutto aus Arbeit, Firma und Rente. */
+    gross?: number;
+    /** Netto daraus nach Steuern und Sozialabgaben. */
+    net?: number;
+    /** Jahresbilanz je Zeile (finance.ts): positiv = Einnahme, negativ = Ausgabe. */
+    lines?: Record<string, number>;
+    /** Veränderung des Kontos im Jahr. */
+    change?: number;
+  };
+  /** Laufende Jahresbilanz (hooks.ts book) und Kontostand zu Jahresbeginn. */
+  ledger?: Record<string, number>;
+  ledgerStart?: number;
+  /** Gewählter Lebensstil (finance.ts LIFESTYLES), Standard normal. */
+  lifestyle?: import('./finance').LifestyleId;
   /** Gesamtverdienst über das Leben (brutto). */
   lifetimeEarnings?: number;
   /** Beziehungen (src/life/people.ts). */

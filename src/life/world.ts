@@ -8,6 +8,7 @@ import {
   localSalary as worldLocalSalary,
   localWage as worldLocalWage,
   netIncome as worldNetIncome,
+  socialContributions as worldSocial,
   world as worldState,
   WORLD,
 } from '../world';
@@ -145,7 +146,16 @@ export function setWorldApi(partial: Partial<WorldApi>) {
   api = { ...real, ...partial };
 }
 
+/** Sozialabgaben auf ein Brutto (Teil von gross − netIncome). Ohne Weltzustand: deutsche Werte. */
+function social(s: GameState, gross: number): number {
+  if (gross <= 0) return 0;
+  const total = gross - api.netIncome(s, gross);
+  const raw = hasWorld(s) && api === real ? worldSocial(s, gross) : 0.205 * Math.min(gross, 95_000);
+  return Math.round(Math.max(0, Math.min(total, raw)));
+}
+
 export const world = {
+  social,
   qualifications: (s: GameState) => api.qualifications(s),
   iscedLevel: (s: GameState) => api.iscedLevel(s),
   countryId: (s: GameState) => api.countryId(s),
