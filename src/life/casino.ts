@@ -128,4 +128,4 @@ export function yearGambling(state: GameState, rng: Rng) {
   }
 }
 
-registerHouseholdCost((state) => (state.character.flags.includes('spielsucht') ? world.localPrice(state, 4000) : 0));
+registerHouseholdCost((state) => (state.character.flags.includes('spielsucht') ? world.localPrice(state, 4000) : 0), 'sucht');

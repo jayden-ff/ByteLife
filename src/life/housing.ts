@@ -2,7 +2,7 @@ import type { GameState, Rng } from '../core';
 import { getCity, getCountry, hasWorld, world as worldState } from '../world';
 import HOUSING_DATARaw from '../content/de/housing.json';
 import type { Assets, OwnedHome } from './assets';
-import { costFactor, registerCommitment, registerHouseholdCost } from './hooks';
+import { book, costFactor, registerCommitment, registerHouseholdCost } from './hooks';
 import { MARKET_MEAN, peekMarket, type Phase } from './market';
 import { gauss } from './random';
 import type { LifeContent } from './types';
@@ -867,12 +867,14 @@ export function yearHomes(state: GameState, content: LifeContent, rng: Rng) {
       const interest = Math.round(h.debt * (h.rate ?? content.assets.mortgage.rate));
       const pay = Math.min(h.payment, h.debt + interest);
       ch.money -= pay;
+      book(state, 'kredit', -pay);
       h.debt = Math.max(0, h.debt + interest - pay);
       if (h.debt === 0) {
         h.payment = 0;
         log(state, tr`🎉 ${h.name} ist abbezahlt!`);
       }
     }
+    if (hd.homeUid === h.uid && age >= 18) h.savedRent = (h.savedRent ?? 0) + baselineRent(state);
     yearTenant(state, h, rng, content);
   }
 }
@@ -899,6 +901,7 @@ function yearTenant(state: GameState, h: OwnedHome, rng: Rng, content: LifeConte
     if (rng.chance(((100 - q) / 100) * 0.07)) {
       const damage = Math.round(h.value * 0.02);
       state.character.money -= damage;
+      book(state, 'reparaturen', -damage);
       h.condition = clamp((h.condition ?? 70) - 10, 0, 100);
       income = Math.round(full * 0.3);
       h.tenant = null;
@@ -913,6 +916,9 @@ function yearTenant(state: GameState, h: OwnedHome, rng: Rng, content: LifeConte
     const interest = Math.round(h.debt * (h.rate ?? content.assets.mortgage.rate));
     const tax = Math.round(Math.max(0, income - h.upkeep - interest) * HOUSING.rentalTax);
     state.character.money += income - tax;
+    book(state, 'mieteinnahmen', income);
+    h.earnedRent = (h.earnedRent ?? 0) + income - tax;
+    book(state, 'steuer', -tax);
   }
 }
 
@@ -928,6 +934,7 @@ function applyDamage(state: GameState, h: OwnedHome, d: (typeof HOUSING.damages)
   const covered = d.insured && h.insured !== false;
   const pay = covered ? Math.min(cost, world.localPrice(state, HOUSING.deductible)) : cost;
   state.character.money -= pay;
+  book(state, 'reparaturen', -pay);
   h.condition = clamp((h.condition ?? 70) + d.condition, 0, 100);
   if (covered) h.condition = clamp(h.condition - d.condition / 2, 0, 100);
   if (peekHousing(state)?.homeUid === h.uid) addStat(state, 'happiness', -3);
@@ -969,6 +976,7 @@ export function yearHousing(state: GameState, _content: LifeContent, rng: Rng, a
       hd.rental = fit;
       hd.sinceAge = age;
       state.character.money -= sameCityMoveCost(state);
+      book(state, 'umzug', -sameCityMoveCost(state));
       log(state, bigger ? tr`📦 Ihr braucht mehr Platz und zieht in eine ${rentalDef(fit).name}.` : tr`📦 Die Wohnung ist zu groß geworden. Du ziehst in eine ${rentalDef(fit).name}.`, age);
     }
   }
@@ -1053,7 +1061,7 @@ export function housingCosts(state: GameState, age: number): number {
   const own = hd.homeUid && homes.some((h) => h.uid === hd.homeUid);
   return sum + (own ? 0 : payableRent(state, hd.rental)) - baselineRent(state);
 }
-registerHouseholdCost(housingCosts);
+registerHouseholdCost(housingCosts, 'wohnen');
 registerCommitment((state) => (state.character.age >= 18 ? mortgagePayments(state) : 0));
 
 /** Aufschlüsselung der Wohnkosten für die Anzeige. */

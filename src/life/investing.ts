@@ -4,6 +4,8 @@ import { yearBusiness } from './business-year';
 import { yearFinance } from './finance';
 import { yearMarket } from './market';
 import { yearPrompts } from './prompts';
+import { book } from './hooks';
+import { yearCars } from './cars';
 import type { LifeContent } from './types';
 import { formatMoney, log } from './util';
 import { tr } from '../i18n';
@@ -15,6 +17,7 @@ import { tr } from '../i18n';
 export function yearInvesting(state: GameState, content: LifeContent, rng: Rng, age: number, workGross: number) {
   yearMarket(state, content.assets.investments, rng, age);
   const businessGross = yearBusiness(state, content, rng, age);
+  yearCars(state, rng);
   yearAssets(state, content, rng);
   yearSavingsPlan(state, content);
   yearFinance(state, age, workGross, businessGross);
@@ -38,7 +41,9 @@ export function coverShortfall(state: GameState, content: LifeContent, age: numb
     if (state.character.money >= 0) break;
     // Etwas mehr verkaufen als nötig, wegen der Steuer.
     const need = Math.ceil(-state.character.money * 1.35);
-    sold += sellFrom(state, h.id, Math.min(h.value, need)).take;
+    const q = sellFrom(state, h.id, Math.min(h.value, need));
+    sold += q.take;
+    book(state, 'anlagen', q.payout);
   }
   if (sold > 0) log(state, tr`💳 Das Konto war im Minus. Du verkaufst Anlagen für ${formatMoney(sold, state)}.`, age);
 }

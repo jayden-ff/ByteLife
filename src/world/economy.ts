@@ -82,6 +82,27 @@ export function netIncome(state: GameState, gross: number, data: WorldData = WOR
   return Math.round(gross * (1 - Math.max(0, rate)));
 }
 
+/**
+ * Sozialabgaben (Arbeitnehmeranteil: Rente, Kranken-, Arbeitslosen-, Pflegeversicherung) je Land, nur für die Anzeige
+ * der Aufteilung Steuer/Sozialabgaben. Die Summe beider bleibt die Abgabenquote aus countries.json.
+ * [Satz, Beitragsgrenze als Vielfaches des Medianlohns]. Gerundet, Stand etwa 2025. Unbekannte Länder: 12 %, ohne Grenze.
+ */
+export const SOCIAL: Record<string, [number, number]> = {
+  DE: [0.205, 1.9], AT: [0.18, 1.6], CH: [0.12, 99], US: [0.0765, 3], GB: [0.08, 1.6], FR: [0.22, 99], IT: [0.095, 99],
+  ES: [0.065, 1.8], NL: [0.15, 1.2], PL: [0.22, 99], TR: [0.15, 99],
+  CA: [0.07, 1.1], MX: [0.03, 99], BR: [0.1, 1.5], AR: [0.17, 99], JP: [0.15, 3], KR: [0.09, 2.5], CN: [0.105, 3],
+  IN: [0.12, 1], AE: [0, 0], ZA: [0.01, 1], NG: [0.08, 99], AU: [0, 0],
+};
+
+/** Sozialabgaben auf ein Bruttojahresgehalt in Landeswährung (höchstens die gesamten Abgaben). */
+export function socialContributions(state: GameState, gross: number, data: WorldData = WORLD): number {
+  if (gross <= 0) return 0;
+  const { country } = place(state, data);
+  const [rate, cap] = SOCIAL[country.id] ?? [0.12, 99];
+  const total = gross - netIncome(state, gross, data);
+  return Math.round(Math.max(0, Math.min(total, rate * Math.min(gross, cap * medianWage(state, data)))));
+}
+
 /** Lebenshaltung pro Jahr. Mit netto wird der Lebensstil ans Einkommen angepasst. Unter 18 zahlen die Eltern. */
 export function livingCost(state: GameState, net?: number, data: WorldData = WORLD): number {
   if (state.character.age < 18) return 0;

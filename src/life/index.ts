@@ -12,6 +12,7 @@ export * from './casino';
 export * from './hobbies';
 export * from './advisors';
 export * from './assets';
+export * from './cars';
 export { world, setWorldApi, gradeScore, meetsQualification, matchingQualifications, QUAL_ISCED, TARGET_PRESTIGE, bestUniPrestige, type WorldApi, type Qualification, type PriceKind } from './world';
 export { life, formatMoney, hasFlag } from './util';
 export * from './summary';

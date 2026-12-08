@@ -1,3 +1,4 @@
+import { book } from './hooks';
 import type { GameState, Rng } from '../core';
 import {
   businessDef,
@@ -56,12 +57,16 @@ export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, a
 
   // Ausschüttung an dich: Abgeltungsteuer, nicht vom Lebensstil aufgefressen (sie landet auf dem Konto).
   const myDiv = Math.round(res.dividend * cur.ownership);
-  if (myDiv > 0) state.character.money += Math.round(myDiv * (1 - GAIN_TAX));
+  if (myDiv > 0) {
+    state.character.money += Math.round(myDiv * (1 - GAIN_TAX));
+    book(state, 'dividende', Math.round(myDiv * (1 - GAIN_TAX)));
+  }
 
   // Fehlt Geld? Erst Kreditrahmen, dann dein Konto.
   const c = coverCash(def, cur, k, Math.max(0, state.character.money));
   if (c.fromOwner > 0) {
     state.character.money -= c.fromOwner;
+    book(state, 'firmaNachschuss', -c.fromOwner);
     cur.invested += c.fromOwner;
     businessLog(state, cur, tr`🏦 Die Kasse von {firma} war leer. Du schießt ${formatMoney(c.fromOwner, state)} aus deinem Ersparten nach.`, age);
   }
