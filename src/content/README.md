@@ -55,6 +55,13 @@ Krankheiten (Grundrisiko, Altersverdopplung, Risikofaktoren, Behandlung), Straft
 - `businesses`: eigene Firmen mit `startCost`, typischem Jahresgewinn `profit` bei mittlerer Qualität, Schwankung `sd`, Konjunkturabhängigkeit `beta`, optional `minSmarts`, `qualificationsAny` und `startup` (verbrennt erst Geld, baut Traktion auf). Logik in `src/life/business.ts`.
 - Geld-Entscheidungen im Jahreslauf (Crash, Hype, heißer Tipp, Startup-Beteiligung, Bankberater, Mieter, Sanierung, Firmenmomente) stehen in `src/life/prompts.ts`, weil sie mit echten Depot- und Firmenbeträgen rechnen.
 
+### hobbies.json: Hobbys mit Stufen
+- `levels`: Stufen nach Können (Neuling bis Meister). Je Hobby `category` (für Zufallsmomente in `moments`), `perks` (health, grades, dating, renovierung, sprache, politik, kochen), `sector` (Kontakte für Bewerbungen ab Fortgeschritten), `compete` (Wettbewerb ab Fortgeschritten, `prize` in Euro) und `income` (Nebeneinkommen ab Könner, `base` = Euro pro Jahr als Meister, zählt als Brutto). Logik in `src/life/hobbies.ts`.
+
+### advisors.json: Berater
+- `advisors`: `{ id, emoji, name, minAge, fees: [Stufe 1, 2, 3] (Euro pro Jahr), tiers, pitch, perks, scenes, lines }` plus Wirkwerte je Stufe (`relief`, `returnBonus`, `buyDiscount`, `rentBonus`, `health`). `scenes` nennt Szenenarten, in denen der Berater als eigene Antwort auftaucht; `lines` enthält die Antworten je Art (`{berater}` = Name). Angestellte Berater setzen das Flag `berater_<id>`, nutzbar in Ereignissen und Szenen-Antworten.
+- `lawsuits`: Anlässe für die Klage-Entscheidung. Logik und Steuerprüfung/Klage in `src/life/advisors.ts`.
+
 ### crimes.json: Kriminalität
 - `crimes`: `{ id, category, name, emoji, desc, minAge, loot | lootSalary, success, skill, minStat?, caught, severity (1 bis 5), evidence: [min, max], plan?, crew?, minRep?, rep?, needsJob?, sectors?, needsBusiness?, requiresFlag?, hidden? }`. `hidden` taucht nicht in der Liste auf (z. B. `bestechung`, `vorteilsnahme` für die Politik).
 - `categories` (mit `flagrant`: Anteil der Entdeckungen auf frischer Tat), `organizations` (Gruppen der Unterwelt mit ihren Taten), `ranks` (Rang, nötiger Ruf, Jahreseinkommen in deutschen Euro), `factions` (Gruppen in der Haft).

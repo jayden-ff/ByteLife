@@ -174,10 +174,25 @@ function choiceRange(c: SceneChoiceDef): [number, number] {
   return [base, base];
 }
 
+type SceneExtrasFn = (state: GameState, sc: SceneState, stepId: string) => SceneChoiceDef[];
+type SceneOpenFn = (state: GameState, sc: SceneState) => void;
+const extraFns: SceneExtrasFn[] = [];
+const openFns: SceneOpenFn[] = [];
+/** Zusätzliche Antworten aus anderen Modulen (z. B. Berater in advisors.ts), hinten angehängt. */
+export function registerSceneExtras(fn: SceneExtrasFn) {
+  extraFns.push(fn);
+}
+/** Beim Start einer Szene den Kontext anpassen (z. B. Bonus durch Coach oder Hobby). */
+export function registerSceneOpen(fn: SceneOpenFn) {
+  openFns.push(fn);
+}
+
 function visibleChoices(state: GameState, content: LifeContent, sc: SceneState, step: SceneStepDef): SceneChoiceDef[] {
   const picked = sc.picks?.[step.id];
   const pool = picked ? picked.map((i) => step.choices[i]).filter((c) => !!c) : step.choices;
-  return pool.filter((c) => meets(state, content, sc, c.when) && (!c.cost || state.character.money >= world.localPrice(state, c.cost)));
+  const base = pool.filter((c) => meets(state, content, sc, c.when) && (!c.cost || state.character.money >= world.localPrice(state, c.cost)));
+  const extras = extraFns.flatMap((fn) => fn(state, sc, step.id)).filter((c) => meets(state, content, sc, c.when));
+  return extras.length ? [...base, ...extras] : base;
 }
 
 /** Leistung 0 bis 1. Offene Fragen zählen als Durchschnitt (je Frage 5 Punkte Spanne). */
@@ -386,6 +401,7 @@ function kindOf(kind: SceneKind): KindDef {
 export function openScene(state: GameState, content: LifeContent, rng: Rng, kind: SceneKind, ctx: Record<string, number | string> = {}): SceneState {
   const def = sceneDef(content, kind);
   const sc: SceneState = { kind, steps: [], index: 0, score: 0, lo: 0, hi: 0, ctx: { ...ctx }, startChance: 0 };
+  for (const fn of openFns) fn(state, sc);
   if (!sc.ctx.speaker) {
     const g = rng.chance(0.5) ? 'f' : 'm';
     sc.ctx.speaker = `${g === 'f' ? tr`Frau` : tr`Herr`} ${rng.pick(content.names.lastNames)}`;

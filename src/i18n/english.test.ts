@@ -49,9 +49,9 @@ describe('Englisch', () => {
       const { state } = en.playLife(seed, en.catalog, en.lifeContent);
       for (const e of state.character.log) texts.push(e.text);
     }
-    // Firmennamen sind Eigennamen (z. B. „Kanzlei für Steuern Weber“) und bleiben deutsch.
-    const employers = en.lifeContent.employers.map((e: { name: string }) => e.name).sort((a: string, b: string) => b.length - a.length);
-    const german = texts.filter((t) => GERMAN.test(employers.reduce((s: string, n: string) => s.split(n).join(''), t)));
+    // Arbeitgeber sind Eigennamen (z. B. „Kanzlei für Steuern Weber“) und bleiben deutsch.
+    const employers = en.lifeContent.employers.map((e) => e.name).sort((a, b) => b.length - a.length);
+    const german = texts.map((t) => employers.reduce((x, n) => x.split(n).join(''), t)).filter((t) => GERMAN.test(t));
     // Einzelne Treffer sind erlaubt (Eigennamen wie „Die Linke“ oder Ortsnamen), aber kein deutscher Lebenslauf.
     expect(german.slice(0, 20)).toEqual([]);
   }, 120_000);

@@ -5,6 +5,7 @@ import { formatLifeText, partnerOf } from './people';
 import type { MarketPrompt, PromptOption } from './prompts';
 import { percent } from './random';
 import { openCase } from './justice';
+import { advisorTier } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, life, setFlag, withRng } from './util';
 import { world } from './world';
@@ -187,7 +188,8 @@ function pickFrom(list: IssueDef[], state: GameState, content: LifeContent, rng:
 function investigationPrompt(state: GameState): MarketPrompt {
   const p = politics(state)!;
   const lawyer = world.localPrice(state, 40_000);
-  const deny = clamp(0.65 - p.heat / 180, 0.15, 0.65);
+  // PR-Berater und Anwalt unter Vertrag (advisors.ts) verbessern die Chancen.
+  const deny = clamp(0.65 - p.heat / 180 + 0.05 * advisorTier(state, 'pr') + 0.04 * advisorTier(state, 'anwalt'), 0.15, 0.8);
   const options: PromptOption[] = [{ label: tr`Alles abstreiten`, hint: tr`Klappt es nicht, kommt es zum Prozess`, chance: percent(deny) }];
   if (state.character.money >= lawyer) options.push({ label: tr`Top-Kanzlei engagieren (${formatMoney(lawyer, state)})`, hint: tr`Teuer, aber die Chancen steigen`, chance: percent(deny + 0.2) });
   options.push({ label: tr`Gestehen und zurücktreten`, hint: tr`Mildes Urteil, aber die Karriere ist vorbei` });
