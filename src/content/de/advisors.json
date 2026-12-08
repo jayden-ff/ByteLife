@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "note": "Berater zum Anheuern. fees: Honorar pro Jahr in deutschen Euro je Stufe (1 bis 3). scenes: Szenenarten, in denen der Berater als Antwort auftaucht. lines: Antworten je Szenenart (label/reply/replyFail), es wird je Frage eine gezogen.",
+  "advisors": [
+    {
+      "id": "anwalt",
+      "emoji": "⚖️",
+      "name": "Anwalt",
+      "minAge": 18,
+      "fees": [1800, 6000, 24000],
+      "tiers": ["Kanzlei um die Ecke", "Fachkanzlei für Strafrecht", "Spitzenkanzlei"],
+      "pitch": "Hilft bei Verhör, Gericht, Bewährung, Klagen, Mieterstreit und Scheidung.",
+      "perks": ["In Verhör und Gericht als eigene Antwort", "Bessere Chancen bei Klagen und Mietärger", "Scheidung kostet weniger"],
+      "scenes": ["verhoer", "court", "anhoerung"],
+      "lines": {
+        "verhoer": [
+          {"label": "„Mein Mandant sagt nichts ohne mich.“", "reply": "{berater} legt die Hand auf deinen Arm. Das Verhör ist schlagartig kürzer.", "replyFail": "{berater} kommt zu spät. Du hast schon zu viel geredet."},
+          {"label": "{berater} verlangt die Akte zu sehen", "reply": "Die Akte ist dünner, als die Polizei tut. Das weiß jetzt auch jeder im Raum.", "replyFail": "Die Akte ist leider ziemlich dick."},
+          {"label": "{berater} zweifelt die Festnahme an", "reply": "„Ohne richterlichen Beschluss? Interessant.“ Der Kommissar wird blass.", "replyFail": "Der Beschluss liegt vor. Ordentlich abgestempelt."},
+          {"label": "{berater} fragt nach dem Protokoll", "reply": "Im Protokoll fehlen zwei Seiten. Das wird vor Gericht spannend.", "replyFail": "Das Protokoll ist leider lückenlos."}
+        ],
+        "court": [
+          {"label": "{berater} übernimmt das Wort", "reply": "Ein ruhiges, präzises Plädoyer. Die Richterin macht sich Notizen.", "replyFail": "{berater} verhaspelt sich bei einer Jahreszahl. Unangenehm."},
+          {"label": "{berater} nimmt den Zeugen auseinander", "reply": "Nach drei Fragen weiß der Zeuge nicht mehr, welcher Tag war.", "replyFail": "Der Zeuge bleibt bei seiner Aussage. Felsenfest."},
+          {"label": "{berater} stellt einen Beweisantrag", "reply": "Ein Gutachten wirft Zweifel auf. Zweifel sind gut für dich.", "replyFail": "Antrag abgelehnt. „Für die Entscheidung unerheblich.“"},
+          {"label": "{berater} zitiert ein altes Urteil", "reply": "Der Präzedenzfall passt erstaunlich gut. Die Staatsanwaltschaft blättert hektisch.", "replyFail": "„Das Urteil wurde 2019 aufgehoben“, sagt der Staatsanwalt trocken."}
+        ],
+        "anhoerung": [
+          {"label": "{berater} legt ein Gutachten vor", "reply": "Positive Sozialprognose, schwarz auf weiß.", "replyFail": "Das Gutachten ist eher durchwachsen."},
+          {"label": "{berater} hat schon eine Wohnung und einen Job organisiert", "reply": "Ein fester Plan draußen überzeugt die Kommission.", "replyFail": "Der Job ist leider kurz vorher geplatzt."}
+        ]
+      }
+    },
+    {
+      "id": "steuer",
+      "emoji": "🧾",
+      "name": "Steuerberater",
+      "minAge": 18,
+      "fees": [900, 2600, 8000],
+      "tiers": ["Lohnsteuerhilfeverein", "Steuerkanzlei", "Steuerboutique"],
+      "pitch": "Holt jedes Jahr Steuern zurück und regelt Steuerprüfungen.",
+      "perks": ["Spart jedes Jahr einen Teil der Einkommensteuer", "Regelt Steuerprüfungen", "Lohnt sich ab mittlerem Einkommen, oben richtig"],
+      "relief": [0.03, 0.05, 0.07],
+      "scenes": [],
+      "lines": {}
+    },
+    {
+      "id": "finanz",
+      "emoji": "📊",
+      "name": "Finanzberater",
+      "minAge": 18,
+      "fees": [1000, 3500, 11000],
+      "tiers": ["Honorarberater", "Vermögensverwaltung", "Family Office"],
+      "pitch": "Bessere Rendite im Depot und ein klarer Rat bei Geld-Entscheidungen.",
+      "perks": ["Mehr Rendite auf Fonds, Aktien und Krypto", "Empfiehlt bei Geld-Entscheidungen eine Antwort", "Hilft beim Investoren-Pitch"],
+      "returnBonus": [0.001, 0.0025, 0.004],
+      "scenes": ["pitch"],
+      "lines": {
+        "pitch": [
+          {"label": "{berater} legt das Finanzmodell auf den Tisch", "reply": "Saubere Zahlen, realistische Annahmen. Die Investoren nicken.", "replyFail": "In Zelle F47 ist ein Fehler. Natürlich fällt er auf."},
+          {"label": "{berater} erklärt die Bewertung", "reply": "Die Bewertung wirkt plötzlich fair. Sogar günstig.", "replyFail": "„Das ist ambitioniert“, heißt es. Gemeint ist: zu teuer."}
+        ]
+      }
+    },
+    {
+      "id": "makler",
+      "emoji": "🏠",
+      "name": "Immobilienmakler",
+      "minAge": 18,
+      "fees": [600, 2000, 6000],
+      "tiers": ["Makler aus dem Viertel", "Maklerbüro", "Luxusmakler"],
+      "pitch": "Günstiger kaufen, mehr Miete, weniger Ärger mit Mietern.",
+      "perks": ["Kaufpreis wird heruntergehandelt", "Vermietete Wohnungen bringen mehr", "Hilft bei Mietärger und Kaufangeboten"],
+      "buyDiscount": [0.03, 0.05, 0.08],
+      "rentBonus": [0.05, 0.08, 0.12],
+      "scenes": [],
+      "lines": {}
+    },
+    {
+      "id": "coach",
+      "emoji": "🎯",
+      "name": "Karriere-Coach",
+      "minAge": 16,
+      "fees": [800, 2400, 7000],
+      "tiers": ["Bewerbungstrainer", "Karriere-Coach", "Executive Coach"],
+      "pitch": "Bereitet dich auf Bewerbungen und Gehaltsgespräche vor.",
+      "perks": ["Bessere Chancen in Bewerbung und Gehaltsgespräch", "Eigene Antwort mit Coach-Tipp", "Etwas mehr Leistung im Job"],
+      "scenes": ["interview", "raise"],
+      "lines": {
+        "interview": [
+          {"label": "Die Antwort, die du mit {berater} geübt hast", "reply": "Sitzt. Ruhig, konkret, mit Beispiel. Dein Gegenüber lächelt.", "replyFail": "Du merkst mitten im Satz, dass es nach auswendig gelernt klingt."},
+          {"label": "Die STAR-Methode von {berater}", "reply": "Situation, Aufgabe, Handlung, Ergebnis. Lehrbuchreif.", "replyFail": "Bei „Ergebnis“ fällt dir keins ein."},
+          {"label": "Eine Gegenfrage, wie {berater} es geraten hat", "reply": "„Gute Frage“, sagt {sprecher} und notiert sich etwas.", "replyFail": "Die Frage war schon in der Stellenanzeige beantwortet."},
+          {"label": "Tief durchatmen, wie mit {berater} geübt", "reply": "Die Nervosität ist weg. Du redest klar und frei.", "replyFail": "Das Atmen klappt. Das Reden danach eher nicht."}
+        ],
+        "raise": [
+          {"label": "Die Marktzahlen, die {berater} rausgesucht hat", "reply": "Schwarz auf weiß: Du verdienst unter Markt. Das wirkt.", "replyFail": "„Diese Zahlen sind aus einer anderen Branche.“"},
+          {"label": "Schweigen aushalten, wie {berater} es geraten hat", "reply": "Fünf lange Sekunden. Dann macht dein Gegenüber ein besseres Angebot.", "replyFail": "Das Schweigen wird unangenehm. Für dich."},
+          {"label": "Deine Erfolge, sauber vorbereitet mit {berater}", "reply": "Drei Projekte, drei Zahlen. Kaum zu widersprechen.", "replyFail": "Eins der Projekte hat eigentlich dein Kollege gemacht. Das wissen alle."}
+        ]
+      }
+    },
+    {
+      "id": "pr",
+      "emoji": "📣",
+      "name": "PR-Berater",
+      "minAge": 18,
+      "fees": [3000, 10000, 30000],
+      "tiers": ["Freies Pressebüro", "PR-Agentur", "Krisenkommunikation"],
+      "pitch": "Für Politik, Firma und alle, die öffentlich unter Druck geraten.",
+      "perks": ["Eigene Antwort in TV-Duell und Pressekonferenz", "Hilft beim Investoren-Pitch", "Mildert Skandale"],
+      "scenes": ["debate", "presse", "pitch"],
+      "lines": {
+        "debate": [
+          {"label": "Die Pointe, die {berater} geschrieben hat", "reply": "Das Publikum lacht. Der Clip geht noch am Abend viral.", "replyFail": "Die Pointe zündet nicht. Stille im Studio."},
+          {"label": "{berater}s Botschaft: drei Worte, immer wieder", "reply": "Am Ende des Abends kennt jeder deinen Slogan.", "replyFail": "Nach dem fünften Mal klingt es wie eine kaputte Schallplatte."}
+        ],
+        "presse": [
+          {"label": "Das Statement, das {berater} vorbereitet hat", "reply": "Kurz, klar, keine Angriffsfläche. Die Presse findet nichts.", "replyFail": "Ein Journalist hat das Statement vorher geleakt bekommen."},
+          {"label": "{berater} beendet die Fragerunde rechtzeitig", "reply": "„Danke, das war's.“ Genau bevor es unangenehm wurde.", "replyFail": "Zu spät. Die eine Frage ist schon gestellt."}
+        ],
+        "pitch": [
+          {"label": "Die Story, die {berater} mit dir geschliffen hat", "reply": "Gründungsmythos, Mission, Vision. Gänsehaut im Raum.", "replyFail": "Zu viel Story, zu wenig Produkt."}
+        ]
+      }
+    },
+    {
+      "id": "arzt",
+      "emoji": "🩺",
+      "name": "Privatarzt",
+      "minAge": 25,
+      "fees": [1200, 4000, 12000],
+      "tiers": ["Hausarzt mit Zeit", "Privatpraxis", "Leibarzt"],
+      "pitch": "Vorsorge, schnelle Termine, Krankheiten früher erkannt.",
+      "perks": ["Jedes Jahr etwas Gesundheit", "Erkennt Krankheiten früher (Behandlung günstiger)", "Lohnt sich vor allem im Alter"],
+      "health": [1, 1, 2],
+      "scenes": [],
+      "lines": {}
+    }
+  ],
+  "lawsuits": [
+    {"text": "Dein Nachbar verklagt dich, weil dein Baum angeblich sein Garagendach beschädigt hat.", "min": 2000, "max": 9000},
+    {"text": "Ein Radfahrer verlangt Schmerzensgeld. Du hättest die Autotür ohne Schulterblick geöffnet.", "min": 3000, "max": 15000},
+    {"text": "Dein alter Vermieter fordert Geld für eine Renovierung, die nie vereinbart war.", "min": 1500, "max": 6000},
+    {"text": "Ein Online-Kommentar von dir wird als Beleidigung angezeigt. Der Gegner will Schadensersatz.", "min": 1000, "max": 8000},
+    {"text": "Eine Inkassofirma verlangt Geld für ein Abo, das du nie abgeschlossen hast.", "min": 500, "max": 3000},
+    {"text": "Ein Handwerker verklagt dich auf seine Rechnung, obwohl er nur halb fertig geworden ist.", "min": 2000, "max": 12000},
+    {"text": "Dein früherer Arbeitgeber behauptet, du hättest Kundendaten mitgenommen.", "min": 5000, "max": 30000},
+    {"text": "Ein Fotograf hat dein Profilbild gefunden. Es ist seins. Er will Lizenzgebühren.", "min": 800, "max": 5000}
+  ]
+}

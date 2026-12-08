@@ -1,24 +1,93 @@
 {
-  "version": 1,
-  "note": "cost pro Jahr in deutschen Euro. stats wirken pro geübtem Jahr. flag wird gesetzt, solange das Hobby läuft (für Jobs und Ereignisse).",
+  "version": 2,
+  "note": "cost pro Jahr in deutschen Euro. stats wirken pro geübtem Jahr. flag gilt, solange das Hobby läuft (Jobs, Ereignisse). category bestimmt Zufallsmomente. perks: health (Gesundheit pro Jahr), grades (Schulnoten), dating (Dates und Partys), renovierung (günstiger renovieren), sprache (Englisch lernen), politik (Ehrenamt hilft in der Partei), kochen (gesünder leben). sector: Kontakte in diese Branche ab Stufe Fortgeschritten. income: Nebeneinkommen ab Stufe Könner (base = Euro pro Jahr als Meister). compete: Wettbewerb ab Stufe Fortgeschritten (prize in Euro).",
+  "levels": [
+    {"min": 0, "name": "Neuling"},
+    {"min": 20, "name": "Anfänger"},
+    {"min": 45, "name": "Fortgeschritten"},
+    {"min": 70, "name": "Könner"},
+    {"min": 90, "name": "Meister"}
+  ],
   "hobbies": [
-    {"id": "fussball", "name": "Fußballverein", "emoji": "⚽", "minAge": 5, "cost": 200, "stats": {"fitness": 3, "happiness": 2}, "flag": "hobby_sport"},
-    {"id": "kampfsport", "name": "Kampfsport", "emoji": "🥋", "minAge": 6, "cost": 400, "stats": {"fitness": 4, "health": 1}, "flag": "hobby_sport"},
-    {"id": "laufen", "name": "Laufen", "emoji": "🏃", "minAge": 10, "cost": 100, "stats": {"fitness": 4, "health": 2}, "flag": "hobby_sport"},
-    {"id": "schwimmen", "name": "Schwimmen", "emoji": "🏊", "minAge": 5, "cost": 250, "stats": {"fitness": 3, "health": 2}, "flag": "hobby_sport"},
-    {"id": "yoga", "name": "Yoga", "emoji": "🧘", "minAge": 14, "cost": 500, "stats": {"fitness": 2, "happiness": 3, "health": 1}},
-    {"id": "gitarre", "name": "Gitarre", "emoji": "🎸", "minAge": 7, "cost": 300, "stats": {"happiness": 3, "smarts": 1}, "flag": "hobby_musik"},
-    {"id": "klavier", "name": "Klavier", "emoji": "🎹", "minAge": 5, "cost": 900, "stats": {"smarts": 2, "happiness": 2}, "flag": "hobby_musik"},
-    {"id": "gesang", "name": "Chor und Gesang", "emoji": "🎤", "minAge": 6, "cost": 150, "stats": {"happiness": 3, "looks": 1}, "flag": "hobby_musik"},
-    {"id": "theater", "name": "Theatergruppe", "emoji": "🎭", "minAge": 8, "cost": 150, "stats": {"happiness": 3, "looks": 1}, "flag": "hobby_theater"},
-    {"id": "malen", "name": "Malen", "emoji": "🖌️", "minAge": 4, "cost": 150, "stats": {"happiness": 3}},
-    {"id": "schach", "name": "Schach", "emoji": "♟️", "minAge": 6, "cost": 60, "stats": {"smarts": 3}},
-    {"id": "programmieren", "name": "Programmieren", "emoji": "⌨️", "minAge": 10, "cost": 0, "stats": {"smarts": 3, "happiness": 1}, "flag": "hobby_technik"},
-    {"id": "gaming", "name": "Gaming", "emoji": "🎮", "minAge": 6, "cost": 250, "stats": {"happiness": 3, "fitness": -1}},
-    {"id": "lesen", "name": "Lesen", "emoji": "📖", "minAge": 6, "cost": 120, "stats": {"smarts": 2, "happiness": 2}},
-    {"id": "fotografie", "name": "Fotografie", "emoji": "📷", "minAge": 12, "cost": 600, "stats": {"happiness": 3}},
-    {"id": "garten", "name": "Gärtnern", "emoji": "🪴", "minAge": 20, "cost": 300, "stats": {"happiness": 3, "health": 1}},
-    {"id": "kochen", "name": "Kochen", "emoji": "🍳", "minAge": 12, "cost": 400, "stats": {"happiness": 2, "health": 1}, "flag": "kann_kochen"},
-    {"id": "social_media", "name": "Social Media", "emoji": "🤳", "minAge": 12, "cost": 0, "stats": {"happiness": 1, "looks": 1}, "flag": "hobby_social"}
-  ]
+    {"id": "fussball", "name": "Fußballverein", "emoji": "⚽", "minAge": 5, "cost": 200, "category": "sport", "stats": {"fitness": 3, "happiness": 2}, "flag": "hobby_sport", "perks": ["health"], "sector": "sport", "compete": {"label": "Pokalspiel", "emoji": "🏆", "prize": 100}, "income": {"label": "Jugendtraining", "base": 1500}},
+    {"id": "kampfsport", "name": "Kampfsport", "emoji": "🥋", "minAge": 6, "cost": 400, "category": "sport", "stats": {"fitness": 4, "health": 1}, "flag": "hobby_sport", "perks": ["health"], "sector": "sport", "compete": {"label": "Turnier", "emoji": "🥇", "prize": 150}, "income": {"label": "Selbstverteidigungskurse", "base": 2500}},
+    {"id": "laufen", "name": "Laufen", "emoji": "🏃", "minAge": 10, "cost": 100, "category": "sport", "stats": {"fitness": 4, "health": 2}, "flag": "hobby_sport", "perks": ["health"], "compete": {"label": "Marathon", "emoji": "🏅", "prize": 150}},
+    {"id": "schwimmen", "name": "Schwimmen", "emoji": "🏊", "minAge": 5, "cost": 250, "category": "sport", "stats": {"fitness": 3, "health": 2}, "flag": "hobby_sport", "perks": ["health"], "compete": {"label": "Wettkampf", "emoji": "🥇", "prize": 100}, "income": {"label": "Schwimmkurse", "base": 2000}},
+    {"id": "klettern", "name": "Klettern", "emoji": "🧗", "minAge": 10, "cost": 500, "category": "sport", "stats": {"fitness": 4, "happiness": 2}, "flag": "hobby_sport", "perks": ["health"], "compete": {"label": "Boulder-Cup", "emoji": "🏆", "prize": 150}, "income": {"label": "Kletterkurse", "base": 2000}},
+    {"id": "tanzen", "name": "Tanzen", "emoji": "💃", "minAge": 6, "cost": 400, "category": "sport", "stats": {"fitness": 3, "looks": 1, "happiness": 2}, "perks": ["dating"], "compete": {"label": "Tanzturnier", "emoji": "🏆", "prize": 200}, "income": {"label": "Tanzkurse", "base": 2500}},
+    {"id": "yoga", "name": "Yoga", "emoji": "🧘", "minAge": 14, "cost": 500, "category": "ruhe", "stats": {"fitness": 2, "happiness": 3, "health": 1}, "perks": ["health"], "income": {"label": "Yogakurse", "base": 4500}},
+    {"id": "gitarre", "name": "Gitarre", "emoji": "🎸", "minAge": 7, "cost": 300, "category": "musik", "stats": {"happiness": 3, "smarts": 1}, "flag": "hobby_musik", "perks": ["dating"], "sector": "kultur", "compete": {"label": "Bandcontest", "emoji": "🎸", "prize": 250}, "income": {"label": "Auftritte", "base": 4000}},
+    {"id": "klavier", "name": "Klavier", "emoji": "🎹", "minAge": 5, "cost": 900, "category": "musik", "stats": {"smarts": 2, "happiness": 2}, "flag": "hobby_musik", "perks": ["grades"], "sector": "kultur", "compete": {"label": "Klavierwettbewerb", "emoji": "🏆", "prize": 350}, "income": {"label": "Klavierunterricht", "base": 4500}},
+    {"id": "gesang", "name": "Chor und Gesang", "emoji": "🎤", "minAge": 6, "cost": 150, "category": "musik", "stats": {"happiness": 3, "looks": 1}, "flag": "hobby_musik", "perks": ["dating"], "sector": "unterhaltung", "compete": {"label": "Castingshow", "emoji": "🎤", "prize": 650}, "income": {"label": "Auf Hochzeiten singen", "base": 3000}},
+    {"id": "theater", "name": "Theatergruppe", "emoji": "🎭", "minAge": 8, "cost": 150, "category": "kunst", "stats": {"happiness": 3, "looks": 1}, "flag": "hobby_theater", "perks": ["dating"], "sector": "unterhaltung", "compete": {"label": "Theaterfestival", "emoji": "🎭", "prize": 150}, "income": {"label": "Kleine Rollen", "base": 2000}},
+    {"id": "malen", "name": "Malen", "emoji": "🖌️", "minAge": 4, "cost": 150, "category": "kunst", "stats": {"happiness": 3}, "sector": "kultur", "compete": {"label": "Ausstellung", "emoji": "🖼️", "prize": 350}, "income": {"label": "Bilder verkaufen", "base": 3500}},
+    {"id": "fotografie", "name": "Fotografie", "emoji": "📷", "minAge": 12, "cost": 600, "category": "kunst", "stats": {"happiness": 3}, "sector": "medien", "compete": {"label": "Fotowettbewerb", "emoji": "🏆", "prize": 250}, "income": {"label": "Shootings", "base": 5000}},
+    {"id": "schach", "name": "Schach", "emoji": "♟️", "minAge": 6, "cost": 60, "category": "denken", "stats": {"smarts": 3}, "perks": ["grades"], "compete": {"label": "Schachturnier", "emoji": "🏆", "prize": 200}, "income": {"label": "Schachunterricht", "base": 2500}},
+    {"id": "lesen", "name": "Lesen und Schreiben", "emoji": "📖", "minAge": 6, "cost": 120, "category": "denken", "stats": {"smarts": 2, "happiness": 2}, "perks": ["grades"], "sector": "medien", "compete": {"label": "Schreibwettbewerb", "emoji": "✍️", "prize": 150}, "income": {"label": "Kurzgeschichten", "base": 1500}},
+    {"id": "sprachen", "name": "Sprachen lernen", "emoji": "🗣️", "minAge": 8, "cost": 200, "category": "denken", "stats": {"smarts": 2, "happiness": 1}, "perks": ["sprache", "grades"], "income": {"label": "Übersetzungen", "base": 3000}},
+    {"id": "programmieren", "name": "Programmieren", "emoji": "⌨️", "minAge": 10, "cost": 0, "category": "technik", "stats": {"smarts": 3, "happiness": 1}, "flag": "hobby_technik", "perks": ["grades"], "sector": "it", "compete": {"label": "Hackathon", "emoji": "💻", "prize": 650}, "income": {"label": "Freelance-Projekte", "base": 7500}},
+    {"id": "gaming", "name": "Gaming", "emoji": "🎮", "minAge": 6, "cost": 250, "category": "technik", "stats": {"happiness": 3, "fitness": -1}, "flag": "hobby_technik", "sector": "unterhaltung", "compete": {"label": "E-Sport-Turnier", "emoji": "🕹️", "prize": 500}, "income": {"label": "Streaming", "base": 3000}},
+    {"id": "garten", "name": "Gärtnern", "emoji": "🪴", "minAge": 20, "cost": 300, "category": "ruhe", "stats": {"happiness": 3, "health": 1}, "perks": ["health"], "compete": {"label": "Riesenkürbis-Wettbewerb", "emoji": "🎃", "prize": 50}, "income": {"label": "Gemüse vom Markt", "base": 800}},
+    {"id": "kochen", "name": "Kochen", "emoji": "🍳", "minAge": 12, "cost": 400, "category": "alltag", "stats": {"happiness": 2, "health": 1}, "flag": "kann_kochen", "perks": ["kochen", "dating"], "sector": "gastro", "compete": {"label": "Kochwettbewerb", "emoji": "🏆", "prize": 250}, "income": {"label": "Catering", "base": 4000}},
+    {"id": "heimwerken", "name": "Heimwerken", "emoji": "🔨", "minAge": 14, "cost": 300, "category": "alltag", "stats": {"happiness": 2, "fitness": 1}, "perks": ["renovierung"], "sector": "handwerk", "income": {"label": "Nachbarn helfen", "base": 1500}},
+    {"id": "ehrenamt", "name": "Ehrenamt", "emoji": "🤝", "minAge": 14, "cost": 0, "category": "sozial", "stats": {"happiness": 3}, "flag": "ehrenamt", "perks": ["politik"], "sector": "sozial"},
+    {"id": "social_media", "name": "Social Media", "emoji": "🤳", "minAge": 12, "cost": 0, "category": "technik", "stats": {"happiness": 1, "looks": 1}, "flag": "hobby_social", "perks": ["dating"], "sector": "medien", "compete": {"label": "Viral-Challenge", "emoji": "📈", "prize": 100}, "income": {"label": "Kooperationen", "base": 6000}}
+  ],
+  "moments": {
+    "sport": [
+      {"text": "Bänderriss beim Training. Sechs Wochen Pause.", "stats": {"health": -5, "happiness": -2}, "skill": -4},
+      {"text": "Neuer Trainer, neue Methoden. Du wirst merklich besser.", "skill": 5},
+      {"text": "Dein Team feiert dich nach einem Last-Minute-Treffer.", "stats": {"happiness": 5}},
+      {"text": "Neue Schuhe, neue Ausrüstung. Teurer als gedacht.", "money": -200},
+      {"text": "Muskelkater-Woche. Aber du fühlst dich so fit wie lange nicht.", "stats": {"fitness": 2}},
+      {"text": "Ein Sponsor aus dem Ort zahlt dem Verein neue Trikots. Und dir eine kleine Prämie.", "money": 150, "minLevel": 3}
+    ],
+    "musik": [
+      {"text": "Dein Instrument geht kaputt. Die Reparatur ist nicht billig.", "money": -300},
+      {"text": "Du schreibst deinen ersten eigenen Song. Er ist gar nicht schlecht.", "stats": {"happiness": 4}, "skill": 2},
+      {"text": "Lampenfieber beim Vorspielen. Du verspielst dich zweimal.", "stats": {"happiness": -2}},
+      {"text": "Jemand filmt dich beim Spielen. Der Clip bekommt erstaunlich viele Likes.", "stats": {"happiness": 3, "looks": 1}},
+      {"text": "Eine Musikschule bittet dich, als Vertretung einzuspringen.", "money": 250, "minLevel": 3},
+      {"text": "Die Nachbarn beschweren sich über den Lärm. Du übst jetzt mit Dämpfer.", "stats": {"happiness": -1}}
+    ],
+    "kunst": [
+      {"text": "Eine Galerie im Viertel hängt eines deiner Werke auf.", "stats": {"happiness": 5}, "minLevel": 2},
+      {"text": "Schaffenskrise. Ein halbes Jahr lang wird nichts so, wie du willst.", "stats": {"happiness": -3}, "skill": -2},
+      {"text": "Ein Workshop bei einer bekannten Künstlerin öffnet dir die Augen.", "skill": 5, "money": -250},
+      {"text": "Ein Café kauft dir eine Arbeit ab.", "money": 300, "minLevel": 3},
+      {"text": "Neues Material, neue Technik. Du experimentierst wie ein Kind.", "stats": {"happiness": 3}}
+    ],
+    "denken": [
+      {"text": "Du knackst ein Problem, an dem du Monate gesessen hast.", "stats": {"smarts": 2, "happiness": 3}},
+      {"text": "Ein Online-Kurs mit Zertifikat. Sieht gut im Lebenslauf aus.", "skill": 4, "money": -100},
+      {"text": "Du verlierst dich so sehr darin, dass du eine Woche zu wenig schläfst.", "stats": {"health": -2}},
+      {"text": "Jemand bittet dich um Nachhilfe und zahlt gut.", "money": 200, "minLevel": 3},
+      {"text": "Ein Gespräch beim Hobby-Treffen bringt dich auf ganz neue Ideen.", "stats": {"smarts": 1}, "skill": 2}
+    ],
+    "technik": [
+      {"text": "Dein Rechner gibt den Geist auf. Ein neuer muss her.", "money": -600},
+      {"text": "Du bleibst eine Nacht durch und baust etwas, auf das du stolz bist.", "stats": {"happiness": 3, "health": -1}, "skill": 3},
+      {"text": "Ein Shitstorm in den Kommentaren. Du nimmst dir eine Woche Pause.", "stats": {"happiness": -4}},
+      {"text": "Ein kleines Projekt von dir wird plötzlich von Tausenden genutzt.", "stats": {"happiness": 5}, "minLevel": 3},
+      {"text": "Zu viel Bildschirm. Der Rücken meldet sich.", "stats": {"fitness": -1, "health": -1}}
+    ],
+    "ruhe": [
+      {"text": "Ein ruhiges Jahr. Du merkst, wie gut dir das tut.", "stats": {"happiness": 4}},
+      {"text": "Ein Wochenend-Retreat. Teuer, aber du kommst wie neu zurück.", "stats": {"happiness": 5, "health": 1}, "money": -400},
+      {"text": "Schnecken, Unwetter oder Zerrung: Dieses Jahr will nichts gelingen.", "stats": {"happiness": -2}},
+      {"text": "Du gibst Freunden eine Einführung. Sie sind begeistert.", "stats": {"happiness": 2}}
+    ],
+    "alltag": [
+      {"text": "Ein Missgeschick mit Messer oder Hammer. Ein paar Stiche in der Notaufnahme.", "stats": {"health": -3}},
+      {"text": "Freunde bitten dich ständig um Hilfe. Du wirst der Mensch, den man anruft.", "stats": {"happiness": 3}},
+      {"text": "Neues Werkzeug, neue Möglichkeiten. Leider auch eine neue Rechnung.", "money": -250, "skill": 2},
+      {"text": "Ein Kurs an der Volkshochschule bringt dich deutlich weiter.", "skill": 5, "money": -150}
+    ],
+    "sozial": [
+      {"text": "Die Menschen, denen du hilfst, bedanken sich mit einem selbst gebackenen Kuchen.", "stats": {"happiness": 5}},
+      {"text": "Die Lokalzeitung berichtet über dein Engagement.", "stats": {"happiness": 3}},
+      {"text": "Ein harter Moment beim Einsatz. Du nimmst ihn mit nach Hause.", "stats": {"happiness": -3}},
+      {"text": "Beim Ehrenamt lernst du Leute aus der Lokalpolitik kennen.", "stats": {"happiness": 1}, "minLevel": 2}
+    ]
+  }
 }

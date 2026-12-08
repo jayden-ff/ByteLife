@@ -1,6 +1,6 @@
 import type { Game } from '../../../app/useGame';
 import { useState } from 'react';
-import { licenseOption, partyOption, startLicense, startParty, activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, practiceHobby, quickActions, startHobby, stopHobby, treat, treatmentCost } from '../../../life';
+import { licenseOption, partyOption, startLicense, startParty, activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, practiceHobby, competeOption, competeHobby, hobbyLevel, hobbyLevelName, hobbyProgress, HOBBY_LEVELS, quickActions, startHobby, stopHobby, treat, treatmentCost } from '../../../life';
 import { useT } from '../../../i18n/useT';
 import { QUICK_ACTION_EMOJI } from '../../emoji';
 import { EducationPicker } from '../EducationPicker';
@@ -10,6 +10,7 @@ export function SelfTab({ game }: { game: Game }) {
   const t = useT();
   const { state, content } = game;
   const [showEducation, setShowEducation] = useState(false);
+  const [showHobbies, setShowHobbies] = useState(false);
   const actions = quickActions(state);
   const stage = enrollmentLabel(state);
   const ills = activeIllnesses(state, content);
@@ -58,28 +59,58 @@ export function SelfTab({ game }: { game: Game }) {
       {(mine.length > 0 || available.length > 0) && (
         <section className="activity-section">
           <h3 className="section-title">{tr`🎨 Hobbys`}</h3>
-          <ul className="job-list">
-            {mine.map(({ hobby, own }) => (
-              <li key={hobby.id} className="job">
-                <span className="job-emoji" aria-hidden="true">{hobby.emoji}</span>
-                <div className="job-info">
-                  <span className="job-title">{hobby.name}</span>
-                  <span className="muted small">{tr`Können`} {own!.skill}{own!.skill >= 70 ? tr` · Talent` : ''}</span>
-                </div>
-                <button type="button" className="btn btn-primary btn-small" disabled={own!.practiced} onClick={() => game.run((s) => practiceHobby(s, content, hobby.id))}>{own!.practiced ? '✅' : tr`Üben`}</button>
-                <button type="button" className="btn btn-ghost btn-danger" onClick={() => game.apply((s) => stopHobby(s, content, hobby.id))} aria-label={`${hobby.name} aufhören`}>✕</button>
-              </li>
-            ))}
-          </ul>
-          {available.length > 0 && (
-            <div className="chip-row">
-              {available.map(({ hobby, cost }) => (
-                <button key={hobby.id} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => startHobby(s, content, hobby.id))}>
-                  {hobby.emoji} {hobby.name}{cost > 0 && state.character.age >= 18 ? ` · ${formatMoney(cost, state)}/J.` : ''}
-                </button>
-              ))}
-            </div>
+          {mine.length > 0 && (
+            <ul className="job-list">
+              {mine.map(({ hobby, own, perks }) => {
+                const h = own!;
+                const comp = competeOption(state, content, hobby.id);
+                const next = HOBBY_LEVELS[hobbyLevel(h.skill) + 1];
+                return (
+                  <li key={hobby.id} className="job hobby">
+                    <span className="job-emoji" aria-hidden="true">{hobby.emoji}</span>
+                    <div className="job-info">
+                      <span className="job-title">{hobby.name} · {hobbyLevelName(h.skill)}</span>
+                      <span className="muted small">
+                        {tr`Können`} {h.skill}{next ? tr` · nächste Stufe „${next.name}“ ab ${next.min}` : ''}
+                        {h.lastIncome ? tr` · zuletzt ${formatMoney(h.lastIncome, state)} verdient` : ''}
+                        {h.wins ? tr` · ${h.wins}× gewonnen` : ''}
+                      </span>
+                      <div className="bond" aria-hidden="true"><span style={{ transform: `scaleX(${hobbyProgress(h.skill)})` }} /></div>
+                      <span className="muted small hobby-perks">{perks.join(' · ')}</span>
+                      <div className="chip-row">
+                        <button type="button" className="btn btn-primary btn-small" disabled={h.practiced} onClick={() => game.run((s) => practiceHobby(s, content, hobby.id))}>{h.practiced ? tr`✅ Geübt` : tr`Üben`}</button>
+                        {comp && (
+                          <button type="button" className="btn btn-secondary btn-small" disabled={!comp.eligible} title={comp.reason} onClick={() => game.run((s) => competeHobby(s, content, hobby.id))}>
+                            {comp.def.compete!.emoji} {comp.def.compete!.label}{comp.eligible ? ` · ${Math.round(comp.chance * 100)} %` : ` · ${comp.reason}`}
+                          </button>
+                        )}
+                        <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => game.apply((s) => stopHobby(s, content, hobby.id))} aria-label={tr`${hobby.name} aufhören`}>✕</button>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           )}
+          {available.length > 0 && (
+            showHobbies ? (
+              <ul className="job-list">
+                {available.map(({ hobby, cost, perks }) => (
+                  <li key={hobby.id} className="job">
+                    <span className="job-emoji" aria-hidden="true">{hobby.emoji}</span>
+                    <div className="job-info">
+                      <span className="job-title">{hobby.name}{cost > 0 && state.character.age >= 18 ? ` · ${formatMoney(cost, state)}${tr`/J.`}` : ''}</span>
+                      <span className="muted small">{perks.join(' · ')}</span>
+                    </div>
+                    <button type="button" className="btn btn-secondary btn-small" onClick={() => { setShowHobbies(false); game.run((s) => startHobby(s, content, hobby.id)); }}>{tr`Anfangen`}</button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <button type="button" className="btn btn-ghost" onClick={() => setShowHobbies(true)}>{tr`➕ Neues Hobby (${available.length} zur Auswahl)`}</button>
+            )
+          )}
+          <p className="muted small">{tr`Wer übt, steigt auf: Ab „Fortgeschritten“ gibt es Wettbewerbe und Kontakte, ab „Könner“ Nebeneinkommen. Ungeübt verlernt man.`}</p>
         </section>
       )}
 

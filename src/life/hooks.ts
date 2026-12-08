@@ -6,6 +6,7 @@ import type { GameState } from '../core';
  */
 
 type CostFn = (state: GameState, age: number) => number;
+type TaxReliefFn = (state: GameState, gross: number, tax: number) => number;
 type BonusFn = (state: GameState, sector: string) => number;
 
 const costFns: CostFn[] = [];
@@ -20,7 +21,8 @@ export function commitments(state: GameState): number {
 }
 const bonusFns: BonusFn[] = [];
 
-export function registerHouseholdCost(fn: CostFn) {
+/** key: Zeile in der Jahresbilanz (z. B. "hobbys", "berater"). */
+export function registerHouseholdCost(fn: CostFn, _key?: string) {
   costFns.push(fn);
 }
 export function registerContactBonus(fn: BonusFn) {
@@ -59,4 +61,40 @@ export function registerMoveHook(fn: MoveFn) {
 /** Nach einem Umzug aufrufen (state ist schon am neuen Ort). */
 export function runMoveHooks(state: GameState, move: MoveInfo) {
   for (const fn of moveFns) fn(state, move);
+}
+
+// ---------------------------------------------------------------------------
+// Steuern, Buchungen, Berater
+
+const taxReliefFns: TaxReliefFn[] = [];
+/** Steuerersparnis (z. B. Steuerberater). tax = Lohn-/Einkommensteuer ohne Sozialabgaben. */
+export function registerTaxRelief(fn: TaxReliefFn) {
+  taxReliefFns.push(fn);
+}
+export function taxRelief(state: GameState, gross: number, tax: number): number {
+  return taxReliefFns.reduce((sum, fn) => sum + fn(state, gross, tax), 0);
+}
+
+/** Geldfluss für die Jahresbilanz vermerken (positiv = Einnahme). Das Konto selbst ändert der Aufrufer. */
+export function book(state: GameState, key: string, amount: number) {
+  const l = state.extra.life as { ledger?: Record<string, number> } | undefined;
+  if (!l) return;
+  l.ledger ??= {};
+  l.ledger[key] = (l.ledger[key] ?? 0) + Math.round(amount);
+}
+
+/** Stufe eines angestellten Beraters (0 = keiner). Liest den Zustand direkt, damit jedes Modul ohne Kreisimport fragen kann. */
+export function advisorTier(state: GameState, id: string): number {
+  const a = (state.extra.life as { advisors?: { hired: Record<string, { tier: number }> } } | undefined)?.advisors;
+  return a?.hired[id]?.tier ?? 0;
+}
+
+type FactorFn = (state: GameState, kind: string) => number;
+const factorFns: FactorFn[] = [];
+/** Preisfaktoren für Kosten anderer Module, z. B. "renovierung" (Heimwerken) oder "immobilienkauf" (Makler). */
+export function registerCostFactor(fn: FactorFn) {
+  factorFns.push(fn);
+}
+export function costFactor(state: GameState, kind: string): number {
+  return factorFns.reduce((f, fn) => f * fn(state, kind), 1);
 }

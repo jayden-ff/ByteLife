@@ -14,8 +14,6 @@ import {
   priorConvictions,
   justice,
   justiceRule,
-  lawyerFee,
-  LAWYER_LABEL,
   openCase,
   openTrialScene,
   orgDef,
@@ -381,30 +379,6 @@ export function doCaseAction(state: GameState, content: LifeContent, action: Cas
   });
   if (text) log(next, text);
   return { state: next, text: text || tr`An der Grenze festgenommen.` };
-}
-
-/** Anwalt dauerhaft beauftragen (zahlt sich bei Verhör und Gericht aus). */
-export function lawyerOptions(state: GameState) {
-  const j = life(state).justice;
-  const current = j?.lawyer ?? 0;
-  return [1, 2].map((tier) => {
-    const fee = lawyerFee(state, tier);
-    let reason: string | undefined;
-    if (current >= tier) reason = tr`Schon beauftragt.`;
-    else if (state.character.money < fee) reason = tr`Kostet ${formatMoney(fee, state)}.`;
-    return { tier, label: LAWYER_LABEL[tier], fee, eligible: !reason, reason };
-  });
-}
-
-export function hireLawyer(state: GameState, tier: number): { state: GameState; text: string } {
-  const opt = lawyerOptions(state).find((o) => o.tier === tier);
-  if (!opt?.eligible) return { state, text: opt?.reason ?? tr`Nicht möglich.` };
-  const next = clone(state);
-  next.character.money -= opt.fee;
-  justice(next).lawyer = tier;
-  const text = tr`⚖️ ${opt.label} ist jetzt für dich da (${formatMoney(opt.fee, next)}).`;
-  log(next, text);
-  return { state: next, text };
 }
 
 // ---------------------------------------------------------------------------

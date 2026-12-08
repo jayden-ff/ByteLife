@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Game } from '../../app/useGame';
 import { hasFlag } from '../../life';
 import { useT } from '../../i18n/useT';
+import { AdvisorsTab } from './tabs/AdvisorsTab';
 import { AssetsTab } from './tabs/AssetsTab';
 import { BusinessTab } from './tabs/BusinessTab';
 import { CareerTab } from './tabs/CareerTab';
@@ -13,7 +14,7 @@ import { RiskTab } from './tabs/RiskTab';
 import { SelfTab } from './tabs/SelfTab';
 import { tr } from '../../i18n';
 
-type TabId = 'du' | 'menschen' | 'karriere' | 'besitz' | 'wohnen' | 'anlegen' | 'firma' | 'politik' | 'risiko';
+type TabId = 'du' | 'menschen' | 'karriere' | 'besitz' | 'wohnen' | 'anlegen' | 'firma' | 'politik' | 'risiko' | 'berater';
 
 const TABS: { id: TabId; label: string; emoji: string; minAge: number }[] = [
   { id: 'du', label: 'Du', emoji: '🌟', minAge: 0 },
@@ -24,6 +25,7 @@ const TABS: { id: TabId; label: string; emoji: string; minAge: number }[] = [
   { id: 'anlegen', label: tr`Anlegen`, emoji: '📈', minAge: 18 },
   { id: 'firma', label: tr`Firma`, emoji: '🏢', minAge: 18 },
   { id: 'politik', label: tr`Politik`, emoji: '🏛️', minAge: 16 },
+  { id: 'berater', label: tr`Berater`, emoji: '🧑‍💼', minAge: 16 },
   { id: 'risiko', label: tr`Risiko`, emoji: '🎲', minAge: 10 },
 ];
 
@@ -61,6 +63,7 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
         {tab === 'firma' && <BusinessTab game={game} />}
         {tab === 'politik' && <PoliticsTab game={game} />}
         {tab === 'risiko' && <RiskTab game={game} />}
+        {tab === 'berater' && <AdvisorsTab game={game} />}
       </div>
     </div>
   );

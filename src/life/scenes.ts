@@ -167,8 +167,23 @@ function choiceRange(c: SceneChoiceDef): [number, number] {
   return [base, base];
 }
 
+type SceneExtrasFn = (state: GameState, sc: SceneState, stepId: string) => SceneChoiceDef[];
+type SceneOpenFn = (state: GameState, sc: SceneState) => void;
+const extraFns: SceneExtrasFn[] = [];
+const openFns: SceneOpenFn[] = [];
+/** Zusätzliche Antworten aus anderen Modulen (z. B. Berater in advisors.ts), hinten angehängt. */
+export function registerSceneExtras(fn: SceneExtrasFn) {
+  extraFns.push(fn);
+}
+/** Beim Start einer Szene den Kontext anpassen (z. B. Bonus durch Coach oder Hobby). */
+export function registerSceneOpen(fn: SceneOpenFn) {
+  openFns.push(fn);
+}
+
 function visibleChoices(state: GameState, content: LifeContent, sc: SceneState, step: SceneStepDef): SceneChoiceDef[] {
-  return step.choices.filter((c) => meets(state, content, sc, c.when) && (!c.cost || state.character.money >= world.localPrice(state, c.cost)));
+  const base = step.choices.filter((c) => meets(state, content, sc, c.when) && (!c.cost || state.character.money >= world.localPrice(state, c.cost)));
+  const extras = extraFns.flatMap((fn) => fn(state, sc, step.id)).filter((c) => meets(state, content, sc, c.when));
+  return extras.length ? [...base, ...extras] : base;
 }
 
 /** Leistung 0 bis 1. Offene Fragen zählen als Durchschnitt (je Frage 5 Punkte Spanne). */
@@ -201,7 +216,7 @@ const KINDS: Record<string, KindDef> = {
     finish: (state, content, sc, perf, rng) => {
       const job = jobDef(content, String(sc.ctx.jobId));
       const p = KINDS.interview.chance(state, sc, perf);
-      const where = sc.ctx.employer ? ` bei ${sc.ctx.employerEmoji ?? ''} ${sc.ctx.employer}`.replace('  ', ' ') : '';
+      const where = sc.ctx.employer ? tr` bei ${sc.ctx.employerEmoji ?? ''} ${sc.ctx.employer}`.replace('  ', ' ') : '';
       if (!job || !rng.chance(p)) {
         const text = perf < 0.3 ? tr`Absage${where}. Das Gespräch war wohl nichts.` : perf < 0.6 ? tr`Absage${where}. Knapp daneben, sie haben sich für jemand anderen entschieden.` : tr`Absage${where}, obwohl es richtig gut lief. Pech gehabt.`;
         log(state, text);
@@ -377,6 +392,7 @@ function kindOf(kind: SceneKind): KindDef {
 export function openScene(state: GameState, content: LifeContent, rng: Rng, kind: SceneKind, ctx: Record<string, number | string> = {}): SceneState {
   const def = sceneDef(content, kind);
   const sc: SceneState = { kind, steps: [], index: 0, score: 0, lo: 0, hi: 0, ctx: { ...ctx }, startChance: 0 };
+  for (const fn of openFns) fn(state, sc);
   if (!sc.ctx.speaker) {
     const g = rng.chance(0.5) ? 'f' : 'm';
     sc.ctx.speaker = `${g === 'f' ? tr`Frau` : tr`Herr`} ${rng.pick(content.names.lastNames)}`;
@@ -611,7 +627,7 @@ export function startApplication(state: GameState, content: LifeContent, jobId: 
     const employer = pickEmployer(content, offer.job, rng);
     const total = employerChance(offer.chance, employer);
     const invite = screeningChance(total);
-    const where = employer ? ` bei ${employer.emoji} ${employer.name}` : '';
+    const where = employer ? tr` bei ${employer.emoji} ${employer.name}` : '';
     if (!rng.chance(invite)) return tr`Absage ohne Gespräch${where}. Deine Unterlagen haben nicht überzeugt.`;
     openScene(next, content, rng, 'interview', {
       jobId,

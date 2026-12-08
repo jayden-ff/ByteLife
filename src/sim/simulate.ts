@@ -37,6 +37,10 @@ import {
   jobOffers,
   hobbyOptions,
   practiceHobby,
+  competeOption,
+  competeHobby,
+  advisorOptions,
+  hireAdvisor,
   startHobby,
   activeIllnesses,
   treat,
@@ -292,7 +296,23 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
         const opts = hobbyOptions(s, content).filter((o) => o.eligible);
         if (opts.length) try_(() => startHobby(s, content, bot.pick(opts).hobby.id).state);
       }
-      for (const h of life(s).hobbies ?? []) try_(() => practiceHobby(s, content, h.id).state);
+      for (const h of life(s).hobbies ?? []) {
+        try_(() => practiceHobby(s, content, h.id).state);
+        if (competeOption(s, content, h.id)?.eligible) try_(() => competeHobby(s, content, h.id).state);
+      }
+
+      // Berater: Steuerberater ab gutem Einkommen, Finanzberater bei großem Depot, Arzt im Alter (wenn bezahlbar).
+      if (!process.env.NOADV && age >= 25 && age % 5 === 0) {
+        const income = life(s).lastYear?.income ?? 0;
+        const want: [string, number][] = [];
+        if (income > 70_000) want.push(['steuer', income > 150_000 ? 3 : 2]);
+        if (income > 120_000) want.push(['finanz', 2]);
+        if (age >= 60 && s.character.money > 100_000) want.push(['arzt', 1]);
+        for (const [id, tier] of want) {
+          const t = advisorOptions(s).find((o) => o.def.id === id)?.tiers.find((x) => x.tier === tier);
+          if (t?.eligible && t.fee * 8 < s.character.money) try_(() => hireAdvisor(s, content, id, tier).state);
+        }
+      }
 
       // Krankheiten behandeln lassen, wenn bezahlbar.
       for (const ill of activeIllnesses(s, content)) if (!ill.treated) try_(() => treat(s, content, ill.id).state);

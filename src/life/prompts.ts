@@ -5,6 +5,7 @@ import { living } from './people';
 import type { LifeContent } from './types';
 import { addStat, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { advisorTier } from './hooks';
 import { tr } from '../i18n';
 
 /*
@@ -288,19 +289,24 @@ const PROMPTS: PromptDef[] = [
     weight: (s) => (assets(s).homes.some((h) => h.rentIncome > 0) ? 1 : 0),
     make: (s) => {
       const home = assets(s).homes.find((h) => h.rentIncome > 0)!;
-      const lawyer = local(s, 3000);
+      // Anwalt oder Makler unter Vertrag: kein Extra-Honorar, bessere Chance.
+      const hired = Math.max(advisorTier(s, 'anwalt'), advisorTier(s, 'makler'));
+      const lawyer = hired > 0 ? 0 : local(s, 3000);
+      const lawChance = 70 + 8 * hired;
       return {
         kind: 'mieter',
         emoji: '🏚️',
         title: tr`Ärger mit Mietern`,
         text: tr`Die Mieter in deinem ${home.name} zahlen seit Monaten nicht. Es fehlen ${formatMoney(home.rentIncome, s)}.`,
         options: [
-          { label: tr`⚖️ Anwalt einschalten (${formatMoney(lawyer, s)})`, chance: 70, hint: tr`Chance, das Geld zurückzubekommen` },
+          hired > 0
+            ? { label: tr`⚖️ Deinen Berater einschalten (im Honorar)`, chance: lawChance, hint: tr`Chance, das Geld zurückzubekommen` }
+            : { label: tr`⚖️ Anwalt einschalten (${formatMoney(lawyer, s)})`, chance: lawChance, hint: tr`Chance, das Geld zurückzubekommen` },
           { label: tr`☕ Persönlich reden`, chance: 40, hint: tr`Chance auf eine Einigung` },
           { label: tr`🤷 Abschreiben` },
         ],
         defaultIndex: 2,
-        data: { rent: home.rentIncome, lawyer },
+        data: { rent: home.rentIncome, lawyer, lawChance },
       };
     },
     resolve: (s, _c, rng, p, i) => {
@@ -308,7 +314,7 @@ const PROMPTS: PromptDef[] = [
       s.character.money -= rent;
       if (i === 0) {
         s.character.money -= Number(p.data.lawyer);
-        if (rng.chance(0.7)) {
+        if (rng.chance(Number(p.data.lawChance ?? 70) / 100)) {
           s.character.money += rent;
           return tr`⚖️ Gewonnen. Die Mieter zahlen nach, ${formatMoney(rent, s)} sind zurück.`;
         }
@@ -366,6 +372,19 @@ const PROMPTS: PromptDef[] = [
   },
 ];
 
+/** Weitere Geld-Entscheidungen aus anderen Modulen (z. B. Steuerprüfung, Klage in advisors.ts). */
+export function registerPrompt(def: PromptDef) {
+  if (!PROMPTS.some((p) => p.kind === def.kind)) PROMPTS.push(def);
+}
+export type { PromptDef };
+
+type AdviceFn = (state: GameState, content: LifeContent, p: MarketPrompt) => void;
+const adviceFns: AdviceFn[] = [];
+/** Nach dem Erzeugen einer Entscheidung: Berater dürfen Hinweise ergänzen (verändert p direkt). */
+export function registerPromptAdvice(fn: AdviceFn) {
+  adviceFns.push(fn);
+}
+
 /** Offene Geld-Entscheidung, falls es eine gibt. */
 export function marketPrompt(state: GameState): MarketPrompt | null {
   return (state.extra.life as { market?: { prompt: MarketPrompt | null } } | undefined)?.market?.prompt ?? null;
@@ -395,6 +414,7 @@ export function yearPrompts(state: GameState, content: LifeContent, rng: Rng, ag
   const def = ready[idx];
   ages[def.kind] = age;
   m.prompt = def.make(state, content, rng);
+  for (const fn of adviceFns) fn(state, content, m.prompt);
 }
 
 function applyPrompt(state: GameState, content: LifeContent, rng: Rng, index: number): string {
@@ -423,9 +443,14 @@ export function forcePrompt(state: GameState, content: LifeContent, kind: string
   if (!def) throw new Error(`Unbekannte Entscheidung "${kind}".`);
   withRng(next, (rng) => {
     market(next).prompt = def.make(next, content, rng);
+    for (const fn of adviceFns) fn(next, content, market(next).prompt!);
   });
   return next;
 }
 
 export const PROMPT_KINDS = PROMPTS.map((p) => p.kind);
+/** Alle Arten, auch die später registrierten. */
+export function promptKinds(): string[] {
+  return PROMPTS.map((p) => p.kind);
+}
 

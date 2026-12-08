@@ -1,7 +1,7 @@
 import { clampStat, deathChance, type GameState, type Rng } from '../core';
 import { canWork, jobDef, makeJobOffer, type JobOfferData } from './career';
 import { openScene } from './scenes';
-import { registerContactBonus, registerHouseholdCost } from './hooks';
+import { advisorTier, registerContactBonus, registerHouseholdCost } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
@@ -264,7 +264,7 @@ function yearOffers(state: GameState, content: LifeContent, rng: Rng, age: numbe
     log(state, tr`${text(offer)}${plus} Das Angebot liegt im Reiter Karriere.`, age);
     return true;
   };
-  const where = (o: JobOfferData) => `${o.title}${o.employer ? ` bei ${o.employer}` : ''} für ${formatMoney(o.salary, state)}`;
+  const where = (o: JobOfferData) => (o.employer ? tr`${o.title} bei ${o.employer} für ${formatMoney(o.salary, state)}` : tr`${o.title} für ${formatMoney(o.salary, state)}`);
 
   const contacts = living(state, 'freund', 'bekannt', 'geschwister', 'mutter', 'vater', 'kollege', 'ex').filter((p) => p.sector && p.bond >= 65 && age + p.ageOffset >= 18);
   const chance = job ? 0.015 + 0.05 * pf : 0.14;
@@ -322,10 +322,13 @@ export function breakUp(state: GameState, p: Person, text: string) {
   setFlag(state, 'inBeziehung', false);
   if (wasMarried) {
     // Zugewinnausgleich und Anwalt: grob ein Drittel des Guthabens.
-    const loss = state.character.money > 0 ? Math.round(state.character.money / 3) : 0;
-    state.character.money -= loss + world.localPrice(state, 3000);
+    // Ein eigener Anwalt unter Vertrag (advisors.ts) verhandelt besser und kostet nichts extra.
+    const lawyer = advisorTier(state, 'anwalt');
+    const loss = state.character.money > 0 ? Math.round((state.character.money / 3) * (1 - 0.12 * lawyer)) : 0;
+    const fee = lawyer > 0 ? 0 : world.localPrice(state, 3000);
+    state.character.money -= loss + fee;
     setFlag(state, 'geschieden', true);
-    log(state, tr`${text} Die Scheidung kostet dich ${formatMoney(loss + world.localPrice(state, 3000), state)}.`);
+    log(state, lawyer > 0 ? tr`${text} Dein Anwalt verhandelt hart. Die Scheidung kostet dich ${formatMoney(loss, state)}.` : tr`${text} Die Scheidung kostet dich ${formatMoney(loss + fee, state)}.`);
   } else {
     log(state, text);
   }

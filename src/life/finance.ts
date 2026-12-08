@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { commitments, householdCosts } from './hooks';
+import { commitments, householdCosts, taxRelief } from './hooks';
 import { formatMoney, hasFlag, life, log, setFlag } from './util';
 import { world } from './world';
 import { tr } from '../i18n';
@@ -44,6 +44,9 @@ export function yearFinance(state: GameState, age: number, workGross: number, bu
   const ch = state.character;
   const gross = workGross + businessGross;
   const net = gross > 0 ? world.netIncome(state, gross) : 0;
+  // Steuerberater & Co. (registerTaxRelief): kommt als Erstattung aufs Konto, nicht in den Lebensstil.
+  // Grob 60 % der Abzüge sind Steuern, der Rest Sozialabgaben.
+  const refund = gross > 0 ? Math.round(taxRelief(state, gross, (gross - net) * 0.6)) : 0;
   const pensionNet = l.retired && l.pension > 0 ? world.netIncome(state, l.pension) : 0;
   let income = net + pensionNet;
   let expenses = 0;
@@ -77,7 +80,7 @@ export function yearFinance(state: GameState, age: number, workGross: number, bu
   }
   expenses += householdCosts(state, age);
 
-  ch.money += Math.round(income - expenses);
+  ch.money += Math.round(income - expenses) + refund;
   if (ch.money > 0) ch.money += Math.round(ch.money * SAVINGS_INTEREST);
   else if (ch.money < 0 && !welfare) ch.money += Math.round(ch.money * DEBT_INTEREST);
 
