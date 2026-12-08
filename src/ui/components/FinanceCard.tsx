@@ -156,10 +156,19 @@ export function FinanceCard({ game }: { game: Game }) {
               {transfers.map((e) => `${e.emoji} ${e.label} ${e.value > 0 ? '+' : '−'}${fmt(Math.abs(e.value))}`).join(' · ')}
             </p>
           )}
+          {(lines.sparplan ?? 0) < 0 && (
+            <div className="row small"><span>{tr`🔁 Gespart im Depot (Sparplan)`}</span><strong className="up">+{fmt(-(lines.sparplan ?? 0))}{per}</strong></div>
+          )}
           <div className={`ledger-total ${change >= 0 ? 'up' : 'down'}`}>
-            <span>{change >= 0 ? tr`💰 Übrig` : tr`🔻 Minus`}</span>
+            <span>{change >= 0 ? tr`💰 Aufs Konto` : tr`🔻 Vom Konto`}</span>
             <strong>{change >= 0 ? '+' : '−'}{fmt(Math.abs(change))}{per}</strong>
           </div>
+          {gross > 0 && (
+            <p className="muted small">
+              {tr`So kommt es zustande: Von ${fmt(gross)} brutto bleiben nach Steuern und Sozialabgaben ${fmt(net)}. Davon gehen der Grundbedarf am Wohnort und je nach Lebensstil ein Großteil des Rests für Alltag, Wohnen und Freizeit drauf. Sparsamer leben oder ein Sparplan lassen mehr übrig.`}
+            </p>
+          )}
+          {state.character.money < 0 && <p className="small down">{tr`⚠️ Dein Konto ist im Minus. Schulden kosten 9 % Zinsen im Jahr. Anlagen werden zum Jahreswechsel automatisch verkauft, falls vorhanden.`}</p>}
         </>
       )}
       {adult && <LifestylePicker game={game} />}

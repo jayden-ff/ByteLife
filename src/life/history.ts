@@ -30,9 +30,23 @@ export interface Series {
   values: number[];
 }
 
+/**
+ * Vermögen je Lebensjahr. Der Wert des aktuellen Jahres ist immer der Stand von jetzt,
+ * damit Kosten, Strafen oder Gewinne sofort im Vermögen sichtbar sind und nicht erst beim Altern.
+ */
 export function worthSeries(state: GameState): Series {
   const h = historyOf(state);
-  return { ages: h.map((e) => e[0]), values: h.map((e) => e[1]) };
+  const ages = h.map((e) => e[0]);
+  const values = h.map((e) => e[1]);
+  if (!state.extra.life || !h.length) return { ages, values };
+  const now = Math.round(netWorth(state));
+  const age = state.character.age;
+  if (ages[ages.length - 1] === age) values[values.length - 1] = now;
+  else if (ages[ages.length - 1] < age) {
+    ages.push(age);
+    values.push(now);
+  }
+  return { ages, values };
 }
 
 export function depotSeries(state: GameState): Series {

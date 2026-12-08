@@ -23,6 +23,7 @@ import { tr } from '../../../i18n';
 export function CareerTab({ game }: { game: Game }) {
   const t = useT();
   const [cat, setCat] = useState<string>('passend');
+  const [showBasic, setShowBasic] = useState(false);
   const { state, content } = game;
   const l = life(state);
   const age = state.character.age;
@@ -47,7 +48,8 @@ export function CareerTab({ game }: { game: Game }) {
     ? [...branchList].sort((a, b) => Number(b.eligible) - Number(a.eligible) || (branchYears.get(b.job.sector) ?? 0) - (branchYears.get(a.job.sector) ?? 0) || b.chance - a.chance)
     : current
       ? [...current.list].sort((a, b) => Number(b.eligible) - Number(a.eligible) || b.chance - a.chance)
-      : [...eligible].sort((a, b) => b.salary - a.salary);
+      : [...eligible].filter((o) => showBasic || !o.belowQualification).sort((a, b) => Number(!!a.belowQualification) - Number(!!b.belowQualification) || b.salary - a.salary);
+  const hiddenBasic = cat === 'passend' && !showBasic ? eligible.filter((o) => o.belowQualification).length : 0;
   const pending = l.offers ?? [];
   const sideJobs = !job && age >= 13 ? sideJobOffers(state, content).filter((o) => o.eligible) : [];
 
@@ -145,7 +147,7 @@ export function CareerTab({ game }: { game: Game }) {
           <>
             <div className="tabs job-cats" role="tablist" aria-label={tr`Berufsfelder`}>
               <button type="button" role="tab" aria-selected={cat === 'passend'} className={`btn tab${cat === 'passend' ? ' is-active' : ''}`} onClick={() => setCat('passend')}>
-                {tr`✅ Passt (`}{eligible.length})
+                {tr`✅ Passt (`}{eligible.filter((o) => showBasic || !o.belowQualification).length})
               </button>
               {branchList.length > 0 && (
                 <button type="button" role="tab" aria-selected={cat === 'branche'} className={`btn tab${cat === 'branche' ? ' is-active' : ''}`} onClick={() => setCat('branche')}>
@@ -189,6 +191,11 @@ export function CareerTab({ game }: { game: Game }) {
                 </li>
               ))}
             </ul>
+            {hiddenBasic > 0 && (
+              <button type="button" className="btn btn-ghost btn-small" onClick={() => setShowBasic(true)}>
+                {tr`🧹 Auch ${hiddenBasic} Aushilfsjobs ohne Abschluss zeigen`}
+              </button>
+            )}
             {job && <p className="muted small">{job.performance >= 60 ? tr`🔁 Deine Leistung ist gut: Ein Wechsel bringt dir eine Prämie obendrauf, und Kontakte, Alumni und Headhunter wollen dich abwerben.` : tr`🔁 Mit Leistung ab 60 bringt ein Wechsel eine Prämie, und andere Firmen versuchen dich abzuwerben.`}</p>}
             {cat === 'branche' && <p className="muted small">{tr`Erfahrung aus Jobs und eigenen Firmen zählt bei der Bewerbung: bessere Chance und höhere Einstiegsstufe. Headhunter aus diesen Branchen melden sich ab und zu.`}</p>}
             {shown.length === 0 && <p className="muted small">{cat === 'passend' ? tr`Gerade passt kein Job. Schau in die Berufsfelder: Dort steht, was dir noch fehlt.` : tr`In diesem Feld gibt es nichts.`}</p>}

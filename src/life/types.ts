@@ -137,6 +137,15 @@ export interface CurrentJob {
   levelSinceAge?: number;
   employerId?: string;
   employer?: string;
+  /** Alle Stationen in dieser Stelle (Einstieg und Beförderungen). */
+  steps?: CareerStep[];
+}
+
+/** Eine Station innerhalb einer Stelle, z. B. Junior, dann Senior. */
+export interface CareerStep {
+  title: string;
+  fromAge: number;
+  salary: number;
 }
 
 export interface SideJob {
@@ -155,6 +164,8 @@ export interface CareerEntry {
   employer?: string;
   /** Höchste erreichte Stufe. */
   level?: number;
+  /** Stationen innerhalb der Stelle (fehlt bei alten Spielständen). */
+  steps?: CareerStep[];
   /** Wie die Stelle endete. */
   reason: 'gekündigt' | 'entlassen' | 'rente' | 'tod' | 'karriereende' | 'haft';
 }

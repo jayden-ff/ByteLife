@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView } from '../life';
+import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView, happinessFactors, contentment } from '../life';
 import { createTranslator, getLocale } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
@@ -18,6 +18,7 @@ import { LifeInfo } from './components/LifeInfo';
 import { LifeLog } from './components/LifeLog';
 import { LifeSummaryView } from './components/LifeSummaryView';
 import { StatPanel } from './components/StatPanel';
+import { MoneyFlowCard } from './components/MoneyFlowCard';
 import { tr } from '../i18n';
 
 /** App-Hülle: Kopfzeile, Figur mit Lebensüberblick, Lebenslauf, Aktionsleiste. */
@@ -81,8 +82,9 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
           <section className="panel panel-character">
             <CharacterHeader state={game.state} />
             {/* Neuer Schlüssel je Figur: Beim Weiterspielen als Kind keine Sprünge gegenüber dem Elternteil anzeigen. */}
-            <StatPanel key={`${character.firstName}-${(game.state.extra.dynasty as { generation?: number } | undefined)?.generation ?? 1}`} stats={character.stats} />
+            <StatPanel key={`${character.firstName}-${(game.state.extra.dynasty as { generation?: number } | undefined)?.generation ?? 1}`} stats={character.stats} factors={happinessFactors(game.state, game.content)} contentment={contentment(game.state, game.content)} />
             <LifeInfo state={game.state} content={game.content} />
+            <MoneyFlowCard game={game} />
             <HistoryCard state={game.state} />
             <DynastyCard state={game.state} />
             {!character.alive && <LifeSummaryView state={game.state} />}

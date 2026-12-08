@@ -190,7 +190,10 @@ export function registerSceneOpen(fn: SceneOpenFn) {
 function visibleChoices(state: GameState, content: LifeContent, sc: SceneState, step: SceneStepDef): SceneChoiceDef[] {
   const picked = sc.picks?.[step.id];
   const pool = picked ? picked.map((i) => step.choices[i]).filter((c) => !!c) : step.choices;
-  const base = pool.filter((c) => meets(state, content, sc, c.when) && (!c.cost || state.character.money >= world.localPrice(state, c.cost)));
+  const ok = (c: SceneChoiceDef) => meets(state, content, sc, c.when) && (!c.cost || state.character.money >= world.localPrice(state, c.cost));
+  let base = pool.filter(ok);
+  // Passt keine der gezogenen Antworten (z. B. alle kosten Geld, das Konto ist leer), dann aus allen Antworten wählen.
+  if (!base.length && picked) base = step.choices.filter(ok).slice(0, Math.max(2, picked.length));
   const extras = extraFns.flatMap((fn) => fn(state, sc, step.id)).filter((c) => meets(state, content, sc, c.when));
   return extras.length ? [...base, ...extras] : base;
 }
@@ -591,6 +594,7 @@ export function autoScene(state: GameState, content: LifeContent, mode: 'best' |
     const step = stepOf(content, sc);
     if (!step) break;
     const choices = visibleChoices(s, content, sc, step);
+    if (!choices.length) break;
     let i = 0;
     if (mode === 'best') {
       const ev = choices.map((c) => {

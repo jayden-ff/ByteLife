@@ -5,6 +5,8 @@ import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRn
 import { gradeScore, matchingQualifications, meetsQualification, TARGET_PRESTIGE, world } from './world';
 import { contactBonus } from './hooks';
 import { tr } from '../i18n';
+import { genderTitle } from './gender';
+import { playerGender } from './people';
 
 /*
  * Karriere: Bewerbung mit realistischen Voraussetzungen, Karrierestufen, Beförderung, Gehalt, Rente.
@@ -91,12 +93,40 @@ function bestCredentials(state: GameState, job: JobDef): { prestige: number; gra
   return { prestige: Math.max(0, ...quals.map((q) => q.prestige ?? 0)), grade: grades.length ? Math.max(...grades) : 60, matched: quals.length > 0 };
 }
 
+/** Titel, die Berufserfahrung voraussetzen (Senior, Lead, Leitung, Manager …). */
+export const SENIOR_TITLE = /senior|lead|leitung|leiter|head|manager|partner|chef|direktor|vp /i;
+
+/** Entgelt der Einstiegsstufe (Euro, deutsches Niveau), unter dem ein Job für Fachkräfte als Aushilfsjob gilt. */
+export const BASIC_JOB_SALARY = 30_000;
+
+/** Höchster Abschluss der Figur: 2 = Studium, 1 = Ausbildung/Meister, 0 = keiner davon. */
+export function professionalLevel(state: GameState): number {
+  const ids = new Set(world.qualifications(state).map((q) => q.id));
+  if (ACADEMIC.some((q) => ids.has(q))) return 2;
+  if (ids.has('ausbildung') || ids.has('meister')) return 1;
+  return 0;
+}
+
+/**
+ * Unter der eigenen Qualifikation: Wer studiert oder eine Ausbildung hat, bekommt Jobs ohne Voraussetzungen
+ * mit kleinem Einstiegsgehalt (Partyclown, Kasse, Callcenter) nicht mehr angeboten und sieht sie in der
+ * Liste erst auf Wunsch. Bewerben geht weiterhin.
+ */
+export function isUnderqualifiedFor(state: GameState, job: JobDef, profLevel = professionalLevel(state)): boolean {
+  if (profLevel === 0 || job.talent) return false;
+  const r = job.requires;
+  if (r.qualificationsAny?.length || r.fields?.length) return false;
+  return job.levels[0].salary < BASIC_JOB_SALARY;
+}
+
 /**
  * Fast Track: Mit Abschluss einer Target-Uni (Ansehen ab 4 von 5) und guter Note startet man in akademischen Jobs
  * mit mindestens vier Stufen direkt auf Stufe 2 (Traineeprogramm).
  */
 export function fastTrack(state: GameState, job: JobDef): boolean {
   if (job.talent || job.levels.length < 4 || !isAcademic(job)) return false;
+  // Kein Sprung direkt auf einen Senior- oder Führungsposten: dafür braucht es Berufserfahrung.
+  if (SENIOR_TITLE.test(job.levels[1].title)) return false;
   const req = job.levels[1].requires;
   if (req && !meetsQualification(state, req)) return false;
   const c = bestCredentials(state, job);
@@ -177,6 +207,8 @@ export interface JobOffer {
   level: number;
   /** Geschätzte Chance der Bewerbung, 0 bis 1. */
   chance: number;
+  /** Job liegt deutlich unter der eigenen Qualifikation (Aushilfsjob für Fachkräfte). */
+  belowQualification?: boolean;
 }
 
 export function canWork(state: GameState): string | null {
@@ -259,19 +291,21 @@ export function levelCap(state: GameState, job: JobDef, level: number, prestige 
 export function jobOffers(state: GameState, content: LifeContent): JobOffer[] {
   const l = life(state);
   const blocked = canWork(state);
+  const prof = professionalLevel(state);
   return content.jobs.map((job) => {
     const level = startLevel(state, content, job);
     const { salary } = offerSalary(state, content, job, level);
     const cur = l.job?.salary ?? 0;
     const base = {
       job,
-      title: job.levels[level].title,
+      title: genderTitle(job.levels[level].title, playerGender(state)),
       salary,
       level,
       chance: 0,
       eduBonus: educationPremium(state, job) - 1,
       switchBonus: cur > 0 ? salary / cur - 1 : undefined,
       fastTrack: level === 1 && fastTrack(state, job),
+      belowQualification: isUnderqualifiedFor(state, job, prof),
     };
     if (blocked) return { ...base, eligible: false, reason: blocked };
     if (l.job?.id === job.id) return { ...base, eligible: false, reason: tr`Das ist dein aktueller Job.` };
@@ -299,6 +333,7 @@ export function endJob(state: GameState, reason: CareerEntry['reason']) {
     lastSalary: l.job.salary,
     employer: l.job.employer,
     level: l.job.level,
+    steps: l.job.steps ?? [{ title: l.job.title, fromAge: l.job.sinceAge, salary: l.job.salary }],
     reason,
   });
   l.job = null;
@@ -329,7 +364,7 @@ export function hire(state: GameState, content: LifeContent, job: JobDef, level:
   l.offers = (l.offers ?? []).filter((o) => o.jobId !== job.id);
   l.job = {
     id: job.id,
-    title: job.levels[level].title,
+    title: genderTitle(job.levels[level].title, playerGender(state)),
     salary,
     maxSalary: cap,
     performance: 50,
@@ -338,6 +373,7 @@ export function hire(state: GameState, content: LifeContent, job: JobDef, level:
     levelSinceAge: state.character.age,
     employerId: employer?.id,
     employer: employer?.name,
+    steps: [{ title: genderTitle(job.levels[level].title, playerGender(state)), fromAge: state.character.age, salary }],
   };
   setFlag(state, 'hasJob', true);
   addStat(state, 'happiness', 5);
@@ -433,6 +469,13 @@ export function makeJobOffer(state: GameState, content: LifeContent, rng: Rng, o
   const canPay = (j: JobDef) => !target || switchCeiling(state, j, offerLevel(j)) >= target;
   let pool = content.jobs.filter((j) => (!opts.jobIds || opts.jobIds.includes(j.id)) && (!opts.sector || j.sector === opts.sector) && fits(j) && canPay(j));
   if (!pool.length && opts.sector && !target) pool = content.jobs.filter((j) => !j.talent && fits(j) && j.selectivity >= 0.5);
+  // Fachkräften keine Aushilfsjobs anbieten, solange es etwas Passenderes gibt.
+  if (!opts.jobIds) {
+    const prof = professionalLevel(state);
+    const fitting = pool.filter((j) => !isUnderqualifiedFor(state, j, prof));
+    if (fitting.length) pool = fitting;
+    else if (prof > 0 && !opts.sector) return null;
+  }
   if (!pool.length) return null;
   const job = pool[rng.weightedIndex(pool.map((j) => 1 + j.levels[0].salary / 40_000))];
   const level = offerLevel(job);
@@ -445,7 +488,7 @@ export function makeJobOffer(state: GameState, content: LifeContent, rng: Rng, o
     level,
     employerId: employer?.id,
     employer: employer?.name,
-    title: job.levels[level].title,
+    title: genderTitle(job.levels[level].title, playerGender(state)),
     salary: Math.max(Math.min(target, Math.round(switchCeiling(state, job, level, employer?.prestige))), offerSalary(state, content, job, level, employer?.prestige, opts.salaryMul ?? 1).salary),
     ...(opts.from ? { from: opts.from } : {}),
     untilAge: state.character.age + 1,
@@ -497,11 +540,12 @@ export function promote(state: GameState, content: LifeContent): boolean {
   const prestige = content.employers.find((e) => e.id === l.job!.employerId)?.prestige ?? 3;
   l.job.level = level;
   l.job.levelSinceAge = state.character.age;
-  l.job.title = job.levels[level].title;
+  l.job.title = genderTitle(job.levels[level].title, playerGender(state));
   const edu = educationPremium(state, job);
   l.job.salary = Math.max(l.job.salary, Math.round(levelSalary(state, job, level, prestige) * edu));
   l.job.maxSalary = Math.max(Math.round(levelCap(state, job, level, prestige) * edu), l.job.salary);
   l.job.performance = clampStat(l.job.performance - 10);
+  (l.job.steps ??= [{ title: genderTitle(job.levels[level - 1].title, playerGender(state)), fromAge: l.job.sinceAge, salary: l.job.salary }]).push({ title: l.job.title, fromAge: state.character.age, salary: l.job.salary });
   if (level === job.levels.length - 1) setFlag(state, 'karrierespitze', true);
   addStat(state, 'happiness', 8);
   log(state, tr`Beförderung! Du bist jetzt ${l.job.title} (${formatMoney(l.job.salary, state)} im Jahr).`);
@@ -675,8 +719,8 @@ export function takeSideJob(state: GameState, content: LifeContent, id: string):
   if (!offer) throw new Error(`Unbekannter Nebenjob "${id}".`);
   if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
-  life(next).sideJob = { id, title: offer.job.title, salary: world.localWage(next, offer.job.salary), sinceAge: next.character.age };
-  const text = tr`Neuer Nebenjob: ${offer.job.title}.`;
+  life(next).sideJob = { id, title: genderTitle(offer.job.title, playerGender(next)), salary: world.localWage(next, offer.job.salary), sinceAge: next.character.age };
+  const text = tr`Neuer Nebenjob: ${life(next).sideJob!.title}.`;
   log(next, text);
   return { state: next, success: true, text };
 }

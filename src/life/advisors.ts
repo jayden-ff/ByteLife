@@ -392,7 +392,7 @@ function hasBusiness(state: GameState): boolean {
 
 registerPrompt({
   kind: 'steuerpruefung',
-  cooldown: 8,
+  cooldown: 12,
   weight: (s) => (s.character.age >= 25 && (life(s).lastYear?.income ?? 0) >= world.localPrice(s, 25_000) ? (hasBusiness(s) ? 0.9 : 0.45) : 0),
   make: (s, _c, rng) => {
     const income = life(s).lastYear?.income ?? world.localPrice(s, 30_000);
@@ -411,7 +411,11 @@ registerPrompt({
       title: tr`Steuerprüfung`,
       text: hasBusiness(s)
         ? tr`Das Finanzamt prüft deine Firma und dich. Es will ${formatMoney(due, s)} nachgezahlt haben.`
-        : tr`Das Finanzamt hat Fragen zu deiner Steuererklärung und will ${formatMoney(due, s)} nachgezahlt haben.`,
+        : rng.pick([
+            tr`Das Finanzamt hat Fragen zu deiner Steuererklärung und will ${formatMoney(due, s)} nachgezahlt haben.`,
+            tr`Ein dicker Umschlag vom Finanzamt: Dein Arbeitszimmer sei „nicht nachvollziehbar“. Nachforderung: ${formatMoney(due, s)}.`,
+            tr`Das Finanzamt zweifelt an deinen Fahrtkosten der letzten drei Jahre und verlangt ${formatMoney(due, s)}.`,
+          ]),
       options,
       defaultIndex: options.length - 1,
       data: { due, fee: h ? 0 : fee, tier: h?.tier ?? 0, self },

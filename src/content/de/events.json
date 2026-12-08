@@ -208,7 +208,7 @@
      "outcomes": [
       {
        "chance": 1,
-       "text": "Deine Skizzen sind erstaunlich genau. Die anderen nennen dich \"die Architektur\".",
+       "text": "Deine Skizzen sind erstaunlich genau. Die anderen nennen dich nur noch \"{g:die Architektin|den Architekten}\".",
        "effects": {
         "stats": {
          "smarts": 5,
@@ -1531,7 +1531,7 @@
      "label": "Mit dem Kollegen gemeinsam zur Chefin gehen",
      "outcomes": [
       {
-       "text": "Er gesteht. Die Chefin rechnet euch das beiden hoch an.",
+       "text": "Er gesteht. Die Chefin rechnet euch beiden das hoch an.",
        "effects": {
         "jobPerformance": 3,
         "stats": {

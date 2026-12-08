@@ -87,7 +87,7 @@ export function drawEvent(catalog: EventCatalog, ch: Character, seen: readonly s
   let candidates = catalog.list.filter((e) => (e.weight ?? 1) > 0 && (!filter || filter(state, e)) && isEligible(e, ch, seen, ctx));
   // Ereignisse mit Person: findet sich niemand, wird ohne dieses Ereignis neu gezogen.
   for (let tries = 0; tries < 8; tries++) {
-    const idx = rng.weightedIndex(candidates.map((e) => e.weight ?? 1));
+    const idx = rng.weightedIndex(candidates.map((e) => (e.weight ?? 1) * repeatFactor(state, e)));
     if (idx < 0) return null;
     const event = candidates[idx];
     if (event.subject === undefined || !state) {
@@ -103,6 +103,20 @@ export function drawEvent(catalog: EventCatalog, ch: Character, seen: readonly s
     candidates = candidates.filter((e) => e !== event);
   }
   return null;
+}
+
+/**
+ * Wiederholungsschutz: Jedes erlebte Mal senkt das Gewicht eines Ereignisses deutlich,
+ * damit über ein ganzes Leben nicht dieselben Szenen immer wiederkommen.
+ * Ereignisse mit sehr hohem Gewicht (Pflicht-Momente) sind ausgenommen.
+ */
+export const REPEAT_DAMPING = 0.35;
+export function repeatFactor(state: GameState | undefined, event: GameEvent): number {
+  if (!state) return 1;
+  // Alte Spielstände ohne Zähler: schon gesehen zählt als einmal.
+  const n = state.eventCounts?.[event.id] ?? (state.seenEvents.includes(event.id) ? 1 : 0);
+  if (n === 0 || (event.weight ?? 1) >= 50) return 1;
+  return Math.pow(REPEAT_DAMPING, n);
 }
 
 export function formatText(catalog: EventCatalog, state: GameState, text: string): string {

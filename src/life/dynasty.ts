@@ -449,7 +449,9 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
     }));
   } else {
     const g: Gender = pGender === 'f' ? 'm' : 'f';
-    const pool = g === 'f' ? content.names.firstNames.female : content.names.firstNames.male;
+    const taken = new Set([...list.map((x) => x.firstName), kid.firstName]);
+    const full = g === 'f' ? content.names.firstNames.female : content.names.firstNames.male;
+    const pool = full.filter((n) => !taken.has(n)).length ? full.filter((n) => !taken.has(n)) : full;
     list.push({ id: nid(), firstName: bot.pick(pool), lastName: bot.pick(content.names.lastNames), gender: g, role: g === 'f' ? 'mutter' : 'vater', ageOffset: -delta + bot.int(-4, 4), bond: bot.int(30, 70), alive: bot.chance(0.85), origin: 'familie', sinceAge: 0, estate: world.localPrice(state, bot.int(0, 90_000)) });
     if (!list[list.length - 1].alive) list[list.length - 1].diedAge = bot.int(0, kidAge);
   }
