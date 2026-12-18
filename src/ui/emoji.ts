@@ -53,6 +53,7 @@ export function phaseEmoji(age: number): string {
 
 /** Einträge ohne Ereignis (Geburt, Schule, Job, Tod) werden am Text erkannt. */
 const TEXT_EMOJI: [RegExp, string][] = [
+  [/^Erfolg freigeschaltet|^Achievement unlocked/, '🏆'],
   [/geboren/i, '🐣'],
   [/gestorben/i, '🪦'],
   [/Rente/i, '🌅'],

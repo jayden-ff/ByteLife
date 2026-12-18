@@ -1,7 +1,7 @@
 import { inRange, type GameState, type Range, Rng, type StatKey } from '../core';
 import sportRaw from '../content/de/sport.json';
 import { endJob } from './career';
-import { advisorTier, book, registerContactBonus, registerOwnCareer, registerYearHook } from './hooks';
+import { advisorTier, book, registerContactBonus, registerFameSource, registerOwnCareer, registerYearHook } from './hooks';
 import { genderTitle } from './gender';
 import { people, playerGender } from './people';
 import { registerPrompt, type PromptOption } from './prompts';
@@ -64,7 +64,7 @@ export interface SportDef {
   nations: Record<string, number>;
 }
 
-export interface TierDef {
+export interface SportTierDef {
   name: string;
   emoji: string;
   level: number;
@@ -90,7 +90,7 @@ interface InjuryDef {
 
 interface SportContent {
   sports: SportDef[];
-  tiers: Record<SportKind, TierDef[]>;
+  tiers: Record<SportKind, SportTierDef[]>;
   clubs: { region: string; names: string[] }[];
   injuries: InjuryDef[];
   competitions: Record<SportKind, Record<'league' | 'cup' | 'continental' | 'world' | 'region' | 'games', string>>;
@@ -110,7 +110,7 @@ export function sportDef(id: string | undefined): SportDef | undefined {
   return SPORTS.find((s) => s.id === id);
 }
 
-export function sportTiers(def: SportDef): TierDef[] {
+export function sportTiers(def: SportDef): SportTierDef[] {
   return DATA.tiers[def.kind];
 }
 
@@ -1481,6 +1481,16 @@ registerOwnCareer('profisport', {
 
 registerYearHook(sportYear);
 
+// Bekanntheit für den Ruhm-Reiter: aktive Profis zählen voll, ehemalige Stars verblassen über 30 Jahre.
+registerFameSource((state) => {
+  const sp = sportData(state);
+  if (!sp?.everPro) return 0;
+  const f = sportFame(state, sp) * 100;
+  if (sp.stage === 'profi') return f * 0.8;
+  const since = Math.max(0, state.character.age - (sp.endAge ?? state.character.age));
+  return f * 0.6 * Math.max(0.3, 1 - since / 30);
+});
+
 // Ehemalige Profis haben Kontakte in den Sport und in die Medien.
 registerContactBonus((state, sector) => {
   if (!hasFlag(state, 'ex_profi') && !isPro(state)) return 1;
@@ -1495,7 +1505,7 @@ registerContactBonus((state, sector) => {
 export interface SportView {
   def: SportDef;
   sp: SportData;
-  tier: TierDef;
+  tier: SportTierDef;
   pro: boolean;
   free: boolean;
   stars: number;
@@ -1506,7 +1516,7 @@ export interface SportView {
   lastSeason?: SportSeason;
   sponsor: number;
   stageLabel: string;
-  nextTier?: TierDef;
+  nextTier?: SportTierDef;
 }
 
 export function sportView(state: GameState): SportView | null {

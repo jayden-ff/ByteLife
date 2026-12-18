@@ -668,6 +668,169 @@ h1, h2, h3, p { margin: 0; }
 .moneyflow-line .up strong { color: var(--good); }
 .moneyflow-line .down strong, .moneyflow .down { color: var(--low); }
 
+/* --- Ruhm und Social Media (Thread „Ruhm und Social Media“) --- */
+.fame-chip { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); font-size: 12px; font-weight: 700; animation: pop 380ms var(--spring) both; }
+.fame-hero .fame-badge { font-size: 26px; animation: pop 420ms var(--spring) both; }
+.verified { font-size: 0.85em; }
+.fame-count { display: inline-block; color: var(--text); font-variant-numeric: tabular-nums; animation: bump 420ms var(--spring) both; }
+.fame-trend { justify-self: start; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: var(--surface); }
+.fame-trend.is-hot { background: var(--good-soft); }
+.fame-trend.is-cold { background: var(--mid-soft); }
+.job.platform { flex-wrap: wrap; }
+.job.platform > .post-pick { flex: 1 0 100%; min-width: 0; }
+.post-pick { display: grid; gap: 6px; margin-top: 4px; animation: rise-in 220ms var(--ease-out) both; }
+.post-pick .job { background: var(--surface); align-items: flex-start; }
+.post-pick .job-emoji { background: var(--surface-2); }
+.post-option.is-locked { opacity: 0.6; }
+.feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.feed-item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 10px; border-radius: 14px; background: var(--surface-2); animation: rise-in 260ms var(--ease-out) both; }
+.feed-item:first-child .feed-emoji { animation: hop 520ms var(--ease-out) both; }
+.feed-item.is-viral { background: var(--good-soft); }
+.feed-item.is-storm { background: var(--low-soft); }
+.feed-emoji { font-size: 20px; line-height: 1.2; text-align: center; }
+.feed-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 2px; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.feed-meta .up { color: var(--good); }
+@media (prefers-reduced-motion: reduce) {
+  .fame-chip, .fame-hero .fame-badge, .fame-count, .post-pick, .feed-item, .feed-item:first-child .feed-emoji { animation: none; }
+}
+
+/* --- Erfolge, Wochen-Challenges, Sammlung (src/meta) --- */
+.rarity-bronze { --rar: #c27c45; }
+.rarity-silber { --rar: #8d99a6; }
+.rarity-gold { --rar: #e0a100; }
+.rarity-platin { --rar: #8b6cff; }
+@keyframes fill-in { from { transform: scaleX(0); } }
+@keyframes toast-drop {
+  0% { opacity: 0; transform: translateY(-28px) scale(0.96); }
+  9% { opacity: 1; transform: none; }
+  88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+
+.trophy-btn { position: relative; }
+.trophy-emoji { display: inline-block; }
+.trophy-emoji.is-new { animation: bump 600ms var(--spring) both; }
+.trophy-badge {
+  position: absolute; top: 0; right: -2px;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-text);
+  font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1;
+  animation: pop 320ms var(--spring) both;
+}
+
+.meta-toast-wrap {
+  position: fixed; z-index: 40; left: 0; right: 0; top: calc(var(--safe-top) + 8px);
+  display: flex; justify-content: center; padding: 0 12px; pointer-events: none;
+}
+.meta-toast {
+  pointer-events: auto; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; width: min(440px, 100%);
+  border: 0; text-align: left; padding: 10px 14px; border-radius: 20px;
+  background: var(--surface); color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--rar, var(--accent)), 0 12px 32px -14px rgb(0 0 0 / 0.4);
+  animation: toast-drop 2800ms var(--ease-out) both;
+}
+.meta-toast.tone-bronze { --rar: #c27c45; }
+.meta-toast.tone-silber { --rar: #8d99a6; }
+.meta-toast.tone-gold { --rar: #e0a100; }
+.meta-toast.tone-platin { --rar: #8b6cff; }
+.meta-toast.tone-challenge { --rar: var(--good); }
+.meta-toast-emoji { flex: none; font-size: 34px; line-height: 1; display: inline-block; animation: pop 520ms var(--spring) 120ms both; }
+.meta-toast-text { flex: 1; min-width: 0; display: grid; }
+.meta-toast-kicker { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.meta-toast-title { font-weight: 800; line-height: 1.25; }
+.meta-toast-detail { font-size: 13px; color: var(--text-muted); }
+.meta-toast-more { flex: none; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); }
+
+.rank-card {
+  display: flex; align-items: center; gap: 14px; margin: 4px 0 10px;
+  padding: 14px; border-radius: 20px; background: var(--accent-soft);
+}
+.rank-emoji { flex: none; font-size: 48px; line-height: 1; display: inline-block; animation: pop 520ms var(--spring) 80ms both; }
+.rank-info { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.rank-kicker { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+.rank-title { font-size: 21px; font-weight: 800; line-height: 1.15; }
+.rank-card .meta-bar { background: var(--surface); }
+
+.meta-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.meta-bar > span {
+  display: block; height: 100%; border-radius: 4px; background: var(--accent);
+  transform-origin: left; transition: transform 400ms var(--ease-out);
+  animation: fill-in 700ms var(--ease-out) 120ms backwards;
+}
+
+.meta-stats { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.meta-stats li { display: grid; justify-items: center; gap: 0; padding: 8px 4px; border-radius: 14px; background: var(--surface-2); font-size: 12px; color: var(--text-muted); text-align: center; }
+.meta-stats li > span:first-child { font-size: 20px; line-height: 1.2; }
+.meta-stats b { font-size: 17px; color: var(--text); font-variant-numeric: tabular-nums; }
+.meta-stats small { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+.meta-tab { animation: rise-in 240ms var(--ease-out) both; }
+.meta-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.meta-card {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border-radius: 18px; background: var(--surface-2);
+  animation: rise-in 280ms var(--ease-out) both;
+}
+.meta-card.is-done { background: color-mix(in srgb, var(--rar, var(--good)) 13%, var(--surface)); }
+.meta-card.challenge.is-done { background: var(--good-soft); }
+.meta-card-emoji {
+  flex: none; width: 44px; height: 44px; border-radius: 14px;
+  display: grid; place-items: center; background: var(--surface); font-size: 24px;
+}
+.meta-card.is-done .meta-card-emoji { box-shadow: inset 0 0 0 2px var(--rar, var(--good)); }
+.meta-card.is-locked .meta-card-emoji { filter: grayscale(1); opacity: 0.55; }
+.meta-card-body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.meta-card-title { font-weight: 700; line-height: 1.25; }
+.meta-card-note { font-size: 13px; font-weight: 700; color: var(--good); }
+.meta-card-note.muted { font-weight: 400; color: var(--text-muted); }
+.meta-badge {
+  flex: none; min-width: 46px; padding: 4px 6px; border-radius: 12px;
+  display: grid; justify-items: center; background: var(--surface);
+  font-size: 12px; line-height: 1.2;
+}
+.meta-badge > span { font-size: 20px; }
+.meta-badge b { font-size: 13px; font-variant-numeric: tabular-nums; }
+.meta-badge.level-leicht { color: var(--good); background: var(--good-soft); }
+.meta-badge.level-mittel { color: var(--mid); background: var(--mid-soft); }
+.meta-badge.level-schwer { color: var(--low); background: var(--low-soft); }
+.meta-card.is-done .meta-badge { background: var(--surface); }
+.meta-progress { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.meta-progress .meta-bar { flex: 1; height: 6px; background: var(--surface); }
+.meta-progress .muted { flex: none; font-variant-numeric: tabular-nums; }
+.meta-note { margin: 10px 0 4px; }
+
+.meta-sheet .tabs { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 0 0 6px; padding: 0; }
+.meta-sheet .tab { display: grid; justify-items: center; align-content: center; min-height: 54px; padding: 6px 4px; border-radius: 16px; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.meta-sheet .tab > span { font-size: 20px; }
+.meta-cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 4px -4px 2px; padding: 2px 4px 4px; }
+.meta-cats::-webkit-scrollbar { display: none; }
+.meta-cats .chip { flex: none; min-height: 36px; padding: 6px 12px; font-size: 15px; }
+.chip-small { min-height: 34px; padding: 6px 12px; font-size: 14px; }
+
+.album { margin-top: 14px; }
+.album-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.album .meta-bar { height: 6px; margin-bottom: 8px; }
+.album-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; }
+.album-item {
+  display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 4px;
+  border-radius: 14px; background: var(--surface-2); text-align: center;
+  animation: pop 300ms var(--spring) both;
+}
+.album-emoji { font-size: 24px; line-height: 1; }
+.album-item:not(.is-done) .album-emoji { filter: grayscale(1); opacity: 0.35; }
+.album-label {
+  font-size: 11px; line-height: 1.2; color: var(--text-muted); word-break: break-word; hyphens: auto;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.album-item.is-done .album-label { color: var(--text); }
+.record-value { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.achievement[class*='rarity-'] { background: color-mix(in srgb, var(--rar) 13%, var(--surface)); }
+.achievement-medal { font-size: 14px; }
+.summary-more { margin-top: 6px; }
+
 /* Sport- und Militär-Reiter: Stufenleiter, Orden */
 .ladder { display: flex; gap: 4px; margin-top: 10px; }
 .ladder-step { flex: 1; min-width: 0; padding: 6px 2px; border-radius: 10px; background: var(--surface-2); text-align: center; font-size: 17px; opacity: 0.4; transition: opacity 200ms ease, transform 220ms var(--ease-out), background-color 200ms ease; }

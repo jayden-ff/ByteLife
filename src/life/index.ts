@@ -40,3 +40,4 @@ export * from './wellbeing';
 export * from './gender';
 export * from './sport';
 export * from './military';
+export * from './fame';

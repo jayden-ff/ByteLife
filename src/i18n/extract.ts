@@ -16,7 +16,7 @@ export interface Extracted {
   files: Map<string, Set<string>>;
 }
 
-const CODE_DIRS = ['src/app', 'src/core', 'src/life', 'src/ui', 'src/world', 'src/content'];
+const CODE_DIRS = ['src/app', 'src/core', 'src/life', 'src/meta', 'src/ui', 'src/world', 'src/content'];
 const CONTENT_DIRS = ['src/content/de', 'src/content/world'];
 /** Dateien ohne Übersetzung: Personen- und Städtenamen. */
 const SKIP_CONTENT_FILES = new Set(['names.json']);

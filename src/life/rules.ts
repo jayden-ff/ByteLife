@@ -6,6 +6,8 @@ import type { LifeContent, LifeData } from './types';
 import { log, setFlag } from './util';
 import { world } from './world';
 import { addRecord, arrest, hasVisibleRecord, imprison, justice, openCase, wantedLevel } from './justice';
+import { fameScore } from './hooks';
+import { applyFameFx, fame, peekFame } from './fame-state';
 import { tr } from '../i18n';
 
 /*
@@ -96,6 +98,8 @@ export function lifeConditionHandlers(content: LifeContent): ConditionHandlers {
     inOrg: (s, v) => !!lifeOf(s)?.justice?.org === Boolean(v),
     /** Eintrag im Führungszeugnis (true/false). */
     record: (s, v) => (lifeOf(s) ? hasVisibleRecord(s) : false) === Boolean(v),
+    /** Bekanntheit 0 bis 100 { min, max } (fame.ts). */
+    fame: (s, v) => inRange(fameScore(s), v as Range),
   };
 }
 
@@ -269,6 +273,20 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
     leaveOrg: (s) => {
       if (lifeOf(s)) justice(s).org = null;
       setFlag(s, 'unterwelt', false);
+    },
+    /** Bekanntheit ändern (fame.ts), verblasst danach langsam. Legt den Ruhm-Zustand an. */
+    fame: (s, v, rng) => {
+      if (lifeOf(s)) applyFameFx(s, fame(s), { fame: num(v, rng) });
+    },
+    /** Follower auf allen Kanälen in Prozent ändern (nur mit Accounts). */
+    followersPct: (s, v, rng) => {
+      const f = lifeOf(s) && peekFame(s);
+      if (f) applyFameFx(s, f, { followersPct: num(v, rng) });
+    },
+    /** Ansehen in der Öffentlichkeit ändern (nur, wenn die Figur bekannt ist). */
+    image: (s, v, rng) => {
+      const f = lifeOf(s) && peekFame(s);
+      if (f) applyFameFx(s, f, { image: num(v, rng) });
     },
   };
 }

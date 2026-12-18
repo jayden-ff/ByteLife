@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView, happinessFactors, contentment } from '../life';
+import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView, happinessFactors, contentment, famePrompt, answerFamePrompt } from '../life';
 import { createTranslator, getLocale } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
@@ -19,6 +19,9 @@ import { LifeLog } from './components/LifeLog';
 import { LifeSummaryView } from './components/LifeSummaryView';
 import { StatPanel } from './components/StatPanel';
 import { MoneyFlowCard } from './components/MoneyFlowCard';
+import { AchievementsSheet } from './components/meta/AchievementsSheet';
+import { MetaToasts } from './components/meta/MetaToasts';
+import { TrophyButton } from './components/meta/TrophyButton';
 import { tr } from '../i18n';
 
 /** App-Hülle: Kopfzeile, Figur mit Lebensüberblick, Lebenslauf, Aktionsleiste. */
@@ -26,17 +29,37 @@ export function App() {
   // Sprache gilt für die ganze Sitzung (siehe src/i18n); ein Wechsel lädt die Seite neu.
   const t = useMemo(() => createTranslator(getLocale()), []);
   const game = useGame();
-  if (game.creating) {
-    return (
-      <TranslateContext.Provider value={t}>
-        <CharacterCreator onCreate={game.create} />
-      </TranslateContext.Provider>
-    );
-  }
-  return <GameView game={game} t={t} />;
+  const [metaOpen, setMetaOpen] = useState(false);
+  // Erfolge, Challenges und Sammlung: von überall über 🏆 in der Kopfzeile erreichbar, auch vor dem ersten Leben.
+  const trophy = (
+    <TrophyButton
+      unseen={game.unseen}
+      onClick={() => {
+        setMetaOpen(true);
+        game.markSeen();
+      }}
+    />
+  );
+  return (
+    <TranslateContext.Provider value={t}>
+      {game.creating ? <CharacterCreator onCreate={game.create} trophy={trophy} /> : <GameView game={game} t={t} trophy={trophy} />}
+      <MetaToasts events={game.metaEvents} onDone={game.dismissMetaEvent} />
+      {metaOpen && (
+        <AchievementsSheet
+          state={game.creating ? null : game.state}
+          content={game.content}
+          collection={game.collection}
+          onClose={() => {
+            setMetaOpen(false);
+            game.markSeen();
+          }}
+        />
+      )}
+    </TranslateContext.Provider>
+  );
 }
 
-function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType<typeof createTranslator> }) {
+function GameView({ game, t, trophy }: { game: ReturnType<typeof useGame>; t: ReturnType<typeof createTranslator>; trophy: ReactNode }) {
   const [activitiesOpen, setActivitiesOpen] = useState(false);
   const [heirOpen, setHeirOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -47,7 +70,8 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
   const prompt = character.alive && !open && !afterSchool && !scene ? marketPrompt(game.state) : null;
   const bizPrompt = character.alive && !open && !afterSchool && !scene && !prompt ? businessPrompt(game.state) : null;
   const polPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt ? politicsPrompt(game.state) : null;
-  const blocked = !!open || afterSchool || !!prompt || !!bizPrompt || !!polPrompt || !!scene;
+  const fmPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt && !polPrompt ? famePrompt(game.state) : null;
+  const blocked = !!open || afterSchool || !!prompt || !!bizPrompt || !!polPrompt || !!fmPrompt || !!scene;
   // Chancen je Antwort aus den Gewichten der Ausgänge (nur wo wirklich Zufall drin ist).
   const eventChoices = open?.choices.map((c) => {
     const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
@@ -72,6 +96,7 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
             <button type="button" className="btn btn-ghost" onClick={handleRestart}>
               {t('action.newLife')}
             </button>
+            {trophy}
             <button type="button" className="btn btn-ghost btn-icon" onClick={() => setSettingsOpen(true)} aria-label={tr`Einstellungen`}>
               ⚙️
             </button>
@@ -184,6 +209,17 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
         {/* Bleibt unter einer Szene geöffnet, damit der Reiter danach erhalten bleibt. */}
         {activitiesOpen && character.alive && !open && !afterSchool && (
           <ActivitiesSheet game={game} onClose={() => { setActivitiesOpen(false); game.clearNotice(); }} />
+        )}
+        {/* Ruhm-Momente nach dem Reiter, damit ein Shitstorm direkt nach dem Posten über dem Reiter erscheint. */}
+        {fmPrompt && (
+          <DecisionSheet
+            title={fmPrompt.title}
+            text={fmPrompt.text}
+            emoji={fmPrompt.emoji}
+            choices={fmPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
+            chanceLabel=""
+            onChoose={(i) => game.run((s) => answerFamePrompt(s, i))}
+          />
         )}
         {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
       </div>

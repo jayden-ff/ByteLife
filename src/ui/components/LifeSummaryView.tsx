@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { STAT_KEYS, type GameState } from '../../core';
-import { statSeries, summarizeLife, worthSeries } from '../../life';
+import { compactNumber, fameTier, peekFame, statSeries, summarizeLife, worthSeries } from '../../life';
 import { LineChart } from './charts/LineChart';
 import { useT } from '../../i18n/useT';
 import { statEmoji } from '../emoji';
 import { formatLocalMoney, getCity, highestQualification, qualificationName, world } from '../../world';
 import { tr } from '../../i18n';
+import { lifeAchievementList } from '../../meta';
+import { formatPoints, RARITY_INFO } from './meta/metaFormat';
 
 /** Lebensbilanz am Ende: Eckdaten, Berufsweg, Erfolge und ein paar Momente. */
 export function LifeSummaryView({ state }: { state: GameState }) {
@@ -13,6 +16,11 @@ export function LifeSummaryView({ state }: { state: GameState }) {
   const w = world(state);
   const best = highestQualification(state);
   const formatMoney = (v: number) => formatLocalMoney(state, v);
+  const [allAchievements, setAllAchievements] = useState(false);
+  // Seltenste zuerst, bei gleicher Seltenheit in der Reihenfolge des Lebens.
+  const earned = lifeAchievementList(state).sort((a, b) => b.points - a.points || (a.unlockedAge ?? 0) - (b.unlockedAge ?? 0));
+  const earnedPoints = earned.reduce((sum, a) => sum + a.points, 0);
+  const shown = allAchievements ? earned : earned.slice(0, 8);
 
   return (
     <section className="summary" aria-labelledby="summary-title">
@@ -30,6 +38,7 @@ export function LifeSummaryView({ state }: { state: GameState }) {
         <dd>{formatMoney(s.peakMoney)}</dd>
         <dt>🎲 {t('label.eventsExperienced')}</dt>
         <dd>{s.eventsExperienced}</dd>
+        <FameSummary state={state} />
       </dl>
 
       {worthSeries(state).values.length > 1 && (
@@ -80,17 +89,29 @@ export function LifeSummaryView({ state }: { state: GameState }) {
       )}
 
       <h3 className="summary-subtitle">🏆 {t('label.achievements')}</h3>
-      {s.achievements.length === 0 ? (
+      {earned.length === 0 ? (
         <p className="muted">{t('label.noAchievements')}</p>
       ) : (
-        <ul className="achievements">
-          {s.achievements.map((a) => (
-            <li key={a.id} className="achievement">
-              <span className="achievement-title">🏅 {a.title}</span>
-              <span className="muted small">{a.description}</span>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="muted small">{tr`${earned.length} Erfolge, ${formatPoints(earnedPoints)} Punkte`}</p>
+          <ul className="achievements">
+            {shown.map((a) => (
+              <li key={a.id} className={`achievement rarity-${a.rarity}`}>
+                <span className="achievement-title">
+                  {a.emoji} {a.title} <span className="achievement-medal" title={RARITY_INFO[a.rarity].label}>{RARITY_INFO[a.rarity].medal}</span>
+                </span>
+                <span className="muted small">
+                  {a.description} · {t('label.ageShort', { age: a.unlockedAge ?? 0 })}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {earned.length > shown.length && (
+            <button type="button" className="btn btn-ghost btn-small summary-more" onClick={() => setAllAchievements(true)}>
+              {tr`Alle ${earned.length} Erfolge zeigen`}
+            </button>
+          )}
+        </>
       )}
 
       {s.highlights.length > 0 && (
@@ -106,5 +127,27 @@ export function LifeSummaryView({ state }: { state: GameState }) {
         </>
       )}
     </section>
+  );
+}
+
+/** Ruhm in der Lebensbilanz: höchste Bekanntheit, Follower-Rekord, Virales und Skandale. */
+function FameSummary({ state }: { state: GameState }) {
+  const f = peekFame(state);
+  if (!f || (f.peakFame < 10 && f.peakFollowers < 1000)) return null;
+  const tier = fameTier(state, f.peakFame);
+  const extras = [
+    f.viral ? tr`${f.viral}× viral` : '',
+    f.scandals ? tr`${f.scandals} Skandale` : '',
+    f.dealsTotal ? tr`${f.dealsTotal} Werbeverträge` : '',
+  ].filter(Boolean);
+  return (
+    <>
+      <dt>{tr`🤳 Ruhm`}</dt>
+      <dd>
+        {tier.emoji} {tier.name}
+        {f.peakFollowers > 0 ? tr` · bis zu ${compactNumber(f.peakFollowers)} Follower` : ''}
+        {extras.length ? <span className="muted"> · {extras.join(' · ')}</span> : null}
+      </dd>
+    </>
   );
 }

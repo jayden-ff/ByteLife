@@ -215,6 +215,7 @@ export function commitCrime(state: GameState, content: LifeContent, id: string, 
   next.character.money -= odds.cost;
   const j = justice(next);
   j.stats.committed += 1;
+  (j.stats.kinds ??= {})[c.id] = (j.stats.kinds[c.id] ?? 0) + 1;
   let caught = false;
   const text = withRng(next, (rng) => {
     const success = rng.chance(odds.success);
