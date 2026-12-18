@@ -832,7 +832,9 @@ h1, h2, h3, p { margin: 0; }
 .summary-more { margin-top: 6px; }
 
 /* Sport- und Militär-Reiter: Stufenleiter, Orden */
-.ladder { display: flex; gap: 4px; margin-top: 10px; }
+.ladder { display: flex; gap: 4px; margin-top: 10px; min-width: 0; }
+.ladder.is-dense { gap: 3px; }
+.ladder.is-dense .ladder-step { padding: 5px 0; font-size: 13px; border-radius: 8px; }
 .ladder-step { flex: 1; min-width: 0; padding: 6px 2px; border-radius: 10px; background: var(--surface-2); text-align: center; font-size: 17px; opacity: 0.4; transition: opacity 200ms ease, transform 220ms var(--ease-out), background-color 200ms ease; }
 .ladder-step.is-reached { opacity: 1; }
 .ladder-step.is-current { background: var(--accent); color: var(--accent-text); transform: translateY(-2px) scale(1.06); }

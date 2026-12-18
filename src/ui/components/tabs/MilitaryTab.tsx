@@ -94,9 +94,9 @@ function ServiceCard({ game, view }: { game: Game; view: MilitaryView }) {
             </span>
           )}
           {view.ladder.length > 1 && (
-            <div className="ladder" aria-label={tr`Ränge`}>
+            <div className={`ladder${view.ladder.length > 7 ? ' is-dense' : ''}`} aria-label={tr`Ränge`}>
               {view.ladder.map((r, i) => (
-                <span key={`${r.name}-${i}`} className={`ladder-step${r.reached ? ' is-reached' : ''}${r.current ? ' is-current' : ''}`} title={r.name}>{i === 0 ? '·' : '⭐'.repeat(Math.min(3, Math.ceil(i / 3.5)))}</span>
+                <span key={`${r.name}-${i}`} className={`ladder-step${r.reached ? ' is-reached' : ''}${r.current ? ' is-current' : ''}`} title={r.name} aria-label={r.name}>{r.emoji}</span>
               ))}
             </div>
           )}

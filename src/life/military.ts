@@ -1455,7 +1455,7 @@ export interface MilitaryView {
   yearsLeft: number;
   medals: MedalDef[];
   missions: MilitaryMission[];
-  ladder: { name: string; reached: boolean; current: boolean }[];
+  ladder: { name: string; emoji: string; reached: boolean; current: boolean }[];
 }
 
 export function rankEmoji(ml: Pick<MilitaryData, 'track' | 'rank'>): string {
@@ -1483,6 +1483,6 @@ export function militaryView(state: GameState): MilitaryView {
     yearsLeft: ml && active ? Math.max(0, (ml.service === 'beruf' ? ageLimit(ml) : ml.until) - age) : 0,
     medals: (ml?.medals ?? []).map((id) => medalDef(id)).filter((m): m is MedalDef => !!m),
     missions: ml?.missions ?? [],
-    ladder: ml ? ranks.map((r, i) => ({ name: genderTitle(branchDef(ml.branch)?.navy && r.navy ? r.navy : r.name, playerGender(state)), reached: i <= ml.rank, current: i === ml.rank })) : [],
+    ladder: ml ? ranks.map((r, i) => ({ name: genderTitle(branchDef(ml.branch)?.navy && r.navy ? r.navy : r.name, playerGender(state)), emoji: rankEmoji({ track: ml.track, rank: i }), reached: i <= ml.rank, current: i === ml.rank })) : [],
   };
 }

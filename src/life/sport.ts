@@ -874,9 +874,10 @@ function playSeason(state: GameState, sp: SportData, def: SportDef, rng: Rng, ou
 }
 
 /** Finale: als Szene, wenn gerade keine andere läuft, sonst sofort ausgewürfelt. Gibt true zurück, wenn gewonnen (oder offen). */
-function playFinal(state: GameState, content: LifeContent | undefined, _sp: SportData, def: SportDef, rng: Rng, comp: SportTitle['kind'], name: string, base: number, team: string): boolean | 'scene' {
+/** name: Anzeige des Finales ("Pokalfinale"), prize: Name des Titels, der in der Liste landet ("Pokal"). */
+function playFinal(state: GameState, content: LifeContent | undefined, def: SportDef, rng: Rng, comp: SportTitle['kind'], name: string, prize: string, base: number, team: string): boolean | 'scene' {
   if (content && !currentScene(state) && content.scenes?.some((s) => s.kind === ('finale' as SceneKind))) {
-    openScene(state, content, rng, 'finale' as SceneKind, { comp, base: clamp(base, 0.1, 0.9), title: name, employer: team, speaker: coachName(rng), ...sceneFlags(def) });
+    openScene(state, content, rng, 'finale' as SceneKind, { comp, base: clamp(base, 0.1, 0.9), title: name, prize, employer: team, speaker: coachName(rng), ...sceneFlags(def) });
     log(state, tr`🏆 Du stehst im Finale: ${name}!`);
     return 'scene';
   }
@@ -892,10 +893,11 @@ registerSceneKind('finale' as SceneKind, {
     const sp = sportData(state);
     const p = clamp(Number(sc.ctx.base) * (0.4 + 1.2 * perf), 0.04, 0.96);
     const name = String(sc.ctx.title);
+    const prizeName = String(sc.ctx.prize ?? name);
     if (!sp) return { text: tr`Das Finale ist vorbei.`, emoji: '🏟️', good: false };
     if (rng.chance(p)) {
       const kind = String(sc.ctx.comp) as SportTitle['kind'];
-      addTitle(state, sp, { age: state.character.age, name, emoji: TITLE_EMOJI[kind] ?? '🏆', kind, ...(kind === 'weltspiele' || (kind === 'wm' && sportDef(sp.sportId)?.kind === 'solo') ? { medal: 'gold' as const } : {}) });
+      addTitle(state, sp, { age: state.character.age, name: prizeName, emoji: TITLE_EMOJI[kind] ?? '🏆', kind, ...(kind === 'weltspiele' || (kind === 'wm' && sportDef(sp.sportId)?.kind === 'solo') ? { medal: 'gold' as const } : {}) });
       const prize = prizeFor(state, sp, kind);
       sp.lastPrize = (sp.lastPrize ?? 0) + prize;
       sp.bonus = (sp.bonus ?? 0) + prize;
@@ -904,7 +906,7 @@ registerSceneKind('finale' as SceneKind, {
       return { text, emoji: '🏆', good: true };
     }
     if (String(sc.ctx.comp) === 'weltspiele' || (String(sc.ctx.comp) === 'wm' && sportDef(sp.sportId)?.kind === 'solo')) {
-      addTitle(state, sp, { age: state.character.age, name, emoji: '🥈', kind: String(sc.ctx.comp) as SportTitle['kind'], medal: 'silber' });
+      addTitle(state, sp, { age: state.character.age, name: prizeName, emoji: '🥈', kind: String(sc.ctx.comp) as SportTitle['kind'], medal: 'silber' });
     }
     addStat(state, 'happiness', -6);
     const text = perf < 0.35 ? tr`Verloren. ${name}: Heute lief nichts zusammen.` : tr`Knapp verloren. ${name}: Es hat so wenig gefehlt.`;
@@ -1008,7 +1010,7 @@ function proYear(state: GameState, content: LifeContent, rng: Rng, age: number):
     }
     // Pokal und Kontinentalpokal
     if (sp.tier >= 2 && rng.chance(0.05 + (sp.tier - 2) * 0.04)) {
-      const r = playFinal(state, content, sp, def, rng, 'pokal', tr`${comp('cup')}finale`, 0.5 + (res.rating - 60) / 200, sp.club ?? '');
+      const r = playFinal(state, content, def, rng, 'pokal', tr`${comp('cup')}finale`, comp('cup'), 0.5 + (res.rating - 60) / 200, sp.club ?? '');
       finalOpen ||= r === 'scene';
       if (r === true) {
         addTitle(state, sp, { age, name: comp('cup'), emoji: '🏆', kind: 'pokal' });
@@ -1017,7 +1019,7 @@ function proYear(state: GameState, content: LifeContent, rng: Rng, age: number):
       }
     }
     if (sp.tier >= 4 && !finalOpen && rng.chance(0.18)) {
-      const r = playFinal(state, content, sp, def, rng, 'kontinental', tr`Finale im ${comp('continental')}`, 0.45 + (res.rating - 60) / 200, sp.club ?? '');
+      const r = playFinal(state, content, def, rng, 'kontinental', tr`Finale im ${comp('continental')}`, comp('continental'), 0.45 + (res.rating - 60) / 200, sp.club ?? '');
       finalOpen ||= r === 'scene';
       if (r === true) {
         addTitle(state, sp, { age, name: comp('continental'), emoji: '🌍', kind: 'kontinental' });
@@ -1042,7 +1044,7 @@ function proYear(state: GameState, content: LifeContent, rng: Rng, age: number):
       parts.push(tr`🏅 ${comp('league')} gewonnen!`);
     }
     if (sp.tier >= 3 && rng.chance(clamp((res.rating - 62) / 60, 0, 0.5))) {
-      const r = playFinal(state, content, sp, def, rng, 'major', tr`Finale beim ${comp('cup')}`, 0.5 + (res.rating - 70) / 150, '');
+      const r = playFinal(state, content, def, rng, 'major', tr`Finale beim ${comp('cup')}`, comp('cup'), 0.5 + (res.rating - 70) / 150, '');
       finalOpen ||= r === 'scene';
       if (r === true) {
         addTitle(state, sp, { age, name: comp('cup'), emoji: '🎖️', kind: 'major' });
@@ -1078,7 +1080,7 @@ function proYear(state: GameState, content: LifeContent, rng: Rng, age: number):
       const reach = def.kind === 'team' ? clamp(nation * nation * 0.55 + (res.rating - 60) / 300, 0.02, 0.6) : clamp((effectiveSkill(state, sp) - 74) / 20 + (res.rating - 60) / 150, 0.03, 0.75);
       if (rng.chance(reach)) {
         const winBase = def.kind === 'team' ? 0.45 + (nation - 0.75) / 2 : 0.5 + (effectiveSkill(state, sp) - 85) / 40;
-        const r = playFinal(state, content, sp, def, rng, tKind, tr`${tName}: Finale`, winBase, tr`Nationalteam`);
+        const r = playFinal(state, content, def, rng, tKind, tr`${tName}: Finale`, tName, winBase, tr`Nationalteam`);
         finalOpen ||= r === 'scene';
         if (r === true) {
           addTitle(state, sp, { age, name: tName, emoji: tKind === 'weltspiele' ? '🥇' : '🌎', kind: tKind, ...(def.kind === 'solo' ? { medal: 'gold' as const } : {}) });
