@@ -667,3 +667,14 @@ h1, h2, h3, p { margin: 0; }
 .moneyflow-line strong { color: var(--text); font-variant-numeric: tabular-nums; }
 .moneyflow-line .up strong { color: var(--good); }
 .moneyflow-line .down strong, .moneyflow .down { color: var(--low); }
+
+/* Sport- und Militär-Reiter: Stufenleiter, Orden */
+.ladder { display: flex; gap: 4px; margin-top: 10px; }
+.ladder-step { flex: 1; min-width: 0; padding: 6px 2px; border-radius: 10px; background: var(--surface-2); text-align: center; font-size: 17px; opacity: 0.4; transition: opacity 200ms ease, transform 220ms var(--ease-out), background-color 200ms ease; }
+.ladder-step.is-reached { opacity: 1; }
+.ladder-step.is-current { background: var(--accent); color: var(--accent-text); transform: translateY(-2px) scale(1.06); }
+.medal-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.medal { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); font-size: 22px; animation: medal-in 320ms var(--ease-out) both; }
+.medal.is-badge { border-radius: 999px; }
+@keyframes medal-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .medal { animation: none; } .ladder-step { transition: none; } }

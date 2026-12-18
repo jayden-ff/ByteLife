@@ -1,4 +1,5 @@
-import type { GameState } from '../core';
+import type { GameState, Rng } from '../core';
+import type { LifeContent } from './types';
 
 /*
  * Verbindungen zwischen den Lebensmodulen ohne Kreisimporte: Module wie Beziehungen oder Besitz
@@ -91,6 +92,39 @@ export function registerMoveHook(fn: MoveFn) {
 /** Nach einem Umzug aufrufen (state ist schon am neuen Ort). */
 export function runMoveHooks(state: GameState, move: MoveInfo) {
   for (const fn of moveFns) fn(state, move);
+}
+
+// ---------------------------------------------------------------------------
+// Eigene Laufbahnen (Profisport in sport.ts, Militär in military.ts): Jobs, deren Jahr, Aufstieg und Ende ein
+// eigenes Modul rechnet. Sie stehen in jobs.json (Branche, Ereignisbedingungen), laufen aber nicht über die Jobsuche.
+
+export interface OwnCareer {
+  /**
+   * Jahreslauf statt Leistung, Gehaltserhöhung und Beförderung aus career.ts. Das Gehalt ist schon gezahlt;
+   * zurück kommt zusätzliches Brutto (Prämien, Sponsoren …).
+   */
+  year: (state: GameState, content: LifeContent, rng: Rng, age: number) => number;
+  /** Beförderung durch ein Ereignis (Effekt promote). */
+  promote?: (state: GameState, content: LifeContent) => boolean;
+  /** Warum der Job nicht in der Jobsuche geht (z. B. „Über den Reiter 🏅 Sport“). */
+  reason: () => string;
+}
+const ownCareers = new Map<string, OwnCareer>();
+export function registerOwnCareer(jobId: string, def: OwnCareer) {
+  ownCareers.set(jobId, def);
+}
+export function ownCareer(jobId: string | undefined): OwnCareer | undefined {
+  return jobId ? ownCareers.get(jobId) : undefined;
+}
+
+type YearHook = (state: GameState, content: LifeContent, rng: Rng, age: number) => void;
+const yearHooks: YearHook[] = [];
+/** Zusätzlicher Jahreslauf nach den Hobbys (z. B. Jugendsport, Wehrpflicht). age = neues Lebensjahr. */
+export function registerYearHook(fn: YearHook) {
+  yearHooks.push(fn);
+}
+export function runYearHooks(state: GameState, content: LifeContent, rng: Rng, age: number) {
+  for (const fn of yearHooks) fn(state, content, rng, age);
 }
 
 // ---------------------------------------------------------------------------

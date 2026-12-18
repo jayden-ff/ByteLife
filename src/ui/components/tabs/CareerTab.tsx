@@ -15,7 +15,7 @@ import {
   sideJobOffers,
   takeSideJob,
   WORK_MIN_AGE,
-  workHard, formatMoney, branchExperience } from '../../../life';
+  workHard, formatMoney, branchExperience, ownCareer } from '../../../life';
 import { useT } from '../../../i18n/useT';
 import { tr } from '../../../i18n';
 
@@ -33,6 +33,8 @@ export function CareerTab({ game }: { game: Game }) {
   const done = (id: string) => l.actionsThisYear.includes(id);
   const ready = job ? promotionReady(state, content) : null;
   const atTop = !def || (job?.level ?? 0) >= def.levels.length - 1;
+  // Profisport, Militär und Zivildienst laufen über eigene Reiter.
+  const managed = job ? ownCareer(job.id) : undefined;
   const offers = age >= WORK_MIN_AGE ? jobOffers(state, content) : [];
   const eligible = offers.filter((o) => o.eligible);
   const categories = (content.jobCategories ?? []).map((c) => {
@@ -66,18 +68,22 @@ export function CareerTab({ game }: { game: Game }) {
                 <span className="muted small">
                   {job.employer ?? def?.title ?? ''} · {formatMoney(job.salary, state)} {tr`brutto · seit`} {age - job.sinceAge} {tr`J.`}
                 </span>
-                {def && def.levels.length > 1 && (
+                {!managed && def && def.levels.length > 1 && (
                   <span className="muted small">{tr`Stufe`} {(job.level ?? 0) + 1} {tr`von`} {def.levels.length}{ready && !ready.ok ? ` · ${ready.reason}` : ready?.ok ? tr` · bereit für mehr` : ''}</span>
                 )}
                 <span className="bond" aria-label={tr`Leistung ${job.performance} von 100`}><span style={{ transform: `scaleX(${job.performance / 100})` }} /></span>
               </span>
             </div>
+            {managed ? (
+              <p className="muted small">{managed.reason()}</p>
+            ) : (
             <div className="chip-row">
               <button type="button" className="btn btn-secondary btn-small" disabled={done('job:hart')} onClick={() => game.run(workHard)}>{tr`💪 Reinhängen`}</button>
               <button type="button" className="btn btn-secondary btn-small" disabled={done('job:gehalt')} onClick={() => game.run((s) => openRaiseTalk(s, content))}>{tr`💶 Gehaltsgespräch`}</button>
               <button type="button" className="btn btn-secondary btn-small" disabled={atTop || done('job:befoerderung')} onClick={() => game.run((s) => askForPromotion(s, content))}>{tr`📈 Beförderung`}</button>
               <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={game.quitJob}>{t('action.quitJob')}</button>
             </div>
+            )}
           </div>
         </section>
       )}

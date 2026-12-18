@@ -23,6 +23,9 @@ import { yearDynasty } from './dynasty';
 import { yearHome } from './relocation';
 import { housing } from './housing';
 import { yearPolitics } from './politics';
+import { runYearHooks } from './hooks';
+import { migrateSport } from './sport';
+import { migrateMilitary } from './military';
 import { tr, decimalSep } from '../i18n';
 
 /*
@@ -82,13 +85,15 @@ export function startLife(content: LifeContent, options: StartOptions = {}): Gam
 
 /** Spielstand auf den aktuellen Stand bringen (z. B. Weltzustand für alte Stände). */
 export function migrateState(state: GameState): GameState {
-  const next = migrateWorld(state);
+  let next = migrateWorld(state);
   // Wohnen und Immobilien (housing.ts) ab 18: Zustand anlegen, alte Immobilien ergänzen.
   if (next.extra.life && next.character.age >= 18) {
     const copy = next === state ? structuredClone(next) : next;
     housing(copy);
-    return copy;
+    next = copy;
   }
+  // Alte Profisportler- und Soldaten-Jobs auf die eigenen Karrieren umstellen.
+  if (next.extra.life) next = migrateMilitary(migrateSport(next));
   return next;
 }
 
@@ -233,6 +238,8 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   // Grundzufriedenheit vor den Hobbys, damit das Üben im Vorjahr zählt.
   yearWellbeing(state, content, age);
   yearHobbies(state, content, rng);
+  // Eigene Lebenswege anderer Module (Jugendsport, Wehrdienst …), registriert in hooks.ts.
+  runYearHooks(state, content, rng, age);
   yearGambling(state, rng);
   yearHealth(state, content, rng, age);
 }

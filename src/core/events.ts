@@ -111,11 +111,14 @@ export function drawEvent(catalog: EventCatalog, ch: Character, seen: readonly s
  * Ereignisse mit sehr hohem Gewicht (Pflicht-Momente) sind ausgenommen.
  */
 export const REPEAT_DAMPING = 0.35;
+/** Höchstens so oft im Leben (wie bei den Geld-Entscheidungen), Pflicht-Momente ausgenommen. */
+export const MAX_EVENT_REPEATS = 3;
 export function repeatFactor(state: GameState | undefined, event: GameEvent): number {
   if (!state) return 1;
   // Alte Spielstände ohne Zähler: schon gesehen zählt als einmal.
   const n = state.eventCounts?.[event.id] ?? (state.seenEvents.includes(event.id) ? 1 : 0);
   if (n === 0 || (event.weight ?? 1) >= 50) return 1;
+  if (n >= MAX_EVENT_REPEATS) return 0;
   return Math.pow(REPEAT_DAMPING, n);
 }
 
