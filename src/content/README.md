@@ -17,10 +17,12 @@ Ereignis: `{ id, title, text, emoji?, conditions?, weight?, once?, cooldown?, su
 Kern: `minAge`, `maxAge`, `stats`, `money`, `flagsAll`, `flagsAny`, `flagsNone`, `inSchool`, `hasJob`.
 Lebensmodul: `job` (Job-Ids), `sector`, `jobLevel {min,max}`, `jobYears`, `performance`, `sideJob`, `retired`, `everJob`, `country`, `minIsced`, `qual`, `hasRole`, `hasPartner`, `married`, `children`, `youngestChild`, `subjectBond`, `familyWealth`, `vars: { ruf: { min: 2 } }`, `gender`.
 Kriminalität: `underworld {min,max}` (Ruf in der Unterwelt 0 bis 100), `wanted {min,max}` (Fahndungsstufe 0 bis 5), `openCase` (laufende Ermittlung), `inOrg` (Mitglied einer Organisation), `record` (Eintrag im Führungszeugnis).
+Ruhm: `fame {min,max}` (Bekanntheit 0 bis 100, auch durch Beruf, Politik oder Sport).
 
 ### Effekte
 Kern: `stats` (Delta oder `[min, max]`), `money`, `setFlags`, `clearFlags`, `death`, `followUp: { event, inYears, keepSubject? }`.
 Lebensmodul: `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Monatsgehälter), `moneyLocal` (deutsche Euro, regional umgerechnet), `moneyPercent`, `promote`, `fire`, `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `vars` (Zähler addieren), `jail` (Jahre), `scene` (öffnet eine Szene: `{ kind: "party" }`, siehe `scenes.json`), `jobOffer` (`{ sector: "subject" | "current" | <sektor>, jobs?, levelUp?, salary? }`: Jobangebot ohne Bewerbungsgespräch, ein Jahr gültig).
+Ruhm: `fame` (Bekanntheit addieren), `followersPct` (Follower aller Accounts in Prozent), `image` (Ansehen addieren, nur wenn es schon Ruhm-Daten gibt).
 Kriminalität: `underworld` (Ruf addieren), `heat` (Fahndungsdruck), `evidence` (Beweislage aller offenen Akten), `investigate` (`{ crime, evidence? }`: Ermittlung starten), `arrest` (Festnahme wegen der stärksten Akte, öffnet das Verhör), `closeCases`, `joinOrg` (Id oder `true`), `leaveOrg`.
 
 ### Platzhalter in Texten
@@ -61,6 +63,11 @@ Krankheiten (Grundrisiko, Altersverdopplung, Risikofaktoren, Behandlung), Straft
 ### advisors.json: Berater
 - `advisors`: `{ id, emoji, name, minAge, fees: [Stufe 1, 2, 3] (Euro pro Jahr), tiers, pitch, perks, scenes, lines }` plus Wirkwerte je Stufe (`relief`, `returnBonus`, `buyDiscount`, `rentBonus`, `health`). `scenes` nennt Szenenarten, in denen der Berater als eigene Antwort auftaucht; `lines` enthält die Antworten je Art (`{berater}` = Name). Angestellte Berater setzen das Flag `berater_<id>`, nutzbar in Ereignissen und Szenen-Antworten.
 - `lawsuits`: Anlässe für die Klage-Entscheidung. Logik und Steuerprüfung/Klage in `src/life/advisors.ts`.
+
+### fame.json: Ruhm und Social Media
+- `platforms` (Reichweite `discovery`, `virality`, `decay` ohne Posts, `sponsor`, `ads` Werbegeld je Follower, `risk`, `market` Sättigung), `tiers` (Stufen nach Bekanntheit), `posts` (`fit` je Plattform, `skills`, `virality`, `risk`, `image`, `engagement`, `cost`, `needs`, Texte `texts`/`viral`/`flop` mit `{likes}`), `brands` (Werbepartner, `dubious` kostet Ansehen), `jobFame` und `flagFame` (Bekanntheit durch Beruf oder Flags), `moments` (Entscheidungen wie Shitstorm, Paparazzi, Talkshow: `when`, `options` mit `check`, `adv` für Berater, `fx`).
+- Logik: `src/life/fame.ts` (Posten, Deals, Jahreslauf), `src/life/fame-state.ts` (Daten, Bekanntheit), `src/life/fame-moments.ts` (Entscheidungen). Andere Module melden Bekanntheit über `registerFameSource` (hooks.ts) und lesen sie mit `fameScore`.
+- Flags für andere Module: `creator`, `viral`, `follower_100k`, `follower_1m`, `verifiziert`, `promi`, `superstar`, `sponsor`, `skandal`, `ruhm_preis`.
 
 ### crimes.json: Kriminalität
 - `crimes`: `{ id, category, name, emoji, desc, minAge, loot | lootSalary, success, skill, minStat?, caught, severity (1 bis 5), evidence: [min, max], plan?, crew?, minRep?, rep?, needsJob?, sectors?, needsBusiness?, requiresFlag?, hidden? }`. `hidden` taucht nicht in der Liste auf (z. B. `bestechung`, `vorteilsnahme` für die Politik).

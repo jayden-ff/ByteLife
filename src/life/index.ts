@@ -38,3 +38,4 @@ export * from './politics';
 export * from './politics-events';
 export * from './wellbeing';
 export * from './gender';
+export * from './fame';

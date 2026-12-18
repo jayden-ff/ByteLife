@@ -242,6 +242,8 @@ export interface LifeData {
   justice?: import('./justice').JusticeData;
   /** Angestellte Berater: Anwalt, Steuerberater … (src/life/advisors.ts). */
   advisors?: import('./advisors').AdvisorData;
+  /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */
+  fame?: import('./fame-state').FameData;
 }
 
 export type { Conditions };

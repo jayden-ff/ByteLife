@@ -19,6 +19,8 @@ function lineInfo(key: string): { emoji: string; label: string; group: Group } {
     geschenke: ['🎁', tr`Geschenke`, 'in'],
     erbe: ['📜', tr`Erbe`, 'in'],
     nebeneinkommen: ['🎨', tr`Nebeneinkommen`, 'in'],
+    ruhm: ['🤳', tr`Ruhm (Gagen, Merch, Kosten für Content)`, 'in'],
+    sicherheit: ['🕶️', tr`Personenschutz`, 'aus'],
     versicherung: ['🛡️', tr`Versicherung zahlt`, 'in'],
     steuerberater: ['🧾', tr`Steuerersparnis`, 'in'],
     steuer: ['🏛️', tr`Lohn- und Einkommensteuer`, 'abzug'],
