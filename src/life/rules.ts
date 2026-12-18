@@ -17,8 +17,19 @@ import { tr } from '../i18n';
 const lifeOf = (state: GameState) => state.extra.life as LifeData | undefined;
 const asArr = (v: unknown): string[] => (Array.isArray(v) ? v.map(String) : [String(v)]);
 
+/** Weitere Bedingungen und Effekte aus eigenen Modulen (z. B. sport, militaer). Vor dem Laden der Ereignisse registrieren. */
+const extraConditions: Record<string, ConditionHandlers[string]> = {};
+const extraEffects: Record<string, (content: LifeContent) => EffectHandlers[string]> = {};
+export function registerLifeCondition(key: string, fn: ConditionHandlers[string]) {
+  extraConditions[key] = fn;
+}
+export function registerLifeEffect(key: string, fn: (content: LifeContent) => EffectHandlers[string]) {
+  extraEffects[key] = fn;
+}
+
 export function lifeConditionHandlers(content: LifeContent): ConditionHandlers {
   return {
+    ...extraConditions,
     /** Job-Ids, z. B. ["medizin", "pflege"]. */
     job: (s, v) => !!lifeOf(s)?.job && asArr(v).includes(lifeOf(s)!.job!.id),
     /** Branchen, z. B. ["it", "finanzen"]. */
@@ -99,6 +110,7 @@ function subject(s: GameState) {
 export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
   const num = (v: unknown, rng: Rng) => (Array.isArray(v) ? rng.int(Number(v[0]), Number(v[1])) : Number(v));
   return {
+    ...Object.fromEntries(Object.entries(extraEffects).map(([k, fn]) => [k, fn(content)])),
     grades: (s, v, rng) => {
       const l = lifeOf(s);
       if (l) l.grades = clampStat(l.grades + num(v, rng));
@@ -288,4 +300,7 @@ export function sendToPrison(s: GameState, years: number, info?: { crimeId?: str
 
 export const LIFE_EFFECT_KEYS = Object.keys(lifeEffectHandlers({} as LifeContent));
 export const LIFE_CONDITION_KEYS = Object.keys(lifeConditionHandlers({} as LifeContent));
+/** Wie oben, aber mit den später registrierten Schlüsseln (sport, militaer …). */
+export const lifeEffectKeys = () => Object.keys(lifeEffectHandlers({} as LifeContent));
+export const lifeConditionKeys = () => Object.keys(lifeConditionHandlers({} as LifeContent));
 

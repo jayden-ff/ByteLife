@@ -3,7 +3,7 @@
 Alle Spielinhalte liegen als JSON unter `src/content/<sprache>/`. `index.ts` baut daraus den Ereigniskatalog (geprüft mit `validateEvents`) und die Daten für das Lebensmodul (`src/life`). Das Ereignisformat steht auch in `src/core/README.md`.
 
 ## Ereignisse
-`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter), `events-social.json` (Freunde, Kollegen, lustige und situative Ereignisse), `events-crime.json` (Ermittlungen, Unterwelt, Haft, Bewährung). Jedes Ereignis mit Auswahl hat mindestens drei Antworten.
+`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter), `events-social.json` (Freunde, Kollegen, lustige und situative Ereignisse), `events-crime.json` (Ermittlungen, Unterwelt, Haft, Bewährung), `events-sport.json` (Jugend- und Profisport), `events-military.json` (Wehrdienst, Truppe, Veteranen). Jedes Ereignis mit Auswahl hat mindestens drei Antworten.
 
 Ereignis: `{ id, title, text, emoji?, conditions?, weight?, once?, cooldown?, subject?, choices?, outcomes? }`
 
@@ -18,11 +18,14 @@ Kern: `minAge`, `maxAge`, `stats`, `money`, `flagsAll`, `flagsAny`, `flagsNone`,
 Lebensmodul: `job` (Job-Ids), `sector`, `jobLevel {min,max}`, `jobYears`, `performance`, `sideJob`, `retired`, `everJob`, `country`, `minIsced`, `qual`, `hasRole`, `hasPartner`, `married`, `children`, `youngestChild`, `subjectBond`, `familyWealth`, `vars: { ruf: { min: 2 } }`, `gender`.
 Kriminalität: `underworld {min,max}` (Ruf in der Unterwelt 0 bis 100), `wanted {min,max}` (Fahndungsstufe 0 bis 5), `openCase` (laufende Ermittlung), `inOrg` (Mitglied einer Organisation), `record` (Eintrag im Führungszeugnis).
 Ruhm: `fame {min,max}` (Bekanntheit 0 bis 100, auch durch Beruf, Politik oder Sport).
+Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?: {min,max}, sports?: [ids], kind?: "team"|"solo", injured?, national? }`.
+Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?: [ids], branch?: [ids], rank?: {min,max}, veteran?, study? }`.
 
 ### Effekte
 Kern: `stats` (Delta oder `[min, max]`), `money`, `setFlags`, `clearFlags`, `death`, `followUp: { event, inYears, keepSubject? }`.
 Lebensmodul: `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Monatsgehälter), `moneyLocal` (deutsche Euro, regional umgerechnet), `moneyPercent`, `promote`, `fire`, `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `vars` (Zähler addieren), `jail` (Jahre), `scene` (öffnet eine Szene: `{ kind: "party" }`, siehe `scenes.json`), `jobOffer` (`{ sector: "subject" | "current" | <sektor>, jobs?, levelUp?, salary? }`: Jobangebot ohne Bewerbungsgespräch, ein Jahr gültig).
 Ruhm: `fame` (Bekanntheit addieren), `followersPct` (Follower aller Accounts in Prozent), `image` (Ansehen addieren, nur wenn es schon Ruhm-Daten gibt).
+Sport: `sport: { form?, skill?, offers?: n, quit?, ban?: Jahre }` (Zahl oder `[min, max]`). Militär: `militaer: { merit?, medal?: id, mission?: true, promote?: true, ptbs?: true }` (`promote` befördert höchstens ein Jahr früher, nicht ohne Beurteilung).
 Kriminalität: `underworld` (Ruf addieren), `heat` (Fahndungsdruck), `evidence` (Beweislage aller offenen Akten), `investigate` (`{ crime, evidence? }`: Ermittlung starten), `arrest` (Festnahme wegen der stärksten Akte, öffnet das Verhör), `closeCases`, `joinOrg` (Id oder `true`), `leaveOrg`.
 
 ### Platzhalter in Texten
@@ -69,6 +72,16 @@ Krankheiten (Grundrisiko, Altersverdopplung, Risikofaktoren, Behandlung), Straft
 - Logik: `src/life/fame.ts` (Posten, Deals, Jahreslauf), `src/life/fame-state.ts` (Daten, Bekanntheit), `src/life/fame-moments.ts` (Entscheidungen). Andere Module melden Bekanntheit über `registerFameSource` (hooks.ts) und lesen sie mit `fameScore`.
 - Flags für andere Module: `creator`, `viral`, `follower_100k`, `follower_1m`, `verifiziert`, `promi`, `superstar`, `sponsor`, `skandal`, `ruhm_preis`.
 
+### sport.json: Leistungssport
+- `sports`: `{ id, name, emoji, kind: team|solo, pay (Gehaltsfaktor), injury (Verletzungsfaktor), minPro, peak, retire, hobby?, skills, popularity je Region }`. `tiers` je Art (Amateurliga bis Spitzenklub, Stärke `level` und Grundgehalt in Euro). `clubs` sind erfundene Vereinsnamen je Region, `injuries` (Ausfall, Stärkeverlust, Karriereende-Risiko, `severe` öffnet ab 18 eine Entscheidung), `competitions` (Namen der Wettbewerbe), `scenes` (Probetraining, Finale).
+- Talent je Sportart wird beim ersten Probetraining gezogen (rechtsschief, Sterne 1 bis 5). Die Stärke wächst bis zum Talent (plus Extra-Training und Internat), Profiangebote kommen ab Stärke ≈ Stufe 1. Logik in `src/life/sport.ts`, Job-Id `profisport` (eigene Laufbahn über `registerOwnCareer`).
+- Flags: `sportverein`, `sport_profi`, `sport_star`, `sport_nationalteam`, `sport_jugendnational`, `sport_titel`, `sport_weltmeister`, `sport_gold`, `sport_medaille_weltspiele`, `sport_verletzung_karriereende`, `doping`, `ex_profi`, `trainerschein`. Kassenbuch: `sport`.
+
+### military.json: Wehrpflicht und Militär
+- `countries` je Land: `force`, `mode` (`pflicht`, `fragebogen`, `freiwillig`, `registrierung`, `los`), `genders`, `months`, `pay` (Faktor auf 2.600 € Wehrsold im Monat), `civil` (Ersatzdienst), `deferMax`, `buyout`, `lottery`, `partTime`, `ersatz` (Abgabe wie in der Schweiz), `exemptFlags`, `short` (freiwilliger Kurzdienst), `info` (Text im Reiter). Stand Dezember 2026, Quellen: Bundesregierung/BMVg (Wehrdienst-Modernisierungsgesetz: Fragebogen für Männer ab 2026, Dienst freiwillig), französischer Service national (Ankündigung August 2026), Länderseiten der Streitkräfte.
+- `branches` (Teilstreitkräfte, `hidden` für Spezialkräfte), `tracks` (Mannschaften 4, Unteroffiziere 8, Offiziere 13 Jahre), `ranks` je Laufbahn (Sold in Euro, Mindestjahre, Beurteilung, Chance, nötiger Lehrgang, Marine- und Sanitätsnamen), `missions` (Gefahr 0 bis 5, steuerfreie Zulage), `medals` (Orden und Abzeichen), `courses`, `studyFields`, `scenes` (Auswahlverfahren, Einsatz).
+- Logik in `src/life/military.ts`, Job-Ids `militaer` und `zivildienst`. Flags: `soldat`, `gedient`, `veteran`, `reservist`, `einsatz`, `orden_tapferkeit`, `offizier`, `general`, `spezialkraefte`, `ptbs`, `pilotenschein`, `sanitaeter`, `it_sicherheit`, `militaer_studium`, `zivildienst`, `fuehrerschein`. Kassenbuch: `militaer` (Zulagen, Übergangsbeihilfe), `wehrersatz`.
+
 ### crimes.json: Kriminalität
 - `crimes`: `{ id, category, name, emoji, desc, minAge, loot | lootSalary, success, skill, minStat?, caught, severity (1 bis 5), evidence: [min, max], plan?, crew?, minRep?, rep?, needsJob?, sectors?, needsBusiness?, requiresFlag?, hidden? }`. `hidden` taucht nicht in der Liste auf (z. B. `bestechung`, `vorteilsnahme` für die Politik).
 - `categories` (mit `flagrant`: Anteil der Entdeckungen auf frischer Tat), `organizations` (Gruppen der Unterwelt mit ihren Taten), `ranks` (Rang, nötiger Ruf, Jahreseinkommen in deutschen Euro), `factions` (Gruppen in der Haft).
@@ -85,7 +98,7 @@ Alt. Namen und Städte kommen jetzt aus `world/names.json` und `world/cities.jso
 Länder, Städte, Preise, Schulsysteme, Hochschulen, Autos, Namen. Siehe `world/README.md`.
 
 ## Balance prüfen
-`npm run sim` spielt je 500 Leben mit aktiver und passiver Spielweise und druckt Verteilungen (Lebensdauer, Vermögen, Karrierestufen, Todesursachen, nie gesehene Ereignisse). `src/sim/balance.test.ts` hält grobe Leitplanken in der normalen Testsuite, `src/sim/crime.test.ts` die für einen Bot, der fast jedes Jahr eine Tat begeht (Bericht: `CSIM=200 npx vitest run src/sim/crime-quick.test.ts --silent=false`).
+`npm run sim` spielt je 500 Leben mit aktiver und passiver Spielweise und druckt Verteilungen (Lebensdauer, Vermögen, Karrierestufen, Todesursachen, nie gesehene Ereignisse). `src/sim/balance.test.ts` hält grobe Leitplanken in der normalen Testsuite, `src/sim/crime.test.ts` die für einen Bot, der fast jedes Jahr eine Tat begeht (Bericht: `CSIM=200 npx vitest run src/sim/crime-quick.test.ts --silent=false`). Sport- und Militär-Bots: `KSIM=100 npx vitest run src/sim/careers.test.ts -t Bericht --silent=false` (optional `KSIM_COUNTRY=US`).
 
 Alle Texte sind eigene Inhalte.
 

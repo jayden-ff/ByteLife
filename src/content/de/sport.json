@@ -1,0 +1,2089 @@
+{
+ "version": 1,
+ "note": "Sportkarriere (src/life/sport.ts). Gehälter in Euro auf deutschem Niveau für Fußball mit Beliebtheit 1; pay und popularity (je Land) skalieren. level = Stärke, ab der man in der Stufe Stammkraft ist. Vereinsnamen sind erfunden.",
+ "sports": [
+  {
+   "id": "fussball",
+   "name": "Fußball",
+   "emoji": "⚽",
+   "kind": "team",
+   "hobby": "fussball",
+   "pro": "Fußballprofi",
+   "skills": {
+    "fitness": 0.55,
+    "health": 0.2,
+    "smarts": 0.15,
+    "happiness": 0.1
+   },
+   "minPro": 17,
+   "peak": 27,
+   "retire": 34,
+   "injury": 1.0,
+   "pay": 1.0,
+   "games": 34,
+   "stat": {
+    "label": "Tore",
+    "per": [
+     0.02,
+     0.6
+    ]
+   },
+   "popularity": {
+    "DE": 1.3,
+    "AT": 0.8,
+    "CH": 0.8,
+    "US": 0.45,
+    "GB": 1.6,
+    "FR": 1.2,
+    "IT": 1.4,
+    "ES": 1.5,
+    "NL": 1.0,
+    "PL": 0.8,
+    "TR": 1.1,
+    "CA": 0.3,
+    "MX": 1.0,
+    "BR": 1.2,
+    "AR": 1.1,
+    "JP": 0.6,
+    "KR": 0.5,
+    "CN": 0.6,
+    "IN": 0.25,
+    "AE": 0.8,
+    "ZA": 0.6,
+    "NG": 0.6,
+    "AU": 0.4
+   },
+   "nations": {
+    "DE": 0.88,
+    "AT": 0.6,
+    "CH": 0.62,
+    "US": 0.6,
+    "GB": 0.88,
+    "FR": 0.92,
+    "IT": 0.85,
+    "ES": 0.91,
+    "NL": 0.84,
+    "PL": 0.58,
+    "TR": 0.6,
+    "CA": 0.45,
+    "MX": 0.62,
+    "BR": 0.92,
+    "AR": 0.93,
+    "JP": 0.62,
+    "KR": 0.55,
+    "CN": 0.4,
+    "IN": 0.4,
+    "AE": 0.4,
+    "ZA": 0.4,
+    "NG": 0.55,
+    "AU": 0.45
+   }
+  },
+  {
+   "id": "basketball",
+   "name": "Basketball",
+   "emoji": "🏀",
+   "kind": "team",
+   "pro": "Basketballprofi",
+   "skills": {
+    "fitness": 0.5,
+    "health": 0.2,
+    "smarts": 0.2,
+    "looks": 0.1
+   },
+   "minPro": 18,
+   "peak": 28,
+   "retire": 35,
+   "injury": 0.9,
+   "pay": 0.55,
+   "games": 34,
+   "stat": {
+    "label": "Punkte",
+    "per": [
+     2,
+     24
+    ]
+   },
+   "popularity": {
+    "DE": 0.6,
+    "AT": 0.35,
+    "CH": 0.35,
+    "US": 3.2,
+    "GB": 0.35,
+    "FR": 0.8,
+    "IT": 0.7,
+    "ES": 0.9,
+    "NL": 0.35,
+    "PL": 0.5,
+    "TR": 0.8,
+    "CA": 1.2,
+    "MX": 0.4,
+    "BR": 0.5,
+    "AR": 0.6,
+    "JP": 0.5,
+    "KR": 0.4,
+    "CN": 0.9,
+    "IN": 0.2,
+    "AE": 0.3,
+    "ZA": 0.2,
+    "NG": 0.4,
+    "AU": 0.8
+   },
+   "nations": {
+    "DE": 0.78,
+    "AT": 0.35,
+    "CH": 0.35,
+    "US": 0.97,
+    "GB": 0.35,
+    "FR": 0.82,
+    "IT": 0.65,
+    "ES": 0.82,
+    "NL": 0.35,
+    "PL": 0.55,
+    "TR": 0.65,
+    "CA": 0.78,
+    "MX": 0.35,
+    "BR": 0.55,
+    "AR": 0.7,
+    "JP": 0.45,
+    "KR": 0.35,
+    "CN": 0.5,
+    "IN": 0.35,
+    "AE": 0.35,
+    "ZA": 0.35,
+    "NG": 0.5,
+    "AU": 0.75
+   }
+  },
+  {
+   "id": "eishockey",
+   "name": "Eishockey",
+   "emoji": "🏒",
+   "kind": "team",
+   "pro": "Eishockeyprofi",
+   "skills": {
+    "fitness": 0.55,
+    "health": 0.25,
+    "smarts": 0.1,
+    "happiness": 0.1
+   },
+   "minPro": 18,
+   "peak": 28,
+   "retire": 35,
+   "injury": 1.3,
+   "pay": 0.42,
+   "games": 52,
+   "stat": {
+    "label": "Scorerpunkte",
+    "per": [
+     0.05,
+     1.1
+    ]
+   },
+   "popularity": {
+    "DE": 0.8,
+    "AT": 0.7,
+    "CH": 1.2,
+    "US": 1.8,
+    "GB": 0.3,
+    "FR": 0.3,
+    "IT": 0.25,
+    "ES": 0.1,
+    "NL": 0.2,
+    "PL": 0.3,
+    "TR": 0.1,
+    "CA": 3.0,
+    "MX": 0.1,
+    "BR": 0.1,
+    "AR": 0.1,
+    "JP": 0.3,
+    "KR": 0.25,
+    "CN": 0.2,
+    "IN": 0.1,
+    "AE": 0.1,
+    "ZA": 0.1,
+    "NG": 0.1,
+    "AU": 0.15
+   },
+   "nations": {
+    "DE": 0.68,
+    "AT": 0.5,
+    "CH": 0.72,
+    "US": 0.9,
+    "GB": 0.35,
+    "FR": 0.4,
+    "IT": 0.35,
+    "ES": 0.25,
+    "NL": 0.25,
+    "PL": 0.38,
+    "TR": 0.25,
+    "CA": 0.96,
+    "MX": 0.25,
+    "BR": 0.25,
+    "AR": 0.25,
+    "JP": 0.35,
+    "KR": 0.35,
+    "CN": 0.3,
+    "IN": 0.25,
+    "AE": 0.25,
+    "ZA": 0.25,
+    "NG": 0.25,
+    "AU": 0.25
+   }
+  },
+  {
+   "id": "handball",
+   "name": "Handball",
+   "emoji": "🤾",
+   "kind": "team",
+   "pro": "Handballprofi",
+   "skills": {
+    "fitness": 0.55,
+    "health": 0.25,
+    "smarts": 0.2
+   },
+   "minPro": 17,
+   "peak": 28,
+   "retire": 34,
+   "injury": 1.1,
+   "pay": 0.22,
+   "games": 34,
+   "stat": {
+    "label": "Tore",
+    "per": [
+     0.3,
+     7
+    ]
+   },
+   "popularity": {
+    "DE": 1.4,
+    "AT": 0.8,
+    "CH": 0.8,
+    "US": 0.15,
+    "GB": 0.15,
+    "FR": 1.2,
+    "IT": 0.4,
+    "ES": 1.0,
+    "NL": 0.6,
+    "PL": 0.9,
+    "TR": 0.4,
+    "CA": 0.15,
+    "MX": 0.15,
+    "BR": 0.4,
+    "AR": 0.4,
+    "JP": 0.3,
+    "KR": 0.4,
+    "CN": 0.15,
+    "IN": 0.15,
+    "AE": 0.2,
+    "ZA": 0.15,
+    "NG": 0.15,
+    "AU": 0.15
+   },
+   "nations": {
+    "DE": 0.9,
+    "AT": 0.65,
+    "CH": 0.62,
+    "US": 0.25,
+    "GB": 0.25,
+    "FR": 0.93,
+    "IT": 0.3,
+    "ES": 0.88,
+    "NL": 0.7,
+    "PL": 0.68,
+    "TR": 0.3,
+    "CA": 0.3,
+    "MX": 0.3,
+    "BR": 0.55,
+    "AR": 0.5,
+    "JP": 0.42,
+    "KR": 0.45,
+    "CN": 0.3,
+    "IN": 0.3,
+    "AE": 0.3,
+    "ZA": 0.3,
+    "NG": 0.3,
+    "AU": 0.3
+   }
+  },
+  {
+   "id": "baseball",
+   "name": "Baseball",
+   "emoji": "⚾",
+   "kind": "team",
+   "pro": "Baseballprofi",
+   "skills": {
+    "fitness": 0.45,
+    "health": 0.2,
+    "smarts": 0.25,
+    "happiness": 0.1
+   },
+   "minPro": 18,
+   "peak": 28,
+   "retire": 37,
+   "injury": 0.7,
+   "pay": 0.6,
+   "games": 140,
+   "stat": {
+    "label": "Home Runs",
+    "per": [
+     0,
+     0.28
+    ]
+   },
+   "popularity": {
+    "DE": 0.15,
+    "AT": 0.1,
+    "CH": 0.1,
+    "US": 2.6,
+    "GB": 0.1,
+    "FR": 0.1,
+    "IT": 0.2,
+    "ES": 0.1,
+    "NL": 0.3,
+    "PL": 0.1,
+    "TR": 0.1,
+    "CA": 1.0,
+    "MX": 1.0,
+    "BR": 0.1,
+    "AR": 0.1,
+    "JP": 2.0,
+    "KR": 1.6,
+    "CN": 0.2,
+    "IN": 0.1,
+    "AE": 0.1,
+    "ZA": 0.1,
+    "NG": 0.1,
+    "AU": 0.4
+   },
+   "nations": {
+    "DE": 0.25,
+    "AT": 0.25,
+    "CH": 0.25,
+    "US": 0.95,
+    "GB": 0.25,
+    "FR": 0.25,
+    "IT": 0.4,
+    "ES": 0.25,
+    "NL": 0.5,
+    "PL": 0.25,
+    "TR": 0.25,
+    "CA": 0.65,
+    "MX": 0.72,
+    "BR": 0.25,
+    "AR": 0.25,
+    "JP": 0.95,
+    "KR": 0.82,
+    "CN": 0.4,
+    "IN": 0.25,
+    "AE": 0.25,
+    "ZA": 0.25,
+    "NG": 0.25,
+    "AU": 0.45
+   }
+  },
+  {
+   "id": "cricket",
+   "name": "Cricket",
+   "emoji": "🏏",
+   "kind": "team",
+   "pro": "Cricketprofi",
+   "skills": {
+    "fitness": 0.4,
+    "health": 0.2,
+    "smarts": 0.3,
+    "happiness": 0.1
+   },
+   "minPro": 17,
+   "peak": 29,
+   "retire": 37,
+   "injury": 0.6,
+   "pay": 0.45,
+   "games": 40,
+   "stat": {
+    "label": "Runs",
+    "per": [
+     3,
+     45
+    ]
+   },
+   "popularity": {
+    "DE": 0.05,
+    "AT": 0.05,
+    "CH": 0.05,
+    "US": 0.15,
+    "GB": 1.5,
+    "FR": 0.05,
+    "IT": 0.05,
+    "ES": 0.05,
+    "NL": 0.15,
+    "PL": 0.05,
+    "TR": 0.05,
+    "CA": 0.15,
+    "MX": 0.05,
+    "BR": 0.05,
+    "AR": 0.05,
+    "JP": 0.05,
+    "KR": 0.05,
+    "CN": 0.05,
+    "IN": 3.5,
+    "AE": 0.6,
+    "ZA": 1.4,
+    "NG": 0.15,
+    "AU": 2.0
+   },
+   "nations": {
+    "DE": 0.2,
+    "AT": 0.2,
+    "CH": 0.2,
+    "US": 0.2,
+    "GB": 0.88,
+    "FR": 0.2,
+    "IT": 0.2,
+    "ES": 0.2,
+    "NL": 0.4,
+    "PL": 0.2,
+    "TR": 0.2,
+    "CA": 0.2,
+    "MX": 0.2,
+    "BR": 0.2,
+    "AR": 0.2,
+    "JP": 0.2,
+    "KR": 0.2,
+    "CN": 0.2,
+    "IN": 0.95,
+    "AE": 0.35,
+    "ZA": 0.82,
+    "NG": 0.2,
+    "AU": 0.95
+   }
+  },
+  {
+   "id": "tennis",
+   "name": "Tennis",
+   "emoji": "🎾",
+   "kind": "solo",
+   "pro": "Tennisprofi",
+   "skills": {
+    "fitness": 0.45,
+    "smarts": 0.3,
+    "health": 0.15,
+    "happiness": 0.1
+   },
+   "minPro": 16,
+   "peak": 26,
+   "retire": 33,
+   "injury": 0.8,
+   "pay": 0.9,
+   "stat": {
+    "label": "Turniersiege",
+    "per": [
+     0,
+     7
+    ]
+   },
+   "popularity": {
+    "DE": 1.0,
+    "AT": 0.9,
+    "CH": 1.1,
+    "US": 1.2,
+    "GB": 1.1,
+    "FR": 1.1,
+    "IT": 1.1,
+    "ES": 1.2,
+    "NL": 0.7,
+    "PL": 0.9,
+    "TR": 0.4,
+    "CA": 0.8,
+    "MX": 0.5,
+    "BR": 0.6,
+    "AR": 0.9,
+    "JP": 0.8,
+    "KR": 0.4,
+    "CN": 0.7,
+    "IN": 0.4,
+    "AE": 0.5,
+    "ZA": 0.4,
+    "NG": 0.2,
+    "AU": 1.2
+   },
+   "nations": {
+    "DE": 0.4,
+    "AT": 0.4,
+    "CH": 0.4,
+    "US": 0.4,
+    "GB": 0.4,
+    "FR": 0.4,
+    "IT": 0.4,
+    "ES": 0.4,
+    "NL": 0.4,
+    "PL": 0.4,
+    "TR": 0.4,
+    "CA": 0.4,
+    "MX": 0.4,
+    "BR": 0.4,
+    "AR": 0.4,
+    "JP": 0.4,
+    "KR": 0.4,
+    "CN": 0.4,
+    "IN": 0.4,
+    "AE": 0.4,
+    "ZA": 0.4,
+    "NG": 0.4,
+    "AU": 0.4
+   }
+  },
+  {
+   "id": "leichtathletik",
+   "name": "Leichtathletik",
+   "emoji": "🏃",
+   "kind": "solo",
+   "hobby": "laufen",
+   "pro": "Leichtathlet/in",
+   "skills": {
+    "fitness": 0.65,
+    "health": 0.25,
+    "happiness": 0.1
+   },
+   "minPro": 17,
+   "peak": 27,
+   "retire": 34,
+   "injury": 0.9,
+   "pay": 0.3,
+   "stat": {
+    "label": "Meetingsiege",
+    "per": [
+     0,
+     6
+    ]
+   },
+   "popularity": {
+    "DE": 0.9,
+    "AT": 0.8,
+    "CH": 0.8,
+    "US": 1.3,
+    "GB": 1.1,
+    "FR": 0.8,
+    "IT": 0.8,
+    "ES": 0.7,
+    "NL": 0.8,
+    "PL": 0.8,
+    "TR": 0.8,
+    "CA": 0.8,
+    "MX": 0.8,
+    "BR": 0.8,
+    "AR": 0.8,
+    "JP": 0.9,
+    "KR": 0.8,
+    "CN": 0.7,
+    "IN": 0.5,
+    "AE": 0.8,
+    "ZA": 0.9,
+    "NG": 1.1,
+    "AU": 0.9
+   },
+   "nations": {
+    "DE": 0.4,
+    "AT": 0.4,
+    "CH": 0.4,
+    "US": 0.4,
+    "GB": 0.4,
+    "FR": 0.4,
+    "IT": 0.4,
+    "ES": 0.4,
+    "NL": 0.4,
+    "PL": 0.4,
+    "TR": 0.4,
+    "CA": 0.4,
+    "MX": 0.4,
+    "BR": 0.4,
+    "AR": 0.4,
+    "JP": 0.4,
+    "KR": 0.4,
+    "CN": 0.4,
+    "IN": 0.4,
+    "AE": 0.4,
+    "ZA": 0.4,
+    "NG": 0.4,
+    "AU": 0.4
+   }
+  },
+  {
+   "id": "schwimmen",
+   "name": "Schwimmen",
+   "emoji": "🏊",
+   "kind": "solo",
+   "hobby": "schwimmen",
+   "pro": "Profischwimmer/in",
+   "skills": {
+    "fitness": 0.65,
+    "health": 0.25,
+    "smarts": 0.1
+   },
+   "minPro": 15,
+   "peak": 23,
+   "retire": 29,
+   "injury": 0.5,
+   "pay": 0.25,
+   "stat": {
+    "label": "Medaillen",
+    "per": [
+     0,
+     5
+    ]
+   },
+   "popularity": {
+    "DE": 0.8,
+    "AT": 0.6,
+    "CH": 0.6,
+    "US": 1.3,
+    "GB": 0.9,
+    "FR": 0.8,
+    "IT": 0.9,
+    "ES": 0.6,
+    "NL": 0.8,
+    "PL": 0.6,
+    "TR": 0.6,
+    "CA": 0.9,
+    "MX": 0.6,
+    "BR": 0.6,
+    "AR": 0.6,
+    "JP": 1.0,
+    "KR": 0.6,
+    "CN": 1.0,
+    "IN": 0.6,
+    "AE": 0.6,
+    "ZA": 0.6,
+    "NG": 0.6,
+    "AU": 1.6
+   },
+   "nations": {
+    "DE": 0.4,
+    "AT": 0.4,
+    "CH": 0.4,
+    "US": 0.4,
+    "GB": 0.4,
+    "FR": 0.4,
+    "IT": 0.4,
+    "ES": 0.4,
+    "NL": 0.4,
+    "PL": 0.4,
+    "TR": 0.4,
+    "CA": 0.4,
+    "MX": 0.4,
+    "BR": 0.4,
+    "AR": 0.4,
+    "JP": 0.4,
+    "KR": 0.4,
+    "CN": 0.4,
+    "IN": 0.4,
+    "AE": 0.4,
+    "ZA": 0.4,
+    "NG": 0.4,
+    "AU": 0.4
+   }
+  },
+  {
+   "id": "boxen",
+   "name": "Boxen",
+   "emoji": "🥊",
+   "kind": "solo",
+   "hobby": "kampfsport",
+   "pro": "Profiboxer/in",
+   "skills": {
+    "fitness": 0.55,
+    "health": 0.3,
+    "happiness": 0.15
+   },
+   "minPro": 18,
+   "peak": 28,
+   "retire": 37,
+   "injury": 1.5,
+   "pay": 0.8,
+   "stat": {
+    "label": "K.-o.-Siege",
+    "per": [
+     0,
+     6
+    ]
+   },
+   "popularity": {
+    "DE": 0.9,
+    "AT": 0.6,
+    "CH": 0.6,
+    "US": 1.6,
+    "GB": 1.5,
+    "FR": 0.6,
+    "IT": 0.5,
+    "ES": 0.6,
+    "NL": 0.6,
+    "PL": 0.9,
+    "TR": 0.7,
+    "CA": 0.7,
+    "MX": 1.5,
+    "BR": 0.6,
+    "AR": 0.8,
+    "JP": 0.8,
+    "KR": 0.6,
+    "CN": 0.6,
+    "IN": 0.6,
+    "AE": 0.6,
+    "ZA": 0.7,
+    "NG": 0.8,
+    "AU": 0.8
+   },
+   "nations": {
+    "DE": 0.4,
+    "AT": 0.4,
+    "CH": 0.4,
+    "US": 0.4,
+    "GB": 0.4,
+    "FR": 0.4,
+    "IT": 0.4,
+    "ES": 0.4,
+    "NL": 0.4,
+    "PL": 0.4,
+    "TR": 0.4,
+    "CA": 0.4,
+    "MX": 0.4,
+    "BR": 0.4,
+    "AR": 0.4,
+    "JP": 0.4,
+    "KR": 0.4,
+    "CN": 0.4,
+    "IN": 0.4,
+    "AE": 0.4,
+    "ZA": 0.4,
+    "NG": 0.4,
+    "AU": 0.4
+   }
+  }
+ ],
+ "tiers": {
+  "team": [
+   {
+    "name": "Amateurliga",
+    "emoji": "🌱",
+    "level": 25,
+    "salary": 4000
+   },
+   {
+    "name": "Regionalliga",
+    "emoji": "🥉",
+    "level": 42,
+    "salary": 32000
+   },
+   {
+    "name": "Zweite Liga",
+    "emoji": "🥈",
+    "level": 58,
+    "salary": 150000
+   },
+   {
+    "name": "Erste Liga",
+    "emoji": "🥇",
+    "level": 71,
+    "salary": 900000
+   },
+   {
+    "name": "Spitzenklub",
+    "emoji": "👑",
+    "level": 83,
+    "salary": 4500000
+   }
+  ],
+  "solo": [
+   {
+    "name": "Regionale Klasse",
+    "emoji": "🌱",
+    "level": 25,
+    "salary": 3000
+   },
+   {
+    "name": "Nationale Klasse",
+    "emoji": "🥉",
+    "level": 42,
+    "salary": 25000
+   },
+   {
+    "name": "Internationale Klasse",
+    "emoji": "🥈",
+    "level": 58,
+    "salary": 90000
+   },
+   {
+    "name": "Weltklasse",
+    "emoji": "🥇",
+    "level": 71,
+    "salary": 450000
+   },
+   {
+    "name": "Weltspitze",
+    "emoji": "👑",
+    "level": 83,
+    "salary": 3000000
+   }
+  ]
+ },
+ "clubs": [
+  {
+   "region": "de",
+   "names": [
+    "FC Nordstern",
+    "SV Falkenberg",
+    "TSV Lindental",
+    "Union Kranichfeld",
+    "Eintracht Seeburg",
+    "Rot-Weiß Bergfeld",
+    "VfL Rabenstein",
+    "Fortuna Hohenwald",
+    "Viktoria Mühlbach",
+    "SC Sturmhagen",
+    "Blau-Weiß Eichenau",
+    "FSV Wolfsried",
+    "Germania Talheim",
+    "SpVgg Birkenhain",
+    "1. FC Weidenbrück",
+    "Alemannia Steinach"
+   ]
+  },
+  {
+   "region": "en",
+   "names": [
+    "Northbridge United",
+    "Ashford Vale",
+    "Kingsmoor Rovers",
+    "Redcliff City",
+    "Harborview Athletic",
+    "Stonehaven Wanderers",
+    "Westbrook Town",
+    "Eastfield Albion",
+    "Lakeshore Rangers",
+    "Pinecrest Athletic",
+    "Millbrook Borough",
+    "Ravenhill County",
+    "Saltmarsh Celtic",
+    "Oakmere Forest"
+   ]
+  },
+  {
+   "region": "us",
+   "names": [
+    "Harborview Hawks",
+    "Prairie Wolves",
+    "Bayside Comets",
+    "Ridgeline Titans",
+    "Lakeport Storm",
+    "Granite Bears",
+    "Sunvale Falcons",
+    "Redwood Mustangs",
+    "Riverbend Rockets",
+    "Ironwood Owls",
+    "Coastal Pilots",
+    "Summit Lynx",
+    "Frontier Bison",
+    "Desert Scorpions"
+   ]
+  },
+  {
+   "region": "rom",
+   "names": [
+    "Real Sierra Azul",
+    "Atlético Montebravo",
+    "Deportivo Valverde",
+    "Sporting Costa Dorada",
+    "Unión San Aurelio",
+    "Racing Puerto Claro",
+    "AC Villarosa",
+    "Olympique Valbrune",
+    "US Monteluce",
+    "Calcio Belcastro",
+    "Stade Rocheclair",
+    "Club Atlético Pampa Alta",
+    "Esporte Clube Serra Verde",
+    "Botafogo do Litoral"
+   ]
+  },
+  {
+   "region": "int",
+   "names": [
+    "FC Aurora",
+    "Sporting Nova",
+    "Atlas SK",
+    "Polaris FC",
+    "Orion Spor",
+    "Meridian United",
+    "Kometa Club",
+    "Vega Athletic",
+    "Zephyr FC",
+    "Lumen SC",
+    "Tempest FC",
+    "Horizon Club",
+    "Falcon City",
+    "Crescent SK"
+   ]
+  }
+ ],
+ "injuries": [
+  {
+   "id": "zerrung",
+   "name": "Muskelzerrung",
+   "emoji": "🩹",
+   "weight": 30,
+   "out": 0.08,
+   "skill": 0
+  },
+  {
+   "id": "muskelfaserriss",
+   "name": "Muskelfaserriss",
+   "emoji": "🩹",
+   "weight": 18,
+   "out": 0.15,
+   "skill": 0
+  },
+  {
+   "id": "baenderriss",
+   "name": "Bänderriss",
+   "emoji": "🦶",
+   "weight": 16,
+   "out": 0.2,
+   "skill": 1
+  },
+  {
+   "id": "bruch",
+   "name": "Knochenbruch",
+   "emoji": "🦴",
+   "weight": 9,
+   "out": 0.35,
+   "skill": 1,
+   "health": -3
+  },
+  {
+   "id": "gehirnerschuetterung",
+   "name": "Gehirnerschütterung",
+   "emoji": "🤕",
+   "weight": 6,
+   "out": 0.15,
+   "skill": 1,
+   "health": -6,
+   "sports": [
+    "boxen",
+    "eishockey",
+    "fussball",
+    "handball",
+    "basketball"
+   ]
+  },
+  {
+   "id": "schulter",
+   "name": "Schulterluxation",
+   "emoji": "💪",
+   "weight": 6,
+   "out": 0.3,
+   "skill": 2,
+   "severe": true,
+   "sports": [
+    "handball",
+    "basketball",
+    "eishockey",
+    "boxen",
+    "tennis",
+    "schwimmen",
+    "baseball",
+    "cricket"
+   ]
+  },
+  {
+   "id": "meniskus",
+   "name": "Meniskusriss",
+   "emoji": "🦵",
+   "weight": 7,
+   "out": 0.35,
+   "skill": 2,
+   "severe": true
+  },
+  {
+   "id": "kreuzband",
+   "name": "Kreuzbandriss",
+   "emoji": "🦵",
+   "weight": 6,
+   "out": 0.75,
+   "skill": 5,
+   "severe": true,
+   "careerEnd": 0.08
+  },
+  {
+   "id": "achilles",
+   "name": "Achillessehnenriss",
+   "emoji": "🦶",
+   "weight": 3,
+   "out": 0.8,
+   "skill": 7,
+   "severe": true,
+   "careerEnd": 0.15
+  },
+  {
+   "id": "bandscheibe",
+   "name": "Bandscheibenvorfall",
+   "emoji": "🦴",
+   "weight": 3,
+   "out": 0.5,
+   "skill": 3,
+   "severe": true,
+   "careerEnd": 0.1,
+   "minAge": 26
+  }
+ ],
+ "competitions": {
+  "team": {
+   "league": "Meisterschaft",
+   "cup": "Pokal",
+   "continental": "Kontinentalpokal",
+   "world": "Weltmeisterschaft",
+   "region": "Kontinentalmeisterschaft",
+   "games": "Weltspiele"
+  },
+  "solo": {
+   "league": "Nationale Meisterschaft",
+   "cup": "Major-Turnier",
+   "continental": "Saisonfinale der Besten",
+   "world": "Weltmeisterschaft",
+   "region": "Kontinentalmeisterschaft",
+   "games": "Weltspiele"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "probetraining",
+   "title": "Probetraining",
+   "emoji": "🏟️",
+   "moods": [
+    "😒",
+    "🤨",
+    "😐",
+    "🙂",
+    "🤩"
+   ],
+   "flow": [
+    [
+     "ankunft"
+    ],
+    [
+     "uebung"
+    ],
+    [
+     "uebung"
+    ],
+    [
+     "spiel"
+    ],
+    [
+     "abschluss"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "pt_ankunft1",
+     "group": "ankunft",
+     "text": "Du kommst zum Probetraining bei {firma}. {sprecher} mustert dich mit verschränkten Armen.",
+     "choices": [
+      {
+       "label": "Pünktlich, Hand geben, kurz vorstellen",
+       "score": 3,
+       "reply": "{sprecher} nickt. Ein guter erster Eindruck."
+      },
+      {
+       "label": "Gleich fragen, wann du spielen darfst",
+       "score": -2,
+       "reply": "„Erst mal sehen, ob du überhaupt laufen kannst.“"
+      },
+      {
+       "label": "Locker einen Witz machen",
+       "chance": 0.5,
+       "pass": 2,
+       "fail": -2,
+       "reply": "{sprecher} muss grinsen.",
+       "replyFail": "Der Witz kommt nicht an. Peinliche Stille."
+      },
+      {
+       "label": "Still in die Ecke stellen und beobachten",
+       "score": 0,
+       "reply": "Niemand bemerkt dich. Auch nicht gut, aber nicht schlimm."
+      }
+     ]
+    },
+    {
+     "id": "pt_ankunft2",
+     "group": "ankunft",
+     "text": "In der Kabine sitzen zwanzig andere, die alle denselben Platz wollen. Einer prahlt laut mit seinen Bestwerten.",
+     "choices": [
+      {
+       "label": "Ruhig bleiben und dich aufs Aufwärmen konzentrieren",
+       "score": 3,
+       "reply": "Du bist bei dir. Das merkt man später."
+      },
+      {
+       "label": "Dagegenhalten: „Mal sehen, wer am Ende lacht.“",
+       "chance": 0.5,
+       "pass": 2,
+       "fail": -1,
+       "reply": "Ein paar lachen mit dir.",
+       "replyFail": "Jetzt hast du dir einen Rivalen gemacht."
+      },
+      {
+       "label": "Nervös werden und noch mal aufs Klo",
+       "stats": {
+        "happiness": -1
+       },
+       "score": -1,
+       "reply": "Fast hättest du den Start verpasst."
+      },
+      {
+       "label": "Dich mit dem Ruhigsten im Raum anfreunden",
+       "score": 2,
+       "reply": "Ihr wärmt euch zusammen auf. Das hilft gegen die Nerven."
+      }
+     ]
+    },
+    {
+     "id": "pt_ankunft3",
+     "group": "ankunft",
+     "text": "Deine Eltern stehen am Rand und winken heftig. {sprecher} schaut kurz hin.",
+     "when": {
+      "maxAge": 17
+     },
+     "choices": [
+      {
+       "label": "Kurz zurückwinken und dann fokussieren",
+       "score": 2,
+       "reply": "Gute Mischung aus Herz und Kopf."
+      },
+      {
+       "label": "So tun, als würdest du sie nicht kennen",
+       "score": 0,
+       "reply": "Deine Mutter ist etwas gekränkt. {sprecher} hat nichts gemerkt."
+      },
+      {
+       "label": "Rübergehen und sagen, dass sie im Auto warten sollen",
+       "chance": 0.6,
+       "pass": 1,
+       "fail": -2,
+       "reply": "Sie verstehen das.",
+       "replyFail": "Diskussion am Spielfeldrand. Alle schauen zu."
+      }
+     ]
+    },
+    {
+     "id": "pt_sprint",
+     "group": "uebung",
+     "text": "Sprinttest: 30 Meter, die Stoppuhr läuft. Neben dir startet der Schnellste der Gruppe.",
+     "choices": [
+      {
+       "label": "Alles reinlegen",
+       "check": {
+        "stat": "fitness",
+        "min": 55
+       },
+       "pass": 4,
+       "fail": -1,
+       "reply": "Bestzeit der Gruppe! {sprecher} schreibt etwas auf.",
+       "replyFail": "Du gibst alles, aber die anderen sind schneller."
+      },
+      {
+       "label": "Den Start perfekt erwischen",
+       "check": {
+        "stat": "smarts",
+        "min": 45
+       },
+       "pass": 3,
+       "fail": 0,
+       "reply": "Der Start macht den Unterschied.",
+       "replyFail": "Fehlstart. Zweiter Versuch, solide."
+      },
+      {
+       "label": "Kräfte sparen für später",
+       "score": -1,
+       "reply": "Mittelfeld. {sprecher} runzelt die Stirn."
+      }
+     ]
+    },
+    {
+     "id": "pt_ausdauer",
+     "group": "uebung",
+     "text": "Ausdauertest: Pendelläufe, bis keiner mehr kann. Nach Stufe 10 wird es eng.",
+     "choices": [
+      {
+       "label": "Durchbeißen bis zum Schluss",
+       "check": {
+        "stat": "fitness",
+        "min": 60
+       },
+       "pass": 4,
+       "fail": -2,
+       "reply": "Du bist unter den letzten drei!",
+       "replyFail": "Bei Stufe 11 knicken dir die Beine weg.",
+       "stats": {
+        "health": -1
+       }
+      },
+      {
+       "label": "Gleichmäßig laufen und Atmung kontrollieren",
+       "check": {
+        "stat": "health",
+        "min": 50
+       },
+       "pass": 3,
+       "fail": 0,
+       "reply": "Klug eingeteilt. Starkes Ergebnis.",
+       "replyFail": "Ordentlich, aber nicht herausragend."
+      },
+      {
+       "label": "Früh aufhören, um dich nicht zu verletzen",
+       "score": -2,
+       "reply": "{sprecher} notiert: „Gibt schnell auf.“"
+      }
+     ]
+    },
+    {
+     "id": "pt_technik_team",
+     "group": "uebung",
+     "text": "Technikparcours: Ballannahme, Pass, Abschluss. Jeder Fehler wird notiert.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "max": 0
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Sauber und sicher spielen",
+       "check": {
+        "stat": "smarts",
+        "min": 45
+       },
+       "pass": 3,
+       "fail": 0,
+       "reply": "Fehlerfrei. Unspektakulär, aber stark.",
+       "replyFail": "Zwei kleine Fehler. Okay."
+      },
+      {
+       "label": "Mit einem Trick glänzen",
+       "chance": 0.45,
+       "pass": 5,
+       "fail": -3,
+       "reply": "Ein Raunen geht durch die Halle!",
+       "replyFail": "Der Trick misslingt. Der Ball rollt ins Aus."
+      },
+      {
+       "label": "So schnell wie möglich durch",
+       "check": {
+        "stat": "fitness",
+        "min": 55
+       },
+       "pass": 3,
+       "fail": -2,
+       "reply": "Schnell und präzise.",
+       "replyFail": "Zu hektisch. Viele Fehler."
+      }
+     ]
+    },
+    {
+     "id": "pt_technik_solo",
+     "group": "uebung",
+     "text": "{sprecher} filmt deine Technik in Zeitlupe und schaut sich jede Bewegung an.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "min": 1
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Die Bewegung so sauber wie möglich zeigen",
+       "check": {
+        "stat": "smarts",
+        "min": 45
+       },
+       "pass": 3,
+       "fail": 0,
+       "reply": "„Sauber. Daran kann man arbeiten.“",
+       "replyFail": "Ein paar Ungenauigkeiten, aber Potenzial."
+      },
+      {
+       "label": "Volle Kraft, Technik egal",
+       "check": {
+        "stat": "fitness",
+        "min": 60
+       },
+       "pass": 3,
+       "fail": -2,
+       "reply": "Rohe Kraft. {sprecher} ist beeindruckt.",
+       "replyFail": "Kraft ohne Technik. „Das wird so nichts.“"
+      },
+      {
+       "label": "Fragen, worauf {sprecher} besonders achtet",
+       "score": 2,
+       "reply": "„Gute Frage. Auf den Rhythmus.“ Du passt dich an."
+      }
+     ]
+    },
+    {
+     "id": "pt_kraft",
+     "group": "uebung",
+     "text": "Krafttest im Kraftraum. Die anderen schauen zu, wie viel du schaffst.",
+     "choices": [
+      {
+       "label": "Mehr Gewicht als geplant auflegen",
+       "chance": 0.5,
+       "pass": 4,
+       "fail": -3,
+       "reply": "Geschafft! Applaus aus der Gruppe.",
+       "replyFail": "Zu viel. Der Rücken zwickt.",
+       "statsFail": {
+        "health": -2
+       }
+      },
+      {
+       "label": "Saubere Wiederholungen mit normalem Gewicht",
+       "check": {
+        "stat": "fitness",
+        "min": 45
+       },
+       "pass": 3,
+       "fail": 1,
+       "reply": "Technisch einwandfrei.",
+       "replyFail": "Solide, mehr nicht."
+      },
+      {
+       "label": "Den Physio um Tipps bitten",
+       "score": 1,
+       "reply": "Er zeigt dir einen Trick für die Atmung."
+      }
+     ]
+    },
+    {
+     "id": "pt_spiel_team",
+     "group": "spiel",
+     "text": "Testspiel, zehn Minuten vor Schluss. Du bekommst den Ball, zwei Gegner kommen auf dich zu.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "max": 0
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Abspielen auf den freien Mitspieler",
+       "check": {
+        "stat": "smarts",
+        "min": 50
+       },
+       "pass": 4,
+       "fail": 1,
+       "reply": "Der Mitspieler trifft. Starke Übersicht!",
+       "replyFail": "Der Pass kommt an, aber die Chance verpufft."
+      },
+      {
+       "label": "Selbst durchziehen",
+       "check": {
+        "stat": "fitness",
+        "min": 60
+       },
+       "pass": 5,
+       "fail": -2,
+       "reply": "Du lässt beide stehen und triffst!",
+       "replyFail": "Ballverlust. Konter. Gegentor."
+      },
+      {
+       "label": "Den Ball sichern und Zeit gewinnen",
+       "score": 1,
+       "reply": "Sicher, aber nicht spektakulär."
+      },
+      {
+       "label": "Foul ziehen",
+       "chance": 0.4,
+       "pass": 2,
+       "fail": -3,
+       "reply": "Freistoß! Clever.",
+       "replyFail": "Der Schiri zeigt Gelb. Schwalbe."
+      }
+     ]
+    },
+    {
+     "id": "pt_spiel_team2",
+     "group": "spiel",
+     "text": "Im Trainingsspiel geht dein Gegenspieler hart rein. Du liegst am Boden.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "max": 0
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Aufstehen und weiterspielen",
+       "check": {
+        "stat": "health",
+        "min": 55
+       },
+       "pass": 3,
+       "fail": -1,
+       "reply": "Zäh. {sprecher} mag das.",
+       "replyFail": "Du humpelst den Rest des Spiels.",
+       "statsFail": {
+        "health": -2
+       }
+      },
+      {
+       "label": "Zurückfoulen",
+       "score": -4,
+       "reply": "{sprecher} pfeift ab: „Hier nicht.“"
+      },
+      {
+       "label": "Dem Gegenspieler die Hand reichen",
+       "score": 3,
+       "reply": "Fair Play. Das merkt sich {sprecher}."
+      }
+     ]
+    },
+    {
+     "id": "pt_spiel_solo",
+     "group": "spiel",
+     "text": "Wettkampfsimulation gegen jemanden aus dem Kader. Nach der Hälfte liegst du knapp zurück.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "min": 1
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Risiko gehen und angreifen",
+       "check": {
+        "stat": "fitness",
+        "min": 60
+       },
+       "pass": 5,
+       "fail": -2,
+       "reply": "Du drehst das Ding! {sprecher} pfeift anerkennend.",
+       "replyFail": "Zu viel riskiert. Klar verloren."
+      },
+      {
+       "label": "Geduldig auf Fehler warten",
+       "check": {
+        "stat": "smarts",
+        "min": 50
+       },
+       "pass": 4,
+       "fail": 0,
+       "reply": "Der Fehler kommt. Knapper Sieg!",
+       "replyFail": "Der Fehler kommt nicht. Knapp verloren, aber ordentlich."
+      },
+      {
+       "label": "Nicht unterkriegen lassen, Kopf hoch",
+       "check": {
+        "stat": "happiness",
+        "min": 55
+       },
+       "pass": 3,
+       "fail": 0,
+       "reply": "Deine Ausstrahlung beeindruckt.",
+       "replyFail": "Man sieht dir den Frust an."
+      }
+     ]
+    },
+    {
+     "id": "pt_abschluss1",
+     "group": "abschluss",
+     "text": "Zum Schluss fragt {sprecher}: „Warum sollten wir ausgerechnet dich nehmen?“",
+     "choices": [
+      {
+       "label": "„Weil ich jeden Tag besser werden will.“",
+       "score": 3,
+       "reply": "„Das hören wir oft. Aber bei dir glaube ich es.“"
+      },
+      {
+       "label": "„Weil ich der Beste hier bin.“",
+       "check": {
+        "stat": "fitness",
+        "min": 70
+       },
+       "pass": 3,
+       "fail": -3,
+       "reply": "Selbstbewusst, und es stimmt sogar.",
+       "replyFail": "„Das sah heute aber anders aus.“"
+      },
+      {
+       "label": "„Das müssen Sie entscheiden.“",
+       "score": 0,
+       "reply": "{sprecher} zuckt mit den Schultern."
+      },
+      {
+       "label": "Von deinem Vorbild erzählen",
+       "chance": 0.6,
+       "pass": 2,
+       "fail": 0,
+       "reply": "{sprecher} lächelt: „Der war auch mal hier im Probetraining.“",
+       "replyFail": "{sprecher} hört höflich zu."
+      }
+     ]
+    },
+    {
+     "id": "pt_abschluss2",
+     "group": "abschluss",
+     "text": "Nach dem Training bleiben noch Bälle und Hütchen liegen. Alle gehen schon duschen.",
+     "choices": [
+      {
+       "label": "Beim Aufräumen helfen",
+       "score": 3,
+       "reply": "{sprecher} sieht es. „Teamplayer.“"
+      },
+      {
+       "label": "Noch eine Extrarunde laufen",
+       "check": {
+        "stat": "fitness",
+        "min": 50
+       },
+       "pass": 2,
+       "fail": 0,
+       "reply": "Ehrgeizig. Das fällt auf.",
+       "replyFail": "Du bist zu erschöpft. Keiner hat es gesehen."
+      },
+      {
+       "label": "Schnell nach Hause",
+       "score": 0,
+       "reply": "Nichts falsch gemacht. Nichts Besonderes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "finale",
+   "title": "Finale",
+   "emoji": "🏆",
+   "moods": [
+    "😫",
+    "😟",
+    "😐",
+    "😤",
+    "🔥"
+   ],
+   "flow": [
+    [
+     "vorher"
+    ],
+    [
+     "moment"
+    ],
+    [
+     "moment"
+    ],
+    [
+     "entscheidung"
+    ]
+   ],
+   "steps": [
+    {
+     "id": "fi_vorher1",
+     "group": "vorher",
+     "text": "{stelle}. Das Stadion bebt. In der Kabine wird es still, alle schauen auf {sprecher}.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "max": 0
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Selbst ein paar Worte an das Team richten",
+       "check": {
+        "stat": "happiness",
+        "min": 55
+       },
+       "pass": 4,
+       "fail": 0,
+       "reply": "Gänsehaut. Das Team ist bereit.",
+       "replyFail": "Gut gemeint, aber die Worte verpuffen."
+      },
+      {
+       "label": "Kopfhörer auf, im Tunnel bleiben",
+       "score": 2,
+       "reply": "Du bist fokussiert wie nie."
+      },
+      {
+       "label": "Witze machen, um die Nerven zu beruhigen",
+       "chance": 0.5,
+       "pass": 3,
+       "fail": -1,
+       "reply": "Die Stimmung lockert sich.",
+       "replyFail": "Keiner lacht. Zu nervös."
+      }
+     ]
+    },
+    {
+     "id": "fi_vorher_solo",
+     "group": "vorher",
+     "text": "{stelle}. Du sitzt allein im Aufwärmraum. Draußen rufen tausende Fans deinen Namen und den deines Gegners.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "min": 1
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Deine Routine abspulen, wie immer",
+       "score": 3,
+       "reply": "Alles wie im Training. Das gibt Ruhe."
+      },
+      {
+       "label": "Dir das Video vom letzten Duell anschauen",
+       "check": {
+        "stat": "smarts",
+        "min": 50
+       },
+       "pass": 4,
+       "fail": 0,
+       "reply": "Du entdeckst eine Schwäche.",
+       "replyFail": "Das macht dich eher nervöser."
+      },
+      {
+       "label": "Familie anrufen",
+       "chance": 0.6,
+       "pass": 3,
+       "fail": -1,
+       "reply": "Ihre Stimmen geben dir Kraft.",
+       "replyFail": "Die Verbindung ist schlecht. Ablenkung."
+      }
+     ]
+    },
+    {
+     "id": "fi_vorher2",
+     "group": "vorher",
+     "text": "Beim Aufwärmen zwickt es im Oberschenkel. Der Physio schaut dich fragend an.",
+     "choices": [
+      {
+       "label": "Tapen und spielen",
+       "check": {
+        "stat": "health",
+        "min": 55
+       },
+       "pass": 2,
+       "fail": -2,
+       "reply": "Hält. Du merkst nichts mehr.",
+       "replyFail": "Es zwickt das ganze Spiel."
+      },
+      {
+       "label": "Schmerzmittel nehmen",
+       "score": 1,
+       "stats": {
+        "health": -2
+       },
+       "reply": "Der Schmerz ist weg. Fürs Erste."
+      },
+      {
+       "label": "Ehrlich sagen und kürzer treten",
+       "score": -1,
+       "reply": "Du startest, aber mit angezogener Handbremse."
+      }
+     ]
+    },
+    {
+     "id": "fi_moment_team1",
+     "group": "moment",
+     "text": "Erste Hälfte, noch keine Punkte. Der Gegner presst hoch, dein Team kommt kaum aus der eigenen Hälfte.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "max": 0
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Dich anbieten und das Spiel ruhig machen",
+       "check": {
+        "stat": "smarts",
+        "min": 50
+       },
+       "pass": 4,
+       "fail": -1,
+       "reply": "Du bringst Ruhe rein. Das Spiel kippt.",
+       "replyFail": "Ballverlust im eigenen Drittel. Glück, dass nichts passiert."
+      },
+      {
+       "label": "Tempo machen, schnelle Gegenstöße",
+       "check": {
+        "stat": "fitness",
+        "min": 60
+       },
+       "pass": 4,
+       "fail": 0,
+       "reply": "Ein Sprint, ein Pass, Treffer!",
+       "replyFail": "Die Gegenstöße verpuffen."
+      },
+      {
+       "label": "Hart in die Zweikämpfe gehen",
+       "chance": 0.5,
+       "pass": 3,
+       "fail": -3,
+       "reply": "Du gewinnst die wichtigen Duelle.",
+       "replyFail": "Gelbe Karte. Ab jetzt musst du aufpassen."
+      }
+     ]
+    },
+    {
+     "id": "fi_moment_team2",
+     "group": "moment",
+     "text": "Zweite Hälfte. Dein Team liegt knapp hinten, die Zeit läuft.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "max": 0
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Alles nach vorne",
+       "check": {
+        "stat": "fitness",
+        "min": 65
+       },
+       "pass": 5,
+       "fail": -2,
+       "reply": "Ausgleich! Die Halle explodiert.",
+       "replyFail": "Konter. Fast ist alles vorbei."
+      },
+      {
+       "label": "Geduldig bleiben, die Lücke suchen",
+       "check": {
+        "stat": "smarts",
+        "min": 55
+       },
+       "pass": 4,
+       "fail": 0,
+       "reply": "Die Lücke kommt. Ausgleich!",
+       "replyFail": "Die Lücke kommt nicht."
+      },
+      {
+       "label": "Die Fans anfeuern",
+       "check": {
+        "stat": "happiness",
+        "min": 60
+       },
+       "pass": 3,
+       "fail": 0,
+       "reply": "Die Kurve wird laut. Der Gegner wackelt.",
+       "replyFail": "Im Lärm geht es unter."
+      }
+     ]
+    },
+    {
+     "id": "fi_moment_team3",
+     "group": "moment",
+     "text": "Ein Gegenspieler provoziert dich seit Minuten und tritt dir immer wieder auf die Füße.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "max": 0
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Ignorieren",
+       "score": 3,
+       "reply": "Er verliert die Lust. Du bleibst konzentriert."
+      },
+      {
+       "label": "Zurückschubsen",
+       "score": -4,
+       "reply": "Gelb für dich. Genau das wollte er."
+      },
+      {
+       "label": "Den Schiri darauf hinweisen",
+       "chance": 0.5,
+       "pass": 2,
+       "fail": 0,
+       "reply": "Gelb für ihn!",
+       "replyFail": "Der Schiri winkt ab."
+      }
+     ]
+    },
+    {
+     "id": "fi_moment_solo1",
+     "group": "moment",
+     "text": "Erster Abschnitt: Dein Gegner startet furios und setzt dich unter Druck.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "min": 1
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Dagegenhalten, Tempo mitgehen",
+       "check": {
+        "stat": "fitness",
+        "min": 65
+       },
+       "pass": 5,
+       "fail": -2,
+       "reply": "Du hältst mit und gehst sogar vorbei!",
+       "replyFail": "Das Tempo ist zu hoch für dich."
+      },
+      {
+       "label": "Den eigenen Plan durchziehen",
+       "check": {
+        "stat": "smarts",
+        "min": 55
+       },
+       "pass": 4,
+       "fail": 0,
+       "reply": "Er hat sich übernommen. Du kommst ran.",
+       "replyFail": "Der Rückstand wächst."
+      },
+      {
+       "label": "Ein kleines Psychospiel",
+       "chance": 0.45,
+       "pass": 4,
+       "fail": -2,
+       "reply": "Er ist irritiert. Fehler!",
+       "replyFail": "Er lacht nur. Du wirkst unsicher."
+      }
+     ]
+    },
+    {
+     "id": "fi_moment_solo2",
+     "group": "moment",
+     "text": "Zur Mitte des Finales brennen deine Muskeln. Dein Trainer gibt dir ein Zeichen.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "min": 1
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Auf die Zähne beißen",
+       "check": {
+        "stat": "health",
+        "min": 55
+       },
+       "pass": 4,
+       "fail": -1,
+       "reply": "Der Schmerz vergeht. Du bist wieder da.",
+       "replyFail": "Die Kraft lässt nach."
+      },
+      {
+       "label": "Kurz Tempo rausnehmen und neu sammeln",
+       "check": {
+        "stat": "smarts",
+        "min": 50
+       },
+       "pass": 3,
+       "fail": 0,
+       "reply": "Genau richtig dosiert.",
+       "replyFail": "Ein bisschen zu lange gewartet."
+      },
+      {
+       "label": "Das Publikum mitnehmen",
+       "check": {
+        "stat": "happiness",
+        "min": 60
+       },
+       "pass": 3,
+       "fail": 0,
+       "reply": "Die Halle trägt dich.",
+       "replyFail": "Die Fans des Gegners sind lauter."
+      }
+     ]
+    },
+    {
+     "id": "fi_entscheidung_team",
+     "group": "entscheidung",
+     "text": "Letzte Minute. Elfmeter für euch! Der Kapitän schaut dich an und hält dir den Ball hin.",
+     "when": {
+      "ctx": {
+       "fb": {
+        "min": 1
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Nehmen. Links unten, wie immer.",
+       "check": {
+        "stat": "happiness",
+        "min": 55
+       },
+       "pass": 6,
+       "fail": -4,
+       "reply": "Drin!!! Du drehst jubelnd ab.",
+       "replyFail": "Gehalten. Du sinkst auf die Knie."
+      },
+      {
+       "label": "Nehmen. Mitte, volle Kraft.",
+       "chance": 0.55,
+       "pass": 7,
+       "fail": -5,
+       "reply": "Der Torwart springt, der Ball fliegt in die Mitte. Tor!",
+       "replyFail": "Latte. Die Welt hält den Atem an."
+      },
+      {
+       "label": "Dem sichersten Schützen überlassen",
+       "chance": 0.7,
+       "pass": 3,
+       "fail": -2,
+       "reply": "Er verwandelt. Ihr liegt euch in den Armen.",
+       "replyFail": "Er verschießt. Niemand macht dir einen Vorwurf."
+      }
+     ]
+    },
+    {
+     "id": "fi_entscheidung_team2",
+     "group": "entscheidung",
+     "text": "Verlängerung, letzte Aktion. Du hast den Ball, vor dir nur noch der Torwart.",
+     "when": {
+      "ctx": {
+       "tor": {
+        "min": 1
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Abschließen, flach ins Eck",
+       "check": {
+        "stat": "fitness",
+        "min": 60
+       },
+       "pass": 6,
+       "fail": -3,
+       "reply": "Tor! Der Titel!",
+       "replyFail": "Knapp vorbei. Elfmeterschießen."
+      },
+      {
+       "label": "Den Torwart umkurven",
+       "chance": 0.5,
+       "pass": 7,
+       "fail": -4,
+       "reply": "Du umkurvst ihn und schiebst ein!",
+       "replyFail": "Er spitzelt dir den Ball weg."
+      },
+      {
+       "label": "Querlegen auf den Mitspieler",
+       "check": {
+        "stat": "smarts",
+        "min": 55
+       },
+       "pass": 5,
+       "fail": -2,
+       "reply": "Er muss nur noch einschieben. Tor!",
+       "replyFail": "Der Pass ist zu ungenau."
+      }
+     ]
+    },
+    {
+     "id": "fi_entscheidung_team3",
+     "group": "entscheidung",
+     "text": "Letzter Spielzug, ihr braucht noch einen Punkt. {sprecher} zeichnet den Spielzug auf die Tafel, alle schauen dich an.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "max": 0
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Selbst abschließen",
+       "check": {
+        "stat": "fitness",
+        "min": 60
+       },
+       "pass": 6,
+       "fail": -3,
+       "reply": "Getroffen! Mit dem Schlusspfiff!",
+       "replyFail": "Daneben. Der Gegner jubelt."
+      },
+      {
+       "label": "Den freien Mitspieler suchen",
+       "check": {
+        "stat": "smarts",
+        "min": 55
+       },
+       "pass": 5,
+       "fail": -2,
+       "reply": "Der Pass ist perfekt. Punkt. Sieg!",
+       "replyFail": "Der Pass wird abgefangen."
+      },
+      {
+       "label": "Auf ein Foul spekulieren",
+       "chance": 0.45,
+       "pass": 5,
+       "fail": -3,
+       "reply": "Foul! Ihr bekommt die letzte Chance und nutzt sie.",
+       "replyFail": "Kein Pfiff. Das Spiel ist aus."
+      }
+     ]
+    },
+    {
+     "id": "fi_entscheidung_solo",
+     "group": "entscheidung",
+     "text": "Alles hängt an der letzten Aktion. Du spürst deinen Puls bis in die Ohren.",
+     "when": {
+      "ctx": {
+       "solo": {
+        "min": 1
+       }
+      }
+     },
+     "choices": [
+      {
+       "label": "Alles riskieren",
+       "chance": 0.5,
+       "pass": 7,
+       "fail": -4,
+       "reply": "Es klappt! Du reißt die Arme hoch.",
+       "replyFail": "Zu viel gewollt. Der Sieg ist weg."
+      },
+      {
+       "label": "Sauber und kontrolliert",
+       "check": {
+        "stat": "smarts",
+        "min": 55
+       },
+       "pass": 5,
+       "fail": -1,
+       "reply": "Perfekt ausgeführt. Sieg!",
+       "replyFail": "Kontrolliert, aber einen Tick zu langsam."
+      },
+      {
+       "label": "Alles, was die Beine noch hergeben",
+       "check": {
+        "stat": "fitness",
+        "min": 70
+       },
+       "pass": 6,
+       "fail": -2,
+       "reply": "Ein unglaubliches Finish!",
+       "replyFail": "Die Beine sind leer."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@ import type { CareerEntry, Employer, JobDef, LifeContent, SideJobDef } from './t
 import { recordPenalty } from './justice';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { gradeScore, matchingQualifications, meetsQualification, TARGET_PRESTIGE, world } from './world';
-import { contactBonus } from './hooks';
+import { contactBonus, ownCareer } from './hooks';
 import { tr } from '../i18n';
 import { genderTitle } from './gender';
 import { playerGender } from './people';
@@ -227,6 +227,9 @@ export function canWork(state: GameState): string | null {
 export function jobBlocker(state: GameState, content: LifeContent, job: JobDef): string | null {
   const ch = state.character;
   const r = job.requires;
+  // Profisport und Militär laufen über ihre eigenen Reiter.
+  const own = ownCareer(job.id);
+  if (own) return own.reason();
   if (r.minAge !== undefined && ch.age < r.minAge) return tr`Ab ${r.minAge} Jahren.`;
   if (r.maxAge !== undefined && ch.age > r.maxAge) return tr`Einstieg nur bis ${r.maxAge} Jahre.`;
   if (job.countries && !job.countries.includes(world.countryId(state))) return tr`Gibt es in deinem Land nicht.`;
@@ -533,6 +536,8 @@ export function quitJob(state: GameState): GameState {
 /** Befördert auf die nächste Stufe (aus Ereignis oder Jahreslauf). Gibt false zurück, wenn es keine gibt. */
 export function promote(state: GameState, content: LifeContent): boolean {
   const l = life(state);
+  const own = ownCareer(l.job?.id);
+  if (own) return own.promote?.(state, content) ?? false;
   const job = l.job && jobDef(content, l.job.id);
   if (!l.job || !job) return false;
   const level = (l.job.level ?? 0) + 1;
@@ -588,6 +593,9 @@ export function workYear(state: GameState, content: LifeContent, rng: Rng, age: 
   const stress = job?.stress ?? 5;
   gross += l.job.salary;
   l.pensionPoints = (l.pensionPoints ?? 0) + Math.min(2, l.job.salary / world.localWage(state, AVERAGE_WAGE));
+  // Eigene Laufbahnen (Profisport, Militär) rechnen Form, Aufstieg und Vertragsende selbst.
+  const own = ownCareer(l.job.id);
+  if (own) return gross + own.year(state, content, rng, age);
 
   const skill = job ? skillScore(state, job) : 0.5;
   // Leistung strebt zu einem Zielwert, der von den passenden Werten und der Laune abhängt.
@@ -677,6 +685,9 @@ export function askForRaise(state: GameState): ActionResult {
 export function askForPromotion(state: GameState, content: LifeContent): ActionResult {
   const l = life(state);
   if (!l.job) throw new Error('Du hast keinen Job.');
+  // Eigene Laufbahnen (Militär, Profisport) befördern nach eigenen Regeln.
+  const own = ownCareer(l.job.id);
+  if (own) return { state, success: false, text: own.reason() };
   if (l.actionsThisYear.includes('job:befoerderung')) return { state, success: false, text: tr`Dieses Jahr schon gefragt.` };
   const ready = promotionReady(state, content);
   const next = clone(state);

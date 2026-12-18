@@ -154,6 +154,11 @@ function grantQualification(state: GameState, id: string, extra: { grade?: numbe
   syncWorldFlags(state, data);
 }
 
+/** Abschluss von außerhalb des Bildungswegs vergeben (z. B. Studium an einer Bundeswehr-Universität in military.ts). */
+export function awardQualification(state: GameState, id: string, extra: { grade?: number; institutionId?: string; field?: string } = {}) {
+  grantQualification(state, id, extra, WORLD);
+}
+
 /** Stufe direkt beginnen (ohne Prüfung der Voraussetzungen). Für Migration und Tests. */
 export function enrollStage(state: GameState, stageId: string, details: Partial<NonNullable<WorldState['enrollment']>> = {}, data: WorldData = WORLD) {
   enroll(state, getStage(state, stageId, data), details, data);

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { validateEvents, type GameEvent } from '../core';
-import { LIFE_CONDITION_KEYS, LIFE_EFFECT_KEYS } from '../life';
+import { lifeConditionKeys, lifeEffectKeys } from '../life';
 import { allEvents, catalog, lifeContent } from './index';
 
 describe('Inhaltsdaten (de)', () => {
   it('Ereignisse sind gültig und Ids eindeutig', () => {
-    expect(validateEvents(allEvents, { extraEffectKeys: [...LIFE_EFFECT_KEYS], extraConditionKeys: [...LIFE_CONDITION_KEYS], allowSubject: true })).toEqual([]);
+    expect(validateEvents(allEvents, { extraEffectKeys: lifeEffectKeys(), extraConditionKeys: lifeConditionKeys(), allowSubject: true })).toEqual([]);
     const ids = (allEvents as GameEvent[]).map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(catalog.list.length).toBeGreaterThan(100);

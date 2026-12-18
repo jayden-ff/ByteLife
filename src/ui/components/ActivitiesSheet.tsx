@@ -7,6 +7,8 @@ import { AssetsTab } from './tabs/AssetsTab';
 import { BusinessTab } from './tabs/BusinessTab';
 import { CareerTab } from './tabs/CareerTab';
 import { FameTab } from './tabs/FameTab';
+import { MilitaryTab } from './tabs/MilitaryTab';
+import { SportTab } from './tabs/SportTab';
 import { InvestTab } from './tabs/InvestTab';
 import { HousingTab } from './tabs/HousingTab';
 import { PeopleTab } from './tabs/PeopleTab';
@@ -15,12 +17,14 @@ import { RiskTab } from './tabs/RiskTab';
 import { SelfTab } from './tabs/SelfTab';
 import { tr } from '../../i18n';
 
-type TabId = 'du' | 'menschen' | 'karriere' | 'besitz' | 'wohnen' | 'anlegen' | 'firma' | 'politik' | 'risiko' | 'berater' | 'ruhm';
+type TabId = 'du' | 'menschen' | 'karriere' | 'sport' | 'militaer' | 'besitz' | 'wohnen' | 'anlegen' | 'firma' | 'politik' | 'risiko' | 'berater' | 'ruhm';
 
 const TABS: { id: TabId; label: string; emoji: string; minAge: number }[] = [
   { id: 'du', label: 'Du', emoji: '🌟', minAge: 0 },
   { id: 'menschen', label: tr`Menschen`, emoji: '👥', minAge: 0 },
   { id: 'karriere', label: tr`Karriere`, emoji: '💼', minAge: 13 },
+  { id: 'sport', label: tr`Sport`, emoji: '🏅', minAge: 6 },
+  { id: 'militaer', label: tr`Militär`, emoji: '🎖️', minAge: 16 },
   { id: 'besitz', label: tr`Geld`, emoji: '💶', minAge: 16 },
   { id: 'wohnen', label: tr`Wohnen`, emoji: '🏡', minAge: 0 },
   { id: 'anlegen', label: tr`Anlegen`, emoji: '📈', minAge: 18 },
@@ -59,6 +63,8 @@ export function ActivitiesSheet({ game, onClose }: { game: Game; onClose: () => 
         {tab === 'du' && <SelfTab game={game} />}
         {tab === 'menschen' && <PeopleTab game={game} />}
         {tab === 'karriere' && <CareerTab game={game} />}
+        {tab === 'sport' && <SportTab game={game} />}
+        {tab === 'militaer' && <MilitaryTab game={game} />}
         {tab === 'besitz' && <AssetsTab game={game} />}
         {tab === 'wohnen' && <HousingTab game={game} />}
         {tab === 'anlegen' && <InvestTab game={game} />}

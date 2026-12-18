@@ -1,0 +1,498 @@
+{
+ "version": 1,
+ "events": [
+  {
+   "id": "mil_manoever",
+   "title": "Großes Manöver",
+   "text": "Zwei Wochen Übung im Gelände: Regen, Schlamm, kaum Schlaf.",
+   "emoji": "⛺",
+   "conditions": {
+    "militaer": {
+     "active": true,
+     "study": false
+    }
+   },
+   "weight": 3,
+   "cooldown": 3,
+   "choices": [
+    {
+     "label": "Durchbeißen",
+     "outcomes": [
+      {
+       "text": "Du hältst durch. Dein Zugführer notiert sich das.",
+       "effects": {
+        "militaer": {
+         "merit": 3
+        },
+        "stats": {
+         "fitness": 2,
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Gruppe bei Laune halten",
+     "outcomes": [
+      {
+       "text": "Witze im Regen. Die Gruppe hält zusammen.",
+       "effects": {
+        "militaer": {
+         "merit": 4
+        },
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Sich krank melden",
+     "outcomes": [
+      {
+       "text": "Zwei Tage im Sanitätszelt. Gesund wirst du davon nicht, beliebt auch nicht.",
+       "effects": {
+        "militaer": {
+         "merit": -4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mil_stube",
+   "title": "Stubendurchgang",
+   "text": "Kontrolle! Dein Spind ist alles andere als ordentlich.",
+   "emoji": "🧦",
+   "conditions": {
+    "militaer": {
+     "active": true,
+     "track": [
+      "mannschaft"
+     ],
+     "rank": {
+      "max": 1
+     }
+    }
+   },
+   "weight": 3,
+   "cooldown": 2,
+   "choices": [
+    {
+     "label": "Sofort aufräumen",
+     "outcomes": [
+      {
+       "text": "Gerade noch rechtzeitig.",
+       "effects": {
+        "militaer": {
+         "merit": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Eine Ausrede erfinden",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Der Unteroffizier glaubt dir. Fast.",
+       "effects": {
+        "militaer": {
+         "merit": 0
+        }
+       }
+      },
+      {
+       "text": "Wochenenddienst. Für die ganze Stube.",
+       "effects": {
+        "militaer": {
+         "merit": -3
+        },
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Kamerad hilft schnell mit",
+     "outcomes": [
+      {
+       "text": "Zu zweit geht es fix. Du schuldest ihm ein Bier.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mil_heimweh",
+   "title": "Heimweh",
+   "text": "Erste Woche Grundausbildung. Abends im Bett denkst du an zu Hause.",
+   "emoji": "🌙",
+   "conditions": {
+    "militaer": {
+     "active": true,
+     "service": [
+      "wehrdienst"
+     ]
+    }
+   },
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {
+     "label": "Zu Hause anrufen",
+     "outcomes": [
+      {
+       "text": "Die vertraute Stimme hilft.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit den Kameraden quatschen",
+     "outcomes": [
+      {
+       "text": "Allen geht es genauso. Ihr lacht bis nach Mitternacht.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        },
+        "militaer": {
+         "merit": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zähne zusammenbeißen",
+     "outcomes": [
+      {
+       "text": "Nach zwei Wochen wird es besser.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mil_offene_tuer",
+   "title": "Tag der offenen Tür",
+   "text": "Die Kaserne öffnet ihre Tore. Kinder wollen auf alles klettern.",
+   "emoji": "🎪",
+   "conditions": {
+    "militaer": {
+     "active": true
+    }
+   },
+   "weight": 2,
+   "cooldown": 5,
+   "choices": [
+    {
+     "label": "Geduldig alles erklären",
+     "outcomes": [
+      {
+       "text": "Ein Junge sagt, er will später auch zur Truppe.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        },
+        "militaer": {
+         "merit": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Fotos mit Besuchern machen",
+     "outcomes": [
+      {
+       "text": "Du bist auf hundert Handys.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Sich in die Kantine verdrücken",
+     "outcomes": [
+      {
+       "text": "Erbsensuppe in Ruhe.",
+       "effects": {
+        "militaer": {
+         "merit": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mil_ausbilder",
+   "title": "Neue Rekruten",
+   "text": "Du sollst eine Gruppe neuer Rekruten ausbilden.",
+   "emoji": "🎓",
+   "conditions": {
+    "militaer": {
+     "active": true,
+     "track": [
+      "unteroffizier",
+      "offizier"
+     ],
+     "study": false
+    }
+   },
+   "weight": 2,
+   "cooldown": 4,
+   "choices": [
+    {
+     "label": "Streng, aber fair",
+     "outcomes": [
+      {
+       "text": "Am Ende schaffen alle die Prüfung.",
+       "effects": {
+        "militaer": {
+         "merit": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Kumpelhaft",
+     "outcomes": [
+      {
+       "text": "Sie mögen dich. Die Disziplin leidet ein bisschen.",
+       "effects": {
+        "militaer": {
+         "merit": 1
+        },
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Herumbrüllen wie im Film",
+     "outcomes": [
+      {
+       "text": "Eine Beschwerde landet auf dem Tisch deines Chefs.",
+       "effects": {
+        "militaer": {
+         "merit": -4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mil_knall",
+   "title": "Ein lauter Knall",
+   "text": "Auf der Straße knallt ein Auspuff. Plötzlich bist du in Gedanken wieder im Einsatz.",
+   "emoji": "💥",
+   "conditions": {
+    "flagsAll": [
+     "ptbs"
+    ]
+   },
+   "weight": 3,
+   "cooldown": 3,
+   "choices": [
+    {
+     "label": "Hilfe suchen",
+     "outcomes": [
+      {
+       "chance": 0.5,
+       "text": "Ein Gespräch mit einer Therapeutin. Es tut gut, darüber zu reden.",
+       "effects": {
+        "militaer": {
+         "ptbs": false
+        },
+        "stats": {
+         "happiness": 4
+        }
+       }
+      },
+      {
+       "text": "Ein erster Termin. Es wird dauern.",
+       "effects": {
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit einem Freund reden",
+     "outcomes": [
+      {
+       "text": "Er hört einfach zu. Das hilft mehr, als du dachtest.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Verdrängen",
+     "outcomes": [
+      {
+       "text": "Die Bilder bleiben.",
+       "effects": {
+        "stats": {
+         "happiness": -4,
+         "health": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mil_veteranen",
+   "title": "Veteranentreffen",
+   "text": "Die Ehemaligen deiner alten Einheit treffen sich.",
+   "emoji": "🍻",
+   "conditions": {
+    "flagsAll": [
+     "veteran"
+    ],
+    "militaer": {
+     "active": false
+    }
+   },
+   "weight": 2,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Hingehen",
+     "outcomes": [
+      {
+       "text": "Alte Geschichten, alte Freunde.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Eine Rede für die Verstorbenen halten",
+     "outcomes": [
+      {
+       "text": "Es wird still im Saal. Dann stehen alle auf.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Absagen",
+     "outcomes": [
+      {
+       "text": "Du schickst einen Gruß."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mil_flutalarm",
+   "title": "Flutalarm",
+   "text": "Starkregen. Deine Einheit hilft beim Deich.",
+   "emoji": "🌊",
+   "conditions": {
+    "militaer": {
+     "active": true,
+     "study": false
+    }
+   },
+   "weight": 1,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Mit anpacken",
+     "outcomes": [
+      {
+       "text": "Nach drei Nächten hält der Deich.",
+       "effects": {
+        "militaer": {
+         "merit": 3,
+         "medal": "fluthilfe"
+        },
+        "stats": {
+         "fitness": 1,
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Versorgung organisieren",
+     "outcomes": [
+      {
+       "text": "Ohne dich gäbe es kein Essen und keine Sandsäcke am richtigen Ort.",
+       "effects": {
+        "militaer": {
+         "merit": 4,
+         "medal": "fluthilfe"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Im Lager bleiben",
+     "outcomes": [
+      {
+       "text": "Andere fahren.",
+       "effects": {
+        "militaer": {
+         "merit": -2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

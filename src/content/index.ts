@@ -1,4 +1,4 @@
-import { createLifeCatalog, type EducationLevel, type LifeContent } from '../life';
+import { createLifeCatalog, MILITARY_SCENES, SPORT_SCENES, type EducationLevel, type LifeContent } from '../life';
 import eventsRaw from './de/events.json';
 import jobEventsRaw from './de/events-job.json';
 import peopleEventsRaw from './de/events-people.json';
@@ -6,6 +6,8 @@ import miscEventsRaw from './de/events-misc.json';
 import socialEventsRaw from './de/events-social.json';
 import dynastyEventsRaw from './de/events-dynasty.json';
 import crimeEventsRaw from './de/events-crime.json';
+import sportEventsRaw from './de/events-sport.json';
+import militaryEventsRaw from './de/events-military.json';
 import jobsRaw from './de/jobs.json';
 import educationRaw from './de/education.json';
 import namesRaw from './de/names.json';
@@ -29,6 +31,8 @@ const miscEvents = localize(miscEventsRaw);
 const socialEvents = localize(socialEventsRaw);
 const dynastyEvents = localize(dynastyEventsRaw);
 const crimeEvents = localize(crimeEventsRaw);
+const sportEvents = localize(sportEventsRaw);
+const militaryEvents = localize(militaryEventsRaw);
 const jobs = localize(jobsRaw);
 const education = localize(educationRaw);
 const names = namesRaw;
@@ -64,11 +68,11 @@ export const lifeContent: LifeContent = {
   stages: education.stages as LifeContent['stages'],
   levels: education.levels as EducationLevel[],
   names,
-  scenes: [...scenes.scenes, ...politics.scenes] as LifeContent['scenes'],
+  scenes: [...scenes.scenes, ...politics.scenes, ...SPORT_SCENES, ...MILITARY_SCENES] as LifeContent['scenes'],
   politics: politics as unknown as LifeContent['politics'],
 };
 
 /** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */
-export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events, ...miscEvents.events, ...socialEvents.events, ...dynastyEvents.events, ...crimeEvents.events];
+export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events, ...miscEvents.events, ...socialEvents.events, ...dynastyEvents.events, ...crimeEvents.events, ...sportEvents.events, ...militaryEvents.events];
 
 export const catalog = createLifeCatalog(allEvents, lifeContent);
