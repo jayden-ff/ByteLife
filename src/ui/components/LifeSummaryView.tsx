@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { STAT_KEYS, type GameState } from '../../core';
-import { statSeries, summarizeLife, worthSeries } from '../../life';
+import { compactNumber, fameTier, peekFame, statSeries, summarizeLife, worthSeries } from '../../life';
 import { LineChart } from './charts/LineChart';
 import { useT } from '../../i18n/useT';
 import { statEmoji } from '../emoji';
@@ -38,6 +38,7 @@ export function LifeSummaryView({ state }: { state: GameState }) {
         <dd>{formatMoney(s.peakMoney)}</dd>
         <dt>🎲 {t('label.eventsExperienced')}</dt>
         <dd>{s.eventsExperienced}</dd>
+        <FameSummary state={state} />
       </dl>
 
       {worthSeries(state).values.length > 1 && (
@@ -126,5 +127,27 @@ export function LifeSummaryView({ state }: { state: GameState }) {
         </>
       )}
     </section>
+  );
+}
+
+/** Ruhm in der Lebensbilanz: höchste Bekanntheit, Follower-Rekord, Virales und Skandale. */
+function FameSummary({ state }: { state: GameState }) {
+  const f = peekFame(state);
+  if (!f || (f.peakFame < 10 && f.peakFollowers < 1000)) return null;
+  const tier = fameTier(state, f.peakFame);
+  const extras = [
+    f.viral ? tr`${f.viral}× viral` : '',
+    f.scandals ? tr`${f.scandals} Skandale` : '',
+    f.dealsTotal ? tr`${f.dealsTotal} Werbeverträge` : '',
+  ].filter(Boolean);
+  return (
+    <>
+      <dt>{tr`🤳 Ruhm`}</dt>
+      <dd>
+        {tier.emoji} {tier.name}
+        {f.peakFollowers > 0 ? tr` · bis zu ${compactNumber(f.peakFollowers)} Follower` : ''}
+        {extras.length ? <span className="muted"> · {extras.join(' · ')}</span> : null}
+      </dd>
+    </>
   );
 }

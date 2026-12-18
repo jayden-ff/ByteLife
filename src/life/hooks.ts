@@ -111,3 +111,20 @@ export function registerCostFactor(fn: FactorFn) {
 export function costFactor(state: GameState, kind: string): number {
   return factorFns.reduce((f, fn) => f * fn(state, kind), 1);
 }
+
+// ---------------------------------------------------------------------------
+// Ruhm (src/life/fame.ts)
+
+type FameSourceFn = (state: GameState) => number;
+const fameSourceFns: FameSourceFn[] = [];
+/** Bekanntheit aus anderen Modulen (z. B. Profisport, Militär) als Sockel 0 bis 100. fame.ts nimmt das Maximum aller Quellen. */
+export function registerFameSource(fn: FameSourceFn) {
+  fameSourceFns.push(fn);
+}
+export function fameSourceFloor(state: GameState): number {
+  return fameSourceFns.reduce((m, fn) => Math.max(m, fn(state)), 0);
+}
+/** Bekanntheit 0 bis 100 (fame.ts). Liest den Zustand direkt, damit jedes Modul ohne Kreisimport fragen kann. */
+export function fameScore(state: GameState): number {
+  return (state.extra.life as { fame?: { fame: number } } | undefined)?.fame?.fame ?? 0;
+}

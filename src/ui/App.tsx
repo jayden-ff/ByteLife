@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView, happinessFactors, contentment } from '../life';
+import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView, happinessFactors, contentment, famePrompt, answerFamePrompt } from '../life';
 import { createTranslator, getLocale } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
@@ -70,7 +70,8 @@ function GameView({ game, t, trophy }: { game: ReturnType<typeof useGame>; t: Re
   const prompt = character.alive && !open && !afterSchool && !scene ? marketPrompt(game.state) : null;
   const bizPrompt = character.alive && !open && !afterSchool && !scene && !prompt ? businessPrompt(game.state) : null;
   const polPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt ? politicsPrompt(game.state) : null;
-  const blocked = !!open || afterSchool || !!prompt || !!bizPrompt || !!polPrompt || !!scene;
+  const fmPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt && !polPrompt ? famePrompt(game.state) : null;
+  const blocked = !!open || afterSchool || !!prompt || !!bizPrompt || !!polPrompt || !!fmPrompt || !!scene;
   // Chancen je Antwort aus den Gewichten der Ausgänge (nur wo wirklich Zufall drin ist).
   const eventChoices = open?.choices.map((c) => {
     const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
@@ -208,6 +209,17 @@ function GameView({ game, t, trophy }: { game: ReturnType<typeof useGame>; t: Re
         {/* Bleibt unter einer Szene geöffnet, damit der Reiter danach erhalten bleibt. */}
         {activitiesOpen && character.alive && !open && !afterSchool && (
           <ActivitiesSheet game={game} onClose={() => { setActivitiesOpen(false); game.clearNotice(); }} />
+        )}
+        {/* Ruhm-Momente nach dem Reiter, damit ein Shitstorm direkt nach dem Posten über dem Reiter erscheint. */}
+        {fmPrompt && (
+          <DecisionSheet
+            title={fmPrompt.title}
+            text={fmPrompt.text}
+            emoji={fmPrompt.emoji}
+            choices={fmPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
+            chanceLabel=""
+            onChoose={(i) => game.run((s) => answerFamePrompt(s, i))}
+          />
         )}
         {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
       </div>

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "achievements": [
+    { "id": "ueberall_zuhause", "category": "ruhm", "emoji": "🌐", "rarity": "bronze", "title": "Überall zu Hause", "description": "Auf allen vier Plattformen gleichzeitig aktiv.", "when": { "fameAccounts": 4 } },
+    { "id": "content_maschine", "category": "ruhm", "emoji": "📸", "rarity": "silber", "title": "Content-Maschine", "description": "100 Beiträge veröffentlicht.", "when": { "famePosts": 100 } },
+    { "id": "algorithmus_liebling", "category": "ruhm", "emoji": "🌋", "rarity": "gold", "title": "Liebling des Algorithmus", "description": "Zehn Beiträge gingen viral.", "when": { "fameViral": 10 } },
+    { "id": "werbe_ikone", "category": "ruhm", "emoji": "💼", "rarity": "gold", "title": "Werbe-Ikone", "description": "Zehn Werbeverträge unterschrieben.", "when": { "fameDeals": 10 } },
+    { "id": "preisgekroent", "category": "ruhm", "emoji": "🏆", "rarity": "silber", "title": "Preisgekrönt", "description": "Einen Medienpreis gewonnen.", "when": { "hadFlag": "ruhm_preis" } },
+    { "id": "kinderstar", "category": "ruhm", "emoji": "🧒", "rarity": "gold", "title": "Kinderstar", "description": "Schon vor dem 18. Geburtstag richtig bekannt.", "when": { "famePeak": 40, "byAge": 17 } },
+    { "id": "skandalfrei", "category": "ruhm", "emoji": "😇", "rarity": "gold", "title": "Skandalfrei", "description": "Promi geworden, ein ganzes Leben ohne Skandal.", "when": { "hadFlag": "promi", "not": { "hadFlag": "skandal" }, "dead": true } },
+    { "id": "unvergessen", "category": "ruhm", "emoji": "🌠", "rarity": "platin", "title": "Unvergessen", "description": "Bis zum Lebensende ein Promi geblieben.", "when": { "fameNow": 60, "dead": true } },
+    { "id": "teflon", "category": "ruhm", "emoji": "🛡️", "rarity": "silber", "title": "Teflon", "description": "Fünf Skandale überstanden.", "secret": true, "when": { "fameScandals": 5 } },
+    { "id": "gekaufte_liebe", "category": "ruhm", "emoji": "🤖", "rarity": "bronze", "title": "Gekaufte Liebe", "description": "Follower gekauft.", "secret": true, "when": { "fameFakeBought": 1 } }
+  ]
+}

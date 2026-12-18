@@ -14,6 +14,7 @@ import { yearHeadhunter } from './branch';
 import { yearHealth } from './health';
 import { hobbyIncome, yearHobbies } from './hobbies';
 import { yearAdvisors } from './advisors';
+import { fameIncome, yearFame } from './fame';
 import { yearWellbeing } from './wellbeing';
 import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
 import type { EducationLevel, LifeContent } from './types';
@@ -221,8 +222,8 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
 
   // Haft, Arbeit, Rente und Geld
   yearJustice(state, content, rng, age);
-  // Nebeneinkommen aus Hobbys zählt wie Lohn (versteuert, Lebensstil).
-  const gross = workYear(state, content, rng, age) + yearPolitics(state, content, rng, age) + hobbyIncome(state, content, rng, age);
+  // Nebeneinkommen aus Hobbys sowie Werbeverträge und Werbegeld (fame.ts) zählen wie Lohn (versteuert, Lebensstil).
+  const gross = workYear(state, content, rng, age) + yearPolitics(state, content, rng, age) + hobbyIncome(state, content, rng, age) + fameIncome(state, content, rng, age);
   if (!l.retired && age >= RETIREMENT_AGE) startRetirement(state);
   yearInvesting(state, content, rng, age, gross);
   yearAdvisors(state, content, rng, age);
@@ -235,6 +236,8 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   yearHobbies(state, content, rng);
   yearGambling(state, rng);
   yearHealth(state, content, rng, age);
+  // Ruhm zuletzt: Job, Politik und Justiz des Jahres stehen dann fest.
+  yearFame(state, content, rng, age);
 }
 
 /**

@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "_doc": "Ruhm und Social Media (src/life/fame-state.ts, fame.ts, fame-moments.ts). platforms: discovery = neue Follower je Post ohne Reichweite, virality/risk = Faktoren, decay = Schwund pro Jahr ohne Posts, sponsor = Gewicht für Werbeverträge, ads = Werbegeld je Follower und Jahr in deutschen Euro, market = ab hier wird Wachstum zäh. posts: fit je Plattform, skills (Werte), virality/risk (Faktoren), image/engagement (Punkte), cost (deutsche Euro) oder costPct (Anteil vom Guthaben), needs (partner, kids, hobby, famousJob, musik), growth (Faktor), texts/viral/flop (Varianten). brands: pay = Faktor auf den Grundpreis der Reichweite, dubious = unseriös (zahlt mehr, kostet Ansehen). jobFame/flagFame: Bekanntheit je Karrierestufe bzw. Flag. moments: when (minFame, maxFame, minFollowers, minImage, maxImage, minAge, maxAge, partner, kids, deal, dubiousDeal, fake, maxSecurity, managed, minPeakFame, creatorJob), amount (min in deutschen Euro, wächst mit der Bekanntheit), options mit chance oder check und optional adv (nur mit angestelltem Berater), ok/fail: followersPct, fame, image, engagement, money (Vielfaches von {betrag}), happiness, health, looks, bond (Partner), endDeal (one, dubious, all), security (Stufe), management (true/false), fakeClear, scandal, award, jobPerformance, detox, sucht.",
+  "platforms": [
+    {"id": "pixly", "name": "Pixly", "emoji": "📸", "desc": "Fotos und Storys. Gutes Aussehen zahlt sich aus, und Marken lieben Pixly.", "skills": {"looks": 0.6, "happiness": 0.2, "fitness": 0.2}, "discovery": 120, "virality": 0.8, "decay": 0.08, "sponsor": 1.2, "ads": 0, "risk": 0.8, "market": 1000000},
+    {"id": "klipp", "name": "Klipp", "emoji": "🎬", "desc": "Kurzvideos im Sekundentakt. Geht schnell viral und wird schnell vergessen.", "skills": {"happiness": 0.4, "looks": 0.3, "fitness": 0.3}, "discovery": 240, "virality": 1.6, "decay": 0.15, "sponsor": 0.8, "ads": 0.004, "risk": 1.0, "market": 1500000},
+    {"id": "streamhaus", "name": "Streamhaus", "emoji": "📺", "desc": "Lange Videos und Livestreams. Wächst langsam, bringt aber Werbegeld.", "skills": {"smarts": 0.5, "happiness": 0.5}, "discovery": 60, "virality": 0.6, "decay": 0.04, "sponsor": 0.9, "ads": 0.04, "risk": 0.7, "market": 800000},
+    {"id": "plauder", "name": "Plauder", "emoji": "💬", "desc": "Kurze Texte, schnelle Meinungen, große Debatten. Hier entstehen die Shitstorms.", "skills": {"smarts": 0.7, "happiness": 0.3}, "discovery": 90, "virality": 1.1, "decay": 0.1, "sponsor": 0.4, "ads": 0, "risk": 1.8, "market": 600000}
+  ],
+  "tiers": [
+    {"min": 0, "name": "Unbekannt", "emoji": "👤"},
+    {"min": 10, "name": "Lokal bekannt", "emoji": "🏘️"},
+    {"min": 25, "name": "Aufsteiger/in", "emoji": "📈"},
+    {"min": 40, "name": "Bekannt", "emoji": "🌟"},
+    {"min": 60, "name": "Promi", "emoji": "🤩"},
+    {"min": 75, "name": "Star", "emoji": "💫"},
+    {"min": 88, "name": "Superstar", "emoji": "👑"}
+  ],
+  "posts": [
+    {"id": "selfie", "emoji": "🤳", "label": "Selfie", "hint": "Schnell gemacht. Lebt vom Aussehen.", "skills": {"looks": 1}, "fit": {"pixly": 1.4, "klipp": 0.7, "streamhaus": 0.3, "plauder": 0.5}, "virality": 0.7, "risk": 0.2, "engagement": 1,
+      "texts": ["Goldenes Licht, perfekter Winkel. {likes} Likes.", "Neues Profilbild, {likes} Herzen in einer Stunde.", "Ein Spiegel-Selfie mit frischem Haarschnitt. {likes} Likes."],
+      "viral": ["Dein Selfie landet auf der Startseite. Plötzlich kennen dich Leute auf drei Kontinenten.", "Jemand macht aus deinem Gesichtsausdruck ein Meme. Es ist überall."],
+      "flop": ["Verwackelt und im Gegenlicht. Nur deine Tante liked es.", "{likes} Likes. Deine Freunde scrollen offenbar weiter."]},
+    {"id": "alltag", "emoji": "☕", "label": "Einblick in deinen Alltag", "hint": "Wenig Reichweite, aber die Community fühlt sich nah.", "skills": {"happiness": 1}, "fit": {"pixly": 1.1, "klipp": 0.9, "streamhaus": 0.8, "plauder": 0.9}, "virality": 0.5, "risk": 0.2, "engagement": 4,
+      "texts": ["Kaffee, Regen, Wäscheberg. Die Leute lieben es ungeschönt. {likes} Likes.", "Ein ganz normaler Dienstag. {likes} Leute schauen trotzdem zu.", "Du zeigst deinen Wocheneinkauf. Die Kommentare diskutieren über Gurken."],
+      "viral": ["Deine Morgenroutine wird zum Trend. Tausende machen sie nach.", "Ein Satz aus deiner Story wird zum Spruch auf T-Shirts."],
+      "flop": ["Zu belanglos, selbst für dich. {likes} Likes.", "Der Algorithmus zeigt es niemandem."]},
+    {"id": "sketch", "emoji": "😂", "label": "Comedy-Sketch", "hint": "Hohe Viral-Chance, wenn der Witz zündet.", "skills": {"happiness": 0.5, "smarts": 0.5}, "fit": {"pixly": 0.6, "klipp": 1.5, "streamhaus": 1.1, "plauder": 0.9}, "virality": 1.4, "risk": 0.6, "engagement": 2,
+      "texts": ["Du spielst alle Rollen einer Familienfeier selbst. {likes} Likes.", "Ein Sketch über Gruppenchats. Die Kommentare sind voller Tränen-Lach-Emojis.", "Der Sketch über deinen Chef kommt an. Hoffentlich sieht er ihn nicht."],
+      "viral": ["Dein Sketch wird millionenfach geteilt. Sogar Nachrichtensprecher zitieren die Pointe.", "Halb Europa macht deinen Sketch nach. Du hast einen Trend erfunden."],
+      "flop": ["Die Pointe kommt nicht an. Die Kommentare: „Hä?“", "Nur drei Leute lachen. Einer davon bist du."]},
+    {"id": "tanz", "emoji": "💃", "label": "Tanz-Trend mitmachen", "hint": "Perfekt für Klipp. Braucht Fitness.", "skills": {"fitness": 0.6, "looks": 0.4}, "fit": {"pixly": 0.8, "klipp": 1.6, "streamhaus": 0.4, "plauder": 0.2}, "virality": 1.2, "risk": 0.3, "engagement": 1,
+      "texts": ["Zwölf Anläufe, dann sitzt die Choreo. {likes} Likes.", "Du tanzt im Supermarkt. Die Kassiererin tanzt mit.", "Der Trend ist schon zwei Wochen alt, aber du ziehst es durch. {likes} Likes."],
+      "viral": ["Deine Version wird bekannter als das Original.", "Ein Popstar teilt deinen Tanz. Dein Handy glüht."],
+      "flop": ["Du stolperst über das Kabel des Ringlichts. Das Video bleibt im Entwurf, das Knie blau.", "Rhythmusgefühl: ausbaufähig. {likes} Likes."]},
+    {"id": "tutorial", "emoji": "📚", "label": "Erklärvideo", "hint": "Wächst langsam, aber treu. Gut fürs Ansehen.", "skills": {"smarts": 1}, "fit": {"pixly": 0.5, "klipp": 0.9, "streamhaus": 1.6, "plauder": 0.8}, "virality": 0.6, "risk": 0.1, "image": 1, "engagement": 3,
+      "texts": ["„Steuern in fünf Minuten erklärt.“ {likes} Leute sagen Danke.", "Du erklärst, wie man einen Reifen wechselt. Die Kommentare sind voller Lob.", "Ein Video über schwarze Löcher. {likes} Daumen hoch."],
+      "viral": ["Lehrkräfte zeigen dein Video im Unterricht. Du bist jetzt Schulstoff.", "Dein Erklärvideo wird zur meistgesehenen Erklärung des Jahres."],
+      "flop": ["Zu lang, zu trocken. Die meisten steigen nach 20 Sekunden aus.", "Ein Fehler in Minute zwei. Die Kommentare reden über nichts anderes."]},
+    {"id": "livestream", "emoji": "🎮", "label": "Livestream", "hint": "Bindet die Community. Kostet Schlaf.", "skills": {"happiness": 0.6, "smarts": 0.4}, "fit": {"pixly": 0.4, "klipp": 0.8, "streamhaus": 1.7, "plauder": 0.3}, "virality": 0.7, "risk": 0.7, "engagement": 6, "health": -1,
+      "texts": ["Acht Stunden live. Der Chat ist begeistert, dein Rücken nicht.", "Du spielst bis drei Uhr nachts. {likes} Leute schauen zu.", "Ein gemütlicher Stream mit Tee und Fragen aus dem Chat."],
+      "viral": ["Ein Moment aus deinem Stream wird zum Clip des Jahres.", "Ein Rekord-Stream: Mehr Leute schauen zu als bei manchem Fußballspiel."],
+      "flop": ["Das Internet bricht zusammen. Der Stream auch.", "Zwei Zuschauer. Einer davon ist ein Bot."]},
+    {"id": "meinung", "emoji": "🔥", "label": "Steile These posten", "hint": "Polarisiert. Viral oder Shitstorm, oft beides.", "skills": {"smarts": 1}, "fit": {"pixly": 0.4, "klipp": 0.9, "streamhaus": 0.8, "plauder": 1.7}, "virality": 1.6, "risk": 2.6, "image": -1, "engagement": 2,
+      "texts": ["„Pizza mit Ananas ist Kunst.“ Die Kommentarspalte brennt.", "Du schreibst, dass Montage unterschätzt werden. Hunderte widersprechen.", "Eine Meinung zur Verkehrspolitik. {likes} Likes, doppelt so viele Antworten."],
+      "viral": ["Dein Post spaltet das Land. Talkshows diskutieren ihn.", "Alle zitieren dich. Die Hälfte zustimmend, die andere Hälfte wütend."],
+      "flop": ["Niemand regt sich auf. Das ist fast schlimmer.", "Deine These war leider schon vor dir da."]},
+    {"id": "hobby", "emoji": "🎨", "label": "Dein Hobby zeigen", "hint": "Je besser du im Hobby bist, desto besser kommt es an.", "needs": "hobby", "fit": {"pixly": 1.1, "klipp": 1.1, "streamhaus": 1.2, "plauder": 0.7}, "virality": 0.8, "risk": 0.1, "engagement": 5,
+      "texts": ["Du zeigst, woran du gerade arbeitest. {likes} Likes von Leuten mit der gleichen Leidenschaft.", "Ein Zeitraffer deines Hobbys. Die Community ist begeistert.", "Fortschritte zeigen motiviert. {likes} Likes."],
+      "viral": ["Profis aus der Szene teilen deinen Beitrag. Du bist plötzlich ein Name.", "Dein Hobby-Video wird zum Liebling der Startseite."],
+      "flop": ["Ein Profi korrigiert dich öffentlich. Autsch.", "Irgendwie wirkt es nicht so gut wie in echt."]},
+    {"id": "reise", "emoji": "✈️", "label": "Reise-Content", "hint": "Kostet Geld, sieht großartig aus.", "cost": 1500, "skills": {"looks": 0.6, "happiness": 0.4}, "fit": {"pixly": 1.6, "klipp": 1.0, "streamhaus": 1.0, "plauder": 0.3}, "virality": 0.9, "risk": 0.2, "engagement": 2, "stats": {"happiness": 3},
+      "texts": ["Sonnenaufgang über den Bergen, ohne Filter. {likes} Likes.", "Streetfood in einer fremden Stadt. Die Kommentare wollen das Rezept.", "Ein Wochenende am Meer, perfekt in Szene gesetzt."],
+      "viral": ["Dein Foto von der Klippe geht um die Welt. Ein Reisemagazin fragt nach den Rechten.", "Plötzlich wollen alle an diesen Strand. Die Gemeinde ist nicht begeistert."],
+      "flop": ["Es regnet die ganze Woche. Die Fotos sind grau.", "Das gleiche Motiv hat schon jeder. {likes} Likes."]},
+    {"id": "paar", "emoji": "💑", "label": "Pärchen-Content", "hint": "Die Leute lieben Liebe. Nicht alle Partner mögen Kameras.", "needs": "partner", "skills": {"looks": 0.5, "happiness": 0.5}, "fit": {"pixly": 1.3, "klipp": 1.3, "streamhaus": 0.8, "plauder": 0.4}, "virality": 1.0, "risk": 0.5, "engagement": 3, "bond": [-4, 6],
+      "texts": ["Ihr macht den Partner-Quiz-Trend. {partner} weiß erstaunlich wenig über dich.", "Ein Foto von euch im Herbstlaub. {likes} Herzen.", "{partner} erschreckt sich vor der Kamera. Die Leute lieben es."],
+      "viral": ["Euer Prank geht viral. Alle wollen mehr von „euch beiden“.", "Euer Video wird zum Hochzeits-Vorbild für Tausende."],
+      "flop": ["{partner} findet das Video peinlich und will es löschen.", "Ein Streit im Hintergrund ist zu hören. Die Kommentare spekulieren."]},
+    {"id": "fitness", "emoji": "🏋️", "label": "Workout-Video", "hint": "Gut für Pixly und Klipp. Du trainierst gleich mit.", "skills": {"fitness": 1}, "fit": {"pixly": 1.2, "klipp": 1.3, "streamhaus": 1.0, "plauder": 0.3}, "virality": 0.8, "risk": 0.2, "engagement": 2, "stats": {"fitness": 1},
+      "texts": ["Zwanzig Minuten Ganzkörper. {likes} Leute machen mit.", "Du zeigst deinen Trainingsplan. Die Kommentare sind motiviert.", "Ein Workout im Park. Ein Hund macht mit."],
+      "viral": ["Dein Workout wird zur Challenge. Halbe Fitnessstudios machen sie nach.", "Ein Sportverband teilt dein Video. Die Follower strömen."],
+      "flop": ["Die Form ist falsch, sagen drei Physiotherapeuten in den Kommentaren.", "Zu wenig Action. {likes} Likes."]},
+    {"id": "kochen", "emoji": "🍳", "label": "Rezept-Video", "hint": "Zuverlässig beliebt, selten umstritten.", "skills": {"smarts": 0.4, "happiness": 0.6}, "fit": {"pixly": 1.2, "klipp": 1.2, "streamhaus": 1.3, "plauder": 0.3}, "virality": 0.8, "risk": 0.1, "engagement": 3,
+      "texts": ["Omas Apfelkuchen, neu interpretiert. {likes} Leute speichern das Rezept.", "Pasta in zehn Minuten. Die Kommentare kochen nach.", "Ein Rezept für Studierende: billig und satt."],
+      "viral": ["Dein Rezept wird zum Trend. Die Supermärkte sind leer gekauft.", "Ein Sternekoch lobt dich. Dein Video wird überall geteilt."],
+      "flop": ["Der Kuchen fällt zusammen, live vor der Kamera.", "Die Kommentare streiten, ob das wirklich Carbonara ist."]},
+    {"id": "clickbait", "emoji": "🎣", "label": "Clickbait und Drama", "hint": "Bringt Klicks, kostet Vertrauen.", "skills": {"happiness": 0.5, "looks": 0.5}, "fit": {"pixly": 1.1, "klipp": 1.3, "streamhaus": 1.2, "plauder": 1.2}, "virality": 1.8, "risk": 1.4, "image": -3, "engagement": -6,
+      "texts": ["„Ich bin schockiert (nicht klickbar)!“ Natürlich klicken alle. {likes} Likes.", "Ein Vorschaubild mit offenem Mund und drei Pfeilen. Es funktioniert.", "Du deutest ein Geheimnis an. Es gibt kein Geheimnis."],
+      "viral": ["Millionen klicken. Hinterher sind alle ein bisschen enttäuscht, aber geklickt haben sie.", "Das Drama, das du angedeutet hast, wird zur Schlagzeile."],
+      "flop": ["Die Leute durchschauen es sofort. „Clickbait!“, schreibt jeder Zweite.", "Selbst der Algorithmus ist genervt."]},
+    {"id": "collab", "emoji": "🤝", "label": "Collab mit anderen Creators", "hint": "Teilt Reichweite. Ab 1.000 Followern auf dieser Plattform.", "minFollowers": 1000, "skills": {"happiness": 0.5, "looks": 0.5}, "fit": {"pixly": 1.3, "klipp": 1.3, "streamhaus": 1.3, "plauder": 1.1}, "virality": 1.3, "risk": 0.4, "growth": 1.6, "engagement": 2,
+      "texts": ["Ein gemeinsames Video mit einem befreundeten Kanal. Beide Communitys mögen sich.", "Ihr macht eine Challenge gegeneinander. Du verlierst knapp, gewinnst aber Follower.", "Eine Collab mit drei anderen Creators. Chaotisch und lustig."],
+      "viral": ["Eure Collab wird zum Ereignis. Beide Kanäle explodieren.", "Die Collab sprengt alle Rekorde. Ihr plant schon Teil zwei."],
+      "flop": ["Die Chemie stimmt nicht. Man merkt es in jeder Sekunde.", "Der andere Kanal schneidet dich fast komplett raus."]},
+    {"id": "charity", "emoji": "💚", "label": "Spendenaktion", "hint": "Du spendest selbst etwas. Gut fürs Ansehen und fürs Gewissen.", "costPct": 0.03, "cost": 300, "skills": {"happiness": 1}, "fit": {"pixly": 1.0, "klipp": 1.0, "streamhaus": 1.2, "plauder": 1.0}, "virality": 0.9, "risk": 0.05, "image": 6, "engagement": 4, "stats": {"happiness": 3},
+      "texts": ["Deine Community spendet für das Tierheim um die Ecke. {likes} Likes und viele gerettete Pfoten.", "Ein Spendenlauf für die Kinderklinik. Du läufst vorneweg.", "Eine Aktion für die Tafel. Die Kommentare sind voller Herzen."],
+      "viral": ["Die Aktion bricht alle Rekorde. Zeitungen berichten über dich.", "Prominente steigen ein. Am Ende kommt ein sechsstelliger Betrag zusammen."],
+      "flop": ["Ein paar Kommentare unterstellen dir Eigenwerbung.", "Die Aktion geht unter. Gespendet hast du trotzdem."]},
+    {"id": "backstage", "emoji": "🎬", "label": "Blick hinter die Kulissen", "hint": "Nur mit einem bekannten Beruf. Fans lieben exklusive Einblicke.", "needs": "famousJob", "skills": {"looks": 0.5, "happiness": 0.5}, "fit": {"pixly": 1.4, "klipp": 1.3, "streamhaus": 1.2, "plauder": 0.8}, "virality": 1.2, "risk": 0.3, "growth": 1.4, "engagement": 4,
+      "texts": ["Ein Tag hinter den Kulissen deines Jobs. {likes} Likes.", "Du zeigst die Garderobe vor dem großen Auftritt.", "Ein Blick auf den Trainingsplatz. Die Fans sind begeistert."],
+      "viral": ["Dein Backstage-Video wird zum Kult. Alle wollen mehr.", "Exklusive Bilder, die niemand sonst hat. Die Presse greift sie auf."],
+      "flop": ["Dein Arbeitgeber findet das gar nicht lustig.", "Ein Fan erkennt im Hintergrund ein Geheimnis. Ärger."]},
+    {"id": "familie", "emoji": "👨‍👩‍👧", "label": "Familienalltag", "hint": "Hohe Bindung. Manche finden, Kinder gehören nicht ins Netz.", "needs": "kids", "skills": {"happiness": 1}, "fit": {"pixly": 1.3, "klipp": 1.1, "streamhaus": 1.1, "plauder": 0.4}, "virality": 0.9, "risk": 0.8, "image": -1, "engagement": 4,
+      "texts": ["Ein chaotischer Morgen mit der Familie. {likes} Eltern fühlen sich verstanden.", "Das Kind erklärt die Welt. Die Kommentare sind entzückt.", "Ein Familienausflug, der komplett schiefgeht. Die Leute lieben es."],
+      "viral": ["Ein Satz deines Kindes wird zum Meme des Jahres.", "Eure Familie wird zum Vorbild für Tausende."],
+      "flop": ["Die Kommentare diskutieren lieber, ob Kinder ins Netz gehören.", "Das Kind will nicht mehr gefilmt werden. Fair."]},
+    {"id": "unboxing", "emoji": "📦", "label": "Unboxing und Produkttest", "hint": "Solide Reichweite, beliebt bei Marken.", "skills": {"smarts": 0.5, "happiness": 0.5}, "fit": {"pixly": 1.0, "klipp": 1.1, "streamhaus": 1.4, "plauder": 0.3}, "virality": 0.7, "risk": 0.2, "engagement": 1,
+      "texts": ["Du testest das neueste Handy. Ehrliches Fazit, {likes} Likes.", "Ein Paket voller Kuriositäten aus dem Internet. Die Hälfte ist kaputt.", "Du vergleichst zehn Kopfhörer. Die Kommentare danken für die Ehrlichkeit."],
+      "viral": ["Dein Verriss eines Produkts geht viral. Die Firma nimmt es vom Markt.", "Dein Test wird zur meistzitierten Kaufberatung."],
+      "flop": ["Das Produkt funktioniert nicht. Das Video auch nicht.", "Ein anderer Kanal war schneller."]},
+    {"id": "challenge", "emoji": "🌶️", "label": "Extrem-Challenge", "hint": "Schärfste Chili der Welt, Eisbaden … Hohe Viral-Chance, kann wehtun.", "skills": {"fitness": 0.5, "happiness": 0.5}, "fit": {"pixly": 0.7, "klipp": 1.5, "streamhaus": 1.2, "plauder": 0.3}, "virality": 1.6, "risk": 0.6, "engagement": 1, "health": -2,
+      "texts": ["Die schärfste Chili der Welt. Du weinst, die Zuschauer lachen. {likes} Likes.", "Eisbaden im Januar. Du spürst deine Zehen erst Stunden später.", "Hundert Liegestütze am Stück. Bei 63 ist Schluss."],
+      "viral": ["Dein Gesicht nach der Chili wird zum Meme der Woche.", "Die Challenge macht die Runde. Tausende versuchen es dir nachzumachen."],
+      "flop": ["Du brichst nach zehn Sekunden ab. Die Kommentare sind gnadenlos.", "Leider sieht man nur, wie du hustest."]},
+    {"id": "musik", "emoji": "🎵", "label": "Musik-Cover", "hint": "Mit Musik als Hobby oder Beruf. Stimmen werden entdeckt.", "needs": "musik", "skills": {"happiness": 0.5, "looks": 0.3, "smarts": 0.2}, "fit": {"pixly": 0.9, "klipp": 1.4, "streamhaus": 1.4, "plauder": 0.3}, "virality": 1.2, "risk": 0.2, "engagement": 4,
+      "texts": ["Ein Akustik-Cover im Wohnzimmer. {likes} Likes und Gänsehaut-Kommentare.", "Du singst einen Klassiker neu. Die Kommentare wollen mehr.", "Eine eigene kleine Melodie. Jemand fragt, wo man sie kaufen kann."],
+      "viral": ["Dein Cover wird öfter gehört als das Original. Ein Label meldet sich.", "Ein Superstar teilt dein Cover: „Besser als meins.“"],
+      "flop": ["Ein schiefer Ton am Ende. Genau den zitieren alle.", "Die Plattform sperrt das Video wegen Urheberrechten."]}
+  ],
+  "brands": [
+    {"id": "bergquell", "name": "Bergquell Mineralwasser", "emoji": "💧", "category": "getraenke", "pay": 0.9, "years": [1, 3], "pitch": "Will dich mit einer Flasche in der Hand sehen. Erfrischend unkompliziert."},
+    {"id": "zackzack", "name": "Zackzack Energy", "emoji": "⚡", "category": "getraenke", "pay": 1.1, "years": [1, 2], "minAge": 16, "pitch": "Laut, bunt, koffeinhaltig. Zahlt gut für Action-Content."},
+    {"id": "lumen", "name": "Lumen Kosmetik", "emoji": "💄", "category": "beauty", "pay": 1.2, "years": [1, 3], "minImage": 45, "pitch": "Sucht ein Gesicht für die neue Pflegeserie."},
+    {"id": "federleicht", "name": "Federleicht Sneaker", "emoji": "👟", "category": "mode", "pay": 1.1, "years": [1, 3], "pitch": "Neue Schuhe zu jedem Outfit. Will Bilder in Bewegung."},
+    {"id": "nahtlos", "name": "Nahtlos Fashion", "emoji": "👗", "category": "mode", "pay": 1.0, "years": [1, 2], "pitch": "Kollektionen für jede Saison. Rabattcode inklusive."},
+    {"id": "tastenwerk", "name": "Tastenwerk Gaming", "emoji": "🎮", "category": "technik", "pay": 1.0, "years": [1, 3], "pitch": "Tastaturen, Headsets, Stühle. Perfekt für Streams."},
+    {"id": "pixelpizza", "name": "Pixel Pizza", "emoji": "🍕", "category": "essen", "pay": 0.8, "years": [1, 2], "pitch": "Lieferdienst mit eigenem Rabattcode für deine Community."},
+    {"id": "nordwind", "name": "Nordwind Reisen", "emoji": "✈️", "category": "reisen", "pay": 1.2, "years": [1, 2], "minFame": 30, "pitch": "Bezahlt Reisen gegen schöne Bilder. Klingt zu gut, ist aber echt."},
+    {"id": "gruenkraft", "name": "Grünkraft Ökostrom", "emoji": "🌱", "category": "energie", "pay": 0.9, "years": [2, 3], "minImage": 60, "pitch": "Will ein glaubwürdiges Gesicht für saubere Energie."},
+    {"id": "shakefit", "name": "ShakeFit Protein", "emoji": "🥤", "category": "fitness", "pay": 1.0, "years": [1, 2], "pitch": "Proteinpulver in zwölf Sorten. Vanille schmeckt sogar."},
+    {"id": "buecherwurm", "name": "Bücherwurm Hörbücher", "emoji": "📚", "category": "medien", "pay": 0.8, "years": [1, 3], "minImage": 55, "pitch": "Hörbuch-App mit Probemonat. Passt zu klugen Kanälen."},
+    {"id": "kuschelbox", "name": "Kuschelbox Tierbedarf", "emoji": "🐶", "category": "tiere", "pay": 0.8, "years": [1, 3], "pitch": "Futter und Spielzeug. Bonus, wenn ein Tier ins Bild läuft."},
+    {"id": "sparfuchs", "name": "Sparfuchs Bank", "emoji": "🏦", "category": "finanzen", "pay": 1.3, "years": [2, 3], "minFame": 45, "minImage": 65, "minAge": 18, "pitch": "Will Vertrauen. Und dich als Gesicht für das neue Girokonto."},
+    {"id": "glanzwerk", "name": "Glanzwerk Automobile", "emoji": "🚗", "category": "auto", "pay": 1.8, "years": [1, 3], "minFame": 60, "minImage": 60, "minAge": 18, "pitch": "Ein Werbespot für das neue Elektromodell. Mit Dienstwagen."},
+    {"id": "uhrwerk", "name": "Uhrwerk & Söhne", "emoji": "⌚", "category": "luxus", "pay": 2.2, "years": [2, 3], "minFame": 72, "minImage": 65, "minAge": 18, "pitch": "Uhren für Menschen, die nie auf die Uhr schauen müssen."},
+    {"id": "vitatee", "name": "VitaTee Detox", "emoji": "🍵", "category": "gesundheit", "pay": 1.8, "dubious": true, "years": [1, 2], "minAge": 16, "pitch": "„Entgiftet in drei Tagen.“ Medizinisch fragwürdig, aber die Gage stimmt."},
+    {"id": "glueckskasino", "name": "Glückskasino Online", "emoji": "🎰", "category": "gluecksspiel", "pay": 2.2, "dubious": true, "years": [1, 2], "minAge": 18, "pitch": "Online-Casino mit Bonus für deine Community. Nicht überall erlaubt."},
+    {"id": "froschmuenze", "name": "Froschmünze", "emoji": "🐸", "category": "krypto", "pay": 2.5, "dubious": true, "years": [1, 1], "minFame": 25, "minAge": 18, "pitch": "„Sag einfach, dass du investiert bist.“ Bezahlt wird in bar. Und in Froschmünzen."}
+  ],
+  "jobFame": {
+    "influencer": [8, 25, 45, 65],
+    "streaming": [5, 25, 45, 65],
+    "musik": [5, 20, 50, 80],
+    "schauspiel": [3, 20, 50, 82],
+    "profisport": [8, 30, 60, 78],
+    "esport": [5, 30, 55],
+    "comedy": [5, 30, 60],
+    "tv": [8, 45, 70],
+    "model": [10, 25, 50, 72],
+    "dj": [3, 18, 35, 66],
+    "autor": [3, 15, 48],
+    "politik": [8, 30, 42, 58],
+    "journalismus": [0, 5, 10, 28]
+  },
+  "flagFame": {
+    "sport_star": 55,
+    "sport_nationalteam": 45,
+    "sport_titel": 50,
+    "general": 35,
+    "orden_tapferkeit": 20,
+    "boersengang": 40,
+    "firmaVerkauftMillion": 20,
+    "lottogewinn": 12
+  },
+  "creatorJobs": ["influencer", "streaming"],
+  "moments": [
+    {
+      "id": "shitstorm", "emoji": "🔥", "title": "Shitstorm", "weight": 0.6, "when": {"minFollowers": 2000, "maxImage": 55},
+      "text": ["Dein Post auf {plattform} kocht hoch. Tausende Kommentare, ein Hashtag mit deinem Namen.", "Ein Satz von dir wird aus dem Zusammenhang gerissen. Auf {plattform} fordern alle eine Erklärung.", "Über Nacht ist dein Name ein Trend. Leider nicht im Guten."],
+      "options": [
+        {"label": "🙏 Ehrliche Entschuldigung", "check": {"stat": "smarts", "min": 45}, "ok": {"image": -3, "followersPct": -2, "engagement": 2, "scandal": true}, "fail": {"image": -10, "followersPct": -8, "scandal": true}, "reply": "Die Entschuldigung wirkt echt. Nach einer Woche ist es ruhig.", "replyFail": "„Eine Entschuldigung vom Praktikanten?“ Es wird schlimmer."},
+        {"label": "🙈 Abtauchen, bis es vorbei ist", "ok": {"image": -6, "followersPct": -6, "engagement": -8, "happiness": -4, "scandal": true}, "reply": "Drei Wochen offline. Dann interessiert sich niemand mehr dafür."},
+        {"label": "⚔️ Zurückschießen", "chance": 0.35, "ok": {"followersPct": 12, "image": -4, "fame": 3, "scandal": true}, "fail": {"image": -15, "followersPct": -12, "endDeal": "one", "happiness": -6, "scandal": true}, "reply": "Deine Fans stellen sich hinter dich. Die Gegenseite gibt auf.", "replyFail": "Es eskaliert. Ein Sponsor zieht sich zurück."},
+        {"label": "😂 Mit Humor nehmen", "check": {"stat": "happiness", "min": 60}, "ok": {"followersPct": 8, "image": 2, "scandal": true}, "fail": {"image": -8, "followersPct": -5, "scandal": true}, "reply": "Dein selbstironisches Video dreht die Stimmung komplett.", "replyFail": "Der Witz kommt als Verhöhnung an."},
+        {"label": "📣 PR-Beratung übernimmt", "adv": "pr", "chance": 0.55, "ok": {"image": -1, "scandal": true}, "fail": {"image": -5, "followersPct": -3, "scandal": true}, "reply": "Ein klares Statement zur richtigen Zeit. Die Sache verpufft.", "replyFail": "Auch die Profis können das nicht mehr ganz retten."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "alter_post", "emoji": "🗄️", "title": "Alter Post", "weight": 0.8, "when": {"minFame": 30, "minAge": 20},
+      "text": ["Jemand gräbt einen Post von dir aus, den du mit 15 geschrieben hast. Er ist … nicht gut gealtert.", "Ein Screenshot aus deinen Anfangstagen macht die Runde. Du erkennst dich kaum wieder."],
+      "options": [
+        {"label": "🙏 „Ich habe mich verändert.“", "check": {"stat": "smarts", "min": 50}, "ok": {"image": -2, "scandal": true}, "fail": {"image": -8, "followersPct": -5, "scandal": true}, "reply": "Die meisten glauben dir. Jeder hat mal Unsinn geschrieben.", "replyFail": "„Klingt auswendig gelernt“, schreiben die Leute."},
+        {"label": "🗑️ Alles Alte löschen", "ok": {"image": -5, "followersPct": -3, "scandal": true}, "reply": "Gelöscht. Die Screenshots bleiben trotzdem."},
+        {"label": "😂 Mit einem Video über dein früheres Ich kontern", "check": {"stat": "happiness", "min": 55}, "ok": {"followersPct": 10, "image": 3}, "fail": {"image": -6, "scandal": true}, "reply": "„Teenie-Ich gegen heutiges Ich“ wird ein Hit.", "replyFail": "Zu früh für Witze, finden die Leute."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "fake_aufgeflogen", "emoji": "🤖", "title": "Gekaufte Follower", "weight": 0, "when": {"fake": true},
+      "text": ["Ein Analyse-Tool zeigt: Ein großer Teil deiner Follower sind Bots. Die Presse hat es schon.", "Ein Journalist hat nachgezählt. Deine Follower kommen aus einem einzigen Rechenzentrum."],
+      "options": [
+        {"label": "🙋 Zugeben und aufräumen", "ok": {"fakeClear": true, "image": -6, "engagement": 6, "scandal": true}, "reply": "Ehrlich währt am längsten. Ein paar Fans rechnen es dir sogar an."},
+        {"label": "🤥 Alles abstreiten", "chance": 0.3, "ok": {"image": -1}, "fail": {"fakeClear": true, "image": -16, "endDeal": "all", "scandal": true}, "reply": "Die Geschichte verläuft im Sand. Glück gehabt.", "replyFail": "Die Beweise sind erdrückend. Alle Sponsoren springen ab."},
+        {"label": "📣 PR-Beratung übernimmt", "adv": "pr", "chance": 0.5, "ok": {"fakeClear": true, "image": -2}, "fail": {"fakeClear": true, "image": -9, "endDeal": "one", "scandal": true}, "reply": "„Ein Fehler meines alten Managements.“ Die Geschichte ist erzählt.", "replyFail": "Die Ausrede glaubt niemand."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "sponsor_skandal", "emoji": "⚠️", "title": "Ärger mit {marke}", "weight": 2.5, "when": {"dubiousDeal": true},
+      "text": ["Verbraucherschützer warnen vor {marke}. Und du hast Werbung dafür gemacht.", "Ein Fernsehbeitrag über {marke} zeigt dein Gesicht. Die Kommentare fragen, wie viel du bekommen hast."],
+      "options": [
+        {"label": "✂️ Vertrag sofort kündigen", "ok": {"endDeal": "dubious", "image": -2}, "reply": "Ein klarer Schnitt. Die meisten verzeihen es dir."},
+        {"label": "💰 Weitermachen, die Gage stimmt", "ok": {"money": 1, "image": -10, "scandal": true}, "reply": "Das Geld fließt. Dein Ruf leidet."},
+        {"label": "💚 Kündigen und die Gage spenden", "ok": {"endDeal": "dubious", "money": -1, "image": 5}, "reply": "Du spendest {betrag}. Die Leute sind beeindruckt."}
+      ],
+      "amount": {"min": 1500},
+      "defaultIndex": 0
+    },
+    {
+      "id": "paparazzi_strand", "emoji": "📸", "title": "Paparazzi am Strand", "weight": 1.2, "when": {"minFame": 55, "minAge": 18},
+      "text": ["Ein Fotograf hat dich im Urlaub am Strand erwischt. Die Bilder erscheinen morgen.", "Teleobjektiv aus 300 Metern: Ein Klatschblatt hat Fotos von dir in Badesachen."],
+      "options": [
+        {"label": "😎 Selbstbewusst selbst posten", "check": {"stat": "looks", "min": 55}, "ok": {"followersPct": 5, "image": 3, "happiness": 2}, "fail": {"happiness": -6, "image": -2}, "reply": "Du bist schneller als die Zeitung. Dein Post bekommt mehr Likes als ihr Artikel.", "replyFail": "Die Kommentare sind gemein. Das tut weh."},
+        {"label": "⚖️ Anwalt gegen das Blatt", "adv": "anwalt", "chance": 0.5, "ok": {"money": 1, "happiness": 3}, "fail": {"money": -0.3, "happiness": -2}, "reply": "Das Blatt zahlt {betrag} Schadensersatz.", "replyFail": "Das Gericht sieht „öffentliches Interesse“. Die Kosten bleiben an dir hängen."},
+        {"label": "🤷 Ignorieren", "ok": {"happiness": -3}, "reply": "Nach einer Woche erscheint das nächste Promi-Foto, und deins ist vergessen."}
+      ],
+      "amount": {"min": 4000},
+      "defaultIndex": 2
+    },
+    {
+      "id": "paparazzi_partner", "emoji": "💏", "title": "Wer ist das?", "weight": 1.4, "when": {"minFame": 45, "partner": true},
+      "text": ["Paparazzi fotografieren dich und {partner} beim Abendessen. Die Klatschpresse rätselt.", "„Neue Liebe?“ steht über einem verwackelten Foto von dir und {partner}."],
+      "options": [
+        {"label": "💑 Beziehung offiziell machen", "ok": {"followersPct": 6, "bond": 8, "fame": 2}, "reply": "Ein gemeinsames Foto, ein Herz. Die Leute sind entzückt, {partner} auch."},
+        {"label": "🙅 „Nur gute Freunde“", "ok": {"bond": -12, "image": -1}, "reply": "{partner} liest das in der Zeitung. Das Abendessen danach ist still."},
+        {"label": "🤐 Kein Kommentar", "ok": {"happiness": -2, "bond": 2}, "reply": "Die Spekulationen gehen weiter. {partner} findet das irgendwie romantisch."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "paparazzi_streit", "emoji": "📷", "title": "Aufdringlicher Fotograf", "weight": 1.2, "when": {"minFame": 60},
+      "text": ["Ein Paparazzo verfolgt dich seit Tagen. Heute steht er vor deiner Haustür und blitzt dir ins Gesicht.", "Ein Fotograf springt hinter einem Auto hervor, als du Brötchen holst. Schon wieder."],
+      "options": [
+        {"label": "👊 Die Kamera wegschlagen", "chance": 0.45, "ok": {"happiness": 3, "image": -3}, "fail": {"image": -12, "money": -1, "scandal": true}, "reply": "Er zieht ab. Niemand hat es gesehen.", "replyFail": "Ein anderer Fotograf hat alles im Bild. Du zahlst {betrag} Schmerzensgeld, und die Bilder sind überall."},
+        {"label": "👮 Ruhig bleiben, Polizei rufen", "ok": {"happiness": -2}, "reply": "Die Polizei spricht ein Annäherungsverbot aus. Für eine Weile ist Ruhe."},
+        {"label": "🕶️ Sicherheitsdienst engagieren", "ok": {"security": 1, "happiness": 2}, "reply": "Ab jetzt begleitet dich ein Bodyguard. Die Fotografen halten Abstand."}
+      ],
+      "amount": {"min": 3000},
+      "defaultIndex": 1
+    },
+    {
+      "id": "stalker", "emoji": "✉️", "title": "Unheimliche Briefe", "weight": 0.8, "when": {"minFame": 60, "maxSecurity": 0},
+      "text": ["Seit Wochen bekommst du Briefe. Jemand weiß, wo du wohnst, und was du gestern gegessen hast.", "Ein Fan steht nachts vor deinem Fenster. Zum dritten Mal diese Woche."],
+      "options": [
+        {"label": "🕶️ Bodyguard engagieren", "ok": {"security": 1}, "reply": "Ab jetzt ist immer jemand an deiner Seite. Du schläfst wieder ruhiger."},
+        {"label": "👮 Zur Polizei", "chance": 0.65, "ok": {"happiness": -2}, "fail": {"health": -8, "happiness": -10}, "reply": "Die Person wird gefunden und bekommt ein Kontaktverbot.", "replyFail": "Die Polizei kann nichts tun. Eines Abends steht die Person vor dir. Es geht glimpflich aus, aber der Schreck sitzt."},
+        {"label": "🏨 Eine Weile ins Hotel", "ok": {"money": -1, "happiness": -3}, "reply": "Ein paar Wochen Hotel für {betrag}. Danach scheint die Sache vorbei."}
+      ],
+      "amount": {"min": 4000},
+      "defaultIndex": 1
+    },
+    {
+      "id": "talkshow", "emoji": "🎙️", "title": "Einladung in die Talkshow", "weight": 1.4, "when": {"minFame": 35},
+      "text": ["Eine große Talkshow lädt dich ein. Live, zur besten Sendezeit.", "„Wir würden Sie gern in der Sendung haben.“ Die Moderatorin ist berühmt für fiese Fragen."],
+      "options": [
+        {"label": "🧠 Zusagen und gut vorbereiten", "check": {"stat": "smarts", "min": 50}, "ok": {"fame": 4, "followersPct": 10, "image": 4}, "fail": {"followersPct": 3, "image": -6}, "reply": "Klug, witzig, sympathisch. Am nächsten Tag zitieren dich alle.", "replyFail": "Bei der dritten Frage fällt dir nichts mehr ein. Der Clip davon geht um."},
+        {"label": "😂 Zusagen und frei Schnauze", "check": {"stat": "happiness", "min": 55}, "ok": {"fame": 3, "followersPct": 12, "image": 1}, "fail": {"followersPct": 4, "image": -5}, "reply": "Das Publikum lacht Tränen. Du bist der Star des Abends.", "replyFail": "Ein Witz geht daneben. Das ganze Studio ist still."},
+        {"label": "📣 Mit PR-Beratung vorbereiten", "adv": "pr", "chance": 0.6, "ok": {"fame": 4, "followersPct": 10, "image": 6}, "fail": {"followersPct": 4}, "reply": "Jede Antwort sitzt. Ein Auftritt wie aus dem Lehrbuch.", "replyFail": "Solide, aber ein bisschen glatt."},
+        {"label": "🙅 Absagen", "ok": {}, "reply": "Lieber nicht. Die Sendung lädt jemand anderen ein."}
+      ],
+      "defaultIndex": 3
+    },
+    {
+      "id": "reality", "emoji": "🏝️", "title": "Reality-Show „Inselkoller“", "weight": 1.1, "when": {"minFame": 30, "maxFame": 75, "minAge": 18},
+      "text": ["Die Show „Inselkoller“ will dich für drei Wochen auf eine einsame Insel. Mit Kameras, Mutproben und acht anderen Promis. Gage: {betrag}.", "„Inselkoller“ ruft an: Drei Wochen Hängematte, Lagerfeuer und Streit vor laufender Kamera. Gage: {betrag}."],
+      "options": [
+        {"label": "🏝️ Zusagen", "chance": 0.5, "ok": {"money": 1, "followersPct": 20, "fame": 6, "image": 3, "happiness": -2}, "fail": {"money": 1, "followersPct": 10, "fame": 4, "image": -10, "happiness": -8}, "reply": "Du wirst Publikumsliebling. Das ganze Land hat mit dir mitgefiebert.", "replyFail": "Der Schnitt macht dich zur Zicke der Staffel. Das Geld ist trotzdem da."},
+        {"label": "💰 Mehr Geld verlangen", "chance": 0.4, "ok": {"money": 1.6, "followersPct": 18, "fame": 5, "happiness": -3}, "fail": {}, "reply": "Sie zahlen mehr. Und du machst eine gute Figur.", "replyFail": "Sie nehmen lieber jemand Günstigeren."},
+        {"label": "🙅 Absagen", "ok": {"image": 1}, "reply": "Deine Würde bleibt zu Hause. Die Gage auch."}
+      ],
+      "amount": {"min": 8000},
+      "defaultIndex": 2
+    },
+    {
+      "id": "autobiografie", "emoji": "📖", "title": "Buchvertrag", "weight": 0.9, "when": {"minFame": 50, "minAge": 25},
+      "text": ["Ein Verlag will deine Lebensgeschichte. Vorschuss: {betrag}.", "„Ihre Geschichte muss erzählt werden!“ Der Verlag bietet {betrag} Vorschuss für deine Biografie."],
+      "options": [
+        {"label": "✍️ Selbst schreiben", "check": {"stat": "smarts", "min": 60}, "ok": {"money": 1.5, "image": 5, "fame": 2}, "fail": {"money": 0.6, "image": -2}, "reply": "Ein Bestseller! Die Kritik lobt die Ehrlichkeit.", "replyFail": "Das Buch erscheint, liegt aber bald im Grabbeltisch."},
+        {"label": "👻 Mit Ghostwriter", "ok": {"money": 0.8, "image": 1}, "reply": "Ein ordentliches Buch. Du hast es sogar gelesen."},
+        {"label": "🙅 Ablehnen", "ok": {}, "reply": "Manches bleibt besser privat."}
+      ],
+      "amount": {"min": 5000},
+      "defaultIndex": 2
+    },
+    {
+      "id": "merch", "emoji": "👕", "title": "Eigenes Merch", "weight": 1.1, "when": {"minFame": 30, "minAge": 16},
+      "text": ["Deine Community will Merch. Ein Hersteller bietet eine Kollektion an, du müsstest {betrag} vorstrecken.", "Hoodies mit deinem Spruch? Die Druckerei braucht {betrag} Vorkasse."],
+      "options": [
+        {"label": "👕 Große Kollektion", "chance": 0.55, "ok": {"money": 2.2, "engagement": 5}, "fail": {"money": -1, "image": -2}, "reply": "Ausverkauft in zwei Stunden! Es bleibt ein schöner Gewinn.", "replyFail": "Kartons voller Hoodies im Keller. Das Geld ist weg."},
+        {"label": "📝 Nur auf Vorbestellung", "ok": {"money": 0.5, "engagement": 2}, "reply": "Kein Risiko, kleiner Gewinn. Die Fans freuen sich."},
+        {"label": "🙅 Kein Merch", "ok": {}, "reply": "Vielleicht später."}
+      ],
+      "amount": {"min": 2000},
+      "defaultIndex": 2
+    },
+    {
+      "id": "preis", "emoji": "🏆", "title": "Nominiert!", "weight": 1.0, "when": {"minFame": 40},
+      "text": ["Du bist für den Preis „Gesicht des Jahres“ nominiert. Die Gala ist nächste Woche.", "Nominierung beim großen Medienpreis. Kategorie: „Beste Unterhaltung“."],
+      "options": [
+        {"label": "✨ Hingehen und hoffen", "chance": 0.35, "ok": {"award": true, "fame": 6, "happiness": 8, "followersPct": 8}, "fail": {"happiness": -2, "followersPct": 2}, "reply": "Dein Name wird genannt! Du stolperst fast auf dem Weg zur Bühne.", "replyFail": "Jemand anderes gewinnt. Du klatschst tapfer."},
+        {"label": "📝 Mit vorbereiteter Rede", "check": {"stat": "smarts", "min": 55}, "ok": {"award": true, "fame": 5, "image": 4, "happiness": 6}, "fail": {"followersPct": 4, "image": -3}, "reply": "Du gewinnst, und deine Rede rührt den ganzen Saal.", "replyFail": "Du gewinnst nicht, liest aber trotzdem aus Versehen die Rede vor."},
+        {"label": "🛋️ Nicht hingehen", "ok": {}, "reply": "Gewonnen hat jemand, der da war."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "fan_treffen", "emoji": "🤗", "title": "Fan-Treffen", "weight": 1.3, "when": {"minFame": 25},
+      "text": ["Fans wollen dich auf einer Convention treffen. Hunderte haben sich schon angemeldet.", "Ein Meet & Greet in deiner Heimatstadt. Die Schlange reicht bis zum Bahnhof."],
+      "options": [
+        {"label": "🤗 Hingehen, für alle Zeit nehmen", "ok": {"happiness": 5, "engagement": 8, "health": -1}, "reply": "Sechs Stunden Selfies und Umarmungen. Du gehst glücklich nach Hause."},
+        {"label": "🎫 VIP-Tickets verkaufen", "ok": {"money": 1, "engagement": -6, "image": -2}, "reply": "{betrag} Einnahmen. Ein paar Fans finden die Preise frech."},
+        {"label": "🙅 Absagen", "ok": {"engagement": -3}, "reply": "Die Fans sind enttäuscht, aber verständnisvoll."}
+      ],
+      "amount": {"min": 1000},
+      "defaultIndex": 2
+    },
+    {
+      "id": "eigene_marke", "emoji": "🧴", "title": "Eigene Marke", "weight": 0.8, "when": {"minFame": 55, "minAge": 20},
+      "text": ["Ein Investor will mit dir eine eigene Marke gründen. Du gibst dein Gesicht, er das Geld. Geschätzter Gewinn: {betrag}.", "Eine eigene Pflegeserie unter deinem Namen? Ein Konzern bietet eine Gewinnbeteiligung."],
+      "options": [
+        {"label": "🚀 Einsteigen", "chance": 0.45, "ok": {"money": 3, "image": 3, "fame": 2}, "fail": {"image": -5}, "reply": "Die Marke schlägt ein. Deine Beteiligung zahlt sich aus.", "replyFail": "Das Produkt floppt. Die Kritiken sind gnadenlos, und dein Name steht drauf."},
+        {"label": "📈 Nur Lizenz, kein Risiko", "ok": {"money": 0.6}, "reply": "Ein fester Betrag für deinen Namen. Solide."},
+        {"label": "🙅 Ablehnen", "ok": {}, "reply": "Du bleibst lieber unabhängig."}
+      ],
+      "amount": {"min": 10000},
+      "defaultIndex": 2
+    },
+    {
+      "id": "geruecht", "emoji": "🗞️", "title": "Klatschpresse", "weight": 1.2, "when": {"minFame": 45},
+      "text": ["Ein Klatschblatt behauptet, du hättest heimlich in Las Vegas geheiratet.", "„Exklusiv: Das Doppelleben von {name}!“ Nichts davon stimmt.", "Eine Zeitung schreibt, du seist pleite. Dein Kontostand sagt etwas anderes."],
+      "options": [
+        {"label": "😂 Darüber lachen und posten", "check": {"stat": "happiness", "min": 50}, "ok": {"followersPct": 4, "image": 2}, "fail": {"image": -3}, "reply": "Deine Antwort ist witziger als der Artikel. Die Zeitung steht blöd da.", "replyFail": "Die Leute fragen sich, ob doch etwas dran ist."},
+        {"label": "⚖️ Anwalt auf Gegendarstellung", "adv": "anwalt", "chance": 0.6, "ok": {"money": 1, "image": 3}, "fail": {"money": -0.3}, "reply": "Gegendarstellung auf Seite eins und {betrag} Schadensersatz.", "replyFail": "Das Verfahren zieht sich und kostet."},
+        {"label": "🤷 Ignorieren", "ok": {"image": -2}, "reply": "Die Geschichte verschwindet. Ein bisschen bleibt hängen."}
+      ],
+      "amount": {"min": 5000},
+      "defaultIndex": 2
+    },
+    {
+      "id": "ki_fake", "emoji": "🤖", "title": "Gefälschtes Video", "weight": 0.7, "when": {"minFame": 50},
+      "text": ["Ein KI-Video zeigt dich, wie du Dinge sagst, die du nie gesagt hast. Es wird tausendfach geteilt.", "Jemand hat deine Stimme nachgebaut. In einem Fake-Video wirbst du für Wunderpillen."],
+      "options": [
+        {"label": "🎥 Aufklärungsvideo drehen", "check": {"stat": "smarts", "min": 50}, "ok": {"image": 3, "followersPct": 5}, "fail": {"image": -5}, "reply": "Du zeigst, woran man Fakes erkennt. Lehrreich und viral.", "replyFail": "Das Fake verbreitet sich schneller als deine Richtigstellung."},
+        {"label": "⚖️ Anwalt einschalten", "adv": "anwalt", "chance": 0.7, "ok": {"image": 2}, "fail": {"image": -3}, "reply": "Die Plattformen löschen das Video. Der Urheber bekommt Post vom Gericht.", "replyFail": "Gelöscht, wieder hochgeladen, gelöscht, wieder hochgeladen …"},
+        {"label": "🤷 Ignorieren", "ok": {"image": -6}, "reply": "Einige glauben das Video bis heute."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "collab_anfrage", "emoji": "🤝", "title": "Collab-Anfrage", "weight": 1.3, "when": {"minFollowers": 5000},
+      "text": ["Ein deutlich größerer Kanal schlägt ein gemeinsames Video vor.", "Eine bekannte Creatorin schreibt dir: „Lust auf ein Projekt zusammen?“"],
+      "options": [
+        {"label": "🤝 Zusagen", "chance": 0.65, "ok": {"followersPct": 25, "happiness": 3}, "fail": {"followersPct": 4, "happiness": -3}, "reply": "Die Collab ist ein Volltreffer. Eure Communitys verschmelzen.", "replyFail": "Ihr streitet beim Dreh. Das Video ist eher peinlich."},
+        {"label": "🙅 Ablehnen", "ok": {}, "reply": "Du bleibst bei deinem eigenen Ding."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "hass", "emoji": "😡", "title": "Hass im Netz", "weight": 1.0, "when": {"minFame": 20},
+      "text": ["Unter jedem Post stehen Hasskommentare. Es nagt an dir.", "Ein anonymer Account kommentiert seit Monaten jeden deiner Beiträge. Immer gemeiner."],
+      "options": [
+        {"label": "🧘 Eine Pause machen", "ok": {"detox": true, "happiness": 4, "followersPct": -4}, "reply": "Ein Jahr Social-Media-Pause. Du merkst, wie gut dir das tut."},
+        {"label": "👮 Anzeige erstatten", "chance": 0.45, "ok": {"image": 3, "happiness": 5}, "fail": {"happiness": -3}, "reply": "Der Account wird ermittelt. Plötzlich ist es still.", "replyFail": "Das Verfahren wird eingestellt. Der Hass geht weiter."},
+        {"label": "💪 Weitermachen", "ok": {"happiness": -6, "health": -2}, "reply": "Du liest die Kommentare nicht mehr. Meistens."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "eltern_account", "emoji": "👀", "title": "Eltern entdecken deinen Account", "weight": 1.5, "when": {"minAge": 13, "maxAge": 16, "minFollowers": 30},
+      "text": ["Deine Eltern haben deinen Account gefunden. Und alles gelesen.", "Beim Abendessen zeigt dir deine Mutter wortlos ihr Handy. Darauf: dein letztes Video."],
+      "options": [
+        {"label": "🗣️ Ruhig erklären, was du da machst", "check": {"stat": "smarts", "min": 45}, "ok": {"happiness": 2}, "fail": {"detox": true, "happiness": -4}, "reply": "Sie sind fast ein bisschen stolz. Nur die Bildschirmzeit wird begrenzt.", "replyFail": "Handyverbot. Ein Jahr lang wird nicht gepostet."},
+        {"label": "🔒 Account auf privat stellen", "ok": {"followersPct": -10, "happiness": -1}, "reply": "Privat. Ein paar Follower verlierst du dabei."},
+        {"label": "😅 „Folgt mir doch einfach!“", "ok": {"happiness": -2, "image": 2, "engagement": 2}, "reply": "Jetzt kommentiert deine Mutter jedes Video mit „Toll gemacht, Schatz!“."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "klassenchat", "emoji": "🏫", "title": "Peinliches Video", "weight": 1.5, "when": {"minAge": 13, "maxAge": 17},
+      "text": ["Jemand aus deiner Klasse teilt ein peinliches Video von dir. Die ganze Schule hat es gesehen.", "Im Sportunterricht bist du gestolpert. Leider hat jemand gefilmt."],
+      "options": [
+        {"label": "😂 Selbst neu posten, mit Humor", "check": {"stat": "happiness", "min": 50}, "ok": {"followersPct": 15, "fame": 2, "happiness": 3}, "fail": {"happiness": -6}, "reply": "Dein Remix ist lustiger als das Original. Plötzlich bist du der Star der Schule.", "replyFail": "Jetzt gibt es zwei peinliche Videos."},
+        {"label": "🧑‍🏫 Eine Lehrkraft einschalten", "ok": {"happiness": -1}, "reply": "Das Video wird gelöscht, und es gibt ein ernstes Gespräch für die anderen."},
+        {"label": "🤐 Ignorieren", "ok": {"happiness": -3}, "reply": "Nach zwei Wochen redet niemand mehr darüber."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "management", "emoji": "📇", "title": "Management-Angebot", "weight": 1.2, "when": {"minFame": 30, "minAge": 16, "managed": false},
+      "text": ["Eine Agentur will dich unter Vertrag nehmen. Bessere Deals, mehr Angebote, dafür nimmt sie 20 % deiner Werbeeinnahmen.", "„Mit uns spielst du in einer anderen Liga.“ Eine Talentagentur bietet dir einen Vertrag an."],
+      "options": [
+        {"label": "✍️ Unterschreiben", "ok": {"management": true}, "reply": "Ab jetzt verhandelt jemand für dich. Die Angebote werden größer."},
+        {"label": "🙅 Lieber selbstständig bleiben", "ok": {}, "reply": "Du behältst alles, machst aber auch alles selbst."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "promi_party", "emoji": "🥂", "title": "Promi-Party", "weight": 1.0, "when": {"minFame": 45, "minAge": 18},
+      "text": ["Du bist auf einer Party voller Promis. Jemand bietet dir etwas an, das garantiert nicht legal ist.", "Afterparty in einer Villa. Auf dem Glastisch liegt ein weißes Pulver, und alle tun so, als wäre das normal."],
+      "options": [
+        {"label": "🙅 Ablehnen und weiterfeiern", "ok": {"happiness": 3, "image": 1}, "reply": "Du tanzt bis morgens, ganz ohne Hilfe."},
+        {"label": "😵 Mitmachen", "chance": 0.5, "ok": {"happiness": 4, "sucht": 1, "health": -3}, "fail": {"image": -14, "health": -6, "sucht": 1, "scandal": true}, "reply": "Die Nacht ist endlos. Niemand hat Fotos gemacht. Diesmal.", "replyFail": "Am nächsten Morgen sind die Fotos überall."},
+        {"label": "🚪 Früh nach Hause", "ok": {"health": 1}, "reply": "Ausgeschlafen am nächsten Tag. Du hast nichts verpasst."}
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "botschafter", "emoji": "🎗️", "title": "Botschafter/in gesucht", "weight": 1.0, "when": {"minFame": 40, "minAge": 18},
+      "text": ["Eine Kinderhilfsorganisation fragt, ob du ihr Gesicht wirst.", "Eine Stiftung gegen Einsamkeit im Alter sucht ein bekanntes Gesicht."],
+      "options": [
+        {"label": "🎗️ Zusagen", "ok": {"image": 8, "happiness": 4}, "reply": "Du besuchst Projekte und erzählst davon. Es fühlt sich sinnvoll an."},
+        {"label": "💚 Zusagen und selbst groß spenden", "ok": {"money": -1, "image": 12, "fame": 2, "happiness": 6}, "reply": "Du spendest {betrag}. Die Organisation kann ein neues Projekt starten."},
+        {"label": "🙅 Absagen", "ok": {}, "reply": "Gerade passt es nicht."}
+      ],
+      "amount": {"min": 3000},
+      "defaultIndex": 2
+    },
+    {
+      "id": "gastrolle", "emoji": "🎞️", "title": "Gastrolle im Kino", "weight": 0.8, "when": {"minFame": 55},
+      "text": ["Ein Kinofilm will dich für eine Gastrolle. Drei Drehtage, Gage: {betrag}.", "Eine Serie fragt nach einem Cameo-Auftritt. Gage: {betrag}."],
+      "options": [
+        {"label": "🎬 Zusagen", "check": {"stat": "looks", "min": 50}, "ok": {"money": 1, "fame": 4, "image": 2}, "fail": {"money": 1, "image": -4}, "reply": "Dein Auftritt ist kurz, aber legendär.", "replyFail": "Die Kritiken nennen deinen Auftritt „hölzern“. Die Gage ist trotzdem da."},
+        {"label": "🙅 Absagen", "ok": {}, "reply": "Schauspielerei ist nichts für dich."}
+      ],
+      "amount": {"min": 6000},
+      "defaultIndex": 1
+    },
+    {
+      "id": "kinder_presse", "emoji": "🧒", "title": "Fotos von deinen Kindern", "weight": 1.0, "when": {"minFame": 55, "kids": true},
+      "text": ["Die Presse fotografiert deine Kinder auf dem Schulweg.", "Ein Magazin druckt Fotos von deinem Kind auf dem Spielplatz."],
+      "options": [
+        {"label": "⚖️ Anwalt einschalten", "adv": "anwalt", "chance": 0.75, "ok": {"money": 1, "happiness": 3}, "fail": {"happiness": -3}, "reply": "Das Magazin muss die Fotos zurückziehen und {betrag} zahlen.", "replyFail": "Die Fotos bleiben im Netz."},
+        {"label": "📣 Öffentlich um Rücksicht bitten", "check": {"stat": "smarts", "min": 45}, "ok": {"image": 5, "happiness": 2}, "fail": {"image": -1, "happiness": -3}, "reply": "Viele Medien verpixeln ab jetzt die Gesichter. Respekt.", "replyFail": "Die Bitte wird zur nächsten Schlagzeile."},
+        {"label": "😔 Hinnehmen", "ok": {"happiness": -4}, "reply": "Es ist der Preis des Ruhms. Er fühlt sich zu hoch an."}
+      ],
+      "amount": {"min": 5000},
+      "defaultIndex": 2
+    },
+    {
+      "id": "comeback", "emoji": "📺", "title": "Was macht eigentlich …?", "weight": 2.0, "when": {"maxFame": 40, "minPeakFame": 55},
+      "text": ["Eine Sendung will zeigen, was aus dir geworden ist. „Was macht eigentlich {name}?“", "Ein Retro-Magazin will eine Geschichte über deine großen Jahre machen."],
+      "options": [
+        {"label": "🔥 Comeback starten", "check": {"stat": "happiness", "min": 50}, "ok": {"fame": 10, "followersPct": 25, "happiness": 6}, "fail": {"fame": 3, "happiness": -4}, "reply": "Das Land erinnert sich, und liebt dich wieder.", "replyFail": "Ein paar Leute erinnern sich. Das war es."},
+        {"label": "🛋️ Ruhiges Leben genießen", "ok": {"happiness": 2}, "reply": "Du lehnst freundlich ab. Ruhm war gestern."}
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "doku", "emoji": "🎥", "title": "Doku über dein Leben", "weight": 0.6, "when": {"minFame": 65, "minAge": 25},
+      "text": ["Ein Streamingdienst will eine Doku über dein Leben drehen. Ein Jahr lang Kameras überall. Gage: {betrag}.", "„Die ganze Wahrheit über {name}“: eine Doku in sechs Folgen. Gage: {betrag}."],
+      "options": [
+        {"label": "🎥 Alles zeigen", "chance": 0.5, "ok": {"money": 1.4, "fame": 5, "image": 5, "happiness": -3}, "fail": {"money": 1.4, "fame": 3, "image": -8, "happiness": -6, "scandal": true}, "reply": "Die Doku zeigt dich ehrlich und nahbar. Ein Erfolg.", "replyFail": "Der Schnitt ist gnadenlos. Das ganze Land lacht über deine schlechtesten Momente."},
+        {"label": "✂️ Nur mit Mitspracherecht", "ok": {"money": 0.7, "fame": 2, "image": 1}, "reply": "Eine schöne, etwas brave Doku."},
+        {"label": "🙅 Absagen", "ok": {}, "reply": "Dein Privatleben bleibt privat."}
+      ],
+      "amount": {"min": 15000},
+      "defaultIndex": 2
+    },
+    {
+      "id": "creator_burnout", "emoji": "🫠", "title": "Ausgebrannt", "weight": 1.0, "when": {"creatorJob": true},
+      "text": ["Jeden Tag Content, jeden Tag Zahlen. Du bist erschöpft, aber der Algorithmus schläft nie.", "Du hast seit Monaten keinen freien Tag gehabt. Die Kamera fühlt sich schwer an."],
+      "options": [
+        {"label": "🧘 Ehrlich sagen, dass du Pause brauchst", "ok": {"detox": true, "happiness": 8, "health": 3, "engagement": 4, "image": 3}, "reply": "Deine Community schickt nur gute Wünsche. Nach der Pause bist du wieder da."},
+        {"label": "☕ Durchziehen", "ok": {"happiness": -6, "health": -4, "jobPerformance": 3}, "reply": "Die Zahlen stimmen. Du nicht."}
+      ],
+      "defaultIndex": 1
+    }
+  ],
+  "convicted": {
+    "id": "schlagzeile", "emoji": "🚨", "title": "Schlagzeile",
+    "text": ["Deine Verurteilung ist überall in den Nachrichten. „Absturz eines Stars“, titelt ein Blatt.", "Polizeifotos von dir machen die Runde. Deine Follower diskutieren über nichts anderes."],
+    "options": [
+      {"label": "🙏 Öffentlich Reue zeigen", "check": {"stat": "smarts", "min": 45}, "ok": {"image": -6, "followersPct": -5, "scandal": true}, "fail": {"image": -14, "followersPct": -12, "endDeal": "all", "scandal": true}, "reply": "Deine Worte wirken ehrlich. Viele geben dir eine zweite Chance.", "replyFail": "Niemand glaubt dir. Alle Sponsoren springen ab."},
+      {"label": "😈 Das Image vom wilden Star pflegen", "chance": 0.4, "ok": {"followersPct": 15, "fame": 4, "image": -12, "endDeal": "all", "scandal": true}, "fail": {"image": -18, "followersPct": -10, "endDeal": "all", "scandal": true}, "reply": "Ein Teil des Netzes feiert dich. Die Marken nicht.", "replyFail": "Das kommt ganz schlecht an."},
+      {"label": "📣 PR-Beratung übernimmt", "adv": "pr", "chance": 0.55, "ok": {"image": -4, "scandal": true}, "fail": {"image": -10, "endDeal": "one", "scandal": true}, "reply": "Krisenkommunikation vom Feinsten. Der Schaden hält sich in Grenzen.", "replyFail": "Gegen diese Bilder kommt auch keine Agentur an."}
+    ],
+    "defaultIndex": 0
+  }
+}
