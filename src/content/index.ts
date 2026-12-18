@@ -20,6 +20,7 @@ import businessRaw from './de/business.json';
 import businessEventsRaw from './de/events-business.json';
 import politicsRaw from './de/politics.json';
 import { localize } from '../i18n';
+import './meta';
 
 const events = localize(eventsRaw);
 const jobEvents = localize(jobEventsRaw);

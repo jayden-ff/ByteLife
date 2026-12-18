@@ -36,6 +36,7 @@ import {
   FAME,
 } from '..';
 import { fameScore } from '../hooks';
+import { trackAchievements } from '../../meta';
 import { citiesOf } from '../../world';
 
 const content = lifeContent;
@@ -291,3 +292,23 @@ describe('Ruhm: ein ganzes Leben', () => {
     expect(f.peakFollowers).toBeGreaterThan(1000);
   }, 30_000);
 });
+
+describe('Ruhm: Erfolge', () => {
+  it('Ruhm-Erfolge werden über die eigenen Metriken freigeschaltet', () => {
+    let s = person();
+    for (const id of ['pixly', 'klipp', 'streamhaus', 'plauder']) s = openAccount(s, id).state;
+    const first = trackAchievements(s, content);
+    expect(first).toContain('auf_sendung');
+    expect(first).toContain('ueberall_zuhause');
+    expect(first).not.toContain('gekaufte_liebe');
+    const f = fame(s);
+    f.fakeBought = 20_000;
+    f.viral = 10;
+    f.accounts.klipp.followers = 2_000_000;
+    refreshFame(s, f);
+    const second = trackAchievements(s, content);
+    expect(second).toEqual(expect.arrayContaining(['gekaufte_liebe', 'algorithmus_liebling', 'millionenpublikum', 'promi']));
+    expect(second).not.toContain('kinderstar');
+  });
+});
+

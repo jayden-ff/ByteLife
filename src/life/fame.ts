@@ -41,6 +41,7 @@ import {
   type PostDef,
 } from './fame-state';
 import { tr } from '../i18n';
+import { registerMetric } from '../meta/registry';
 
 export * from './fame-state';
 export * from './fame-moments';
@@ -882,3 +883,14 @@ registerSceneExtras((state, sc): SceneChoiceDef[] => {
   }
   return [];
 });
+
+// Zahlen für Erfolge und Challenges (src/content/de/achievements-ruhm.json).
+registerMetric('famePosts', (c) => peekFame(c.state)?.posts ?? 0);
+registerMetric('fameViral', (c) => peekFame(c.state)?.viral ?? 0);
+registerMetric('fameScandals', (c) => peekFame(c.state)?.scandals ?? 0);
+registerMetric('fameDeals', (c) => peekFame(c.state)?.dealsTotal ?? 0);
+registerMetric('fameAccounts', (c) => Object.keys(peekFame(c.state)?.accounts ?? {}).length);
+registerMetric('fameFakeBought', (c) => peekFame(c.state)?.fakeBought ?? 0);
+registerMetric('famePeak', (c) => Math.round(peekFame(c.state)?.peakFame ?? 0), 'stat');
+registerMetric('fameNow', (c) => Math.round(peekFame(c.state)?.fame ?? 0), 'stat');
+
