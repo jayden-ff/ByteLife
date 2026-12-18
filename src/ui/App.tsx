@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
 import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView, happinessFactors, contentment } from '../life';
@@ -19,6 +19,9 @@ import { LifeLog } from './components/LifeLog';
 import { LifeSummaryView } from './components/LifeSummaryView';
 import { StatPanel } from './components/StatPanel';
 import { MoneyFlowCard } from './components/MoneyFlowCard';
+import { AchievementsSheet } from './components/meta/AchievementsSheet';
+import { MetaToasts } from './components/meta/MetaToasts';
+import { TrophyButton } from './components/meta/TrophyButton';
 import { tr } from '../i18n';
 
 /** App-Hülle: Kopfzeile, Figur mit Lebensüberblick, Lebenslauf, Aktionsleiste. */
@@ -26,17 +29,37 @@ export function App() {
   // Sprache gilt für die ganze Sitzung (siehe src/i18n); ein Wechsel lädt die Seite neu.
   const t = useMemo(() => createTranslator(getLocale()), []);
   const game = useGame();
-  if (game.creating) {
-    return (
-      <TranslateContext.Provider value={t}>
-        <CharacterCreator onCreate={game.create} />
-      </TranslateContext.Provider>
-    );
-  }
-  return <GameView game={game} t={t} />;
+  const [metaOpen, setMetaOpen] = useState(false);
+  // Erfolge, Challenges und Sammlung: von überall über 🏆 in der Kopfzeile erreichbar, auch vor dem ersten Leben.
+  const trophy = (
+    <TrophyButton
+      unseen={game.unseen}
+      onClick={() => {
+        setMetaOpen(true);
+        game.markSeen();
+      }}
+    />
+  );
+  return (
+    <TranslateContext.Provider value={t}>
+      {game.creating ? <CharacterCreator onCreate={game.create} trophy={trophy} /> : <GameView game={game} t={t} trophy={trophy} />}
+      <MetaToasts events={game.metaEvents} onDone={game.dismissMetaEvent} />
+      {metaOpen && (
+        <AchievementsSheet
+          state={game.creating ? null : game.state}
+          content={game.content}
+          collection={game.collection}
+          onClose={() => {
+            setMetaOpen(false);
+            game.markSeen();
+          }}
+        />
+      )}
+    </TranslateContext.Provider>
+  );
 }
 
-function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType<typeof createTranslator> }) {
+function GameView({ game, t, trophy }: { game: ReturnType<typeof useGame>; t: ReturnType<typeof createTranslator>; trophy: ReactNode }) {
   const [activitiesOpen, setActivitiesOpen] = useState(false);
   const [heirOpen, setHeirOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -72,6 +95,7 @@ function GameView({ game, t }: { game: ReturnType<typeof useGame>; t: ReturnType
             <button type="button" className="btn btn-ghost" onClick={handleRestart}>
               {t('action.newLife')}
             </button>
+            {trophy}
             <button type="button" className="btn btn-ghost btn-icon" onClick={() => setSettingsOpen(true)} aria-label={tr`Einstellungen`}>
               ⚙️
             </button>

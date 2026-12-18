@@ -6,7 +6,6 @@ import { createCharacter } from './character';
 import { applyToUniversity, educationOptions, educationYear, fieldOptions, skipEducation, startEducation, universityOptions, vocationOptions } from './education';
 import { recordHistory } from './history';
 import { addPerson, people, personAge, playerGender, type FamilyWealth, type Gender, type PeopleData, type Person } from './people';
-import { ACHIEVEMENTS } from './summary';
 import { businessEstate, inheritBusiness } from './business-year';
 import type { LifeContent, LifeData } from './types';
 import { formatMoney, life, log, setFlag, withRng } from './util';
@@ -404,7 +403,8 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
     partner: other ? `${other.firstName} ${other.lastName}` : undefined,
     prison: (parentLife.vars?.haftGesamt ?? 0) > 0,
     wealth: people(state).wealth,
-    achievements: ACHIEVEMENTS.filter((a) => a.check(state, parentLife)).length,
+    // Erfolge zählt das Meta-Modul (src/meta) in state.extra.achievements.
+    achievements: Object.keys((state.extra.achievements as { unlocked?: Record<string, number> } | undefined)?.unlocked ?? {}).length,
     children: kids.map((k) => ({ name: k.firstName, gender: k.gender, alive: k.alive, ...(k.id === heirId ? { heir: true } : {}) })),
     inheritedEur: dyn.lastInheritedEur ?? 0,
     taxEur: dyn.lastTaxEur ?? 0,

@@ -99,6 +99,8 @@ export interface JusticeStats {
   paroles: number;
   /** Beute gesamt und eingezogen (Landeswährung). */
   loot?: number;
+  /** Begangene Taten je Art (Id → Anzahl), für Erfolge und das Sammelalbum. */
+  kinds?: Record<string, number>;
   confiscated?: number;
 }
 
