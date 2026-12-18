@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { randomSeed } from '../../core';
 import { EYE_COLORS, randomCharacterOptions, type CharacterOptions } from '../../life';
 import { WORLD, CITY_SIZE_LABEL, citiesOf, citySize, type Appearance, type Gender, type HairColor, type SkinTone } from '../../world';
@@ -41,7 +41,7 @@ const COUNTRY_GROUPS = (() => {
 type Draft = ReturnType<typeof randomCharacterOptions>;
 
 /** Vor dem Spielstart: Name, Aussehen und Geburtsort wählen oder würfeln. */
-export function CharacterCreator({ onCreate }: { onCreate: (o: CharacterOptions) => void }) {
+export function CharacterCreator({ onCreate, trophy }: { onCreate: (o: CharacterOptions) => void; trophy?: ReactNode }) {
   const [draft, setDraft] = useState<Draft>(() => randomCharacterOptions(randomSeed()));
   const [settingsOpen, setSettingsOpen] = useState(false);
   const cities = useMemo(() => citiesOf(draft.countryId), [draft.countryId]);
@@ -66,6 +66,7 @@ export function CharacterCreator({ onCreate }: { onCreate: (o: CharacterOptions)
         <span className="brand"><span className="brand-mark" aria-hidden="true">🌱</span>{tr`ByteLife`}</span>
         <span className="topbar-actions">
           <button type="button" className="btn btn-ghost" onClick={() => reroll()}>{tr`🎲 Alles würfeln`}</button>
+          {trophy}
           <button type="button" className="btn btn-ghost btn-icon" onClick={() => setSettingsOpen(true)} aria-label={tr`Einstellungen`}>⚙️</button>
         </span>
       </header>
