@@ -1,6 +1,6 @@
 import de from './locales/de.json';
 import en from './locales/en.json';
-import { looksLikeText } from './text';
+import { ID_FIELDS, isIdValue, looksLikeText } from './text';
 
 /*
  * Mehrsprachigkeit. Deutsch ist die Referenzsprache, Englisch die zweite Sprache.
@@ -136,26 +136,10 @@ export function trText(text: string): string {
   return current === 'de' ? text : (EN_TEXTS.get(text) ?? text);
 }
 
-/**
- * Felder in Inhaltsdaten, die Ids oder Codes enthalten und nie übersetzt werden. Alle anderen Texte werden ersetzt,
- * wenn sie genau so im englischen Wörterbuch stehen (Namen von Personen und Städten stehen dort nicht).
- */
-const ID_FIELDS = new Set([
-  'id', 'ids', 'kind', 'event', 'country', 'countries', 'region', 'regions', 'origin', 'markets', 'freeMovement',
-  'flags', 'setFlags', 'clearFlags', 'flagsAll', 'flagsAny', 'flagsNone', 'requiresFlag', 'job', 'jobs', 'role', 'roles',
-  'stat', 'field', 'fields', 'qualificationsAny', 'male', 'female', 'last', 'lastNames', 'names', 'cities', 'currency',
-  'note', '_doc', 'locale', 'who', 'symbol', 'familyWealth',
-]);
-
 /** Übersetzt alle Texte einer Inhaltsdatei in die aktuelle Sprache (Deutsch: unverändert). keepFields: Eigennamen. */
 export function localize<T>(data: T, keepFields: string[] = []): T {
   if (current === 'de') return data;
   return localizeValue(data, true, new Set([...ID_FIELDS, ...keepFields])) as T;
-}
-
-/** Ids sind Strings oder Listen von Strings; Objekte unter gleichem Feldnamen (z. B. "jobs": [{…}]) enthalten Texte. */
-function isIdValue(x: unknown): boolean {
-  return typeof x === 'string' || (Array.isArray(x) && x.every((y) => typeof y === 'string')) || (!!x && typeof x === 'object' && !Array.isArray(x) && Object.values(x).every((y) => typeof y === 'string'));
 }
 
 function localizeValue(v: unknown, textField: boolean, skip: Set<string>): unknown {

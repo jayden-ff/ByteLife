@@ -210,15 +210,15 @@ describe('Lebensprojekte: Momente', () => {
   });
 
   for (const kind of projectKinds() as ProjectKind[]) {
-    for (const def of kind.moments) {
-      it(`${kind.id}: ${def.id} lässt sich erreichen und jede Antwort auflösen`, () => {
+    it(`${kind.id}: jeder Moment lässt sich erreichen und jede Antwort auflösen`, () => {
+      for (const def of kind.moments) {
         const s = satisfy(base, kind.id, def.when as Data);
         if (kind.id === 'agent' && (def.when as Data)?.partner) {
           // Ohne Partner taucht der Moment nicht auf; mit Partner schon.
           expect(projectMomentFits(s, kind.id, def.id)).toBe(false);
-          return;
+          continue;
         }
-        expect(projectMomentFits(s, kind.id, def.id), JSON.stringify(def.when)).toBe(true);
+        expect(projectMomentFits(s, kind.id, def.id), `${def.id} ${JSON.stringify(def.when)}`).toBe(true);
         const opened = forceProjectMoment(s, kind.id, def.id);
         const prompt = projectPrompt(opened)!;
         expect(prompt.text).not.toMatch(LEFTOVER);
@@ -231,8 +231,8 @@ describe('Lebensprojekte: Momente', () => {
           expect(projectPrompt(r.state)).toBeNull();
           expect(Number.isFinite(r.state.character.money)).toBe(true);
         }
-      });
-    }
+      }
+    });
   }
 
   it('offene Entscheidungen werden beim Jahreswechsel mit dem Standard aufgelöst', () => {

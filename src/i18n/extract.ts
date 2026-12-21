@@ -9,7 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { looksLikeText } from './text.ts';
+import { ID_FIELDS, isIdValue, looksLikeText } from './text.ts';
 
 export interface Extracted {
   /** Zieldatei (relativ zum Projekt) → deutsche Schlüssel */
@@ -19,16 +19,9 @@ export interface Extracted {
 const CODE_DIRS = ['src/app', 'src/core', 'src/life', 'src/meta', 'src/ui', 'src/world', 'src/content'];
 const CONTENT_DIRS = ['src/content/de', 'src/content/world'];
 /** Dateien ohne Übersetzung: Personen- und Städtenamen. */
-const SKIP_CONTENT_FILES = new Set(['names.json']);
-/** Felder, die nie übersetzt werden (müssen zu ID_FIELDS in index.ts passen, plus Namen und Notizen). */
-export const SKIP_FIELDS = new Set([
-  'id', 'ids', 'kind', 'event', 'country', 'countries', 'region', 'regions', 'origin', 'markets', 'freeMovement',
-  'flags', 'setFlags', 'clearFlags', 'flagsAll', 'flagsAny', 'flagsNone', 'requiresFlag', 'job', 'jobs', 'role', 'roles',
-  'stat', 'field', 'fields', 'qualificationsAny', 'male', 'female', 'last', 'lastNames', 'names', 'cities', 'currency',
-  'note', '_doc', 'locale', 'who', 'symbol', 'familyWealth',
-]);
+export const SKIP_CONTENT_FILES = new Set(['names.json']);
 /** Je Datei zusätzlich ausgelassene Felder (Eigennamen). */
-const SKIP_FIELDS_BY_FILE: Record<string, string[]> = {
+export const SKIP_FIELDS_BY_FILE: Record<string, string[]> = {
   'cities.json': ['name'],
   'universities.json': ['name', 'short'],
   'employers.json': ['name'],
@@ -109,29 +102,24 @@ function skipExpression(src: string, i: number): number {
   throw new Error('Ausdruck ohne Ende');
 }
 
-/** Alle Schlüssel aus tr`…` in einem Quelltext. */
-export function codeKeys(src: string): string[] {
-  const keys: string[] = [];
+/** Alle tr`…` in einem Quelltext: Schlüssel und die Stelle direkt nach dem Template. */
+export function codeTexte(src: string): { key: string; ende: number }[] {
+  const out: { key: string; ende: number }[] = [];
   const re = /(?<![\w$.])tr`/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(src))) {
-    const { quasis } = readTemplate(src, m.index + 2);
+    const { quasis, end } = readTemplate(src, m.index + 2);
     let key = quasis[0];
     for (let k = 1; k < quasis.length; k++) key += `{${k - 1}}` + quasis[k];
-    keys.push(key);
+    out.push({ key, ende: end });
   }
-  return keys;
+  return out;
 }
 
 export { looksLikeText };
 
-/** Wie in index.ts: Ids sind Strings, String-Listen oder flache String-Objekte. */
-function isIdValue(x: unknown): boolean {
-  return typeof x === 'string' || (Array.isArray(x) && x.every((y) => typeof y === 'string')) || (!!x && typeof x === 'object' && !Array.isArray(x) && Object.values(x).every((y) => typeof y === 'string'));
-}
-
 function contentKeys(data: unknown, file: string, out: Set<string>) {
-  const skip = new Set([...SKIP_FIELDS, ...(SKIP_FIELDS_BY_FILE[file] ?? [])]);
+  const skip = new Set([...ID_FIELDS, ...(SKIP_FIELDS_BY_FILE[file] ?? [])]);
   const walk = (v: unknown, translate: boolean) => {
     if (typeof v === 'string') {
       if (translate && looksLikeText(v)) out.add(v);
@@ -157,7 +145,7 @@ export function extract(root: string): Extracted {
   for (const d of CODE_DIRS) if (fs.existsSync(path.join(root, d))) walkFiles(path.join(root, d), code);
   for (const f of code) {
     const rel = path.relative(root, f);
-    for (const k of codeKeys(fs.readFileSync(f, 'utf8'))) add(codeTarget(rel), k);
+    for (const t of codeTexte(fs.readFileSync(f, 'utf8'))) add(codeTarget(rel), t.key);
   }
   for (const d of CONTENT_DIRS) {
     for (const name of fs.readdirSync(path.join(root, d))) {

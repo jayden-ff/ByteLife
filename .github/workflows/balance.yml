@@ -1,0 +1,27 @@
+# Spielt viele ganze Leben und prüft die Leitplanken der Balance. Läuft neben der Veröffentlichung und hält sie nicht auf.
+name: Balance
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: balance
+  cancel-in-progress: true
+
+jobs:
+  balance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:alles

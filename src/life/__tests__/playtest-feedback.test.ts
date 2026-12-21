@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { langsam } from '../../sim/langsam';
 import { Rng, repeatFactor, type GameEvent, type GameState } from '../../core';
 import { catalog, lifeContent } from '../../content';
 import {
@@ -46,7 +47,7 @@ describe('Wiederholungen', () => {
     expect(repeatFactor(s, ev)).toBeLessThan(0.2);
   });
 
-  it('kein Ereignis und keine Geld-Entscheidung kommt öfter als dreimal in einem Leben', () => {
+  langsam('kein Ereignis und keine Geld-Entscheidung kommt öfter als dreimal in einem Leben', () => {
     for (let seed = 1; seed <= 12; seed++) {
       const { state } = playLife(seed, catalog, lifeContent, 'aktiv');
       const counts: Record<string, number> = {};

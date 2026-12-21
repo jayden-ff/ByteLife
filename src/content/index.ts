@@ -1,18 +1,4 @@
 import { createLifeCatalog, MILITARY_SCENES, SPORT_SCENES, type EducationLevel, type LifeContent } from '../life';
-import eventsRaw from './de/events.json';
-import jobEventsRaw from './de/events-job.json';
-import peopleEventsRaw from './de/events-people.json';
-import miscEventsRaw from './de/events-misc.json';
-import socialEventsRaw from './de/events-social.json';
-import dynastyEventsRaw from './de/events-dynasty.json';
-import crimeEventsRaw from './de/events-crime.json';
-import sportEventsRaw from './de/events-sport.json';
-import militaryEventsRaw from './de/events-military.json';
-import chainEventsRaw from './de/events-chains.json';
-import germanyEventsRaw from './de/events-germany.json';
-import worldEventsRaw from './de/events-world.json';
-import lawEventsRaw from './de/events-law.json';
-import weltlageEventsRaw from './de/events-weltlage.json';
 import jobsRaw from './de/jobs.json';
 import educationRaw from './de/education.json';
 import namesRaw from './de/names.json';
@@ -29,20 +15,6 @@ import politicsRaw from './de/politics.json';
 import { localize } from '../i18n';
 import './meta';
 
-const events = localize(eventsRaw);
-const jobEvents = localize(jobEventsRaw);
-const peopleEvents = localize(peopleEventsRaw);
-const miscEvents = localize(miscEventsRaw);
-const socialEvents = localize(socialEventsRaw);
-const dynastyEvents = localize(dynastyEventsRaw);
-const crimeEvents = localize(crimeEventsRaw);
-const sportEvents = localize(sportEventsRaw);
-const militaryEvents = localize(militaryEventsRaw);
-const chainEvents = localize(chainEventsRaw);
-const germanyEvents = localize(germanyEventsRaw);
-const worldEvents = localize(worldEventsRaw);
-const lawEvents = localize(lawEventsRaw);
-const weltlageEvents = localize(weltlageEventsRaw);
 const jobs = localize(jobsRaw);
 const education = localize(educationRaw);
 const names = namesRaw;
@@ -82,7 +54,17 @@ export const lifeContent: LifeContent = {
   politics: politics as unknown as LifeContent['politics'],
 };
 
-/** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */
-export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events, ...miscEvents.events, ...socialEvents.events, ...dynastyEvents.events, ...crimeEvents.events, ...sportEvents.events, ...militaryEvents.events, ...chainEvents.events, ...germanyEvents.events, ...worldEvents.events, ...lawEvents.events, ...weltlageEvents.events];
+/*
+ * Jede Datei de/events*.json wird automatisch geladen (events-business.json hat ein eigenes Format, siehe oben).
+ * Die Reihenfolge bestimmt den Seed-Zufall: Bekannte Dateien behalten ihren Platz, neue kommen alphabetisch dahinter.
+ */
+const EVENT_ORDER = ['events', 'job', 'people', 'misc', 'social', 'dynasty', 'crime', 'sport', 'military', 'chains', 'germany', 'world', 'law', 'weltlage'];
+const eventFiles = import.meta.glob<{ events: unknown[] }>(['./de/events*.json', '!./de/events-business.json'], { eager: true, import: 'default' });
+const eventRank = (file: string) => (EVENT_ORDER.indexOf(file.replace(/^.*\/(events-)?|\.json$/g, '')) + 1 || 99);
 
+export const allEvents: unknown[] = Object.keys(eventFiles)
+  .sort((a, b) => eventRank(a) - eventRank(b) || a.localeCompare(b))
+  .flatMap((file) => localize(eventFiles[file]).events);
+
+/** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */
 export const catalog = createLifeCatalog(allEvents, lifeContent);

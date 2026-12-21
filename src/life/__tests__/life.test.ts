@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { langsam } from '../../sim/langsam';
 import { choose, pendingChoices, type GameState } from '../../core';
 import { catalog, lifeContent } from '../../content';
 import {
@@ -199,7 +200,7 @@ describe('Schnellaktionen', () => {
 });
 
 describe('Ganzes Leben', () => {
-  it('läuft für viele Seeds von Geburt bis Tod durch', () => {
+  langsam('läuft für viele Seeds von Geburt bis Tod durch', () => {
     for (let seed = 1; seed <= 60; seed++) {
       const s = playLife(seed);
       expect(s.character.alive).toBe(false);
@@ -214,7 +215,7 @@ describe('Ganzes Leben', () => {
     expect(playLife(42)).toEqual(playLife(42));
   });
 
-  it('erlebt typischerweise Schule, Job und mehrere Ereignisse', () => {
+  langsam('erlebt typischerweise Schule, Job und mehrere Ereignisse', () => {
     const lives = Array.from({ length: 30 }, (_, i) => playLife(100 + i)).filter((s) => s.character.age >= 40);
     expect(lives.length).toBeGreaterThan(20);
     for (const s of lives) {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { langsam } from '../../sim/langsam';
 import { catalog, lifeContent } from '../../content';
 import { playLife } from '../../sim/simulate';
 import {
@@ -127,7 +128,7 @@ describe('Als Kind weiterspielen', () => {
     expect(people(s).list.filter((p) => p.role === 'mutter' || p.role === 'vater')).toHaveLength(2);
   });
 
-  it('Zweite Generation kann wieder vererben (dritte Generation)', () => {
+  langsam('Zweite Generation kann wieder vererben (dritte Generation)', () => {
     let s = continueAsHeir(parent, lifeContent, heir.person.id);
     for (let seed = 1; seed < 30; seed++) {
       const r = playLife(seed, catalog, lifeContent, 'aktiv', s);

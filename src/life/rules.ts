@@ -11,7 +11,7 @@ import { applyFameFx, fame, peekFame } from './fame-state';
 import { tr } from '../i18n';
 
 /*
- * Zusatzbedingungen und -effekte für Ereignisse. Alle Schlüssel sind in content/README.md beschrieben.
+ * Zusatzbedingungen und -effekte für Ereignisse. Alle Schlüssel sind in docs/ereignisse.md beschrieben.
  */
 
 const lifeOf = (state: GameState) => state.extra.life as LifeData | undefined;

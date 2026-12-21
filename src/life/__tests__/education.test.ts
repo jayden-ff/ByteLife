@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { langsam } from '../../sim/langsam';
 import { choose, pendingChoices, type GameState } from '../../core';
 import { catalog, lifeContent } from '../../content';
 import {
@@ -222,7 +223,7 @@ describe('Balance über viele Leben', () => {
     return s;
   }
 
-  it('jedes Land: alle Leben laufen bis 30 ohne Fehler, Geld bleibt endlich', () => {
+  langsam('jedes Land: alle Leben laufen bis 30 ohne Fehler, Geld bleibt endlich', () => {
     for (const c of WORLD.countries) {
       for (let seed = 1; seed <= 12; seed++) {
         const s = playTo30(seed, c.id);
@@ -232,7 +233,7 @@ describe('Balance über viele Leben', () => {
     }
   }, 120_000);
 
-  it('Deutschland: Abiturquote und Bildungsabschlüsse liegen in einem realistischen Bereich', () => {
+  langsam('Deutschland: Abiturquote und Bildungsabschlüsse liegen in einem realistischen Bereich', () => {
     const lives = Array.from({ length: 120 }, (_, i) => playTo30(1000 + i, 'DE')).filter((s) => s.character.alive);
     const share = (fn: (s: GameState) => boolean) => lives.filter(fn).length / lives.length;
     // Real etwa 45 % mit (Fach-)Hochschulreife je Jahrgang, etwa 85 % mit Berufs- oder Hochschulabschluss.
@@ -242,7 +243,7 @@ describe('Balance über viele Leben', () => {
     expect(share((s) => hasQualification(s, 'ausbildung') || iscedLevel(s) >= 5)).toBeGreaterThan(0.6);
   });
 
-  it('Studienwahl hat Folgen: Studierende in den USA haben mit 30 öfter Schulden als in Deutschland', () => {
+  langsam('Studienwahl hat Folgen: Studierende in den USA haben mit 30 öfter Schulden als in Deutschland', () => {
     const debtShare = (countryId: string) => {
       const lives = Array.from({ length: 40 }, (_, i) => playTo30(3200 + i * 3 + 1, countryId)).filter((s) => s.character.alive && iscedLevel(s) >= 6);
       return lives.filter((s) => s.character.money < 0).length / Math.max(1, lives.length);

@@ -7,7 +7,7 @@ import type { GameState } from '../core';
  * Prüfungen und Erfolge anmelden, ohne Kreisimporte zu erzeugen.
  *
  * Erfolge und Challenges sind Daten (src/content/de/achievements*.json, challenges*.json). Ihre Bedingung `when`
- * ist ein Objekt, dessen Schlüssel alle zutreffen müssen (siehe src/meta/README.md und conditions.ts):
+ * ist ein Objekt, dessen Schlüssel alle zutreffen müssen (siehe docs/erfolge.md und conditions.ts):
  *   { "peakMoneyEur": 1000000, "byAge": 30 }          → Vermögen ab 1 Mio. € erreicht, spätestens mit 30
  *   { "flag": "lottogewinn" }                          → Flag gesetzt
  *   { "any": [{ "qual": ["doktor"] }, { "children": 5 }] }
