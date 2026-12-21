@@ -96,7 +96,8 @@ describe('Autos', () => {
     expect(r.success).toBe(true);
     expect(r.state.character.money).toBe(5_000);
     s = r.state;
-    for (let i = 0; i < 3; i++) s = year(s);
+    // Offene Ereignis-Entscheidungen überspringen: Hier zählt nur die Leasingrate, nicht der Seed-Zufall.
+    for (let i = 0; i < 3; i++) s = { ...year(s), pendingEvent: null };
     expect(life(s).assets!.cars.some((c) => c.lease)).toBe(false);
   });
 

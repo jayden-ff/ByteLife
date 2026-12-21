@@ -82,6 +82,8 @@ export function lifeConditionHandlers(content: LifeContent): ConditionHandlers {
       const p = personById(s, s.subjectId);
       return !!p && inRange(p.bond, v as Range);
     },
+    /** Lebt die beteiligte Person noch und gibt es noch Kontakt? Für Folgeereignisse mit keepSubject. */
+    subjectAlive: (s, v) => !!personById(s, s.subjectId)?.alive === Boolean(v),
     /** Familienwohlstand, z. B. ["arm"]. */
     familyWealth: (s, v) => asArr(v).includes(people(s).wealth),
     /** Zähler, z. B. { "sucht": { "min": 3 } }. */

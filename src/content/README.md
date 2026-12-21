@@ -3,7 +3,7 @@
 Alle Spielinhalte liegen als JSON unter `src/content/<sprache>/`. `index.ts` baut daraus den Ereigniskatalog (geprüft mit `validateEvents`) und die Daten für das Lebensmodul (`src/life`). Das Ereignisformat steht auch in `src/core/README.md`.
 
 ## Ereignisse
-`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter), `events-social.json` (Freunde, Kollegen, lustige und situative Ereignisse), `events-crime.json` (Ermittlungen, Unterwelt, Haft, Bewährung), `events-sport.json` (Jugend- und Profisport), `events-military.json` (Wehrdienst, Truppe, Veteranen). Jedes Ereignis mit Auswahl hat mindestens drei Antworten.
+`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter), `events-social.json` (Freunde, Kollegen, lustige und situative Ereignisse), `events-crime.json` (Ermittlungen, Unterwelt, Haft, Bewährung), `events-sport.json` (Jugend- und Profisport), `events-military.json` (Wehrdienst, Truppe, Veteranen), `events-chains.json` (Ketten über mehrere Jahre, siehe unten), `events-germany.json` (Deutschland-Alltag: Bahn, Festival, Fußballverein, Urlaub mit Freunden, nur mit `country: ["DE"]`). Jedes Ereignis mit Auswahl hat mindestens drei Antworten.
 
 Ereignis: `{ id, title, text, emoji?, conditions?, weight?, once?, cooldown?, subject?, choices?, outcomes? }`
 
@@ -13,9 +13,17 @@ Ereignis: `{ id, title, text, emoji?, conditions?, weight?, once?, cooldown?, su
 - `choices`: `[{ id?, label, conditions?, outcomes }]`. Ohne `choices` hat das Ereignis direkt `outcomes`.
 - `outcomes`: `[{ chance, text, effects }]`. `chance` ist ein relatives Gewicht.
 
+### Ketten (`events-chains.json`)
+Eine Kette erzählt eine Geschichte in 3 bis 5 Ereignissen über mehrere Jahre. `src/content/chains.test.ts` prüft diese Regeln:
+- Genau ein Auslöser mit `weight > 0`, alle weiteren Schritte `weight: 0`. Alle Schritte `once`, so kommt keiner doppelt.
+- Der Auslöser setzt das Flag `kette_<name>` nur, wenn es weitergeht (`followUp` mit `keepSubject`). Jeder letzte Schritt löscht es wieder.
+- Folgeschritte verlangen das Flag, `subjectAlive: true` und nicht `inHaft`. Fehlt etwas davon, endet die Kette still.
+- Eine neue Person (`subject.new`) bleibt nur mit `subjectRole` über das Jahr hinaus im Spiel, sonst findet `keepSubject` niemanden.
+- Ketten: `geheimnis_*` (Jugendgeheimnis, mit einem Freund), `rivale_*` (Rivalität ab der Schule), `erbe_*` (Erbschaftsstreit mit Schwester oder Bruder, nach dem Flag `geerbt`, nicht in der Dynastie). `erbe_geklaert` heißt: Der Streit ums Erbe ist erledigt, auch für das Einzel-Ereignis `erbe_streit`.
+
 ### Bedingungen
 Kern: `minAge`, `maxAge`, `stats`, `money`, `flagsAll`, `flagsAny`, `flagsNone`, `inSchool`, `hasJob`.
-Lebensmodul: `job` (Job-Ids), `sector`, `jobLevel {min,max}`, `jobYears`, `performance`, `sideJob`, `retired`, `everJob`, `country`, `minIsced`, `qual`, `hasRole`, `hasPartner`, `married`, `children`, `youngestChild`, `subjectBond`, `familyWealth`, `vars: { ruf: { min: 2 } }`, `gender`.
+Lebensmodul: `job` (Job-Ids), `sector`, `jobLevel {min,max}`, `jobYears`, `performance`, `sideJob`, `retired`, `everJob`, `country`, `minIsced`, `qual`, `hasRole`, `hasPartner`, `married`, `children`, `youngestChild`, `subjectBond`, `subjectAlive` (beteiligte Person lebt und ist noch im Leben der Figur), `familyWealth`, `vars: { ruf: { min: 2 } }`, `gender`.
 Kriminalität: `underworld {min,max}` (Ruf in der Unterwelt 0 bis 100), `wanted {min,max}` (Fahndungsstufe 0 bis 5), `openCase` (laufende Ermittlung), `inOrg` (Mitglied einer Organisation), `record` (Eintrag im Führungszeugnis).
 Ruhm: `fame {min,max}` (Bekanntheit 0 bis 100, auch durch Beruf, Politik oder Sport).
 Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?: {min,max}, sports?: [ids], kind?: "team"|"solo", injured?, national? }`.
