@@ -1,8 +1,7 @@
 import type { LogEntry, StatKey } from '../core';
 import { catalog } from '../content';
-import type { Appearance } from '../world';
 
-/** Emojis als Bildsprache der Oberfläche. Ereignisse, Jobs und Schulstufen bringen ihr Emoji aus den Inhaltsdaten mit. */
+/** Emojis als Kürzel in Daten und Code. Beim Anzeigen macht src/ui/jsx daraus die eigenen Symbole (siehe symbols/map.ts). */
 
 /** Werte bekommen je nach Höhe ein passendes Gesicht bzw. Symbol. */
 const STAT_EMOJI: Record<StatKey, [high: string, mid: string, low: string]> = {
@@ -16,39 +15,6 @@ const STAT_EMOJI: Record<StatKey, [high: string, mid: string, low: string]> = {
 export function statEmoji(key: StatKey, value: number): string {
   const [high, mid, low] = STAT_EMOJI[key];
   return value >= 70 ? high : value >= 35 ? mid : low;
-}
-
-const SKIN = ['', '\u{1F3FB}', '\u{1F3FC}', '\u{1F3FD}', '\u{1F3FE}', '\u{1F3FF}'];
-const ZWJ = '\u200D';
-
-/**
- * Figur nach Lebensphase, Geschlecht, Haarfarbe und Hautton (Emoji-Hautton-Modifikatoren).
- * Ohne Aussehen (alte Spielstände) neutral.
- */
-export function avatarEmoji(age: number, alive: boolean, look?: Appearance): string {
-  if (!alive) return '🪦';
-  const tone = SKIN[look?.skinTone ?? 0] ?? '';
-  const g = look?.gender ?? 'diverse';
-  const pick = (f: string, m: string, d: string) => (g === 'female' ? f : g === 'male' ? m : d);
-  if (age < 3) return `👶${tone}`;
-  if (age < 13) return pick('👧', '👦', '🧒') + tone;
-  if (age >= 65) return pick('👵', '👴', '🧓') + tone;
-  const hair = age >= 55 ? 'grau' : look?.hair;
-  const base = pick('👩', '👨', '🧑');
-  if (hair === 'blond') return `👱${tone}${g === 'female' ? `${ZWJ}♀️` : g === 'male' ? `${ZWJ}♂️` : ''}`;
-  if (hair === 'rot') return `${base}${tone}${ZWJ}🦰`;
-  if (hair === 'grau') return `${base}${tone}${ZWJ}🦳`;
-  return base + tone;
-}
-
-/** Lebensphase für die Zeitleiste. */
-export function phaseEmoji(age: number): string {
-  if (age < 3) return '🍼';
-  if (age < 6) return '🧸';
-  if (age < 18) return '🎒';
-  if (age < 30) return '🌱';
-  if (age < 65) return '🌳';
-  return '🍂';
 }
 
 /** Einträge ohne Ereignis (Geburt, Schule, Job, Tod) werden am Text erkannt. */
@@ -90,10 +56,4 @@ export const QUICK_ACTION_EMOJI: Record<string, string> = {
   entspannen: '🧘',
   styling: '💇',
   arzt: '🩺',
-};
-
-export const AFTER_SCHOOL_EMOJI: Record<string, string> = {
-  ausbildung: '🛠️',
-  studium: '🎓',
-  arbeiten: '💼',
 };

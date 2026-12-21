@@ -23,6 +23,7 @@ import {
   type Progress,
 } from '../../../meta';
 import { tr } from '../../../i18n';
+import { Sheet } from '../Sheet';
 import { formatDay, formatMetric, formatPoints, LEVEL_INFO, RARITY_INFO } from './metaFormat';
 
 type Tab = 'woche' | 'erfolge' | 'sammlung' | 'rekorde';
@@ -46,17 +47,12 @@ export function AchievementsSheet({ state, content, collection, onClose }: { sta
   const cStats = challengeStats(collection);
 
   return (
-    <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet sheet-tall meta-sheet" role="dialog" aria-modal="true" aria-labelledby="meta-title" onClick={(e) => e.stopPropagation()}>
-        <div className="sheet-head">
-          <h2 id="meta-title" className="sheet-title">🏆 {tr`Erfolge`}</h2>
-          <button type="button" className="btn btn-ghost" onClick={onClose}>{tr`Schließen`}</button>
-        </div>
+    <Sheet className="meta-sheet" title={tr`Erfolge`} onClose={onClose}>
 
         <section className="rank-card" aria-label={tr`Dein Rang`}>
           <span className="rank-emoji" aria-hidden="true">{rank.rank.emoji}</span>
           <div className="rank-info">
-            <p className="rank-kicker">{tr`Rang ${rank.level} von ${allRanks().length}`}</p>
+            <p className="muted small">{tr`Rang ${rank.level} von ${allRanks().length}`}</p>
             <p className="rank-title">{rank.rank.title}</p>
             <div className="meta-bar" aria-hidden="true"><span style={{ transform: `scaleX(${rank.share})` }} /></div>
             <p className="muted small">
@@ -83,8 +79,7 @@ export function AchievementsSheet({ state, content, collection, onClose }: { sta
         {tab === 'erfolge' && <AchievementsTab views={views} collection={collection} />}
         {tab === 'sammlung' && <AlbumsTab content={content} collection={collection} />}
         {tab === 'rekorde' && <RecordsTab collection={collection} points={points} />}
-      </div>
-    </div>
+    </Sheet>
   );
 }
 
@@ -108,7 +103,7 @@ function WeekTab({ state, content, collection }: { state: GameState | null; cont
   const stats = challengeStats(collection);
   return (
     <div className="meta-tab">
-      <p className="sheet-kicker">
+      <p className="muted">
         {tr`Kalenderwoche ${week.isoWeek}`} · {week.daysLeft === 1 ? tr`neue Challenges morgen` : tr`neue Challenges in ${week.daysLeft} Tagen`}
       </p>
       <ul className="meta-list">

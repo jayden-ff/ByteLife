@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
 import { advisorOptions, advisorReport, fireAdvisor, formatMoney, hireAdvisor } from '../../../life';
 import { tr } from '../../../i18n';
+import { List } from '../List';
 
 /** Berater anheuern: Anwalt, Steuerberater, Finanzberater, Makler, Coach, PR, Privatarzt. */
 export function AdvisorsTab({ game }: { game: Game }) {
@@ -28,7 +29,7 @@ export function AdvisorsTab({ game }: { game: Game }) {
       </section>
 
       <section className="activity-section">
-        <ul className="job-list">
+        <List className="job-list">
           {options.map(({ def, hired, tiers, reason }) => {
             const row = report.find((r) => r.def.id === def.id);
             const expanded = open === def.id;
@@ -75,7 +76,7 @@ export function AdvisorsTab({ game }: { game: Game }) {
               </li>
             );
           })}
-        </ul>
+        </List>
       </section>
     </>
   );

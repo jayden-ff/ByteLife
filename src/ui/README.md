@@ -1,0 +1,36 @@
+# Oberfläche
+
+Leitidee **Jahresringe**: Ein Leben wächst als Scheibe, jedes Jahr ein Ring. Farbe = Lebensphase, Helligkeit = Glück, Breite = Zahl der Erlebnisse. Die ganze Oberfläche trägt die Farbe der aktuellen Phase (`theme.ts`).
+
+## Regeln
+
+- **Füllstand = Wert.** Pegel, Chance und Bindung füllen ihre Fläche. Keine zusätzlichen Balken daneben.
+- **Flächen laufen über die volle Breite** (`.job-list`, Hügel) oder wachsen aus einem Rand (Hauptknopf rechts, Aktionen links). Keine schwebenden Karten, keine Schatten, keine Verläufe.
+- **Hauptaktion im Daumenbereich**, Tippflächen mindestens 44 px, Eingaben mindestens 16 px Schrift.
+- **Farben nur über Variablen**: `--ground`, `--strong`, `--ink`, daraus `--page`, `--row`, `--row-2`, `--muted`, dazu `--good`, `--mid`, `--low`, `--alarm`. Damit stimmen Dunkelmodus und alle Phasen von selbst.
+- **Ruhe**: Die Hauptansicht zeigt nur Pegel, Lebenslauf, höchstens drei Hinweise und die Scheibe. Neues bekommt keinen eigenen Reiter, sondern einen Platz in einem der sechs Bereiche und bei Bedarf einen Hinweis.
+
+## Neue Inhalte einbauen
+
+| Was | Wie |
+| --- | --- |
+| Ereignis, Geld-, Firmen-, Politik-Frage | Nichts zu tun. `DecisionSheet` macht aus Titel, Text und Antworten automatisch Frage und Hügel, `chance` füllt den Hügel, `hint` steht darunter. |
+| Gespräch in mehreren Schritten | Als Szene anlegen (`src/life/scenes.ts`, Texte unter `src/content/de`), `SceneSheet` zeigt sie. |
+| Neue Art von Frage | In `App.tsx` in `nextPrompt()` ergänzen. Es ist immer nur eine Frage offen. |
+| Neue Ansicht | Komponente in `components/tabs`, Thema in `areas.ts`, Zeile in `AreaPage.tsx`. Bausteine: `section.activity-section` mit `h3.section-title`, `<List className="job-list">` mit `li.job`, `.chip-row`, `.segmented`, `ChanceBar`, `LineChart`. |
+| Ansicht nur bei Bedarf (z. B. offene Akte) | Abschnitt in einem vorhandenen Thema, der `null` liefert, solange nichts vorliegt. Dazu `registerAgendaSource()` in `agenda.ts`: Der Hinweis führt direkt hin, ab `weight` 50 bekommt der Bereich einen Punkt. |
+| Dialog von unten | `<Sheet title onClose>`. |
+| Lange Liste | `<List>` kürzt ab 8 Einträgen von selbst. |
+| Person | `<PersonFace p state>`, frei gezeichnet über `<Face>`. |
+
+## Symbole
+
+In Daten und Texten weiter Emojis schreiben. Die JSX-Laufzeit (`jsx/`) ersetzt sie beim Anzeigen durch eigene Symbole. Flaggen bleiben Emojis.
+
+- `npm run symbole` listet Emojis ohne eigenes Symbol. Zuordnen in `symbols/map.ts`.
+- Neues Symbol in `symbols/shapes.ts`: Raster 24 × 24, höchstens drei Töne. Klassen `a` (Tinte), `b` (Phasenfarbe), `c` (hell) für Flächen, `s`, `t`, `u` für Linien in denselben Tönen.
+- Direkt im Code: `<Sym id="lock" />`.
+
+## Aufbau
+
+`App.tsx` Hülle und offene Fragen, `components/life` Hauptansicht (Kopf, Lebenslauf, Scheibe, Lebensende), `components/tabs` und Geschwister die Themen, `styles/` getrennt nach Grundlagen, Hauptansicht, Entscheidungen, Bereichen und Einzelteilen.

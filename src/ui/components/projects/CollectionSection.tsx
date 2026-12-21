@@ -28,6 +28,7 @@ import {
 } from '../../../life';
 import { tr } from '../../../i18n';
 import { Choice, fmtInt, Kpis, Meter, ProjectHero, Row } from './common';
+import { List } from '../List';
 
 function provTag(p: Piece) {
   if (p.prov === 'gestohlen' && p.appraised) return <span className="project-tag is-bad">{tr`🚨 gestohlen`}</span>;
@@ -62,7 +63,7 @@ export function CollectionSection({ game }: { game: Game }) {
         ) : (
           <Kpis items={[{ label: tr`🧳 Stücke`, value: pieces.length }, { label: tr`💶 Buchwert`, value: formatMoney(total, state) }, { label: tr`🔬 Geprüft`, value: `${pieces.filter((p) => p.appraised).length}/${pieces.length}` }]} />
         )}
-        <ul className="job-list">
+        <List className="job-list">
           {pieces.map((p) => {
             const expanded = open === p.uid;
             return (
@@ -90,7 +91,7 @@ export function CollectionSection({ game }: { game: Game }) {
               </Row>
             );
           })}
-        </ul>
+        </List>
       </section>
 
       {MUSEUM_DATA.sources.map((src) => {
@@ -101,7 +102,7 @@ export function CollectionSection({ game }: { game: Game }) {
           <section key={src.id} className="activity-section">
             <h3 className="section-title">{src.emoji} {src.name}</h3>
             <p className="muted small">{locked ? tr`Dafür brauchst du Kontakte in die Unterwelt (Ruf ab 15) oder jemanden, der dich einführt.` : src.desc}</p>
-            {!locked && <ul className="job-list">{list.map((o) => <OfferRow key={o.uid} o={o} game={game} />)}</ul>}
+            {!locked && <List className="job-list">{list.map((o) => <OfferRow key={o.uid} o={o} game={game} />)}</List>}
             {!locked && !list.length && <p className="muted small">{tr`Für dieses Jahr ist alles weg. Nächstes Jahr gibt es neue Angebote.`}</p>}
           </section>
         );
@@ -117,11 +118,11 @@ export function CollectionSection({ game }: { game: Game }) {
                 <button key={n} type="button" className="chip" role="radio" aria-checked={(name || museumNameOptions(state)[0]) === n} onClick={() => setName(n)}>{n}</button>
               ))}
             </div>
-            <ul className="job-list">
+            <List className="job-list">
               {museumSizeOptions(state).map((o) => (
                 <Row key={o.size.id} emoji={o.size.emoji} title={o.size.name} sub={tr`${o.size.slots} Vitrinen · ${o.size.desc}`} action={<button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => openMuseum(s, o.index, name || museumNameOptions(state)[0]))}>{o.eligible ? formatMoney(o.price, state) : o.reason}</button>} />
               ))}
-            </ul>
+            </List>
           </>
         ) : (
           <ProjectHero emoji={MUSEUM_DATA.museums[m.size].emoji} title={m.name} sub={tr`${MUSEUM_DATA.museums[m.size].name} seit ${m.since}`}>
@@ -136,11 +137,11 @@ export function CollectionSection({ game }: { game: Game }) {
               />
             )}
             <Choice label={tr`Sicherheit`} value={m.security} options={MUSEUM_DATA.security.map((x) => ({ id: x.id, label: x.name, emoji: x.emoji }))} onPick={(id) => game.run((s) => setMuseumSecurity(s, id))} />
-            <ul className="job-list">
+            <List className="job-list">
               {museumSizeOptions(state).filter((o) => o.index > m.size).map((o) => (
                 <Row key={o.size.id} emoji={o.size.emoji} title={tr`Umziehen: ${o.size.name}`} sub={tr`${o.size.slots} Vitrinen`} action={<button type="button" className="btn btn-secondary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => openMuseum(s, o.index, m.name))}>{o.eligible ? formatMoney(o.price, state) : o.reason}</button>} />
               ))}
-            </ul>
+            </List>
             <div className="chip-row">
               <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => { if (window.confirm(tr`${m.name} wirklich schließen?`)) game.run(closeMuseum); }}>{tr`Museum schließen`}</button>
             </div>

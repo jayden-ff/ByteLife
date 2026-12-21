@@ -24,6 +24,7 @@ import {
   type PlatformView,
 } from '../../../life';
 import { tr } from '../../../i18n';
+import { List } from '../List';
 
 function Meter({ label, value, emoji, hint }: { label: string; value: number; emoji: string; hint?: string }) {
   return (
@@ -90,11 +91,11 @@ export function FameTab({ game }: { game: Game }) {
 
       <section className="activity-section">
         <h3 className="section-title">{tr`📱 Plattformen`}</h3>
-        <ul className="job-list">
+        <List className="job-list">
           {platforms.map((p) => (
             <PlatformRow key={p.def.id} p={p} game={game} open={open === p.def.id} onToggle={() => setOpen(open === p.def.id ? null : p.def.id)} trend={f?.trend?.[p.def.id]} />
           ))}
-        </ul>
+        </List>
       </section>
 
       {f && f.feed.length > 0 && (
@@ -127,7 +128,7 @@ export function FameTab({ game }: { game: Game }) {
         <section className="activity-section">
           <h3 className="section-title">{tr`🤝 Werbeverträge`}</h3>
           {!f?.deals.length && !offers.length && <p className="muted small">{tr`Gerade keine Anfragen. Marken melden sich zum Jahreswechsel, je bekannter du bist, desto öfter.`}</p>}
-          <ul className="job-list">
+          <List className="job-list">
             {f?.deals.map((d) => {
               const b = brandDef(d.brandId);
               if (!b) return null;
@@ -160,7 +161,7 @@ export function FameTab({ game }: { game: Game }) {
                 </span>
               </li>
             ))}
-          </ul>
+          </List>
           <p className="muted small">{tr`Gagen zählen wie Gehalt (brutto, versteuert). Ein Jahr ohne Posts beendet die Verträge, außer dein Beruf hält dich im Gespräch.`}</p>
         </section>
       ) : null}
@@ -168,7 +169,7 @@ export function FameTab({ game }: { game: Game }) {
       {actions.length > 0 && (
         <section className="activity-section">
           <h3 className="section-title">{tr`⚡ Aktionen`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {actions.map((a) => (
               <li key={a.id} className="job">
                 <span className="job-emoji" aria-hidden="true">{a.emoji}</span>
@@ -179,7 +180,7 @@ export function FameTab({ game }: { game: Game }) {
                 <button type="button" className="btn btn-secondary btn-small" disabled={!a.enabled} onClick={() => game.run((s) => fameAction(s, a.id))}>{tr`Los`}</button>
               </li>
             ))}
-          </ul>
+          </List>
         </section>
       )}
     </>
@@ -220,7 +221,7 @@ function PlatformRow({ p, game, open, onToggle, trend }: { p: PlatformView; game
       <button type="button" className="btn btn-secondary btn-small" aria-expanded={open} onClick={onToggle}>{open ? tr`Zuklappen` : tr`✍️ Posten`}</button>
       {open && (
         <div className="post-pick">
-          <ul className="job-list">
+          <List className="job-list">
             {shown.map((o) => (
               <li key={o.def.id} className={`job post-option${o.eligible ? '' : ' is-locked'}`}>
                 <span className="job-emoji" aria-hidden="true">{o.def.emoji}</span>
@@ -237,7 +238,7 @@ function PlatformRow({ p, game, open, onToggle, trend }: { p: PlatformView; game
                 <button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => postContent(s, p.def.id, o.def.id))}>{tr`Posten`}</button>
               </li>
             ))}
-          </ul>
+          </List>
           {hidden > 0 && <p className="muted small">{tr`${hidden} weitere Post-Arten gibt es mit Partner, Kindern, Hobby oder bekanntem Beruf.`}</p>}
           <div className="chip-row">
             <button

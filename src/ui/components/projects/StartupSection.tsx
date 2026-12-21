@@ -3,6 +3,7 @@ import type { Game } from '../../../app/useGame';
 import { checkPitch, formatMoney, holdingValue, investInPitch, peekStartups, pitchCheckCost, pitchQualityHint, STARTUP_DATA, startupPitches, startupSector } from '../../../life';
 import { tr } from '../../../i18n';
 import { Kpis, ProjectHero, Row } from './common';
+import { List } from '../List';
 
 /** Beteiligungen an Startups: Pitches des Jahres, Teamprüfung, Ticket wählen, Portfolio. */
 export function StartupSection({ game }: { game: Game }) {
@@ -43,7 +44,7 @@ export function StartupSection({ game }: { game: Game }) {
         {!pitches.length ? (
           <p className="muted small">{state.character.age < STARTUP_DATA.minAge ? tr`Ab ${STARTUP_DATA.minAge} darfst du investieren.` : tr`Für dieses Jahr hast du alle Pitches gesehen.`}</p>
         ) : (
-          <ul className="job-list">
+          <List className="job-list">
             {pitches.map((p) => {
               const sec = startupSector(p.sector);
               const checked = d?.checked.includes(p.uid);
@@ -65,21 +66,21 @@ export function StartupSection({ game }: { game: Game }) {
                 </Row>
               );
             })}
-          </ul>
+          </List>
         )}
       </section>
 
       {(active.length > 0 || done.length > 0) && (
         <section className="activity-section">
           <h3 className="section-title">{tr`📁 Beteiligungen`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {active.map((h) => (
               <Row key={h.uid} emoji={startupSector(h.sector).emoji} title={h.name} sub={tr`${STARTUP_DATA.stages[h.stage].name} · ${Math.round(h.stake * 1000) / 10} % · Wert ${formatMoney(holdingValue(h), state)} · Einsatz ${formatMoney(h.cost, state)}`} />
             ))}
             {done.map((h) => (
               <Row key={h.uid} emoji={h.status === 'exit' ? '🎉' : '💀'} title={h.name} sub={h.status === 'exit' ? tr`Verkauft: ${formatMoney(h.payout ?? 0, state)} für ${formatMoney(h.cost, state)}` : tr`Pleite, ${formatMoney(h.cost, state)} verloren`} />
             ))}
-          </ul>
+          </List>
         </section>
       )}
     </>

@@ -49,6 +49,7 @@ import {
 import { ChanceBar, LineChart } from '../charts/LineChart';
 import { MoveSection } from './MoveSection';
 import { tr, numberLocale } from '../../../i18n';
+import { List } from '../List';
 
 const signed = (v: number, fmt: (x: number) => string) => (v > 0 ? `+${fmt(v)}` : v < 0 ? `−${fmt(-v)}` : '±0');
 
@@ -101,9 +102,9 @@ export function HousingTab({ game }: { game: Game }) {
       {homes.length > 0 && (
         <section className="activity-section">
           <h3 className="section-title">{tr`🔑 Deine Immobilien`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {homes.map((h) => <OwnedHomeCard key={h.uid} game={game} home={h} />)}
-          </ul>
+          </List>
         </section>
       )}
       <MarketSection game={game} />
@@ -125,7 +126,7 @@ function RentalSection({ game }: { game: Game }) {
         <h3 className="section-title">{tr`🚪 Andere Wohnung hier`} {open ? '▴' : '▾'}</h3>
       </button>
       {open && (
-        <ul className="job-list">
+        <List className="job-list">
           {homesHere.map((h) => (
             <li key={h.uid} className="job">
               <span className="job-emoji" aria-hidden="true">🔑</span>
@@ -148,7 +149,7 @@ function RentalSection({ game }: { game: Game }) {
               {!o.current && <button type="button" className="btn btn-secondary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => chooseRental(s, o.def.id))}>{tr`Umziehen`}</button>}
             </li>
           ))}
-        </ul>
+        </List>
       )}
     </section>
   );
@@ -249,7 +250,7 @@ function RenovationList({ game, home: h }: { game: Game; home: OwnedHome }) {
   const [pick, setPick] = useState<string | null>(null);
   const [who, setWho] = useState('normal');
   return (
-    <ul className="job-list">
+    <List className="job-list">
       {RENOVATIONS.map((r) => {
         const base = renovationQuote(state, h.uid, r.id, 'normal');
         if (base.reason === 'Nur bei Häusern.') return null;
@@ -289,7 +290,7 @@ function RenovationList({ game, home: h }: { game: Game; home: OwnedHome }) {
           </li>
         );
       })}
-    </ul>
+    </List>
   );
 }
 
@@ -317,7 +318,7 @@ function MarketSection({ game }: { game: Game }) {
         ))}
       </div>
       <p className="muted small">{locationDef(lage).desc}</p>
-      <ul className="job-list">
+      <List className="job-list">
         {offers.map((o) => {
           const open = openId === o.id;
           const f = o.financing.find((x) => x.def.id === fin) ?? o.financing[1];
@@ -359,7 +360,7 @@ function MarketSection({ game }: { game: Game }) {
             </li>
           );
         })}
-      </ul>
+      </List>
     </section>
   );
 }
@@ -410,7 +411,7 @@ function TenantBox({ game, home: h }: { game: Game; home: OwnedHome }) {
   return (
     <div className="tenant-box">
       <p className="muted small">{tr`📬 Bewerbungen für die Wohnung. Wähle selbst, sonst nimmt die Hausverwaltung irgendwen.`}</p>
-      <ul className="job-list">
+      <List className="job-list">
         {applicants.map((a) => (
           <li key={a.index} className="job">
             <span className="job-emoji" aria-hidden="true">{a.emoji}</span>
@@ -421,7 +422,7 @@ function TenantBox({ game, home: h }: { game: Game; home: OwnedHome }) {
             <button type="button" className="btn btn-small btn-primary" onClick={() => game.run((s) => pickApplicant(s, h.uid, a.index))}>{tr`Nehmen`}</button>
           </li>
         ))}
-      </ul>
+      </List>
     </div>
   );
 }

@@ -1,10 +1,14 @@
 import { useState } from 'react';
+import { Face, variantOf } from '../symbols/Face';
+import { Sym } from '../symbols/Sym';
 import type { GameState } from '../../core';
 import { DYNASTY_ACHIEVEMENTS, dynastyView, eurToLocal, formatMoney, living, personAge, type DynastyMember, type Gender } from '../../life';
 import { LineChart } from './charts/LineChart';
 import { tr } from '../../i18n';
+import { Sheet } from './Sheet';
+import { List } from './List';
 
-const face = (g: Gender, age: number) => (age >= 65 ? (g === 'f' ? '👵' : '👴') : g === 'f' ? '👩' : '👨');
+const face = (m: { firstName: string; gender: Gender; age: number }, className: string) => <Face className={className} age={m.age} gender={m.gender === 'f' ? 'female' : 'male'} variant={variantOf(m.firstName)} />;
 
 /**
  * Familie über Generationen: eine Zeile auf der Hauptansicht (ab der 2. Generation),
@@ -26,15 +30,10 @@ export function DynastyCard({ state }: { state: GameState }) {
           <strong>{d.generation}{tr`. Generation`}</strong>
         </span>
         {d.achievements.length > 0 && <span className="dynasty-badges" aria-label={tr`${d.achievements.length} Dynastie-Erfolge`}>{d.achievements.slice(-3).map((a) => a.emoji).join('')}</span>}
-        <span className="history-chevron" aria-hidden="true">›</span>
+        <Sym id="next" className="history-chevron" />
       </button>
       {open && (
-        <div className="sheet-backdrop" onClick={() => setOpen(false)}>
-          <div className="sheet sheet-tall" role="dialog" aria-modal="true" aria-labelledby="dynasty-title" onClick={(e) => e.stopPropagation()}>
-            <div className="sheet-head">
-              <h2 id="dynasty-title" className="sheet-title">{tr`🌳 Familie`} {d.name}</h2>
-              <button type="button" className="btn btn-ghost" onClick={() => setOpen(false)}>{tr`Schließen`}</button>
-            </div>
+        <Sheet title={<>{tr`🌳 Familie`} {d.name}</>} onClose={() => setOpen(false)}>
             <div className="segmented" role="tablist">
               <button type="button" role="tab" aria-selected={view === 'baum'} className={view === 'baum' ? 'is-active' : ''} onClick={() => setView('baum')}>{tr`🌳 Stammbaum`}</button>
               <button type="button" role="tab" aria-selected={view === 'generationen'} className={view === 'generationen' ? 'is-active' : ''} onClick={() => setView('generationen')}>{tr`💰 Vermögen`}</button>
@@ -51,10 +50,10 @@ export function DynastyCard({ state }: { state: GameState }) {
                   label={tr`Vermögen je Generation`}
                   xLabel={(g, where) => (where === 'tip' ? tr`in Generation ${g}` : tr`Gen. ${g}`)}
                 />
-                <ul className="job-list gen-list">
+                <List className="job-list gen-list">
                   {d.members.map((m) => (
                     <li key={m.gen} className="job">
-                      <span className="job-emoji" aria-hidden="true">{face(m.gender, m.age)}</span>
+                      {face(m, 'person-face')}
                       <span className="job-info">
                         <span className="job-title">{m.gen}. {m.firstName} {m.lastName}</span>
                         <span className="muted small">{m.age} {tr`Jahre ·`} {m.business ? `🏭 ${m.business}` : (m.job ?? tr`ohne Job`)}{m.education ? ` · ${m.education}` : ''}</span>
@@ -70,7 +69,7 @@ export function DynastyCard({ state }: { state: GameState }) {
                     </span>
                     <span className="gen-worth">{money(d.current.worthEur)}</span>
                   </li>
-                </ul>
+                </List>
                 <p className="muted small">{tr`🧾 Erbschaftssteuer über alle Generationen:`} {money(d.totalTaxEur)}{d.trust ? tr` · 💼 Treuhand bis 18: ${formatMoney(d.trust.amount, state)}` : ''}{d.firm ? tr` · 🏭 ${d.firm.name} seit Generation ${d.firm.since}` : ''}</p>
               </>
             )}
@@ -87,8 +86,7 @@ export function DynastyCard({ state }: { state: GameState }) {
                 })}
               </ul>
             )}
-          </div>
-        </div>
+        </Sheet>
       )}
     </section>
   );
@@ -103,7 +101,7 @@ function Tree({ state }: { state: GameState }) {
       {d.members.map((m: DynastyMember) => (
         <li key={m.gen} className="tree-gen">
           <div className="tree-person">
-            <span className="tree-face" aria-hidden="true">{face(m.gender, m.age)}</span>
+            {face(m, 'person-face tree-face')}
             <span>
               <strong>{m.firstName} {m.lastName}</strong> <span className="muted small">† {m.age}</span>
               {m.partner && <span className="muted small"> · ⚭ {m.partner}</span>}

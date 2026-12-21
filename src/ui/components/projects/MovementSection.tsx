@@ -22,6 +22,7 @@ import {
 } from '../../../life';
 import { tr } from '../../../i18n';
 import { Choice, fmtInt, Kpis, Meter, ProjectHero, Row } from './common';
+import { List } from '../List';
 
 /** Eigene Bewegung: Ausrichtung, Treffpunkt, Werbung, Spenden, Gehalt, Regeln. */
 export function MovementSection({ game }: { game: Game }) {
@@ -41,7 +42,7 @@ export function MovementSection({ game }: { game: Game }) {
         <section className="activity-section">
           <h3 className="section-title">{tr`🕯️ Eigene Bewegung`}</h3>
           <p className="muted small">{tr`Du hast eine Idee, die andere mitreißt. Aus vier Freunden im Wohnzimmer kann eine Gemeinschaft mit Tausenden werden. Wie offen, wie streng und wie teuer sie wird, entscheidest du.`}</p>
-          <ul className="job-list">
+          <List className="job-list">
             {kinds.map((o) => (
               <Row
                 key={o.kind.id}
@@ -55,7 +56,7 @@ export function MovementSection({ game }: { game: Game }) {
                 }
               />
             ))}
-          </ul>
+          </List>
         </section>
         <section className="activity-section">
           <span className="muted small">{tr`Name`}</span>
@@ -119,7 +120,7 @@ export function MovementSection({ game }: { game: Game }) {
 
       <section className="activity-section">
         <h3 className="section-title">{tr`📜 Lehren und Regeln (${m.rules.length}/${place.slots})`}</h3>
-        <ul className="job-list">
+        <List className="job-list">
           {rules.map((o) => (
             <Row
               key={o.rule.id}
@@ -133,20 +134,20 @@ export function MovementSection({ game }: { game: Game }) {
               }
             />
           ))}
-        </ul>
+        </List>
       </section>
 
       <section className="activity-section">
         <h3 className="section-title">{tr`🏠 Treffpunkt`}</h3>
         {nextPlace ? (
-          <ul className="job-list">
+          <List className="job-list">
             <Row
               emoji={nextPlace.place.emoji}
               title={nextPlace.place.name}
               sub={tr`${nextPlace.place.desc} Platz für ${fmtInt(nextPlace.place.cap)}, ${nextPlace.place.slots} Regeln.${nextPlace.fromTreasury > 0 ? tr` Aus der Kasse: ${formatMoney(nextPlace.fromTreasury, state)}.` : ''}`}
               action={<button type="button" className="btn btn-small btn-primary" disabled={!nextPlace.eligible} onClick={() => game.run((s) => upgradeMovementPlace(s))}>{nextPlace.eligible ? formatMoney(nextPlace.own, state) : nextPlace.reason}</button>}
             />
-          </ul>
+          </List>
         ) : (
           <p className="muted small">{tr`Größer geht es nicht.`}</p>
         )}
