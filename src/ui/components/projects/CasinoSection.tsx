@@ -25,6 +25,7 @@ import {
 } from '../../../life';
 import { tr } from '../../../i18n';
 import { Choice, fmtInt, Kpis, Meter, ProjectHero, Row } from './common';
+import { List } from '../List';
 
 /** Eigenes Casino: Konzession, Spiele, Hausvorteil, Sicherheit, Spielerschutz, Extras. */
 export function CasinoSection({ game }: { game: Game }) {
@@ -51,7 +52,7 @@ export function CasinoSection({ game }: { game: Game }) {
           </div>
         </section>
         <section className="activity-section">
-          <ul className="job-list">
+          <List className="job-list">
             {casinoSizeOptions(state).map((o) => (
               <Row
                 key={o.size.id}
@@ -61,7 +62,7 @@ export function CasinoSection({ game }: { game: Game }) {
                 action={<button type="button" className={`btn btn-small ${o.size.illegal ? 'btn-secondary' : 'btn-primary'}`} disabled={!o.eligible} onClick={() => game.run((s) => openCasino(s, o.index, picked))}>{o.eligible ? formatMoney(o.price, state) : o.reason}</button>}
               />
             ))}
-          </ul>
+          </List>
           <p className="muted small">{tr`⚠️ Das Hinterzimmer ist illegal: Der Ertrag ist Schwarzgeld, und jedes Jahr kann die Polizei kommen.`}</p>
         </section>
       </>
@@ -106,7 +107,7 @@ export function CasinoSection({ game }: { game: Game }) {
 
       <section className="activity-section">
         <h3 className="section-title">{tr`🃏 Spiele`}</h3>
-        <ul className="job-list">
+        <List className="job-list">
           {games.map((o) => (
             <Row
               key={o.def.id}
@@ -121,13 +122,13 @@ export function CasinoSection({ game }: { game: Game }) {
               </span>
             </Row>
           ))}
-        </ul>
+        </List>
       </section>
 
       {!size.illegal && (
         <section className="activity-section">
           <h3 className="section-title">{tr`🥂 Extras`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {extras.map((o) => (
               <Row
                 key={o.def.id}
@@ -137,14 +138,14 @@ export function CasinoSection({ game }: { game: Game }) {
                 action={o.built ? <span aria-hidden="true">✅</span> : <button type="button" className="btn btn-secondary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => buildCasinoExtra(s, o.def.id))}>{o.eligible ? tr`Bauen` : o.reason}</button>}
               />
             ))}
-          </ul>
+          </List>
         </section>
       )}
 
       <section className="activity-section">
         <h3 className="section-title">{tr`🏗️ Ausbauen oder verkaufen`}</h3>
         {!size.illegal && (
-          <ul className="job-list">
+          <List className="job-list">
             {upgrades.map((o) => (
               <Row
                 key={o.size.id}
@@ -154,7 +155,7 @@ export function CasinoSection({ game }: { game: Game }) {
                 action={<button type="button" className="btn btn-secondary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => upgradeCasino(s, o.index))}>{o.eligible ? formatMoney(o.price, state) : o.reason}</button>}
               />
             ))}
-          </ul>
+          </List>
         )}
         <div className="chip-row">
           <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => { if (window.confirm(tr`${c.name} wirklich aufgeben?`)) game.run(sellCasino); }}>

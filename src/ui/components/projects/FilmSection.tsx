@@ -16,6 +16,7 @@ import {
 } from '../../../life';
 import { tr } from '../../../i18n';
 import { Choice, Kpis, Meter, ProjectHero, Row } from './common';
+import { List } from '../List';
 
 /** Filmregie: Film planen (Genre, Budget, Besetzung, Drehbuch), Filmografie, Produktionsfirma. */
 export function FilmSection({ game }: { game: Game }) {
@@ -74,7 +75,7 @@ export function FilmSection({ game }: { game: Game }) {
               <button key={g.id} type="button" className="chip" role="radio" aria-checked={genre === g.id} onClick={() => { setGenre(g.id); setTitle(''); }}>{g.emoji} {g.name}</button>
             ))}
           </div>
-          <ul className="job-list">
+          <List className="job-list">
             {FILM_DATA.budgets.map((b, i) => {
               const c = filmPlanCheck(state, { ...plan, budget: i, cast: i < 2 && cast === 'stars' ? 'bekannt' : cast });
               const locked = rep < b.minRep || (i > 0 && state.character.age < 18);
@@ -92,7 +93,7 @@ export function FilmSection({ game }: { game: Game }) {
                 />
               );
             })}
-          </ul>
+          </List>
           <Choice label={tr`Besetzung`} value={cast} options={FILM_DATA.cast.map((c) => ({ id: c.id, label: c.name, emoji: c.emoji }))} onPick={setCast} />
           <Choice label={tr`Drehbuch`} value={script} options={FILM_DATA.script.map((c) => ({ id: c.id, label: c.name, emoji: c.emoji }))} onPick={setScript} />
           <p className="muted small">{FILM_DATA.script.find((x) => x.id === script)?.desc} {FILM_DATA.cast.find((x) => x.id === cast)?.desc}</p>
@@ -118,7 +119,7 @@ export function FilmSection({ game }: { game: Game }) {
       {f && f.films.length > 0 && (
         <section className="activity-section">
           <h3 className="section-title">{tr`🎞️ Filmografie`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {[...f.films].reverse().slice(0, 10).map((x) => {
               const g = filmGenre(x.genre);
               const fest = FILM_DATA.festivals.find((y) => y.id === x.award);
@@ -139,7 +140,7 @@ export function FilmSection({ game }: { game: Game }) {
                 </Row>
               );
             })}
-          </ul>
+          </List>
         </section>
       )}
 

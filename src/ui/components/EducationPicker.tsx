@@ -3,6 +3,8 @@ import type { GameState } from '../../core';
 import { educationOptions, fieldOptions, TARGET_PRESTIGE, universityOptions, vocationOptions } from '../../life';
 import { WORLD, formatLocalMoney, qualificationName, world } from '../../world';
 import { tr } from '../../i18n';
+import { List } from './List';
+import { Sym } from '../symbols/Sym';
 
 interface Props {
   state: GameState;
@@ -23,7 +25,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
   const money = (v: number) => formatLocalMoney(state, v);
   const back = (
     <button type="button" className="btn btn-ghost" onClick={() => setStep({ kind: 'list' })}>
-      {tr`← Zurück`}
+      <Sym id="back" /> {tr`Zurück`}
     </button>
   );
 
@@ -31,7 +33,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
     return (
       <div className="picker">
         {back}
-        <ul className="job-list">
+        <List className="job-list">
           {vocationOptions(state).map(({ vocation: v, eligible, reason, wage }) => (
             <li key={v.id} className="job">
               <span className="job-emoji" aria-hidden="true">{v.emoji}</span>
@@ -44,7 +46,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
               </button>
             </li>
           ))}
-        </ul>
+        </List>
       </div>
     );
   }
@@ -54,7 +56,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
     return (
       <div className="picker">
         {back}
-        <ul className="job-list">
+        <List className="job-list">
           {fields.map((f) => (
             <li key={f.field.id}>
               <button type="button" className="job job-button" disabled={!f.eligible} onClick={() => setStep({ kind: 'uni', stageId: step.stageId, fieldId: f.field.id })}>
@@ -69,7 +71,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
               </button>
             </li>
           ))}
-        </ul>
+        </List>
       </div>
     );
   }
@@ -79,9 +81,9 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
     return (
       <div className="picker">
         <button type="button" className="btn btn-ghost" onClick={() => setStep({ kind: 'field', stageId: step.stageId })}>
-          {tr`← Fächer`}
+          <Sym id="back" /> {tr`Fächer`}
         </button>
-        <ul className="job-list">
+        <List className="job-list">
           {universityOptions(state, step.stageId, step.fieldId).map((o) => (
             <li key={o.university.id} className="job">
               <span className="job-emoji" aria-hidden="true">{WORLD.universityKinds[o.university.kind]?.emoji ?? '🏛️'}</span>
@@ -98,7 +100,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
               </button>
             </li>
           ))}
-        </ul>
+        </List>
       </div>
     );
   }

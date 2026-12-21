@@ -4,6 +4,8 @@ import { estatePlan, formatMoney, heirOptions, inheritanceRule, type Will } from
 import { getCountry } from '../../world';
 import { world } from '../../life';
 import { tr } from '../../i18n';
+import { Sheet } from './Sheet';
+import { List } from './List';
 
 /**
  * Nach dem Tod: Kind auswählen, Testament festlegen, Erbe in der Vorschau sehen, dann als Kind weiterspielen.
@@ -26,13 +28,8 @@ export function HeirSheet({ state, onContinue, onClose }: { state: GameState; on
       : tr`In ${country.name} hat jedes Kind ${money(rule.childAllowance ?? 0)} Freibetrag.`;
 
   return (
-    <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet sheet-tall" role="dialog" aria-modal="true" aria-labelledby="heir-title" onClick={(e) => e.stopPropagation()}>
-        <div className="sheet-head">
-          <h2 id="heir-title" className="sheet-title">{tr`🌳 Weiterspielen als …`}</h2>
-          <button type="button" className="btn btn-ghost" onClick={onClose}>{tr`Schließen`}</button>
-        </div>
-        <ul className="job-list" role="radiogroup" aria-label={tr`Kind auswählen`}>
+    <Sheet title={tr`🌳 Weiterspielen als …`} onClose={onClose}>
+        <List className="job-list" role="radiogroup" aria-label={tr`Kind auswählen`}>
           {heirs.map((h) => (
             <li key={h.person.id}>
               <button type="button" role="radio" aria-checked={h.person.id === heirId} className={`job job-button heir${h.person.id === heirId ? ' is-selected' : ''}`} onClick={() => setHeirId(h.person.id)}>
@@ -45,7 +42,7 @@ export function HeirSheet({ state, onContinue, onClose }: { state: GameState; on
               </button>
             </li>
           ))}
-        </ul>
+        </List>
 
         {heirs.length > 1 && (
           <>
@@ -77,7 +74,6 @@ export function HeirSheet({ state, onContinue, onClose }: { state: GameState; on
           <span className="btn-emoji" aria-hidden="true">🌱</span>
           {tr`Als`} {heir.person.firstName} {tr`weiterspielen`}
         </button>
-      </div>
-    </div>
+    </Sheet>
   );
 }

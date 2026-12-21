@@ -47,6 +47,7 @@ import {
 } from '../../../life';
 import { BarChart, ChanceBar, LineChart } from '../charts/LineChart';
 import { tr, numberLocale } from '../../../i18n';
+import { List } from '../List';
 
 type Pane = 'plan' | 'team' | 'geld' | 'aktionen';
 type Chart = 'umsatz' | 'wert' | 'team';
@@ -78,7 +79,7 @@ function Founding({ game }: { game: Game }) {
       <section className="activity-section">
         <h3 className="section-title">{tr`🏢 Firma gründen`}</h3>
         <p className="muted small">{tr`Startkosten gehen in Ausstattung und Einrichtung. Was du darüber hinaus einlegst, bleibt als Polster in der Firmenkasse.`}</p>
-        <ul className="job-list">
+        <List className="job-list">
           {sorted.map((o) => {
             const isOpen = open === o.def.id;
             const shownName = name || suggestName(state, content, o.def.id, salt);
@@ -123,7 +124,7 @@ function Founding({ game }: { game: Game }) {
               </li>
             );
           })}
-        </ul>
+        </List>
       </section>
       {history.length > 0 && <History game={game} />}
     </>
@@ -136,7 +137,7 @@ function History({ game }: { game: Game }) {
   return (
     <section className="activity-section">
       <h3 className="section-title">{tr`📜 Deine Firmen bisher`}</h3>
-      <ul className="job-list">
+      <List className="job-list">
         {businessHistory(state).map((r, i) => (
           <li key={i} className="job">
             <span className="job-emoji" aria-hidden="true">{r.emoji}</span>
@@ -146,7 +147,7 @@ function History({ game }: { game: Game }) {
             </span>
           </li>
         ))}
-      </ul>
+      </List>
     </section>
   );
 }
@@ -312,7 +313,7 @@ function TeamPane({ game, b }: { game: Game; b: Business }) {
       <p className="muted small">{b.plan.autoStaff ? tr`Personal passt sich gerade automatisch an. Wer selbst einstellt, schaltet das ab.` : tr`Du stellst selbst ein. Im Jahresplan kannst du wieder auf automatisch stellen.`} {tr`Einstellen kostet 15 % eines Jahresgehalts, Kündigen 30 % und Stimmung.`}</p>
 
       <h4 className="section-title small">{tr`⭐ Schlüsselpersonen`}</h4>
-      <ul className="job-list">
+      <List className="job-list">
         {roles(content).map((r) => {
           const p = b.team.find((x) => x.role === r.id);
           if (p) {
@@ -359,7 +360,7 @@ function TeamPane({ game, b }: { game: Game; b: Business }) {
             </li>
           );
         })}
-      </ul>
+      </List>
       <p className="muted small">{tr`Die Suche kostet 20 % des ersten Jahresgehalts. Loyalität sinkt bei schlechter Stimmung; unter 35 kann die Person gehen. Anteile binden stark.`}</p>
     </>
   );
@@ -406,7 +407,7 @@ function MoneyPane({ game, b }: { game: Game; b: Business }) {
       {rounds.length > 0 && (
         <>
           <h4 className="section-title small">{tr`🎤 Investoren`}</h4>
-          <ul className="job-list">
+          <List className="job-list">
             {rounds.map((o) => (
               <li key={o.round.id} className={`job${o.eligible ? '' : ' is-locked'}`}>
                 <span className="job-emoji" aria-hidden="true">{o.round.emoji}</span>
@@ -424,7 +425,7 @@ function MoneyPane({ game, b }: { game: Game; b: Business }) {
                 <button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => startPitch(s, content, o.round.id))}>{o.round.id === 'ipo' ? tr`Roadshow` : tr`Pitchen`}</button>
               </li>
             ))}
-          </ul>
+          </List>
           <p className="muted small">{tr`Ein guter Pitch hebt die Chance und die Bewertung. Investoren verwässern deinen Anteil, bringen aber Geld für Wachstum.`}</p>
         </>
       )}

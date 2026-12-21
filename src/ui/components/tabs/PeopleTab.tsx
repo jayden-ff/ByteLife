@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { startDate, interact, life, interactionsFor, partnerOf, people, personAge, ROLE_EMOJI, roleLabel, type Person, type Role, formatMoney } from '../../../life';
+import { startDate, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, type Person, type Role, formatMoney } from '../../../life';
+import type { GameState } from '../../../core';
 import { tr } from '../../../i18n';
+import { world } from '../../../world';
+import { Face, variantOf } from '../../symbols/Face';
+import { List } from '../List';
 
 const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'mutter', 'vater', 'grosseltern', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
 
@@ -29,11 +33,11 @@ export function PeopleTab({ game }: { game: Game }) {
 
       <section className="activity-section">
         <h3 className="section-title">{tr`👥 Deine Menschen`}</h3>
-        <ul className="job-list">
+        <List className="job-list">
           {list.map((p) => (
             <PersonRow key={p.id} p={p} open={open === p.id} onToggle={() => setOpen(open === p.id ? null : p.id)} game={game} />
           ))}
-        </ul>
+        </List>
         {list.length === 0 && <p className="muted small">{tr`Noch niemand. Das ändert sich.`}</p>}
         {lost.length > 0 && <p className="muted small" style={{ marginTop: 10 }}>{tr`🕯️ In Erinnerung:`} {lost.map((p) => p.firstName).join(', ')}</p>}
       </section>
@@ -48,7 +52,7 @@ function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onTo
   return (
     <li className="person">
       <button type="button" className="person-head" onClick={onToggle} aria-expanded={open}>
-        <span className="job-emoji" aria-hidden="true">{ROLE_EMOJI[p.role]}</span>
+        <PersonFace p={p} state={state} />
         <span className="job-info">
           <span className="job-title">{p.firstName} {p.lastName}</span>
           <span className="muted small">{roleLabel(p)} · {personAge(state, p)} {tr`Jahre`}{p.occupation ? ` · ${p.occupation}` : ''}</span>
@@ -66,5 +70,28 @@ function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onTo
         </div>
       )}
     </li>
+  );
+}
+
+const HAIR = ['schwarz', 'braun', 'blond', 'rot', 'braun', 'schwarz'] as const;
+const EYES = ['braun', 'blau', 'grün', 'braun', 'grau'] as const;
+const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind', 'grosseltern'];
+
+/** Gesicht einer Person: Familie ähnelt der Figur, alle anderen bekommen ein festes eigenes Aussehen. */
+function PersonFace({ p, state }: { p: Person; state: GameState }) {
+  const v = variantOf(p.id + p.firstName);
+  const look = world(state).appearance;
+  const family = FAMILY.includes(p.role) && look;
+  return (
+    <Face
+      className="person-face"
+      age={personAge(state, p)}
+      gender={p.gender === 'f' ? 'female' : 'male'}
+      skin={family ? look.skinTone : 1 + (v % 5)}
+      hair={family && v % 3 !== 0 ? look.hair : HAIR[v % HAIR.length]}
+      eyes={family && v % 2 ? look.eyes : EYES[v % EYES.length]}
+      mood={p.bond}
+      variant={v}
+    />
   );
 }

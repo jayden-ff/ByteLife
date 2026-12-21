@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "imports": {
+    "#ui/jsx-runtime": "./src/ui/jsx/jsx-runtime.ts",
+    "#ui/jsx-dev-runtime": "./src/ui/jsx/jsx-dev-runtime.ts"
+  },
   "description": "Textbasierter Lebenssimulator im Browser",
   "scripts": {
     "dev": "vite",
@@ -15,6 +19,8 @@
     "i18n": "node src/i18n/extract.ts"
   },
   "dependencies": {
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/gabarito": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

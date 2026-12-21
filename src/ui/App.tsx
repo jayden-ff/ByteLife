@@ -1,48 +1,54 @@
-import { useMemo, useState, type ReactNode } from 'react';
-import { pendingChoices } from '../core';
-import { useGame } from '../app/useGame';
-import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView, happinessFactors, contentment, famePrompt, answerFamePrompt, projectPrompt, answerProjectPrompt } from '../life';
-import { createTranslator, getLocale } from '../i18n';
+import { useEffect, useMemo, useState } from 'react';
+import { pendingChoices, type StatKey } from '../core';
+import { useGame, type Game } from '../app/useGame';
+import { answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, businessPrompt, choiceOdds, famePrompt, life, marketPrompt, politicsPrompt, projectPrompt, sceneView } from '../life';
+import { createTranslator, getLocale, tr } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
-import { ActivitiesSheet } from './components/ActivitiesSheet';
+import { agendaAll } from './agenda';
+import { areaOfTopic, area, openTopics, type AreaId, type TopicId } from './areas';
 import { AfterSchoolSheet } from './components/AfterSchoolSheet';
-import { CharacterHeader } from './components/CharacterHeader';
+import { AreaPage } from './components/AreaPage';
 import { CharacterCreator } from './components/CharacterCreator';
 import { DecisionSheet } from './components/DecisionSheet';
-import { DynastyCard } from './components/DynastyCard';
-import { HeirSheet } from './components/HeirSheet';
-import { HistoryCard } from './components/HistoryCard';
 import { SceneSheet } from './components/SceneSheet';
 import { SettingsSheet } from './components/SettingsSheet';
-import { LifeInfo } from './components/LifeInfo';
-import { LifeLog } from './components/LifeLog';
-import { LifeSummaryView } from './components/LifeSummaryView';
-import { StatPanel } from './components/StatPanel';
-import { MoneyFlowCard } from './components/MoneyFlowCard';
+import { Dial } from './components/life/Dial';
+import { ringsOf } from './components/life/Disc';
+import { Echo } from './components/life/Echo';
+import { EndView } from './components/life/EndView';
+import { Header } from './components/life/Header';
+import { MenuSheet } from './components/life/MenuSheet';
+import { StatSheet } from './components/life/StatSheet';
+import { Story } from './components/life/Story';
 import { AchievementsSheet } from './components/meta/AchievementsSheet';
 import { MetaToasts } from './components/meta/MetaToasts';
-import { TrophyButton } from './components/meta/TrophyButton';
-import { tr } from '../i18n';
+import { NIGHT, PHASES, phaseOf, useTheme, useWide } from './theme';
 
-/** App-Hülle: Kopfzeile, Figur mit Lebensüberblick, Lebenslauf, Aktionsleiste. */
+/** App-Hülle: Charaktererstellung, laufendes Leben oder Lebensende, dazu Erfolge und Einstellungen. */
 export function App() {
   // Sprache gilt für die ganze Sitzung (siehe src/i18n); ein Wechsel lädt die Seite neu.
   const t = useMemo(() => createTranslator(getLocale()), []);
   const game = useGame();
   const [metaOpen, setMetaOpen] = useState(false);
-  // Erfolge, Challenges und Sammlung: von überall über 🏆 in der Kopfzeile erreichbar, auch vor dem ersten Leben.
-  const trophy = (
-    <TrophyButton
-      unseen={game.unseen}
-      onClick={() => {
-        setMetaOpen(true);
-        game.markSeen();
-      }}
-    />
-  );
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const openTrophies = () => {
+    setMetaOpen(true);
+    game.markSeen();
+  };
+  const tone = useTheme(game.creating ? PHASES[0] : game.state.character.alive ? phaseOf(game.state.character.age) : NIGHT);
+  const shared = { onTrophies: openTrophies, onSettings: () => setSettingsOpen(true) };
+
   return (
     <TranslateContext.Provider value={t}>
-      {game.creating ? <CharacterCreator onCreate={game.create} trophy={trophy} onImportSave={game.importSave} /> : <GameView game={game} t={t} trophy={trophy} />}
+      <div className="app">
+        {game.creating ? (
+          <CharacterCreator onCreate={game.create} unseen={game.unseen} {...shared} />
+        ) : game.state.character.alive ? (
+          <LifeView key={game.state.seed} game={game} line={tone.ground} {...shared} />
+        ) : (
+          <EndView game={game} line={tone.ground} {...shared} />
+        )}
+      </div>
       <MetaToasts events={game.metaEvents} onDone={game.dismissMetaEvent} />
       {metaOpen && (
         <AchievementsSheet
@@ -55,185 +61,148 @@ export function App() {
           }}
         />
       )}
+      {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} state={game.creating ? null : game.state} onImportSave={game.importSave} />}
     </TranslateContext.Provider>
   );
 }
 
-function GameView({ game, t, trophy }: { game: ReturnType<typeof useGame>; t: ReturnType<typeof createTranslator>; trophy: ReactNode }) {
-  const [activitiesOpen, setActivitiesOpen] = useState(false);
-  const [heirOpen, setHeirOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const { character } = game.state;
-  const open = pendingChoices(game.state, game.catalog);
-  const afterSchool = character.alive && life(game.state).decision === 'nachDerSchule';
-  const scene = sceneView(game.state, game.content);
-  const prompt = character.alive && !open && !afterSchool && !scene ? marketPrompt(game.state) : null;
-  const bizPrompt = character.alive && !open && !afterSchool && !scene && !prompt ? businessPrompt(game.state) : null;
-  const polPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt ? politicsPrompt(game.state) : null;
-  const fmPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt && !polPrompt ? famePrompt(game.state) : null;
-  const prjPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt && !polPrompt && !fmPrompt ? projectPrompt(game.state) : null;
-  const blocked = !!open || afterSchool || !!prompt || !!bizPrompt || !!polPrompt || !!fmPrompt || !!prjPrompt || !!scene;
+type Prompt = { title: string; text: string; emoji?: string; options: { label: string; chance?: number; hint?: string }[]; answer: (index: number) => void };
+
+/** Die nächste offene Frage aus Geld, Firma, Politik, Ruhm oder Projekten. Immer nur eine auf einmal. */
+function nextPrompt(game: Game): Prompt | null {
+  const { state, content, run } = game;
+  const market = marketPrompt(state);
+  if (market) return { ...market, answer: (i) => run((s) => answerMarketPrompt(s, content, i)) };
+  const business = businessPrompt(state);
+  if (business) return { ...business, answer: (i) => run((s) => answerBusinessPrompt(s, content, i)) };
+  const politics = politicsPrompt(state);
+  if (politics) return { ...politics, answer: (i) => run((s) => answerPoliticsPrompt(s, content, i)) };
+  const fame = famePrompt(state);
+  if (fame) return { ...fame, answer: (i) => run((s) => answerFamePrompt(s, i)) };
+  const project = projectPrompt(state);
+  if (project) return { ...project, answer: (i) => run((s) => answerProjectPrompt(s, content, i)) };
+  return null;
+}
+
+function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: string; onTrophies: () => void; onSettings: () => void }) {
+  const { state, content } = game;
+  const { character } = state;
+  const wide = useWide();
+  const [topic, setTopic] = useState<TopicId | null>(null);
+  const [stat, setStat] = useState<StatKey | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrub, setScrub] = useState<number | null>(null);
+
+  const rings = useMemo(() => ringsOf(state), [state]);
+  const agenda = useMemo(() => agendaAll(state, content), [state, content]);
+  const alerts = useMemo(() => new Set(agenda.filter((a) => a.weight >= 50).map((a) => areaOfTopic(a.topic).id)), [agenda]);
+
+  const open = pendingChoices(state, game.catalog);
+  const afterSchool = life(state).decision === 'nachDerSchule';
+  const scene = open ? null : sceneView(state, content);
+  const prompt = !open && !afterSchool && !scene ? nextPrompt(game) : null;
+  const blocked = !!open || afterSchool || !!scene || !!prompt;
+
+  // Auf breiten Bildschirmen steht rechts immer ein Bereich.
+  const shownTopic = topic ?? (wide ? 'du' : null);
+  const openArea = (id: AreaId) => {
+    game.clearNotice();
+    if (!wide && shownTopic && areaOfTopic(shownTopic).id === id) return setTopic(null);
+    const topics = openTopics(area(id), character.age);
+    // Zuerst das Thema, in dem etwas ansteht.
+    const urgent = agenda.find((a) => topics.some((x) => x.id === a.topic));
+    setTopic(urgent?.topic ?? topics[0]?.id ?? null);
+  };
+  const openTopic = (id: TopicId) => {
+    if (areaOfTopic(id).topics.some((x) => x.id === id && character.age >= x.minAge)) setTopic(id);
+  };
+  const home = () => {
+    setTopic(null);
+    game.clearNotice();
+  };
+
+  const inArea = !wide && shownTopic !== null;
+  useEffect(() => {
+    if (!inArea) return;
+    // Zurück-Geste und Zurück-Taste schließen den Bereich, statt die App zu verlassen.
+    window.history.pushState({ area: true }, '');
+    const onPop = () => setTopic(null);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setTopic(null);
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('keydown', onKey);
+      if (window.history.state?.area) window.history.back();
+    };
+  }, [inArea]);
+
+  const caption = useMemo(() => {
+    if (scrub === null) return null;
+    const entry = character.log.find((e) => e.age === scrub);
+    return entry ? `${scrub}: ${entry.text}` : `${scrub}: ${tr`Ein ruhiges Jahr.`}`;
+  }, [scrub, character.log]);
+
   // Chancen je Antwort aus den Gewichten der Ausgänge (nur wo wirklich Zufall drin ist).
   const eventChoices = open?.choices.map((c) => {
     const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
     return odds.uncertain ? { ...c, chance: odds.good } : c;
   });
 
-  const heirs = character.alive ? [] : heirOptions(game.state);
-  const handleRestart = () => {
-    if (!character.alive || window.confirm(t('action.confirmNewLife'))) {
-      setActivitiesOpen(false);
-      setHeirOpen(false);
-      game.restart();
-    }
-  };
+  const page = shownTopic && (
+    <AreaPage game={game} areaId={areaOfTopic(shownTopic).id} topic={shownTopic} onTopic={(id) => { setTopic(id); game.clearNotice(); }} onClose={wide ? undefined : home} />
+  );
 
   return (
-    <TranslateContext.Provider value={t}>
-      <div className="app">
-        <header className="topbar">
-          <span className="brand"><span className="brand-mark" aria-hidden="true">🌱</span>{t('app.title')}</span>
-          <span className="topbar-actions">
-            <button type="button" className="btn btn-ghost" onClick={handleRestart}>
-              {t('action.newLife')}
-            </button>
-            {trophy}
-            <button type="button" className="btn btn-ghost btn-icon" onClick={() => setSettingsOpen(true)} aria-label={tr`Einstellungen`}>
-              ⚙️
-            </button>
-          </span>
-        </header>
+    <>
+      <div className="life" data-mode={inArea ? 'area' : 'life'}>
+        <Header state={state} compact={inArea || (blocked && !wide)} unseen={game.unseen} onStat={setStat} onMoney={() => (character.age >= 16 ? openTopic('besitz') : game.run((s) => ({ state: s, text: tr`Um dein eigenes Geld kümmerst du dich ab 16.` })))} onMenu={() => setMenuOpen(true)} />
+        <div className="below">
+          {inArea ? page : <Story entries={character.log} rings={rings} agenda={agenda.slice(0, 3)} focus={scrub} onOpen={openTopic} />}
+          <Dial
+            mode={blocked ? 'hidden' : inArea ? 'area' : 'life'}
+            age={character.age}
+            rings={rings}
+            line={line}
+            active={shownTopic ? areaOfTopic(shownTopic).id : null}
+            alerts={alerts}
+            blocked={blocked}
+            highlight={scrub}
+            caption={caption}
+            onAge={game.ageUp}
+            onArea={openArea}
+            onLocked={(text) => game.run((s) => ({ state: s, text }))}
+            onHome={home}
+            onScrub={setScrub}
+          />
+          <Echo text={blocked ? null : game.notice} onDone={game.clearNotice} />
 
-        <main className="layout">
-          <section className="panel panel-character">
-            <CharacterHeader state={game.state} />
-            {/* Neuer Schlüssel je Figur: Beim Weiterspielen als Kind keine Sprünge gegenüber dem Elternteil anzeigen. */}
-            <StatPanel key={`${character.firstName}-${(game.state.extra.dynasty as { generation?: number } | undefined)?.generation ?? 1}`} stats={character.stats} factors={happinessFactors(game.state, game.content)} contentment={contentment(game.state, game.content)} />
-            <LifeInfo state={game.state} content={game.content} />
-            <MoneyFlowCard game={game} />
-            <HistoryCard state={game.state} />
-            <DynastyCard state={game.state} />
-            {!character.alive && <LifeSummaryView state={game.state} />}
-          </section>
-
-          <section className="panel panel-log">
-            <LifeLog entries={character.log} count={character.log.length} />
-          </section>
-        </main>
-
-        {game.notice && !activitiesOpen && (
-          <p className="toast" role="status" onClick={game.clearNotice}>
-            {game.notice}
-          </p>
-        )}
-
-        <footer className="actionbar">
-          {character.alive ? (
-            <div className="actionbar-row">
-              <button type="button" className="btn btn-secondary btn-activities" onClick={() => setActivitiesOpen(true)} disabled={blocked}>
-                <span className="btn-emoji" aria-hidden="true">🧭</span>
-                {t('action.activities')}
-              </button>
-              <button type="button" className="btn btn-primary btn-age" onClick={game.ageUp} disabled={blocked}>
-                <span key={character.age} className="btn-emoji btn-age-emoji" aria-hidden="true">🎂</span>
-                {t('action.ageUp')}
-              </button>
-            </div>
-          ) : heirs.length > 0 ? (
-            <div className="actionbar-row">
-              <button type="button" className="btn btn-secondary btn-new" onClick={handleRestart}>
-                <span className="btn-emoji" aria-hidden="true">🐣</span>
-                {t('action.newLife')}
-              </button>
-              <button type="button" className="btn btn-primary btn-age" onClick={() => setHeirOpen(true)}>
-                <span className="btn-emoji" aria-hidden="true">🌳</span>
-                {tr`Als Kind weiterspielen`}
-              </button>
-            </div>
-          ) : (
-            <button type="button" className="btn btn-primary btn-age" onClick={handleRestart}>
-              <span className="btn-emoji" aria-hidden="true">🐣</span>
-              {t('action.newLife')}
-            </button>
+          {open && <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />}
+          {scene && <SceneSheet view={scene} state={state} onAnswer={game.answerScene} onClose={game.closeScene} />}
+          {!open && afterSchool && <AfterSchoolSheet game={game} />}
+          {prompt && (
+            <DecisionSheet
+              title={prompt.title}
+              text={prompt.text}
+              emoji={prompt.emoji}
+              choices={prompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
+              chanceLabel=""
+              onChoose={prompt.answer}
+            />
           )}
-        </footer>
-
-        {scene && !open && (
-          <SceneSheet view={scene} state={game.state} onAnswer={game.answerScene} onClose={game.closeScene} />
-        )}
-        {open && (
-          <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />
-        )}
-        {prompt && (
-          <DecisionSheet
-            title={prompt.title}
-            text={prompt.text}
-            emoji={prompt.emoji}
-            choices={prompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
-            chanceLabel=""
-            onChoose={(i) => game.run((s) => answerMarketPrompt(s, game.content, i))}
-          />
-        )}
-        {bizPrompt && (
-          <DecisionSheet
-            title={bizPrompt.title}
-            text={bizPrompt.text}
-            emoji={bizPrompt.emoji}
-            choices={bizPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
-            chanceLabel=""
-            onChoose={(i) => game.run((s) => answerBusinessPrompt(s, game.content, i))}
-          />
-        )}
-        {polPrompt && (
-          <DecisionSheet
-            title={polPrompt.title}
-            text={polPrompt.text}
-            emoji={polPrompt.emoji}
-            choices={polPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
-            chanceLabel=""
-            onChoose={(i) => game.run((s) => answerPoliticsPrompt(s, game.content, i))}
-          />
-        )}
-        {!open && afterSchool && (
-          <AfterSchoolSheet game={game} />
-        )}
-        {heirOpen && !character.alive && heirs.length > 0 && (
-          <HeirSheet
-            state={game.state}
-            onClose={() => setHeirOpen(false)}
-            onContinue={(id, will) => {
-              setHeirOpen(false);
-              game.continueAs(id, will);
-            }}
-          />
-        )}
-        {/* Bleibt unter einer Szene geöffnet, damit der Reiter danach erhalten bleibt. */}
-        {activitiesOpen && character.alive && !open && !afterSchool && (
-          <ActivitiesSheet game={game} onClose={() => { setActivitiesOpen(false); game.clearNotice(); }} />
-        )}
-        {/* Ruhm-Momente nach dem Reiter, damit ein Shitstorm direkt nach dem Posten über dem Reiter erscheint. */}
-        {fmPrompt && (
-          <DecisionSheet
-            title={fmPrompt.title}
-            text={fmPrompt.text}
-            emoji={fmPrompt.emoji}
-            choices={fmPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
-            chanceLabel=""
-            onChoose={(i) => game.run((s) => answerFamePrompt(s, i))}
-          />
-        )}
-        {prjPrompt && (
-          <DecisionSheet
-            title={prjPrompt.title}
-            text={prjPrompt.text}
-            emoji={prjPrompt.emoji}
-            choices={prjPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
-            chanceLabel=""
-            onChoose={(i) => game.run((s) => answerProjectPrompt(s, game.content, i))}
-          />
-        )}
-        {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} state={game.state} onImportSave={game.importSave} />}
+        </div>
       </div>
-    </TranslateContext.Provider>
+      {wide && <div className="side" inert={blocked}>{page}</div>}
+      {stat && <StatSheet game={game} stat={stat} onStat={setStat} onClose={() => setStat(null)} />}
+      {menuOpen && (
+        <MenuSheet
+          game={game}
+          onClose={() => setMenuOpen(false)}
+          onTrophies={() => { setMenuOpen(false); onTrophies(); }}
+          onSettings={() => { setMenuOpen(false); onSettings(); }}
+          onRestart={() => { setMenuOpen(false); game.restart(); }}
+        />
+      )}
+    </>
   );
 }

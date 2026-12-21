@@ -3,6 +3,7 @@ import type { Game } from '../../../app/useGame';
 import { buyLuxury, formatMoney, foundationMin, foundFoundation, LUXURY_DATA, luxuryItem, luxurySaleQuote, luxuryShop, netWorth, peekLuxury, richRank, sellLuxury } from '../../../life';
 import { tr } from '../../../i18n';
 import { Choice, Kpis, ProjectHero, Row } from './common';
+import { List } from '../List';
 
 /** Luxus, Stiftung, Reichenliste. */
 export function LuxurySection({ game }: { game: Game }) {
@@ -24,7 +25,7 @@ export function LuxurySection({ game }: { game: Game }) {
           {d && d.items.length > 0 && (
             <section className="activity-section">
               <h3 className="section-title">{tr`💎 Dein Besitz`}</h3>
-              <ul className="job-list">
+              <List className="job-list">
                 {d.items.map((o) => {
                   const item = luxuryItem(o.id);
                   return (
@@ -37,12 +38,12 @@ export function LuxurySection({ game }: { game: Game }) {
                     />
                   );
                 })}
-              </ul>
+              </List>
             </section>
           )}
           <section className="activity-section">
             <h3 className="section-title">{tr`🛍️ Kaufen`}</h3>
-            <ul className="job-list">
+            <List className="job-list">
               {luxuryShop(state).map((o) => (
                 <Row
                   key={o.item.id}
@@ -52,7 +53,7 @@ export function LuxurySection({ game }: { game: Game }) {
                   action={<button type="button" className="btn btn-small btn-primary" disabled={!o.eligible} onClick={() => game.run((s) => buyLuxury(s, o.item.id))}>{o.eligible ? formatMoney(o.price, state) : o.reason}</button>}
                 />
               ))}
-            </ul>
+            </List>
           </section>
         </>
       )}
@@ -88,11 +89,11 @@ export function LuxurySection({ game }: { game: Game }) {
         <section className="activity-section">
           <h3 className="section-title">{tr`📜 Die 100 Reichsten im Land`}</h3>
           <p className="small">{rank.rank !== null ? tr`🏅 Du stehst auf Platz ${rank.rank}.` : tr`Dein Vermögen: ${formatMoney(netWorth(state), state)}. Bis Platz 100 fehlen ${formatMoney(rank.gap, state)}.`}</p>
-          <ul className="job-list">
+          <List className="job-list">
             {rank.list.slice(0, 20).map((e, i) => (
               <Row key={`${e.name}-${i}`} emoji={e.you ? '⭐' : i < 3 ? ['🥇', '🥈', '🥉'][i] : '👤'} title={`${i + 1}. ${e.name}`} sub={`${e.source} · ${formatMoney(e.wealth, state)}`} />
             ))}
-          </ul>
+          </List>
         </section>
       )}
     </>

@@ -5,6 +5,7 @@ import { useT } from '../../../i18n/useT';
 import { QUICK_ACTION_EMOJI } from '../../emoji';
 import { EducationPicker } from '../EducationPicker';
 import { tr } from '../../../i18n';
+import { List } from '../List';
 
 export function SelfTab({ game }: { game: Game }) {
   const t = useT();
@@ -60,7 +61,7 @@ export function SelfTab({ game }: { game: Game }) {
         <section className="activity-section">
           <h3 className="section-title">{tr`🎨 Hobbys`}</h3>
           {mine.length > 0 && (
-            <ul className="job-list">
+            <List className="job-list">
               {mine.map(({ hobby, own, perks }) => {
                 const h = own!;
                 const comp = competeOption(state, content, hobby.id);
@@ -90,11 +91,11 @@ export function SelfTab({ game }: { game: Game }) {
                   </li>
                 );
               })}
-            </ul>
+            </List>
           )}
           {available.length > 0 && (
             showHobbies ? (
-              <ul className="job-list">
+              <List className="job-list">
                 {available.map(({ hobby, cost, perks }) => (
                   <li key={hobby.id} className="job">
                     <span className="job-emoji" aria-hidden="true">{hobby.emoji}</span>
@@ -105,7 +106,7 @@ export function SelfTab({ game }: { game: Game }) {
                     <button type="button" className="btn btn-secondary btn-small" onClick={() => { setShowHobbies(false); game.run((s) => startHobby(s, content, hobby.id)); }}>{tr`Anfangen`}</button>
                   </li>
                 ))}
-              </ul>
+              </List>
             ) : (
               <button type="button" className="btn btn-ghost" onClick={() => setShowHobbies(true)}>{tr`➕ Neues Hobby (${available.length} zur Auswahl)`}</button>
             )
@@ -118,7 +119,7 @@ export function SelfTab({ game }: { game: Game }) {
         <section className="activity-section">
           <h3 className="section-title">{tr`❤️‍🩹 Gesundheit`}</h3>
           {ills.length > 0 && (
-            <ul className="job-list">
+            <List className="job-list">
               {ills.map((i) => (
                 <li key={i.id} className="job">
                   <span className="job-emoji" aria-hidden="true">{i.def.emoji}</span>
@@ -131,7 +132,7 @@ export function SelfTab({ game }: { game: Game }) {
                   )}
                 </li>
               ))}
-            </ul>
+            </List>
           )}
           <div className="chip-row">
             {health.map((a) => (

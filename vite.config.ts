@@ -47,7 +47,8 @@ function serviceWorkerPrecache(): Plugin {
 export default defineConfig({
   // Relative Pfade: funktioniert auf jedem Hosting-Unterpfad (GitHub Pages: /ByteLife/) und später in einer Capacitor-Hülle.
   base: './',
-  plugins: [react(), serviceWorkerPrecache()],
+  // Eigene JSX-Laufzeit: ersetzt Emojis in Texten durch die Symbole aus src/ui/symbols.
+  plugins: [react({ jsxImportSource: '#ui' }), serviceWorkerPrecache()],
   server: { host: true },
   preview: { host: true },
   build: {

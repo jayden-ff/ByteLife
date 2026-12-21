@@ -3,6 +3,7 @@ import type { Game } from '../../../app/useGame';
 import { AGENT_DATA, agentApplyCheck, agentRankTitle, applyToAgency, isAgent, leaveAgency, missionOptions, peekAgent, runMission } from '../../../life';
 import { tr } from '../../../i18n';
 import { Choice, Kpis, Meter, ProjectHero, Row } from './common';
+import { List } from '../List';
 
 /** Geheimdienst: Bewerbung, Aufträge mit Vorgehensweise, Rang, Tarnung, Doppelleben. */
 export function AgentSection({ game }: { game: Game }) {
@@ -53,7 +54,7 @@ export function AgentSection({ game }: { game: Game }) {
         {left === 0 || !missions.length ? (
           <p className="muted small">{tr`Für dieses Jahr ist dein Schreibtisch leer. Nächstes Jahr gibt es neue Aufträge.`}</p>
         ) : (
-          <ul className="job-list">
+          <List className="job-list">
             {missions.map((m) => (
               <Row
                 key={m.mission.id}
@@ -73,7 +74,7 @@ export function AgentSection({ game }: { game: Game }) {
                 )}
               </Row>
             ))}
-          </ul>
+          </List>
         )}
       </section>
 

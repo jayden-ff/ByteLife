@@ -1,0 +1,60 @@
+import type { GameState } from '../core';
+import { activeIllnesses, canRetire, hasFlag, life, licenseOption, promotionReady, type LifeContent } from '../life';
+import { tr } from '../i18n';
+import { AREAS, type TopicId } from './areas';
+import type { ShapeId } from './symbols/shapes';
+
+/**
+ * „Was ansteht“: höchstens drei Hinweise unter dem aktuellen Jahr, jeder führt direkt an die richtige Stelle.
+ * Dringendes zuerst, danach Gelegenheiten. So muss niemand alle Bereiche nach Neuem absuchen.
+ */
+export interface AgendaItem {
+  id: string;
+  shape: ShapeId;
+  text: string;
+  topic: TopicId;
+  /** Höher = wichtiger. Ab 50 gilt der Hinweis als dringend und der Bereich bekommt einen Punkt. */
+  weight: number;
+}
+
+type Source = (state: GameState, content: LifeContent) => AgendaItem[];
+
+const SOURCES: Source[] = [
+  (s) => (hasFlag(s, 'inHaft') ? [{ id: 'haft', shape: 'lock', text: tr`Du sitzt in Haft`, topic: 'risiko', weight: 100 }] : []),
+  (s) => (s.character.money < 0 ? [{ id: 'minus', shape: 'warn', text: tr`Dein Konto ist im Minus`, topic: 'besitz', weight: 90 }] : []),
+  (s, c) =>
+    activeIllnesses(s, c)
+      .filter((i) => !i.treated && i.def.treat)
+      .map((i) => ({ id: `krank-${i.id}`, shape: 'medic' as const, text: tr`${i.def.name} behandeln`, topic: 'du' as const, weight: 80 })),
+  (s) => {
+    const n = life(s).offers?.length ?? 0;
+    return n ? [{ id: 'angebote', shape: 'mail', text: n === 1 ? tr`Ein Jobangebot wartet` : tr`${n} Jobangebote warten`, topic: 'karriere', weight: 70 }] : [];
+  },
+  (s, c) => (life(s).job && !life(s).actionsThisYear.includes('job:befoerderung') && promotionReady(s, c).ok ? [{ id: 'aufstieg', shape: 'chartup', text: tr`Du bist bereit für eine Beförderung`, topic: 'karriere', weight: 45 }] : []),
+  (s) => {
+    const l = life(s);
+    const age = s.character.age;
+    return age >= 18 && !l.job && !l.stage && !l.retired && !l.business && !hasFlag(s, 'inHaft')
+      ? [{ id: 'joblos', shape: 'briefcase', text: tr`Du hast gerade keinen Job`, topic: 'karriere', weight: 55 }]
+      : [];
+  },
+  (s) => (canRetire(s) && s.character.age >= 63 ? [{ id: 'rente', shape: 'sunset', text: tr`Du kannst in Rente gehen`, topic: 'karriere', weight: 30 }] : []),
+  (s) => (licenseOption(s).eligible && s.character.age <= 25 ? [{ id: 'fuehrerschein', shape: 'car', text: tr`Zeit für den Führerschein`, topic: 'du', weight: 25 }] : []),
+  // Neu freigeschaltete Themen im Jahr der Freischaltung.
+  (s) =>
+    s.character.age === 0
+      ? []
+      : AREAS.flatMap((a) => a.topics)
+          .filter((t) => t.minAge === s.character.age)
+          .map((t) => ({ id: `neu-${t.id}`, shape: 'unlock' as const, text: tr`Neu: ${t.label}`, topic: t.id, weight: 20 })),
+];
+
+/** Weitere Quellen anmelden, z. B. offene Rechtsfälle. */
+export function registerAgendaSource(source: Source) {
+  SOURCES.push(source);
+}
+
+export function agendaAll(state: GameState, content: LifeContent): AgendaItem[] {
+  if (!state.character.alive) return [];
+  return SOURCES.flatMap((f) => f(state, content)).sort((a, b) => b.weight - a.weight);
+}

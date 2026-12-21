@@ -12,6 +12,7 @@ import {
   startParole,
 } from '../../../life';
 import { tr } from '../../../i18n';
+import { List } from '../List';
 
 const PREP_LABEL = [tr`Noch kein Plan`, tr`Wachwechsel notiert`, tr`Werkzeug besorgt`, tr`Fluchtweg steht`];
 
@@ -46,7 +47,7 @@ export function PrisonSection({ game }: { game: Game }) {
 
       <section className="activity-section">
         <h3 className="section-title">{tr`🗓️ Dein Jahr hinter Gittern`}</h3>
-        <ul className="job-list">
+        <List className="job-list">
           {actions.filter((a) => a.action.id !== 'vorbereiten').map(({ action, eligible, reason }) => (
             <li key={action.id} className={`job${eligible ? '' : ' is-locked'}`}>
               <span className="job-emoji" aria-hidden="true">{action.emoji}</span>
@@ -57,12 +58,12 @@ export function PrisonSection({ game }: { game: Game }) {
               <button type="button" className="btn btn-ghost btn-small" disabled={!eligible} onClick={() => game.run((s) => doPrisonAction(s, action.id))}>{tr`Los`}</button>
             </li>
           ))}
-        </ul>
+        </List>
       </section>
 
       <section className="activity-section">
         <h3 className="section-title">{tr`🤝 Gruppen im Haus`}</h3>
-        <ul className="job-list">
+        <List className="job-list">
           {factions.map(({ faction, joined }) => (
             <li key={faction.id} className="job">
               <span className="job-emoji" aria-hidden="true">{faction.emoji}</span>
@@ -75,7 +76,7 @@ export function PrisonSection({ game }: { game: Game }) {
               </button>
             </li>
           ))}
-        </ul>
+        </List>
         <p className="muted small">{tr`Ohne Gruppe bist du allein, wenn es im Hof Ärger gibt. Mit Gruppe leidet oft die Führungsakte.`}</p>
       </section>
 

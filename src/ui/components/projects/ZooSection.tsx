@@ -29,6 +29,7 @@ import {
 } from '../../../life';
 import { tr } from '../../../i18n';
 import { Choice, fmtInt, Kpis, Meter, ProjectHero, Row } from './common';
+import { List } from '../List';
 
 function welfareLabel(w: number): string {
   if (w >= 75) return tr`🥰 bestens`;
@@ -62,7 +63,7 @@ export function ZooSection({ game }: { game: Game }) {
           </div>
         </section>
         <section className="activity-section">
-          <ul className="job-list">
+          <List className="job-list">
             {sizes.map((o) => (
               <Row
                 key={o.size.id}
@@ -72,7 +73,7 @@ export function ZooSection({ game }: { game: Game }) {
                 action={<button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => openZoo(s, o.index, picked))}>{o.eligible ? formatMoney(o.price, state) : o.reason}</button>}
               />
             ))}
-          </ul>
+          </List>
           <p className="muted small">{tr`Der Kaufpreis deckt Gelände und Gebäude. Laufende Kosten (Personal, Futter, Tierarzt) zahlen die Besucher, wenn genug kommen. Gewinne gehen nach 25 % Steuer aufs Konto.`}</p>
         </section>
       </>
@@ -123,7 +124,7 @@ export function ZooSection({ game }: { game: Game }) {
       <section className="activity-section">
         <h3 className="section-title">{tr`🐾 Deine Tiere`}</h3>
         {!z.animals.length && <p className="muted small">{tr`Noch leer. Unten kaufst du die ersten Tiere. Tipp: Viele verschiedene Arten ziehen mehr Besucher als viele Tiere einer Art, und Herdentiere wollen Gesellschaft.`}</p>}
-        <ul className="job-list">
+        <List className="job-list">
           {z.animals.map((a) => {
             const d = speciesDef(a.id);
             if (!d) return null;
@@ -142,7 +143,7 @@ export function ZooSection({ game }: { game: Game }) {
               </Row>
             );
           })}
-        </ul>
+        </List>
       </section>
 
       <section className="activity-section">
@@ -153,7 +154,7 @@ export function ZooSection({ game }: { game: Game }) {
           ))}
         </div>
         {shop && (
-          <ul className="job-list">
+          <List className="job-list">
             {options.filter((o) => o.def.group === shop).map((o) => (
               <Row
                 key={o.def.id}
@@ -167,13 +168,13 @@ export function ZooSection({ game }: { game: Game }) {
                 }
               />
             ))}
-          </ul>
+          </List>
         )}
       </section>
 
       <section className="activity-section">
         <h3 className="section-title">{tr`🎡 Attraktionen`}</h3>
-        <ul className="job-list">
+        <List className="job-list">
           {attractions.map((o) => (
             <Row
               key={o.def.id}
@@ -183,12 +184,12 @@ export function ZooSection({ game }: { game: Game }) {
               action={o.built ? <span aria-hidden="true">✅</span> : <button type="button" className="btn btn-secondary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => buildAttraction(s, o.def.id))}>{o.eligible ? tr`Bauen` : o.reason}</button>}
             />
           ))}
-        </ul>
+        </List>
       </section>
 
       <section className="activity-section">
         <h3 className="section-title">{tr`🏗️ Ausbauen oder verkaufen`}</h3>
-        <ul className="job-list">
+        <List className="job-list">
           {upgrades.map((o) => (
             <Row
               key={o.size.id}
@@ -198,7 +199,7 @@ export function ZooSection({ game }: { game: Game }) {
               action={<button type="button" className="btn btn-secondary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => upgradeZoo(s, o.index))}>{o.eligible ? formatMoney(o.price, state) : o.reason}</button>}
             />
           ))}
-        </ul>
+        </List>
         <div className="chip-row">
           <button type="button" className="btn btn-ghost btn-danger btn-small" onClick={() => { if (window.confirm(tr`${z.name} wirklich verkaufen?`)) game.run(sellZoo); }}>
             {tr`Zoo verkaufen (${formatMoney(zooValue(state, z), state)})`}

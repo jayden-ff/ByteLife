@@ -16,6 +16,7 @@ import {
 } from '../../../life';
 import { ChanceBar, LineChart } from '../charts/LineChart';
 import { tr } from '../../../i18n';
+import { List } from '../List';
 
 const pct = (x: number) => Math.round(x * 100);
 
@@ -111,7 +112,7 @@ function SportCard({ game, view }: { game: Game; view: SportView }) {
       {sp.offers.length > 0 && (
         <section className="activity-section">
           <h3 className="section-title">{tr`✍️ Angebote`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {sp.offers.map((o) => (
               <li key={o.id} className="person">
                 <div className="person-head">
@@ -130,14 +131,14 @@ function SportCard({ game, view }: { game: Game; view: SportView }) {
                 </div>
               </li>
             ))}
-          </ul>
+          </List>
         </section>
       )}
 
       {actions.length > 0 && (
         <section className="activity-section">
           <h3 className="section-title">{tr`⚡ Training und Mehr`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {actions.map((a) => (
               <li key={a.id} className="job">
                 <span className="job-emoji" aria-hidden="true">{a.emoji}</span>
@@ -149,7 +150,7 @@ function SportCard({ game, view }: { game: Game; view: SportView }) {
                 <button type="button" className="btn btn-secondary btn-small" disabled={!a.enabled} onClick={() => game.run((st) => sportAction(st, content, a.id))}>{tr`Los`}</button>
               </li>
             ))}
-          </ul>
+          </List>
         </section>
       )}
 
@@ -192,7 +193,7 @@ function Tryouts({ game, hasSport }: { game: Game; hasSport: boolean }) {
     <section className="activity-section">
       <h3 className="section-title">{hasSport ? tr`🏟️ Neues Probetraining` : tr`🏟️ Talent entdecken`}</h3>
       <p className="muted small">{tr`Beim Probetraining zeigen Trainer, ob du Talent hast. Fitness, Gesundheit und ein passendes Hobby helfen. Je beliebter der Sport im Land, desto mehr Geld steckt in den Ligen.`}</p>
-      <ul className="job-list">
+      <List className="job-list">
         {shown.map((o) => (
           <li key={o.def.id} className="job">
             <span className="job-emoji" aria-hidden="true">{o.def.emoji}</span>
@@ -206,7 +207,7 @@ function Tryouts({ game, hasSport }: { game: Game; hasSport: boolean }) {
             <button type="button" className="btn btn-secondary btn-small" disabled={!o.eligible} onClick={() => game.run((st) => startTryout(st, content, o.def.id))}>{tr`Hin`}</button>
           </li>
         ))}
-      </ul>
+      </List>
       {sorted.length > shown.length && (
         <button type="button" className="btn btn-ghost btn-small" onClick={() => setShowAll(true)}>{tr`Alle Sportarten`}</button>
       )}
