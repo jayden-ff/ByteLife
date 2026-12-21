@@ -1,0 +1,367 @@
+{
+  "note": "Deutschland-Alltag als Einzel-Ereignisse, nur mit country DE: de_bahn_* (Bahn), de_festival_*, de_verein_* (Fußballverein), de_urlaub_* (Urlaub mit Freunden).",
+  "events": [
+    {
+      "id": "de_bahn_anschluss",
+      "title": "Verzögerung im Betriebsablauf",
+      "emoji": "🚄",
+      "text": "Dein Zug steht seit 50 Minuten auf freier Strecke. Der Anschluss in Kassel ist weg. Neben dir klappt jemand einen Campingstuhl auf.",
+      "conditions": { "minAge": 18, "country": ["DE"] },
+      "cooldown": 6,
+      "choices": [
+        {
+          "label": "Im Bordbistro stranden",
+          "outcomes": [
+            { "chance": 2, "text": "Es gibt nur noch Chili und Solidarität. Um Mitternacht kennst du den halben Wagen beim Vornamen.", "effects": { "moneyLocal": -20, "stats": { "happiness": 4 } } },
+            { "chance": 1, "text": "Das Bistro schließt „wegen einer Störung an der Kaffeemaschine“. Ein Mann weint leise.", "effects": { "stats": { "happiness": -3 } } }
+          ]
+        },
+        {
+          "label": "Das Fahrgastrechte-Formular ausfüllen",
+          "outcomes": [
+            { "chance": 2, "text": "Acht Wochen später bekommst du {€25} zurück und fühlst dich wie nach einem gewonnenen Prozess.", "effects": { "moneyLocal": 25, "stats": { "happiness": 3 } } },
+            { "chance": 1, "text": "Dein Antrag wird abgelehnt. Er kam verspätet an.", "effects": { "stats": { "happiness": -3 } } }
+          ]
+        },
+        {
+          "label": "Mit drei Fremden ein Taxi teilen",
+          "outcomes": [
+            { "text": "Vier Stunden, {€90} pro Kopf, eine Playlist nur aus Schlagern. Mit einem der drei schreibst du bis heute.", "effects": { "moneyLocal": -90, "stats": { "happiness": 3 }, "addPerson": { "role": "bekannt", "origin": "nachbarschaft", "ageRange": [-10, 15] } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_bahn_wagen",
+      "title": "Umgekehrte Wagenreihung",
+      "emoji": "🎫",
+      "text": "Durchsage am Gleis: „Heute in umgekehrter Wagenreihung. Wagen 7 fehlt.“ Du hast einen Sitzplatz reserviert. In Wagen 7.",
+      "conditions": { "minAge": 16, "country": ["DE"] },
+      "cooldown": 8,
+      "choices": [
+        {
+          "label": "Mit Koffer den ganzen Bahnsteig entlangsprinten",
+          "outcomes": [
+            { "chance": 1, "text": "Du rennst 300 Meter in die falsche Richtung und dann zurück. Sport für heute: erledigt.", "effects": { "stats": { "happiness": -1, "fitness": 2 } } },
+            { "chance": 1, "text": "Du springst in letzter Sekunde hinein und bekommst Applaus vom ganzen Großraumwagen.", "effects": { "stats": { "happiness": 4, "fitness": 1 } } }
+          ]
+        },
+        {
+          "label": "Vor der Toilette auf dem Koffer sitzen",
+          "outcomes": [
+            { "text": "Vier Stunden lang sagst du zu jedem: „Nein, die ist defekt.“ Du hättest ein Namensschild verdient.", "effects": { "stats": { "happiness": -2 } } }
+          ]
+        },
+        {
+          "label": "In die erste Klasse setzen und wichtig gucken",
+          "outcomes": [
+            { "chance": 1, "text": "Die Schaffnerin entschuldigt sich für die Umstände und bringt dir Schokolade.", "effects": { "stats": { "happiness": 6 } } },
+            { "chance": 1, "text": "Einmal nachzahlen: {€80}. Die Schokolade gab es trotzdem.", "effects": { "moneyLocal": -80, "stats": { "happiness": -1 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_bahn_ersatzbus",
+      "title": "Schienenersatzverkehr",
+      "emoji": "🚌",
+      "text": "Statt der Regionalbahn fährt ein Ersatzbus, Abfahrt „am Vorplatz“. Der Bahnhof hat drei Vorplätze. Eine Wandergruppe schaut dich hoffnungsvoll an.",
+      "conditions": { "minAge": 14, "country": ["DE"] },
+      "cooldown": 10,
+      "choices": [
+        {
+          "label": "Selbstbewusst vorangehen",
+          "outcomes": [
+            { "chance": 1, "text": "Du findest den Bus. Die Gruppe trägt dich fast hinein.", "effects": { "stats": { "happiness": 5 } } },
+            { "chance": 1, "text": "Du führst 14 Menschen zu einem Altglascontainer. Sie bleiben trotzdem bei dir.", "effects": { "stats": { "happiness": 1 } } }
+          ]
+        },
+        {
+          "label": "Den Rentner mit dem Kursbuch fragen",
+          "outcomes": [
+            { "text": "Er kennt den Bus, den Fahrer und die Umleitung von 1987. Du kommst pünktlich an und weißt jetzt alles über Weichen.", "effects": { "stats": { "happiness": 2, "smarts": 2 } } }
+          ]
+        },
+        {
+          "label": "Zu Fuß gehen, sind ja nur elf Kilometer",
+          "outcomes": [
+            { "text": "Nach acht Kilometern überholt dich der Ersatzbus. Leer.", "effects": { "stats": { "happiness": -2, "fitness": 3 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_festival_schlamm",
+      "title": "Drei Tage Matsch",
+      "emoji": "🎸",
+      "text": "{name} will mit dir auf ein Festival, irgendwo auf einem Acker. Wetterbericht: „örtlich Weltuntergang“.",
+      "conditions": { "minAge": 16, "maxAge": 45, "money": { "min": 300 }, "country": ["DE"] },
+      "subject": { "role": "freund", "minBond": 35, "minAge": 16 },
+      "cooldown": 6,
+      "choices": [
+        {
+          "label": "Mitfahren, die Gummistiefel sind gepackt",
+          "outcomes": [
+            { "chance": 2, "text": "Am zweiten Tag verliert ihr das Zelt, am dritten die Stimme. Bestes Wochenende des Jahres.", "effects": { "moneyLocal": -250, "bond": 12, "stats": { "happiness": 10, "health": -1 } } },
+            { "chance": 1, "text": "Das Gelände wird um 3 Uhr geräumt. Ihr schlaft in einer Turnhalle, neben euch schnarcht die Vorband.", "effects": { "moneyLocal": -250, "bond": 8, "stats": { "happiness": 3 } } }
+          ]
+        },
+        {
+          "label": "Nur mit Hotelzimmer und Föhn",
+          "outcomes": [
+            { "text": "Du riechst als {g:Einzige|Einziger} nach Weichspüler. Alle halten dich für die Security.", "effects": { "moneyLocal": -450, "bond": 3, "stats": { "happiness": 6 } } }
+          ]
+        },
+        {
+          "label": "Zum Helferdienst melden und gratis reinkommen",
+          "outcomes": [
+            { "text": "Du kontrollierst Bändchen und schickst aus Versehen den Headliner weg. Er muss sich ausweisen.", "effects": { "bond": 5, "stats": { "happiness": 7 } } }
+          ]
+        },
+        {
+          "label": "Zu Hause den Livestream schauen",
+          "outcomes": [
+            { "text": "Trocken, warm, mit eigenem Klo. {name} schickt dir 64 Fotos aus dem Schlamm, alle unscharf, alle glücklich.", "effects": { "bond": -4, "stats": { "happiness": 1 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_festival_nachbarn",
+      "title": "Die Nachbarn vom Zeltplatz",
+      "emoji": "🏕️",
+      "text": "Festival, 6 Uhr früh. Der Pavillon nebenan spielt seit vier Stunden denselben Schlager. Jetzt haben sie ein Megafon.",
+      "conditions": { "minAge": 16, "maxAge": 40, "country": ["DE"] },
+      "cooldown": 8,
+      "choices": [
+        {
+          "label": "Mitsingen",
+          "outcomes": [
+            { "text": "Um 7 Uhr bist du Ehrenmitglied und trägst einen Bademantel mit deinem Namen drauf.", "effects": { "stats": { "happiness": 7, "health": -1 }, "addPerson": { "role": "bekannt", "origin": "nachbarschaft", "ageRange": [-4, 8] } } }
+          ]
+        },
+        {
+          "label": "Das Megafon verstecken",
+          "outcomes": [
+            { "chance": 1, "text": "Stille. Der ganze Zeltplatz nickt dir dankbar zu.", "effects": { "stats": { "happiness": 5 } } },
+            { "chance": 1, "text": "Sie haben ein zweites Megafon.", "effects": { "stats": { "happiness": -3 } } }
+          ]
+        },
+        {
+          "label": "Freundlich um Ruhe bitten",
+          "outcomes": [
+            { "text": "Sie entschuldigen sich, schenken dir Ohrstöpsel und Rührei und machen leise weiter. Also fast leise.", "effects": { "stats": { "happiness": 3 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_verein_fjugend",
+      "title": "0:14",
+      "emoji": "⚽",
+      "text": "Dein erstes Spiel im Fußballverein, F-Jugend. Zur Halbzeit steht es 0:14. Der Trainer sagt: „Kopf hoch, das holen wir noch.“",
+      "conditions": { "minAge": 6, "maxAge": 9, "country": ["DE"] },
+      "weight": 2,
+      "once": true,
+      "choices": [
+        {
+          "label": "Nach vorne stürmen",
+          "outcomes": [
+            { "chance": 1, "text": "Du schießt das 1:14 und jubelst wie beim Finale. Sogar die Eltern der Gegner klatschen.", "effects": { "stats": { "happiness": 8, "fitness": 2 } } },
+            { "chance": 1, "text": "Du triffst. Ins eigene Tor. Dafür wunderschön.", "effects": { "stats": { "happiness": 1, "fitness": 1 } } }
+          ]
+        },
+        {
+          "label": "Dich freiwillig ins Tor stellen",
+          "outcomes": [
+            { "text": "Endstand 0:17. Der Trainer sagt, ohne dich wäre es schlimm geworden.", "effects": { "stats": { "happiness": 3, "fitness": 2 } } }
+          ]
+        },
+        {
+          "label": "An der Eckfahne Gänseblümchen pflücken",
+          "outcomes": [
+            { "text": "Zwei Gegenspieler pflücken mit. Am Ende hat deine Mannschaft verloren, aber den schöneren Strauß.", "effects": { "stats": { "happiness": 5 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_verein_kreisliga",
+      "title": "Kreisliga, Nebenplatz",
+      "emoji": "🥅",
+      "text": "Sonntag, 11 Uhr. Dem Fußballverein fehlt jemand, weil der Linksverteidiger noch im Dönerladen sitzt. Der Trainer sieht dich an.",
+      "conditions": { "minAge": 18, "maxAge": 40, "stats": { "fitness": { "min": 25 } }, "country": ["DE"] },
+      "cooldown": 6,
+      "choices": [
+        {
+          "label": "Einspringen",
+          "outcomes": [
+            { "chance": 1, "text": "Du grätschst, du fluchst, du triffst in der 89. Minute mit dem Schienbein. Heute zahlst du im Vereinsheim nichts.", "effects": { "stats": { "happiness": 9, "fitness": 3 } } },
+            { "chance": 1, "text": "Zerrung nach acht Minuten. Du humpelst zum Grill und wirst dort dringender gebraucht.", "effects": { "stats": { "happiness": 2, "health": -2 } } }
+          ]
+        },
+        {
+          "label": "Lieber die Fahne an der Seitenlinie nehmen",
+          "outcomes": [
+            { "text": "Du winkst einmal Abseits. Das Vereinsheim diskutiert bis heute darüber.", "effects": { "stats": { "happiness": 2, "smarts": 1 } } }
+          ]
+        },
+        {
+          "label": "Am Grill bleiben",
+          "outcomes": [
+            { "text": "Endstand 2:9. Die Bratwurst war bundesligareif.", "effects": { "stats": { "happiness": 4 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_verein_kassenwart",
+      "title": "Jahreshauptversammlung",
+      "emoji": "📋",
+      "text": "Mitgliederversammlung im Fußballverein. „Wer macht den Kassenwart?“ Alle studieren plötzlich den Fußboden. Dein Stuhl knarzt.",
+      "conditions": { "minAge": 25, "maxAge": 75, "country": ["DE"] },
+      "once": true,
+      "choices": [
+        {
+          "label": "Die Hand heben",
+          "outcomes": [
+            { "text": "Gewählt mit 31 Stimmen, auch von Leuten, die gar nicht da waren. In der Kasse: {€214}, ein Knopf und ein Schuldschein von 1996.", "effects": { "stats": { "happiness": 3, "smarts": 2 }, "vars": { "karma": 1 } } }
+          ]
+        },
+        {
+          "label": "Den vorschlagen, der gerade auf dem Klo ist",
+          "outcomes": [
+            { "text": "Einstimmig. Er kommt zurück, hört den Applaus und verbeugt sich, bevor er versteht, warum.", "effects": { "stats": { "happiness": 5 } } }
+          ]
+        },
+        {
+          "label": "Unauffällig Richtung Tür rutschen",
+          "outcomes": [
+            { "chance": 1, "text": "Du entkommst. Im Protokoll steht: „In Abwesenheit zum Platzwart gewählt.“", "effects": { "stats": { "happiness": -2, "fitness": 2 } } },
+            { "chance": 1, "text": "Du entkommst. Draußen stehen schon acht andere.", "effects": { "stats": { "happiness": 4 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_verein_spielfeldrand",
+      "title": "Eltern am Spielfeldrand",
+      "emoji": "📣",
+      "text": "{name} spielt im Fußballverein. Neben dir brüllt ein Vater taktische Anweisungen. Sein Kind baut gerade eine Sandburg im Strafraum.",
+      "conditions": { "minAge": 20, "country": ["DE"] },
+      "subject": { "role": "kind", "minAge": 5, "maxAge": 10 },
+      "weight": 2,
+      "cooldown": 6,
+      "choices": [
+        {
+          "label": "Noch lauter brüllen",
+          "outcomes": [
+            { "text": "Nach zehn Minuten schreit ihr euch gegenseitig ein 4-4-2 zu. Die Kinder spielen längst Fangen.", "effects": { "bond": -3, "stats": { "happiness": 3 } } }
+          ]
+        },
+        {
+          "label": "Dem Vater einen Kaffee bringen",
+          "outcomes": [
+            { "text": "Er wird erst still, dann sentimental. 1994 war er beinahe Landesliga.", "effects": { "bond": 3, "stats": { "happiness": 3 } } }
+          ]
+        },
+        {
+          "label": "Die Sandburg anfeuern",
+          "outcomes": [
+            { "text": "{name} baut begeistert mit. Die Burg hält bis zum Abpfiff, die Abwehr nicht.", "effects": { "bond": 8, "stats": { "happiness": 5 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_urlaub_abrechnung",
+      "title": "Wer schuldet wem?",
+      "emoji": "🧾",
+      "text": "Zurück aus dem Urlaub mit der Clique. {name} verschickt die Abrechnung: 47 Zeilen. Zeile 12: „Kaugummi, geteilt durch sechs“.",
+      "conditions": { "minAge": 18, "money": { "min": 300 }, "country": ["DE"] },
+      "subject": { "role": "freund", "minAge": 18 },
+      "cooldown": 7,
+      "choices": [
+        {
+          "label": "Kommentarlos zahlen",
+          "outcomes": [
+            { "text": "{€140}. Dafür stehst du jetzt in der Tabelle unter „Vorbildlich“.", "effects": { "moneyLocal": -140, "bond": 6 } }
+          ]
+        },
+        {
+          "label": "Eine Gegenrechnung schicken",
+          "outcomes": [
+            { "chance": 1, "text": "Nach drei Runden schuldet {name} dir {€60} und ein halbes Kaugummi.", "effects": { "moneyLocal": 60, "bond": -4, "stats": { "happiness": 3 } } },
+            { "chance": 1, "text": "{name} kennt jeden Beleg auswendig. Du zahlst {€140}, plus Porto.", "effects": { "moneyLocal": -140, "bond": -6, "stats": { "happiness": -2 } } }
+          ]
+        },
+        {
+          "label": "Stattdessen alle zum Grillen einladen",
+          "outcomes": [
+            { "text": "{name} rechnet kurz und strahlt. Nach dem zweiten Steak ist auch Zeile 12 vergessen.", "effects": { "moneyLocal": -180, "bond": 10, "stats": { "happiness": 5 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_urlaub_liege",
+      "title": "Handtuchkrieg",
+      "emoji": "🏖️",
+      "text": "Urlaub mit {name} auf Mallorca. Um 6 Uhr früh liegen auf allen 80 Liegen schon Handtücher. Von Menschen keine Spur.",
+      "conditions": { "minAge": 18, "money": { "min": 1000 }, "country": ["DE"] },
+      "subject": { "role": "freund", "minAge": 18, "minBond": 40 },
+      "cooldown": 8,
+      "choices": [
+        {
+          "label": "Morgen um 5 Uhr aufstehen",
+          "outcomes": [
+            { "chance": 1, "text": "Um 5 Uhr stehen da schon zwölf Leute mit Handtuch und Thermoskanne. Man nickt sich zu.", "effects": { "moneyLocal": -700, "bond": 5, "stats": { "happiness": 3 } } },
+            { "chance": 1, "text": "Ihr bekommt die zwei besten Liegen und verschlaft darauf den ganzen Tag.", "effects": { "moneyLocal": -700, "bond": 8, "stats": { "happiness": 8 } } }
+          ]
+        },
+        {
+          "label": "Alle Handtücher vertauschen",
+          "outcomes": [
+            { "text": "Um 10 Uhr bricht Chaos aus. {name} und du schaut vom Balkon aus zu, mit Eis.", "effects": { "moneyLocal": -700, "bond": 14, "stats": { "happiness": 10 } } }
+          ]
+        },
+        {
+          "label": "Einfach ans Meer gehen",
+          "outcomes": [
+            { "text": "Kein Handtuch, kein Krieg, nur Wasser. Und eine Qualle.", "effects": { "moneyLocal": -700, "bond": 8, "stats": { "happiness": 7, "health": -1 } } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_urlaub_ferienhaus",
+      "title": "Sechs Leute, ein Bad",
+      "emoji": "🧽",
+      "text": "Eine Woche Ferienhaus an der Nordsee, sechs Leute, ein Bad. {name} hängt einen Putzplan auf. Mit Farben.",
+      "conditions": { "minAge": 20, "maxAge": 65, "money": { "min": 500 }, "country": ["DE"] },
+      "subject": { "role": "freund", "minAge": 18, "minBond": 35 },
+      "cooldown": 8,
+      "choices": [
+        {
+          "label": "Dich an den Plan halten",
+          "outcomes": [
+            { "text": "Du bist Team Blau: Klo und Brötchen. Am letzten Tag verleiht dir {name} einen Orden aus Alufolie.", "effects": { "moneyLocal": -350, "bond": 10, "stats": { "happiness": 4 } } }
+          ]
+        },
+        {
+          "label": "Putzen gegen Kochen tauschen",
+          "outcomes": [
+            { "chance": 2, "text": "Deine Nudeln retten den Regentag. {name} streicht dich feierlich aus allen Farben.", "effects": { "moneyLocal": -350, "bond": 7, "stats": { "happiness": 7 } } },
+            { "chance": 1, "text": "Die Nudeln brennen an. Die Dorffeuerwehr bleibt zum Essen, es gibt Käsebrot.", "effects": { "moneyLocal": -350, "bond": 4, "stats": { "happiness": 5 } } }
+          ]
+        },
+        {
+          "label": "Bei Ebbe unauffällig verschwinden",
+          "outcomes": [
+            { "text": "Als du aus dem Watt zurückkommst, ist geputzt. Dafür hast du Sonnenbrand in Gummistiefelform.", "effects": { "moneyLocal": -350, "bond": -5, "stats": { "happiness": 4, "health": -1 } } }
+          ]
+        }
+      ]
+    }
+  ]
+}
