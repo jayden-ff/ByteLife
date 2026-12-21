@@ -34,6 +34,8 @@ import {
   startPitch,
   marketPrompt,
   answerMarketPrompt,
+  lawAction,
+  lawCases,
   jobOffers,
   hobbyOptions,
   practiceHobby,
@@ -369,6 +371,9 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     }
     if (policy === 'kriminell') s = crimeYear(s, content, bot, scene);
 
+    // Akte: gute Fälle einklagen, sonst Vergleich oder Anzeige.
+    if (policy !== 'passiv') s = lawYear(s, content, bot);
+
     if (hook) s = hook(s, bot);
     if (age >= 18 && !life(s).job && !life(s).stage && !life(s).retired) unemployed++;
 
@@ -425,6 +430,20 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     recordAtDeath: hasVisibleRecord(s),
   };
   return { state: s, stats };
+}
+
+/** Ein vernünftiger Spieler: Beweise sichern, unbekannte Täter anzeigen, klagen ab guter Chance, sonst Vergleich anbieten. */
+function lawYear(state: GameState, content: LifeContent, bot: Rng): GameState {
+  let s = state;
+  for (const { id } of lawCases(s)) {
+    for (const step of ['sichern', 'anzeigen', 'klagen', 'vergleich'] as const) {
+      const a = lawCases(s).find((c) => c.id === id)?.actions.find((x) => x.id === step);
+      if (!a?.eligible || (step === 'klagen' && (a.chance ?? 0) < 45) || !bot.chance(0.6)) continue;
+      s = lawAction(s, content, id, step).state;
+      if (step === 'klagen') s = autoScene(s, content, 'best');
+    }
+  }
+  return s;
 }
 
 export function quantile(values: number[], q: number): number {

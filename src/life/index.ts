@@ -8,6 +8,7 @@ export * from './health';
 export * from './crime';
 export * from './justice';
 export * from './prison';
+export * from './law';
 export * from './casino';
 export * from './hobbies';
 export * from './advisors';

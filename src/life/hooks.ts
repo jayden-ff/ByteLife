@@ -1,5 +1,5 @@
 import type { GameState, Rng } from '../core';
-import type { LifeContent } from './types';
+import type { CurrentJob, LifeContent } from './types';
 
 /*
  * Verbindungen zwischen den Lebensmodulen ohne Kreisimporte: Module wie Beziehungen oder Besitz
@@ -125,6 +125,16 @@ export function registerYearHook(fn: YearHook) {
 }
 export function runYearHooks(state: GameState, content: LifeContent, rng: Rng, age: number) {
   for (const fn of yearHooks) fn(state, content, rng, age);
+}
+
+type DismissalFn = (state: GameState, job: CurrentJob, age: number) => void;
+const dismissalFns: DismissalFn[] = [];
+/** Unfreiwillige Entlassung (nicht bei Abfindung oder eigener Kündigung). age = Lebensjahr, in dem sie gilt. */
+export function registerDismissalHook(fn: DismissalFn) {
+  dismissalFns.push(fn);
+}
+export function runDismissalHooks(state: GameState, job: CurrentJob, age: number) {
+  for (const fn of dismissalFns) fn(state, job, age);
 }
 
 // ---------------------------------------------------------------------------

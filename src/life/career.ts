@@ -3,7 +3,7 @@ import type { CareerEntry, Employer, JobDef, LifeContent, SideJobDef } from './t
 import { recordPenalty } from './justice';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { gradeScore, matchingQualifications, meetsQualification, TARGET_PRESTIGE, world } from './world';
-import { contactBonus, ownCareer } from './hooks';
+import { contactBonus, ownCareer, runDismissalHooks } from './hooks';
 import { tr } from '../i18n';
 import { genderTitle } from './gender';
 import { playerGender } from './people';
@@ -617,6 +617,7 @@ export function workYear(state: GameState, content: LifeContent, rng: Rng, age: 
 
   if (l.job.performance < 20 && rng.chance(0.45)) {
     const title = l.job.title;
+    runDismissalHooks(state, l.job, age);
     endJob(state, 'entlassen');
     addStat(state, 'happiness', -10);
     log(state, tr`Du wurdest als ${title} entlassen.`, age);
@@ -673,6 +674,7 @@ export function askForRaise(state: GameState): ActionResult {
     }
     job.performance = clampStat(job.performance - 3);
     if (job.performance < 35 && rng.chance(0.15)) {
+      runDismissalHooks(next, job, next.character.age);
       endJob(next, 'entlassen');
       return tr`Die Frage kam schlecht an. Kurz darauf wurdest du entlassen.`;
     }

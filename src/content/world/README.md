@@ -11,6 +11,7 @@ Länder, Städte, Schulsysteme, Hochschulen, Autos und Namen. Gelesen von `src/w
 | `cars.json` | 29 Marken, 84 Modelle, Fahrzeugklassen mit Unterhalt |
 | `names.json` | Vor- und Nachnamen je Land (in lateinischer Umschrift) |
 | `justice.json` | Strafrecht je Land: Strafmündigkeit, Erwachsenenstrafrecht, Strafmaß-Faktor, Höchststrafe, Bewährung, vorzeitige Entlassung, Deals, Tilgungsfristen im Führungszeugnis, Ermittlungsstärke, Anwaltskosten (eigene, gerundete Annahmen) |
+| `law.json` | Zivilrecht je Land für die Akte: Fristen in Spieljahren, Gerichtskosten, wer die Kosten trägt, Faktor auf zugesprochene Summen, Geschworene, Erfolgshonorar |
 | `inheritance.json` | Erbschaftssteuer je Land: Freibeträge für Kinder und Ehepartner, Tarif (Stufen- oder Staffeltarif), Besteuerung je Kind oder des ganzen Nachlasses, Verschonung von Betriebsvermögen |
 
 ## Abschluss-Ids (für Jobs und Ereignisse)
@@ -50,6 +51,14 @@ Kanada, Mexiko, Brasilien, Argentinien, Japan, Südkorea, China, Indien, Vereini
 - Justiz: grobe eigene Annahmen (Strafmündigkeit nach nationalem Recht, Ermittlungsstärke und Anwaltskosten geschätzt). Indien, China und Nigeria ohne Tilgung von Einträgen.
 - Erbschaftssteuer: Japan (10–55 %, Grundfreibetrag geteilt auf die Erben vereinfacht), Südkorea (10–50 % auf den Nachlass, 500 Mio. KRW Pauschalabzug), Südafrika (20 % über 3,5 Mio. ZAR, 25 % über 30 Mio.), Brasilien (ITCMD 4–8 % je Bundesstaat, vereinfacht gestaffelt). Kanada, Australien, Mexiko, Argentinien, China, Indien, VAE und Nigeria ohne Erbschaftssteuer.
 - Politik: Ämter und Wahlsysteme vereinfacht je Land. In China und den VAE gibt es keine freien Wahlen; der Politik-Tab erklärt das statt Ämter anzubieten.
+
+## Zivilrecht (`law.json`, Stand 2026, stark vereinfacht)
+
+Eine Runde ist ein Jahr. Fristen unter einem Jahr (z. B. drei Wochen für die Kündigungsschutzklage in Deutschland) stehen als 0 und gelten nur im selben Lebensjahr. Fälle aus der Kindheit laufen vereinfacht überall ab 18.
+
+- Nachgelesen: Deutschland 3 Jahre (§§ 195, 199 BGB), Großbritannien 6 Jahre Vertrag und 3 Jahre Personenschaden, Frankreich 5 und 10 Jahre, Spanien 1 Jahr außerhalb von Verträgen, Italien 10 und 5, Niederlande 5, Polen 3 Jahre für unerlaubte Handlungen (Vergleichstabelle von Bird & Bird), Japan 5 Jahre, auch für Körperschäden (Chambers Litigation 2026), Mexiko 10 Jahre allgemein und keine Gerichtsgebühren (Chambers Litigation 2027), VAE 3 Jahre für Schäden (Art. 258 des Zivilgesetzbuchs von 2025).
+- Kosten: In den USA zahlt jeder seinen Anwalt selbst, in Brasilien trägt der Verlierer meist 10 bis 20 % des Streitwerts, in Japan zahlt in der Regel jede Seite selbst (Federal Judicial Center, Chambers).
+- Alle übrigen Werte (`fee`, `loserPays`, `award`, `report`, `complaint`, restliche Länder) sind eigene Einschätzungen und keine Rechtsauskunft.
 
 ## Erbschaftssteuer (`inheritance.json`, Stand 2026, gerundet)
 
