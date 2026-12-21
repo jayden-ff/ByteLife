@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "note": "Eigener Tierpark (src/life/zoo.ts). Beträge in deutschen Euro, vor Ort umgerechnet. space = Platz je Tier in Gehege-Einheiten, attraction = Zugkraft für Besucher, upkeep = Futter, Tierarzt, Pflege je Tier und Jahr. danger 0 bis 3: Gefahr beim Ausbruch. care 1 bis 5: wie anspruchsvoll. breed = Chance auf Nachwuchs je Paar und Jahr bei gutem Wohl. threatened: gefährdete Art (Artenschutz).",
+  "ticket": 14,
+  "spend": 0.2,
+  "names": ["Tierpark {stadt}", "Zoo {stadt}", "Wildwiese {stadt}", "Arche {stadt}", "Tiergarten {nachname}", "Pfotenpark {stadt}"],
+  "sizes": [
+    {"id": "streichelzoo", "name": "Streichelzoo", "emoji": "🐐", "cost": 250000, "space": 10, "fixed": 25000, "keeper": 11000, "ticket": 0.5, "visitors": 20000, "desc": "Ziegen, Kaninchen, Alpakas. Klein, familiär und überschaubar."},
+    {"id": "tierpark", "name": "Tierpark", "emoji": "🦓", "cost": 4000000, "space": 30, "fixed": 900000, "keeper": 25000, "ticket": 1, "visitors": 110000, "desc": "Zebras, Kängurus, Pinguine. Ein Ausflugsziel für die ganze Region."},
+    {"id": "zoo", "name": "Großer Zoo", "emoji": "🦁", "cost": 18000000, "space": 70, "fixed": 6500000, "keeper": 60000, "ticket": 1.4, "visitors": 420000, "desc": "Löwen, Giraffen, Menschenaffen. Schulklassen aus dem ganzen Land."},
+    {"id": "safari", "name": "Safaripark", "emoji": "🐘", "cost": 45000000, "space": 130, "fixed": 17000000, "keeper": 70000, "ticket": 2, "visitors": 750000, "desc": "Riesige Freianlagen, Elefantenherden, Fahrt durchs Löwengehege."}
+  ],
+  "groups": {
+    "hof": {"name": "Hoftiere", "emoji": "🐐"},
+    "klein": {"name": "Kleintiere", "emoji": "🐿️"},
+    "vogel": {"name": "Vögel", "emoji": "🦜"},
+    "reptil": {"name": "Reptilien", "emoji": "🦎"},
+    "huftier": {"name": "Huftiere", "emoji": "🦓"},
+    "raubtier": {"name": "Raubtiere", "emoji": "🐆"},
+    "primat": {"name": "Affen", "emoji": "🐒"},
+    "wasser": {"name": "Wassertiere", "emoji": "🐧"},
+    "riese": {"name": "Giganten", "emoji": "🐘"}
+  },
+  "species": [
+    {"id": "ziege", "name": "Zwergziege", "emoji": "🐐", "group": "hof", "cost": 300, "upkeep": 450, "space": 0.4, "attraction": 1, "care": 1, "breed": 0.6, "litter": [1, 2], "life": 14, "danger": 0, "minSize": 0, "social": 3},
+    {"id": "kaninchen", "name": "Kaninchen", "emoji": "🐇", "group": "hof", "cost": 60, "upkeep": 160, "space": 0.1, "attraction": 0.6, "care": 1, "breed": 0.8, "litter": [2, 5], "life": 9, "danger": 0, "minSize": 0, "social": 3},
+    {"id": "alpaka", "name": "Alpaka", "emoji": "🦙", "group": "hof", "cost": 2500, "upkeep": 900, "space": 0.8, "attraction": 1.6, "care": 2, "breed": 0.35, "litter": [1, 1], "life": 20, "danger": 0, "minSize": 0, "social": 3},
+    {"id": "esel", "name": "Esel", "emoji": "🫏", "group": "hof", "cost": 1200, "upkeep": 1100, "space": 1, "attraction": 1.1, "care": 1, "breed": 0.25, "litter": [1, 1], "life": 30, "danger": 0, "minSize": 0, "social": 2},
+    {"id": "schwein", "name": "Hängebauchschwein", "emoji": "🐖", "group": "hof", "cost": 400, "upkeep": 700, "space": 0.6, "attraction": 1.2, "care": 1, "breed": 0.5, "litter": [2, 6], "life": 15, "danger": 0, "minSize": 0, "social": 2},
+    {"id": "erdmaennchen", "name": "Erdmännchen", "emoji": "🐿️", "group": "klein", "cost": 900, "upkeep": 500, "space": 0.15, "attraction": 2.2, "care": 2, "breed": 0.6, "litter": [2, 4], "life": 12, "danger": 0, "minSize": 0, "social": 5},
+    {"id": "waschbaer", "name": "Waschbär", "emoji": "🦝", "group": "klein", "cost": 700, "upkeep": 650, "space": 0.4, "attraction": 1.6, "care": 2, "breed": 0.4, "litter": [2, 4], "life": 13, "danger": 0, "minSize": 0, "social": 2},
+    {"id": "otter", "name": "Fischotter", "emoji": "🦦", "group": "wasser", "cost": 4000, "upkeep": 2400, "space": 0.8, "attraction": 3, "care": 3, "breed": 0.35, "litter": [1, 3], "life": 15, "danger": 0, "minSize": 1, "social": 2},
+    {"id": "pinguin", "name": "Humboldtpinguin", "emoji": "🐧", "group": "wasser", "cost": 3500, "upkeep": 1800, "space": 0.4, "attraction": 3.2, "care": 3, "breed": 0.4, "litter": [1, 2], "life": 22, "danger": 0, "minSize": 1, "social": 8, "threatened": true},
+    {"id": "flamingo", "name": "Flamingo", "emoji": "🦩", "group": "vogel", "cost": 2200, "upkeep": 900, "space": 0.25, "attraction": 2.2, "care": 2, "breed": 0.3, "litter": [1, 1], "life": 35, "danger": 0, "minSize": 1, "social": 10},
+    {"id": "papagei", "name": "Ara", "emoji": "🦜", "group": "vogel", "cost": 5000, "upkeep": 1100, "space": 0.2, "attraction": 2, "care": 3, "breed": 0.2, "litter": [1, 2], "life": 50, "danger": 0, "minSize": 1, "social": 2, "threatened": true},
+    {"id": "eule", "name": "Schneeeule", "emoji": "🦉", "group": "vogel", "cost": 3000, "upkeep": 1000, "space": 0.3, "attraction": 1.8, "care": 2, "breed": 0.3, "litter": [2, 4], "life": 20, "danger": 0, "minSize": 1, "social": 1},
+    {"id": "kaenguru", "name": "Bennettkänguru", "emoji": "🦘", "group": "huftier", "cost": 4500, "upkeep": 1600, "space": 1, "attraction": 2.4, "care": 2, "breed": 0.4, "litter": [1, 1], "life": 15, "danger": 0, "minSize": 1, "social": 3},
+    {"id": "zebra", "name": "Steppenzebra", "emoji": "🦓", "group": "huftier", "cost": 9000, "upkeep": 3200, "space": 2, "attraction": 2.6, "care": 2, "breed": 0.3, "litter": [1, 1], "life": 25, "danger": 1, "minSize": 1, "social": 4},
+    {"id": "schildkroete", "name": "Riesenschildkröte", "emoji": "🐢", "group": "reptil", "cost": 12000, "upkeep": 1500, "space": 0.8, "attraction": 2.2, "care": 2, "breed": 0.08, "litter": [2, 6], "life": 100, "danger": 0, "minSize": 1, "social": 1, "threatened": true},
+    {"id": "faultier", "name": "Zweifingerfaultier", "emoji": "🦥", "group": "primat", "cost": 15000, "upkeep": 2800, "space": 0.5, "attraction": 3, "care": 3, "breed": 0.15, "litter": [1, 1], "life": 30, "danger": 0, "minSize": 1, "social": 1},
+    {"id": "lemur", "name": "Katta", "emoji": "🐒", "group": "primat", "cost": 6000, "upkeep": 1500, "space": 0.4, "attraction": 2.8, "care": 3, "breed": 0.4, "litter": [1, 2], "life": 20, "danger": 0, "minSize": 1, "social": 5, "threatened": true},
+    {"id": "roter_panda", "name": "Kleiner Panda", "emoji": "🦊", "group": "klein", "cost": 25000, "upkeep": 4500, "space": 0.8, "attraction": 3.8, "care": 4, "breed": 0.25, "litter": [1, 2], "life": 14, "danger": 0, "minSize": 1, "social": 1, "threatened": true},
+    {"id": "wolf", "name": "Grauwolf", "emoji": "🐺", "group": "raubtier", "cost": 8000, "upkeep": 4200, "space": 2, "attraction": 3, "care": 3, "breed": 0.35, "litter": [3, 6], "life": 13, "danger": 2, "minSize": 1, "social": 4},
+    {"id": "luchs", "name": "Luchs", "emoji": "🐈", "group": "raubtier", "cost": 7000, "upkeep": 3800, "space": 1.5, "attraction": 2.6, "care": 3, "breed": 0.3, "litter": [1, 3], "life": 16, "danger": 2, "minSize": 1, "social": 1},
+    {"id": "krokodil", "name": "Nilkrokodil", "emoji": "🐊", "group": "reptil", "cost": 18000, "upkeep": 3500, "space": 2, "attraction": 3.4, "care": 3, "breed": 0.1, "litter": [4, 10], "life": 60, "danger": 3, "minSize": 2, "social": 1},
+    {"id": "seeloewe", "name": "Seelöwe", "emoji": "🦭", "group": "wasser", "cost": 30000, "upkeep": 9000, "space": 3, "attraction": 4.2, "care": 4, "breed": 0.25, "litter": [1, 1], "life": 22, "danger": 1, "minSize": 2, "social": 3},
+    {"id": "giraffe", "name": "Netzgiraffe", "emoji": "🦒", "group": "huftier", "cost": 55000, "upkeep": 14000, "space": 4, "attraction": 4.6, "care": 3, "breed": 0.2, "litter": [1, 1], "life": 25, "danger": 1, "minSize": 2, "social": 3, "threatened": true},
+    {"id": "loewe", "name": "Löwe", "emoji": "🦁", "group": "raubtier", "cost": 40000, "upkeep": 16000, "space": 4, "attraction": 5.2, "care": 4, "breed": 0.3, "litter": [2, 4], "life": 18, "danger": 3, "minSize": 2, "social": 3, "threatened": true},
+    {"id": "tiger", "name": "Sumatra-Tiger", "emoji": "🐅", "group": "raubtier", "cost": 60000, "upkeep": 17000, "space": 4, "attraction": 5.4, "care": 4, "breed": 0.25, "litter": [2, 3], "life": 18, "danger": 3, "minSize": 2, "social": 1, "threatened": true},
+    {"id": "schneeleopard", "name": "Schneeleopard", "emoji": "🐆", "group": "raubtier", "cost": 70000, "upkeep": 15000, "space": 3, "attraction": 4.8, "care": 5, "breed": 0.2, "litter": [1, 3], "life": 17, "danger": 3, "minSize": 2, "social": 1, "threatened": true},
+    {"id": "gorilla", "name": "Flachlandgorilla", "emoji": "🦍", "group": "primat", "cost": 90000, "upkeep": 22000, "space": 4, "attraction": 5.6, "care": 5, "breed": 0.15, "litter": [1, 1], "life": 40, "danger": 2, "minSize": 2, "social": 4, "threatened": true},
+    {"id": "orang", "name": "Orang-Utan", "emoji": "🦧", "group": "primat", "cost": 85000, "upkeep": 20000, "space": 3.5, "attraction": 5.2, "care": 5, "breed": 0.12, "litter": [1, 1], "life": 45, "danger": 1, "minSize": 2, "social": 2, "threatened": true},
+    {"id": "eisbaer", "name": "Eisbär", "emoji": "🐻‍❄️", "group": "raubtier", "cost": 120000, "upkeep": 30000, "space": 6, "attraction": 6, "care": 5, "breed": 0.15, "litter": [1, 2], "life": 25, "danger": 3, "minSize": 2, "social": 1, "threatened": true},
+    {"id": "nashorn", "name": "Breitmaulnashorn", "emoji": "🦏", "group": "riese", "cost": 160000, "upkeep": 28000, "space": 8, "attraction": 5.8, "care": 4, "breed": 0.12, "litter": [1, 1], "life": 40, "danger": 2, "minSize": 3, "social": 2, "threatened": true},
+    {"id": "nilpferd", "name": "Flusspferd", "emoji": "🦛", "group": "riese", "cost": 110000, "upkeep": 26000, "space": 7, "attraction": 5.2, "care": 4, "breed": 0.15, "litter": [1, 1], "life": 40, "danger": 3, "minSize": 3, "social": 2},
+    {"id": "elefant", "name": "Afrikanischer Elefant", "emoji": "🐘", "group": "riese", "cost": 250000, "upkeep": 60000, "space": 12, "attraction": 7.5, "care": 5, "breed": 0.1, "litter": [1, 1], "life": 60, "danger": 2, "minSize": 3, "social": 4, "threatened": true},
+    {"id": "okapi", "name": "Okapi", "emoji": "🦓", "group": "huftier", "cost": 140000, "upkeep": 18000, "space": 4, "attraction": 5, "care": 5, "breed": 0.12, "litter": [1, 1], "life": 30, "danger": 0, "minSize": 3, "social": 1, "threatened": true}
+  ],
+  "care": [
+    {"id": "knapp", "name": "Knapp kalkuliert", "emoji": "🪙", "factor": 0.75, "welfare": -12, "desc": "Weniger Pfleger, einfaches Futter. Spart Geld, die Tiere merken es."},
+    {"id": "normal", "name": "Solide Pflege", "emoji": "🧑‍🌾", "factor": 1, "welfare": 0, "desc": "Was ein guter Zoo braucht."},
+    {"id": "vorbildlich", "name": "Vorbildlich", "emoji": "💚", "factor": 1.35, "welfare": 10, "desc": "Beschäftigung, Tierärzte im Haus, Spezialfutter. Teuer, aber man sieht es."}
+  ],
+  "prices": [
+    {"id": "guenstig", "name": "Familienpreis", "emoji": "👨‍👩‍👧", "factor": 0.7, "visitors": 1.22, "rep": 2},
+    {"id": "normal", "name": "Normalpreis", "emoji": "🎟️", "factor": 1, "visitors": 1, "rep": 0},
+    {"id": "teuer", "name": "Premiumpreis", "emoji": "💎", "factor": 1.45, "visitors": 0.74, "rep": -2}
+  ],
+  "attractions": [
+    {"id": "spielplatz", "name": "Abenteuerspielplatz", "emoji": "🛝", "cost": 60000, "upkeep": 4000, "visitors": 0.05, "spend": 0, "rep": 1, "minSize": 0},
+    {"id": "kiosk", "name": "Kiosk und Café", "emoji": "☕", "cost": 45000, "upkeep": 6000, "visitors": 0, "spend": 0.12, "rep": 0, "minSize": 0},
+    {"id": "streichelwiese", "name": "Streichelwiese", "emoji": "🐑", "cost": 30000, "upkeep": 3000, "visitors": 0.04, "spend": 0, "rep": 2, "minSize": 0},
+    {"id": "souvenir", "name": "Souvenirladen", "emoji": "🧸", "cost": 80000, "upkeep": 9000, "visitors": 0, "spend": 0.1, "rep": 0, "minSize": 1},
+    {"id": "zooschule", "name": "Zooschule", "emoji": "🏫", "cost": 150000, "upkeep": 30000, "visitors": 0.05, "spend": 0, "rep": 5, "minSize": 1},
+    {"id": "tropenhaus", "name": "Tropenhaus", "emoji": "🌴", "cost": 900000, "upkeep": 60000, "visitors": 0.1, "spend": 0, "rep": 3, "space": 8, "minSize": 1},
+    {"id": "aquarium", "name": "Aquarium", "emoji": "🐠", "cost": 1600000, "upkeep": 110000, "visitors": 0.14, "spend": 0.03, "rep": 3, "minSize": 2},
+    {"id": "nachtzoo", "name": "Nachtzoo-Abende", "emoji": "🌙", "cost": 120000, "upkeep": 40000, "visitors": 0.07, "spend": 0.05, "rep": 1, "minSize": 1},
+    {"id": "seilbahn", "name": "Seilbahn über die Anlagen", "emoji": "🚡", "cost": 3200000, "upkeep": 150000, "visitors": 0.12, "spend": 0.06, "rep": 2, "minSize": 3},
+    {"id": "restaurant", "name": "Restaurant mit Aussicht", "emoji": "🍽️", "cost": 700000, "upkeep": 70000, "visitors": 0.02, "spend": 0.16, "rep": 1, "minSize": 2},
+    {"id": "artenschutz", "name": "Artenschutzzentrum", "emoji": "🧬", "cost": 1200000, "upkeep": 140000, "visitors": 0.03, "spend": 0, "rep": 8, "breed": 0.4, "minSize": 2},
+    {"id": "lodge", "name": "Übernachtungs-Lodge", "emoji": "🛖", "cost": 2400000, "upkeep": 180000, "visitors": 0.03, "spend": 0.14, "rep": 2, "minSize": 3}
+  ],
+  "moments": [
+    {"id": "zoo_ausbruch", "emoji": "🚨", "title": "Ausbruch!", "weight": 1.2, "when": {"danger": 1},
+     "text": ["Ausbruch im Gehege {tier}! Ein Tier spaziert über den Hauptweg. Besucher kreischen, Handys filmen.", "Morgens um sieben steht ein Tor offen. Im Gehege {tier} fehlt ein Tier."],
+     "options": [
+       {"label": "🎯 Fangteam mit Betäubungsgewehr", "chance": 0.8, "ok": {"rep": -2}, "fail": {"rep": -12, "money": -2, "effects": {"stats": {"happiness": -8}}}, "reply": "Nach zwei Stunden schläft das Tier im Netz. Kurze Schlagzeile, keine Verletzten.", "replyFail": "Der Einsatz dauert bis in die Nacht. Ein Besucher wird leicht verletzt, die Klage kommt sicher."},
+       {"label": "🥩 Mit Futter zurücklocken", "check": {"stat": "smarts", "min": 55}, "ok": {"rep": 3, "effects": {"fame": 2}}, "fail": {"rep": -10, "loseAnimal": 1}, "reply": "Du legst eine Futterspur. Das Tier trottet zurück, als wäre nichts gewesen. Das Video geht durch die Netze.", "replyFail": "Das Tier flieht in den Wald. Am Ende muss es erlegt werden. Ein schwarzer Tag."},
+       {"label": "🚪 Zoo räumen, Polizei rufen", "ok": {"rep": -5, "money": -1}, "reply": "Der Zoo bleibt zwei Tage zu. Sicher, aber teuer und peinlich."}
+     ], "defaultIndex": 2, "amount": 0.4},
+    {"id": "zoo_baby", "emoji": "🍼", "title": "Nachwuchs, der alle verzaubert", "weight": 1.2, "when": {"births": true},
+     "text": ["Nachwuchs im Gehege {tier}! Das erste Foto bekommt mehr Likes als euer ganzer Account im letzten Jahr.", "Die Pflegerin schickt dir ein Video aus dem Gehege {tier}: Das Jungtier macht seine ersten wackligen Schritte."],
+     "options": [
+       {"label": "🗳️ Namen per Abstimmung suchen", "ok": {"visitors": 0.12, "rep": 3, "effects": {"fame": 2}}, "reply": "Zehntausende stimmen ab. Der Gewinnername ist albern und perfekt. Die Besucher strömen."},
+       {"label": "📺 Exklusivrechte ans Fernsehen", "ok": {"money": 1, "visitors": 0.06}, "reply": "Ein Sender zahlt {betrag} für die ersten Bilder. Die Leute wollen das Original sehen."},
+       {"label": "🤫 Ruhe für Mutter und Kind", "ok": {"welfare": 6, "rep": 2}, "reply": "Kein Blitzlicht, keine Kameras. Die Tierschützer loben euch ausdrücklich."}
+     ], "defaultIndex": 0, "amount": 0.5},
+    {"id": "zoo_protest", "emoji": "🪧", "title": "Protest am Haupteingang", "when": {"maxWelfare": 58},
+     "text": ["Tierschützer stehen mit Plakaten am Eingang: „Diese Gehege sind zu klein!“ Eine Zeitung ist auch da.", "Ein Video aus deinem Zoo kursiert: ein Tier, das stundenlang im Kreis läuft. Vor dem Tor wird demonstriert."],
+     "options": [
+       {"label": "🏗️ Sofort in die Gehege investieren", "ok": {"money": -1.5, "welfare": 14, "rep": 4}, "reply": "Du kündigst größere Anlagen an und lässt die Bagger anrollen. Die Proteste verstummen."},
+       {"label": "🗣️ Mit den Demonstrierenden reden", "check": {"stat": "smarts", "min": 50}, "ok": {"rep": 3, "welfare": 3}, "fail": {"rep": -8}, "reply": "Du lädst sie zur Führung hinter die Kulissen ein. Am Ende gibt es sogar einen gemeinsamen Plan.", "replyFail": "Das Gespräch eskaliert. Das Zitat „Tiere sind auch nur Inventar“ verfolgt dich wochenlang."},
+       {"label": "🙈 Aussitzen", "ok": {"rep": -9, "visitors": -0.08}, "reply": "Die Proteste gehen weiter. Schulen sagen ihre Ausflüge ab."}
+     ], "defaultIndex": 2, "amount": 1},
+    {"id": "zoo_tausch", "emoji": "🔄", "title": "Ein Tauschangebot", "when": {"offer": true},
+     "text": ["Ein Zoo aus dem Ausland bietet dir ein {angebot} an. Im Gegenzug wollen sie etwas Unterstützung für ihr Zuchtprogramm.", "Ein befreundeter Tierpark hat zu viele Tiere: Ein {angebot} sucht ein neues Zuhause."],
+     "options": [
+       {"label": "✅ Annehmen und ein Gehege bauen", "ok": {"gainOffer": 1, "money": -1}, "reply": "Das {angebot} zieht ein. Die Eröffnung des neuen Geheges wird ein Volksfest."},
+       {"label": "🤝 Erst die Haltung prüfen lassen", "check": {"stat": "smarts", "min": 45}, "ok": {"gainOffer": 1, "money": -0.6, "rep": 2}, "fail": {"rep": -1}, "reply": "Gut vorbereitet zieht das {angebot} ein und lebt sich schnell ein.", "replyFail": "Die Gutachter finden, dass euch die Erfahrung fehlt. Das Tier geht woandershin."},
+       {"label": "🙅 Ablehnen", "ok": {}, "reply": "Du lehnst höflich ab. Nicht jedes Tier passt in jeden Zoo."}
+     ], "defaultIndex": 2, "amount": 0.5},
+    {"id": "zoo_sponsor", "emoji": "🏷️", "title": "Ein Gehege mit Firmennamen?", "when": {"minVisitors": 60000},
+     "text": ["Eine Versicherung will das Raubtierhaus nach sich benennen und zahlt {betrag} im Jahr.", "Ein Energydrink-Hersteller bietet {betrag}, wenn das Affenhaus seinen Namen trägt. Mit Leuchtreklame."],
+     "options": [
+       {"label": "💰 Annehmen", "ok": {"money": 1, "rep": -3}, "reply": "Das Geld fließt. Ein paar Stammgäste rümpfen die Nase über die Schilder."},
+       {"label": "🤝 Nur dezent, für weniger Geld", "check": {"stat": "smarts", "min": 45}, "ok": {"money": 0.6}, "fail": {"rep": 0}, "reply": "Ein kleines Schild statt Leuchtreklame. Beide Seiten sind zufrieden.", "replyFail": "Der Sponsor will groß oder gar nicht. Er geht."},
+       {"label": "🙅 Ablehnen", "ok": {"rep": 2}, "reply": "Dein Zoo bleibt werbefrei. Die Lokalpresse lobt das."}
+     ], "defaultIndex": 0, "amount": 0.3},
+    {"id": "zoo_hitze", "emoji": "🥵", "title": "Hitzewelle", "when": {},
+     "text": ["38 Grad im Schatten. Die Eisbärenanlage ist ein Backofen, die Besucher bleiben weg.", "Der heißeste Sommer seit Jahren: Die Tiere liegen nur noch im Schatten, die Pfleger schleppen Wasser."],
+     "options": [
+       {"label": "🧊 Eisbomben und Sprinkler für alle", "ok": {"money": -0.4, "welfare": 4, "rep": 2, "effects": {"fame": 1}}, "reply": "Gefrorene Obstberge für die Affen, Sprinkler für die Elefanten. Die Fotos gehen um die Welt."},
+       {"label": "🌙 Abends länger öffnen", "check": {"stat": "smarts", "min": 40}, "ok": {"visitors": 0.05}, "fail": {"money": -0.2}, "reply": "Die Sommerabende im Zoo werden zum Geheimtipp.", "replyFail": "Kaum jemand kommt, die Personalkosten bleiben."},
+       {"label": "🤷 Durchhalten", "ok": {"welfare": -6, "visitors": -0.06}, "reply": "Es wird ein zäher Sommer. Zwei Tiere müssen vom Tierarzt behandelt werden."}
+     ], "defaultIndex": 2, "amount": 0.4},
+    {"id": "zoo_krankheit", "emoji": "🦠", "title": "Krankheit im Gehege", "when": {"animals": 6},
+     "text": ["Im Gehege {tier} frisst kaum ein Tier mehr. Die Tierärztin vermutet eine ansteckende Infektion.", "Im Gehege {tier} breitet sich ein Husten aus. Noch ist es nur ein Tier, bald könnten es alle sein."],
+     "options": [
+       {"label": "🏥 Spezialklinik und Quarantäne", "ok": {"money": -1, "welfare": 4}, "reply": "Teuer, aber nach drei Wochen sind alle wieder gesund."},
+       {"label": "💊 Eigene Tierärztin, Breitband-Medikament", "chance": 0.65, "ok": {"money": -0.3}, "fail": {"loseAnimal": 2, "rep": -5}, "reply": "Es schlägt an. Durchatmen.", "replyFail": "Zu spät. Zwei Tiere sterben, die Presse fragt nach."},
+       {"label": "⏳ Abwarten", "chance": 0.35, "ok": {}, "fail": {"loseAnimal": 3, "rep": -8, "welfare": -8}, "reply": "Glück gehabt: Es war nur eine Magenverstimmung.", "replyFail": "Die Krankheit rafft mehrere Tiere dahin. Das Veterinäramt ermittelt."}
+     ], "defaultIndex": 1, "amount": 0.6},
+    {"id": "zoo_kind", "emoji": "😱", "title": "Ein Kind am Zaun", "when": {"danger": 2},
+     "text": ["Ein Junge klettert über die Absperrung am Gehege {tier}. Die Eltern schauen aufs Handy.", "Ein Kind ist in den Graben vor dem Gehege {tier} gerutscht. Alle starren auf die Tiere."],
+     "options": [
+       {"label": "🏃 Selbst hinspringen", "check": {"stat": "fitness", "min": 55}, "ok": {"rep": 6, "effects": {"fame": 5, "stats": {"happiness": 6}, "setFlags": ["zoo_held"]}}, "fail": {"rep": -4, "effects": {"stats": {"health": -15}}}, "reply": "Du ziehst das Kind über den Zaun, bevor etwas passiert. Die Eltern weinen, das Video geht viral.", "replyFail": "Du rutschst ab und verletzt dich. Die Pfleger holen euch beide raus. Alles gut, aber schmerzhaft."},
+       {"label": "📢 Pfleger lenken die Tiere ab", "chance": 0.8, "ok": {"rep": 1}, "fail": {"rep": -15, "money": -2}, "reply": "Mit Futter auf der anderen Seite gewinnen die Pfleger die nötige Minute.", "replyFail": "Es geht schief. Das Kind wird verletzt, wenn auch nicht lebensgefährlich. Der Zoo bleibt wochenlang in den Schlagzeilen."},
+       {"label": "🧱 Danach höhere Zäune bauen", "ok": {"money": -0.5, "rep": -2}, "reply": "Diesmal geht es glimpflich aus. Die neuen Zäune kosten, aber du schläfst ruhiger."}
+     ], "defaultIndex": 1, "amount": 0.6},
+    {"id": "zoo_promi", "emoji": "🌟", "title": "Prominenter Besuch", "when": {"minRep": 45},
+     "text": ["Ein bekannter Musiker will seinen Geburtstag nachts im Zoo feiern. Er zahlt {betrag}.", "Eine Schauspielerin möchte ein Tier-Patenschaftsvideo bei dir drehen."],
+     "options": [
+       {"label": "🎉 Ja, mit allen Kameras", "ok": {"money": 1, "visitors": 0.06, "effects": {"fame": 3}}, "reply": "Die Bilder sind überall. Plötzlich ist dein Zoo angesagt."},
+       {"label": "🕯️ Ja, aber ruhig und ohne Lärm", "ok": {"money": 0.6, "rep": 2}, "reply": "Ein schöner, leiser Abend. Die Tiere merken kaum etwas."},
+       {"label": "🙅 Nein, nachts schlafen die Tiere", "ok": {"rep": 3, "welfare": 1}, "reply": "Du lehnst ab. Die Pflegerinnen sind stolz auf dich."}
+     ], "defaultIndex": 1, "amount": 0.3},
+    {"id": "zoo_schmuggel", "emoji": "🕶️", "title": "Ein Angebot unter der Hand", "when": {"minSize": 1},
+     "text": ["Ein Mann mit Sonnenbrille bietet dir ein seltenes Tier an, ohne Papiere, für einen Bruchteil des Preises: {angebot}.", "Ein Händler flüstert: „Ein {angebot}, frisch aus dem Dschungel. Fragen Sie nicht, woher.“"],
+     "options": [
+       {"label": "💸 Kaufen", "chance": 0.55, "ok": {"gainOffer": 1, "money": -0.3, "effects": {"underworld": 4}}, "fail": {"gainOffer": 1, "money": -0.3, "rep": -15, "effects": {"investigate": {"crime": "artenschmuggel", "evidence": 45}}}, "reply": "Das Tier taucht als „Nachzucht aus Privathaltung“ in deinen Büchern auf. Niemand fragt nach.", "replyFail": "Der Zoll war dem Händler längst auf der Spur. Jetzt ermittelt die Staatsanwaltschaft auch gegen dich."},
+       {"label": "📞 Den Zoll informieren", "ok": {"rep": 5, "effects": {"stats": {"happiness": 3}}}, "reply": "Der Händler wird gefasst. Das Tier kommt in eine Auffangstation, und du bekommst einen Dankesbrief."},
+       {"label": "🚪 Wegschicken", "ok": {}, "reply": "Du schickst den Mann weg. Manche Geschäfte macht man einfach nicht."}
+     ], "defaultIndex": 2, "amount": 0.4},
+    {"id": "zoo_kontrolle", "emoji": "📋", "title": "Das Veterinäramt kommt", "when": {"animals": 4},
+     "text": ["Unangemeldete Kontrolle: Zwei Amtstierärzte wollen jedes Gehege sehen.", "Nach einer anonymen Anzeige steht das Veterinäramt vor der Tür."],
+     "options": [
+       {"label": "🗂️ Alles offenlegen", "ok": {"inspect": 1}, "reply": "Du führst die Prüfer durch jedes Gehege."},
+       {"label": "🧹 Die schlimmsten Ecken schnell aufräumen", "chance": 0.6, "ok": {"inspect": 0.5}, "fail": {"inspect": 1.6, "rep": -5}, "reply": "Die Prüfer sehen vor allem das Schöne.", "replyFail": "Die Prüfer merken, dass gerade aufgeräumt wurde. Jetzt schauen sie besonders genau hin."},
+       {"label": "⚖️ Anwalt einschalten", "adv": "anwalt", "ok": {"inspect": 0.6, "money": -0.2}, "reply": "Deine Anwältin begleitet die Kontrolle und verhindert überzogene Auflagen."}
+     ], "defaultIndex": 0, "amount": 0.8},
+    {"id": "zoo_auswilderung", "emoji": "🌿", "title": "Zurück in die Wildnis", "when": {"threatened": true, "minRep": 50},
+     "text": ["Ein Artenschutzprogramm fragt, ob zwei Tiere aus deinem Gehege {tier} in einem Schutzgebiet ausgewildert werden können.", "Ein Nationalpark baut einen Bestand neu auf und bittet um Tiere aus deinem Gehege {tier}."],
+     "options": [
+       {"label": "🌍 Ja, mit Filmteam", "ok": {"loseAnimal": 2, "rep": 10, "effects": {"fame": 3, "setFlags": ["auswilderung"], "stats": {"happiness": 8}}}, "reply": "Die Kiste öffnet sich, die Tiere laufen in die Freiheit. Dir laufen Tränen über die Wangen."},
+       {"label": "💸 Nur gegen Kostenbeteiligung", "check": {"stat": "smarts", "min": 50}, "ok": {"loseAnimal": 2, "rep": 5, "money": 0.5, "effects": {"setFlags": ["auswilderung"]}}, "fail": {"rep": -3}, "reply": "Das Programm zahlt die Transportkosten, die Tiere kommen frei.", "replyFail": "Das Programm sucht sich einen anderen Zoo. Etwas peinlich."},
+       {"label": "🙅 Die Tiere bleiben hier", "ok": {"rep": -2}, "reply": "Du behältst die Tiere. Die Besucher freuen sich, das Programm nicht."}
+     ], "defaultIndex": 0, "amount": 0.3},
+    {"id": "zoo_streik", "emoji": "✊", "title": "Die Pfleger streiken", "when": {"care": ["knapp"]},
+     "text": ["Die Tierpflegerinnen legen die Arbeit nieder: zu wenig Leute, zu viele Überstunden.", "Am Montagmorgen steht niemand an der Futterküche. Das Team streikt."],
+     "options": [
+       {"label": "💶 Mehr Lohn und neue Stellen", "ok": {"setCare": "normal", "rep": 3, "money": -0.5}, "reply": "Das Team kommt zurück, die Tiere sind erleichtert."},
+       {"label": "🗣️ Verhandeln", "check": {"stat": "smarts", "min": 55}, "ok": {"rep": 1, "money": -0.2}, "fail": {"rep": -6, "welfare": -6}, "reply": "Ein Kompromiss. Alle sind halb zufrieden, und das ist ein guter Ausgang.", "replyFail": "Der Streik zieht sich. Die Tiere leiden darunter."},
+       {"label": "🧹 Selbst füttern", "check": {"stat": "fitness", "min": 50}, "ok": {"effects": {"stats": {"fitness": 3, "happiness": -3}}}, "fail": {"welfare": -8, "rep": -4, "effects": {"stats": {"health": -4}}}, "reply": "Eine Woche schleppst du Futtereimer. Du lernst jedes Tier persönlich kennen.", "replyFail": "Du schaffst es nicht. Ein paar Tiere bekommen tagelang zu wenig."}
+     ], "defaultIndex": 1, "amount": 0.4},
+    {"id": "zoo_patenschaft", "emoji": "💝", "title": "Tierpatenschaften", "when": {"minRep": 30},
+     "text": ["Eine Schulklasse fragt, ob sie eine Patenschaft im Gehege {tier} übernehmen kann. Daraus könnte ein Programm werden.", "Immer wieder wollen Besucher „ihr“ Tier unterstützen. Eine Mitarbeiterin schlägt Patenschaften vor."],
+     "options": [
+       {"label": "📜 Patenschaftsprogramm starten", "ok": {"money": 0.5, "rep": 3}, "reply": "Hunderte Patenschaften in wenigen Wochen. Jede Urkunde hängt in einem Kinderzimmer."},
+       {"label": "🎒 Nur für Schulen, kostenlos", "ok": {"rep": 5, "visitors": 0.03}, "reply": "Die Kinder kommen jede Woche zu „ihrem“ Tier. Die Eltern kaufen Jahreskarten."},
+       {"label": "🙅 Zu viel Aufwand", "ok": {}, "reply": "Du lässt es. Vielleicht später."}
+     ], "defaultIndex": 1, "amount": 0.2},
+    {"id": "zoo_doku", "emoji": "🎥", "title": "Eine Doku-Serie", "when": {"minRep": 40, "minSize": 1},
+     "text": ["Ein Streamingdienst will eine Doku-Serie über den Alltag in deinem Zoo drehen. Ein Jahr lang, jede Woche.", "Ein Fernsehteam möchte „Hinter den Gittern von {projekt}“ drehen."],
+     "options": [
+       {"label": "🎬 Ja, alles zeigen", "chance": 0.7, "ok": {"money": 0.8, "visitors": 0.15, "effects": {"fame": 4}}, "fail": {"money": 0.8, "rep": -8}, "reply": "Die Serie wird ein Hit. Die Pfleger bekommen Fanpost.", "replyFail": "Die Serie zeigt auch hässliche Momente. Die Kommentare sind gnadenlos."},
+       {"label": "✂️ Ja, mit Mitspracherecht", "check": {"stat": "smarts", "min": 50}, "ok": {"money": 0.4, "visitors": 0.08, "effects": {"fame": 2}}, "fail": {"money": 0}, "reply": "Eine schöne, ehrliche Serie. Die Leute kommen.", "replyFail": "Ohne vollen Zugang zieht der Sender zurück."},
+       {"label": "🙅 Kein Interesse", "ok": {}, "reply": "Kein Kamerateam, keine Unruhe."}
+     ], "defaultIndex": 1, "amount": 0.5}
+  ]
+}

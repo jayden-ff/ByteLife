@@ -11,9 +11,9 @@
     { "id": "haus", "name": "Haus zur Miete", "emoji": "🏘️", "rent": 17000, "space": 6, "happiness": 4, "desc": "Eigener Garten ohne Kredit." },
     { "id": "luxus", "name": "Penthouse", "emoji": "🌆", "rent": 38000, "space": 4, "happiness": 7, "desc": "Dachterrasse und Concierge." }
   ],
-  "homeSpace": { "wohnung_klein": 2, "wohnung_gross": 4, "reihenhaus": 5, "haus": 6, "villa": 8, "ferienhaus": 3 },
-  "homeSqm": { "wohnung_klein": 55, "wohnung_gross": 100, "reihenhaus": 125, "haus": 150, "villa": 380, "ferienhaus": 80 },
-  "houses": ["reihenhaus", "haus", "villa", "ferienhaus"],
+  "homeSpace": { "wohnung_klein": 2, "wohnung_gross": 4, "reihenhaus": 5, "haus": 6, "villa": 8, "ferienhaus": 3, "hausboot": 2, "leuchtturm": 3, "muehle": 5, "kapelle": 4, "bunker": 3, "burg": 12 },
+  "homeSqm": { "wohnung_klein": 55, "wohnung_gross": 100, "reihenhaus": 125, "haus": 150, "villa": 380, "ferienhaus": 80, "hausboot": 70, "leuchtturm": 110, "muehle": 160, "kapelle": 180, "bunker": 120, "burg": 900 },
+  "houses": ["reihenhaus", "haus", "villa", "ferienhaus", "leuchtturm", "muehle", "kapelle", "burg"],
   "locations": [
     { "id": "einfach", "name": "Randlage", "emoji": "🌾", "price": 0.75, "rent": 0.82, "growth": -0.004, "happiness": -1, "desc": "Günstig, aber weit draußen." },
     { "id": "normal", "name": "Normale Lage", "emoji": "🏘️", "price": 1, "rent": 1, "growth": 0, "happiness": 0, "desc": "Solide Wohngegend." },
@@ -68,7 +68,8 @@
   "tenantLevels": [
     { "id": "fair", "name": "Faire Miete", "emoji": "🤝", "factor": 0.9, "find": 0.95, "quality": 75, "desc": "Zuverlässige Mieter, bleiben lange." },
     { "id": "markt", "name": "Marktmiete", "emoji": "⚖️", "factor": 1, "find": 0.85, "quality": 60, "desc": "Üblich vor Ort." },
-    { "id": "hoch", "name": "Hohe Miete", "emoji": "💰", "factor": 1.15, "find": 0.6, "quality": 45, "desc": "Mehr Einnahmen, öfter Leerstand und Ärger." }
+    { "id": "hoch", "name": "Hohe Miete", "emoji": "💰", "factor": 1.15, "find": 0.6, "quality": 45, "desc": "Mehr Einnahmen, öfter Leerstand und Ärger." },
+    { "id": "ferien", "name": "Ferienvermietung", "emoji": "🧳", "factor": 1.45, "find": 0.75, "quality": 50, "desc": "Wechselnde Gäste zahlen mehr. Dafür Leerstand, Putzkosten und Verschleiß." }
   ],
   "moving": { "sameCity": 1200, "domestic": 3500, "abroad": 9000, "perPerson": 0.3 },
   "languages": {

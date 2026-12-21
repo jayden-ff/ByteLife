@@ -11,6 +11,7 @@ import type { LifeContent, LifeData } from './types';
 import { formatMoney, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 import { inheritanceRule, taxOn } from './inheritance';
+import { extraWealth } from './hooks';
 import { tr } from '../i18n';
 
 export { inheritanceRule, taxOn, heirTax, type TaxRule } from './inheritance';
@@ -177,7 +178,8 @@ function estateParts(state: GameState) {
   const homes = a.homes.reduce((s, h) => s + h.value - h.debt, 0);
   const investments = a.investments.reduce((s, i) => s + i.value, 0);
   const cars = a.cars.reduce((s, c) => s + c.value - c.loan, 0);
-  const cash = state.character.money;
+  // Projekte (Zoo, Casino, Beteiligungen, Luxus …) gehen als Gegenwert in den Nachlass, wie Bargeld.
+  const cash = state.character.money + extraWealth(state);
   const business = Math.max(0, total - cash - homes - investments - cars);
   return { a, cash, homes, investments, cars, business, rest: cash + homes + investments + cars };
 }

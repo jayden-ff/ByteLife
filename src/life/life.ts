@@ -25,6 +25,7 @@ import { yearHome } from './relocation';
 import { housing } from './housing';
 import { yearPolitics } from './politics';
 import { runYearHooks } from './hooks';
+import { yearProjects } from './projects';
 import { migrateSport } from './sport';
 import { migrateMilitary } from './military';
 import { tr, decimalSep } from '../i18n';
@@ -245,6 +246,8 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   yearHealth(state, content, rng, age);
   // Ruhm zuletzt: Job, Politik und Justiz des Jahres stehen dann fest.
   yearFame(state, content, rng, age);
+  // Projekt-Momente (Zoo, Casino, Film …): offene Entscheidung auflösen, vielleicht eine neue.
+  yearProjects(state, content, rng, age);
 }
 
 /**
