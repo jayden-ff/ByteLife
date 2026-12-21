@@ -156,7 +156,11 @@ export function useGame() {
     applyForJob: useCallback((jobId: string) => withNotice((s) => startApplication(s, lifeContent, jobId)), [withNotice]),
     /** Antwort in einer laufenden Szene. */
     answerScene: useCallback((index: number) => update((s) => answerScene(s, lifeContent, index)), [update]),
-    closeScene: useCallback(() => update((s) => closeScene(s, lifeContent)), [update]),
+    closeScene: useCallback(() => {
+      // Die Meldung vom Start der Szene („Klage eingereicht“) ist nach ihrem Ende überholt.
+      setNotice(null);
+      update((s) => closeScene(s, lifeContent));
+    }, [update]),
     quitJob: useCallback(() => update(quitJob), [update]),
     retire: useCallback(() => update(retire), [update]),
     dropOut: useCallback(() => update((s) => dropOut(s, lifeContent)), [update]),

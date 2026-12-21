@@ -711,6 +711,7 @@
        "chance": 0.5,
        "text": "Es wird nur schlimmer.",
        "effects": {
+        "legalCase": "mobbing",
         "stats": {
          "happiness": -8
         }
@@ -739,8 +740,27 @@
        "chance": 1,
        "text": "Du schluckst es runter. Es nagt an dir.",
        "effects": {
+        "legalCase": "mobbing",
         "stats": {
          "happiness": -5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Alles in ein Heft schreiben, mit Datum",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Ein ganzes Heft voll. Du legst es ganz nach hinten in die Schublade.",
+       "effects": {
+        "legalCase": {
+         "kind": "mobbing",
+         "secured": true
+        },
+        "stats": {
+         "happiness": -3
         }
        }
       }

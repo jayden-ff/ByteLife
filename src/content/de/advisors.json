@@ -11,7 +11,7 @@
       "tiers": ["Kanzlei um die Ecke", "Fachkanzlei für Strafrecht", "Spitzenkanzlei"],
       "pitch": "Hilft bei Verhör, Gericht, Bewährung, Klagen, Mieterstreit und Scheidung.",
       "perks": ["In Verhör und Gericht als eigene Antwort", "Bessere Chancen bei Klagen und Mietärger", "Scheidung kostet weniger"],
-      "scenes": ["verhoer", "court", "anhoerung"],
+      "scenes": ["verhoer", "court", "anhoerung", "klage"],
       "lines": {
         "verhoer": [
           {"label": "„Mein Mandant sagt nichts ohne mich.“", "reply": "{berater} legt die Hand auf deinen Arm. Das Verhör ist schlagartig kürzer.", "replyFail": "{berater} kommt zu spät. Du hast schon zu viel geredet."},
@@ -24,6 +24,11 @@
           {"label": "{berater} nimmt den Zeugen auseinander", "reply": "Nach drei Fragen weiß der Zeuge nicht mehr, welcher Tag war.", "replyFail": "Der Zeuge bleibt bei seiner Aussage. Felsenfest."},
           {"label": "{berater} stellt einen Beweisantrag", "reply": "Ein Gutachten wirft Zweifel auf. Zweifel sind gut für dich.", "replyFail": "Antrag abgelehnt. „Für die Entscheidung unerheblich.“"},
           {"label": "{berater} zitiert ein altes Urteil", "reply": "Der Präzedenzfall passt erstaunlich gut. Die Staatsanwaltschaft blättert hektisch.", "replyFail": "„Das Urteil wurde 2019 aufgehoben“, sagt der Staatsanwalt trocken."}
+        ],
+        "klage": [
+          {"label": "{berater} legt eine Berechnung auf den Tisch", "reply": "Auf den Cent genau. Die Gegenseite rechnet nach und wird still.", "replyFail": "In Zeile drei steckt ein Zahlendreher."},
+          {"label": "{berater} zitiert ein passendes Urteil", "reply": "Derselbe Fall, fast dieselben Namen. Gewonnen hat damals die Klägerin.", "replyFail": "Das Urteil ging leider anders aus als gedacht."},
+          {"label": "{berater} befragt die Gegenseite", "reply": "Drei harmlose Fragen, dann die vierte. Volltreffer.", "replyFail": "Die Gegenseite ist gut vorbereitet."}
         ],
         "anhoerung": [
           {"label": "{berater} legt ein Gutachten vor", "reply": "Positive Sozialprognose, schwarz auf weiß.", "replyFail": "Das Gutachten ist eher durchwachsen."},

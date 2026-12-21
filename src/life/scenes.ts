@@ -22,7 +22,7 @@ import { tr } from '../i18n';
  *   dem bisherigen Sofortergebnis, damit die Balance gleich bleibt. Gute Antworten heben sie deutlich.
  */
 
-export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch' | 'verhoer' | 'anhoerung' | 'debate' | 'presse';
+export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch' | 'verhoer' | 'anhoerung' | 'debate' | 'presse' | 'klage';
 
 type Range = { min?: number; max?: number };
 
@@ -452,6 +452,8 @@ function sceneText(state: GameState, sc: SceneState, text: string): string {
     .replace(/\{firma\}/g, String(sc.ctx.employer ?? sc.ctx.firma ?? life(state).job?.employer ?? 'die Firma'))
     .replace(/\{tat\}/g, String(sc.ctx.crime ?? 'die Tat'))
     .replace(/\{gericht\}/g, String(sc.ctx.court ?? 'Gericht'))
+    .replace(/\{gegner\}/g, String(sc.ctx.opponent ?? 'die Gegenseite'))
+    .replace(/\{streitwert\}/g, String(sc.ctx.claimText ?? ''))
     .replace(/\{anstalt\}/g, String(sc.ctx.prison ?? 'Haftanstalt'))
     .replace(/\{investor\}/g, String(sc.ctx.investor ?? 'die Investoren'))
     .replace(/\{runde\}/g, String(sc.ctx.roundName ?? 'die Runde'))

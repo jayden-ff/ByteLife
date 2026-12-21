@@ -3,7 +3,7 @@
 Alle Spielinhalte liegen als JSON unter `src/content/<sprache>/`. `index.ts` baut daraus den Ereigniskatalog (geprüft mit `validateEvents`) und die Daten für das Lebensmodul (`src/life`). Das Ereignisformat steht auch in `src/core/README.md`.
 
 ## Ereignisse
-`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter), `events-social.json` (Freunde, Kollegen, lustige und situative Ereignisse), `events-crime.json` (Ermittlungen, Unterwelt, Haft, Bewährung), `events-sport.json` (Jugend- und Profisport), `events-military.json` (Wehrdienst, Truppe, Veteranen), `events-chains.json` (Ketten über mehrere Jahre, siehe unten), `events-germany.json` (Deutschland-Alltag: Bahn, Festival, Fußballverein, Urlaub mit Freunden, nur mit `country: ["DE"]`), `events-world.json` (je vier Ereignisse für die 22 anderen Länder, Id mit Länderkürzel, z. B. `jp_hanami`; Gewicht 4, bei kurzen Altersfenstern 10, damit man pro Leben etwa vier davon erlebt). Jedes Ereignis mit Auswahl hat mindestens drei Antworten.
+`events.json` (Kindheit, Schule, Alltag), `events-job.json` (berufsabhängig), `events-people.json` (Familie, Freunde, Partner, Kinder), `events-misc.json` (Wohnort, Gesundheit, Sucht, Haft, Alter), `events-social.json` (Freunde, Kollegen, lustige und situative Ereignisse), `events-crime.json` (Ermittlungen, Unterwelt, Haft, Bewährung), `events-sport.json` (Jugend- und Profisport), `events-military.json` (Wehrdienst, Truppe, Veteranen), `events-chains.json` (Ketten über mehrere Jahre, siehe unten), `events-germany.json` (Deutschland-Alltag: Bahn, Festival, Fußballverein, Urlaub mit Freunden, nur mit `country: ["DE"]`), `events-world.json` (je vier Ereignisse für die 22 anderen Länder, Id mit Länderkürzel, z. B. `jp_hanami`; Gewicht 4, bei kurzen Altersfenstern 10, damit man pro Leben etwa vier davon erlebt), `events-law.json` (Unrecht, das in der Akte landet, siehe `law.json`). Jedes Ereignis mit Auswahl hat mindestens drei Antworten.
 
 Ereignis: `{ id, title, text, emoji?, conditions?, weight?, once?, cooldown?, subject?, choices?, outcomes? }`
 
@@ -28,6 +28,7 @@ Kriminalität: `underworld {min,max}` (Ruf in der Unterwelt 0 bis 100), `wanted 
 Ruhm: `fame {min,max}` (Bekanntheit 0 bis 100, auch durch Beruf, Politik oder Sport).
 Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?: {min,max}, sports?: [ids], kind?: "team"|"solo", injured?, national? }`.
 Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?: [ids], branch?: [ids], rank?: {min,max}, veteran?, study? }`.
+Wohnen: `rents` (wohnt zur Miete, nicht bei den Eltern).
 
 ### Effekte
 Kern: `stats` (Delta oder `[min, max]`), `money`, `setFlags`, `clearFlags`, `death`, `followUp: { event, inYears, keepSubject? }`.
@@ -35,6 +36,7 @@ Lebensmodul: `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Monatsg
 Ruhm: `fame` (Bekanntheit addieren), `followersPct` (Follower aller Accounts in Prozent), `image` (Ansehen addieren, nur wenn es schon Ruhm-Daten gibt).
 Sport: `sport: { form?, skill?, offers?: n, quit?, ban?: Jahre }` (Zahl oder `[min, max]`). Militär: `militaer: { merit?, medal?: id, mission?: true, promote?: true, ptbs?: true }` (`promote` befördert höchstens ein Jahr früher, nicht ohne Beurteilung).
 Kriminalität: `underworld` (Ruf addieren), `heat` (Fahndungsdruck), `evidence` (Beweislage aller offenen Akten), `investigate` (`{ crime, evidence? }`: Ermittlung starten), `arrest` (Festnahme wegen der stärksten Akte, öffnet das Verhör), `closeCases`, `joinOrg` (Id oder `true`), `leaveOrg`.
+Recht: `legalCase` (Fallart aus `law.json` oder `{ kind, secured?: true, claim?: Euro, claimPercent? }`) legt einen Fall in die Akte. `claimPercent` nimmt den Anteil vom Guthaben, deshalb vor `moneyPercent` und vor `fire` schreiben.
 
 ### Platzhalter in Texten
 `{name}` `{voll}` `{rolle}` `{Rolle}` `{sie}` `{Sie}` `{ihr}` `{ihre}` `{beruf}` der beteiligten Person, `{partner}`, `{job}`, `{firma}`, `{stadt}`. Geschlechtsformen: `{g:weiblich|männlich}` für die Spielfigur, `{s:weiblich|männlich}` für die beteiligte Person.
@@ -53,6 +55,9 @@ Interaktive Szenen, Frage für Frage: `interview` (Bewerbungsgespräch), `date`,
 - Antwort: `{ label, score, when?, check?: { stat, min }, chance?, pass?, fail?, reply, replyFail?, cost?, stats?, statsFail?, ctx?, ctxFail?, end?, endFail? }`. `check` würfelt gegen einen Wert (Chance 0,5 + (Wert − min)/50, begrenzt auf 8 bis 92 %), `chance` ist reines Glück. Bei Erfolg zählt `pass` statt `score`, sonst `fail`.
 - Die Summe der Punkte ergibt die Leistung (0 bis 1); jede Szenenart rechnet sie in ihre Erfolgschance um. `ctx` sammelt Folgen (z. B. `salary` beim Gespräch, `hangover` auf der Party).
 - Platzhalter: `{sprecher}`, `{stelle}`, `{firma}`, `{tat}`, `{gericht}`, `{anstalt}`, `{beruf}` (Beruf des Dates) und alle Ereignis-Platzhalter.
+
+## law.json
+Fallarten für die Akte (`src/life/law.ts`): `claim` (Streitwert in deutschen Euro, mit `months` in Monatsgehältern), `limit` (welche Frist aus `world/law.json` gilt: `civil`, `injury`, `dismissal`), `crime` (0 nicht anzeigbar, 1 kleinere Tat, 2 Betrug und Ähnliches), `against` (`person`, `firma`, `vermieter`, `unbekannt`), `evidence` (Beweislage am Anfang), `secure` und `secureCost` (Beweise sichern), `solvent` (Chance, dass die Gegenseite sofort zahlt). `clues` sind neue Spuren in alten Fällen. Die Verhandlung ist die Szene `klage` in `scenes.json`; dort gibt es zusätzlich `{gegner}` und `{streitwert}` und im `ctx` den Bereich (`jugend`, `arbeit`, `wohnen`, `geld`).
 
 ## employers.json
 Fiktive Arbeitgeber mit Emoji als Logo-Slot, Branche, Ansehen 1 bis 5 und optional `jobs` (nur diese Berufe). Keine echten Firmennamen oder Logos.

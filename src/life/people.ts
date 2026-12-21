@@ -127,7 +127,7 @@ export function takenFirstNames(state: GameState): Set<string> {
 }
 
 /** Vornamen und Nachnamen des Landes, in dem die Figur lebt (Weltdaten), sonst null. */
-function localNames(state: GameState): { female: string[]; male: string[]; last: string[] } | null {
+export function localNames(state: GameState): { female: string[]; male: string[]; last: string[] } | null {
   if (!state.extra.world) return null;
   const id = world.countryId(state);
   return WORLD.names[id] ?? null;

@@ -240,6 +240,8 @@ export interface LifeData {
   history?: import('./history').HistoryEntry[];
   /** Justiz: Ermittlungen, Führungszeugnis, Haft, Unterwelt (src/life/justice.ts). */
   justice?: import('./justice').JusticeData;
+  /** Akte: eigene Fälle zum Anzeigen und Einklagen (src/life/law.ts). */
+  law?: import('./law').LawData;
   /** Angestellte Berater: Anwalt, Steuerberater … (src/life/advisors.ts). */
   advisors?: import('./advisors').AdvisorData;
   /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */
