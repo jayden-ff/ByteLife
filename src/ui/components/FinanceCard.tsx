@@ -57,6 +57,7 @@ function lineInfo(key: string): { emoji: string; label: string; group: Group } {
     schuldzinsen: ['📉', tr`Schuldzinsen`, 'aus'],
     firmaNachschuss: ['🏢', tr`Geld für deine Firma`, 'aus'],
     insolvenz: ['🧹', tr`Schulden erlassen`, 'in'],
+    reisen: ['✈️', tr`Reisen`, 'aus'],
     weltlage: ['🌍', tr`Weltlage`, 'aus'],
     sonstiges: ['✨', tr`Ereignisse und Sonstiges`, 'aus'],
     sparplan: ['🔁', tr`Sparplan (ins Depot)`, 'umbuchung'],

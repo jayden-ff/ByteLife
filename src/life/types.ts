@@ -244,6 +244,9 @@ export interface LifeData {
   law?: import('./law').LawData;
   /** Laufende und erlebte Weltlagen (weltlage.ts). */
   weltlage?: import('./weltlage').WeltlageData;
+  /** Lebensziele (ziele.ts) und bereiste Länder (reisen.ts). */
+  ziele?: import('./ziele').GoalData;
+  reisen?: string[];
   /** Angestellte Berater: Anwalt, Steuerberater … (src/life/advisors.ts). */
   advisors?: import('./advisors').AdvisorData;
   /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */

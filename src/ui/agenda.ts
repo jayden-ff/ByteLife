@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { activeIllnesses, canRetire, hasFlag, lawCases, life, licenseOption, promotionReady, weltlage, type LifeContent } from '../life';
+import { activeIllnesses, canRetire, goalHint, hasFlag, lawCases, life, licenseOption, promotionReady, weltlage, type LifeContent } from '../life';
 import { tr } from '../i18n';
 import { AREAS, type TopicId } from './areas';
 import type { ShapeId } from './symbols/shapes';
@@ -45,6 +45,12 @@ const SOURCES: Source[] = [
     return age >= 18 && !l.job && !l.stage && !l.retired && !l.business && !hasFlag(s, 'inHaft')
       ? [{ id: 'joblos', shape: 'briefcase', text: tr`Du hast gerade keinen Job`, topic: 'karriere', weight: 55 }]
       : [];
+  },
+  // Lebensziele: ab 18 wählen, danach der nächste Schritt.
+  (s, c) => {
+    const h = goalHint(s, c);
+    const topic = h && AREAS.flatMap((a) => a.topics).find((t) => t.id === h.topic);
+    return h && topic && s.character.age >= topic.minAge ? [{ id: 'ziel', shape: 'target', text: h.text, topic: topic.id, weight: h.choose ? 42 : 22 }] : [];
   },
   // Weltlage: solange sie läuft, im ersten Jahr weiter oben.
   (s) => {

@@ -65,6 +65,10 @@ Weltlagen (`src/life/weltlage.ts`): Etwa alle zehn Jahre verändert ein großes 
 - Ereignisse dazu in `events-weltlage.json` (Ids `lage_*`), Bedingung `weltlage: "ki"` oder `{ "id": "ki", "first": true }` für das erste Jahr. Jede Lage braucht in jedem Land genau ein Startereignis (Gewicht 5000) und mindestens zwei weitere (Gewicht 45). Die Naturkatastrophe hat vier Startereignisse je nach Land. Geprüft in `weltlage.test.ts`.
 - Keine echten Kriege, Politiker oder Krankheiten.
 
+## reisen.json und Lebensziele
+- `reisen.json`: `regions` (gleiche Region = günstig) und `events` je Land: Ids der Ereignisse, die auf einer Reise dorthin passen. Sie müssen ohne Schule, Job oder eigene Wohnung im Land funktionieren. Eigene Reise-Ereignisse stehen mit `weight: 0` in `events-reisen.json`. Logik: `src/life/reisen.ts`.
+- Lebensziele stehen als Code in `src/life/ziele.ts` (`GOALS`: Fortschritt und nächster Schritt, höchstens 31 Zeichen).
+
 ## employers.json
 Fiktive Arbeitgeber mit Emoji als Logo-Slot, Branche, Ansehen 1 bis 5 und optional `jobs` (nur diese Berufe). Keine echten Firmennamen oder Logos.
 
