@@ -42,7 +42,7 @@ export function App() {
   );
   return (
     <TranslateContext.Provider value={t}>
-      {game.creating ? <CharacterCreator onCreate={game.create} trophy={trophy} /> : <GameView game={game} t={t} trophy={trophy} />}
+      {game.creating ? <CharacterCreator onCreate={game.create} trophy={trophy} onImportSave={game.importSave} /> : <GameView game={game} t={t} trophy={trophy} />}
       <MetaToasts events={game.metaEvents} onDone={game.dismissMetaEvent} />
       {metaOpen && (
         <AchievementsSheet
@@ -232,7 +232,7 @@ function GameView({ game, t, trophy }: { game: ReturnType<typeof useGame>; t: Re
             onChoose={(i) => game.run((s) => answerProjectPrompt(s, game.content, i))}
           />
         )}
-        {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
+        {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} state={game.state} onImportSave={game.importSave} />}
       </div>
     </TranslateContext.Provider>
   );
