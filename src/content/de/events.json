@@ -82,9 +82,10 @@
         "stats": {
          "happiness": 12
         },
-        "setFlags": [
-         "hat_haustier"
-        ]
+        "pet": {
+         "kind": "katze",
+         "name": "Brösel"
+        }
        }
       },
       {
@@ -124,9 +125,10 @@
          "happiness": 10,
          "smarts": 2
         },
-        "setFlags": [
-         "hat_haustier"
-        ]
+        "pet": {
+         "kind": "katze",
+         "name": "Brösel"
+        }
        }
       },
       {
@@ -149,9 +151,10 @@
         "stats": {
          "happiness": 8
         },
-        "setFlags": [
-         "hat_haustier"
-        ]
+        "pet": {
+         "kind": "katze",
+         "name": "Brösel"
+        }
        }
       },
       {

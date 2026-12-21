@@ -247,6 +247,10 @@ export interface LifeData {
   /** Lebensziele (ziele.ts) und bereiste Länder (reisen.ts). */
   ziele?: import('./ziele').GoalData;
   reisen?: string[];
+  /** Haustiere, auch verstorbene (haustiere.ts). */
+  pets?: import('./haustiere').Pet[];
+  /** Testament beim Notar (familie.ts). */
+  testament?: import('./familie').Testament;
   /** Angestellte Berater: Anwalt, Steuerberater … (src/life/advisors.ts). */
   advisors?: import('./advisors').AdvisorData;
   /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */

@@ -542,6 +542,12 @@ function appeal(state: GameState, c: LawCase) {
   offerNow(state, again);
 }
 
+const wonFns = new Map<string, (state: GameState) => void>();
+/** Zusätzliche Folge einer gewonnenen Klage je Fallart, z. B. Sorgerecht. */
+export function registerCaseWon(kind: string, fn: (state: GameState) => void) {
+  wonFns.set(kind, fn);
+}
+
 registerSceneKind('klage', {
   label: tr`Chance auf Erfolg`,
   chance: sceneChance,
@@ -566,6 +572,7 @@ registerSceneKind('klage', {
       const net = roundNice(num(sc, 'noWinNoFee') > 0 ? gross * (1 - rule.successFee) : gross);
       text = tr`Gewonnen! ${collect(state, rng, c, net)}`;
       addStat(state, 'happiness', 8);
+      wonFns.get(c.kind)?.(state);
     } else {
       d.stats.lost += 1;
       good = false;

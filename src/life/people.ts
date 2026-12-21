@@ -51,6 +51,8 @@ export interface Person {
   diedAge?: number;
   /** Nur Kinder: der andere Elternteil (Person-Id), für die Dynastie. */
   otherParentId?: string;
+  /** Nur minderjährige Kinder nach einer Trennung: bei wem sie leben (familie.ts). */
+  custody?: import('./familie').Custody;
   /** Eigenes Vermögen, das beim Tod vererbt wird (z. B. Erbteil des verwitweten Elternteils). Ersetzt die Schätzung nach Familienwohlstand. */
   estate?: number;
 }
@@ -361,6 +363,9 @@ export function breakUp(state: GameState, p: Person, text: string) {
   } else {
     log(state, text);
   }
+  // Minderjährige gemeinsame Kinder: Im nächsten Jahr geht es ums Sorgerecht (familie.ts, events-familie.json).
+  const kids = living(state, 'kind').filter((k) => k.otherParentId === p.id && personAge(state, k) >= 0 && personAge(state, k) < 17);
+  if (kids.length) (state.scheduled ??= []).push({ eventId: 'sorge_start', atAge: state.character.age + 1, subjectId: p.id });
 }
 
 // ---------------------------------------------------------------------------
@@ -470,6 +475,7 @@ export function formatLifeText(state: GameState, text: string): string {
     job: l.job?.title ?? tr`Job`,
     firma: l.job?.employer ?? tr`deiner Firma`,
     stadt: l.city,
+    tier: l.pets?.find((x) => x.alive)?.name ?? tr`dein Tier`,
     ...dynastyWords(state),
   };
   const pg = playerGender(state) === 'f';
@@ -763,8 +769,9 @@ export function findPartner(state: GameState, content: LifeContent, via: 'ausgeh
 registerHouseholdCost((state, age) => {
   const l = state.extra.life as { people?: PeopleData } | undefined;
   if (!l?.people) return 0;
-  const kids = l.people.list.filter((p) => p.role === 'kind' && p.alive && age + p.ageOffset >= 0 && age + p.ageOffset < 18).length;
-  return kids * world.localPrice(state, 4200);
+  const kids = l.people.list.filter((p) => p.role === 'kind' && p.alive && age + p.ageOffset >= 0 && age + p.ageOffset < 18);
+  // Leben die Kinder beim anderen Elternteil, ist es Unterhalt; abwechselnd teilt man sich die Kosten.
+  return kids.reduce((sum, k) => sum + world.localPrice(state, k.custody === 'ex' ? 3800 : k.custody === 'beide' ? 3000 : 4200), 0);
 }, 'kinder');
 
 registerContactBonus((state, sector) => {

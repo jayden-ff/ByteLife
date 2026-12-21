@@ -183,6 +183,7 @@ const TABLE: Partial<Record<ShapeId, string>> = {
   lion: '🦁',
   monkey: '🐒 🐵 🙈 🙉 🙊 🦍 🦧',
   elephant: '🐘 🦣 🦏 🦛',
+  hamster: '🐹',
   rabbit: '🐰 🐇',
   snake: '🐍 🐊 🦎',
   turtle: '🐢',
