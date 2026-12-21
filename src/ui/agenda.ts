@@ -35,7 +35,7 @@ const SOURCES: Source[] = [
     const open = lawCases(s).filter((c) => c.actions.some((a) => a.eligible && a.id !== 'ablegen' && a.id !== 'vergeben'));
     if (!open.length) return [];
     const last = open[0].yearsLeft === 0;
-    const text = last ? tr`Letzte Chance: ${open[0].title}` : open.length === 1 ? tr`Offener Fall: ${open[0].title}` : tr`${open.length} offene Fälle in deiner Akte`;
+    const text = last ? tr`Letzte Chance: ${open[0].title}` : open.length === 1 ? tr`Akte: ${open[0].title}` : tr`${open.length} offene Fälle in deiner Akte`;
     return [{ id: 'akte', shape: 'folder', text, topic: 'du', weight: last ? 60 : 35 }];
   },
   (s, c) => (life(s).job && !life(s).actionsThisYear.includes('job:befoerderung') && promotionReady(s, c).ok ? [{ id: 'aufstieg', shape: 'chartup', text: tr`Du bist bereit für eine Beförderung`, topic: 'karriere', weight: 45 }] : []),
