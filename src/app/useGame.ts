@@ -22,7 +22,7 @@ import {
   type Will,
 } from '../life';
 import { syncCollection, trackAchievements, type Collection, type MetaEvent } from '../meta';
-import { loadGame, saveGame } from './storage';
+import { commitImport, loadGame, parseSave, saveGame, type SaveResult } from './storage';
 import { loadCollection, saveCollection } from './collection-storage';
 
 function loadMigrated(): GameState | null {
@@ -168,6 +168,25 @@ export function useGame() {
     restart: useCallback(() => {
       setNotice(null);
       setState(null);
+    }, []),
+    /**
+     * Spielstand aus einer Export-Datei übernehmen. Validiert und migriert erst komplett
+     * (siehe storage.ts); bei einem Fehler bleibt der aktuelle Stand unverändert.
+     */
+    importSave: useCallback((text: string): SaveResult => {
+      const result = parseSave(text);
+      if (!result.ok) return result;
+      try {
+        // Erst komplett validieren und migrieren, dann den alten Stand ersetzen.
+        const s = migrateState(result.state);
+        trackAchievements(s, lifeContent);
+        commitImport(s);
+        setNotice(null);
+        setState(s);
+        return { ok: true, state: s };
+      } catch {
+        return { ok: false, error: 'invalid-state' };
+      }
     }, []),
   };
 }

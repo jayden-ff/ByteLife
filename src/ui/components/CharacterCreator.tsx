@@ -4,6 +4,7 @@ import { EYE_COLORS, randomCharacterOptions, type CharacterOptions } from '../..
 import { WORLD, CITY_SIZE_LABEL, citiesOf, citySize, type Appearance, type Gender, type HairColor, type SkinTone } from '../../world';
 import { avatarEmoji } from '../emoji';
 import { LanguagePicker, SettingsSheet } from './SettingsSheet';
+import type { SaveResult } from '../../app/storage';
 import { tr, decimalSep } from '../../i18n';
 
 const GENDERS: [Gender, string, string][] = [
@@ -41,7 +42,7 @@ const COUNTRY_GROUPS = (() => {
 type Draft = ReturnType<typeof randomCharacterOptions>;
 
 /** Vor dem Spielstart: Name, Aussehen und Geburtsort wählen oder würfeln. */
-export function CharacterCreator({ onCreate, trophy }: { onCreate: (o: CharacterOptions) => void; trophy?: ReactNode }) {
+export function CharacterCreator({ onCreate, trophy, onImportSave }: { onCreate: (o: CharacterOptions) => void; trophy?: ReactNode; onImportSave?: (text: string) => SaveResult }) {
   const [draft, setDraft] = useState<Draft>(() => randomCharacterOptions(randomSeed()));
   const [settingsOpen, setSettingsOpen] = useState(false);
   const cities = useMemo(() => citiesOf(draft.countryId), [draft.countryId]);
@@ -167,7 +168,7 @@ export function CharacterCreator({ onCreate, trophy }: { onCreate: (o: Character
           <LanguagePicker />
         </section>
       </main>
-      {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
+      {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} onImportSave={onImportSave} />}
 
       <footer className="actionbar">
         <button type="button" className="btn btn-primary btn-age" disabled={!draft.firstName.trim() || !draft.lastName.trim()} onClick={() => onCreate(draft)}>
