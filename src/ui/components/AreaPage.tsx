@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type MouseEvent } from 'react';
 import type { Game } from '../../app/useGame';
 import { hasFlag } from '../../life';
 import { tr } from '../../i18n';
@@ -37,8 +37,24 @@ export function AreaPage({ game, areaId, topic, onTopic, onClose }: Props) {
 
   useEffect(() => { ref.current?.scrollTo({ top: 0 }); }, [topic]);
 
+  // Klappt eine Zeile auf, rutscht ihr Inhalt über die Steuerung, damit nichts verdeckt bleibt.
+  const reveal = (e: MouseEvent<HTMLElement>) => {
+    const button = (e.target as HTMLElement).closest('[aria-expanded]');
+    if (!button) return;
+    window.requestAnimationFrame(() => {
+      const box = ref.current;
+      const row = button.closest('li, section');
+      if (!box || !row || button.getAttribute('aria-expanded') !== 'true') return;
+      const view = box.getBoundingClientRect();
+      const r = row.getBoundingClientRect();
+      const hidden = r.bottom - (view.bottom - parseFloat(getComputedStyle(box).paddingBottom));
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (hidden > 0) box.scrollBy({ top: Math.min(hidden, button.getBoundingClientRect().top - view.top - 64), behavior: smooth ? 'smooth' : 'auto' });
+    });
+  };
+
   return (
-    <section ref={ref} className="area" aria-labelledby="area-title">
+    <section ref={ref} className="area" aria-labelledby="area-title" onClick={reveal}>
       <div className="area-head">
         <h2 id="area-title" className="area-title">{a.label}{inPrison && <span className="area-note">{tr`Du sitzt in Haft`}</span>}</h2>
         {onClose && <button type="button" className="btn-round" onClick={onClose} aria-label={tr`Zurück zum Leben`}><Sym id="close" /></button>}

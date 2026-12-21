@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Face, variantOf } from '../symbols/Face';
+import { Sym } from '../symbols/Sym';
 import type { GameState } from '../../core';
 import { DYNASTY_ACHIEVEMENTS, dynastyView, eurToLocal, formatMoney, living, personAge, type DynastyMember, type Gender } from '../../life';
 import { LineChart } from './charts/LineChart';
@@ -6,7 +8,7 @@ import { tr } from '../../i18n';
 import { Sheet } from './Sheet';
 import { List } from './List';
 
-const face = (g: Gender, age: number) => (age >= 65 ? (g === 'f' ? '👵' : '👴') : g === 'f' ? '👩' : '👨');
+const face = (m: { firstName: string; gender: Gender; age: number }, className: string) => <Face className={className} age={m.age} gender={m.gender === 'f' ? 'female' : 'male'} variant={variantOf(m.firstName)} />;
 
 /**
  * Familie über Generationen: eine Zeile auf der Hauptansicht (ab der 2. Generation),
@@ -28,7 +30,7 @@ export function DynastyCard({ state }: { state: GameState }) {
           <strong>{d.generation}{tr`. Generation`}</strong>
         </span>
         {d.achievements.length > 0 && <span className="dynasty-badges" aria-label={tr`${d.achievements.length} Dynastie-Erfolge`}>{d.achievements.slice(-3).map((a) => a.emoji).join('')}</span>}
-        <span className="history-chevron" aria-hidden="true">›</span>
+        <Sym id="next" className="history-chevron" />
       </button>
       {open && (
         <Sheet title={<>{tr`🌳 Familie`} {d.name}</>} onClose={() => setOpen(false)}>
@@ -51,7 +53,7 @@ export function DynastyCard({ state }: { state: GameState }) {
                 <List className="job-list gen-list">
                   {d.members.map((m) => (
                     <li key={m.gen} className="job">
-                      <span className="job-emoji" aria-hidden="true">{face(m.gender, m.age)}</span>
+                      {face(m, 'person-face')}
                       <span className="job-info">
                         <span className="job-title">{m.gen}. {m.firstName} {m.lastName}</span>
                         <span className="muted small">{m.age} {tr`Jahre ·`} {m.business ? `🏭 ${m.business}` : (m.job ?? tr`ohne Job`)}{m.education ? ` · ${m.education}` : ''}</span>
@@ -99,7 +101,7 @@ function Tree({ state }: { state: GameState }) {
       {d.members.map((m: DynastyMember) => (
         <li key={m.gen} className="tree-gen">
           <div className="tree-person">
-            <span className="tree-face" aria-hidden="true">{face(m.gender, m.age)}</span>
+            {face(m, 'person-face tree-face')}
             <span>
               <strong>{m.firstName} {m.lastName}</strong> <span className="muted small">† {m.age}</span>
               {m.partner && <span className="muted small"> · ⚭ {m.partner}</span>}

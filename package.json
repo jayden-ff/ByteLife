@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "sim": "SIM=1 vitest run src/sim/report.test.ts",
-    "i18n": "node src/i18n/extract.ts"
+    "i18n": "node src/i18n/extract.ts",
+    "symbole": "node src/ui/symbols/check.ts"
   },
   "dependencies": {
     "@fontsource-variable/anybody": "^5.3.1",

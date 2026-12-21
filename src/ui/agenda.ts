@@ -27,7 +27,7 @@ const SOURCES: Source[] = [
       .filter((i) => !i.treated && i.def.treat)
       .map((i) => ({ id: `krank-${i.id}`, shape: 'medic' as const, text: tr`${i.def.name} behandeln`, topic: 'du' as const, weight: 80 })),
   (s) => {
-    const n = life(s).offers?.length ?? 0;
+    const n = hasFlag(s, 'inHaft') ? 0 : life(s).offers?.length ?? 0;
     return n ? [{ id: 'angebote', shape: 'mail', text: n === 1 ? tr`Ein Jobangebot wartet` : tr`${n} Jobangebote warten`, topic: 'karriere', weight: 70 }] : [];
   },
   (s, c) => (life(s).job && !life(s).actionsThisYear.includes('job:befoerderung') && promotionReady(s, c).ok ? [{ id: 'aufstieg', shape: 'chartup', text: tr`Du bist bereit für eine Beförderung`, topic: 'karriere', weight: 45 }] : []),

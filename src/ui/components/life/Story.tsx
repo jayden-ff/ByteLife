@@ -116,7 +116,7 @@ export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen
         })}
       </ol>
     </div>
-    {away && <button type="button" className="to-now" onClick={toNow}>{tr`Zurück zu heute`}</button>}
+    {away && focus === null && <button type="button" className="to-now" onClick={toNow}>{tr`Zurück zu heute`}</button>}
     </>
   );
 });

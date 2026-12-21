@@ -6,6 +6,7 @@ import { world } from '../../life';
 import { tr } from '../../i18n';
 import { Sheet } from './Sheet';
 import { List } from './List';
+import { PersonFace } from './PersonFace';
 
 /**
  * Nach dem Tod: Kind auswählen, Testament festlegen, Erbe in der Vorschau sehen, dann als Kind weiterspielen.
@@ -33,7 +34,7 @@ export function HeirSheet({ state, onContinue, onClose }: { state: GameState; on
           {heirs.map((h) => (
             <li key={h.person.id}>
               <button type="button" role="radio" aria-checked={h.person.id === heirId} className={`job job-button heir${h.person.id === heirId ? ' is-selected' : ''}`} onClick={() => setHeirId(h.person.id)}>
-                <span className="job-emoji" aria-hidden="true">{h.age < 4 ? '👶' : h.age < 13 ? (h.person.gender === 'f' ? '👧' : '👦') : h.age < 60 ? (h.person.gender === 'f' ? '👩' : '👨') : h.person.gender === 'f' ? '👵' : '👴'}</span>
+                <PersonFace p={h.person} state={state} />
                 <span className="job-info">
                   <span className="job-title">{h.person.firstName} {h.person.lastName}</span>
                   <span className="muted small">{h.age} {tr`Jahre`}{h.minor ? tr` · Erbe erst mit 18` : ''}</span>

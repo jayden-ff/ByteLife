@@ -149,7 +149,7 @@
 .tree-gen::before { content: ''; position: absolute; left: -32px; top: 8px; width: 18px; height: 18px; border-radius: 50%; background: var(--strong); }
 .tree-gen.is-current::before { background: var(--ink); }
 .tree-person { display: flex; align-items: center; gap: 10px; }
-.tree-face { font-size: 26px; }
+.tree-face { margin: 0; }
 .tree-kids { margin-top: 8px; }
 .tree-kid { padding: 5px 12px; border-radius: 16px; background: var(--row-2); font-size: 15px; }
 .tree-kid.is-heir { background: var(--ink); color: var(--ground); font-weight: 700; }
