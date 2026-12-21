@@ -1,0 +1,122 @@
+/* --- Aufbau --- */
+.life { height: 100%; display: flex; flex-direction: column; padding-top: var(--safe-top); }
+.below { position: relative; flex: 1; min-height: 0; overflow: hidden; overflow: clip; }
+
+/* --- Kopf --- */
+.head { flex: none; position: relative; z-index: 2; }
+.who { display: flex; align-items: center; gap: 10px; padding: 10px var(--side) 6px; }
+.who-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; }
+.who-face { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--plate); overflow: hidden; }
+.who-text { min-width: 0; display: grid; }
+.who-name { font: 800 23px/1.15 var(--display); font-stretch: 92%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who-line { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 16px; }
+
+/* Pegel: Füllstand = Wert, das Symbol schwimmt obenauf. */
+.gauges { display: flex; height: 112px; }
+.gauge { --h: 88px; position: relative; flex: 1 1 0; min-width: 0; height: 100%; text-align: center; }
+.gauge-fill { position: absolute; inset: auto 0 24px; height: var(--h); background: color-mix(in oklab, var(--strong) 46%, var(--ground)); transform: scaleY(var(--v)); transform-origin: bottom; transition: transform 620ms var(--out), background-color 300ms ease; }
+.gauge:nth-child(even) .gauge-fill { background: color-mix(in oklab, var(--strong) 58%, var(--ground)); }
+.gauge.is-low .gauge-fill { background: var(--alarm); }
+.gauge-float { position: absolute; left: 0; right: 0; bottom: 24px; font-size: 23px; line-height: 1; transform: translateY(calc(max(24px, min(var(--v) * var(--h) - 12px, var(--h) - 28px)) * -1)); transition: transform 620ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+.gauge-value { position: absolute; left: 0; right: 0; bottom: 26px; font: 800 18px/1.1 var(--display); font-stretch: 88%; }
+.gauge-label { position: absolute; left: 0; right: 0; bottom: 4px; font: 520 13px/1.2 var(--display); font-stretch: 70%; color: var(--muted); white-space: nowrap; }
+.gauge-delta { position: absolute; z-index: 3; left: 50%; top: 30px; padding: 2px 9px; border-radius: 12px; background: var(--ink); color: var(--ground); font: 800 15px/1.3 var(--display); white-space: nowrap; pointer-events: none; animation: float-off 1500ms var(--out) both; }
+.gauge-delta.is-down { background: var(--alarm); color: #2b0004; }
+.gauge:focus-visible { outline-offset: -3px; }
+.gauge-money { flex: 1.75 1 0; }
+.gauge-curve { position: absolute; inset: auto 0 24px; width: 100%; height: 88px; }
+.gauge-curve path { fill: color-mix(in oklab, var(--strong) 24%, var(--ground)); }
+.gauge-money.is-low .gauge-curve path { fill: color-mix(in oklab, var(--alarm) 45%, var(--ground)); }
+.gauge-money .gauge-value { font-size: 20px; padding: 0 4px; white-space: nowrap; }
+/* Kompakt über einem offenen Bereich: man sieht sofort, was eine Aktion bewirkt. */
+.is-compact .gauges { height: 46px; }
+.is-compact .gauge { --h: 46px; }
+.is-compact .gauge-fill, .is-compact .gauge-curve { bottom: 0; }
+.is-compact .gauge-curve { height: 46px; }
+.is-compact .gauge-label { display: none; }
+.is-compact .gauge-float { left: 7px; right: auto; bottom: 14px; font-size: 16px; transform: none; }
+.is-compact .gauge-value { bottom: 13px; left: 27px; font-size: 16px; }
+.is-compact .gauge-money .gauge-value { left: 0; }
+.is-compact .gauge-delta { top: 12px; }
+
+@media (max-height: 700px) {
+  .head:not(.is-compact) .gauges { height: 92px; }
+  .head:not(.is-compact) .gauge { --h: 68px; }
+  .head:not(.is-compact) .gauge-curve { height: 68px; }
+  .who { padding-top: 6px; padding-bottom: 2px; }
+}
+
+/* --- Lebenslauf: abgerollte Ringe --- */
+.story { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(224 * var(--u) + var(--safe-bottom)); }
+.story:focus-visible { outline-offset: -4px; }
+.years { min-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.year { display: grid; grid-template-columns: 58px minmax(0, 1fr); }
+.year-ring { position: relative; transition: background-color 300ms ease; }
+.year-ring span { position: sticky; top: 8px; display: block; padding: 9px 0; text-align: center; font: 800 19px/1 var(--display); font-stretch: 85%; }
+.year-text { padding: 9px var(--side) 13px 16px; display: grid; gap: 7px; align-content: start; min-height: 40px; }
+.year-phase { font: 700 15px/1.2 var(--display); font-stretch: 110%; color: var(--muted); }
+.entry { display: grid; grid-template-columns: 24px 1fr; gap: 9px; font-size: 16.5px; line-height: 1.36; }
+.entry-sym { font-size: 17px; text-align: center; }
+.entry-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--strong); vertical-align: middle; }
+.year.is-now .year-ring span { font-size: 27px; padding: 13px 0; }
+.year.is-now .year-text { padding-top: 14px; gap: 11px; }
+.year.is-now .entry { font-size: 19px; font-weight: 600; line-height: 1.32; grid-template-columns: 27px 1fr; animation: rise 360ms var(--out) both; }
+.year.is-now .entry-sym { font-size: 21px; }
+.entry.is-quiet { color: var(--muted); font-weight: 400 !important; }
+/* Hinweise wachsen als Zweige aus dem Farbband. */
+.agenda { display: grid; justify-items: start; gap: 4px; margin: 6px 0 4px -16px; }
+.agenda button { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 8px 14px 8px 16px; border-radius: 0 23px 23px 0; background: color-mix(in oklab, var(--ground) 72%, var(--strong)); font-weight: 600; font-size: 16.5px; line-height: 1.2; text-align: left; }
+.agenda button.is-urgent { background: var(--ink); color: var(--ground); --sym-c: var(--ink); }
+.agenda .is-urgent .sym .b { fill: var(--ground); }
+.agenda .is-urgent .sym .a { fill: color-mix(in oklab, var(--ground) 60%, var(--strong)); }
+.agenda-go { width: 0.95em; height: 0.95em; }
+.agenda button:active { transform: translateX(-4px); }
+.to-now { position: absolute; z-index: 3; right: var(--side); top: 10px; min-height: 44px; padding: 8px 16px; border-radius: 22px; background: var(--ink); color: var(--ground); font-weight: 700; font-size: 16px; animation: fade 200ms ease both; }
+
+/* --- Steuerung mit Lebensscheibe --- */
+.dial { position: absolute; z-index: 4; left: 50%; bottom: calc(50 * var(--u) + var(--safe-bottom)); width: 0; height: 0; transition: transform 420ms var(--out), visibility 0s; }
+.dial > * { position: absolute; }
+.dial-plate { left: calc(-174 * var(--u)); top: calc(-174 * var(--u)); width: calc(348 * var(--u)); height: calc(348 * var(--u)); border-radius: 50%; background: var(--plate); transition: transform 420ms var(--out); }
+.dial-disc { left: calc(-112 * var(--u)); top: calc(-112 * var(--u)); width: calc(224 * var(--u)); height: calc(224 * var(--u)); transition: transform 420ms var(--out); }
+.disc { display: block; touch-action: none; }
+.dial-disc .disc { width: 100% !important; height: 100% !important; }
+.dial-core { left: calc(-44 * var(--u)); top: calc(-44 * var(--u)); width: calc(88 * var(--u)); height: calc(88 * var(--u)); border-radius: 50%; background: var(--ink); color: var(--ground); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 420ms var(--out); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.dial-core strong { font: 800 calc(34 * var(--u))/1 var(--display); font-stretch: 100%; }
+.dial-core span { font-weight: 600; font-size: calc(15 * var(--u)); line-height: 1.1; }
+.dial-core:active:not(:disabled) { transform: scale(0.93); transition-duration: 80ms; }
+.dial-next { animation: swap-in 340ms var(--out) both; }
+@keyframes swap-in { from { transform: translateY(45%) scale(0.7); opacity: 0; } }
+.dial-area { left: calc(-34 * var(--u)); top: calc(-30 * var(--u)); width: calc(68 * var(--u)); height: calc(60 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; transform: translate(calc(var(--ax) * var(--u)), calc(var(--ay) * var(--u))); transition: transform 420ms var(--out); }
+.dial-area .sym { width: calc(29 * var(--u)); height: calc(29 * var(--u)); }
+.dial-label { font-weight: 600; font-size: 13px; line-height: 1.1; white-space: nowrap; }
+.dial-area.is-locked { color: var(--muted); }
+.dial-area.is-locked .dial-label { font-weight: 400; font-size: 12.5px; }
+.dial-seed { width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: 0.55; margin: 6px 0; }
+.dial-dot { position: absolute; top: 2px; right: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--alarm); box-shadow: 0 0 0 3px var(--plate); }
+.dial-caption { left: calc(-170 * var(--u)); width: calc(340 * var(--u)); bottom: calc(184 * var(--u)); padding: 11px 16px; border-radius: 22px; background: var(--ink); color: var(--ground); font-weight: 600; font-size: 16px; line-height: 1.3; text-align: center; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Bereich offen: der Bogen legt sich flach, die Scheibe wird zum Rückweg in der Mitte. */
+.dial[data-mode='area'] { transform: translateY(calc(12 * var(--u))); }
+.dial[data-mode='area'] .dial-plate { transform: translateY(calc(840 * var(--u))) scale(5); }
+.dial[data-mode='area'] .dial-disc { transform: scale(0.27); }
+.dial[data-mode='area'] .dial-disc .disc { pointer-events: none; }
+.dial[data-mode='area'] .dial-core { transform: scale(0.44); }
+.dial[data-mode='area'] .dial-core strong { font-size: calc(48 * var(--u)); font-stretch: 80%; }
+.dial[data-mode='area'] .dial-area { transform: translate(calc(var(--slot) * 54 * var(--u)), var(--dip)); }
+.dial[data-mode='area'] .dial-label { font-size: 11.5px; letter-spacing: -0.02em; }
+.dial[data-mode='area'] .dial-area .sym { width: calc(25 * var(--u)); height: calc(25 * var(--u)); }
+.dial-area.is-active::before { content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--u)) calc(6 * var(--u)); border-radius: 18px; background: var(--row); }
+.dial[data-mode='hidden'] { transform: translateY(calc(320 * var(--u))); visibility: hidden; transition: transform 300ms ease-in, visibility 0s 300ms; }
+
+/* --- Rückmeldung --- */
+.echo { position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(230 * var(--u) + var(--safe-bottom)); display: flex; justify-content: center; padding: 0 14px; pointer-events: none; }
+[data-mode='area'] .echo { bottom: calc(78 * var(--u) + var(--safe-bottom)); }
+.echo-text { pointer-events: auto; max-width: 520px; padding: 13px 18px; border-radius: 24px; background: var(--ink); color: var(--ground); --sym-c: var(--ink); font-weight: 600; line-height: 1.3; text-align: left; animation: rise 260ms var(--out) both; }
+
+/* --- Breite Bildschirme: links das Leben, rechts der Bereich --- */
+@media (min-width: 900px) {
+  .app { display: grid; grid-template-columns: minmax(400px, 460px) minmax(0, 1fr); }
+  .life { min-width: 0; }
+  .side { height: 100dvh; min-width: 0; position: relative; }
+  .side .area { padding-bottom: 40px; }
+  .side .area > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+}

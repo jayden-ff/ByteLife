@@ -16,6 +16,7 @@ import {
 } from '../../../life';
 import { ChanceBar, LineChart, RiskDots } from '../charts/LineChart';
 import { tr, decimalSep } from '../../../i18n';
+import { List } from '../List';
 
 const GROUPS: { id: string; label: string; kinds: InvestmentKind[] }[] = [
   { id: 'sicher', label: tr`🛡️ Sicher`, kinds: ['cash', 'bond', 'gold'] },
@@ -74,7 +75,7 @@ export function InvestTab({ game }: { game: Game }) {
             <span className={depot >= invested ? 'up' : 'down'}>{depot >= invested ? tr`Plus` : tr`Minus`} {fmt(Math.abs(depot - invested))}</span>
           </div>
           {series.values.length > 1 && <LineChart ages={series.ages} values={series.values} format={fmt} height={110} tone={depot >= invested ? 'good' : 'low'} label={tr`Depotwert im Verlauf`} />}
-          <ul className="job-list">
+          <List className="job-list">
             {holdings.map((h) => {
               const d = def(h.id);
               const gain = (h.invested ?? h.value) > 0 ? h.value / (h.invested ?? h.value) - 1 : 0;
@@ -100,7 +101,7 @@ export function InvestTab({ game }: { game: Game }) {
                 </li>
               );
             })}
-          </ul>
+          </List>
           <p className="muted small">{tr`Gewinne werden beim Verkauf mit 25 % versteuert, die ersten`} {fmt(1000)} {tr`im Jahr sind frei.`}</p>
         </section>
       )}
@@ -112,7 +113,7 @@ export function InvestTab({ game }: { game: Game }) {
             <button key={g.id} type="button" role="tab" aria-selected={group === g.id} className={group === g.id ? 'is-active' : ''} onClick={() => setGroup(g.id)}>{g.label}</button>
           ))}
         </div>
-        <ul className="job-list">
+        <List className="job-list">
           {content.assets.investments.filter((i) => GROUPS.find((g) => g.id === group)!.kinds.includes(i.kind)).map((inv) => {
             const odds = assetOdds(inv, phase);
             const open = openId === inv.id;
@@ -155,7 +156,7 @@ export function InvestTab({ game }: { game: Game }) {
               </li>
             );
           })}
-        </ul>
+        </List>
         {m?.plan && <p className="muted small">{tr`🔁 Dein Sparplan legt jedes Jahr`} {fmt(m.plan.amount)} in {def(m.plan.id)?.name} {tr`an, wenn genug auf dem Konto ist.`}</p>}
       </section>
 

@@ -1,7 +1,9 @@
+import type { CSSProperties } from 'react';
 import type { SceneView } from '../../life';
 import { formatMoney } from '../../life';
 import type { GameState } from '../../core';
 import { tr } from '../../i18n';
+import { Hills } from './Hills';
 
 interface Props {
   view: SceneView;
@@ -13,92 +15,59 @@ interface Props {
 const pct = (v: number) => `${Math.round(v * 100)} %`;
 
 /**
- * Interaktive Szene (Bewerbungsgespräch, Date, Gericht ...): Frage für Frage, mit Stimmung des Gegenübers,
- * Live-Chance und Würfelchance bei riskanten Antworten.
+ * Interaktive Szene (Bewerbungsgespräch, Date, Gericht ...): Frage für Frage. Links steht der Pegel mit der
+ * Erfolgschance, darauf schwimmt die Stimmung des Gegenübers.
  */
 export function SceneSheet({ view, state, onAnswer, onClose }: Props) {
   const last = view.last;
-  const diff = last ? view.chance - last.before : 0;
+  const diff = last ? Math.round((view.chance - last.before) * 100) : 0;
   const done = !!view.result;
-
+  const face = done ? view.result!.emoji : view.mood;
   return (
-    <div className="sheet-backdrop scene-backdrop">
-      <div className="sheet sheet-tall scene" role="dialog" aria-modal="true" aria-labelledby="scene-title">
-        <p className="sheet-kicker">
-          {view.emoji} {view.title}
-          {!done && <> · {view.step} {tr`von`} {view.steps}</>}
-        </p>
-
-        <div className="scene-top">
-          <div className="scene-face" aria-hidden="true">
-            <span key={done ? view.result!.emoji : view.mood} className="scene-mood">{done ? view.result!.emoji : view.mood}</span>
-          </div>
-          <div className="scene-meter">
-            <span className="muted small">{view.chanceLabel}</span>
-            <strong className="scene-chance">
-              {pct(view.chance)}
-              {last && Math.abs(diff) >= 0.005 && (
-                <span key={`${view.step}-${diff}`} className={`scene-delta ${diff > 0 ? 'is-up' : 'is-down'}`}>
-                  {diff > 0 ? '▲' : '▼'} {Math.abs(Math.round(diff * 100))}
-                </span>
-              )}
-            </strong>
-            <span className="scene-bar" aria-hidden="true"><span style={{ transform: `scaleX(${view.chance})` }} /></span>
-            {view.speaker && !done && <span className="muted small">{view.speaker}</span>}
-          </div>
-        </div>
-
+    <div className="decide is-scene" role="dialog" aria-modal="true" aria-labelledby="scene-title">
+      <div className="scene-head">
+        <span className="scene-name">{view.title}</span>
         {view.steps > 1 && (
-          <div className="scene-dots" aria-hidden="true">
-            {Array.from({ length: view.steps }, (_, i) => (
-              <span key={i} className={done || i < view.step - 1 ? 'is-done' : i === view.step - 1 ? 'is-now' : ''} />
-            ))}
-          </div>
-        )}
-
-        {last && (
-          <div key={`${view.step}-${last.label}`} className="scene-reply">
-            <p className="muted small">{tr`Du:`} {last.label}</p>
-            <p>
-              {last.roll && (
-                <span className={`scene-roll ${last.roll.ok ? 'is-ok' : 'is-fail'}`}>
-                  🎲 {pct(last.roll.p)} {last.roll.ok ? '✓' : '✗'}
-                </span>
-              )}{' '}
-              {last.reply}
-            </p>
-          </div>
-        )}
-
-        {done ? (
-          <>
-            <h2 id="scene-title" className="sheet-text scene-result">{view.result!.text}</h2>
-            <button type="button" className="btn btn-primary scene-next" onClick={onClose}>{tr`Weiter`}</button>
-          </>
-        ) : (
-          <>
-            <h2 id="scene-title" key={view.step} className="sheet-text scene-question">{view.text}</h2>
-            <div className="sheet-choices">
-              {view.choices.map((c, i) => (
-                <button key={`${view.step}-${c.index}`} type="button" className="btn btn-choice scene-choice" style={{ animationDelay: `${60 + i * 40}ms` }} onClick={() => onAnswer(c.index)}>
-                  <span className="scene-choice-label">{c.label}</span>
-                  {(c.odds !== null || c.cost) && (
-                    <span className="scene-badges">
-                      {c.cost ? <span className="scene-badge is-cost">−{formatMoney(c.cost, state)}</span> : null}
-                      {c.odds !== null && (
-                        <span className={`scene-badge ${c.odds >= 0.6 ? 'is-good' : c.odds >= 0.35 ? 'is-mid' : 'is-bad'}`} title={c.oddsLabel}>
-                          {c.oddsIcon} {pct(c.odds)}
-                        </span>
-                      )}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-            <p className="muted small scene-hint">{tr`Antworten mit % sind riskant: Sie hängen von deinen Werten oder vom Zufall ab.`}</p>
-          </>
+          <span className="scene-steps" role="img" aria-label={tr`Schritt ${Math.min(view.step, view.steps)} von ${view.steps}`}>
+            {Array.from({ length: view.steps }, (_, i) => <span key={i} className={done || i < view.step - 1 ? 'is-done' : i === view.step - 1 ? 'is-now' : ''} />)}
+          </span>
         )}
       </div>
+      <div className="scene-main">
+        <div className="scene-tank" style={{ '--v': view.chance } as CSSProperties} role="img" aria-label={`${view.chanceLabel} ${pct(view.chance)}`}>
+          <span className="scene-level" />
+          <span className="scene-mood"><span key={face}>{face}</span></span>
+          <strong>{pct(view.chance)}</strong>
+          {diff !== 0 && <span key={`${view.step}-${diff}`} className={`gauge-delta${diff < 0 ? ' is-down' : ''}`}>{diff > 0 ? `+${diff}` : `−${-diff}`}</span>}
+        </div>
+        <div className="scene-talk">
+          {last && (
+            <div key={`${view.step}-${last.label}`} className="scene-last">
+              <p className="muted small">{tr`Du:`} {last.label}</p>
+              <p>{last.roll && <strong className={last.roll.ok ? 'up' : 'down'}>{last.roll.ok ? tr`Geklappt.` : tr`Danebengegangen.`} </strong>}{last.reply}</p>
+            </div>
+          )}
+          {!last && <p className="muted small">{view.chanceLabel}{view.speaker ? `, ${view.speaker}` : ''}</p>}
+          <h2 id="scene-title" key={view.step} className="decide-text is-long">{done ? view.result!.text : view.text}</h2>
+        </div>
+      </div>
+      <Hills
+        step={done ? 'ende' : view.step}
+        choices={done
+          ? [{ key: 'weiter', label: tr`Weiter`, onChoose: onClose }]
+          : view.choices.map((c) => ({
+              key: c.index,
+              label: c.label,
+              fill: c.odds === null ? undefined : Math.round(c.odds * 100),
+              meta: c.odds !== null || c.cost ? (
+                <>
+                  {c.odds !== null && <span className="hill-chance" title={c.oddsLabel}>{c.oddsIcon} {pct(c.odds)}</span>}
+                  {c.cost ? <span>{tr`kostet ${formatMoney(c.cost, state)}`}</span> : null}
+                </>
+              ) : undefined,
+              onChoose: () => onAnswer(c.index),
+            }))}
+      />
     </div>
   );
 }

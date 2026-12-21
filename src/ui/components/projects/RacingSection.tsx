@@ -3,6 +3,7 @@ import type { Game } from '../../../app/useGame';
 import { acceptRaceOffer, formatMoney, peekRacing, raceSeries, raceTeam, RACING_MIN_AGE, retireRacing, startKarting } from '../../../life';
 import { tr } from '../../../i18n';
 import { Kpis, Meter, ProjectHero, Row } from './common';
+import { List } from '../List';
 
 /** Motorsport: Kart, Nachwuchsserien, Profi-Cockpits, Angebote nach jeder Saison. */
 export function RacingSection({ game }: { game: Game }) {
@@ -57,7 +58,7 @@ export function RacingSection({ game }: { game: Game }) {
           {r.stage === 'aktiv' ? (
             <p className="muted small">{tr`Vertrag bis ${r.contractUntil}. Danach kommen neue Angebote, je nach Ergebnis.`}</p>
           ) : r.offers.length ? (
-            <ul className="job-list">
+            <List className="job-list">
               {r.offers.map((o) => {
                 const os = raceSeries(o.series);
                 const ot = raceTeam(o.team);
@@ -72,7 +73,7 @@ export function RacingSection({ game }: { game: Game }) {
                   />
                 );
               })}
-            </ul>
+            </List>
           ) : (
             <p className="muted small">{tr`Gerade will dich kein Team. Nach dem nächsten Jahr gibt es neue Chancen.`}</p>
           )}
@@ -82,12 +83,12 @@ export function RacingSection({ game }: { game: Game }) {
       {r.seasons.length > 0 && (
         <section className="activity-section">
           <h3 className="section-title">{tr`📊 Letzte Saisons`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {[...r.seasons].reverse().slice(0, 8).map((x) => {
               const xs = raceSeries(x.series);
               return <Row key={`${x.age}-${x.series}`} emoji={x.pos === 1 ? '🏆' : x.pos <= 3 ? '🥉' : xs.emoji} title={tr`Platz ${x.pos} · ${xs.name}`} sub={tr`mit ${x.age} · ${raceTeam(x.team).name}`} />;
             })}
-          </ul>
+          </List>
         </section>
       )}
 

@@ -37,7 +37,7 @@ export interface PhaseDef {
 export const PHASES: Record<Phase, PhaseDef> = {
   normal: { label: tr`Ruhige Börse`, emoji: '🌤️', mean: 0.06, sd: 0.08, next: { boom: 0.2, abschwung: 0.14, crash: 0.04 }, hint: tr`Die Kurse steigen gemächlich.` },
   boom: { label: tr`Aufschwung`, emoji: '🐂', mean: 0.16, sd: 0.08, next: { normal: 0.3, abschwung: 0.12, crash: 0.1 }, hint: tr`Alle verdienen, alle sind euphorisch. Blasen platzen irgendwann.` },
-  abschwung: { label: tr`Abschwung`, emoji: '🐻', mean: -0.08, sd: 0.08, next: { crash: 0.2, erholung: 0.35, normal: 0.1 }, hint: tr`Die Wirtschaft schwächelt, die Kurse bröckeln.` },
+  abschwung: { label: tr`Abschwung`, emoji: '📉', mean: -0.08, sd: 0.08, next: { crash: 0.2, erholung: 0.35, normal: 0.1 }, hint: tr`Die Wirtschaft schwächelt, die Kurse bröckeln.` },
   crash: { label: tr`Börsencrash`, emoji: '💥', mean: -0.3, sd: 0.1, next: { erholung: 0.7, abschwung: 0.2 }, hint: tr`Panik an der Börse. Wer jetzt verkauft, macht Verluste endgültig.` },
   erholung: { label: tr`Erholung`, emoji: '🌱', mean: 0.18, sd: 0.1, next: { normal: 0.5, boom: 0.2 }, hint: tr`Nach dem Tief geht es wieder aufwärts.` },
 };

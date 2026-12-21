@@ -26,6 +26,7 @@ import {
 } from '../../../life';
 import { ChanceBar } from '../charts/LineChart';
 import { tr } from '../../../i18n';
+import { List } from '../List';
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
 const LEVEL: Record<string, string> = { kommunal: tr`🏘️ Kommune`, land: tr`🗺️ Land`, bund: tr`🏛️ Staat`, staat: tr`🎖️ Staatsspitze` };
@@ -113,11 +114,11 @@ export function PoliticsTab({ game }: { game: Game }) {
 
       <section className="activity-section">
         <h3 className="section-title">{tr`🗳️ Ämter und Wahlen`}</h3>
-        <ul className="job-list">
+        <List className="job-list">
           {shownOffices.map((o) => (
             <OfficeRow key={o.def.id} o={o} game={game} />
           ))}
-        </ul>
+        </List>
         {offices.length > shownOffices.length && (
           <button type="button" className="btn btn-ghost btn-small" onClick={() => setShowAll(true)}>{tr`Alle Ämter zeigen`}</button>
         )}
@@ -126,7 +127,7 @@ export function PoliticsTab({ game }: { game: Game }) {
       {actions.length > 0 && (
         <section className="activity-section">
           <h3 className="section-title">{tr`⚡ Aktionen`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {actions.map((a) => (
               <li key={a.id} className="job">
                 <span className="job-emoji" aria-hidden="true">{a.emoji}</span>
@@ -138,13 +139,13 @@ export function PoliticsTab({ game }: { game: Game }) {
                 <button type="button" className="btn btn-secondary btn-small" disabled={!a.enabled} onClick={() => game.run((s) => politicsAction(s, content, a.id))}>{tr`Los`}</button>
               </li>
             ))}
-          </ul>
+          </List>
         </section>
       )}
 
       <section className="activity-section">
         <h3 className="section-title">{tr`📊 Umfragen`}</h3>
-        <ul className="job-list">
+        <List className="job-list">
           {polls.map(([id, v]) => {
             const pd = partyDef(content, id);
             return (
@@ -158,14 +159,14 @@ export function PoliticsTab({ game }: { game: Game }) {
               </li>
             );
           })}
-        </ul>
+        </List>
       </section>
 
       {(p.laws.length > 0 || p.history.length > 0) && (
         <section className="activity-section">
           <h3 className="section-title">{tr`📜 Deine Bilanz`}</h3>
           {p.laws.length > 0 && (
-            <ul className="job-list">
+            <List className="job-list">
               {[...p.laws].reverse().slice(0, 8).map((l, i) => (
                 <li key={`${l.title}-${l.age}-${i}`} className="job">
                   <span className="job-emoji" aria-hidden="true">{l.emoji}</span>
@@ -175,7 +176,7 @@ export function PoliticsTab({ game }: { game: Game }) {
                   </span>
                 </li>
               ))}
-            </ul>
+            </List>
           )}
           {p.history.length > 0 && (
             <p className="muted small">
@@ -243,7 +244,7 @@ function CampaignSection({ game }: { game: Game }) {
         {def.kind === 'direct' && <span className="muted small">{tr`Erwartet:`} {pct(odds.share)} {tr`der Stimmen`}</span>}
         {def.kind !== 'direct' && odds.partyShare > 0 && <span className="muted small">{tr`Deine Partei hier:`} {pct(odds.partyShare)}</span>}
       </div>
-      <ul className="job-list">
+      <List className="job-list">
         {actions.map((a) => (
           <li key={a.id} className="job">
             <span className="job-emoji" aria-hidden="true">{a.emoji}</span>
@@ -255,7 +256,7 @@ function CampaignSection({ game }: { game: Game }) {
             <button type="button" className={`btn btn-small ${a.illegal ? 'btn-secondary btn-danger' : 'btn-secondary'}`} disabled={!a.enabled} onClick={() => game.run((s) => campaignAction(s, content, a.id))}>{tr`Los`}</button>
           </li>
         ))}
-      </ul>
+      </List>
       <button type="button" className="btn btn-ghost btn-small" onClick={() => game.run(withdrawCandidacy)}>{camp.reelection ? tr`Nicht mehr antreten` : tr`Kandidatur zurückziehen`}</button>
     </section>
   );
@@ -269,7 +270,7 @@ function JoinParty({ game }: { game: Game }) {
     <section className="activity-section">
       <h3 className="section-title">{tr`🏛️ In die Politik`}</h3>
       <p className="muted small">{tr`Tritt einer Partei bei und arbeite dich hoch: vom Stadtrat übers Rathaus und das Parlament bis an die Spitze des Staates. Alle Parteien sind erfunden.`}</p>
-      <ul className="job-list">
+      <List className="job-list">
         {options.map((o) => {
           const isOpen = open === o.party.id;
           return (
@@ -290,7 +291,7 @@ function JoinParty({ game }: { game: Game }) {
             </li>
           );
         })}
-      </ul>
+      </List>
     </section>
   );
 }

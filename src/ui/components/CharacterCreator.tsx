@@ -2,17 +2,14 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { randomSeed } from '../../core';
 import { EYE_COLORS, randomCharacterOptions, type CharacterOptions } from '../../life';
 import { WORLD, CITY_SIZE_LABEL, citiesOf, citySize, type Appearance, type Gender, type HairColor, type SkinTone } from '../../world';
-import { avatarEmoji } from '../emoji';
-import { LanguagePicker, SettingsSheet } from './SettingsSheet';
-import type { SaveResult } from '../../app/storage';
 import { tr, decimalSep } from '../../i18n';
+import { Face } from '../symbols/Face';
+import { Sym } from '../symbols/Sym';
+import { Hills } from './Hills';
+import { Sheet } from './Sheet';
 
-const GENDERS: [Gender, string, string][] = [
-  ['female', '👩', tr`Weiblich`],
-  ['male', '👨', tr`Männlich`],
-  ['diverse', '🧑', tr`Divers`],
-];
-const SKIN_HANDS = ['✋🏻', '✋🏼', '✋🏽', '✋🏾', '✋🏿'];
+const GENDERS: [Gender, string][] = [['female', tr`Weiblich`], ['male', tr`Männlich`], ['diverse', tr`Divers`]];
+const SKIN_TONES: SkinTone[] = [1, 2, 3, 4, 5];
 const HAIR: [HairColor, string][] = [['schwarz', tr`Schwarz`], ['braun', tr`Braun`], ['blond', tr`Blond`], ['rot', tr`Rot`]];
 const EYES: Record<Appearance['eyes'], string> = { braun: tr`Braun`, blau: tr`Blau`, 'grün': tr`Grün`, grau: tr`Grau` };
 
@@ -21,7 +18,7 @@ function populationLabel(p: number) {
 }
 
 function costLabel(cost: number) {
-  return cost >= 1.3 ? tr`💸 sehr teuer` : cost >= 1.1 ? tr`teuer` : cost <= 0.8 ? tr`günstig` : tr`mittel`;
+  return cost >= 1.3 ? tr`sehr teuer` : cost >= 1.1 ? tr`teuer` : cost <= 0.8 ? tr`günstig` : tr`mittel`;
 }
 
 /** Länder nach Kontinent gruppiert, damit die Auswahl übersichtlich bleibt. */
@@ -40,142 +37,148 @@ const COUNTRY_GROUPS = (() => {
 })();
 
 type Draft = ReturnType<typeof randomCharacterOptions>;
+type Editing = 'name' | 'look' | 'place' | null;
 
-/** Vor dem Spielstart: Name, Aussehen und Geburtsort wählen oder würfeln. */
-export function CharacterCreator({ onCreate, trophy, onImportSave }: { onCreate: (o: CharacterOptions) => void; trophy?: ReactNode; onImportSave?: (text: string) => SaveResult }) {
+/** Eine Zeile Auswahlknöpfe, genau einer ist aktiv. */
+function Options<T extends string | number>({ label, items, value, onPick, render }: { label: string; items: readonly T[]; value: T; onPick: (v: T) => void; render: (v: T) => ReactNode }) {
+  return (
+    <div className="field">
+      <span className="field-label">{label}</span>
+      <div className="chip-row" role="radiogroup" aria-label={label}>
+        {items.map((v) => (
+          <button key={v} type="button" role="radio" aria-checked={v === value} className="chip" onClick={() => onPick(v)}>{render(v)}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+interface Props {
+  onCreate: (o: CharacterOptions) => void;
+  unseen: number;
+  onTrophies: () => void;
+  onSettings: () => void;
+}
+
+/** Vor dem Spielstart: ein Satz über das neue Leben. Alles Unterstrichene lässt sich antippen und ändern. */
+export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: Props) {
   const [draft, setDraft] = useState<Draft>(() => randomCharacterOptions(randomSeed()));
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [edit, setEdit] = useState<Editing>(null);
+  const [rolls, setRolls] = useState(0);
   const cities = useMemo(() => citiesOf(draft.countryId), [draft.countryId]);
   const city = cities.find((c) => c.id === draft.cityId) ?? cities[0];
+  const country = WORLD.countries.find((c) => c.id === draft.countryId)!;
+  const a = draft.appearance;
 
   const look = (patch: Partial<Appearance>) => setDraft((d) => ({ ...d, appearance: { ...d.appearance, ...patch } }));
   const reroll = (keep: CharacterOptions = {}) => setDraft(randomCharacterOptions(randomSeed(), keep));
   // Neues Geschlecht: passender Vorname (und in Polen die weibliche/männliche Form des Nachnamens).
   const changeGender = (gender: Gender) => {
-    if (gender === draft.appearance.gender) return;
-    const r = randomCharacterOptions(randomSeed(), { countryId: draft.countryId, cityId: draft.cityId, appearance: { ...draft.appearance, gender } });
+    if (gender === a.gender) return;
+    const r = randomCharacterOptions(randomSeed(), { countryId: draft.countryId, cityId: draft.cityId, appearance: { ...a, gender } });
     setDraft((d) => ({ ...d, firstName: r.firstName, lastName: d.countryId === 'PL' ? r.lastName : d.lastName, appearance: { ...d.appearance, gender } }));
   };
   const rerollName = () => {
-    const r = randomCharacterOptions(randomSeed(), { countryId: draft.countryId, cityId: draft.cityId, appearance: draft.appearance });
+    const r = randomCharacterOptions(randomSeed(), { countryId: draft.countryId, cityId: draft.cityId, appearance: a });
     setDraft((d) => ({ ...d, firstName: r.firstName, lastName: r.lastName }));
   };
+  const ready = draft.firstName.trim() && draft.lastName.trim();
+  const portrait = (age: number) => <Face age={age} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={80} />;
 
   return (
-    <div className="app creator">
-      <header className="topbar">
-        <span className="brand"><span className="brand-mark" aria-hidden="true">🌱</span>{tr`ByteLife`}</span>
-        <span className="topbar-actions">
-          <button type="button" className="btn btn-ghost" onClick={() => reroll()}>{tr`🎲 Alles würfeln`}</button>
-          {trophy}
-          <button type="button" className="btn btn-ghost btn-icon" onClick={() => setSettingsOpen(true)} aria-label={tr`Einstellungen`}>⚙️</button>
+    <div className="creator">
+      <header className="creator-head">
+        <span className="brand"><Sym id="rings" />{tr`ByteLife`}</span>
+        <span className="creator-tools">
+          <button type="button" className="btn-round" onClick={onTrophies} aria-label={unseen > 0 ? tr`Erfolge, ${unseen} neu` : tr`Erfolge`}><Sym id="trophy" /></button>
+          <button type="button" className="btn-round" onClick={onSettings} aria-label={tr`Einstellungen`}><Sym id="gear" /></button>
         </span>
       </header>
 
-      <main className="creator-body">
-        <section className="panel creator-preview">
-          <span key={`${draft.appearance.gender}${draft.appearance.skinTone}${draft.appearance.hair}`} className="creator-avatar" aria-hidden="true">
-            {avatarEmoji(30, true, draft.appearance)}
-          </span>
-          <div>
-            <h1 className="character-name">{draft.firstName || '…'} {draft.lastName}</h1>
-            <p className="character-meta">
-              {WORLD.countries.find((c) => c.id === draft.countryId)?.emoji} {tr`Geboren in`} {city.name}
+      <main className="creator-main">
+        <button type="button" className="creator-faces" onClick={() => setEdit('look')} aria-label={tr`Aussehen ändern`}>
+          <span key={rolls} className="creator-row">{portrait(1)}{portrait(9)}{portrait(30)}{portrait(75)}</span>
+        </button>
+        <p className="creator-text">
+          {tr`Ich heiße`}{' '}
+          <button type="button" className="slot" onClick={() => setEdit('name')}>{ready ? `${draft.firstName} ${draft.lastName}` : tr`…`}</button>,{' '}
+          {tr`komme in`}{' '}
+          <button type="button" className="slot" onClick={() => setEdit('place')}>{city.name}, {country.name}</button>{' '}
+          {tr`zur Welt und werde mal`}{' '}
+          <button type="button" className="slot" onClick={() => setEdit('look')}>{(a.height / 100).toFixed(2).replace('.', decimalSep())} m</button>{' '}
+          {tr`groß.`}
+        </p>
+        <p className="muted">{tr`Tippe an, was du ändern willst.`}</p>
+      </main>
+
+      <Hills
+        choices={[
+          { key: 'roll', label: tr`Neu würfeln`, onChoose: () => { setRolls((n) => n + 1); reroll(); } },
+          { key: 'start', label: ready ? tr`Zur Welt kommen` : tr`Erst einen Namen eintragen`, onChoose: () => (ready ? onCreate(draft) : setEdit('name')) },
+        ]}
+      />
+
+      {edit === 'name' && (
+        <Sheet title={tr`Name`} onClose={() => setEdit(null)}>
+          <div className="field"><span className="field-label">{tr`Vorname`}</span><input className="input" aria-label={tr`Vorname`} value={draft.firstName} maxLength={30} autoComplete="off" onChange={(e) => setDraft({ ...draft, firstName: e.target.value })} /></div>
+          <div className="field"><span className="field-label">{tr`Nachname`}</span><input className="input" aria-label={tr`Nachname`} value={draft.lastName} maxLength={30} autoComplete="off" onChange={(e) => setDraft({ ...draft, lastName: e.target.value })} /></div>
+          <div className="sheet-actions">
+            <button type="button" className="btn btn-secondary" onClick={rerollName}>{tr`Namen würfeln`}</button>
+            <button type="button" className="btn btn-primary" onClick={() => setEdit(null)}>{tr`Fertig`}</button>
+          </div>
+        </Sheet>
+      )}
+
+      {edit === 'look' && (
+        <Sheet title={tr`Aussehen`} onClose={() => setEdit(null)}>
+          <div className="look-faces" aria-hidden="true">{portrait(9)}{portrait(30)}{portrait(75)}</div>
+          <Options label={tr`Geschlecht`} items={GENDERS.map(([g]) => g)} value={a.gender} onPick={changeGender} render={(g) => GENDERS.find(([x]) => x === g)![1]} />
+          <div className="field">
+            <span className="field-label">{tr`Hautton`}</span>
+            <div className="chip-row" role="radiogroup" aria-label={tr`Hautton`}>
+              {SKIN_TONES.map((s) => (
+                <button key={s} type="button" role="radio" aria-checked={a.skinTone === s} aria-label={tr`Hautton ${s}`} className="chip chip-face" onClick={() => look({ skinTone: s })}>
+                  <Face age={30} gender={a.gender} skin={s} hair={a.hair} eyes={a.eyes} />
+                </button>
+              ))}
+            </div>
+          </div>
+          <Options label={tr`Haarfarbe`} items={HAIR.map(([h]) => h)} value={a.hair} onPick={(hair) => look({ hair })} render={(h) => HAIR.find(([x]) => x === h)![1]} />
+          <Options label={tr`Augenfarbe`} items={EYE_COLORS} value={a.eyes} onPick={(eyes) => look({ eyes })} render={(e) => EYES[e]} />
+          <label className="field">
+            <span className="field-label">{tr`Größe als Erwachsene/r:`} {a.height} cm</span>
+            <input type="range" min={145} max={210} value={a.height} onChange={(e) => look({ height: Number(e.target.value) })} />
+          </label>
+          <div className="sheet-actions"><button type="button" className="btn btn-primary" onClick={() => setEdit(null)}>{tr`Fertig`}</button></div>
+        </Sheet>
+      )}
+
+      {edit === 'place' && (
+        <Sheet title={tr`Geburtsort`} onClose={() => setEdit(null)}>
+          <div className="field">
+            <span className="field-label">{tr`Stadt`}</span>
+            <select className="input" aria-label={tr`Stadt`} value={city.id} onChange={(e) => setDraft({ ...draft, cityId: e.target.value })}>
+              {cities.map((c) => <option key={c.id} value={c.id}>{c.name}, {populationLabel(c.population)}, {costLabel(c.cost)}</option>)}
+            </select>
+            <p className="muted small">
+              {country.regions.find((r) => r.id === city.region)?.name}, {CITY_SIZE_LABEL[citySize(city.population)]}{tr`. Der Ort bestimmt Schulsystem, Hochschulen, Löhne und Preise.`}
             </p>
           </div>
-        </section>
-
-        <section className="panel creator-section">
-          <h2 className="section-title">{tr`✍️ Name`}</h2>
-          <div className="creator-names">
-            <input className="input" aria-label={tr`Vorname`} value={draft.firstName} maxLength={30} onChange={(e) => setDraft({ ...draft, firstName: e.target.value })} />
-            <input className="input" aria-label={tr`Nachname`} value={draft.lastName} maxLength={30} onChange={(e) => setDraft({ ...draft, lastName: e.target.value })} />
-            <button type="button" className="btn btn-secondary btn-small" aria-label={tr`Namen würfeln`} onClick={rerollName}>🎲</button>
-          </div>
-        </section>
-
-        <section className="panel creator-section">
-          <h2 className="section-title">{tr`🪞 Aussehen`}</h2>
-          <div className="chip-row" role="radiogroup" aria-label={tr`Geschlecht`}>
-            {GENDERS.map(([g, emoji, label]) => (
-              <button key={g} type="button" role="radio" aria-checked={draft.appearance.gender === g} className="chip" onClick={() => changeGender(g)}>
-                {emoji} {label}
-              </button>
-            ))}
-          </div>
-          <div className="chip-row" role="radiogroup" aria-label={tr`Hautton`}>
-            {SKIN_HANDS.map((hand, i) => (
-              <button key={hand} type="button" role="radio" aria-checked={draft.appearance.skinTone === i + 1} aria-label={tr`Hautton ${i + 1}`} className="chip chip-emoji" onClick={() => look({ skinTone: (i + 1) as SkinTone })}>
-                {hand}
-              </button>
-            ))}
-          </div>
-          <div className="chip-row" role="radiogroup" aria-label={tr`Haarfarbe`}>
-            {HAIR.map(([h, label]) => (
-              <button key={h} type="button" role="radio" aria-checked={draft.appearance.hair === h} className="chip" onClick={() => look({ hair: h })}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <div className="chip-row" role="radiogroup" aria-label={tr`Augenfarbe`}>
-            {EYE_COLORS.map((e) => (
-              <button key={e} type="button" role="radio" aria-checked={draft.appearance.eyes === e} className="chip" onClick={() => look({ eyes: e })}>
-                👁️ {EYES[e]}
-              </button>
-            ))}
-          </div>
-          <label className="creator-height">
-            <span>{tr`📏 Größe als Erwachsene/r:`} <strong>{draft.appearance.height} cm</strong></span>
-            <input type="range" min={145} max={210} value={draft.appearance.height} onChange={(e) => look({ height: Number(e.target.value) })} />
-          </label>
-        </section>
-
-        <section className="panel creator-section">
-          <h2 className="section-title">{tr`🌍 Geburtsort`}</h2>
           {COUNTRY_GROUPS.map(([continent, list]) => (
-            <div key={continent} className="continent-group">
-              <div className="continent-label">{continent}</div>
-              <div className="chip-row" role="radiogroup" aria-label={tr`Land`}>
+            <div key={continent} className="field">
+              <span className="field-label">{continent}</span>
+              <div className="chip-row" role="radiogroup" aria-label={continent}>
                 {list.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={draft.countryId === c.id}
-                    className="chip"
-                    onClick={() => c.id !== draft.countryId && reroll({ countryId: c.id, appearance: draft.appearance })}
-                  >
+                  <button key={c.id} type="button" role="radio" aria-checked={draft.countryId === c.id} className="chip" onClick={() => c.id !== draft.countryId && reroll({ countryId: c.id, appearance: a })}>
                     {c.emoji} {c.name}
                   </button>
                 ))}
               </div>
             </div>
           ))}
-          <select className="input" aria-label={tr`Stadt`} value={city.id} onChange={(e) => setDraft({ ...draft, cityId: e.target.value })}>
-            {cities.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name} · {populationLabel(c.population)} · {costLabel(c.cost)}
-              </option>
-            ))}
-          </select>
-          <p className="muted small">
-            {WORLD.countries.find((c) => c.id === draft.countryId)!.regions.find((r) => r.id === city.region)?.name} · {CITY_SIZE_LABEL[citySize(city.population)]}{tr`. Der Ort bestimmt Schulsystem, Hochschulen, Löhne und Preise.`}
-          </p>
-        </section>
-
-        <section className="panel creator-section">
-          <h2 className="section-title">🌐 Sprache · Language</h2>
-          <LanguagePicker />
-        </section>
-      </main>
-      {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} onImportSave={onImportSave} />}
-
-      <footer className="actionbar">
-        <button type="button" className="btn btn-primary btn-age" disabled={!draft.firstName.trim() || !draft.lastName.trim()} onClick={() => onCreate(draft)}>
-          <span className="btn-emoji" aria-hidden="true">🐣</span>
-          {tr`Leben starten`}
-        </button>
-      </footer>
+          <div className="sheet-actions"><button type="button" className="btn btn-primary" onClick={() => setEdit(null)}>{tr`Fertig`}</button></div>
+        </Sheet>
+      )}
     </div>
   );
 }

@@ -18,6 +18,7 @@ import {
   workHard, formatMoney, branchExperience, ownCareer } from '../../../life';
 import { useT } from '../../../i18n/useT';
 import { tr } from '../../../i18n';
+import { List } from '../List';
 
 /** Job, Aufstieg, Nebenjob und Bewerbungen. */
 export function CareerTab({ game }: { game: Game }) {
@@ -91,7 +92,7 @@ export function CareerTab({ game }: { game: Game }) {
       {pending.length > 0 && (
         <section className="activity-section">
           <h3 className="section-title">{tr`📬 Jobangebote`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {pending.map((o) => {
               const jd = jobDef(content, o.jobId);
               return (
@@ -111,7 +112,7 @@ export function CareerTab({ game }: { game: Game }) {
                 </li>
               );
             })}
-          </ul>
+          </List>
         </section>
       )}
 
@@ -166,7 +167,7 @@ export function CareerTab({ game }: { game: Game }) {
                 </button>
               ))}
             </div>
-            <ul className="job-list">
+            <List className="job-list">
               {shown.map(({ job: j, eligible: ok, reason, title, salary, chance, eduBonus, switchBonus, fastTrack }) => (
                 <li key={j.id} className={`job${ok ? '' : ' is-locked'}`}>
                   <span className="job-emoji" aria-hidden="true">{j.emoji ?? '💼'}</span>
@@ -196,7 +197,7 @@ export function CareerTab({ game }: { game: Game }) {
                   </button>
                 </li>
               ))}
-            </ul>
+            </List>
             {hiddenBasic > 0 && (
               <button type="button" className="btn btn-ghost btn-small" onClick={() => setShowBasic(true)}>
                 {tr`🧹 Auch ${hiddenBasic} Aushilfsjobs ohne Abschluss zeigen`}

@@ -11,6 +11,7 @@ import { RacingSection } from '../projects/RacingSection';
 import { AgentSection } from '../projects/AgentSection';
 import { StartupSection } from '../projects/StartupSection';
 import { LuxurySection } from '../projects/LuxurySection';
+import { Sym } from '../../symbols/Sym';
 
 /** Abschnitte je Projekt. Projekte ohne Eintrag hier springen in einen anderen Reiter (jump). */
 const SECTIONS: Record<string, ComponentType<{ game: Game }>> = {
@@ -36,7 +37,7 @@ export function ProjectsTab({ game, onJump }: { game: Game; onJump?: (tab: strin
     return (
       <>
         <div className="project-back">
-          <button type="button" className="btn btn-ghost btn-small" onClick={() => { setOpen(null); game.clearNotice(); }}>{tr`← Alle Projekte`}</button>
+          <button type="button" className="btn btn-ghost btn-small" onClick={() => { setOpen(null); game.clearNotice(); }}><Sym id="back" /> {tr`Alle Projekte`}</button>
           {tile && <span className="muted small">{tile.emoji} {tile.name}</span>}
         </div>
         <Section game={game} />

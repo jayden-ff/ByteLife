@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type PointerEvent } from 'react';
+import { useMemo, useState, type PointerEvent } from 'react';
 import { tr } from '../../../i18n';
 
 /*
@@ -31,7 +31,6 @@ interface Props {
 const W = 320;
 
 export function LineChart({ ages, values, format, height = 140, tone = 'accent', area = true, domain, label, compact = false, xLabel }: Props) {
-  const gradId = useId();
   const [hover, setHover] = useState<number | null>(null);
   const n = values.length;
 
@@ -75,14 +74,8 @@ export function LineChart({ ages, values, format, height = 140, tone = 'accent',
     <figure className={`chart chart-${tone}${compact ? ' chart-compact' : ''}`} aria-label={label} style={{ height }}>
       <div className="chart-plot" onPointerMove={onMove} onPointerDown={onMove} onPointerLeave={() => setHover(null)}>
         <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id={gradId} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="currentColor" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-            </linearGradient>
-          </defs>
           {geo.zero !== null && <line className="chart-zero" x1="0" x2={W} y1={geo.zero} y2={geo.zero} vectorEffect="non-scaling-stroke" />}
-          {area && <path d={geo.fill} fill={`url(#${gradId})`} />}
+          {area && <path className="chart-area" d={geo.fill} />}
           <path className="chart-line" d={geo.line} vectorEffect="non-scaling-stroke" />
         </svg>
         {!compact && (

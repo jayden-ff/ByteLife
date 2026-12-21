@@ -28,6 +28,7 @@ import {
   type CrimePlan,
 } from '../../../life';
 import { tr } from '../../../i18n';
+import { List } from '../List';
 
 const pct = (v: number) => `${Math.round(v * 100)} %`;
 const tone = (good: number) => (good >= 0.66 ? 'is-good' : good >= 0.4 ? 'is-mid' : 'is-bad');
@@ -60,7 +61,7 @@ export function CrimeSection({ game }: { game: Game }) {
             <p className="crime-cat-title">
               <span aria-hidden="true">{cat.emoji}</span> {cat.name}
             </p>
-            <ul className="job-list">
+            <List className="job-list">
               {items.map(({ crime, eligible, reason }) => (
                 <li key={crime.id} className={`crime${open === crime.id ? ' is-open' : ''}${eligible ? '' : ' is-locked'}`}>
                   <button type="button" className="crime-head" aria-expanded={open === crime.id} onClick={() => setOpen(open === crime.id ? null : crime.id)}>
@@ -74,7 +75,7 @@ export function CrimeSection({ game }: { game: Game }) {
                   {open === crime.id && <PlanPanel game={game} crime={crime} eligible={eligible} onDone={() => setOpen(null)} />}
                 </li>
               ))}
-            </ul>
+            </List>
           </div>
         ))}
       </section>
@@ -174,7 +175,7 @@ function CasesCard({ game }: { game: Game }) {
   return (
     <section className="activity-section">
       <h3 className="section-title">{tr`📁 Ermittlungen gegen dich`}</h3>
-      <ul className="job-list">
+      <List className="job-list">
         {s.cases.map((c) => (
           <li key={c.id} className="job">
             <span className="job-emoji" aria-hidden="true">{c.emoji}</span>
@@ -185,7 +186,7 @@ function CasesCard({ game }: { game: Game }) {
             </div>
           </li>
         ))}
-      </ul>
+      </List>
       <p className="muted small">{tr`Ab etwa 60 % Beweislage droht die Festnahme.`}</p>
       <div className="chip-row">
         {actions.map((a) => (
@@ -234,7 +235,7 @@ function UnderworldCard({ game }: { game: Game }) {
           </div>
         </>
       ) : (
-        <ul className="job-list">
+        <List className="job-list">
           {opts.map(({ org, eligible, reason }) => (
             <li key={org.id} className={`job${eligible ? '' : ' is-locked'}`}>
               <span className="job-emoji" aria-hidden="true">{org.emoji}</span>
@@ -245,7 +246,7 @@ function UnderworldCard({ game }: { game: Game }) {
               <button type="button" className="btn btn-ghost btn-small" disabled={!eligible} onClick={() => game.run((s) => joinOrg(s, content, org.id))}>{tr`Beitreten`}</button>
             </li>
           ))}
-        </ul>
+        </List>
       )}
     </section>
   );
@@ -268,7 +269,7 @@ function RecordCard({ game }: { game: Game }) {
   return (
     <section className="activity-section">
       <h3 className="section-title">{tr`📄 Führungszeugnis`}</h3>
-      <ul className="job-list">
+      <List className="job-list">
         {rec.map((r, i) => (
           <li key={i} className="job">
             <span className="job-emoji" aria-hidden="true">{r.outcome === 'haft' || r.outcome === 'jugendstrafe' ? '🔒' : '⚖️'}</span>
@@ -280,7 +281,7 @@ function RecordCard({ game }: { game: Game }) {
             </div>
           </li>
         ))}
-      </ul>
+      </List>
       {prob && <p className="muted small">{tr`⚖️ Bewährung bis`} {prob.until}{tr`. Eine neue Verurteilung bringt`} {prob.suspended} {tr`Jahr`}{prob.suspended === 1 ? '' : 'e'} {tr`Haft dazu.`}</p>}
       {rec.length > 0 && <p className="muted small">{tr`Einträge senken Bewerbungschancen. Manche Berufe verlangen ein sauberes Führungszeugnis.`}</p>}
     </section>

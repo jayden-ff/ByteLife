@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerServiceWorker } from './app/registerServiceWorker';
 import { getLocale, loadEnglish } from './i18n';
-import './ui/styles.css';
+import './ui/styles/index.css';
 
 document.documentElement.lang = getLocale();
 

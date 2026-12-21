@@ -14,6 +14,7 @@ import {
 } from '../../../life';
 import { ChanceBar } from '../charts/LineChart';
 import { tr } from '../../../i18n';
+import { List } from '../List';
 
 const pct = (x: number) => Math.round(x * 100);
 const SERVICE: Record<string, string> = {
@@ -106,7 +107,7 @@ function ServiceCard({ game, view }: { game: Game; view: MilitaryView }) {
       {actions.length > 0 && (
         <section className="activity-section">
           <h3 className="section-title">{tr`⚡ Einsätze und Lehrgänge`}</h3>
-          <ul className="job-list">
+          <List className="job-list">
             {actions.map((a) => (
               <li key={a.id} className="job">
                 <span className="job-emoji" aria-hidden="true">{a.emoji}</span>
@@ -125,7 +126,7 @@ function ServiceCard({ game, view }: { game: Game; view: MilitaryView }) {
                 </button>
               </li>
             ))}
-          </ul>
+          </List>
         </section>
       )}
 
@@ -191,7 +192,7 @@ function Join({ game }: { game: Game }) {
           ))}
         </div>
         {chosen && <p className="muted small">{chosen.desc}</p>}
-        <ul className="job-list">
+        <List className="job-list">
           {entries.map((e) => (
             <li key={e.track.id} className="job">
               <span className="job-emoji" aria-hidden="true">{e.track.emoji}</span>
@@ -210,7 +211,7 @@ function Join({ game }: { game: Game }) {
               </button>
             </li>
           ))}
-        </ul>
+        </List>
       </section>
     </>
   );

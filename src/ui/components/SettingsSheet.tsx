@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { changeLocale, getLocale, LOCALES, tr, type Locale } from '../../i18n';
+import { Sheet } from './Sheet';
 import type { GameState } from '../../core';
 import { exportFileName, exportSave, MAX_IMPORT_BYTES, type SaveError, type SaveResult } from '../../app/storage';
 
@@ -65,7 +66,7 @@ function SaveSection({ state, onImportSave }: { state?: GameState | null; onImpo
 
   return (
     <>
-      <p className="sheet-kicker">💾 {tr`Spielstand`}</p>
+      <h3 className="section-title">{tr`Spielstand`}</h3>
       <div className="chip-row">
         <button type="button" className="btn btn-secondary btn-small" onClick={download} disabled={!state}>
           {tr`Exportieren`}
@@ -108,19 +109,13 @@ export function SettingsSheet({
   onImportSave?: (text: string) => SaveResult;
 }) {
   return (
-    <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title" onClick={(e) => e.stopPropagation()}>
-        <div className="sheet-head">
-          <h2 id="settings-title" className="sheet-title">⚙️ {tr`Einstellungen`}</h2>
-          <button type="button" className="btn btn-ghost" onClick={onClose}>{tr`Schließen`}</button>
-        </div>
-        <p className="sheet-kicker">🌐 {tr`Sprache`}</p>
+    <Sheet title={tr`Einstellungen`} onClose={onClose}>
+        <h3 className="section-title">{tr`Sprache`}</h3>
         <LanguagePicker />
         <p className="muted small settings-note">
           {tr`Dein Spielstand bleibt erhalten. Bereits geschriebene Einträge im Lebenslauf bleiben in der Sprache, in der sie entstanden sind.`}
         </p>
         <SaveSection state={state} onImportSave={onImportSave} />
-      </div>
-    </div>
+    </Sheet>
   );
 }

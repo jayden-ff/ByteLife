@@ -20,6 +20,7 @@ import {
   type OwnedCar,
 } from '../../../life';
 import { tr } from '../../../i18n';
+import { List } from '../List';
 
 const CLASS_ORDER = ['klein', 'kompakt', 'mittel', 'suv', 'van', 'pickup', 'ober', 'sport', 'luxus'];
 const FUEL: Record<string, string> = { elektro: '🔋', hybrid: '🌿', diesel: '⛽', benzin: '⛽' };
@@ -39,9 +40,9 @@ export function CarSection({ game }: { game: Game }) {
       <p className="muted small">📍 {sum.hint}</p>
       {cars.length > 0 && (
         <>
-          <ul className="job-list">
+          <List className="job-list">
             {cars.map((c) => <OwnedCarCard key={c.uid} game={game} car={c} />)}
-          </ul>
+          </List>
           <div className="row small">
             <span className="muted">{tr`Autokosten im Jahr`}{sum.saving > 0 ? tr` (abzüglich gespartem Ticket ${fmt(sum.saving)})` : ''}</span>
             <span>{fmt(Math.max(0, sum.running - sum.saving) + sum.payments)}</span>
@@ -120,12 +121,12 @@ function CarShop({ game }: { game: Game }) {
           </button>
         ))}
       </div>
-      <ul className="job-list">
+      <List className="job-list">
         {list.map((o) => {
           const id = `${o.model.id}-${o.used}`;
           return <CarOfferCard key={id} game={game} offer={o} open={openId === id} onToggle={() => setOpenId(openId === id ? null : id)} />;
         })}
-      </ul>
+      </List>
     </div>
   );
 }
