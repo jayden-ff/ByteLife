@@ -149,7 +149,7 @@ function botHousing(s: GameState, content: LifeContent, bot: Rng, age: number, a
       const f20 = o.financing.find((f) => f.def.id === 'f20')!;
       const depot = (life(s).assets?.investments ?? []).reduce((a, i) => a + i.value, 0);
       const need = f20.cash - s.character.money;
-      if (again && need > 0 && depot > need * 1.4 && f20.reason?.startsWith('Du brauchst')) {
+      if (again && need > 0 && depot > need * 1.4 && /^(Du brauchst|You need) /.test(f20.reason ?? '')) {
         for (const h of [...(life(s).assets?.investments ?? [])]) if (s.character.money < f20.cash * 1.05) apply(() => withdraw(s, content, h.id, Math.min(h.value, (f20.cash * 1.05 - s.character.money) * 1.35)).state);
         return botHousing(s, content, bot, age, apply, false);
       }

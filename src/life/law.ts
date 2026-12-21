@@ -317,7 +317,7 @@ export interface LawCaseView {
 const slot = (c: LawCase, id: LawActionId) => `akte:${c.id}:${id}`;
 const pct = (v: number) => Math.round(v * 100);
 
-function caseActions(state: GameState, c: LawCase): LawActionView[] {
+function caseActions(state: GameState, c: LawCase, busy = !!currentScene(state)): LawActionView[] {
   const k = lawKind(c.kind);
   const age = state.character.age;
   const used = (id: LawActionId) => life(state).actionsThisYear.includes(slot(c, id));
@@ -340,7 +340,7 @@ function caseActions(state: GameState, c: LawCase): LawActionView[] {
       block ?? (age > (c.reportUntil ?? age) ? tr`Die Frist für eine Anzeige ist vorbei.` : undefined),
     );
   }
-  add({ id: 'klagen', label: c.appeal ? tr`Berufung einlegen` : tr`Einklagen`, hint: tr`Verhandlung vor Gericht um ${formatMoney(c.claim, state)}.`, chance: pct(suitChance(c.evidence, 0.5, lawyerBonus(state))), ...(fee ? { cost: fee } : {}) }, civil ?? (currentScene(state) ? tr`Gerade nicht möglich.` : undefined));
+  add({ id: 'klagen', label: c.appeal ? tr`Berufung einlegen` : tr`Einklagen`, hint: tr`Verhandlung vor Gericht um ${formatMoney(c.claim, state)}.`, chance: pct(suitChance(c.evidence, 0.5, lawyerBonus(state))), ...(fee ? { cost: fee } : {}) }, civil ?? (busy ? tr`Gerade nicht möglich.` : undefined));
   add({ id: 'vergleich', label: tr`Vergleich anbieten`, hint: tr`Schnell und ohne Gericht: ${formatMoney(settleAmount(c), state)}.`, chance: pct(settleChance(c)) }, civil ?? (used('vergleich') ? tr`Dieses Jahr schon versucht.` : undefined));
   if (k.forgive) add({ id: 'vergeben', label: tr`Vergeben`, hint: tr`Du lässt los. Das tut gut.` }, undefined);
   else add({ id: 'ablegen', label: tr`Lass gut sein`, hint: tr`Der Fall verschwindet aus der Akte.` }, undefined);
@@ -635,7 +635,8 @@ const DEADLINE_ACTIONS: LawActionId[] = ['klagen', 'vergleich', 'anzeigen'];
 function deadlinePrompt(state: GameState, c: LawCase) {
   const k = lawKind(c.kind);
   c.asked = true;
-  const offered = caseActions(state, c).filter((a) => a.eligible && DEADLINE_ACTIONS.includes(a.id));
+  // Beantwortet wird erst, wenn keine Szene mehr läuft (Berufung: gleich nach der verlorenen Verhandlung).
+  const offered = caseActions(state, c, false).filter((a) => a.eligible && DEADLINE_ACTIONS.includes(a.id));
   offered.sort((a, b) => DEADLINE_ACTIONS.indexOf(a.id) - DEADLINE_ACTIONS.indexOf(b.id));
   const icon: Partial<Record<LawActionId, string>> = { klagen: '⚖️', vergleich: '🤝', anzeigen: '🚓' };
   const options: PromptOption[] = offered.map((a) => ({

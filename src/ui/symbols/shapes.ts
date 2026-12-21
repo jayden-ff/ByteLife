@@ -160,6 +160,7 @@ export const SHAPES = {
   train: '<rect class="a" x="3.5" y="1.5" width="17" height="17" rx="5"/><rect class="b" x="6.5" y="5" width="11" height="6" rx="1.5"/><circle class="b" cx="8" cy="14.8" r="1.3"/><circle class="b" cx="16" cy="14.8" r="1.3"/><path class="s" d="M7 19l-2 3.5M17 19l2 3.5"/>',
   plane: '<path class="b" d="M9 13L1 16v-2.5l9-6.5zM15 13l8 3v-2.5l-9-6.5zM10 17l-4 4v1.5h12V21l-4-4z"/><path class="a" d="M12 .5c2 0 2.8 3 2.8 6V17L12 22.5 9.2 17V6.5c0-3 .8-6 2.8-6z"/>',
   boat: '<path class="b" d="M12.5 1l8 12.5h-8z"/><path class="a" d="M10.5 4v9.5H3.5zM1 15.5h22c-1 4-3 6-6 6H7c-3 0-5-2-6-6z"/>',
+  hole: '<ellipse class="b" cx="12" cy="14" rx="11.5" ry="8"/><ellipse class="a" cx="12" cy="15" rx="7.5" ry="4.8"/><path class="s" d="M12 1.5l-1.8 3 3 2-1.7 3M4.5 4l1.5 3M19.5 4L18 7"/>',
   wheel: '<circle class="a" cx="12" cy="12" r="10.5"/><circle class="b" cx="12" cy="12" r="6"/><circle class="a" cx="12" cy="12" r="2"/><path class="s" d="M12 6v3M12 15v3M6 12h3M15 12h3"/>',
   fuel: '<rect class="a" x="2" y="2" width="12" height="20" rx="2.5"/><rect class="b" x="4.5" y="5" width="7" height="5" rx="1"/><path class="s" d="M14 12h2.5v6a2.2 2.2 0 0 0 4.5 0V8l-3-3"/>',
   suitcase: '<path class="s" d="M8.5 6V2.5h7V6"/><rect class="a" x="4" y="5" width="16" height="16" rx="3"/><path class="b" d="M7.5 5h3v16h-3zM13.5 5h3v16h-3z"/><path class="s" d="M7.5 22v.5M16.5 22v.5"/>',

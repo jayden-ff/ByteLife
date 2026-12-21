@@ -36,7 +36,7 @@ Lebensmodul: `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Monatsg
 Ruhm: `fame` (Bekanntheit addieren), `followersPct` (Follower aller Accounts in Prozent), `image` (Ansehen addieren, nur wenn es schon Ruhm-Daten gibt).
 Sport: `sport: { form?, skill?, offers?: n, quit?, ban?: Jahre }` (Zahl oder `[min, max]`). Militär: `militaer: { merit?, medal?: id, mission?: true, promote?: true, ptbs?: true }` (`promote` befördert höchstens ein Jahr früher, nicht ohne Beurteilung).
 Kriminalität: `underworld` (Ruf addieren), `heat` (Fahndungsdruck), `evidence` (Beweislage aller offenen Akten), `investigate` (`{ crime, evidence? }`: Ermittlung starten), `arrest` (Festnahme wegen der stärksten Akte, öffnet das Verhör), `closeCases`, `joinOrg` (Id oder `true`), `leaveOrg`.
-Recht: `legalCase` (Fallart aus `law.json` oder `{ kind, secured?: true, claim?: Euro, claimPercent? }`) legt einen Fall in die Akte. `claimPercent` nimmt den Anteil vom Guthaben, deshalb vor `moneyPercent` und vor `fire` schreiben.
+Recht: `legalCase` (Fallart aus `law.json` oder `{ kind, secured?: true, claim?: Euro, claimPercent? }`) legt einen Fall in die Akte. `claimPercent` nimmt den Anteil vom Guthaben, deshalb vor `moneyPercent` und vor `fire` schreiben. `legalWrong` (Id aus `law.json`, Liste `wrongs`) merkt sich ein Unrecht der Figur. In gut der Hälfte der Fälle kommt Jahre später Post vom Anwalt.
 
 ### Platzhalter in Texten
 `{name}` `{voll}` `{rolle}` `{Rolle}` `{sie}` `{Sie}` `{ihr}` `{ihre}` `{beruf}` der beteiligten Person, `{partner}`, `{job}`, `{firma}`, `{stadt}`. Geschlechtsformen: `{g:weiblich|männlich}` für die Spielfigur, `{s:weiblich|männlich}` für die beteiligte Person.
@@ -57,7 +57,7 @@ Interaktive Szenen, Frage für Frage: `interview` (Bewerbungsgespräch), `date`,
 - Platzhalter: `{sprecher}`, `{stelle}`, `{firma}`, `{tat}`, `{gericht}`, `{anstalt}`, `{beruf}` (Beruf des Dates) und alle Ereignis-Platzhalter.
 
 ## law.json
-Fallarten für die Akte (`src/life/law.ts`): `claim` (Streitwert in deutschen Euro, mit `months` in Monatsgehältern), `limit` (welche Frist aus `world/law.json` gilt: `civil`, `injury`, `dismissal`), `crime` (0 nicht anzeigbar, 1 kleinere Tat, 2 Betrug und Ähnliches), `against` (`person`, `firma`, `vermieter`, `unbekannt`), `evidence` (Beweislage am Anfang), `secure` und `secureCost` (Beweise sichern), `solvent` (Chance, dass die Gegenseite sofort zahlt). `clues` sind neue Spuren in alten Fällen. Die Verhandlung ist die Szene `klage` in `scenes.json`; dort gibt es zusätzlich `{gegner}` und `{streitwert}` und im `ctx` den Bereich (`jugend`, `arbeit`, `wohnen`, `geld`).
+Fallarten für die Akte (`src/life/law.ts`): `claim` (Streitwert in deutschen Euro, mit `months` in Monatsgehältern), `limit` (welche Frist aus `world/law.json` gilt: `civil`, `injury`, `dismissal`), `crime` (0 nicht anzeigbar, 1 kleinere Tat, 2 Betrug und Ähnliches), `against` (`person`, `firma`, `vermieter`, `unbekannt`), `evidence` (Beweislage am Anfang), `secure` und `secureCost` (Beweise sichern), `solvent` (Chance, dass die Gegenseite sofort zahlt). `clues` sind neue Spuren in alten Fällen. Die Verhandlung ist die Szene `klage` in `scenes.json`; dort gibt es zusätzlich `{gegner}` und `{streitwert}` und im `ctx` den Bereich (`jugend`, `arbeit`, `wohnen`, `geld`). Mit `against` `klinik`, `finanzamt` oder `stadt` bekommt die Gegenseite den Namen der Stadt.
 
 ## employers.json
 Fiktive Arbeitgeber mit Emoji als Logo-Slot, Branche, Ansehen 1 bis 5 und optional `jobs` (nur diese Berufe). Keine echten Firmennamen oder Logos.

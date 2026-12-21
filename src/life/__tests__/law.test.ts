@@ -3,7 +3,7 @@ import { applyEffects, Rng, type GameEvent, type GameState, type Outcome } from 
 import { allEvents, catalog, lifeContent } from '../../content';
 import { localPrice, WORLD } from '../../world';
 import {
-  addPerson, answerMarketPrompt, autoScene, currentScene, LAW_KINDS, lawAction, lawCases, lawKind, lawRule, life, lifeAgeUp, market, marketPrompt, openLawCase, peekLaw,
+  addPerson, answerMarketPrompt, autoScene, currentScene, LAW_KINDS, LAW_WRONGS, lawAction, lawCases, lawKind, lawRule, life, lifeAgeUp, market, marketPrompt, openLawCase, peekLaw,
   startLife, type LawActionId, type NewLawCase,
 } from '..';
 import { runMoveHooks } from '../hooks';
@@ -38,6 +38,8 @@ describe('Akte', () => {
       for (const o of outcomes) {
         const v = (o.effects as { legalCase?: string | NewLawCase } | undefined)?.legalCase;
         if (v) used.add(lawKind(typeof v === 'string' ? v : v.kind).id);
+        const w = (o.effects as { legalWrong?: string } | undefined)?.legalWrong;
+        if (w) expect(LAW_WRONGS.map((x) => x.id)).toContain(w);
       }
     }
     expect([...used].sort()).toEqual(LAW_KINDS.map((k) => k.id).sort());
@@ -98,7 +100,7 @@ describe('Akte', () => {
       expect(s.character.money).toBeLessThan(before);
       s = autoScene(s, lifeContent, 'random');
       const { stats, cases } = peekLaw(s)!;
-      expect(cases).toEqual([]);
+      expect(cases.length).toBe(stats.lost);
       expect(stats.won + stats.lost + stats.settled).toBe(1);
       for (const k of ['won', 'lost', 'settled'] as const) results[k] += stats[k];
       if (stats.lost) expect(stats.money).toBe(0);
@@ -106,6 +108,56 @@ describe('Akte', () => {
     }
     expect(results.won).toBeGreaterThan(0);
     expect(results.lost).toBeGreaterThan(0);
+  });
+
+  it('nach einer Niederlage gibt es genau eine Berufung, und nur bei größeren Summen', () => {
+    let lostTwice = 0;
+    for (let seed = 1; seed <= 24; seed++) {
+      let s = adult('DE', 30, seed);
+      open(s, { kind: 'arbeitsunfall', claim: seed % 2 ? 10_000 : 1000 }).evidence = 20;
+      s = autoScene(lawAction(s, lifeContent, 1, 'klagen').state, lifeContent, 'random');
+      if (!peekLaw(s)!.stats.lost) continue;
+      if (seed % 2 === 0) {
+        expect(peekLaw(s)!.cases).toEqual([]);
+        continue;
+      }
+      expect(marketPrompt(s)?.title).toBe('Noch eine Runde?');
+      expect(lawCases(s)[0].yearsLeft).toBe(0);
+      expect(peekLaw(answerMarketPrompt(s, lifeContent, marketPrompt(s)!.defaultIndex).state)!.cases).toEqual([]);
+      s = answerMarketPrompt(s, lifeContent, 0).state;
+      expect(currentScene(s)?.kind).toBe('klage');
+      s = autoScene(s, lifeContent, 'random');
+      expect(peekLaw(s)!.cases).toEqual([]);
+      if (peekLaw(s)!.stats.lost === 2) lostTwice++;
+    }
+    expect(lostTwice).toBeGreaterThan(0);
+  });
+
+  it('eigenes Unrecht kommt manchmal Jahre später als Post vom Anwalt zurück', () => {
+    let letters = 0;
+    for (let seed = 1; seed <= 20; seed++) {
+      let s = adult('DE', 30, seed);
+      applyEffects(s, { legalWrong: 'delle' } as never, new Rng(seed), catalog.effectHandlers);
+      expect(lawCases(s)).toEqual([]);
+      const wrong = peekLaw(s)!.wrongs?.[0];
+      for (let i = 0; i < 4 && marketPrompt(s)?.kind !== 'recht_gegner'; i++) s = year(s);
+      const p = marketPrompt(s);
+      if (!wrong) {
+        expect(p?.kind).not.toBe('recht_gegner');
+        continue;
+      }
+      expect(p?.kind).toBe('recht_gegner');
+      expect(s.character.age).toBe(wrong.dueAge);
+      letters++;
+      for (let i = 0; i < p!.options.length; i++) {
+        const next = answerMarketPrompt(s, lifeContent, i).state;
+        expect(peekLaw(next)!.wrongs).toEqual([]);
+        expect(next.character.money).toBeLessThanOrEqual(s.character.money);
+        expect(next.character.money).toBeGreaterThanOrEqual(s.character.money - wrong.claim * 1.6);
+      }
+    }
+    expect(letters).toBeGreaterThan(5);
+    expect(letters).toBeLessThan(20);
   });
 
   it('unbekannte Täter muss erst die Polizei finden', () => {
