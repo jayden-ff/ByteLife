@@ -6,14 +6,15 @@ Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Fr
 
 ## Sorgerecht und Testament (`familie.ts`, `events-familie`)
 - Sorgerecht (`sorge_*`) beginnt nach einer Trennung mit minderjährigen Kindern über `breakUp`. Effekt `custody` (`ich`, `ex`, `beide`, `gericht`), Bedingung `custody` (Wert oder `true`).
-- Effekt `testament` (`gleich` oder `subject`). Verteilt wird der Nachlass in `estatePlan` (`dynasty.ts`).
+  `breakUp` plant `sorge_start` fürs nächste Jahr, Ergebnis in `person.custody`. Ein verlorenes Verfahren wird ein Fall in der Akte, `registerCaseWon` (`law.ts`) hängt Folgen an gewonnene Klagen.
+- Effekt `testament` (`gleich` oder `subject`). `willFor()` liefert gerecht, alleinerbe oder pflicht, ohne Testament wird gleich geteilt. Verteilt wird der Nachlass in `estatePlan` (`dynasty.ts`).
 
 ## Dynastie (`dynasty.ts`, `events-dynasty`)
 Nach dem Tod als Kind weiterspielen, Zustand `state.extra.dynasty`. Steuersätze nur in `world/inheritance.json`, Rechnung in `inheritance.ts`.
 Flags: `dynastie` (ab 2. Generation), `dynastie3`, `erbstreit` (Alleinerbe mit Geschwistern), `erbstueck`, `familienfirma`, `reicheFamilie`, `geerbt`.
 
 ## Haustiere (`haustiere.ts`, `haustiere.json`, `events-tiere`)
-Arten (Preis, Kosten im Jahr, Lebenserwartung, Glück), Eigenarten mit Sätzen für den Lebenslauf, Namen, Tricks. Bedingung `pet` (`true`, `false` oder Arten), Platzhalter `{tier}`, Effekte `pet` (neues Tier), `petBond`, `petGone`.
+Arten (Preis, Kosten im Jahr, Lebenserwartung, Glück), Eigenarten mit Sätzen für den Lebenslauf, Namen, Tricks. Bedingung `pet` (`true`, `false` oder Arten), Platzhalter `{tier}`, Effekte `pet` (neues Tier), `petBond`, `petGone`. Höchstens zwei Tiere, `{tier}` und `pet` meinen immer das erste lebende.
 
 ## Reisen (`reisen.ts`, `reisen.json`)
 `regions` (gleiche Region ist günstig), `events` je Land: Ids der Ereignisse, die auf einer Reise dorthin passen. Sie müssen ohne Schule, Job und eigene Wohnung im Land funktionieren. Eigene Reise-Ereignisse mit `weight: 0` in `events-reisen`. Eine Weltlage kann Reisen sperren (`travelBlock`).

@@ -8,6 +8,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Übliches Gewicht 1 bis 3, Länder-Ereignisse 4, bei kurzem Altersfenster 10. `weight: 0`: nur als Folge (`followUp`).
 - `cooldown`: Jahre bis zur Wiederholung. Ohne Angabe dämpft der Kern (×0,35 je Mal, höchstens dreimal im Leben).
 - `subject`, die beteiligte Person: vorhanden `{ role: "freund", minBond: 40 }` oder `{ roles: [...] }`, neu `{ new: "bekannt", ageRange: [-5, 10] }`. Weiter: `origin`, `maxBond`, `minAge`, `maxAge`, `gender: "partner"`. Eine neue Person verschwindet zum Jahreswechsel, wenn kein `subjectRole` gesetzt wird.
+- Ein `pendingEvent` von Hand (Tests) braucht `choiceIndexes` aus `availableChoiceIndexes`, sonst lädt der Spielstand nicht.
 - In Haft kommen nur Ereignisse, die `inHaft` ausdrücklich nennen.
 
 ## Bedingungen
