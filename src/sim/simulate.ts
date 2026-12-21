@@ -621,6 +621,8 @@ export interface DynastyReport {
   worthP90: number[];
   /** Median-Vermögen aller Erben zusammen (Generation 2 und später). */
   laterP50: number;
+  /** Dasselbe ab Generation 3. */
+  lateP50: number;
   inheritedP50: number[];
   taxShare: number;
   startAgeP50: number[];
@@ -643,6 +645,7 @@ export function runDynastySimulation(n: number, catalog: EventCatalog, content: 
     worthP50: gens.map((g) => quantile(g.map((x) => x.netWorth), 0.5)),
     worthP90: gens.map((g) => quantile(g.map((x) => x.netWorth), 0.9)),
     laterP50: quantile(later.map((x) => x.netWorth), 0.5),
+    lateP50: quantile(gens.slice(2).flat().map((x) => x.netWorth), 0.5),
     inheritedP50: gens.map((g) => quantile(g.map((x) => x.inherited), 0.5)),
     taxShare: inheritedTotal > 0 ? later.reduce((a, x) => a + x.tax, 0) / inheritedTotal : 0,
     startAgeP50: gens.map((g) => quantile(g.map((x) => x.startAge), 0.5)),
