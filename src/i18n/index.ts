@@ -1,6 +1,5 @@
 import de from './locales/de.json';
 import en from './locales/en.json';
-import { EN_TEXTS } from './en';
 import { looksLikeText } from './text';
 
 /*
@@ -93,6 +92,18 @@ export type Translate = ReturnType<typeof createTranslator>;
 // Deutscher Text als Schlüssel
 
 /** Englische Übersetzung eines deutschen Textes oder undefined. */
+// Englische Wörterbücher werden nur bei englischer Sprache nachgeladen (eigener Chunk),
+// damit die deutsche Version sie nicht mit herunterladen muss.
+const EN_TEXTS = new Map<string, string>();
+let englishLoaded: Promise<void> | null = null;
+
+export function loadEnglish(): Promise<void> {
+  englishLoaded ??= import('./en').then((m) => {
+    for (const [k, v] of m.EN_TEXTS) EN_TEXTS.set(k, v);
+  });
+  return englishLoaded;
+}
+
 export function english(german: string): string | undefined {
   return EN_TEXTS.get(german);
 }

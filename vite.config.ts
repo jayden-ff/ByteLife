@@ -20,7 +20,16 @@ function serviceWorkerPrecache(): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     generateBundle(_options, bundle) {
-      files.push(...Object.keys(bundle).filter((f) => !f.endsWith('.map') && f !== 'index.html'));
+      // Nur der Kern wird vorgeladen. Inhalts- und Sprach-Chunks landen beim ersten
+      // echten Laden im Runtime-Cache (siehe sw.js) und bleiben danach offline verfügbar.
+      files.push(
+        ...Object.keys(bundle).filter(
+          (f) =>
+            !f.endsWith('.map') &&
+            f !== 'index.html' &&
+            !/assets\/(content-de|content-world|i18n-en|life-systems)-/.test(f),
+        ),
+      );
     },
     closeBundle() {
       const swPath = resolve(outDir, 'sw.js');
@@ -48,7 +57,15 @@ export default defineConfig({
       output: {
         // React in eigener Datei: ändert sich selten und bleibt bei Inhalts-Updates im Cache.
         codeSplitting: {
-          groups: [{ name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ }],
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            // Inhalte getrennt cachen: Code-Updates laden keine Spieltexte neu und umgekehrt.
+            { name: 'content-de', test: /src[\\/]content[\\/]de[\\/]/ },
+            { name: 'content-world', test: /src[\\/]content[\\/]world[\\/]/ },
+            { name: 'i18n-en', test: /src[\\/](i18n[\\/]en|content[\\/]en)[\\/]/ },
+            // Große, selten geänderte Systeme in eigener Datei.
+            { name: 'life-systems', test: /src[\\/]life[\\/](politics|military|sport|fame)[^\\/]*\.ts$/ },
+          ],
         },
       },
     },

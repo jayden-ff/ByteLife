@@ -1,41 +1,72 @@
-# ByteLife
+<div align="center">
 
-Textbasierter Lebenssimulator im Browser. Eine Figur lebt von der Geburt bis zum Tod, jedes Jahr ist eine Runde mit Ereignissen und Entscheidungen. Eigene Inhalte, keine Werbung, für das iPhone optimiert.
+# 🎲 ByteLife
 
-## Loslegen
+**Ein ganzes Leben, ein Jahr nach dem anderen — direkt im Browser.**
 
-```bash
-npm install
-npm run dev        # Entwicklungsserver, auch im WLAN erreichbar (Adresse steht in der Konsole)
-npm test           # Tests
-npm run build      # Produktions-Build nach dist/
-npm run preview    # Build lokal ansehen
-```
+### ▶️ [Jetzt spielen: jayden-ff.github.io/ByteLife](https://jayden-ff.github.io/ByteLife/)
 
-## Ordner
+Keine Werbung, kein Account, keine Installation. Auf dem iPhone einfach in Safari öffnen
+und über **Teilen → Zum Home-Bildschirm** als App ablegen — danach läuft ByteLife
+auch offline im Vollbild.
 
-| Ordner | Inhalt |
+</div>
+
+---
+
+## Was ist ByteLife?
+
+ByteLife ist ein textbasierter Lebenssimulator: Du wirst geboren, gehst zur Schule,
+triffst Entscheidungen — und jedes Jahr ist eine neue Runde voller Ereignisse.
+Ob Traumkarriere, eigene Firma, Sportstar, Politiker oder Krimineller:
+Dein Leben entwickelt sich aus deinen Entscheidungen, deinem Glück und ein
+bisschen Zufall. Wenn du stirbst, geht es mit deinen Kindern weiter —
+als Dynastie über Generationen.
+
+## Was dich erwartet
+
+- 🎓 **Bildung & Karriere** — Schule, Studium und Ausbildung in über 100 Ländern,
+  Jobs vom Nebenjob bis zum Vorstand, eigene Firmen gründen und führen
+- 🏆 **Ruhm & Sport** — Profisport, Musik, Film und Social Media: Werde berühmt
+  (oder berüchtigt) und verwalte Fans, Agenten und Skandale
+- 🏛️ **Politik & Militär** — Wahlkämpfe, Ämter und Entscheidungen für ein ganzes
+  Land, oder eine Laufbahn bei der Armee
+- 🕶️ **Crime** — von kleinen Delikten bis zur eigenen Organisation, inklusive
+  Gefängnis, Prozessen und dem Risiko, erwischt zu werden
+- 🌍 **Welt-Simulation** — Länder mit eigener Wirtschaft, Städten, Schulen,
+  Universitäten, Autos, Justiz und Erbschaftssteuer; Umzug inklusive
+- 👨‍👩‍👧 **Beziehungen & Dynastie** — Freunde, Partner, Kinder, Erbschaften und
+  ein Stammbaum, der über Generationen weiterwächst
+- 💶 **Geld & Besitz** — Immobilien als Vermieter, Investments, Casino, Luxus,
+  Sammlungen und Projekte vom Startup bis zum Zoo
+- 🎯 **Achievements & Challenges** — Erfolge, Sammlungen und Herausforderungen
+  über alle Leben hinweg
+- 🇩🇪🇬🇧 **Deutsch & Englisch** — komplett in beiden Sprachen spielbar
+
+Jedes Leben ist anders: Ereignisse, Szenen und Systeme greifen ineinander,
+und Simulations-Tests spielen tausende Leben durch, damit die Balance stimmt.
+
+## Technik
+
+ByteLife ist eine **Progressive Web App (PWA)** und läuft komplett auf deinem
+Gerät — Spielstände bleiben lokal im Browser, es gibt keinen Server und kein Tracking.
+
+| | |
 | --- | --- |
-| `src/core` | Spielkern in reinem TypeScript, ohne React. Zustand, Zufall mit Seed, Altern, Ereignisse. Siehe `src/core/README.md`. |
-| `src/content/de` | Spielinhalte als JSON (Ereignisse usw.), nach Sprache getrennt. |
-| `src/i18n` | UI-Texte. `locales/de.json` ist die Referenz, `en.json` folgt später; fehlende Texte fallen auf Deutsch zurück. |
-| `src/app` | Verbindung zwischen Kern und UI: `useGame`, Speichern im `localStorage`, Service Worker. |
-| `src/ui` | React-Komponenten und `styles.css` (Theme über CSS-Variablen in `:root`). |
-| `public` | Manifest, Icons, Service Worker. |
+| Frontend | React 19 + TypeScript (strict) |
+| Build | Vite, gehostet auf GitHub Pages |
+| Spielkern | Reines TypeScript ohne Framework, Zufall mit Seed |
+| Inhalte | JSON-Dateien, getrennt nach Sprache (Deutsch/Englisch) |
+| Tests | Vitest — inklusive Simulationen ganzer Leben |
+| Offline | Service Worker mit Cache, installierbar als App |
 
-## Auf dem iPhone testen
+Jeder Push auf `main` baut, testet und veröffentlicht automatisch die
+[Live-Version](https://jayden-ff.github.io/ByteLife/).
 
-Die App ist eine PWA. In Safari öffnen, dann **Teilen → Zum Home-Bildschirm**. Sie startet danach im Vollbild mit eigenem Icon und funktioniert offline.
+## Über das Projekt
 
-Live-Version: **https://jayden-ff.github.io/ByteLife/**. Jeder Push auf `main` baut und veröffentlicht sie über `.github/workflows/pages.yml` (in den Repo-Einstellungen unter Pages muss als Quelle „GitHub Actions“ gewählt sein).
+ByteLife ist ein **Hobbyprojekt** von Jayden — gebaut aus Spaß an
+Lebenssimulatoren, mit eigenen Inhalten und eigenen Systemen statt Kopie.
+Es wächst laufend weiter: neue Ereignisse, neue Systeme, neue Länder.
 
-Zum Ausprobieren im WLAN: `npm run build && npm run preview` und die angezeigte Netzwerkadresse auf dem iPhone öffnen. Offline-Modus und „Zum Home-Bildschirm“ brauchen HTTPS, also eine gehostete Version (z. B. GitHub Pages, Netlify oder Vercel).
-
-Später lässt sich dieselbe App mit [Capacitor](https://capacitorjs.com) als native iOS-App verpacken und über TestFlight verteilen. Dafür braucht es einen Mac mit Xcode und einen Apple-Developer-Account.
-
-## Annahmen im Grundgerüst
-
-- Plattform: Web-App/PWA zuerst, native Hülle später.
-- Sprache: nur Deutsch, Englisch über `src/i18n/locales/en.json` und `src/content/en/` vorbereitet.
-- `src/content/de/events.json` enthält nur Platzhalter-Ereignisse.
-- Spielstand: ein Speicherplatz im `localStorage`.
+Viel Spaß beim Leben! 🍀

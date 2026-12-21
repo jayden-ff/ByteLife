@@ -8,9 +8,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 async function loadIn(locale: 'de' | 'en') {
   vi.resetModules();
   vi.stubGlobal('localStorage', { getItem: () => locale, setItem: () => {}, removeItem: () => {} });
+  const i18n = await import('./index');
+  if (locale === 'en') await i18n.loadEnglish();
   const content = await import('../content');
   const sim = await import('../sim/simulate');
-  const i18n = await import('./index');
   return { ...content, ...sim, i18n };
 }
 
