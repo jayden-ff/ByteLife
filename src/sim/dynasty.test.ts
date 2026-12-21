@@ -14,11 +14,11 @@ describe('Dynastie-Balance', () => {
     expect(r.reached[1]).toBeGreaterThan(0.5);
     expect(r.reached[2]).toBeGreaterThan(0.25);
     // Kein Selbstläufer: Auch in späten Generationen bleibt der Median im Rahmen eines normalen Lebens.
-    // Unter 12 Familien (30 %) ist der Median einer Generation Zufall, sie zählt dann nur bei allen Erben zusammen mit.
-    r.worthP50.forEach((w, i) => r.reached[i] >= 0.3 && expect(w).toBeLessThan(2_000_000));
+    // Einzeln zählen nur die ersten zwei Generationen: Danach sind es so wenige Familien, dass ihr Median Zufall ist.
+    // Die späteren zählen zusammen. Gemessen an 235 Familien: unter 1 % Fehlalarm, vierfaches Vermögen fällt in 84 % der Fälle auf.
+    for (const w of r.worthP50.slice(0, 2)) expect(w).toBeLessThan(2_000_000);
     expect(r.laterP50).toBeLessThan(1_500_000);
-    const last = r.worthP50.filter((_, i) => r.reached[i] >= 0.3).at(-1)!;
-    expect(last).toBeLessThan(r.worthP50[0] * 8 + 200_000);
+    expect(r.lateP50).toBeLessThan(2_500_000);
     // Erbschaftssteuer greift, nimmt aber nicht alles.
     expect(r.taxShare).toBeLessThan(0.35);
   }, 300_000);

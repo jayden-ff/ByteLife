@@ -146,6 +146,7 @@ const TABLE: Partial<Record<ShapeId, string>> = {
   train: '🚄 🚡 🛗 🚆 🚂 🚇 🚊 🚋 🚉 🚈 🚅 🚃',
   plane: '✈ 🛫 🛬 🛩 🚁 🪂',
   boat: '🛳 ⛵ 🚤 🛥 🚢 🛶',
+  hole: '🕳',
   wheel: '🛞 🎡',
   fuel: '⛽',
   suitcase: '🧳',

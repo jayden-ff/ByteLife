@@ -1934,6 +1934,7 @@
        "text": "{€200} mehr, ein bisschen schlechtes Gewissen.",
        "effects": {
         "moneyLocal": 200,
+        "legalWrong": "fundgeld",
         "stats": {
          "happiness": -2
         }

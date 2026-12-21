@@ -14,6 +14,7 @@ import { seededRng } from './tenants';
 import type { CurrentJob, LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { getCity, world as worldState } from '../world';
 import { localize, tr } from '../i18n';
 
 /*
@@ -25,6 +26,10 @@ import { localize, tr } from '../i18n';
  * 2. Jedes Jahr verblassen die Beweise (gesicherte langsamer), manchmal taucht etwas Neues auf.
  * 3. Wege: anzeigen (Strafverfahren), klagen (Szene "klage"), Vergleich, vergeben. Unbekannte Täter muss erst die Polizei finden.
  * 4. Im letzten Jahr der Frist fragt eine Entscheidung (Art recht_frist) genau einmal nach.
+ * 5. Nach einer verlorenen Klage gibt es bei größeren Summen eine Berufung, einmal und nur im selben Jahr.
+ *
+ * Umgekehrt kann auch die Figur jemandem Unrecht tun (Effekt legalWrong). Manchmal kommt Jahre später Post vom
+ * Anwalt (Entscheidung recht_gegner). Das steht nicht in der Akte, damit die Rechnung überrascht.
  *
  * Fristen und Kosten je Land in content/world/law.json, Fallarten in content/de/law.json. Eine Runde ist ein Jahr:
  * Echte Fristen unter einem Jahr (z. B. Kündigungsschutzklage in Deutschland) gelten deshalb nur im selben Lebensjahr.
@@ -74,7 +79,18 @@ export interface LawKind {
   trade?: boolean;
 }
 
+/** Unrecht, das die Figur selbst begangen hat. */
+export interface LawWrongKind {
+  id: string;
+  emoji: string;
+  title: string;
+  /** Vorwurf im Brief vom Anwalt. */
+  text: string;
+  claim: number[];
+}
+
 export const LAW_KINDS = LAW.kinds as LawKind[];
+export const LAW_WRONGS = LAW.wrongs as LawWrongKind[];
 
 export interface LawCase {
   id: number;
@@ -98,6 +114,18 @@ export interface LawCase {
   reported?: 'verurteilt' | 'eingestellt';
   /** Die Nachfrage im letzten Jahr der Frist kam schon. */
   asked?: boolean;
+  /** Zweite Instanz nach einer verlorenen Klage. */
+  appeal?: boolean;
+  country: string;
+}
+
+export interface LawWrong {
+  kind: string;
+  opponent: string;
+  personId?: string;
+  claim: number;
+  /** Lebensjahr, in dem der Brief kommt. */
+  dueAge: number;
   country: string;
 }
 
@@ -116,6 +144,8 @@ export interface LawStats {
 /** Liegt in life.law. Reines JSON. */
 export interface LawData {
   cases: LawCase[];
+  /** Noch unentdecktes eigenes Unrecht, das irgendwann herauskommt. */
+  wrongs?: LawWrong[];
   nextId: number;
   stats: LawStats;
 }
@@ -165,6 +195,10 @@ export interface NewLawCase {
 
 function opponentName(state: GameState, rng: Rng, k: LawKind): string {
   if (k.against === 'unbekannt') return '';
+  const city = getCity(worldState(state).cityId).name;
+  if (k.against === 'klinik') return tr`Klinikum ${city}`;
+  if (k.against === 'finanzamt') return tr`Finanzamt ${city}`;
+  if (k.against === 'stadt') return tr`Stadt ${city}`;
   const last = rng.pick(localNames(state)?.last ?? ['Keller', 'Brandt', 'Novak']);
   if (k.trade) return tr`Firma ${last}`;
   return rng.chance(0.5) ? tr`Frau ${last}` : tr`Herr ${last}`;
@@ -227,7 +261,7 @@ function closeLawCase(state: GameState, id: number) {
 
 /** Gerichtskosten beim Einreichen der Klage. */
 export function lawFee(state: GameState, c: LawCase): number {
-  return Math.round(c.claim * lawRule(state).fee);
+  return Math.round(c.claim * lawRule(state).fee * (c.appeal ? 1.5 : 1));
 }
 
 /** Erfolgschance einer Klage bei einer Leistung von 0 bis 1 in der Verhandlung. */
@@ -240,7 +274,9 @@ function reportChance(state: GameState, c: LawCase): number {
   return clamp((0.1 + c.evidence * 0.008) * Math.sqrt(justiceRule(state).police) * (c.opponent ? 1 : 0.6), 0.04, 0.9);
 }
 
-const settleChance = (c: LawCase) => clamp(0.2 + c.evidence * 0.007, 0.1, 0.9);
+// Wer schon einmal gewonnen hat, lässt sich seltener auf einen Vergleich ein.
+const settleChance = (c: LawCase) => clamp((0.2 + c.evidence * 0.007) * (c.appeal ? 0.5 : 1), 0.1, 0.9);
+const caseTitle = (c: LawCase) => (c.appeal ? tr`Berufung: ${lawKind(c.kind).title}` : lawKind(c.kind).title);
 const settleAmount = (c: LawCase) => roundNice(c.claim * (0.35 + c.evidence * 0.003));
 
 // ---------------------------------------------------------------------------
@@ -281,7 +317,7 @@ export interface LawCaseView {
 const slot = (c: LawCase, id: LawActionId) => `akte:${c.id}:${id}`;
 const pct = (v: number) => Math.round(v * 100);
 
-function caseActions(state: GameState, c: LawCase): LawActionView[] {
+function caseActions(state: GameState, c: LawCase, busy = !!currentScene(state)): LawActionView[] {
   const k = lawKind(c.kind);
   const age = state.character.age;
   const used = (id: LawActionId) => life(state).actionsThisYear.includes(slot(c, id));
@@ -298,13 +334,13 @@ function caseActions(state: GameState, c: LawCase): LawActionView[] {
     const cost = world.localPrice(state, k.secureCost);
     add({ id: 'sichern', label: tr`Beweise sichern`, hint: k.secure, ...(cost ? { cost } : {}) }, state.character.alive ? undefined : tr`Zu spät.`);
   }
-  if (k.crime && !c.reported) {
+  if (k.crime && !c.reported && !c.appeal) {
     add(
       { id: 'anzeigen', label: tr`Anzeigen`, hint: c.opponent ? tr`Bringt die Sache vor den Strafrichter und stärkt deine Beweise.` : tr`Die Polizei sucht den Täter. Erst dann kannst du klagen.`, chance: pct(reportChance(state, c)) },
       block ?? (age > (c.reportUntil ?? age) ? tr`Die Frist für eine Anzeige ist vorbei.` : undefined),
     );
   }
-  add({ id: 'klagen', label: tr`Einklagen`, hint: tr`Verhandlung vor Gericht um ${formatMoney(c.claim, state)}.`, chance: pct(suitChance(c.evidence, 0.5, lawyerBonus(state))), ...(fee ? { cost: fee } : {}) }, civil ?? (currentScene(state) ? tr`Gerade nicht möglich.` : undefined));
+  add({ id: 'klagen', label: c.appeal ? tr`Berufung einlegen` : tr`Einklagen`, hint: tr`Verhandlung vor Gericht um ${formatMoney(c.claim, state)}.`, chance: pct(suitChance(c.evidence, 0.5, lawyerBonus(state))), ...(fee ? { cost: fee } : {}) }, civil ?? (busy ? tr`Gerade nicht möglich.` : undefined));
   add({ id: 'vergleich', label: tr`Vergleich anbieten`, hint: tr`Schnell und ohne Gericht: ${formatMoney(settleAmount(c), state)}.`, chance: pct(settleChance(c)) }, civil ?? (used('vergleich') ? tr`Dieses Jahr schon versucht.` : undefined));
   if (k.forgive) add({ id: 'vergeben', label: tr`Vergeben`, hint: tr`Du lässt los. Das tut gut.` }, undefined);
   else add({ id: 'ablegen', label: tr`Lass gut sein`, hint: tr`Der Fall verschwindet aus der Akte.` }, undefined);
@@ -323,7 +359,7 @@ export function lawCases(state: GameState): LawCaseView[] {
         kind: k.id,
         area: k.area,
         emoji: k.emoji,
-        title: k.title,
+        title: caseTitle(c),
         text: k.text,
         opponent: c.opponent || null,
         claim: c.claim,
@@ -461,21 +497,22 @@ function sue(state: GameState, content: LifeContent, rng: Rng, c: LawCase) {
   const k = lawKind(c.kind);
   const rule = lawRule(state);
   pay(state, lawFee(state, c));
-  sour(state, c, 40);
+  if (!c.appeal) sour(state, c, 40);
   openScene(state, content, rng, 'klage', {
     caseId: c.id,
     crime: k.title,
     opponent: c.opponent,
     claimText: formatMoney(c.claim, state),
     evidence: c.evidence,
-    court: rule.court,
+    court: c.appeal ? tr`Berufungsgericht` : rule.court,
     jury: rule.jury ? 1 : 0,
     successFee: rule.successFee > 0 ? 1 : 0,
     lawyer: advisorTier(state, 'anwalt'),
     bonus: lawyerBonus(state),
+    amt: ['klinik', 'finanzamt', 'stadt'].includes(k.against) ? 1 : 0,
     [k.area]: 1,
   });
-  return { success: true, text: tr`⚖️ Klage eingereicht: ${k.title}. Gegenseite: ${c.opponent}, Streitwert: ${formatMoney(c.claim, state)}.` };
+  return { success: true, text: tr`⚖️ Klage eingereicht: ${caseTitle(c)}. Gegenseite: ${c.opponent}, Streitwert: ${formatMoney(c.claim, state)}.` };
 }
 
 const sceneChance = (_s: GameState, sc: SceneState, perf: number) => (num(sc, 'deal') > 0 ? 1 : suitChance(num(sc, 'evidence'), perf, num(sc, 'bonus')));
@@ -493,6 +530,16 @@ function collect(state: GameState, rng: Rng, c: LawCase, amount: number): string
   if (rng.chance(0.7)) later.push({ atAge: state.character.age + 2, amount: rate, text: tr`💶 ${c.opponent} zahlt die letzte Rate: {money}.` });
   else later.push({ atAge: state.character.age + 2, amount: 0, text: '', lossText: tr`💶 ${c.opponent} ist pleite. Die letzte Rate siehst du nie.` });
   return tr`${c.opponent} ist knapp bei Kasse und zahlt ${formatMoney(rate * 3, state)} in drei Jahresraten.`;
+}
+
+/** Ab diesem Streitwert (deutsche Euro) lohnt sich eine zweite Instanz. */
+const APPEAL_MIN = 2500;
+
+/** Der verlorene Fall kommt für den Rest des Jahres zurück in die Akte. Gleich nach der Verhandlung fragt recht_frist nach. */
+function appeal(state: GameState, c: LawCase) {
+  const again: LawCase = { ...c, appeal: true, asked: false, until: state.character.age, evidence: clamp(c.evidence - 8, 0, 100) };
+  law(state).cases.push(again);
+  offerNow(state, again);
 }
 
 registerSceneKind('klage', {
@@ -526,6 +573,7 @@ registerSceneKind('klage', {
       pay(state, costs);
       text = costs > 0 ? tr`Klage abgewiesen. Du trägst Kosten der Gegenseite: ${formatMoney(costs, state)}.` : tr`Klage abgewiesen. Immerhin zahlt hier jeder nur seinen eigenen Anwalt.`;
       addStat(state, 'happiness', -6);
+      if (!c.appeal && c.claim >= world.localPrice(state, APPEAL_MIN)) appeal(state, c);
     }
     log(state, `⚖️ ${text}`);
     return { text, emoji: good ? '🏆' : '📉', good };
@@ -569,7 +617,7 @@ registerDismissalHook((state, job, age) => {
 registerMoveHook((state, move) => {
   const d = peekLaw(state);
   if (!d || move.rate === 1) return;
-  for (const c of d.cases) c.claim = Math.round(c.claim * move.rate);
+  for (const c of [...d.cases, ...(d.wrongs ?? [])]) c.claim = Math.round(c.claim * move.rate);
   d.stats.money = Math.round(d.stats.money * move.rate);
 });
 
@@ -587,7 +635,8 @@ const DEADLINE_ACTIONS: LawActionId[] = ['klagen', 'vergleich', 'anzeigen'];
 function deadlinePrompt(state: GameState, c: LawCase) {
   const k = lawKind(c.kind);
   c.asked = true;
-  const offered = caseActions(state, c).filter((a) => a.eligible && DEADLINE_ACTIONS.includes(a.id));
+  // Beantwortet wird erst, wenn keine Szene mehr läuft (Berufung: gleich nach der verlorenen Verhandlung).
+  const offered = caseActions(state, c, false).filter((a) => a.eligible && DEADLINE_ACTIONS.includes(a.id));
   offered.sort((a, b) => DEADLINE_ACTIONS.indexOf(a.id) - DEADLINE_ACTIONS.indexOf(b.id));
   const icon: Partial<Record<LawActionId, string>> = { klagen: '⚖️', vergleich: '🤝', anzeigen: '🚓' };
   const options: PromptOption[] = offered.map((a) => ({
@@ -595,12 +644,14 @@ function deadlinePrompt(state: GameState, c: LawCase) {
     hint: a.hint,
     ...(a.chance !== undefined ? { chance: a.chance } : {}),
   }));
-  options.push({ label: tr`📁 Lass gut sein`, hint: tr`Der Fall verjährt.` });
+  options.push({ label: tr`📁 Lass gut sein`, hint: c.appeal ? tr`Das Urteil gilt.` : tr`Der Fall verjährt.` });
   return {
     kind: 'recht_frist',
     emoji: '⏳',
-    title: tr`Letzte Chance: ${k.title}`,
-    text: c.opponent
+    title: c.appeal ? tr`Noch eine Runde?` : tr`Letzte Chance: ${k.title}`,
+    text: c.appeal
+      ? tr`Du kannst gegen das Urteil Berufung einlegen (${k.title}). Gegenseite: ${c.opponent}. Streitwert: ${formatMoney(c.claim, state)}, Beweislage: ${c.evidence} %. Das geht nur dieses Jahr und nur einmal.`
+      : c.opponent
       ? tr`${k.text} Gegenseite: ${c.opponent}. Streitwert: ${formatMoney(c.claim, state)}, Beweislage: ${c.evidence} %. Nach diesem Jahr ist es zu spät.`
       : tr`${k.text} Schaden: ${formatMoney(c.claim, state)}, Beweislage: ${c.evidence} %. Der Täter ist unbekannt, und nach diesem Jahr ermittelt niemand mehr.`,
     options,
@@ -672,7 +723,97 @@ registerPrompt({
 });
 
 // ---------------------------------------------------------------------------
+// Post vom Anwalt: eigenes Unrecht kommt Jahre später heraus
+
+/** So oft kommt eine Sache überhaupt heraus. */
+const WRONG_CHANCE = 0.55;
+
+/** Merkt sich ein Unrecht der Figur. Ob und wann es herauskommt, steht sofort fest, aber nirgends in der Anzeige. */
+export function addWrong(state: GameState, rng: Rng, kind: string) {
+  const k = LAW_WRONGS.find((x) => x.id === kind);
+  if (!k) throw new Error(`Unbekanntes Unrecht "${kind}".`);
+  const age = state.character.age;
+  const d = law(state);
+  if (age < ADULT || !rng.chance(WRONG_CHANCE) || d.wrongs?.some((w) => w.kind === kind)) return;
+  const p = personById(state, state.subjectId);
+  (d.wrongs ??= []).push({
+    kind,
+    opponent: p ? `${p.firstName} ${p.lastName}` : opponentName(state, rng, { ...LAW_KINDS[0], against: 'person' }),
+    ...(p ? { personId: p.id } : {}),
+    claim: roundNice(world.localPrice(state, rng.int(k.claim[0], k.claim[1]))),
+    dueAge: age + rng.int(1, Math.max(2, lawRule(state).civil)),
+    country: world.countryId(state),
+  });
+}
+
+const dueWrong = (state: GameState, age: number) => peekLaw(state)?.wrongs?.find((w) => w.dueAge <= age && w.country === world.countryId(state));
+const defenseChance = (state: GameState) => 0.35 + advisorTier(state, 'anwalt') * 0.08;
+const IGNORE_CHANCE = 0.3;
+
+registerPrompt({
+  kind: 'recht_gegner',
+  cooldown: 3,
+  maxTimes: 0,
+  weight: (s) => (dueWrong(s, s.character.age + 1) ? 1000 : 0),
+  make: (s) => {
+    const w = dueWrong(s, s.character.age + 1)!;
+    const k = LAW_WRONGS.find((x) => x.id === w.kind)!;
+    const half = roundNice(w.claim / 2);
+    return {
+      kind: 'recht_gegner',
+      emoji: '✉️',
+      title: tr`Post vom Anwalt`,
+      text: tr`${k.text} ${w.opponent} fordert ${formatMoney(w.claim, s)} von dir.`,
+      options: [
+        { label: tr`🙏 Entschuldigen und zahlen (${formatMoney(w.claim, s)})`, hint: tr`Dann ist es erledigt, auch im Kopf.` },
+        { label: tr`🤝 Die Hälfte anbieten (${formatMoney(half, s)})`, chance: 50, hint: tr`Sonst zahlst du alles.` },
+        { label: tr`⚖️ Vor Gericht verteidigen`, chance: pct(defenseChance(s)), hint: tr`Sonst zahlst du alles und die Kosten.` },
+        { label: tr`🙈 Ignorieren`, chance: pct(IGNORE_CHANCE), hint: tr`Sonst wird es die Hälfte teurer.` },
+      ],
+      defaultIndex: 0,
+      data: { wrong: w.kind },
+    };
+  },
+  resolve: (s, _c, rng, p, i) => {
+    const d = law(s);
+    const w = d.wrongs?.find((x) => x.kind === p.data.wrong);
+    if (!w) return '';
+    d.wrongs = d.wrongs!.filter((x) => x !== w);
+    const lose = (factor: number) => {
+      const amount = roundNice(w.claim * factor);
+      pay(s, amount);
+      addStat(s, 'happiness', -4);
+      return formatMoney(amount, s);
+    };
+    if (i === 1) {
+      if (!rng.chance(0.5)) return tr`🤝 ${w.opponent} lehnt ab und besteht auf der ganzen Summe. Du zahlst ${lose(1)}.`;
+      return tr`🤝 ${w.opponent} ist einverstanden. Du zahlst ${lose(0.5)}, und die Sache ist erledigt.`;
+    }
+    if (i === 2) {
+      const rule = lawRule(s);
+      if (!rng.chance(defenseChance(s))) return tr`⚖️ Das Gericht gibt ${w.opponent} recht. Mit allen Kosten zahlst du ${lose(1 + rule.fee + 0.25 * rule.loserPays)}.`;
+      addStat(s, 'happiness', 2);
+      return tr`⚖️ Die Forderung wird abgewiesen. ${w.opponent} geht leer aus.`;
+    }
+    if (i === 3) {
+      if (rng.chance(IGNORE_CHANCE)) return tr`🙈 Du wirfst den Brief weg. Es kommt nie wieder einer.`;
+      return tr`🙈 Der nächste Brief kommt vom Gericht. Jetzt zahlst du ${lose(1.5)}.`;
+    }
+    pay(s, w.claim);
+    addStat(s, 'happiness', 2);
+    const person = personById(s, w.personId);
+    if (person) person.bond = clamp(person.bond + 10, 0, 100);
+    return tr`🙏 Du entschuldigst dich und zahlst ${formatMoney(w.claim, s)}. ${w.opponent} nimmt es an.`;
+  },
+});
+
+// ---------------------------------------------------------------------------
 // Ereignisse
+
+/** Eigenes Unrecht merken (Id aus law.json, Liste wrongs). */
+registerLifeEffect('legalWrong', () => (s, v, rng) => {
+  if (s.extra.life) addWrong(s, rng, String(v));
+});
 
 /** Fall in die Akte legen: Id der Fallart oder { kind, secured?, claim?, claimPercent? }. Vor fire und moneyPercent angeben. */
 registerLifeEffect('legalCase', () => (s, v, rng) => {
