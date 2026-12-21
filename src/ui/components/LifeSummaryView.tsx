@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { STAT_KEYS, type GameState } from '../../core';
-import { compactNumber, fameTier, peekFame, statSeries, summarizeLife, worthSeries } from '../../life';
+import { compactNumber, fameTier, life, peekFame, statSeries, summarizeLife, worthSeries } from '../../life';
 import { LineChart } from './charts/LineChart';
 import { useT } from '../../i18n/useT';
 import { statEmoji } from '../emoji';
@@ -38,6 +38,18 @@ export function LifeSummaryView({ state }: { state: GameState }) {
         <dd>{formatMoney(s.peakMoney)}</dd>
         <dt>🎲 {t('label.eventsExperienced')}</dt>
         <dd>{s.eventsExperienced}</dd>
+        {!!life(state).ziele?.done.length && (
+          <>
+            <dt>{tr`🎯 Lebensziele erreicht`}</dt>
+            <dd>{life(state).ziele!.done.length}</dd>
+          </>
+        )}
+        {!!life(state).reisen?.length && (
+          <>
+            <dt>{tr`✈️ Länder bereist`}</dt>
+            <dd>{life(state).reisen!.length}</dd>
+          </>
+        )}
         <FameSummary state={state} />
       </dl>
 
