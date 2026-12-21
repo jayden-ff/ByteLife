@@ -240,9 +240,8 @@ describe('Politik: Umzug, Haft, alte Spielstände', () => {
 
 describe('Politik: Balance (Seed-Simulation)', () => {
   langsam('Spitzenämter bleiben selten, Einstiegsämter erreichbar', () => {
-    const r = runPoliticsSimulation(24, catalog, content, 'ehrlich', 500);
+    const r = runPoliticsSimulation(60, catalog, content, 'ehrlich', 500);
     expect(r.anyOffice).toBeGreaterThan(0.5);
-    // Prozent aus nur 24 Leben: ein Leben mehr sind schon gut 4 Punkte.
-    expect(r.reached.regierungschef + r.reached.praesident).toBeLessThan(40);
-  }, 120_000);
+    expect(r.reached.regierungschef + r.reached.praesident).toBeLessThan(30);
+  }, 300_000);
 });
