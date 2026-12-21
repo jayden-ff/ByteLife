@@ -1,0 +1,6278 @@
+{
+ "note": "Alltag in den 22 Ländern außer Deutschland, je vier Ereignisse, nur mit country des Landes. Id beginnt mit dem Länderkürzel (at_*, us_*, jp_* …). Deutschland: events-germany.json.",
+ "events": [
+  {
+   "id": "at_skikurs",
+   "title": "Skikurs",
+   "emoji": "⛷️",
+   "text": "Eine Woche Skikurs mit der Klasse. Am ersten Morgen teilt der Lehrer die Gruppen ein: Könner nach links, Anfänger nach rechts.",
+   "conditions": {
+    "minAge": 10,
+    "maxAge": 15,
+    "inSchool": true,
+    "country": [
+     "AT"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Mutig nach links gehen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du fällst elegant und oft. Am Freitag fährst du trotzdem die schwarze Piste.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "fitness": 3
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Der Pistenarzt kennt nach zwei Tagen deinen Vornamen.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "health": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Bei den Anfängern bleiben",
+     "outcomes": [
+      {
+       "text": "Schneepflug, Kakao, Schneepflug. Eine perfekte Woche.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "fitness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Bauchweh vortäuschen und in der Hütte Karten spielen",
+     "outcomes": [
+      {
+       "text": "Der Hüttenwirt bringt dir Schnapsen bei. Das Kartenspiel, zum Glück.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "at_ball",
+   "title": "Karten für den Ball",
+   "emoji": "💃",
+   "text": "Jemand schenkt dir zwei Karten für einen großen Wiener Ball. Du hast keinen Frack, kein Ballkleid und seit der Tanzschule keinen Linkswalzer getanzt.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 60,
+    "country": [
+     "AT"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 12,
+   "choices": [
+    {
+     "label": "Ausleihen, üben, hingehen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Um drei Uhr früh isst du in Abendgarderobe ein Würstel am Stand. Schöner wird es nicht.",
+       "effects": {
+        "moneyLocal": -180,
+        "stats": {
+         "happiness": 8,
+         "looks": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du trittst einer Hofrätin auf den Fuß. Sie erinnert sich noch Jahre später daran.",
+       "effects": {
+        "moneyLocal": -180,
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Karten verkaufen",
+     "outcomes": [
+      {
+       "text": "{€220} für zwei Karten. Du schaust den Ball im Fernsehen, in Jogginghose.",
+       "effects": {
+        "moneyLocal": 220,
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Karten den Eltern schenken",
+     "outcomes": [
+      {
+       "text": "Sie reden monatelang von nichts anderem.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "at_huette",
+   "title": "Auf der Alm",
+   "emoji": "🏔️",
+   "text": "Vier Stunden Aufstieg, dann endlich die Hütte. Der Wirt duzt dich sofort und stellt dir ungefragt ein Schnapserl hin.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 75,
+    "country": [
+     "AT"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Sitzen bleiben, bis die Sonne weg ist",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Kaiserschmarrn für zwei, gegessen von einem. Der Abstieg gelingt im Licht der Handylampe.",
+       "effects": {
+        "moneyLocal": -35,
+        "stats": {
+         "happiness": 6,
+         "fitness": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Der Rückweg war im Hellen kürzer. Du kommst um Mitternacht an, ohne linken Schuh.",
+       "effects": {
+        "moneyLocal": -35,
+        "stats": {
+         "happiness": 2,
+         "health": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nur Wasser und gleich weiter zum Gipfel",
+     "outcomes": [
+      {
+       "text": "Gipfelkreuz, Foto, Stille. Dafür bist du hergekommen.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "fitness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Fragen, ob er im Sommer Hilfe braucht",
+     "outcomes": [
+      {
+       "text": "Zwei Wochen Teller tragen auf 1.800 Metern. Dein Handy hatte nie Empfang. Herrlich.",
+       "effects": {
+        "moneyLocal": 600,
+        "stats": {
+         "happiness": 4,
+         "fitness": 3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "at_titel",
+   "title": "Titel, bitte",
+   "emoji": "📜",
+   "text": "Im Amt spricht dich die Dame am Schalter mit einem Titel an, den du nicht hast. Hinter dir stehen elf Leute, und plötzlich sind alle sehr freundlich.",
+   "conditions": {
+    "minAge": 25,
+    "maxAge": 65,
+    "hasJob": true,
+    "country": [
+     "AT"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 12,
+   "choices": [
+    {
+     "label": "Höflich korrigieren",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Sie nickt. Dein Akt wandert sichtbar einen Stapel tiefer.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Sie lacht und erledigt alles sofort. Ehrlichkeit ist selten in Zimmer 214.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Würdevoll nicken",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Fünf Minuten statt fünf Wochen. Du gehst hinaus wie ein Hofrat.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Sie fragt nach deiner Dissertation. Du sprichst lange über Bienen.",
+       "effects": {
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit einem noch höheren Titel kontern",
+     "outcomes": [
+      {
+       "text": "„Kommerzialrat, wenn schon.“ Der ganze Warteraum lacht, sogar die Zimmerpflanze wirkt heiterer.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch_waschkueche",
+   "title": "Der Waschplan",
+   "emoji": "🧺",
+   "text": "Dein Waschtag ist jeder zweite Dienstag. Heute ist Dienstag. In der Maschine liegt fremde Wäsche, und sie ist noch nass.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 80,
+    "country": [
+     "CH"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 10,
+   "choices": [
+    {
+     "label": "Einen sachlichen Zettel schreiben",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Am nächsten Tag hängen vier Antwortzettel daneben. Einer enthält eine Skizze.",
+       "effects": {
+        "stats": {
+         "happiness": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Es klingelt. Eine Entschuldigung und ein Glas Konfitüre.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Wäsche sauber gefaltet auf die Maschine legen",
+     "outcomes": [
+      {
+       "text": "Die Nachbarin ist so gerührt, dass sie dir ihren Samstag abtritt. Das ist hier fast eine Verlobung.",
+       "effects": {
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Hausverwaltung einschalten",
+     "outcomes": [
+      {
+       "text": "Drei Wochen später gilt ein neuer Plan. Dein Waschtag ist jetzt Montag, 6 Uhr.",
+       "effects": {
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch_abstimmung",
+   "title": "Abstimmungssonntag",
+   "emoji": "🗳️",
+   "text": "Vier Vorlagen auf einmal, darunter eine über die Farbe der Bushäuschen in deiner Gemeinde. Das Abstimmungsbüchlein hat 96 Seiten.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 85,
+    "country": [
+     "CH"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Alles lesen und abstimmen",
+     "outcomes": [
+      {
+       "text": "Du bist jetzt die bestinformierte Person im Umkreis von zehn Kilometern. Leider fragt niemand.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "smarts": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nur zu den Bushäuschen Stellung nehmen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Dunkelgrün gewinnt mit drei Stimmen Vorsprung. Eine davon war deine.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Beige. Es wird beige.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Den Umschlag suchen, bis die Frist vorbei ist",
+     "outcomes": [
+      {
+       "text": "Er lag unter dem Altpapier, das du am falschen Tag rausgestellt hast.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch_schulreise",
+   "title": "Schulreise",
+   "emoji": "🎒",
+   "text": "Mit der Klasse auf den Berg. Im Rucksack: Regenjacke, Sackmesser, eine Cervelat. Oben soll gebrätelt werden.",
+   "conditions": {
+    "minAge": 7,
+    "maxAge": 14,
+    "inSchool": true,
+    "country": [
+     "CH"
+    ]
+   },
+   "weight": 10,
+   "cooldown": 5,
+   "choices": [
+    {
+     "label": "Das Feuer übernehmen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Es brennt beim dritten Versuch. Deine Cervelat hat perfekte Kreuzschnitte.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Es brennt beim ersten Versuch, inklusive einer Augenbraue.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "looks": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Allen voran zum Gipfel rennen",
+     "outcomes": [
+      {
+       "text": "Erste Person am Gipfel. Die Lehrerin ruft von sehr weit unten.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "fitness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Tauschhandel mit dem Proviant betreiben",
+     "outcomes": [
+      {
+       "text": "Aus einer Cervelat werden zwei Schokoriegel, ein Eistee und ein halber Lebkuchen. Bankwesen liegt in der Luft.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch_ruhetag",
+   "title": "Sonntagsruhe",
+   "emoji": "🤫",
+   "text": "Sonntag, 14 Uhr. Du willst endlich das Regal aufhängen. Ein einziges Loch, vier Sekunden Bohren.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 75,
+    "country": [
+     "CH"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 10,
+   "choices": [
+    {
+     "label": "Bohren",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Vier Sekunden. Der Nachbar hat sie protokolliert, mit Dezibelangabe.",
+       "effects": {
+        "moneyLocal": -60,
+        "stats": {
+         "happiness": -3
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Niemand sagt etwas. Aber im Treppenhaus wird jetzt sehr leise gegrüßt.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Bis Montag warten",
+     "outcomes": [
+      {
+       "text": "Das Regal lehnt seit drei Jahren an der Wand. Es stört eigentlich gar nicht.",
+       "effects": {
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Das ganze Haus zum Zuschauen einladen",
+     "outcomes": [
+      {
+       "text": "Neun Leute, Fondue, ein Loch. Der Applaus war lauter als die Bohrmaschine.",
+       "effects": {
+        "moneyLocal": -30,
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us_jury",
+   "title": "Jury Duty",
+   "emoji": "⚖️",
+   "text": "Ein Brief vom Gericht: Du sollst Geschworener werden. Es geht um einen gestohlenen aufblasbaren Truthahn.",
+   "conditions": {
+    "minAge": 21,
+    "maxAge": 75,
+    "country": [
+     "US"
+    ]
+   },
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {
+     "label": "Hingehen und ernst nehmen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Zwei Tage Beratung. Am Ende überzeugt ihr euch gegenseitig, und der Truthahn kommt frei.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "smarts": 3
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du wirst nach sechs Stunden Warten nach Hause geschickt. Der Kaffee war auch schuldig.",
+       "effects": {
+        "stats": {
+         "happiness": -1,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Eine kreative Ausrede erfinden",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "„Ich erkenne Lügner am Geruch.“ Der Anwalt streicht dich sofort.",
+       "effects": {
+        "stats": {
+         "happiness": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Die Richterin findet das nicht witzig: {€250} Strafe.",
+       "effects": {
+        "moneyLocal": -250,
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Den Truthahn-Fall ganz neu aufrollen",
+     "outcomes": [
+      {
+       "text": "Du bittest um eine Ortsbegehung. Der Truthahn war nie weg, er hatte nur keine Luft mehr.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us_hoa",
+   "title": "Post von der HOA",
+   "emoji": "🏡",
+   "text": "Die Eigentümervereinigung schreibt: Dein Rasen ist einen halben Zoll zu hoch und dein Briefkasten „nicht im Sinne der Gemeinschaft“.",
+   "conditions": {
+    "minAge": 25,
+    "maxAge": 80,
+    "country": [
+     "US"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 10,
+   "choices": [
+    {
+     "label": "Mähen und neu streichen",
+     "outcomes": [
+      {
+       "text": "Genehmigtes Beige Nr. 4. Du spürst, wie etwas in dir stirbt.",
+       "effects": {
+        "moneyLocal": -80,
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Für den Vorstand kandidieren",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du gewinnst mit 14 zu 9 Stimmen und schaffst als Erstes die Zoll-Regel ab.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du verlierst gegen einen Mann mit eigenem Laminiergerät.",
+       "effects": {
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "40 Plastikflamingos aufstellen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "In den Regeln steht nichts über Flamingos. Kinder kommen aus der ganzen Stadt.",
+       "effects": {
+        "moneyLocal": -120,
+        "stats": {
+         "happiness": 7
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "In den neuen Regeln schon: {€300} Strafe. Einen Flamingo hast du versteckt.",
+       "effects": {
+        "moneyLocal": -300,
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us_prom",
+   "title": "Prom",
+   "emoji": "🕺",
+   "text": "Der große Abschlussball. Alle fragen einander mit Plakaten, Luftballons und Blaskapellen. Du hast einen Edding und zwei Wochen Zeit.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 18,
+    "inSchool": true,
+    "country": [
+     "US"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Eine große Einladung inszenieren",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "„PIZZA ist käsig, diese Frage auch.“ Ein Ja unter Gelächter.",
+       "effects": {
+        "stats": {
+         "happiness": 7
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Ein Nein vor der ganzen Cafeteria. Wenigstens gehört die Pizza dir.",
+       "effects": {
+        "stats": {
+         "happiness": -4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit der ganzen Clique hingehen",
+     "outcomes": [
+      {
+       "text": "Eine Limousine für elf Leute. Ihr tanzt ohne Schuhe bis zum Rauswurf.",
+       "effects": {
+        "moneyLocal": -90,
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zu Hause bleiben und einen Anti-Ball veranstalten",
+     "outcomes": [
+      {
+       "text": "Drei Leute, zwölf Filme, Schlafanzugpflicht. Um elf klingeln die Ersten vom echten Ball.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us_thanksgiving",
+   "title": "Thanksgiving",
+   "emoji": "🦃",
+   "text": "22 Verwandte, ein Truthahn, und Onkel Walt hat schon beim Händewaschen mit Politik angefangen.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 85,
+    "country": [
+     "US"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Mitdiskutieren",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Der Kürbiskuchen fliegt nicht. Aber es war knapp.",
+       "effects": {
+        "stats": {
+         "happiness": -3,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Nach zwei Stunden stellt ihr fest, dass ihr dasselbe meint. Niemand gibt es zu.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "An den Kindertisch wechseln",
+     "outcomes": [
+      {
+       "text": "Das Niveau ist höher und es gibt Marshmallows.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Den Truthahn selbst frittieren",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Außen knusprig, innen saftig. Du wirst nie wieder etwas anderes kochen dürfen.",
+       "effects": {
+        "moneyLocal": -60,
+        "stats": {
+         "happiness": 7
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Die Feuerwehr ist sehr nett und isst am Ende mit.",
+       "effects": {
+        "moneyLocal": -400,
+        "stats": {
+         "happiness": -2,
+         "health": -2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gb_results",
+   "title": "Results Day",
+   "emoji": "📬",
+   "text": "Donnerstagmorgen im August, Ergebnistag. Vor der Schule stehen alle mit einem Umschlag in der Hand. Ein Lokalreporter will, dass jemand in die Luft springt.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 18,
+    "inSchool": true,
+    "country": [
+     "GB"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Umschlag aufreißen und springen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du bist auf Seite 7 der Lokalzeitung, mit geschlossenen Augen und offenem Schuh.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du springst, bevor du liest. Beides tut ein bisschen weh.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Allein auf der Bank öffnen",
+     "outcomes": [
+      {
+       "text": "Du liest es dreimal. Dann rufst du zu Hause an, und am anderen Ende schreit jemand.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Erst mal Bacon Sandwich, dann Zukunft",
+     "outcomes": [
+      {
+       "text": "Mit brauner Soße sieht jedes Ergebnis besser aus.",
+       "effects": {
+        "moneyLocal": -6,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gb_pubquiz",
+   "title": "Pub-Quiz",
+   "emoji": "🍺",
+   "text": "Dienstagabend im Pub. Eurem Team fehlt genau ein Punkt zum Sieg. Letzte Frage: Wie viele Streifen hat ein Zebra?",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 80,
+    "country": [
+     "GB"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Selbstbewusst „26“ rufen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Der Quizmaster schaut auf seinen Zettel, dann auf dich. „Ich nehme es.“",
+       "effects": {
+        "moneyLocal": 30,
+        "stats": {
+         "happiness": 7
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Falsch. Das Team „Quizteama Aguilera“ gewinnt schon wieder.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Frage anfechten",
+     "outcomes": [
+      {
+       "text": "Du hältst einen Vortrag über Zebraarten. Es gibt eine Abstimmung, zwei Lager und ein Unentschieden.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Unter dem Tisch googeln",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Ihr gewinnt. Der Fleischpreis schmeckt nach Schuld.",
+       "effects": {
+        "moneyLocal": 30,
+        "stats": {
+         "happiness": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Erwischt. Dein Foto hängt jetzt neben der Dartscheibe.",
+       "effects": {
+        "stats": {
+         "happiness": -5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gb_schlange",
+   "title": "Die Schlange",
+   "emoji": "🚶",
+   "text": "Jemand drängelt sich in die Schlange. Direkt vor dich. 30 Menschen halten den Atem an und sehen dich an.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 85,
+    "country": [
+     "GB"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 9,
+   "choices": [
+    {
+     "label": "Laut und deutlich seufzen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Der Seufzer wird durchgereicht bis ganz nach hinten. Der Mann wird rot und geht.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Er hat Kopfhörer auf.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "„Entschuldigung, das Ende ist dort“",
+     "outcomes": [
+      {
+       "text": "Applaus. Eine ältere Dame bietet dir ein Pfefferminz an.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nichts sagen und es 20 Jahre lang erzählen",
+     "outcomes": [
+      {
+       "text": "In der aktuellen Fassung waren es drei Männer und einer hatte ein Schwert.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gb_kuchen",
+   "title": "Village Fete",
+   "emoji": "🍰",
+   "text": "Beim Dorffest gibt es einen Backwettbewerb. Seit elf Jahren gewinnt dieselbe Frau mit demselben Victoria Sponge.",
+   "conditions": {
+    "minAge": 30,
+    "maxAge": 85,
+    "country": [
+     "GB"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 10,
+   "choices": [
+    {
+     "label": "Mit einem eigenen Rezept antreten",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Erster Platz. Im Dorfladen wird jetzt geflüstert, wenn du hereinkommst.",
+       "effects": {
+        "stats": {
+         "happiness": 8
+        }
+       }
+      },
+      {
+       "chance": 2,
+       "text": "Zweiter Platz, „interessante Textur“. Du weißt, was das heißt.",
+       "effects": {
+        "moneyLocal": -15,
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Sie um ihr Geheimnis bitten",
+     "outcomes": [
+      {
+       "text": "Es ist Margarine. Du musst schwören, es niemandem zu sagen.",
+       "effects": {
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nur als Juror mitmachen",
+     "outcomes": [
+      {
+       "text": "34 Kuchen, 34 diplomatische Sätze. Dir ist schlecht, aber der Frieden hält.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "health": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr_philo",
+   "title": "Vier Stunden Philosophie",
+   "emoji": "🖋️",
+   "text": "Bac-Prüfung in Philosophie. Auf dem Blatt steht nur ein Satz: „Muss man zweifeln, um glücklich zu sein?“ Du hast vier Stunden.",
+   "conditions": {
+    "minAge": 17,
+    "maxAge": 19,
+    "inSchool": true,
+    "country": [
+     "FR"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "These, Antithese, Synthese",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Zwölf Seiten, drei Zitate, eines davon echt.",
+       "effects": {
+        "grades": 4,
+        "stats": {
+         "happiness": 3,
+         "smarts": 2
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du zweifelst so gründlich, dass du nach zwei Stunden das Thema wechselst.",
+       "effects": {
+        "grades": -2,
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit einer persönlichen Geschichte beginnen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Es geht um deine Oma und einen Regenschirm. Der Prüfer schreibt „touchant“ an den Rand.",
+       "effects": {
+        "grades": 3,
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Es geht um deine Oma und einen Regenschirm. Der Prüfer schreibt „Und?“ an den Rand.",
+       "effects": {
+        "grades": -3,
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nur „Ja.“ hinschreiben und gehen",
+     "outcomes": [
+      {
+       "text": "Eine Legende auf dem Schulhof. Im Zeugnis eher nicht.",
+       "effects": {
+        "grades": -8,
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr_greve",
+   "title": "Grève",
+   "emoji": "✊",
+   "text": "Du willst in den Urlaub. Heute streiken die Bahn, die Fluglotsen und, aus Solidarität, der Bäcker.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 70,
+    "country": [
+     "FR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Mitdemonstrieren",
+     "outcomes": [
+      {
+       "text": "Du kennst den Grund nicht genau, aber die Trommeln sind gut und die Merguez auch.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "fitness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ein Auto mit Fremden teilen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Neun Stunden, vier Meinungen zum richtigen Käse. Ihr schreibt euch bis heute.",
+       "effects": {
+        "moneyLocal": -45,
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 4
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Neun Stunden, ein Fahrer mit nur einem Hörbuch: Steuerrecht.",
+       "effects": {
+        "moneyLocal": -45,
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Den Urlaub auf dem Balkon verbringen",
+     "outcomes": [
+      {
+       "text": "Liegestuhl, Pastis, Blick auf den Parkplatz. Die beste Erholung seit Jahren.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "health": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr_galette",
+   "title": "Die Bohne im Kuchen",
+   "emoji": "👑",
+   "text": "Dreikönigskuchen im Januar. Wer die kleine Figur im Stück findet, trägt die Krone. Du beißt auf etwas Hartes.",
+   "conditions": {
+    "minAge": 6,
+    "maxAge": 80,
+    "country": [
+     "FR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Triumphierend hochhalten",
+     "outcomes": [
+      {
+       "text": "Du trägst die Pappkrone bis zum Abend, auch im Supermarkt.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Heimlich in das Stück eines anderen schieben",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Das Gesicht am anderen Ende des Tischs ist mehr wert als jede Krone.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Alle haben es gesehen. Du bist jetzt König der Betrüger.",
+       "effects": {
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Runterschlucken, damit niemand etwas merkt",
+     "outcomes": [
+      {
+       "text": "Der Arzt zeigt dir ein Röntgenbild. Darauf: ein sehr kleiner Hirte.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "health": -2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fr_aout",
+   "title": "Im August geschlossen",
+   "emoji": "🏖️",
+   "text": "Mitte August. Dein Wasserhahn tropft, dein Chef braucht dringend einen Bericht, und in der ganzen Stadt ist niemand mehr da.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 65,
+    "hasJob": true,
+    "country": [
+     "FR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 9,
+   "choices": [
+    {
+     "label": "Den Hahn selbst reparieren",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Mit einem Korken. Er hält bis heute.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Mit einem Korken. Die Nachbarn unter dir sind zum Glück auch im Urlaub.",
+       "effects": {
+        "moneyLocal": -250,
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Den Bericht schreiben und das leere Büro genießen",
+     "outcomes": [
+      {
+       "text": "Du arbeitest drei Tage ungestört und erledigst den Rest des Jahres.",
+       "effects": {
+        "jobPerformance": 6,
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Stadt gehört dir: jeden Tag ins leere Museum",
+     "outcomes": [
+      {
+       "text": "Nur du, ein Wärter und 4.000 Jahre Kunst. Der Wärter gähnt zuerst.",
+       "effects": {
+        "moneyLocal": -30,
+        "stats": {
+         "happiness": 6,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "it_condominio",
+   "title": "Eigentümerversammlung",
+   "emoji": "🏢",
+   "text": "Tagesordnung: 1. Dach, 2. Aufzug, 3. Verschiedenes. Nach drei Stunden seid ihr bei Punkt 1, und jemand weint vor Wut.",
+   "conditions": {
+    "minAge": 28,
+    "maxAge": 85,
+    "country": [
+     "IT"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 9,
+   "choices": [
+    {
+     "label": "Einen Kompromiss vorschlagen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Alle stimmen zu, weil es 23 Uhr ist. Du bist jetzt Hausverwalter. Niemand hat dich gefragt.",
+       "effects": {
+        "moneyLocal": -200,
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Beide Seiten hassen jetzt dich. Immerhin eine Einigung.",
+       "effects": {
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mitstreiten, aus Prinzip",
+     "outcomes": [
+      {
+       "text": "Du weißt nicht mehr, worum es ging, aber du hattest recht.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Kaffee und Gebäck holen",
+     "outcomes": [
+      {
+       "text": "Beim zweiten Cannolo ist das Dach beschlossen.",
+       "effects": {
+        "moneyLocal": -25,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "it_pranzo",
+   "title": "Sonntagsessen",
+   "emoji": "🍝",
+   "text": "Sonntagsessen bei der Familie. Du bist nach der Pasta satt. Es war die Vorspeise.",
+   "conditions": {
+    "minAge": 8,
+    "maxAge": 80,
+    "country": [
+     "IT"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Tapfer weiteressen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Nach dem vierten Gang erreichst du einen Zustand, den Mönche jahrelang suchen.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "health": -1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du schläfst am Tisch ein. Es gilt als Kompliment.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "health": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "„Ich kann nicht mehr“ sagen",
+     "outcomes": [
+      {
+       "text": "Stille. Drei Leute fragen, ob du krank bist. Jemand ruft den Arzt an, der auch am Tisch sitzt.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nach dem Rezept fragen",
+     "outcomes": [
+      {
+       "text": "„Mehl, bis es reicht.“ Nach drei Sonntagen weißt du, wann es reicht.",
+       "effects": {
+        "setFlags": [
+         "kann_kochen"
+        ],
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "it_gita",
+   "title": "Klassenfahrt nach Rom",
+   "emoji": "🚌",
+   "text": "Fünf Tage Rom mit der Klasse. Am zweiten Abend verlauft ihr euch zu sechst, und der letzte Bus fährt gerade ohne euch ab.",
+   "conditions": {
+    "minAge": 13,
+    "maxAge": 18,
+    "inSchool": true,
+    "country": [
+     "IT"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Zu Fuß durch die Nacht",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Um zwei Uhr sitzt ihr allein vor dem Pantheon. Keiner macht ein Foto, alle erinnern sich.",
+       "effects": {
+        "stats": {
+         "happiness": 8,
+         "fitness": 2
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Die Lehrerin wartet im Schlafanzug vor dem Hotel. Sie sagt nichts. Das ist schlimmer.",
+       "effects": {
+        "grades": -3,
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Sofort die Lehrerin anrufen",
+     "outcomes": [
+      {
+       "text": "Sie war selbst noch unterwegs und kommt mit Eis zurück.",
+       "effects": {
+        "grades": 2,
+        "stats": {
+         "happiness": 2,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Einen Taxifahrer überreden",
+     "outcomes": [
+      {
+       "text": "Sechs Leute, ein Kleinwagen, eine Stadtführung mit sehr eigenen Fakten.",
+       "effects": {
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "it_ferragosto",
+   "title": "Ferragosto",
+   "emoji": "⛱️",
+   "text": "15. August. Das ganze Land fährt ans Meer, und zwar auf derselben Straße wie du.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 70,
+    "country": [
+     "IT"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 9,
+   "choices": [
+    {
+     "label": "Im Stau ein Picknick veranstalten",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Zwölf Autos, ein Grill, eine Gitarre. Als es weitergeht, sind alle ein bisschen traurig.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Kein Schatten, nur noch warme Mayonnaise.",
+       "effects": {
+        "stats": {
+         "happiness": -2,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Umdrehen und in die Berge fahren",
+     "outcomes": [
+      {
+       "text": "22 Grad und kein Mensch. Du verrätst den Ort niemandem.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "fitness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Vor Ort einen Liegestuhl für {€70} mieten",
+     "outcomes": [
+      {
+       "text": "Reihe 14, Platz 9. Du siehst das Meer, wenn Platz 8 sich bückt.",
+       "effects": {
+        "moneyLocal": -70,
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es_gordo",
+   "title": "El Gordo",
+   "emoji": "🎟️",
+   "text": "Die ganze Firma kauft gemeinsam ein Los für die Weihnachtslotterie. Du hältst nichts von Lotterien. Alle anderen machen mit.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 67,
+    "hasJob": true,
+    "country": [
+     "ES"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Mitmachen, aus Angst, die einzige Person ohne Millionen zu sein",
+     "outcomes": [
+      {
+       "chance": 90,
+       "text": "Nichts. Aber ihr seid gemeinsam nicht reich, das verbindet.",
+       "effects": {
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": 1
+        }
+       }
+      },
+      {
+       "chance": 9,
+       "text": "Kleiner Gewinn: {€120} pro Kopf. Ihr esst davon sehr gut.",
+       "effects": {
+        "moneyLocal": 100,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Die Kinder singen eure Zahl. {€18000} für jeden. Im Büro bricht jemand einen Drucker aus Freude.",
+       "effects": {
+        "moneyLocal": 18000,
+        "stats": {
+         "happiness": 20
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nicht mitmachen",
+     "outcomes": [
+      {
+       "chance": 99,
+       "text": "Niemand gewinnt. Du sagst nichts, aber du lächelst sehr.",
+       "effects": {
+        "stats": {
+         "happiness": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Sie gewinnen. Alle. Außer dir. Montag bist du allein im Büro.",
+       "effects": {
+        "stats": {
+         "happiness": -15
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ein eigenes Los kaufen",
+     "outcomes": [
+      {
+       "chance": 24,
+       "text": "Niete, ganz für dich allein.",
+       "effects": {
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": -1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "{€420}! Du erzählst es erst im Februar.",
+       "effects": {
+        "moneyLocal": 400,
+        "stats": {
+         "happiness": 8
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es_uvas",
+   "title": "Zwölf Trauben",
+   "emoji": "🍇",
+   "text": "Silvester. Zu jedem der zwölf Glockenschläge muss eine Traube in den Mund, sonst bringt das Jahr Pech. Deine haben Kerne.",
+   "conditions": {
+    "minAge": 12,
+    "maxAge": 85,
+    "country": [
+     "ES"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Alle zwölf, egal wie",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Du siehst aus wie ein Hamster, aber ein glücklicher.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Bei Traube neun hustet dir jemand zwischen die Schulterblätter. Gerettet.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Vorher schälen und entkernen",
+     "outcomes": [
+      {
+       "text": "Profis erkennt man an der Vorbereitung. Oma nickt anerkennend.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Bei sechs aufhören und das halbe Glück nehmen",
+     "outcomes": [
+      {
+       "text": "Statistisch gesehen ein ordentliches Jahr.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es_reyes",
+   "title": "Die Heiligen Drei Könige",
+   "emoji": "🐪",
+   "text": "Am 5. Januar werfen die Könige beim Umzug Bonbons in die Menge. Du stehst ganz vorn, mit einem umgedrehten Regenschirm.",
+   "conditions": {
+    "minAge": 5,
+    "maxAge": 10,
+    "country": [
+     "ES"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Schirm hoch!",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Vier Kilo Bonbons. Dein Zahnarzt sieht dich im Traum.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Ein Karamell trifft dich an der Stirn. Vom König persönlich.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Dem König einen Brief geben",
+     "outcomes": [
+      {
+       "text": "Er liest ihn wirklich und zwinkert. Du überlegst, woher er die Schuhe deines Nachbarn hat.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Den Kleineren Bonbons abgeben",
+     "outcomes": [
+      {
+       "text": "Du hast weniger Bonbons und drei neue Bewunderer.",
+       "effects": {
+        "vars": {
+         "karma": 1
+        },
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "es_pueblo",
+   "title": "Sommerfest im Dorf",
+   "emoji": "🎆",
+   "text": "Im Dorf deiner Familie ist Fiesta. Das Programm beginnt um Mitternacht und endet „wenn die Kapelle nicht mehr kann“.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 75,
+    "country": [
+     "ES"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Durchhalten bis zum Schokoladenfrühstück",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Um sieben Uhr tunkst du Churros in Kakao, neben dem Bürgermeister und einer Tuba.",
+       "effects": {
+        "stats": {
+         "happiness": 8,
+         "health": -1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du schläfst auf einer Bank ein und wachst mit einer Schärpe auf.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "health": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Beim Riesenpaella-Kochen helfen",
+     "outcomes": [
+      {
+       "text": "Für 400 Leute. Du darfst umrühren, mit einem Ruder.",
+       "effects": {
+        "moneyLocal": -10,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Um eins ins Bett gehen",
+     "outcomes": [
+      {
+       "text": "Die Kapelle zieht um vier unter deinem Fenster vorbei. Zweimal.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nl_koningsdag",
+   "title": "Königstag",
+   "emoji": "👑",
+   "text": "27. April. Heute darf jeder ohne Genehmigung auf der Straße verkaufen, was er will. Du hast einen Teppich, orange Hosen und einen vollen Keller.",
+   "conditions": {
+    "minAge": 7,
+    "maxAge": 80,
+    "country": [
+     "NL"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Den Keller verkaufen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "{€90} eingenommen. Eine Lampe kaufst du abends von jemandem zurück.",
+       "effects": {
+        "moneyLocal": 90,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Nur der Teppich geht weg. Den brauchtest du eigentlich noch.",
+       "effects": {
+        "moneyLocal": 12,
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Eine sinnlose Attraktion anbieten",
+     "outcomes": [
+      {
+       "text": "„Rohe Eier an meinen Kopf werfen, drei Versuche.“ Die Schlange reicht bis zur Gracht.",
+       "effects": {
+        "moneyLocal": 45,
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nur treiben lassen, in Orange",
+     "outcomes": [
+      {
+       "text": "Du kommst mit einem Akkordeon nach Hause. Niemand in deinem Haushalt spielt Akkordeon.",
+       "effects": {
+        "moneyLocal": -25,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nl_fiets",
+   "title": "Fahrrad weg",
+   "emoji": "🚲",
+   "text": "Dein Fahrrad ist gestohlen. Es war das dritte in zwei Jahren. Am Bahnhof steht eins, das genauso aussieht, mit deinem Aufkleber.",
+   "conditions": {
+    "minAge": 14,
+    "maxAge": 80,
+    "country": [
+     "NL"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Zurückholen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Dein Schlüssel passt noch. Du fährst sehr schnell weg, mit sehr gutem Gewissen.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Es ist nicht deins. Es gibt den Aufkleber offenbar öfter. Das Gespräch wird lang.",
+       "effects": {
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zur Polizei gehen",
+     "outcomes": [
+      {
+       "text": "Der Beamte seufzt mitfühlend. Seins ist auch weg.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Das hässlichste Rad der Stadt kaufen",
+     "outcomes": [
+      {
+       "text": "Braun, quietschend, mit Plastikblumen. Es wird nie wieder gestohlen.",
+       "effects": {
+        "moneyLocal": -60,
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nl_kring",
+   "title": "Der Geburtstagskreis",
+   "emoji": "🪑",
+   "text": "Geburtstag bei Bekannten. Alle Stühle stehen im Kreis. Man gratuliert jedem einzeln, auch der Nachbarin, und dann gibt es ein Stück Kuchen. Eins.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 85,
+    "country": [
+     "NL"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Durchhalten und über das Wetter reden",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Nach zwei Stunden weißt du alles über die Umgehungsstraße.",
+       "effects": {
+        "stats": {
+         "happiness": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Dein Sitznachbar flüstert „Hilfe“. Ihr werdet Freunde.",
+       "effects": {
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ein zweites Stück Kuchen nehmen",
+     "outcomes": [
+      {
+       "text": "Es wird still. Jemand schreibt etwas auf. Der Kuchen war es wert.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Stühle umstellen",
+     "outcomes": [
+      {
+       "text": "Chaos, dann Musik, dann tanzt die Oma. Man lädt dich nie wieder ein oder immer.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nl_wandern",
+   "title": "Vier Abende wandern",
+   "emoji": "🥾",
+   "text": "Eine Woche lang läuft die halbe Stadt jeden Abend fünf Kilometer, singend, mit einer halben Zitrone und einem Pfefferminzbonbon darin.",
+   "conditions": {
+    "minAge": 6,
+    "maxAge": 12,
+    "inSchool": true,
+    "country": [
+     "NL"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Vorneweg laufen und singen",
+     "outcomes": [
+      {
+       "text": "Am letzten Abend bekommst du eine Medaille und elf Blumensträuße.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "fitness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Am zweiten Abend getragen werden wollen",
+     "outcomes": [
+      {
+       "text": "Papa trägt dich drei Kilometer. Er bekommt keine Medaille.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "fitness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Unterwegs mit Süßigkeiten handeln",
+     "outcomes": [
+      {
+       "text": "Am Freitag gehört dir der gesamte Pfefferminzmarkt.",
+       "effects": {
+        "moneyLocal": 8,
+        "stats": {
+         "happiness": 4,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl_wigilia",
+   "title": "Der freie Platz",
+   "emoji": "🕯️",
+   "text": "Heiligabend, zwölf Gerichte, und wie immer ist ein Platz für einen unerwarteten Gast gedeckt. Es klingelt.",
+   "conditions": {
+    "minAge": 8,
+    "maxAge": 85,
+    "country": [
+     "PL"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Aufmachen und hereinbitten",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Ein Lieferfahrer, der nur ein Paket abgeben wollte. Er bleibt bis zum Mohnkuchen.",
+       "effects": {
+        "vars": {
+         "karma": 1
+        },
+        "stats": {
+         "happiness": 7
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Der neue Nachbar von oben, allein in der Stadt. Er isst von allen zwölf Gerichten.",
+       "effects": {
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Erst durch den Spion schauen",
+     "outcomes": [
+      {
+       "text": "Onkel Marek, eingeladen und drei Stunden zu spät. Zählt er als unerwartet?",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "So tun, als wäre niemand da",
+     "outcomes": [
+      {
+       "text": "Zwölf Menschen halten die Luft an. Der Karpfen sieht dich an.",
+       "effects": {
+        "stats": {
+         "happiness": -4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl_studniowka",
+   "title": "Hundert Tage",
+   "emoji": "💃",
+   "text": "Rund hundert Tage vor dem Abitur eröffnet dein Jahrgang den Ball mit einer Polonaise. Du bist im ersten Paar gelandet.",
+   "conditions": {
+    "minAge": 17,
+    "maxAge": 19,
+    "inSchool": true,
+    "country": [
+     "PL"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Wochenlang üben",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "80 Leute folgen euch durch den Saal, und niemand stolpert. Gänsehaut.",
+       "effects": {
+        "moneyLocal": -120,
+        "stats": {
+         "happiness": 7,
+         "looks": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Ihr biegt falsch ab und führt 80 Leute in die Küche.",
+       "effects": {
+        "moneyLocal": -120,
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit etwas Rotem darunter, das bringt Glück",
+     "outcomes": [
+      {
+       "text": "Ob es an den roten Socken lag, weiß niemand. Die nächste Klausur läuft jedenfalls.",
+       "effects": {
+        "grades": 2,
+        "moneyLocal": -100,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Lieber die Musik übernehmen",
+     "outcomes": [
+      {
+       "text": "Um eins tanzt der Mathelehrer auf dem Tisch. Du hast das Video und seitdem gute Karten.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl_pilze",
+   "title": "In die Pilze",
+   "emoji": "🍄",
+   "text": "Sonntag, 5 Uhr früh, Nebel. Die halbe Verwandtschaft fährt in den Wald. Jeder hat eine geheime Stelle, und niemand verrät sie.",
+   "conditions": {
+    "minAge": 10,
+    "maxAge": 80,
+    "country": [
+     "PL"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Heimlich Tante Halina folgen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Steinpilze, so weit du siehst. Sie wusste, dass du da bist. „Jetzt gehörst du dazu.“",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Sie führt dich absichtlich zwei Stunden durch ein Moor.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "fitness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Alles sammeln, was schön aussieht",
+     "outcomes": [
+      {
+       "text": "Die Oma sortiert am Küchentisch 40 von 43 Pilzen aus. Sie bekreuzigt sich zweimal.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Im Auto weiterschlafen",
+     "outcomes": [
+      {
+       "text": "Du bekommst trotzdem Suppe. Und einen Blick.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "health": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl_imieniny",
+   "title": "Namenstag im Büro",
+   "emoji": "🎂",
+   "text": "Heute steht dein Name im Kalender. Im Büro erwarten alle, dass du Kuchen mitbringst. Du erfährst es um 8:55 Uhr.",
+   "conditions": {
+    "minAge": 22,
+    "maxAge": 66,
+    "hasJob": true,
+    "country": [
+     "PL"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Zum Konditor rennen",
+     "outcomes": [
+      {
+       "text": "Zwanzig Stück Käsekuchen, sechs Minuten Verspätung, null Beschwerden.",
+       "effects": {
+        "jobPerformance": 3,
+        "moneyLocal": -35,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Behaupten, du feierst nur Geburtstag",
+     "outcomes": [
+      {
+       "text": "Ein Raunen geht durch die Buchhaltung.",
+       "effects": {
+        "jobPerformance": -1,
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Deinen Namen für heute an einen Kollegen abtreten",
+     "outcomes": [
+      {
+       "text": "Er unterschreibt den ganzen Tag als du. Zwei Verträge müssen später korrigiert werden.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr_bayram",
+   "title": "Bayram-Runde",
+   "emoji": "🍬",
+   "text": "Am Bayram ziehst du durchs Haus, küsst Hände und bekommst Süßigkeiten und Geld. Im dritten Stock wohnt eine Dame, die gern lange erzählt.",
+   "conditions": {
+    "minAge": 6,
+    "maxAge": 12,
+    "country": [
+     "TR"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Überall klingeln, auch im dritten Stock",
+     "outcomes": [
+      {
+       "text": "Zwei Stunden Geschichten, dafür das größte Taschentuch mit dem größten Schein.",
+       "effects": {
+        "moneyLocal": 30,
+        "vars": {
+         "karma": 1
+        },
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Eine effiziente Route planen",
+     "outcomes": [
+      {
+       "text": "18 Wohnungen in 40 Minuten. Deine Cousins bitten dich um den Plan.",
+       "effects": {
+        "moneyLocal": 25,
+        "stats": {
+         "happiness": 4,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Alle Süßigkeiten sofort essen",
+     "outcomes": [
+      {
+       "text": "Dir ist drei Tage schlecht. Nächstes Jahr machst du es wieder.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "health": -2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr_dugun",
+   "title": "Gold auf der Hochzeit",
+   "emoji": "🪙",
+   "text": "Hochzeit mit 500 Gästen. Du stehst in der Schlange, um dem Brautpaar eine Goldmünze anzustecken. Vor dir ruft jemand laut durchs Mikrofon, wer wie viel gibt.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 75,
+    "country": [
+     "TR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Eine kleine Münze, wie geplant",
+     "outcomes": [
+      {
+       "text": "„Eine Viertelmünze von Familie … wie war der Name?“ Der Tanz danach macht alles wett.",
+       "effects": {
+        "moneyLocal": -90,
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Spontan die große Münze kaufen",
+     "outcomes": [
+      {
+       "text": "Applaus, Trommelwirbel, ein Onkel weint. Du isst bis Monatsende Bulgur.",
+       "effects": {
+        "moneyLocal": -350,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Statt Gold den Halay anführen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du schwenkst das Taschentuch, 80 Leute folgen. Niemand fragt mehr nach der Münze.",
+       "effects": {
+        "stats": {
+         "happiness": 7,
+         "fitness": 2
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du führst die Reihe in den Schokobrunnen.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "health": -2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr_cay",
+   "title": "Nur schnell einen Tee",
+   "emoji": "🍵",
+   "text": "Du willst im Laden nur eine Glühbirne kaufen. Der Besitzer zeigt auf einen Hocker: „Erst ein Tee.“",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 80,
+    "country": [
+     "TR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Hinsetzen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Vier Gläser später kennst du seine Kinder, seine Knie und das wahre Problem mit dem Verkehr.",
+       "effects": {
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Es wird dunkel. Jetzt merkst du, dass du die Glühbirne vergessen hast.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Freundlich ablehnen",
+     "outcomes": [
+      {
+       "text": "Er versteht das. Er schaut nur kurz auf den Hocker, auf dem du hättest sitzen können.",
+       "effects": {
+        "moneyLocal": -4,
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Backgammon um die Glühbirne spielen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Gewonnen! Er behauptet, die Würfel seien heute krank.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du zahlst drei Glühbirnen und bekommst eine.",
+       "effects": {
+        "moneyLocal": -12,
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tr_katze",
+   "title": "Die Katze gehört allen",
+   "emoji": "🐈",
+   "text": "Eine Straßenkatze ist in deinen Hausflur gezogen. Jede Wohnung nennt sie anders, und seit heute sitzt sie vor deiner Tür.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 75,
+    "country": [
+     "TR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 10,
+   "choices": [
+    {
+     "label": "Ein Schälchen hinstellen",
+     "outcomes": [
+      {
+       "text": "Damit bist du offiziell der Winterwohnsitz.",
+       "effects": {
+        "moneyLocal": -15,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Eine Hausversammlung zum Namen einberufen",
+     "outcomes": [
+      {
+       "text": "Nach zwei Stunden heißt sie „Müdür“, Direktor. Sie nimmt das Amt an.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ihr das Sofa überlassen",
+     "outcomes": [
+      {
+       "text": "Du schläfst jetzt auf der Kante. Dein Blutdruck war nie besser.",
+       "effects": {
+        "moneyLocal": -40,
+        "stats": {
+         "happiness": 6,
+         "health": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ca_schneesturm",
+   "title": "Eingeschneit",
+   "emoji": "🌨️",
+   "text": "60 Zentimeter über Nacht. Die Haustür geht nur noch einen Spalt auf. Beim Nachbarn schaut eine Hand aus dem Schnee und winkt.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 80,
+    "country": [
+     "CA"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Den Nachbarn ausgraben",
+     "outcomes": [
+      {
+       "text": "Er hatte nur eine Abkürzung zum Auto nehmen wollen. Es gibt heißen Ahornsirup auf Schnee.",
+       "effects": {
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 6,
+         "fitness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die ganze Straße freischaufeln",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Alle sagen „Sorry“, als hätten sie den Schnee bestellt.",
+       "effects": {
+        "vars": {
+         "karma": 1
+        },
+        "stats": {
+         "happiness": 4,
+         "fitness": 4
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Dein Rücken meldet sich bei Einfahrt Nummer vier ab.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "health": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zurück ins Bett",
+     "outcomes": [
+      {
+       "text": "Pfannkuchen, Decke, kein Empfang. Kanada hat gesprochen.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "health": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ca_elch",
+   "title": "Elch auf dem Highway",
+   "emoji": "🫎",
+   "text": "Ein Elch steht mitten auf der Straße. Er hat keine Eile. Hinter dir stauen sich zwanzig Autos.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 75,
+    "country": [
+     "CA"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 12,
+   "choices": [
+    {
+     "label": "Warten",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "50 Minuten. Jemand verteilt Donuts. Der Elch geht, als sie alle sind.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Zwei Stunden. Dann kommt der zweite Elch.",
+       "effects": {
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Hupen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Der Elch versteht das als Einladung. Die Motorhaube kostet {€700}.",
+       "effects": {
+        "moneyLocal": -700,
+        "stats": {
+         "happiness": -4
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Er sieht dich an, als hättest du in der Kirche gerülpst. Dann geht er.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Aus sicherer Entfernung fotografieren",
+     "outcomes": [
+      {
+       "text": "Dein Bild landet im Wetterbericht. Der Elch hatte die bessere Seite.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ca_hockey",
+   "title": "Eis im Garten",
+   "emoji": "🏒",
+   "text": "Dein Nachbar hat den Garten geflutet. Jetzt ist es ein Eishockeyfeld. Dem Team fehlt jemand im Tor, und die Polster bestehen aus Sofakissen.",
+   "conditions": {
+    "minAge": 8,
+    "maxAge": 16,
+    "country": [
+     "CA"
+    ]
+   },
+   "weight": 10,
+   "cooldown": 5,
+   "choices": [
+    {
+     "label": "Ins Tor stellen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du hältst alles. Auch einen Handschuh, einen Schal und den Hund.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "fitness": 3
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Der Puck findet die eine Stelle ohne Kissen.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "health": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Lieber stürmen",
+     "outcomes": [
+      {
+       "text": "Drei Tore, davon eins ins richtige.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "fitness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Schiedsrichter werden",
+     "outcomes": [
+      {
+       "text": "Du verhängst vier Strafzeiten gegen deinen Bruder oder jemanden, der so aussieht.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ca_cottage",
+   "title": "Wochenende im Cottage",
+   "emoji": "🛶",
+   "text": "Ein See, ein Steg, kein Internet. In der ersten Nacht kratzt etwas an der Mülltonne. Etwas Großes.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 75,
+    "country": [
+     "CA"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Mit Topf und Kochlöffel Lärm machen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Der Bär schaut beleidigt und geht. Du trommelst vorsichtshalber noch eine Stunde.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Es war ein Waschbär. Er hat den Topf mitgenommen.",
+       "effects": {
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Leise sein und zusehen",
+     "outcomes": [
+      {
+       "text": "Mutter und zwei Junge im Mondlicht. Sie öffnen die bärensichere Tonne in acht Sekunden.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Am Morgen einfach Kanu fahren",
+     "outcomes": [
+      {
+       "text": "Nebel, ein Seetaucher ruft, sonst nichts. Du willst nie wieder zurück.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "fitness": 2,
+         "health": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mx_quince",
+   "title": "Quinceañera",
+   "emoji": "👗",
+   "text": "Deine Cousine wird fünfzehn. 200 Gäste, ein Kleid wie eine Torte, und du sollst den Walzer in der Ehrengarde mittanzen.",
+   "conditions": {
+    "minAge": 14,
+    "maxAge": 18,
+    "country": [
+     "MX"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Jede Probe mitmachen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Der Walzer sitzt. Danach kommt der Überraschungstanz, und der sitzt noch besser.",
+       "effects": {
+        "stats": {
+         "happiness": 7,
+         "fitness": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Die Nebelmaschine war zu stark. Ihr tanzt nach Gehör.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Tanten beim Kochen unterstützen",
+     "outcomes": [
+      {
+       "text": "40 Kilo Mole. Du darfst zuerst probieren und dann noch neunmal.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Eine Rede halten",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Alle weinen, auch der DJ.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du verrätst versehentlich, wer damals die Vase zerbrochen hat.",
+       "effects": {
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mx_muertos",
+   "title": "Der Altar",
+   "emoji": "💀",
+   "text": "Zum Día de Muertos baut ihr einen Altar mit Kerzen, Tagetes und dem Lieblingsessen eurer Verstorbenen. Jemand hat die Tamales vom Altar gegessen.",
+   "conditions": {
+    "minAge": 8,
+    "maxAge": 85,
+    "country": [
+     "MX"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Zugeben, dass du es warst",
+     "outcomes": [
+      {
+       "text": "„Dann hat Opa heute gute Gesellschaft gehabt“, sagt deine Tante. Es gibt neue.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Neue machen und Geschichten erzählen",
+     "outcomes": [
+      {
+       "text": "Ihr lacht bis zwei Uhr nachts über Menschen, die lange fort sind. Sie waren selten so nah.",
+       "effects": {
+        "vars": {
+         "karma": 1
+        },
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Den Hund verdächtigen",
+     "outcomes": [
+      {
+       "text": "Der Hund wird freigesprochen. Er mag keine Rosinen.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mx_tanda",
+   "title": "Die Tanda",
+   "emoji": "💵",
+   "text": "Zehn Kollegen zahlen jede Woche in einen Topf, und reihum bekommt einer alles. Du hast Nummer zehn gezogen. Den Letzten.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 65,
+    "hasJob": true,
+    "country": [
+     "MX"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Mitmachen und vertrauen",
+     "outcomes": [
+      {
+       "chance": 4,
+       "text": "Nach zehn Wochen liegt der volle Umschlag da, plus Kuchen als Zinsen.",
+       "effects": {
+        "moneyLocal": 60,
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Nummer drei arbeitet plötzlich in einer anderen Stadt.",
+       "effects": {
+        "moneyLocal": -250,
+        "stats": {
+         "happiness": -6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Um einen früheren Platz verhandeln",
+     "outcomes": [
+      {
+       "text": "Du tauschst gegen vier Wochen Kaffeedienst. Ein faires Geschäft.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Kasse selbst führen",
+     "outcomes": [
+      {
+       "text": "Mit Tabelle, Quittungen und Stempel. Man nennt dich jetzt „die Bank“.",
+       "effects": {
+        "jobPerformance": 3,
+        "stats": {
+         "happiness": 4,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mx_sismo",
+   "title": "Die Erdbebenwarnung",
+   "emoji": "🚨",
+   "text": "Die Sirene heult. Alle gehen hinaus auf die Straße, ruhig und geübt. Du stehst im Handtuch da, mit Shampoo in den Haaren.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 85,
+    "country": [
+     "MX"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 9,
+   "choices": [
+    {
+     "label": "Haltung bewahren",
+     "outcomes": [
+      {
+       "text": "Eine Nachbarin reicht dir wortlos einen Mantel. Ihr grüßt euch seitdem anders.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Beim Zählen helfen, ob alle draußen sind",
+     "outcomes": [
+      {
+       "text": "Alle da, sogar der Papagei aus 4B. Es war nur ein leichtes Beben.",
+       "effects": {
+        "vars": {
+         "karma": 1
+        },
+        "stats": {
+         "happiness": 4,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Eine Notfalltasche für das nächste Mal packen",
+     "outcomes": [
+      {
+       "text": "Wasser, Lampe, Papiere. Und, aus Erfahrung, eine Hose.",
+       "effects": {
+        "moneyLocal": -40,
+        "stats": {
+         "happiness": 2,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "br_samba",
+   "title": "Sambaschule",
+   "emoji": "🥁",
+   "text": "Die Sambaschule in deinem Viertel sucht Leute für den Umzug. Du bekommst ein Kostüm mit 2 Meter Flügeln und genau eine Probe.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 65,
+    "country": [
+     "BR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Mitlaufen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "65 Minuten Trommeln im Bauch. Du weißt jetzt, wofür Beine da sind.",
+       "effects": {
+        "moneyLocal": -80,
+        "stats": {
+         "happiness": 9,
+         "fitness": 2
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Ein Flügel bleibt an einem Balkon hängen. Das Publikum hält es für Absicht.",
+       "effects": {
+        "moneyLocal": -80,
+        "stats": {
+         "happiness": 5,
+         "health": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Kostüme nähen helfen",
+     "outcomes": [
+      {
+       "text": "3.000 Pailletten später gehörst du zur Familie.",
+       "effects": {
+        "addPerson": {
+         "role": "freund",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Im Fernsehen schauen und Noten vergeben",
+     "outcomes": [
+      {
+       "text": "9,9 für die Trommler. Du bist streng, aber gerecht.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "br_junina",
+   "title": "Festa Junina",
+   "emoji": "🌽",
+   "text": "Schulfest mit Quadrille, Maiskuchen und Karohemden. In der gespielten Bauernhochzeit sollst du den Priester spielen.",
+   "conditions": {
+    "minAge": 6,
+    "maxAge": 14,
+    "inSchool": true,
+    "country": [
+     "BR"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Voll in der Rolle aufgehen",
+     "outcomes": [
+      {
+       "text": "Du hältst eine Predigt über Maiskuchen. Stehender Applaus.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit dem Brautvater tauschen",
+     "outcomes": [
+      {
+       "text": "Du darfst mit einem Plastikbesen drohen. Viel besser.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nur für den Maiskuchen da sein",
+     "outcomes": [
+      {
+       "text": "Sieben Stücke. Es gibt ein Foto.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "health": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "br_amigo",
+   "title": "Amigo Secreto",
+   "emoji": "🎁",
+   "text": "Wichteln im Büro. Beim Überreichen muss man die Person beschreiben, bis alle raten. Du hast deinen Chef gezogen.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 66,
+    "hasJob": true,
+    "country": [
+     "BR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Ihn ehrlich beschreiben",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "„Er schickt Sprachnachrichten von sieben Minuten.“ Alle rufen sofort seinen Namen. Er lacht am lautesten.",
+       "effects": {
+        "jobPerformance": 4,
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Alle erraten es sofort. Er nicht.",
+       "effects": {
+        "jobPerformance": -5,
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nur Nettes sagen",
+     "outcomes": [
+      {
+       "text": "Es dauert elf Minuten, bis jemand draufkommt.",
+       "effects": {
+        "jobPerformance": 2,
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Tauschen",
+     "outcomes": [
+      {
+       "text": "Du hast jetzt den Praktikanten. Er bekommt einen Kaktus und strahlt.",
+       "effects": {
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "br_varzea",
+   "title": "Fußball auf Asche",
+   "emoji": "⚽",
+   "text": "Sonntagsspiel im Viertel. Der Platz hat eine Laterne im Strafraum, und sie gilt als Mitspieler.",
+   "conditions": {
+    "minAge": 14,
+    "maxAge": 45,
+    "country": [
+     "BR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Mitspielen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Doppelpass mit der Laterne, Tor. Der Kommentator am Megafon verliert die Stimme.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "fitness": 3
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Zweikampf mit der Laterne verloren.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "fitness": 2,
+         "health": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Am Megafon kommentieren",
+     "outcomes": [
+      {
+       "text": "Dein „Goooool“ dauert 48 Sekunden. Im Viertel spricht man davon.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Grillspieße verkaufen",
+     "outcomes": [
+      {
+       "text": "Ausverkauft zur Halbzeit. Der Schiedsrichter war dein bester Kunde.",
+       "effects": {
+        "moneyLocal": 55,
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar_asado",
+   "title": "Der Asado",
+   "emoji": "🥩",
+   "text": "Sonntag, Asado. Der Grillmeister geht kurz hinein und drückt dir die Zange in die Hand. „Nichts anfassen.“ Es zischt verdächtig.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 80,
+    "country": [
+     "AR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Nichts anfassen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Er kommt zurück, prüft, nickt. Du hast den Test bestanden.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Das Fleisch ist Kohle. „Warum hast du nichts gemacht?“",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Das Fleisch umdrehen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Perfekt. Applaus für den Grillmeister, und er zeigt auf dich.",
+       "effects": {
+        "stats": {
+         "happiness": 7
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Zu früh. Du sitzt den Rest des Nachmittags bei den Salaten.",
+       "effects": {
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Einen vegetarischen Spieß dazulegen",
+     "outcomes": [
+      {
+       "text": "Eine Schweigeminute. Dann probieren alle heimlich.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "health": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar_precios",
+   "title": "Preise von gestern",
+   "emoji": "🏷️",
+   "text": "Im Supermarkt klebt jemand neue Preise über die alten. Er ist zwei Regale vor dir und kommt schnell voran.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 85,
+    "country": [
+     "AR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Den Wagen vollmachen, bevor er da ist",
+     "outcomes": [
+      {
+       "text": "Nudeln für neun Monate. In Küche und Bett.",
+       "effects": {
+        "moneyLocal": -120,
+        "stats": {
+         "happiness": 5,
+         "fitness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Rechnen, vergleichen, Rabatttag abwarten",
+     "outcomes": [
+      {
+       "text": "Mittwoch, Karte B, zweites Produkt zum halben Preis. Du könntest Zentralbanker werden.",
+       "effects": {
+        "moneyLocal": 40,
+        "stats": {
+         "happiness": 2,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ihm einen Mate anbieten, damit er langsamer klebt",
+     "outcomes": [
+      {
+       "text": "Ihr redet eine halbe Stunde. Der Käse bleibt so lange beim alten Preis.",
+       "effects": {
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar_egresados",
+   "title": "Abschlussreise nach Bariloche",
+   "emoji": "🎿",
+   "text": "Zehn Tage Abschlussreise mit der ganzen Stufe: Schnee, Schokolade und jede Nacht eine andere Disco. Geschlafen wird später.",
+   "conditions": {
+    "minAge": 17,
+    "maxAge": 18,
+    "inSchool": true,
+    "country": [
+     "AR"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Alles mitnehmen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Du kommst heiser zurück, mit 1.400 Fotos und einem fremden Pullover.",
+       "effects": {
+        "moneyLocal": -150,
+        "stats": {
+         "happiness": 9,
+         "health": -3
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Am fünften Tag Fieber. Das halbe Hotel bringt dir Schokolade.",
+       "effects": {
+        "moneyLocal": -150,
+        "stats": {
+         "happiness": 4,
+         "health": -5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Lieber auf den Berg statt in die Disco",
+     "outcomes": [
+      {
+       "text": "Sonnenaufgang über dem See, nur ihr vier.",
+       "effects": {
+        "moneyLocal": -150,
+        "stats": {
+         "happiness": 7,
+         "fitness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zu Hause bleiben und das Geld behalten",
+     "outcomes": [
+      {
+       "text": "Zehn Tage lang vibriert dein Handy.",
+       "effects": {
+        "moneyLocal": 100,
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar_mate",
+   "title": "Die Mate-Runde",
+   "emoji": "🧉",
+   "text": "Der Mate geht reihum. Du sagst höflich „Danke“, und plötzlich überspringt man dich. „Danke“ heißt: Ich möchte nichts mehr.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 80,
+    "country": [
+     "AR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 9,
+   "choices": [
+    {
+     "label": "Den Irrtum aufklären",
+     "outcomes": [
+      {
+       "text": "Großes Gelächter. Du bekommst drei hintereinander.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Schweigen und dursten",
+     "outcomes": [
+      {
+       "text": "40 Minuten. Der Mate zieht an dir vorbei wie ein Zug ohne Halt.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Anbieten, die nächste Runde zuzubereiten",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Wassertemperatur perfekt. Man rückt ein Stück für dich zusammen.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Das Wasser hat gekocht. Man verzeiht dir, aber langsam.",
+       "effects": {
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jp_letzterzug",
+   "title": "Letzter Zug",
+   "emoji": "🚃",
+   "text": "0:21 Uhr. Die Türen schließen genau vor deiner Nase. Der nächste Zug fährt um 5:03 Uhr.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 65,
+    "hasJob": true,
+    "country": [
+     "JP"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "In die Karaokebox",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Du singst vier Stunden allein. Der Automat gibt dir 94 Punkte.",
+       "effects": {
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": 6,
+         "health": -1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Nebenan ist noch jemand gestrandet. Ihr macht ein Duett draus.",
+       "effects": {
+        "moneyLocal": -20,
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ein Kapselhotel nehmen",
+     "outcomes": [
+      {
+       "text": "Schlafanzug, Zahnbürste, Stille. Besser als deine Wohnung.",
+       "effects": {
+        "moneyLocal": -35,
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zu Fuß nach Hause",
+     "outcomes": [
+      {
+       "text": "14 Kilometer und sechs Getränkeautomaten. Um fünf Uhr begrüßt dich die Zeitungsbotin.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "fitness": 3,
+         "health": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jp_hanami",
+   "title": "Platz unter der Kirschblüte",
+   "emoji": "🌸",
+   "text": "Die Abteilung will heute Abend unter den Kirschbäumen feiern. Du sollst den Platz freihalten. Seit 7 Uhr früh sitzt du allein auf einer blauen Plane.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 60,
+    "hasJob": true,
+    "country": [
+     "JP"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Durchhalten",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Um 18 Uhr kommen 20 Leute und verbeugen sich vor dir. Der beste Platz im Park.",
+       "effects": {
+        "jobPerformance": 5,
+        "stats": {
+         "happiness": 5,
+         "health": -1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Um 17:50 Uhr beginnt es zu regnen. Ihr feiert in einer Bahnunterführung.",
+       "effects": {
+        "jobPerformance": 2,
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Dich mit den Nachbarplanen verbünden",
+     "outcomes": [
+      {
+       "text": "Vier Firmen, eine große Plane, ein gemeinsamer Wachdienst. Jemand entwirft ein Logo.",
+       "effects": {
+        "jobPerformance": 3,
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Einen Doppelgänger aus Rucksack und Jacke bauen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Der Rucksack bekommt mehr Visitenkarten als du.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Als du zurückkommst, hat jemand deinem Doppelgänger ein Bier gegeben und den Platz genommen.",
+       "effects": {
+        "jobPerformance": -4,
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jp_sportfest",
+   "title": "Sportfest",
+   "emoji": "🎽",
+   "text": "Beim Sportfest der Schule stehst du im Finale der Menschenpyramide, ganz unten. Über dir warten vier Klassenkameraden.",
+   "conditions": {
+    "minAge": 6,
+    "maxAge": 15,
+    "inSchool": true,
+    "country": [
+     "JP"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Zähne zusammenbeißen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Drei Sekunden steht ihr. Es fühlt sich an wie drei Jahre Ruhm.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "fitness": 3
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Ihr kippt langsam und sehr höflich um.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Den Takt vorgeben",
+     "outcomes": [
+      {
+       "text": "„Eins, zwei!“ Plötzlich macht die ganze Tribüne mit.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Lieber beim Bento-Teil glänzen",
+     "outcomes": [
+      {
+       "text": "Mamas Oktopuswürstchen sind die inoffiziellen Sieger des Tages.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jp_muell",
+   "title": "Der Müllkalender",
+   "emoji": "♻️",
+   "text": "Dein Müllsack steht wieder vor deiner Tür, mit einem Zettel: „Falscher Tag. Und der Deckel gehört in eine andere Kategorie.“",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 80,
+    "country": [
+     "JP"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 9,
+   "choices": [
+    {
+     "label": "Den 30-seitigen Leitfaden studieren",
+     "outcomes": [
+      {
+       "text": "Du trennst jetzt in elf Kategorien. Eine davon ist „Sonstiges, Gefühl“.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Dich bei der Nachbarschaftsleiterin entschuldigen",
+     "outcomes": [
+      {
+       "text": "Sie zeigt dir alles persönlich, zwei Stunden lang, und schenkt dir Mandarinen.",
+       "effects": {
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nachts heimlich vor ein anderes Haus stellen",
+     "outcomes": [
+      {
+       "text": "Am Morgen steht er wieder da. Mit zwei Zetteln.",
+       "effects": {
+        "stats": {
+         "happiness": -4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr_suneung",
+   "title": "Das ganze Land ist leise",
+   "emoji": "🤫",
+   "text": "Heute ist die große Uni-Aufnahmeprüfung. Büros öffnen später, Flugzeuge warten während des Hörtests. Vor dir an der Ampel steht ein Schüler und weint: Er kommt zu spät.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 65,
+    "hasJob": true,
+    "country": [
+     "KR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 9,
+   "choices": [
+    {
+     "label": "Ihn hinfahren",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Zwei Polizeimotorräder machen euch den Weg frei. Er schafft es mit 40 Sekunden Vorsprung.",
+       "effects": {
+        "vars": {
+         "karma": 1
+        },
+        "stats": {
+         "happiness": 7
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Ihr rennt die letzten 800 Meter. Der Pförtner hält das Tor mit dem Fuß auf.",
+       "effects": {
+        "vars": {
+         "karma": 1
+        },
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Polizei rufen, die fährt heute Schüler",
+     "outcomes": [
+      {
+       "text": "In drei Minuten ist ein Streifenwagen da, mit heißer Schokolade.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ihm deinen Glücks-Reiskuchen schenken",
+     "outcomes": [
+      {
+       "text": "Klebrig heißt: Die Antworten bleiben hängen. Er rennt los und lacht.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr_chuseok",
+   "title": "Chuseok bei der Familie",
+   "emoji": "🥮",
+   "text": "Sieben Stunden Stau bis zur Familie von {partner}. Dort warten 300 Reiskuchen, die noch gefaltet werden müssen, und die Frage nach deinem Gehalt.",
+   "conditions": {
+    "minAge": 25,
+    "maxAge": 65,
+    "hasPartner": true,
+    "country": [
+     "KR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Reiskuchen falten, bis die Finger glühen",
+     "outcomes": [
+      {
+       "text": "Deine sehen aus wie kleine Kartoffeln. Die Schwiegermutter isst demonstrativ nur deine.",
+       "effects": {
+        "bondAll": {
+         "role": "partner",
+         "delta": 6
+        },
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Gehaltsfrage mit einer Gegenfrage beantworten",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "„Und was hat eigentlich die Eigentumswohnung gekostet?“ Ab da ist der Onkel dran.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Stille. Man hört die Reiskuchen dampfen.",
+       "effects": {
+        "bondAll": {
+         "role": "partner",
+         "delta": -3
+        },
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Alle zum Yutnori-Spielen überreden",
+     "outcomes": [
+      {
+       "text": "Die Großmutter betrügt meisterhaft. Niemand traut sich, etwas zu sagen.",
+       "effects": {
+        "bondAll": {
+         "role": "partner",
+         "delta": 4
+        },
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr_hagwon",
+   "title": "Um 22 Uhr noch Mathe",
+   "emoji": "📚",
+   "text": "Nach der Schule kommt die Lernschule. Es ist 21:40 Uhr, und auf dem Heimweg duftet ein Tteokbokki-Stand.",
+   "conditions": {
+    "minAge": 13,
+    "maxAge": 18,
+    "inSchool": true,
+    "country": [
+     "KR"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Noch eine Stunde weiterlernen",
+     "outcomes": [
+      {
+       "text": "Die Formel sitzt. Du träumst von Dreiecken.",
+       "effects": {
+        "grades": 5,
+        "stats": {
+         "happiness": -3,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit Freunden an den Stand",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Scharf, süß, zu heiß. Ihr lacht so laut, dass die Verkäuferin euch mehr gibt.",
+       "effects": {
+        "grades": -1,
+        "moneyLocal": -5,
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Zwischen zwei Bissen erklärt dir jemand die Ableitung. Jetzt verstehst du sie.",
+       "effects": {
+        "grades": 2,
+        "moneyLocal": -5,
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Den Eltern sagen, dass es zu viel wird",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Ihr einigt euch auf zwei freie Abende. Dein Vater sagt, er hätte sich das auch gewünscht.",
+       "effects": {
+        "grades": -2,
+        "stats": {
+         "happiness": 5,
+         "health": 2
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "„Nur noch dieses Jahr.“ Das hast du letztes Jahr auch gehört.",
+       "effects": {
+        "grades": 1,
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kr_lieferung",
+   "title": "Hähnchen am Fluss",
+   "emoji": "🍗",
+   "text": "Picknick am Fluss. Du bestellst Hähnchen auf die Wiese, dritter Baum links. 30 Leute neben euch haben dasselbe getan, am selben Baum.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 60,
+    "country": [
+     "KR"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Laut deinen Namen rufen",
+     "outcomes": [
+      {
+       "text": "Drei Leute mit deinem Namen kommen. Ihr teilt.",
+       "effects": {
+        "moneyLocal": -18,
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Einfach alles zusammenwerfen",
+     "outcomes": [
+      {
+       "text": "Elf Sorten Hähnchen, 30 neue Bekannte, ein Akustikkonzert.",
+       "effects": {
+        "moneyLocal": -18,
+        "addPerson": {
+         "role": "freund",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Dem Fahrer entgegenrennen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Er fährt Slalom, du auch. Ihr trefft euch in der Mitte wie im Film.",
+       "effects": {
+        "moneyLocal": -18,
+        "stats": {
+         "happiness": 4,
+         "fitness": 2
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du nimmst die falsche Tüte. Es ist Salat.",
+       "effects": {
+        "moneyLocal": -18
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cn_chunyun",
+   "title": "Heimreise zum Frühlingsfest",
+   "emoji": "🚄",
+   "text": "Hunderte Millionen Menschen fahren gleichzeitig nach Hause. Die Tickets waren nach neun Sekunden weg. Du hast einen Stehplatz, 19 Stunden.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 65,
+    "country": [
+     "CN"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 5,
+   "choices": [
+    {
+     "label": "Trotzdem fahren, mit Klapphocker",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Instantnudeln, Kartenspiele, Fremde, die dir Mandarinen geben. Am Bahnsteig steht die ganze Familie.",
+       "effects": {
+        "moneyLocal": -40,
+        "stats": {
+         "happiness": 7,
+         "health": -1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du schläfst im Stehen. Es geht wirklich.",
+       "effects": {
+        "moneyLocal": -40,
+        "stats": {
+         "happiness": 4,
+         "health": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit dem Motorrad durchfahren",
+     "outcomes": [
+      {
+       "text": "900 Kilometer im Konvoi. An jeder Tankstelle gibt es Ingwertee.",
+       "effects": {
+        "moneyLocal": -60,
+        "stats": {
+         "happiness": 6,
+         "fitness": 1,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Dieses Jahr nur per Video",
+     "outcomes": [
+      {
+       "text": "Sie stellen das Telefon auf einen Teller an deinen Platz.",
+       "effects": {
+        "stats": {
+         "happiness": -4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cn_hongbao",
+   "title": "Rote Umschläge im Chat",
+   "emoji": "🧧",
+   "text": "Neujahrsabend. Im Familienchat regnet es digitale rote Umschläge. Wer zuerst tippt, bekommt am meisten. Tante Li hat die schnellsten Daumen des Landes.",
+   "conditions": {
+    "minAge": 14,
+    "maxAge": 75,
+    "country": [
+     "CN"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 5,
+   "choices": [
+    {
+     "label": "Volle Konzentration",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Zweiter Platz im Familienranking. Tante Li schickt einen anerkennenden Sticker.",
+       "effects": {
+        "moneyLocal": 35,
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du bekommst den kleinsten Betrag des Abends. Er bringt angeblich Glück.",
+       "effects": {
+        "moneyLocal": 1,
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Selbst großzügig verteilen",
+     "outcomes": [
+      {
+       "text": "40 Verwandte bedanken sich in vier Sekunden. Drei davon kennst du nicht.",
+       "effects": {
+        "moneyLocal": -60,
+        "vars": {
+         "karma": 1
+        },
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Handy weg und Teigtaschen falten",
+     "outcomes": [
+      {
+       "text": "In einer steckt eine Münze. Du findest sie, mit einem Zahn.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cn_platz",
+   "title": "Tanz auf dem Platz",
+   "emoji": "💃",
+   "text": "Jeden Abend um sieben tanzen 40 Damen unter deinem Fenster, mit einer Box so groß wie ein Kühlschrank.",
+   "conditions": {
+    "minAge": 25,
+    "maxAge": 80,
+    "country": [
+     "CN"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Um leisere Musik bitten",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Sie sind sehr freundlich und drehen um genau einen Strich zurück.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Sie sind sehr freundlich und haben eine zweite Box.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mittanzen",
+     "outcomes": [
+      {
+       "text": "Nach zwei Wochen stehst du in der ersten Reihe. Dein Knie dankt es dir.",
+       "effects": {
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 7,
+         "fitness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zur selben Zeit selbst laut Klavier üben",
+     "outcomes": [
+      {
+       "text": "Sie hören zu, dann tanzen sie dazu. Ihr habt jetzt einen Auftritt.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cn_schultor",
+   "title": "Omas Lieferservice",
+   "emoji": "🚪",
+   "text": "Große Pause. Am Schultor steht deine Oma mit einem Thermobehälter, weil das Kantinenessen „nicht genug Seele“ hat. Alle schauen.",
+   "conditions": {
+    "minAge": 8,
+    "maxAge": 14,
+    "inSchool": true,
+    "country": [
+     "CN"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Stolz hingehen und teilen",
+     "outcomes": [
+      {
+       "text": "Geschmortes Schweinefleisch für acht. Ab morgen bringt sie zwei Behälter.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "So tun, als kennst du sie nicht",
+     "outcomes": [
+      {
+       "text": "Sie winkt weiter. Du schämst dich, und zwar nicht für sie.",
+       "effects": {
+        "stats": {
+         "happiness": -4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Sie dem Kantinenchef vorstellen",
+     "outcomes": [
+      {
+       "text": "Sie probiert, schweigt und krempelt die Ärmel hoch. Donnerstags kocht jetzt sie.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in_hochzeit",
+   "title": "Hochzeit im Monsun",
+   "emoji": "🌧️",
+   "text": "700 Gäste, drei Tage Programm, und der Bräutigam soll auf einem Pferd kommen. Es regnet seit dem Morgen, und das Pferd hat andere Pläne.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 75,
+    "country": [
+     "IN"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Das Pferd überreden",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Mit zwei Kilo Karotten. Der Einzug ist langsam, nass und großartig.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Das Pferd nimmt die Karotten und geht in die andere Richtung.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Einen Traktor organisieren",
+     "outcomes": [
+      {
+       "text": "Mit Blumen und Lichterketten. Zwei weitere Bräutigame fragen nach der Nummer.",
+       "effects": {
+        "moneyLocal": -30,
+        "stats": {
+         "happiness": 8,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Im Regen weitertanzen",
+     "outcomes": [
+      {
+       "text": "Die Kapelle spielt bis zu den Knöcheln im Wasser. Niemand will gehen.",
+       "effects": {
+        "stats": {
+         "happiness": 7,
+         "fitness": 2,
+         "health": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in_cricket",
+   "title": "Cricket in der Gasse",
+   "emoji": "🏏",
+   "text": "Gassencricket. Die Regeln: Trifft der Ball Frau Raos Fenster, ist man raus und muss klingeln. Du schlägst. Es klirrt.",
+   "conditions": {
+    "minAge": 8,
+    "maxAge": 16,
+    "country": [
+     "IN"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Klingeln und dich entschuldigen",
+     "outcomes": [
+      {
+       "text": "Sie gibt dir den Ball zurück. Und einen Tipp zur Schlaghaltung: Sie hat früher selbst gespielt.",
+       "effects": {
+        "vars": {
+         "karma": 1
+        },
+        "moneyLocal": -10,
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Weglaufen",
+     "outcomes": [
+      {
+       "text": "Alle rennen. Der Ball liegt noch dort. Es war der einzige.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "fitness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Einen regelkonformen Sechser reklamieren",
+     "outcomes": [
+      {
+       "text": "Nach 30 Minuten Verhandlung bekommst du die Punkte. Und die Rechnung.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in_tante",
+   "title": "Die Frage der Tanten",
+   "emoji": "💍",
+   "text": "Familienfeier. Drei Tanten umzingeln dich: Wann geht es denn nun weiter mit deinem Leben? Eine hat Fotos dabei.",
+   "conditions": {
+    "minAge": 22,
+    "maxAge": 38,
+    "country": [
+     "IN"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Höflich lächeln und Süßigkeiten essen",
+     "outcomes": [
+      {
+       "text": "Neun Gulab Jamun. Mit vollem Mund kann man nichts versprechen.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zurückfragen",
+     "outcomes": [
+      {
+       "text": "„Und wann lernst du endlich schwimmen, Tante?“ Sie meldet sich am Montag an.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit deiner Oma eine Allianz bilden",
+     "outcomes": [
+      {
+       "text": "Ein Blick von ihr, und die Fotos verschwinden in der Handtasche.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in_diwali",
+   "title": "Diwali",
+   "emoji": "🪔",
+   "text": "Das ganze Haus wird geputzt, dann kommen Lichter, Farben und Süßigkeiten. Vor der Tür hast du drei Stunden an einem Muster aus Farbpulver gearbeitet. Ein Rollerfahrer biegt ein.",
+   "conditions": {
+    "minAge": 8,
+    "maxAge": 85,
+    "country": [
+     "IN"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 5,
+   "choices": [
+    {
+     "label": "Dich davorwerfen",
+     "outcomes": [
+      {
+       "text": "Er bremst. Das Muster lebt. Er bekommt zum Dank Laddus.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Reifenspur einarbeiten",
+     "outcomes": [
+      {
+       "text": "Es gewinnt den Wettbewerb der Straße, Kategorie Moderne.",
+       "effects": {
+        "stats": {
+         "happiness": 7,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Drinnen Lichter anzünden und tief durchatmen",
+     "outcomes": [
+      {
+       "text": "60 kleine Flammen. Die Welt darf draußen kurz warten.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "health": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ae_iftar",
+   "title": "Einladung zum Iftar",
+   "emoji": "🌙",
+   "text": "Im Ramadan lädt dich eine Familie aus dem Haus zum Fastenbrechen ein. Du kommst mit leeren Händen und stehst vor einem Tisch für vierzig.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 80,
+    "country": [
+     "AE"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Schnell noch Datteln besorgen",
+     "outcomes": [
+      {
+       "text": "Du kommst außer Atem an, genau zum Ruf. Alle rücken zusammen.",
+       "effects": {
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "In der Küche mithelfen",
+     "outcomes": [
+      {
+       "text": "Du trägst 40 Teller Linsensuppe und verschüttest nur eine Geschichte.",
+       "effects": {
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zuhören und essen",
+     "outcomes": [
+      {
+       "text": "Bis ein Uhr nachts hörst du, wie die Stadt aussah, als sie noch ein Dorf war.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 1,
+         "health": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ae_sandsturm",
+   "title": "Sandsturm",
+   "emoji": "🌪️",
+   "text": "Der Himmel ist orange. Du hast das Auto heute Morgen gewaschen und das Schlafzimmerfenster offen gelassen.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 70,
+    "country": [
+     "AE"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Nach Hause rasen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Zu spät. Du besitzt jetzt eine Düne mit Bettdecke.",
+       "effects": {
+        "stats": {
+         "happiness": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Geblitzt, bei zwei Metern Sicht. Das Foto zeigt nur Orange.",
+       "effects": {
+        "moneyLocal": -120,
+        "stats": {
+         "happiness": -3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Im Einkaufszentrum abwarten",
+     "outcomes": [
+      {
+       "text": "Du fährst in der Halle Ski, während draußen die Wüste vorbeifliegt.",
+       "effects": {
+        "moneyLocal": -45,
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Im Büro bleiben und den Sturm fotografieren",
+     "outcomes": [
+      {
+       "text": "Dein Bild von den Türmen im Sand geht durch alle Gruppenchats.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ae_wueste",
+   "title": "Festgefahren",
+   "emoji": "🏜️",
+   "text": "Campingausflug in die Dünen. Nach zehn Minuten steckt das Auto bis zu den Türen im Sand. Am Horizont erscheint ein Kamel und bleibt stehen, um zuzusehen.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 65,
+    "country": [
+     "AE"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 8,
+   "choices": [
+    {
+     "label": "Luft aus den Reifen lassen und graben",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Nach einer Stunde seid ihr frei. Das Kamel geht enttäuscht.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "fitness": 2,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Nach drei Stunden kommt der Abschleppwagen. Und steckt fest.",
+       "effects": {
+        "moneyLocal": -150,
+        "stats": {
+         "happiness": 2,
+         "fitness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Einfach hier das Lager aufbauen",
+     "outcomes": [
+      {
+       "text": "So viele Sterne, dass niemand mehr aufs Handy schaut. Am Morgen hilft ein Beduine mit einem Seil.",
+       "effects": {
+        "stats": {
+         "happiness": 8
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Das Kamel um Rat fragen",
+     "outcomes": [
+      {
+       "text": "Es kaut lange und geht dann zur festen Piste, 40 Meter weiter.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ae_nationen",
+   "title": "Tag der Nationen",
+   "emoji": "🌍",
+   "text": "In deiner Klasse sitzen Kinder aus 19 Ländern. Zum Schulfest soll jeder ein Gericht von zu Hause mitbringen.",
+   "conditions": {
+    "minAge": 7,
+    "maxAge": 16,
+    "inSchool": true,
+    "country": [
+     "AE"
+    ]
+   },
+   "weight": 10,
+   "cooldown": 5,
+   "choices": [
+    {
+     "label": "Mit der Familie kochen",
+     "outcomes": [
+      {
+       "text": "Dein Topf ist als Erster leer. Drei Eltern wollen das Rezept.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Alles probieren, Land für Land",
+     "outcomes": [
+      {
+       "text": "19 Länder in 90 Minuten. Erdkunde war noch nie so scharf.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 2,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Einen Tauschmarkt für Pausenbrote gründen",
+     "outcomes": [
+      {
+       "text": "Ein Samosa sind jetzt zwei Käsebrote. Der Kurs schwankt täglich.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "za_loadshedding",
+   "title": "Strom weg",
+   "emoji": "🕯️",
+   "text": "Videogespräch mit einem wichtigen Kunden. In drei Minuten ist laut Plan in deinem Viertel Stromabschaltung.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 65,
+    "country": [
+     "ZA"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Sehr schnell sprechen",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Du sagst alles in 170 Sekunden. Der Kunde nennt es „erfrischend“.",
+       "effects": {
+        "jobPerformance": 3,
+        "stats": {
+         "happiness": 4
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Das letzte Bild von dir bleibt stehen, mit offenem Mund. Zwei Stunden lang.",
+       "effects": {
+        "jobPerformance": -2,
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ins Café mit Generator rennen",
+     "outcomes": [
+      {
+       "text": "Dort sitzt schon die halbe Straße, jeder in einem anderen Meeting.",
+       "effects": {
+        "moneyLocal": -8,
+        "jobPerformance": 2,
+        "stats": {
+         "happiness": 4,
+         "fitness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Kerzen an und den Nachbarn zum Grillen holen",
+     "outcomes": [
+      {
+       "text": "Das Fleisch musste eh weg. Der Kunde bekommt morgen ein Foto.",
+       "effects": {
+        "moneyLocal": -20,
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "za_braai",
+   "title": "Braai-Regeln",
+   "emoji": "🔥",
+   "text": "Beim Braai steht genau eine Person am Feuer. Es ist nicht deins, aber du siehst, dass die Kohle noch nicht so weit ist.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 80,
+    "country": [
+     "ZA"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Nichts sagen",
+     "outcomes": [
+      {
+       "text": "Es wird 21 Uhr. Das Essen ist großartig. Du sagst es ihm auch.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Einen Hinweis als Frage verpacken",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "„Machst du das extra so?“ Er nickt langsam und wartet zehn Minuten länger.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "„Willst du es machen?“ Die ganze Terrasse verstummt.",
+       "effects": {
+        "stats": {
+         "happiness": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Dich um den Pap und die Salate kümmern",
+     "outcomes": [
+      {
+       "text": "Vier Leute flüstern dir zu, dass dein Chakalaka das Beste am Abend war.",
+       "effects": {
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "za_pavian",
+   "title": "Der Pavian",
+   "emoji": "🐒",
+   "text": "Ausflug an die Küste. Du drehst dich eine Sekunde um, und ein Pavian sitzt auf dem Fahrersitz deines Autos. Er hat dein Sandwich.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 75,
+    "country": [
+     "ZA"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 10,
+   "choices": [
+    {
+     "label": "Das Sandwich aufgeben",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Er isst, prüft den Spiegel und steigt aus. Er lässt sogar die Rinde da.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Er nimmt auch deine Sonnenbrille. Sie steht ihm.",
+       "effects": {
+        "moneyLocal": -60,
+        "stats": {
+         "happiness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Ranger rufen",
+     "outcomes": [
+      {
+       "text": "„Ach, das ist Kevin.“ Sie haben eine Akte über ihn.",
+       "effects": {
+        "stats": {
+         "happiness": 4,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Hupen",
+     "outcomes": [
+      {
+       "text": "Er erschrickt kurz. Dann hupt er zurück, 20 Minuten lang.",
+       "effects": {
+        "moneyLocal": -90,
+        "stats": {
+         "happiness": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "za_matric",
+   "title": "Matric Dance",
+   "emoji": "🎓",
+   "text": "Zum Abschlussball fährt man hier nicht einfach vor. Man wird angekündigt. Deine Nachbarn haben schon Stühle auf den Gehweg gestellt.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 18,
+    "inSchool": true,
+    "country": [
+     "ZA"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "In Onkel Thembas altem Cabrio",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Die ganze Straße jubelt. Der Motor geht erst nach dem letzten Foto aus.",
+       "effects": {
+        "moneyLocal": -60,
+        "stats": {
+         "happiness": 8,
+         "looks": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Der Motor geht vor dem ersten Foto aus. 30 Leute schieben euch hin.",
+       "effects": {
+        "moneyLocal": -60,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Zu Fuß, mit Trommlern",
+     "outcomes": [
+      {
+       "text": "Man hört euch drei Straßen vorher. So einen Einzug gab es noch nie.",
+       "effects": {
+        "stats": {
+         "happiness": 8,
+         "fitness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Leise durch den Hintereingang",
+     "outcomes": [
+      {
+       "text": "Dort steht schon die halbe Klasse. Es wird die bessere Party.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ng_hochzeit",
+   "title": "600 Gäste",
+   "emoji": "💵",
+   "text": "Hochzeit am Samstag. Alle Gäste der Familie tragen denselben Stoff, und deiner ist noch beim Schneider. Er sagt seit Mittwoch: „Ich bin unterwegs.“",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 80,
+    "country": [
+     "NG"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Beim Schneider auf dem Stuhl warten",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Fertig um 13:58 Uhr. Du siehst umwerfend aus und kommst trotzdem vor der Braut an.",
+       "effects": {
+        "moneyLocal": -50,
+        "stats": {
+         "happiness": 6,
+         "looks": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Ein Ärmel ist kürzer. Du erklärst es zur Mode, und zwei Leute machen es nach.",
+       "effects": {
+        "moneyLocal": -50,
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Etwas anderes anziehen und umso mehr tanzen",
+     "outcomes": [
+      {
+       "text": "Du lässt Geldscheine über das Brautpaar regnen. Niemand schaut mehr auf den Stoff.",
+       "effects": {
+        "moneyLocal": -40,
+        "stats": {
+         "happiness": 6,
+         "fitness": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Nur zum Jollof-Reis kommen",
+     "outcomes": [
+      {
+       "text": "Drei Teller. Beim vierten erkennt dich die Brautmutter.",
+       "effects": {
+        "stats": {
+         "happiness": 5,
+         "health": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ng_generator",
+   "title": "Der Generator",
+   "emoji": "🔌",
+   "text": "Finale im Fernsehen, 1:1, 88. Minute. Der Strom fällt aus. Im Generator ist kein Tropfen mehr, und das ganze Haus steht in deinem Wohnzimmer.",
+   "conditions": {
+    "minAge": 20,
+    "maxAge": 75,
+    "country": [
+     "NG"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 7,
+   "choices": [
+    {
+     "label": "Zur Tankstelle sprinten",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Verlängerung! Du kommst mit dem Kanister zurück wie mit einem Pokal.",
+       "effects": {
+        "moneyLocal": -15,
+        "stats": {
+         "happiness": 6,
+         "fitness": 2
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Du hörst das Tor auf der Straße, aus 40 Radios.",
+       "effects": {
+        "moneyLocal": -15,
+        "stats": {
+         "happiness": -1,
+         "fitness": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Radio an, Autobatterie dran",
+     "outcomes": [
+      {
+       "text": "25 Leute um ein kleines Radio. So laut war Fußball noch nie.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Das Spiel selbst zu Ende kommentieren",
+     "outcomes": [
+      {
+       "text": "Bei dir gewinnt ihr 5:1. Das echte Ergebnis will später niemand wissen.",
+       "effects": {
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ng_stau",
+   "title": "Go-Slow",
+   "emoji": "🚐",
+   "text": "Vier Stunden Stau. Zwischen den Autos kannst du Wasser, Bücher, Ladekabel und einen Welpen kaufen.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 65,
+    "hasJob": true,
+    "country": [
+     "NG"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Ein Buch kaufen",
+     "outcomes": [
+      {
+       "text": "„Reich in 30 Tagen“. Das einzig Reiche daran ist der Verkäufer. Aber gut geschrieben.",
+       "effects": {
+        "moneyLocal": -6,
+        "stats": {
+         "happiness": 3,
+         "smarts": 2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Aussteigen und zu Fuß gehen",
+     "outcomes": [
+      {
+       "text": "Du überholst 600 Autos und deinen Chef.",
+       "effects": {
+        "jobPerformance": 2,
+        "stats": {
+         "happiness": 4,
+         "fitness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Selbst etwas verkaufen: deine Zeit",
+     "outcomes": [
+      {
+       "text": "Du füllst im Stau Formulare für andere aus. {€45} bis zur Brücke.",
+       "effects": {
+        "moneyLocal": 45,
+        "stats": {
+         "happiness": 6,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ng_sporttag",
+   "title": "Sporttag der Häuser",
+   "emoji": "🏃",
+   "text": "Die Schule ist in Farben geteilt: Rot, Blau, Gelb, Grün. Dein Haus hat seit sechs Jahren nicht gewonnen, und du bist die Schlussperson in der Staffel.",
+   "conditions": {
+    "minAge": 7,
+    "maxAge": 16,
+    "inSchool": true,
+    "country": [
+     "NG"
+    ]
+   },
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {
+     "label": "Alles geben",
+     "outcomes": [
+      {
+       "chance": 1,
+       "text": "Auf den letzten Metern. Man trägt dich über den Platz, bis jemand müde wird.",
+       "effects": {
+        "stats": {
+         "happiness": 8,
+         "fitness": 3
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Zweiter, um eine Handbreit. Dein Haus feiert, als hättet ihr gewonnen.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "fitness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit der langsamsten Person tauschen",
+     "outcomes": [
+      {
+       "text": "Sie läuft das Rennen ihres Lebens. Letzter Platz, größter Applaus.",
+       "effects": {
+        "vars": {
+         "karma": 1
+        },
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Die Marschkapelle anführen",
+     "outcomes": [
+      {
+       "text": "Der Stab fliegt hoch, dreht sich und kommt sogar zurück.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "looks": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "au_elster",
+   "title": "Elsternzeit",
+   "emoji": "🐦",
+   "text": "Frühling. Auf deinem Weg wohnt eine Elster, die Menschen angreift. Sie erkennt Gesichter. Deins kennt sie.",
+   "conditions": {
+    "minAge": 10,
+    "maxAge": 80,
+    "country": [
+     "AU"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Kabelbinder an den Helm",
+     "outcomes": [
+      {
+       "text": "Du siehst aus wie ein Igel im Krieg. Sie greift trotzdem an, aber mit Respekt.",
+       "effects": {
+        "stats": {
+         "happiness": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Mit Futter Frieden schließen",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Nach drei Wochen singt sie, wenn du kommst. Sie greift jetzt deinen Nachbarn an.",
+       "effects": {
+        "stats": {
+         "happiness": 6,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Sie nimmt das Futter und dein Ohrläppchen.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "health": -1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Einen Umweg von zwei Kilometern nehmen",
+     "outcomes": [
+      {
+       "text": "Dort wohnt ihre Schwester.",
+       "effects": {
+        "stats": {
+         "happiness": 1,
+         "fitness": 2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "au_weihnachten",
+   "title": "Weihnachten bei 38 Grad",
+   "emoji": "🎄",
+   "text": "Weihnachten am Strand. Der Weihnachtsmann kommt auf einem Rettungsboot, und dem Braten geht es genau wie dir.",
+   "conditions": {
+    "minAge": 6,
+    "maxAge": 85,
+    "country": [
+     "AU"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Garnelen statt Braten",
+     "outcomes": [
+      {
+       "text": "Barfuß, Papierkrone, Sand im Pudding. So muss das.",
+       "effects": {
+        "moneyLocal": -40,
+        "stats": {
+         "happiness": 7
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Strandcricket mit der ganzen Familie",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Opa wird nach 40 Minuten für aus erklärt. Er bestreitet es bis Neujahr.",
+       "effects": {
+        "stats": {
+         "happiness": 7,
+         "fitness": 2
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Sonnenbrand in Form eines Schlägers.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "health": -2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Den Braten durchziehen, mit Soße",
+     "outcomes": [
+      {
+       "text": "Um drei Uhr liegen elf Menschen unter einem Ventilator. Niemand spricht.",
+       "effects": {
+        "stats": {
+         "happiness": 2,
+         "health": -1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "au_spinne",
+   "title": "Die Mitbewohnerin",
+   "emoji": "🕷️",
+   "text": "Hinter der Sonnenblende im Auto sitzt eine Riesenkrabbenspinne, so groß wie deine Hand. Du fährst gerade.",
+   "conditions": {
+    "minAge": 16,
+    "maxAge": 80,
+    "country": [
+     "AU"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 9,
+   "choices": [
+    {
+     "label": "Ruhig rechts ranfahren",
+     "outcomes": [
+      {
+       "chance": 2,
+       "text": "Du öffnest alle Türen und wartest. Sie auch. Nach einer Stunde geht sie.",
+       "effects": {
+        "stats": {
+         "happiness": 3,
+         "smarts": 1
+        }
+       }
+      },
+      {
+       "chance": 1,
+       "text": "Eine Frau hält an, nimmt sie mit der Hand und sagt „Schönen Tag noch“.",
+       "effects": {
+        "stats": {
+         "happiness": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Ihr einen Namen geben",
+     "outcomes": [
+      {
+       "text": "Sheila fährt jetzt mit. Das Auto wird nie gestohlen.",
+       "effects": {
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Schreien",
+     "outcomes": [
+      {
+       "text": "Der Briefkasten kostet {€350}. Der Spinne geht es gut.",
+       "effects": {
+        "moneyLocal": -350,
+        "stats": {
+         "happiness": -2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "au_wahlwurst",
+   "title": "Demokratiewurst",
+   "emoji": "🌭",
+   "text": "Wahlsamstag. Vor dem Wahllokal in der Schule grillt der Elternrat Würstchen. Die Schlange dafür ist länger als die zur Urne.",
+   "conditions": {
+    "minAge": 18,
+    "maxAge": 85,
+    "country": [
+     "AU"
+    ]
+   },
+   "weight": 4,
+   "cooldown": 6,
+   "choices": [
+    {
+     "label": "Erst wählen, dann Wurst",
+     "outcomes": [
+      {
+       "text": "Pflicht erfüllt, Zwiebeln drauf.",
+       "effects": {
+        "moneyLocal": -4,
+        "stats": {
+         "happiness": 4,
+         "smarts": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Erst Wurst, dann wählen",
+     "outcomes": [
+      {
+       "text": "Auf deinem Stimmzettel ist ein Soßenfleck. Er zählt trotzdem.",
+       "effects": {
+        "moneyLocal": -4,
+        "stats": {
+         "happiness": 5
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Am Grill aushelfen",
+     "outcomes": [
+      {
+       "text": "640 Würstchen. Das Schuldach ist finanziert, und beide Parteien haben Senf auf dem Hemd.",
+       "effects": {
+        "vars": {
+         "karma": 1
+        },
+        "addPerson": {
+         "role": "bekannt",
+         "origin": "nachbarschaft",
+         "ageRange": [
+          -10,
+          15
+         ]
+        },
+        "stats": {
+         "happiness": 6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

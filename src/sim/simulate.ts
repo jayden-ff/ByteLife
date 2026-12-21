@@ -486,7 +486,10 @@ export interface Report {
 
 export function runSimulation(n: number, catalog: EventCatalog, content: LifeContent, policy: Policy = 'aktiv', firstSeed = 1): Report {
   const lives = Array.from({ length: n }, (_, i) => playLife(firstSeed + i, catalog, content, policy).stats);
-  const seen = new Set(lives.flatMap((l) => l.events));
+  // Die Leben beginnen in Deutschland: Ereignisse anderer Länder zählen bei der Abdeckung nicht mit.
+  const local = catalog.list.filter((e) => ((e.conditions as { country?: string[] } | undefined)?.country ?? ['DE']).includes('DE')).map((e) => e.id);
+  const lived = new Set(lives.flatMap((l) => l.events));
+  const seen = new Set(local.filter((id) => lived.has(id)));
   const ages = lives.map((l) => l.age);
   return {
     n,
@@ -505,8 +508,8 @@ export function runSimulation(n: number, catalog: EventCatalog, content: LifeCon
     unemployedYearsMean: lives.reduce((a, l) => a + l.unemployedYears, 0) / n,
     prison: share(lives.map((l) => l.prison)),
     eventsSeen: seen.size,
-    eventsTotal: catalog.list.length,
-    neverSeen: catalog.list.map((e) => e.id).filter((id) => !seen.has(id)),
+    eventsTotal: local.length,
+    neverSeen: local.filter((id) => !seen.has(id)),
     founders: share(lives.map((l) => l.founded)),
     founderBankrupt: share(lives.filter((l) => l.founded).map((l) => l.bankrupt)),
     founderNetWorthP50: quantile(lives.filter((l) => l.founded).map((l) => l.netWorth), 0.5),
