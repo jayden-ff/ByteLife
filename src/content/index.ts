@@ -12,6 +12,7 @@ import chainEventsRaw from './de/events-chains.json';
 import germanyEventsRaw from './de/events-germany.json';
 import worldEventsRaw from './de/events-world.json';
 import lawEventsRaw from './de/events-law.json';
+import weltlageEventsRaw from './de/events-weltlage.json';
 import jobsRaw from './de/jobs.json';
 import educationRaw from './de/education.json';
 import namesRaw from './de/names.json';
@@ -41,6 +42,7 @@ const chainEvents = localize(chainEventsRaw);
 const germanyEvents = localize(germanyEventsRaw);
 const worldEvents = localize(worldEventsRaw);
 const lawEvents = localize(lawEventsRaw);
+const weltlageEvents = localize(weltlageEventsRaw);
 const jobs = localize(jobsRaw);
 const education = localize(educationRaw);
 const names = namesRaw;
@@ -81,6 +83,6 @@ export const lifeContent: LifeContent = {
 };
 
 /** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */
-export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events, ...miscEvents.events, ...socialEvents.events, ...dynastyEvents.events, ...crimeEvents.events, ...sportEvents.events, ...militaryEvents.events, ...chainEvents.events, ...germanyEvents.events, ...worldEvents.events, ...lawEvents.events];
+export const allEvents: unknown[] = [...events.events, ...jobEvents.events, ...peopleEvents.events, ...miscEvents.events, ...socialEvents.events, ...dynastyEvents.events, ...crimeEvents.events, ...sportEvents.events, ...militaryEvents.events, ...chainEvents.events, ...germanyEvents.events, ...worldEvents.events, ...lawEvents.events, ...weltlageEvents.events];
 
 export const catalog = createLifeCatalog(allEvents, lifeContent);

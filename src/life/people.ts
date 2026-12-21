@@ -1,7 +1,7 @@
 import { clampStat, deathChance, type GameState, type Rng } from '../core';
 import { canWork, jobDef, makeJobOffer, type JobOfferData } from './career';
 import { openScene } from './scenes';
-import { advisorTier, book, registerContactBonus, registerHouseholdCost } from './hooks';
+import { advisorTier, book, registerContactBonus, registerHouseholdCost, travelBlock } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
@@ -501,7 +501,7 @@ export function interactionsFor(state: GameState, p: Person): Interaction[] {
   if (age >= 4 && pAge >= 4) list.push({ id: 'reden', label: tr`Gespräch`, emoji: '💬' });
   if (age >= 10) list.push({ id: 'geschenk', label: tr`Geschenk`, emoji: '🎁', cost: world.localPrice(state, age >= 18 ? 80 : 15) });
   if (age >= 16 && pAge >= 16 && p.role !== 'kind' && p.role !== 'chef') list.push({ id: 'ausgehen', label: romantic ? tr`Date-Abend` : tr`Feiern gehen`, emoji: romantic ? '🕯️' : '🍻', cost: world.localPrice(state, 60) });
-  if (age >= 18 && pAge >= 4 && (romantic || p.role === 'freund' || family)) list.push({ id: 'urlaub', label: tr`Gemeinsamer Urlaub`, emoji: '🏝️', cost: world.localPrice(state, 1500) });
+  if (age >= 18 && pAge >= 4 && (romantic || p.role === 'freund' || family) && !travelBlock(state)) list.push({ id: 'urlaub', label: tr`Gemeinsamer Urlaub`, emoji: '🏝️', cost: world.localPrice(state, 1500) });
   if (age >= 6 && pAge >= 6 && pAge < 70) list.push({ id: 'sport', label: tr`Zusammen Sport`, emoji: '🏃' });
   if (l.stage && (p.role === 'freund' || p.role === 'geschwister') && Math.abs(pAge - age) <= 3) list.push({ id: 'lernen', label: tr`Zusammen lernen`, emoji: '📖' });
   if (age >= 8 && pAge >= age + 8) list.push({ id: 'rat', label: tr`Um Rat fragen`, emoji: '🦉' });
