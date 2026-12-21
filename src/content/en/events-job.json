@@ -224,7 +224,7 @@
  "Ein Fehler": "A mistake",
  "Ein Fremder übernimmt.": "A stranger takes over.",
  "Ein Gerüst gibt nach.": "A scaffold gives way.",
- "Ein großer Konzern kauft euch. Dein Anteil: 1,8 Millionen Euro.": "A big corporation buys you. Your share: 1.8 million euros.",
+ "Ein großer Konzern kauft euch. Dein Anteil: {€1800000}.": "A big corporation buys you. Your share: {€1800000}.",
  "Ein Handyvideo von damals taucht im Netz auf. Man sieht dich im Hintergrund.": "A phone video from back then surfaces online. You can be seen in the background.",
  "Ein heimlicher Kuss. Niemand hat es gesehen.": "A secret kiss. Nobody saw it.",
  "Ein heißer Tipp": "A hot tip",
