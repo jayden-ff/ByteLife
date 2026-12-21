@@ -1,3 +1,4 @@
+/* Lebensscheibe als Bild teilen. */
 import { tr } from '../../../i18n';
 import { NIGHT } from '../../theme';
 import { drawDisc, type Ring } from './Disc';

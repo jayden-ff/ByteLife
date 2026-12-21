@@ -1,3 +1,4 @@
+/* Steuerung unten: Lebensscheibe, Knopf zum Altern und die sechs Bereiche. */
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { tr } from '../../../i18n';
 import { AREAS, areaMinAge, type AreaId } from '../../areas';

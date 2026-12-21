@@ -5,7 +5,7 @@ import { payProject, registerProjectKind, spend, type ProjectMomentDef } from '.
 import { registerLifeCondition } from './rules';
 import { seededRng } from './tenants';
 import type { LifeContent } from './types';
-import { addStat, clone, formatMoney, life, log, setFlag, withRng } from './util';
+import { addStat, clone, formatMoney, life, log, setFlag } from './util';
 import { world } from './world';
 import { localize, tr } from '../i18n';
 
@@ -24,8 +24,6 @@ import { localize, tr } from '../i18n';
  */
 
 const SU = localize(startupsRaw, ['prefixes', 'suffixes']);
-export type StartupSector = (typeof SU.sectors)[number];
-export type StartupStage = (typeof SU.stages)[number];
 export const STARTUP_DATA = SU;
 
 export interface Pitch {
@@ -288,9 +286,3 @@ registerProjectKind({
 
 registerWealth((s) => Math.round(active(s).reduce((sum, h) => sum + holdingValue(h), 0) * 0.8), 'beteiligungen');
 registerLifeCondition('beteiligungen', (s, v) => (active(s).length > 0) === !!v);
-
-export function startupYearForTests(state: GameState, content: LifeContent) {
-  const next = clone(state);
-  withRng(next, (rng) => yearStartups(next, content, rng, next.character.age));
-  return next;
-}

@@ -68,13 +68,6 @@ export function trackAchievements(state: GameState, content: unknown): string[] 
   return fresh.map((d) => d.id);
 }
 
-/** Wie trackAchievements, aber ohne den übergebenen Zustand zu verändern (für Tests und reine Aufrufer). */
-export function withAchievements(state: GameState, content: unknown): GameState {
-  const next = structuredClone(state);
-  trackAchievements(next, content);
-  return next;
-}
-
 export interface AchievementView extends AchievementDef {
   points: number;
   /** Alter, in dem der Erfolg in diesem Leben freigeschaltet wurde. */

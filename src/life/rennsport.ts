@@ -5,8 +5,7 @@ import { enterOwnJob, inOwnJob, leaveOwnJob, updateOwnJob } from './own-job';
 import { payProject, registerProjectKind, spend, type ProjectMomentDef } from './projects';
 import { gauss } from './random';
 import { registerLifeCondition } from './rules';
-import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, life, log, setFlag } from './util';
 import { world } from './world';
 import { localize, tr } from '../i18n';
 
@@ -27,8 +26,6 @@ import { localize, tr } from '../i18n';
 
 const RACE = localize(racingRaw, ['teamNames', 'sponsors']);
 export type RaceSeries = (typeof RACE.series)[number] & { paidTop?: number; top?: boolean };
-export type RaceTeam = (typeof RACE.teams)[number];
-export const RACING_DATA = RACE;
 export const RACING_MIN_AGE = 8;
 const JOB = 'rennfahrer';
 const FAMILY_SUPPORT = 30_000;
@@ -416,9 +413,3 @@ registerLifeCondition('rennsport', (s, v) => {
   if (w.pro !== undefined && isRacingPro(s) !== w.pro) return false;
   return true;
 });
-
-export function racingYearForTests(state: GameState, _content: LifeContent) {
-  const next = clone(state);
-  withRng(next, (rng) => season(next, rng, next.character.age));
-  return next;
-}

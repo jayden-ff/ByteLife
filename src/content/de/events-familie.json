@@ -1,9 +1,77 @@
 {
  "events": [
-  {"id": "sorge_start", "title": "Wer bekommt die Kinder?", "text": "{name} und du seid getrennt. Im Flur stehen zwei Umzugskartons, dazwischen eine Kinderzimmerlampe. Ihr müsst reden.", "emoji": "🧸", "conditions": {"minAge": 18, "subjectAlive": true, "flagsNone": ["inHaft"]}, "weight": 0, "choices": [{"label": "Abwechselnd: eine Woche hier, eine Woche dort", "outcomes": [{"chance": 1, "text": "Zwei Zahnbürsten, zwei Betten, ein Kalender in vier Farben. Es klappt besser als gedacht.", "effects": {"custody": "beide", "bond": 12, "stats": {"happiness": 4}}}]}, {"label": "Vor Gericht gehen, sie sollen bei dir leben", "outcomes": [{"chance": 1, "text": "Der Richter fragt nach dem Lieblingskuscheltier. Du weißt es sofort.", "effects": {"custody": "gericht", "bond": -15, "stats": {"happiness": -4}}}]}, {"label": "Sie bleiben bei {name}, du kommst am Wochenende", "outcomes": [{"chance": 1, "text": "Am Sonntagabend ist es in deiner Wohnung sehr leise.", "effects": {"custody": "ex", "bond": 8, "stats": {"happiness": -6}}}]}]},
-  {"id": "sorge_koffer", "title": "Die Sporttasche ist immer woanders", "text": "Wechseltag. Die Sporttasche von {name} liegt in der anderen Wohnung. Das Training beginnt in 20 Minuten.", "emoji": "🎒", "conditions": {"minAge": 20, "custody": "beide", "flagsNone": ["inHaft"]}, "weight": 8, "cooldown": 5, "subject": {"role": "kind", "minAge": 5, "maxAge": 17}, "choices": [{"label": "Quer durch die Stadt rasen", "outcomes": [{"chance": 1, "text": "Ihr kommt auf die Minute an. {name} hat die Tasche im Auto vergessen.", "effects": {"bond": 6, "stats": {"happiness": 3}}}]}, {"label": "In Schlafanzug und Gummistiefeln trainieren", "outcomes": [{"chance": 1, "text": "Drei Tore. Nächste Woche tragen es alle.", "effects": {"bond": 10, "stats": {"happiness": 6}}}]}, {"label": "Ab jetzt alles doppelt kaufen", "outcomes": [{"chance": 1, "text": "Zwei Taschen, zwei Paar Schuhe, zwei Blockflöten. Die Flöten waren ein Fehler.", "effects": {"moneyLocal": -250, "bond": 4, "stats": {"happiness": 1}}}]}]},
-  {"id": "sorge_weihnachten", "title": "Zweimal Heiligabend", "text": "Dieses Jahr feiert ihr an zwei Orten. {name} findet das großartig: doppelte Geschenke, doppelter Nachtisch.", "emoji": "🎄", "conditions": {"minAge": 20, "custody": true, "flagsNone": ["inHaft"]}, "weight": 8, "cooldown": 6, "subject": {"role": "kind", "minAge": 4, "maxAge": 15}, "choices": [{"label": "Alle zusammen feiern, auch mit der anderen Familie", "outcomes": [{"chance": 2, "text": "Es ist erst steif und dann laut. Um elf singt ihr alle dasselbe Lied in drei Tonarten.", "effects": {"bond": 8, "stats": {"happiness": 8}}}, {"chance": 1, "text": "Es gibt Streit um die Soße. Es war nie nur die Soße.", "effects": {"bond": -2, "stats": {"happiness": -5}}}]}, {"label": "Heiligabend auf den 27. verschieben", "outcomes": [{"chance": 1, "text": "Der Baum war reduziert, die Kekse auch. Bestes Fest seit Jahren.", "effects": {"moneyLocal": -80, "bond": 8, "stats": {"happiness": 6}}}]}, {"label": "Das größere Geschenk kaufen", "outcomes": [{"chance": 1, "text": "Es ist ein Schlagzeug. Es steht in der anderen Wohnung.", "effects": {"moneyLocal": -400, "bond": 6, "stats": {"happiness": 4}}}]}]},
-  {"id": "sorge_umzug", "title": "„Kann ich bei dir wohnen?“", "text": "{name} steht mit Rucksack und Zimmerpflanze vor deiner Tür. „Nur wenn es geht. Aber für immer.“", "emoji": "🎒", "conditions": {"minAge": 22, "custody": "ex", "flagsNone": ["inHaft"]}, "weight": 14, "once": true, "subject": {"role": "kind", "minAge": 11, "maxAge": 17}, "choices": [{"label": "„Dein Zimmer ist schon fertig.“", "outcomes": [{"chance": 1, "text": "Es war nie etwas anderes als dieses Zimmer. Die Pflanze bekommt den Fensterplatz.", "effects": {"custody": "ich", "bond": 20, "stats": {"happiness": 12}}}]}, {"label": "Erst mit allen reden", "outcomes": [{"chance": 1, "text": "Ein langer Abend zu dritt am Küchentisch. Ab jetzt wechselt ihr euch ab.", "effects": {"custody": "beide", "bond": 12, "stats": {"happiness": 7}}}]}, {"label": "Nur für die Ferien", "outcomes": [{"chance": 1, "text": "Sechs gute Wochen. Der Abschied dauert eine Stunde, die Pflanze bleibt.", "effects": {"bond": 4, "stats": {"happiness": 1}}}]}]},
-  {"id": "testament_essen", "title": "Wer kriegt eigentlich das Haus?", "text": "Familienessen. Zwischen Suppe und Braten fragt {name} beiläufig, ob du „schon mal über Papiere nachgedacht“ hast. Alle Löffel bleiben stehen.", "emoji": "📜", "conditions": {"minAge": 50, "children": {"min": 2}, "flagsNone": ["inHaft"]}, "weight": 5, "once": true, "subject": {"role": "kind", "minAge": 18}, "choices": [{"label": "„Alle bekommen gleich viel. Ende.“", "outcomes": [{"chance": 1, "text": "Du schreibst es noch am selben Abend auf. Der Braten schmeckt plötzlich allen.", "effects": {"testament": "gleich", "stats": {"happiness": 4}}}]}, {"label": "„{name} hat gefragt, {name} bekommt alles.“", "outcomes": [{"chance": 1, "text": "Stille. Dann bietet dir jemand noch einmal Kartoffeln an, sehr freundlich.", "effects": {"testament": "subject", "bond": 10, "stats": {"happiness": 1}}}]}, {"label": "„Ich gebe vorher alles aus.“", "outcomes": [{"chance": 1, "text": "Du buchst noch beim Nachtisch eine Kreuzfahrt. Die Enkel jubeln.", "effects": {"moneyLocal": -1500, "stats": {"happiness": 9}}}]}]}
+  {
+   "id": "sorge_start",
+   "title": "Wer bekommt die Kinder?",
+   "text": "{name} und du seid getrennt. Im Flur stehen zwei Umzugskartons, dazwischen eine Kinderzimmerlampe. Ihr müsst reden.",
+   "emoji": "🧸",
+   "conditions": {"minAge":18,"subjectAlive":true,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Abwechselnd: eine Woche hier, eine Woche dort","outcomes":[{"chance":1,"text":"Zwei Zahnbürsten, zwei Betten, ein Kalender in vier Farben. Es klappt besser als gedacht.","effects":{"custody":"beide","bond":12,"stats":{"happiness":4}}}]},
+    {"label":"Vor Gericht gehen, sie sollen bei dir leben","outcomes":[{"chance":1,"text":"Der Richter fragt nach dem Lieblingskuscheltier. Du weißt es sofort.","effects":{"custody":"gericht","bond":-15,"stats":{"happiness":-4}}}]},
+    {"label":"Sie bleiben bei {name}, du kommst am Wochenende","outcomes":[{"chance":1,"text":"Am Sonntagabend ist es in deiner Wohnung sehr leise.","effects":{"custody":"ex","bond":8,"stats":{"happiness":-6}}}]}
+   ]
+  },
+  {
+   "id": "sorge_koffer",
+   "title": "Die Sporttasche ist immer woanders",
+   "text": "Wechseltag. Die Sporttasche von {name} liegt in der anderen Wohnung. Das Training beginnt in 20 Minuten.",
+   "emoji": "🎒",
+   "conditions": {"minAge":20,"custody":"beide","flagsNone":["inHaft"]},
+   "weight": 8,
+   "cooldown": 5,
+   "subject": {"role":"kind","minAge":5,"maxAge":17},
+   "choices": [
+    {"label":"Quer durch die Stadt rasen","outcomes":[{"chance":1,"text":"Ihr kommt auf die Minute an. {name} hat die Tasche im Auto vergessen.","effects":{"bond":6,"stats":{"happiness":3}}}]},
+    {"label":"In Schlafanzug und Gummistiefeln trainieren","outcomes":[{"chance":1,"text":"Drei Tore. Nächste Woche tragen es alle.","effects":{"bond":10,"stats":{"happiness":6}}}]},
+    {"label":"Ab jetzt alles doppelt kaufen","outcomes":[{"chance":1,"text":"Zwei Taschen, zwei Paar Schuhe, zwei Blockflöten. Die Flöten waren ein Fehler.","effects":{"moneyLocal":-250,"bond":4,"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "sorge_weihnachten",
+   "title": "Zweimal Heiligabend",
+   "text": "Dieses Jahr feiert ihr an zwei Orten. {name} findet das großartig: doppelte Geschenke, doppelter Nachtisch.",
+   "emoji": "🎄",
+   "conditions": {"minAge":20,"custody":true,"flagsNone":["inHaft"]},
+   "weight": 8,
+   "cooldown": 6,
+   "subject": {"role":"kind","minAge":4,"maxAge":15},
+   "choices": [
+    {"label":"Alle zusammen feiern, auch mit der anderen Familie","outcomes":[{"chance":2,"text":"Es ist erst steif und dann laut. Um elf singt ihr alle dasselbe Lied in drei Tonarten.","effects":{"bond":8,"stats":{"happiness":8}}},{"chance":1,"text":"Es gibt Streit um die Soße. Es war nie nur die Soße.","effects":{"bond":-2,"stats":{"happiness":-5}}}]},
+    {"label":"Heiligabend auf den 27. verschieben","outcomes":[{"chance":1,"text":"Der Baum war reduziert, die Kekse auch. Bestes Fest seit Jahren.","effects":{"moneyLocal":-80,"bond":8,"stats":{"happiness":6}}}]},
+    {"label":"Das größere Geschenk kaufen","outcomes":[{"chance":1,"text":"Es ist ein Schlagzeug. Es steht in der anderen Wohnung.","effects":{"moneyLocal":-400,"bond":6,"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "sorge_umzug",
+   "title": "„Kann ich bei dir wohnen?“",
+   "text": "{name} steht mit Rucksack und Zimmerpflanze vor deiner Tür. „Nur wenn es geht. Aber für immer.“",
+   "emoji": "🎒",
+   "conditions": {"minAge":22,"custody":"ex","flagsNone":["inHaft"]},
+   "weight": 14,
+   "once": true,
+   "subject": {"role":"kind","minAge":11,"maxAge":17},
+   "choices": [
+    {"label":"„Dein Zimmer ist schon fertig.“","outcomes":[{"chance":1,"text":"Es war nie etwas anderes als dieses Zimmer. Die Pflanze bekommt den Fensterplatz.","effects":{"custody":"ich","bond":20,"stats":{"happiness":12}}}]},
+    {"label":"Erst mit allen reden","outcomes":[{"chance":1,"text":"Ein langer Abend zu dritt am Küchentisch. Ab jetzt wechselt ihr euch ab.","effects":{"custody":"beide","bond":12,"stats":{"happiness":7}}}]},
+    {"label":"Nur für die Ferien","outcomes":[{"chance":1,"text":"Sechs gute Wochen. Der Abschied dauert eine Stunde, die Pflanze bleibt.","effects":{"bond":4,"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "testament_essen",
+   "title": "Wer kriegt eigentlich das Haus?",
+   "text": "Familienessen. Zwischen Suppe und Braten fragt {name} beiläufig, ob du „schon mal über Papiere nachgedacht“ hast. Alle Löffel bleiben stehen.",
+   "emoji": "📜",
+   "conditions": {"minAge":50,"children":{"min":2},"flagsNone":["inHaft"]},
+   "weight": 5,
+   "once": true,
+   "subject": {"role":"kind","minAge":18},
+   "choices": [
+    {"label":"„Alle bekommen gleich viel. Ende.“","outcomes":[{"chance":1,"text":"Du schreibst es noch am selben Abend auf. Der Braten schmeckt plötzlich allen.","effects":{"testament":"gleich","stats":{"happiness":4}}}]},
+    {"label":"„{name} hat gefragt, {name} bekommt alles.“","outcomes":[{"chance":1,"text":"Stille. Dann bietet dir jemand noch einmal Kartoffeln an, sehr freundlich.","effects":{"testament":"subject","bond":10,"stats":{"happiness":1}}}]},
+    {"label":"„Ich gebe vorher alles aus.“","outcomes":[{"chance":1,"text":"Du buchst noch beim Nachtisch eine Kreuzfahrt. Die Enkel jubeln.","effects":{"moneyLocal":-1500,"stats":{"happiness":9}}}]}
+   ]
+  }
  ]
 }

@@ -1,3 +1,4 @@
+/* Lebenslauf auf der Hauptansicht, darunter die Hinweise aus agenda.ts. */
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { LogEntry } from '../../../core';
 import { useT } from '../../../i18n/useT';

@@ -1,241 +1,104 @@
 {
-  "version": 1,
-  "note": "Motorsport (Reiter ✨ Projekte → 🏎️ Motorsport). Logik: src/life/rennsport.ts. Serien, Teams und Preise sind erfunden. Beträge in Euro je Saison (werden ans Land angepasst). level = Stärke des Feldes, cost = Kosten eines Cockpits im Mittelfeld, salary = Gehalt im Mittelfeld (0 = man zahlt).",
-  "series": [
-    { "id": "kart_regio", "emoji": "🛞", "name": "Kart-Regionalcup", "minAge": 8, "maxAge": 16, "level": 28, "cost": 9000, "salary": 0, "prize": 0, "next": ["kart_national"] },
-    { "id": "kart_national", "emoji": "🏁", "name": "Kart-Meisterschaft", "minAge": 10, "maxAge": 18, "level": 42, "cost": 30000, "salary": 0, "prize": 2000, "next": ["junior"] },
-    { "id": "junior", "emoji": "🏎️", "name": "Junior-Formel", "minAge": 15, "maxAge": 22, "level": 54, "cost": 180000, "salary": 0, "prize": 10000, "next": ["nova", "touren"] },
-    { "id": "nova", "emoji": "🚀", "name": "Formel Nova", "minAge": 16, "maxAge": 25, "level": 64, "cost": 650000, "salary": 0, "prize": 30000, "next": ["prima", "touren", "langstrecke"] },
-    { "id": "prima", "emoji": "⚡", "name": "Formel Prima", "minAge": 17, "maxAge": 28, "level": 76, "cost": 1500000, "salary": 0, "prize": 60000, "paidTop": 90000, "next": ["gp", "langstrecke", "touren"] },
-    { "id": "gp", "emoji": "🏆", "name": "Grand-Prix-Weltserie", "minAge": 18, "maxAge": 42, "level": 89, "cost": 0, "salary": 1500000, "prize": 0, "next": ["langstrecke", "touren"], "top": true },
-    { "id": "touren", "emoji": "🚙", "name": "Tourenwagen-Liga", "minAge": 18, "maxAge": 48, "level": 66, "cost": 0, "salary": 180000, "prize": 15000, "next": ["langstrecke"] },
-    { "id": "langstrecke", "emoji": "🌙", "name": "Langstrecken-Weltpokal", "minAge": 18, "maxAge": 50, "level": 72, "cost": 0, "salary": 320000, "prize": 40000, "next": ["gp", "touren"] }
-  ],
-  "teams": [
-    { "id": "spitze", "emoji": "🥇", "name": "Spitzenteam", "car": 8, "cost": 1.6, "salary": 4 },
-    { "id": "mitte", "emoji": "🥈", "name": "Mittelfeld", "car": 0, "cost": 1, "salary": 1 },
-    { "id": "hinten", "emoji": "🥉", "name": "Hinterbänkler", "car": -8, "cost": 0.6, "salary": 0.4 }
-  ],
-  "teamNames": ["Falkenrot Racing", "Team Nordkurve", "Vektor Motorsport", "Lampo Corse", "Blauwal Racing", "Orion Motorsport", "Kranich GP", "Sturmvogel Racing", "Polar Motorsport", "Atlas Speed"],
-  "sponsors": ["Brausewerk", "Nordhafen Versicherung", "Kaffeerösterei Bohne", "Turbo-Reifen", "Sonnenstrom AG", "Bergquell", "Fliegerbank", "Stahlfeder Uhren"],
-  "moments": [
-    {
-      "id": "rs_teamorder",
-      "emoji": "📻",
-      "title": "Teamorder",
-      "weight": 1.2,
-      "when": { "minSeries": 3 },
-      "text": [
-        "Letzte Runde, du liegst vor deinem Teamkollegen. Über Funk kommt die Ansage: Lass ihn vorbei, er kämpft um die Meisterschaft.",
-        "Dein Renningenieur sagt ruhig: „Position halten, nicht angreifen.“ Dabei bist du klar schneller als der Kollege vor dir."
-      ],
-      "options": [
-        {
-          "label": "🫡 Befolgen",
-          "ok": { "standing": 6, "result": -1 },
-          "reply": "Du lässt ihn passieren. Das Team rechnet dir das hoch an."
-        },
-        {
-          "label": "🏁 Ignorieren und durchziehen",
-          "chance": 0.55,
-          "ok": { "result": 2, "standing": -8, "fame": 2 },
-          "fail": { "result": -2, "standing": -12 },
-          "reply": "Du gewinnst das Duell. Die Fans lieben es, der Teamchef nicht.",
-          "replyFail": "Ihr berührt euch, beide im Kies. Der Teamchef tobt."
-        }
-      ],
-      "defaultIndex": 0
-    },
-    {
-      "id": "rs_regen",
-      "emoji": "🌧️",
-      "title": "Regenrennen",
-      "weight": 1.2,
-      "when": {},
-      "text": [
-        "Kurz vor dem Start fängt es an zu schütten. Alle fahren auf Regenreifen los. Riskierst du früh Trockenreifen?",
-        "Die Strecke trocknet ab. Wer jetzt als Erster auf Slicks wechselt, gewinnt oder fliegt ab."
-      ],
-      "options": [
-        {
-          "label": "🎲 Alles auf eine Karte",
-          "chance": 0.4,
-          "ok": { "result": 4, "fame": 3 },
-          "fail": { "result": -3, "injury": 0.1 },
-          "reply": "Der Wechsel passt perfekt. Du fährst von hinten aufs Podium.",
-          "replyFail": "Zu früh. Du drehst dich in die Mauer."
-        },
-        {
-          "label": "🧠 Mit dem Feld wechseln",
-          "check": { "stat": "smarts", "min": 50 },
-          "ok": { "result": 1 },
-          "fail": { "result": 0 },
-          "reply": "Saubere Strategie, ein paar Plätze gutgemacht.",
-          "replyFail": "Kein Gewinn, kein Verlust."
-        }
-      ],
-      "defaultIndex": 1
-    },
-    {
-      "id": "rs_sponsor",
-      "emoji": "🥤",
-      "title": "Der Sponsor will mehr",
-      "weight": 1,
-      "when": { "paying": true },
-      "text": [
-        "Dein Hauptsponsor will einen Werbespot drehen: du im Rennanzug in einem Getränkeregal. Dafür legt er {betrag} drauf.",
-        "Ein Sponsor bietet {betrag} mehr, wenn du jeden Tag ein Video aus der Werkstatt postest."
-      ],
-      "options": [
-        {
-          "label": "📸 Klar, mach ich",
-          "ok": { "money": 1, "fame": 2, "skill": -1 },
-          "reply": "Der Spot ist peinlich, aber das Geld ist gut."
-        },
-        {
-          "label": "🏎️ Ich will nur fahren",
-          "ok": { "skill": 1 },
-          "reply": "Du trainierst lieber. Der Sponsor ist enttäuscht, bleibt aber."
-        }
-      ],
-      "defaultIndex": 0,
-      "amount": 0.15
-    },
-    {
-      "id": "rs_unfall",
-      "emoji": "💥",
-      "title": "Du warst schuld",
-      "weight": 1,
-      "when": {},
-      "text": [
-        "In der ersten Kurve hast du einen Rivalen abgeschossen. Die Rennleitung prüft, die Fans buhen.",
-        "Nach deinem Fahrfehler liegen zwei Autos im Reifenstapel. Zum Glück ist niemand verletzt."
-      ],
-      "options": [
-        {
-          "label": "🙇 Entschuldigen",
-          "ok": { "standing": 2, "fame": 1 },
-          "reply": "Du gehst zum Rivalen und entschuldigst dich vor laufender Kamera. Das kommt gut an."
-        },
-        {
-          "label": "😤 Er hat zugemacht",
-          "chance": 0.4,
-          "ok": { "fame": 2 },
-          "fail": { "standing": -6, "result": -1 },
-          "reply": "Die Rennleitung gibt dir recht. Rennunfall.",
-          "replyFail": "Strafe: Startplatz-Rückversetzung beim nächsten Rennen."
-        }
-      ],
-      "defaultIndex": 0
-    },
-    {
-      "id": "rs_rivale",
-      "emoji": "🤝",
-      "title": "Ein Angebot vom Rivalen",
-      "weight": 0.9,
-      "when": { "minSeries": 4, "minResult": 6 },
-      "text": [
-        "Der Teamchef eines Rivalen fängt dich im Fahrerlager ab. Er will dich nächstes Jahr, für mehr Geld und ein besseres Auto.",
-        "Ein Spitzenteam fragt heimlich an, ob du deinen Vertrag vorzeitig beenden würdest."
-      ],
-      "options": [
-        {
-          "label": "✍️ Wechseln",
-          "chance": 0.65,
-          "ok": { "upgradeTeam": true, "standing": 10 },
-          "fail": { "standing": -10 },
-          "reply": "Der Wechsel klappt. Nächste Saison fährst du für ein besseres Team.",
-          "replyFail": "Dein Team erfährt davon und stellt dich kalt."
-        },
-        {
-          "label": "❤️ Treu bleiben",
-          "ok": { "standing": 8 },
-          "reply": "Dein Team erfährt davon und weiß es zu schätzen."
-        }
-      ],
-      "defaultIndex": 1
-    },
-    {
-      "id": "rs_simulator",
-      "emoji": "🖥️",
-      "title": "Nächte im Simulator",
-      "weight": 0.9,
-      "when": {},
-      "text": [
-        "Das Team bietet dir Extrastunden im Simulator an. Jede Nacht, die ganze Winterpause.",
-        "Ein Fahrertrainer will mit dir an Bremspunkten und Linien feilen. Das kostet {betrag}."
-      ],
-      "options": [
-        {
-          "label": "💪 Voll rein",
-          "ok": { "skill": 3, "money": -1, "effects": { "stats": { "happiness": -2 } } },
-          "reply": "Du kennst jede Kurve im Schlaf. Buchstäblich."
-        },
-        {
-          "label": "🛋️ Lieber Pause",
-          "ok": { "effects": { "stats": { "happiness": 3, "health": 2 } } },
-          "reply": "Du kommst erholt in die Saison."
-        }
-      ],
-      "defaultIndex": 1,
-      "amount": 0.1
-    },
-    {
-      "id": "rs_comeback",
-      "emoji": "🩼",
-      "title": "Zurück nach dem Unfall",
-      "weight": 1.5,
-      "when": { "injured": true },
-      "text": [
-        "Nach deinem schweren Unfall sagen die Ärzte: noch drei Monate Pause. Das Team will dich in zwei zurück.",
-        "Dein Körper ist noch nicht so weit, aber die Saison läuft ohne dich weiter."
-      ],
-      "options": [
-        {
-          "label": "🏎️ Früher zurück",
-          "chance": 0.55,
-          "ok": { "standing": 6, "result": 1 },
-          "fail": { "effects": { "stats": { "health": -8 } }, "result": -2 },
-          "reply": "Du fährst mit Schmerzen, aber schnell. Respekt im ganzen Fahrerlager.",
-          "replyFail": "Es war zu früh. Du musst erneut aussetzen."
-        },
-        {
-          "label": "🩺 Auf die Ärzte hören",
-          "ok": { "effects": { "stats": { "health": 6 } }, "standing": -3 },
-          "reply": "Du kommst später, aber gesund zurück."
-        }
-      ],
-      "defaultIndex": 1
-    },
-    {
-      "id": "rs_heimrennen",
-      "emoji": "🏟️",
-      "title": "Heimrennen",
-      "weight": 0.8,
-      "when": { "minSeries": 3 },
-      "text": [
-        "Heimrennen! Die Tribünen sind voll mit Fahnen mit deinem Namen. Der Druck ist riesig.",
-        "Eure Familie, Freunde aus der Schule, die halbe Stadt: Alle sind beim Rennen vor deiner Haustür."
-      ],
-      "options": [
-        {
-          "label": "🔥 Für die Fans alles geben",
-          "chance": 0.5,
-          "ok": { "result": 2, "fame": 4, "effects": { "stats": { "happiness": 5 } } },
-          "fail": { "result": -1, "effects": { "stats": { "happiness": -3 } } },
-          "reply": "Du stehst auf dem Podium, und die Tribüne singt deinen Namen.",
-          "replyFail": "Zu viel gewollt. Ein Ausrutscher in Runde drei."
-        },
-        {
-          "label": "🧘 Ruhig bleiben",
-          "check": { "stat": "happiness", "min": 50 },
-          "ok": { "result": 1, "fame": 1 },
-          "fail": { "result": 0 },
-          "reply": "Ein sauberes Rennen. Die Fans sind stolz.",
-          "replyFail": "Solide, aber unauffällig."
-        }
-      ],
-      "defaultIndex": 1
-    }
-  ]
+ "version": 1,
+ "note": "Motorsport (Reiter ✨ Projekte → 🏎️ Motorsport). Logik: src/life/rennsport.ts. Serien, Teams und Preise sind erfunden. Beträge in Euro je Saison (werden ans Land angepasst). level = Stärke des Feldes, cost = Kosten eines Cockpits im Mittelfeld, salary = Gehalt im Mittelfeld (0 = man zahlt).",
+ "series": [
+  {"id":"kart_regio","emoji":"🛞","name":"Kart-Regionalcup","minAge":8,"maxAge":16,"level":28,"cost":9000,"salary":0,"prize":0,"next":["kart_national"]},
+  {"id":"kart_national","emoji":"🏁","name":"Kart-Meisterschaft","minAge":10,"maxAge":18,"level":42,"cost":30000,"salary":0,"prize":2000,"next":["junior"]},
+  {"id":"junior","emoji":"🏎️","name":"Junior-Formel","minAge":15,"maxAge":22,"level":54,"cost":180000,"salary":0,"prize":10000,"next":["nova","touren"]},
+  {"id":"nova","emoji":"🚀","name":"Formel Nova","minAge":16,"maxAge":25,"level":64,"cost":650000,"salary":0,"prize":30000,"next":["prima","touren","langstrecke"]},
+  {"id":"prima","emoji":"⚡","name":"Formel Prima","minAge":17,"maxAge":28,"level":76,"cost":1500000,"salary":0,"prize":60000,"paidTop":90000,"next":["gp","langstrecke","touren"]},
+  {"id":"gp","emoji":"🏆","name":"Grand-Prix-Weltserie","minAge":18,"maxAge":42,"level":89,"cost":0,"salary":1500000,"prize":0,"next":["langstrecke","touren"],"top":true},
+  {"id":"touren","emoji":"🚙","name":"Tourenwagen-Liga","minAge":18,"maxAge":48,"level":66,"cost":0,"salary":180000,"prize":15000,"next":["langstrecke"]},
+  {"id":"langstrecke","emoji":"🌙","name":"Langstrecken-Weltpokal","minAge":18,"maxAge":50,"level":72,"cost":0,"salary":320000,"prize":40000,"next":["gp","touren"]}
+ ],
+ "teams": [{"id":"spitze","emoji":"🥇","name":"Spitzenteam","car":8,"cost":1.6,"salary":4},{"id":"mitte","emoji":"🥈","name":"Mittelfeld","car":0,"cost":1,"salary":1},{"id":"hinten","emoji":"🥉","name":"Hinterbänkler","car":-8,"cost":0.6,"salary":0.4}],
+ "teamNames": ["Falkenrot Racing","Team Nordkurve","Vektor Motorsport","Lampo Corse","Blauwal Racing","Orion Motorsport","Kranich GP","Sturmvogel Racing","Polar Motorsport","Atlas Speed"],
+ "sponsors": ["Brausewerk","Nordhafen Versicherung","Kaffeerösterei Bohne","Turbo-Reifen","Sonnenstrom AG","Bergquell","Fliegerbank","Stahlfeder Uhren"],
+ "moments": [
+  {
+   "id": "rs_teamorder",
+   "emoji": "📻",
+   "title": "Teamorder",
+   "weight": 1.2,
+   "when": {"minSeries":3},
+   "text": ["Letzte Runde, du liegst vor deinem Teamkollegen. Über Funk kommt die Ansage: Lass ihn vorbei, er kämpft um die Meisterschaft.","Dein Renningenieur sagt ruhig: „Position halten, nicht angreifen.“ Dabei bist du klar schneller als der Kollege vor dir."],
+   "options": [{"label":"🫡 Befolgen","ok":{"standing":6,"result":-1},"reply":"Du lässt ihn passieren. Das Team rechnet dir das hoch an."},{"label":"🏁 Ignorieren und durchziehen","chance":0.55,"ok":{"result":2,"standing":-8,"fame":2},"fail":{"result":-2,"standing":-12},"reply":"Du gewinnst das Duell. Die Fans lieben es, der Teamchef nicht.","replyFail":"Ihr berührt euch, beide im Kies. Der Teamchef tobt."}],
+   "defaultIndex": 0
+  },
+  {
+   "id": "rs_regen",
+   "emoji": "🌧️",
+   "title": "Regenrennen",
+   "weight": 1.2,
+   "when": {},
+   "text": ["Kurz vor dem Start fängt es an zu schütten. Alle fahren auf Regenreifen los. Riskierst du früh Trockenreifen?","Die Strecke trocknet ab. Wer jetzt als Erster auf Slicks wechselt, gewinnt oder fliegt ab."],
+   "options": [{"label":"🎲 Alles auf eine Karte","chance":0.4,"ok":{"result":4,"fame":3},"fail":{"result":-3,"injury":0.1},"reply":"Der Wechsel passt perfekt. Du fährst von hinten aufs Podium.","replyFail":"Zu früh. Du drehst dich in die Mauer."},{"label":"🧠 Mit dem Feld wechseln","check":{"stat":"smarts","min":50},"ok":{"result":1},"fail":{"result":0},"reply":"Saubere Strategie, ein paar Plätze gutgemacht.","replyFail":"Kein Gewinn, kein Verlust."}],
+   "defaultIndex": 1
+  },
+  {
+   "id": "rs_sponsor",
+   "emoji": "🥤",
+   "title": "Der Sponsor will mehr",
+   "weight": 1,
+   "when": {"paying":true},
+   "text": ["Dein Hauptsponsor will einen Werbespot drehen: du im Rennanzug in einem Getränkeregal. Dafür legt er {betrag} drauf.","Ein Sponsor bietet {betrag} mehr, wenn du jeden Tag ein Video aus der Werkstatt postest."],
+   "options": [{"label":"📸 Klar, mach ich","ok":{"money":1,"fame":2,"skill":-1},"reply":"Der Spot ist peinlich, aber das Geld ist gut."},{"label":"🏎️ Ich will nur fahren","ok":{"skill":1},"reply":"Du trainierst lieber. Der Sponsor ist enttäuscht, bleibt aber."}],
+   "defaultIndex": 0,
+   "amount": 0.15
+  },
+  {
+   "id": "rs_unfall",
+   "emoji": "💥",
+   "title": "Du warst schuld",
+   "weight": 1,
+   "when": {},
+   "text": ["In der ersten Kurve hast du einen Rivalen abgeschossen. Die Rennleitung prüft, die Fans buhen.","Nach deinem Fahrfehler liegen zwei Autos im Reifenstapel. Zum Glück ist niemand verletzt."],
+   "options": [{"label":"🙇 Entschuldigen","ok":{"standing":2,"fame":1},"reply":"Du gehst zum Rivalen und entschuldigst dich vor laufender Kamera. Das kommt gut an."},{"label":"😤 Er hat zugemacht","chance":0.4,"ok":{"fame":2},"fail":{"standing":-6,"result":-1},"reply":"Die Rennleitung gibt dir recht. Rennunfall.","replyFail":"Strafe: Startplatz-Rückversetzung beim nächsten Rennen."}],
+   "defaultIndex": 0
+  },
+  {
+   "id": "rs_rivale",
+   "emoji": "🤝",
+   "title": "Ein Angebot vom Rivalen",
+   "weight": 0.9,
+   "when": {"minSeries":4,"minResult":6},
+   "text": ["Der Teamchef eines Rivalen fängt dich im Fahrerlager ab. Er will dich nächstes Jahr, für mehr Geld und ein besseres Auto.","Ein Spitzenteam fragt heimlich an, ob du deinen Vertrag vorzeitig beenden würdest."],
+   "options": [{"label":"✍️ Wechseln","chance":0.65,"ok":{"upgradeTeam":true,"standing":10},"fail":{"standing":-10},"reply":"Der Wechsel klappt. Nächste Saison fährst du für ein besseres Team.","replyFail":"Dein Team erfährt davon und stellt dich kalt."},{"label":"❤️ Treu bleiben","ok":{"standing":8},"reply":"Dein Team erfährt davon und weiß es zu schätzen."}],
+   "defaultIndex": 1
+  },
+  {
+   "id": "rs_simulator",
+   "emoji": "🖥️",
+   "title": "Nächte im Simulator",
+   "weight": 0.9,
+   "when": {},
+   "text": ["Das Team bietet dir Extrastunden im Simulator an. Jede Nacht, die ganze Winterpause.","Ein Fahrertrainer will mit dir an Bremspunkten und Linien feilen. Das kostet {betrag}."],
+   "options": [{"label":"💪 Voll rein","ok":{"skill":3,"money":-1,"effects":{"stats":{"happiness":-2}}},"reply":"Du kennst jede Kurve im Schlaf. Buchstäblich."},{"label":"🛋️ Lieber Pause","ok":{"effects":{"stats":{"happiness":3,"health":2}}},"reply":"Du kommst erholt in die Saison."}],
+   "defaultIndex": 1,
+   "amount": 0.1
+  },
+  {
+   "id": "rs_comeback",
+   "emoji": "🩼",
+   "title": "Zurück nach dem Unfall",
+   "weight": 1.5,
+   "when": {"injured":true},
+   "text": ["Nach deinem schweren Unfall sagen die Ärzte: noch drei Monate Pause. Das Team will dich in zwei zurück.","Dein Körper ist noch nicht so weit, aber die Saison läuft ohne dich weiter."],
+   "options": [{"label":"🏎️ Früher zurück","chance":0.55,"ok":{"standing":6,"result":1},"fail":{"effects":{"stats":{"health":-8}},"result":-2},"reply":"Du fährst mit Schmerzen, aber schnell. Respekt im ganzen Fahrerlager.","replyFail":"Es war zu früh. Du musst erneut aussetzen."},{"label":"🩺 Auf die Ärzte hören","ok":{"effects":{"stats":{"health":6}},"standing":-3},"reply":"Du kommst später, aber gesund zurück."}],
+   "defaultIndex": 1
+  },
+  {
+   "id": "rs_heimrennen",
+   "emoji": "🏟️",
+   "title": "Heimrennen",
+   "weight": 0.8,
+   "when": {"minSeries":3},
+   "text": ["Heimrennen! Die Tribünen sind voll mit Fahnen mit deinem Namen. Der Druck ist riesig.","Eure Familie, Freunde aus der Schule, die halbe Stadt: Alle sind beim Rennen vor deiner Haustür."],
+   "options": [
+    {"label":"🔥 Für die Fans alles geben","chance":0.5,"ok":{"result":2,"fame":4,"effects":{"stats":{"happiness":5}}},"fail":{"result":-1,"effects":{"stats":{"happiness":-3}}},"reply":"Du stehst auf dem Podium, und die Tribüne singt deinen Namen.","replyFail":"Zu viel gewollt. Ein Ausrutscher in Runde drei."},
+    {"label":"🧘 Ruhig bleiben","check":{"stat":"happiness","min":50},"ok":{"result":1,"fame":1},"fail":{"result":0},"reply":"Ein sauberes Rennen. Die Fans sind stolz.","replyFail":"Solide, aber unauffällig."}
+   ],
+   "defaultIndex": 1
+  }
+ ]
 }

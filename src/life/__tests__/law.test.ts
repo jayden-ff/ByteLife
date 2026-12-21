@@ -42,7 +42,9 @@ describe('Akte', () => {
         if (w) expect(LAW_WRONGS.map((x) => x.id)).toContain(w);
       }
     }
-    expect([...used].sort()).toEqual(LAW_KINDS.map((k) => k.id).sort());
+    // Diese Fälle legt der Code an (dynasty.ts, familie.ts), alle anderen kommen aus Ereignissen.
+    const fromCode = ['pflichtteil', 'sorgerecht'];
+    expect([...used, ...fromCode].sort()).toEqual(LAW_KINDS.map((k) => k.id).sort());
   });
 
   it('Fristen richten sich nach Land und Art, Jugendfälle laufen ab 18', () => {

@@ -1,3 +1,4 @@
+/* Neues Leben anlegen: Name, Aussehen, Geschlecht und Geburtsort. */
 import { useMemo, useState, type ReactNode } from 'react';
 import { randomSeed } from '../../core';
 import { EYE_COLORS, randomCharacterOptions, type CharacterOptions } from '../../life';

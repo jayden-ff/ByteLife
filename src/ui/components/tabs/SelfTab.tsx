@@ -1,3 +1,4 @@
+/* Thema Ich: Schnellaktionen, Ziele, Akte, Gesundheit, Hobbys, Bildung. */
 import type { Game } from '../../../app/useGame';
 import { useState } from 'react';
 import { licenseOption, partyOption, startLicense, startParty, activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, practiceHobby, competeOption, competeHobby, hobbyLevel, hobbyLevelName, hobbyProgress, HOBBY_LEVELS, quickActions, startHobby, stopHobby, treat, treatmentCost } from '../../../life';

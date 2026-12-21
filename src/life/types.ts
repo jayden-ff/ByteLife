@@ -1,6 +1,7 @@
+/* Typen der Lebensmodule: LifeContent (Inhalte) und LifeData (Zustand in state.extra.life, ein Feld je System). */
 import type { Conditions, Range, StatKey } from '../core';
 
-/** Bildungsstufen, in aufsteigender Reihenfolge (siehe content/de/education.json → levels). */
+/** Bildungsstufen, in aufsteigender Reihenfolge. */
 export type EducationLevel = 'none' | 'schulabschluss' | 'ausbildung' | 'studium';
 
 export interface JobLevel {
@@ -82,20 +83,6 @@ export interface Employer {
   jobs?: string[];
 }
 
-export interface EducationStageDef {
-  id: string;
-  title: string;
-  emoji?: string;
-  startAge?: number;
-  years: number;
-  automatic?: boolean;
-  dropoutFromAge?: number;
-  grants?: EducationLevel;
-  requires?: { education?: EducationLevel; minGrades?: number };
-  /** Geld pro Jahr während der Stufe (Ausbildungsvergütung oder Studienkosten). */
-  yearlyMoney?: number;
-}
-
 export interface LifeContent {
   jobs: JobDef[];
   sideJobs: SideJobDef[];
@@ -108,8 +95,6 @@ export interface LifeContent {
   assets: import('./assets').AssetContent;
   /** Fach-Ids mit Titeln (Studium und Ausbildung). */
   fields: { study: Record<string, string>; apprenticeship: Record<string, string> };
-  stages: EducationStageDef[];
-  levels: EducationLevel[];
   /** Berufsfelder für die Jobsuche: fassen Branchen zusammen (jobs.json → categories). */
   jobCategories?: { id: string; name: string; emoji: string; sectors: string[] }[];
   /** Interaktive Szenen (scenes.json). */

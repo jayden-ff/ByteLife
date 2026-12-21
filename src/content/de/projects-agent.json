@@ -1,317 +1,120 @@
 {
-  "version": 1,
-  "note": "Geheimdienst (Reiter ✨ Projekte → 🕶️ Geheimdienst). Logik: src/life/agent.ts. Der Dienst und alle Namen sind erfunden. Gehälter in Euro (werden ans Land angepasst).",
-  "agency": "Zentralstelle für Aufklärung",
-  "codenames": ["Elster", "Nachtfalter", "Kompass", "Granit", "Lerche", "Läufer", "Morgentau", "Fuchsbau", "Silberdistel", "Leuchtfeuer", "Kiesel", "Uhrwerk"],
-  "cities": ["Wien", "Istanbul", "Kairo", "Singapur", "Buenos Aires", "Oslo", "Marseille", "Tiflis", "Casablanca", "Hongkong", "Lissabon", "Helsinki", "Dubai", "Prag"],
-  "ranks": [
-    { "title": "Anwärter/in", "salary": 42000, "minStanding": 0, "years": 0 },
-    { "title": "Agent/in", "analyst": "Analyst/in", "salary": 54000, "minStanding": 35, "years": 2 },
-    { "title": "Führungsoffizier/in", "analyst": "Senior-Analyst/in", "salary": 68000, "minStanding": 55, "years": 3 },
-    { "title": "Referatsleiter/in", "salary": 86000, "minStanding": 70, "years": 4 },
-    { "title": "Abteilungsleiter/in", "salary": 112000, "minStanding": 82, "years": 5 },
-    { "title": "Präsident/in der Zentralstelle", "salary": 160000, "minStanding": 95, "years": 6, "minAge": 45 }
-  ],
-  "approaches": {
-    "leise": { "emoji": "🤫", "label": "Unauffällig", "stat": "smarts", "bonus": 0, "risk": 0.6 },
-    "charme": { "emoji": "😏", "label": "Mit Charme", "stat": "looks", "bonus": 0.02, "risk": 0.8 },
-    "technik": { "emoji": "🛰️", "label": "Mit Technik", "stat": "smarts", "bonus": 0.04, "risk": 0.5 },
-    "hart": { "emoji": "💪", "label": "Mit Nachdruck", "stat": "fitness", "bonus": 0.06, "risk": 1.4 },
-    "geduld": { "emoji": "⏳", "label": "Mit Geduld", "stat": "happiness", "bonus": -0.02, "risk": 0.4 },
-    "tarnung": { "emoji": "🎭", "label": "Mit falscher Identität", "stat": "looks", "bonus": 0.03, "risk": 1 }
+ "version": 1,
+ "note": "Geheimdienst (Reiter ✨ Projekte → 🕶️ Geheimdienst). Logik: src/life/agent.ts. Der Dienst und alle Namen sind erfunden. Gehälter in Euro (werden ans Land angepasst).",
+ "agency": "Zentralstelle für Aufklärung",
+ "codenames": ["Elster","Nachtfalter","Kompass","Granit","Lerche","Läufer","Morgentau","Fuchsbau","Silberdistel","Leuchtfeuer","Kiesel","Uhrwerk"],
+ "cities": ["Wien","Istanbul","Kairo","Singapur","Buenos Aires","Oslo","Marseille","Tiflis","Casablanca","Hongkong","Lissabon","Helsinki","Dubai","Prag"],
+ "ranks": [
+  {"title":"Anwärter/in","salary":42000,"minStanding":0,"years":0},
+  {"title":"Agent/in","analyst":"Analyst/in","salary":54000,"minStanding":35,"years":2},
+  {"title":"Führungsoffizier/in","analyst":"Senior-Analyst/in","salary":68000,"minStanding":55,"years":3},
+  {"title":"Referatsleiter/in","salary":86000,"minStanding":70,"years":4},
+  {"title":"Abteilungsleiter/in","salary":112000,"minStanding":82,"years":5},
+  {"title":"Präsident/in der Zentralstelle","salary":160000,"minStanding":95,"years":6,"minAge":45}
+ ],
+ "approaches": {
+  "leise": {"emoji":"🤫","label":"Unauffällig","stat":"smarts","bonus":0,"risk":0.6},
+  "charme": {"emoji":"😏","label":"Mit Charme","stat":"looks","bonus":0.02,"risk":0.8},
+  "technik": {"emoji":"🛰️","label":"Mit Technik","stat":"smarts","bonus":0.04,"risk":0.5},
+  "hart": {"emoji":"💪","label":"Mit Nachdruck","stat":"fitness","bonus":0.06,"risk":1.4},
+  "geduld": {"emoji":"⏳","label":"Mit Geduld","stat":"happiness","bonus":-0.02,"risk":0.4},
+  "tarnung": {"emoji":"🎭","label":"Mit falscher Identität","stat":"looks","bonus":0.03,"risk":1}
+ },
+ "missions": [
+  {"id":"beobachtung","emoji":"🔭","name":"Beobachtung","track":"aussen","text":"Ein Waffenhändler trifft sich in {stadt} mit einem Unbekannten. Wer ist es?","approaches":["leise","tarnung","technik"],"ok":"Du fotografierst beide aus einem Café gegenüber. Der Unbekannte ist ein gesuchter Finanzier.","fail":"Der Händler bemerkt dich und verschwindet durch die Küche."},
+  {"id":"quelle","emoji":"🤝","name":"Quelle anwerben","track":"aussen","text":"Eine Sekretärin im Ministerium von {stadt} hat Geldsorgen. Sie könnte Dokumente liefern.","approaches":["charme","geduld","tarnung"],"ok":"Nach drei Treffen sagt sie zu. Die Quelle bekommt den Decknamen „Teekanne“.","fail":"Sie wird misstrauisch und meldet das Gespräch der Spionageabwehr."},
+  {"id":"dokumente","emoji":"🗂️","name":"Dokumente beschaffen","track":"aussen","text":"In einem Hotelsafe in {stadt} liegt ein Laptop mit Bauplänen einer Rakete.","approaches":["leise","technik","hart"],"ok":"Du kopierst die Festplatte in vier Minuten. Niemand merkt etwas.","fail":"Der Alarm geht los. Du entkommst über die Feuertreppe, ohne Daten."},
+  {"id":"exfil","emoji":"🚁","name":"Jemanden herausholen","track":"aussen","minRank":1,"text":"Eine enttarnte Informantin sitzt in {stadt} fest. Die Polizei sucht sie schon.","approaches":["tarnung","hart","leise"],"ok":"Im Kofferraum eines Diplomatenwagens bringst du sie über die Grenze.","fail":"Die Grenzer werden misstrauisch. Ihr müsst umkehren und euch trennen."},
+  {"id":"schutz","emoji":"🛡️","name":"Personenschutz","track":"aussen","text":"Ein Überläufer sagt in {stadt} vor einem Ausschuss aus. Es gibt Drohungen.","approaches":["hart","leise","geduld"],"ok":"Die Aussage läuft, der Überläufer fliegt sicher zurück.","fail":"Ein Fotograf erwischt den Überläufer. Jetzt kennt jeder sein Gesicht."},
+  {"id":"maulwurf","emoji":"🐀","name":"Maulwurf jagen","track":"beide","minRank":2,"text":"Operationen in {stadt} scheitern immer wieder. Jemand im eigenen Haus redet.","approaches":["geduld","technik","charme"],"ok":"Eine präparierte Akte verrät ihn: ein Kollege aus der Fahrbereitschaft.","fail":"Du verdächtigst den Falschen. Das Klima im Haus ist vergiftet."},
+  {"id":"lagebild","emoji":"🗺️","name":"Lagebild schreiben","track":"analyse","text":"Die Regierung will wissen, ob es in {stadt} zu Unruhen kommt. Du hast zwei Tage.","approaches":["geduld","technik","leise"],"ok":"Deine Einschätzung trifft genau. Im Regierungsviertel lobt man dich persönlich.","fail":"Deine Prognose liegt daneben. Ein peinlicher Moment im Lagezentrum."},
+  {"id":"cyber","emoji":"💻","name":"In ein Netz eindringen","track":"analyse","text":"Eine Hackergruppe aus {stadt} greift Krankenhäuser an. Findet ihre Server.","approaches":["technik","geduld","tarnung"],"ok":"Ihr findet die Server und legt sie still. Die Angriffe hören auf.","fail":"Die Gruppe merkt den Zugriff und schlägt zurück. Ein Server des Dienstes fällt aus."},
+  {"id":"abhoeren","emoji":"🎧","name":"Gespräche auswerten","track":"analyse","text":"Hunderte Stunden abgehörter Gespräche aus {stadt}. Irgendwo darin steckt ein Anschlagsplan.","approaches":["geduld","technik","leise"],"ok":"Ein Nebensatz in Stunde 214 bringt euch auf die Spur. Der Plan wird vereitelt.","fail":"Du übersiehst den entscheidenden Satz. Ein Partnerdienst findet ihn vor euch."}
+ ],
+ "moments": [
+  {
+   "id": "ag_anwerbung",
+   "emoji": "🕴️",
+   "title": "Ein Angebot von drüben",
+   "weight": 1,
+   "when": {"inService":true,"minRank":1,"double":false},
+   "text": ["In {stadt} setzt sich ein freundlicher Herr zu dir. Er weiß, wer du bist. Sein Dienst würde gut zahlen: {betrag} im Jahr, für ein paar Akten.","Ein alter Bekannter aus dem Studium arbeitet inzwischen für einen fremden Dienst. Er bietet dir {betrag} im Jahr an."],
+   "options": [
+    {"label":"📣 Sofort melden","ok":{"standing":10,"flag":"loyal"},"reply":"Die Spionageabwehr übernimmt. Dein Chef nickt dir anerkennend zu."},
+    {"label":"🎭 Zum Schein annehmen und melden","chance":0.55,"ok":{"standing":15,"flag":"loyal"},"fail":{"standing":-5,"cover":-20},"reply":"Ein Jahr lang fütterst du den anderen Dienst mit falschen Akten. Ein Meisterstück.","replyFail":"Der andere Dienst durchschaut das Spiel. Deine Tarnung ist angekratzt."},
+    {"label":"💰 Annehmen","ok":{"double":true},"reply":"Ihr vereinbart einen toten Briefkasten. Ab jetzt lebst du zwei Leben."}
+   ],
+   "defaultIndex": 0,
+   "amount": 1
   },
-  "missions": [
-    {
-      "id": "beobachtung",
-      "emoji": "🔭",
-      "name": "Beobachtung",
-      "track": "aussen",
-      "text": "Ein Waffenhändler trifft sich in {stadt} mit einem Unbekannten. Wer ist es?",
-      "approaches": ["leise", "tarnung", "technik"],
-      "ok": "Du fotografierst beide aus einem Café gegenüber. Der Unbekannte ist ein gesuchter Finanzier.",
-      "fail": "Der Händler bemerkt dich und verschwindet durch die Küche."
-    },
-    {
-      "id": "quelle",
-      "emoji": "🤝",
-      "name": "Quelle anwerben",
-      "track": "aussen",
-      "text": "Eine Sekretärin im Ministerium von {stadt} hat Geldsorgen. Sie könnte Dokumente liefern.",
-      "approaches": ["charme", "geduld", "tarnung"],
-      "ok": "Nach drei Treffen sagt sie zu. Die Quelle bekommt den Decknamen „Teekanne“.",
-      "fail": "Sie wird misstrauisch und meldet das Gespräch der Spionageabwehr."
-    },
-    {
-      "id": "dokumente",
-      "emoji": "🗂️",
-      "name": "Dokumente beschaffen",
-      "track": "aussen",
-      "text": "In einem Hotelsafe in {stadt} liegt ein Laptop mit Bauplänen einer Rakete.",
-      "approaches": ["leise", "technik", "hart"],
-      "ok": "Du kopierst die Festplatte in vier Minuten. Niemand merkt etwas.",
-      "fail": "Der Alarm geht los. Du entkommst über die Feuertreppe, ohne Daten."
-    },
-    {
-      "id": "exfil",
-      "emoji": "🚁",
-      "name": "Jemanden herausholen",
-      "track": "aussen",
-      "minRank": 1,
-      "text": "Eine enttarnte Informantin sitzt in {stadt} fest. Die Polizei sucht sie schon.",
-      "approaches": ["tarnung", "hart", "leise"],
-      "ok": "Im Kofferraum eines Diplomatenwagens bringst du sie über die Grenze.",
-      "fail": "Die Grenzer werden misstrauisch. Ihr müsst umkehren und euch trennen."
-    },
-    {
-      "id": "schutz",
-      "emoji": "🛡️",
-      "name": "Personenschutz",
-      "track": "aussen",
-      "text": "Ein Überläufer sagt in {stadt} vor einem Ausschuss aus. Es gibt Drohungen.",
-      "approaches": ["hart", "leise", "geduld"],
-      "ok": "Die Aussage läuft, der Überläufer fliegt sicher zurück.",
-      "fail": "Ein Fotograf erwischt den Überläufer. Jetzt kennt jeder sein Gesicht."
-    },
-    {
-      "id": "maulwurf",
-      "emoji": "🐀",
-      "name": "Maulwurf jagen",
-      "track": "beide",
-      "minRank": 2,
-      "text": "Operationen in {stadt} scheitern immer wieder. Jemand im eigenen Haus redet.",
-      "approaches": ["geduld", "technik", "charme"],
-      "ok": "Eine präparierte Akte verrät ihn: ein Kollege aus der Fahrbereitschaft.",
-      "fail": "Du verdächtigst den Falschen. Das Klima im Haus ist vergiftet."
-    },
-    {
-      "id": "lagebild",
-      "emoji": "🗺️",
-      "name": "Lagebild schreiben",
-      "track": "analyse",
-      "text": "Die Regierung will wissen, ob es in {stadt} zu Unruhen kommt. Du hast zwei Tage.",
-      "approaches": ["geduld", "technik", "leise"],
-      "ok": "Deine Einschätzung trifft genau. Im Regierungsviertel lobt man dich persönlich.",
-      "fail": "Deine Prognose liegt daneben. Ein peinlicher Moment im Lagezentrum."
-    },
-    {
-      "id": "cyber",
-      "emoji": "💻",
-      "name": "In ein Netz eindringen",
-      "track": "analyse",
-      "text": "Eine Hackergruppe aus {stadt} greift Krankenhäuser an. Findet ihre Server.",
-      "approaches": ["technik", "geduld", "tarnung"],
-      "ok": "Ihr findet die Server und legt sie still. Die Angriffe hören auf.",
-      "fail": "Die Gruppe merkt den Zugriff und schlägt zurück. Ein Server des Dienstes fällt aus."
-    },
-    {
-      "id": "abhoeren",
-      "emoji": "🎧",
-      "name": "Gespräche auswerten",
-      "track": "analyse",
-      "text": "Hunderte Stunden abgehörter Gespräche aus {stadt}. Irgendwo darin steckt ein Anschlagsplan.",
-      "approaches": ["geduld", "technik", "leise"],
-      "ok": "Ein Nebensatz in Stunde 214 bringt euch auf die Spur. Der Plan wird vereitelt.",
-      "fail": "Du übersiehst den entscheidenden Satz. Ein Partnerdienst findet ihn vor euch."
-    }
-  ],
-  "moments": [
-    {
-      "id": "ag_anwerbung",
-      "emoji": "🕴️",
-      "title": "Ein Angebot von drüben",
-      "weight": 1,
-      "when": { "inService": true, "minRank": 1, "double": false },
-      "text": [
-        "In {stadt} setzt sich ein freundlicher Herr zu dir. Er weiß, wer du bist. Sein Dienst würde gut zahlen: {betrag} im Jahr, für ein paar Akten.",
-        "Ein alter Bekannter aus dem Studium arbeitet inzwischen für einen fremden Dienst. Er bietet dir {betrag} im Jahr an."
-      ],
-      "options": [
-        {
-          "label": "📣 Sofort melden",
-          "ok": { "standing": 10, "flag": "loyal" },
-          "reply": "Die Spionageabwehr übernimmt. Dein Chef nickt dir anerkennend zu."
-        },
-        {
-          "label": "🎭 Zum Schein annehmen und melden",
-          "chance": 0.55,
-          "ok": { "standing": 15, "flag": "loyal" },
-          "fail": { "standing": -5, "cover": -20 },
-          "reply": "Ein Jahr lang fütterst du den anderen Dienst mit falschen Akten. Ein Meisterstück.",
-          "replyFail": "Der andere Dienst durchschaut das Spiel. Deine Tarnung ist angekratzt."
-        },
-        {
-          "label": "💰 Annehmen",
-          "ok": { "double": true },
-          "reply": "Ihr vereinbart einen toten Briefkasten. Ab jetzt lebst du zwei Leben."
-        }
-      ],
-      "defaultIndex": 0,
-      "amount": 1
-    },
-    {
-      "id": "ag_partner",
-      "emoji": "💬",
-      "title": "Fragen zu Hause",
-      "weight": 1,
-      "when": { "inService": true, "partner": true },
-      "text": [
-        "{partner} findet ein Flugticket nach {stadt} in deiner Jacke. Offiziell warst du auf einer Messe in Hannover.",
-        "{partner} fragt beim Abendessen ganz ruhig: „Was machst du eigentlich wirklich?“"
-      ],
-      "options": [
-        {
-          "label": "🤥 Eine gute Geschichte",
-          "check": { "stat": "smarts", "min": 50 },
-          "ok": { "cover": 2 },
-          "fail": { "effects": { "stats": { "happiness": -6 } } },
-          "reply": "Die Geschichte sitzt. {partner} lacht und glaubt dir.",
-          "replyFail": "{partner} glaubt dir kein Wort. Es wird ein langer, stiller Abend."
-        },
-        {
-          "label": "🫶 Die halbe Wahrheit",
-          "ok": { "cover": -5, "effects": { "stats": { "happiness": 4 } } },
-          "reply": "Du sagst, dass du für den Staat arbeitest und nicht mehr sagen darfst. {partner} nimmt deine Hand."
-        }
-      ],
-      "defaultIndex": 1
-    },
-    {
-      "id": "ag_gewissen",
-      "emoji": "⚖️",
-      "title": "Ein Befehl, der sich falsch anfühlt",
-      "weight": 1,
-      "when": { "inService": true, "minRank": 1 },
-      "text": [
-        "Du sollst eine Journalistin überwachen, die über euren Dienst recherchiert. Rechtlich ist das mindestens heikel.",
-        "Dein Vorgesetzter will, dass ein Bericht „angepasst“ wird, damit er der Regierung besser gefällt."
-      ],
-      "options": [
-        {
-          "label": "🫡 Ausführen",
-          "ok": { "standing": 5, "effects": { "stats": { "happiness": -5 } } },
-          "reply": "Du machst es. Gut schläfst du danach nicht."
-        },
-        {
-          "label": "✋ Widersprechen",
-          "chance": 0.5,
-          "ok": { "standing": 4, "effects": { "stats": { "happiness": 3 } } },
-          "fail": { "standing": -10 },
-          "reply": "Der Vorgesetzte lenkt ein. Insgeheim respektiert er dich dafür.",
-          "replyFail": "Du landest im Archiv. Deine Beförderung rückt in die Ferne."
-        },
-        {
-          "label": "📨 An den Kontrollausschuss melden",
-          "ok": { "standing": -15, "effects": { "stats": { "happiness": 6 } }, "flag": "whistleblower" },
-          "reply": "Der Ausschuss untersucht den Fall. Im Haus redet man jetzt hinter deinem Rücken. Draußen würde man dich feiern, wenn jemand davon wüsste."
-        }
-      ],
-      "defaultIndex": 0
-    },
-    {
-      "id": "ag_enttarnung",
-      "emoji": "📸",
-      "title": "Dein Foto in der Zeitung",
-      "weight": 1.2,
-      "when": { "inService": true, "maxCover": 45 },
-      "text": [
-        "Eine ausländische Zeitung druckt ein unscharfes Foto von dir. Darunter: „Agent im Einsatz in {stadt}?“",
-        "Ein Blog veröffentlicht eine Liste mutmaßlicher Agenten. Dein Deckname steht darauf."
-      ],
-      "options": [
-        {
-          "label": "🪪 Neue Identität",
-          "ok": { "cover": 35, "effects": { "stats": { "happiness": -4 } } },
-          "reply": "Neue Haare, neuer Name, neue Wohnung. Du fängst von vorn an."
-        },
-        {
-          "label": "🖥️ Wechsel in die Analyse",
-          "ok": { "cover": 50, "track": "analyse" },
-          "reply": "Ab jetzt arbeitest du am Schreibtisch in der Zentrale. Sicherer ist es allemal."
-        }
-      ],
-      "defaultIndex": 1
-    },
-    {
-      "id": "ag_liebe",
-      "emoji": "💘",
-      "title": "Gefühle im Einsatz",
-      "weight": 0.8,
-      "when": { "inService": true, "track": "aussen" },
-      "text": [
-        "Die Zielperson in {stadt}, die du ausspähen sollst, ist klug, lustig und offenbar harmlos. Ihr kommt euch näher.",
-        "Ein Kontakt in {stadt} ist mehr als ein Kontakt geworden. Der Dienst darf es nie erfahren."
-      ],
-      "options": [
-        {
-          "label": "🧊 Professionell bleiben",
-          "ok": { "standing": 3, "effects": { "stats": { "happiness": -3 } } },
-          "reply": "Du ziehst dich zurück. Der Bericht wird gut. Das Herz tut weh."
-        },
-        {
-          "label": "❤️ Dem Gefühl folgen",
-          "chance": 0.4,
-          "ok": { "effects": { "stats": { "happiness": 8 } }, "cover": -10 },
-          "fail": { "standing": -12, "cover": -25, "effects": { "stats": { "happiness": -6 } } },
-          "reply": "Ein paar gestohlene Wochen. Niemand erfährt davon.",
-          "replyFail": "Die Kollegen haben die Fotos. Disziplinarverfahren."
-        }
-      ],
-      "defaultIndex": 0
-    },
-    {
-      "id": "ag_doppel",
-      "emoji": "🧨",
-      "title": "Der Druck wächst",
-      "weight": 2,
-      "when": { "double": true },
-      "text": [
-        "Die Spionageabwehr befragt alle in deiner Abteilung. Dein Führungsoffizier von drüben will trotzdem neue Akten, und zwar sofort.",
-        "Am toten Briefkasten liegt ein Zettel: Mehr Material, sonst wird man dich „unter Druck setzen“."
-      ],
-      "options": [
-        {
-          "label": "📁 Liefern",
-          "chance": 0.6,
-          "ok": { "doublePay": 1 },
-          "fail": { "expose": 70 },
-          "reply": "Die Übergabe klappt. Wieder ein Monat mit Herzrasen.",
-          "replyFail": "Die Übergabe wird beobachtet."
-        },
-        {
-          "label": "🚪 Aussteigen",
-          "chance": 0.5,
-          "ok": { "double": false },
-          "fail": { "expose": 50 },
-          "reply": "Du brichst den Kontakt ab. Drüben schweigt man, vorerst.",
-          "replyFail": "Drüben rächt man sich mit einem anonymen Hinweis an die Spionageabwehr."
-        },
-        {
-          "label": "🙋 Sich stellen",
-          "ok": { "surrender": true },
-          "reply": "Du gehst zur Spionageabwehr und erzählst alles."
-        }
-      ],
-      "defaultIndex": 0,
-      "amount": 0.5
-    },
-    {
-      "id": "ag_ehrung",
-      "emoji": "🎖️",
-      "title": "Eine geheime Ehrung",
-      "weight": 0.7,
-      "when": { "inService": true, "minSuccess": 8 },
-      "text": [
-        "In einem fensterlosen Raum überreicht dir die Präsidentin eine Medaille. Niemand außerhalb wird je davon erfahren.",
-        "Für deine Arbeit in {stadt} bekommst du eine Auszeichnung, die in keiner Zeitung stehen wird."
-      ],
-      "options": [
-        {
-          "label": "🙏 Danke",
-          "ok": { "standing": 6, "flag": "geheime_ehrung", "effects": { "stats": { "happiness": 6 } } },
-          "reply": "Die Medaille liegt jetzt in einem Safe. Du weißt, dass es sie gibt."
-        }
-      ],
-      "defaultIndex": 0
-    }
-  ]
+  {
+   "id": "ag_partner",
+   "emoji": "💬",
+   "title": "Fragen zu Hause",
+   "weight": 1,
+   "when": {"inService":true,"partner":true},
+   "text": ["{partner} findet ein Flugticket nach {stadt} in deiner Jacke. Offiziell warst du auf einer Messe in Hannover.","{partner} fragt beim Abendessen ganz ruhig: „Was machst du eigentlich wirklich?“"],
+   "options": [{"label":"🤥 Eine gute Geschichte","check":{"stat":"smarts","min":50},"ok":{"cover":2},"fail":{"effects":{"stats":{"happiness":-6}}},"reply":"Die Geschichte sitzt. {partner} lacht und glaubt dir.","replyFail":"{partner} glaubt dir kein Wort. Es wird ein langer, stiller Abend."},{"label":"🫶 Die halbe Wahrheit","ok":{"cover":-5,"effects":{"stats":{"happiness":4}}},"reply":"Du sagst, dass du für den Staat arbeitest und nicht mehr sagen darfst. {partner} nimmt deine Hand."}],
+   "defaultIndex": 1
+  },
+  {
+   "id": "ag_gewissen",
+   "emoji": "⚖️",
+   "title": "Ein Befehl, der sich falsch anfühlt",
+   "weight": 1,
+   "when": {"inService":true,"minRank":1},
+   "text": ["Du sollst eine Journalistin überwachen, die über euren Dienst recherchiert. Rechtlich ist das mindestens heikel.","Dein Vorgesetzter will, dass ein Bericht „angepasst“ wird, damit er der Regierung besser gefällt."],
+   "options": [
+    {"label":"🫡 Ausführen","ok":{"standing":5,"effects":{"stats":{"happiness":-5}}},"reply":"Du machst es. Gut schläfst du danach nicht."},
+    {"label":"✋ Widersprechen","chance":0.5,"ok":{"standing":4,"effects":{"stats":{"happiness":3}}},"fail":{"standing":-10},"reply":"Der Vorgesetzte lenkt ein. Insgeheim respektiert er dich dafür.","replyFail":"Du landest im Archiv. Deine Beförderung rückt in die Ferne."},
+    {"label":"📨 An den Kontrollausschuss melden","ok":{"standing":-15,"effects":{"stats":{"happiness":6}},"flag":"whistleblower"},"reply":"Der Ausschuss untersucht den Fall. Im Haus redet man jetzt hinter deinem Rücken. Draußen würde man dich feiern, wenn jemand davon wüsste."}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "ag_enttarnung",
+   "emoji": "📸",
+   "title": "Dein Foto in der Zeitung",
+   "weight": 1.2,
+   "when": {"inService":true,"maxCover":45},
+   "text": ["Eine ausländische Zeitung druckt ein unscharfes Foto von dir. Darunter: „Agent im Einsatz in {stadt}?“","Ein Blog veröffentlicht eine Liste mutmaßlicher Agenten. Dein Deckname steht darauf."],
+   "options": [{"label":"🪪 Neue Identität","ok":{"cover":35,"effects":{"stats":{"happiness":-4}}},"reply":"Neue Haare, neuer Name, neue Wohnung. Du fängst von vorn an."},{"label":"🖥️ Wechsel in die Analyse","ok":{"cover":50,"track":"analyse"},"reply":"Ab jetzt arbeitest du am Schreibtisch in der Zentrale. Sicherer ist es allemal."}],
+   "defaultIndex": 1
+  },
+  {
+   "id": "ag_liebe",
+   "emoji": "💘",
+   "title": "Gefühle im Einsatz",
+   "weight": 0.8,
+   "when": {"inService":true,"track":"aussen"},
+   "text": ["Die Zielperson in {stadt}, die du ausspähen sollst, ist klug, lustig und offenbar harmlos. Ihr kommt euch näher.","Ein Kontakt in {stadt} ist mehr als ein Kontakt geworden. Der Dienst darf es nie erfahren."],
+   "options": [{"label":"🧊 Professionell bleiben","ok":{"standing":3,"effects":{"stats":{"happiness":-3}}},"reply":"Du ziehst dich zurück. Der Bericht wird gut. Das Herz tut weh."},{"label":"❤️ Dem Gefühl folgen","chance":0.4,"ok":{"effects":{"stats":{"happiness":8}},"cover":-10},"fail":{"standing":-12,"cover":-25,"effects":{"stats":{"happiness":-6}}},"reply":"Ein paar gestohlene Wochen. Niemand erfährt davon.","replyFail":"Die Kollegen haben die Fotos. Disziplinarverfahren."}],
+   "defaultIndex": 0
+  },
+  {
+   "id": "ag_doppel",
+   "emoji": "🧨",
+   "title": "Der Druck wächst",
+   "weight": 2,
+   "when": {"double":true},
+   "text": ["Die Spionageabwehr befragt alle in deiner Abteilung. Dein Führungsoffizier von drüben will trotzdem neue Akten, und zwar sofort.","Am toten Briefkasten liegt ein Zettel: Mehr Material, sonst wird man dich „unter Druck setzen“."],
+   "options": [
+    {"label":"📁 Liefern","chance":0.6,"ok":{"doublePay":1},"fail":{"expose":70},"reply":"Die Übergabe klappt. Wieder ein Monat mit Herzrasen.","replyFail":"Die Übergabe wird beobachtet."},
+    {"label":"🚪 Aussteigen","chance":0.5,"ok":{"double":false},"fail":{"expose":50},"reply":"Du brichst den Kontakt ab. Drüben schweigt man, vorerst.","replyFail":"Drüben rächt man sich mit einem anonymen Hinweis an die Spionageabwehr."},
+    {"label":"🙋 Sich stellen","ok":{"surrender":true},"reply":"Du gehst zur Spionageabwehr und erzählst alles."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.5
+  },
+  {
+   "id": "ag_ehrung",
+   "emoji": "🎖️",
+   "title": "Eine geheime Ehrung",
+   "weight": 0.7,
+   "when": {"inService":true,"minSuccess":8},
+   "text": ["In einem fensterlosen Raum überreicht dir die Präsidentin eine Medaille. Niemand außerhalb wird je davon erfahren.","Für deine Arbeit in {stadt} bekommst du eine Auszeichnung, die in keiner Zeitung stehen wird."],
+   "options": [{"label":"🙏 Danke","ok":{"standing":6,"flag":"geheime_ehrung","effects":{"stats":{"happiness":6}}},"reply":"Die Medaille liegt jetzt in einem Safe. Du weißt, dass es sie gibt."}],
+   "defaultIndex": 0
+  }
+ ]
 }

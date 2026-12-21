@@ -715,20 +715,3 @@ export function dynastyView(state: GameState): DynastyView {
     trust: d.trust,
   };
 }
-
-/** Familienname für Ereignistexte und Platzhalter. */
-export function ancestorWord(state: GameState): { parent: string; name: string; heirloom: string; family: string } | null {
-  const d = peekDynasty(state);
-  if (!d?.ancestor) return null;
-  return {
-    parent: d.ancestor.gender === 'm' ? tr`dein Vater` : tr`deine Mutter`,
-    name: d.ancestor.firstName,
-    heirloom: d.ancestor.heirloom,
-    family: d.name,
-  };
-}
-
-/** Für Tests und Simulation: Stand kopieren und Dynastie ohne Kinder beenden. */
-export function hasHeirs(state: GameState): boolean {
-  return heirOptions(state).length > 0;
-}

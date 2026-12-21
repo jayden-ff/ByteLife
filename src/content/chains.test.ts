@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { langsam } from '../sim/langsam';
 import { ageUp, choose, drawEvent, isEligible, conditionContext, Rng, validateEvents, type FollowUp, type GameEvent, type GameState, type Outcome } from '../core';
 import { addPerson, createLifeCatalog, life, lifeAgeUp, lifeConditionKeys, lifeEffectKeys, people, personById, startLife } from '../life';
 import { playLife } from '../sim/simulate';
@@ -171,7 +172,7 @@ describe('Event-Ketten: Ablauf', () => {
     expect(personById(after, id)).toMatchObject({ role: 'bekannt', temp: false });
   });
 
-  it('in ganzen Leben kommt jeder Schritt höchstens einmal und nie vor seinem Auslöser', () => {
+  langsam('in ganzen Leben kommt jeder Schritt höchstens einmal und nie vor seinem Auslöser', () => {
     const started = new Set<string>();
     for (let seed = 1; seed <= 40; seed++) {
       const log = playLife(seed, catalog, lifeContent, seed % 2 ? 'aktiv' : 'passiv').state.character.log;

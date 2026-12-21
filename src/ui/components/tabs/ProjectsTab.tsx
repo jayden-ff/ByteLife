@@ -1,3 +1,4 @@
+/* Thema Projekte: Übersicht aller Lebensprojekte und Ansicht des gewählten. */
 import { useState, type ComponentType } from 'react';
 import type { Game } from '../../../app/useGame';
 import { projectTiles } from '../../../life';

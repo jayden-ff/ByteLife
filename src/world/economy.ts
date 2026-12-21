@@ -166,9 +166,3 @@ export function carPrice(state: GameState, modelId: string, ageYears = 0, data: 
   const value = model.price * (1 - data.cars.depreciation) ** Math.max(0, ageYears);
   return Math.round(localPrice(state, value, 'car', data) / 100) * 100;
 }
-
-/** Unterhalt pro Jahr (Versicherung, Steuer, Sprit, Wartung) in Landeswährung. */
-export function carRunningCost(state: GameState, modelId: string, data: WorldData = WORLD): number {
-  const { model } = findCarModel(modelId, data);
-  return localPrice(state, data.cars.classes[model.class]?.running ?? 3000, 'goods', data);
-}

@@ -382,10 +382,6 @@ export function experience(state: GameState, content: LifeContent): number {
   return sum;
 }
 
-function hadOffice(p: PoliticsData, ids: string[]): boolean {
-  return (!!p.office && ids.includes(p.office.id)) || p.history.some((r) => ids.includes(r.id));
-}
-
 
 function residenceYears(state: GameState): number {
   const w = state.extra.world as { residenceSinceAge?: number } | undefined;
@@ -1193,11 +1189,6 @@ export function recomputePolicy(state: GameState) {
   p.policy = policy;
 }
 
-/** Faktor einer Politik am Wohnort (1 = keine Änderung). */
-export function policyFactor(state: GameState, key: string): number {
-  return politics(state)?.policy?.[key] ?? 1;
-}
-
 export function indicators(state: GameState, key: string): Record<string, number> {
   const p = politics(state);
   return p?.indicators[key] ?? Object.fromEntries(IND_KEYS.map((k) => [k, 50]));
@@ -1613,19 +1604,4 @@ registerHouseholdCost((state) => {
 export function yearsToElection(state: GameState): number | null {
   const o = politics(state)?.office;
   return o?.termEndAge !== undefined ? o.termEndAge - now(state) : null;
-}
-
-/** Höchstes Amt im Leben (für Zusammenfassung und Erfolge). */
-export function topOffice(state: GameState, content?: LifeContent): { id: string; title: string } | null {
-  const p = politics(state);
-  if (!p) return null;
-  const all = [...p.history.map((r) => ({ id: r.id, title: r.title })), ...(p.office ? [{ id: p.office.id, title: p.office.title }] : [])];
-  if (!all.length) return null;
-  const rank = (id: string) => content?.politics?.offices.find((o) => o.id === id)?.rank ?? ['gemeinderat', 'buergermeister', 'landtag', 'parlament', 'landeschef', 'minister', 'regierungschef', 'praesident'].indexOf(id);
-  return all.sort((a, b) => rank(b.id) - rank(a.id))[0];
-}
-
-export function heldOffice(state: GameState, ids: string[]): boolean {
-  const p = politics(state);
-  return !!p && hadOffice(p, ids);
 }

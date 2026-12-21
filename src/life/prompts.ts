@@ -476,8 +476,4 @@ export function forcePrompt(state: GameState, content: LifeContent, kind: string
 }
 
 export const PROMPT_KINDS = PROMPTS.map((p) => p.kind);
-/** Alle Arten, auch die später registrierten. */
-export function promptKinds(): string[] {
-  return PROMPTS.map((p) => p.kind);
-}
 

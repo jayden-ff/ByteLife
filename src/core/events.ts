@@ -1,3 +1,4 @@
+/* Ereigniskatalog: prüfen, passende Ereignisse finden, ziehen, Wiederholungen dämpfen. */
 import { checkConditions, CORE_CONDITION_KEYS, type ConditionContext, type ConditionHandlers } from './conditions';
 import type { Rng } from './rng';
 import { CORE_EFFECT_KEYS, type EffectHandlers } from './effects';

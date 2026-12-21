@@ -1,0 +1,18 @@
+# Balance
+
+`./bl sim [art] [anzahl]` druckt einen kurzen Bericht: `aktiv` (Standard), `krimi`, `ruhm`, `politik`, `sport`, `firma`, `laender`, `erfolge`. Ausführlich: `npm run sim`. Leitplanken stehen in `src/sim/*.test.ts` und laufen nur in der CI. Sie halten die Veröffentlichung nicht auf.
+
+## Zielwerte (Bot „aktiv“, der alles optimiert)
+- Vermögen beim Tod im Median 130.000 bis 270.000 €, 12 bis 20 % werden einmal Millionär, Lebensdauer um 77.
+- Dynastie: Median unter 2 Mio. je Generation. Der Test schwankt, im Zweifel mit `SIM_N=120` gegen `main` vergleichen.
+- Kriminell um 225.000 €, Korruption lohnt im Mittel nicht. Vollzeit-Creator: 35 % erreichen 1 Mio. Follower, 2 % werden Superstar. Sport-Bot: 52 % Profi, 14 % erste Liga.
+
+## Stellschrauben
+- `finance.ts` Lebensstil (0,82), Pflege, Rente. `market.ts` Phasen (rund 5 % real). `career.ts` Beförderung und `switchCeiling`. `core/game.ts` Sterblichkeit.
+- `fame.ts`: `viralChance`, Wachstum 0,018. `sport.ts`: Talentformel. `military.ts`: Deckel für die Beurteilung.
+
+## Was schon schiefging
+- Einnahmen direkt aufs Konto statt über Brutto ließen das Vermögen explodieren.
+- Haushaltskosten vom Lebensstil abziehen: Median 560.000 €, 39 % Millionäre. Lebensstil 0,78 statt 0,82: Median +60 %.
+- Kredite ohne `registerCommitment`: 37 % Zwangsversteigerungen.
+- Schalter für den Wohn-Bot: `HOFF=all|rent|buy|move|eltern`.

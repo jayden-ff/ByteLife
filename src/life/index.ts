@@ -1,3 +1,4 @@
+/* Sammelstelle aller Lebensmodule. Neue Module hier eintragen, sonst werden ihre Anmeldungen nicht geladen. */
 export * from './types';
 export * from './life';
 export * from './career';

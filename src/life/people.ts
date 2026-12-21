@@ -71,11 +71,6 @@ export const ROLE_LABEL: Record<Role, string> = {
   ex: 'Ex', kind: tr`Kind`, freund: tr`Freundschaft`, kollege: tr`Kollegium`, chef: tr`Vorgesetzte`, bekannt: tr`Bekanntschaft`, grosseltern: tr`Großeltern`,
 };
 
-export const ROLE_EMOJI: Record<Role, string> = {
-  mutter: '👩', vater: '👨', geschwister: '🧑‍🤝‍🧑', partner: '💕', ehepartner: '💍', ex: '💔', kind: '🧒',
-  freund: '🫂', kollege: '💼', chef: '🧑‍💼', bekannt: '👋', grosseltern: '👵',
-};
-
 const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind', 'grosseltern'];
 const MAX_FRIENDS = 10;
 
@@ -738,29 +733,6 @@ export function interact(state: GameState, content: LifeContent, personId: strin
   });
   if (result.text) log(next, result.text);
   return { state: next, ...result };
-}
-
-/** Partnersuche: Erfolg hängt von Aussehen, Glück und Alter ab. */
-export function findPartner(state: GameState, content: LifeContent, via: 'ausgehen' | 'app'): { state: GameState; success: boolean; text: string } {
-  const ch = state.character;
-  if (ch.age < 16) return { state, success: false, text: tr`Dafür bist du noch zu jung.` };
-  if (partnerOf(state)) return { state, success: false, text: tr`Du bist schon vergeben.` };
-  if (life(state).actionsThisYear.includes('dating')) return { state, success: false, text: tr`Dieses Jahr hast du schon gesucht.` };
-  const next = clone(state);
-  life(next).actionsThisYear.push('dating');
-  const pd = people(next);
-  const gender = pd.partnerGender ?? (playerGender(next) === 'f' ? 'm' : 'f');
-  const res = withRng(next, (rng) => {
-    const appeal = ch.stats.looks * 0.6 + ch.stats.happiness * 0.25 + Math.min(100, Math.max(0, ch.money / 1000)) * 0.15;
-    const p = clamp(0.15 + appeal / 140 - (ch.age > 50 ? 0.15 : 0), 0.05, 0.85);
-    if (!rng.chance(p)) return { success: false, text: via === 'app' ? tr`Viele Matches, aber kein Funke.` : tr`Ein netter Abend, mehr nicht.` };
-    const partner = addPerson(next, content, rng, { role: 'partner', gender, ageRange: [Math.max(16, ch.age - 5), ch.age + 5], origin: via === 'app' ? 'dating' : 'ausgehen', bond: rng.int(50, 75), ...(ch.age >= 20 ? randomOccupation(content, rng) : {}) });
-    setFlag(next, 'inBeziehung', true);
-    addStat(next, 'happiness', 8);
-    return { success: true, text: tr`Du bist jetzt mit ${partner.firstName} zusammen.` };
-  });
-  log(next, res.text);
-  return { state: next, ...res };
 }
 
 // ---------------------------------------------------------------------------

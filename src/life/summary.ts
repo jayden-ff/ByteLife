@@ -1,3 +1,4 @@
+/* Lebensbilanz am Ende: Eckdaten für LifeSummaryView. */
 import type { GameState, Stats } from '../core';
 import { netWorth } from './assets';
 import { EDUCATION_LABEL, life } from './life';

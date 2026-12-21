@@ -205,11 +205,3 @@ export function registerWealth(fn: WealthFn, key: string) {
 export function extraWealth(state: GameState): number {
   return wealthFns.reduce((sum, w) => sum + w.fn(state), 0);
 }
-export function extraWealthLines(state: GameState): Record<string, number> {
-  const out: Record<string, number> = {};
-  for (const w of wealthFns) {
-    const v = Math.round(w.fn(state));
-    if (v) out[w.key] = v;
-  }
-  return out;
-}

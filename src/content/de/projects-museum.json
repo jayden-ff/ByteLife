@@ -1,142 +1,187 @@
 {
-  "version": 1,
-  "note": "Sammlung, Schwarzmarkt und Privatmuseum (src/life/sammlung.ts). Beträge in deutschen Euro. value = Wert eines echten Stücks (von bis), fakeShare = Wert einer Fälschung als Anteil. Bekanntheit eines Stücks (fame) ergibt sich aus dem Wert. sources: Herkunft der Angebote; genuine = Anteil echter Stücke, price = Preis als Vielfaches des Werts (echte Stücke), stolen = Anteil mit unsauberer Herkunft.",
-  "categories": {
-    "antike": {"name": "Antike", "emoji": "🏺"},
-    "mittelalter": {"name": "Mittelalter", "emoji": "🗡️"},
-    "kunst": {"name": "Kunst", "emoji": "🖼️"},
-    "natur": {"name": "Naturkunde", "emoji": "🦴"},
-    "technik": {"name": "Technik", "emoji": "⚙️"},
-    "fernost": {"name": "Fernost", "emoji": "🏯"},
-    "popkultur": {"name": "Popkultur", "emoji": "🎸"},
-    "raumfahrt": {"name": "Raumfahrt", "emoji": "🚀"}
+ "version": 1,
+ "note": "Sammlung, Schwarzmarkt und Privatmuseum (src/life/sammlung.ts). Beträge in deutschen Euro. value = Wert eines echten Stücks (von bis), fakeShare = Wert einer Fälschung als Anteil. Bekanntheit eines Stücks (fame) ergibt sich aus dem Wert. sources: Herkunft der Angebote; genuine = Anteil echter Stücke, price = Preis als Vielfaches des Werts (echte Stücke), stolen = Anteil mit unsauberer Herkunft.",
+ "categories": {"antike":{"name":"Antike","emoji":"🏺"},"mittelalter":{"name":"Mittelalter","emoji":"🗡️"},"kunst":{"name":"Kunst","emoji":"🖼️"},"natur":{"name":"Naturkunde","emoji":"🦴"},"technik":{"name":"Technik","emoji":"⚙️"},"fernost":{"name":"Fernost","emoji":"🏯"},"popkultur":{"name":"Popkultur","emoji":"🎸"},"raumfahrt":{"name":"Raumfahrt","emoji":"🚀"}},
+ "items": [
+  {"id":"amphore","name":"Römische Amphore","emoji":"🏺","cat":"antike","value":[3000,40000]},
+  {"id":"muenze_gr","name":"Griechische Silbermünze","emoji":"🪙","cat":"antike","value":[800,25000]},
+  {"id":"katze","name":"Ägyptische Katzenfigur aus Bronze","emoji":"🐈‍⬛","cat":"antike","value":[20000,300000]},
+  {"id":"mosaik","name":"Mosaikfragment einer Villa","emoji":"🧩","cat":"antike","value":[15000,200000]},
+  {"id":"oellampe","name":"Tönerne Öllampe","emoji":"🪔","cat":"antike","value":[300,4000]},
+  {"id":"goldmaske","name":"Goldene Totenmaske eines Fürsten","emoji":"🎭","cat":"antike","value":[800000,9000000],"rare":true},
+  {"id":"schwert","name":"Ritterschwert","emoji":"🗡️","cat":"mittelalter","value":[8000,120000]},
+  {"id":"fibel","name":"Wikinger-Gewandnadel","emoji":"📍","cat":"mittelalter","value":[2000,30000]},
+  {"id":"handschrift","name":"Illuminierte Handschrift","emoji":"📜","cat":"mittelalter","value":[60000,900000]},
+  {"id":"siegelring","name":"Siegelring eines Grafen","emoji":"💍","cat":"mittelalter","value":[5000,60000]},
+  {"id":"wandteppich","name":"Flämischer Wandteppich","emoji":"🧶","cat":"mittelalter","value":[40000,400000]},
+  {"id":"landschaft","name":"Ölgemälde einer Flusslandschaft","emoji":"🖼️","cat":"kunst","value":[5000,250000]},
+  {"id":"portraet","name":"Porträt einer Kaufmannsfrau","emoji":"🖼️","cat":"kunst","value":[20000,1500000]},
+  {"id":"skizze","name":"Skizzenblatt eines alten Meisters","emoji":"✏️","cat":"kunst","value":[10000,600000]},
+  {"id":"bronze","name":"Bronzeskulptur einer Tänzerin","emoji":"🗿","cat":"kunst","value":[30000,2000000]},
+  {"id":"meisterwerk","name":"Verschollenes Meisterwerk","emoji":"🌻","cat":"kunst","value":[5000000,60000000],"rare":true},
+  {"id":"ammonit","name":"Riesenammonit","emoji":"🐚","cat":"natur","value":[800,15000]},
+  {"id":"saurierzahn","name":"Zahn eines Raubsauriers","emoji":"🦷","cat":"natur","value":[3000,60000]},
+  {"id":"mammut","name":"Mammutstoßzahn","emoji":"🦣","cat":"natur","value":[15000,150000]},
+  {"id":"skelett","name":"Fast vollständiges Saurierskelett","emoji":"🦖","cat":"natur","value":[1000000,12000000],"rare":true},
+  {"id":"meteorit","name":"Eisenmeteorit","emoji":"☄️","cat":"natur","value":[2000,80000]},
+  {"id":"bernstein","name":"Bernstein mit Insekt","emoji":"🟠","cat":"natur","value":[500,20000]},
+  {"id":"taschenuhr","name":"Goldene Taschenuhr","emoji":"⌚","cat":"technik","value":[2000,90000]},
+  {"id":"grammophon","name":"Trichtergrammophon","emoji":"📯","cat":"technik","value":[600,8000]},
+  {"id":"rechenmaschine","name":"Rechenmaschine aus Messing","emoji":"🧮","cat":"technik","value":[4000,70000]},
+  {"id":"chiffriermaschine","name":"Chiffriermaschine aus dem Krieg","emoji":"⌨️","cat":"technik","value":[60000,400000]},
+  {"id":"vase","name":"Porzellanvase mit Drachenmotiv","emoji":"🏺","cat":"fernost","value":[1500,3000000]},
+  {"id":"jade","name":"Jadefigur eines Pferdes","emoji":"🐎","cat":"fernost","value":[5000,250000]},
+  {"id":"helm","name":"Lackierter Kriegerhelm","emoji":"⛑️","cat":"fernost","value":[10000,180000]},
+  {"id":"rollbild","name":"Rollbild mit Bergen im Nebel","emoji":"🏔️","cat":"fernost","value":[3000,400000]},
+  {"id":"gitarre","name":"Signierte Gitarre eines Rockstars","emoji":"🎸","cat":"popkultur","value":[5000,300000]},
+  {"id":"requisit","name":"Requisit aus einem Filmklassiker","emoji":"🎬","cat":"popkultur","value":[3000,200000]},
+  {"id":"rennanzug","name":"Rennanzug eines Weltmeisters","emoji":"🏎️","cat":"popkultur","value":[8000,150000]},
+  {"id":"comic","name":"Erstausgabe eines Comic-Hefts","emoji":"📕","cat":"popkultur","value":[1000,900000]},
+  {"id":"mondgestein","name":"Splitter Mondgestein","emoji":"🌕","cat":"raumfahrt","value":[50000,900000],"rare":true},
+  {"id":"handschuh","name":"Handschuh eines Raumanzugs","emoji":"🧤","cat":"raumfahrt","value":[20000,250000]},
+  {"id":"flugplan","name":"Flugplan einer Mondmission","emoji":"🗒️","cat":"raumfahrt","value":[10000,120000]}
+ ],
+ "fakeShare": 0.03,
+ "sources": [
+  {"id":"flohmarkt","name":"Flohmarkt","emoji":"🧺","desc":"Kisten voller Kram. Ab und zu ein Schatz, den niemand erkannt hat.","genuine":0.12,"price":[0.002,0.03],"fakePrice":[0.4,3],"stolen":0.05,"cheap":true,"minAge":10},
+  {"id":"auktion","name":"Auktionshaus","emoji":"🔨","desc":"Geprüfte Stücke, saubere Herkunft, faire Preise plus 15 % Aufgeld.","genuine":0.98,"price":[0.95,1.3],"fee":0.15,"stolen":0.02,"minAge":18},
+  {"id":"schwarzmarkt","name":"Schwarzmarkt","emoji":"🕶️","desc":"Unglaubliche Preise, keine Fragen, keine Garantie. Viel stammt aus dem Ausland.","genuine":0.6,"price":[0.25,0.6],"fakePrice":[0.25,0.6],"stolen":0.75,"abroad":0.6,"minAge":18}
+ ],
+ "dealers": ["Der Graf","Madame Solène","Kapitän Rask","Onkel Teo","Die Schneiderin","Professor Lindqvist","Der Mann mit dem Hut"],
+ "museums": [
+  {"id":"galerie","name":"Private Galerie","emoji":"🖼️","cost":300000,"slots":12,"visitors":9000,"ticket":10,"fixed":55000,"ref":30,"desc":"Ein heller Raum in der Altstadt. Für Liebhaber."},
+  {"id":"museum","name":"Museum","emoji":"🏛️","cost":3000000,"slots":40,"visitors":60000,"ticket":14,"fixed":650000,"ref":120,"desc":"Eigenes Haus mit Café, Shop und Schulklassen."},
+  {"id":"gross","name":"Großes Museum","emoji":"🏟️","cost":25000000,"slots":120,"visitors":350000,"ticket":18,"fixed":5500000,"ref":400,"desc":"Ein Bau mit Glaskuppel, um den sich Städte reißen."}
+ ],
+ "security": [{"id":"wenig","name":"Wenig","emoji":"🚪","cost":0.002,"theft":2.2},{"id":"solide","name":"Solide","emoji":"📹","cost":0.005,"theft":1},{"id":"hoch","name":"Hochsicher","emoji":"🛡️","cost":0.01,"theft":0.25}],
+ "moments": [
+  {
+   "id": "mus_rueckgabe",
+   "emoji": "🏛️",
+   "title": "Ein Land will sein Erbe zurück",
+   "weight": 1.3,
+   "when": {"shownDubious":true},
+   "text": ["Das Kulturministerium eines anderen Landes schreibt: {stueck} sei vor Jahrzehnten aus einer Grabung gestohlen worden. Sie fordern die Rückgabe.","Forscher haben die Herkunft von {stueck} geprüft. Ergebnis: Raubgrabung. Jetzt meldet sich die Botschaft."],
+   "options": [
+    {"label":"🤝 Feierlich zurückgeben","ok":{"returnPiece":1,"rep":10,"effects":{"fame":3,"stats":{"happiness":5}}},"reply":"Bei der Übergabe stehen Minister und Kameras. Du verlierst ein Stück und gewinnst einen Ruf."},
+    {"label":"⚖️ Vor Gericht kämpfen","adv":"anwalt","chance":0.5,"ok":{"rep":-4,"money":-0.5},"fail":{"returnPiece":1,"rep":-6,"money":-1},"reply":"Das Gericht sieht die Beweise nicht. Das Stück bleibt, aber dein Image leidet.","replyFail":"Das Gericht ordnet die Rückgabe an. Die Kosten trägst du."},
+    {"label":"🙅 Ablehnen","chance":0.35,"ok":{"rep":-8},"fail":{"returnPiece":1,"rep":-12,"effects":{"investigate":{"crime":"raubkunst","evidence":40}}},"reply":"Du sitzt es aus. Die Anfragen werden leiser.","replyFail":"Die Staatsanwaltschaft beschlagnahmt das Stück und ermittelt gegen dich."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.3
   },
-  "items": [
-    {"id": "amphore", "name": "Römische Amphore", "emoji": "🏺", "cat": "antike", "value": [3000, 40000]},
-    {"id": "muenze_gr", "name": "Griechische Silbermünze", "emoji": "🪙", "cat": "antike", "value": [800, 25000]},
-    {"id": "katze", "name": "Ägyptische Katzenfigur aus Bronze", "emoji": "🐈‍⬛", "cat": "antike", "value": [20000, 300000]},
-    {"id": "mosaik", "name": "Mosaikfragment einer Villa", "emoji": "🧩", "cat": "antike", "value": [15000, 200000]},
-    {"id": "oellampe", "name": "Tönerne Öllampe", "emoji": "🪔", "cat": "antike", "value": [300, 4000]},
-    {"id": "goldmaske", "name": "Goldene Totenmaske eines Fürsten", "emoji": "🎭", "cat": "antike", "value": [800000, 9000000], "rare": true},
-    {"id": "schwert", "name": "Ritterschwert", "emoji": "🗡️", "cat": "mittelalter", "value": [8000, 120000]},
-    {"id": "fibel", "name": "Wikinger-Gewandnadel", "emoji": "📍", "cat": "mittelalter", "value": [2000, 30000]},
-    {"id": "handschrift", "name": "Illuminierte Handschrift", "emoji": "📜", "cat": "mittelalter", "value": [60000, 900000]},
-    {"id": "siegelring", "name": "Siegelring eines Grafen", "emoji": "💍", "cat": "mittelalter", "value": [5000, 60000]},
-    {"id": "wandteppich", "name": "Flämischer Wandteppich", "emoji": "🧶", "cat": "mittelalter", "value": [40000, 400000]},
-    {"id": "landschaft", "name": "Ölgemälde einer Flusslandschaft", "emoji": "🖼️", "cat": "kunst", "value": [5000, 250000]},
-    {"id": "portraet", "name": "Porträt einer Kaufmannsfrau", "emoji": "🖼️", "cat": "kunst", "value": [20000, 1500000]},
-    {"id": "skizze", "name": "Skizzenblatt eines alten Meisters", "emoji": "✏️", "cat": "kunst", "value": [10000, 600000]},
-    {"id": "bronze", "name": "Bronzeskulptur einer Tänzerin", "emoji": "🗿", "cat": "kunst", "value": [30000, 2000000]},
-    {"id": "meisterwerk", "name": "Verschollenes Meisterwerk", "emoji": "🌻", "cat": "kunst", "value": [5000000, 60000000], "rare": true},
-    {"id": "ammonit", "name": "Riesenammonit", "emoji": "🐚", "cat": "natur", "value": [800, 15000]},
-    {"id": "saurierzahn", "name": "Zahn eines Raubsauriers", "emoji": "🦷", "cat": "natur", "value": [3000, 60000]},
-    {"id": "mammut", "name": "Mammutstoßzahn", "emoji": "🦣", "cat": "natur", "value": [15000, 150000]},
-    {"id": "skelett", "name": "Fast vollständiges Saurierskelett", "emoji": "🦖", "cat": "natur", "value": [1000000, 12000000], "rare": true},
-    {"id": "meteorit", "name": "Eisenmeteorit", "emoji": "☄️", "cat": "natur", "value": [2000, 80000]},
-    {"id": "bernstein", "name": "Bernstein mit Insekt", "emoji": "🟠", "cat": "natur", "value": [500, 20000]},
-    {"id": "taschenuhr", "name": "Goldene Taschenuhr", "emoji": "⌚", "cat": "technik", "value": [2000, 90000]},
-    {"id": "grammophon", "name": "Trichtergrammophon", "emoji": "📯", "cat": "technik", "value": [600, 8000]},
-    {"id": "rechenmaschine", "name": "Rechenmaschine aus Messing", "emoji": "🧮", "cat": "technik", "value": [4000, 70000]},
-    {"id": "chiffriermaschine", "name": "Chiffriermaschine aus dem Krieg", "emoji": "⌨️", "cat": "technik", "value": [60000, 400000]},
-    {"id": "vase", "name": "Porzellanvase mit Drachenmotiv", "emoji": "🏺", "cat": "fernost", "value": [1500, 3000000]},
-    {"id": "jade", "name": "Jadefigur eines Pferdes", "emoji": "🐎", "cat": "fernost", "value": [5000, 250000]},
-    {"id": "helm", "name": "Lackierter Kriegerhelm", "emoji": "⛑️", "cat": "fernost", "value": [10000, 180000]},
-    {"id": "rollbild", "name": "Rollbild mit Bergen im Nebel", "emoji": "🏔️", "cat": "fernost", "value": [3000, 400000]},
-    {"id": "gitarre", "name": "Signierte Gitarre eines Rockstars", "emoji": "🎸", "cat": "popkultur", "value": [5000, 300000]},
-    {"id": "requisit", "name": "Requisit aus einem Filmklassiker", "emoji": "🎬", "cat": "popkultur", "value": [3000, 200000]},
-    {"id": "rennanzug", "name": "Rennanzug eines Weltmeisters", "emoji": "🏎️", "cat": "popkultur", "value": [8000, 150000]},
-    {"id": "comic", "name": "Erstausgabe eines Comic-Hefts", "emoji": "📕", "cat": "popkultur", "value": [1000, 900000]},
-    {"id": "mondgestein", "name": "Splitter Mondgestein", "emoji": "🌕", "cat": "raumfahrt", "value": [50000, 900000], "rare": true},
-    {"id": "handschuh", "name": "Handschuh eines Raumanzugs", "emoji": "🧤", "cat": "raumfahrt", "value": [20000, 250000]},
-    {"id": "flugplan", "name": "Flugplan einer Mondmission", "emoji": "🗒️", "cat": "raumfahrt", "value": [10000, 120000]}
-  ],
-  "fakeShare": 0.03,
-  "sources": [
-    {"id": "flohmarkt", "name": "Flohmarkt", "emoji": "🧺", "desc": "Kisten voller Kram. Ab und zu ein Schatz, den niemand erkannt hat.", "genuine": 0.12, "price": [0.002, 0.03], "fakePrice": [0.4, 3], "stolen": 0.05, "cheap": true, "minAge": 10},
-    {"id": "auktion", "name": "Auktionshaus", "emoji": "🔨", "desc": "Geprüfte Stücke, saubere Herkunft, faire Preise plus 15 % Aufgeld.", "genuine": 0.98, "price": [0.95, 1.3], "fee": 0.15, "stolen": 0.02, "minAge": 18},
-    {"id": "schwarzmarkt", "name": "Schwarzmarkt", "emoji": "🕶️", "desc": "Unglaubliche Preise, keine Fragen, keine Garantie. Viel stammt aus dem Ausland.", "genuine": 0.6, "price": [0.25, 0.6], "fakePrice": [0.25, 0.6], "stolen": 0.75, "abroad": 0.6, "minAge": 18}
-  ],
-  "dealers": ["Der Graf", "Madame Solène", "Kapitän Rask", "Onkel Teo", "Die Schneiderin", "Professor Lindqvist", "Der Mann mit dem Hut"],
-  "museums": [
-    {"id": "galerie", "name": "Private Galerie", "emoji": "🖼️", "cost": 300000, "slots": 12, "visitors": 9000, "ticket": 10, "fixed": 55000, "ref": 30, "desc": "Ein heller Raum in der Altstadt. Für Liebhaber."},
-    {"id": "museum", "name": "Museum", "emoji": "🏛️", "cost": 3000000, "slots": 40, "visitors": 60000, "ticket": 14, "fixed": 650000, "ref": 120, "desc": "Eigenes Haus mit Café, Shop und Schulklassen."},
-    {"id": "gross", "name": "Großes Museum", "emoji": "🏟️", "cost": 25000000, "slots": 120, "visitors": 350000, "ticket": 18, "fixed": 5500000, "ref": 400, "desc": "Ein Bau mit Glaskuppel, um den sich Städte reißen."}
-  ],
-  "security": [
-    {"id": "wenig", "name": "Wenig", "emoji": "🚪", "cost": 0.002, "theft": 2.2},
-    {"id": "solide", "name": "Solide", "emoji": "📹", "cost": 0.005, "theft": 1},
-    {"id": "hoch", "name": "Hochsicher", "emoji": "🛡️", "cost": 0.01, "theft": 0.25}
-  ],
-  "moments": [
-    {"id": "mus_rueckgabe", "emoji": "🏛️", "title": "Ein Land will sein Erbe zurück", "weight": 1.3, "when": {"shownDubious": true},
-     "text": ["Das Kulturministerium eines anderen Landes schreibt: {stueck} sei vor Jahrzehnten aus einer Grabung gestohlen worden. Sie fordern die Rückgabe.", "Forscher haben die Herkunft von {stueck} geprüft. Ergebnis: Raubgrabung. Jetzt meldet sich die Botschaft."],
-     "options": [
-       {"label": "🤝 Feierlich zurückgeben", "ok": {"returnPiece": 1, "rep": 10, "effects": {"fame": 3, "stats": {"happiness": 5}}}, "reply": "Bei der Übergabe stehen Minister und Kameras. Du verlierst ein Stück und gewinnst einen Ruf."},
-       {"label": "⚖️ Vor Gericht kämpfen", "adv": "anwalt", "chance": 0.5, "ok": {"rep": -4, "money": -0.5}, "fail": {"returnPiece": 1, "rep": -6, "money": -1}, "reply": "Das Gericht sieht die Beweise nicht. Das Stück bleibt, aber dein Image leidet.", "replyFail": "Das Gericht ordnet die Rückgabe an. Die Kosten trägst du."},
-       {"label": "🙅 Ablehnen", "chance": 0.35, "ok": {"rep": -8}, "fail": {"returnPiece": 1, "rep": -12, "effects": {"investigate": {"crime": "raubkunst", "evidence": 40}}}, "reply": "Du sitzt es aus. Die Anfragen werden leiser.", "replyFail": "Die Staatsanwaltschaft beschlagnahmt das Stück und ermittelt gegen dich."}
-     ], "defaultIndex": 0, "amount": 0.3},
-    {"id": "mus_einbruch", "emoji": "🦹", "title": "Einbrecher im Haus", "when": {"museum": true, "maxSecurity": "solide"},
-     "text": ["Nachts um drei geht der Alarm los. Auf den Kameras: zwei Gestalten vor der Vitrine mit {stueck}.", "Der Wachmann meldet ein offenes Oberlicht. Jemand ist im Museum."],
-     "options": [
-       {"label": "🚓 Polizei rufen und warten", "chance": 0.6, "ok": {"rep": 2}, "fail": {"losePiece": 1, "rep": -4}, "reply": "Die Polizei ist schnell. Die Diebe flüchten ohne Beute.", "replyFail": "Bis die Polizei kommt, ist die Vitrine leer."},
-       {"label": "🏃 Selbst hinfahren", "check": {"stat": "fitness", "min": 60}, "ok": {"rep": 5, "effects": {"fame": 3}}, "fail": {"losePiece": 1, "effects": {"stats": {"health": -12}}}, "reply": "Du stellst die Diebe im Treppenhaus. Am nächsten Tag bist du auf jeder Titelseite.", "replyFail": "Ein Schlag, ein Sturz. Als du aufwachst, ist die Vitrine leer."},
-       {"label": "🛡️ Ab jetzt Hochsicherheit", "ok": {"money": -0.6, "setSecurity": "hoch"}, "reply": "Die Diebe kommen nicht weit. Und es kommen keine neuen mehr."}
-     ], "defaultIndex": 0, "amount": 0.3},
-    {"id": "mus_zweifel", "emoji": "🧐", "title": "Zweifel an der Echtheit", "when": {"shownUnchecked": true},
-     "text": ["Eine Kunsthistorikerin veröffentlicht einen Aufsatz: {stueck} in deiner Ausstellung sei vermutlich gefälscht.", "Ein Besucher, Experte für alte Werkstätten, schüttelt vor {stueck} den Kopf. Am nächsten Tag steht es in der Zeitung."],
-     "options": [
-       {"label": "🔬 Labor-Gutachten bestellen", "ok": {"appraiseContext": 1, "money": -0.2}, "reply": "Das Labor nimmt Proben."},
-       {"label": "🗣️ Öffentlich widersprechen", "check": {"stat": "smarts", "min": 55}, "ok": {"rep": 2}, "fail": {"rep": -8}, "reply": "Deine Antwort ist so fundiert, dass die Kritikerin zurückrudert.", "replyFail": "Deine Antwort enthält drei Fehler. Die Kritikerin zerlegt sie genüsslich."},
-       {"label": "🙈 Stück still aus der Ausstellung nehmen", "ok": {"hideContext": 1, "rep": -2}, "reply": "Das Stück verschwindet im Depot. Gerüchte bleiben."}
-     ], "defaultIndex": 0, "amount": 0.2},
-    {"id": "mus_leihgabe", "emoji": "✈️", "title": "Eine Leihanfrage", "when": {"pieceValue": 100000},
-     "text": ["Ein großes Haus in einer Hauptstadt möchte {stueck} für eine Sonderausstellung ausleihen. Leihgebühr: {betrag}.", "Für eine Weltausstellung über Schätze der Geschichte wird {stueck} angefragt. Angebot: {betrag}."],
-     "options": [
-       {"label": "✅ Verleihen", "chance": 0.94, "ok": {"money": 1, "rep": 4, "effects": {"fame": 2}}, "fail": {"money": 1, "damageContext": 0.4}, "reply": "Dein Stück hängt neben den ganz Großen. Im Katalog steht dein Name.", "replyFail": "Beim Transport bricht eine Ecke ab. Die Versicherung zahlt nur einen Teil."},
-       {"label": "💶 Mehr Gebühr verlangen", "check": {"stat": "smarts", "min": 50}, "ok": {"money": 1.6, "rep": 2}, "fail": {"rep": -1}, "reply": "Sie zahlen. Gute Stücke haben ihren Preis.", "replyFail": "Sie nehmen ein anderes Stück. Schade."},
-       {"label": "🙅 Das Stück bleibt hier", "ok": {}, "reply": "Du trennst dich nicht gern von deinen Schätzen."}
-     ], "defaultIndex": 0, "amount": 0.08},
-    {"id": "mus_schenkung", "emoji": "👵", "title": "Ein Nachlass", "when": {"museum": true},
-     "text": ["Eine alte Dame hat dein Museum jahrelang jeden Sonntag besucht. Jetzt ist sie gestorben und hat dir ihre Sammlung vermacht. Ihre Familie ist wenig begeistert.", "Ein verstorbener Sammler vermacht deinem Museum seine Schätze. Seine Kinder wollen klagen."],
-     "options": [
-       {"label": "🎁 Annehmen", "ok": {"gift": 2, "rep": 3, "effects": {"stats": {"happiness": 4}}}, "reply": "Zwei neue Stücke für die Sammlung. Du hängst ein kleines Schild mit ihrem Namen dazu."},
-       {"label": "🤝 Mit der Familie teilen", "ok": {"gift": 1, "rep": 5}, "reply": "Ein Stück für dich, der Rest für die Familie. Alle gehen versöhnt nach Hause."},
-       {"label": "🙅 Ablehnen", "ok": {"rep": 1}, "reply": "Du lehnst ab. Die Familie ist erleichtert."}
-     ], "defaultIndex": 1, "amount": 0.1},
-    {"id": "mus_schatz", "emoji": "🗺️", "title": "Der heiße Tipp", "when": {"blackMarket": true},
-     "text": ["{haendler} raunt: „Ein Stück, das seit hundert Jahren als verschollen gilt. Nur für dich: {betrag}.“", "Ein Anruf von {haendler}: „Ich habe etwas, das in keinem Katalog steht. Du willst es sehen. Preis: {betrag}.“"],
-     "options": [
-       {"label": "💸 Blind kaufen", "chance": 0.25, "ok": {"money": -1, "treasure": 1, "effects": {"underworld": 3}}, "fail": {"money": -1, "fakeTreasure": 1}, "reply": "Du hältst etwas Echtes in den Händen. Etwas sehr Echtes. Und sehr Heißes.", "replyFail": "Das „Meisterwerk“ hat noch feuchte Farbe. Ein teurer Abend."},
-       {"label": "🔬 Nur mit eigenem Gutachter", "check": {"stat": "smarts", "min": 55}, "ok": {"money": -1, "treasure": 1, "effects": {"underworld": 2}}, "fail": {"rep": 0}, "reply": "Dein Gutachter nickt kaum merklich. Das Stück ist echt.", "replyFail": "Der Händler lässt keinen Gutachter ran und verschwindet."},
-       {"label": "🚪 Finger weg", "ok": {}, "reply": "Wenn etwas zu gut klingt, ist es das meistens auch."}
-     ], "defaultIndex": 2, "amount": 0.6},
-    {"id": "mus_zoll", "emoji": "🛃", "title": "Der Zoll klingelt", "when": {"ownsDubious": true},
-     "text": ["Zwei Beamte vom Zoll stehen vor der Tür. Sie haben Fragen zu einem Stück aus deiner Sammlung: {stueck}.", "Eine Ermittlerin für Kulturgutschutz will die Papiere zu {stueck} sehen."],
-     "options": [
-       {"label": "📄 Papiere vorlegen", "chance": 0.4, "ok": {"rep": 0}, "fail": {"losePieceContext": 1, "effects": {"investigate": {"crime": "raubkunst", "evidence": 35}}}, "reply": "Die Papiere sehen überzeugend aus. Die Beamten gehen.", "replyFail": "Die Papiere sind schlecht gefälscht. Das Stück wird beschlagnahmt."},
-       {"label": "⚖️ Anwalt regelt das", "adv": "anwalt", "chance": 0.7, "ok": {"money": -0.2}, "fail": {"losePieceContext": 1}, "reply": "Dein Anwalt verweist auf Fristen und Lücken. Die Sache ist erledigt.", "replyFail": "Auch dein Anwalt kann das Stück nicht retten, aber eine Anklage gibt es nicht."},
-       {"label": "🙇 Freiwillig herausgeben", "ok": {"losePieceContext": 1, "rep": 2}, "reply": "Du gibst das Stück heraus und kooperierst. Das Verfahren wird eingestellt."}
-     ], "defaultIndex": 2, "amount": 0.2},
-    {"id": "mus_missgeschick", "emoji": "💥", "title": "Ein Missgeschick", "when": {"museum": true},
-     "text": ["Ein Schüler stolpert, eine Vitrine kippt. {stueck} liegt auf dem Boden.", "Beim Selfie mit {stueck} lehnt sich ein Besucher zu weit vor. Es klirrt."],
-     "options": [
-       {"label": "🧑‍🔬 Spitzenrestaurator", "ok": {"money": -0.5, "damageContext": 0.05}, "reply": "Nach drei Monaten sieht man nichts mehr. Fast nichts."},
-       {"label": "🔧 Selbst kleben", "check": {"stat": "smarts", "min": 60}, "ok": {"damageContext": 0.15}, "fail": {"damageContext": 0.6}, "reply": "Erstaunlich gut geworden.", "replyFail": "Man sieht es. Man sieht es sehr."},
-       {"label": "📸 Die Scherben ausstellen", "ok": {"damageContext": 0.5, "museumBoost": 0.08, "effects": {"fame": 1}}, "reply": "„Das zerbrochene Selfie“ wird die beliebteste Vitrine im Haus."}
-     ], "defaultIndex": 0, "amount": 0.2},
-    {"id": "mus_nacht", "emoji": "🌙", "title": "Eine Nacht im Museum", "when": {"museum": true, "minRep": 35},
-     "text": ["Eine Firma will ihre Jahresfeier in deinem Museum machen: Musik, Buffet, 400 Gäste. Sie zahlt {betrag}.", "Eine Influencerin will in deinem Museum übernachten und alles live streamen."],
-     "options": [
-       {"label": "🎉 Ja, gern", "chance": 0.8, "ok": {"money": 1, "museumBoost": 0.05}, "fail": {"money": 1, "damageContext": 0.3}, "reply": "Eine gelungene Nacht, und morgen stehen neue Gäste an der Kasse.", "replyFail": "Ein Gast tanzt gegen eine Vitrine. Das Buffet war es nicht wert."},
-       {"label": "🍷 Nur stiller Empfang", "ok": {"money": 0.4}, "reply": "Ein ruhiger Abend mit Sekt und Führungen."},
-       {"label": "🙅 Kunst ist keine Partylocation", "ok": {"rep": 2}, "reply": "Deine Kuratorinnen nicken zufrieden."}
-     ], "defaultIndex": 1, "amount": 0.1},
-    {"id": "mus_kontakt", "emoji": "🕶️", "title": "Ein Händler ohne Laden", "when": {"noBlackMarket": true, "pieces": 3},
-     "text": ["Auf einer Auktion spricht dich jemand an: „Sie sammeln ernsthaft? Ich hätte Stücke, die man nicht im Katalog findet.“", "Ein Mann mit Hut steckt dir eine Karte zu. Nur eine Telefonnummer und ein kleines Wappen."],
-     "options": [
-       {"label": "📇 Karte einstecken", "ok": {"unlockBlackMarket": 1, "effects": {"underworld": 3}}, "reply": "Du hast jetzt einen Kontakt zum Schwarzmarkt. Was du daraus machst, liegt bei dir."},
-       {"label": "🗑️ Karte wegwerfen", "ok": {}, "reply": "Du sammelst lieber mit Quittung."},
-       {"label": "👮 Der Polizei melden", "ok": {"rep": 2, "effects": {"underworld": -3}}, "reply": "Die Kripo bedankt sich. Der Mann wird nie wieder gesehen."}
-     ], "defaultIndex": 1}
-  ]
+  {
+   "id": "mus_einbruch",
+   "emoji": "🦹",
+   "title": "Einbrecher im Haus",
+   "when": {"museum":true,"maxSecurity":"solide"},
+   "text": ["Nachts um drei geht der Alarm los. Auf den Kameras: zwei Gestalten vor der Vitrine mit {stueck}.","Der Wachmann meldet ein offenes Oberlicht. Jemand ist im Museum."],
+   "options": [
+    {"label":"🚓 Polizei rufen und warten","chance":0.6,"ok":{"rep":2},"fail":{"losePiece":1,"rep":-4},"reply":"Die Polizei ist schnell. Die Diebe flüchten ohne Beute.","replyFail":"Bis die Polizei kommt, ist die Vitrine leer."},
+    {"label":"🏃 Selbst hinfahren","check":{"stat":"fitness","min":60},"ok":{"rep":5,"effects":{"fame":3}},"fail":{"losePiece":1,"effects":{"stats":{"health":-12}}},"reply":"Du stellst die Diebe im Treppenhaus. Am nächsten Tag bist du auf jeder Titelseite.","replyFail":"Ein Schlag, ein Sturz. Als du aufwachst, ist die Vitrine leer."},
+    {"label":"🛡️ Ab jetzt Hochsicherheit","ok":{"money":-0.6,"setSecurity":"hoch"},"reply":"Die Diebe kommen nicht weit. Und es kommen keine neuen mehr."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.3
+  },
+  {
+   "id": "mus_zweifel",
+   "emoji": "🧐",
+   "title": "Zweifel an der Echtheit",
+   "when": {"shownUnchecked":true},
+   "text": ["Eine Kunsthistorikerin veröffentlicht einen Aufsatz: {stueck} in deiner Ausstellung sei vermutlich gefälscht.","Ein Besucher, Experte für alte Werkstätten, schüttelt vor {stueck} den Kopf. Am nächsten Tag steht es in der Zeitung."],
+   "options": [
+    {"label":"🔬 Labor-Gutachten bestellen","ok":{"appraiseContext":1,"money":-0.2},"reply":"Das Labor nimmt Proben."},
+    {"label":"🗣️ Öffentlich widersprechen","check":{"stat":"smarts","min":55},"ok":{"rep":2},"fail":{"rep":-8},"reply":"Deine Antwort ist so fundiert, dass die Kritikerin zurückrudert.","replyFail":"Deine Antwort enthält drei Fehler. Die Kritikerin zerlegt sie genüsslich."},
+    {"label":"🙈 Stück still aus der Ausstellung nehmen","ok":{"hideContext":1,"rep":-2},"reply":"Das Stück verschwindet im Depot. Gerüchte bleiben."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.2
+  },
+  {
+   "id": "mus_leihgabe",
+   "emoji": "✈️",
+   "title": "Eine Leihanfrage",
+   "when": {"pieceValue":100000},
+   "text": ["Ein großes Haus in einer Hauptstadt möchte {stueck} für eine Sonderausstellung ausleihen. Leihgebühr: {betrag}.","Für eine Weltausstellung über Schätze der Geschichte wird {stueck} angefragt. Angebot: {betrag}."],
+   "options": [
+    {"label":"✅ Verleihen","chance":0.94,"ok":{"money":1,"rep":4,"effects":{"fame":2}},"fail":{"money":1,"damageContext":0.4},"reply":"Dein Stück hängt neben den ganz Großen. Im Katalog steht dein Name.","replyFail":"Beim Transport bricht eine Ecke ab. Die Versicherung zahlt nur einen Teil."},
+    {"label":"💶 Mehr Gebühr verlangen","check":{"stat":"smarts","min":50},"ok":{"money":1.6,"rep":2},"fail":{"rep":-1},"reply":"Sie zahlen. Gute Stücke haben ihren Preis.","replyFail":"Sie nehmen ein anderes Stück. Schade."},
+    {"label":"🙅 Das Stück bleibt hier","ok":{},"reply":"Du trennst dich nicht gern von deinen Schätzen."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.08
+  },
+  {
+   "id": "mus_schenkung",
+   "emoji": "👵",
+   "title": "Ein Nachlass",
+   "when": {"museum":true},
+   "text": ["Eine alte Dame hat dein Museum jahrelang jeden Sonntag besucht. Jetzt ist sie gestorben und hat dir ihre Sammlung vermacht. Ihre Familie ist wenig begeistert.","Ein verstorbener Sammler vermacht deinem Museum seine Schätze. Seine Kinder wollen klagen."],
+   "options": [{"label":"🎁 Annehmen","ok":{"gift":2,"rep":3,"effects":{"stats":{"happiness":4}}},"reply":"Zwei neue Stücke für die Sammlung. Du hängst ein kleines Schild mit ihrem Namen dazu."},{"label":"🤝 Mit der Familie teilen","ok":{"gift":1,"rep":5},"reply":"Ein Stück für dich, der Rest für die Familie. Alle gehen versöhnt nach Hause."},{"label":"🙅 Ablehnen","ok":{"rep":1},"reply":"Du lehnst ab. Die Familie ist erleichtert."}],
+   "defaultIndex": 1,
+   "amount": 0.1
+  },
+  {
+   "id": "mus_schatz",
+   "emoji": "🗺️",
+   "title": "Der heiße Tipp",
+   "when": {"blackMarket":true},
+   "text": ["{haendler} raunt: „Ein Stück, das seit hundert Jahren als verschollen gilt. Nur für dich: {betrag}.“","Ein Anruf von {haendler}: „Ich habe etwas, das in keinem Katalog steht. Du willst es sehen. Preis: {betrag}.“"],
+   "options": [
+    {"label":"💸 Blind kaufen","chance":0.25,"ok":{"money":-1,"treasure":1,"effects":{"underworld":3}},"fail":{"money":-1,"fakeTreasure":1},"reply":"Du hältst etwas Echtes in den Händen. Etwas sehr Echtes. Und sehr Heißes.","replyFail":"Das „Meisterwerk“ hat noch feuchte Farbe. Ein teurer Abend."},
+    {"label":"🔬 Nur mit eigenem Gutachter","check":{"stat":"smarts","min":55},"ok":{"money":-1,"treasure":1,"effects":{"underworld":2}},"fail":{"rep":0},"reply":"Dein Gutachter nickt kaum merklich. Das Stück ist echt.","replyFail":"Der Händler lässt keinen Gutachter ran und verschwindet."},
+    {"label":"🚪 Finger weg","ok":{},"reply":"Wenn etwas zu gut klingt, ist es das meistens auch."}
+   ],
+   "defaultIndex": 2,
+   "amount": 0.6
+  },
+  {
+   "id": "mus_zoll",
+   "emoji": "🛃",
+   "title": "Der Zoll klingelt",
+   "when": {"ownsDubious":true},
+   "text": ["Zwei Beamte vom Zoll stehen vor der Tür. Sie haben Fragen zu einem Stück aus deiner Sammlung: {stueck}.","Eine Ermittlerin für Kulturgutschutz will die Papiere zu {stueck} sehen."],
+   "options": [
+    {"label":"📄 Papiere vorlegen","chance":0.4,"ok":{"rep":0},"fail":{"losePieceContext":1,"effects":{"investigate":{"crime":"raubkunst","evidence":35}}},"reply":"Die Papiere sehen überzeugend aus. Die Beamten gehen.","replyFail":"Die Papiere sind schlecht gefälscht. Das Stück wird beschlagnahmt."},
+    {"label":"⚖️ Anwalt regelt das","adv":"anwalt","chance":0.7,"ok":{"money":-0.2},"fail":{"losePieceContext":1},"reply":"Dein Anwalt verweist auf Fristen und Lücken. Die Sache ist erledigt.","replyFail":"Auch dein Anwalt kann das Stück nicht retten, aber eine Anklage gibt es nicht."},
+    {"label":"🙇 Freiwillig herausgeben","ok":{"losePieceContext":1,"rep":2},"reply":"Du gibst das Stück heraus und kooperierst. Das Verfahren wird eingestellt."}
+   ],
+   "defaultIndex": 2,
+   "amount": 0.2
+  },
+  {
+   "id": "mus_missgeschick",
+   "emoji": "💥",
+   "title": "Ein Missgeschick",
+   "when": {"museum":true},
+   "text": ["Ein Schüler stolpert, eine Vitrine kippt. {stueck} liegt auf dem Boden.","Beim Selfie mit {stueck} lehnt sich ein Besucher zu weit vor. Es klirrt."],
+   "options": [
+    {"label":"🧑‍🔬 Spitzenrestaurator","ok":{"money":-0.5,"damageContext":0.05},"reply":"Nach drei Monaten sieht man nichts mehr. Fast nichts."},
+    {"label":"🔧 Selbst kleben","check":{"stat":"smarts","min":60},"ok":{"damageContext":0.15},"fail":{"damageContext":0.6},"reply":"Erstaunlich gut geworden.","replyFail":"Man sieht es. Man sieht es sehr."},
+    {"label":"📸 Die Scherben ausstellen","ok":{"damageContext":0.5,"museumBoost":0.08,"effects":{"fame":1}},"reply":"„Das zerbrochene Selfie“ wird die beliebteste Vitrine im Haus."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.2
+  },
+  {
+   "id": "mus_nacht",
+   "emoji": "🌙",
+   "title": "Eine Nacht im Museum",
+   "when": {"museum":true,"minRep":35},
+   "text": ["Eine Firma will ihre Jahresfeier in deinem Museum machen: Musik, Buffet, 400 Gäste. Sie zahlt {betrag}.","Eine Influencerin will in deinem Museum übernachten und alles live streamen."],
+   "options": [{"label":"🎉 Ja, gern","chance":0.8,"ok":{"money":1,"museumBoost":0.05},"fail":{"money":1,"damageContext":0.3},"reply":"Eine gelungene Nacht, und morgen stehen neue Gäste an der Kasse.","replyFail":"Ein Gast tanzt gegen eine Vitrine. Das Buffet war es nicht wert."},{"label":"🍷 Nur stiller Empfang","ok":{"money":0.4},"reply":"Ein ruhiger Abend mit Sekt und Führungen."},{"label":"🙅 Kunst ist keine Partylocation","ok":{"rep":2},"reply":"Deine Kuratorinnen nicken zufrieden."}],
+   "defaultIndex": 1,
+   "amount": 0.1
+  },
+  {
+   "id": "mus_kontakt",
+   "emoji": "🕶️",
+   "title": "Ein Händler ohne Laden",
+   "when": {"noBlackMarket":true,"pieces":3},
+   "text": ["Auf einer Auktion spricht dich jemand an: „Sie sammeln ernsthaft? Ich hätte Stücke, die man nicht im Katalog findet.“","Ein Mann mit Hut steckt dir eine Karte zu. Nur eine Telefonnummer und ein kleines Wappen."],
+   "options": [{"label":"📇 Karte einstecken","ok":{"unlockBlackMarket":1,"effects":{"underworld":3}},"reply":"Du hast jetzt einen Kontakt zum Schwarzmarkt. Was du daraus machst, liegt bei dir."},{"label":"🗑️ Karte wegwerfen","ok":{},"reply":"Du sammelst lieber mit Quittung."},{"label":"👮 Der Polizei melden","ok":{"rep":2,"effects":{"underworld":-3}},"reply":"Die Kripo bedankt sich. Der Mann wird nie wieder gesehen."}],
+   "defaultIndex": 1
+  }
+ ]
 }

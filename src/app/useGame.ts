@@ -1,3 +1,4 @@
+/* Verbindet Spielkern, Systeme und Oberfläche: hält den Zustand, speichert und bietet alle Aktionen an. */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { choose, type GameState } from '../core';
 import { catalog, lifeContent } from '../content';

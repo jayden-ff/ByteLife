@@ -1,172 +1,21 @@
 {
  "version": 1,
  "events": [
-  {
-   "id": "baby_erstes_wort",
-   "title": "Das erste Wort",
-   "text": "Deine Familie sitzt beim Abendessen, als du plötzlich mit fester Stimme \"Löffel\" sagst. Alle sind sprachlos.",
-   "emoji": "🗣️",
-   "conditions": {
-    "minAge": 1,
-    "maxAge": 2
-   },
-   "weight": 3,
-   "once": true,
-   "outcomes": [
-    {
-     "chance": 1,
-     "text": "Deine Eltern erzählen die Geschichte noch Jahre später.",
-     "effects": {
-      "stats": {
-       "happiness": 5,
-       "smarts": 2
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "baby_fieber",
-   "title": "Hohes Fieber",
-   "text": "Du hast seit zwei Tagen Fieber und quengelst die ganze Nacht.",
-   "emoji": "🤒",
-   "conditions": {
-    "minAge": 0,
-    "maxAge": 4
-   },
-   "weight": 2,
-   "outcomes": [
-    {
-     "chance": 0.8,
-     "text": "Nach ein paar Tagen bist du wieder fit.",
-     "effects": {
-      "stats": {
-       "health": -3
-      }
-     }
-    },
-    {
-     "chance": 0.2,
-     "text": "Ein Besuch im Krankenhaus war nötig, aber jetzt geht es dir besser.",
-     "effects": {
-      "stats": {
-       "health": -10,
-       "happiness": -3
-      }
-     }
-    }
-   ]
-  },
+  {"id":"baby_erstes_wort","title":"Das erste Wort","text":"Deine Familie sitzt beim Abendessen, als du plötzlich mit fester Stimme \"Löffel\" sagst. Alle sind sprachlos.","emoji":"🗣️","conditions":{"minAge":1,"maxAge":2},"weight":3,"once":true,"outcomes":[{"chance":1,"text":"Deine Eltern erzählen die Geschichte noch Jahre später.","effects":{"stats":{"happiness":5,"smarts":2}}}]},
+  {"id":"baby_fieber","title":"Hohes Fieber","text":"Du hast seit zwei Tagen Fieber und quengelst die ganze Nacht.","emoji":"🤒","conditions":{"minAge":0,"maxAge":4},"weight":2,"outcomes":[{"chance":0.8,"text":"Nach ein paar Tagen bist du wieder fit.","effects":{"stats":{"health":-3}}},{"chance":0.2,"text":"Ein Besuch im Krankenhaus war nötig, aber jetzt geht es dir besser.","effects":{"stats":{"health":-10,"happiness":-3}}}]},
   {
    "id": "kind_haustier_wunsch",
    "title": "Ein eigenes Haustier?",
    "text": "Im Tierheim um die Ecke sitzt ein zerzauster Kater, der dich nicht mehr aus den Augen lässt. Bettelst du deine Eltern an?",
    "emoji": "🐱",
-   "conditions": {
-    "minAge": 5,
-    "maxAge": 11,
-    "flagsNone": [
-     "hat_haustier"
-    ]
-   },
+   "conditions": {"minAge":5,"maxAge":11,"flagsNone":["hat_haustier"]},
    "weight": 2,
    "once": true,
    "choices": [
-    {
-     "label": "Ja, ich bettle so lange, bis sie nachgeben",
-     "outcomes": [
-      {
-       "chance": 0.6,
-       "text": "Deine Eltern geben nach. Der Kater heißt ab jetzt Brösel.",
-       "effects": {
-        "stats": {
-         "happiness": 12
-        },
-        "pet": {
-         "kind": "katze",
-         "name": "Brösel"
-        }
-       }
-      },
-      {
-       "chance": 0.4,
-       "text": "Die Antwort bleibt ein klares Nein. Du bist eine Woche lang beleidigt.",
-       "effects": {
-        "stats": {
-         "happiness": -6
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Nein, ich besuche ihn einfach ab und zu",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Du hilfst ehrenamtlich im Tierheim und lernst viel über Tiere.",
-       "effects": {
-        "stats": {
-         "happiness": 4,
-         "smarts": 2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Einen Vertrag aufsetzen: „Ich gehe jeden Tag mit ihm raus“",
-     "outcomes": [
-      {
-       "chance": 2,
-       "text": "Deine Eltern sind so beeindruckt, dass sie Ja sagen. Der Vertrag hängt am Kühlschrank.",
-       "effects": {
-        "stats": {
-         "happiness": 10,
-         "smarts": 2
-        },
-        "pet": {
-         "kind": "katze",
-         "name": "Brösel"
-        }
-       }
-      },
-      {
-       "text": "„Netter Versuch.“ Aber der Vertrag wird trotzdem eingerahmt.",
-       "effects": {
-        "stats": {
-         "happiness": -2,
-         "smarts": 1
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Den Kater einfach mit nach Hause bringen",
-     "outcomes": [
-      {
-       "text": "Deine Mutter schimpft, aber nach zehn Minuten schnurrt er auf ihrem Schoß.",
-       "effects": {
-        "stats": {
-         "happiness": 8
-        },
-        "pet": {
-         "kind": "katze",
-         "name": "Brösel"
-        }
-       }
-      },
-      {
-       "text": "Er muss zurück ins Tierheim. Ihr weint beide.",
-       "effects": {
-        "stats": {
-         "happiness": -6
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Ja, ich bettle so lange, bis sie nachgeben","outcomes":[{"chance":0.6,"text":"Deine Eltern geben nach. Der Kater heißt ab jetzt Brösel.","effects":{"stats":{"happiness":12},"pet":{"kind":"katze","name":"Brösel"}}},{"chance":0.4,"text":"Die Antwort bleibt ein klares Nein. Du bist eine Woche lang beleidigt.","effects":{"stats":{"happiness":-6}}}]},
+    {"label":"Nein, ich besuche ihn einfach ab und zu","outcomes":[{"chance":1,"text":"Du hilfst ehrenamtlich im Tierheim und lernst viel über Tiere.","effects":{"stats":{"happiness":4,"smarts":2}}}]},
+    {"label":"Einen Vertrag aufsetzen: „Ich gehe jeden Tag mit ihm raus“","outcomes":[{"chance":2,"text":"Deine Eltern sind so beeindruckt, dass sie Ja sagen. Der Vertrag hängt am Kühlschrank.","effects":{"stats":{"happiness":10,"smarts":2},"pet":{"kind":"katze","name":"Brösel"}}},{"text":"„Netter Versuch.“ Aber der Vertrag wird trotzdem eingerahmt.","effects":{"stats":{"happiness":-2,"smarts":1}}}]},
+    {"label":"Den Kater einfach mit nach Hause bringen","outcomes":[{"text":"Deine Mutter schimpft, aber nach zehn Minuten schnurrt er auf ihrem Schoß.","effects":{"stats":{"happiness":8},"pet":{"kind":"katze","name":"Brösel"}}},{"text":"Er muss zurück ins Tierheim. Ihr weint beide.","effects":{"stats":{"happiness":-6}}}]}
    ]
   },
   {
@@ -174,87 +23,14 @@
    "title": "Das Baumhaus",
    "text": "Mit den Nachbarskindern willst du ein Baumhaus im alten Apfelbaum bauen.",
    "emoji": "🌳",
-   "conditions": {
-    "minAge": 6,
-    "maxAge": 12
-   },
+   "conditions": {"minAge":6,"maxAge":12},
    "weight": 2,
    "once": true,
    "choices": [
-    {
-     "label": "Mitbauen und ganz nach oben klettern",
-     "outcomes": [
-      {
-       "chance": 0.75,
-       "text": "Das Baumhaus wird zum Hauptquartier des Sommers.",
-       "effects": {
-        "stats": {
-         "happiness": 8,
-         "fitness": 5
-        }
-       }
-      },
-      {
-       "chance": 0.25,
-       "text": "Du fällst vom Ast und brichst dir den Arm.",
-       "effects": {
-        "stats": {
-         "health": -12,
-         "happiness": -4
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Lieber die Pläne zeichnen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Deine Skizzen sind erstaunlich genau. Die anderen nennen dich nur noch \"{g:die Architektin|den Architekten}\".",
-       "effects": {
-        "stats": {
-         "smarts": 5,
-         "happiness": 3
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Den anderen Befehle geben",
-     "outcomes": [
-      {
-       "text": "Du bist jetzt Baumhaus-Chef. Alle machen mit. Fast alle.",
-       "effects": {
-        "stats": {
-         "happiness": 4
-        }
-       }
-      },
-      {
-       "text": "Die anderen bauen ohne dich weiter. Mit Schild: „Kein Zutritt für Bestimmer“.",
-       "effects": {
-        "stats": {
-         "happiness": -4
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Kekse für die Bauarbeiter backen",
-     "outcomes": [
-      {
-       "text": "Die Kekse sind legendär. Du bekommst einen Ehrenplatz im Baumhaus.",
-       "effects": {
-        "stats": {
-         "happiness": 5
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Mitbauen und ganz nach oben klettern","outcomes":[{"chance":0.75,"text":"Das Baumhaus wird zum Hauptquartier des Sommers.","effects":{"stats":{"happiness":8,"fitness":5}}},{"chance":0.25,"text":"Du fällst vom Ast und brichst dir den Arm.","effects":{"stats":{"health":-12,"happiness":-4}}}]},
+    {"label":"Lieber die Pläne zeichnen","outcomes":[{"chance":1,"text":"Deine Skizzen sind erstaunlich genau. Die anderen nennen dich nur noch \"{g:die Architektin|den Architekten}\".","effects":{"stats":{"smarts":5,"happiness":3}}}]},
+    {"label":"Den anderen Befehle geben","outcomes":[{"text":"Du bist jetzt Baumhaus-Chef. Alle machen mit. Fast alle.","effects":{"stats":{"happiness":4}}},{"text":"Die anderen bauen ohne dich weiter. Mit Schild: „Kein Zutritt für Bestimmer“.","effects":{"stats":{"happiness":-4}}}]},
+    {"label":"Kekse für die Bauarbeiter backen","outcomes":[{"text":"Die Kekse sind legendär. Du bekommst einen Ehrenplatz im Baumhaus.","effects":{"stats":{"happiness":5}}}]}
    ]
   },
   {
@@ -262,85 +38,13 @@
    "title": "Flohmarkt",
    "text": "Am Wochenende ist Flohmarkt. Du könntest deine alten Spielsachen verkaufen.",
    "emoji": "🧸",
-   "conditions": {
-    "minAge": 7,
-    "maxAge": 13
-   },
+   "conditions": {"minAge":7,"maxAge":13},
    "weight": 2,
    "choices": [
-    {
-     "label": "Stand aufbauen und verhandeln",
-     "outcomes": [
-      {
-       "chance": 0.7,
-       "text": "Du verkaufst fast alles und hast richtig Spaß am Feilschen.",
-       "effects": {
-        "moneyLocal": 40,
-        "stats": {
-         "happiness": 5,
-         "smarts": 2
-        }
-       }
-      },
-      {
-       "chance": 0.3,
-       "text": "Es regnet, kaum jemand kommt. Wenigstens hast du es versucht.",
-       "effects": {
-        "moneyLocal": 5,
-        "stats": {
-         "happiness": -2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Alles behalten",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Dein Kinderzimmer bleibt voll. Irgendwie gemütlich.",
-       "effects": {}
-      }
-     ]
-    },
-    {
-     "label": "Limonade verkaufen statt Spielzeug",
-     "outcomes": [
-      {
-       "chance": 2,
-       "text": "Es ist heiß, die Limo geht weg wie nichts. {€40} verdient!",
-       "effects": {
-        "moneyLocal": 40,
-        "stats": {
-         "happiness": 5
-        }
-       }
-      },
-      {
-       "text": "Du trinkst die Hälfte selbst. Gewinn: Bauchweh.",
-       "effects": {
-        "stats": {
-         "happiness": 1
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Mit dem Taschengeld selbst einkaufen gehen",
-     "outcomes": [
-      {
-       "text": "Du kommst mit einer kaputten Ritterburg und einem Lächeln zurück.",
-       "effects": {
-        "stats": {
-         "happiness": 4
-        },
-        "moneyLocal": -10
-       }
-      }
-     ]
-    }
+    {"label":"Stand aufbauen und verhandeln","outcomes":[{"chance":0.7,"text":"Du verkaufst fast alles und hast richtig Spaß am Feilschen.","effects":{"moneyLocal":40,"stats":{"happiness":5,"smarts":2}}},{"chance":0.3,"text":"Es regnet, kaum jemand kommt. Wenigstens hast du es versucht.","effects":{"moneyLocal":5,"stats":{"happiness":-2}}}]},
+    {"label":"Alles behalten","outcomes":[{"chance":1,"text":"Dein Kinderzimmer bleibt voll. Irgendwie gemütlich.","effects":{}}]},
+    {"label":"Limonade verkaufen statt Spielzeug","outcomes":[{"chance":2,"text":"Es ist heiß, die Limo geht weg wie nichts. {€40} verdient!","effects":{"moneyLocal":40,"stats":{"happiness":5}}},{"text":"Du trinkst die Hälfte selbst. Gewinn: Bauchweh.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Mit dem Taschengeld selbst einkaufen gehen","outcomes":[{"text":"Du kommst mit einer kaputten Ritterburg und einem Lächeln zurück.","effects":{"stats":{"happiness":4},"moneyLocal":-10}}]}
    ]
   },
   {
@@ -348,79 +52,14 @@
    "title": "Erster Schultag",
    "text": "Mit einer riesigen Schultüte stehst du vor der Grundschule.",
    "emoji": "🎒",
-   "conditions": {
-    "minAge": 6,
-    "maxAge": 6,
-    "inSchool": true
-   },
+   "conditions": {"minAge":6,"maxAge":6,"inSchool":true},
    "weight": 10,
    "once": true,
    "choices": [
-    {
-     "label": "Neugierig auf die anderen Kinder zugehen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Du findest gleich am ersten Tag eine beste Freundin.",
-       "effects": {
-        "stats": {
-         "happiness": 8
-        },
-        "setFlags": [
-         "hat_freundschaft"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Erst einmal abwarten",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Der Tag vergeht ruhig. Du beobachtest lieber.",
-       "effects": {
-        "stats": {
-         "smarts": 2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Die Schultüte mit allen teilen",
-     "outcomes": [
-      {
-       "text": "Plötzlich hast du zwölf neue Freunde. Und keine Süßigkeiten mehr.",
-       "effects": {
-        "stats": {
-         "happiness": 6
-        },
-        "addPerson": {
-         "role": "freund",
-         "origin": "schule",
-         "ageRange": [
-          0,
-          0
-         ]
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Weinen und Mama nicht loslassen",
-     "outcomes": [
-      {
-       "text": "Die Lehrerin ist lieb. Nach der zweiten Stunde ist alles gut.",
-       "effects": {
-        "stats": {
-         "happiness": -1
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Neugierig auf die anderen Kinder zugehen","outcomes":[{"chance":1,"text":"Du findest gleich am ersten Tag eine beste Freundin.","effects":{"stats":{"happiness":8},"setFlags":["hat_freundschaft"]}}]},
+    {"label":"Erst einmal abwarten","outcomes":[{"chance":1,"text":"Der Tag vergeht ruhig. Du beobachtest lieber.","effects":{"stats":{"smarts":2}}}]},
+    {"label":"Die Schultüte mit allen teilen","outcomes":[{"text":"Plötzlich hast du zwölf neue Freunde. Und keine Süßigkeiten mehr.","effects":{"stats":{"happiness":6},"addPerson":{"role":"freund","origin":"schule","ageRange":[0,0]}}}]},
+    {"label":"Weinen und Mama nicht loslassen","outcomes":[{"text":"Die Lehrerin ist lieb. Nach der zweiten Stunde ist alles gut.","effects":{"stats":{"happiness":-1}}}]}
    ]
   },
   {
@@ -428,109 +67,14 @@
    "title": "Mathetest morgen",
    "text": "Morgen schreibt ihr einen Mathetest, aber im Fernsehen läuft dein Lieblingsfilm.",
    "emoji": "📐",
-   "conditions": {
-    "minAge": 8,
-    "maxAge": 18,
-    "inSchool": true
-   },
+   "conditions": {"minAge":8,"maxAge":18,"inSchool":true},
    "weight": 3,
    "choices": [
-    {
-     "label": "Lernen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Die Mühe zahlt sich aus, du schreibst eine gute Note.",
-       "effects": {
-        "stats": {
-         "smarts": 4,
-         "happiness": -1
-        },
-        "grades": 6
-       }
-      }
-     ]
-    },
-    {
-     "label": "Film schauen",
-     "outcomes": [
-      {
-       "chance": 0.4,
-       "text": "Glück gehabt, der Test war leicht.",
-       "effects": {
-        "stats": {
-         "happiness": 4
-        }
-       }
-      },
-      {
-       "chance": 0.6,
-       "text": "Der Test geht ordentlich daneben.",
-       "effects": {
-        "stats": {
-         "happiness": 2
-        },
-        "grades": -6
-       }
-      }
-     ]
-    },
-    {
-     "label": "Den Film schauen und dabei Karteikarten lesen",
-     "outcomes": [
-      {
-       "text": "Multitasking klappt. Note: befriedigend.",
-       "effects": {
-        "stats": {
-         "happiness": 3
-        },
-        "grades": 1
-       }
-      },
-      {
-       "text": "Du weißt jetzt alles über den Film. Mathe nicht.",
-       "effects": {
-        "grades": -3
-       }
-      }
-     ]
-    },
-    {
-     "label": "Die Lehrerin bitten, den Test zu verschieben",
-     "outcomes": [
-      {
-       "chance": 2,
-       "text": "Sie lacht. Der Test findet statt.",
-       "effects": {
-        "stats": {
-         "happiness": -1
-        }
-       }
-      },
-      {
-       "text": "Wunder geschehen: Der Test wird verschoben!",
-       "effects": {
-        "stats": {
-         "happiness": 6
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Mit Freunden eine Lerngruppe machen",
-     "outcomes": [
-      {
-       "text": "Ihr lernt, lacht und schreibt alle eine Zwei.",
-       "effects": {
-        "grades": 5,
-        "stats": {
-         "happiness": 3
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Lernen","outcomes":[{"chance":1,"text":"Die Mühe zahlt sich aus, du schreibst eine gute Note.","effects":{"stats":{"smarts":4,"happiness":-1},"grades":6}}]},
+    {"label":"Film schauen","outcomes":[{"chance":0.4,"text":"Glück gehabt, der Test war leicht.","effects":{"stats":{"happiness":4}}},{"chance":0.6,"text":"Der Test geht ordentlich daneben.","effects":{"stats":{"happiness":2},"grades":-6}}]},
+    {"label":"Den Film schauen und dabei Karteikarten lesen","outcomes":[{"text":"Multitasking klappt. Note: befriedigend.","effects":{"stats":{"happiness":3},"grades":1}},{"text":"Du weißt jetzt alles über den Film. Mathe nicht.","effects":{"grades":-3}}]},
+    {"label":"Die Lehrerin bitten, den Test zu verschieben","outcomes":[{"chance":2,"text":"Sie lacht. Der Test findet statt.","effects":{"stats":{"happiness":-1}}},{"text":"Wunder geschehen: Der Test wird verschoben!","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Mit Freunden eine Lerngruppe machen","outcomes":[{"text":"Ihr lernt, lacht und schreibt alle eine Zwei.","effects":{"grades":5,"stats":{"happiness":3}}}]}
    ]
   },
   {
@@ -538,70 +82,12 @@
    "title": "Der Spickzettel",
    "text": "Dein Sitznachbar schiebt dir während der Klausur einen Zettel mit allen Lösungen zu.",
    "emoji": "📝",
-   "conditions": {
-    "minAge": 11,
-    "maxAge": 18,
-    "inSchool": true
-   },
+   "conditions": {"minAge":11,"maxAge":18,"inSchool":true},
    "weight": 2,
    "choices": [
-    {
-     "label": "Abschreiben",
-     "outcomes": [
-      {
-       "chance": 0.65,
-       "text": "Niemand merkt etwas. Die Note ist super, das Gewissen weniger.",
-       "effects": {
-        "grades": 5,
-        "stats": {
-         "happiness": -1
-        }
-       }
-      },
-      {
-       "chance": 0.35,
-       "text": "Die Lehrerin erwischt euch beide. Es gibt einen Verweis.",
-       "effects": {
-        "grades": -10,
-        "stats": {
-         "happiness": -6
-        },
-        "setFlags": [
-         "verweis"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Zettel zurückschieben",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Du schreibst die Klausur aus eigener Kraft.",
-       "effects": {
-        "stats": {
-         "smarts": 1
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Der Lehrerin Bescheid sagen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Die Lehrerin lobt dich, dein Sitznachbar redet nie wieder mit dir.",
-       "effects": {
-        "grades": 2,
-        "stats": {
-         "happiness": -3
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Abschreiben","outcomes":[{"chance":0.65,"text":"Niemand merkt etwas. Die Note ist super, das Gewissen weniger.","effects":{"grades":5,"stats":{"happiness":-1}}},{"chance":0.35,"text":"Die Lehrerin erwischt euch beide. Es gibt einen Verweis.","effects":{"grades":-10,"stats":{"happiness":-6},"setFlags":["verweis"]}}]},
+    {"label":"Zettel zurückschieben","outcomes":[{"chance":1,"text":"Du schreibst die Klausur aus eigener Kraft.","effects":{"stats":{"smarts":1}}}]},
+    {"label":"Der Lehrerin Bescheid sagen","outcomes":[{"chance":1,"text":"Die Lehrerin lobt dich, dein Sitznachbar redet nie wieder mit dir.","effects":{"grades":2,"stats":{"happiness":-3}}}]}
    ]
   },
   {
@@ -609,81 +95,14 @@
    "title": "Arbeitsgemeinschaften",
    "text": "Die Schule bietet neue AGs an. Wofür meldest du dich an?",
    "emoji": "🎭",
-   "conditions": {
-    "minAge": 10,
-    "maxAge": 16,
-    "inSchool": true
-   },
+   "conditions": {"minAge":10,"maxAge":16,"inSchool":true},
    "weight": 2,
    "once": true,
    "choices": [
-    {
-     "label": "Theater-AG",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Auf der Bühne blühst du auf.",
-       "effects": {
-        "stats": {
-         "happiness": 6,
-         "looks": 3
-        },
-        "setFlags": [
-         "hobby_theater"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Robotik-AG",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Euer Roboter fährt zwar nur im Kreis, aber du bist begeistert.",
-       "effects": {
-        "stats": {
-         "smarts": 7
-        },
-        "setFlags": [
-         "hobby_technik"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Leichtathletik",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Du wirst jeden Monat schneller.",
-       "effects": {
-        "stats": {
-         "fitness": 8,
-         "health": 3
-        },
-        "setFlags": [
-         "hobby_sport"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Gar keine",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Mehr Freizeit für dich.",
-       "effects": {
-        "stats": {
-         "happiness": 2
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Theater-AG","outcomes":[{"chance":1,"text":"Auf der Bühne blühst du auf.","effects":{"stats":{"happiness":6,"looks":3},"setFlags":["hobby_theater"]}}]},
+    {"label":"Robotik-AG","outcomes":[{"chance":1,"text":"Euer Roboter fährt zwar nur im Kreis, aber du bist begeistert.","effects":{"stats":{"smarts":7},"setFlags":["hobby_technik"]}}]},
+    {"label":"Leichtathletik","outcomes":[{"chance":1,"text":"Du wirst jeden Monat schneller.","effects":{"stats":{"fitness":8,"health":3},"setFlags":["hobby_sport"]}}]},
+    {"label":"Gar keine","outcomes":[{"chance":1,"text":"Mehr Freizeit für dich.","effects":{"stats":{"happiness":2}}}]}
    ]
   },
   {
@@ -691,84 +110,13 @@
    "title": "Ärger auf dem Schulhof",
    "text": "Eine Gruppe älterer Schüler macht sich jeden Tag über deine Schuhe lustig.",
    "emoji": "😣",
-   "conditions": {
-    "minAge": 9,
-    "maxAge": 16,
-    "inSchool": true
-   },
+   "conditions": {"minAge":9,"maxAge":16,"inSchool":true},
    "weight": 2,
    "choices": [
-    {
-     "label": "Selbstbewusst kontern",
-     "outcomes": [
-      {
-       "chance": 0.5,
-       "text": "Dein Spruch sitzt. Die Gruppe lässt dich ab jetzt in Ruhe.",
-       "effects": {
-        "stats": {
-         "happiness": 6
-        }
-       }
-      },
-      {
-       "chance": 0.5,
-       "text": "Es wird nur schlimmer.",
-       "effects": {
-        "legalCase": "mobbing",
-        "stats": {
-         "happiness": -8
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Mit einer Vertrauenslehrerin reden",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Die Schule greift ein. Es dauert, aber es wird besser.",
-       "effects": {
-        "stats": {
-         "happiness": 2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Ignorieren",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Du schluckst es runter. Es nagt an dir.",
-       "effects": {
-        "legalCase": "mobbing",
-        "stats": {
-         "happiness": -5
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Alles in ein Heft schreiben, mit Datum",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Ein ganzes Heft voll. Du legst es ganz nach hinten in die Schublade.",
-       "effects": {
-        "legalCase": {
-         "kind": "mobbing",
-         "secured": true
-        },
-        "stats": {
-         "happiness": -3
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Selbstbewusst kontern","outcomes":[{"chance":0.5,"text":"Dein Spruch sitzt. Die Gruppe lässt dich ab jetzt in Ruhe.","effects":{"stats":{"happiness":6}}},{"chance":0.5,"text":"Es wird nur schlimmer.","effects":{"legalCase":"mobbing","stats":{"happiness":-8}}}]},
+    {"label":"Mit einer Vertrauenslehrerin reden","outcomes":[{"chance":1,"text":"Die Schule greift ein. Es dauert, aber es wird besser.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Ignorieren","outcomes":[{"chance":1,"text":"Du schluckst es runter. Es nagt an dir.","effects":{"legalCase":"mobbing","stats":{"happiness":-5}}}]},
+    {"label":"Alles in ein Heft schreiben, mit Datum","outcomes":[{"chance":1,"text":"Ein ganzes Heft voll. Du legst es ganz nach hinten in die Schublade.","effects":{"legalCase":{"kind":"mobbing","secured":true},"stats":{"happiness":-3}}}]}
    ]
   },
   {
@@ -776,89 +124,13 @@
    "title": "Die große Party",
    "text": "Alle aus deinem Jahrgang gehen am Freitag auf eine Party. Deine Eltern haben es dir verboten.",
    "emoji": "🎉",
-   "conditions": {
-    "minAge": 14,
-    "maxAge": 17
-   },
+   "conditions": {"minAge":14,"maxAge":17},
    "weight": 2,
    "choices": [
-    {
-     "label": "Heimlich hingehen",
-     "outcomes": [
-      {
-       "chance": 0.6,
-       "text": "Es wird die Nacht des Jahres.",
-       "effects": {
-        "stats": {
-         "happiness": 10
-        }
-       }
-      },
-      {
-       "chance": 0.4,
-       "text": "Deine Eltern erwischen dich beim Reinschleichen. Hausarrest.",
-       "effects": {
-        "stats": {
-         "happiness": -8
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Zuhause bleiben",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Montag reden alle nur von der Party. Du hörst zu.",
-       "effects": {
-        "stats": {
-         "happiness": -3
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Deine Eltern doch noch überreden",
-     "outcomes": [
-      {
-       "text": "Sie sagen Ja, wenn du um Mitternacht zu Hause bist. Ab auf die Party!",
-       "effects": {
-        "scene": "party"
-       }
-      },
-      {
-       "text": "Nein heißt nein. Aber du hast es versucht.",
-       "effects": {
-        "stats": {
-         "happiness": -2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Eine eigene Party zu Hause organisieren",
-     "outcomes": [
-      {
-       "text": "Die Eltern sind einverstanden. Es wird klein, aber fein.",
-       "effects": {
-        "stats": {
-         "happiness": 5
-        },
-        "addPerson": {
-         "role": "freund",
-         "origin": "schule",
-         "ageRange": [
-          -1,
-          1
-         ]
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Heimlich hingehen","outcomes":[{"chance":0.6,"text":"Es wird die Nacht des Jahres.","effects":{"stats":{"happiness":10}}},{"chance":0.4,"text":"Deine Eltern erwischen dich beim Reinschleichen. Hausarrest.","effects":{"stats":{"happiness":-8}}}]},
+    {"label":"Zuhause bleiben","outcomes":[{"chance":1,"text":"Montag reden alle nur von der Party. Du hörst zu.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Deine Eltern doch noch überreden","outcomes":[{"text":"Sie sagen Ja, wenn du um Mitternacht zu Hause bist. Ab auf die Party!","effects":{"scene":"party"}},{"text":"Nein heißt nein. Aber du hast es versucht.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Eine eigene Party zu Hause organisieren","outcomes":[{"text":"Die Eltern sind einverstanden. Es wird klein, aber fein.","effects":{"stats":{"happiness":5},"addPerson":{"role":"freund","origin":"schule","ageRange":[-1,1]}}}]}
    ]
   },
   {
@@ -866,107 +138,14 @@
    "title": "Schmetterlinge",
    "text": "Jemand aus der Parallelklasse lächelt dich seit Wochen an.",
    "emoji": "💘",
-   "conditions": {
-    "minAge": 13,
-    "maxAge": 19,
-    "flagsNone": [
-     "hatte_erste_liebe"
-    ]
-   },
+   "conditions": {"minAge":13,"maxAge":19,"flagsNone":["hatte_erste_liebe"]},
    "weight": 2,
    "once": true,
    "choices": [
-    {
-     "label": "Ansprechen",
-     "outcomes": [
-      {
-       "chance": 0.55,
-       "text": "Ihr geht ein halbes Jahr miteinander. Eine schöne Zeit.",
-       "effects": {
-        "stats": {
-         "happiness": 12
-        },
-        "setFlags": [
-         "hatte_erste_liebe"
-        ]
-       }
-      },
-      {
-       "chance": 0.45,
-       "text": "Ein höflicher Korb. Autsch.",
-       "effects": {
-        "stats": {
-         "happiness": -6
-        },
-        "setFlags": [
-         "hatte_erste_liebe"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Nur zurücklächeln",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Es bleibt beim Lächeln. Vielleicht besser so.",
-       "effects": {
-        "stats": {
-         "happiness": 1
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Einen Liebesbrief schreiben",
-     "outcomes": [
-      {
-       "text": "Die Antwort kommt am nächsten Tag: „Ja!“ mit drei Herzen.",
-       "effects": {
-        "stats": {
-         "happiness": 10
-        },
-        "setFlags": [
-         "hatte_erste_liebe"
-        ]
-       }
-      },
-      {
-       "text": "Der Brief landet beim falschen Menschen. Die ganze Klasse weiß es.",
-       "effects": {
-        "stats": {
-         "happiness": -8
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Die beste Freundin vorschicken",
-     "outcomes": [
-      {
-       "text": "Klappt. Ihr seid jetzt offiziell zusammen. Irgendwie.",
-       "effects": {
-        "stats": {
-         "happiness": 6
-        },
-        "setFlags": [
-         "hatte_erste_liebe"
-        ]
-       }
-      },
-      {
-       "text": "Jetzt sind die beiden zusammen. Autsch.",
-       "effects": {
-        "stats": {
-         "happiness": -8
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Ansprechen","outcomes":[{"chance":0.55,"text":"Ihr geht ein halbes Jahr miteinander. Eine schöne Zeit.","effects":{"stats":{"happiness":12},"setFlags":["hatte_erste_liebe"]}},{"chance":0.45,"text":"Ein höflicher Korb. Autsch.","effects":{"stats":{"happiness":-6},"setFlags":["hatte_erste_liebe"]}}]},
+    {"label":"Nur zurücklächeln","outcomes":[{"chance":1,"text":"Es bleibt beim Lächeln. Vielleicht besser so.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Einen Liebesbrief schreiben","outcomes":[{"text":"Die Antwort kommt am nächsten Tag: „Ja!“ mit drei Herzen.","effects":{"stats":{"happiness":10},"setFlags":["hatte_erste_liebe"]}},{"text":"Der Brief landet beim falschen Menschen. Die ganze Klasse weiß es.","effects":{"stats":{"happiness":-8}}}]},
+    {"label":"Die beste Freundin vorschicken","outcomes":[{"text":"Klappt. Ihr seid jetzt offiziell zusammen. Irgendwie.","effects":{"stats":{"happiness":6},"setFlags":["hatte_erste_liebe"]}},{"text":"Jetzt sind die beiden zusammen. Autsch.","effects":{"stats":{"happiness":-8}}}]}
    ]
   },
   {
@@ -974,72 +153,14 @@
    "title": "Zeitungen austragen",
    "text": "Der Kiosk sucht jemanden, der morgens Zeitungen austrägt.",
    "emoji": "🛵",
-   "conditions": {
-    "minAge": 13,
-    "maxAge": 17,
-    "hasJob": false
-   },
+   "conditions": {"minAge":13,"maxAge":17,"hasJob":false},
    "weight": 2,
    "once": true,
    "choices": [
-    {
-     "label": "Zusagen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Früh aufstehen ist hart, aber das Taschengeld wächst.",
-       "effects": {
-        "moneyLocal": 600,
-        "stats": {
-         "fitness": 3,
-         "happiness": -1
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Absagen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Du schläfst lieber aus.",
-       "effects": {
-        "stats": {
-         "happiness": 2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Gegenangebot: nur am Wochenende, dafür mehr Geld",
-     "outcomes": [
-      {
-       "text": "Der Kioskbesitzer ist beeindruckt. „Du wirst mal Chef.“",
-       "effects": {
-        "moneyLocal": 600,
-        "stats": {
-         "happiness": 2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Einen Freund mitbringen und teilen",
-     "outcomes": [
-      {
-       "text": "Zu zweit macht es Spaß. Ihr seid in Rekordzeit fertig.",
-       "effects": {
-        "moneyLocal": 400,
-        "stats": {
-         "happiness": 4
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Zusagen","outcomes":[{"chance":1,"text":"Früh aufstehen ist hart, aber das Taschengeld wächst.","effects":{"moneyLocal":600,"stats":{"fitness":3,"happiness":-1}}}]},
+    {"label":"Absagen","outcomes":[{"chance":1,"text":"Du schläfst lieber aus.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Gegenangebot: nur am Wochenende, dafür mehr Geld","outcomes":[{"text":"Der Kioskbesitzer ist beeindruckt. „Du wirst mal Chef.“","effects":{"moneyLocal":600,"stats":{"happiness":2}}}]},
+    {"label":"Einen Freund mitbringen und teilen","outcomes":[{"text":"Zu zweit macht es Spaß. Ihr seid in Rekordzeit fertig.","effects":{"moneyLocal":400,"stats":{"happiness":4}}}]}
    ]
   },
   {
@@ -1047,91 +168,13 @@
    "title": "Führerscheinprüfung",
    "text": "Heute ist deine praktische Fahrprüfung.",
    "emoji": "🚗",
-   "conditions": {
-    "minAge": 18,
-    "maxAge": 30,
-    "flagsNone": [
-     "fuehrerschein"
-    ]
-   },
+   "conditions": {"minAge":18,"maxAge":30,"flagsNone":["fuehrerschein"]},
    "weight": 4,
    "choices": [
-    {
-     "label": "Ruhig bleiben und losfahren",
-     "outcomes": [
-      {
-       "chance": 0.75,
-       "text": "Bestanden! Die Welt steht dir offen.",
-       "effects": {
-        "moneyLocal": -1500,
-        "stats": {
-         "happiness": 10
-        },
-        "setFlags": [
-         "fuehrerschein"
-        ]
-       }
-      },
-      {
-       "chance": 0.25,
-       "text": "Beim Einparken touchierst du einen Poller. Durchgefallen.",
-       "effects": {
-        "moneyLocal": -1500,
-        "stats": {
-         "happiness": -6
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Prüfung verschieben",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Nächstes Jahr ist auch noch ein Jahr.",
-       "effects": {}
-      }
-     ]
-    },
-    {
-     "label": "Die Prüfung selbst fahren, Schritt für Schritt",
-     "outcomes": [
-      {
-       "text": "Los geht es. Konzentration!",
-       "effects": {
-        "scene": "license"
-       }
-      }
-     ]
-    },
-    {
-     "label": "Vorher noch zwei Extrastunden nehmen",
-     "outcomes": [
-      {
-       "chance": 2,
-       "text": "Die Extrastunden helfen. Bestanden!",
-       "effects": {
-        "moneyLocal": -150,
-        "setFlags": [
-         "fuehrerschein"
-        ],
-        "stats": {
-         "happiness": 6
-        }
-       }
-      },
-      {
-       "text": "Trotzdem durchgefallen. Die Nerven.",
-       "effects": {
-        "moneyLocal": -150,
-        "stats": {
-         "happiness": -3
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Ruhig bleiben und losfahren","outcomes":[{"chance":0.75,"text":"Bestanden! Die Welt steht dir offen.","effects":{"moneyLocal":-1500,"stats":{"happiness":10},"setFlags":["fuehrerschein"]}},{"chance":0.25,"text":"Beim Einparken touchierst du einen Poller. Durchgefallen.","effects":{"moneyLocal":-1500,"stats":{"happiness":-6}}}]},
+    {"label":"Prüfung verschieben","outcomes":[{"chance":1,"text":"Nächstes Jahr ist auch noch ein Jahr.","effects":{}}]},
+    {"label":"Die Prüfung selbst fahren, Schritt für Schritt","outcomes":[{"text":"Los geht es. Konzentration!","effects":{"scene":"license"}}]},
+    {"label":"Vorher noch zwei Extrastunden nehmen","outcomes":[{"chance":2,"text":"Die Extrastunden helfen. Bestanden!","effects":{"moneyLocal":-150,"setFlags":["fuehrerschein"],"stats":{"happiness":6}}},{"text":"Trotzdem durchgefallen. Die Nerven.","effects":{"moneyLocal":-150,"stats":{"happiness":-3}}}]}
    ]
   },
   {
@@ -1139,90 +182,14 @@
    "title": "Ausziehen?",
    "text": "Ein Freund sucht noch jemanden für seine WG in der Stadt.",
    "emoji": "🏠",
-   "conditions": {
-    "minAge": 18,
-    "maxAge": 26,
-    "flagsNone": [
-     "eigene_wohnung"
-    ]
-   },
+   "conditions": {"minAge":18,"maxAge":26,"flagsNone":["eigene_wohnung"]},
    "weight": 3,
    "once": true,
    "choices": [
-    {
-     "label": "Einziehen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Endlich selbstständig! Die Küche ist allerdings ein Abenteuer.",
-       "effects": {
-        "stats": {
-         "happiness": 8
-        },
-        "moneyLocal": -800,
-        "setFlags": [
-         "eigene_wohnung"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Bei den Eltern bleiben",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Du sparst Miete und isst gut.",
-       "effects": {
-        "moneyLocal": 1000,
-        "stats": {
-         "happiness": -2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Lieber eine eigene kleine Wohnung suchen",
-     "outcomes": [
-      {
-       "text": "Ein Zimmer, eine Kochnische, deine Regeln.",
-       "effects": {
-        "moneyLocal": -1500,
-        "setFlags": [
-         "eigene_wohnung"
-        ],
-        "stats": {
-         "happiness": 5
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Zur Probe eine Woche einziehen",
-     "outcomes": [
-      {
-       "text": "Die WG ist chaotisch, aber herzlich. Du bleibst.",
-       "effects": {
-        "stats": {
-         "happiness": 6
-        },
-        "setFlags": [
-         "eigene_wohnung"
-        ]
-       }
-      },
-      {
-       "text": "Nach drei Tagen weißt du: Nie wieder fremde Haare im Abfluss.",
-       "effects": {
-        "stats": {
-         "happiness": -2
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Einziehen","outcomes":[{"chance":1,"text":"Endlich selbstständig! Die Küche ist allerdings ein Abenteuer.","effects":{"stats":{"happiness":8},"moneyLocal":-800,"setFlags":["eigene_wohnung"]}}]},
+    {"label":"Bei den Eltern bleiben","outcomes":[{"chance":1,"text":"Du sparst Miete und isst gut.","effects":{"moneyLocal":1000,"stats":{"happiness":-2}}}]},
+    {"label":"Lieber eine eigene kleine Wohnung suchen","outcomes":[{"text":"Ein Zimmer, eine Kochnische, deine Regeln.","effects":{"moneyLocal":-1500,"setFlags":["eigene_wohnung"],"stats":{"happiness":5}}}]},
+    {"label":"Zur Probe eine Woche einziehen","outcomes":[{"text":"Die WG ist chaotisch, aber herzlich. Du bleibst.","effects":{"stats":{"happiness":6},"setFlags":["eigene_wohnung"]}},{"text":"Nach drei Tagen weißt du: Nie wieder fremde Haare im Abfluss.","effects":{"stats":{"happiness":-2}}}]}
    ]
   },
   {
@@ -1230,104 +197,13 @@
    "title": "Rubbellos",
    "text": "An der Supermarktkasse liegen Rubbellose für {€5}.",
    "emoji": "🎟️",
-   "conditions": {
-    "minAge": 18
-   },
+   "conditions": {"minAge":18},
    "weight": 2,
    "choices": [
-    {
-     "label": "Eins kaufen",
-     "outcomes": [
-      {
-       "chance": 0.85,
-       "text": "Niete.",
-       "effects": {
-        "moneyLocal": -5
-       }
-      },
-      {
-       "chance": 0.14,
-       "text": "Du gewinnst {€50}!",
-       "effects": {
-        "moneyLocal": 45,
-        "stats": {
-         "happiness": 4
-        }
-       }
-      },
-      {
-       "chance": 0.01,
-       "text": "Unglaublich: {€25000} Gewinn!",
-       "effects": {
-        "moneyLocal": 24995,
-        "stats": {
-         "happiness": 20
-        },
-        "setFlags": [
-         "lottogewinn"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Liegen lassen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Das Geld bleibt in der Tasche.",
-       "effects": {}
-      }
-     ]
-    },
-    {
-     "label": "Gleich fünf Lose kaufen",
-     "outcomes": [
-      {
-       "chance": 6,
-       "text": "Fünf Nieten. Statistik ist gnadenlos.",
-       "effects": {
-        "moneyLocal": -25,
-        "stats": {
-         "happiness": -2
-        }
-       }
-      },
-      {
-       "text": "Ein Los gewinnt {€100}!",
-       "effects": {
-        "moneyLocal": 75,
-        "stats": {
-         "happiness": 4
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Der Person hinter dir eins schenken",
-     "outcomes": [
-      {
-       "text": "Sie gewinnt {€50} und lädt dich auf einen Kaffee ein.",
-       "effects": {
-        "moneyLocal": -5,
-        "stats": {
-         "happiness": 5
-        }
-       }
-      },
-      {
-       "chance": 2,
-       "text": "Niete. Aber sie freut sich über die Geste.",
-       "effects": {
-        "moneyLocal": -5,
-        "stats": {
-         "happiness": 2
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Eins kaufen","outcomes":[{"chance":0.85,"text":"Niete.","effects":{"moneyLocal":-5}},{"chance":0.14,"text":"Du gewinnst {€50}!","effects":{"moneyLocal":45,"stats":{"happiness":4}}},{"chance":0.01,"text":"Unglaublich: {€25000} Gewinn!","effects":{"moneyLocal":24995,"stats":{"happiness":20},"setFlags":["lottogewinn"]}}]},
+    {"label":"Liegen lassen","outcomes":[{"chance":1,"text":"Das Geld bleibt in der Tasche.","effects":{}}]},
+    {"label":"Gleich fünf Lose kaufen","outcomes":[{"chance":6,"text":"Fünf Nieten. Statistik ist gnadenlos.","effects":{"moneyLocal":-25,"stats":{"happiness":-2}}},{"text":"Ein Los gewinnt {€100}!","effects":{"moneyLocal":75,"stats":{"happiness":4}}}]},
+    {"label":"Der Person hinter dir eins schenken","outcomes":[{"text":"Sie gewinnt {€50} und lädt dich auf einen Kaffee ein.","effects":{"moneyLocal":-5,"stats":{"happiness":5}}},{"chance":2,"text":"Niete. Aber sie freut sich über die Geste.","effects":{"moneyLocal":-5,"stats":{"happiness":2}}}]}
    ]
   },
   {
@@ -1335,89 +211,13 @@
    "title": "Stadtmarathon",
    "text": "Kollegen fragen, ob du beim Stadtlauf mitmachst.",
    "emoji": "🏃",
-   "conditions": {
-    "minAge": 18,
-    "maxAge": 65
-   },
+   "conditions": {"minAge":18,"maxAge":65},
    "weight": 2,
    "choices": [
-    {
-     "label": "Anmelden und trainieren",
-     "outcomes": [
-      {
-       "chance": 0.7,
-       "text": "Du kommst ins Ziel und bist stolz wie nie.",
-       "effects": {
-        "stats": {
-         "fitness": 10,
-         "health": 4,
-         "happiness": 6
-        }
-       }
-      },
-      {
-       "chance": 0.3,
-       "text": "Bei Kilometer 30 streikt das Knie.",
-       "effects": {
-        "stats": {
-         "fitness": 4,
-         "health": -6
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Lieber vom Rand anfeuern",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Mit Bratwurst in der Hand feuerst du alle an.",
-       "effects": {
-        "stats": {
-         "happiness": 2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Mitlaufen, aber im Kostüm",
-     "outcomes": [
-      {
-       "text": "Als Banane läufst du ins Ziel und bist in der Zeitung.",
-       "effects": {
-        "stats": {
-         "happiness": 8,
-         "fitness": 3
-        }
-       }
-      },
-      {
-       "text": "Das Kostüm ist zu warm. Du steigst bei Kilometer 5 aus und isst Eis.",
-       "effects": {
-        "stats": {
-         "happiness": 3
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Die Staffel organisieren",
-     "outcomes": [
-      {
-       "text": "Euer Team wird Dritter in der Firmenwertung.",
-       "effects": {
-        "stats": {
-         "happiness": 5,
-         "fitness": 2
-        },
-        "jobPerformance": 3
-       }
-      }
-     ]
-    }
+    {"label":"Anmelden und trainieren","outcomes":[{"chance":0.7,"text":"Du kommst ins Ziel und bist stolz wie nie.","effects":{"stats":{"fitness":10,"health":4,"happiness":6}}},{"chance":0.3,"text":"Bei Kilometer 30 streikt das Knie.","effects":{"stats":{"fitness":4,"health":-6}}}]},
+    {"label":"Lieber vom Rand anfeuern","outcomes":[{"chance":1,"text":"Mit Bratwurst in der Hand feuerst du alle an.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Mitlaufen, aber im Kostüm","outcomes":[{"text":"Als Banane läufst du ins Ziel und bist in der Zeitung.","effects":{"stats":{"happiness":8,"fitness":3}}},{"text":"Das Kostüm ist zu warm. Du steigst bei Kilometer 5 aus und isst Eis.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Die Staffel organisieren","outcomes":[{"text":"Euer Team wird Dritter in der Firmenwertung.","effects":{"stats":{"happiness":5,"fitness":2},"jobPerformance":3}}]}
    ]
   },
   {
@@ -1425,81 +225,13 @@
    "title": "Die Chefin ruft an",
    "text": "Deine Vorgesetzte bietet dir mehr Verantwortung an. Dafür würdest du oft länger arbeiten.",
    "emoji": "📈",
-   "conditions": {
-    "minAge": 20,
-    "maxAge": 64,
-    "hasJob": true
-   },
+   "conditions": {"minAge":20,"maxAge":64,"hasJob":true},
    "weight": 1,
    "choices": [
-    {
-     "label": "Annehmen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Mehr Verantwortung, weniger Freizeit. Die nächste Beförderung rückt näher.",
-       "effects": {
-        "jobPerformance": 12,
-        "stats": {
-         "happiness": -2,
-         "health": -2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Ablehnen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Du behältst deine Feierabende.",
-       "effects": {
-        "stats": {
-         "happiness": 3
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Annehmen, aber mehr Gehalt verhandeln",
-     "outcomes": [
-      {
-       "text": "Sie sagt Ja zu beidem. Mehr Arbeit, aber auch mehr Geld.",
-       "effects": {
-        "salaryPercent": 6,
-        "jobPerformance": 4,
-        "stats": {
-         "happiness": 2
-        }
-       }
-      },
-      {
-       "text": "„Erst die Verantwortung, dann das Geld.“ Du nimmst trotzdem an.",
-       "effects": {
-        "jobPerformance": 5,
-        "stats": {
-         "happiness": -2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Um Bedenkzeit bitten",
-     "outcomes": [
-      {
-       "text": "Du bekommst eine Woche. Am Ende nimmst du an, mit klareren Regeln.",
-       "effects": {
-        "jobPerformance": 3,
-        "stats": {
-         "happiness": 1
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Annehmen","outcomes":[{"chance":1,"text":"Mehr Verantwortung, weniger Freizeit. Die nächste Beförderung rückt näher.","effects":{"jobPerformance":12,"stats":{"happiness":-2,"health":-2}}}]},
+    {"label":"Ablehnen","outcomes":[{"chance":1,"text":"Du behältst deine Feierabende.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Annehmen, aber mehr Gehalt verhandeln","outcomes":[{"text":"Sie sagt Ja zu beidem. Mehr Arbeit, aber auch mehr Geld.","effects":{"salaryPercent":6,"jobPerformance":4,"stats":{"happiness":2}}},{"text":"„Erst die Verantwortung, dann das Geld.“ Du nimmst trotzdem an.","effects":{"jobPerformance":5,"stats":{"happiness":-2}}}]},
+    {"label":"Um Bedenkzeit bitten","outcomes":[{"text":"Du bekommst eine Woche. Am Ende nimmst du an, mit klareren Regeln.","effects":{"jobPerformance":3,"stats":{"happiness":1}}}]}
    ]
   },
   {
@@ -1507,83 +239,13 @@
    "title": "Ein Fehler im Projekt",
    "text": "Ein Kollege hat einen teuren Fehler gemacht, und die Chefin glaubt, es war deiner.",
    "emoji": "😬",
-   "conditions": {
-    "minAge": 18,
-    "maxAge": 66,
-    "hasJob": true
-   },
+   "conditions": {"minAge":18,"maxAge":66,"hasJob":true},
    "weight": 2,
    "choices": [
-    {
-     "label": "Die Wahrheit sagen",
-     "outcomes": [
-      {
-       "chance": 0.7,
-       "text": "Die Sache wird geklärt. Man schätzt deine Ehrlichkeit.",
-       "effects": {
-        "jobPerformance": 5
-       }
-      },
-      {
-       "chance": 0.3,
-       "text": "Die Stimmung im Team ist danach eisig.",
-       "effects": {
-        "stats": {
-         "happiness": -5
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Die Schuld auf dich nehmen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Der Kollege ist dir ewig dankbar, deine Leistungsbewertung leidet.",
-       "effects": {
-        "jobPerformance": -8,
-        "stats": {
-         "happiness": 1
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Mit dem Kollegen gemeinsam zur Chefin gehen",
-     "outcomes": [
-      {
-       "text": "Er gesteht. Die Chefin rechnet euch beiden das hoch an.",
-       "effects": {
-        "jobPerformance": 3,
-        "stats": {
-         "happiness": 3
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Beweise sammeln und eine Mail an alle schreiben",
-     "outcomes": [
-      {
-       "text": "Die Wahrheit ist raus. Der Kollege redet nie wieder mit dir.",
-       "effects": {
-        "jobPerformance": 4,
-        "stats": {
-         "happiness": -2
-        }
-       }
-      },
-      {
-       "text": "Die Mail wirkt kleinlich. Die Chefin ist genervt.",
-       "effects": {
-        "jobPerformance": -3
-       }
-      }
-     ]
-    }
+    {"label":"Die Wahrheit sagen","outcomes":[{"chance":0.7,"text":"Die Sache wird geklärt. Man schätzt deine Ehrlichkeit.","effects":{"jobPerformance":5}},{"chance":0.3,"text":"Die Stimmung im Team ist danach eisig.","effects":{"stats":{"happiness":-5}}}]},
+    {"label":"Die Schuld auf dich nehmen","outcomes":[{"chance":1,"text":"Der Kollege ist dir ewig dankbar, deine Leistungsbewertung leidet.","effects":{"jobPerformance":-8,"stats":{"happiness":1}}}]},
+    {"label":"Mit dem Kollegen gemeinsam zur Chefin gehen","outcomes":[{"text":"Er gesteht. Die Chefin rechnet euch beiden das hoch an.","effects":{"jobPerformance":3,"stats":{"happiness":3}}}]},
+    {"label":"Beweise sammeln und eine Mail an alle schreiben","outcomes":[{"text":"Die Wahrheit ist raus. Der Kollege redet nie wieder mit dir.","effects":{"jobPerformance":4,"stats":{"happiness":-2}}},{"text":"Die Mail wirkt kleinlich. Die Chefin ist genervt.","effects":{"jobPerformance":-3}}]}
    ]
   },
   {
@@ -1591,219 +253,29 @@
    "title": "Kochkurs um die Ecke",
    "text": "Ein Flyer wirbt für einen Kochkurs: \"Gemüse, das schmeckt\".",
    "emoji": "🍳",
-   "conditions": {
-    "minAge": 18
-   },
+   "conditions": {"minAge":18},
    "weight": 1,
    "once": true,
    "choices": [
-    {
-     "label": "Anmelden ({€120})",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Du kochst jetzt richtig gut. Freunde kommen gern zum Essen.",
-       "effects": {
-        "moneyLocal": -120,
-        "stats": {
-         "health": 4,
-         "happiness": 5
-        },
-        "setFlags": [
-         "kann_kochen"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "label": "Weiter Tiefkühlpizza",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Bewährt ist bewährt.",
-       "effects": {
-        "stats": {
-         "health": -1
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Online-Videos schauen statt Kurs",
-     "outcomes": [
-      {
-       "text": "Du kannst jetzt ein Gericht perfekt: Shakshuka.",
-       "effects": {
-        "stats": {
-         "happiness": 3
-        },
-        "setFlags": [
-         "kann_kochen"
-        ]
-       }
-      },
-      {
-       "text": "Der Rauchmelder hat zugeschaut. Er war nicht begeistert.",
-       "effects": {
-        "stats": {
-         "happiness": -1
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Mit dem Partner anmelden",
-     "conditions": {
-      "hasPartner": true
-     },
-     "outcomes": [
-      {
-       "text": "Ein Abend in der Woche nur für euch. Und das Essen ist gut.",
-       "effects": {
-        "moneyLocal": -240,
-        "stats": {
-         "happiness": 6
-        },
-        "setFlags": [
-         "kann_kochen"
-        ],
-        "bondAll": {
-         "role": "partner",
-         "delta": 6
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Anmelden ({€120})","outcomes":[{"chance":1,"text":"Du kochst jetzt richtig gut. Freunde kommen gern zum Essen.","effects":{"moneyLocal":-120,"stats":{"health":4,"happiness":5},"setFlags":["kann_kochen"]}}]},
+    {"label":"Weiter Tiefkühlpizza","outcomes":[{"chance":1,"text":"Bewährt ist bewährt.","effects":{"stats":{"health":-1}}}]},
+    {"label":"Online-Videos schauen statt Kurs","outcomes":[{"text":"Du kannst jetzt ein Gericht perfekt: Shakshuka.","effects":{"stats":{"happiness":3},"setFlags":["kann_kochen"]}},{"text":"Der Rauchmelder hat zugeschaut. Er war nicht begeistert.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Mit dem Partner anmelden","conditions":{"hasPartner":true},"outcomes":[{"text":"Ein Abend in der Woche nur für euch. Und das Essen ist gut.","effects":{"moneyLocal":-240,"stats":{"happiness":6},"setFlags":["kann_kochen"],"bondAll":{"role":"partner","delta":6}}}]}
    ]
   },
-  {
-   "id": "erwachsen_erbe",
-   "title": "Ein Brief vom Notar",
-   "text": "Eine Großtante, die du kaum kanntest, hat dir etwas vermacht.",
-   "emoji": "💰",
-   "conditions": {
-    "minAge": 20,
-    "maxAge": 70
-   },
-   "weight": 1,
-   "once": true,
-   "outcomes": [
-    {
-     "chance": 0.7,
-     "text": "Du erbst {€3000} und eine Kiste alter Schallplatten.",
-     "effects": {
-      "moneyLocal": 3000,
-      "stats": {
-       "happiness": 4
-      }
-     }
-    },
-    {
-     "chance": 0.3,
-     "text": "Du erbst ihren Ohrensessel. Er ist erstaunlich bequem.",
-     "effects": {
-      "stats": {
-       "happiness": 2
-      }
-     }
-    }
-   ]
-  },
+  {"id":"erwachsen_erbe","title":"Ein Brief vom Notar","text":"Eine Großtante, die du kaum kanntest, hat dir etwas vermacht.","emoji":"💰","conditions":{"minAge":20,"maxAge":70},"weight":1,"once":true,"outcomes":[{"chance":0.7,"text":"Du erbst {€3000} und eine Kiste alter Schallplatten.","effects":{"moneyLocal":3000,"stats":{"happiness":4}}},{"chance":0.3,"text":"Du erbst ihren Ohrensessel. Er ist erstaunlich bequem.","effects":{"stats":{"happiness":2}}}]},
   {
    "id": "erwachsen_arztbesuch",
    "title": "Vorsorgeuntersuchung",
    "text": "Deine Krankenkasse erinnert dich an die Vorsorgeuntersuchung.",
    "emoji": "🩺",
-   "conditions": {
-    "minAge": 35
-   },
+   "conditions": {"minAge":35},
    "weight": 2,
    "choices": [
-    {
-     "label": "Hingehen",
-     "outcomes": [
-      {
-       "chance": 0.85,
-       "text": "Alles in Ordnung. Beruhigend.",
-       "effects": {
-        "stats": {
-         "health": 3,
-         "happiness": 2
-        }
-       }
-      },
-      {
-       "chance": 0.15,
-       "text": "Man findet etwas früh genug und behandelt es erfolgreich.",
-       "effects": {
-        "stats": {
-         "health": 6
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Keine Zeit",
-     "outcomes": [
-      {
-       "chance": 0.8,
-       "text": "Nichts passiert. Diesmal.",
-       "effects": {}
-      },
-      {
-       "chance": 0.2,
-       "text": "Ein Jahr später machen dir Beschwerden zu schaffen.",
-       "effects": {
-        "stats": {
-         "health": -10
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Gleich den großen Check-up mit Blutbild",
-     "outcomes": [
-      {
-       "chance": 2,
-       "text": "Alles bestens. Du bekommst sogar ein Lob für deine Werte.",
-       "effects": {
-        "moneyLocal": -120,
-        "stats": {
-         "health": 4,
-         "happiness": 2
-        }
-       }
-      },
-      {
-       "text": "Ein Wert ist auffällig. Früh erkannt, gut behandelbar.",
-       "effects": {
-        "moneyLocal": -120,
-        "stats": {
-         "health": 2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Erst googeln, dann entscheiden",
-     "outcomes": [
-      {
-       "text": "Laut Internet hast du zwölf seltene Krankheiten. Du gehst doch hin. Alles gut.",
-       "effects": {
-        "stats": {
-         "happiness": -2
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Hingehen","outcomes":[{"chance":0.85,"text":"Alles in Ordnung. Beruhigend.","effects":{"stats":{"health":3,"happiness":2}}},{"chance":0.15,"text":"Man findet etwas früh genug und behandelt es erfolgreich.","effects":{"stats":{"health":6}}}]},
+    {"label":"Keine Zeit","outcomes":[{"chance":0.8,"text":"Nichts passiert. Diesmal.","effects":{}},{"chance":0.2,"text":"Ein Jahr später machen dir Beschwerden zu schaffen.","effects":{"stats":{"health":-10}}}]},
+    {"label":"Gleich den großen Check-up mit Blutbild","outcomes":[{"chance":2,"text":"Alles bestens. Du bekommst sogar ein Lob für deine Werte.","effects":{"moneyLocal":-120,"stats":{"health":4,"happiness":2}}},{"text":"Ein Wert ist auffällig. Früh erkannt, gut behandelbar.","effects":{"moneyLocal":-120,"stats":{"health":2}}}]},
+    {"label":"Erst googeln, dann entscheiden","outcomes":[{"text":"Laut Internet hast du zwölf seltene Krankheiten. Du gehst doch hin. Alles gut.","effects":{"stats":{"happiness":-2}}}]}
    ]
   },
   {
@@ -1811,88 +283,13 @@
    "title": "Alles zu viel",
    "text": "Du schläfst schlecht und freust dich auf nichts mehr.",
    "emoji": "🥵",
-   "conditions": {
-    "minAge": 25,
-    "maxAge": 66,
-    "hasJob": true,
-    "stats": {
-     "happiness": {
-      "max": 35
-     }
-    }
-   },
+   "conditions": {"minAge":25,"maxAge":66,"hasJob":true,"stats":{"happiness":{"max":35}}},
    "weight": 3,
    "choices": [
-    {
-     "label": "Hilfe suchen und eine Auszeit nehmen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Die Auszeit kostet Geld, aber es geht langsam bergauf.",
-       "effects": {
-        "moneyLocal": -2000,
-        "stats": {
-         "happiness": 15,
-         "health": 5
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Weitermachen wie bisher",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Es wird nicht besser.",
-       "effects": {
-        "stats": {
-         "happiness": -6,
-         "health": -8
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Mit der Chefin über weniger Stunden reden",
-     "outcomes": [
-      {
-       "chance": 2,
-       "text": "Sie stimmt zu. Weniger Geld, mehr Leben.",
-       "effects": {
-        "salaryPercent": -10,
-        "stats": {
-         "happiness": 10,
-         "health": 3
-        }
-       }
-      },
-      {
-       "text": "„Geht nicht.“ Aber du weißt jetzt, woran du bist.",
-       "effects": {
-        "stats": {
-         "happiness": -2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Alles hinschmeißen und kündigen",
-     "outcomes": [
-      {
-       "text": "Der Druck ist weg. Das Gehalt auch.",
-       "effects": {
-        "fire": true,
-        "stats": {
-         "happiness": 8,
-         "health": 4
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Hilfe suchen und eine Auszeit nehmen","outcomes":[{"chance":1,"text":"Die Auszeit kostet Geld, aber es geht langsam bergauf.","effects":{"moneyLocal":-2000,"stats":{"happiness":15,"health":5}}}]},
+    {"label":"Weitermachen wie bisher","outcomes":[{"chance":1,"text":"Es wird nicht besser.","effects":{"stats":{"happiness":-6,"health":-8}}}]},
+    {"label":"Mit der Chefin über weniger Stunden reden","outcomes":[{"chance":2,"text":"Sie stimmt zu. Weniger Geld, mehr Leben.","effects":{"salaryPercent":-10,"stats":{"happiness":10,"health":3}}},{"text":"„Geht nicht.“ Aber du weißt jetzt, woran du bist.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Alles hinschmeißen und kündigen","outcomes":[{"text":"Der Druck ist weg. Das Gehalt auch.","effects":{"fire":true,"stats":{"happiness":8,"health":4}}}]}
    ]
   },
   {
@@ -1900,235 +297,31 @@
    "title": "Ein Portemonnaie auf dem Gehweg",
    "text": "Darin: {€200} und ein Ausweis.",
    "emoji": "👛",
-   "conditions": {
-    "minAge": 12
-   },
+   "conditions": {"minAge":12},
    "weight": 1,
    "choices": [
-    {
-     "label": "Zum Fundbüro bringen",
-     "outcomes": [
-      {
-       "chance": 0.5,
-       "text": "Die Besitzerin schickt dir {€20} Finderlohn und eine nette Karte.",
-       "effects": {
-        "moneyLocal": 20,
-        "stats": {
-         "happiness": 5
-        }
-       }
-      },
-      {
-       "chance": 0.5,
-       "text": "Du hörst nie wieder davon, fühlst dich aber gut.",
-       "effects": {
-        "stats": {
-         "happiness": 3
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Das Geld behalten",
-     "outcomes": [
-      {
-       "chance": 0.85,
-       "text": "{€200} mehr, ein bisschen schlechtes Gewissen.",
-       "effects": {
-        "moneyLocal": 200,
-        "legalWrong": "fundgeld",
-        "stats": {
-         "happiness": -2
-        }
-       }
-      },
-      {
-       "chance": 0.15,
-       "text": "Eine Kamera hat dich gefilmt. Fundunterschlagung: Das Verfahren wird gegen eine Geldauflage eingestellt.",
-       "effects": {
-        "moneyLocal": -500,
-        "stats": {
-         "happiness": -8
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Die Besitzerin über den Ausweis selbst suchen",
-     "outcomes": [
-      {
-       "text": "Du findest sie über Social Media. Sie lädt dich zum Essen ein und ihr versteht euch super.",
-       "effects": {
-        "stats": {
-         "happiness": 6
-        },
-        "addPerson": {
-         "role": "freund",
-         "origin": "nachbarschaft",
-         "ageRange": [
-          -10,
-          15
-         ]
-        }
-       }
-      },
-      {
-       "text": "Sie ist misstrauisch, nimmt das Geld und geht. Naja.",
-       "effects": {
-        "stats": {
-         "happiness": 1
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Das Geld der Tafel spenden und den Ausweis abgeben",
-     "outcomes": [
-      {
-       "text": "Ein gutes Gefühl. Die Besitzerin bedankt sich trotzdem.",
-       "effects": {
-        "stats": {
-         "happiness": 4
-        },
-        "vars": {
-         "karma": 1
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Zum Fundbüro bringen","outcomes":[{"chance":0.5,"text":"Die Besitzerin schickt dir {€20} Finderlohn und eine nette Karte.","effects":{"moneyLocal":20,"stats":{"happiness":5}}},{"chance":0.5,"text":"Du hörst nie wieder davon, fühlst dich aber gut.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Das Geld behalten","outcomes":[{"chance":0.85,"text":"{€200} mehr, ein bisschen schlechtes Gewissen.","effects":{"moneyLocal":200,"legalWrong":"fundgeld","stats":{"happiness":-2}}},{"chance":0.15,"text":"Eine Kamera hat dich gefilmt. Fundunterschlagung: Das Verfahren wird gegen eine Geldauflage eingestellt.","effects":{"moneyLocal":-500,"stats":{"happiness":-8}}}]},
+    {"label":"Die Besitzerin über den Ausweis selbst suchen","outcomes":[{"text":"Du findest sie über Social Media. Sie lädt dich zum Essen ein und ihr versteht euch super.","effects":{"stats":{"happiness":6},"addPerson":{"role":"freund","origin":"nachbarschaft","ageRange":[-10,15]}}},{"text":"Sie ist misstrauisch, nimmt das Geld und geht. Naja.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Das Geld der Tafel spenden und den Ausweis abgeben","outcomes":[{"text":"Ein gutes Gefühl. Die Besitzerin bedankt sich trotzdem.","effects":{"stats":{"happiness":4},"vars":{"karma":1}}}]}
    ],
    "cooldown": 8
   },
-  {
-   "id": "alter_enkel",
-   "title": "Besuch der Familie",
-   "text": "Die jüngere Verwandtschaft kommt zu Besuch und will deine alten Geschichten hören.",
-   "emoji": "👶",
-   "conditions": {
-    "minAge": 60
-   },
-   "weight": 2,
-   "outcomes": [
-    {
-     "chance": 1,
-     "text": "Ein warmer Nachmittag voller Lachen.",
-     "effects": {
-      "stats": {
-       "happiness": 8
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "alter_sturz",
-   "title": "Glatteis",
-   "text": "Auf dem Weg zum Bäcker rutschst du auf dem Gehweg aus.",
-   "emoji": "🩹",
-   "conditions": {
-    "minAge": 65
-   },
-   "weight": 2,
-   "outcomes": [
-    {
-     "chance": 0.6,
-     "text": "Nur ein blauer Fleck.",
-     "effects": {
-      "stats": {
-       "health": -3
-      }
-     }
-    },
-    {
-     "chance": 0.4,
-     "text": "Die Hüfte ist gebrochen. Die Reha dauert Monate.",
-     "effects": {
-      "stats": {
-       "health": -18,
-       "fitness": -10,
-       "happiness": -6
-      }
-     }
-    }
-   ]
-  },
+  {"id":"alter_enkel","title":"Besuch der Familie","text":"Die jüngere Verwandtschaft kommt zu Besuch und will deine alten Geschichten hören.","emoji":"👶","conditions":{"minAge":60},"weight":2,"outcomes":[{"chance":1,"text":"Ein warmer Nachmittag voller Lachen.","effects":{"stats":{"happiness":8}}}]},
+  {"id":"alter_sturz","title":"Glatteis","text":"Auf dem Weg zum Bäcker rutschst du auf dem Gehweg aus.","emoji":"🩹","conditions":{"minAge":65},"weight":2,"outcomes":[{"chance":0.6,"text":"Nur ein blauer Fleck.","effects":{"stats":{"health":-3}}},{"chance":0.4,"text":"Die Hüfte ist gebrochen. Die Reha dauert Monate.","effects":{"stats":{"health":-18,"fitness":-10,"happiness":-6}}}]},
   {
    "id": "alter_ehrenamt",
    "title": "Ehrenamt",
    "text": "Die Stadtbibliothek sucht Vorlesepaten für Kinder.",
    "emoji": "🤝",
-   "conditions": {
-    "minAge": 60,
-    "hasJob": false
-   },
+   "conditions": {"minAge":60,"hasJob":false},
    "weight": 2,
    "once": true,
    "choices": [
-    {
-     "label": "Mitmachen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Jeden Dienstag liest du vor. Die Kinder lieben dich.",
-       "effects": {
-        "stats": {
-         "happiness": 10,
-         "smarts": 2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Lieber den Garten pflegen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Deine Tomaten sind die besten der Straße.",
-       "effects": {
-        "stats": {
-         "happiness": 5,
-         "fitness": 2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Einen Schachclub für Kinder gründen",
-     "outcomes": [
-      {
-       "text": "Die Kinder schlagen dich nach zwei Monaten. Du bist stolz.",
-       "effects": {
-        "stats": {
-         "happiness": 7,
-         "smarts": 2
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Mit dem Enkelkind zusammen vorlesen",
-     "outcomes": [
-      {
-       "text": "Ihr seid das beste Vorlese-Duo der Stadt.",
-       "effects": {
-        "stats": {
-         "happiness": 8
-        },
-        "bondAll": {
-         "role": "kind",
-         "delta": 4
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Mitmachen","outcomes":[{"chance":1,"text":"Jeden Dienstag liest du vor. Die Kinder lieben dich.","effects":{"stats":{"happiness":10,"smarts":2}}}]},
+    {"label":"Lieber den Garten pflegen","outcomes":[{"chance":1,"text":"Deine Tomaten sind die besten der Straße.","effects":{"stats":{"happiness":5,"fitness":2}}}]},
+    {"label":"Einen Schachclub für Kinder gründen","outcomes":[{"text":"Die Kinder schlagen dich nach zwei Monaten. Du bist stolz.","effects":{"stats":{"happiness":7,"smarts":2}}}]},
+    {"label":"Mit dem Enkelkind zusammen vorlesen","outcomes":[{"text":"Ihr seid das beste Vorlese-Duo der Stadt.","effects":{"stats":{"happiness":8},"bondAll":{"role":"kind","delta":4}}}]}
    ]
   },
   {
@@ -2136,72 +329,14 @@
    "title": "Das neue Smartphone",
    "text": "Du bekommst ein Smartphone geschenkt. Die vielen Knöpfe verwirren dich.",
    "emoji": "📱",
-   "conditions": {
-    "minAge": 70
-   },
+   "conditions": {"minAge":70},
    "weight": 1,
    "once": true,
    "choices": [
-    {
-     "label": "Einen Kurs belegen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Jetzt schickst du jeden Morgen Fotos von deinem Frühstück in die Familiengruppe.",
-       "effects": {
-        "stats": {
-         "smarts": 4,
-         "happiness": 4
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "In die Schublade legen",
-     "outcomes": [
-      {
-       "chance": 1,
-       "text": "Das Festnetz tut es auch.",
-       "effects": {}
-      }
-     ]
-    },
-    {
-     "label": "Den Enkel fragen",
-     "outcomes": [
-      {
-       "text": "Er erklärt es dir dreimal. Jetzt kannst du Sprachnachrichten. Zu viele.",
-       "effects": {
-        "stats": {
-         "happiness": 5,
-         "smarts": 1
-        }
-       }
-      }
-     ]
-    },
-    {
-     "label": "Damit eine Dating-App ausprobieren",
-     "outcomes": [
-      {
-       "text": "Jemand aus deinem Ort schreibt dir. Ihr trinkt Kaffee. Es ist schön.",
-       "effects": {
-        "stats": {
-         "happiness": 8
-        }
-       }
-      },
-      {
-       "text": "Du hast aus Versehen dein eigenes Foto geliked.",
-       "effects": {
-        "stats": {
-         "happiness": 2
-        }
-       }
-      }
-     ]
-    }
+    {"label":"Einen Kurs belegen","outcomes":[{"chance":1,"text":"Jetzt schickst du jeden Morgen Fotos von deinem Frühstück in die Familiengruppe.","effects":{"stats":{"smarts":4,"happiness":4}}}]},
+    {"label":"In die Schublade legen","outcomes":[{"chance":1,"text":"Das Festnetz tut es auch.","effects":{}}]},
+    {"label":"Den Enkel fragen","outcomes":[{"text":"Er erklärt es dir dreimal. Jetzt kannst du Sprachnachrichten. Zu viele.","effects":{"stats":{"happiness":5,"smarts":1}}}]},
+    {"label":"Damit eine Dating-App ausprobieren","outcomes":[{"text":"Jemand aus deinem Ort schreibt dir. Ihr trinkt Kaffee. Es ist schön.","effects":{"stats":{"happiness":8}}},{"text":"Du hast aus Versehen dein eigenes Foto geliked.","effects":{"stats":{"happiness":2}}}]}
    ]
   }
  ]

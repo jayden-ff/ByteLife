@@ -1,3 +1,4 @@
+/* Lebensscheibe aus Jahresringen. */
 import { useEffect, useMemo, useRef } from 'react';
 import type { GameState } from '../../../core';
 import { statSeries } from '../../../life';

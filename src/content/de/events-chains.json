@@ -1,515 +1,266 @@
 {
-  "note": "Ereignis-Ketten über mehrere Jahre. Je Kette ein Auslöser (once, weight > 0), alle weiteren Schritte weight 0 und nur per followUp mit keepSubject. Das Flag kette_<name> läuft vom Auslöser bis zum letzten Schritt. geheimnis_*: Jugendgeheimnis (mit einem Freund), rivale_*: Rivalität (neue Person aus der Schule), erbe_*: Erbschaftsstreit (mit Schwester oder Bruder, nach dem Tod der Eltern). Regeln prüft src/content/chains.test.ts.",
-  "events": [
+ "note": "Ereignis-Ketten über mehrere Jahre. Je Kette ein Auslöser (once, weight > 0), alle weiteren Schritte weight 0 und nur per followUp mit keepSubject. Das Flag kette_<name> läuft vom Auslöser bis zum letzten Schritt. geheimnis_*: Jugendgeheimnis (mit einem Freund), rivale_*: Rivalität (neue Person aus der Schule), erbe_*: Erbschaftsstreit (mit Schwester oder Bruder, nach dem Tod der Eltern). Regeln prüft src/content/chains.test.ts.",
+ "events": [
+  {
+   "id": "geheimnis_nacht",
+   "title": "Die Nacht im Vereinsheim",
+   "emoji": "🐗",
+   "text": "Nach dem Sommerfest steht die Hintertür vom Vereinsheim offen. {name} will nur ein Selfie mit Eberhard, dem ausgestopften Wildschwein über der Theke. Es kracht. Eberhards Kopf rollt dir vor die Füße.",
+   "conditions": {"minAge":14,"maxAge":17},
+   "subject": {"role":"freund","minAge":12,"maxAge":20},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Eberhard im Wald vergraben und schweigen","outcomes":[{"text":"Um 4 Uhr früh schwört ihr bei Eberhards Borsten: kein Wort, zu niemandem.","effects":{"bond":12,"stats":{"happiness":2},"setFlags":["kette_geheimnis"],"followUp":{"event":"geheimnis_steckbrief","inYears":[1,2],"keepSubject":true}}}]},
+    {"label":"Den Kopf mit Klebeband befestigen und gehen","outcomes":[{"text":"Von Weitem sieht es gut aus. Am Sonntag fällt der Kopf beim Frühschoppen in die Erbsensuppe. Niemand verdächtigt euch. Noch nicht.","effects":{"bond":8,"stats":{"happiness":1},"setFlags":["kette_geheimnis"],"followUp":{"event":"geheimnis_steckbrief","inYears":[1,2],"keepSubject":true}}}]},
+    {"label":"Sofort beim Vorstand anrufen","outcomes":[{"text":"Zwei Samstage Gläser spülen, ein strenger Blick, erledigt. {name} findet dich etwas zu ehrlich.","effects":{"bond":-4,"stats":{"happiness":-2}}}]},
+    {"label":"Weglaufen, {name} kommt schon klar","outcomes":[{"text":"{name} kommt nicht klar und spült acht Wochenenden lang allein Gläser im Vereinsheim.","effects":{"bond":-25,"stats":{"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "geheimnis_steckbrief",
+   "title": "Wer hat Eberhard auf dem Gewissen?",
+   "emoji": "🪧",
+   "text": "An jeder Laterne hängt ein Steckbrief: „Gerechtigkeit für Eberhard. {€500} Belohnung.“ {name} schläft schlecht und will reden.",
+   "conditions": {"flagsAll":["kette_geheimnis"],"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"{name} beruhigen: Das legt sich","outcomes":[{"text":"Ihr übt vor dem Spiegel, unschuldig zu gucken. {name} kann es nicht.","effects":{"bond":6,"followUp":{"event":"geheimnis_podcast","inYears":[5,8],"keepSubject":true}}}]},
+    {"label":"Einen anonymen Entschuldigungsbrief schreiben","outcomes":[{"text":"Der Brief hängt jetzt gerahmt im Vereinsheim. Vor allem wegen „Endschuldigung“ mit d.","effects":{"bond":3,"stats":{"happiness":1},"followUp":{"event":"geheimnis_podcast","inYears":[5,8],"keepSubject":true}}}]},
     {
-      "id": "geheimnis_nacht",
-      "title": "Die Nacht im Vereinsheim",
-      "emoji": "🐗",
-      "text": "Nach dem Sommerfest steht die Hintertür vom Vereinsheim offen. {name} will nur ein Selfie mit Eberhard, dem ausgestopften Wildschwein über der Theke. Es kracht. Eberhards Kopf rollt dir vor die Füße.",
-      "conditions": { "minAge": 14, "maxAge": 17 },
-      "subject": { "role": "freund", "minAge": 12, "maxAge": 20 },
-      "weight": 5,
-      "once": true,
-      "choices": [
-        {
-          "label": "Eberhard im Wald vergraben und schweigen",
-          "outcomes": [
-            { "text": "Um 4 Uhr früh schwört ihr bei Eberhards Borsten: kein Wort, zu niemandem.", "effects": { "bond": 12, "stats": { "happiness": 2 }, "setFlags": ["kette_geheimnis"], "followUp": { "event": "geheimnis_steckbrief", "inYears": [1, 2], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Den Kopf mit Klebeband befestigen und gehen",
-          "outcomes": [
-            { "text": "Von Weitem sieht es gut aus. Am Sonntag fällt der Kopf beim Frühschoppen in die Erbsensuppe. Niemand verdächtigt euch. Noch nicht.", "effects": { "bond": 8, "stats": { "happiness": 1 }, "setFlags": ["kette_geheimnis"], "followUp": { "event": "geheimnis_steckbrief", "inYears": [1, 2], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Sofort beim Vorstand anrufen",
-          "outcomes": [
-            { "text": "Zwei Samstage Gläser spülen, ein strenger Blick, erledigt. {name} findet dich etwas zu ehrlich.", "effects": { "bond": -4, "stats": { "happiness": -2 } } }
-          ]
-        },
-        {
-          "label": "Weglaufen, {name} kommt schon klar",
-          "outcomes": [
-            { "text": "{name} kommt nicht klar und spült acht Wochenenden lang allein Gläser im Vereinsheim.", "effects": { "bond": -25, "stats": { "happiness": -3 } } }
-          ]
-        }
-      ]
+     "label": "Den Nachbarsdackel belasten und kassieren",
+     "outcomes": [{"chance":1,"text":"Du bekommst {€500}. Dackel Waldi bekommt lebenslang Hausverbot.","effects":{"moneyLocal":500,"stats":{"happiness":-2},"setFlags":["geheimnis_dackel"],"followUp":{"event":"geheimnis_podcast","inYears":[5,8],"keepSubject":true}}},{"chance":1,"text":"Waldi hat ein Alibi vom Tierarzt. Alle schauen dich an, und du gestehst. Ihr spült Gläser bis zum Herbst.","effects":{"bond":-8,"stats":{"happiness":-5},"clearFlags":["kette_geheimnis","geheimnis_dackel"]}}]
+    },
+    {"label":"Gemeinsam beim Vorstand beichten","outcomes":[{"text":"Stille. Dann lacht der Vorsitzende, bis ihm die Tränen kommen. Er konnte das Vieh nie leiden.","effects":{"bond":10,"stats":{"happiness":6},"clearFlags":["kette_geheimnis","geheimnis_dackel"]}}]}
+   ]
+  },
+  {
+   "id": "geheimnis_podcast",
+   "title": "Cold Case Eberhard",
+   "emoji": "🎙️",
+   "text": "Ein True-Crime-Podcast rollt den Fall Eberhard neu auf. Folge 3 heißt „Zwei Schatten am Zapfhahn“. {name} ruft dich an und flüstert, obwohl niemand mithört.",
+   "conditions": {"flagsAll":["kette_geheimnis"],"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {
+     "label": "Schweigen und auf eine langweilige Folge 4 hoffen",
+     "outcomes": [{"chance":2,"text":"Folge 4 verdächtigt den Kassenwart. Er genießt die Aufmerksamkeit und dementiert nichts.","effects":{"bond":4,"stats":{"happiness":2},"followUp":{"event":"geheimnis_denkmal","inYears":[3,6],"keepSubject":true}}},{"chance":1,"text":"Folge 4 endet mit einem Phantombild. Es sieht aus wie du, nur mit besserer Frisur.","effects":{"stats":{"happiness":-4},"followUp":{"event":"geheimnis_denkmal","inYears":[3,6],"keepSubject":true}}}]
     },
     {
-      "id": "geheimnis_steckbrief",
-      "title": "Wer hat Eberhard auf dem Gewissen?",
-      "emoji": "🪧",
-      "text": "An jeder Laterne hängt ein Steckbrief: „Gerechtigkeit für Eberhard. {€500} Belohnung.“ {name} schläft schlecht und will reden.",
-      "conditions": { "flagsAll": ["kette_geheimnis"], "flagsNone": ["inHaft"], "subjectAlive": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "{name} beruhigen: Das legt sich",
-          "outcomes": [
-            { "text": "Ihr übt vor dem Spiegel, unschuldig zu gucken. {name} kann es nicht.", "effects": { "bond": 6, "followUp": { "event": "geheimnis_podcast", "inYears": [5, 8], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Einen anonymen Entschuldigungsbrief schreiben",
-          "outcomes": [
-            { "text": "Der Brief hängt jetzt gerahmt im Vereinsheim. Vor allem wegen „Endschuldigung“ mit d.", "effects": { "bond": 3, "stats": { "happiness": 1 }, "followUp": { "event": "geheimnis_podcast", "inYears": [5, 8], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Den Nachbarsdackel belasten und kassieren",
-          "outcomes": [
-            { "chance": 1, "text": "Du bekommst {€500}. Dackel Waldi bekommt lebenslang Hausverbot.", "effects": { "moneyLocal": 500, "stats": { "happiness": -2 }, "setFlags": ["geheimnis_dackel"], "followUp": { "event": "geheimnis_podcast", "inYears": [5, 8], "keepSubject": true } } },
-            { "chance": 1, "text": "Waldi hat ein Alibi vom Tierarzt. Alle schauen dich an, und du gestehst. Ihr spült Gläser bis zum Herbst.", "effects": { "bond": -8, "stats": { "happiness": -5 }, "clearFlags": ["kette_geheimnis", "geheimnis_dackel"] } }
-          ]
-        },
-        {
-          "label": "Gemeinsam beim Vorstand beichten",
-          "outcomes": [
-            { "text": "Stille. Dann lacht der Vorsitzende, bis ihm die Tränen kommen. Er konnte das Vieh nie leiden.", "effects": { "bond": 10, "stats": { "happiness": 6 }, "clearFlags": ["kette_geheimnis", "geheimnis_dackel"] } }
-          ]
-        }
-      ]
+     "label": "Ein Interview mit verzerrter Stimme geben",
+     "outcomes": [{"chance":2,"text":"Du klingst wie ein Staubsauger mit Liebeskummer. Die Folge wird ein Hit.","effects":{"stats":{"happiness":6},"followUp":{"event":"geheimnis_denkmal","inYears":[3,6],"keepSubject":true}}},{"chance":1,"text":"Deine alte Sportlehrerin erkennt dich am Lachen. Der Vorstand schickt eine Rechnung über {€400} und eine Einladung zum Grillen.","effects":{"moneyLocal":-400,"stats":{"happiness":2},"clearFlags":["kette_geheimnis","geheimnis_dackel"]}}]
     },
+    {"label":"Schweigegeld anbieten","conditions":{"money":{"min":1000}},"outcomes":[{"text":"Du zahlst {€800}. Die nächste Folge heißt „Das Schweigegeld“.","effects":{"moneyLocal":-800,"stats":{"happiness":-3},"followUp":{"event":"geheimnis_denkmal","inYears":[3,6],"keepSubject":true}}}]},
+    {"label":"Bei der Dackel-Theorie bleiben","conditions":{"flagsAll":["geheimnis_dackel"]},"outcomes":[{"text":"Waldis Frauchen weint live in der Sendung. Du spendest heimlich {€200} an den Tierschutz und schläfst trotzdem schlecht.","effects":{"moneyLocal":-200,"stats":{"happiness":-5},"followUp":{"event":"geheimnis_denkmal","inYears":[3,6],"keepSubject":true}}}]},
+    {"label":"Dich stellen, bevor Folge 4 erscheint","outcomes":[{"text":"Der Vorstand hatte längst einen neuen Eberhard bestellt: aus Plüsch, waschbar. {name} atmet hörbar auf.","effects":{"bond":8,"stats":{"happiness":3},"clearFlags":["kette_geheimnis","geheimnis_dackel"]}}]}
+   ]
+  },
+  {
+   "id": "geheimnis_denkmal",
+   "title": "Eberhard in Bronze",
+   "emoji": "🗿",
+   "text": "Der Ort weiht einen Eberhard aus Bronze ein, in Lebensgröße, mit Blaskapelle. Auf der Tafel steht: „Täter bis heute unbekannt“. {name} schwitzt neben dir. Das Mikrofon ist frei.",
+   "conditions": {"flagsAll":["kette_geheimnis"],"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
     {
-      "id": "geheimnis_podcast",
-      "title": "Cold Case Eberhard",
-      "emoji": "🎙️",
-      "text": "Ein True-Crime-Podcast rollt den Fall Eberhard neu auf. Folge 3 heißt „Zwei Schatten am Zapfhahn“. {name} ruft dich an und flüstert, obwohl niemand mithört.",
-      "conditions": { "flagsAll": ["kette_geheimnis"], "flagsNone": ["inHaft"], "subjectAlive": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "Schweigen und auf eine langweilige Folge 4 hoffen",
-          "outcomes": [
-            { "chance": 2, "text": "Folge 4 verdächtigt den Kassenwart. Er genießt die Aufmerksamkeit und dementiert nichts.", "effects": { "bond": 4, "stats": { "happiness": 2 }, "followUp": { "event": "geheimnis_denkmal", "inYears": [3, 6], "keepSubject": true } } },
-            { "chance": 1, "text": "Folge 4 endet mit einem Phantombild. Es sieht aus wie du, nur mit besserer Frisur.", "effects": { "stats": { "happiness": -4 }, "followUp": { "event": "geheimnis_denkmal", "inYears": [3, 6], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Ein Interview mit verzerrter Stimme geben",
-          "outcomes": [
-            { "chance": 2, "text": "Du klingst wie ein Staubsauger mit Liebeskummer. Die Folge wird ein Hit.", "effects": { "stats": { "happiness": 6 }, "followUp": { "event": "geheimnis_denkmal", "inYears": [3, 6], "keepSubject": true } } },
-            { "chance": 1, "text": "Deine alte Sportlehrerin erkennt dich am Lachen. Der Vorstand schickt eine Rechnung über {€400} und eine Einladung zum Grillen.", "effects": { "moneyLocal": -400, "stats": { "happiness": 2 }, "clearFlags": ["kette_geheimnis", "geheimnis_dackel"] } }
-          ]
-        },
-        {
-          "label": "Schweigegeld anbieten",
-          "conditions": { "money": { "min": 1000 } },
-          "outcomes": [
-            { "text": "Du zahlst {€800}. Die nächste Folge heißt „Das Schweigegeld“.", "effects": { "moneyLocal": -800, "stats": { "happiness": -3 }, "followUp": { "event": "geheimnis_denkmal", "inYears": [3, 6], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Bei der Dackel-Theorie bleiben",
-          "conditions": { "flagsAll": ["geheimnis_dackel"] },
-          "outcomes": [
-            { "text": "Waldis Frauchen weint live in der Sendung. Du spendest heimlich {€200} an den Tierschutz und schläfst trotzdem schlecht.", "effects": { "moneyLocal": -200, "stats": { "happiness": -5 }, "followUp": { "event": "geheimnis_denkmal", "inYears": [3, 6], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Dich stellen, bevor Folge 4 erscheint",
-          "outcomes": [
-            { "text": "Der Vorstand hatte längst einen neuen Eberhard bestellt: aus Plüsch, waschbar. {name} atmet hörbar auf.", "effects": { "bond": 8, "stats": { "happiness": 3 }, "clearFlags": ["kette_geheimnis", "geheimnis_dackel"] } }
-          ]
-        }
-      ]
+     "label": "Zusammen ans Mikrofon gehen",
+     "outcomes": [{"chance":3,"text":"Erst Stille, dann tobt der Platz. Ihr bekommt Freibier auf Lebenszeit und führt jetzt jedes Jahr den Festumzug an. Im Wildschweinkostüm.","effects":{"bond":15,"stats":{"happiness":12},"clearFlags":["kette_geheimnis","geheimnis_dackel"]}},{"chance":1,"text":"Der Vorstand applaudiert und überreicht euch die Rechnung für die Bronze. Dein Anteil: {€1500}.","effects":{"moneyLocal":-1500,"bond":8,"stats":{"happiness":-3},"clearFlags":["kette_geheimnis","geheimnis_dackel"]}}]
     },
+    {"label":"Klatschen und für immer schweigen","outcomes":[{"text":"Ihr nehmt es mit ins Grab. Eberhards Bronzeblick folgt euch bis zum Parkplatz.","effects":{"bond":6,"stats":{"happiness":1},"clearFlags":["kette_geheimnis","geheimnis_dackel"]}}]},
+    {"label":"Alles allein auf dich nehmen","outcomes":[{"text":"Du gestehst und lässt {name} aus dem Spiel. Die Zeitung nennt dich „Keilerkiller“. {name} vergisst dir das nie.","effects":{"bond":25,"stats":{"happiness":3},"clearFlags":["kette_geheimnis","geheimnis_dackel"]}}]},
+    {"label":"{name} ans Mikrofon schubsen","outcomes":[{"chance":1,"text":"{name} gesteht alles und wird {s:zur Volksheldin|zum Volkshelden}. Du hältst die Jacken.","effects":{"bond":4,"stats":{"happiness":-2},"clearFlags":["kette_geheimnis","geheimnis_dackel"]}},{"chance":1,"text":"{name} tritt ans Mikrofon, zeigt auf dich und geht eine Bratwurst holen.","effects":{"bond":-15,"stats":{"happiness":-5},"clearFlags":["kette_geheimnis","geheimnis_dackel"]}}]}
+   ]
+  },
+  {
+   "id": "rivale_sportfest",
+   "title": "Ein Zentimeter",
+   "emoji": "📏",
+   "text": "Sportfest, Weitsprung. {voll} aus der Parallelklasse springt genau einen Zentimeter weiter als du und verbeugt sich in alle Richtungen.",
+   "conditions": {"minAge":10,"maxAge":12,"inSchool":true},
+   "subject": {"new":"bekannt","origin":"schule","ageRange":[-1,1]},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Revanche fordern","outcomes":[{"text":"„Jederzeit“, sagt {name}. Ihr meint es beide ernst. Todernst.","effects":{"subjectRole":"bekannt","bond":-30,"stats":{"fitness":2},"setFlags":["kette_rivale"],"followUp":{"event":"rivale_wahl","inYears":[2,3],"keepSubject":true}}}]},
     {
-      "id": "geheimnis_denkmal",
-      "title": "Eberhard in Bronze",
-      "emoji": "🗿",
-      "text": "Der Ort weiht einen Eberhard aus Bronze ein, in Lebensgröße, mit Blaskapelle. Auf der Tafel steht: „Täter bis heute unbekannt“. {name} schwitzt neben dir. Das Mikrofon ist frei.",
-      "conditions": { "flagsAll": ["kette_geheimnis"], "flagsNone": ["inHaft"], "subjectAlive": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "Zusammen ans Mikrofon gehen",
-          "outcomes": [
-            { "chance": 3, "text": "Erst Stille, dann tobt der Platz. Ihr bekommt Freibier auf Lebenszeit und führt jetzt jedes Jahr den Festumzug an. Im Wildschweinkostüm.", "effects": { "bond": 15, "stats": { "happiness": 12 }, "clearFlags": ["kette_geheimnis", "geheimnis_dackel"] } },
-            { "chance": 1, "text": "Der Vorstand applaudiert und überreicht euch die Rechnung für die Bronze. Dein Anteil: {€1500}.", "effects": { "moneyLocal": -1500, "bond": 8, "stats": { "happiness": -3 }, "clearFlags": ["kette_geheimnis", "geheimnis_dackel"] } }
-          ]
-        },
-        {
-          "label": "Klatschen und für immer schweigen",
-          "outcomes": [
-            { "text": "Ihr nehmt es mit ins Grab. Eberhards Bronzeblick folgt euch bis zum Parkplatz.", "effects": { "bond": 6, "stats": { "happiness": 1 }, "clearFlags": ["kette_geheimnis", "geheimnis_dackel"] } }
-          ]
-        },
-        {
-          "label": "Alles allein auf dich nehmen",
-          "outcomes": [
-            { "text": "Du gestehst und lässt {name} aus dem Spiel. Die Zeitung nennt dich „Keilerkiller“. {name} vergisst dir das nie.", "effects": { "bond": 25, "stats": { "happiness": 3 }, "clearFlags": ["kette_geheimnis", "geheimnis_dackel"] } }
-          ]
-        },
-        {
-          "label": "{name} ans Mikrofon schubsen",
-          "outcomes": [
-            { "chance": 1, "text": "{name} gesteht alles und wird {s:zur Volksheldin|zum Volkshelden}. Du hältst die Jacken.", "effects": { "bond": 4, "stats": { "happiness": -2 }, "clearFlags": ["kette_geheimnis", "geheimnis_dackel"] } },
-            { "chance": 1, "text": "{name} tritt ans Mikrofon, zeigt auf dich und geht eine Bratwurst holen.", "effects": { "bond": -15, "stats": { "happiness": -5 }, "clearFlags": ["kette_geheimnis", "geheimnis_dackel"] } }
-          ]
-        }
-      ]
+     "label": "Nachmessen lassen",
+     "outcomes": [
+      {"chance":1,"text":"Die Lehrerin misst nach: ein Zentimeter für dich. {name} schwört Rache.","effects":{"subjectRole":"bekannt","bond":-30,"stats":{"happiness":5},"setFlags":["kette_rivale"],"followUp":{"event":"rivale_wahl","inYears":[2,3],"keepSubject":true}}},
+      {"chance":1,"text":"Die Lehrerin misst nach: sogar zwei Zentimeter. {name} verbeugt sich noch einmal.","effects":{"subjectRole":"bekannt","bond":-25,"stats":{"happiness":-4},"setFlags":["kette_rivale"],"followUp":{"event":"rivale_wahl","inYears":[2,3],"keepSubject":true}}}
+     ]
     },
+    {"label":"Gratulieren und ein Eis ausgeben","outcomes":[{"text":"{name} ist erst verwirrt, dann ziemlich nett. Ihr verbringt den Rest des Sommers im Freibad.","effects":{"subjectRole":"freund","bond":15,"stats":{"happiness":5}}}]},
+    {"label":"Laut sagen, dass Weitsprung dir egal ist","outcomes":[{"text":"{name} findet Gleichgültigkeit schlimmer als jede Niederlage. Ab heute hast du {s:eine Rivalin|einen Rivalen}.","effects":{"subjectRole":"bekannt","bond":-25,"setFlags":["kette_rivale"],"followUp":{"event":"rivale_wahl","inYears":[2,3],"keepSubject":true}}}]}
+   ]
+  },
+  {
+   "id": "rivale_wahl",
+   "title": "Wahlkampf auf dem Pausenhof",
+   "emoji": "🗳️",
+   "text": "{name} kandidiert für die Schülervertretung. Auf den Plakaten steht: „Im Gegensatz zu gewissen Leuten.“ Alle wissen, wer gemeint ist.",
+   "conditions": {"flagsAll":["kette_rivale"],"flagsNone":["inHaft"],"subjectAlive":true,"inSchool":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Gegen {name} antreten","outcomes":[{"chance":1,"text":"Du gewinnst mit drei Stimmen. {name} beantragt eine Nachzählung. Zweimal.","effects":{"bond":-3,"stats":{"happiness":7},"followUp":{"event":"rivale_lichter","inYears":[10,14],"keepSubject":true}}},{"chance":1,"text":"{name} gewinnt und führt als Erstes eine neue Sitzordnung ein. Du sitzt neben dem Mülleimer.","effects":{"bond":-3,"stats":{"happiness":-5},"followUp":{"event":"rivale_lichter","inYears":[10,14],"keepSubject":true}}}]},
+    {"label":"Ein Gerücht über die Klassenkasse streuen","outcomes":[{"text":"Das Gerücht wirkt zu gut. {name} verliert, und dir ist tagelang schlecht.","effects":{"bond":-15,"stats":{"happiness":-4},"setFlags":["rivale_unfair"],"followUp":{"event":"rivale_lichter","inYears":[10,14],"keepSubject":true}}}]},
+    {"label":"{name} wählen und es allen erzählen","outcomes":[{"text":"{name} gewinnt und sucht bis heute nach dem Haken.","effects":{"bond":8,"stats":{"happiness":3},"followUp":{"event":"rivale_lichter","inYears":[10,14],"keepSubject":true}}}]},
+    {"label":"Frieden anbieten","outcomes":[{"chance":1,"text":"{name} denkt lange nach und gibt dir die Hand. Ende der Feindschaft. Eigentlich schade.","effects":{"subjectRole":"freund","bond":30,"stats":{"happiness":4},"clearFlags":["kette_rivale","rivale_unfair"]}},{"chance":1,"text":"{name} hält es für eine Falle und lässt dein Friedensangebot vom Hausmeister prüfen.","effects":{"stats":{"happiness":1},"followUp":{"event":"rivale_lichter","inYears":[10,14],"keepSubject":true}}}]}
+   ]
+  },
+  {
+   "id": "rivale_lichter",
+   "title": "Lichterkrieg",
+   "emoji": "🎄",
+   "text": "Gegenüber zieht jemand ein: {voll}. Im Dezember leuchten dort 4.000 Lämpchen und ein Rentier mit Nebelmaschine. In deinem Fenster hängt ein Strohstern.",
+   "conditions": {"flagsAll":["kette_rivale"],"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
     {
-      "id": "rivale_sportfest",
-      "title": "Ein Zentimeter",
-      "emoji": "📏",
-      "text": "Sportfest, Weitsprung. {voll} aus der Parallelklasse springt genau einen Zentimeter weiter als du und verbeugt sich in alle Richtungen.",
-      "conditions": { "minAge": 10, "maxAge": 12, "inSchool": true },
-      "subject": { "new": "bekannt", "origin": "schule", "ageRange": [-1, 1] },
-      "weight": 6,
-      "once": true,
-      "choices": [
-        {
-          "label": "Revanche fordern",
-          "outcomes": [
-            { "text": "„Jederzeit“, sagt {name}. Ihr meint es beide ernst. Todernst.", "effects": { "subjectRole": "bekannt", "bond": -30, "stats": { "fitness": 2 }, "setFlags": ["kette_rivale"], "followUp": { "event": "rivale_wahl", "inYears": [2, 3], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Nachmessen lassen",
-          "outcomes": [
-            { "chance": 1, "text": "Die Lehrerin misst nach: ein Zentimeter für dich. {name} schwört Rache.", "effects": { "subjectRole": "bekannt", "bond": -30, "stats": { "happiness": 5 }, "setFlags": ["kette_rivale"], "followUp": { "event": "rivale_wahl", "inYears": [2, 3], "keepSubject": true } } },
-            { "chance": 1, "text": "Die Lehrerin misst nach: sogar zwei Zentimeter. {name} verbeugt sich noch einmal.", "effects": { "subjectRole": "bekannt", "bond": -25, "stats": { "happiness": -4 }, "setFlags": ["kette_rivale"], "followUp": { "event": "rivale_wahl", "inYears": [2, 3], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Gratulieren und ein Eis ausgeben",
-          "outcomes": [
-            { "text": "{name} ist erst verwirrt, dann ziemlich nett. Ihr verbringt den Rest des Sommers im Freibad.", "effects": { "subjectRole": "freund", "bond": 15, "stats": { "happiness": 5 } } }
-          ]
-        },
-        {
-          "label": "Laut sagen, dass Weitsprung dir egal ist",
-          "outcomes": [
-            { "text": "{name} findet Gleichgültigkeit schlimmer als jede Niederlage. Ab heute hast du {s:eine Rivalin|einen Rivalen}.", "effects": { "subjectRole": "bekannt", "bond": -25, "setFlags": ["kette_rivale"], "followUp": { "event": "rivale_wahl", "inYears": [2, 3], "keepSubject": true } } }
-          ]
-        }
-      ]
+     "label": "Aufrüsten, mit Lasershow",
+     "conditions": {"money":{"min":1000}},
+     "outcomes": [
+      {"chance":2,"text":"Um 18:02 Uhr fällt in der ganzen Straße der Strom aus. Das Lokalblatt titelt „Lichterkrieg“. Ihr seid beide heimlich stolz.","effects":{"moneyLocal":-700,"bond":4,"stats":{"happiness":8},"followUp":{"event":"rivale_salat","inYears":[5,9],"keepSubject":true}}},
+      {"chance":1,"text":"Ein Rettungshubschrauber hält dein Dach für den Landeplatz. Du schaltest ab. {name} applaudiert.","effects":{"moneyLocal":-700,"stats":{"happiness":-3},"followUp":{"event":"rivale_salat","inYears":[5,9],"keepSubject":true}}}
+     ]
     },
+    {"label":"Den Strohstern hängen lassen","outcomes":[{"text":"Dein Stern gewinnt den Nachbarschaftspreis in der Kategorie „Schlicht“. {name} schäumt.","effects":{"bond":-4,"stats":{"happiness":5},"followUp":{"event":"rivale_salat","inYears":[5,9],"keepSubject":true}}}]},
+    {"label":"Das Ordnungsamt rufen","outcomes":[{"chance":1,"text":"{name} muss um 22 Uhr abschalten und weiß genau, wer das war.","effects":{"bond":-12,"stats":{"happiness":2},"followUp":{"event":"rivale_salat","inYears":[5,9],"keepSubject":true}}},{"chance":1,"text":"Das Amt kommt, misst alles nach und findet nur dein Fahrrad im Rettungsweg. Strafe: {€50}.","effects":{"moneyLocal":-50,"bond":-6,"stats":{"happiness":-3},"followUp":{"event":"rivale_salat","inYears":[5,9],"keepSubject":true}}}]},
     {
-      "id": "rivale_wahl",
-      "title": "Wahlkampf auf dem Pausenhof",
-      "emoji": "🗳️",
-      "text": "{name} kandidiert für die Schülervertretung. Auf den Plakaten steht: „Im Gegensatz zu gewissen Leuten.“ Alle wissen, wer gemeint ist.",
-      "conditions": { "flagsAll": ["kette_rivale"], "flagsNone": ["inHaft"], "subjectAlive": true, "inSchool": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "Gegen {name} antreten",
-          "outcomes": [
-            { "chance": 1, "text": "Du gewinnst mit drei Stimmen. {name} beantragt eine Nachzählung. Zweimal.", "effects": { "bond": -3, "stats": { "happiness": 7 }, "followUp": { "event": "rivale_lichter", "inYears": [10, 14], "keepSubject": true } } },
-            { "chance": 1, "text": "{name} gewinnt und führt als Erstes eine neue Sitzordnung ein. Du sitzt neben dem Mülleimer.", "effects": { "bond": -3, "stats": { "happiness": -5 }, "followUp": { "event": "rivale_lichter", "inYears": [10, 14], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Ein Gerücht über die Klassenkasse streuen",
-          "outcomes": [
-            { "text": "Das Gerücht wirkt zu gut. {name} verliert, und dir ist tagelang schlecht.", "effects": { "bond": -15, "stats": { "happiness": -4 }, "setFlags": ["rivale_unfair"], "followUp": { "event": "rivale_lichter", "inYears": [10, 14], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "{name} wählen und es allen erzählen",
-          "outcomes": [
-            { "text": "{name} gewinnt und sucht bis heute nach dem Haken.", "effects": { "bond": 8, "stats": { "happiness": 3 }, "followUp": { "event": "rivale_lichter", "inYears": [10, 14], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Frieden anbieten",
-          "outcomes": [
-            { "chance": 1, "text": "{name} denkt lange nach und gibt dir die Hand. Ende der Feindschaft. Eigentlich schade.", "effects": { "subjectRole": "freund", "bond": 30, "stats": { "happiness": 4 }, "clearFlags": ["kette_rivale", "rivale_unfair"] } },
-            { "chance": 1, "text": "{name} hält es für eine Falle und lässt dein Friedensangebot vom Hausmeister prüfen.", "effects": { "stats": { "happiness": 1 }, "followUp": { "event": "rivale_lichter", "inYears": [10, 14], "keepSubject": true } } }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rivale_lichter",
-      "title": "Lichterkrieg",
-      "emoji": "🎄",
-      "text": "Gegenüber zieht jemand ein: {voll}. Im Dezember leuchten dort 4.000 Lämpchen und ein Rentier mit Nebelmaschine. In deinem Fenster hängt ein Strohstern.",
-      "conditions": { "flagsAll": ["kette_rivale"], "flagsNone": ["inHaft"], "subjectAlive": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "Aufrüsten, mit Lasershow",
-          "conditions": { "money": { "min": 1000 } },
-          "outcomes": [
-            { "chance": 2, "text": "Um 18:02 Uhr fällt in der ganzen Straße der Strom aus. Das Lokalblatt titelt „Lichterkrieg“. Ihr seid beide heimlich stolz.", "effects": { "moneyLocal": -700, "bond": 4, "stats": { "happiness": 8 }, "followUp": { "event": "rivale_salat", "inYears": [5, 9], "keepSubject": true } } },
-            { "chance": 1, "text": "Ein Rettungshubschrauber hält dein Dach für den Landeplatz. Du schaltest ab. {name} applaudiert.", "effects": { "moneyLocal": -700, "stats": { "happiness": -3 }, "followUp": { "event": "rivale_salat", "inYears": [5, 9], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Den Strohstern hängen lassen",
-          "outcomes": [
-            { "text": "Dein Stern gewinnt den Nachbarschaftspreis in der Kategorie „Schlicht“. {name} schäumt.", "effects": { "bond": -4, "stats": { "happiness": 5 }, "followUp": { "event": "rivale_salat", "inYears": [5, 9], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Das Ordnungsamt rufen",
-          "outcomes": [
-            { "chance": 1, "text": "{name} muss um 22 Uhr abschalten und weiß genau, wer das war.", "effects": { "bond": -12, "stats": { "happiness": 2 }, "followUp": { "event": "rivale_salat", "inYears": [5, 9], "keepSubject": true } } },
-            { "chance": 1, "text": "Das Amt kommt, misst alles nach und findet nur dein Fahrrad im Rettungsweg. Strafe: {€50}.", "effects": { "moneyLocal": -50, "bond": -6, "stats": { "happiness": -3 }, "followUp": { "event": "rivale_salat", "inYears": [5, 9], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Mit Glühwein rübergehen",
-          "outcomes": [
-            { "chance": 1, "text": "Nach dem dritten Becher lacht ihr über das Sportfest. Am nächsten Tag leuchtet drüben nur noch das halbe Rentier.", "effects": { "bond": 20, "stats": { "happiness": 6 }, "followUp": { "event": "rivale_salat", "inYears": [5, 9], "keepSubject": true } } },
-            { "chance": 1, "text": "{name} lobt deinen Glühwein und notiert heimlich das Rezept. Im nächsten Winter gibt es ihn gegenüber zu kaufen.", "effects": { "bond": 3, "stats": { "happiness": -1 }, "followUp": { "event": "rivale_salat", "inYears": [5, 9], "keepSubject": true } } }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rivale_salat",
-      "title": "Kartoffelsalat",
-      "emoji": "🥔",
-      "text": "Straßenfest mit Kartoffelsalat-Wettbewerb. Du trittst mit Brühe an, {name} mit Mayonnaise. Die Straße ist gespalten, zwei Ehen wackeln.",
-      "conditions": { "flagsAll": ["kette_rivale"], "flagsNone": ["inHaft"], "subjectAlive": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "Auf Omas Rezept vertrauen",
-          "outcomes": [
-            { "chance": 1, "text": "Gold für dich. {name} gratuliert mit zusammengebissenen Zähnen und Mayo am Kinn.", "effects": { "bond": 2, "stats": { "happiness": 8 }, "followUp": { "event": "rivale_finale", "inYears": [15, 22], "keepSubject": true } } },
-            { "chance": 1, "text": "Gold für {name}. Auf der Urkunde steht: „Endlich mal was mit Geschmack“.", "effects": { "stats": { "happiness": -4 }, "followUp": { "event": "rivale_finale", "inYears": [15, 22], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Heimlich die Schüssel von {name} nachsalzen",
-          "outcomes": [
-            { "chance": 1, "text": "Die Jury verlangt nach Wasser, du gewinnst. Nur {name} sieht dich lange an.", "effects": { "bond": -12, "stats": { "happiness": 3 }, "followUp": { "event": "rivale_finale", "inYears": [15, 22], "keepSubject": true } } },
-            { "chance": 1, "text": "Eine Dreijährige hat alles gesehen und erzählt es ins Mikrofon.", "effects": { "bond": -15, "stats": { "happiness": -7 }, "followUp": { "event": "rivale_finale", "inYears": [15, 22], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Beide Salate zusammenkippen",
-          "outcomes": [
-            { "text": "Brühe trifft Mayo. Es schmeckt nach Weltfrieden. Der Pokal steht jetzt abwechselnd bei dir und bei {name}.", "effects": { "bond": 25, "stats": { "happiness": 8 }, "followUp": { "event": "rivale_finale", "inYears": [15, 22], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Dich für das Gerücht von damals entschuldigen",
-          "conditions": { "flagsAll": ["rivale_unfair"] },
-          "outcomes": [
-            { "text": "{name} legt den Löffel weg. „Darauf habe ich seit der Schule gewartet.“ Danach schmeckt dir sogar die Mayo.", "effects": { "bond": 30, "stats": { "happiness": 6 }, "clearFlags": ["rivale_unfair"], "followUp": { "event": "rivale_finale", "inYears": [15, 22], "keepSubject": true } } }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rivale_finale",
-      "title": "Der letzte Sprung",
-      "emoji": "🏅",
-      "text": "Im Briefkasten liegt eine Karte von {name}: „Sonntag, 10 Uhr, alte Sprunggrube. Ein Zentimeter ist noch offen.“ Eure Knie sind auch nicht mehr die von damals.",
-      "conditions": { "flagsAll": ["kette_rivale"], "flagsNone": ["inHaft"], "subjectAlive": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "Springen",
-          "outcomes": [
-            { "chance": 1, "text": "Du landest einen Zentimeter weiter. {name} misst dreimal nach und nimmt dich dann in den Arm.", "effects": { "subjectRole": "freund", "bond": 40, "stats": { "happiness": 12, "fitness": 2 }, "clearFlags": ["kette_rivale", "rivale_unfair"] } },
-            { "chance": 1, "text": "Zerrung bei dir, Hexenschuss bei {name}. Im selben Wartezimmer werdet ihr nach all den Jahren Freunde.", "effects": { "subjectRole": "freund", "bond": 40, "stats": { "happiness": 7, "health": -3 }, "clearFlags": ["kette_rivale", "rivale_unfair"] } }
-          ]
-        },
-        {
-          "label": "{name} absichtlich gewinnen lassen",
-          "outcomes": [
-            { "text": "{name} merkt es sofort, ist eine Minute lang tödlich beleidigt und lädt dich dann zum Essen ein.", "effects": { "subjectRole": "freund", "bond": 30, "stats": { "happiness": 6 }, "clearFlags": ["kette_rivale", "rivale_unfair"] } }
-          ]
-        },
-        {
-          "label": "Das ganze Viertel einladen",
-          "outcomes": [
-            { "text": "Dreihundert Leute, Bratwurst, Blaskapelle. Beim Absprung reißt dir die Hose. Der schönste Sonntag seit Jahren.", "effects": { "subjectRole": "freund", "moneyLocal": -300, "bond": 35, "stats": { "happiness": 10 }, "clearFlags": ["kette_rivale", "rivale_unfair"] } }
-          ]
-        },
-        {
-          "label": "Absagen und nur ein Maßband schicken",
-          "outcomes": [
-            { "text": "{name} hängt das Maßband gerahmt ins Wohnzimmer. Die Rivalität bleibt, und irgendwie hält sie euch beide jung.", "effects": { "bond": 5, "stats": { "happiness": 4 }, "clearFlags": ["kette_rivale", "rivale_unfair"] } }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erbe_zettel",
-      "title": "Lauter Zettel",
-      "emoji": "🏷️",
-      "text": "Ihr räumt das Elternhaus aus. An fast allem klebt schon ein Zettel: „Gehört {name}“. Sogar an der Kuckucksuhr, die dir versprochen war.",
-      "conditions": { "minAge": 20, "flagsAll": ["geerbt"], "flagsNone": ["erbe_geklaert", "dynastie"], "familyWealth": ["mittel", "wohlhabend", "reich"] },
-      "subject": { "role": "geschwister", "minAge": 18 },
-      "weight": 6,
-      "once": true,
-      "choices": [
-        {
-          "label": "Eigene Zettel drüberkleben",
-          "outcomes": [
-            { "text": "Am Abend tragen die Möbel drei Schichten Zettel. Einer klebt auf dem Briefträger.", "effects": { "bond": -10, "stats": { "happiness": -1 }, "setFlags": ["kette_erbe"], "followUp": { "event": "erbe_anwalt", "inYears": [1, 2], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Eine Liste machen und fair teilen",
-          "outcomes": [
-            { "chance": 1, "text": "Ein Wochenende, vier Kannen Kaffee, dann ist alles geteilt. Ihr redet noch miteinander.", "effects": { "bond": 10, "stats": { "happiness": 3 }, "setFlags": ["erbe_geklaert"] } },
-            { "chance": 1, "text": "Ihr einigt euch auf 212 von 213 Dingen. Übrig bleibt die Kuckucksuhr.", "effects": { "bond": -3, "setFlags": ["kette_erbe"], "followUp": { "event": "erbe_anwalt", "inYears": [1, 2], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Die Kuckucksuhr nachts abholen",
-          "outcomes": [
-            { "text": "Um 3 Uhr ruft der Kuckuck aus deinem Kofferraum. {name} steht im Schlafanzug in der Einfahrt.", "effects": { "bond": -20, "stats": { "happiness": 1 }, "setFlags": ["kette_erbe"], "followUp": { "event": "erbe_anwalt", "inYears": [1, 2], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Auf alles verzichten",
-          "outcomes": [
-            { "text": "{name} bekommt alles. Auch die Rechnung für den Container.", "effects": { "bond": 12, "stats": { "happiness": -1 }, "setFlags": ["erbe_geklaert"] } }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erbe_anwalt",
-      "title": "Post von der Kanzlei",
-      "emoji": "📨",
-      "text": "{name} schreibt dir nur noch über eine Kanzlei. Die Kuckucksuhr habe „erheblichen ideellen Wert“. Streitwert: {€12000}.",
-      "conditions": { "flagsAll": ["kette_erbe"], "flagsNone": ["inHaft"], "subjectAlive": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "Selbst einen Anwalt nehmen",
-          "outcomes": [
-            { "text": "Dein Anwalt schreibt zurück. Vier Seiten, ein Kuckuck, {€2500}.", "effects": { "moneyLocal": -2500, "bond": -8, "stats": { "happiness": -2 }, "followUp": { "event": "erbe_gutachten", "inYears": [1, 2], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Zu jeder vollen Stunde „Kuckuck“ als Sprachnachricht schicken",
-          "outcomes": [
-            { "text": "Nach 37 Nachrichten blockiert dich {name}. Die Kanzlei auch.", "effects": { "bond": -15, "stats": { "happiness": 4 }, "followUp": { "event": "erbe_gutachten", "inYears": [1, 2], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "{name} einfach anrufen",
-          "outcomes": [
-            { "chance": 1, "text": "Zehn Minuten Schweigen. Dann sagt {name}: „Es geht mir gar nicht um die Uhr.“ Ihr redet bis Mitternacht.", "effects": { "bond": 30, "stats": { "happiness": 8 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } },
-            { "chance": 2, "text": "{name} sagt nur: „Das läuft jetzt über die Kanzlei“, und legt auf.", "effects": { "stats": { "happiness": -3 }, "followUp": { "event": "erbe_gutachten", "inYears": [1, 2], "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Eine Mediation vorschlagen",
-          "outcomes": [
-            { "text": "Nach einer Stunde bittet die Mediatorin selbst um eine Pause. Sie kommt nicht wieder. Kosten: {€400}.", "effects": { "moneyLocal": -400, "bond": 3, "followUp": { "event": "erbe_gutachten", "inYears": [1, 2], "keepSubject": true } } }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erbe_gutachten",
-      "title": "Der Umschlag im Kuckuck",
-      "emoji": "🕰️",
-      "text": "Vor Gericht öffnet ein Gutachter die Kuckucksuhr. Darin steckt ein Umschlag in der Schrift eurer Eltern: „Nur öffnen, wenn ihr euch streitet.“ {name} wird blass.",
-      "conditions": { "flagsAll": ["kette_erbe"], "flagsNone": ["inHaft"], "subjectAlive": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "Den Brief zusammen lesen",
-          "outcomes": [
-            { "text": "„Die Uhr ist vom Flohmarkt. Das Sparbuch liegt im Garten unter der Hollywoodschaukel. Grabt zusammen.“ Ihr müsst beide lachen.", "effects": { "bond": 12, "stats": { "happiness": 5 }, "followUp": { "event": "erbe_garten", "inYears": 1, "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Die Richterin vorlesen lassen",
-          "outcomes": [
-            { "text": "„Die Uhr ist vom Flohmarkt. Das Sparbuch liegt unter der Hollywoodschaukel. Grabt zusammen.“ Der ganze Saal lacht, {name} auch ein bisschen.", "effects": { "bond": 6, "stats": { "happiness": 3 }, "followUp": { "event": "erbe_garten", "inYears": 1, "keepSubject": true } } }
-          ]
-        },
-        {
-          "label": "Den Umschlag unauffällig einstecken",
-          "outcomes": [
-            { "text": "Im Auto liest du: „Das Sparbuch liegt unter der Hollywoodschaukel. Grabt zusammen.“ Das mit dem Zusammen überliest du.", "effects": { "stats": { "happiness": -3 }, "followUp": { "event": "erbe_allein", "inYears": 1, "keepSubject": true } } }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erbe_garten",
-      "title": "Unter der Hollywoodschaukel",
-      "emoji": "🔦",
-      "text": "Das Elternhaus gehört längst einer Familie mit Trampolin. Die Hollywoodschaukel steht noch. {name} hat zwei Spaten dabei und eine Stirnlampe auf.",
-      "conditions": { "flagsAll": ["kette_erbe"], "flagsNone": ["inHaft"], "subjectAlive": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "Klingeln und freundlich fragen",
-          "outcomes": [
-            { "text": "Die Familie gräbt begeistert mit. In einer Keksdose liegen ein Sparbuch mit {€16000} und eure Milchzähne. Ihr teilt beides.", "effects": { "moneyLocal": 8000, "bond": 25, "stats": { "happiness": 10 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } }
-          ]
-        },
-        {
-          "label": "Warten, bis es dunkel ist",
-          "outcomes": [
-            { "chance": 2, "text": "Der Bewegungsmelder geht an, dann das Licht im ganzen Viertel. Die Polizei hilft beim Graben, sobald sie nicht mehr lachen muss. Jeder bekommt {€8000}.", "effects": { "moneyLocal": 8000, "bond": 20, "stats": { "happiness": 8 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } },
-            { "chance": 1, "text": "Ihr findet die Keksdose und eine Wasserleitung. Nach der Rechnung vom Klempner bleiben jedem {€5000}.", "effects": { "moneyLocal": 5000, "bond": 12, "stats": { "happiness": 4 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } }
-          ]
-        },
-        {
-          "label": "{name} ablenken und das Sparbuch einstecken",
-          "outcomes": [
-            { "chance": 1, "text": "Du behältst {€16000} für dich. {name} erfährt es an Weihnachten, vor allen.", "effects": { "moneyLocal": 16000, "bond": -50, "stats": { "happiness": -8 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } },
-            { "chance": 1, "text": "{name} hatte denselben Plan. Ihr zerrt beide, das Sparbuch reißt. Die Bank zahlt trotzdem aus, jedem {€8000}.", "effects": { "moneyLocal": 8000, "bond": -15, "stats": { "happiness": -1 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } }
-          ]
-        },
-        {
-          "label": "Vom ganzen Geld eine Parkbank stiften",
-          "outcomes": [
-            { "text": "Auf dem Messingschild steht: „Vertragt euch.“ Ihr sitzt jeden Sommer dort und streitet nur noch über das Eis.", "effects": { "bond": 35, "stats": { "happiness": 12 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "erbe_allein",
-      "title": "Nachts im Garten",
-      "emoji": "🥷",
-      "text": "Du gräbst allein unter der Hollywoodschaukel. Das Elternhaus gehört längst einer Familie mit Trampolin. Eine Stirnlampe geht an. „Ich habe gesehen, wie du den Umschlag eingesteckt hast“, sagt {name}.",
-      "conditions": { "flagsAll": ["kette_erbe"], "flagsNone": ["inHaft"], "subjectAlive": true },
-      "weight": 0,
-      "once": true,
-      "choices": [
-        {
-          "label": "Wortlos den zweiten Spaten rüberreichen",
-          "outcomes": [
-            { "text": "Erst grabt ihr schweigend, dann kichernd. In einer Keksdose liegen {€16000} und eure Milchzähne. Ihr teilt beides.", "effects": { "moneyLocal": 8000, "bond": 15, "stats": { "happiness": 7 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } }
-          ]
-        },
-        {
-          "label": "Behaupten, du suchst eine Kontaktlinse",
-          "outcomes": [
-            { "text": "„Mit einem Spaten?“ {name} gräbt selbst weiter und gibt dir am Ende {€3000}. Für die Kontaktlinse.", "effects": { "moneyLocal": 3000, "bond": -8, "stats": { "happiness": 2 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } }
-          ]
-        },
-        {
-          "label": "Die Keksdose schnappen und rennen",
-          "outcomes": [
-            { "chance": 1, "text": "Du entkommst mit {€16000}. Seitdem schickt dir {name} jedes Jahr eine leere Keksdose zum Geburtstag.", "effects": { "moneyLocal": 16000, "bond": -55, "stats": { "happiness": -8 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } },
-            { "chance": 2, "text": "Du rennst ins Trampolin. {name} hebt erst die Keksdose auf, dann dich. Jeder bekommt {€8000}, du dazu ein Kühlpack.", "effects": { "moneyLocal": 8000, "bond": -5, "stats": { "happiness": 2, "health": -3 }, "clearFlags": ["kette_erbe"], "setFlags": ["erbe_geklaert"] } }
-          ]
-        }
-      ]
+     "label": "Mit Glühwein rübergehen",
+     "outcomes": [
+      {"chance":1,"text":"Nach dem dritten Becher lacht ihr über das Sportfest. Am nächsten Tag leuchtet drüben nur noch das halbe Rentier.","effects":{"bond":20,"stats":{"happiness":6},"followUp":{"event":"rivale_salat","inYears":[5,9],"keepSubject":true}}},
+      {"chance":1,"text":"{name} lobt deinen Glühwein und notiert heimlich das Rezept. Im nächsten Winter gibt es ihn gegenüber zu kaufen.","effects":{"bond":3,"stats":{"happiness":-1},"followUp":{"event":"rivale_salat","inYears":[5,9],"keepSubject":true}}}
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "rivale_salat",
+   "title": "Kartoffelsalat",
+   "emoji": "🥔",
+   "text": "Straßenfest mit Kartoffelsalat-Wettbewerb. Du trittst mit Brühe an, {name} mit Mayonnaise. Die Straße ist gespalten, zwei Ehen wackeln.",
+   "conditions": {"flagsAll":["kette_rivale"],"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Auf Omas Rezept vertrauen","outcomes":[{"chance":1,"text":"Gold für dich. {name} gratuliert mit zusammengebissenen Zähnen und Mayo am Kinn.","effects":{"bond":2,"stats":{"happiness":8},"followUp":{"event":"rivale_finale","inYears":[15,22],"keepSubject":true}}},{"chance":1,"text":"Gold für {name}. Auf der Urkunde steht: „Endlich mal was mit Geschmack“.","effects":{"stats":{"happiness":-4},"followUp":{"event":"rivale_finale","inYears":[15,22],"keepSubject":true}}}]},
+    {"label":"Heimlich die Schüssel von {name} nachsalzen","outcomes":[{"chance":1,"text":"Die Jury verlangt nach Wasser, du gewinnst. Nur {name} sieht dich lange an.","effects":{"bond":-12,"stats":{"happiness":3},"followUp":{"event":"rivale_finale","inYears":[15,22],"keepSubject":true}}},{"chance":1,"text":"Eine Dreijährige hat alles gesehen und erzählt es ins Mikrofon.","effects":{"bond":-15,"stats":{"happiness":-7},"followUp":{"event":"rivale_finale","inYears":[15,22],"keepSubject":true}}}]},
+    {"label":"Beide Salate zusammenkippen","outcomes":[{"text":"Brühe trifft Mayo. Es schmeckt nach Weltfrieden. Der Pokal steht jetzt abwechselnd bei dir und bei {name}.","effects":{"bond":25,"stats":{"happiness":8},"followUp":{"event":"rivale_finale","inYears":[15,22],"keepSubject":true}}}]},
+    {"label":"Dich für das Gerücht von damals entschuldigen","conditions":{"flagsAll":["rivale_unfair"]},"outcomes":[{"text":"{name} legt den Löffel weg. „Darauf habe ich seit der Schule gewartet.“ Danach schmeckt dir sogar die Mayo.","effects":{"bond":30,"stats":{"happiness":6},"clearFlags":["rivale_unfair"],"followUp":{"event":"rivale_finale","inYears":[15,22],"keepSubject":true}}}]}
+   ]
+  },
+  {
+   "id": "rivale_finale",
+   "title": "Der letzte Sprung",
+   "emoji": "🏅",
+   "text": "Im Briefkasten liegt eine Karte von {name}: „Sonntag, 10 Uhr, alte Sprunggrube. Ein Zentimeter ist noch offen.“ Eure Knie sind auch nicht mehr die von damals.",
+   "conditions": {"flagsAll":["kette_rivale"],"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {
+     "label": "Springen",
+     "outcomes": [{"chance":1,"text":"Du landest einen Zentimeter weiter. {name} misst dreimal nach und nimmt dich dann in den Arm.","effects":{"subjectRole":"freund","bond":40,"stats":{"happiness":12,"fitness":2},"clearFlags":["kette_rivale","rivale_unfair"]}},{"chance":1,"text":"Zerrung bei dir, Hexenschuss bei {name}. Im selben Wartezimmer werdet ihr nach all den Jahren Freunde.","effects":{"subjectRole":"freund","bond":40,"stats":{"happiness":7,"health":-3},"clearFlags":["kette_rivale","rivale_unfair"]}}]
+    },
+    {"label":"{name} absichtlich gewinnen lassen","outcomes":[{"text":"{name} merkt es sofort, ist eine Minute lang tödlich beleidigt und lädt dich dann zum Essen ein.","effects":{"subjectRole":"freund","bond":30,"stats":{"happiness":6},"clearFlags":["kette_rivale","rivale_unfair"]}}]},
+    {"label":"Das ganze Viertel einladen","outcomes":[{"text":"Dreihundert Leute, Bratwurst, Blaskapelle. Beim Absprung reißt dir die Hose. Der schönste Sonntag seit Jahren.","effects":{"subjectRole":"freund","moneyLocal":-300,"bond":35,"stats":{"happiness":10},"clearFlags":["kette_rivale","rivale_unfair"]}}]},
+    {"label":"Absagen und nur ein Maßband schicken","outcomes":[{"text":"{name} hängt das Maßband gerahmt ins Wohnzimmer. Die Rivalität bleibt, und irgendwie hält sie euch beide jung.","effects":{"bond":5,"stats":{"happiness":4},"clearFlags":["kette_rivale","rivale_unfair"]}}]}
+   ]
+  },
+  {
+   "id": "erbe_zettel",
+   "title": "Lauter Zettel",
+   "emoji": "🏷️",
+   "text": "Ihr räumt das Elternhaus aus. An fast allem klebt schon ein Zettel: „Gehört {name}“. Sogar an der Kuckucksuhr, die dir versprochen war.",
+   "conditions": {"minAge":20,"flagsAll":["geerbt"],"flagsNone":["erbe_geklaert","dynastie"],"familyWealth":["mittel","wohlhabend","reich"]},
+   "subject": {"role":"geschwister","minAge":18},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Eigene Zettel drüberkleben","outcomes":[{"text":"Am Abend tragen die Möbel drei Schichten Zettel. Einer klebt auf dem Briefträger.","effects":{"bond":-10,"stats":{"happiness":-1},"setFlags":["kette_erbe"],"followUp":{"event":"erbe_anwalt","inYears":[1,2],"keepSubject":true}}}]},
+    {"label":"Eine Liste machen und fair teilen","outcomes":[{"chance":1,"text":"Ein Wochenende, vier Kannen Kaffee, dann ist alles geteilt. Ihr redet noch miteinander.","effects":{"bond":10,"stats":{"happiness":3},"setFlags":["erbe_geklaert"]}},{"chance":1,"text":"Ihr einigt euch auf 212 von 213 Dingen. Übrig bleibt die Kuckucksuhr.","effects":{"bond":-3,"setFlags":["kette_erbe"],"followUp":{"event":"erbe_anwalt","inYears":[1,2],"keepSubject":true}}}]},
+    {"label":"Die Kuckucksuhr nachts abholen","outcomes":[{"text":"Um 3 Uhr ruft der Kuckuck aus deinem Kofferraum. {name} steht im Schlafanzug in der Einfahrt.","effects":{"bond":-20,"stats":{"happiness":1},"setFlags":["kette_erbe"],"followUp":{"event":"erbe_anwalt","inYears":[1,2],"keepSubject":true}}}]},
+    {"label":"Auf alles verzichten","outcomes":[{"text":"{name} bekommt alles. Auch die Rechnung für den Container.","effects":{"bond":12,"stats":{"happiness":-1},"setFlags":["erbe_geklaert"]}}]}
+   ]
+  },
+  {
+   "id": "erbe_anwalt",
+   "title": "Post von der Kanzlei",
+   "emoji": "📨",
+   "text": "{name} schreibt dir nur noch über eine Kanzlei. Die Kuckucksuhr habe „erheblichen ideellen Wert“. Streitwert: {€12000}.",
+   "conditions": {"flagsAll":["kette_erbe"],"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Selbst einen Anwalt nehmen","outcomes":[{"text":"Dein Anwalt schreibt zurück. Vier Seiten, ein Kuckuck, {€2500}.","effects":{"moneyLocal":-2500,"bond":-8,"stats":{"happiness":-2},"followUp":{"event":"erbe_gutachten","inYears":[1,2],"keepSubject":true}}}]},
+    {"label":"Zu jeder vollen Stunde „Kuckuck“ als Sprachnachricht schicken","outcomes":[{"text":"Nach 37 Nachrichten blockiert dich {name}. Die Kanzlei auch.","effects":{"bond":-15,"stats":{"happiness":4},"followUp":{"event":"erbe_gutachten","inYears":[1,2],"keepSubject":true}}}]},
+    {"label":"{name} einfach anrufen","outcomes":[{"chance":1,"text":"Zehn Minuten Schweigen. Dann sagt {name}: „Es geht mir gar nicht um die Uhr.“ Ihr redet bis Mitternacht.","effects":{"bond":30,"stats":{"happiness":8},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}},{"chance":2,"text":"{name} sagt nur: „Das läuft jetzt über die Kanzlei“, und legt auf.","effects":{"stats":{"happiness":-3},"followUp":{"event":"erbe_gutachten","inYears":[1,2],"keepSubject":true}}}]},
+    {"label":"Eine Mediation vorschlagen","outcomes":[{"text":"Nach einer Stunde bittet die Mediatorin selbst um eine Pause. Sie kommt nicht wieder. Kosten: {€400}.","effects":{"moneyLocal":-400,"bond":3,"followUp":{"event":"erbe_gutachten","inYears":[1,2],"keepSubject":true}}}]}
+   ]
+  },
+  {
+   "id": "erbe_gutachten",
+   "title": "Der Umschlag im Kuckuck",
+   "emoji": "🕰️",
+   "text": "Vor Gericht öffnet ein Gutachter die Kuckucksuhr. Darin steckt ein Umschlag in der Schrift eurer Eltern: „Nur öffnen, wenn ihr euch streitet.“ {name} wird blass.",
+   "conditions": {"flagsAll":["kette_erbe"],"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Den Brief zusammen lesen","outcomes":[{"text":"„Die Uhr ist vom Flohmarkt. Das Sparbuch liegt im Garten unter der Hollywoodschaukel. Grabt zusammen.“ Ihr müsst beide lachen.","effects":{"bond":12,"stats":{"happiness":5},"followUp":{"event":"erbe_garten","inYears":1,"keepSubject":true}}}]},
+    {"label":"Die Richterin vorlesen lassen","outcomes":[{"text":"„Die Uhr ist vom Flohmarkt. Das Sparbuch liegt unter der Hollywoodschaukel. Grabt zusammen.“ Der ganze Saal lacht, {name} auch ein bisschen.","effects":{"bond":6,"stats":{"happiness":3},"followUp":{"event":"erbe_garten","inYears":1,"keepSubject":true}}}]},
+    {"label":"Den Umschlag unauffällig einstecken","outcomes":[{"text":"Im Auto liest du: „Das Sparbuch liegt unter der Hollywoodschaukel. Grabt zusammen.“ Das mit dem Zusammen überliest du.","effects":{"stats":{"happiness":-3},"followUp":{"event":"erbe_allein","inYears":1,"keepSubject":true}}}]}
+   ]
+  },
+  {
+   "id": "erbe_garten",
+   "title": "Unter der Hollywoodschaukel",
+   "emoji": "🔦",
+   "text": "Das Elternhaus gehört längst einer Familie mit Trampolin. Die Hollywoodschaukel steht noch. {name} hat zwei Spaten dabei und eine Stirnlampe auf.",
+   "conditions": {"flagsAll":["kette_erbe"],"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Klingeln und freundlich fragen","outcomes":[{"text":"Die Familie gräbt begeistert mit. In einer Keksdose liegen ein Sparbuch mit {€16000} und eure Milchzähne. Ihr teilt beides.","effects":{"moneyLocal":8000,"bond":25,"stats":{"happiness":10},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}}]},
+    {
+     "label": "Warten, bis es dunkel ist",
+     "outcomes": [
+      {"chance":2,"text":"Der Bewegungsmelder geht an, dann das Licht im ganzen Viertel. Die Polizei hilft beim Graben, sobald sie nicht mehr lachen muss. Jeder bekommt {€8000}.","effects":{"moneyLocal":8000,"bond":20,"stats":{"happiness":8},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}},
+      {"chance":1,"text":"Ihr findet die Keksdose und eine Wasserleitung. Nach der Rechnung vom Klempner bleiben jedem {€5000}.","effects":{"moneyLocal":5000,"bond":12,"stats":{"happiness":4},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}}
+     ]
+    },
+    {
+     "label": "{name} ablenken und das Sparbuch einstecken",
+     "outcomes": [{"chance":1,"text":"Du behältst {€16000} für dich. {name} erfährt es an Weihnachten, vor allen.","effects":{"moneyLocal":16000,"bond":-50,"stats":{"happiness":-8},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}},{"chance":1,"text":"{name} hatte denselben Plan. Ihr zerrt beide, das Sparbuch reißt. Die Bank zahlt trotzdem aus, jedem {€8000}.","effects":{"moneyLocal":8000,"bond":-15,"stats":{"happiness":-1},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}}]
+    },
+    {"label":"Vom ganzen Geld eine Parkbank stiften","outcomes":[{"text":"Auf dem Messingschild steht: „Vertragt euch.“ Ihr sitzt jeden Sommer dort und streitet nur noch über das Eis.","effects":{"bond":35,"stats":{"happiness":12},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}}]}
+   ]
+  },
+  {
+   "id": "erbe_allein",
+   "title": "Nachts im Garten",
+   "emoji": "🥷",
+   "text": "Du gräbst allein unter der Hollywoodschaukel. Das Elternhaus gehört längst einer Familie mit Trampolin. Eine Stirnlampe geht an. „Ich habe gesehen, wie du den Umschlag eingesteckt hast“, sagt {name}.",
+   "conditions": {"flagsAll":["kette_erbe"],"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Wortlos den zweiten Spaten rüberreichen","outcomes":[{"text":"Erst grabt ihr schweigend, dann kichernd. In einer Keksdose liegen {€16000} und eure Milchzähne. Ihr teilt beides.","effects":{"moneyLocal":8000,"bond":15,"stats":{"happiness":7},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}}]},
+    {"label":"Behaupten, du suchst eine Kontaktlinse","outcomes":[{"text":"„Mit einem Spaten?“ {name} gräbt selbst weiter und gibt dir am Ende {€3000}. Für die Kontaktlinse.","effects":{"moneyLocal":3000,"bond":-8,"stats":{"happiness":2},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}}]},
+    {
+     "label": "Die Keksdose schnappen und rennen",
+     "outcomes": [
+      {"chance":1,"text":"Du entkommst mit {€16000}. Seitdem schickt dir {name} jedes Jahr eine leere Keksdose zum Geburtstag.","effects":{"moneyLocal":16000,"bond":-55,"stats":{"happiness":-8},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}},
+      {"chance":2,"text":"Du rennst ins Trampolin. {name} hebt erst die Keksdose auf, dann dich. Jeder bekommt {€8000}, du dazu ein Kühlpack.","effects":{"moneyLocal":8000,"bond":-5,"stats":{"happiness":2,"health":-3},"clearFlags":["kette_erbe"],"setFlags":["erbe_geklaert"]}}
+     ]
+    }
+   ]
+  }
+ ]
 }

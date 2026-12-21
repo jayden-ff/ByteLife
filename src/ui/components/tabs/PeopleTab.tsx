@@ -1,3 +1,4 @@
+/* Thema Menschen: Beziehungen, Aktionen mit Personen, Haustiere. */
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
 import { startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, type Person, type Role, formatMoney } from '../../../life';

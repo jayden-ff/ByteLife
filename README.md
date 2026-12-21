@@ -58,7 +58,7 @@ Gerät — Spielstände bleiben lokal im Browser, es gibt keinen Server und kein
 | Frontend | React 19 + TypeScript (strict) |
 | Build | Vite, gehostet auf GitHub Pages |
 | Spielkern | Reines TypeScript ohne Framework, Zufall mit Seed |
-| Oberfläche | Eigene Symbole statt Emojis, Aufbau und Bausteine in [src/ui/README.md](src/ui/README.md) |
+| Oberfläche | Eigene Symbole statt Emojis, Aufbau und Bausteine in [docs/ui.md](docs/ui.md) |
 | Inhalte | JSON-Dateien, getrennt nach Sprache (Deutsch/Englisch) |
 | Tests | Vitest — inklusive Simulationen ganzer Leben |
 | Offline | Service Worker mit Cache, installierbar als App |

@@ -74,8 +74,9 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}'],
-    // Viele Tests simulieren ganze Leben. Auf dem GitHub-Runner (2 Kerne, Tests parallel) dauern sie
-    // deutlich länger als lokal, daher mehr Luft als die Standard-5-Sekunden.
+    // Simulationen vieler Leben laufen nur mit LANGSAM=1 (siehe src/sim/langsam.ts).
+    exclude: ['node_modules/**', ...(process.env.LANGSAM ? [] : ['src/sim/**', 'src/i18n/english.test.ts'])],
+    // Auf dem GitHub-Runner (2 Kerne) dauern Simulationen deutlich länger als lokal.
     testTimeout: 30_000,
   },
 });

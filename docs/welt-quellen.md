@@ -1,23 +1,6 @@
-# Weltdaten (`src/content/world`)
+# Quellen und Annahmen zu den Weltdaten
 
-Länder, Städte, Schulsysteme, Hochschulen, Autos und Namen. Gelesen von `src/world` (Wirtschaft, Ort, Abschlüsse) und `src/life/education.ts` (Bildungsweg). Alle Geldbeträge in `schools.json` und `cars.json` sowie Jobgehälter in `content/de/jobs.json` sind **Euro auf deutschem Niveau** und werden mit `localWage`, `localSalary` und `localPrice` auf Land und Stadt umgerechnet. Studiengebühren in `universities.json` stehen direkt in Landeswährung.
-
-| Datei | Inhalt |
-| --- | --- |
-| `countries.json` | 23 Länder auf allen Kontinenten mit Währung, Lohn-, Preis-, Miet- und Autopreisniveau, Steuerkurve, Mindestlohn, Altersgrenzen, Regionen (Bundesländer, Kantone, US-Staaten …) mit Abweichungen (G8/G9, sechsjährige Grundschule, Staatssteuern, Mindestlöhne, gebührenfreies Studium in Schottland) |
-| `cities.json` | 341 Städte mit Region, Einwohnern, Kosten- und Lohnfaktor |
-| `schools.json` | Abschlüsse (länderübergreifende Ids mit Anzeigenamen je Land, ISCED-Stufe, Gruppen), Schulsysteme je Land, Ausbildungsberufe |
-| `universities.json` | 25 Studienfächer (NC über `demand`), Hochschularten, 438 Hochschulen mit Prestige, Gebühren, Mindestnote, Zulassungsquote, SAT |
-| `cars.json` | 29 Marken, 84 Modelle, Fahrzeugklassen mit Unterhalt |
-| `names.json` | Vor- und Nachnamen je Land (in lateinischer Umschrift) |
-| `justice.json` | Strafrecht je Land: Strafmündigkeit, Erwachsenenstrafrecht, Strafmaß-Faktor, Höchststrafe, Bewährung, vorzeitige Entlassung, Deals, Tilgungsfristen im Führungszeugnis, Ermittlungsstärke, Anwaltskosten (eigene, gerundete Annahmen) |
-| `law.json` | Zivilrecht je Land für die Akte: Fristen in Spieljahren, Gerichtskosten, wer die Kosten trägt, Faktor auf zugesprochene Summen, Geschworene, Erfolgshonorar |
-| `inheritance.json` | Erbschaftssteuer je Land: Freibeträge für Kinder und Ehepartner, Tarif (Stufen- oder Staffeltarif), Besteuerung je Kind oder des ganzen Nachlasses, Verschonung von Betriebsvermögen |
-
-## Abschluss-Ids (für Jobs und Ereignisse)
-
-`pflichtschule`, `mittlere_reife`, `fachhochschulreife`, `hochschulreife`, `ged`, `ausbildung`, `meister`, `associate`, `bachelor`, `master`, `staatsexamen`, `mba`, `jd`, `md`, `doktor`.
-Ein Abschluss erfüllt auch seine `groups` (z. B. `hochschulreife` erfüllt `fachhochschulreife`). Auf der Figur stehen sie als Flags `qual:<id>`, dazu `country:DE`, `region:DE-BY`, `city:muenchen`, `citysize:metropole|grossstadt|mittelstadt|kleinstadt|dorf` und `field:<fach>`.
+Nur nötig, wenn Zahlen in `src/content/world` geändert werden.
 
 ## Quellen und Lizenz
 

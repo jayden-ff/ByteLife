@@ -13,9 +13,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest",
+    "test:alles": "LANGSAM=1 vitest run",
     "typecheck": "tsc --noEmit",
-    "sim": "SIM=1 vitest run src/sim/report.test.ts",
+    "sim": "LANGSAM=1 SIM=1 vitest run src/sim/report.test.ts",
     "i18n": "node src/i18n/extract.ts",
     "symbole": "node src/ui/symbols/check.ts"
   },

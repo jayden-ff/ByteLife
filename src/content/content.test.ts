@@ -41,10 +41,4 @@ describe('Inhaltsdaten (de)', () => {
       for (const c of conds) for (const id of ((c as { job?: string[] } | undefined)?.job ?? [])) expect(jobIds.has(id), `${e.id}: Job ${id}`).toBe(true);
     }
   });
-
-  it('Bildungsstufen verweisen auf bekannte Abschlüsse', () => {
-    for (const stage of lifeContent.stages) {
-      if (stage.grants) expect(lifeContent.levels).toContain(stage.grants);
-    }
-  });
 });

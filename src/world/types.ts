@@ -1,3 +1,4 @@
+/* Typen der Weltdaten: Land, Region, Stadt, Schulsystem, Hochschule, Auto. */
 import type { Range, StatKey } from '../core';
 
 /** Länderkennung nach ISO 3166-1 (z. B. "DE"). */

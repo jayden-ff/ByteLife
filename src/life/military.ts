@@ -148,10 +148,6 @@ interface MilitaryContent {
 
 const DATA = localize(militaryRaw) as unknown as MilitaryContent;
 export const MILITARY_BRANCHES = DATA.branches;
-export const MILITARY_TRACKS = DATA.tracks;
-export const MILITARY_MEDALS = DATA.medals;
-export const MILITARY_COURSES = DATA.courses;
-export const MILITARY_MISSIONS = DATA.missions;
 /** Szenen Einsatz und Auswahlverfahren, werden in content/index.ts zu lifeContent.scenes gelegt. */
 export const MILITARY_SCENES: unknown[] = DATA.scenes;
 /** Wehrsold im Monat (deutsches Niveau), Neuer Wehrdienst 2026. */

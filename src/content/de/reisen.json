@@ -1,28 +1,28 @@
 {
- "regions": {"europa": ["DE", "AT", "CH", "GB", "FR", "IT", "ES", "NL", "PL", "TR"], "amerika": ["US", "CA", "MX", "BR", "AR"], "asien": ["JP", "KR", "CN", "IN", "AE"], "afrika": ["ZA", "NG"], "ozeanien": ["AU"]},
+ "regions": {"europa":["DE","AT","CH","GB","FR","IT","ES","NL","PL","TR"],"amerika":["US","CA","MX","BR","AR"],"asien":["JP","KR","CN","IN","AE"],"afrika":["ZA","NG"],"ozeanien":["AU"]},
  "events": {
-  "DE": ["de_bahn_anschluss", "de_bahn_ersatzbus"],
-  "AT": ["at_huette", "at_ball"],
+  "DE": ["de_bahn_anschluss","de_bahn_ersatzbus"],
+  "AT": ["at_huette","at_ball"],
   "CH": ["reise_ch_bergbahn"],
   "US": ["reise_us_diner"],
-  "GB": ["gb_pubquiz", "gb_schlange", "gb_kuchen"],
-  "FR": ["fr_greve", "fr_galette"],
+  "GB": ["gb_pubquiz","gb_schlange","gb_kuchen"],
+  "FR": ["fr_greve","fr_galette"],
   "IT": ["it_ferragosto"],
   "ES": ["es_uvas"],
   "NL": ["nl_kring"],
   "PL": ["reise_pl_milchbar"],
-  "TR": ["tr_cay", "tr_dugun"],
-  "CA": ["ca_elch", "ca_cottage"],
+  "TR": ["tr_cay","tr_dugun"],
+  "CA": ["ca_elch","ca_cottage"],
   "MX": ["mx_sismo"],
   "BR": ["br_varzea"],
-  "AR": ["ar_asado", "ar_mate"],
+  "AR": ["ar_asado","ar_mate"],
   "JP": ["jp_letzterzug"],
   "KR": ["kr_lieferung"],
   "CN": ["cn_platz"],
   "IN": ["in_hochzeit"],
   "AE": ["ae_wueste"],
-  "ZA": ["za_pavian", "za_braai"],
+  "ZA": ["za_pavian","za_braai"],
   "NG": ["ng_hochzeit"],
-  "AU": ["au_spinne", "au_weihnachten", "au_elster"]
+  "AU": ["au_spinne","au_weihnachten","au_elster"]
  }
 }
