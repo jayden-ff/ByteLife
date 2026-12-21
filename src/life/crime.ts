@@ -467,35 +467,6 @@ export function prisonRemaining(state: GameState): number {
   return hasFlag(state, 'inHaft') ? Math.max(0, (l.vars?.haftBis ?? 0) - state.character.age) : 0;
 }
 
-/** Alter Jahreslauf der Haft. Wird nicht mehr aufgerufen (siehe yearJustice), bleibt für alte Importe. */
-export function yearPrison(_state: GameState, _rng: Rng, _age: number) {}
-
-/** Ausbruchsversuch ohne Szene: selten erfolgreich, sonst mehr Haft. */
-export function attemptEscape(state: GameState): { state: GameState; success: boolean; text: string } {
-  if (!hasFlag(state, 'inHaft')) throw new Error('Du bist nicht in Haft.');
-  if (life(state).actionsThisYear.includes('ausbruch')) return { state, success: false, text: tr`Dieses Jahr schon versucht.` };
-  const next = clone(state);
-  const l = life(next);
-  l.actionsThisYear.push('ausbruch');
-  const vars = (l.vars ??= {});
-  const j = justice(next);
-  const prep = j.prison?.prep ?? 0;
-  const ok = withRng(next, (rng) => rng.chance(0.06 + next.character.stats.fitness / 1000 + prep * 0.05));
-  let text: string;
-  if (ok) {
-    escaped(next);
-    text = tr`Ausbruch geglückt! Ab jetzt lebst du auf der Flucht.`;
-  } else {
-    vars.haftBis = (vars.haftBis ?? next.character.age) + 2;
-    vars.haftJahre = (vars.haftJahre ?? 0) + 2;
-    vars.fuehrung = (vars.fuehrung ?? 0) - 1;
-    if (j.prison) j.prison.prep = 0;
-    text = tr`Der Ausbruch scheitert. Zwei Jahre mehr.`;
-  }
-  log(next, text);
-  return { state: next, success: ok, text };
-}
-
 /** Nach geglücktem Ausbruch: frei, aber gesucht. */
 export function escaped(state: GameState) {
   const l = life(state);

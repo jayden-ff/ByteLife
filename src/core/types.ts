@@ -1,3 +1,4 @@
+/* Typen des Spielkerns: GameState, Character, GameEvent. */
 /** Die fünf geklemmten Werte einer Figur (0 bis 100). Geld liegt separat. */
 export const STAT_KEYS = ['happiness', 'smarts', 'looks', 'health', 'fitness'] as const;
 export type StatKey = (typeof STAT_KEYS)[number];

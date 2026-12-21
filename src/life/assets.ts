@@ -1,6 +1,6 @@
 import type { GameState, Rng } from '../core';
 import { businessValue } from './business';
-import { buyProperty, propertyOffers, sellProperty, yearHomes } from './housing';
+import { yearHomes } from './housing';
 import { market, peekMarket } from './market';
 import { book, extraWealth } from './hooks';
 import type { LifeContent } from './types';
@@ -141,26 +141,6 @@ export function netWorth(state: GameState): number {
     businessValue(state) +
     extraWealth(state)
   );
-}
-
-/** Kaufangebote in normaler Lage (Kurzform von propertyOffers). */
-export function homeOffers(state: GameState, content: LifeContent) {
-  return propertyOffers(state, content).map((o) => {
-    const fin = o.financing.find((f) => f.def.id === 'bar' && f.eligible) ?? o.financing.find((f) => f.def.id === 'f20')!;
-    const home = content.assets.homes.find((h) => h.id === o.id)!;
-    return { home, price: o.price, down: fin.cash, payment: fin.payment, cash: fin.def.id === 'bar', eligible: fin.eligible, reason: fin.reason };
-  });
-}
-
-/** Kauf in normaler Lage: bar, wenn möglich, sonst mit 20 % Eigenkapital. */
-export function buyHome(state: GameState, content: LifeContent, id: string) {
-  const offer = propertyOffers(state, content).find((o) => o.id === id);
-  const bar = offer?.financing.find((f) => f.def.id === 'bar')?.eligible;
-  return buyProperty(state, content, id, { financing: bar ? 'bar' : 'f20' });
-}
-
-export function sellHome(state: GameState, uid: string) {
-  return sellProperty(state, uid);
 }
 
 export function investmentDef(content: LifeContent, id: string): InvestmentDef | undefined {

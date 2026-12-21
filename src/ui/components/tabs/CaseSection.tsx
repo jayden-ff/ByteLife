@@ -1,3 +1,4 @@
+/* Die Akte: offene Rechtsfälle mit Fristen und Aktionen, ohne Fall unsichtbar. */
 import { useState, type CSSProperties } from 'react';
 import type { Game } from '../../../app/useGame';
 import { formatMoney, lawAction, lawCases, type LawActionId, type LawActionView } from '../../../life';

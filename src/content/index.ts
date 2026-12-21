@@ -1,6 +1,6 @@
-import { createLifeCatalog, MILITARY_SCENES, SPORT_SCENES, type EducationLevel, type LifeContent } from '../life';
+/* Lädt alle Inhalte: lifeContent (Daten der Systeme), allEvents und catalog (Ereignisse). */
+import { createLifeCatalog, MILITARY_SCENES, SPORT_SCENES, type LifeContent } from '../life';
 import jobsRaw from './de/jobs.json';
-import educationRaw from './de/education.json';
 import namesRaw from './de/names.json';
 import fieldsRaw from './de/fields.json';
 import employersRaw from './de/employers.json';
@@ -16,7 +16,6 @@ import { localize } from '../i18n';
 import './meta';
 
 const jobs = localize(jobsRaw);
-const education = localize(educationRaw);
 const names = namesRaw;
 const fields = localize(fieldsRaw);
 const employers = localize(employersRaw, ['name']);
@@ -47,8 +46,6 @@ export const lifeContent: LifeContent = {
     roles: business.roles as NonNullable<LifeContent['business']>['roles'],
     events: businessEvents.events as unknown as NonNullable<LifeContent['business']>['events'],
   },
-  stages: education.stages as LifeContent['stages'],
-  levels: education.levels as EducationLevel[],
   names,
   scenes: [...scenes.scenes, ...politics.scenes, ...SPORT_SCENES, ...MILITARY_SCENES] as LifeContent['scenes'],
   politics: politics as unknown as LifeContent['politics'],
@@ -58,7 +55,7 @@ export const lifeContent: LifeContent = {
  * Jede Datei de/events*.json wird automatisch geladen (events-business.json hat ein eigenes Format, siehe oben).
  * Die Reihenfolge bestimmt den Seed-Zufall: Bekannte Dateien behalten ihren Platz, neue kommen alphabetisch dahinter.
  */
-const EVENT_ORDER = ['events', 'job', 'people', 'misc', 'social', 'dynasty', 'crime', 'sport', 'military', 'chains', 'germany', 'world', 'law', 'weltlage'];
+const EVENT_ORDER = ['events', 'job', 'people', 'misc', 'social', 'dynasty', 'crime', 'sport', 'military', 'chains', 'germany', 'world', 'law', 'weltlage', 'reisen', 'familie', 'tiere'];
 const eventFiles = import.meta.glob<{ events: unknown[] }>(['./de/events*.json', '!./de/events-business.json'], { eager: true, import: 'default' });
 const eventRank = (file: string) => (EVENT_ORDER.indexOf(file.replace(/^.*\/(events-)?|\.json$/g, '')) + 1 || 99);
 

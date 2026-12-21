@@ -1,11 +1,15 @@
+/* Thema Menschen: Beziehungen, Aktionen mit Personen, Haustiere. */
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { startDate, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, type Person, type Role, formatMoney } from '../../../life';
+import { startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, type Person, type Role, formatMoney } from '../../../life';
 import { tr } from '../../../i18n';
 import { PersonFace } from '../PersonFace';
 import { List } from '../List';
+import { Sheet } from '../Sheet';
 
 const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'mutter', 'vater', 'grosseltern', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
+
+const CUSTODY = { ich: tr`lebt bei dir`, ex: tr`lebt beim anderen Elternteil`, beide: tr`lebt abwechselnd bei euch` };
 
 export function PeopleTab({ game }: { game: Game }) {
   const { state, content } = game;
@@ -39,7 +43,38 @@ export function PeopleTab({ game }: { game: Game }) {
         {list.length === 0 && <p className="muted small">{tr`Noch niemand. Das ändert sich.`}</p>}
         {lost.length > 0 && <p className="muted small" style={{ marginTop: 10 }}>{tr`🕯️ In Erinnerung:`} {lost.map((p) => p.firstName).join(', ')}</p>}
       </section>
+      <WillSection game={game} />
     </>
+  );
+}
+
+/** Testament beim Notar: gleich teilen oder ein Kind bevorzugen. Erst ab zwei Kindern sinnvoll. */
+function WillSection({ game }: { game: Game }) {
+  const { state } = game;
+  const [open, setOpen] = useState(false);
+  const cost = willCost(state);
+  if (cost === undefined) return null;
+  const testament = life(state).testament;
+  const chosen = willKids(state).find((k) => k.id === testament?.heirId);
+  const pick = (id: string | null) => { setOpen(false); game.run((s) => setWill(s, id)); };
+  return (
+    <section className="activity-section">
+      <h3 className="section-title">{tr`📜 Testament`}</h3>
+      <p className="muted small">{chosen ? tr`${chosen.firstName} bekommt alles, die anderen den Pflichtteil.` : testament ? tr`Alle Kinder bekommen gleich viel.` : tr`Noch keins. Dann teilt später das Gesetz gleich auf.`}</p>
+      <div className="chip-row">
+        <button type="button" className="btn btn-secondary btn-small" disabled={state.character.money < cost} onClick={() => setOpen(true)}>{testament ? tr`Testament ändern` : tr`Testament aufsetzen`} · {formatMoney(cost, state)}</button>
+      </div>
+      {open && (
+        <Sheet title={tr`📜 Wer soll was bekommen?`} onClose={() => setOpen(false)}>
+          <List className="job-list">
+            <li><button type="button" className="job job-button" onClick={() => pick(null)}><span className="job-emoji" aria-hidden="true">⚖️</span><span className="job-info"><span className="job-title">{tr`Alle Kinder gleich`}</span><span className="muted small">{tr`Kein Streit, versprochen. Fast.`}</span></span></button></li>
+            {willKids(state).map((k) => (
+              <li key={k.id}><button type="button" className="job job-button" onClick={() => pick(k.id)}><PersonFace p={k} state={state} /><span className="job-info"><span className="job-title">{tr`Alles an ${k.firstName}`}</span><span className="muted small">{tr`Die anderen bekommen nur den Pflichtteil.`}</span></span></button></li>
+            ))}
+          </List>
+        </Sheet>
+      )}
+    </section>
   );
 }
 
@@ -53,7 +88,7 @@ function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onTo
         <PersonFace p={p} state={state} />
         <span className="job-info">
           <span className="job-title">{p.firstName} {p.lastName}</span>
-          <span className="muted small">{roleLabel(p)} · {personAge(state, p)} {tr`Jahre`}{p.occupation ? ` · ${p.occupation}` : ''}</span>
+          <span className="muted small">{roleLabel(p)} · {personAge(state, p)} {tr`Jahre`}{p.occupation ? ` · ${p.occupation}` : ''}{p.custody ? ` · ${CUSTODY[p.custody]}` : ''}</span>
           <span className="bond" aria-label={tr`Bindung ${p.bond} von 100`}><span style={{ transform: `scaleX(${p.bond / 100})` }} /></span>
         </span>
       </button>

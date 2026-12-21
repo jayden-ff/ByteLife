@@ -1,7 +1,7 @@
 import { Rng, type GameState } from '../core';
 import { MARKET_MEAN, MARKET_SD, peekMarket } from './market';
 import type { MarketPrompt } from './prompts';
-import { gauss, normCdf, percent } from './random';
+import { gauss, percent } from './random';
 import type { LifeContent } from './types';
 import { clamp, formatMoney, hasFlag, life, log } from './util';
 import { jobDef } from './career';
@@ -831,9 +831,4 @@ export function businessLog(state: GameState, b: Business, text: string, age?: n
 
 export function marketReturn(state: GameState): number {
   return peekMarket(state)?.lastMarket ?? MARKET_MEAN;
-}
-
-/** Chance einer Normalverteilung, dass x > 0 (für schnelle Anzeigen ohne Simulation). */
-export function chanceAbove(mean: number, sd: number): number {
-  return percent(normCdf(mean / Math.max(1, sd)));
 }

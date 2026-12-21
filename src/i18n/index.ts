@@ -45,11 +45,6 @@ export function getLocale(): Locale {
   return current;
 }
 
-/** Setzt die Sprache für diese Sitzung (Tests, Start). Für einen Wechsel im Spiel: changeLocale. */
-export function setLocale(locale: Locale): void {
-  current = locale;
-}
-
 /** Speichert die Sprache und lädt neu, damit alle Inhalte in der neuen Sprache aufgebaut werden. */
 export function changeLocale(locale: Locale): void {
   try {
@@ -104,10 +99,6 @@ export function loadEnglish(): Promise<void> {
   return englishLoaded;
 }
 
-export function english(german: string): string | undefined {
-  return EN_TEXTS.get(german);
-}
-
 /**
  * Übersetzt einen deutschen Text (Tagged Template oder String). Werte werden als {0}, {1} … in den Schlüssel
  * eingesetzt, die Übersetzung darf sie umstellen. Ohne Übersetzung bleibt der deutsche Text.
@@ -129,11 +120,6 @@ export function tr(strings: TemplateStringsArray | string, ...values: unknown[])
     return out;
   }
   return template.replace(/\{(\d+)\}/g, (m, n: string) => (Number(n) < values.length ? String(values[Number(n)]) : m));
-}
-
-/** Gespeicherten oder fertigen Text nachträglich übersetzen, falls er genau so im Wörterbuch steht. */
-export function trText(text: string): string {
-  return current === 'de' ? text : (EN_TEXTS.get(text) ?? text);
 }
 
 /** Übersetzt alle Texte einer Inhaltsdatei in die aktuelle Sprache (Deutsch: unverändert). keepFields: Eigennamen. */

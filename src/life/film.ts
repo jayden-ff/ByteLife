@@ -5,8 +5,7 @@ import { enterOwnJob, inOwnJob, leaveOwnJob, updateOwnJob } from './own-job';
 import { payProject, registerProjectKind, spend, type ProjectMomentDef } from './projects';
 import { gauss } from './random';
 import { registerLifeCondition } from './rules';
-import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, life, log, setFlag } from './util';
 import { world } from './world';
 import { localize, tr } from '../i18n';
 
@@ -419,9 +418,3 @@ registerLifeCondition('film', (s, v) => {
   if (w.director !== undefined && isDirector(s) !== w.director) return false;
   return true;
 });
-
-export function filmYearForTests(state: GameState, _content: LifeContent) {
-  const next = clone(state);
-  withRng(next, (rng) => filmYear(next, rng, next.character.age));
-  return next;
-}

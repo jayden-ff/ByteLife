@@ -324,11 +324,6 @@ export function totalFollowers(f: FameData | undefined): number {
   return Object.values(f.accounts).reduce((s, a) => s + accountFollowers(a), 0);
 }
 
-export function realFollowers(f: FameData | undefined): number {
-  if (!f) return 0;
-  return Object.values(f.accounts).reduce((s, a) => s + a.followers, 0);
-}
-
 export function fakeFollowers(f: FameData | undefined): number {
   if (!f) return 0;
   return Object.values(f.accounts).reduce((s, a) => s + a.fake, 0);

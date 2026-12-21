@@ -1,3 +1,4 @@
+/* Liste, die lange Inhalte von selbst kürzt. */
 import { Children, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { tr } from '../../i18n';
 

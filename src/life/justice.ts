@@ -834,15 +834,6 @@ export function orgDef(content: LifeContent, id: string) {
 // ---------------------------------------------------------------------------
 // Aktionen bei offenen Ermittlungen
 
-export type CaseActionId = 'untertauchen' | 'vernichten' | 'stellen' | 'anwalt';
-
-export const LAWYER_FEES = [0, 6000, 30000];
-export const LAWYER_LABEL = [tr`Kein Anwalt`, tr`Erfahrene Strafverteidigung`, tr`Spitzenkanzlei`];
-
-export function lawyerFee(state: GameState, tier: number): number {
-  return world.localPrice(state, Math.round(LAWYER_FEES[tier] * justiceRule(state).lawyerCost));
-}
-
 // ---------------------------------------------------------------------------
 // Umzug: Geldbeträge umrechnen, Exil
 

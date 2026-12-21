@@ -32,7 +32,6 @@ import { localize, tr } from '../i18n';
 const MUS = localize(museumRaw);
 export type ItemTemplate = (typeof MUS.items)[number] & { rare?: boolean };
 export type Source = (typeof MUS.sources)[number] & { fee?: number; fakePrice?: number[]; abroad?: number; cheap?: boolean };
-export type MuseumSize = (typeof MUS.museums)[number];
 export const MUSEUM_DATA = MUS;
 export const BLACK_MARKET_REP = 15;
 
@@ -620,9 +619,3 @@ registerLifeCondition('sammlung', (s, v) => {
   if (w.museum !== undefined && !!c.museum !== w.museum) return false;
   return true;
 });
-
-export function collectionYearForTests(state: GameState, content: LifeContent) {
-  const next = clone(state);
-  withRng(next, (rng) => yearCollection(next, content, rng, next.character.age));
-  return next;
-}

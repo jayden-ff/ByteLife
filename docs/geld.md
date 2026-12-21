@@ -1,4 +1,4 @@
-# Geld, Firma, Wohnen, Berater, Erbe
+# Geld, Firma, Wohnen, Autos, Berater
 
 ## Regeln
 - Geld im Spielstand ist Landeswährung. Beträge in Daten sind Euro auf deutschem Niveau, umgerechnet mit `localPrice`, `localWage`, `localSalary`. Anzeige: `formatMoney(wert, state)`.
@@ -14,7 +14,6 @@
 - `housing.ts` und `housing.json`: Die passende Wohnung steckt im Grundbedarf, nur Abweichung kostet. Neue Mietstufen, Renovierungen und Schäden nur als JSON. `vermieter.ts`, `tenants.ts` und `landlord.json`: Mieter (Texte geschlechtsneutral). `relocation.ts`: Umzug, Ortswechsel immer über `applyMove`.
 - `cars.ts` mit Modellen aus `world/cars.json`. `casino.ts` Glücksspiel.
 - `advisors.ts` und `advisors.json`: sieben Berater in drei Stufen, `advisorTier(state, id)`, Flags `berater_<id>`, `registerCostFactor` für Rabatte. Anheuern zieht absichtlich keinen Zufall.
-- `dynasty.ts` als Kind weiterspielen, `inheritance.ts` mit Steuersätzen in `world/inheritance.json`. Zustand `state.extra.dynasty`. Flags: `dynastie` (ab 2. Generation), `dynastie3`, `erbstreit`, `erbstueck`, `familienfirma`, `reicheFamilie`, `geerbt`. Ereignisse in `events-dynasty.json`.
 
 ## Felder
 - `assets` → `investments`: `kind`, `mean` (reale Rendite), `beta`, `idio`, `buyFee`, `sector?`, `desc?`. Firmen und Coins sind erfunden.

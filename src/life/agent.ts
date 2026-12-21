@@ -384,9 +384,3 @@ registerLifeCondition('geheimdienst', (s, v) => {
   if (w.double !== undefined && a.double !== w.double) return false;
   return true;
 });
-
-export function agentYearForTests(state: GameState, content: LifeContent) {
-  const next = clone(state);
-  withRng(next, (rng) => agentYear(next, content, rng, next.character.age));
-  return next;
-}

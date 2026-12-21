@@ -28,7 +28,7 @@ import { runYearHooks } from './hooks';
 import { yearProjects } from './projects';
 import { migrateSport } from './sport';
 import { migrateMilitary } from './military';
-import { tr, decimalSep } from '../i18n';
+import { tr } from '../i18n';
 
 /*
  * Lebensmodul: Charakter, Bildung (education.ts), Schnellaktionen und der Jahreslauf.
@@ -40,8 +40,6 @@ import { tr, decimalSep } from '../i18n';
  */
 
 
-export const ADULT_AGE = 18;
-
 export { life };
 
 export const EDUCATION_LABEL: Record<EducationLevel, string> = {
@@ -50,10 +48,6 @@ export const EDUCATION_LABEL: Record<EducationLevel, string> = {
   ausbildung: tr`abgeschlossene Ausbildung`,
   studium: tr`Studium`,
 };
-
-export function levelRank(content: LifeContent, level: EducationLevel): number {
-  return content.levels.indexOf(level);
-}
 
 /** In Haft kommen nur Ereignisse, die ausdrücklich für die Haft gedacht sind (inHaft in flagsAll oder flagsAny). */
 function prisonFilter(state: GameState, event: GameEvent): boolean {
@@ -101,11 +95,6 @@ export function migrateState(state: GameState): GameState {
 
 // ---------------------------------------------------------------------------
 // Bildung (Logik in ./education.ts, Daten in content/world/schools.json und universities.json)
-
-export function gradeLabel(grades: number): string {
-  const note = 1 + (100 - grades) / 20;
-  return Math.min(6, Math.max(1, note)).toFixed(1).replace('.', decimalSep());
-}
 
 /** Nach der Schule: ein Bildungsweg (Stufen-Id) oder direkt arbeiten. */
 export type AfterSchoolChoice = string;

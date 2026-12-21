@@ -7,7 +7,7 @@ import { niceAmount, payProject, registerProjectKind, spend, type ProjectMomentD
 import { gauss } from './random';
 import { registerLifeCondition } from './rules';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag } from './util';
 import { world } from './world';
 import { cityFactor } from './zoo';
 import { localize, tr } from '../i18n';
@@ -490,9 +490,3 @@ registerLifeCondition('casino', (s, v) => {
   if (w.legal !== undefined && !sizeDef(c).illegal !== w.legal) return false;
   return true;
 });
-
-export function casinoYearForTests(state: GameState, content: LifeContent) {
-  const next = clone(state);
-  withRng(next, (rng) => yearCasino(next, content, rng, next.character.age));
-  return next;
-}

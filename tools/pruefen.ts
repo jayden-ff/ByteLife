@@ -91,7 +91,7 @@ export function check(namen: string[]) {
   gut &&= tsc.ok;
 
   const symbole = lauf('node', ['src/ui/symbols/check.ts']).text.trim();
-  if (!/alle|kein/i.test(symbole.split('\n')[0])) console.log(kurz(symbole, 600));
+  if (!symbole.startsWith('Jedes Emoji')) console.log(kurz(symbole, 600));
 
   const basis = lauf('git', ['merge-base', 'HEAD', 'origin/main']).text.trim() || 'HEAD';
   const geaendert = lauf('git', ['-c', 'core.quotepath=off', 'diff', '--name-only', basis]).text.split('\n').concat(lauf('git', ['ls-files', '-o', '--exclude-standard']).text.split('\n')).filter(Boolean);

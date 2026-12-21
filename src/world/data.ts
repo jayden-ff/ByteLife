@@ -1,3 +1,4 @@
+/* Lädt alle Länderdaten aus content/world als WORLD. */
 import countriesRaw from '../content/world/countries.json';
 import citiesRaw from '../content/world/cities.json';
 import schoolsRaw from '../content/world/schools.json';

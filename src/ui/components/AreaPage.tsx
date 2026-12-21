@@ -13,6 +13,7 @@ import { HousingTab } from './tabs/HousingTab';
 import { InvestTab } from './tabs/InvestTab';
 import { MilitaryTab } from './tabs/MilitaryTab';
 import { PeopleTab } from './tabs/PeopleTab';
+import { PetSection } from './tabs/PetSection';
 import { PoliticsTab } from './tabs/PoliticsTab';
 import { ProjectsTab } from './tabs/ProjectsTab';
 import { RiskTab } from './tabs/RiskTab';
@@ -73,7 +74,7 @@ export function AreaPage({ game, areaId, topic, onTopic, onClose }: Props) {
         {topic === 'sport' && <SportTab game={game} />}
         {topic === 'militaer' && <MilitaryTab game={game} />}
         {topic === 'besitz' && <AssetsTab game={game} />}
-        {topic === 'wohnen' && <HousingTab game={game} />}
+        {topic === 'wohnen' && <><HousingTab game={game} /><PetSection game={game} /></>}
         {topic === 'anlegen' && <InvestTab game={game} />}
         {topic === 'firma' && <BusinessTab game={game} />}
         {topic === 'projekte' && <ProjectsTab game={game} onJump={(id) => onTopic(id as TopicId)} />}

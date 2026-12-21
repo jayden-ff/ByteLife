@@ -22,8 +22,6 @@ const challengeFiles = import.meta.glob<ChallengeFile>('./de/challenges*.json', 
 /** Dateiname ohne Pfad, sortiert, damit die Reihenfolge überall gleich ist. */
 const sorted = <T>(files: Record<string, T>) => Object.keys(files).sort().map((k) => [k.split('/').pop()!, files[k]] as const);
 
-export const META_FILES = { achievements: sorted(achievementFiles).map(([n]) => n), challenges: sorted(challengeFiles).map(([n]) => n) };
-
 for (const [, raw] of sorted(achievementFiles)) {
   const data = localize(raw);
   if (data.categories) registerCategories(data.categories);

@@ -1,3 +1,4 @@
+/* Details zu einem Wert mit Verlauf und passender Schnellaktion. */
 import { STAT_KEYS, type StatKey } from '../../../core';
 import type { Game } from '../../../app/useGame';
 import { contentment, happinessFactors, quickActions, statSeries, trend } from '../../../life';

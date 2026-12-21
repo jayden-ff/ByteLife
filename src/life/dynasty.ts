@@ -12,6 +12,7 @@ import { formatMoney, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 import { inheritanceRule, taxOn } from './inheritance';
 import { extraWealth } from './hooks';
+import { openLawCase } from './law';
 import { tr } from '../i18n';
 
 export { inheritanceRule, taxOn, heirTax, type TaxRule } from './inheritance';
@@ -39,7 +40,8 @@ export { inheritanceRule, taxOn, heirTax, type TaxRule } from './inheritance';
  * Werte des Kindes: 65 % eigener Wurf, 35 % Wert des Elternteils mit 30 (Regression zur Mitte).
  */
 
-export type Will = 'gerecht' | 'alleinerbe';
+/** pflicht: Das Testament bedenkt ein anderes Kind, dieses hier bekommt nur den Pflichtteil. */
+export type Will = 'gerecht' | 'alleinerbe' | 'pflicht';
 
 // ---------------------------------------------------------------------------
 // Zustand
@@ -208,7 +210,15 @@ export function estatePlan(state: GameState, heirId: string, will: Will = 'gerec
     siblingShare = kidLegal / 2;
   }
   const siblings = kids - 1;
-  const heirShare = rest < 0 ? rest : positive - spouseShare - siblingShare * siblings;
+  let heirShare = rest < 0 ? rest : positive - spouseShare - siblingShare * siblings;
+  let others = 0;
+  if (will === 'pflicht') {
+    // Die Firma und alles Übrige gehen an das bedachte Kind, der Pflichtteil zählt den Firmenwert mit.
+    spouseShare = spouseLegal / 2;
+    heirShare = Math.min(positive, (positive + business - spouseLegal) / kids / 2);
+    others = positive + business - spouseShare - heirShare;
+    business = siblingShare = 0;
+  }
 
   // Immobilien behalten, solange sie in den Anteil passen (Minderjährige: alles verkauft).
   const homesKept: string[] = [];
@@ -248,6 +258,7 @@ export function estatePlan(state: GameState, heirId: string, will: Will = 'gerec
     ...(business > 0 ? [{ label: tr`davon Firma (geht an dein Kind)`, value: Math.round(business) }] : []),
     ...(spouseShare > 0 ? [{ label: `an ${spouse?.firstName ?? tr`Ehepartner`}`, value: -Math.round(spouseShare) }] : []),
     ...(siblings > 0 && siblingShare > 0 ? [{ label: tr`an ${siblings} Geschwister${siblings > 1 ? ' je' : ''}`, value: -Math.round(siblingShare) }] : []),
+    ...(others > 0 ? [{ label: tr`an die anderen Kinder`, value: -Math.round(others) }] : []),
     ...(tax > 0 ? [{ label: tr`Erbschaftssteuer`, value: -tax }] : []),
     { label: heir.minor ? tr`Erbe (Treuhand bis 18)` : tr`Erbe nach Steuer`, value: net },
   ];
@@ -528,7 +539,7 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
       }
       a.investments = a.investments.filter((h) => h.value > 0);
     }
-    if (parentLife.business) {
+    if (parentLife.business && will !== 'pflicht') {
       // Übergabe über das Firmenmodul: verschiebt alle Altersangaben, Führungswechsel wirkt auf Team und Stimmung.
       s = inheritBusiness(s, content, businessEstate(state)!, 'fuehren').state;
       setFlag(s, 'familienfirma', true);
@@ -553,6 +564,22 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   if (disinherited && plan.siblings > 0 && kids.some((k) => k.id !== heirId && k.alive)) {
     setFlag(s, 'erbstreit', true);
     log(s, tr`Das Testament macht dich zum Alleinerben. Deine Geschwister sind gekränkt.`);
+  }
+
+  if (will === 'pflicht') {
+    log(s, tr`Im Testament steht nicht dein Name. Dir bleibt der Pflichtteil.`);
+    if (kidAge >= 18 && !plan.declined) {
+      const heir = people(state).list.find((p) => p.id === parentLife.testament?.heirId);
+      s.subjectId = list.find((p) => p.role === 'geschwister' && p.firstName === heir?.firstName)?.id ?? null;
+      withRng(s, (rng) => openLawCase(s, rng, { kind: 'pflichtteil' }));
+      s.subjectId = null;
+    }
+  }
+  // Die Tiere der Familie ziehen mit um.
+  const pets = (parentLife.pets ?? []).filter((p) => p.alive);
+  if (pets.length) {
+    life(s).pets = pets.map((p) => ({ ...p, ageOffset: p.ageOffset - delta }));
+    log(s, tr`🐾 Aus dem Elternhaus zieht mit ein: ${pets.map((p) => p.name).join(', ')}.`);
   }
 
   // 6. Dynastie fortschreiben
@@ -687,21 +714,4 @@ export function dynastyView(state: GameState): DynastyView {
     firm: d.firm,
     trust: d.trust,
   };
-}
-
-/** Familienname für Ereignistexte und Platzhalter. */
-export function ancestorWord(state: GameState): { parent: string; name: string; heirloom: string; family: string } | null {
-  const d = peekDynasty(state);
-  if (!d?.ancestor) return null;
-  return {
-    parent: d.ancestor.gender === 'm' ? tr`dein Vater` : tr`deine Mutter`,
-    name: d.ancestor.firstName,
-    heirloom: d.ancestor.heirloom,
-    family: d.name,
-  };
-}
-
-/** Für Tests und Simulation: Stand kopieren und Dynastie ohne Kinder beenden. */
-export function hasHeirs(state: GameState): boolean {
-  return heirOptions(state).length > 0;
 }

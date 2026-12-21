@@ -1,3 +1,4 @@
+/* Jahresbilanz mit Einnahmen und Ausgaben je Zeile und Wahl des Lebensstils. Neue Kostenarten in lineInfo eintragen. */
 import { useState } from 'react';
 import type { Game } from '../../app/useGame';
 import { formatMoney, life, lifestyleOf, lifestylePreview, setLifestyle, INFO_LINES, type LifestyleId } from '../../life';
@@ -57,6 +58,8 @@ function lineInfo(key: string): { emoji: string; label: string; group: Group } {
     schuldzinsen: ['📉', tr`Schuldzinsen`, 'aus'],
     firmaNachschuss: ['🏢', tr`Geld für deine Firma`, 'aus'],
     insolvenz: ['🧹', tr`Schulden erlassen`, 'in'],
+    haustier: ['🐾', tr`Haustiere`, 'aus'],
+    reisen: ['✈️', tr`Reisen`, 'aus'],
     weltlage: ['🌍', tr`Weltlage`, 'aus'],
     sonstiges: ['✨', tr`Ereignisse und Sonstiges`, 'aus'],
     sparplan: ['🔁', tr`Sparplan (ins Depot)`, 'umbuchung'],

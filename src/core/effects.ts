@@ -1,3 +1,4 @@
+/* Wendet Wirkungen (effects) auf den Zustand an, Zusatzschlüssel über EffectHandler. */
 import type { Rng } from './rng';
 import { STAT_KEYS, STAT_MAX, STAT_MIN, type Amount, type Character, type Effects, type GameState } from './types';
 import { tr } from '../i18n';

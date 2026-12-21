@@ -1,24 +1,272 @@
 {
-  "version": 1,
-  "events": [
-    {"id": "recht_ueberstunden", "title": "Die Stechuhr lügt", "text": "Du rechnest nach: Über 300 Überstunden im letzten Jahr. Auf dem Gehaltszettel von {firma} steht davon keine einzige.", "emoji": "⏱️", "conditions": {"minAge": 20, "maxAge": 64, "hasJob": true, "flagsNone": ["inHaft"], "jobYears": {"min": 1}}, "weight": 2.5, "cooldown": 12, "choices": [{"label": "Alles auflisten und die Mails sichern", "outcomes": [{"chance": 1, "text": "Eine Tabelle mit 14 Spalten. Du bist fast stolz darauf.", "effects": {"legalCase": {"kind": "ueberstunden", "secured": true}}}]}, {"label": "Direkt mit der Chefetage reden", "outcomes": [{"chance": 2, "text": "„Ein Versehen.“ Ein Teil wird nachgezahlt.", "effects": {"moneyLocal": 1200, "stats": {"happiness": 3}}}, {"chance": 3, "text": "Man dankt dir für dein Engagement. Mit einem Obstkorb.", "effects": {"legalCase": "ueberstunden", "jobPerformance": -4, "stats": {"happiness": -4}}}]}, {"label": "Ab jetzt pünktlich gehen", "outcomes": [{"chance": 1, "text": "Um 17 Uhr fällt dir der Stift aus der Hand. Die alten Stunden bleiben offen.", "effects": {"legalCase": "ueberstunden", "jobPerformance": -3, "stats": {"happiness": 4}}}]}]},
-    {"id": "recht_schikane", "title": "Montag, 9 Uhr, Bühne frei", "text": "Seit Monaten nimmt dich jemand aus der Chefetage in jeder Besprechung vor allen auseinander. Heute ging es um deine Schriftart.", "emoji": "🌩️", "conditions": {"minAge": 20, "maxAge": 64, "hasJob": true, "flagsNone": ["inHaft"]}, "weight": 2.5, "cooldown": 12, "choices": [{"label": "Protokoll führen, mit Datum und Zeugen", "outcomes": [{"chance": 1, "text": "Nach vier Wochen ist das Heft voll. Schön ist das nicht, aber nützlich.", "effects": {"legalCase": {"kind": "schikane", "secured": true}, "stats": {"happiness": -3}}}]}, {"label": "In der Besprechung kontern", "outcomes": [{"chance": 1, "text": "Der Raum lacht, diesmal mit dir. Seitdem ist Ruhe.", "effects": {"stats": {"happiness": 7}}}, {"chance": 1, "text": "Der Raum schweigt. Es wird schlimmer.", "effects": {"legalCase": "schikane", "jobPerformance": -6, "stats": {"happiness": -7}}}]}, {"label": "Runterschlucken", "outcomes": [{"chance": 1, "text": "Du schläfst schlecht, immer sonntags.", "effects": {"legalCase": "schikane", "stats": {"happiness": -8, "health": -2}}}]}]},
-    {"id": "recht_ideenklau", "title": "Kommt mir bekannt vor", "text": "Bei {firma} wird die Idee des Jahres gefeiert. Es ist deine. Auf der Bühne steht jemand anderes.", "emoji": "💡", "conditions": {"minAge": 20, "maxAge": 64, "hasJob": true, "flagsNone": ["inHaft"], "jobYears": {"min": 1}}, "weight": 2.5, "cooldown": 12, "choices": [{"label": "Alte Entwürfe mit Datum heraussuchen", "outcomes": [{"chance": 1, "text": "Version 1 bis 23, alle von dir. Das wird noch wichtig.", "effects": {"legalCase": {"kind": "ideenklau", "secured": true}}}]}, {"label": "Aufstehen und es laut sagen", "outcomes": [{"chance": 1, "text": "Peinliche Stille, dann Applaus für dich. Die Beförderung ist im Gespräch.", "effects": {"jobPerformance": 12, "stats": {"happiness": 8}}}, {"chance": 1, "text": "Man bittet dich, draußen Luft zu schnappen.", "effects": {"legalCase": "ideenklau", "jobPerformance": -6, "stats": {"happiness": -6}}}]}, {"label": "Mitklatschen", "outcomes": [{"chance": 1, "text": "Du klatschst noch, als alle schon sitzen. Sehr langsam.", "effects": {"legalCase": "ideenklau", "stats": {"happiness": -5}}}]}]},
-    {"id": "recht_leiter", "title": "Die Leiter im Archiv", "text": "Die Leiter wackelt seit drei Jahren. Alle wussten es, niemand hat sie repariert. Heute stehst du oben.", "emoji": "🪜", "conditions": {"minAge": 20, "maxAge": 64, "hasJob": true, "flagsNone": ["inHaft"]}, "weight": 1.8, "cooldown": 12, "choices": [{"label": "Nach dem Sturz Fotos machen und zum Arzt gehen", "outcomes": [{"chance": 1, "text": "Rippe geprellt, alles dokumentiert. Die Leiter hat jetzt eine Aktennummer.", "effects": {"legalCase": {"kind": "arbeitsunfall", "secured": true}, "stats": {"health": -6}}}]}, {"label": "Zähne zusammenbeißen und weiterarbeiten", "outcomes": [{"chance": 1, "text": "Am Abend kommst du nicht mehr aus dem Sessel.", "effects": {"legalCase": "arbeitsunfall", "stats": {"health": -9}}}]}, {"label": "Rechtzeitig abspringen", "outcomes": [{"chance": 3, "text": "Saubere Landung. Die Leiter kommt in den Müll.", "effects": {"stats": {"happiness": 3}}}, {"chance": 1, "text": "Landung auf dem Kopierer. Er druckt jetzt nur noch dich.", "effects": {"legalCase": "arbeitsunfall", "stats": {"health": -7, "happiness": 1}}}]}]},
-    {"id": "recht_kaution", "title": "Kratzer im Lichtschalter", "text": "Beim Umzug in die nächste Wohnung behält der alte Vermieter die Kaution ein. Begründung: „Kratzer im Lichtschalter, Geruch von Leben.“", "emoji": "🔑", "conditions": {"minAge": 19, "rents": true, "flagsNone": ["inHaft"]}, "weight": 2.5, "cooldown": 12, "choices": [{"label": "Übergabeprotokoll und Fotos heraussuchen", "outcomes": [{"chance": 1, "text": "Alles da, sogar der Lichtschalter. Makellos.", "effects": {"legalCase": {"kind": "kaution", "secured": true}}}]}, {"label": "Einen sehr höflichen Brief schreiben", "outcomes": [{"chance": 2, "text": "Drei Wochen später ist das Geld da.", "effects": {"stats": {"happiness": 5}}}, {"chance": 3, "text": "Die Antwort: „Wir bedauern.“ Mehr nicht.", "effects": {"legalCase": "kaution", "moneyLocal": -1500, "stats": {"happiness": -3}}}]}, {"label": "Abhaken", "outcomes": [{"chance": 1, "text": "Du hakst es ab. Mit sehr viel Druck auf dem Stift.", "effects": {"legalCase": "kaution", "moneyLocal": -1500, "stats": {"happiness": -4}}}]}]},
-    {"id": "recht_schimmel", "title": "Der neue Mitbewohner", "text": "Hinter deinem Schrank wächst ein schwarzer Fleck. Der Vermieter sagt, du sollst „mal richtig lüften“.", "emoji": "🍄", "conditions": {"minAge": 19, "rents": true, "flagsNone": ["inHaft"]}, "weight": 2.5, "cooldown": 12, "choices": [{"label": "Einen Gutachter holen ({€300})", "outcomes": [{"chance": 1, "text": "Der Gutachter pfeift durch die Zähne. „Das ist kein Lüftungsproblem.“", "effects": {"moneyLocal": -300, "legalCase": {"kind": "schimmel", "secured": true}}}]}, {"label": "Selbst überstreichen", "outcomes": [{"chance": 1, "text": "Es sieht super aus. Für elf Tage.", "effects": {"moneyLocal": -60, "legalCase": "schimmel", "stats": {"health": -3}}}]}, {"label": "Dem Fleck einen Namen geben", "outcomes": [{"chance": 1, "text": "Er heißt jetzt Horst. Horst wächst. Du hustest.", "effects": {"legalCase": "schimmel", "stats": {"happiness": 3, "health": -5}}}]}]},
-    {"id": "recht_nebenkosten", "title": "Wer heizt hier den Flur?", "text": "Die Nebenkostenabrechnung ist da. Du zahlst die Beleuchtung für drei Häuser und einen Aufzug. Ihr habt keinen Aufzug.", "emoji": "🧮", "conditions": {"minAge": 19, "rents": true, "flagsNone": ["inHaft"]}, "weight": 2, "cooldown": 12, "choices": [{"label": "Alle Abrechnungen prüfen lassen ({€80})", "outcomes": [{"chance": 1, "text": "Sechs Fehler in vier Jahren, alle zufällig zu deinen Lasten.", "effects": {"moneyLocal": -80, "legalCase": {"kind": "nebenkosten", "secured": true}}}]}, {"label": "Mit den Nachbarn zusammentun", "outcomes": [{"chance": 1, "text": "Neun Parteien, ein Brief. Die Rechnung wird korrigiert.", "effects": {"moneyLocal": 300, "stats": {"happiness": 5}}}, {"chance": 1, "text": "Alle sind empört, niemand unterschreibt.", "effects": {"legalCase": "nebenkosten", "stats": {"happiness": -2}}}]}, {"label": "Zahlen und den Aufzug suchen", "outcomes": [{"chance": 1, "text": "Du findest ihn nicht. Dafür einen sehr schönen Keller.", "effects": {"moneyLocal": -600, "legalCase": "nebenkosten", "stats": {"happiness": 1}}}]}]},
-    {"id": "recht_phishing", "title": "Ihr Konto wurde gesperrt", "text": "Eine Mail von deiner Bank. Alles sieht echt aus, nur das ß ist ein griechischer Buchstabe. Du hast schon geklickt.", "emoji": "🎣", "conditions": {"minAge": 18, "money": {"min": 3000}, "flagsNone": ["inHaft"]}, "weight": 1.8, "cooldown": 12, "choices": [{"label": "Karte sperren und alles speichern", "outcomes": [{"chance": 1, "text": "{€600} sind weg, der Rest ist sicher. Und du hast jeden Klick dokumentiert.", "effects": {"moneyLocal": -600, "legalCase": {"kind": "phishing", "secured": true, "claim": 600}, "stats": {"smarts": 1}}}]}, {"label": "Die Bank anrufen", "outcomes": [{"chance": 1, "text": "Warteschleife, Vivaldi, aber sie holen das Geld zurück.", "effects": {"stats": {"happiness": 2}}}, {"chance": 1, "text": "Als endlich jemand rangeht, fehlen {€1800}.", "effects": {"moneyLocal": -1800, "legalCase": {"kind": "phishing", "claim": 1800}, "stats": {"happiness": -6}}}]}, {"label": "Zurückschreiben und beschimpfen", "outcomes": [{"chance": 1, "text": "Sie antworten freundlich und buchen {€2400} ab.", "effects": {"moneyLocal": -2400, "legalCase": {"kind": "phishing", "claim": 2400}, "stats": {"happiness": -5}}}]}]},
-    {"id": "recht_pfusch", "title": "Fließend Wasser, überall", "text": "Das neue Bad ist fertig. Die Dusche geht an, wenn man das Licht einschaltet. Die Firma ist nicht mehr zu erreichen.", "emoji": "🔨", "conditions": {"minAge": 25, "money": {"min": 8000}, "flagsNone": ["inHaft"]}, "weight": 2, "cooldown": 12, "choices": [{"label": "Ein Gutachten machen lassen ({€400})", "outcomes": [{"chance": 1, "text": "19 Seiten Mängel, mit Farbfotos. Ein Meisterwerk, anders als das Bad.", "effects": {"moneyLocal": -400, "legalCase": {"kind": "pfusch", "secured": true}}}]}, {"label": "Eine andere Firma holen", "outcomes": [{"chance": 1, "text": "Die neue Firma lacht zehn Minuten, dann repariert sie alles für {€3500}.", "effects": {"moneyLocal": -3500, "legalCase": {"kind": "pfusch", "claim": 3500}, "stats": {"happiness": 2}}}]}, {"label": "Im Dunkeln duschen", "outcomes": [{"chance": 1, "text": "Man gewöhnt sich an alles. Romantisch ist es auch.", "effects": {"legalCase": "pfusch", "stats": {"happiness": 1}}}]}]},
-    {"id": "recht_klinik", "title": "Das falsche Knie", "text": "Du wachst nach der Operation auf. Das Knie ist frisch operiert. Es ist nur nicht das, das wehtut.", "emoji": "🩺", "conditions": {"minAge": 20, "flagsNone": ["inHaft"]}, "weight": 0.9, "cooldown": 20, "choices": [{"label": "Die Krankenakte sofort kopieren lassen", "outcomes": [{"chance": 1, "text": "Auf dem OP-Plan steht ein Pfeil nach links. Und einer nach rechts.", "effects": {"legalCase": {"kind": "behandlungsfehler", "secured": true}, "stats": {"health": -5}}}]}, {"label": "Mit dem Chefarzt sprechen", "outcomes": [{"chance": 1, "text": "Er entschuldigt sich und zahlt dir eine Entschädigung. Und die zweite OP.", "effects": {"moneyLocal": 3000, "stats": {"health": -3, "happiness": 2}}}, {"chance": 2, "text": "„Jetzt haben Sie zwei gute Knie.“ Du hast eins.", "effects": {"legalCase": "behandlungsfehler", "stats": {"health": -6, "happiness": -4}}}]}, {"label": "Das Knie eben auch noch machen lassen", "outcomes": [{"chance": 1, "text": "Du gehst jetzt symmetrisch. Nur langsam.", "effects": {"legalCase": "behandlungsfehler", "stats": {"health": -7, "happiness": 1}}}]}]},
-    {"id": "recht_fahrrad", "title": "Der weiße Lieferwagen", "text": "Ein Lieferwagen nimmt dir die Vorfahrt. Du liegst im Blumenbeet, der Wagen ist weg.", "emoji": "🚲", "conditions": {"minAge": 14, "flagsNone": ["inHaft"]}, "weight": 1.2, "cooldown": 12, "choices": [{"label": "Passanten nach dem Kennzeichen fragen", "outcomes": [{"chance": 1, "text": "Vier Leute, vier Kennzeichen. Eines davon ist bestimmt richtig.", "effects": {"legalCase": {"kind": "fahrerflucht", "secured": true}, "stats": {"health": -6}}}]}, {"label": "Hinterherrennen", "outcomes": [{"chance": 1, "text": "An der Ampel holst du ihn ein. Der Fahrer zahlt das Rad und den Arzt.", "effects": {"moneyLocal": 400, "stats": {"health": -4, "happiness": 5}}}, {"chance": 2, "text": "Mit einem Schuh kommt man nicht weit.", "effects": {"legalCase": "fahrerflucht", "stats": {"health": -8}}}]}, {"label": "Noch kurz im Beet liegen bleiben", "outcomes": [{"chance": 1, "text": "Die Tulpen sind weich. Der Ellenbogen nicht mehr.", "effects": {"legalCase": "fahrerflucht", "stats": {"health": -6, "happiness": 1}}}]}]},
-    {"id": "recht_unterhalt", "title": "Die Überweisung fehlt", "text": "{name} zahlt seit Monaten nichts mehr für euer Kind. Auf den Fotos aus dem Urlaub sieht man aber drei Surfbretter.", "emoji": "🍼", "conditions": {"minAge": 20, "youngestChild": {"min": 0, "max": 17}, "flagsNone": ["inHaft"]}, "weight": 6, "cooldown": 14, "subject": {"role": "ex", "minAge": 18}, "choices": [{"label": "Alle Kontoauszüge abheften", "outcomes": [{"chance": 1, "text": "Neun Monate, neun leere Zeilen. Du hast sie gelb markiert.", "effects": {"legalCase": {"kind": "unterhalt", "secured": true}, "bond": -5}}]}, {"label": "In Ruhe reden", "outcomes": [{"chance": 2, "text": "{name} hat den Job verloren und sich geschämt. Ihr findet eine Lösung.", "effects": {"moneyLocal": 1200, "bond": 8, "stats": {"happiness": 3}}}, {"chance": 2, "text": "„Die Surfbretter sind geliehen.“", "effects": {"legalCase": "unterhalt", "bond": -8, "stats": {"happiness": -4}}}]}, {"label": "Es allein schaffen", "outcomes": [{"chance": 1, "text": "Du schaffst es. Müde, aber du schaffst es.", "effects": {"legalCase": "unterhalt", "moneyLocal": -1500, "stats": {"happiness": -3}}}]}]},
-    {"id": "recht_testament", "title": "Der Dackel erbt alles", "text": "Dein Großonkel hatte dir sein Haus versprochen. Im Testament steht jetzt sein Dackel. Verwaltet wird das Haus von jemandem, den in der Familie niemand kennt.", "emoji": "🐕", "conditions": {"minAge": 25, "flagsNone": ["inHaft"]}, "weight": 0.8, "cooldown": 40, "choices": [{"label": "Den alten Brief mit dem Versprechen suchen", "outcomes": [{"chance": 1, "text": "Er liegt im Fotoalbum. Mit Datum, Unterschrift und Kaffeefleck.", "effects": {"legalCase": {"kind": "testament", "secured": true}}}]}, {"label": "Den Dackel besuchen", "outcomes": [{"chance": 1, "text": "Er freut sich sehr. Er kann aber nichts unterschreiben.", "effects": {"legalCase": "testament", "stats": {"happiness": 4}}}]}, {"label": "Dem Dackel das Haus gönnen", "outcomes": [{"chance": 1, "text": "Er war immer nett zu dir. Du schläfst gut.", "effects": {"stats": {"happiness": 3}}}, {"chance": 1, "text": "Drei Wochen später steht das Haus im Internet zum Verkauf. Der Dackel ist nicht auf den Fotos.", "effects": {"legalCase": "testament", "stats": {"happiness": -5}}}]}]},
-    {"id": "recht_schwan", "title": "Die Sache mit dem Schwan", "text": "Im Netz behauptet jemand, du hättest einen Schwan geohrfeigt. 40.000 Menschen haben es schon geteilt. Du warst noch nie an diesem See.", "emoji": "🦢", "conditions": {"minAge": 16, "flagsNone": ["inHaft"]}, "weight": 1.2, "cooldown": 12, "choices": [{"label": "Jeden Beitrag mit Datum speichern", "outcomes": [{"chance": 1, "text": "312 Screenshots. Du kennst jetzt jede Beleidigung mit Federn.", "effects": {"legalCase": {"kind": "verleumdung", "secured": true}, "stats": {"happiness": -4}}}]}, {"label": "Ein Video mit einem Schwan drehen", "outcomes": [{"chance": 1, "text": "Der Schwan legt den Kopf auf deine Schulter. Das Netz entschuldigt sich.", "effects": {"stats": {"happiness": 9}}}, {"chance": 1, "text": "Der Schwan ohrfeigt dich. Jetzt gibt es ein zweites Video.", "effects": {"legalCase": "verleumdung", "stats": {"happiness": -6, "health": -2}}}]}, {"label": "Eine Woche ohne Handy", "outcomes": [{"chance": 1, "text": "Sieben ruhige Tage. Danach reden alle über einen anderen Vogel.", "effects": {"legalCase": "verleumdung", "stats": {"happiness": -2}}}]}]},
-    {"id": "recht_werbung", "title": "Du bist auf einem Bus", "text": "Ein Bus fährt vorbei. Darauf dein Gesicht, zwei Meter hoch, als Werbung für Fußpilzcreme. Gefragt hat dich niemand.", "emoji": "🚌", "conditions": {"minAge": 18, "flagsNone": ["inHaft"]}, "weight": 1.2, "cooldown": 12, "choices": [{"label": "Den Bus fotografieren, von allen Seiten", "outcomes": [{"chance": 1, "text": "Der Fahrer hält extra an. Er erkennt dich.", "effects": {"legalCase": {"kind": "werbegesicht", "secured": true}}}]}, {"label": "Bei der Firma anrufen und Geld verlangen", "outcomes": [{"chance": 1, "text": "Sie zahlen sofort und fragen, ob du auch für Hornhaut zu haben bist.", "effects": {"moneyLocal": 1800, "stats": {"happiness": 4}}}, {"chance": 2, "text": "„Seien Sie doch froh über die Reichweite.“", "effects": {"legalCase": "werbegesicht", "stats": {"happiness": -3}}}]}, {"label": "Mit dem Bus zur Arbeit fahren", "outcomes": [{"chance": 1, "text": "Du steigst aus dir selbst aus. Applaus an der Haltestelle.", "effects": {"legalCase": "werbegesicht", "stats": {"happiness": 6}}}]}]},
-    {"id": "recht_reitstall", "title": "Post vom Finanzamt", "text": "Laut Finanzamt besitzt du einen Reitstall mit zwölf Angestellten. Du sollst {€2800} nachzahlen. Du hast eine Katzenallergie und kein Pferd.", "emoji": "🐴", "conditions": {"minAge": 20, "money": {"min": 1000}, "flagsNone": ["inHaft"]}, "weight": 1.2, "cooldown": 12, "choices": [{"label": "Einspruch einlegen, mit allen Belegen", "outcomes": [{"chance": 1, "text": "Drei Ordner. Auf dem letzten steht „Beweis, dass ich kein Pferd habe“.", "effects": {"moneyLocal": -2800, "legalCase": {"kind": "bescheid", "secured": true, "claim": 2800}}}]}, {"label": "Dort anrufen", "outcomes": [{"chance": 1, "text": "Nach 90 Minuten: „Ach, Sie sind das gar nicht.“ Erledigt.", "effects": {"stats": {"happiness": 4}}}, {"chance": 1, "text": "„Und wie heißen die Pferde?“ Das Gespräch läuft nicht gut.", "effects": {"moneyLocal": -2800, "legalCase": {"kind": "bescheid", "claim": 2800}, "stats": {"happiness": -5}}}]}, {"label": "Zahlen und nach den Pferden fragen", "outcomes": [{"chance": 1, "text": "Du bekommst eine Steuernummer für den Stall. Pferde sind nicht dabei.", "effects": {"moneyLocal": -2800, "legalCase": {"kind": "bescheid", "claim": 2800}, "stats": {"happiness": -2}}}]}]},
-    {"id": "recht_schlagloch", "title": "Das Schlagloch", "text": "Das Schlagloch vor deiner Tür ist seit Jahren bekannt. Heute hat es dein Vorderrad behalten.", "emoji": "🕳️", "conditions": {"minAge": 18, "flagsAny": ["fuehrerschein"], "flagsNone": ["inHaft"]}, "weight": 1.2, "cooldown": 12, "choices": [{"label": "Das Loch ausmessen und fotografieren", "outcomes": [{"chance": 1, "text": "41 Zentimeter tief. Unten liegt noch ein anderes Rad.", "effects": {"moneyLocal": -900, "legalCase": {"kind": "schlagloch", "secured": true}}}]}, {"label": "Blumen hineinpflanzen", "outcomes": [{"chance": 1, "text": "Am nächsten Tag ist es repariert. Zu Rasen im Loch hat die Stadt klare Regeln.", "effects": {"moneyLocal": -900, "stats": {"happiness": 6}}}, {"chance": 1, "text": "Die Stadt lobt das neue Beet. Das Loch bleibt.", "effects": {"moneyLocal": -900, "legalCase": "schlagloch", "stats": {"happiness": 3}}}]}, {"label": "Das Rad ersetzen und außen herum fahren", "outcomes": [{"chance": 1, "text": "Außen herum ist noch eins.", "effects": {"moneyLocal": -1300, "legalCase": "schlagloch", "stats": {"happiness": -3}}}]}]},
-    {"id": "recht_delle", "title": "Ein leises Knirschen", "text": "Beim Ausparken knirscht es. Am Auto nebenan ist jetzt eine Delle. Niemand schaut.", "emoji": "🚗", "conditions": {"minAge": 18, "flagsAny": ["fuehrerschein"], "flagsNone": ["inHaft"]}, "weight": 1.2, "cooldown": 12, "choices": [{"label": "Warten und den Schaden regeln ({€600})", "outcomes": [{"chance": 1, "text": "Nach 40 Minuten kommt jemand mit Eis zurück. Ihr trinkt noch einen Kaffee.", "effects": {"moneyLocal": -600, "stats": {"happiness": 3}}}]}, {"label": "Einen Zettel hinter den Scheibenwischer klemmen", "outcomes": [{"chance": 1, "text": "Es kommt eine freundliche Rechnung über {€700}.", "effects": {"moneyLocal": -700, "stats": {"happiness": 2}}}, {"chance": 1, "text": "Es regnet. Der Zettel ist jetzt ein Aquarell.", "effects": {"legalWrong": "delle", "stats": {"happiness": 1}}}]}, {"label": "Leise wegfahren", "outcomes": [{"chance": 1, "text": "Niemand hat etwas gesehen. Glaubst du.", "effects": {"legalWrong": "delle", "stats": {"happiness": -2}}}]}]},
-    {"id": "recht_sofa", "title": "Wie neu, kaum benutzt", "text": "Du verkaufst dein altes Sofa im Internet. Es hat einen Fleck, eine kaputte Feder und eine Vergangenheit.", "emoji": "🛋️", "conditions": {"minAge": 18, "flagsNone": ["inHaft"]}, "weight": 1.2, "cooldown": 12, "choices": [{"label": "Alles ehrlich in die Anzeige schreiben", "outcomes": [{"chance": 1, "text": "Jemand sucht genau so ein Sofa. Für ein Theaterstück.", "effects": {"moneyLocal": 80, "stats": {"happiness": 4}}}]}, {"label": "„Wie neu“ schreiben", "outcomes": [{"chance": 1, "text": "{€350} auf die Hand. Der Käufer trägt es fröhlich davon.", "effects": {"moneyLocal": 350, "legalWrong": "sofa"}}]}, {"label": "Das Sofa behalten", "outcomes": [{"chance": 1, "text": "Du setzt dich. Die Feder begrüßt dich wie immer.", "effects": {"stats": {"happiness": 2}}}]}]}
-  ]
+ "version": 1,
+ "events": [
+  {
+   "id": "recht_ueberstunden",
+   "title": "Die Stechuhr lügt",
+   "text": "Du rechnest nach: Über 300 Überstunden im letzten Jahr. Auf dem Gehaltszettel von {firma} steht davon keine einzige.",
+   "emoji": "⏱️",
+   "conditions": {"minAge":20,"maxAge":64,"hasJob":true,"flagsNone":["inHaft"],"jobYears":{"min":1}},
+   "weight": 2.5,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Alles auflisten und die Mails sichern","outcomes":[{"chance":1,"text":"Eine Tabelle mit 14 Spalten. Du bist fast stolz darauf.","effects":{"legalCase":{"kind":"ueberstunden","secured":true}}}]},
+    {"label":"Direkt mit der Chefetage reden","outcomes":[{"chance":2,"text":"„Ein Versehen.“ Ein Teil wird nachgezahlt.","effects":{"moneyLocal":1200,"stats":{"happiness":3}}},{"chance":3,"text":"Man dankt dir für dein Engagement. Mit einem Obstkorb.","effects":{"legalCase":"ueberstunden","jobPerformance":-4,"stats":{"happiness":-4}}}]},
+    {"label":"Ab jetzt pünktlich gehen","outcomes":[{"chance":1,"text":"Um 17 Uhr fällt dir der Stift aus der Hand. Die alten Stunden bleiben offen.","effects":{"legalCase":"ueberstunden","jobPerformance":-3,"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "recht_schikane",
+   "title": "Montag, 9 Uhr, Bühne frei",
+   "text": "Seit Monaten nimmt dich jemand aus der Chefetage in jeder Besprechung vor allen auseinander. Heute ging es um deine Schriftart.",
+   "emoji": "🌩️",
+   "conditions": {"minAge":20,"maxAge":64,"hasJob":true,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Protokoll führen, mit Datum und Zeugen","outcomes":[{"chance":1,"text":"Nach vier Wochen ist das Heft voll. Schön ist das nicht, aber nützlich.","effects":{"legalCase":{"kind":"schikane","secured":true},"stats":{"happiness":-3}}}]},
+    {"label":"In der Besprechung kontern","outcomes":[{"chance":1,"text":"Der Raum lacht, diesmal mit dir. Seitdem ist Ruhe.","effects":{"stats":{"happiness":7}}},{"chance":1,"text":"Der Raum schweigt. Es wird schlimmer.","effects":{"legalCase":"schikane","jobPerformance":-6,"stats":{"happiness":-7}}}]},
+    {"label":"Runterschlucken","outcomes":[{"chance":1,"text":"Du schläfst schlecht, immer sonntags.","effects":{"legalCase":"schikane","stats":{"happiness":-8,"health":-2}}}]}
+   ]
+  },
+  {
+   "id": "recht_ideenklau",
+   "title": "Kommt mir bekannt vor",
+   "text": "Bei {firma} wird die Idee des Jahres gefeiert. Es ist deine. Auf der Bühne steht jemand anderes.",
+   "emoji": "💡",
+   "conditions": {"minAge":20,"maxAge":64,"hasJob":true,"flagsNone":["inHaft"],"jobYears":{"min":1}},
+   "weight": 2.5,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Alte Entwürfe mit Datum heraussuchen","outcomes":[{"chance":1,"text":"Version 1 bis 23, alle von dir. Das wird noch wichtig.","effects":{"legalCase":{"kind":"ideenklau","secured":true}}}]},
+    {"label":"Aufstehen und es laut sagen","outcomes":[{"chance":1,"text":"Peinliche Stille, dann Applaus für dich. Die Beförderung ist im Gespräch.","effects":{"jobPerformance":12,"stats":{"happiness":8}}},{"chance":1,"text":"Man bittet dich, draußen Luft zu schnappen.","effects":{"legalCase":"ideenklau","jobPerformance":-6,"stats":{"happiness":-6}}}]},
+    {"label":"Mitklatschen","outcomes":[{"chance":1,"text":"Du klatschst noch, als alle schon sitzen. Sehr langsam.","effects":{"legalCase":"ideenklau","stats":{"happiness":-5}}}]}
+   ]
+  },
+  {
+   "id": "recht_leiter",
+   "title": "Die Leiter im Archiv",
+   "text": "Die Leiter wackelt seit drei Jahren. Alle wussten es, niemand hat sie repariert. Heute stehst du oben.",
+   "emoji": "🪜",
+   "conditions": {"minAge":20,"maxAge":64,"hasJob":true,"flagsNone":["inHaft"]},
+   "weight": 1.8,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Nach dem Sturz Fotos machen und zum Arzt gehen","outcomes":[{"chance":1,"text":"Rippe geprellt, alles dokumentiert. Die Leiter hat jetzt eine Aktennummer.","effects":{"legalCase":{"kind":"arbeitsunfall","secured":true},"stats":{"health":-6}}}]},
+    {"label":"Zähne zusammenbeißen und weiterarbeiten","outcomes":[{"chance":1,"text":"Am Abend kommst du nicht mehr aus dem Sessel.","effects":{"legalCase":"arbeitsunfall","stats":{"health":-9}}}]},
+    {"label":"Rechtzeitig abspringen","outcomes":[{"chance":3,"text":"Saubere Landung. Die Leiter kommt in den Müll.","effects":{"stats":{"happiness":3}}},{"chance":1,"text":"Landung auf dem Kopierer. Er druckt jetzt nur noch dich.","effects":{"legalCase":"arbeitsunfall","stats":{"health":-7,"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "recht_kaution",
+   "title": "Kratzer im Lichtschalter",
+   "text": "Beim Umzug in die nächste Wohnung behält der alte Vermieter die Kaution ein. Begründung: „Kratzer im Lichtschalter, Geruch von Leben.“",
+   "emoji": "🔑",
+   "conditions": {"minAge":19,"rents":true,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Übergabeprotokoll und Fotos heraussuchen","outcomes":[{"chance":1,"text":"Alles da, sogar der Lichtschalter. Makellos.","effects":{"legalCase":{"kind":"kaution","secured":true}}}]},
+    {"label":"Einen sehr höflichen Brief schreiben","outcomes":[{"chance":2,"text":"Drei Wochen später ist das Geld da.","effects":{"stats":{"happiness":5}}},{"chance":3,"text":"Die Antwort: „Wir bedauern.“ Mehr nicht.","effects":{"legalCase":"kaution","moneyLocal":-1500,"stats":{"happiness":-3}}}]},
+    {"label":"Abhaken","outcomes":[{"chance":1,"text":"Du hakst es ab. Mit sehr viel Druck auf dem Stift.","effects":{"legalCase":"kaution","moneyLocal":-1500,"stats":{"happiness":-4}}}]}
+   ]
+  },
+  {
+   "id": "recht_schimmel",
+   "title": "Der neue Mitbewohner",
+   "text": "Hinter deinem Schrank wächst ein schwarzer Fleck. Der Vermieter sagt, du sollst „mal richtig lüften“.",
+   "emoji": "🍄",
+   "conditions": {"minAge":19,"rents":true,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Einen Gutachter holen ({€300})","outcomes":[{"chance":1,"text":"Der Gutachter pfeift durch die Zähne. „Das ist kein Lüftungsproblem.“","effects":{"moneyLocal":-300,"legalCase":{"kind":"schimmel","secured":true}}}]},
+    {"label":"Selbst überstreichen","outcomes":[{"chance":1,"text":"Es sieht super aus. Für elf Tage.","effects":{"moneyLocal":-60,"legalCase":"schimmel","stats":{"health":-3}}}]},
+    {"label":"Dem Fleck einen Namen geben","outcomes":[{"chance":1,"text":"Er heißt jetzt Horst. Horst wächst. Du hustest.","effects":{"legalCase":"schimmel","stats":{"happiness":3,"health":-5}}}]}
+   ]
+  },
+  {
+   "id": "recht_nebenkosten",
+   "title": "Wer heizt hier den Flur?",
+   "text": "Die Nebenkostenabrechnung ist da. Du zahlst die Beleuchtung für drei Häuser und einen Aufzug. Ihr habt keinen Aufzug.",
+   "emoji": "🧮",
+   "conditions": {"minAge":19,"rents":true,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Alle Abrechnungen prüfen lassen ({€80})","outcomes":[{"chance":1,"text":"Sechs Fehler in vier Jahren, alle zufällig zu deinen Lasten.","effects":{"moneyLocal":-80,"legalCase":{"kind":"nebenkosten","secured":true}}}]},
+    {"label":"Mit den Nachbarn zusammentun","outcomes":[{"chance":1,"text":"Neun Parteien, ein Brief. Die Rechnung wird korrigiert.","effects":{"moneyLocal":300,"stats":{"happiness":5}}},{"chance":1,"text":"Alle sind empört, niemand unterschreibt.","effects":{"legalCase":"nebenkosten","stats":{"happiness":-2}}}]},
+    {"label":"Zahlen und den Aufzug suchen","outcomes":[{"chance":1,"text":"Du findest ihn nicht. Dafür einen sehr schönen Keller.","effects":{"moneyLocal":-600,"legalCase":"nebenkosten","stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "recht_phishing",
+   "title": "Ihr Konto wurde gesperrt",
+   "text": "Eine Mail von deiner Bank. Alles sieht echt aus, nur das ß ist ein griechischer Buchstabe. Du hast schon geklickt.",
+   "emoji": "🎣",
+   "conditions": {"minAge":18,"money":{"min":3000},"flagsNone":["inHaft"]},
+   "weight": 1.8,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Karte sperren und alles speichern","outcomes":[{"chance":1,"text":"{€600} sind weg, der Rest ist sicher. Und du hast jeden Klick dokumentiert.","effects":{"moneyLocal":-600,"legalCase":{"kind":"phishing","secured":true,"claim":600},"stats":{"smarts":1}}}]},
+    {"label":"Die Bank anrufen","outcomes":[{"chance":1,"text":"Warteschleife, Vivaldi, aber sie holen das Geld zurück.","effects":{"stats":{"happiness":2}}},{"chance":1,"text":"Als endlich jemand rangeht, fehlen {€1800}.","effects":{"moneyLocal":-1800,"legalCase":{"kind":"phishing","claim":1800},"stats":{"happiness":-6}}}]},
+    {"label":"Zurückschreiben und beschimpfen","outcomes":[{"chance":1,"text":"Sie antworten freundlich und buchen {€2400} ab.","effects":{"moneyLocal":-2400,"legalCase":{"kind":"phishing","claim":2400},"stats":{"happiness":-5}}}]}
+   ]
+  },
+  {
+   "id": "recht_pfusch",
+   "title": "Fließend Wasser, überall",
+   "text": "Das neue Bad ist fertig. Die Dusche geht an, wenn man das Licht einschaltet. Die Firma ist nicht mehr zu erreichen.",
+   "emoji": "🔨",
+   "conditions": {"minAge":25,"money":{"min":8000},"flagsNone":["inHaft"]},
+   "weight": 2,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Ein Gutachten machen lassen ({€400})","outcomes":[{"chance":1,"text":"19 Seiten Mängel, mit Farbfotos. Ein Meisterwerk, anders als das Bad.","effects":{"moneyLocal":-400,"legalCase":{"kind":"pfusch","secured":true}}}]},
+    {"label":"Eine andere Firma holen","outcomes":[{"chance":1,"text":"Die neue Firma lacht zehn Minuten, dann repariert sie alles für {€3500}.","effects":{"moneyLocal":-3500,"legalCase":{"kind":"pfusch","claim":3500},"stats":{"happiness":2}}}]},
+    {"label":"Im Dunkeln duschen","outcomes":[{"chance":1,"text":"Man gewöhnt sich an alles. Romantisch ist es auch.","effects":{"legalCase":"pfusch","stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "recht_klinik",
+   "title": "Das falsche Knie",
+   "text": "Du wachst nach der Operation auf. Das Knie ist frisch operiert. Es ist nur nicht das, das wehtut.",
+   "emoji": "🩺",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0.9,
+   "cooldown": 20,
+   "choices": [
+    {"label":"Die Krankenakte sofort kopieren lassen","outcomes":[{"chance":1,"text":"Auf dem OP-Plan steht ein Pfeil nach links. Und einer nach rechts.","effects":{"legalCase":{"kind":"behandlungsfehler","secured":true},"stats":{"health":-5}}}]},
+    {"label":"Mit dem Chefarzt sprechen","outcomes":[{"chance":1,"text":"Er entschuldigt sich und zahlt dir eine Entschädigung. Und die zweite OP.","effects":{"moneyLocal":3000,"stats":{"health":-3,"happiness":2}}},{"chance":2,"text":"„Jetzt haben Sie zwei gute Knie.“ Du hast eins.","effects":{"legalCase":"behandlungsfehler","stats":{"health":-6,"happiness":-4}}}]},
+    {"label":"Das Knie eben auch noch machen lassen","outcomes":[{"chance":1,"text":"Du gehst jetzt symmetrisch. Nur langsam.","effects":{"legalCase":"behandlungsfehler","stats":{"health":-7,"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "recht_fahrrad",
+   "title": "Der weiße Lieferwagen",
+   "text": "Ein Lieferwagen nimmt dir die Vorfahrt. Du liegst im Blumenbeet, der Wagen ist weg.",
+   "emoji": "🚲",
+   "conditions": {"minAge":14,"flagsNone":["inHaft"]},
+   "weight": 1.2,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Passanten nach dem Kennzeichen fragen","outcomes":[{"chance":1,"text":"Vier Leute, vier Kennzeichen. Eines davon ist bestimmt richtig.","effects":{"legalCase":{"kind":"fahrerflucht","secured":true},"stats":{"health":-6}}}]},
+    {"label":"Hinterherrennen","outcomes":[{"chance":1,"text":"An der Ampel holst du ihn ein. Der Fahrer zahlt das Rad und den Arzt.","effects":{"moneyLocal":400,"stats":{"health":-4,"happiness":5}}},{"chance":2,"text":"Mit einem Schuh kommt man nicht weit.","effects":{"legalCase":"fahrerflucht","stats":{"health":-8}}}]},
+    {"label":"Noch kurz im Beet liegen bleiben","outcomes":[{"chance":1,"text":"Die Tulpen sind weich. Der Ellenbogen nicht mehr.","effects":{"legalCase":"fahrerflucht","stats":{"health":-6,"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "recht_unterhalt",
+   "title": "Die Überweisung fehlt",
+   "text": "{name} zahlt seit Monaten nichts mehr für euer Kind. Auf den Fotos aus dem Urlaub sieht man aber drei Surfbretter.",
+   "emoji": "🍼",
+   "conditions": {"minAge":20,"youngestChild":{"min":0,"max":17},"flagsNone":["inHaft"]},
+   "weight": 6,
+   "cooldown": 14,
+   "subject": {"role":"ex","minAge":18},
+   "choices": [
+    {"label":"Alle Kontoauszüge abheften","outcomes":[{"chance":1,"text":"Neun Monate, neun leere Zeilen. Du hast sie gelb markiert.","effects":{"legalCase":{"kind":"unterhalt","secured":true},"bond":-5}}]},
+    {"label":"In Ruhe reden","outcomes":[{"chance":2,"text":"{name} hat den Job verloren und sich geschämt. Ihr findet eine Lösung.","effects":{"moneyLocal":1200,"bond":8,"stats":{"happiness":3}}},{"chance":2,"text":"„Die Surfbretter sind geliehen.“","effects":{"legalCase":"unterhalt","bond":-8,"stats":{"happiness":-4}}}]},
+    {"label":"Es allein schaffen","outcomes":[{"chance":1,"text":"Du schaffst es. Müde, aber du schaffst es.","effects":{"legalCase":"unterhalt","moneyLocal":-1500,"stats":{"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "recht_testament",
+   "title": "Der Dackel erbt alles",
+   "text": "Dein Großonkel hatte dir sein Haus versprochen. Im Testament steht jetzt sein Dackel. Verwaltet wird das Haus von jemandem, den in der Familie niemand kennt.",
+   "emoji": "🐕",
+   "conditions": {"minAge":25,"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "cooldown": 40,
+   "choices": [
+    {"label":"Den alten Brief mit dem Versprechen suchen","outcomes":[{"chance":1,"text":"Er liegt im Fotoalbum. Mit Datum, Unterschrift und Kaffeefleck.","effects":{"legalCase":{"kind":"testament","secured":true}}}]},
+    {"label":"Den Dackel besuchen","outcomes":[{"chance":1,"text":"Er freut sich sehr. Er kann aber nichts unterschreiben.","effects":{"legalCase":"testament","stats":{"happiness":4}}}]},
+    {"label":"Dem Dackel das Haus gönnen","outcomes":[{"chance":1,"text":"Er war immer nett zu dir. Du schläfst gut.","effects":{"stats":{"happiness":3}}},{"chance":1,"text":"Drei Wochen später steht das Haus im Internet zum Verkauf. Der Dackel ist nicht auf den Fotos.","effects":{"legalCase":"testament","stats":{"happiness":-5}}}]}
+   ]
+  },
+  {
+   "id": "recht_schwan",
+   "title": "Die Sache mit dem Schwan",
+   "text": "Im Netz behauptet jemand, du hättest einen Schwan geohrfeigt. 40.000 Menschen haben es schon geteilt. Du warst noch nie an diesem See.",
+   "emoji": "🦢",
+   "conditions": {"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 1.2,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Jeden Beitrag mit Datum speichern","outcomes":[{"chance":1,"text":"312 Screenshots. Du kennst jetzt jede Beleidigung mit Federn.","effects":{"legalCase":{"kind":"verleumdung","secured":true},"stats":{"happiness":-4}}}]},
+    {"label":"Ein Video mit einem Schwan drehen","outcomes":[{"chance":1,"text":"Der Schwan legt den Kopf auf deine Schulter. Das Netz entschuldigt sich.","effects":{"stats":{"happiness":9}}},{"chance":1,"text":"Der Schwan ohrfeigt dich. Jetzt gibt es ein zweites Video.","effects":{"legalCase":"verleumdung","stats":{"happiness":-6,"health":-2}}}]},
+    {"label":"Eine Woche ohne Handy","outcomes":[{"chance":1,"text":"Sieben ruhige Tage. Danach reden alle über einen anderen Vogel.","effects":{"legalCase":"verleumdung","stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "recht_werbung",
+   "title": "Du bist auf einem Bus",
+   "text": "Ein Bus fährt vorbei. Darauf dein Gesicht, zwei Meter hoch, als Werbung für Fußpilzcreme. Gefragt hat dich niemand.",
+   "emoji": "🚌",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 1.2,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Den Bus fotografieren, von allen Seiten","outcomes":[{"chance":1,"text":"Der Fahrer hält extra an. Er erkennt dich.","effects":{"legalCase":{"kind":"werbegesicht","secured":true}}}]},
+    {"label":"Bei der Firma anrufen und Geld verlangen","outcomes":[{"chance":1,"text":"Sie zahlen sofort und fragen, ob du auch für Hornhaut zu haben bist.","effects":{"moneyLocal":1800,"stats":{"happiness":4}}},{"chance":2,"text":"„Seien Sie doch froh über die Reichweite.“","effects":{"legalCase":"werbegesicht","stats":{"happiness":-3}}}]},
+    {"label":"Mit dem Bus zur Arbeit fahren","outcomes":[{"chance":1,"text":"Du steigst aus dir selbst aus. Applaus an der Haltestelle.","effects":{"legalCase":"werbegesicht","stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "recht_reitstall",
+   "title": "Post vom Finanzamt",
+   "text": "Laut Finanzamt besitzt du einen Reitstall mit zwölf Angestellten. Du sollst {€2800} nachzahlen. Du hast eine Katzenallergie und kein Pferd.",
+   "emoji": "🐴",
+   "conditions": {"minAge":20,"money":{"min":1000},"flagsNone":["inHaft"]},
+   "weight": 1.2,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Einspruch einlegen, mit allen Belegen","outcomes":[{"chance":1,"text":"Drei Ordner. Auf dem letzten steht „Beweis, dass ich kein Pferd habe“.","effects":{"moneyLocal":-2800,"legalCase":{"kind":"bescheid","secured":true,"claim":2800}}}]},
+    {"label":"Dort anrufen","outcomes":[{"chance":1,"text":"Nach 90 Minuten: „Ach, Sie sind das gar nicht.“ Erledigt.","effects":{"stats":{"happiness":4}}},{"chance":1,"text":"„Und wie heißen die Pferde?“ Das Gespräch läuft nicht gut.","effects":{"moneyLocal":-2800,"legalCase":{"kind":"bescheid","claim":2800},"stats":{"happiness":-5}}}]},
+    {"label":"Zahlen und nach den Pferden fragen","outcomes":[{"chance":1,"text":"Du bekommst eine Steuernummer für den Stall. Pferde sind nicht dabei.","effects":{"moneyLocal":-2800,"legalCase":{"kind":"bescheid","claim":2800},"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "recht_schlagloch",
+   "title": "Das Schlagloch",
+   "text": "Das Schlagloch vor deiner Tür ist seit Jahren bekannt. Heute hat es dein Vorderrad behalten.",
+   "emoji": "🕳️",
+   "conditions": {"minAge":18,"flagsAny":["fuehrerschein"],"flagsNone":["inHaft"]},
+   "weight": 1.2,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Das Loch ausmessen und fotografieren","outcomes":[{"chance":1,"text":"41 Zentimeter tief. Unten liegt noch ein anderes Rad.","effects":{"moneyLocal":-900,"legalCase":{"kind":"schlagloch","secured":true}}}]},
+    {"label":"Blumen hineinpflanzen","outcomes":[{"chance":1,"text":"Am nächsten Tag ist es repariert. Zu Rasen im Loch hat die Stadt klare Regeln.","effects":{"moneyLocal":-900,"stats":{"happiness":6}}},{"chance":1,"text":"Die Stadt lobt das neue Beet. Das Loch bleibt.","effects":{"moneyLocal":-900,"legalCase":"schlagloch","stats":{"happiness":3}}}]},
+    {"label":"Das Rad ersetzen und außen herum fahren","outcomes":[{"chance":1,"text":"Außen herum ist noch eins.","effects":{"moneyLocal":-1300,"legalCase":"schlagloch","stats":{"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "recht_delle",
+   "title": "Ein leises Knirschen",
+   "text": "Beim Ausparken knirscht es. Am Auto nebenan ist jetzt eine Delle. Niemand schaut.",
+   "emoji": "🚗",
+   "conditions": {"minAge":18,"flagsAny":["fuehrerschein"],"flagsNone":["inHaft"]},
+   "weight": 1.2,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Warten und den Schaden regeln ({€600})","outcomes":[{"chance":1,"text":"Nach 40 Minuten kommt jemand mit Eis zurück. Ihr trinkt noch einen Kaffee.","effects":{"moneyLocal":-600,"stats":{"happiness":3}}}]},
+    {"label":"Einen Zettel hinter den Scheibenwischer klemmen","outcomes":[{"chance":1,"text":"Es kommt eine freundliche Rechnung über {€700}.","effects":{"moneyLocal":-700,"stats":{"happiness":2}}},{"chance":1,"text":"Es regnet. Der Zettel ist jetzt ein Aquarell.","effects":{"legalWrong":"delle","stats":{"happiness":1}}}]},
+    {"label":"Leise wegfahren","outcomes":[{"chance":1,"text":"Niemand hat etwas gesehen. Glaubst du.","effects":{"legalWrong":"delle","stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "recht_sofa",
+   "title": "Wie neu, kaum benutzt",
+   "text": "Du verkaufst dein altes Sofa im Internet. Es hat einen Fleck, eine kaputte Feder und eine Vergangenheit.",
+   "emoji": "🛋️",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 1.2,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Alles ehrlich in die Anzeige schreiben","outcomes":[{"chance":1,"text":"Jemand sucht genau so ein Sofa. Für ein Theaterstück.","effects":{"moneyLocal":80,"stats":{"happiness":4}}}]},
+    {"label":"„Wie neu“ schreiben","outcomes":[{"chance":1,"text":"{€350} auf die Hand. Der Käufer trägt es fröhlich davon.","effects":{"moneyLocal":350,"legalWrong":"sofa"}}]},
+    {"label":"Das Sofa behalten","outcomes":[{"chance":1,"text":"Du setzt dich. Die Feder begrüßt dich wie immer.","effects":{"stats":{"happiness":2}}}]}
+   ]
+  }
+ ]
 }

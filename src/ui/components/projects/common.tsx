@@ -1,3 +1,4 @@
+/* Gemeinsame Bausteine der Projekt-Ansichten. */
 import type { ReactNode } from 'react';
 import { numberLocale, tr } from '../../../i18n';
 
@@ -67,10 +68,6 @@ export function Choice<T extends string>({ value, options, onPick, label }: { va
       </div>
     </div>
   );
-}
-
-export function signedMoney(n: number, fmt: (n: number) => string): string {
-  return `${n > 0 ? '+' : n < 0 ? '−' : '±'}${fmt(Math.abs(n))}`;
 }
 
 export function fmtInt(n: number): string {

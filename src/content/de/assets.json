@@ -2,353 +2,43 @@
  "version": 1,
  "note": "Preise in deutschen Euro, werden regional umgerechnet. Renditen real (nach Inflation) pro Jahr: mean + beta * (Markt - Marktschnitt) + idio * Zufall. Firmen und Coins sind erfunden. Erklärung in src/life/market.ts.",
  "cars": [
-  {
-   "id": "gebraucht",
-   "name": "Gebrauchtwagen",
-   "emoji": "🚙",
-   "price": 6000,
-   "upkeep": 2200,
-   "happiness": 3,
-   "depreciation": 0.1
-  },
-  {
-   "id": "kleinwagen",
-   "name": "Kleinwagen",
-   "emoji": "🚗",
-   "price": 18000,
-   "upkeep": 2400,
-   "happiness": 4,
-   "depreciation": 0.15
-  },
-  {
-   "id": "kompakt",
-   "name": "Kompaktwagen",
-   "emoji": "🚗",
-   "price": 30000,
-   "upkeep": 3000,
-   "happiness": 5,
-   "depreciation": 0.15
-  },
-  {
-   "id": "elektro",
-   "name": "Elektroauto",
-   "emoji": "🔋",
-   "price": 40000,
-   "upkeep": 1800,
-   "happiness": 6,
-   "depreciation": 0.17
-  },
-  {
-   "id": "suv",
-   "name": "SUV",
-   "emoji": "🚙",
-   "price": 50000,
-   "upkeep": 4200,
-   "happiness": 6,
-   "depreciation": 0.16
-  },
-  {
-   "id": "oberklasse",
-   "name": "Oberklasse-Limousine",
-   "emoji": "🚘",
-   "price": 90000,
-   "upkeep": 6500,
-   "happiness": 8,
-   "looks": 2,
-   "depreciation": 0.18
-  },
-  {
-   "id": "sportwagen",
-   "name": "Sportwagen",
-   "emoji": "🏎️",
-   "price": 160000,
-   "upkeep": 10000,
-   "happiness": 10,
-   "looks": 4,
-   "depreciation": 0.12
-  }
+  {"id":"gebraucht","name":"Gebrauchtwagen","emoji":"🚙","price":6000,"upkeep":2200,"happiness":3,"depreciation":0.1},
+  {"id":"kleinwagen","name":"Kleinwagen","emoji":"🚗","price":18000,"upkeep":2400,"happiness":4,"depreciation":0.15},
+  {"id":"kompakt","name":"Kompaktwagen","emoji":"🚗","price":30000,"upkeep":3000,"happiness":5,"depreciation":0.15},
+  {"id":"elektro","name":"Elektroauto","emoji":"🔋","price":40000,"upkeep":1800,"happiness":6,"depreciation":0.17},
+  {"id":"suv","name":"SUV","emoji":"🚙","price":50000,"upkeep":4200,"happiness":6,"depreciation":0.16},
+  {"id":"oberklasse","name":"Oberklasse-Limousine","emoji":"🚘","price":90000,"upkeep":6500,"happiness":8,"looks":2,"depreciation":0.18},
+  {"id":"sportwagen","name":"Sportwagen","emoji":"🏎️","price":160000,"upkeep":10000,"happiness":10,"looks":4,"depreciation":0.12}
  ],
  "homes": [
-  {
-   "id": "wohnung_klein",
-   "name": "Eigentumswohnung (2 Zimmer)",
-   "emoji": "🏢",
-   "price": 240000,
-   "rentSaved": 9000,
-   "upkeep": 2500
-  },
-  {
-   "id": "wohnung_gross",
-   "name": "Eigentumswohnung (4 Zimmer)",
-   "emoji": "🏢",
-   "price": 420000,
-   "rentSaved": 15000,
-   "upkeep": 4000
-  },
-  {
-   "id": "reihenhaus",
-   "name": "Reihenhaus",
-   "emoji": "🏘️",
-   "price": 450000,
-   "rentSaved": 16000,
-   "upkeep": 4500
-  },
-  {
-   "id": "haus",
-   "name": "Einfamilienhaus",
-   "emoji": "🏡",
-   "price": 650000,
-   "rentSaved": 20000,
-   "upkeep": 6500
-  },
-  {
-   "id": "villa",
-   "name": "Villa",
-   "emoji": "🏰",
-   "price": 2200000,
-   "rentSaved": 45000,
-   "upkeep": 25000,
-   "happiness": 6
-  },
-  {
-   "id": "ferienhaus",
-   "name": "Ferienhaus an der See",
-   "emoji": "🏖️",
-   "price": 380000,
-   "rentSaved": 0,
-   "rentIncome": 9000,
-   "upkeep": 5000,
-   "happiness": 4
-  },
-  {
-   "id": "hausboot",
-   "name": "Hausboot im Hafen",
-   "emoji": "⛵",
-   "price": 290000,
-   "rentSaved": 10000,
-   "upkeep": 7000,
-   "happiness": 5,
-   "special": true
-  },
-  {
-   "id": "leuchtturm",
-   "name": "Alter Leuchtturm",
-   "emoji": "🗼",
-   "price": 780000,
-   "rentSaved": 0,
-   "rentIncome": 30000,
-   "upkeep": 16000,
-   "happiness": 7,
-   "special": true
-  },
-  {
-   "id": "muehle",
-   "name": "Wassermühle am Bach",
-   "emoji": "🌊",
-   "price": 520000,
-   "rentSaved": 17000,
-   "upkeep": 9000,
-   "happiness": 6,
-   "special": true
-  },
-  {
-   "id": "kapelle",
-   "name": "Umgebaute Kapelle",
-   "emoji": "⛪",
-   "price": 640000,
-   "rentSaved": 20000,
-   "upkeep": 10000,
-   "happiness": 6,
-   "special": true
-  },
-  {
-   "id": "bunker",
-   "name": "Wohnung im Hochbunker",
-   "emoji": "🧱",
-   "price": 560000,
-   "rentSaved": 19000,
-   "upkeep": 5000,
-   "happiness": 3,
-   "special": true
-  },
-  {
-   "id": "burg",
-   "name": "Burg mit Turm und Graben",
-   "emoji": "🏯",
-   "price": 3800000,
-   "rentSaved": 0,
-   "rentIncome": 110000,
-   "upkeep": 90000,
-   "happiness": 9,
-   "special": true
-  }
+  {"id":"wohnung_klein","name":"Eigentumswohnung (2 Zimmer)","emoji":"🏢","price":240000,"rentSaved":9000,"upkeep":2500},
+  {"id":"wohnung_gross","name":"Eigentumswohnung (4 Zimmer)","emoji":"🏢","price":420000,"rentSaved":15000,"upkeep":4000},
+  {"id":"reihenhaus","name":"Reihenhaus","emoji":"🏘️","price":450000,"rentSaved":16000,"upkeep":4500},
+  {"id":"haus","name":"Einfamilienhaus","emoji":"🏡","price":650000,"rentSaved":20000,"upkeep":6500},
+  {"id":"villa","name":"Villa","emoji":"🏰","price":2200000,"rentSaved":45000,"upkeep":25000,"happiness":6},
+  {"id":"ferienhaus","name":"Ferienhaus an der See","emoji":"🏖️","price":380000,"rentSaved":0,"rentIncome":9000,"upkeep":5000,"happiness":4},
+  {"id":"hausboot","name":"Hausboot im Hafen","emoji":"⛵","price":290000,"rentSaved":10000,"upkeep":7000,"happiness":5,"special":true},
+  {"id":"leuchtturm","name":"Alter Leuchtturm","emoji":"🗼","price":780000,"rentSaved":0,"rentIncome":30000,"upkeep":16000,"happiness":7,"special":true},
+  {"id":"muehle","name":"Wassermühle am Bach","emoji":"🌊","price":520000,"rentSaved":17000,"upkeep":9000,"happiness":6,"special":true},
+  {"id":"kapelle","name":"Umgebaute Kapelle","emoji":"⛪","price":640000,"rentSaved":20000,"upkeep":10000,"happiness":6,"special":true},
+  {"id":"bunker","name":"Wohnung im Hochbunker","emoji":"🧱","price":560000,"rentSaved":19000,"upkeep":5000,"happiness":3,"special":true},
+  {"id":"burg","name":"Burg mit Turm und Graben","emoji":"🏯","price":3800000,"rentSaved":0,"rentIncome":110000,"upkeep":90000,"happiness":9,"special":true}
  ],
  "investments": [
-  {
-   "id": "tagesgeld",
-   "name": "Tagesgeld",
-   "emoji": "🏦",
-   "kind": "cash",
-   "mean": -0.005,
-   "beta": 0,
-   "idio": 0.01,
-   "buyFee": 0,
-   "desc": "Sicher und jederzeit verfügbar. Die Inflation frisst die Zinsen meist auf."
-  },
-  {
-   "id": "anleihen",
-   "name": "Staatsanleihen",
-   "emoji": "📜",
-   "kind": "bond",
-   "mean": 0.01,
-   "beta": -0.08,
-   "idio": 0.05,
-   "buyFee": 0.002,
-   "desc": "Wenig Schwankung. Steigen oft, wenn Aktien fallen."
-  },
-  {
-   "id": "etf",
-   "name": "Welt-ETF",
-   "emoji": "🌍",
-   "kind": "fund",
-   "mean": 0.045,
-   "beta": 1,
-   "idio": 0.03,
-   "buyFee": 0.002,
-   "desc": "Tausende Firmen weltweit in einem Topf. Der Klassiker für langfristiges Sparen."
-  },
-  {
-   "id": "etf_em",
-   "name": "Schwellenländer-ETF",
-   "emoji": "🌏",
-   "kind": "fund",
-   "mean": 0.05,
-   "beta": 1.25,
-   "idio": 0.1,
-   "buyFee": 0.003,
-   "desc": "Mehr Wachstum, mehr Achterbahn."
-  },
-  {
-   "id": "gold",
-   "name": "Gold",
-   "emoji": "🥇",
-   "kind": "gold",
-   "mean": 0.008,
-   "beta": -0.25,
-   "idio": 0.14,
-   "buyFee": 0.02,
-   "desc": "Krisenwährung. Bringt keine Zinsen, glänzt aber im Crash."
-  },
-  {
-   "id": "nordwind",
-   "name": "Nordwind Energie",
-   "emoji": "🌬️",
-   "kind": "stock",
-   "sector": "Energie",
-   "mean": 0.04,
-   "beta": 0.7,
-   "idio": 0.24,
-   "buyFee": 0.01,
-   "desc": "Windparks an der Küste. Solide, aber abhängig von der Politik."
-  },
-  {
-   "id": "pixelfabrik",
-   "name": "Pixelfabrik",
-   "emoji": "🎮",
-   "kind": "stock",
-   "sector": "Spiele",
-   "mean": 0.05,
-   "beta": 1.3,
-   "idio": 0.4,
-   "buyFee": 0.01,
-   "desc": "Spielestudio mit einem Welthit. Der nächste muss erst noch kommen."
-  },
-  {
-   "id": "medivita",
-   "name": "Medivita",
-   "emoji": "💊",
-   "kind": "stock",
-   "sector": "Pharma",
-   "mean": 0.045,
-   "beta": 0.6,
-   "idio": 0.3,
-   "buyFee": 0.01,
-   "desc": "Forscht an neuen Medikamenten. Eine Zulassung kann alles ändern."
-  },
-  {
-   "id": "kugelblitz",
-   "name": "Kugelblitz Motoren",
-   "emoji": "🚗",
-   "kind": "stock",
-   "sector": "Autos",
-   "mean": 0.03,
-   "beta": 1.2,
-   "idio": 0.28,
-   "buyFee": 0.01,
-   "desc": "Traditioneller Autobauer im Umbruch."
-  },
-  {
-   "id": "brotzeit",
-   "name": "Brotzeit AG",
-   "emoji": "🥨",
-   "kind": "stock",
-   "sector": "Lebensmittel",
-   "mean": 0.035,
-   "beta": 0.5,
-   "idio": 0.15,
-   "buyFee": 0.01,
-   "desc": "Backwaren in jedem Supermarkt. Langweilig, aber stabil."
-  },
-  {
-   "id": "quantenwerk",
-   "name": "Quantenwerk",
-   "emoji": "🧮",
-   "kind": "stock",
-   "sector": "Technik",
-   "mean": 0.06,
-   "beta": 1.6,
-   "idio": 0.5,
-   "buyFee": 0.01,
-   "desc": "Baut Quantencomputer. Entweder die Zukunft oder ein teurer Traum."
-  },
-  {
-   "id": "hafenbank",
-   "name": "Hafenstadt Bank",
-   "emoji": "⚓",
-   "kind": "stock",
-   "sector": "Banken",
-   "mean": 0.035,
-   "beta": 1.5,
-   "idio": 0.25,
-   "buyFee": 0.01,
-   "desc": "Verdient gut in guten Zeiten, leidet in Krisen doppelt."
-  },
-  {
-   "id": "krypto",
-   "name": "Bytecoin",
-   "emoji": "🪙",
-   "kind": "crypto",
-   "mean": 0.02,
-   "beta": 1.8,
-   "idio": 0.6,
-   "buyFee": 0.015,
-   "desc": "Die bekannteste Kryptowährung im Spiel. Wilde Ausschläge in beide Richtungen."
-  },
-  {
-   "id": "memecoin",
-   "name": "Froschmünze",
-   "emoji": "🐸",
-   "kind": "crypto",
-   "mean": -0.25,
-   "beta": 2.2,
-   "idio": 0.9,
-   "buyFee": 0.03,
-   "desc": "Ein Internet-Witz als Coin. Meist wertlos, selten absurd viel wert."
-  }
+  {"id":"tagesgeld","name":"Tagesgeld","emoji":"🏦","kind":"cash","mean":-0.005,"beta":0,"idio":0.01,"buyFee":0,"desc":"Sicher und jederzeit verfügbar. Die Inflation frisst die Zinsen meist auf."},
+  {"id":"anleihen","name":"Staatsanleihen","emoji":"📜","kind":"bond","mean":0.01,"beta":-0.08,"idio":0.05,"buyFee":0.002,"desc":"Wenig Schwankung. Steigen oft, wenn Aktien fallen."},
+  {"id":"etf","name":"Welt-ETF","emoji":"🌍","kind":"fund","mean":0.045,"beta":1,"idio":0.03,"buyFee":0.002,"desc":"Tausende Firmen weltweit in einem Topf. Der Klassiker für langfristiges Sparen."},
+  {"id":"etf_em","name":"Schwellenländer-ETF","emoji":"🌏","kind":"fund","mean":0.05,"beta":1.25,"idio":0.1,"buyFee":0.003,"desc":"Mehr Wachstum, mehr Achterbahn."},
+  {"id":"gold","name":"Gold","emoji":"🥇","kind":"gold","mean":0.008,"beta":-0.25,"idio":0.14,"buyFee":0.02,"desc":"Krisenwährung. Bringt keine Zinsen, glänzt aber im Crash."},
+  {"id":"nordwind","name":"Nordwind Energie","emoji":"🌬️","kind":"stock","sector":"Energie","mean":0.04,"beta":0.7,"idio":0.24,"buyFee":0.01,"desc":"Windparks an der Küste. Solide, aber abhängig von der Politik."},
+  {"id":"pixelfabrik","name":"Pixelfabrik","emoji":"🎮","kind":"stock","sector":"Spiele","mean":0.05,"beta":1.3,"idio":0.4,"buyFee":0.01,"desc":"Spielestudio mit einem Welthit. Der nächste muss erst noch kommen."},
+  {"id":"medivita","name":"Medivita","emoji":"💊","kind":"stock","sector":"Pharma","mean":0.045,"beta":0.6,"idio":0.3,"buyFee":0.01,"desc":"Forscht an neuen Medikamenten. Eine Zulassung kann alles ändern."},
+  {"id":"kugelblitz","name":"Kugelblitz Motoren","emoji":"🚗","kind":"stock","sector":"Autos","mean":0.03,"beta":1.2,"idio":0.28,"buyFee":0.01,"desc":"Traditioneller Autobauer im Umbruch."},
+  {"id":"brotzeit","name":"Brotzeit AG","emoji":"🥨","kind":"stock","sector":"Lebensmittel","mean":0.035,"beta":0.5,"idio":0.15,"buyFee":0.01,"desc":"Backwaren in jedem Supermarkt. Langweilig, aber stabil."},
+  {"id":"quantenwerk","name":"Quantenwerk","emoji":"🧮","kind":"stock","sector":"Technik","mean":0.06,"beta":1.6,"idio":0.5,"buyFee":0.01,"desc":"Baut Quantencomputer. Entweder die Zukunft oder ein teurer Traum."},
+  {"id":"hafenbank","name":"Hafenstadt Bank","emoji":"⚓","kind":"stock","sector":"Banken","mean":0.035,"beta":1.5,"idio":0.25,"buyFee":0.01,"desc":"Verdient gut in guten Zeiten, leidet in Krisen doppelt."},
+  {"id":"krypto","name":"Bytecoin","emoji":"🪙","kind":"crypto","mean":0.02,"beta":1.8,"idio":0.6,"buyFee":0.015,"desc":"Die bekannteste Kryptowährung im Spiel. Wilde Ausschläge in beide Richtungen."},
+  {"id":"memecoin","name":"Froschmünze","emoji":"🐸","kind":"crypto","mean":-0.25,"beta":2.2,"idio":0.9,"buyFee":0.03,"desc":"Ein Internet-Witz als Coin. Meist wertlos, selten absurd viel wert."}
  ],
- "mortgage": {
-  "downPayment": 0.2,
-  "rate": 0.037,
-  "years": 25
- }
+ "mortgage": {"downPayment":0.2,"rate":0.037,"years":25}
 }

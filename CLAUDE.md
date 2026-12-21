@@ -40,13 +40,14 @@ TEXT
 - `src/core` Spielkern (Zustand, Zufall mit Seed, Ereignisse), `src/life` alle Systeme, `src/world` Länder und Preise, `src/meta` Erfolge, `src/ui` Oberfläche, `src/app` Speichern und `useGame`, `src/sim` Bots für die Balance.
 - `src/content/de` Inhalte, `src/content/world` Länderdaten. Die `en`-Ordner ändert nur `./bl`.
 - Systeme kennen sich nicht direkt, sie melden sich in `src/life/hooks.ts` an (Kosten, Vermögen, Umzug, Jahreslauf, Bekanntheit …).
-- Neues System: eigene Datei in `src/life`, Zeile in `src/life/index.ts`, Zustand optional in `state.extra.life.<name>`.
+- Neues System: Datei in `src/life` mit einem Satz Zweck im Kopfkommentar, Zeile in `src/life/index.ts`, optionales Feld in `LifeData` (`src/life/types.ts`), Kosten zusätzlich in `lineInfo` (`FinanceCard.tsx`), ein Absatz im passenden `docs/`.
 
 ## Vorher lesen, je nach Thema
 | Thema | Datei |
 | --- | --- |
 | Ereignisse, Ketten, Szenen, Bedingungen, Effekte, Platzhalter | `docs/ereignisse.md` |
-| Geld, Börse, Firma, Wohnen, Autos, Berater, Erbe, Dynastie | `docs/geld.md` |
+| Geld, Börse, Firma, Wohnen, Autos, Berater | `docs/geld.md` |
+| Menschen, Erbe, Dynastie, Sorgerecht, Haustiere, Reisen, Lebensziele | `docs/familie.md` |
 | Jobs, Hobbys, Sport, Militär, Politik, Ruhm | `docs/karriere.md` |
 | Akte (Klagen, Anzeigen), Kriminalität, Haft | `docs/recht.md` |
 | Projekte (Zoo, Casino, Film …) | `docs/projekte.md` |

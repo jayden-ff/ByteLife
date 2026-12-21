@@ -300,8 +300,6 @@ export function sendToPrison(s: GameState, years: number, info?: { crimeId?: str
   imprison(s, years);
 }
 
-export const LIFE_EFFECT_KEYS = Object.keys(lifeEffectHandlers({} as LifeContent));
-export const LIFE_CONDITION_KEYS = Object.keys(lifeConditionHandlers({} as LifeContent));
 /** Wie oben, aber mit den später registrierten Schlüsseln (sport, militaer …). */
 export const lifeEffectKeys = () => Object.keys(lifeEffectHandlers({} as LifeContent));
 export const lifeConditionKeys = () => Object.keys(lifeConditionHandlers({} as LifeContent));

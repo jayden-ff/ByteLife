@@ -1,3 +1,4 @@
+/* Sammelstelle aller Lebensmodule. Neue Module hier eintragen, sonst werden ihre Anmeldungen nicht geladen. */
 export * from './types';
 export * from './life';
 export * from './career';
@@ -10,6 +11,10 @@ export * from './justice';
 export * from './prison';
 export * from './law';
 export * from './weltlage';
+export * from './reisen';
+export * from './ziele';
+export * from './haustiere';
+export * from './familie';
 export * from './casino';
 export * from './hobbies';
 export * from './advisors';

@@ -145,12 +145,6 @@ export function assetReturn(inv: InvestmentDef, r: number, rng: Rng): number {
   return Math.max(-0.95, x);
 }
 
-/** Wertentwicklung einer Immobilie im Jahr (real). */
-export function homeReturn(state: GameState, rng: Rng): number {
-  const r = peekMarket(state)?.lastMarket ?? MARKET_MEAN;
-  return 0.008 + 0.25 * (r - MARKET_MEAN) + 0.04 * gauss(rng);
-}
-
 // ---------------------------------------------------------------------------
 // Wahrscheinlichkeiten zum Anzeigen (verständlich statt nerdig)
 

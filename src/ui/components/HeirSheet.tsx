@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { GameState } from '../../core';
-import { estatePlan, formatMoney, heirOptions, inheritanceRule, type Will } from '../../life';
+import { estatePlan, formatMoney, heirOptions, inheritanceRule, life, personById, willFor, type Will } from '../../life';
 import { getCountry } from '../../world';
 import { world } from '../../life';
 import { tr } from '../../i18n';
@@ -9,15 +9,16 @@ import { List } from './List';
 import { PersonFace } from './PersonFace';
 
 /**
- * Nach dem Tod: Kind auswählen, Testament festlegen, Erbe in der Vorschau sehen, dann als Kind weiterspielen.
+ * Nach dem Tod: Kind auswählen, Erbe nach Testament oder Gesetz in der Vorschau sehen, dann als Kind weiterspielen.
  * Alle Zahlen kommen aus estatePlan(), die Oberfläche rechnet nichts selbst.
  */
 export function HeirSheet({ state, onContinue, onClose }: { state: GameState; onContinue: (heirId: string, will: Will) => void; onClose: () => void }) {
   const heirs = heirOptions(state);
   const [heirId, setHeirId] = useState(heirs[0]?.person.id ?? '');
-  const [will, setWill] = useState<Will>('gerecht');
   if (!heirs.length) return null;
+  const will = willFor(state, heirId);
   const plan = estatePlan(state, heirId, will);
+  const testament = life(state).testament;
   const heir = heirs.find((h) => h.person.id === heirId)!;
   const money = (v: number) => formatMoney(v, state);
   const country = getCountry(world.countryId(state));
@@ -48,11 +49,15 @@ export function HeirSheet({ state, onContinue, onClose }: { state: GameState; on
         {heirs.length > 1 && (
           <>
             <h3 className="summary-subtitle">{tr`📜 Testament`}</h3>
-            <div className="segmented" role="tablist">
-              <button type="button" role="tab" aria-selected={will === 'gerecht'} className={will === 'gerecht' ? 'is-active' : ''} onClick={() => setWill('gerecht')}>{tr`⚖️ Gerecht teilen`}</button>
-              <button type="button" role="tab" aria-selected={will === 'alleinerbe'} className={will === 'alleinerbe' ? 'is-active' : ''} onClick={() => setWill('alleinerbe')}>{tr`👑 Alles an`} {heir.person.firstName}</button>
-            </div>
-            <p className="muted small">{will === 'gerecht' ? tr`Alle Kinder bekommen gleich viel. Häuser, die nicht in den Anteil passen, werden verkauft.` : tr`Geschwister bekommen nur den Pflichtteil. Das gibt Streit in der Familie.`}</p>
+            <p className="muted small">
+              {will === 'alleinerbe'
+                ? tr`Dein Testament: ${heir.person.firstName} bekommt alles, die Geschwister nur den Pflichtteil. Das gibt Streit in der Familie.`
+                : will === 'pflicht'
+                  ? tr`Dein Testament: ${personById(state, testament?.heirId)?.firstName ?? ''} bekommt alles. ${heir.person.firstName} bleibt der Pflichtteil, und ein Fall in der Akte.`
+                  : testament
+                    ? tr`Dein Testament: Alle Kinder bekommen gleich viel. Häuser, die nicht in den Anteil passen, werden verkauft.`
+                    : tr`Ohne Testament teilt das Gesetz gleich auf. Häuser, die nicht in den Anteil passen, werden verkauft.`}
+            </p>
           </>
         )}
 

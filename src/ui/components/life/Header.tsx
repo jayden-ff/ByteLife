@@ -1,3 +1,4 @@
+/* Kopf der Hauptansicht: Gesicht, Name, Pegel der Werte und Geld. */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { STAT_KEYS, type GameState, type StatKey, type Stats } from '../../../core';
 import { fameTier, hasFlag, life, peekFame, worthSeries } from '../../../life';

@@ -1,3 +1,4 @@
+/* Thema Ich: Schnellaktionen, Ziele, Akte, Gesundheit, Hobbys, Bildung. */
 import type { Game } from '../../../app/useGame';
 import { useState } from 'react';
 import { licenseOption, partyOption, startLicense, startParty, activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, practiceHobby, competeOption, competeHobby, hobbyLevel, hobbyLevelName, hobbyProgress, HOBBY_LEVELS, quickActions, startHobby, stopHobby, treat, treatmentCost } from '../../../life';
@@ -7,6 +8,7 @@ import { EducationPicker } from '../EducationPicker';
 import { tr } from '../../../i18n';
 import { List } from '../List';
 import { CaseSection } from './CaseSection';
+import { GoalSection, TripButton } from './GoalSection';
 
 export function SelfTab({ game }: { game: Game }) {
   const t = useT();
@@ -27,6 +29,7 @@ export function SelfTab({ game }: { game: Game }) {
   return (
     <>
       <CaseSection game={game} />
+      <GoalSection game={game} />
       <section className="activity-section">
         <h3 className="section-title">🌟 {t('label.quickActions')}</h3>
         <div className="action-grid">
@@ -45,6 +48,7 @@ export function SelfTab({ game }: { game: Game }) {
         <section className="activity-section">
           <h3 className="section-title">{tr`🎟️ Erlebnisse`}</h3>
           <div className="chip-row">
+            <TripButton game={game} />
             {state.character.age >= 14 && (
               <button type="button" className="btn btn-secondary btn-small" disabled={!party.eligible} onClick={() => game.run((s) => startParty(s, content))}>
                 {tr`🎉 Auf eine Party`}{party.eligible ? '' : ` · ${party.reason}`}

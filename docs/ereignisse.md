@@ -16,12 +16,12 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Kriminalität: `underworld`, `wanted` (0 bis 5), `openCase`, `inOrg`, `record`. Ruhm: `fame {min,max}`
 - Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?, sports?, kind?: "team"|"solo", injured?, national? }`
 - Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?, branch?, rank?, veteran?, study? }`
-- Weltlage: `weltlage: "ki"` oder `{ id, first: true }`
+- Weltlage: `weltlage: "ki"` oder `{ id, first: true }`. Familie: `custody`, `pet` (siehe `docs/familie.md`)
 
 ## Effekte
 - Kern: `stats` (Zahl oder `[min, max]`), `setFlags`, `clearFlags`, `death` (Ursache), `followUp: { event, inYears, keepSubject? }`
 - Geld und Job: `moneyLocal`, `moneyPercent`, `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Monatsgehälter), `promote`, `fire`, `jobOffer: { sector: "subject"|"current"|<id>, jobs?, levelUp?, salary? }`
-- Menschen: `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`
+- Menschen: `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `custody`, `testament`, `pet`, `petBond`, `petGone`
 - Sonst: `vars` (Zähler addieren), `jail` (Jahre), `scene: { kind: "party" }`
 - Ruhm: `fame`, `followersPct`, `image`. Sport: `sport: { form?, skill?, offers?, quit?, ban? }`. Militär: `militaer: { merit?, medal?, mission?, promote?, ptbs? }`
 - Kriminalität: `underworld`, `heat`, `evidence`, `investigate: { crime, evidence? }`, `arrest`, `closeCases`, `joinOrg`, `leaveOrg`
@@ -30,7 +30,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 Eigene Schlüssel: `registerLifeCondition` und `registerLifeEffect` in `src/life/rules.ts`.
 
 ## Platzhalter
-Person: `{name}` `{voll}` `{rolle}` `{Rolle}` `{sie}` `{Sie}` `{ihr}` `{ihre}` `{beruf}`. Figur: `{partner}` `{job}` `{firma}` `{stadt}`. Betrag: `{€50}`. Geschlecht: `{g:weiblich|männlich}` für die Figur, `{s:weiblich|männlich}` für die Person.
+Person: `{name}` `{voll}` `{rolle}` `{Rolle}` `{sie}` `{Sie}` `{ihr}` `{ihre}` `{beruf}`. Figur: `{partner}` `{job}` `{firma}` `{stadt}` `{tier}`. Betrag: `{€50}`. Geschlecht: `{g:weiblich|männlich}` für die Figur, `{s:weiblich|männlich}` für die Person.
 Dynastie: `{elternteil}` / `{Elternteil}`, `{ahn}`, `{familie}`, `{erbstueck}` / `{Erbstueck}`.
 Im Englischen müssen dieselben Platzhalter vorkommen, außer den Pronomen.
 

@@ -188,13 +188,6 @@ export function rollFameMoment(state: GameState, rng: Rng, age: number) {
   openMoment(state, rng, m.id);
 }
 
-/** Passt der Moment gerade? (für Tests und die Anzeige) */
-export function fameMomentFits(state: GameState, id: string): boolean {
-  const f = peekFame(state);
-  const def = momentById(id);
-  return !!f && !!def && momentFits(state, f, def.when);
-}
-
 /** Für Tests: einen bestimmten Moment erzwingen (ersetzt einen offenen). */
 export function forceFameMoment(state: GameState, id: string): GameState {
   const next = clone(state);

@@ -1,3 +1,4 @@
+/* Runde des Spielkerns: neues Leben, altern, Entscheidung treffen, Sterblichkeit. */
 import { applyEffects, clampStat, kill } from './effects';
 import { availableChoiceIndexes, conditionContext, drawEvent, formatText, isEligible, pickOutcome, type EventCatalog } from './events';
 import { Rng, randomSeed } from './rng';

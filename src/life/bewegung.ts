@@ -7,7 +7,7 @@ import { niceAmount, payProject, registerProjectKind, spend, type ProjectMomentD
 import { gauss } from './random';
 import { registerLifeCondition } from './rules';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag } from './util';
 import { world } from './world';
 import { localize, numberLocale, tr } from '../i18n';
 
@@ -34,9 +34,7 @@ import { localize, numberLocale, tr } from '../i18n';
 
 const MOV = localize(movementRaw);
 export type MovementKind = (typeof MOV.kinds)[number] & { minSmarts?: number };
-export type MovementPlace = (typeof MOV.places)[number];
 export type MovementRecruit = (typeof MOV.recruit)[number] & { charisma?: boolean; fame?: boolean };
-export type MovementDues = (typeof MOV.dues)[number];
 export type MovementSalary = (typeof MOV.salary)[number] & { fraud?: boolean };
 export type MovementRule = (typeof MOV.rules)[number] & { minPlace?: number; dues?: number; fame?: number };
 export const MOVEMENT_DATA = MOV;
@@ -473,9 +471,3 @@ registerLifeCondition('bewegung', (s, v) => {
   if (w.kind !== undefined && m.kind !== w.kind) return false;
   return true;
 });
-
-export function movementYearForTests(state: GameState, content: LifeContent) {
-  const next = clone(state);
-  withRng(next, (rng) => yearMovement(next, content, rng, next.character.age));
-  return next;
-}

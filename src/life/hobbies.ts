@@ -4,7 +4,6 @@ import { registerContactBonus, registerCostFactor, registerHouseholdCost } from 
 import { housing } from './housing';
 import { languageOf } from './relocation';
 import { people } from './people';
-import { percent } from './random';
 import { registerSceneOpen } from './scenes';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
@@ -271,12 +270,6 @@ export function competeHobby(state: GameState, content: LifeContent, id: string)
   });
   log(next, text);
   return { state: next, success: true, text };
-}
-
-/** Chance in Prozent für die Anzeige. */
-export function competeChance(state: GameState, content: LifeContent, id: string): number {
-  const o = competeOption(state, content, id);
-  return o ? percent(o.chance) : 0;
 }
 
 // ---------------------------------------------------------------------------

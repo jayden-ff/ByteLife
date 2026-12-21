@@ -7,8 +7,6 @@ const files = {
   ...import.meta.glob<Record<string, string>>('../content/en/*.json', { eager: true, import: 'default' }),
 };
 
-export const EN_FILES: Record<string, Record<string, string>> = files;
-
 export const EN_TEXTS: Map<string, string> = new Map(
   Object.values(files).flatMap((dict) => Object.entries(dict).filter(([, v]) => typeof v === 'string' && v !== '')),
 );

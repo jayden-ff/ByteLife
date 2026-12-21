@@ -656,34 +656,6 @@ export function workHard(state: GameState): ActionResult {
   return { state: next, success: true, text };
 }
 
-export function askForRaise(state: GameState): ActionResult {
-  const l = life(state);
-  if (!l.job) throw new Error('Du hast keinen Job.');
-  if (l.actionsThisYear.includes('job:gehalt')) return { state, success: false, text: tr`Dieses Jahr schon gefragt.` };
-  const next = clone(state);
-  const nl = life(next);
-  nl.actionsThisYear.push('job:gehalt');
-  const job = nl.job!;
-  const text = withRng(next, (rng) => {
-    const p = clamp(0.1 + (job.performance - 50) / 60, 0.03, 0.8);
-    if (job.salary >= (job.maxSalary ?? Infinity)) return tr`Mehr ist auf deiner Stufe nicht drin. Dafür brauchst du eine Beförderung.`;
-    if (rng.chance(p)) {
-      const pct = rng.int(3, 8);
-      job.salary = Math.min(job.maxSalary ?? Infinity, Math.round(job.salary * (1 + pct / 100)));
-      return tr`Gehaltserhöhung um ${pct} %. Neues Gehalt: ${formatMoney(job.salary, next)}.`;
-    }
-    job.performance = clampStat(job.performance - 3);
-    if (job.performance < 35 && rng.chance(0.15)) {
-      runDismissalHooks(next, job, next.character.age);
-      endJob(next, 'entlassen');
-      return tr`Die Frage kam schlecht an. Kurz darauf wurdest du entlassen.`;
-    }
-    return tr`Abgelehnt. Erst mal mehr Leistung zeigen.`;
-  });
-  log(next, text);
-  return { state: next, success: text.startsWith('Gehaltserhöhung'), text };
-}
-
 export function askForPromotion(state: GameState, content: LifeContent): ActionResult {
   const l = life(state);
   if (!l.job) throw new Error('Du hast keinen Job.');

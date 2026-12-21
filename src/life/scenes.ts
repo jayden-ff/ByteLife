@@ -4,7 +4,7 @@ import { addPerson, formatLifeText, partnerOf, people, playerGender, type Gender
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
-import { afterSceneClosed, courtSceneChance, finishCourt, finishInterrogation, finishParole, interrogationChance, openTrialScene, paroleChance } from './justice';
+import { afterSceneClosed, courtSceneChance, finishCourt, finishInterrogation, finishParole, interrogationChance, paroleChance } from './justice';
 import { escaped } from './crime';
 import { closePitch } from './business-finance';
 import { tr } from '../i18n';
@@ -762,10 +762,5 @@ export function startEscape(state: GameState, content: LifeContent): SceneStart 
   const prep = life(next).justice?.prison?.prep ?? 0;
   withRng(next, (rng) => openScene(next, content, rng, 'escape', { bonus: prep * 0.06, prep }));
   return { state: next, success: true, text: tr`Der Plan steht. Heute Nacht.` };
-}
-
-/** Gerichtsverhandlung nach einer Tat (aus crime.ts). */
-export function openTrial(state: GameState, content: LifeContent, rng: Rng, severity: number, crime: string) {
-  openTrialScene(state, content, rng, { severity, crime });
 }
 

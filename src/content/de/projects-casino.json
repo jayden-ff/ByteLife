@@ -1,147 +1,211 @@
 {
-  "version": 1,
-  "note": "Eigenes Casino (src/life/spielbank.ts). Beträge in deutschen Euro, vor Ort umgerechnet. yield = Bruttospielertrag (Einsätze minus Gewinne) je Einheit und Jahr bei vollem Haus, staff = Personal je Einheit. law je Land (Stand 2026, stark vereinfacht): mode lizenz (Konzession kaufbar), monopol (nur mit sehr teurer Konzession), verboten (nur illegal im Hinterzimmer); tax = Abgabe auf den Bruttospielertrag.",
-  "names": ["Casino {stadt}", "Spielbank {stadt}", "Goldene Kugel", "Club Rouge", "Grand Royal {stadt}", "Fortuna Palast", "Die Kristallkugel"],
-  "law": {
-    "DE": {"mode": "monopol", "license": 4000000, "tax": 0.35, "info": "Spielbanken brauchen eine Konzession des Landes, die Spielbankabgabe ist hoch."},
-    "AT": {"mode": "monopol", "license": 9000000, "tax": 0.48, "info": "Wenige staatliche Konzessionen, Vergabe alle paar Jahre."},
-    "CH": {"mode": "lizenz", "license": 3500000, "tax": 0.5, "info": "Konzession vom Bund, Spielbankenabgabe auf den Bruttospielertrag."},
-    "US": {"mode": "lizenz", "license": 10000000, "tax": 0.2, "info": "Je nach Bundesstaat; hier gilt eine typische Lizenz in einem Casino-Staat."},
-    "GB": {"mode": "lizenz", "license": 1500000, "tax": 0.3, "info": "Lizenz der Glücksspielaufsicht, gestaffelte Abgabe."},
-    "FR": {"mode": "lizenz", "license": 2500000, "tax": 0.45, "info": "Casinos nur in Kur- und Badeorten mit Genehmigung."},
-    "IT": {"mode": "monopol", "license": 8000000, "tax": 0.4, "info": "Nur wenige Spielbanken mit staatlicher Erlaubnis."},
-    "ES": {"mode": "lizenz", "license": 1800000, "tax": 0.3, "info": "Lizenz der Region."},
-    "NL": {"mode": "lizenz", "license": 2000000, "tax": 0.3, "info": "Lange staatliches Monopol, inzwischen Lizenzen."},
-    "PL": {"mode": "lizenz", "license": 1500000, "tax": 0.45, "info": "Begrenzte Zahl an Lizenzen je Stadt."},
-    "TR": {"mode": "verboten", "license": 0, "tax": 0, "info": "Casinos sind seit Ende der 90er verboten."},
-    "CA": {"mode": "monopol", "license": 6000000, "tax": 0.35, "info": "Die Provinzen betreiben oder vergeben das Glücksspiel."},
-    "MX": {"mode": "lizenz", "license": 1200000, "tax": 0.3, "info": "Bundeslizenz für Spielhallen und Casinos."},
-    "BR": {"mode": "verboten", "license": 0, "tax": 0, "info": "Casinos sind verboten, eine Legalisierung wird seit Jahren diskutiert."},
-    "AR": {"mode": "lizenz", "license": 1000000, "tax": 0.25, "info": "Lizenz der Provinz."},
-    "JP": {"mode": "monopol", "license": 40000000, "tax": 0.3, "info": "Nur große integrierte Resorts mit staatlicher Genehmigung."},
-    "KR": {"mode": "lizenz", "license": 3000000, "tax": 0.25, "info": "Fast alle Casinos nur für ausländische Gäste."},
-    "CN": {"mode": "verboten", "license": 0, "tax": 0, "info": "Auf dem Festland verboten."},
-    "IN": {"mode": "monopol", "license": 5000000, "tax": 0.3, "info": "Nur in wenigen Bundesstaaten erlaubt."},
-    "AE": {"mode": "monopol", "license": 30000000, "tax": 0.2, "info": "Neue Aufsicht, erste Resort-Lizenzen, sehr teuer."},
-    "ZA": {"mode": "lizenz", "license": 1500000, "tax": 0.2, "info": "Lizenz der Provinz."},
-    "NG": {"mode": "lizenz", "license": 800000, "tax": 0.25, "info": "Lizenz des Bundesstaats."},
-    "AU": {"mode": "lizenz", "license": 4000000, "tax": 0.3, "info": "Wenige Lizenzen je Bundesstaat, strenge Geldwäscheregeln."}
+ "version": 1,
+ "note": "Eigenes Casino (src/life/spielbank.ts). Beträge in deutschen Euro, vor Ort umgerechnet. yield = Bruttospielertrag (Einsätze minus Gewinne) je Einheit und Jahr bei vollem Haus, staff = Personal je Einheit. law je Land (Stand 2026, stark vereinfacht): mode lizenz (Konzession kaufbar), monopol (nur mit sehr teurer Konzession), verboten (nur illegal im Hinterzimmer); tax = Abgabe auf den Bruttospielertrag.",
+ "names": ["Casino {stadt}","Spielbank {stadt}","Goldene Kugel","Club Rouge","Grand Royal {stadt}","Fortuna Palast","Die Kristallkugel"],
+ "law": {
+  "DE": {"mode":"monopol","license":4000000,"tax":0.35,"info":"Spielbanken brauchen eine Konzession des Landes, die Spielbankabgabe ist hoch."},
+  "AT": {"mode":"monopol","license":9000000,"tax":0.48,"info":"Wenige staatliche Konzessionen, Vergabe alle paar Jahre."},
+  "CH": {"mode":"lizenz","license":3500000,"tax":0.5,"info":"Konzession vom Bund, Spielbankenabgabe auf den Bruttospielertrag."},
+  "US": {"mode":"lizenz","license":10000000,"tax":0.2,"info":"Je nach Bundesstaat; hier gilt eine typische Lizenz in einem Casino-Staat."},
+  "GB": {"mode":"lizenz","license":1500000,"tax":0.3,"info":"Lizenz der Glücksspielaufsicht, gestaffelte Abgabe."},
+  "FR": {"mode":"lizenz","license":2500000,"tax":0.45,"info":"Casinos nur in Kur- und Badeorten mit Genehmigung."},
+  "IT": {"mode":"monopol","license":8000000,"tax":0.4,"info":"Nur wenige Spielbanken mit staatlicher Erlaubnis."},
+  "ES": {"mode":"lizenz","license":1800000,"tax":0.3,"info":"Lizenz der Region."},
+  "NL": {"mode":"lizenz","license":2000000,"tax":0.3,"info":"Lange staatliches Monopol, inzwischen Lizenzen."},
+  "PL": {"mode":"lizenz","license":1500000,"tax":0.45,"info":"Begrenzte Zahl an Lizenzen je Stadt."},
+  "TR": {"mode":"verboten","license":0,"tax":0,"info":"Casinos sind seit Ende der 90er verboten."},
+  "CA": {"mode":"monopol","license":6000000,"tax":0.35,"info":"Die Provinzen betreiben oder vergeben das Glücksspiel."},
+  "MX": {"mode":"lizenz","license":1200000,"tax":0.3,"info":"Bundeslizenz für Spielhallen und Casinos."},
+  "BR": {"mode":"verboten","license":0,"tax":0,"info":"Casinos sind verboten, eine Legalisierung wird seit Jahren diskutiert."},
+  "AR": {"mode":"lizenz","license":1000000,"tax":0.25,"info":"Lizenz der Provinz."},
+  "JP": {"mode":"monopol","license":40000000,"tax":0.3,"info":"Nur große integrierte Resorts mit staatlicher Genehmigung."},
+  "KR": {"mode":"lizenz","license":3000000,"tax":0.25,"info":"Fast alle Casinos nur für ausländische Gäste."},
+  "CN": {"mode":"verboten","license":0,"tax":0,"info":"Auf dem Festland verboten."},
+  "IN": {"mode":"monopol","license":5000000,"tax":0.3,"info":"Nur in wenigen Bundesstaaten erlaubt."},
+  "AE": {"mode":"monopol","license":30000000,"tax":0.2,"info":"Neue Aufsicht, erste Resort-Lizenzen, sehr teuer."},
+  "ZA": {"mode":"lizenz","license":1500000,"tax":0.2,"info":"Lizenz der Provinz."},
+  "NG": {"mode":"lizenz","license":800000,"tax":0.25,"info":"Lizenz des Bundesstaats."},
+  "AU": {"mode":"lizenz","license":4000000,"tax":0.3,"info":"Wenige Lizenzen je Bundesstaat, strenge Geldwäscheregeln."}
+ },
+ "sizes": [
+  {"id":"hinterzimmer","name":"Hinterzimmer","emoji":"🚪","cost":60000,"floor":12,"fixed":30000,"traffic":0.4,"illegal":true,"desc":"Ein paar Tische hinter einer Bar. Keine Lizenz, keine Steuer, keine Fragen."},
+  {"id":"spielhalle","name":"Spielhalle","emoji":"🎰","cost":450000,"floor":40,"fixed":300000,"traffic":1,"desc":"Automaten, Neonlicht, Stammgäste."},
+  {"id":"casino","name":"Casino","emoji":"🎲","cost":7000000,"floor":160,"fixed":1000000,"traffic":1,"desc":"Roulette, Blackjack, Abendgarderobe."},
+  {"id":"resort","name":"Casino-Resort","emoji":"🏨","cost":70000000,"floor":600,"fixed":8000000,"traffic":1,"desc":"Hotel, Shows, Restaurants und ein Spielsaal so groß wie ein Fußballfeld."}
+ ],
+ "games": [
+  {"id":"automat","name":"Spielautomat","emoji":"🎰","units":1,"cost":15000,"staff":2500,"yield":22000,"edge":"8 %","pull":0.6,"minSize":0},
+  {"id":"gluecksrad","name":"Glücksrad","emoji":"🎡","units":3,"cost":25000,"staff":45000,"yield":150000,"edge":"11 %","pull":1.2,"minSize":0},
+  {"id":"poker","name":"Pokertisch","emoji":"♠️","units":4,"cost":20000,"staff":70000,"yield":200000,"edge":"5 % Rake","pull":1.5,"minSize":0},
+  {"id":"blackjack","name":"Blackjack-Tisch","emoji":"🃏","units":3,"cost":30000,"staff":110000,"yield":362000,"edge":"1,5 %","pull":2,"minSize":0},
+  {"id":"roulette","name":"Roulette-Tisch","emoji":"🔴","units":4,"cost":60000,"staff":140000,"yield":475000,"edge":"2,7 %","pull":2.4,"minSize":0},
+  {"id":"wuerfel","name":"Würfeltisch","emoji":"🎲","units":4,"cost":50000,"staff":150000,"yield":450000,"edge":"1,4 %","pull":2.2,"minSize":2},
+  {"id":"baccarat","name":"Baccarat-Tisch","emoji":"💎","units":4,"cost":70000,"staff":160000,"yield":650000,"edge":"1,2 %","pull":2,"vip":true,"minSize":2},
+  {"id":"wetten","name":"Sportwetten-Lounge","emoji":"⚽","units":10,"cost":120000,"staff":120000,"yield":525000,"edge":"6 %","pull":2.5,"minSize":1}
+ ],
+ "extras": [
+  {"id":"bar","name":"Cocktailbar","emoji":"🍸","cost":120000,"upkeep":40000,"traffic":0.05,"rep":1,"minSize":1},
+  {"id":"restaurant","name":"Gourmet-Restaurant","emoji":"🍽️","cost":900000,"upkeep":250000,"traffic":0.07,"rep":3,"minSize":2},
+  {"id":"vip","name":"VIP-Salon","emoji":"🥂","cost":1500000,"upkeep":300000,"traffic":0.04,"rep":2,"vip":1,"minSize":2},
+  {"id":"buehne","name":"Showbühne","emoji":"🎤","cost":4000000,"upkeep":900000,"traffic":0.12,"rep":4,"minSize":2},
+  {"id":"hotel","name":"Hotelturm","emoji":"🏨","cost":40000000,"upkeep":6000000,"traffic":0.25,"rep":4,"spend":0.2,"minSize":3},
+  {"id":"spa","name":"Spa und Pool","emoji":"🧖","cost":6000000,"upkeep":1200000,"traffic":0.05,"rep":3,"minSize":3}
+ ],
+ "edges": [{"id":"grosszuegig","name":"Großzügig","emoji":"🎁","yield":0.82,"traffic":1.12,"rep":3,"desc":"Bessere Quoten, Gratisgetränke. Die Gäste lieben dich."},{"id":"normal","name":"Üblich","emoji":"⚖️","yield":1,"traffic":1,"rep":0,"desc":"Wie überall."},{"id":"knallhart","name":"Knallhart","emoji":"🪙","yield":1.18,"traffic":0.86,"rep":-4,"desc":"Engere Automaten, höhere Mindesteinsätze. Mehr pro Gast, weniger Gäste."}],
+ "security": [{"id":"wenig","name":"Minimal","emoji":"🚪","cost":0.03,"cheat":1.6,"desc":"Ein Türsteher und ein paar Kameras."},{"id":"solide","name":"Solide","emoji":"📹","cost":0.06,"cheat":1,"desc":"Überwachung, geschultes Personal."},{"id":"festung","name":"Festung","emoji":"🛡️","cost":0.1,"cheat":0.45,"desc":"Gesichtserkennung, Sicherheitsfirma, Panzerglas."}],
+ "protection": [{"id":"aus","name":"Nur Pflicht","emoji":"🙈","yield":1,"rep":-3},{"id":"an","name":"Spielerschutz","emoji":"🛟","yield":0.95,"rep":3}],
+ "moments": [
+  {
+   "id": "casino_wal",
+   "emoji": "🐋",
+   "title": "Ein Wal am Tisch",
+   "weight": 1.2,
+   "when": {"minSize":1},
+   "text": ["Ein Ölmilliardär setzt sich an den Baccarat-Tisch und fragt, ob es ein Limit gibt. Er will heute Nacht {betrag} spielen.","Ein Gast mit Privatjet und Leibwächtern will ohne Limit spielen. Sein Einsatz: {betrag}."],
+   "options": [
+    {"label":"🎲 Kein Limit, wir spielen","chance":0.58,"ok":{"money":1,"rep":3},"fail":{"money":-1.3,"rep":2},"reply":"Die Nacht endet im Morgengrauen. Der Gast verliert und lacht dabei. Du gewinnst {betrag}.","replyFail":"Er hat einen Lauf. Am Ende zahlt dein Casino ihm mehr als {betrag} aus. Autsch."},
+    {"label":"⚖️ Limit bei der Hälfte","chance":0.58,"ok":{"money":0.5},"fail":{"money":-0.6},"reply":"Er murrt, spielt aber. Ein guter Abend fürs Haus.","replyFail":"Er gewinnt auch mit Limit. Wenigstens war es nur die Hälfte."},
+    {"label":"🙅 Zu riskant, freundlich ablehnen","ok":{"rep":-2},"reply":"Der Gast zieht weiter ins Casino nebenan. Dein Puls bleibt ruhig."}
+   ],
+   "defaultIndex": 1,
+   "amount": 0.8
   },
-  "sizes": [
-    {"id": "hinterzimmer", "name": "Hinterzimmer", "emoji": "🚪", "cost": 60000, "floor": 12, "fixed": 30000, "traffic": 0.4, "illegal": true, "desc": "Ein paar Tische hinter einer Bar. Keine Lizenz, keine Steuer, keine Fragen."},
-    {"id": "spielhalle", "name": "Spielhalle", "emoji": "🎰", "cost": 450000, "floor": 40, "fixed": 300000, "traffic": 1, "desc": "Automaten, Neonlicht, Stammgäste."},
-    {"id": "casino", "name": "Casino", "emoji": "🎲", "cost": 7000000, "floor": 160, "fixed": 1000000, "traffic": 1, "desc": "Roulette, Blackjack, Abendgarderobe."},
-    {"id": "resort", "name": "Casino-Resort", "emoji": "🏨", "cost": 70000000, "floor": 600, "fixed": 8000000, "traffic": 1, "desc": "Hotel, Shows, Restaurants und ein Spielsaal so groß wie ein Fußballfeld."}
-  ],
-  "games": [
-    {"id": "automat", "name": "Spielautomat", "emoji": "🎰", "units": 1, "cost": 15000, "staff": 2500, "yield": 22000, "edge": "8 %", "pull": 0.6, "minSize": 0},
-    {"id": "gluecksrad", "name": "Glücksrad", "emoji": "🎡", "units": 3, "cost": 25000, "staff": 45000, "yield": 150000, "edge": "11 %", "pull": 1.2, "minSize": 0},
-    {"id": "poker", "name": "Pokertisch", "emoji": "♠️", "units": 4, "cost": 20000, "staff": 70000, "yield": 200000, "edge": "5 % Rake", "pull": 1.5, "minSize": 0},
-    {"id": "blackjack", "name": "Blackjack-Tisch", "emoji": "🃏", "units": 3, "cost": 30000, "staff": 110000, "yield": 362000, "edge": "1,5 %", "pull": 2, "minSize": 0},
-    {"id": "roulette", "name": "Roulette-Tisch", "emoji": "🔴", "units": 4, "cost": 60000, "staff": 140000, "yield": 475000, "edge": "2,7 %", "pull": 2.4, "minSize": 0},
-    {"id": "wuerfel", "name": "Würfeltisch", "emoji": "🎲", "units": 4, "cost": 50000, "staff": 150000, "yield": 450000, "edge": "1,4 %", "pull": 2.2, "minSize": 2},
-    {"id": "baccarat", "name": "Baccarat-Tisch", "emoji": "💎", "units": 4, "cost": 70000, "staff": 160000, "yield": 650000, "edge": "1,2 %", "pull": 2, "vip": true, "minSize": 2},
-    {"id": "wetten", "name": "Sportwetten-Lounge", "emoji": "⚽", "units": 10, "cost": 120000, "staff": 120000, "yield": 525000, "edge": "6 %", "pull": 2.5, "minSize": 1}
-  ],
-  "extras": [
-    {"id": "bar", "name": "Cocktailbar", "emoji": "🍸", "cost": 120000, "upkeep": 40000, "traffic": 0.05, "rep": 1, "minSize": 1},
-    {"id": "restaurant", "name": "Gourmet-Restaurant", "emoji": "🍽️", "cost": 900000, "upkeep": 250000, "traffic": 0.07, "rep": 3, "minSize": 2},
-    {"id": "vip", "name": "VIP-Salon", "emoji": "🥂", "cost": 1500000, "upkeep": 300000, "traffic": 0.04, "rep": 2, "vip": 1, "minSize": 2},
-    {"id": "buehne", "name": "Showbühne", "emoji": "🎤", "cost": 4000000, "upkeep": 900000, "traffic": 0.12, "rep": 4, "minSize": 2},
-    {"id": "hotel", "name": "Hotelturm", "emoji": "🏨", "cost": 40000000, "upkeep": 6000000, "traffic": 0.25, "rep": 4, "spend": 0.2, "minSize": 3},
-    {"id": "spa", "name": "Spa und Pool", "emoji": "🧖", "cost": 6000000, "upkeep": 1200000, "traffic": 0.05, "rep": 3, "minSize": 3}
-  ],
-  "edges": [
-    {"id": "grosszuegig", "name": "Großzügig", "emoji": "🎁", "yield": 0.82, "traffic": 1.12, "rep": 3, "desc": "Bessere Quoten, Gratisgetränke. Die Gäste lieben dich."},
-    {"id": "normal", "name": "Üblich", "emoji": "⚖️", "yield": 1, "traffic": 1, "rep": 0, "desc": "Wie überall."},
-    {"id": "knallhart", "name": "Knallhart", "emoji": "🪙", "yield": 1.18, "traffic": 0.86, "rep": -4, "desc": "Engere Automaten, höhere Mindesteinsätze. Mehr pro Gast, weniger Gäste."}
-  ],
-  "security": [
-    {"id": "wenig", "name": "Minimal", "emoji": "🚪", "cost": 0.03, "cheat": 1.6, "desc": "Ein Türsteher und ein paar Kameras."},
-    {"id": "solide", "name": "Solide", "emoji": "📹", "cost": 0.06, "cheat": 1, "desc": "Überwachung, geschultes Personal."},
-    {"id": "festung", "name": "Festung", "emoji": "🛡️", "cost": 0.1, "cheat": 0.45, "desc": "Gesichtserkennung, Sicherheitsfirma, Panzerglas."}
-  ],
-  "protection": [
-    {"id": "aus", "name": "Nur Pflicht", "emoji": "🙈", "yield": 1, "rep": -3},
-    {"id": "an", "name": "Spielerschutz", "emoji": "🛟", "yield": 0.95, "rep": 3}
-  ],
-  "moments": [
-    {"id": "casino_wal", "emoji": "🐋", "title": "Ein Wal am Tisch", "weight": 1.2, "when": {"minSize": 1},
-     "text": ["Ein Ölmilliardär setzt sich an den Baccarat-Tisch und fragt, ob es ein Limit gibt. Er will heute Nacht {betrag} spielen.", "Ein Gast mit Privatjet und Leibwächtern will ohne Limit spielen. Sein Einsatz: {betrag}."],
-     "options": [
-       {"label": "🎲 Kein Limit, wir spielen", "chance": 0.58, "ok": {"money": 1, "rep": 3}, "fail": {"money": -1.3, "rep": 2}, "reply": "Die Nacht endet im Morgengrauen. Der Gast verliert und lacht dabei. Du gewinnst {betrag}.", "replyFail": "Er hat einen Lauf. Am Ende zahlt dein Casino ihm mehr als {betrag} aus. Autsch."},
-       {"label": "⚖️ Limit bei der Hälfte", "chance": 0.58, "ok": {"money": 0.5}, "fail": {"money": -0.6}, "reply": "Er murrt, spielt aber. Ein guter Abend fürs Haus.", "replyFail": "Er gewinnt auch mit Limit. Wenigstens war es nur die Hälfte."},
-       {"label": "🙅 Zu riskant, freundlich ablehnen", "ok": {"rep": -2}, "reply": "Der Gast zieht weiter ins Casino nebenan. Dein Puls bleibt ruhig."}
-     ], "defaultIndex": 1, "amount": 0.8},
-    {"id": "casino_zaehler", "emoji": "🧮", "title": "Jemand zählt Karten", "when": {"game": "blackjack"},
-     "text": ["Die Kameras zeigen eine Studentin, die am Blackjack-Tisch seit drei Stunden gewinnt. Sie zählt Karten.", "Ein unauffälliger Mann wechselt die Einsätze genau dann, wenn viele Asse kommen. Dein Pitboss ist sicher: Kartenzähler."],
-     "options": [
-       {"label": "🚫 Hausverbot", "ok": {"rep": -1}, "reply": "Höflich, aber bestimmt wird der Gast hinausbegleitet."},
-       {"label": "🃏 Mehr Decks, öfter mischen", "ok": {"money": -0.2, "yieldNext": -0.03}, "reply": "Gegen Zähler hilft Mischen. Gegen Gäste, die Mischpausen hassen, nicht."},
-       {"label": "💼 Anheuern als Berater", "check": {"stat": "smarts", "min": 55}, "ok": {"cheatNext": -0.5, "rep": 2}, "fail": {"money": -0.4}, "reply": "Sie wechselt die Seiten und zeigt deinem Team jeden Trick.", "replyFail": "Sie nimmt das Honorar, gibt ein paar Tipps und spielt danach im Casino gegenüber."}
-     ], "defaultIndex": 0, "amount": 0.2},
-    {"id": "casino_geldwaesche", "emoji": "💼", "title": "Ein verlockendes Angebot", "when": {},
-     "text": ["Ein Herr im Maßanzug schlägt vor: Er bringt jede Woche Bargeld, seine Leute „verspielen“ es, du bekommst zehn Prozent. Jahresprovision: {betrag}.", "Eine Geschäftsfrau will Chips für Bargeld kaufen, ein bisschen spielen und den Rest per Überweisung zurück. Viel Rest. Deine Provision: {betrag}."],
-     "options": [
-       {"label": "🤝 Einschlagen", "chance": 0.6, "ok": {"money": 1, "effects": {"underworld": 8, "heat": 6}}, "fail": {"money": 1, "rep": -10, "effects": {"underworld": 6, "investigate": {"crime": "geldwaesche", "evidence": 40}}}, "reply": "Das Geld fließt. Niemand fragt, noch nicht.", "replyFail": "Die Finanzaufsicht hatte den Herrn längst im Visier. Jetzt auch dich."},
-       {"label": "📞 Die Aufsicht informieren", "ok": {"rep": 4, "effects": {"underworld": -6}}, "reply": "Die Ermittler bedanken sich. In gewissen Kreisen bist du jetzt unbeliebt."},
-       {"label": "🚪 Höflich ablehnen", "ok": {}, "reply": "„Schade.“ Er lässt seine Visitenkarte trotzdem liegen."}
-     ], "defaultIndex": 2, "amount": 0.5},
-    {"id": "casino_sucht", "emoji": "💔", "title": "Ein Stammgast am Abgrund", "when": {"minSize": 1},
-     "text": ["Ein Familienvater spielt seit Monaten jeden Abend. Heute steht seine Frau an der Rezeption und weint.", "Eine junge Frau hat in einer Nacht ihr Erbe verspielt. Sie will weiterspielen, auf Kredit."],
-     "options": [
-       {"label": "🛟 Sperren und Hilfe vermitteln", "ok": {"rep": 4, "money": -0.1, "effects": {"stats": {"happiness": 3}}}, "reply": "Ihr sperrt den Gast und gebt ihm die Nummer einer Beratungsstelle. Wochen später kommt eine Dankeskarte."},
-       {"label": "💳 Kredit geben", "chance": 0.4, "ok": {"money": 0.3, "rep": -6}, "fail": {"money": -0.2, "rep": -14, "effects": {"fame": 2}}, "reply": "Der Gast verliert auch das. Er geht ohne ein Wort.", "replyFail": "Die Geschichte landet in der Zeitung: „Casino trieb Vater in den Ruin.“"},
-       {"label": "🤷 Seine Sache", "ok": {"rep": -4}, "reply": "Du schaust weg. Die Frau ruft ein paar Wochen später einen Reporter an."}
-     ], "defaultIndex": 0, "amount": 0.2},
-    {"id": "casino_croupier", "emoji": "🕵️", "title": "Ein Croupier betrügt", "when": {"tables": 2},
-     "text": ["Die Bilanz an Tisch 4 stimmt seit Wochen nicht. Ein Croupier steckt mit einem Gast unter einer Decke.", "Ein Kameraoperator meldet: Ein Croupier schiebt einem Freund Chips zu. Schon seit Monaten."],
-     "options": [
-       {"label": "🚔 Anzeige erstatten", "ok": {"money": 0.3, "rep": 1}, "reply": "Beide werden verurteilt, ein Teil des Geldes kommt zurück."},
-       {"label": "🤫 Leise kündigen", "ok": {"money": -0.2}, "reply": "Kein Skandal, aber das Geld ist weg."},
-       {"label": "🎣 Laufen lassen und die Hintermänner finden", "check": {"stat": "smarts", "min": 60}, "ok": {"money": 0.8, "rep": 3, "cheatNext": -0.4}, "fail": {"money": -0.8}, "reply": "Ihr lasst sie noch zwei Wochen gewähren und hebt dann eine ganze Bande aus.", "replyFail": "Die Bande merkt etwas und verschwindet mit einem letzten großen Gewinn."}
-     ], "defaultIndex": 1, "amount": 0.3},
-    {"id": "casino_ueberfall", "emoji": "🔫", "title": "Ein Plan für die Kasse", "when": {"maxSecurity": "solide"},
-     "text": ["Ein Informant warnt: Eine Bande plant, eure Kasse am Samstag zu überfallen.", "Die Polizei meldet sich: Eure Geldtransporte stehen auf einer Liste, die bei einer Festnahme gefunden wurde."],
-     "options": [
-       {"label": "🛡️ Sicherheit sofort hochfahren", "ok": {"money": -0.4, "setSecurity": "festung"}, "reply": "Neue Kameras, neue Wachleute. Der Samstag bleibt ruhig."},
-       {"label": "👮 Mit der Polizei eine Falle stellen", "chance": 0.7, "ok": {"rep": 5, "effects": {"fame": 2}}, "fail": {"money": -1.5, "rep": -5, "effects": {"stats": {"happiness": -6}}}, "reply": "Zugriff um 2:13 Uhr. Die Bande sitzt, dein Casino ist in den Nachrichten.", "replyFail": "Die Bande kommt früher als gedacht. Sie entkommt mit der Kasse."},
-       {"label": "🤞 Wird schon nichts passieren", "chance": 0.5, "ok": {}, "fail": {"money": -2, "rep": -8}, "reply": "Nichts passiert. War wohl ein Gerücht.", "replyFail": "Doch passiert. Die Kasse ist leer, das Personal unter Schock."}
-     ], "defaultIndex": 0, "amount": 0.4},
-    {"id": "casino_aufsicht", "emoji": "📋", "title": "Die Glücksspielaufsicht prüft", "when": {"legal": true},
-     "text": ["Die Aufsicht kündigt eine Prüfung an: Spielerschutz, Geldwäsche-Kontrollen, Automatenquoten.", "Unangemeldeter Besuch der Aufsichtsbehörde. Sie wollen die Bücher sehen."],
-     "options": [
-       {"label": "📂 Alles offenlegen", "ok": {"audit": 1}, "reply": "Die Prüfer gehen jeden Ordner durch."},
-       {"label": "⚖️ Mit Anwältin", "adv": "anwalt", "ok": {"audit": 0.5, "money": -0.1}, "reply": "Deine Anwältin kennt jede Vorschrift. Die Prüfung läuft glatt."},
-       {"label": "💶 Einen Prüfer „einladen“", "chance": 0.45, "ok": {"audit": 0, "money": -0.3}, "fail": {"audit": 2, "effects": {"investigate": {"crime": "bestechung", "evidence": 45}}}, "reply": "Ein Wochenende im Hotel, ein freundlicher Bericht.", "replyFail": "Der Prüfer zeigt dich an. Bestechungsversuch."}
-     ], "defaultIndex": 0, "amount": 0.4},
-    {"id": "casino_razzia", "emoji": "🚨", "title": "Die Polizei vor der Tür", "weight": 1.5, "when": {"legal": false},
-     "text": ["Ein Streifenwagen parkt seit drei Abenden vor der Bar. Heute klopft es an die Hintertür.", "Ein Gast war ein verdeckter Ermittler. Jetzt steht ein Durchsuchungsbeschluss im Raum."],
-     "options": [
-       {"label": "🏃 Alles abbauen und verschwinden", "chance": 0.6, "ok": {"close": 1, "effects": {"heat": -5}}, "fail": {"close": 1, "effects": {"investigate": {"crime": "illegales_casino", "evidence": 55}}}, "reply": "Bis die Polizei reinkommt, ist das Hinterzimmer ein Lager voller Getränkekisten.", "replyFail": "Ihr seid zu langsam. Die Tische werden beschlagnahmt, gegen dich wird ermittelt."},
-       {"label": "💶 Den Revierleiter schmieren", "chance": 0.45, "ok": {"money": -1, "effects": {"underworld": 4}}, "fail": {"close": 1, "effects": {"investigate": {"crime": "bestechung", "evidence": 50}}}, "reply": "Ein Umschlag wechselt den Besitzer. Die Streife fährt woanders Streife.", "replyFail": "Der Revierleiter ist nicht käuflich. Jetzt ermittelt er doppelt."},
-       {"label": "🤐 Nichts sagen, Anwalt anrufen", "adv": "anwalt", "ok": {"close": 1, "effects": {"investigate": {"crime": "illegales_casino", "evidence": 30}}}, "reply": "Der Laden ist dicht, aber dein Anwalt hält die Beweislage dünn."}
-     ], "defaultIndex": 0, "amount": 0.5},
-    {"id": "casino_show", "emoji": "🎤", "title": "Ein Star für eine Nacht", "when": {"minSize": 2},
-     "text": ["Eine Sängerin auf Abschiedstour fragt, ob sie in deinem Casino auftreten darf. Gage: {betrag}.", "Ein berühmter Zauberkünstler will eine Woche lang bei dir spielen. Er verlangt {betrag}."],
-     "options": [
-       {"label": "🌟 Buchen", "chance": 0.65, "ok": {"money": 0.6, "trafficNext": 0.1, "rep": 3, "effects": {"fame": 2}}, "fail": {"money": -1, "rep": 1}, "reply": "Ausverkauft. Die Spieltische sind voll bis zum Morgen.", "replyFail": "Die Show ist schön, aber halb leer. Die Gage frisst den Abend."},
-       {"label": "🤝 Gage teilen, Eintritt teilen", "check": {"stat": "smarts", "min": 50}, "ok": {"money": 0.3, "trafficNext": 0.05}, "fail": {"money": -0.2}, "reply": "Ein fairer Deal, ein guter Abend.", "replyFail": "Der Agent lacht dich aus. Ihr verhandelt zu lange, die Tour ist weg."},
-       {"label": "🙅 Kein Interesse", "ok": {}, "reply": "Dein Casino braucht keinen Star. Glaubst du."}
-     ], "defaultIndex": 2, "amount": 0.3},
-    {"id": "casino_jackpot", "emoji": "💰", "title": "Jackpot!", "when": {"game": "automat"},
-     "text": ["Ein Automat spielt verrückt und zeigt einen Jackpot von {betrag}. Die Gewinnerin tanzt durch den Saal. Dein Technikchef flüstert: „Das war ein Fehler im System.“", "Eine Rentnerin knackt den Hauptgewinn: {betrag}. Die Technik vermutet einen Defekt."],
-     "options": [
-       {"label": "🎉 Auszahlen und feiern", "ok": {"money": -1, "rep": 6, "trafficNext": 0.08, "effects": {"fame": 2}}, "reply": "Ihr überreicht einen Riesenscheck. Das Foto hängt bald in jeder Lokalzeitung."},
-       {"label": "⚖️ Defekt prüfen lassen", "check": {"stat": "smarts", "min": 50}, "ok": {"money": -0.2, "rep": -2}, "fail": {"money": -1.3, "rep": -8}, "reply": "Der Gutachter bestätigt den Defekt. Ihr zahlt eine kleine Entschädigung.", "replyFail": "Das Gericht entscheidet für die Gewinnerin, mit Zinsen. Und die Presse liebt die Geschichte."},
-       {"label": "🙅 Verweigern", "ok": {"rep": -12}, "reply": "„Casino betrügt Rentnerin“: Die Schlagzeile hält sich wochenlang."}
-     ], "defaultIndex": 0, "amount": 0.15},
-    {"id": "casino_schutzgeld", "emoji": "🕶️", "title": "Besuch aus der Unterwelt", "when": {"maxSize": 1},
-     "text": ["Zwei Männer erklären dir, dass „in dieser Gegend schnell mal etwas kaputtgeht“. Ihr Angebot: Schutz für {betrag} im Jahr.", "Ein höflicher Herr bietet „Versicherung gegen Unfälle“ an. Die Prämie: {betrag}."],
-     "options": [
-       {"label": "💶 Zahlen", "ok": {"money": -1, "effects": {"underworld": 3}}, "reply": "Ab jetzt passiert nichts. Und du zahlst, Jahr für Jahr."},
-       {"label": "👮 Zur Polizei", "chance": 0.6, "ok": {"rep": 3}, "fail": {"money": -1.5, "rep": -3}, "reply": "Die Polizei nimmt die Männer fest. Ruhe.", "replyFail": "Eine Woche später brennt der Hinterhof. Zufall, natürlich."},
-       {"label": "🛡️ Eigene Sicherheitsleute", "ok": {"money": -0.5, "setSecurity": "festung"}, "reply": "Du rüstest auf. Die Männer kommen nicht wieder."}
-     ], "defaultIndex": 0, "amount": 0.15}
-  ]
+  {
+   "id": "casino_zaehler",
+   "emoji": "🧮",
+   "title": "Jemand zählt Karten",
+   "when": {"game":"blackjack"},
+   "text": ["Die Kameras zeigen eine Studentin, die am Blackjack-Tisch seit drei Stunden gewinnt. Sie zählt Karten.","Ein unauffälliger Mann wechselt die Einsätze genau dann, wenn viele Asse kommen. Dein Pitboss ist sicher: Kartenzähler."],
+   "options": [
+    {"label":"🚫 Hausverbot","ok":{"rep":-1},"reply":"Höflich, aber bestimmt wird der Gast hinausbegleitet."},
+    {"label":"🃏 Mehr Decks, öfter mischen","ok":{"money":-0.2,"yieldNext":-0.03},"reply":"Gegen Zähler hilft Mischen. Gegen Gäste, die Mischpausen hassen, nicht."},
+    {"label":"💼 Anheuern als Berater","check":{"stat":"smarts","min":55},"ok":{"cheatNext":-0.5,"rep":2},"fail":{"money":-0.4},"reply":"Sie wechselt die Seiten und zeigt deinem Team jeden Trick.","replyFail":"Sie nimmt das Honorar, gibt ein paar Tipps und spielt danach im Casino gegenüber."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.2
+  },
+  {
+   "id": "casino_geldwaesche",
+   "emoji": "💼",
+   "title": "Ein verlockendes Angebot",
+   "when": {},
+   "text": ["Ein Herr im Maßanzug schlägt vor: Er bringt jede Woche Bargeld, seine Leute „verspielen“ es, du bekommst zehn Prozent. Jahresprovision: {betrag}.","Eine Geschäftsfrau will Chips für Bargeld kaufen, ein bisschen spielen und den Rest per Überweisung zurück. Viel Rest. Deine Provision: {betrag}."],
+   "options": [
+    {"label":"🤝 Einschlagen","chance":0.6,"ok":{"money":1,"effects":{"underworld":8,"heat":6}},"fail":{"money":1,"rep":-10,"effects":{"underworld":6,"investigate":{"crime":"geldwaesche","evidence":40}}},"reply":"Das Geld fließt. Niemand fragt, noch nicht.","replyFail":"Die Finanzaufsicht hatte den Herrn längst im Visier. Jetzt auch dich."},
+    {"label":"📞 Die Aufsicht informieren","ok":{"rep":4,"effects":{"underworld":-6}},"reply":"Die Ermittler bedanken sich. In gewissen Kreisen bist du jetzt unbeliebt."},
+    {"label":"🚪 Höflich ablehnen","ok":{},"reply":"„Schade.“ Er lässt seine Visitenkarte trotzdem liegen."}
+   ],
+   "defaultIndex": 2,
+   "amount": 0.5
+  },
+  {
+   "id": "casino_sucht",
+   "emoji": "💔",
+   "title": "Ein Stammgast am Abgrund",
+   "when": {"minSize":1},
+   "text": ["Ein Familienvater spielt seit Monaten jeden Abend. Heute steht seine Frau an der Rezeption und weint.","Eine junge Frau hat in einer Nacht ihr Erbe verspielt. Sie will weiterspielen, auf Kredit."],
+   "options": [
+    {"label":"🛟 Sperren und Hilfe vermitteln","ok":{"rep":4,"money":-0.1,"effects":{"stats":{"happiness":3}}},"reply":"Ihr sperrt den Gast und gebt ihm die Nummer einer Beratungsstelle. Wochen später kommt eine Dankeskarte."},
+    {"label":"💳 Kredit geben","chance":0.4,"ok":{"money":0.3,"rep":-6},"fail":{"money":-0.2,"rep":-14,"effects":{"fame":2}},"reply":"Der Gast verliert auch das. Er geht ohne ein Wort.","replyFail":"Die Geschichte landet in der Zeitung: „Casino trieb Vater in den Ruin.“"},
+    {"label":"🤷 Seine Sache","ok":{"rep":-4},"reply":"Du schaust weg. Die Frau ruft ein paar Wochen später einen Reporter an."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.2
+  },
+  {
+   "id": "casino_croupier",
+   "emoji": "🕵️",
+   "title": "Ein Croupier betrügt",
+   "when": {"tables":2},
+   "text": ["Die Bilanz an Tisch 4 stimmt seit Wochen nicht. Ein Croupier steckt mit einem Gast unter einer Decke.","Ein Kameraoperator meldet: Ein Croupier schiebt einem Freund Chips zu. Schon seit Monaten."],
+   "options": [
+    {"label":"🚔 Anzeige erstatten","ok":{"money":0.3,"rep":1},"reply":"Beide werden verurteilt, ein Teil des Geldes kommt zurück."},
+    {"label":"🤫 Leise kündigen","ok":{"money":-0.2},"reply":"Kein Skandal, aber das Geld ist weg."},
+    {"label":"🎣 Laufen lassen und die Hintermänner finden","check":{"stat":"smarts","min":60},"ok":{"money":0.8,"rep":3,"cheatNext":-0.4},"fail":{"money":-0.8},"reply":"Ihr lasst sie noch zwei Wochen gewähren und hebt dann eine ganze Bande aus.","replyFail":"Die Bande merkt etwas und verschwindet mit einem letzten großen Gewinn."}
+   ],
+   "defaultIndex": 1,
+   "amount": 0.3
+  },
+  {
+   "id": "casino_ueberfall",
+   "emoji": "🔫",
+   "title": "Ein Plan für die Kasse",
+   "when": {"maxSecurity":"solide"},
+   "text": ["Ein Informant warnt: Eine Bande plant, eure Kasse am Samstag zu überfallen.","Die Polizei meldet sich: Eure Geldtransporte stehen auf einer Liste, die bei einer Festnahme gefunden wurde."],
+   "options": [
+    {"label":"🛡️ Sicherheit sofort hochfahren","ok":{"money":-0.4,"setSecurity":"festung"},"reply":"Neue Kameras, neue Wachleute. Der Samstag bleibt ruhig."},
+    {"label":"👮 Mit der Polizei eine Falle stellen","chance":0.7,"ok":{"rep":5,"effects":{"fame":2}},"fail":{"money":-1.5,"rep":-5,"effects":{"stats":{"happiness":-6}}},"reply":"Zugriff um 2:13 Uhr. Die Bande sitzt, dein Casino ist in den Nachrichten.","replyFail":"Die Bande kommt früher als gedacht. Sie entkommt mit der Kasse."},
+    {"label":"🤞 Wird schon nichts passieren","chance":0.5,"ok":{},"fail":{"money":-2,"rep":-8},"reply":"Nichts passiert. War wohl ein Gerücht.","replyFail":"Doch passiert. Die Kasse ist leer, das Personal unter Schock."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.4
+  },
+  {
+   "id": "casino_aufsicht",
+   "emoji": "📋",
+   "title": "Die Glücksspielaufsicht prüft",
+   "when": {"legal":true},
+   "text": ["Die Aufsicht kündigt eine Prüfung an: Spielerschutz, Geldwäsche-Kontrollen, Automatenquoten.","Unangemeldeter Besuch der Aufsichtsbehörde. Sie wollen die Bücher sehen."],
+   "options": [
+    {"label":"📂 Alles offenlegen","ok":{"audit":1},"reply":"Die Prüfer gehen jeden Ordner durch."},
+    {"label":"⚖️ Mit Anwältin","adv":"anwalt","ok":{"audit":0.5,"money":-0.1},"reply":"Deine Anwältin kennt jede Vorschrift. Die Prüfung läuft glatt."},
+    {"label":"💶 Einen Prüfer „einladen“","chance":0.45,"ok":{"audit":0,"money":-0.3},"fail":{"audit":2,"effects":{"investigate":{"crime":"bestechung","evidence":45}}},"reply":"Ein Wochenende im Hotel, ein freundlicher Bericht.","replyFail":"Der Prüfer zeigt dich an. Bestechungsversuch."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.4
+  },
+  {
+   "id": "casino_razzia",
+   "emoji": "🚨",
+   "title": "Die Polizei vor der Tür",
+   "weight": 1.5,
+   "when": {"legal":false},
+   "text": ["Ein Streifenwagen parkt seit drei Abenden vor der Bar. Heute klopft es an die Hintertür.","Ein Gast war ein verdeckter Ermittler. Jetzt steht ein Durchsuchungsbeschluss im Raum."],
+   "options": [
+    {"label":"🏃 Alles abbauen und verschwinden","chance":0.6,"ok":{"close":1,"effects":{"heat":-5}},"fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":55}}},"reply":"Bis die Polizei reinkommt, ist das Hinterzimmer ein Lager voller Getränkekisten.","replyFail":"Ihr seid zu langsam. Die Tische werden beschlagnahmt, gegen dich wird ermittelt."},
+    {"label":"💶 Den Revierleiter schmieren","chance":0.45,"ok":{"money":-1,"effects":{"underworld":4}},"fail":{"close":1,"effects":{"investigate":{"crime":"bestechung","evidence":50}}},"reply":"Ein Umschlag wechselt den Besitzer. Die Streife fährt woanders Streife.","replyFail":"Der Revierleiter ist nicht käuflich. Jetzt ermittelt er doppelt."},
+    {"label":"🤐 Nichts sagen, Anwalt anrufen","adv":"anwalt","ok":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":30}}},"reply":"Der Laden ist dicht, aber dein Anwalt hält die Beweislage dünn."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.5
+  },
+  {
+   "id": "casino_show",
+   "emoji": "🎤",
+   "title": "Ein Star für eine Nacht",
+   "when": {"minSize":2},
+   "text": ["Eine Sängerin auf Abschiedstour fragt, ob sie in deinem Casino auftreten darf. Gage: {betrag}.","Ein berühmter Zauberkünstler will eine Woche lang bei dir spielen. Er verlangt {betrag}."],
+   "options": [
+    {"label":"🌟 Buchen","chance":0.65,"ok":{"money":0.6,"trafficNext":0.1,"rep":3,"effects":{"fame":2}},"fail":{"money":-1,"rep":1},"reply":"Ausverkauft. Die Spieltische sind voll bis zum Morgen.","replyFail":"Die Show ist schön, aber halb leer. Die Gage frisst den Abend."},
+    {"label":"🤝 Gage teilen, Eintritt teilen","check":{"stat":"smarts","min":50},"ok":{"money":0.3,"trafficNext":0.05},"fail":{"money":-0.2},"reply":"Ein fairer Deal, ein guter Abend.","replyFail":"Der Agent lacht dich aus. Ihr verhandelt zu lange, die Tour ist weg."},
+    {"label":"🙅 Kein Interesse","ok":{},"reply":"Dein Casino braucht keinen Star. Glaubst du."}
+   ],
+   "defaultIndex": 2,
+   "amount": 0.3
+  },
+  {
+   "id": "casino_jackpot",
+   "emoji": "💰",
+   "title": "Jackpot!",
+   "when": {"game":"automat"},
+   "text": ["Ein Automat spielt verrückt und zeigt einen Jackpot von {betrag}. Die Gewinnerin tanzt durch den Saal. Dein Technikchef flüstert: „Das war ein Fehler im System.“","Eine Rentnerin knackt den Hauptgewinn: {betrag}. Die Technik vermutet einen Defekt."],
+   "options": [
+    {"label":"🎉 Auszahlen und feiern","ok":{"money":-1,"rep":6,"trafficNext":0.08,"effects":{"fame":2}},"reply":"Ihr überreicht einen Riesenscheck. Das Foto hängt bald in jeder Lokalzeitung."},
+    {"label":"⚖️ Defekt prüfen lassen","check":{"stat":"smarts","min":50},"ok":{"money":-0.2,"rep":-2},"fail":{"money":-1.3,"rep":-8},"reply":"Der Gutachter bestätigt den Defekt. Ihr zahlt eine kleine Entschädigung.","replyFail":"Das Gericht entscheidet für die Gewinnerin, mit Zinsen. Und die Presse liebt die Geschichte."},
+    {"label":"🙅 Verweigern","ok":{"rep":-12},"reply":"„Casino betrügt Rentnerin“: Die Schlagzeile hält sich wochenlang."}
+   ],
+   "defaultIndex": 0,
+   "amount": 0.15
+  },
+  {
+   "id": "casino_schutzgeld",
+   "emoji": "🕶️",
+   "title": "Besuch aus der Unterwelt",
+   "when": {"maxSize":1},
+   "text": ["Zwei Männer erklären dir, dass „in dieser Gegend schnell mal etwas kaputtgeht“. Ihr Angebot: Schutz für {betrag} im Jahr.","Ein höflicher Herr bietet „Versicherung gegen Unfälle“ an. Die Prämie: {betrag}."],
+   "options": [{"label":"💶 Zahlen","ok":{"money":-1,"effects":{"underworld":3}},"reply":"Ab jetzt passiert nichts. Und du zahlst, Jahr für Jahr."},{"label":"👮 Zur Polizei","chance":0.6,"ok":{"rep":3},"fail":{"money":-1.5,"rep":-3},"reply":"Die Polizei nimmt die Männer fest. Ruhe.","replyFail":"Eine Woche später brennt der Hinterhof. Zufall, natürlich."},{"label":"🛡️ Eigene Sicherheitsleute","ok":{"money":-0.5,"setSecurity":"festung"},"reply":"Du rüstest auf. Die Männer kommen nicht wieder."}],
+   "defaultIndex": 0,
+   "amount": 0.15
+  }
+ ]
 }

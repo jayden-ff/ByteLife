@@ -51,6 +51,8 @@ export interface Person {
   diedAge?: number;
   /** Nur Kinder: der andere Elternteil (Person-Id), für die Dynastie. */
   otherParentId?: string;
+  /** Nur minderjährige Kinder nach einer Trennung: bei wem sie leben (familie.ts). */
+  custody?: import('./familie').Custody;
   /** Eigenes Vermögen, das beim Tod vererbt wird (z. B. Erbteil des verwitweten Elternteils). Ersetzt die Schätzung nach Familienwohlstand. */
   estate?: number;
 }
@@ -67,11 +69,6 @@ export interface PeopleData {
 export const ROLE_LABEL: Record<Role, string> = {
   mutter: tr`Mutter`, vater: tr`Vater`, geschwister: tr`Geschwister`, partner: tr`Beziehung`, ehepartner: tr`Ehe`,
   ex: 'Ex', kind: tr`Kind`, freund: tr`Freundschaft`, kollege: tr`Kollegium`, chef: tr`Vorgesetzte`, bekannt: tr`Bekanntschaft`, grosseltern: tr`Großeltern`,
-};
-
-export const ROLE_EMOJI: Record<Role, string> = {
-  mutter: '👩', vater: '👨', geschwister: '🧑‍🤝‍🧑', partner: '💕', ehepartner: '💍', ex: '💔', kind: '🧒',
-  freund: '🫂', kollege: '💼', chef: '🧑‍💼', bekannt: '👋', grosseltern: '👵',
 };
 
 const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind', 'grosseltern'];
@@ -361,6 +358,9 @@ export function breakUp(state: GameState, p: Person, text: string) {
   } else {
     log(state, text);
   }
+  // Minderjährige gemeinsame Kinder: Im nächsten Jahr geht es ums Sorgerecht (familie.ts, events-familie.json).
+  const kids = living(state, 'kind').filter((k) => k.otherParentId === p.id && personAge(state, k) >= 0 && personAge(state, k) < 17);
+  if (kids.length) (state.scheduled ??= []).push({ eventId: 'sorge_start', atAge: state.character.age + 1, subjectId: p.id });
 }
 
 // ---------------------------------------------------------------------------
@@ -470,6 +470,7 @@ export function formatLifeText(state: GameState, text: string): string {
     job: l.job?.title ?? tr`Job`,
     firma: l.job?.employer ?? tr`deiner Firma`,
     stadt: l.city,
+    tier: l.pets?.find((x) => x.alive)?.name ?? tr`dein Tier`,
     ...dynastyWords(state),
   };
   const pg = playerGender(state) === 'f';
@@ -734,37 +735,15 @@ export function interact(state: GameState, content: LifeContent, personId: strin
   return { state: next, ...result };
 }
 
-/** Partnersuche: Erfolg hängt von Aussehen, Glück und Alter ab. */
-export function findPartner(state: GameState, content: LifeContent, via: 'ausgehen' | 'app'): { state: GameState; success: boolean; text: string } {
-  const ch = state.character;
-  if (ch.age < 16) return { state, success: false, text: tr`Dafür bist du noch zu jung.` };
-  if (partnerOf(state)) return { state, success: false, text: tr`Du bist schon vergeben.` };
-  if (life(state).actionsThisYear.includes('dating')) return { state, success: false, text: tr`Dieses Jahr hast du schon gesucht.` };
-  const next = clone(state);
-  life(next).actionsThisYear.push('dating');
-  const pd = people(next);
-  const gender = pd.partnerGender ?? (playerGender(next) === 'f' ? 'm' : 'f');
-  const res = withRng(next, (rng) => {
-    const appeal = ch.stats.looks * 0.6 + ch.stats.happiness * 0.25 + Math.min(100, Math.max(0, ch.money / 1000)) * 0.15;
-    const p = clamp(0.15 + appeal / 140 - (ch.age > 50 ? 0.15 : 0), 0.05, 0.85);
-    if (!rng.chance(p)) return { success: false, text: via === 'app' ? tr`Viele Matches, aber kein Funke.` : tr`Ein netter Abend, mehr nicht.` };
-    const partner = addPerson(next, content, rng, { role: 'partner', gender, ageRange: [Math.max(16, ch.age - 5), ch.age + 5], origin: via === 'app' ? 'dating' : 'ausgehen', bond: rng.int(50, 75), ...(ch.age >= 20 ? randomOccupation(content, rng) : {}) });
-    setFlag(next, 'inBeziehung', true);
-    addStat(next, 'happiness', 8);
-    return { success: true, text: tr`Du bist jetzt mit ${partner.firstName} zusammen.` };
-  });
-  log(next, res.text);
-  return { state: next, ...res };
-}
-
 // ---------------------------------------------------------------------------
 // Beiträge zu anderen Modulen
 
 registerHouseholdCost((state, age) => {
   const l = state.extra.life as { people?: PeopleData } | undefined;
   if (!l?.people) return 0;
-  const kids = l.people.list.filter((p) => p.role === 'kind' && p.alive && age + p.ageOffset >= 0 && age + p.ageOffset < 18).length;
-  return kids * world.localPrice(state, 4200);
+  const kids = l.people.list.filter((p) => p.role === 'kind' && p.alive && age + p.ageOffset >= 0 && age + p.ageOffset < 18);
+  // Leben die Kinder beim anderen Elternteil, ist es Unterhalt; abwechselnd teilt man sich die Kosten.
+  return kids.reduce((sum, k) => sum + world.localPrice(state, k.custody === 'ex' ? 3800 : k.custody === 'beide' ? 3000 : 4200), 0);
 }, 'kinder');
 
 registerContactBonus((state, sector) => {

@@ -1,3 +1,4 @@
+/* Prüft die Bedingungen von Ereignissen (conditions), Zusatzschlüssel über ConditionHandler. */
 import { STAT_KEYS, type Character, type Conditions, type GameState, type Range } from './types';
 
 /** Zusätzliche Bedingung außerhalb des Kerns (z. B. job, partner). Bekommt den ganzen Zustand. */

@@ -6,7 +6,7 @@ import { payProject, registerProjectKind, niceAmount, spend, type ProjectMomentD
 import { gauss } from './random';
 import { registerLifeCondition } from './rules';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag } from './util';
 import { world } from './world';
 import { localize, numberLocale, tr } from '../i18n';
 
@@ -634,15 +634,3 @@ registerLifeCondition('zoo', (s, v) => {
   if (w.size !== undefined && z.size < w.size) return false;
   return true;
 });
-
-export function _zooForTests(state: GameState, fn: (z: ZooData) => void) {
-  const next = clone(state);
-  const z = peekZoo(next);
-  if (z) fn(z);
-  return next;
-}
-export function zooYearForTests(state: GameState, content: LifeContent) {
-  const next = clone(state);
-  withRng(next, (rng) => yearZoo(next, content, rng, next.character.age));
-  return next;
-}

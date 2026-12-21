@@ -1,3 +1,4 @@
+/* Kurze Hinweise von oben: neue Erfolge, Challenges, Ränge, Rekorde. */
 import { useEffect } from 'react';
 import type { MetaEvent } from '../../../meta';
 import { tr } from '../../../i18n';

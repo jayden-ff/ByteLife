@@ -6,7 +6,7 @@ import { payProject, registerProjectKind, spend, type ProjectMomentDef } from '.
 import { registerLifeCondition } from './rules';
 import { seededRng } from './tenants';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, life, log, setFlag } from './util';
 import { world } from './world';
 import { localize, tr } from '../i18n';
 
@@ -276,9 +276,3 @@ registerProjectKind({
   },
   moments: LUX.moments as unknown as ProjectMomentDef[],
 });
-
-export function luxuryYearForTests(state: GameState, content: LifeContent) {
-  const next = clone(state);
-  withRng(next, (rng) => yearLuxury(next, content, rng, next.character.age));
-  return next;
-}

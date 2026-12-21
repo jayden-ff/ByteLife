@@ -1,3 +1,4 @@
+/* Antworten als Hügel im Daumenbereich, Füllung = Chance. */
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
 export interface HillChoice {

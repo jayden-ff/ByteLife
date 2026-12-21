@@ -15,7 +15,6 @@ import type { GameState } from '../core';
  */
 
 export type Rarity = 'bronze' | 'silber' | 'gold' | 'platin';
-export const RARITIES: Rarity[] = ['bronze', 'silber', 'gold', 'platin'];
 export const RARITY_POINTS: Record<Rarity, number> = { bronze: 10, silber: 25, gold: 50, platin: 100 };
 
 export type ChallengeLevel = 'leicht' | 'mittel' | 'schwer';
@@ -179,8 +178,6 @@ export function registerAlbum(def: AlbumDef) {
 
 export const getMetric = (id: string) => metrics.get(id);
 export const getCheck = (id: string) => checks.get(id);
-export const metricIds = () => [...metrics.keys()];
-export const checkIds = () => [...checks.keys()];
 export const allAchievements = (): readonly AchievementDef[] => achievementList;
 export const allChallenges = (): readonly ChallengeDef[] => challengeList;
 export const allCategories = (): readonly CategoryDef[] => categoryList;
