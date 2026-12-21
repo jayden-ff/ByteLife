@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { activeIllnesses, canRetire, hasFlag, life, licenseOption, promotionReady, type LifeContent } from '../life';
+import { activeIllnesses, canRetire, hasFlag, lawCases, life, licenseOption, promotionReady, type LifeContent } from '../life';
 import { tr } from '../i18n';
 import { AREAS, type TopicId } from './areas';
 import type { ShapeId } from './symbols/shapes';
@@ -29,6 +29,14 @@ const SOURCES: Source[] = [
   (s) => {
     const n = hasFlag(s, 'inHaft') ? 0 : life(s).offers?.length ?? 0;
     return n ? [{ id: 'angebote', shape: 'mail', text: n === 1 ? tr`Ein Jobangebot wartet` : tr`${n} Jobangebote warten`, topic: 'karriere', weight: 70 }] : [];
+  },
+  // Akte: ein einziger Hinweis, dringend nur im letzten Jahr der Frist.
+  (s) => {
+    const open = lawCases(s).filter((c) => c.actions.some((a) => a.eligible && a.id !== 'ablegen' && a.id !== 'vergeben'));
+    if (!open.length) return [];
+    const last = open[0].yearsLeft === 0;
+    const text = last ? tr`Letzte Chance: ${open[0].title}` : open.length === 1 ? tr`Offener Fall: ${open[0].title}` : tr`${open.length} offene Fälle in deiner Akte`;
+    return [{ id: 'akte', shape: 'folder', text, topic: 'du', weight: last ? 60 : 35 }];
   },
   (s, c) => (life(s).job && !life(s).actionsThisYear.includes('job:befoerderung') && promotionReady(s, c).ok ? [{ id: 'aufstieg', shape: 'chartup', text: tr`Du bist bereit für eine Beförderung`, topic: 'karriere', weight: 45 }] : []),
   (s) => {

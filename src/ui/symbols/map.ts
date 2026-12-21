@@ -163,7 +163,7 @@ const TABLE: Partial<Record<ShapeId, string>> = {
   sunset: '🌅 🌄 🏖 🏝',
   moon: '🌙 🌛 🌕 🌑 🌌 🌚 🌃',
   cloud: '☁ 🌫 🌥',
-  rain: '🌧 ☔ ☂ ⛈ 🌦 🌨',
+  rain: '🌧 🌩 ☔ ☂ ⛈ 🌦 🌨',
   ice: '❄ 🧊 ⛄',
   water: '🌊 🏊 🏄 🤿 🤽',
   drop: '🧴 🫗 💧 💦 🚱',

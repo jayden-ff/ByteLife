@@ -6,6 +6,7 @@ import { QUICK_ACTION_EMOJI } from '../../emoji';
 import { EducationPicker } from '../EducationPicker';
 import { tr } from '../../../i18n';
 import { List } from '../List';
+import { CaseSection } from './CaseSection';
 
 export function SelfTab({ game }: { game: Game }) {
   const t = useT();
@@ -25,6 +26,7 @@ export function SelfTab({ game }: { game: Game }) {
 
   return (
     <>
+      <CaseSection game={game} />
       <section className="activity-section">
         <h3 className="section-title">🌟 {t('label.quickActions')}</h3>
         <div className="action-grid">

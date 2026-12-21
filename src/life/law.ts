@@ -304,7 +304,7 @@ function caseActions(state: GameState, c: LawCase): LawActionView[] {
       block ?? (age > (c.reportUntil ?? age) ? tr`Die Frist für eine Anzeige ist vorbei.` : undefined),
     );
   }
-  add({ id: 'klagen', label: tr`Einklagen`, hint: tr`Verhandlung um ${formatMoney(c.claim, state)}. Du bist Kläger.`, chance: pct(suitChance(c.evidence, 0.5, lawyerBonus(state))), ...(fee ? { cost: fee } : {}) }, civil ?? (currentScene(state) ? tr`Gerade nicht möglich.` : undefined));
+  add({ id: 'klagen', label: tr`Einklagen`, hint: tr`Verhandlung vor Gericht um ${formatMoney(c.claim, state)}.`, chance: pct(suitChance(c.evidence, 0.5, lawyerBonus(state))), ...(fee ? { cost: fee } : {}) }, civil ?? (currentScene(state) ? tr`Gerade nicht möglich.` : undefined));
   add({ id: 'vergleich', label: tr`Vergleich anbieten`, hint: tr`Schnell und ohne Gericht: ${formatMoney(settleAmount(c), state)}.`, chance: pct(settleChance(c)) }, civil ?? (used('vergleich') ? tr`Dieses Jahr schon versucht.` : undefined));
   if (k.forgive) add({ id: 'vergeben', label: tr`Vergeben`, hint: tr`Du lässt los. Das tut gut.` }, undefined);
   else add({ id: 'ablegen', label: tr`Lass gut sein`, hint: tr`Der Fall verschwindet aus der Akte.` }, undefined);
