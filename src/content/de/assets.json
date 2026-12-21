@@ -119,6 +119,68 @@
    "rentIncome": 9000,
    "upkeep": 5000,
    "happiness": 4
+  },
+  {
+   "id": "hausboot",
+   "name": "Hausboot im Hafen",
+   "emoji": "⛵",
+   "price": 290000,
+   "rentSaved": 10000,
+   "upkeep": 7000,
+   "happiness": 5,
+   "special": true
+  },
+  {
+   "id": "leuchtturm",
+   "name": "Alter Leuchtturm",
+   "emoji": "🗼",
+   "price": 780000,
+   "rentSaved": 0,
+   "rentIncome": 30000,
+   "upkeep": 16000,
+   "happiness": 7,
+   "special": true
+  },
+  {
+   "id": "muehle",
+   "name": "Wassermühle am Bach",
+   "emoji": "🌊",
+   "price": 520000,
+   "rentSaved": 17000,
+   "upkeep": 9000,
+   "happiness": 6,
+   "special": true
+  },
+  {
+   "id": "kapelle",
+   "name": "Umgebaute Kapelle",
+   "emoji": "⛪",
+   "price": 640000,
+   "rentSaved": 20000,
+   "upkeep": 10000,
+   "happiness": 6,
+   "special": true
+  },
+  {
+   "id": "bunker",
+   "name": "Wohnung im Hochbunker",
+   "emoji": "🧱",
+   "price": 560000,
+   "rentSaved": 19000,
+   "upkeep": 5000,
+   "happiness": 3,
+   "special": true
+  },
+  {
+   "id": "burg",
+   "name": "Burg mit Turm und Graben",
+   "emoji": "🏯",
+   "price": 3800000,
+   "rentSaved": 0,
+   "rentIncome": 110000,
+   "upkeep": 90000,
+   "happiness": 9,
+   "special": true
   }
  ],
  "investments": [

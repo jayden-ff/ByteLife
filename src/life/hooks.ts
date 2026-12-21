@@ -162,3 +162,27 @@ export function fameSourceFloor(state: GameState): number {
 export function fameScore(state: GameState): number {
   return (state.extra.life as { fame?: { fame: number } } | undefined)?.fame?.fame ?? 0;
 }
+
+// ---------------------------------------------------------------------------
+// Vermögen aus weiteren Modulen (Projekte: Zoo, Casino, Museum, Beteiligungen, Luxus, Stiftung …)
+
+type WealthFn = (state: GameState) => number;
+const wealthFns: { fn: WealthFn; key: string }[] = [];
+/**
+ * Wert eines Moduls fürs Vermögen (netWorth). Beim Tod zählt er zum Nachlass wie Bargeld:
+ * Die Erben bekommen den Gegenwert, das Projekt selbst endet.
+ */
+export function registerWealth(fn: WealthFn, key: string) {
+  if (!wealthFns.some((w) => w.key === key)) wealthFns.push({ fn, key });
+}
+export function extraWealth(state: GameState): number {
+  return wealthFns.reduce((sum, w) => sum + w.fn(state), 0);
+}
+export function extraWealthLines(state: GameState): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const w of wealthFns) {
+    const v = Math.round(w.fn(state));
+    if (v) out[w.key] = v;
+  }
+  return out;
+}

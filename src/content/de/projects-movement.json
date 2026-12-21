@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "note": "Eigene Bewegung (Reiter ✨ Projekte → 🕯️ Bewegung). Logik: src/life/bewegung.ts. Geldbeträge in Euro (werden ans Land angepasst). Wachstum, Austritte, Spenden und Verdacht sind im Kopf von bewegung.ts beschrieben.",
+  "kinds": [
+    {
+      "id": "achtsamkeit",
+      "emoji": "🧘",
+      "name": "Achtsamkeitskreis",
+      "desc": "Atmen, Stille, Gespräche. Zieht viele an, bindet aber locker.",
+      "appeal": 1.1,
+      "devotion": 35,
+      "suspicion": 0.6,
+      "dues": 1,
+      "upkeep": 1,
+      "fame": 1,
+      "names": ["Stille Mitte", "Kreis der Ruhe", "Atemhaus", "Innere Weite", "Haus der leisen Stunde"]
+    },
+    {
+      "id": "kommune",
+      "emoji": "🌱",
+      "name": "Landkommune",
+      "desc": "Gemeinsam leben, selbst anbauen, alles teilen. Wächst langsam, hält fest zusammen.",
+      "appeal": 0.8,
+      "devotion": 55,
+      "suspicion": 0.9,
+      "dues": 0.7,
+      "upkeep": 0.7,
+      "fame": 0.8,
+      "names": ["Grüner Morgen", "Hof der Vielen", "Wurzelwerk", "Gemeinschaft Lindenhain", "Neue Erde"]
+    },
+    {
+      "id": "seminar",
+      "emoji": "🚀",
+      "name": "Erfolgsbewegung",
+      "desc": "Seminare, Bühnen, große Versprechen. Bringt Geld, lockt aber auch Kritiker an.",
+      "appeal": 1.2,
+      "devotion": 30,
+      "suspicion": 1.25,
+      "dues": 1.6,
+      "upkeep": 1.2,
+      "fame": 1.2,
+      "names": ["Gipfelgeist", "Erfolgskompass", "Projekt Höchstform", "Die Aufsteiger", "Kraftwerk Ich"]
+    },
+    {
+      "id": "glaube",
+      "emoji": "🕯️",
+      "name": "Glaubensgemeinschaft",
+      "desc": "Eine eigene Lehre und feste Rituale. Wer bleibt, bleibt oft für immer.",
+      "appeal": 0.9,
+      "devotion": 60,
+      "suspicion": 1,
+      "dues": 1.1,
+      "upkeep": 1,
+      "fame": 1,
+      "names": ["Gemeinschaft des hellen Pfads", "Bund der Lichter", "Haus der Quelle", "Die Wachenden", "Brücke zum Morgen"]
+    },
+    {
+      "id": "denker",
+      "emoji": "🔭",
+      "name": "Denkschule",
+      "desc": "Ideen über die Zukunft, Lesekreise, Vorträge. Klein, klug und gern zitiert.",
+      "appeal": 0.75,
+      "devotion": 30,
+      "suspicion": 0.5,
+      "dues": 0.9,
+      "upkeep": 0.9,
+      "fame": 1.5,
+      "minSmarts": 55,
+      "names": ["Forum Übermorgen", "Zirkel der Fragenden", "Die Weitdenker", "Schule des klaren Blicks", "Akademie Morgenrot"]
+    }
+  ],
+  "places": [
+    { "id": "wohnzimmer", "emoji": "🛋️", "name": "Wohnzimmer", "desc": "Bei dir zu Hause. Kostet nichts, fasst aber kaum jemanden.", "cost": 0, "upkeep": 0, "cap": 25, "slots": 2 },
+    { "id": "saal", "emoji": "🏛️", "name": "Gemieteter Saal", "desc": "Ein Saal für Treffen und Vorträge.", "cost": 6000, "upkeep": 15000, "cap": 300, "slots": 3 },
+    { "id": "hof", "emoji": "🚜", "name": "Hof auf dem Land", "desc": "Gebäude, Felder, Platz zum Zusammenleben.", "cost": 850000, "upkeep": 70000, "cap": 2500, "slots": 4 },
+    { "id": "zentrum", "emoji": "🏯", "name": "Eigenes Zentrum", "desc": "Ein Gelände mit Hallen, Gästehäusern und Ortsgruppen im ganzen Land.", "cost": 9000000, "upkeep": 850000, "cap": 30000, "slots": 5 },
+    { "id": "welt", "emoji": "🌍", "name": "Weltweites Netz", "desc": "Zentren auf mehreren Kontinenten, eigene Medien, eigene Verwaltung.", "cost": 75000000, "upkeep": 7500000, "cap": 400000, "slots": 6 }
+  ],
+  "recruit": [
+    { "id": "mund", "emoji": "🗣️", "name": "Mundpropaganda", "desc": "Mitglieder bringen Freunde mit.", "base": 3, "rate": 0.22, "cost": 0, "perNew": 0, "image": 0, "devotionNew": 0 },
+    { "id": "vortraege", "emoji": "🎤", "name": "Vorträge", "desc": "Öffentliche Abende mit dir als Redner.", "base": 14, "rate": 0.27, "cost": 4000, "perNew": 25, "image": 1, "devotionNew": 0, "charisma": true },
+    { "id": "online", "emoji": "📱", "name": "Online", "desc": "Videos, Livestreams, Kurse. Je bekannter du bist, desto besser.", "base": 10, "rate": 0.3, "cost": 6000, "perNew": 12, "image": 0, "devotionNew": -5, "fame": true },
+    { "id": "retreats", "emoji": "🏕️", "name": "Retreats", "desc": "Wochenenden in der Natur. Teuer, aber wer kommt, bleibt eher.", "base": 6, "rate": 0.22, "cost": 9000, "perNew": 300, "image": 1, "devotionNew": 10 },
+    { "id": "haustuer", "emoji": "🚪", "name": "An der Haustür", "desc": "Klingeln, Flyer, Infostände. Billig und wirksam, nervt aber.", "base": 12, "rate": 0.32, "cost": 1500, "perNew": 5, "image": -3, "devotionNew": -3 }
+  ],
+  "dues": [
+    { "id": "frei", "emoji": "🍃", "name": "Freiwillig", "desc": "Jeder gibt, was er mag.", "amount": 60, "churn": -0.02, "suspicion": 0, "image": 2 },
+    { "id": "beitrag", "emoji": "💶", "name": "Beitrag", "desc": "Ein fester Mitgliedsbeitrag.", "amount": 180, "churn": 0, "suspicion": 1, "image": 0 },
+    { "id": "zehnt", "emoji": "🔟", "name": "Zehn Prozent", "desc": "Ein Zehntel des Einkommens. Lohnend, aber umstritten.", "amount": 1200, "churn": 0.05, "suspicion": 6, "image": -3 },
+    { "id": "alles", "emoji": "💎", "name": "Alles teilen", "desc": "Mitglieder geben ihr Vermögen in die Gemeinschaft.", "amount": 4000, "churn": 0.12, "suspicion": 14, "image": -8 }
+  ],
+  "salary": [
+    { "id": "ehrenamt", "emoji": "🙏", "name": "Ehrenamtlich", "desc": "Du nimmst nichts. Das spricht sich herum.", "share": 0, "cap": 0, "suspicion": -2, "devotion": 3, "image": 2 },
+    { "id": "angemessen", "emoji": "💼", "name": "Angemessen", "desc": "Ein normales Gehalt, höchstens die Hälfte des Überschusses.", "share": 0.5, "cap": 60000, "suspicion": 0, "devotion": 0, "image": 0 },
+    { "id": "grosszuegig", "emoji": "💰", "name": "Großzügig", "desc": "Die Hälfte des Überschusses ohne Obergrenze.", "share": 0.5, "cap": 0, "suspicion": 5, "devotion": -1, "image": -2 },
+    { "id": "alles", "emoji": "👑", "name": "Alles für dich", "desc": "Fast der ganze Überschuss geht an dich. Spendenbetrug, wenn es auffliegt.", "share": 0.9, "cap": 0, "suspicion": 12, "devotion": -3, "image": -4, "fraud": true }
+  ],
+  "rules": [
+    { "id": "morgen", "emoji": "🌅", "name": "Morgenrituale", "desc": "Gemeinsam in den Tag starten.", "devotion": 6, "churn": -0.015, "suspicion": 0, "image": 0, "appeal": 0, "cost": 0 },
+    { "id": "feste", "emoji": "🎶", "name": "Feste und Konzerte", "desc": "Offene Feiern für alle.", "devotion": 2, "churn": 0, "suspicion": 0, "image": 4, "appeal": 0.1, "cost": 4 },
+    { "id": "ehrenamt", "emoji": "🤲", "name": "Hilfe im Viertel", "desc": "Tafeln, Nachhilfe, Hilfe für Ältere.", "devotion": 2, "churn": 0, "suspicion": -2, "image": 8, "appeal": 0.05, "cost": 15 },
+    { "id": "offen", "emoji": "🚪", "name": "Offene Türen", "desc": "Finanzen offenlegen, Gäste willkommen, jeder darf gehen.", "devotion": -4, "churn": 0.01, "suspicion": -8, "image": 6, "appeal": 0.05, "cost": 0 },
+    { "id": "schrift", "emoji": "📜", "name": "Deine Schrift", "desc": "Ein Buch mit deiner Lehre. Macht dich bekannter.", "devotion": 5, "churn": -0.01, "suspicion": 1, "image": 0, "appeal": 0.08, "cost": 0, "fame": 6 },
+    { "id": "kleidung", "emoji": "👘", "name": "Eigene Kleidung", "desc": "Alle tragen dieselbe Farbe. Man erkennt einander.", "devotion": 7, "churn": -0.01, "suspicion": 3, "image": -2, "appeal": -0.05, "cost": 0 },
+    { "id": "fasten", "emoji": "📵", "name": "Digitalfasten", "desc": "Keine Handys bei Treffen und am Wochenende.", "devotion": 5, "churn": 0, "suspicion": 1, "image": 1, "appeal": -0.03, "cost": 0 },
+    { "id": "zusammen", "emoji": "🏘️", "name": "Zusammenleben", "desc": "Der harte Kern wohnt gemeinsam. Braucht einen Hof oder mehr.", "devotion": 10, "churn": -0.03, "suspicion": 4, "image": -1, "appeal": -0.05, "cost": 0, "minPlace": 2 },
+    { "id": "abschottung", "emoji": "🔒", "name": "Nichts nach außen", "desc": "Was in der Gemeinschaft passiert, bleibt dort.", "devotion": 12, "churn": -0.03, "suspicion": 10, "image": -6, "appeal": -0.1, "cost": 0 },
+    { "id": "stufen", "emoji": "🪜", "name": "Stufen der Einweihung", "desc": "Kurse, die aufeinander aufbauen. Jede Stufe kostet extra.", "devotion": 4, "churn": 0.02, "suspicion": 5, "image": -2, "appeal": 0, "cost": 0, "dues": 0.35 }
+  ],
+  "moments": [
+    {
+      "id": "bew_aussteiger",
+      "emoji": "🚶",
+      "title": "Jemand steigt aus",
+      "weight": 1.3,
+      "when": { "minMembers": 40 },
+      "text": [
+        "{mitglied} war fast von Anfang an dabei. Jetzt ist sie ausgetreten und erzählt in einem Podcast, wie es bei {projekt} wirklich zugeht.",
+        "{mitglied} hat {projekt} verlassen und schreibt auf ihrem Blog über die Zeit bei euch. Der Text wird oft geteilt."
+      ],
+      "options": [
+        {
+          "label": "☎️ Persönlich anrufen und zuhören",
+          "check": { "stat": "smarts", "min": 50 },
+          "ok": { "image": 3, "suspicion": -3, "devotion": 1 },
+          "fail": { "image": -3, "suspicion": 2 },
+          "reply": "Ihr redet zwei Stunden. Am Ende sagt sie öffentlich, dass ihr sie fair behandelt habt.",
+          "replyFail": "Sie nimmt das Gespräch auf und veröffentlicht es. Du klingst schlechter, als du wolltest."
+        },
+        {
+          "label": "📣 Gegendarstellung veröffentlichen",
+          "chance": 0.5,
+          "ok": { "image": 1, "devotion": 3 },
+          "fail": { "image": -5, "suspicion": 4 },
+          "reply": "Die Mitglieder stellen sich hinter dich. Draußen interessiert es kaum jemanden.",
+          "replyFail": "Die Gegendarstellung macht alles nur lauter. Jetzt berichten auch Zeitungen."
+        },
+        {
+          "label": "⚖️ Anwalt schickt eine Abmahnung",
+          "adv": "anwalt",
+          "chance": 0.65,
+          "ok": { "money": -0.2, "suspicion": 1 },
+          "fail": { "money": -0.4, "image": -6, "suspicion": 5 },
+          "reply": "Der Podcast wird offline genommen. Gut fühlt es sich trotzdem nicht an.",
+          "replyFail": "Die Abmahnung geht viral. Jetzt wirkt ihr wie eine Gruppe, die Kritik verbietet."
+        },
+        {
+          "label": "🤐 Nichts sagen",
+          "ok": { "image": -2, "devotion": -2 },
+          "reply": "Nach ein paar Wochen ist es ruhiger. Ein paar Mitglieder fragen trotzdem nach."
+        }
+      ],
+      "defaultIndex": 3,
+      "amount": 0.3
+    },
+    {
+      "id": "bew_reporterin",
+      "emoji": "🕵️",
+      "title": "Eine Reporterin will rein",
+      "weight": 1,
+      "when": { "minMembers": 150 },
+      "text": [
+        "Eine Investigativ-Reporterin fragt, ob sie eine Woche bei {projekt} mitleben darf. Sie will über euch berichten, so oder so.",
+        "Ein Fernsehmagazin recherchiert über neue Gemeinschaften. {projekt} steht auf der Liste."
+      ],
+      "options": [
+        {
+          "label": "🚪 Alle Türen öffnen",
+          "when": { "noFraud": true },
+          "chance": 0.75,
+          "ok": { "image": 10, "suspicion": -10 },
+          "fail": { "image": -4, "suspicion": 3 },
+          "reply": "Der Bericht ist neugierig und fair. Danach melden sich viele Interessierte.",
+          "replyFail": "Sie findet trotzdem ein paar unschöne Szenen. Der Bericht bleibt gemischt."
+        },
+        {
+          "label": "🎙️ Nur ein Interview mit dir",
+          "check": { "stat": "looks", "min": 45 },
+          "ok": { "image": 5, "suspicion": -3 },
+          "fail": { "image": -4, "suspicion": 4 },
+          "reply": "Du wirkst offen und sympathisch. Das Magazin zeigt dich in einem guten Licht.",
+          "replyFail": "Du weichst Fragen aus. Der Schnitt macht den Rest."
+        },
+        {
+          "label": "🙅 Ablehnen",
+          "ok": { "suspicion": 6, "image": -3 },
+          "reply": "Der Bericht kommt trotzdem, mit dem Satz: Die Gruppe wollte sich nicht äußern."
+        }
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "bew_spaltung",
+      "emoji": "🪓",
+      "title": "Streit um die Richtung",
+      "weight": 1,
+      "when": { "minMembers": 200 },
+      "text": [
+        "{mitglied}, deine rechte Hand, will {projekt} anders führen und hat schon viele Mitglieder hinter sich.",
+        "In {projekt} gibt es zwei Lager. {mitglied} sagt offen, dass sie die Leitung übernehmen könnte."
+      ],
+      "options": [
+        {
+          "label": "🤝 Ihr eine eigene Gruppe überlassen",
+          "ok": { "members": -0.18, "image": 3, "devotion": 4 },
+          "reply": "Sie gründet einen Ableger. Ihr trennt euch im Guten, und wer bleibt, steht fester zu dir."
+        },
+        {
+          "label": "🎤 Vor allen sprechen",
+          "check": { "stat": "smarts", "min": 55 },
+          "ok": { "devotion": 8, "members": -0.03 },
+          "fail": { "members": -0.3, "devotion": -6, "image": -3 },
+          "reply": "Deine Rede überzeugt. Sie bleibt, ab jetzt als Verbündete.",
+          "replyFail": "Die Rede geht schief. Fast ein Drittel geht mit ihr."
+        },
+        {
+          "label": "🚫 Sie ausschließen",
+          "chance": 0.5,
+          "ok": { "devotion": 6, "members": -0.08, "suspicion": 3 },
+          "fail": { "members": -0.25, "image": -5, "suspicion": 5 },
+          "reply": "Hart, aber wirksam. Ruhe kehrt ein.",
+          "replyFail": "Viele finden das unfair und gehen mit ihr."
+        }
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "bew_promi",
+      "emoji": "🌟",
+      "title": "Prominenz im Kreis",
+      "weight": 0.8,
+      "when": { "minMembers": 100 },
+      "text": [
+        "Eine bekannte Schauspielerin kommt seit Wochen zu euren Treffen. Sie fragt, ob sie öffentlich über {projekt} sprechen darf.",
+        "Ein Fußballprofi schwärmt im Training von {projekt}. Sein Berater will wissen, ob ihr das wollt."
+      ],
+      "options": [
+        {
+          "label": "📸 Ja, gern öffentlich",
+          "chance": 0.7,
+          "ok": { "growthNext": 0.35, "image": 3, "fame": 3, "suspicion": 2 },
+          "fail": { "growthNext": 0.1, "image": -4, "suspicion": 5 },
+          "reply": "Ein Post von ihr, und euer Postfach läuft über.",
+          "replyFail": "Die Klatschpresse hat ihren eigenen Blick darauf. Neugierige kommen trotzdem."
+        },
+        {
+          "label": "🤫 Lieber im Stillen",
+          "ok": { "devotion": 2 },
+          "reply": "Sie bleibt, ohne Aufsehen. Das schätzen alle."
+        }
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "bew_grossspende",
+      "emoji": "🏡",
+      "title": "Eine sehr große Spende",
+      "weight": 1,
+      "when": { "minMembers": 60 },
+      "text": [
+        "Ein älteres Mitglied will {projekt} ihr Haus und ihr Erspartes vermachen, zusammen etwa {betrag}. Ihre Kinder wissen noch nichts.",
+        "Ein Unternehmer aus {projekt} bietet an, {betrag} zu spenden. Er hat gerade seine Firma verkauft."
+      ],
+      "options": [
+        {
+          "label": "🙏 Dankbar annehmen",
+          "chance": 0.7,
+          "ok": { "treasury": 1, "suspicion": 4 },
+          "fail": { "treasury": 1, "suspicion": 12, "image": -6 },
+          "reply": "Die Spende geht in die Kasse der Bewegung.",
+          "replyFail": "Die Familie zieht vor Gericht und an die Presse. Das Geld bleibt, der Ruf leidet."
+        },
+        {
+          "label": "🤲 Nur einen Teil, Rest an die Familie",
+          "ok": { "treasury": 0.3, "image": 4, "devotion": 2 },
+          "reply": "Ihr nehmt ein Drittel. Die Familie bedankt sich sogar."
+        },
+        {
+          "label": "🚫 Freundlich ablehnen",
+          "ok": { "image": 3, "suspicion": -3 },
+          "reply": "Ihr wollt kein Geld, das Streit bringt. Das spricht sich herum."
+        }
+      ],
+      "defaultIndex": 1,
+      "amount": 1.5
+    },
+    {
+      "id": "bew_eltern",
+      "emoji": "👪",
+      "title": "Besorgte Eltern",
+      "weight": 1,
+      "when": { "minMembers": 30 },
+      "text": [
+        "Die Eltern von {mitglied} stehen vor der Tür. Sie sagen, ihre Tochter melde sich nicht mehr und habe ihr Studium abgebrochen.",
+        "Ein Vater schreibt dir einen langen Brief. Sein Sohn ist bei {projekt} und hat den Kontakt zur Familie abgebrochen."
+      ],
+      "options": [
+        {
+          "label": "🫖 Alle an einen Tisch holen",
+          "check": { "stat": "smarts", "min": 45 },
+          "ok": { "image": 4, "suspicion": -4 },
+          "fail": { "image": -2, "suspicion": 2 },
+          "reply": "Das Gespräch ist schwer, aber ehrlich. Die Familie hat wieder Kontakt.",
+          "replyFail": "Es endet mit Tränen und einer Anzeige wegen Hausfriedensbruch, gegen die Eltern. Keine gute Presse."
+        },
+        {
+          "label": "🧭 Das Mitglied entscheiden lassen",
+          "ok": { "devotion": 1 },
+          "reply": "Du sagst den Eltern, dass es nicht deine Entscheidung ist. Sie gehen enttäuscht."
+        },
+        {
+          "label": "🔒 Den Kontakt abschirmen",
+          "ok": { "devotion": 5, "suspicion": 9, "image": -5 },
+          "reply": "Die Eltern kommen nicht mehr rein. Dafür kommt bald ein Brief vom Jugendamt, obwohl die Tochter erwachsen ist."
+        }
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "bew_pruefung",
+      "emoji": "🧾",
+      "title": "Das Finanzamt fragt nach",
+      "weight": 1.2,
+      "when": { "minDues": 2 },
+      "text": [
+        "Das Finanzamt prüft, ob {projekt} wirklich gemeinnützig ist. Es will alle Spenden und Gehälter der letzten fünf Jahre sehen.",
+        "Eine Steuerprüferin kündigt sich bei {projekt} an. Es geht um Spenden, Kurse und dein Gehalt."
+      ],
+      "options": [
+        {
+          "label": "📂 Alles offenlegen",
+          "chance": 0.8,
+          "when": { "noFraud": true },
+          "ok": { "suspicion": -10, "image": 2 },
+          "fail": { "money": -0.5, "suspicion": 2 },
+          "reply": "Die Prüfung findet nichts Wesentliches. Die Unterlagen sind in Ordnung.",
+          "replyFail": "Ein paar Kurse waren keine Spenden, sondern Umsatz. Nachzahlung: {betrag}."
+        },
+        {
+          "label": "🧮 Steuerberater übernimmt",
+          "adv": "steuerberater",
+          "chance": 0.7,
+          "ok": { "suspicion": -6 },
+          "fail": { "money": -0.4, "suspicion": 3 },
+          "reply": "Deine Steuerberaterin regelt alles. Kein Befund.",
+          "replyFail": "Auch sie kann eine Nachzahlung nicht verhindern."
+        },
+        {
+          "label": "🗂️ Unterlagen sortieren, bevor sie kommen",
+          "chance": 0.45,
+          "ok": { "suspicion": -2 },
+          "fail": { "investigate": { "crime": "spendenbetrug", "evidence": 40 }, "suspicion": 10 },
+          "reply": "Die Prüfung läuft glatt. Nichts fällt auf.",
+          "replyFail": "Die Prüferin bemerkt fehlende Belege und gibt den Fall an die Staatsanwaltschaft."
+        }
+      ],
+      "defaultIndex": 0,
+      "amount": 0.3
+    },
+    {
+      "id": "bew_flut",
+      "emoji": "🌊",
+      "title": "Hochwasser in der Region",
+      "weight": 0.8,
+      "when": { "minMembers": 20 },
+      "text": [
+        "Nach tagelangem Regen stehen ganze Straßen unter Wasser. Deine Mitglieder fragen, ob {projekt} helfen soll.",
+        "Ein Sturm hat das Nachbardorf verwüstet. Die Feuerwehr bittet um Freiwillige."
+      ],
+      "options": [
+        {
+          "label": "🦺 Alle packen mit an",
+          "ok": { "image": 9, "devotion": 4, "suspicion": -3, "money": -0.2, "effects": { "stats": { "happiness": 3 } } },
+          "reply": "Eure Leute schippen Schlamm und kochen für Hunderte. Die Lokalzeitung bedankt sich auf der Titelseite."
+        },
+        {
+          "label": "💶 Aus der Kasse spenden",
+          "ok": { "treasury": -0.5, "image": 4 },
+          "reply": "Ihr spendet {betrag} an die Hilfswerke."
+        },
+        {
+          "label": "🏠 Wir kümmern uns um uns selbst",
+          "ok": { "image": -3 },
+          "reply": "Das fällt auf. Nicht positiv."
+        }
+      ],
+      "defaultIndex": 0,
+      "amount": 0.2
+    },
+    {
+      "id": "bew_doku",
+      "emoji": "🎬",
+      "title": "Eine Doku über euch",
+      "weight": 0.7,
+      "when": { "minMembers": 1000 },
+      "text": [
+        "Ein Streamingdienst will eine Serie über {projekt} drehen. Mit dir im Mittelpunkt.",
+        "Eine Filmemacherin will {projekt} ein Jahr lang begleiten. Sie verspricht nichts, außer Ehrlichkeit."
+      ],
+      "options": [
+        {
+          "label": "🎥 Zusagen",
+          "chance": 0.55,
+          "ok": { "fame": 12, "growthNext": 0.4, "image": 6 },
+          "fail": { "fame": 10, "image": -12, "suspicion": 12 },
+          "reply": "Die Serie wird ein Hit. Plötzlich kennt jeder dein Gesicht und {projekt}.",
+          "replyFail": "Die Serie wird ein Hit, aber anders als gedacht. Der Titel: „Die dunkle Seite von {projekt}“."
+        },
+        {
+          "label": "🙅 Absagen",
+          "ok": { "suspicion": 2 },
+          "reply": "Ihr bleibt unter euch. Die Filmemacherin dreht über eine andere Gruppe."
+        }
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "bew_buch",
+      "emoji": "📚",
+      "title": "Ein Verlag meldet sich",
+      "weight": 1,
+      "when": { "rule": "schrift" },
+      "text": [
+        "Ein großer Verlag will deine Schrift neu herausbringen, mit Werbung im ganzen Land. Vorschuss: {betrag}.",
+        "Deine Schrift verkauft sich in den Buchhandlungen von selbst. Ein Verlag bietet {betrag} für eine Fortsetzung."
+      ],
+      "options": [
+        {
+          "label": "✍️ Unterschreiben",
+          "chance": 0.75,
+          "ok": { "money": 1, "fame": 6, "growthNext": 0.15 },
+          "fail": { "money": 0.5, "fame": 3, "image": -3 },
+          "reply": "Das Buch landet auf der Bestsellerliste. Neue Leute stehen vor eurer Tür.",
+          "replyFail": "Die Kritiken sind gnadenlos. Verkaufen tut es sich trotzdem ein bisschen."
+        },
+        {
+          "label": "📖 Lieber im eigenen Kreis",
+          "ok": { "devotion": 3 },
+          "reply": "Die Schrift bleibt etwas Besonderes für die Mitglieder."
+        }
+      ],
+      "defaultIndex": 0,
+      "amount": 0.4
+    },
+    {
+      "id": "bew_zweifel",
+      "emoji": "🌫️",
+      "title": "Zweifel im Kreis",
+      "weight": 1.2,
+      "when": { "maxDevotion": 40, "minMembers": 25 },
+      "text": [
+        "Bei den Treffen wird es leerer. {mitglied} fragt dich direkt: Wofür stehen wir eigentlich noch?",
+        "Mehrere Mitglieder sagen, sie hätten sich mehr erhofft. Die Stimmung in {projekt} kippt."
+      ],
+      "options": [
+        {
+          "label": "🔥 Eine Rede, die alles neu entfacht",
+          "check": { "stat": "looks", "min": 50 },
+          "ok": { "devotion": 12, "image": 1 },
+          "fail": { "devotion": -4, "members": -0.08 },
+          "reply": "Am Ende des Abends stehen alle auf und applaudieren.",
+          "replyFail": "Die Rede verpufft. Einige gehen schon vor dem Ende."
+        },
+        {
+          "label": "🗳️ Alle mitentscheiden lassen",
+          "ok": { "devotion": 6, "image": 3, "suspicion": -2 },
+          "reply": "Ihr stimmt über die nächsten Ziele ab. Die Leute fühlen sich gehört."
+        },
+        {
+          "label": "🏕️ Gemeinsame Reise auf Kosten der Kasse",
+          "ok": { "devotion": 9, "treasury": -0.6 },
+          "reply": "Eine Woche am See schweißt zusammen. Kostet die Kasse {betrag}."
+        }
+      ],
+      "defaultIndex": 1,
+      "amount": 0.25
+    },
+    {
+      "id": "bew_amt",
+      "emoji": "🏗️",
+      "title": "Besuch vom Bauamt",
+      "weight": 0.9,
+      "when": { "minPlace": 2 },
+      "text": [
+        "Das Bauamt hat Fragen: Auf dem Gelände von {projekt} wohnen mehr Menschen, als genehmigt sind.",
+        "Nachbarn haben sich über Lärm und Bauarbeiten auf eurem Gelände beschwert. Das Amt kündigt eine Begehung an."
+      ],
+      "options": [
+        {
+          "label": "📐 Alles nachträglich genehmigen lassen",
+          "ok": { "treasury": -0.5, "suspicion": -3 },
+          "reply": "Teuer, aber sauber. Die Genehmigungen kosten {betrag}."
+        },
+        {
+          "label": "🍰 Die Nachbarn zum Fest einladen",
+          "check": { "stat": "looks", "min": 40 },
+          "ok": { "image": 5, "suspicion": -2 },
+          "fail": { "suspicion": 4, "treasury": -0.3 },
+          "reply": "Die Nachbarn kommen, essen und ziehen ihre Beschwerde zurück.",
+          "replyFail": "Kaum jemand kommt. Das Amt verhängt ein Bußgeld."
+        },
+        {
+          "label": "🙈 Abwarten",
+          "chance": 0.4,
+          "ok": {},
+          "fail": { "treasury": -0.8, "suspicion": 6, "image": -3 },
+          "reply": "Die Akte verschwindet in einem Stapel. Glück gehabt.",
+          "replyFail": "Ein Gebäude wird versiegelt. Strafe und Rückbau kosten {betrag}."
+        }
+      ],
+      "defaultIndex": 0,
+      "amount": 0.3
+    },
+    {
+      "id": "bew_ermittlung",
+      "emoji": "🚔",
+      "title": "Ermittlungen gegen dich",
+      "weight": 2,
+      "when": { "minSuspicion": 65 },
+      "text": [
+        "Die Staatsanwaltschaft fragt nach dem Geld von {projekt}. Wohin gehen die Spenden?",
+        "Ehemalige Mitglieder haben Anzeige erstattet. Die Polizei bittet dich zur Vernehmung."
+      ],
+      "options": [
+        {
+          "label": "🧑‍⚖️ Mit Anwalt kooperieren",
+          "adv": "anwalt",
+          "chance": 0.7,
+          "ok": { "suspicion": -15, "money": -0.3 },
+          "fail": { "suspicion": -5, "money": -0.3, "fraudCase": 45 },
+          "reply": "Dein Anwalt legt alles sauber vor. Das Verfahren wird eingestellt.",
+          "replyFail": "Trotz Anwalt: Die Ermittler finden genug für eine Anklage."
+        },
+        {
+          "label": "📂 Alles offenlegen",
+          "ok": { "suspicion": -12, "fraudCase": 60 },
+          "reply": "Du legst die Bücher auf den Tisch."
+        },
+        {
+          "label": "🔥 Unterlagen verschwinden lassen",
+          "chance": 0.4,
+          "ok": { "suspicion": -6, "effects": { "heat": 6 } },
+          "fail": { "fraudCase": 80, "image": -10 },
+          "reply": "Die Ermittler finden nichts. Diesmal.",
+          "replyFail": "Ein Mitglied hat alles kopiert und übergibt es der Polizei."
+        }
+      ],
+      "defaultIndex": 1,
+      "amount": 0.25
+    }
+  ]
+}

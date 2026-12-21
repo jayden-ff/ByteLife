@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "note": "Luxus, Stiftung und Reichenliste (Reiter ✨ Projekte → 💎 Luxus). Logik: src/life/luxus.ts. Preise in Euro (werden ans Land angepasst). upkeep = Anteil des Kaufpreises pro Jahr, loss = Wertverlust pro Jahr, sale = Anteil des Werts beim Verkauf.",
+  "items": [
+    { "id": "segelyacht", "group": "yacht", "emoji": "⛵", "name": "Segelyacht (18 m)", "price": 1200000, "upkeep": 0.1, "loss": 0.06, "sale": 0.85, "happiness": 4, "fame": 2, "desc": "Wind, Wellen, eine kleine Crew." },
+    { "id": "motoryacht", "group": "yacht", "emoji": "🛥️", "name": "Motoryacht (35 m)", "price": 9000000, "upkeep": 0.1, "loss": 0.07, "sale": 0.8, "happiness": 6, "fame": 5, "desc": "Fünf Kabinen, Whirlpool an Deck, acht Leute Crew." },
+    { "id": "superyacht", "group": "yacht", "emoji": "🚢", "name": "Superyacht (80 m)", "price": 120000000, "upkeep": 0.1, "loss": 0.06, "sale": 0.8, "happiness": 9, "fame": 12, "flag": "superyacht", "desc": "Hubschrauberlandeplatz, U-Boot in der Garage, 40 Leute Crew." },
+    { "id": "kleinjet", "group": "jet", "emoji": "🛩️", "name": "Kleiner Geschäftsjet", "price": 6000000, "upkeep": 0.15, "loss": 0.07, "sale": 0.8, "happiness": 5, "fame": 3, "desc": "Sechs Sitze, reicht quer durch Europa." },
+    { "id": "langstreckenjet", "group": "jet", "emoji": "✈️", "name": "Langstreckenjet", "price": 55000000, "upkeep": 0.12, "loss": 0.06, "sale": 0.8, "happiness": 8, "fame": 8, "flag": "privatjet", "desc": "Schlafzimmer, Dusche, nonstop um die halbe Welt." },
+    { "id": "insel", "group": "insel", "emoji": "🏝️", "name": "Privatinsel", "price": 25000000, "upkeep": 0.04, "loss": -0.02, "sale": 0.9, "happiness": 10, "fame": 8, "flag": "privatinsel", "desc": "Weißer Strand, eine Villa, ein Steg. Sonst nichts." },
+    { "id": "rennpferd", "group": "tier", "emoji": "🐎", "name": "Rennpferd", "price": 400000, "upkeep": 0.25, "loss": 0.1, "sale": 0.6, "happiness": 3, "fame": 2, "desc": "Mit Trainer, Stall und Hoffnung auf große Preise." },
+    { "id": "oldtimer", "group": "sammlung", "emoji": "🚗", "name": "Oldtimer-Sammlung", "price": 3000000, "upkeep": 0.03, "loss": -0.03, "sale": 0.9, "happiness": 4, "fame": 2, "desc": "Zwölf Klassiker in einer klimatisierten Halle." },
+    { "id": "weinberg", "group": "land", "emoji": "🍇", "name": "Weingut", "price": 7000000, "upkeep": 0.06, "loss": -0.01, "sale": 0.9, "happiness": 6, "fame": 3, "income": 0.04, "desc": "Eigener Wein mit deinem Namen auf dem Etikett." }
+  ],
+  "causes": [
+    { "id": "bildung", "emoji": "📚", "name": "Bildung", "desc": "Stipendien und Schulen." },
+    { "id": "gesundheit", "emoji": "🩺", "name": "Gesundheit", "desc": "Forschung und Kliniken." },
+    { "id": "umwelt", "emoji": "🌳", "name": "Umwelt", "desc": "Wälder, Meere, Klimaschutz." },
+    { "id": "kunst", "emoji": "🎭", "name": "Kunst und Kultur", "desc": "Theater, Museen, junge Künstler." },
+    { "id": "tiere", "emoji": "🐾", "name": "Tierschutz", "desc": "Tierheime und Artenschutz." },
+    { "id": "armut", "emoji": "🤲", "name": "Hilfe gegen Armut", "desc": "Tafeln, Wohnungslose, Kinderarmut." }
+  ],
+  "foundation": { "min": 1000000, "growth": 0.05, "payout": 0.04 },
+  "richFirst": ["Viktor", "Helena", "Raimund", "Cordula", "Benedikt", "Theodora", "Konrad", "Isolde", "Maximilian", "Leonore", "Ferdinand", "Augusta", "Silas", "Mathilda", "Quirin", "Valeska"],
+  "richLast": ["Ehrenfels", "Steinbach", "Oberholz", "Grünwald", "Falkenhayn", "Lindemann", "Rosenthal", "Waldmann", "Hohenberg", "Kranz", "Silberstein", "Mertens", "Bergmann", "Auerbach", "Tannberg", "Sommerfeld"],
+  "richSources": ["Logistik", "Supermärkte", "Software", "Autozulieferer", "Immobilien", "Pharma", "Mode", "Chemie", "Erbe", "Medien", "Maschinenbau", "Onlinehandel"],
+  "moments": [
+    {
+      "id": "lux_crew",
+      "emoji": "⚓",
+      "title": "Ärger mit der Crew",
+      "weight": 1,
+      "when": { "group": "yacht" },
+      "text": [
+        "Der Kapitän deiner Yacht kündigt mitten in der Saison. Er will {betrag} mehr im Jahr, sonst geht die halbe Crew mit.",
+        "Die Crew deiner Yacht beschwert sich über zu viel Arbeit und zu wenig Lohn. Der Kapitän vermittelt."
+      ],
+      "options": [
+        {
+          "label": "💶 Mehr zahlen",
+          "ok": { "money": -1, "effects": { "stats": { "happiness": 1 } } },
+          "reply": "Die Crew bleibt. Der Kapitän serviert zum Dank deinen Lieblingsdrink."
+        },
+        {
+          "label": "🚪 Neue Crew suchen",
+          "chance": 0.5,
+          "ok": {},
+          "fail": { "money": -0.5, "effects": { "stats": { "happiness": -3 } } },
+          "reply": "Die neue Crew ist jünger, billiger und ziemlich gut.",
+          "replyFail": "Die neue Crew rammt den Steg in Monaco. Teuer und peinlich."
+        }
+      ],
+      "defaultIndex": 0,
+      "amount": 0.02
+    },
+    {
+      "id": "lux_kritik",
+      "emoji": "📰",
+      "title": "Kritik an deinem Lebensstil",
+      "weight": 1,
+      "when": { "minItems": 2 },
+      "text": [
+        "Eine Zeitung rechnet vor, wie viel CO₂ dein Jet und deine Yacht ausstoßen. Der Artikel wird tausendfach geteilt.",
+        "Eine Talkshow diskutiert über Superreiche. Dein Name fällt öfter als dir lieb ist."
+      ],
+      "options": [
+        {
+          "label": "🌳 Große Spende fürs Klima",
+          "ok": { "money": -2, "fame": 3, "effects": { "stats": { "happiness": 2 } } },
+          "reply": "Du spendest {betrag} für Aufforstung. Die Schlagzeilen drehen sich."
+        },
+        {
+          "label": "🤷 Aussitzen",
+          "ok": { "fame": -2 },
+          "reply": "Nach zwei Wochen ist das nächste Thema dran."
+        }
+      ],
+      "defaultIndex": 1,
+      "amount": 0.5
+    },
+    {
+      "id": "lux_stiftung",
+      "emoji": "🏛️",
+      "title": "Deine Stiftung wirkt",
+      "weight": 1,
+      "when": { "foundation": true },
+      "text": [
+        "Ein Mädchen, das mit einem Stipendium deiner Stiftung studiert hat, hält die Abschlussrede ihres Jahrgangs und erwähnt dich.",
+        "Die Stiftung hat ein Projekt geschafft, auf das alle stolz sind. Die Leitung fragt, ob du zur Eröffnung kommst."
+      ],
+      "options": [
+        {
+          "label": "🙌 Hinfahren",
+          "ok": { "fame": 2, "effects": { "stats": { "happiness": 6 } } },
+          "reply": "Ein Tag, den du nicht vergisst."
+        },
+        {
+          "label": "💌 Einen Brief schicken",
+          "ok": { "effects": { "stats": { "happiness": 2 } } },
+          "reply": "Der Brief wird vorgelesen. Viele sind gerührt."
+        }
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "lux_neid",
+      "emoji": "🎩",
+      "title": "Ein Rivale auf der Liste",
+      "weight": 0.8,
+      "when": { "listed": true },
+      "text": [
+        "{rivale}, Platz {platz} auf der Reichenliste, kauft eine noch größere Yacht als alle anderen und lädt dich zur Taufe ein.",
+        "Bei einer Gala stichelt {rivale}: Du seist doch „nur Platz {platz}“."
+      ],
+      "options": [
+        {
+          "label": "😎 Gelassen bleiben",
+          "check": { "stat": "happiness", "min": 50 },
+          "ok": { "effects": { "stats": { "happiness": 3 } } },
+          "fail": { "effects": { "stats": { "happiness": -2 } } },
+          "reply": "Du lächelst. Reichtum ist kein Wettrennen.",
+          "replyFail": "Es nagt doch an dir."
+        },
+        {
+          "label": "🔥 Konter mit großer Geste",
+          "ok": { "money": -1, "fame": 4 },
+          "reply": "Du spendest am selben Abend {betrag} an ein Kinderhospiz. Die Schlagzeilen gehören dir."
+        }
+      ],
+      "defaultIndex": 0,
+      "amount": 0.003
+    }
+  ]
+}

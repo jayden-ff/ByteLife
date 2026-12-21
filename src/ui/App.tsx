@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { pendingChoices } from '../core';
 import { useGame } from '../app/useGame';
-import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView, happinessFactors, contentment, famePrompt, answerFamePrompt } from '../life';
+import { answerBusinessPrompt, answerMarketPrompt, answerPoliticsPrompt, politicsPrompt, businessPrompt, choiceOdds, heirOptions, life, marketPrompt, sceneView, happinessFactors, contentment, famePrompt, answerFamePrompt, projectPrompt, answerProjectPrompt } from '../life';
 import { createTranslator, getLocale } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { ActivitiesSheet } from './components/ActivitiesSheet';
@@ -71,7 +71,8 @@ function GameView({ game, t, trophy }: { game: ReturnType<typeof useGame>; t: Re
   const bizPrompt = character.alive && !open && !afterSchool && !scene && !prompt ? businessPrompt(game.state) : null;
   const polPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt ? politicsPrompt(game.state) : null;
   const fmPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt && !polPrompt ? famePrompt(game.state) : null;
-  const blocked = !!open || afterSchool || !!prompt || !!bizPrompt || !!polPrompt || !!fmPrompt || !!scene;
+  const prjPrompt = character.alive && !open && !afterSchool && !scene && !prompt && !bizPrompt && !polPrompt && !fmPrompt ? projectPrompt(game.state) : null;
+  const blocked = !!open || afterSchool || !!prompt || !!bizPrompt || !!polPrompt || !!fmPrompt || !!prjPrompt || !!scene;
   // Chancen je Antwort aus den Gewichten der Ausgänge (nur wo wirklich Zufall drin ist).
   const eventChoices = open?.choices.map((c) => {
     const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
@@ -219,6 +220,16 @@ function GameView({ game, t, trophy }: { game: ReturnType<typeof useGame>; t: Re
             choices={fmPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
             chanceLabel=""
             onChoose={(i) => game.run((s) => answerFamePrompt(s, i))}
+          />
+        )}
+        {prjPrompt && (
+          <DecisionSheet
+            title={prjPrompt.title}
+            text={prjPrompt.text}
+            emoji={prjPrompt.emoji}
+            choices={prjPrompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
+            chanceLabel=""
+            onChoose={(i) => game.run((s) => answerProjectPrompt(s, game.content, i))}
           />
         )}
         {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}

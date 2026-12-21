@@ -38,6 +38,13 @@ import {
   world,
   type OwnedHome,
   type TenantLevel,
+  tenantApplicants,
+  pickApplicant,
+  canRaiseRent,
+  raiseRent,
+  evictTenant,
+  evictionCost,
+  tenantTrait,
 } from '../../../life';
 import { ChanceBar, LineChart } from '../charts/LineChart';
 import { MoveSection } from './MoveSection';
@@ -214,6 +221,7 @@ function OwnedHomeCard({ game, home: h }: { game: Game; home: OwnedHome }) {
                 </div>
               )}
               {!self && h.letting && <p className="muted small">{tenantLevel(h.letting).desc} {tr`Mieterchance`} {Math.round(tenantLevel(h.letting).find * 100)} {tr`% im Jahr. Gewinn wird mit 30 % versteuert.`}</p>}
+              {!self && <TenantBox game={game} home={h} />}
               <div className="chip-row">
                 {h.debt > 0 && [10_000, 50_000].map((v) => world.localPrice(state, v)).filter((v) => v < h.debt).map((v) => (
                   <button key={v} type="button" className="btn btn-secondary btn-small" disabled={state.character.money < v} onClick={() => game.run((s) => repayMortgage(s, h.uid, v))}>{tr`Sondertilgung`} {fmt(v)}</button>
@@ -375,5 +383,45 @@ function LanguageSection({ game }: { game: Game }) {
         </button>
       )}
     </section>
+  );
+}
+
+/** Mieter mit Namen: Bewerbungen auswählen, Miete erhöhen, kündigen. */
+function TenantBox({ game, home: h }: { game: Game; home: OwnedHome }) {
+  const { state } = game;
+  const fmt = (v: number) => formatMoney(v, state);
+  const t = h.tenant;
+  if (t?.name) {
+    const trait = tenantTrait(t.trait);
+    const cost = evictionCost(state, h);
+    return (
+      <div className="tenant-box">
+        <div className="row"><span className="muted">{tr`Mieter`}</span><span>{trait?.emoji} {t.name}</span></div>
+        <p className="muted small">{trait?.name}{tr` · seit ${t.sinceAge}`}{t.bump ? tr` · Miete +${Math.round(t.bump * 100)} %` : ''}</p>
+        <div className="chip-row">
+          <button type="button" className="btn btn-secondary btn-small" disabled={!canRaiseRent(state, h)} onClick={() => game.run((s) => raiseRent(s, h.uid))}>{tr`📈 Miete +5 %`}</button>
+          <button type="button" className="btn btn-ghost btn-small" disabled={state.character.money < cost} onClick={() => game.run((s) => evictTenant(s, h.uid))}>{tr`📦 Kündigen (${fmt(cost)})`}</button>
+        </div>
+      </div>
+    );
+  }
+  const applicants = tenantApplicants(state, h.uid);
+  if (!applicants.length) return null;
+  return (
+    <div className="tenant-box">
+      <p className="muted small">{tr`📬 Bewerbungen für die Wohnung. Wähle selbst, sonst nimmt die Hausverwaltung irgendwen.`}</p>
+      <ul className="job-list">
+        {applicants.map((a) => (
+          <li key={a.index} className="job">
+            <span className="job-emoji" aria-hidden="true">{a.emoji}</span>
+            <span className="job-info">
+              <span className="job-title">{a.name}</span>
+              <span className="muted small">{a.traitName} · {a.hint}</span>
+            </span>
+            <button type="button" className="btn btn-small btn-primary" onClick={() => game.run((s) => pickApplicant(s, h.uid, a.index))}>{tr`Nehmen`}</button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -8,6 +8,7 @@ import { gauss } from './random';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { rollTenant, tenantTrait } from './tenants';
 import { localize, tr, numberLocale } from '../i18n';
 
 const HOUSING_DATA = localize(HOUSING_DATARaw);
@@ -65,12 +66,18 @@ export interface RenovationDef {
   desc: string;
 }
 export type ContractorDef = HousingContent['contractors'][number];
-export type TenantLevel = 'fair' | 'markt' | 'hoch';
+export type TenantLevel = 'fair' | 'markt' | 'hoch' | 'ferien';
 export const RENOVATIONS = HOUSING.renovations as RenovationDef[];
 
 export interface Tenant {
   quality: number;
   sinceAge: number;
+  /** Name und Eigenschaft (landlord.json), fehlen bei alten Ständen. */
+  name?: string;
+  trait?: string;
+  /** Mieterhöhung über die Stufe hinaus (0,05 = 5 %). */
+  bump?: number;
+  bumpAge?: number;
 }
 
 /** Liegt in state.extra.life.housing. Reines JSON. */
@@ -887,18 +894,32 @@ function yearTenant(state: GameState, h: OwnedHome, rng: Rng, content: LifeConte
     return;
   }
   const level = tenantLevel(h.letting);
-  const full = Math.round(marketRent(state, h) * level.factor);
+  const holiday = h.letting === 'ferien';
+  let full = Math.round(marketRent(state, h) * level.factor * (1 + (h.tenant?.bump ?? 0)));
   let income = 0;
   if (!h.tenant) {
     const find = level.find * (0.6 + 0.4 * ((h.condition ?? 70) / 100));
     if (rng.chance(find)) {
-      h.tenant = { quality: clamp(level.quality + rng.int(-15, 15), 5, 95), sinceAge: state.character.age };
+      const p = rollTenant(rng, level.quality);
+      h.tenant = { quality: p.quality, sinceAge: state.character.age, ...(holiday ? {} : { name: p.name, trait: p.trait }) };
+      full = Math.round(marketRent(state, h) * level.factor);
       income = Math.round(full * (0.3 + 0.5 * rng.next()));
+      if (!holiday) log(state, tr`🔑 ${p.name} zieht in dein ${h.name} ein (${tenantTrait(p.trait)?.emoji ?? ''} ${tenantTrait(p.trait)?.name ?? ''}).`);
     } else log(state, tr`🏚️ Dein ${h.name} steht leer. Niemand will ${formatMoney(full, state)} im Jahr zahlen.`);
+  } else if (holiday) {
+    // Ferienvermietung: Auslastung schwankt, Gäste nutzen ab, Reinigung kostet.
+    income = Math.round(full * (0.55 + 0.45 * rng.next()));
+    const cleaning = Math.round(income * 0.15);
+    state.character.money -= cleaning;
+    book(state, 'reparaturen', -cleaning);
+    h.condition = clamp((h.condition ?? 70) - 1, 0, 100);
   } else {
+    const trait = tenantTrait(h.tenant.trait);
     income = full;
+    if (trait && trait.late > 0 && rng.chance(trait.late)) income = Math.round(full * (0.6 + 0.3 * rng.next()));
+    if (trait?.care) h.condition = clamp((h.condition ?? 70) + trait.care, 0, 100);
     const q = h.tenant.quality;
-    if (rng.chance(((100 - q) / 100) * 0.07)) {
+    if (rng.chance(((100 - q) / 100) * 0.07 * (trait?.damage ?? 1))) {
       const damage = Math.round(h.value * 0.02);
       state.character.money -= damage;
       book(state, 'reparaturen', -damage);
@@ -906,7 +927,8 @@ function yearTenant(state: GameState, h: OwnedHome, rng: Rng, content: LifeConte
       income = Math.round(full * 0.3);
       h.tenant = null;
       log(state, tr`😤 Mietnomaden in deinem ${h.name}: Miete weg, Wohnung verwüstet. Schaden ${formatMoney(damage, state)}.`);
-    } else if (rng.chance(0.08 + (h.letting === 'hoch' ? 0.1 : 0))) {
+    } else if (rng.chance((0.08 + (h.letting === 'hoch' ? 0.1 : 0) + (h.tenant.bump ?? 0) * 1.5) * (trait?.leave ?? 1))) {
+      if (h.tenant.name) log(state, tr`📦 ${h.tenant.name} zieht aus deinem ${h.name} aus.`);
       income = Math.round(full * (0.5 + 0.4 * rng.next()));
       h.tenant = null;
     }

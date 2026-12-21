@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "note": "Vermieten mit Gesicht (Reiter 🏡 Wohnen). Logik: src/life/housing.ts (Mieter, Bewerbungen) und src/life/vermieter.ts (Momente, Mieterhöhung, Kündigung). Eigenschaften wirken auf Schadenrisiko (damage), Auszug (leave), Mietausfall (late) und Zustand (care).",
+  "traits": [
+    { "id": "ruhig", "emoji": "📚", "name": "ruhig und ordentlich", "quality": 12, "damage": 0.5, "leave": 0.8, "late": 0, "care": 0, "weight": 1.2 },
+    { "id": "familie", "emoji": "👨‍👩‍👧", "name": "Familie mit Kindern", "quality": 5, "damage": 1.2, "leave": 0.5, "late": 0.02, "care": 0, "weight": 1 },
+    { "id": "wg", "emoji": "🎓", "name": "Studenten-WG", "quality": -8, "damage": 1.5, "leave": 1.6, "late": 0.05, "care": 0, "weight": 1 },
+    { "id": "handwerker", "emoji": "🛠️", "name": "repariert gern selbst", "quality": 6, "damage": 0.7, "leave": 0.9, "late": 0, "care": 1, "weight": 0.7 },
+    { "id": "haustier", "emoji": "🐕", "name": "mit großem Hund", "quality": -2, "damage": 1.6, "leave": 0.8, "late": 0, "care": 0, "weight": 0.8 },
+    { "id": "kuenstler", "emoji": "🎨", "name": "Künstler mit Atelier", "quality": -4, "damage": 1.1, "leave": 1, "late": 0.12, "care": 0, "weight": 0.7 },
+    { "id": "rentner", "emoji": "🧓", "name": "Rentnerpaar", "quality": 10, "damage": 0.6, "leave": 0.4, "late": 0, "care": 0, "weight": 0.9 },
+    { "id": "pendler", "emoji": "💼", "name": "Berufspendler, selten da", "quality": 8, "damage": 0.4, "leave": 1.3, "late": 0, "care": 0, "weight": 0.9 },
+    { "id": "party", "emoji": "🎉", "name": "feiert gern", "quality": -12, "damage": 1.8, "leave": 1.2, "late": 0.06, "care": 0, "weight": 0.6 },
+    { "id": "zahlt_spaet", "emoji": "⏰", "name": "nett, zahlt aber oft spät", "quality": -6, "damage": 1, "leave": 1, "late": 0.25, "care": 0, "weight": 0.6 }
+  ],
+  "firstNames": ["Lena", "Tobias", "Aylin", "Marek", "Sofia", "Jonas", "Irina", "Malte", "Fatma", "Henrik", "Clara", "Dariusz", "Mia", "Pavel", "Greta", "Yusuf", "Nele", "Konstantin", "Amira", "Ole"],
+  "lastNames": ["Brandt", "Yilmaz", "Novak", "Lindqvist", "Rossi", "Kaiser", "Petrov", "Haas", "Okafor", "Seidel", "Moreau", "Kowalski", "Berger", "Santos", "Vogt"],
+  "moments": [
+    {
+      "id": "vm_haustier",
+      "emoji": "🐈",
+      "title": "Darf die Katze einziehen?",
+      "weight": 1,
+      "when": {},
+      "text": [
+        "{mieter} aus deinem {objekt} fragt höflich, ob zwei Katzen einziehen dürfen. Eine Kaution für Schäden wäre kein Problem.",
+        "{mieter} hat einen Hund aus dem Tierheim im Blick und bittet um deine Erlaubnis."
+      ],
+      "options": [
+        {
+          "label": "😺 Klar, gern",
+          "ok": { "tenantQuality": 6, "conditionRisk": 0.3 },
+          "reply": "{mieter} schickt dir ein Foto der neuen Mitbewohner. Ziemlich süß."
+        },
+        {
+          "label": "🙅 Lieber nicht",
+          "ok": { "tenantQuality": -5 },
+          "reply": "{mieter} ist enttäuscht, bleibt aber."
+        }
+      ],
+      "defaultIndex": 0
+    },
+    {
+      "id": "vm_rohrbruch",
+      "emoji": "💧",
+      "title": "Rohrbruch um drei Uhr nachts",
+      "weight": 1.1,
+      "when": {},
+      "text": [
+        "Dein Handy klingelt um drei Uhr nachts. {mieter}: „Bei uns kommt Wasser aus der Decke!“",
+        "Im {objekt} ist ein Rohr geplatzt. {mieter} steht knöcheltief im Flur."
+      ],
+      "options": [
+        {
+          "label": "🚗 Sofort hinfahren",
+          "ok": { "tenantQuality": 8, "money": -0.15, "effects": { "stats": { "health": -2 } } },
+          "reply": "Du drehst das Wasser ab und organisierst einen Notdienst. {mieter} ist dir sehr dankbar."
+        },
+        {
+          "label": "📞 Notdienst schicken",
+          "ok": { "money": -0.25, "tenantQuality": 2 },
+          "reply": "Der Notdienst kommt nach zwei Stunden. Teuer, aber erledigt."
+        },
+        {
+          "label": "😴 Morgen kümmern",
+          "chance": 0.4,
+          "ok": { "money": -0.1 },
+          "fail": { "money": -0.6, "condition": -10, "tenantQuality": -12 },
+          "reply": "Der Hausmeister hat es zum Glück schon abgedreht.",
+          "replyFail": "Bis morgen ist die Wohnung darunter auch nass. Der Schaden ist groß."
+        }
+      ],
+      "defaultIndex": 1,
+      "amount": 0.25
+    },
+    {
+      "id": "vm_rueckstand",
+      "emoji": "📉",
+      "title": "Die Miete bleibt aus",
+      "weight": 1,
+      "when": { "maxQuality": 70 },
+      "text": [
+        "{mieter} hat seit drei Monaten nicht gezahlt. In einer Nachricht ist von einem verlorenen Job die Rede.",
+        "Auf deinem Konto fehlt die Miete aus dem {objekt}, schon wieder. {mieter} reagiert nicht auf Anrufe."
+      ],
+      "options": [
+        {
+          "label": "🤝 Ratenzahlung anbieten",
+          "chance": 0.7,
+          "ok": { "rentLoss": 0.1, "tenantQuality": 10 },
+          "fail": { "rentLoss": 0.4 },
+          "reply": "{mieter} zahlt alles in Raten zurück und bedankt sich mit einem Kuchen.",
+          "replyFail": "Die Raten kommen unregelmäßig. Ein Teil ist wohl verloren."
+        },
+        {
+          "label": "⚖️ Räumungsklage",
+          "adv": "anwalt",
+          "chance": 0.8,
+          "ok": { "rentLoss": 0.3, "evict": true },
+          "fail": { "rentLoss": 0.5, "money": -0.2 },
+          "reply": "Nach Monaten ist die Wohnung wieder frei.",
+          "replyFail": "Das Verfahren zieht sich. Der Anwalt kostet extra."
+        },
+        {
+          "label": "✉️ Mahnung schicken",
+          "chance": 0.5,
+          "ok": { "rentLoss": 0.15 },
+          "fail": { "rentLoss": 0.5, "evict": true },
+          "reply": "Die Mahnung wirkt. Das Geld kommt.",
+          "replyFail": "Eines Morgens ist die Wohnung leer und die Schlüssel liegen im Briefkasten. Das Geld bleibt weg."
+        }
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "vm_party",
+      "emoji": "🔊",
+      "title": "Beschwerden der Nachbarn",
+      "weight": 0.9,
+      "when": { "trait": ["party", "wg"] },
+      "text": [
+        "Die Nachbarn vom {objekt} schreiben dir: Jedes Wochenende Party bis vier Uhr früh bei {mieter}.",
+        "Die Hausverwaltung leitet dir eine Unterschriftenliste weiter. Es geht um den Lärm bei {mieter}."
+      ],
+      "options": [
+        {
+          "label": "🗣️ Ein ernstes Gespräch",
+          "check": { "stat": "looks", "min": 45 },
+          "ok": { "tenantQuality": 8 },
+          "fail": { "tenantQuality": -4 },
+          "reply": "{mieter} verspricht Ruhe und hält sich tatsächlich daran.",
+          "replyFail": "Ein Wochenende ist Ruhe, dann geht es weiter."
+        },
+        {
+          "label": "📜 Abmahnung",
+          "ok": { "tenantQuality": 4, "leaveRisk": 0.3 },
+          "reply": "Die Abmahnung sitzt. Ob {mieter} bleibt, ist offen."
+        }
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "vm_kaufangebot",
+      "emoji": "🏷️",
+      "title": "Die Mieter wollen kaufen",
+      "weight": 0.7,
+      "when": { "minYears": 5, "minQuality": 55 },
+      "text": [
+        "{mieter} wohnt seit Jahren in deinem {objekt} und fragt, ob du verkaufen würdest. Geboten wird der Marktwert, ohne Makler.",
+        "{mieter} hat geerbt und will das gemietete {objekt} kaufen."
+      ],
+      "options": [
+        {
+          "label": "🤝 Verkaufen",
+          "ok": { "sellToTenant": 1 },
+          "reply": "Beim Notar fließen Tränen. Für {mieter} wird ein Traum wahr."
+        },
+        {
+          "label": "📈 Nur mit Aufschlag",
+          "chance": 0.45,
+          "ok": { "sellToTenant": 1.08 },
+          "fail": { "tenantQuality": -6 },
+          "reply": "{mieter} schluckt und unterschreibt.",
+          "replyFail": "Zu teuer. {mieter} wohnt weiter zur Miete, ist aber verstimmt."
+        },
+        {
+          "label": "🙅 Nicht verkaufen",
+          "ok": {},
+          "reply": "Das {objekt} bleibt in deiner Hand."
+        }
+      ],
+      "defaultIndex": 2
+    },
+    {
+      "id": "vm_eigenmaechtig",
+      "emoji": "🎨",
+      "title": "Ungefragt renoviert",
+      "weight": 0.8,
+      "when": {},
+      "text": [
+        "Bei der Ablesung der Heizung siehst du: {mieter} hat eine Wand im {objekt} durchgebrochen. Für eine offene Küche.",
+        "{mieter} hat den Altbauboden im {objekt} dunkelgrün lackiert. Ohne zu fragen."
+      ],
+      "options": [
+        {
+          "label": "😮 Eigentlich ganz schön",
+          "chance": 0.5,
+          "ok": { "condition": 4, "tenantQuality": 5 },
+          "fail": { "condition": -6 },
+          "reply": "Ehrlich: Es sieht besser aus als vorher.",
+          "replyFail": "Bei genauerem Hinsehen ist es gepfuscht."
+        },
+        {
+          "label": "🔨 Rückbau verlangen",
+          "ok": { "tenantQuality": -8, "leaveRisk": 0.25 },
+          "reply": "{mieter} baut zurück, mit spürbar schlechter Laune."
+        }
+      ],
+      "defaultIndex": 1
+    },
+    {
+      "id": "vm_heizung",
+      "emoji": "🥶",
+      "title": "Die Heizung ist kalt",
+      "weight": 1,
+      "when": { "maxCondition": 60 },
+      "text": [
+        "Im {objekt} fällt mitten im Januar die Heizung aus. {mieter} kündigt eine Mietminderung an.",
+        "Die alte Heizung im {objekt} macht es nicht mehr lange. {mieter} friert und beschwert sich."
+      ],
+      "options": [
+        {
+          "label": "🔥 Neue Heizung einbauen",
+          "ok": { "money": -1, "condition": 8, "tenantQuality": 6 },
+          "reply": "Die neue Heizung kostet {betrag}, steigert aber den Wert."
+        },
+        {
+          "label": "🔧 Flicken lassen",
+          "chance": 0.6,
+          "ok": { "money": -0.2 },
+          "fail": { "money": -0.2, "rentLoss": 0.2 },
+          "reply": "Sie läuft wieder. Fürs Erste.",
+          "replyFail": "Nach zwei Wochen ist sie wieder aus. {mieter} mindert die Miete."
+        }
+      ],
+      "defaultIndex": 1,
+      "amount": 0.5
+    },
+    {
+      "id": "vm_dank",
+      "emoji": "💐",
+      "title": "Post von den Mietern",
+      "weight": 0.6,
+      "when": { "minQuality": 70, "minYears": 3 },
+      "text": [
+        "In deinem Briefkasten liegt eine Karte von {mieter}: „Danke, dass Sie so fair sind.“",
+        "{mieter} lädt dich zum Sommerfest im Hof des {objekt} ein."
+      ],
+      "options": [
+        {
+          "label": "😊 Freuen",
+          "ok": { "effects": { "stats": { "happiness": 4 } }, "tenantQuality": 3 },
+          "reply": "Manchmal ist Vermieten einfach schön."
+        }
+      ],
+      "defaultIndex": 0
+    }
+  ]
+}

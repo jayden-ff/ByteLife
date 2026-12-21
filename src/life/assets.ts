@@ -2,7 +2,7 @@ import type { GameState, Rng } from '../core';
 import { businessValue } from './business';
 import { buyProperty, propertyOffers, sellProperty, yearHomes } from './housing';
 import { market, peekMarket } from './market';
-import { book } from './hooks';
+import { book, extraWealth } from './hooks';
 import type { LifeContent } from './types';
 import { clone, formatMoney, hasFlag, life, log } from './util';
 import { world } from './world';
@@ -132,13 +132,14 @@ export function assets(state: GameState): Assets {
 
 export function netWorth(state: GameState): number {
   const a = (state.extra.life as { assets?: Assets } | undefined)?.assets;
-  if (!a) return state.character.money;
+  if (!a) return state.character.money + extraWealth(state);
   return (
     state.character.money +
     a.cars.reduce((s, c) => s + c.value - c.loan, 0) +
     a.homes.reduce((s, h) => s + h.value - h.debt, 0) +
     a.investments.reduce((s, i) => s + i.value, 0) +
-    businessValue(state)
+    businessValue(state) +
+    extraWealth(state)
   );
 }
 

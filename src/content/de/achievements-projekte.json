@@ -1,0 +1,464 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "projekte",
+   "emoji": "✨",
+   "title": "Lebensprojekte",
+   "order": 18
+  }
+ ],
+ "achievements": [
+  {
+   "id": "zoodirektor",
+   "category": "projekte",
+   "emoji": "🦁",
+   "rarity": "bronze",
+   "title": "Zoodirektion",
+   "description": "Einen eigenen Zoo eröffnet.",
+   "when": {
+    "flag": "zoo_gruender"
+   }
+  },
+  {
+   "id": "safari_traum",
+   "category": "projekte",
+   "emoji": "🦒",
+   "rarity": "gold",
+   "title": "Weite Savanne",
+   "description": "Einen Safaripark betrieben.",
+   "when": {
+    "flag": "zoo_safari"
+   }
+  },
+  {
+   "id": "arche",
+   "category": "projekte",
+   "emoji": "🐼",
+   "rarity": "silber",
+   "title": "Arche",
+   "description": "Bedrohte Arten erfolgreich gezüchtet.",
+   "when": {
+    "flag": "artenschutz"
+   }
+  },
+  {
+   "id": "ausgewildert",
+   "category": "projekte",
+   "emoji": "🌿",
+   "rarity": "gold",
+   "title": "Zurück in die Wildnis",
+   "description": "Tiere aus deiner Zucht ausgewildert.",
+   "when": {
+    "flag": "auswilderung"
+   }
+  },
+  {
+   "id": "casino_eroeffnet",
+   "category": "projekte",
+   "emoji": "🎰",
+   "rarity": "bronze",
+   "title": "Die Bank gewinnt",
+   "description": "Ein eigenes Casino eröffnet.",
+   "when": {
+    "flag": "casino_besitzer"
+   }
+  },
+  {
+   "id": "hinterzimmer",
+   "category": "projekte",
+   "emoji": "🃏",
+   "rarity": "silber",
+   "title": "Hinterzimmer",
+   "description": "Ein Casino ohne Konzession betrieben.",
+   "when": {
+    "flag": "casino_illegal"
+   }
+  },
+  {
+   "id": "casino_imperium",
+   "category": "projekte",
+   "emoji": "🏨",
+   "rarity": "platin",
+   "title": "Glücksimperium",
+   "description": "Ein Casino-Resort mit 50 Mio. Spielertrag im Jahr geführt.",
+   "when": {
+    "flag": "casino_mogul"
+   }
+  },
+  {
+   "id": "sammelleidenschaft",
+   "category": "projekte",
+   "emoji": "🏺",
+   "rarity": "bronze",
+   "title": "Sammelleidenschaft",
+   "description": "Das erste Sammlerstück gekauft.",
+   "when": {
+    "flag": "sammler"
+   }
+  },
+  {
+   "id": "flohmarktfund",
+   "category": "projekte",
+   "emoji": "🧺",
+   "rarity": "gold",
+   "title": "Glück auf dem Flohmarkt",
+   "description": "Auf dem Flohmarkt einen echten Schatz gefunden.",
+   "when": {
+    "flag": "flohmarkt_schatz"
+   }
+  },
+  {
+   "id": "eigenes_museum",
+   "category": "projekte",
+   "emoji": "🏛️",
+   "rarity": "silber",
+   "title": "Eigenes Museum",
+   "description": "Ein Museum für die eigene Sammlung eröffnet.",
+   "when": {
+    "flag": "museum_gruender"
+   }
+  },
+  {
+   "id": "weltberuehmtes_museum",
+   "category": "projekte",
+   "emoji": "🖼️",
+   "rarity": "platin",
+   "title": "Pilgerort der Kunst",
+   "description": "Ein Museum geführt, das Menschen aus aller Welt anzieht.",
+   "when": {
+    "flag": "museum_beruehmt"
+   }
+  },
+  {
+   "id": "grosszuegiger_maezen",
+   "category": "projekte",
+   "emoji": "🎁",
+   "rarity": "silber",
+   "title": "Mäzen",
+   "description": "Ein wertvolles Stück einem Museum geschenkt.",
+   "when": {
+    "flag": "maezen"
+   }
+  },
+  {
+   "id": "bewegung_gegruendet",
+   "category": "projekte",
+   "emoji": "🕯️",
+   "rarity": "bronze",
+   "title": "Eine Idee",
+   "description": "Eine eigene Bewegung gegründet.",
+   "when": {
+    "flag": "bewegung_gruender"
+   }
+  },
+  {
+   "id": "tausend_anhaenger",
+   "category": "projekte",
+   "emoji": "👥",
+   "rarity": "silber",
+   "title": "Tausend Stimmen",
+   "description": "Eine Bewegung mit 1.000 Mitgliedern geführt.",
+   "when": {
+    "flag": "bewegung_1000"
+   }
+  },
+  {
+   "id": "massenbewegung",
+   "category": "projekte",
+   "emoji": "🌍",
+   "rarity": "platin",
+   "title": "Massenbewegung",
+   "description": "Eine Bewegung mit 100.000 Mitgliedern geführt.",
+   "when": {
+    "flag": "bewegung_100k"
+   }
+  },
+  {
+   "id": "verehrt",
+   "category": "projekte",
+   "emoji": "🔥",
+   "rarity": "gold",
+   "title": "Verehrt",
+   "description": "500 Mitglieder, die dir fast alles glauben.",
+   "when": {
+    "flag": "guru"
+   }
+  },
+  {
+   "id": "vorbildlich",
+   "category": "projekte",
+   "emoji": "🌤️",
+   "rarity": "gold",
+   "title": "Leuchtendes Beispiel",
+   "description": "Eine Bewegung, die sogar Kritiker mögen.",
+   "when": {
+    "flag": "bewegung_vorbild"
+   }
+  },
+  {
+   "id": "erster_film",
+   "category": "projekte",
+   "emoji": "🎬",
+   "rarity": "bronze",
+   "title": "Klappe, die erste",
+   "description": "Einen eigenen Film gedreht.",
+   "when": {
+    "flag": "filmemacher"
+   }
+  },
+  {
+   "id": "festivalliebling",
+   "category": "projekte",
+   "emoji": "🎟️",
+   "rarity": "silber",
+   "title": "Festivalliebling",
+   "description": "Einen Festivalpreis gewonnen.",
+   "when": {
+    "flag": "festival_preis"
+   }
+  },
+  {
+   "id": "goldene_linse_preis",
+   "category": "projekte",
+   "emoji": "🏆",
+   "rarity": "platin",
+   "title": "Goldene Linse",
+   "description": "Den wichtigsten Filmpreis gewonnen.",
+   "when": {
+    "flag": "goldene_linse"
+   }
+  },
+  {
+   "id": "kassenschlager",
+   "category": "projekte",
+   "emoji": "🍿",
+   "rarity": "gold",
+   "title": "Kassenschlager",
+   "description": "Einen Blockbuster-Hit gedreht.",
+   "when": {
+    "flag": "blockbuster"
+   }
+  },
+  {
+   "id": "regielegende",
+   "category": "projekte",
+   "emoji": "🎥",
+   "rarity": "platin",
+   "title": "Regielegende",
+   "description": "Als Starregie gearbeitet.",
+   "when": {
+    "flag": "starregie"
+   }
+  },
+  {
+   "id": "kart_start",
+   "category": "projekte",
+   "emoji": "🛞",
+   "rarity": "bronze",
+   "title": "Visier runter",
+   "description": "Das erste Kartrennen gefahren.",
+   "when": {
+    "flag": "rennfahrer_kart"
+   }
+  },
+  {
+   "id": "kartmeister",
+   "category": "projekte",
+   "emoji": "🏁",
+   "rarity": "silber",
+   "title": "Kartmeister",
+   "description": "Eine Kartmeisterschaft gewonnen.",
+   "when": {
+    "flag": "kart_meister"
+   }
+  },
+  {
+   "id": "profirennfahrer",
+   "category": "projekte",
+   "emoji": "🏎️",
+   "rarity": "gold",
+   "title": "Vollgas als Beruf",
+   "description": "Als bezahlter Rennfahrer gefahren.",
+   "when": {
+    "flag": "rennfahrer_profi"
+   }
+  },
+  {
+   "id": "weltmeister_motorsport",
+   "category": "projekte",
+   "emoji": "🏆",
+   "rarity": "platin",
+   "title": "Weltmeister",
+   "description": "Die Grand-Prix-Weltserie gewonnen.",
+   "when": {
+    "flag": "gp_weltmeister"
+   }
+  },
+  {
+   "id": "langstrecken_held",
+   "category": "projekte",
+   "emoji": "🌙",
+   "rarity": "gold",
+   "title": "Durch die Nacht",
+   "description": "Den Langstrecken-Weltpokal gewonnen.",
+   "when": {
+    "flag": "langstrecke_sieger"
+   }
+  },
+  {
+   "id": "deckname",
+   "category": "projekte",
+   "emoji": "🕶️",
+   "rarity": "silber",
+   "title": "Deckname",
+   "description": "Beim Geheimdienst angefangen.",
+   "when": {
+    "flag": "agent"
+   }
+  },
+  {
+   "id": "meisterspion",
+   "category": "projekte",
+   "emoji": "🎯",
+   "rarity": "gold",
+   "title": "Meisterstück",
+   "description": "Einen der schwersten Aufträge erfüllt.",
+   "when": {
+    "flag": "agent_meisterstueck"
+   }
+  },
+  {
+   "id": "doppelleben",
+   "category": "projekte",
+   "emoji": "🧨",
+   "rarity": "gold",
+   "title": "Doppelleben",
+   "description": "Für zwei Seiten gearbeitet.",
+   "when": {
+    "flag": "doppelagent"
+   }
+  },
+  {
+   "id": "verraten",
+   "category": "projekte",
+   "emoji": "⛓️",
+   "rarity": "platin",
+   "title": "Aufgeflogen",
+   "description": "Als Doppelagent enttarnt worden.",
+   "when": {
+    "flag": "verraeter"
+   }
+  },
+  {
+   "id": "chef_der_zentrale",
+   "category": "projekte",
+   "emoji": "🏛️",
+   "rarity": "platin",
+   "title": "An der Spitze",
+   "description": "Den Geheimdienst geleitet.",
+   "when": {
+    "flag": "geheimdienst_chef"
+   }
+  },
+  {
+   "id": "angel_investor",
+   "category": "projekte",
+   "emoji": "🦄",
+   "rarity": "bronze",
+   "title": "Erste Wette",
+   "description": "In ein Startup investiert.",
+   "when": {
+    "flag": "business_angel"
+   }
+  },
+  {
+   "id": "zehnfacher",
+   "category": "projekte",
+   "emoji": "🚀",
+   "rarity": "gold",
+   "title": "Zehnfach",
+   "description": "Eine Beteiligung mit mindestens zehnfachem Gewinn verkauft.",
+   "when": {
+    "flag": "zehnfach_exit"
+   }
+  },
+  {
+   "id": "einhorn_jaeger",
+   "category": "projekte",
+   "emoji": "🦄",
+   "rarity": "platin",
+   "title": "Einhornjagd",
+   "description": "An einem Startup mit Milliardenbewertung verdient.",
+   "when": {
+    "flag": "einhorn_investor"
+   }
+  },
+  {
+   "id": "erste_yacht",
+   "category": "projekte",
+   "emoji": "🛥️",
+   "rarity": "silber",
+   "title": "Leinen los",
+   "description": "Eine Superyacht gekauft.",
+   "when": {
+    "flag": "superyacht"
+   }
+  },
+  {
+   "id": "inselbesitz",
+   "category": "projekte",
+   "emoji": "🏝️",
+   "rarity": "gold",
+   "title": "Eigene Insel",
+   "description": "Eine Privatinsel gekauft.",
+   "when": {
+    "flag": "privatinsel"
+   }
+  },
+  {
+   "id": "stiftung_gegruendet",
+   "category": "projekte",
+   "emoji": "🎗️",
+   "rarity": "silber",
+   "title": "Bleibendes",
+   "description": "Eine eigene Stiftung gegründet.",
+   "when": {
+    "flag": "stifter"
+   }
+  },
+  {
+   "id": "grosser_wohltaeter",
+   "category": "projekte",
+   "emoji": "🤲",
+   "rarity": "gold",
+   "title": "Großes Herz",
+   "description": "Über die eigene Stiftung 10 Mio. € verschenkt.",
+   "when": {
+    "flag": "grosser_stifter"
+   }
+  },
+  {
+   "id": "reichenliste_platz",
+   "category": "projekte",
+   "emoji": "📜",
+   "rarity": "gold",
+   "title": "Auf der Liste",
+   "description": "Unter die 100 Reichsten des Landes gekommen.",
+   "when": {
+    "flag": "reichenliste"
+   }
+  },
+  {
+   "id": "reichste_im_land",
+   "category": "projekte",
+   "emoji": "👑",
+   "rarity": "platin",
+   "title": "Ganz oben",
+   "description": "Die reichste Person des Landes geworden.",
+   "when": {
+    "flag": "reichste_person"
+   }
+  }
+ ]
+}

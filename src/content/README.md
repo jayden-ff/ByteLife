@@ -88,6 +88,12 @@ Krankheiten (Grundrisiko, Altersverdopplung, Risikofaktoren, Behandlung), Straft
 - Logik: `src/life/crime.ts` (Taten, Planung, Unterwelt), `src/life/justice.ts` (Ermittlung, Verhör, Gericht, Strafmaß, Bewährung, Führungszeugnis, Schwarzgeld), `src/life/prison.ts` (Haftalltag). Strafrecht je Land in `world/justice.json`.
 - Flags für andere Module: `inHaft`, `gesucht`, `bewaehrung`, `vorbestraft` (sichtbarer Eintrag), `warVorbestraft`, `verraeter`, `unterwelt`, `pate`.
 
+### projects-*.json und landlord.json: Lebensprojekte (Reiter ✨ Projekte)
+- Eigene ByteLife-Inhalte (eigene Namen, Texte und Regeln): `projects-zoo.json`, `projects-casino.json`, `projects-museum.json` (Sammlung, Museum, Schwarzmarkt), `projects-movement.json` (Bewegung), `projects-film.json`, `projects-racing.json`, `projects-agent.json`, `projects-startups.json`, `projects-luxury.json` (Luxus, Stiftung, Reichenliste) und `landlord.json` (Mieter mit Namen, Eigenschaften, Vermieter-Momente).
+- Jede Datei hat `moments`: `{ id, emoji, title, text, when?, weight?, options: [{ label, chance | check: { stat, min }, adv?, when?, ok, fail?, reply, replyFail? }] }`. `ok`/`fail` sind Wirkungen der Art (`money` mal `amount`, `effects` wie bei Ereignissen, dazu artspezifische Schlüssel). Platzhalter wie `{tier}`, `{titel}`, `{mieter}`, `{betrag}` füllt die Art. Allgemeine Bedingungen: `minAge`, `maxAge`, `flag`, `noFlag`, `partner`, `minStat`; den Rest prüft die Art selbst (siehe `when` in der jeweiligen Datei unter `src/life/`).
+- Logik je Art in `src/life/` (`zoo.ts`, `spielbank.ts`, `sammlung.ts`, `bewegung.ts`, `film.ts`, `rennsport.ts`, `agent.ts`, `vermieter.ts` + `tenants.ts`, `beteiligungen.ts`, `luxus.ts`), Anmeldung über `registerProjectKind` in `projects.ts`. Gewinne laufen über `payProject` (25 % Steuer), Werte über `registerWealth` ins Vermögen. Filmregie, Motorsport und Geheimdienst sind Berufe mit eigener Logik (`regie`, `rennfahrer`, `agent`, siehe `own-job.ts`).
+- Flags für Erfolge stehen in `achievements-projekte.json`. Namenlisten (`codenames`, `teamNames`, `studios`, `richFirst` …) werden nicht übersetzt, siehe `SKIP_FIELDS_BY_FILE` in `src/i18n/extract.ts`.
+
 ## education.json
 Nur noch die alten Bildungsstufen (`levels`) für Jobanforderungen. Schulformen, Abschlüsse und Hochschulen je Land liegen in `world/` (siehe `world/README.md`).
 
