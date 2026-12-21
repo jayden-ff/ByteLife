@@ -71,6 +71,23 @@ export function contactBonus(state: GameState, sector: string): number {
 }
 
 // ---------------------------------------------------------------------------
+// Reisesperre (z. B. Pandemie in weltlage.ts)
+
+type TravelBlockFn = (state: GameState) => string | undefined;
+const travelBlockFns: TravelBlockFn[] = [];
+export function registerTravelBlock(fn: TravelBlockFn) {
+  travelBlockFns.push(fn);
+}
+/** Grund, warum gerade niemand verreisen kann, oder undefined. */
+export function travelBlock(state: GameState): string | undefined {
+  for (const fn of travelBlockFns) {
+    const reason = fn(state);
+    if (reason) return reason;
+  }
+  return undefined;
+}
+
+// ---------------------------------------------------------------------------
 // Umzug (src/life/relocation.ts). Andere Module (z. B. Politik, Justiz) reagieren hier auf einen Ortswechsel.
 
 export interface MoveInfo {

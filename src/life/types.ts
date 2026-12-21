@@ -242,6 +242,8 @@ export interface LifeData {
   justice?: import('./justice').JusticeData;
   /** Akte: eigene Fälle zum Anzeigen und Einklagen (src/life/law.ts). */
   law?: import('./law').LawData;
+  /** Laufende und erlebte Weltlagen (weltlage.ts). */
+  weltlage?: import('./weltlage').WeltlageData;
   /** Angestellte Berater: Anwalt, Steuerberater … (src/life/advisors.ts). */
   advisors?: import('./advisors').AdvisorData;
   /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */
