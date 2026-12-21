@@ -69,6 +69,10 @@ Weltlagen (`src/life/weltlage.ts`): Etwa alle zehn Jahre verändert ein großes 
 - `reisen.json`: `regions` (gleiche Region = günstig) und `events` je Land: Ids der Ereignisse, die auf einer Reise dorthin passen. Sie müssen ohne Schule, Job oder eigene Wohnung im Land funktionieren. Eigene Reise-Ereignisse stehen mit `weight: 0` in `events-reisen.json`. Logik: `src/life/reisen.ts`.
 - Lebensziele stehen als Code in `src/life/ziele.ts` (`GOALS`: Fortschritt und nächster Schritt, höchstens 31 Zeichen).
 
+## Familie und Haustiere
+- `events-familie.json`: Sorgerecht (`sorge_*`, beginnt nach einer Trennung mit minderjährigen Kindern über `breakUp`) und Testament. Wirkungen `custody` (`ich`, `ex`, `beide`, `gericht`), `testament` (`gleich` oder `subject`), Bedingung `custody` (Wert oder true). Logik: `src/life/familie.ts`, Verteilung des Nachlasses in `estatePlan` (`dynasty.ts`).
+- `haustiere.json`: Arten (Preis, Kosten im Jahr, Lebenserwartung, Glück), Eigenarten mit Sätzen für den Lebenslauf, Namen, Tricks. `events-tiere.json` (`tier_*`): Bedingung `pet` (true, false oder Arten), Platzhalter `{tier}`, Wirkungen `pet` (neues Tier), `petBond`, `petGone`. Logik: `src/life/haustiere.ts`.
+
 ## employers.json
 Fiktive Arbeitgeber mit Emoji als Logo-Slot, Branche, Ansehen 1 bis 5 und optional `jobs` (nur diese Berufe). Keine echten Firmennamen oder Logos.
 

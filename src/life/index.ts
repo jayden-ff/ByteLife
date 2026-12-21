@@ -12,6 +12,8 @@ export * from './law';
 export * from './weltlage';
 export * from './reisen';
 export * from './ziele';
+export * from './haustiere';
+export * from './familie';
 export * from './casino';
 export * from './hobbies';
 export * from './advisors';
