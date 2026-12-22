@@ -1,5 +1,5 @@
 /* Thema Projekte: Übersicht aller Lebensprojekte und Ansicht des gewählten. */
-import { useState, type ComponentType } from 'react';
+import type { ComponentType } from 'react';
 import type { Game } from '../../../app/useGame';
 import { projectTiles } from '../../../life';
 import { tr } from '../../../i18n';
@@ -28,8 +28,7 @@ const SECTIONS: Record<string, ComponentType<{ game: Game }>> = {
 };
 
 /** Lebensprojekte: Kacheln für Film, Motorsport, Geheimdienst, Casino, Zoo, Museum, Bewegung. */
-export function ProjectsTab({ game, onJump }: { game: Game; onJump?: (tab: string) => void }) {
-  const [open, setOpen] = useState<string | null>(null);
+export function ProjectsTab({ game, open, onOpen, onJump }: { game: Game; open: string | null; onOpen: (project: string | null) => void; onJump?: (tab: string) => void }) {
   const tiles = projectTiles(game.state);
   const Section = open ? SECTIONS[open] : undefined;
 
@@ -38,7 +37,7 @@ export function ProjectsTab({ game, onJump }: { game: Game; onJump?: (tab: strin
     return (
       <>
         <div className="project-back">
-          <button type="button" className="btn btn-ghost btn-small" onClick={() => { setOpen(null); game.clearNotice(); }}><Sym id="back" /> {tr`Alle Projekte`}</button>
+          <button type="button" className="btn btn-ghost btn-small" onClick={() => onOpen(null)}><Sym id="back" /> {tr`Alle Projekte`}</button>
           {tile && <span className="muted small">{tile.emoji} {tile.name}</span>}
         </div>
         <Section game={game} />
@@ -58,8 +57,7 @@ export function ProjectsTab({ game, onJump }: { game: Game; onJump?: (tab: strin
             className={`btn btn-choice btn-tile project-tile${t.status ? ' is-running' : ''}`}
             disabled={!!t.locked && !t.status}
             onClick={() => {
-              game.clearNotice();
-              if (SECTIONS[t.id]) setOpen(t.id);
+              if (SECTIONS[t.id]) onOpen(t.id);
               else if (t.jump) onJump?.(t.jump);
             }}
           >

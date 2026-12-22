@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AREAS, areaMinAge, areaOfTopic, openTopics } from './areas';
 import { discRadius, ringRadii } from './components/life/Disc';
+import { canPin, growBuds, type PlaceId } from './places';
 import { shapeFor, splitSymbols } from './symbols/Sym';
 import { NIGHT, PHASES, phaseOf, ringColor } from './theme';
 
@@ -50,5 +51,21 @@ describe('Oberfläche', () => {
       expect(openTopics(a, areaMinAge(a)).length).toBeGreaterThan(0);
       for (const t of a.topics) expect(areaOfTopic(t.id).id).toBe(a.id);
     }
+  });
+
+  it('Knospen behalten ihren Platz, Angeheftetes geht vor', () => {
+    const all = () => true;
+    const prefs = { slots: [] as (PlaceId | null)[], pins: [] as PlaceId[], hidden: [] as PlaceId[], visits: {} };
+    const first = growBuds(prefs, ['firma', 'projekte:zoo', 'politik'], all);
+    expect(first).toEqual(['firma', 'projekte:zoo', 'politik', null]);
+    // Die Firma ist weg: ihr Platz bleibt frei, der Rest rutscht nicht nach.
+    expect(growBuds({ ...prefs, slots: first }, ['projekte:zoo', 'politik'], all)).toEqual([null, 'projekte:zoo', 'politik', null]);
+    // Vier angeheftete Orte verdrängen, was von selbst gewachsen ist.
+    const pins: PlaceId[] = ['anlegen', 'risiko', 'berater', 'politik'];
+    expect([...growBuds({ ...prefs, slots: first, pins }, ['firma'], all)].sort()).toEqual([...pins].sort());
+    // Gelöstes wächst nicht nach, häufig Besuchtes schon.
+    expect(growBuds({ ...prefs, hidden: ['firma'], visits: { anlegen: 5, risiko: 1 } }, ['firma'], all)).toEqual(['anlegen', null, null, null]);
+    expect(canPin('firma')).toBe(true);
+    expect(canPin('menschen')).toBe(false);
   });
 });
