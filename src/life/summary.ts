@@ -224,7 +224,8 @@ function landmarks(state: GameState): (Moment & { weight: number })[] {
   }
   for (const p of life(state).people?.list ?? []) {
     if (p.temp) continue;
-    if (p.role === 'kind') add(p.sinceAge, '👶', tr`${p.firstName} kommt zur Welt`, 6);
+    if (p.role === 'kind') add(p.sinceAge, '👶', p.origin === 'adoption' ? tr`${p.firstName} wird Teil der Familie` : tr`${p.firstName} kommt zur Welt`, 6);
+    if (p.role === 'enkel') add(p.sinceAge, '🍼', tr`Enkelkind ${p.firstName}`, 4);
     if (p.marriedAge !== undefined) add(p.marriedAge, '💍', tr`Hochzeit mit ${p.firstName}`, 6);
     if (p.splitAge !== undefined) add(p.splitAge, '💔', p.marriedAge !== undefined ? tr`Scheidung von ${p.firstName}` : tr`Trennung von ${p.firstName}`, 4);
     if (p.diedAge !== undefined && ['mutter', 'vater', 'ehepartner', 'partner', 'kind'].includes(p.role)) add(p.diedAge, '🕊️', tr`Abschied von ${p.firstName}`, 5);
@@ -313,6 +314,7 @@ export function peopleGroups(state: GameState): PeopleGroups {
       const parts = [until !== undefined ? tr`zusammen von ${p.sinceAge} bis ${until}` : p.role === 'ex' ? tr`kennengelernt mit ${p.sinceAge}` : tr`zusammen seit ${p.sinceAge}`];
       if (p.marriedAge !== undefined) parts.push(tr`Hochzeit mit ${p.marriedAge}`);
       else if (p.role === 'ehepartner') parts.push(tr`verheiratet`);
+      if (p.wedding) parts.push(tr`${p.wedding.guests} Gäste`);
       if (p.role === 'ex') parts.push(tr`getrennt`);
       else if (p.alive) parts.push(tr`bis zuletzt`);
       else parts.push(tr`vor dir gegangen`);
@@ -321,12 +323,12 @@ export function peopleGroups(state: GameState): PeopleGroups {
   const kids = list
     .filter((p) => p.role === 'kind' && personAge(state, p) >= 0)
     .sort((a, b) => a.sinceAge - b.sinceAge)
-    .map((p) => ({ p, line: `${tr`geboren, als du ${p.sinceAge} warst`}${p.alive ? tr`, heute ${personAge(state, p)}` : end(p)}` }));
+    .map((p) => ({ p, line: `${p.origin === 'adoption' ? tr`adoptiert, als du ${p.sinceAge} warst` : tr`geboren, als du ${p.sinceAge} warst`}${p.alive ? tr`, heute ${personAge(state, p)}` : end(p)}${p.occupation ? ` · ${p.occupation}` : ''}` }));
   const roleName = { mutter: tr`Mutter`, vater: tr`Vater`, grosseltern: tr`Großeltern` } as Record<string, string>;
   const family = list
-    .filter((p) => ['mutter', 'vater', 'geschwister', 'grosseltern'].includes(p.role) && personAge(state, p) >= 0)
-    .sort((a, b) => ['mutter', 'vater', 'geschwister', 'grosseltern'].indexOf(a.role) - ['mutter', 'vater', 'geschwister', 'grosseltern'].indexOf(b.role))
-    .map((p) => ({ p, line: `${roleName[p.role] ?? (p.gender === 'f' ? tr`Schwester` : tr`Bruder`)}${p.alive ? tr`, ${personAge(state, p)} Jahre` : end(p)}` }));
+    .filter((p) => ['mutter', 'vater', 'geschwister', 'grosseltern', 'enkel'].includes(p.role) && personAge(state, p) >= 0)
+    .sort((a, b) => ['mutter', 'vater', 'geschwister', 'grosseltern', 'enkel'].indexOf(a.role) - ['mutter', 'vater', 'geschwister', 'grosseltern', 'enkel'].indexOf(b.role))
+    .map((p) => ({ p, line: `${roleName[p.role] ?? (p.role === 'enkel' ? (p.gender === 'f' ? tr`Enkelin` : tr`Enkel`) : p.gender === 'f' ? tr`Schwester` : tr`Bruder`)}${p.alive ? tr`, ${personAge(state, p)} Jahre` : end(p)}` }));
   const known = list.filter((p) => p.role === 'freund' || p.role === 'bekannt');
   const close = known.filter((p) => p.bond >= 25).sort((a, b) => b.bond - a.bond);
   return {
@@ -339,7 +341,7 @@ export function peopleGroups(state: GameState): PeopleGroups {
   };
 }
 
-const SPEAKER_BONUS: Record<string, number> = { ehepartner: 25, partner: 18, kind: 14, freund: 8, mutter: 10, vater: 10, geschwister: 6, grosseltern: 0, chef: -20, kollege: -8, bekannt: -5, ex: -15 };
+const SPEAKER_BONUS: Record<string, number> = { ehepartner: 25, partner: 18, kind: 14, freund: 8, mutter: 10, vater: 10, geschwister: 6, grosseltern: 0, enkel: 6, chef: -20, kollege: -8, bekannt: -5, ex: -15 };
 
 /** Wer die Grabrede hält: die lebende Person, die der Figur am nächsten stand. */
 export function eulogist(state: GameState): Person | undefined {

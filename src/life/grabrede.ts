@@ -75,6 +75,10 @@ export function eulogy(state: GameState, content: LifeContent): Eulogy {
       tr`${me}, die Reihenfolge stimmt nicht. Ich hätte dort liegen sollen und du hättest hier vorne stottern müssen.`,
       tr`${me}, ich weiß noch, wie klein deine Schuhe waren. Ich habe sie alle aufgehoben.`,
     ]);
+    if (p.role === 'enkel') return pick([
+      tr`${me}, bei dir durfte ich alles, was zu Hause verboten war. Ich verrate nichts. Außer das mit dem Traktor.`,
+      tr`${me}, du hast mir jede Geschichte viermal erzählt. Ich würde sie gern ein fünftes Mal hören.`,
+    ]);
     if (p.role === 'geschwister') return pick([
       tr`${me}, ich möchte zuerst klarstellen: Die Vase damals, das warst du.`,
       tr`${me}, ich habe mein Leben lang darauf gewartet, dass du mich einmal ausreden lässt. So hatte ich mir das nicht vorgestellt.`,
@@ -244,6 +248,7 @@ export function speakerLabel(state: GameState, p: Person | null): string {
     geschwister: f ? tr`deine Schwester` : tr`dein Bruder`,
     freund: f ? tr`eine gute Freundin` : tr`ein guter Freund`,
     grosseltern: f ? tr`deine Großmutter` : tr`dein Großvater`,
+    enkel: f ? tr`deine Enkelin` : tr`dein Enkel`,
     ex: f ? tr`deine Ex` : tr`dein Ex`,
   };
   const who = role[p.role] ?? tr`jemand aus deinem Bekanntenkreis`;

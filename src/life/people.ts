@@ -25,7 +25,7 @@ import { WORLD } from '../world';
 
 export type Role =
   | 'mutter' | 'vater' | 'geschwister' | 'partner' | 'ehepartner' | 'ex' | 'kind'
-  | 'freund' | 'kollege' | 'chef' | 'bekannt' | 'grosseltern';
+  | 'freund' | 'kollege' | 'chef' | 'bekannt' | 'grosseltern' | 'enkel';
 export type Gender = 'f' | 'm';
 export type FamilyWealth = 'arm' | 'mittel' | 'wohlhabend' | 'reich';
 
@@ -54,6 +54,14 @@ export interface Person {
   splitAge?: number;
   /** Nur Kinder: der andere Elternteil (Person-Id), für die Dynastie. */
   otherParentId?: string;
+  /** Kinder und Enkel: Züge, Werte und eigener Weg (kinder.ts). Fehlt bei alten Ständen und neuen Babys, dann gilt kidOf(). */
+  kid?: import('./kinder').KidData;
+  /** Nur Kinder: Person-Id des Zwillings. */
+  twinId?: string;
+  /** Nur Enkel: das eigene Kind, von dem es stammt. */
+  parentId?: string;
+  /** Wie die Hochzeit lief (hochzeit.ts). */
+  wedding?: import('./hochzeit').WeddingRecord;
   /** Nur minderjährige Kinder nach einer Trennung: bei wem sie leben (familie.ts). */
   custody?: import('./familie').Custody;
   /** Eigenes Vermögen, das beim Tod vererbt wird (z. B. Erbteil des verwitweten Elternteils). Ersetzt die Schätzung nach Familienwohlstand. */
@@ -73,10 +81,10 @@ export interface PeopleData {
 
 export const ROLE_LABEL: Record<Role, string> = {
   mutter: tr`Mutter`, vater: tr`Vater`, geschwister: tr`Geschwister`, partner: tr`Beziehung`, ehepartner: tr`Ehe`,
-  ex: 'Ex', kind: tr`Kind`, freund: tr`Freundschaft`, kollege: tr`Kollegium`, chef: tr`Vorgesetzte`, bekannt: tr`Bekanntschaft`, grosseltern: tr`Großeltern`,
+  ex: 'Ex', kind: tr`Kind`, freund: tr`Freundschaft`, kollege: tr`Kollegium`, chef: tr`Vorgesetzte`, bekannt: tr`Bekanntschaft`, grosseltern: tr`Großeltern`, enkel: tr`Enkelkind`,
 };
 
-const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind', 'grosseltern'];
+const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind', 'grosseltern', 'enkel'];
 const MAX_FRIENDS = 10;
 
 export function people(state: GameState): PeopleData {
@@ -401,6 +409,14 @@ export interface SubjectSpec {
   gender?: Gender | 'partner';
   /** Jemand aus der eigenen Schulklasse (klasse.ts): "rivale", "schwarm", "lehrer", "schueler" oder ein Typ. Mit "new" als Ersatz. */
   klasse?: string | string[];
+  /** Nur Kinder und Enkel: Zug, Weg, Zwilling … (KidSpec in kinder.ts). */
+  kid?: unknown;
+}
+
+/** Prüfung für SubjectSpec.kid, angemeldet von kinder.ts. */
+let kidMatcher: (state: GameState, p: Person, spec: unknown) => boolean = () => true;
+export function registerKidMatcher(fn: typeof kidMatcher) {
+  kidMatcher = fn;
 }
 
 /** Wählt die Person eines Ereignisses. Spezifikation als Rolle ("partner") oder Objekt (SubjectSpec). */
@@ -436,7 +452,7 @@ export function makeSubjectResolver(content: LifeContent) {
       if (pAge < 0) return false;
       const roleOk = roles.length === 0 || roles.includes(p.role) || (wantPartner && p.role === 'ehepartner');
       return roleOk && (spec.minBond === undefined || p.bond >= spec.minBond) && (spec.maxBond === undefined || p.bond <= spec.maxBond) &&
-        (spec.minAge === undefined || pAge >= spec.minAge) && (spec.maxAge === undefined || pAge <= spec.maxAge);
+        (spec.minAge === undefined || pAge >= spec.minAge) && (spec.maxAge === undefined || pAge <= spec.maxAge) && (spec.kid === undefined || kidMatcher(state, p, spec.kid));
     });
     return list.length ? rng.pick(list).id : null;
   };
@@ -446,14 +462,14 @@ const ROLE_WORD_DE: Record<Role, [f: string, m: string]> = {
   mutter: ['deine Mutter', 'deine Mutter'], vater: ['dein Vater', 'dein Vater'], geschwister: ['deine Schwester', 'dein Bruder'],
   partner: ['deine Freundin', 'dein Freund'], ehepartner: ['deine Frau', 'dein Mann'], ex: ['deine Ex', 'dein Ex'],
   kind: ['deine Tochter', 'dein Sohn'], freund: ['deine Freundin', 'dein Freund'], kollege: ['deine Kollegin', 'dein Kollege'],
-  chef: ['deine Chefin', 'dein Chef'], bekannt: ['eine Bekannte', 'ein Bekannter'], grosseltern: ['deine Oma', 'dein Opa'],
+  chef: ['deine Chefin', 'dein Chef'], bekannt: ['eine Bekannte', 'ein Bekannter'], grosseltern: ['deine Oma', 'dein Opa'], enkel: ['deine Enkelin', 'dein Enkel'],
 };
 // Eigene Tabelle statt Wörterbuch: "deine Freundin" heißt je nach Rolle "your girlfriend" oder "your friend".
 const ROLE_WORD_EN: Record<Role, [f: string, m: string]> = {
   mutter: ['your mother', 'your mother'], vater: ['your father', 'your father'], geschwister: ['your sister', 'your brother'],
   partner: ['your girlfriend', 'your boyfriend'], ehepartner: ['your wife', 'your husband'], ex: ['your ex', 'your ex'],
   kind: ['your daughter', 'your son'], freund: ['your friend', 'your friend'], kollege: ['your colleague', 'your colleague'],
-  chef: ['your boss', 'your boss'], bekannt: ['an acquaintance', 'an acquaintance'], grosseltern: ['your grandma', 'your grandpa'],
+  chef: ['your boss', 'your boss'], bekannt: ['an acquaintance', 'an acquaintance'], grosseltern: ['your grandma', 'your grandpa'], enkel: ['your granddaughter', 'your grandson'],
 };
 const ROLE_WORD = getLocale() === 'en' ? ROLE_WORD_EN : ROLE_WORD_DE;
 
@@ -524,6 +540,8 @@ export interface Interaction {
   cost?: number;
   /** Fiese Aktion: steht in der Ansicht hinter dem Knopf „Hinterhältig“. */
   dark?: boolean;
+  /** Erziehen oder Einmischen: steht hinter einem eigenen Knopf (kinder.ts). */
+  raise?: boolean;
   /** Erfolgschance 0 bis 1, falls sie angezeigt werden soll. */
   chance?: number;
 }
@@ -552,13 +570,13 @@ export function interactionsFor(state: GameState, p: Person): Interaction[] {
   const family = FAMILY.includes(p.role);
   if (age >= 4 && pAge >= 4) list.push({ id: 'reden', label: tr`Gespräch`, emoji: '💬' });
   if (age >= 10) list.push({ id: 'geschenk', label: tr`Geschenk`, emoji: '🎁', cost: world.localPrice(state, age >= 18 ? 80 : 15) });
-  if (age >= 16 && pAge >= 16 && p.role !== 'kind' && p.role !== 'chef') list.push({ id: 'ausgehen', label: romantic ? tr`Date-Abend` : tr`Feiern gehen`, emoji: romantic ? '🕯️' : '🍻', cost: world.localPrice(state, 60) });
+  if (age >= 16 && pAge >= 16 && p.role !== 'kind' && p.role !== 'enkel' && p.role !== 'chef') list.push({ id: 'ausgehen', label: romantic ? tr`Date-Abend` : tr`Feiern gehen`, emoji: romantic ? '🕯️' : '🍻', cost: world.localPrice(state, 60) });
   if (age >= 18 && pAge >= 4 && (romantic || p.role === 'freund' || family) && !travelBlock(state)) list.push({ id: 'urlaub', label: tr`Gemeinsamer Urlaub`, emoji: '🏝️', cost: world.localPrice(state, 1500) });
   if (age >= 6 && pAge >= 6 && pAge < 70) list.push({ id: 'sport', label: tr`Zusammen Sport`, emoji: '🏃' });
   if (l.stage && (p.role === 'freund' || p.role === 'geschwister') && Math.abs(pAge - age) <= 3) list.push({ id: 'lernen', label: tr`Zusammen lernen`, emoji: '📖' });
   if (age >= 8 && pAge >= age + 8) list.push({ id: 'rat', label: tr`Um Rat fragen`, emoji: '🦉' });
   if (age >= 16 && pAge >= 18 && p.sector && !l.retired && !canWork(state)) list.push({ id: 'jobtipp', label: tr`Nach Job fragen`, emoji: '💼' });
-  if (p.role === 'kind' && pAge < 14) list.push({ id: 'spielen', label: pAge < 6 ? tr`Vorlesen` : tr`Spielen`, emoji: pAge < 6 ? '📚' : '🧩' });
+  if ((p.role === 'kind' || p.role === 'enkel') && pAge < 14) list.push({ id: 'spielen', label: pAge < 6 ? tr`Vorlesen` : tr`Spielen`, emoji: pAge < 6 ? '📚' : '🧩' });
   if (age >= 6 && pAge >= 4) list.push({ id: 'kompliment', label: tr`Kompliment`, emoji: '🌷' });
   if (age >= 6 && pAge >= 6 && p.role !== 'chef') list.push({ id: 'streich', label: tr`Streich spielen`, emoji: '🃏' });
   if (age >= 18 && pAge >= 16 && p.role !== 'kind') list.push({ id: 'helfen', label: tr`Mit Geld helfen`, emoji: '🤝', cost: world.localPrice(state, 500) });
@@ -566,7 +584,7 @@ export function interactionsFor(state: GameState, p: Person): Interaction[] {
   if (age >= 16 && pAge >= 16 && p.role === 'freund' && !partnerOf(state) && !l.actionsThisYear.includes('dating')) list.push({ id: 'verkuppeln', label: tr`Verkuppeln lassen`, emoji: '💘' });
   if ((p.role === 'mutter' || p.role === 'vater') && age >= 8) list.push({ id: 'geld', label: tr`Um Geld bitten`, emoji: '💶' });
   if (p.role === 'partner' && age >= 18) list.push({ id: 'antrag', label: tr`Heiratsantrag`, emoji: '💍', cost: world.localPrice(state, 1500) });
-  if ((p.role === 'partner' || p.role === 'ehepartner') && age >= 18 && age <= 55) list.push({ id: 'kind', label: tr`Kinderwunsch`, emoji: '👶' });
+  if ((p.role === 'partner' || p.role === 'ehepartner') && age >= 18 && age <= 55 && childChance(state, p) > 0) list.push({ id: 'kind', label: tr`Kinderwunsch`, emoji: '👶' });
   if (p.role === 'partner' || p.role === 'ehepartner') list.push({ id: 'trennen', label: p.role === 'ehepartner' ? tr`Scheidung` : tr`Trennen`, emoji: '💔' });
   for (const src of interactionSources) list.push(...src.options(state, p));
   if (age >= 6) list.push({ id: 'streit', label: tr`Streit anfangen`, emoji: '😤' });
@@ -574,14 +592,38 @@ export function interactionsFor(state: GameState, p: Person): Interaction[] {
   return list;
 }
 
-function childChance(state: GameState, p: Person): number {
+/** Chance auf ein Kind je Versuch. 0 bei zwei Männern: Für sie gibt es Adoption und Leihmutter (adoption.ts). */
+export function childChance(state: GameState, p: Person): number {
   const gender = playerGender(state);
   const femaleAge = gender === 'f' ? state.character.age : p.gender === 'f' ? personAge(state, p) : null;
-  if (femaleAge === null) return 0; // zwei Männer: Adoption später
+  if (femaleAge === null) return 0;
   if (femaleAge > 47) return 0.01;
   if (femaleAge > 40) return 0.15;
   if (femaleAge > 35) return 0.3;
   return 0.45;
+}
+
+/**
+ * Ein eigenes Kind kommt zur Welt, in 4 % der Fälle Zwillinge. Verändert state direkt und gibt den Satz dazu zurück.
+ */
+export function haveChild(state: GameState, content: LifeContent, rng: Rng, other?: Person, twinChance = 0.04): string {
+  const age = state.character.age;
+  const baby = (gender?: Gender) => {
+    const kid = addPerson(state, content, rng, { role: 'kind', gender, age, origin: 'familie', lastName: state.character.lastName, bond: rng.int(80, 100) });
+    kid.ageOffset = -age; // geboren in diesem Jahr: Alter 0
+    if (other) kid.otherParentId = other.id;
+    return kid;
+  };
+  const a = baby();
+  addStat(state, 'happiness', 15);
+  if (other) other.bond = clampStat(other.bond + 8);
+  setFlag(state, 'elternteil', true);
+  if (!rng.chance(twinChance)) return tr`Ihr bekommt ein Baby: ${a.firstName}!`;
+  const b = baby(rng.chance(0.4) ? a.gender : undefined);
+  a.twinId = b.id;
+  b.twinId = a.id;
+  setFlag(state, 'zwillinge', true);
+  return tr`Es sind zwei! Ihr bekommt Zwillinge: ${a.firstName} und ${b.firstName}. Der Kinderwagen passt durch keine Tür.`;
 }
 
 export function interact(state: GameState, content: LifeContent, personId: string, actionId: string): { state: GameState; success: boolean; text: string } {
@@ -637,8 +679,8 @@ export function interact(state: GameState, content: LifeContent, personId: strin
           setFlag(next, 'warVerheiratet', true);
           setFlag(next, 'inBeziehung', true);
           addStat(next, 'happiness', 12);
-          next.character.money -= world.localPrice(next, 8000);
-          return { success: true, text: tr`${n} hat Ja gesagt! Die Hochzeit kostet ${formatMoney(world.localPrice(next, 8000), next)}.` };
+          openScene(next, content, rng, 'hochzeit', { personId: p.id });
+          return { success: true, text: tr`${n} hat Ja gesagt! Jetzt wird geplant.` };
         }
         p.bond = clampStat(p.bond - 15);
         addStat(next, 'happiness', -8);
@@ -650,13 +692,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
           return { success: false, text: tr`${n} will mit dir gerade kein Kind.` };
         }
         if (rng.chance(childChance(next, p))) {
-          const kid = addPerson(next, content, rng, { role: 'kind', age: next.character.age, origin: 'familie', lastName: next.character.lastName, bond: rng.int(80, 100) });
-          kid.ageOffset = -next.character.age; // geboren in diesem Jahr: Alter 0
-          kid.otherParentId = p.id;
-          addStat(next, 'happiness', 15);
-          p.bond = clampStat(p.bond + 8);
-          setFlag(next, 'elternteil', true);
-          return { success: true, text: tr`Ihr bekommt ein Baby: ${kid.firstName}!` };
+          return { success: true, text: haveChild(next, content, rng, p) };
         }
         return { success: false, text: tr`Diesmal hat es nicht geklappt.` };
       }

@@ -30,7 +30,7 @@ const DATA = localize(raw) as unknown as { typen: CrownType[]; reiche: Realm[]; 
 export const REALMS = DATA.reiche;
 
 export type KroneRank = 'herrscher' | 'kindkoenig' | 'regent' | 'erbe' | 'prinz' | 'gemahl' | 'angeheiratet' | 'verlobt' | 'exil' | 'buergerlich' | 'ex';
-type Rel = 'elternteil' | 'grosselternteil' | 'geschwister' | 'onkel' | 'cousin' | 'neffe' | 'schwieger' | 'schwager' | 'ehe' | 'kind' | 'verwandt';
+type Rel = 'elternteil' | 'grosselternteil' | 'geschwister' | 'onkel' | 'cousin' | 'neffe' | 'schwieger' | 'schwager' | 'ehe' | 'kind' | 'enkel' | 'verwandt';
 
 /** Jemand aus dem Königshaus. Mit personId steht er auch unter Menschen und lebt dort. Alter = Alter der Figur + off. */
 interface Royal { id: string; personId?: string; firstName: string; gender: Gender; off: number; alive: boolean; out?: boolean; rel: Rel }
@@ -85,8 +85,11 @@ const REL: Record<Rel, () => Pair> = {
   schwager: () => [tr`deine Schwägerin`, tr`dein Schwager`],
   ehe: () => [tr`deine Frau`, tr`dein Mann`],
   kind: () => [tr`deine Tochter`, tr`dein Sohn`],
+  enkel: () => [tr`deine Enkelin`, tr`dein Enkel`],
   verwandt: () => [tr`entfernte Verwandte`, tr`entfernter Verwandter`],
 };
+
+const relOf = (p: Person | undefined): Rel => (p?.role === 'kind' || p?.role === 'enkel' || p?.role === 'geschwister' ? p.role : 'verwandt');
 
 const isAlive = (state: GameState, r: Royal) => (r.personId ? (personById(state, r.personId)?.alive ?? r.alive) : r.alive);
 
@@ -106,17 +109,19 @@ export function succession(state: GameState, age = state.character.age): Claim[]
     .map((r) => ({ key: r.id, firstName: r.firstName, gender: r.gender, age: age + r.off, label: word(REL[r.rel](), r.gender), royal: r, person: personById(state, r.personId) }));
   const blood = k.via === 'geburt';
   if (blood && k.monarch !== 'ich' && k.status === 'aktiv') out.push({ key: 'ich', firstName: state.character.firstName, gender: playerGender(state), age, label: tr`du`, me: true });
-  const add = (list: Person[], label: (p: Person) => string) => {
-    for (const p of list.sort((a, b) => Number(b.id === k.heirId) - Number(a.id === k.heirId) || b.ageOffset - a.ageOffset)) {
-      if (age + p.ageOffset < 0 || k.out?.includes(p.id) || isRuler({ personId: p.id }) || k.line.some((r) => r.personId === p.id)) continue;
-      out.push({ key: p.id, firstName: p.firstName, gender: p.gender, age: age + p.ageOffset, label: label(p), person: p });
-    }
+  const add = (p: Person) => {
+    if (!p.alive || age + p.ageOffset < 0 || k.out?.includes(p.id) || isRuler({ personId: p.id }) || k.line.some((r) => r.personId === p.id)) return;
+    out.push({ key: p.id, firstName: p.firstName, gender: p.gender, age: age + p.ageOffset, label: word(REL[relOf(p)](), p.gender), person: p });
   };
-  const mine = (p: Person) => blood || !p.otherParentId || p.otherParentId === k.spouseId;
-  add(living(state, 'kind').filter(mine), (p) => word(REL.kind(), p.gender));
-  // Enkel legt das Familienmodul an.
-  add(people(state).list.filter((p) => p.alive && (p.role as string) === 'enkel'), (p) => (p.gender === 'f' ? tr`deine Enkelin` : tr`dein Enkel`));
-  if (blood) add(living(state, 'geschwister'), (p) => word(REL.geschwister(), p.gender));
+  const eldest = (a: Person, b: Person) => b.ageOffset - a.ageOffset;
+  const all = people(state).list.filter((p) => !p.temp);
+  // Jedes Kind, danach gleich dessen Kinder. Sie rücken auch nach, wenn ihr Elternteil gestorben ist.
+  const kids = all.filter((p) => p.role === 'kind' && (blood || !p.otherParentId || p.otherParentId === k.spouseId));
+  for (const kid of kids.sort((a, b) => Number(b.id === k.heirId) - Number(a.id === k.heirId) || eldest(a, b))) {
+    add(kid);
+    all.filter((p) => p.role === 'enkel' && p.parentId === kid.id).sort(eldest).forEach(add);
+  }
+  if (blood) all.filter((p) => p.role === 'geschwister').sort(eldest).forEach(add);
   return out;
 }
 
@@ -187,7 +192,7 @@ function relabel(state: GameState, age = state.character.age) {
   for (const r of k.line) set(personById(state, r.personId), t.spross);
   if (k.via === 'geburt') for (const p of living(state, 'geschwister')) set(p, t.spross);
   const first = succession(state, age)[0];
-  if (first?.person && first.person.role !== 'kind') set(first.person, t.erbe);
+  if (first?.person && first.person.role !== 'kind' && first.person.role !== 'enkel') set(first.person, t.erbe);
   if (k.monarch === 'ich') set(living(state, 'ehepartner')[0], t.gemahl);
   else if (k.monarch) set(personById(state, k.monarch.personId), t.herrscher);
 }
@@ -293,7 +298,7 @@ function succeed(state: GameState, content: LifeContent, rng: Rng, k: KroneData,
     if (age >= 18) { setFlag(state, 'kr_kroenung', true); startReign(state, k, age); } else log(state, tr`👑 Der Thron gehört dir, aber deine Füße reichen nicht bis zum Boden. Bis du 18 bist, regiert ein Kronrat für dich.`, age);
     return;
   }
-  const r: Royal = next.royal ?? { id: `k${k.nextId++}`, personId: next.key, firstName: next.firstName, gender: next.gender, off: next.age - age, alive: true, rel: next.person?.role === 'kind' ? 'kind' : next.person?.role === 'geschwister' ? 'geschwister' : 'verwandt' };
+  const r: Royal = next.royal ?? { id: `k${k.nextId++}`, personId: next.key, firstName: next.firstName, gender: next.gender, off: next.age - age, alive: true, rel: relOf(next.person) };
   k.monarch = r;
   if (r.personId && r.personId === k.spouseId) k.consort = true;
   // Das eigene Kind erbt die Krone, ist aber noch minderjährig: Die Figur regiert.
@@ -638,7 +643,7 @@ registerMetric('kroneVolk', (c) => (rules(kroneRank(c.state)) ? peek(c.state)!.v
 // ---------------------------------------------------------------------------
 // Dynastie: Das Kind erbt seinen Platz im Königshaus
 
-const REL_NEXT: Partial<Record<Rel, Rel>> = { elternteil: 'grosselternteil', geschwister: 'onkel', neffe: 'cousin', schwieger: 'grosselternteil', schwager: 'onkel', ehe: 'elternteil', kind: 'geschwister' };
+const REL_NEXT: Partial<Record<Rel, Rel>> = { elternteil: 'grosselternteil', geschwister: 'onkel', neffe: 'cousin', schwieger: 'grosselternteil', schwager: 'onkel', ehe: 'elternteil', kind: 'geschwister', enkel: 'neffe' };
 
 registerHeirHook((old, state, kidId) => {
   const k = peek(old);
@@ -664,7 +669,7 @@ registerHeirHook((old, state, kidId) => {
   if (k.monarch && k.monarch !== 'ich' && isAlive(old, k.monarch)) order.push({ id: k.monarch.personId, royal: convert(k.monarch) });
   for (const c of succession(old)) {
     if (c.me) continue;
-    const rel: Rel = c.royal?.rel ?? (c.person?.role === 'kind' ? 'kind' : c.person?.role === 'geschwister' ? 'geschwister' : 'verwandt');
+    const rel: Rel = c.royal?.rel ?? relOf(c.person);
     const id = c.person?.id ?? c.royal?.personId;
     order.push({ id, royal: convert({ firstName: c.firstName, gender: c.gender, off: c.age - old.character.age, rel, personId: id }) });
   }

@@ -175,6 +175,7 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
         setFlag(s, 'inBeziehung', true);
       }
       p.role = role;
+      if (role === 'ehepartner') p.marriedAge ??= s.character.age;
       p.temp = false;
       joinCircle(s, p);
     },

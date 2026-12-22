@@ -18,6 +18,17 @@ Hängt am Glück bei der Geburt: Wohlstand (`people(state).wealth`) mal Art der 
 - Je Land in `parents.json`: `pocket`, `study` (Faktoren), `duty` (Unterhaltspflicht: nach Streit bleibt die Hälfte).
 - Effekte: `elternPlus` (Stufe mehr oder weniger, vor 18 Taschengeld, danach Studium), `elternStop` (Jahre ohne Geld), `elternGeld` (Euro für eine mittlere Familie, passt sich dem Wohlstand an, keinen Betrag in den Text schreiben), `familyWealthStep` (+1 oder -1). Bedingung `elternArt`.
 
+## Kinder und Enkel (`kinder.ts`, `kinder.json`, `events-kinder`)
+Jedes Kind und jeder Enkel (Rolle `enkel`, `parentId`) hat zwei Züge, fünf Werte und ab 18 einen Weg mit vier Stufen (`Person.kid`). Ohne gespeicherte Daten liefert `kidOf` feste Werte aus Seed und Name, deshalb laufen alte Stände weiter.
+- Jahreslauf: Sätze zum Charakter (`traits.lines` für 1 bis 5, 6 bis 12, 13 bis 17), Weg mit 18 nach Zügen, Wert, Bindung und Erziehung (`nudge`), Auf- und Abstieg, Partner, Hochzeit (`kind_hochzeit`), Enkel (`enkelkind` beim ersten). Urenkel gibt es nicht als Personen.
+- Aktionen mit `raise: true` stehen hinter „Erziehen“ (unter 18) oder „Einmischen“.
+- Kind für ein Ereignis wählen: `subject: { role: "kind", kid: { trait, path, level, stats, adopted, twin, partner, kids } }`. Dieselbe Angabe als Bedingung `kid` für Antworten. Effekt `kidFx: { stats, nudge, path, level, partner: "weg" }`.
+- Geburt immer über `haveChild` (4 % Zwillinge, `twinId`). Wer als Kind weiterspielt, übernimmt dessen Werte, Partner und Kinder (`knownFamily` in `dynasty.ts`).
+- Adoption (`adoption.ts`, 25 bis 58 Jahre, auch allein): Szene `adoption`, Flag `adoption_liste`, nach 1 bis 3 Jahren `adoption_anruf`, Effekt `adopt: [Alter, …]`, `origin: "adoption"`. Klinik und Leihmutter hängen am Partner, wenn `childChance` klein oder 0 ist.
+
+## Hochzeit (`hochzeit.ts`, `hochzeit.json`)
+Szene `hochzeit` nach dem Antrag oder über den Effekt `scene: { kind: "hochzeit" }` (nach `subjectRole: "ehepartner"`). Sechs Fragen: Budget, Gäste (`ctx.gaeste`), Jawort, Katastrophe, Rede, Finale. Verheiratet ist man schon vorher, das Ergebnis steht in `Person.wedding` und den Flags `hochzeit_traum`, `hochzeit_schoen`, `hochzeit_chaos`, `hochzeit_geplatzt`. Pro Gast gibt es ein Geldgeschenk. Fragen zum Ex brauchen `when.ctx.ex`, Name über `{gegner}`.
+
 ## Sorgerecht und Testament (`familie.ts`, `events-familie`)
 - Sorgerecht (`sorge_*`) beginnt nach einer Trennung mit minderjährigen Kindern über `breakUp`. Effekt `custody` (`ich`, `ex`, `beide`, `gericht`), Bedingung `custody` (Wert oder `true`).
   `breakUp` plant `sorge_start` fürs nächste Jahr, Ergebnis in `person.custody`. Ein verlorenes Verfahren wird ein Fall in der Akte, `registerCaseWon` (`law.ts`) hängt Folgen an gewonnene Klagen.
@@ -39,7 +50,7 @@ Stehen als Code in `GOALS`: Fortschritt und nächster Schritt, höchstens 31 Zei
 ## Königshaus (`krone.ts`, `krone.json`, `events-krone`)
 Je Land ein erfundenes Reich (`reiche`, Id = Länderkürzel klein, alle sächlich: „das {reich}“). Hinein kommt man durch Geburt (Auswahl beim Start, sonst 1,5 %) oder durch einen Partner mit dem Effekt `krone: { adel: true }`. Zustand `life.krone`, sichtbar im Thema Menschen (`CrownSection`).
 - **Rang** wird immer abgeleitet (`kroneRank`), nie gespeichert: `prinz`, `erbe`, `herrscher`, `kindkoenig`, `regent` (Kind trägt die Krone, unter 18), `gemahl`, `angeheiratet`, `verlobt`, `exil`, `buergerlich`, `ex`. Beim Einheiraten entscheidet die Rolle des Partners unter Menschen.
-- **Thronfolge** `succession`: alle vor der Figur (`line`), Figur, Kinder (gewähltes zuerst), Enkel, jüngere Geschwister. Nichten und Neffen drängeln sich vor. `registerHeirHook` gibt den Platz in der Dynastie weiter.
+- **Thronfolge** `succession`: alle vor der Figur (`line`), Figur, Kinder (gewähltes zuerst) mit ihren Kindern, jüngere Geschwister. Nichten und Neffen drängeln sich vor. `registerHeirHook` gibt den Platz in der Dynastie weiter.
 - **Ansehen** `volk` und `hof`: Termine (`pflichten`, drei im Jahr), ein Erlass im Jahr (`erlasse`). Unter 40 beim Volk oder 30 am Hof droht der Umsturz (`coupRisk`), eine Verfassung schützt.
 - Bedingung `krone`: `true`/`false`, Rang, Liste oder `{ rang, volk, hof, jahre, via }`. Effekt `krone`: `volk`, `hof`, `adel`, `abdanken`, `sturz`, `thron`, `uebergabe`, `nachfolger`, `raeumen`, `verfassung`.
 - Pflichtmomente (Gewicht 500) hängen an `kr_hochzeit`, `kr_kroenung`, `kr_umsturz`, `kr_uebergabe`, `kr_kronrat`: Jeder Ausgang muss das Flag löschen. Dauerhaft: `kr_adel`, `kr_gekroent`, `kr_gestuerzt`, `kr_verzicht`.

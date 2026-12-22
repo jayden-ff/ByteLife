@@ -1,0 +1,147 @@
+{
+ "traits": [
+  {"id":"neugierig","emoji":"🔎","name":"Neugierig","boost":{"smarts":12},"paths":{"wissen":3,"reise":2,"medizin":1},"lines":["{name} fragt heute zum 40. Mal „Warum?“. Dir gehen die Antworten aus.","{name} hat den Toaster zerlegt, um zu sehen, wo der Toast wohnt.","{name} liest nachts heimlich unter der Decke. Fachliteratur über Tiefseefische."]},
+  {"id":"wildfang","emoji":"🌪️","name":"Wild","boost":{"fitness":10,"smarts":-4},"paths":{"sport":2,"reise":2,"krumm":2},"lines":["{name} rennt nackt durch den Supermarkt. Der Filialleiter salutiert.","{name} ist vom Garagendach gesprungen. Mit Regenschirm. Hat fast geklappt.","Im Klassenbuch steht {name} öfter als das Datum."]},
+  {"id":"schuechtern","emoji":"🐢","name":"Schüchtern","boost":{"smarts":5,"happiness":-6},"paths":{"wissen":1,"staat":2,"kunst":1,"keller":2},"lines":["{name} versteckt sich hinter deinem Bein, bis der Besuch wieder geht.","{name} hat einen neuen Freund. Er ist unsichtbar, aber sehr höflich.","{name} hat im Referat drei Wörter gesagt. Alle drei waren richtig."]},
+  {"id":"stur","emoji":"🫏","name":"Stur","boost":{"health":6},"paths":{"handwerk":2,"firma":2,"staat":1},"lines":["{name} isst seit vier Tagen nur runde Dinge.","{name} trägt im Januar Sandalen. Die Diskussion ist beendet. Du hast verloren.","{name} spricht nicht mit dir. Den Grund sollst du selbst herausfinden."]},
+  {"id":"ehrgeizig","emoji":"🥇","name":"Ehrgeizig","boost":{"smarts":8,"happiness":-4},"paths":{"firma":2,"medizin":2,"sport":2,"wissen":1},"lines":["{name} stoppt beim Zähneputzen die Zeit. Neue Bestmarke.","{name} weint über eine Zwei. Du hast für deine erste Zwei eine Torte bekommen.","{name} hat einen Fünfjahresplan. Du kommst darin als „Fahrdienst“ vor."]},
+  {"id":"vertraeumt","emoji":"☁️","name":"Verträumt","boost":{"looks":5,"fitness":-5},"paths":{"kunst":3,"reise":2,"keller":1},"lines":["{name} winkt einer Wolke zu. Sie kennen sich wohl.","{name} kommt mit zwei linken Schuhen nach Hause. Fremden linken Schuhen.","{name} ist beim Abwasch eingeschlafen. Im Stehen. Mit offenen Augen."]},
+  {"id":"frech","emoji":"😜","name":"Frech","boost":{"looks":4,"smarts":4},"paths":{"netz":3,"krumm":1,"firma":1,"kunst":1},"lines":["{name} nennt dich vor allen beim Vornamen. Mit Kopfschütteln.","{name} verlangt auf dem Pausenhof Eintritt für die Rutsche.","{name} macht dich beim Abendessen nach. Alle lachen. Auch der Hund der Nachbarn."]},
+  {"id":"sanft","emoji":"🐑","name":"Sanftmütig","boost":{"happiness":8,"fitness":-3},"paths":{"medizin":3,"handwerk":1,"staat":1},"lines":["{name} deckt jeden Abend die Kartoffeln zu.","{name} hat eine Schnecke gerettet. Sie wohnt jetzt in deiner Tasse.","{name} entschuldigt sich bei der Tür, gegen die {sie} gelaufen ist."]},
+  {"id":"zappelig","emoji":"⚡","name":"Energiebündel","boost":{"fitness":14},"paths":{"sport":4,"handwerk":1,"reise":1},"lines":["{name} ist seit 5 Uhr wach. Du also auch.","{name} macht den Schulweg rückwärts. Auf Zeit.","{name} trainiert im Wohnzimmer. Die Lampe war alt, sagst du dir."]},
+  {"id":"musisch","emoji":"🎻","name":"Musisch","boost":{"happiness":4,"looks":3},"paths":{"kunst":5,"netz":1},"lines":["{name} trommelt auf Töpfen. Die Nachbarn klopfen im Takt.","{name} lernt Blockflöte. Ihr alle lernt Blockflöte.","{name} schreibt ein Lied über dich. Es heißt „Ladekabel“."]},
+  {"id":"geschaeftig","emoji":"🪙","name":"Geschäftstüchtig","boost":{"smarts":5},"paths":{"firma":5,"krumm":1,"netz":1},"lines":["{name} tauscht einen Keks gegen zwei Kekse. Niemand weiß, wie.","{name} vermietet dein Auto an die Kinder der Straße. Als Höhle.","{name} stellt dir für das Müllrausbringen eine Rechnung. Mit Steuernummer."]},
+  {"id":"gesellig","emoji":"🎈","name":"Gesellig","boost":{"happiness":8,"looks":3},"paths":{"netz":2,"staat":1,"medizin":1,"reise":1},"lines":["{name} hat im Wartezimmer alle Patienten miteinander bekannt gemacht.","Zum Geburtstag kommen 31 Kinder. Eingeladen waren sechs.","{name} telefoniert. Seit gestern."]}
+ ],
+ "paths": [
+  {"id":"wissen","emoji":"🔬","name":"Forschung","sector":"forschung","stat":"smarts","titles":["Student/in","Doktorand/in","Forscher/in","Professor/in"],"ups":["{name} hat promoviert. Das Thema versteht niemand in der Familie, die Torte alle.","{name} hat eine Entdeckung gemacht. Eine Motte trägt jetzt euren Nachnamen.","{name} wird an die Universität berufen und trägt seitdem Cord."],"down":"{name} verliert die Fördergelder. Die Motten wussten es zuerst."},
+  {"id":"medizin","emoji":"🩺","name":"Medizin und Pflege","sector":"gesundheit","stat":"smarts","titles":["Pflegeschüler/in","Pfleger/in","Stationsleiter/in","Klinikleiter/in"],"ups":["{name} hat ausgelernt und pflegt jetzt Menschen, die um 4 Uhr Pudding wollen.","{name} leitet eine Station. Alle haben Respekt, sogar die Chefärzte.","{name} leitet eine ganze Klinik und hat trotzdem deine Pflaster vergessen."],"down":"{name} ist nach zu vielen Nachtschichten ausgebrannt und macht erst mal Pause."},
+  {
+   "id": "handwerk",
+   "emoji": "🪚",
+   "name": "Handwerk",
+   "sector": "handwerk",
+   "stat": "health",
+   "titles": ["Azubi in der Tischlerei","Tischler/in","Tischlermeister/in","Inhaber/in einer Werkstatt"],
+   "ups": ["{name} hat die Lehre geschafft. Dein Regal hängt zum ersten Mal gerade.","{name} ist jetzt {s:Meisterin|Meister} des Fachs. Du bekommst einen Hocker mit Widmung.","{name} eröffnet eine eigene Werkstatt. Es riecht nach Holz und Stolz."],
+   "down": "{name} hat sich den Daumen gebrochen. Der Auftrag ist weg, der Humor zum Glück nicht."
+  },
+  {
+   "id": "firma",
+   "emoji": "💼",
+   "name": "Eigene Firma",
+   "sector": "beratung",
+   "stat": "smarts",
+   "titles": ["Praktikant/in im Start-up","Gründer/in","Firmenchef/in","Konzernchef/in"],
+   "ups": ["{name} gründet eine Firma. In deiner Garage. Du parkst jetzt draußen.","Die Firma läuft. {name} stellt Leute ein und sagt „Synergie“, ohne zu lachen.","{name} steht in der Wirtschaftszeitung. Auf dem Foto trägt {sie} deine alte Uhr."],
+   "down": "Die Firma von nebenan war schneller. {name} fängt eine Nummer kleiner wieder an."
+  },
+  {
+   "id": "sport",
+   "emoji": "🏅",
+   "name": "Leistungssport",
+   "sector": "sport",
+   "stat": "fitness",
+   "titles": ["Nachwuchstalent im Verein","Sportler/in in der Regionalliga","Profisportler/in","Sportstar"],
+   "ups": ["{name} spielt jetzt regional. Du stehst bei Regen am Rand und nennst es Glück.","{name} ist Profi! Im Trikot steht euer Nachname. Du hast elf Stück gekauft.","{name} gewinnt einen großen Titel und winkt in die Kamera. Du winkst dem Fernseher."],
+   "down": "{name} verletzt sich am Knie und fällt lange aus."
+  },
+  {
+   "id": "kunst",
+   "emoji": "🎸",
+   "name": "Kunst und Musik",
+   "sector": "unterhaltung",
+   "stat": "looks",
+   "titles": ["Straßenmusiker/in","Musiker/in mit Band","Musiker/in mit Plattenvertrag","Popstar"],
+   "ups": ["{name} hat eine Band. Sie heißt „Eltern haften“. Du bist nicht amüsiert, aber textsicher.","{name} hat einen Plattenvertrag. Im Refrain geht es um deinen Kartoffelsalat.","{name} füllt Stadien. Auf der Gästeliste stehst du als „Technik“."],
+   "down": "Die Band löst sich auf. Kreative Differenzen über einen Kühlschrank."
+  },
+  {
+   "id": "netz",
+   "emoji": "📱",
+   "name": "Berühmt im Netz",
+   "sector": "medien",
+   "stat": "looks",
+   "titles": ["Streamer/in mit neun Zuschauern","Influencer/in","Influencer/in mit eigener Tasse","Internetstar"],
+   "ups": ["{name} hat 40.000 Follower. Dein Mittagsschlaf wurde öfter gesehen als die Nachrichten.","{name} verkauft eine eigene Tasse. Du hast sechs davon. Freiwillig, sagst du.","Fremde fragen dich auf der Straße, ob du „das Elternteil von {name}“ bist."],
+   "down": "{name} hat etwas Dummes gepostet. Das Netz vergisst nicht, aber es kündigt Verträge."
+  },
+  {
+   "id": "reise",
+   "emoji": "🏄",
+   "name": "Draußen in der Welt",
+   "sector": "gastro",
+   "stat": "happiness",
+   "titles": ["Aushilfe im Hostel","Reiseleiter/in","Surflehrer/in","Hotelbesitzer/in auf einer Insel"],
+   "ups": ["{name} führt jetzt Reisegruppen durch die Welt. Zwei sind schon wieder aufgetaucht.","{name} unterrichtet Surfen und schickt dir Sand per Post.","{name} besitzt ein kleines Hotel auf einer Insel. Dein Zimmer ist immer frei, außer in der Hauptsaison."],
+   "down": "{name} hat Pass, Geld und Schuhe verloren. In dieser Reihenfolge."
+  },
+  {"id":"krumm","emoji":"🕶️","name":"Krumme Geschäfte","stat":"smarts","titles":["Kurier/in ohne Fragen","Hehler/in","Rechte Hand vom Boss","Unterweltgröße"],"ups":["{name} fährt ein sehr teures Auto und arbeitet „im Import“. Du fragst nicht weiter.","Zum Familienessen bringt {name} zwei Männer mit, die niemals sitzen.","Im Restaurant steht für {name} immer ein Tisch bereit. Der Koch zittert."],"down":"{name} musste ein paar Monate „auf Montage“. Die Fenster dort haben Gitter."},
+  {
+   "id": "staat",
+   "emoji": "🏛️",
+   "name": "Amt und Staat",
+   "sector": "staat",
+   "stat": "smarts",
+   "titles": ["Azubi im Rathaus","Sachbearbeiter/in im Amt","Amtsleiter/in","Bürgermeister/in"],
+   "ups": ["{name} hat einen eigenen Stempel. Bei Feiern stempelt {sie} Servietten.","{name} leitet das Amt. Du wartest trotzdem drei Monate auf deinen Ausweis.","{name} ist jetzt Stadtoberhaupt. Eine Parkbank wird nach dir benannt. Sie wackelt."],
+   "down": "{name} wurde ins Archiv versetzt. Da unten gibt es weder Licht noch Aufstieg."
+  },
+  {"id":"keller","emoji":"🛋️","name":"Berufung gesucht","stat":"happiness","titles":["Dauergast im Kinderzimmer","Spieletester/in","Lebenskünstler/in","Guru mit Newsletter"],"ups":["{name} wird fürs Spielen bezahlt. Du hattest dafür Hausarrest verteilt.","{name} lebt von Luft, Liebe und deinem Streaming-Zugang.","{name} verschickt jeden Morgen eine Weisheit an 90.000 Leute. Die meisten sind von dir."],"down":"{name} zieht wieder bei dir ein. „Nur übergangsweise.“ Mit Aquarium."}
+ ],
+ "scenes": [
+  {
+   "id": "adoption",
+   "kind": "adoption",
+   "title": "Hausbesuch vom Jugendamt",
+   "emoji": "🧸",
+   "moods": ["😟","🤨","🙂","😊","🥰"],
+   "flow": [["haus"],["frage"],["panne"],["warum"]],
+   "steps": [
+    {
+     "id": "a_teppich",
+     "group": "haus",
+     "text": "{sprecher} vom Jugendamt steht in deiner Wohnung und notiert etwas. Du hast bisher nur „Guten Tag“ gesagt.",
+     "choices": [{"label":"Ehrlich durch alle Zimmer führen","score":3,"reply":"Auch das Chaoszimmer. „Endlich mal ein echtes“, sagt {sprecher}."},{"label":"Mit frisch gebackenem Kuchen ablenken","score":1,"reply":"Der Kuchen ist gekauft. Das Preisschild klebt noch. {sprecher} nimmt zwei Stücke."},{"label":"Einen Schrank mit dem Körper zuhalten","score":-3,"reply":"Er geht trotzdem auf. 14 aufblasbare Flamingos. Du hast keine Erklärung."}]
+    },
+    {
+     "id": "a_steckdosen",
+     "group": "haus",
+     "text": "„Wie kindersicher ist es hier?“, fragt {sprecher} und stolpert über ein Verlängerungskabel.",
+     "choices": [{"label":"„Noch nicht. Hier ist meine Liste.“","score":3,"reply":"47 Punkte, abgehakt sind neun. {sprecher} ist beeindruckt von Punkt 31: „Mich beruhigen“."},{"label":"Alles ist gepolstert, auch du","score":1,"reply":"Du trägst Luftpolsterfolie. Es knistert bei jedem Satz."},{"label":"„Kinder lernen durch Schmerz“","score":-5,"reply":"{sprecher} schreibt sehr lange, ohne aufzusehen."}]
+    },
+    {
+     "id": "a_nacht",
+     "group": "frage",
+     "text": "„Es ist drei Uhr nachts. Das Kind weint. Was tun Sie?“",
+     "choices": [{"label":"„Hingehen und da sein“","score":3,"reply":"„Kürzeste Antwort heute“, sagt {sprecher}. „Und die beste.“"},{"label":"„Mitweinen“","score":1,"reply":"{sprecher} lacht. „Machen am Ende alle.“"},{"label":"„Kopfhörer“","score":-4,"reply":"„Für das Kind?“ – „Für mich.“ Falsche Antwort."},{"label":"Das Schlaflied vorsingen, das du geübt hast","score":0,"chance":0.55,"pass":4,"fail":-1,"reply":"{sprecher} nickt kurz weg. Test bestanden.","replyFail":"Der Hund der Nachbarn stimmt ein."}]
+    },
+    {"id":"a_herkunft","group":"frage","text":"„Was sagen Sie, wenn das Kind eines Tages fragt, woher es kommt?“","choices":[{"label":"„Die Wahrheit, von Anfang an“","score":3,"reply":"{sprecher} legt zum ersten Mal den Stift weg."},{"label":"„Vom Mars“","score":-1,"reply":"„Charmant“, sagt {sprecher}, „aber bis wann?“"},{"label":"„Das klären wir mit 18“","score":-3,"reply":"{sprecher} blättert zurück und streicht etwas durch."}]},
+    {
+     "id": "a_geld",
+     "group": "frage",
+     "text": "„Und wie sieht es finanziell aus?“ {sprecher} betrachtet deinen Kaffeebecher. Er kommt von einer Tankstelle.",
+     "choices": [{"label":"Kontoauszüge zeigen","when":{"money":15000},"score":3,"reply":"Ordentlich abgeheftet, mit Trennblättern. {sprecher} seufzt glücklich."},{"label":"„Es reicht für zwei Kugeln Eis, jede Woche“","score":2,"reply":"„Das ist die Währung, die zählt“, sagt {sprecher}."},{"label":"„Ich habe da was mit Lotto am Laufen“","score":-4,"reply":"{sprecher} fragt nicht nach. Das ist kein gutes Zeichen."}]
+    },
+    {
+     "id": "a_nachbar",
+     "group": "panne",
+     "text": "Es klingelt. Dein Nachbar, im Bademantel: „Ist die Party heute wieder bei dir?“",
+     "choices": [{"label":"„Welche Party?“","score":-1,"reply":"„Na, die mit dem Trampolin!“ {sprecher} notiert: Trampolin."},{"label":"Ihn als künftigen Babysitter vorstellen","score":1,"reply":"Er war 30 Jahre Kinderkrankenpfleger. Das wusstest nicht einmal du."},{"label":"„Kindergeburtstag. Wir üben.“","score":3,"reply":"Der Nachbar spielt mit und fragt nach dem Topfschlagen."}]
+    },
+    {
+     "id": "a_spinne",
+     "group": "panne",
+     "text": "Eine riesige Spinne läuft über das Formular. {sprecher} erstarrt.",
+     "choices": [{"label":"Mit dem Glas nach draußen tragen","score":3,"reply":"„Tschüss, Renate“, sagst du. {sprecher} ist gerührt und erleichtert."},{"label":"Schreiend auf den Tisch springen","score":0,"reply":"{sprecher} steht schon da. Ihr redet dort oben weiter. Es verbindet."},{"label":"Mit dem Formular draufhauen","score":-3,"reply":"Seite 4 muss neu ausgefüllt werden. Seite 4 war die mit der Geduld."}]
+    },
+    {
+     "id": "a_warum",
+     "group": "warum",
+     "text": "Letzte Frage. {sprecher} sieht dich lange an: „Warum wollen Sie das?“",
+     "choices": [{"label":"„Weil hier Platz ist. Und ich viel Liebe übrig habe.“","score":4,"reply":"{sprecher} hat etwas im Auge. Beruflich natürlich."},{"label":"„Jemand muss später den Computer reparieren“","score":-1,"reply":"{sprecher} lacht kurz. Schreibt es dann aber auf."},{"label":"„Ich habe selbst lange auf jemanden gewartet“","score":3,"reply":"Ihr schweigt beide. Es ist ein gutes Schweigen."},{"label":"„Wegen der Steuer“","score":-5,"reply":"Der Stift bricht ab."}]
+    }
+   ]
+  }
+ ]
+}

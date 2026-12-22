@@ -348,10 +348,10 @@
    "cooldown": 3,
    "subject": {"role":"partner","minBond":60,"minAge":20},
    "choices": [
-    {"label":"Ja!","outcomes":[{"text":"Ihr heiratet im Sommer.","effects":{"subjectRole":"ehepartner","bond":15,"setFlags":["verheiratet"],"moneyLocal":-8000,"stats":{"happiness":15}}}]},
+    {"label":"Ja!","outcomes":[{"text":"Ihr fallt euch in die Arme. Dann zieht jemand eine Tabelle hervor: Es wird geplant.","effects":{"subjectRole":"ehepartner","bond":15,"stats":{"happiness":15},"scene":{"kind":"hochzeit"}}}]},
     {"label":"Noch nicht","outcomes":[{"text":"{name} ist verletzt, versteht es aber.","effects":{"bond":-15}}]},
     {"label":"Ja! Und zwar morgen, im Standesamt","outcomes":[{"text":"Spontanhochzeit mit zwei Trauzeugen und Pommes danach. Perfekt.","effects":{"subjectRole":"ehepartner","bond":15,"stats":{"happiness":15}}}]},
-    {"label":"„Ich wollte DICH gerade fragen!“","outcomes":[{"text":"Ihr lacht beide und weint dann. Ein doppelter Antrag.","effects":{"subjectRole":"ehepartner","bond":18,"stats":{"happiness":16}}}]}
+    {"label":"„Ich wollte DICH gerade fragen!“","outcomes":[{"text":"Ihr lacht beide und weint dann. Ein doppelter Antrag.","effects":{"subjectRole":"ehepartner","bond":18,"stats":{"happiness":16},"scene":{"kind":"hochzeit"}}}]}
    ]
   },
   {
@@ -448,8 +448,35 @@
    "subject": {"role":"kind","minAge":18,"maxAge":20},
    "choices": [{"label":"Monatlich unterstützen","conditions":{"money":{"min":20000}},"outcomes":[{"text":"{name} schließt mit Bestnote ab.","effects":{"moneyLocal":-24000,"bond":15}}]},{"label":"Teilweise unterstützen","outcomes":[{"text":"{name} jobbt nebenher und schafft es.","effects":{"moneyLocal":-8000,"bond":5}}]},{"label":"Muss allein klarkommen","outcomes":[{"text":"BAföG und Nebenjob.","effects":{"bond":-8}}]}]
   },
-  {"id":"kind_hochzeit","title":"Hochzeit von {name}","text":"{name} heiratet!","emoji":"💒","conditions":{"minAge":45},"cooldown":10,"subject":{"role":"kind","minAge":24,"maxAge":40},"outcomes":[{"text":"Du hältst eine Rede und weinst.","effects":{"bond":8,"stats":{"happiness":10}}}]},
-  {"id":"enkelkind","title":"Enkelkind","text":"{name} bekommt ein Baby. Du wirst {g:Oma|Opa}!","emoji":"🍼","conditions":{"minAge":45},"cooldown":6,"subject":{"role":"kind","minAge":25,"maxAge":42},"outcomes":[{"text":"Das kleine Bündel schläft in deinen Armen ein.","effects":{"bond":10,"stats":{"happiness":12},"setFlags":["grosseltern"]}}]},
+  {
+   "id": "kind_hochzeit",
+   "title": "Hochzeit von {name}",
+   "text": "{name} heiratet! Alle sehen dich an. Von dir wird etwas erwartet.",
+   "emoji": "💒",
+   "subject": {"role":"kind","minAge":18},
+   "weight": 0,
+   "cooldown": 1,
+   "choices": [
+    {"label":"Eine Rede halten","outcomes":[{"text":"Du weinst nach dem ersten Satz. Er lautete: „Guten Abend.“","effects":{"bond":10,"stats":{"happiness":9}}}]},
+    {"conditions":{"money":{"min":25000}},"label":"Die Feier bezahlen","outcomes":[{"text":"{name} umarmt dich. Der Wirt auch.","effects":{"bond":16,"moneyLocal":-9000,"stats":{"happiness":8}}}]},
+    {"label":"Kinderfotos zeigen. Alle.","outcomes":[{"chance":2,"text":"Der Saal liegt am Boden. {name} auch, aber aus Scham.","effects":{"bond":3,"stats":{"happiness":10}}},{"text":"Du hast den falschen Ordner erwischt. Es sind 200 Bilder von deinem Grill.","effects":{"bond":5,"stats":{"happiness":5}}}]},
+    {"label":"Leise fragen: „Bist du dir sicher?“","outcomes":[{"text":"Das Mikrofon war an.","effects":{"bond":-14,"stats":{"happiness":-4}}}]}
+   ]
+  },
+  {
+   "id": "enkelkind",
+   "title": "Zum ersten Mal {g:Oma|Opa}",
+   "text": "{name} legt dir das Baby in die Arme. Es sieht dich an, als hättest du etwas vergessen.",
+   "emoji": "🍼",
+   "subject": {"role":"kind"},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Einfach festhalten","outcomes":[{"text":"Das kleine Bündel schläft in deinen Armen ein. Du bewegst dich vier Stunden nicht.","effects":{"bond":10,"stats":{"happiness":12},"setFlags":["grosseltern"]}}]},
+    {"label":"Sofort alles besser wissen","outcomes":[{"text":"„Zu unserer Zeit gab es Möhrenbrei ab Tag zwei!“ {name} atmet hörbar.","effects":{"bond":-7,"stats":{"happiness":8},"setFlags":["grosseltern"]}}]},
+    {"label":"Ein Sparbuch anlegen","outcomes":[{"text":"Das Baby kaut auf dem Sparbuch. {name} ist gerührt.","effects":{"moneyLocal":-1000,"bond":13,"stats":{"happiness":11},"setFlags":["grosseltern"]}}]}
+   ]
+  },
   {
    "id": "kind_kontaktabbruch",
    "title": "Funkstille",

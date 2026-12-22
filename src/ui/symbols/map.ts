@@ -8,7 +8,7 @@ import type { ShapeId } from './shapes';
 const TABLE: Partial<Record<ShapeId, string>> = {
   person: '👤 🧑 👩 👨 👱 🧍 🧑‍💼 👩‍💼 👨‍💼 🧑‍🔧 🧑‍🏫 🧑‍💻 🧑‍🔬 🧑‍⚕ 👩‍⚕ 👨‍⚕ 🧑‍⚖ 👩‍⚖ 👨‍🍳 🧑‍🍳 🧓 👵 👴 🧒 👧 👦 🙋 🙇 🕴 🤵 👰 🧕 👷 🥷 🦹 🦸 🧙 🎅',
   people: '👥 🫂 🧑‍🤝‍🧑 👫 👭 👬 🤼 👯',
-  family: '👪 👨‍👩‍👧 👨‍👩‍👧‍👦 👨‍👧 👩‍👧 👩‍👦 👨‍👦 🤱',
+  family: '👪 🤰 👨‍👩‍👧 👨‍👩‍👧‍👦 👨‍👧 👩‍👧 👩‍👦 👨‍👦 🤱',
   baby: '👶 🍼 🐣 🐥 👼 🧸 🧷',
   happy: '😄 😃 😀 😁 😆 😂 🤣 🥳 🤗 😇 ☺ 😋 🤠 😝 😜 🤪 😛 🤡',
   okay: '🙃 😅 🙂 😊 😌 😉 😏 🥹 🤤',
