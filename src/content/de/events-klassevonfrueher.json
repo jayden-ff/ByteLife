@@ -1,0 +1,148 @@
+{
+ "events": [
+  {
+   "id": "frueher_rivale_buero",
+   "title": "Der Feind im Aufzug",
+   "text": "Die Aufzugtür geht auf. Darin steht {voll}, heute {beruf}, und lächelt wie damals vor dem Moosreferat. Neun Stockwerke.",
+   "emoji": "🛗",
+   "conditions": {"minAge":24,"maxAge":62,"klasse":"frueher","flagsNone":["inHaft"]},
+   "subject": {"klasse":"rivale"},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Alle neun Knöpfe drücken","outcomes":[{"text":"Neun Halte, neun Beleidigungen, am Ende Tränen vor Lachen. Ihr geht essen.","effects":{"subjectRole":"freund","bond":45,"stats":{"happiness":10}}}]},
+    {"label":"Leise mit deinem Leben angeben","outcomes":[{"text":"{name} gibt leiser und besser an.","effects":{"stats":{"happiness":-5}}},{"text":"{name} schluckt. Der Sieg schmeckt nach Aufzugluft.","effects":{"stats":{"happiness":6},"bond":-5}}]},
+    {"label":"Dich für die erste Klasse entschuldigen","outcomes":[{"text":"{name} zieht einen alten Buntstift aus der Tasche. Deinen. „Ich mich auch.“","effects":{"subjectRole":"freund","bond":50,"vars":{"herz":1},"stats":{"happiness":9}}}]},
+    {"label":"Die Treppe nehmen","outcomes":[{"text":"Neun Stockwerke. Oben wartet {name} und klatscht langsam.","effects":{"stats":{"fitness":2,"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "frueher_rivale_nachbar",
+   "title": "Links neben dir",
+   "text": "Umzugswagen vor dem Nachbarhaus. Heraus steigt {voll}. Ihr seht euch an. Irgendwo in der Ferne donnert es.",
+   "emoji": "🚚",
+   "conditions": {"minAge":28,"maxAge":70,"klasse":"frueher","flagsNone":["inHaft"]},
+   "subject": {"klasse":"rivale"},
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {"label":"Mit Brot und Salz klingeln","outcomes":[{"text":"{name} öffnet, ebenfalls mit Brot und Salz. Ihr habt jetzt sehr viel Brot.","effects":{"bond":30,"stats":{"happiness":6}}}]},
+    {"label":"Die Hecke wachsen lassen","outcomes":[{"text":"Vier Meter. Man sieht sie auf Satellitenbildern.","effects":{"moneyLocal":-300,"vars":{"fies":1},"stats":{"happiness":3}}}]},
+    {"label":"Ein Duell um den schöneren Vorgarten ausrufen","outcomes":[{"text":"Du gewinnst mit einem Zwergenorchester. {name} spendet Beifall und einen Zwerg.","effects":{"bond":15,"moneyLocal":-400,"stats":{"happiness":10}}},{"text":"{name} hat einen Wasserfall. Woher hat {name} einen Wasserfall?","effects":{"bond":5,"moneyLocal":-400,"stats":{"happiness":-3}}}]},
+    {"label":"Selbst umziehen wollen, dann doch bleiben","outcomes":[{"text":"Nach einem Jahr leiht {name} dir eine Bohrmaschine. Ohne Kommentar. Fast.","effects":{"bond":18,"stats":{"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "frueher_schwarm",
+   "title": "Zwischen Dosentomaten und Nudeln",
+   "text": "Im Supermarkt greift jemand nach derselben Packung Nudeln. {voll}. Dein Schwarm von damals, inzwischen {beruf}.",
+   "emoji": "🍝",
+   "conditions": {"minAge":22,"maxAge":65,"klasse":"frueher","flagsNone":["inHaft"]},
+   "subject": {"klasse":"schwarm","minAge":20},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"conditions":{"hasPartner":false},"label":"Auf ein Abendessen einladen","outcomes":[{"chance":3,"text":"Es gibt Nudeln. Beim Nachtisch kommt der alte Zettel zum Vorschein. „Ja“ steht jetzt drauf.","effects":{"subjectRole":"partner","bond":45,"stats":{"happiness":14}}},{"chance":2,"text":"Ein schöner Abend. Mehr nicht, aber auch nicht weniger.","effects":{"subjectRole":"freund","bond":25,"stats":{"happiness":6}}}]},
+    {"label":"Endlich gestehen, wer den Zettel gegessen hat","outcomes":[{"text":"{name} wusste es. Die ganze Schule wusste es.","effects":{"subjectRole":"freund","bond":25,"stats":{"happiness":7}}}]},
+    {"label":"Die Nudeln überlassen und elegant abgehen","outcomes":[{"text":"Gegen eine Pyramide aus Dosen. Elegant war es bis dahin.","effects":{"stats":{"happiness":-3,"looks":-1}}}]},
+    {"label":"Dich hinter dem Klopapier verstecken","outcomes":[{"text":"Dort steht schon {name}. Aus demselben Grund.","effects":{"bond":15,"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "frueher_lehrer_dank",
+   "title": "Zimmer 12",
+   "text": "Im Seniorenheim sitzt {voll} am Fenster und korrigiert mit Rotstift die Speisekarte. Du bist zufällig hier. {name} schaut auf: „Setzen. Du bist spät.“",
+   "emoji": "🖍️",
+   "conditions": {"minAge":30,"maxAge":65,"klasse":"frueher","flagsNone":["inHaft"]},
+   "subject": {"klasse":"lehrer","minAge":66},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Danke sagen, richtig","outcomes":[{"text":"{name} schweigt lange. Dann bekommst du eine Eins. Mit Sternchen.","effects":{"bond":35,"vars":{"herz":1},"stats":{"happiness":12}}}]},
+    {"label":"Die Hausaufgabe von damals nachreichen","outcomes":[{"text":"Jahrzehnte zu spät. {name} zieht zwei Punkte ab und ist gerührt.","effects":{"bond":25,"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Mit dem ganzen Heim ein Furzkissen planen","outcomes":[{"text":"Neunzehn Rentner, ein Kissen, eine Heimleitung. {name} führt Regie.","effects":{"bond":25,"vars":{"wild":1},"stats":{"happiness":12}}}]},
+    {"label":"Leise wieder gehen","outcomes":[{"text":"„Tür zu, es zieht“, sagt {name}. Du machst die Tür zu.","effects":{"stats":{"happiness":-4}}}]}
+   ]
+  },
+  {
+   "id": "frueher_lehrer_kind",
+   "title": "Derselbe Nachname",
+   "text": "Elternabend. Vorne steht {voll}, dieselbe Lehrkraft wie bei dir. {name} liest die Liste, sieht dich und sagt: „Oh nein. Es gibt noch eins.“",
+   "emoji": "🏫",
+   "conditions": {"minAge":25,"maxAge":50,"klasse":"frueher","youngestChild":{"min":6,"max":14},"flagsNone":["inHaft"]},
+   "subject": {"klasse":"lehrer","maxAge":68},
+   "weight": 8,
+   "once": true,
+   "choices": [
+    {"label":"Schwören, dass das Kind ganz anders ist","outcomes":[{"text":"In diesem Moment fliegt draußen ein Turnbeutel am Fenster vorbei.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Kuchen auf den Tisch stellen","outcomes":[{"text":"{name} schaut den Kuchen an. „Wie in alten Zeiten.“","effects":{"bond":18,"bondAll":{"role":"kind","delta":4},"stats":{"happiness":5}}}]},
+    {"label":"Dich aus Reflex melden","outcomes":[{"text":"Du wirst drangenommen. Du weißt die Antwort wieder nicht.","effects":{"bond":10,"stats":{"happiness":3}}}]},
+    {"label":"In der letzten Reihe Papierflieger bauen","outcomes":[{"text":"Du darfst eine Stunde nachsitzen. Mit zwei anderen Eltern.","effects":{"vars":{"wild":1},"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "frueher_genie",
+   "title": "Es schwebt wieder",
+   "text": "{voll} ist in den Nachrichten: Der blubbernde Versuch von damals ist jetzt ein Patent. Dein Telefon klingelt. „Du hast ihn gehalten. Ich brauche deine Unterschrift.“",
+   "emoji": "⚗️",
+   "conditions": {"minAge":25,"maxAge":60,"klasse":"frueher","flagsAll":["klasse_labor"],"flagsNone":["inHaft"]},
+   "subject": {"klasse":["genie","fakten","mutprobe"]},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Unterschreiben und einen Anteil verlangen","outcomes":[{"text":"{name} überweist {€12000} und ein Glas mit etwas Schwebendem.","effects":{"moneyLocal":12000,"bond":5,"stats":{"happiness":9}}}]},
+    {"label":"Umsonst unterschreiben, der alten Zeiten wegen","outcomes":[{"text":"Das Produkt trägt deinen Namen. Es ist ein Kloreiniger, aber der beste der Welt.","effects":{"subjectRole":"freund","bond":35,"stats":{"happiness":10}}}]},
+    {"label":"Fragen, ob es wirklich ungefährlich ist","outcomes":[{"text":"„Theoretisch“, sagt {name}. Ihr legt beide gleichzeitig auf.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Die Rechte ganz für dich beanspruchen","outcomes":[{"text":"Ein Vergleich über {€25000}. {name} grüßt nie wieder.","effects":{"moneyLocal":25000,"bond":-60,"vars":{"fies":2}}},{"chance":2,"text":"{name} hat noch das Video mit deinen Augenbrauen. Du ziehst zurück.","effects":{"moneyLocal":-2000,"bond":-30,"vars":{"fies":1},"stats":{"happiness":-6}}}]}
+   ]
+  },
+  {
+   "id": "frueher_gruppe",
+   "title": "„Die Klasse“, 214 neue Nachrichten",
+   "text": "{name} hat dich zur Gruppe hinzugefügt. Es geht um ein Foto von 1. Klasse bis Abschluss. Auf jedem schaust du komisch.",
+   "emoji": "📱",
+   "conditions": {"minAge":21,"maxAge":70,"klasse":"frueher","flagsNone":["inHaft"]},
+   "subject": {"klasse":"schueler"},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"label":"Alle Fotos kommentieren","outcomes":[{"text":"Um 3 Uhr nachts lachen zwölf Erwachsene in zwölf Küchen.","effects":{"subjectRole":"freund","bond":25,"stats":{"happiness":9}}}]},
+    {"label":"Eine Sprachnachricht von neun Minuten schicken","outcomes":[{"text":"Niemand hört sie bis zum Ende. Nur {name}. Und antwortet mit elf Minuten.","effects":{"subjectRole":"freund","bond":35,"stats":{"happiness":7}}}]},
+    {"label":"Stummschalten bis zum Jahr 2094","outcomes":[{"text":"Himmlische Ruhe. Du verpasst nur eine Hochzeit und einen Skandal.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Aus Versehen „Wer sind diese Leute?“ schreiben","outcomes":[{"text":"Zwölf tippen gleichzeitig. Du legst das Telefon in den Kühlschrank.","effects":{"bond":-15,"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "frueher_petze",
+   "title": "Die Liste gibt es noch",
+   "text": "Gegenüber am Schreibtisch sitzt {voll}, {beruf}, und schlägt ein altes Heft auf. Dein Name steht auf Seite eins. Und auf Seite zwei bis neun.",
+   "emoji": "📋",
+   "conditions": {"minAge":26,"maxAge":65,"klasse":"frueher","flagsNone":["inHaft"]},
+   "subject": {"klasse":["petze","plan","pfeife"]},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"label":"Jeden Punkt einzeln zugeben","outcomes":[{"text":"Nach Seite vier lacht {name} zum ersten Mal seit der Einschulung. Dein Antrag geht durch.","effects":{"moneyLocal":900,"bond":30,"stats":{"happiness":8}}}]},
+    {"label":"Das Heft „aus Versehen“ in den Kaffee stoßen","outcomes":[{"text":"{name} hat eine Kopie. Und eine Kopie der Kopie.","effects":{"moneyLocal":-500,"bond":-15,"stats":{"happiness":-2}}}]},
+    {"label":"Fragen, ob auch etwas Gutes drinsteht","outcomes":[{"text":"Seite zehn: „Hat mir einmal die Tür aufgehalten.“ Ihr schaut beide weg.","effects":{"subjectRole":"freund","bond":35,"stats":{"happiness":9}}}]},
+    {"label":"Dein eigenes Heft auf den Tisch legen","outcomes":[{"text":"Ihr vergleicht. Es gibt drei Übereinstimmungen und einen Heiratsantrag vom Hausmeister.","effects":{"bond":25,"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "frueher_abschied",
+   "title": "Ein leerer Stuhl",
+   "text": "Eine Karte mit schwarzem Rand. Jemand aus der alten Klasse ist nicht mehr da. {name} ruft an: „Gehen wir zusammen hin?“",
+   "emoji": "🕯️",
+   "conditions": {"minAge":55,"klasse":"frueher","flagsNone":["inHaft"]},
+   "subject": {"klasse":"schueler"},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"label":"Zusammen hingehen","outcomes":[{"text":"In der letzten Reihe, natürlich. {name} hat Gummibärchen dabei.","effects":{"subjectRole":"freund","bond":30,"stats":{"happiness":3}}}]},
+    {"label":"Ein paar Worte sprechen","outcomes":[{"text":"Du erzählst vom Frosch. Die Kirche lacht, dann weint sie, dann lacht sie wieder.","effects":{"vars":{"herz":1},"bond":20,"stats":{"happiness":5}}}]},
+    {"label":"Blumen schicken","outcomes":[{"text":"Mit dem alten Klassenmotto auf der Schleife. Drei Leute verstehen es.","effects":{"moneyLocal":-60,"stats":{"happiness":-1}}}]},
+    {"label":"Alle, die noch da sind, anrufen","outcomes":[{"text":"Es dauert zwei Tage. Danach trefft ihr euch jeden ersten Freitag im Monat.","effects":{"subjectRole":"freund","bond":25,"stats":{"happiness":8}}}]}
+   ]
+  }
+ ]
+}

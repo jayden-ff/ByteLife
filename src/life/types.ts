@@ -207,6 +207,8 @@ export interface LifeData {
   lifetimeEarnings?: number;
   /** Beziehungen (src/life/people.ts). */
   people?: import('./people').PeopleData;
+  /** Feste Schulklasse, auch nach der Schule (src/life/klasse.ts). */
+  klasse?: import('./klasse').SchoolClass;
   /** Zähler für Ereignisse, z. B. ruf, sucht, karma. */
   vars?: Record<string, number>;
   illnesses?: import('./health').Illness[];

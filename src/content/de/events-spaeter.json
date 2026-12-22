@@ -252,7 +252,7 @@
    "emoji": "🧢",
    "text": "{name} sitzt dir gegenüber und entscheidet heute über etwas, das du dringend brauchst. „Wir waren auf derselben Schule“, sagt {name} leise. Dann fällt es dir ein.",
    "conditions": {"minAge":20,"flagsNone":["inHaft"]},
-   "subject": {"new":"bekannt","origin":"schule","ageRange":[-1,1]},
+   "subject": {"new":"bekannt","origin":"schule","ageRange":[-1,1],"klasse":"schueler"},
    "weight": 0,
    "once": true,
    "choices": [
@@ -268,7 +268,7 @@
    "emoji": "🧢",
    "text": "{name} leitet heute eine ganze Firma. An der Bürowand hängt, gerahmt, eine alte Mütze. „Du warst der einzige Mensch, der sie mir zurückgegeben hat.“",
    "conditions": {"minAge":20,"flagsNone":["inHaft"]},
-   "subject": {"new":"bekannt","origin":"schule","ageRange":[-1,1]},
+   "subject": {"new":"bekannt","origin":"schule","ageRange":[-1,1],"klasse":"schueler"},
    "weight": 0,
    "once": true,
    "choices": [
