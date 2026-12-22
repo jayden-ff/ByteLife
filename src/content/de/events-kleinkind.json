@@ -1,0 +1,214 @@
+{
+ "events": [
+  {
+   "id": "klein_schritte",
+   "title": "Die ersten Schritte",
+   "emoji": "👣",
+   "text": "Du stehst. Freihändig. Vor dir liegt das ganze Wohnzimmer.",
+   "conditions": {"minAge":1,"maxAge":2},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"In die offenen Arme laufen","outcomes":[{"text":"Vier Schritte, eine Bruchlandung, tosender Applaus.","effects":{"stats":{"fitness":4,"happiness":4},"bondAll":{"role":"vater","delta":6}}}]},
+    {"label":"Zur Steckdose","outcomes":[{"text":"Drei Erwachsene hechten gleichzeitig los. Du warst noch nie so wichtig.","effects":{"stats":{"happiness":5,"fitness":2},"vars":{"wild":1}}}]},
+    {"label":"Wieder hinsetzen und tragen lassen","outcomes":[{"text":"Warum laufen, wenn es Personal gibt?","effects":{"stats":{"smarts":3,"fitness":-1}}}]},
+    {"label":"Die Katze der Nachbarn verfolgen","outcomes":[{"chance":2,"text":"Du läufst schneller, als du bremsen kannst. Die Katze zieht zwei Häuser weiter.","effects":{"stats":{"fitness":5,"happiness":3}}},{"text":"Die Katze gewinnt. Du hast jetzt eine Schramme und Respekt.","effects":{"stats":{"fitness":3,"health":-2}}}]}
+   ]
+  },
+  {
+   "id": "klein_kuscheltier",
+   "title": "Für immer dein",
+   "emoji": "🧸",
+   "text": "Im Regal liegen viele Kuscheltiere. Du darfst eins mitnehmen. Diese Wahl gilt für Jahre.",
+   "conditions": {"minAge":1,"maxAge":4},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Der Hase mit nur einem Ohr","outcomes":[{"text":"Er heißt ab jetzt Herr Ohr. Ohne ihn verlässt du das Haus nicht.","effects":{"stats":{"happiness":6},"vars":{"herz":1},"followUp":{"event":"spaet_kuscheltier","inYears":[18,34]}}}]},
+    {"label":"Der Krake mit dem bösen Blick","outcomes":[{"text":"Acht Arme, null Mitleid. Andere Kinder machen einen Bogen um euch.","effects":{"stats":{"happiness":5},"vars":{"wild":1},"followUp":{"event":"spaet_kuscheltier","inYears":[18,34]}}}]},
+    {"label":"Keins. Du willst die Kartoffel aus dem Einkaufswagen","outcomes":[{"text":"Sie bekommt einen Namen (Gerda), eine Decke und nach drei Wochen einen eigenen Geruch.","effects":{"stats":{"happiness":6,"smarts":1},"followUp":{"event":"spaet_kartoffel","inYears":[20,36]}}}]},
+    {"label":"Alle gleichzeitig festhalten","outcomes":[{"text":"Du gehst mit keinem nach Hause, aber mit einer sehr lauten Meinung.","effects":{"stats":{"happiness":-3,"fitness":2}}}]}
+   ]
+  },
+  {
+   "id": "klein_kasse",
+   "title": "Der Streik an der Kasse",
+   "emoji": "🛒",
+   "text": "Auf Augenhöhe: Schokolade. Über dir: ein klares Nein. Hinter euch: elf Leute mit wenig Zeit.",
+   "conditions": {"minAge":2,"maxAge":4},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Auf den Boden werfen und schreien","outcomes":[{"text":"Eine Oper in drei Akten. Jemand filmt den dritten. Du bekommst die Schokolade.","effects":{"stats":{"happiness":6},"vars":{"wild":1},"followUp":{"event":"spaet_kassenvideo","inYears":[18,32]}}}]},
+    {"label":"Nur das Kinn zittern lassen","outcomes":[{"text":"Eine ältere Dame kauft dir zwei Tafeln und funkelt deine Eltern an.","effects":{"stats":{"happiness":5,"smarts":2}}}]},
+    {"label":"Die Schokolade in der Jacke verstauen","outcomes":[{"text":"Es piept. Deine erste Taschenkontrolle hast du mit drei.","effects":{"stats":{"happiness":-2},"vars":{"fies":1}}},{"text":"Niemand merkt etwas. Nur der Kindersitz ist für immer braun.","effects":{"stats":{"happiness":5},"vars":{"fies":1}}}]},
+    {"label":"Dem Nein mit Würde begegnen","outcomes":[{"text":"Alle an der Kasse sind beunruhigt. Deine Eltern messen Fieber.","effects":{"stats":{"smarts":3},"bondAll":{"role":"mutter","delta":5}}}]}
+   ]
+  },
+  {
+   "id": "klein_blubb",
+   "title": "Herr Blubb",
+   "emoji": "🫧",
+   "text": "Seit gestern wohnt Herr Blubb bei euch. Er ist zwei Meter groß, trägt Gummistiefel und wird nur von dir gesehen.",
+   "conditions": {"minAge":3,"maxAge":5},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Ihm am Tisch einen Platz decken","outcomes":[{"text":"Er isst wenig, redet aber viel. Oma unterhält sich glänzend mit ihm.","effects":{"stats":{"happiness":7},"vars":{"herz":1},"followUp":{"event":"spaet_blubb","inYears":[22,40]}}}]},
+    {"label":"Ihm die Schuld an der kaputten Vase geben","outcomes":[{"text":"Herr Blubb bekommt Hausarrest. Er nimmt es dir jahrzehntelang übel.","effects":{"stats":{"happiness":4,"smarts":2},"vars":{"fies":1},"followUp":{"event":"spaet_blubb","inYears":[22,40]}}}]},
+    {"label":"Ihn rauswerfen, er schmatzt","outcomes":[{"text":"Du öffnest ihm die Tür, streng, aber höflich. Deine Eltern winken mit.","effects":{"stats":{"smarts":3}}}]},
+    {"conditions":{"wesen":["gerissen","charmant"]},"label":"Eintritt verlangen, um ihn zu sehen","outcomes":[{"text":"Vier Kinder zahlen mit Murmeln. Alle behaupten, ihn gesehen zu haben.","effects":{"stats":{"smarts":4,"happiness":5},"followUp":{"event":"spaet_blubb","inYears":[22,40]}}}]}
+   ]
+  },
+  {
+   "id": "klein_kita",
+   "title": "Der erste Tag im Kindergarten",
+   "emoji": "🎒",
+   "text": "Ein Raum voller fremder Kinder. Eins weint. Eins baut einen sehr hohen Turm. Deine Eltern bewegen sich langsam rückwärts.",
+   "conditions": {"minAge":3,"maxAge":4},
+   "weight": 9,
+   "once": true,
+   "choices": [
+    {"label":"Dem weinenden Kind deinen Keks geben","outcomes":[{"text":"Der Keks ist schon angelutscht. Er wird trotzdem angenommen, und das wird nie vergessen.","effects":{"stats":{"happiness":5},"vars":{"herz":1},"followUp":{"event":"spaet_keks","inYears":[20,38]}}}]},
+    {"label":"Den Turm umwerfen","outcomes":[{"text":"Zwei Stunden Arbeit, eine Sekunde Freude. Ein Augenpaar merkt sich dein Gesicht.","effects":{"stats":{"happiness":4},"vars":{"fies":1},"followUp":{"event":"spaet_turm","inYears":[20,36]}}}]},
+    {"label":"Dich am Hosenbein festklammern","outcomes":[{"text":"Du hängst bis 9:40 Uhr daran. Dann gibt es Knete, und alles ist vergessen.","effects":{"stats":{"happiness":2,"fitness":2},"bondAll":{"role":"mutter","delta":5}}}]},
+    {"label":"Reingehen, ohne dich umzudrehen","outcomes":[{"text":"Drinnen findest du sofort die Verkleidungskiste. Draußen weinen zwei Erwachsene.","effects":{"stats":{"happiness":6,"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "klein_wand",
+   "title": "Kunst am Bau",
+   "emoji": "🖍️",
+   "text": "Eine lange weiße Wand. Ein roter Stift, wasserfest. Niemand schaut.",
+   "conditions": {"minAge":2,"maxAge":5},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Die ganze Familie malen, mit zu vielen Fingern","outcomes":[{"text":"Ein Schrank wird davorgeschoben. Dahinter bleibt es für die Ewigkeit.","effects":{"stats":{"happiness":6},"followUp":{"event":"spaet_wandbild","inYears":[20,38]}}}]},
+    {"label":"Alles mit deinem Namen signieren","outcomes":[{"text":"Wand, Sofa, Oma. Leugnen wird schwierig.","effects":{"stats":{"smarts":3,"happiness":4},"vars":{"wild":1},"followUp":{"event":"spaet_wandbild","inYears":[20,38]}}}]},
+    {"label":"Den Stift jemand anderem in die Hand drücken","outcomes":[{"text":"Papa steht mit dem Stift da, als Mama hereinkommt. Du staunst mit.","effects":{"stats":{"smarts":4},"vars":{"fies":1},"bondAll":{"role":"vater","delta":-3}}}]},
+    {"label":"Lieber auf Papier malen","outcomes":[{"text":"Das Bild hängt am Kühlschrank. Es zeigt laut dir „einen Unfall“.","effects":{"stats":{"smarts":2,"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "klein_friseur",
+   "title": "Friseursalon Kinderzimmer",
+   "emoji": "✂️",
+   "text": "Du hast die Bastelschere gefunden. Dein Salon ist eröffnet.",
+   "conditions": {"minAge":3,"maxAge":6},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Dir selbst einen Pony schneiden","outcomes":[{"text":"Er ist zwei Zentimeter lang und sehr schräg. Morgen kommt der Fotograf in den Kindergarten.","effects":{"stats":{"looks":-4,"happiness":6},"followUp":{"event":"spaet_ponyfoto","inYears":[16,30]}}}]},
+    {"label":"Papa im Schlaf frisieren","outcomes":[{"text":"Er trägt den ganzen Sommer Hut. Dich lobt niemand, aber alle lachen.","effects":{"stats":{"happiness":8},"vars":{"wild":1},"bondAll":{"role":"vater","delta":-2}}}]},
+    {"label":"Dem Teppich einen Undercut verpassen","outcomes":[{"text":"Er war teuer. Jetzt ist er modern.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Nur die Puppe, mit Beratungsgespräch","outcomes":[{"text":"Sie ist zufrieden und zahlt mit einem Knopf.","effects":{"stats":{"smarts":2,"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "klein_brokkoli",
+   "title": "Der grüne Feind",
+   "emoji": "🥦",
+   "text": "Auf deinem Teller liegt Brokkoli. „Du stehst erst auf, wenn er weg ist.“ Von Aufessen war nicht die Rede.",
+   "conditions": {"minAge":1,"maxAge":5},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Mit dem Löffel ein Katapult bauen","outcomes":[{"text":"Treffer an der Lampe. Dort hängt er bis Weihnachten.","effects":{"stats":{"happiness":6,"smarts":1},"vars":{"wild":1}}}]},
+    {"label":"Aufessen","outcomes":[{"text":"Er schmeckt. Du beschließt, das niemals zuzugeben.","effects":{"stats":{"health":5}}}]},
+    {"label":"Aussitzen","outcomes":[{"text":"Um 21:40 Uhr geben deine Eltern auf. Ihr habt alle viel über euch gelernt.","effects":{"stats":{"happiness":2,"smarts":3}}}]},
+    {"label":"In der Blumenvase verschwinden lassen","outcomes":[{"text":"Alle loben dich. Zwei Wochen später sucht die ganze Familie den Geruch.","effects":{"stats":{"happiness":4},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "klein_moebelhaus",
+   "title": "Verloren im Möbelhaus",
+   "emoji": "🛋️",
+   "text": "Eben waren sie noch da. Jetzt stehst du allein zwischen 40 Sofas. Freiheit.",
+   "conditions": {"minAge":3,"maxAge":5},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Deine Eltern ausrufen lassen","outcomes":[{"text":"„Die kleinen Eltern möchten bitte abgeholt werden.“ Das ganze Haus applaudiert.","effects":{"stats":{"smarts":5,"happiness":4}}}]},
+    {"label":"Dich in ein Ausstellungsbett legen","outcomes":[{"text":"Du schläfst zwei Stunden. Drei Paare fragen, ob du im Preis enthalten bist.","effects":{"stats":{"happiness":6,"health":2}}}]},
+    {"label":"Mit einer netteren Familie mitgehen","outcomes":[{"text":"Du kommst bis zum Parkplatz. Ihr Auto war auch schöner.","effects":{"stats":{"happiness":3},"vars":{"wild":1},"bondAll":{"role":"mutter","delta":-4}}}]},
+    {"label":"Laut und gründlich weinen","outcomes":[{"text":"Nach neun Sekunden sind alle da, auch der Sicherheitsdienst und ein Eis.","effects":{"stats":{"happiness":2},"bondAll":{"role":"vater","delta":4}}}]}
+   ]
+  },
+  {
+   "id": "klein_monster",
+   "title": "Unter dem Bett",
+   "emoji": "👹",
+   "text": "Es atmet. Es ist groß. Es riecht nach Socken.",
+   "conditions": {"minAge":2,"maxAge":6},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Höflich fragen, was es will","outcomes":[{"text":"Es will nur nicht allein sein. Ihr teilt euch die Decke.","effects":{"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Mit Anlauf ins Elternbett","outcomes":[{"text":"Du liegst quer. Niemand schläft, außer dir.","effects":{"stats":{"happiness":4,"fitness":2},"bondAll":{"role":"mutter","delta":3}}}]},
+    {"label":"Zurückknurren","outcomes":[{"text":"Stille. Dann verlässt etwas hörbar das Zimmer.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"conditions":{"wesen":["gerissen","hitzig","waghalsig"]},"label":"Miete verlangen","outcomes":[{"text":"Am Morgen liegt eine Münze da. Du erzählst niemandem davon.","effects":{"stats":{"smarts":4},"moneyLocal":2}}]}
+   ]
+  },
+  {
+   "id": "klein_schaufel",
+   "title": "Krieg im Sandkasten",
+   "emoji": "🏖️",
+   "text": "Ein Kind hat deine Schaufel. DEINE Schaufel.",
+   "conditions": {"minAge":2,"maxAge":5},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Beißen","outcomes":[{"text":"Du hast die Schaufel zurück und Spielplatzverbot bis Mittwoch.","effects":{"stats":{"happiness":2},"vars":{"fies":1}}}]},
+    {"label":"Gemeinsam ein sehr tiefes Loch graben","outcomes":[{"text":"Beim Abendessen fehlt ein Dackel. Er sitzt unten und ist zufrieden.","effects":{"stats":{"happiness":7,"fitness":2},"vars":{"herz":1}}}]},
+    {"label":"Gegen zwei Eimer eintauschen","outcomes":[{"text":"Am Abend gehört dir der halbe Sandkasten.","effects":{"stats":{"smarts":5,"happiness":3}}}]},
+    {"label":"Lautlos weggehen und es dir merken","outcomes":[{"text":"Du vergisst nichts. Du bist zwar klein, aber sehr nachtragend.","effects":{"stats":{"smarts":2,"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "klein_warum",
+   "title": "Warum?",
+   "emoji": "❓",
+   "text": "Du hast das mächtigste Wort der Welt entdeckt. Dein erstes Opfer trinkt gerade Kaffee.",
+   "conditions": {"minAge":3,"maxAge":5},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"„Warum ist der Himmel blau?“","outcomes":[{"text":"Nach der neunten Nachfrage liest dein Vater nachts heimlich ein Physikbuch.","effects":{"stats":{"smarts":6}}}]},
+    {"label":"„Warum hat die Frau so eine große Nase?“","outcomes":[{"text":"Laut. Im Bus. Die Frau dreht sich um. Es ist deine zukünftige Lehrerin.","effects":{"stats":{"happiness":5,"smarts":1},"vars":{"wild":1}}}]},
+    {"label":"„Warum streitet ihr, wenn ich schlafe?“","outcomes":[{"text":"Lange Stille. Dann wirst du sehr fest gedrückt.","effects":{"stats":{"smarts":3},"bondAll":{"role":"mutter","delta":5}}}]},
+    {"label":"Auf jede Antwort nur „Warum?“ sagen","outcomes":[{"text":"Das Gespräch endet nach 50 Minuten bei der Frage nach dem Sinn des Lebens. Papa braucht eine Pause.","effects":{"stats":{"smarts":4,"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "klein_auftritt",
+   "title": "Du bist der Baum",
+   "emoji": "🌳",
+   "text": "Große Aufführung im Kindergarten. Die Hauptrolle ging an jemand anderen. Du bist der Baum. 60 Erwachsene filmen.",
+   "conditions": {"minAge":4,"maxAge":6},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Der beste Baum aller Zeiten sein","outcomes":[{"text":"Du rauschst. Du leidest. Im Publikum weint ein Förster.","effects":{"stats":{"happiness":6,"looks":2},"followUp":{"event":"spaet_baum","inYears":[14,30]}}}]},
+    {"label":"Mitten im Stück ein eigenes Lied singen","outcomes":[{"text":"Es handelt von Baggern und hat elf Strophen. Der Prinz geht weinend ab.","effects":{"stats":{"happiness":8},"vars":{"wild":1},"followUp":{"event":"spaet_baum","inYears":[14,30]}}}]},
+    {"label":"Umfallen","outcomes":[{"text":"Ein stiller, würdevoller Sturz. Er gilt bis heute als Höhepunkt des Abends.","effects":{"stats":{"happiness":3,"fitness":1}}}]},
+    {"label":"Vor der Bühne kehrtmachen","outcomes":[{"text":"Die Erzieherin springt ein. Sie ist kein guter Baum.","effects":{"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "klein_zahn",
+   "title": "Der erste Wackelzahn",
+   "emoji": "🦷",
+   "text": "Er hängt nur noch an einem Faden. Unter dem Kissen soll er angeblich Geld wert sein.",
+   "conditions": {"minAge":5,"maxAge":7},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Einen Brief mit deiner Preisvorstellung dazulegen","outcomes":[{"text":"Man trifft sich in der Mitte. Die Zahnfee hat dieselbe Handschrift wie Mama.","effects":{"stats":{"smarts":4},"moneyLocal":10}}]},
+    {"label":"Opas Gebiss darunterlegen","outcomes":[{"text":"28 Zähne auf einmal! Die Zahnfee ist sprachlos, und Opa gibt es heute Suppe.","effects":{"stats":{"happiness":7},"vars":{"wild":1},"moneyLocal":5}}]},
+    {"label":"Die ganze Nacht wach bleiben","outcomes":[{"text":"Um 23 Uhr kommt Papa im Schlafanzug und tritt auf einen Baustein. Du lernst neue Wörter.","effects":{"stats":{"smarts":3,"happiness":3}}}]},
+    {"label":"Ihn mit Faden und Türklinke ziehen","outcomes":[{"text":"Ein Ruck, ein Schrei, ein Held.","effects":{"stats":{"happiness":4,"health":-1,"fitness":1},"vars":{"wild":1}}}]}
+   ]
+  }
+ ]
+}

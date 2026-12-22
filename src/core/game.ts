@@ -75,7 +75,7 @@ function logOutcome(state: GameState, catalog: EventCatalog, event: GameEvent, o
 }
 
 /** Fälliges Folgeereignis, falls eins ansteht und noch passt. Abgelaufene, unpassende werden verworfen. */
-function takeScheduled(state: GameState, catalog: EventCatalog): GameEvent | null {
+function takeScheduled(state: GameState, catalog: EventCatalog, rng: Rng): GameEvent | null {
   const ch = state.character;
   const list = state.scheduled;
   if (!list?.length) return null;
@@ -85,7 +85,9 @@ function takeScheduled(state: GameState, catalog: EventCatalog): GameEvent | nul
   const [due] = list.splice(dueIndex, 1);
   const event = catalog.byId.get(due.eventId);
   if (!event) return null;
-  state.subjectId = due.subjectId ?? null;
+  // Ohne mitgeführte Person sucht sich das Ereignis selbst eine, z. B. jemanden von früher.
+  state.subjectId = due.subjectId ?? (event.subject === undefined ? null : catalog.subjectResolver?.(state, event.subject, rng) ?? null);
+  if (event.subject !== undefined && !state.subjectId) return null;
   // Folgeereignisse ignorieren weight und cooldown, prüfen aber Bedingungen (z. B. Person lebt noch).
   if (!isEligible({ ...event, cooldown: undefined }, ch, state.seenEvents, ctx)) return null;
   return event;
@@ -115,7 +117,7 @@ export function ageUp(state: GameState, catalog: EventCatalog): TurnResult {
   let outcome: Outcome | null = null;
 
   if (ch.alive) {
-    event = takeScheduled(next, catalog) ?? drawEvent(catalog, ch, next.seenEvents, rng, next);
+    event = takeScheduled(next, catalog, rng) ?? drawEvent(catalog, ch, next.seenEvents, rng, next);
     if (event) {
       if (!next.seenEvents.includes(event.id)) next.seenEvents.push(event.id);
       next.eventAges = { ...next.eventAges, [event.id]: ch.age };

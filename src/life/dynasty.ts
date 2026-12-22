@@ -343,7 +343,7 @@ function catchUp(s: GameState, content: LifeContent, target: number, plan: Famil
 }
 
 /** Bildungsweg nach der Schule wie ein durchschnittlicher Spieler: Studium bei guten Noten, sonst Ausbildung. */
-function autoAfterSchool(s: GameState): GameState {
+export function autoAfterSchool(s: GameState): GameState {
   const options = educationOptions(s).filter((o) => o.eligible);
   const smart = s.character.stats.smarts >= 55;
   const study = smart ? options.find((o) => o.stage.pick === 'university') : undefined;

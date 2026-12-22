@@ -1,0 +1,146 @@
+{
+ "events": [
+  {
+   "id": "erpr_gesang",
+   "title": "„Schönes Lied hast du da“",
+   "emoji": "✉️",
+   "text": "Eine Nachricht von einer unbekannten Nummer. Im Anhang: du, die Haarbürste, „Mein Herz ist ein Parkhaus“. „{€900}, oder alle hören die zweite Strophe.“",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"flagsAll":["aufnahme_gesang"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"conditions":{"money":{"min":900}},"label":"{€900} zahlen","outcomes":[{"text":"Eine Woche Ruhe. Dann summt jemand am Telefon deinen Refrain.","effects":{"moneyLocal":-900,"stats":{"happiness":-5},"followUp":{"event":"erpr_nachschlag","inYears":1}}},{"text":"Du hörst nie wieder davon. Nur im Traum, mit Orchester.","effects":{"moneyLocal":-900,"stats":{"happiness":-2},"clearFlags":["aufnahme_gesang"]}}]},
+    {"label":"Das Video selbst veröffentlichen","outcomes":[{"text":"Mit dem Titel „Ich als Kind. Bitte sehr.“ Alle lieben es. Der Erpresser hinterlässt ein trauriges Smiley.","effects":{"stats":{"happiness":10},"fame":3,"clearFlags":["aufnahme_gesang"],"setFlags":["erpressung_gestellt"]}}]},
+    {"label":"Zur Polizei gehen","outcomes":[{"text":"Der Beamte hört sich das Beweismittel dreimal an. „Reine Routine“, sagt er und wippt mit dem Fuß.","effects":{"legalCase":"erpressung","stats":{"happiness":1},"followUp":{"event":"erpr_uebergabe","inYears":1}}}]},
+    {"label":"Nicht antworten","outcomes":[{"text":"Es bleibt still. Zu still.","effects":{"stats":{"happiness":-3},"followUp":{"event":"erpr_leak","inYears":1}}},{"text":"Offenbar hatte der Absender selbst einen Ohrwurm. Es kommt nichts mehr.","effects":{"stats":{"happiness":3},"clearFlags":["aufnahme_gesang"]}}]},
+    {"conditions":{"wesen":["gerissen","pedantisch","schlau"]},"label":"Eine Rechnung zurückschicken: Aufführungsrechte","outcomes":[{"text":"{€400} für unerlaubte Nutzung, zahlbar in 14 Tagen. Er zahlt.","effects":{"moneyLocal":400,"stats":{"happiness":9},"clearFlags":["aufnahme_gesang"],"setFlags":["erpressung_gestellt"]}}]}
+   ]
+  },
+  {
+   "id": "erpr_pruefung",
+   "title": "Die Kamera im Kopierraum",
+   "emoji": "✉️",
+   "text": "Ein Umschlag ohne Absender. Darin ein Standbild: du, der Kopierer, die Matheprüfung. Auf der Rückseite: „{€1500}. Sonst liest das dein Umfeld. Und deine alte Schule.“",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"flagsAll":["aufnahme_pruefung"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"conditions":{"money":{"min":1500}},"label":"{€1500} zahlen","outcomes":[{"text":"Als Dank kommt ein zweites Standbild. Du siehst darauf noch schuldiger aus.","effects":{"moneyLocal":-1500,"stats":{"happiness":-6},"followUp":{"event":"erpr_nachschlag","inYears":1}}},{"text":"Das Original liegt am nächsten Morgen im Briefkasten. Mit einer Büroklammer. Sehr ordentlich.","effects":{"moneyLocal":-1500,"stats":{"happiness":-2},"clearFlags":["aufnahme_pruefung"]}}]},
+    {
+     "label": "Die Schule anrufen und alles gestehen",
+     "outcomes": [{"text":"Du musst die Prüfung nachschreiben, zwischen lauter Teenagern. Du bekommst eine Drei und stehenden Applaus.","effects":{"stats":{"happiness":8,"smarts":3},"vars":{"herz":1},"clearFlags":["aufnahme_pruefung"],"setFlags":["erpressung_gestellt"]}},{"text":"Die Prüfung hatte damals einen Druckfehler und zählte nie. Alle Angst umsonst.","effects":{"stats":{"happiness":6},"clearFlags":["aufnahme_pruefung"],"setFlags":["erpressung_gestellt"]}}]
+    },
+    {"label":"Zur Polizei gehen","outcomes":[{"text":"„Und was genau machen Sie auf dem Bild?“ Es folgt eine sehr lange Pause.","effects":{"legalCase":"erpressung","stats":{"happiness":-2},"followUp":{"event":"erpr_uebergabe","inYears":1}}}]},
+    {"label":"Den Umschlag verbrennen","outcomes":[{"text":"Der Rauchmelder geht an, die Nachbarn kommen, und alle sehen das halbe Bild.","effects":{"stats":{"happiness":-5},"followUp":{"event":"erpr_leak","inYears":1}}},{"text":"Asche. Und tatsächlich ist damit Schluss.","effects":{"stats":{"happiness":4},"clearFlags":["aufnahme_pruefung"]}}]},
+    {"conditions":{"wesen":["schlau","charmant","chaotisch"]},"label":"Antworten: „Aufgabe 7 war falsch, oder?“","outcomes":[{"text":"Drei Wochen lang diskutiert ihr Mathe. Dann vergisst er das Geld.","effects":{"stats":{"smarts":5,"happiness":7},"clearFlags":["aufnahme_pruefung"],"setFlags":["erpressung_gestellt"]}}]}
+   ]
+  },
+  {
+   "id": "erpr_kiosk",
+   "title": "41 Gummischlangen",
+   "emoji": "✉️",
+   "text": "In deinem Postfach liegt ein Video von einer Überwachungskamera. Ein Kind, ein Kiosk, 41 Gummischlangen. „Süß warst du. {€700}, dann bleibt es unter uns.“",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"flagsAll":["aufnahme_kiosk"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"conditions":{"money":{"min":700}},"label":"{€700} zahlen","outcomes":[{"text":"Zurück kommt eine Tüte Gummischlangen. 40 Stück. Eine fehlt, das ist eine Drohung.","effects":{"moneyLocal":-700,"stats":{"happiness":-4},"followUp":{"event":"erpr_nachschlag","inYears":1}}},{"text":"Das Video ist gelöscht. Dein Appetit auf Gummischlangen auch.","effects":{"moneyLocal":-700,"stats":{"happiness":-2},"clearFlags":["aufnahme_kiosk"]}}]},
+    {"label":"Zum Kiosk gehen und die Schlangen bezahlen","outcomes":[{"text":"Der Besitzer ist inzwischen sehr alt und hat dich nie verpfiffen. „Ich habe gewartet, dass du kommst.“","effects":{"moneyLocal":-20,"stats":{"happiness":12},"vars":{"herz":2},"clearFlags":["aufnahme_kiosk"],"setFlags":["erpressung_gestellt"]}}]},
+    {"label":"Zur Polizei gehen","outcomes":[{"text":"Der Diebstahl ist längst verjährt, die Erpressung brandneu. Die Beamtin bestellt Pizza und freut sich.","effects":{"legalCase":{"kind":"erpressung","secured":true},"stats":{"happiness":4},"followUp":{"event":"erpr_uebergabe","inYears":1}}}]},
+    {"label":"Nicht antworten","outcomes":[{"text":"Im Betreff der nächsten Mail steht nur: „Wie du willst.“","effects":{"stats":{"happiness":-3},"followUp":{"event":"erpr_leak","inYears":1}}}]},
+    {"conditions":{"wesen":["wild","fies","waghalsig"]},"label":"Mit dem Kiosk-Coup angeben","outcomes":[{"text":"In gewissen Kreisen nennt man dich jetzt „die Schlange“. Mit Respekt.","effects":{"stats":{"happiness":7},"underworld":8,"clearFlags":["aufnahme_kiosk"],"setFlags":["erpressung_gestellt"]}}]}
+   ]
+  },
+  {
+   "id": "erpr_streich",
+   "title": "Der Morgen mit dem Klopapier",
+   "emoji": "✉️",
+   "text": "„Weißt du noch, das Auto vom Rektor?“ Dazu ein Video in erstaunlich guter Qualität. „{€1100}. Der Rektor sucht euch bis heute.“",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"flagsAll":["aufnahme_streich"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"conditions":{"money":{"min":1100}},"label":"{€1100} zahlen","outcomes":[{"text":"„Das war für Rolle 1 bis 100“, schreibt er zurück.","effects":{"moneyLocal":-1100,"stats":{"happiness":-5},"followUp":{"event":"erpr_nachschlag","inYears":1}}},{"text":"Er hält Wort. Du kaufst trotzdem nie wieder dreilagig.","effects":{"moneyLocal":-1100,"stats":{"happiness":-2},"clearFlags":["aufnahme_streich"]}}]},
+    {"label":"Dem Rektor das Video persönlich bringen","outcomes":[{"text":"Er ist 84. Er schaut es viermal. „Der schönste Tag meiner Laufbahn. Ich habe allen erzählt, es war Kunst.“","effects":{"stats":{"happiness":13},"vars":{"herz":1},"clearFlags":["aufnahme_streich"],"setFlags":["erpressung_gestellt"]}}]},
+    {"label":"Zur Polizei gehen","outcomes":[{"text":"Die Kommissarin war auf derselben Schule. Sie hat damals mitgetragen.","effects":{"legalCase":"erpressung","stats":{"happiness":5},"followUp":{"event":"erpr_uebergabe","inYears":1}}}]},
+    {"label":"Nicht antworten","outcomes":[{"text":"Am nächsten Morgen ist DEIN Auto eingewickelt. Vierlagig.","effects":{"stats":{"happiness":-2},"followUp":{"event":"erpr_leak","inYears":1}}}]},
+    {"conditions":{"wesen":["wild","waghalsig","hitzig","chaotisch"]},"label":"Seine Haustür einwickeln","outcomes":[{"text":"Woher weißt du, wo er wohnt? Genau das fragt er sich jetzt auch. Es kommt nie wieder Post.","effects":{"stats":{"happiness":11},"vars":{"wild":1},"clearFlags":["aufnahme_streich"],"setFlags":["erpressung_gestellt"]}}]}
+   ]
+  },
+  {
+   "id": "erpr_nachschlag",
+   "title": "Die Preise sind gestiegen",
+   "emoji": "💸",
+   "text": "Natürlich kommt er wieder. „Alles wird teurer. Diesmal {€2000}.“ Er hat sogar eine Tabelle angehängt.",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"conditions":{"money":{"min":2000}},"label":"Zahlen, zum letzten Mal","outcomes":[{"text":"Er schickt eine Quittung. Du überlegst, ob man das absetzen kann.","effects":{"moneyLocal":-2000,"stats":{"happiness":-8},"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"]}}]},
+    {"label":"Schluss. Alles selbst erzählen","outcomes":[{"text":"Beim Abendessen, vor allen. Deine Familie lacht so sehr, dass die Nachbarn klingeln.","effects":{"stats":{"happiness":11},"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"],"setFlags":["erpressung_gestellt"]}}]},
+    {"label":"Die Tabelle auf Fehler prüfen","outcomes":[{"text":"In Zeile 4 steht sein echter Name. Du kennst ihn.","effects":{"stats":{"smarts":4},"followUp":{"event":"erpr_taeter","inYears":1}}}]},
+    {"label":"Zur Polizei gehen","outcomes":[{"text":"„Warum sind Sie nicht gleich gekommen?“ Gute Frage.","effects":{"legalCase":"erpressung","followUp":{"event":"erpr_uebergabe","inYears":1}}}]}
+   ]
+  },
+  {
+   "id": "erpr_uebergabe",
+   "title": "Die Geldübergabe",
+   "emoji": "🕵️",
+   "text": "22 Uhr, Stadtpark, dritte Bank. In der Tasche: Zeitungspapier. Im Gebüsch: acht Beamte und ein Hund, der niesen muss. Jemand kommt auf dich zu.",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {
+     "label": "Das Codewort sagen: „Schönes Wetter“",
+     "outcomes": [{"text":"Es war nur ein Jogger. Er wird trotzdem sehr gründlich festgenommen. Der Echte steht daneben, lacht und wird auch festgenommen.","effects":{"stats":{"happiness":10},"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"],"setFlags":["erpressung_gestellt"]}},{"text":"Der Hund niest. Alle rennen in verschiedene Richtungen, auch die Polizei.","effects":{"stats":{"happiness":-3,"fitness":2},"followUp":{"event":"erpr_taeter","inYears":1}}}]
+    },
+    {"label":"Selbst zupacken","outcomes":[{"text":"Ihr rollt durch ein Blumenbeet. Unter der Mütze steckt ein bekanntes Gesicht.","effects":{"stats":{"fitness":3,"health":-3},"vars":{"wild":1},"followUp":{"event":"erpr_taeter","inYears":1}}}]},
+    {"label":"Ihm erst mal zuhören","outcomes":[{"text":"Er redet eine Stunde über seine Miete. Die Beamten im Gebüsch weinen.","effects":{"stats":{"happiness":2},"vars":{"herz":1},"followUp":{"event":"erpr_taeter","inYears":1}}}]},
+    {"label":"Auf der Bank einschlafen","outcomes":[{"text":"Am Morgen ist die Tasche weg und jemand hat dich zugedeckt. Der Fall gilt als „irgendwie gelöst“.","effects":{"stats":{"happiness":4},"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"]}}]}
+   ]
+  },
+  {
+   "id": "erpr_leak",
+   "title": "Jetzt wissen es alle",
+   "emoji": "📢",
+   "text": "Du kommst zur Tür herein, und alle Gespräche hören auf. Jemand hat die alte Aufnahme an wirklich jede Adresse geschickt, die er finden konnte.",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Dich auf einen Stuhl stellen und alles erzählen","outcomes":[{"text":"Danach erzählt jeder seine schlimmste Jugendsünde. Es wird der beste Tag des Jahres.","effects":{"stats":{"happiness":10},"jobPerformance":5,"image":6,"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"],"setFlags":["erpressung_gestellt"]}}]},
+    {"label":"„Das ist mein Zwilling.“","outcomes":[{"text":"Vier Monate lang musst du abwechselnd zwei Personen sein.","effects":{"stats":{"happiness":-3},"vars":{"wild":1},"image":-3,"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"]}},{"text":"Es klappt. Dein Zwilling bekommt sogar Geburtstagskarten.","effects":{"stats":{"happiness":7,"smarts":2},"vars":{"fies":1},"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"]}}]},
+    {"label":"Umdrehen und nach Hause gehen","outcomes":[{"text":"Drei Tage Decke, Serien, Toast. Am vierten Tag redet niemand mehr davon. Außer Oma.","effects":{"stats":{"happiness":-6},"jobPerformance":-5,"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"]}}]},
+    {"label":"T-Shirts mit dem Standbild drucken","outcomes":[{"text":"Du verkaufst 160 Stück, eins davon an eine unbekannte Nummer. {€1300}.","effects":{"moneyLocal":1300,"stats":{"happiness":8},"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"],"setFlags":["erpressung_gestellt"]}}]}
+   ]
+  },
+  {
+   "id": "erpr_taeter",
+   "title": "{name} war es",
+   "emoji": "🎭",
+   "text": "{name}, zwei Reihen hinter dir in Mathe, nie ein Wort gesagt. Jetzt steht {name} vor dir und starrt auf den Boden. „Ich brauchte das Geld. Und irgendwie wollte ich, dass du dich erinnerst.“",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","origin":"schule","ageRange":[0,2]},
+   "weight": 0,
+   "choices": [
+    {"label":"Verzeihen und auf ein Bier einladen","outcomes":[{"text":"Ihr lacht über alte Lehrer, bis der Laden schließt. {name} zahlt. In Raten.","effects":{"stats":{"happiness":8},"vars":{"herz":2},"bond":25,"subjectRole":"freund","clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"],"setFlags":["erpressung_gestellt"]}}]},
+    {"label":"Anzeige erstatten","outcomes":[{"text":"Mit allen Nachrichten, Uhrzeiten und der Tabelle. Dein Fall könnte nicht besser aussehen.","effects":{"legalCase":{"kind":"erpressung","secured":true},"stats":{"happiness":2},"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"],"setFlags":["erpressung_gestellt"]}}]},
+    {"label":"Das Geld zurückverlangen, mit Zinsen","outcomes":[{"text":"Du bekommst {€1000}, einen Toaster und das Gefühl, selbst etwas fies zu sein.","effects":{"moneyLocal":1000,"vars":{"fies":1},"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"]}}]},
+    {"label":"{name} das alte Klassenfoto zeigen","outcomes":[{"text":"Ganz hinten links, halb verdeckt. Du machst einen Kreis darum und schreibst den Namen dazu. {name} weint.","effects":{"stats":{"happiness":9},"vars":{"herz":2},"bond":30,"subjectRole":"freund","clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"],"setFlags":["erpressung_gestellt"]}}]}
+   ]
+  },
+  {
+   "id": "erpr_promi",
+   "title": "Exklusiv: Die Jugendsünde",
+   "emoji": "📰",
+   "text": "Ein Klatschmagazin hat eine alte Aufnahme von dir in die Finger bekommen. Morgen ist sie auf dem Titel. „Möchten Sie sich äußern?“",
+   "conditions": {"minAge":20,"flagsAny":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"],"flagsNone":["inHaft"],"fame":{"min":30}},
+   "weight": 8,
+   "once": true,
+   "choices": [
+    {"label":"Das große Interview geben","outcomes":[{"text":"Zwölf Seiten, ein Foto mit Hund, {€6000}. Das Land verzeiht dir auf Seite 3.","effects":{"moneyLocal":6000,"image":8,"fame":4,"stats":{"happiness":6},"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"],"setFlags":["erpressung_gestellt"]}}]},
+    {"label":"„Kein Kommentar“","outcomes":[{"text":"Die Schlagzeile lautet: „KEIN KOMMENTAR!“ Darunter elf Seiten Kommentar.","effects":{"image":-10,"fame":3,"stats":{"happiness":-5}}}]},
+    {"label":"Die Titelseite selbst gestalten","outcomes":[{"text":"Glitzer, Trompeten, dein Kinderfoto. Die Ausgabe ist mittags ausverkauft.","effects":{"image":4,"fame":6,"stats":{"happiness":9},"vars":{"wild":1},"clearFlags":["aufnahme_gesang","aufnahme_pruefung","aufnahme_kiosk","aufnahme_streich"],"setFlags":["erpressung_gestellt"]}}]},
+    {"label":"Mit einer noch größeren Geschichte ablenken","outcomes":[{"text":"Du behauptest, ein Schwan zu sein. Drei Wochen lang spricht niemand von etwas anderem.","effects":{"image":-4,"fame":5,"stats":{"happiness":5},"vars":{"wild":1}}}]}
+   ]
+  }
+ ]
+}
