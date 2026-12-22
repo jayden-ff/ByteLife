@@ -1,0 +1,9 @@
+{
+ "version": 1,
+ "achievements": [
+  {"id":"klasse_clown","category":"bildung","emoji":"🤡","rarity":"silber","title":"Zugabe!","description":"Die Schule als Klassenclown verlassen.","when":{"flag":"rolle_clown"}},
+  {"id":"klasse_rebell","category":"bildung","emoji":"🔥","rarity":"silber","title":"Stammgast im Sekretariat","description":"Die Schule als Rebellion auf zwei Beinen verlassen.","when":{"flag":"rolle_rebell"}},
+  {"id":"klasse_duelle","category":"kurios","emoji":"⚔️","rarity":"gold","title":"Kirschkernkrone","description":"Fünf Duelle gegen Rivalen aus der Klasse gewonnen.","when":{"klassenduelle":5}},
+  {"id":"klasse_freunde","category":"menschen","emoji":"🎒","rarity":"gold","title":"Die alte Bande","description":"Mit 40 noch mit vier Leuten aus der Schulklasse befreundet.","when":{"klassenfreunde":4,"fromAge":40}}
+ ]
+}

@@ -1,5 +1,6 @@
 import type { GameState, Rng } from '../core';
 import type { CurrentJob, LifeContent } from './types';
+import type { Person, SubjectSpec } from './people';
 
 /*
  * Verbindungen zwischen den Lebensmodulen ohne Kreisimporte: Module wie Beziehungen oder Besitz
@@ -133,6 +134,19 @@ export function registerOwnCareer(jobId: string, def: OwnCareer) {
 export function ownCareer(jobId: string | undefined): OwnCareer | undefined {
   return jobId ? ownCareers.get(jobId) : undefined;
 }
+
+// ---------------------------------------------------------------------------
+// Schulklasse (klasse.ts): Freundschaften aus der Schule und Ereignis-Personen kommen aus der festen Klasse.
+interface ClassApi {
+  friend: (state: GameState, rng: Rng) => Person | undefined;
+  subject: (state: GameState, spec: SubjectSpec, rng: Rng) => string | undefined;
+}
+let classApi: ClassApi | undefined;
+export function registerClass(api: ClassApi) {
+  classApi = api;
+}
+export const schoolFriend: ClassApi['friend'] = (state, rng) => classApi?.friend(state, rng);
+export const classSubject: ClassApi['subject'] = (state, spec, rng) => classApi?.subject(state, spec, rng);
 
 type IncomeFn = (state: GameState, rng: Rng, age: number) => number;
 const incomeFns: IncomeFn[] = [];

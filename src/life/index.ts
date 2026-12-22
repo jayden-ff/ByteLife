@@ -17,6 +17,7 @@ export * from './reisen';
 export * from './ziele';
 export * from './haustiere';
 export * from './familie';
+export * from './klasse';
 export * from './kinder';
 export * from './adoption';
 export * from './hochzeit';

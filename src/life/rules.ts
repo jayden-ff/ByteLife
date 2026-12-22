@@ -1,12 +1,12 @@
 import { clampStat, inRange, type ConditionHandlers, type EffectHandlers, type GameState, type Range, type Rng } from '../core';
 import { endJob, jobDef, makeJobOffer, promote } from './career';
 import { sceneEffect } from './scenes';
-import { addPerson, breakUp, living, partnerOf, people, personAge, personById, personDies, type Role } from './people';
+import { addPerson, breakUp, joinCircle, living, partnerOf, people, personAge, personById, personDies, type Role } from './people';
 import type { LifeContent, LifeData } from './types';
 import { log, setFlag } from './util';
 import { world } from './world';
 import { addRecord, arrest, hasVisibleRecord, imprison, justice, openCase, wantedLevel } from './justice';
-import { fameScore } from './hooks';
+import { fameScore, schoolFriend } from './hooks';
 import { applyFameFx, fame, peekFame } from './fame-state';
 import { tr } from '../i18n';
 
@@ -159,7 +159,8 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
     /** Beteiligte Person bekommt eine neue Rolle (z. B. aus "bekannt" wird "freund" oder "partner"). */
     subjectRole: (s, v) => {
       const p = subject(s);
-      if (!p) return;
+      // Lehrkräfte bleiben Lehrkräfte.
+      if (!p || p.schule?.platz === 'lehrer') return;
       const role = v as Role;
       if (role === 'partner') {
         const current = partnerOf(s);
@@ -176,6 +177,7 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       p.role = role;
       if (role === 'ehepartner') p.marriedAge ??= s.character.age;
       p.temp = false;
+      joinCircle(s, p);
     },
     /** Beteiligte Person verschwindet aus dem Leben (zieht weg, Kontakt bricht ab). */
     subjectLeaves: (s) => {
@@ -183,6 +185,8 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       if (!p) return;
       if (p.role === 'partner' || p.role === 'ehepartner') breakUp(s, p, tr`${p.firstName} ist weg.`);
       people(s).list = people(s).list.filter((x) => x.id !== p.id);
+      const k = lifeOf(s)?.klasse;
+      if (k) k.list = k.list.filter((x) => x.id !== p.id);
     },
     /** Beteiligte Person stirbt. Wert: Ursache. */
     subjectDies: (s, v) => {
@@ -198,6 +202,7 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
     addPerson: (s, v, rng) => {
       const o = v as { role: Role; origin?: string; ageRange?: [number, number] };
       const age = s.character.age;
+      if (o.role === 'freund' && o.origin === 'schule' && schoolFriend(s, rng)) return;
       // Beziehungen Erwachsener beginnen nie mit Minderjährigen.
       const min = age >= 18 && (o.role === 'partner' || o.role === 'ehepartner') ? 18 : 0;
       const range = (o.ageRange ?? [-3, 3]).map((d) => Math.max(min, age + d)) as [number, number];

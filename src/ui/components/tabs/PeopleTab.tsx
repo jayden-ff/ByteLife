@@ -7,6 +7,7 @@ import { tr } from '../../../i18n';
 import { PersonFace } from '../PersonFace';
 import { List } from '../List';
 import { Sheet } from '../Sheet';
+import { KlasseSection } from './KlasseSection';
 
 const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'enkel', 'mutter', 'vater', 'grosseltern', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
 
@@ -50,6 +51,7 @@ export function PeopleTab({ game }: { game: Game }) {
         {list.length === 0 && <p className="muted small">{tr`Noch niemand. Das ändert sich.`}</p>}
         {lost.length > 0 && <p className="muted small" style={{ marginTop: 10 }}>{tr`🕯️ In Erinnerung:`} {lost.map((p) => p.firstName).join(', ')}</p>}
       </section>
+      <KlasseSection game={game} />
       <AdoptionSection game={game} />
       <ParentSection game={game} />
       <WillSection game={game} />

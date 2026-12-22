@@ -84,11 +84,11 @@
   {
    "id": "teen_schwarm",
    "title": "Herzklopfen",
-   "text": "{name} aus der Parallelklasse schaut dich in der Pause immer wieder an.",
+   "text": "{name} schaut dich in der Pause immer wieder an.",
    "emoji": "💘",
    "conditions": {"minAge":13,"maxAge":19,"hasPartner":false},
    "cooldown": 2,
-   "subject": {"new":"bekannt","origin":"schule","ageRange":[-1,1],"gender":"partner"},
+   "subject": {"new":"bekannt","origin":"schule","ageRange":[-1,1],"gender":"partner","klasse":"schwarm"},
    "choices": [
     {"label":"Ansprechen","outcomes":[{"chance":2,"text":"Ihr seid zusammen!","effects":{"subjectRole":"partner","bond":20,"stats":{"happiness":10}}},{"text":"Ein Korb. Vor allen.","effects":{"stats":{"happiness":-8}}}]},
     {"label":"Briefchen schreiben","outcomes":[{"text":"{name} schreibt zurück: \"Ja!\"","effects":{"subjectRole":"partner","bond":15,"stats":{"happiness":8}}},{"text":"Das Briefchen landet bei der Lehrerin.","effects":{"stats":{"happiness":-5}}}]},
