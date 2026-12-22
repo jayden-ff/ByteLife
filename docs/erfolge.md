@@ -51,3 +51,7 @@ Geldbeträge in Metriken mit `Eur` sind in Euro umgerechnet (Wechselkurs aus `co
 ## Wochen-Challenges
 
 `src/content/de/challenges*.json` mit `{ id, level: "leicht" | "mittel" | "schwer", emoji, title, description, when }`. Jede Woche wird je Stufe eine gezogen; innerhalb eines Durchlaufs durch den Pool wiederholt sich keine. Challenges gelten für jedes Leben in der Woche, auch für ein neues. Punkte: 30, 60, 120, alle drei in einer Woche +50.
+
+## Holzarten
+
+`holz.ts` wählt am Lebensende eine von 18 Holzarten. Jede hat eine `score`-Funktion über die Metriken, die höchste gewinnt, Kiefer (30) ist der Normalfall. Gefundene Arten landen im Sammelalbum. Neue Art: Eintrag in `WOODS`, Form aus `TreePic.tsx`.

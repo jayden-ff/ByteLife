@@ -22,7 +22,7 @@ interface Props {
 const LEADING_EMOJI = /^((?:\p{Extended_Pictographic}[\uFE0F\u{1F3FB}-\u{1F3FF}]*(?:\u200D(?=\S))?)+)\s+/u;
 
 /** Symbol und Text eines Eintrags. Steht vorn im Text schon ein Emoji, wird es zum Symbol der Zeile. */
-function entryParts(entry: LogEntry): [string, string] {
+export function entryParts(entry: LogEntry): [string, string] {
   const lead = LEADING_EMOJI.exec(entry.text);
   if (lead) return [lead[1], entry.text.slice(lead[0].length)];
   const emoji = logEmoji(entry);

@@ -366,6 +366,6 @@
   {"id":"sport_und_politik","category":"kurios","emoji":"🏟️","rarity":"platin","title":"Vom Spielfeld ins Rathaus","description":"Profi im Sport gewesen und Bürgermeisterin oder Bürgermeister geworden.","secret":true,"when":{"hadFlag":"sport_profi","office":["buergermeister"]}},
   {"id":"marktfuehrer","category":"firma","emoji":"🥧","rarity":"silber","title":"Das größte Stück","description":"Mit der eigenen Firma die Hälfte des Marktes erobert.","when":{"hadFlag":"marktfuehrer"}},
   {"id":"rivale_geschluckt","category":"firma","emoji":"🤝","rarity":"silber","title":"Geschluckt","description":"Einen Rivalen aufgekauft.","when":{"hadFlag":"rivaleGeschluckt"}},
-  {"id":"hinterzimmer","category":"firma","emoji":"🤫","rarity":"bronze","title":"Hinterzimmer","description":"Preise mit der Konkurrenz abgesprochen.","when":{"hadFlag":"kartell"}}
+  {"id":"firma_hinterzimmer","category":"firma","emoji":"🤫","rarity":"bronze","title":"Hinterzimmer","description":"Preise mit der Konkurrenz abgesprochen.","when":{"hadFlag":"kartell"}}
  ]
 }

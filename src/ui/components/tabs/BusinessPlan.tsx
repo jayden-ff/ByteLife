@@ -180,7 +180,7 @@ function DemandHill({ line: l, game, disabled, onDraft, onCommit }: { line: Plan
           onKeyUp={(e) => release({ price: Number(e.currentTarget.value) })}
         />
       </label>
-      <p className="muted small">{tr`Etwa ${formatMoney(l.revenue, state)} Umsatz, davon bleiben ${formatMoney(l.gross, state)} nach Ware und Löhnen. Ausverkauft mit ${l.soldOut} %.`/*About {0} revenue, {1} left after goods and wages. {2}% chance of selling out.*/}</p>
+      <p className="muted small">{tr`Etwa ${formatMoney(l.revenue, state)} Umsatz, davon bleiben ${formatMoney(l.gross, state)} nach Ware und Löhnen. Ausverkauft mit ${l.soldOut} %.`}</p>
     </div>
   );
 }
