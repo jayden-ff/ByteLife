@@ -10,14 +10,25 @@
 ## Module
 - `finance.ts` Jahresbilanz und Lebensstil. `LIFESTYLES.normal` 0,82 ist kalibriert, nicht senken.
 - `market.ts` Börse mit fünf Phasen: Rendite = `mean + beta · (Markt − Schnitt) + idio · Zufall`. `investing.ts` bündelt den Jahreslauf, `prompts.ts` stellt Geldfragen, `history.ts` liefert Graphen.
-- `business*.ts` eigene Firma: `business.json` (Arten, Runden, Rollen), `events-business.json` (eigenes Format). `survivalChance` rechnet mit denselben Regeln wie das Spiel. `branch.ts` Branchenerfahrung.
+- `business*.ts` eigene Firma, siehe unten. `survivalChance` und `forecast` rechnen mit denselben Regeln wie das Spiel. `branch.ts` Branchenerfahrung.
 - `housing.ts` und `housing.json`: Die passende Wohnung steckt im Grundbedarf, nur Abweichung kostet. Neue Mietstufen, Renovierungen und Schäden nur als JSON. `vermieter.ts`, `tenants.ts` und `landlord.json`: Mieter (Texte geschlechtsneutral). `relocation.ts`: Umzug, Ortswechsel immer über `applyMove`.
 - `cars.ts` mit Modellen aus `world/cars.json`. `casino.ts` Glücksspiel.
 - `advisors.ts` und `advisors.json`: sieben Berater in drei Stufen, `advisorTier(state, id)`, Flags `berater_<id>`, `registerCostFactor` für Rabatte. Anheuern zieht absichtlich keinen Zufall.
 
+## Eigene Firma
+Ablauf im Jahr: Plan (Preis und Menge je Angebot) → Personal passt sich an → Nachfrage würfelt → verkauft, Reste oder ausverkauft → Rivalen ziehen.
+- `business.ts` Kernmodell (`simulateYear`), `business-market.ts` Angebote, Trends, Rivalen (rein rechnerisch), `business-moves.ts` alles, was du als Chef entscheidest: `planView`/`setPlan`, `companyMove` (Entwickeln, Marktforschung, Angreifen, Aufkaufen, schmutzige Tricks …), Jahresziele. `business-year.ts` Jahreslauf und Chef-Aktionen, dazu `-team`, `-finance`, `-events`.
+- **Chef-Zeit** (`chiefTime`, 4 im Jahr) begrenzt alle Aktionen, damit Geld allein nicht reicht. **Wachstumsschmerz** (`strain`) steigt mit jedem Ausbau. Neue Aktionen immer mit `time`.
+- Nächstes Jahr steht im Trend schon fest (`next`), die Oberfläche darf nur `est` und `err` zeigen. Prognosen vorher mit `blurFuture` verwischen.
+- Ohne Plan (`planned` falsch) schätzt das Team mit Fehler (`planSlop`). Bots planen nie, `DEMAND_SCALE` ist darauf geeicht: nach Änderungen `./bl sim firma`.
+- Ausschnitt der Firma nie direkt lesen, sondern `withMarket(state, def, b)`: alte Stände haben noch keinen Markt.
+- Neues Angebot: Eintrag in `business.json` → `offers` (`type`, `price` je Stück, `per` Mehrzahl, `swing` 0,05 ruhig bis 0,48 wild, `minQuality?`). Rivalennamen in `rivals`.
+- `events-business.json` (eigenes Format): Platzhalter `{firma} {betrag} {key} {rivale} {angebot}`. Bedingungen zum Markt: `soldOut`, `leftover`, `hot`, `minRival`, `minStrain`, `minShare`, `minOffers`. Wirkungen: `fresh`, `rival`, `strain`, `price`, `time`, `next` (Fortsetzung im nächsten Jahr, dort `when.chain`).
+- Besonderes für die Lebensbilanz: `highlightsOf` in `business.ts`.
+
 ## Felder
 - `assets` → `investments`: `kind`, `mean` (reale Rendite), `beta`, `idio`, `buyFee`, `sector?`, `desc?`. Firmen und Coins sind erfunden.
-- `business` → `types`: `startCost`, `profit`, `sd`, `beta`, `minSmarts?`, `qualificationsAny?`, `startup?`.
+- `business` → `types`: `startCost`, `profit`, `sd`, `beta`, `minSmarts?`, `qualificationsAny?`, `waste` (Verlust bei Resten). `offers`, `rivals` siehe oben.
 - `advisors`: `fees` je Stufe, `perks`, `scenes` (wo der Berater als Antwort auftaucht), `lines`, Wirkwerte je Stufe.
 
 Jayden mag Graphen, Zahlen und Chancen, aber verständlich statt nerdig, und Entscheidungen statt Zusehen.

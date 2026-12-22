@@ -196,7 +196,7 @@ export function optionChance(state: GameState, b: Business, o: BizOptionDef): nu
 const STAT_NAME: Record<string, string> = { smarts: tr`Intelligenz`, looks: tr`Aussehen`, happiness: tr`Glück`, quality: tr`Qualität`, brand: tr`Bekanntheit`, morale: tr`Stimmung` };
 
 type MarketNames = { rivale: string; angebot: string };
-const marketNames = (def: BusinessDef, b: Business): MarketNames => ({ rivale: topRival(b)?.name ?? tr`die Konkurrenz`/*the competition*/, angebot: topProduct(b) ? offerDef(def, topProduct(b).id).name : def.name });
+const marketNames = (def: BusinessDef, b: Business): MarketNames => ({ rivale: topRival(b)?.name ?? tr`die Konkurrenz`, angebot: topProduct(b) ? offerDef(def, topProduct(b).id).name : def.name });
 const fillMarket = (t: string, n: MarketNames) => t.replace(/\{rivale\}/g, n.rivale).replace(/\{angebot\}/g, n.angebot);
 
 function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b: Business, e: BizEventDef, rng: Rng): MarketPrompt {

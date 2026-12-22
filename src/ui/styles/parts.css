@@ -250,3 +250,63 @@
 .meta-toast-title { font-weight: 700; line-height: 1.2; }
 .meta-toast-more { font-weight: 700; }
 .settings-note { margin-top: 8px; }
+
+/* --- Firma --- */
+.firm-kpis { margin: 10px 0 6px; }
+.chief-time { display: flex; align-items: center; gap: 10px; font-size: 15.5px; margin: 4px 0 10px; }
+.time-dots { display: inline-flex; gap: 4px; }
+.time-dots > span { width: 17px; height: 17px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 16%, transparent); transition: background 240ms ease; }
+.time-dots > .on { background: var(--ink); }
+.time-dots.is-small { gap: 2px; margin-left: 3px; vertical-align: 1px; }
+.time-dots.is-small > span { width: 9px; height: 9px; background: currentColor; }
+.person .chip.is-active { background: var(--ink); }
+.firm-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 calc(-1 * var(--side)); background: var(--row); }
+.firm-tabs > button { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 66px; font-weight: 600; font-size: min(14px, 3.6vw); line-height: 1.1; }
+.firm-tabs > .is-active { background: var(--ink); color: var(--ground); --sym-c: var(--ink); border-radius: 0 0 26px 26px; }
+.firm-tabs > .is-active .sym .b { fill: color-mix(in oklab, var(--ground) 55%, var(--strong)); }
+.tab-sym { font-size: 24px; line-height: 1; }
+.firm-tabs > .has-dot::after { content: ''; position: absolute; top: 8px; left: calc(50% + 11px); width: 10px; height: 10px; border-radius: 50%; background: var(--alarm); }
+.firm-pane { padding-top: 14px; animation: firm-in 260ms var(--out); }
+@keyframes firm-in { from { opacity: 0; transform: translateY(10px); } }
+.firm-pane > .section-title.small { margin-top: 20px; }
+.firm-pane > .section-title.small:first-child { margin-top: 0; }
+.goal-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin: 6px calc(-1 * var(--side)) 8px; }
+.goal-row > button { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 14px 8px; background: var(--row); font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; hyphens: auto; }
+.goal-row > .is-active { background: var(--ink); color: var(--ground); --sym-c: var(--ink); }
+.goal-row > .is-active .sym .b { fill: color-mix(in oklab, var(--ground) 55%, var(--strong)); }
+
+/* Nachfrage-Hügel: Breite = Menge, gefüllt bis zum Plan. Der Regler liegt genau auf der Grundlinie. */
+.demand { margin: 12px calc(-1 * var(--side)) 2px; padding: 12px var(--side) 12px; background: var(--row); }
+.demand + .demand { margin-top: 2px; }
+.demand-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 17.5px; line-height: 1.2; }
+.demand-plot { position: relative; height: 104px; margin: 28px 17px 0; }
+.demand-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.demand-hill { fill: color-mix(in oklab, var(--strong) 26%, var(--row)); }
+.demand-fill { fill: var(--strong); }
+.demand-flag { position: absolute; top: -26px; bottom: 0; padding-left: 8px; border-left: 3px solid var(--ink); font: 800 16px/1.2 var(--display); font-stretch: 80%; white-space: nowrap; pointer-events: none; }
+.demand-flag.is-left { transform: translateX(-100%); padding: 0 8px 0 0; border-left: 0; border-right: 3px solid var(--ink); }
+.demand-last { position: absolute; top: 14px; bottom: 0; border-left: 2px dotted var(--ink); opacity: 0.55; pointer-events: none; }
+.demand-last > i { position: absolute; bottom: 4px; left: 5px; font-style: normal; font-size: 13px; line-height: 1; white-space: nowrap; }
+.demand-range { display: block; margin-top: -16px; position: relative; }
+.demand-range::-webkit-slider-runnable-track { background: color-mix(in oklab, var(--ink) 18%, var(--row)); height: 6px; }
+.demand-range::-webkit-slider-thumb { margin-top: -14px; }
+.demand-range::-moz-range-track { background: color-mix(in oklab, var(--ink) 18%, var(--row)); height: 6px; }
+.demand-price { display: grid; grid-template-columns: minmax(104px, auto) 1fr; align-items: center; gap: 12px; }
+.demand-price input::-webkit-slider-runnable-track { background: var(--page); }
+.demand-price input::-moz-range-track { background: var(--page); }
+.demand-price input::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -7px; background: var(--strong); }
+.demand-price input::-moz-range-thumb { width: 26px; height: 26px; background: var(--strong); }
+.sold { display: grid; gap: 3px; margin-bottom: 9px; }
+.sold-bar { display: flex; height: 20px; margin: 0 calc(-1 * var(--side)); }
+.sold-bar > .is-sold { background: var(--strong); }
+.sold-bar > .is-rest { background: color-mix(in oklab, var(--ink) 55%, var(--page)); }
+.sold-bar > .is-miss { background: repeating-linear-gradient(115deg, color-mix(in oklab, var(--strong) 45%, transparent) 0 5px, transparent 5px 10px); }
+.firm .job-info > .scene-badge { justify-self: start; margin-top: 3px; }
+.firm .trend { position: relative; z-index: 1; }
+.firm-news { display: grid; gap: 5px; margin: 8px 0; }
+.trend { position: relative; flex: none; overflow: visible; }
+.trend-line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.trend-cone { fill: color-mix(in oklab, var(--ink) 30%, transparent); }
+.trend-dot { fill: var(--ink); }
+.move-list { display: grid; gap: 10px; position: relative; padding: 4px 0 6px; }
+.move-list > li { display: grid; justify-items: start; gap: 3px; }

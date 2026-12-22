@@ -948,10 +948,10 @@ export function shiftBusinessAges(b: Business, delta: number) {
 /** Besonderes aus der Firmengeschichte für die Lebensbilanz. */
 function highlightsOf(b: Business): string[] {
   const out: string[] = [];
-  if (b.best) out.push(tr`Bestseller: ${b.best}`/*Bestseller: {0}*/);
-  if ((b.peakShare ?? 0) >= 0.3) out.push(tr`Bis zu ${Math.round(b.peakShare! * 100)} % Marktanteil`/*Up to {0}% market share*/);
-  if (b.rivalsBeaten) out.push(b.rivalsBeaten === 1 ? tr`Einen Rivalen vom Markt gedrängt`/*Drove one rival off the market*/ : tr`${b.rivalsBeaten} Rivalen vom Markt gedrängt`/*Drove {0} rivals off the market*/);
-  if (b.goalsMet) out.push(b.goalsMet === 1 ? tr`Ein Jahresziel erreicht`/*Reached one annual goal*/ : tr`${b.goalsMet} Jahresziele erreicht`/*Reached {0} annual goals*/);
+  if (b.best) out.push(tr`Bestseller: ${b.best}`);
+  if ((b.peakShare ?? 0) >= 0.3) out.push(tr`Bis zu ${Math.round(b.peakShare! * 100)} % Marktanteil`);
+  if (b.rivalsBeaten) out.push(b.rivalsBeaten === 1 ? tr`Einen Rivalen vom Markt gedrängt` : tr`${b.rivalsBeaten} Rivalen vom Markt gedrängt`);
+  if (b.goalsMet) out.push(b.goalsMet === 1 ? tr`Ein Jahresziel erreicht` : tr`${b.goalsMet} Jahresziele erreicht`);
   return out;
 }
 

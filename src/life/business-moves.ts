@@ -7,6 +7,7 @@ import {
   initMarket,
   localFactors,
   ownerWorks,
+  productivity,
   staffShift,
   staffNeeded,
   staffWage,
@@ -82,7 +83,7 @@ export function spendTime(state: GameState, b: Business, n: number) {
   b.time = { age, used: (b.time?.age === age ? b.time.used : 0) + n };
 }
 
-const NO_TIME = () => tr`Deine Zeit für dieses Jahr ist verplant.`/*Your time for this year is all booked.*/;
+const NO_TIME = () => tr`Deine Zeit für dieses Jahr ist verplant.`;
 
 // ---------------------------------------------------------------------------
 // Jahresplan
@@ -97,7 +98,7 @@ export interface PlanLine {
   demand: number;
   sigma: number;
   soldOut: number;
-  /** Erwarteter Umsatz und Rohertrag (Umsatz − Ware − Reste) in Landeswährung. */
+  /** Erwarteter Umsatz und was davon nach Ware, Resten und Löhnen bleibt, in Landeswährung. */
   revenue: number;
   gross: number;
 }
@@ -112,18 +113,19 @@ export interface PlanView {
 }
 
 export function planLine(state: GameState, def: BusinessDef, b: Business, i: number, demand: number, units: number): PlanLine {
-  const { k } = localFactors(state);
+  const { k, kw } = localFactors(state);
   const p = b.lineup![i];
   const o = offerDef(def, p.id);
   const sigma = planSigma(def, b, p.id, MARKET_SD);
   const sold = expectedSales(demand, sigma, units);
   const unitCost = o.price * k * (1 - def.margin);
   const revenue = sold * o.price * k * p.price;
+  const wages = ((units * o.price) / (def.revenuePerHead * productivity(b))) * staffWage(def, b, kw);
   return {
     product: p, offer: o, trend: b.market!.trends[p.id], units, demand, sigma,
     soldOut: percent(soldOutChance(demand, sigma, units)),
     revenue: Math.round(revenue),
-    gross: Math.round(revenue - sold * unitCost - (units - sold) * unitCost * (def.waste ?? 0.5)),
+    gross: Math.round(revenue - sold * unitCost - (units - sold) * unitCost * (def.waste ?? 0.5) - wages),
   };
 }
 
@@ -173,7 +175,7 @@ export function acceptPlan(state: GameState, content: LifeContent): GameState {
 
 export type MoveId = 'entwickeln' | 'auffrischen' | 'streichen' | 'forschung' | 'aufraeumen' | 'kampfpreise' | 'abwerben' | 'uebernehmen' | 'frieden' | 'absprache' | 'spion' | 'fake';
 
-export interface MoveInfo {
+export interface CompanyMoveInfo {
   id: MoveId;
   label: string;
   emoji: string;
@@ -202,7 +204,7 @@ export function launchOdds(b: Business, o: OfferDef): { hit: number; flop: numbe
   return { hit: percent(hit), flop: percent(Math.min(flop, 0.95 - hit)) };
 }
 
-function info(state: GameState, content: LifeContent, id: MoveId, target?: string): MoveInfo {
+function info(state: GameState, content: LifeContent, id: MoveId, target?: string): CompanyMoveInfo {
   const { def, b } = need(state, content);
   const { k, kw } = localFactors(state);
   const m = b.market!;
@@ -211,27 +213,27 @@ function info(state: GameState, content: LifeContent, id: MoveId, target?: strin
   const base = Math.max(def.startCost * k * 0.08, b.lastRevenue * 0.03);
   const own = ownPower(b);
   const edge = rival ? (own - rival.power) / 100 : 0;
-  const x = ((): Omit<MoveInfo, 'id' | 'enabled' | 'cost'> & { cost?: number; block?: string | false } => {
+  const x = ((): Omit<CompanyMoveInfo, 'id' | 'enabled' | 'cost'> & { cost?: number; block?: string | false } => {
     switch (id) {
       case 'entwickeln': {
         const o = offerDef(def, target ?? '');
         const odds = launchOdds(b, o);
-        return { emoji: o.emoji, label: o.name, time: 2, cost: devCost(def, b, k), hint: tr`Volltreffer ${odds.hit} %, Flop ${odds.flop} %`/*Hit {0}%, flop {1}%*/, block: b.lineup!.some((p) => p.id === o.id) ? tr`Hast du schon.`/*You already have it.*/ : b.lineup!.length >= maxOffers(b) && tr`Kein Platz im Sortiment.`/*No room in your range.*/ };
+        return { emoji: o.emoji, label: o.name, time: 2, cost: devCost(def, b, k), hint: tr`Volltreffer ${odds.hit} %, Flop ${odds.flop} %`, block: b.lineup!.some((p) => p.id === o.id) ? tr`Hast du schon.` : b.lineup!.length >= maxOffers(b) && tr`Kein Platz im Sortiment.` };
       }
-      case 'auffrischen': return { emoji: '✨', label: tr`Auffrischen`/*Refresh*/, time: 1, cost: Math.round(devCost(def, b, k) * 0.45), hint: tr`Wirkt wieder neu`/*Feels new again*/, block: (b.lineup!.find((p) => p.id === target)?.fresh ?? 0) > 80 && tr`Noch ganz frisch.`/*Still fresh.*/ };
-      case 'streichen': return { emoji: '🗑️', label: tr`Streichen`/*Drop*/, time: 0, hint: tr`Macht Platz für Neues`/*Makes room for something new*/, block: b.lineup!.length < 2 && tr`Ein Angebot muss bleiben.`/*One product has to stay.*/ };
-      case 'forschung': return { emoji: '🔬', label: tr`Marktforschung`/*Market research*/, time: 1, cost: Math.round(Math.max(def.startCost * k * 0.04, b.lastRevenue * 0.012)), hint: tr`Die Prognose fürs nächste Jahr wird fast genau`/*Next year's forecast becomes nearly exact*/, block: Object.values(m.trends).every((t) => t.err <= 0.05) && tr`Du kennst den Markt schon genau.`/*You already know the market precisely.*/ };
-      case 'aufraeumen': return { emoji: '🧹', label: tr`Ordnung schaffen`/*Get organised*/, time: 1, hint: tr`Wachstumsschmerz sinkt, Stimmung steigt`/*Growing pains ease, morale rises*/, block: (b.strain ?? 0) < 10 && tr`Läuft doch alles.`/*Everything's running fine.*/ };
-      case 'kampfpreise': return { emoji: '🥊', label: tr`Angreifen`/*Attack*/, time: 1, cost: Math.round(base * 1.4), chance: percent(clamp(0.5 + edge + b.brand / 500, 0.12, 0.88)), hint: tr`Rabatte und Werbung direkt gegen sie`/*Discounts and ads aimed right at them*/ };
-      case 'abwerben': return { emoji: '🎣', label: tr`Leute abwerben`/*Poach staff*/, time: 1, cost: Math.round(staffWage(def, b, kw) * 0.6 + base * 0.3), chance: percent(clamp(0.35 + (b.plan.wageLevel - 1) * 0.9 + b.morale / 300 + edge / 2, 0.1, 0.9)), hint: tr`Qualität rauf, Rivale schwächer`/*Quality up, rival weaker*/ };
+      case 'auffrischen': return { emoji: '✨', label: tr`Auffrischen`, time: 1, cost: Math.round(devCost(def, b, k) * 0.45), hint: tr`Wirkt wieder neu`, block: (b.lineup!.find((p) => p.id === target)?.fresh ?? 0) > 80 && tr`Noch ganz frisch.` };
+      case 'streichen': return { emoji: '🗑️', label: tr`Streichen`, time: 0, hint: tr`Macht Platz für Neues`, block: b.lineup!.length < 2 && tr`Ein Angebot muss bleiben.` };
+      case 'forschung': return { emoji: '🔬', label: tr`Marktforschung`, time: 1, cost: Math.round(Math.max(def.startCost * k * 0.04, b.lastRevenue * 0.012)), hint: tr`Die Prognose fürs nächste Jahr wird fast genau`, block: Object.values(m.trends).every((t) => t.err <= 0.05) && tr`Du kennst den Markt schon genau.` };
+      case 'aufraeumen': return { emoji: '🧹', label: tr`Ordnung schaffen`, time: 1, hint: tr`Wachstumsschmerz sinkt, Stimmung steigt`, block: (b.strain ?? 0) < 10 && tr`Läuft doch alles.` };
+      case 'kampfpreise': return { emoji: '🥊', label: tr`Angreifen`, time: 1, cost: Math.round(base * 1.4), chance: percent(clamp(0.5 + edge + b.brand / 500, 0.12, 0.88)), hint: tr`Rabatte und Werbung direkt gegen sie` };
+      case 'abwerben': return { emoji: '🎣', label: tr`Leute abwerben`, time: 1, cost: Math.round(staffWage(def, b, kw) * 0.6 + base * 0.3), chance: percent(clamp(0.35 + (b.plan.wageLevel - 1) * 0.9 + b.morale / 300 + edge / 2, 0.1, 0.9)), hint: tr`Qualität rauf, Rivale schwächer` };
       case 'uebernehmen': {
         const price = Math.round(Math.max(def.startCost * k * 1.2, b.lastRevenue * def.multiple * 0.55 * Math.exp(((rival?.power ?? 0) - own) / 28)));
-        return { emoji: '🤝', label: tr`Aufkaufen`/*Buy out*/, time: 2, cost: price, hint: tr`Kundschaft, Leute und Marktanteil gehören dir`/*Customers, staff and market share are yours*/, block: (rival?.power ?? 0) > own + 12 ? tr`Zu stark, sie lachen nur.`/*Too strong, they just laugh.*/ : b.reach >= def.maxReach - 0.01 && tr`Mehr geht in dieser Branche nicht.` };
+        return { emoji: '🤝', label: tr`Aufkaufen`, time: 2, cost: price, hint: tr`Kundschaft, Leute und Marktanteil gehören dir`, block: (rival?.power ?? 0) > own + 12 ? tr`Zu stark, sie lachen nur.` : b.reach >= def.maxReach - 0.01 && tr`Mehr geht in dieser Branche nicht.` };
       }
-      case 'frieden': return { emoji: '🍷', label: tr`Beim Abendessen vertragen`/*Make peace over dinner*/, time: 1, chance: percent(clamp(0.35 + state.character.stats.smarts / 300 + state.character.stats.looks / 500, 0.2, 0.85)), hint: tr`Beendet den Preiskampf`/*Ends the price war*/, block: !rival?.war && tr`Gerade herrscht Ruhe.`/*All quiet right now.*/ };
-      case 'absprache': return { emoji: '🤫', label: tr`Preise absprechen`/*Fix prices*/, time: 1, dirty: true, hint: tr`3 Jahre gute Geschäfte, jedes Jahr 16 % Risiko auf Strafe`/*3 years of good business, 16% risk of a fine each year*/, block: m.pact ? tr`Läuft schon.`/*Already running.*/ : !m.rivals.length && tr`Mit wem denn?`/*With whom?*/ };
-      case 'spion': return { emoji: '🕵️', label: tr`Spion einschleusen`/*Plant a spy*/, time: 1, dirty: true, cost: Math.round(base * 0.6), chance: 55, hint: tr`Ihre Ideen werden deine Ideen`/*Their ideas become your ideas*/, block: !m.rivals.length && tr`Keine Rivalen mehr da.`/*No rivals left.*/ };
-      case 'fake': return { emoji: '🎭', label: tr`Fake-Bewertungen kaufen`/*Buy fake reviews*/, time: 1, dirty: true, cost: Math.round(base * 0.3), chance: 68, hint: tr`Bekanntheit rauf, solange es niemand merkt`/*Brand up, as long as nobody notices*/ };
+      case 'frieden': return { emoji: '🍷', label: tr`Beim Abendessen vertragen`, time: 1, chance: percent(clamp(0.35 + state.character.stats.smarts / 300 + state.character.stats.looks / 500, 0.2, 0.85)), hint: tr`Beendet den Preiskampf`, block: !rival?.war && tr`Gerade herrscht Ruhe.` };
+      case 'absprache': return { emoji: '🤫', label: tr`Preise absprechen`, time: 1, dirty: true, hint: tr`3 Jahre gute Geschäfte, jedes Jahr 16 % Risiko auf Strafe`, block: m.pact ? tr`Läuft schon.` : !m.rivals.length && tr`Mit wem denn?` };
+      case 'spion': return { emoji: '🕵️', label: tr`Spion einschleusen`, time: 1, dirty: true, cost: Math.round(base * 0.6), chance: 55, hint: tr`Ihre Ideen werden deine Ideen`, block: !m.rivals.length && tr`Keine Rivalen mehr da.` };
+      case 'fake': return { emoji: '🎭', label: tr`Fake-Bewertungen kaufen`, time: 1, dirty: true, cost: Math.round(base * 0.3), chance: 68, hint: tr`Bekanntheit rauf, solange es niemand merkt` };
     }
   })();
   const { block, ...rest } = x;
@@ -241,24 +243,24 @@ function info(state: GameState, content: LifeContent, id: MoveId, target?: strin
     : block ? block
     : id !== 'streichen' && done(state, slotKey(id, target)) ? tr`Dieses Jahr schon gemacht.`
     : t.left < rest.time ? NO_TIME()
-    : cost > b.cash ? tr`Kasse reicht nicht (${fmt(cost)}).`/*Not enough cash ({0}).*/
+    : cost > b.cash ? tr`Kasse reicht nicht (${fmt(cost)}).`
     : undefined;
   return { ...rest, id, cost, enabled: !reason, reason };
 }
 
 export const moveInfo = info;
 
-export function rivalMoves(state: GameState, content: LifeContent, r: Rival): MoveInfo[] {
+export function rivalMoves(state: GameState, content: LifeContent, r: Rival): CompanyMoveInfo[] {
   const ids: MoveId[] = r.war ? ['frieden', 'kampfpreise', 'abwerben', 'uebernehmen'] : ['kampfpreise', 'abwerben', 'uebernehmen'];
   return ids.map((id) => info(state, content, id, String(r.id)));
 }
 
-export function dirtyMoves(state: GameState, content: LifeContent): MoveInfo[] {
+export function dirtyMoves(state: GameState, content: LifeContent): CompanyMoveInfo[] {
   return (['fake', 'spion', 'absprache'] as MoveId[]).map((id) => info(state, content, id));
 }
 
 /** Angebote, die es noch nicht im Sortiment gibt. */
-export function newOffers(state: GameState, content: LifeContent): { offer: OfferDef; trend: Trend; info: MoveInfo }[] {
+export function newOffers(state: GameState, content: LifeContent): { offer: OfferDef; trend: Trend; info: CompanyMoveInfo }[] {
   const { def, b } = need(state, content);
   return offersOf(def)
     .filter((o) => !b.lineup!.some((p) => p.id === o.id))
@@ -295,46 +297,46 @@ export function companyMove(state: GameState, content: LifeContent, id: MoveId, 
           b.lineup![n].units = niceUnits(expectedUnits(def, b, localFactors(next).k)[n]);
         }
         success = hit >= 1;
-        return hit > 1 ? tr`${o.emoji} Volltreffer! „${o.name}“ begeistert schon beim Test.`/*{0} Bullseye! "{1}" thrills people already in testing.*/ : hit < 1 ? tr`${o.emoji} „${o.name}“ ist da, aber der Testlauf war mau. Vielleicht wird es noch.`/*{0} "{1}" is here, but the test run was lukewarm. Maybe it'll grow on people.*/ : tr`${o.emoji} Neu im Angebot: ${o.name}.`/*{0} New in your range: {1}.*/;
+        return hit > 1 ? tr`${o.emoji} Volltreffer! „${o.name}“ begeistert schon beim Test.` : hit < 1 ? tr`${o.emoji} „${o.name}“ ist da, aber der Testlauf war mau. Vielleicht wird es noch.` : tr`${o.emoji} Neu im Angebot: ${o.name}.`;
       }
       case 'auffrischen': {
         const p = b.lineup!.find((x) => x.id === target)!;
         p.fresh = Math.min(100, p.fresh + 50);
         if (p.hit && p.hit < 1) p.hit = 0.9;
-        return tr`✨ ${offerDef(def, p.id).name} bekommt einen neuen Anstrich.`/*✨ {0} gets a makeover.*/;
+        return tr`✨ ${offerDef(def, p.id).name} bekommt einen neuen Anstrich.`;
       }
       case 'streichen': {
         b.lineup = b.lineup!.filter((p) => p.id !== target);
-        return tr`🗑️ ${offerDef(def, target!).name} fliegt aus dem Angebot.`/*🗑️ {0} is dropped from the range.*/;
+        return tr`🗑️ ${offerDef(def, target!).name} fliegt aus dem Angebot.`;
       }
       case 'forschung':
         for (const t of Object.values(m.trends)) {
           t.err = 0.05;
           t.est = clamp(t.next * Math.exp(0.05 * gauss(rng)), 0.3, 2.6);
         }
-        return tr`🔬 Die Marktforschung liegt vor. Du siehst jetzt, was nächstes Jahr läuft.`/*🔬 The market research is in. Now you can see what will sell next year.*/;
+        return tr`🔬 Die Marktforschung liegt vor. Du siehst jetzt, was nächstes Jahr läuft.`;
       case 'aufraeumen':
         b.strain = Math.max(0, (b.strain ?? 0) - 35);
         bump('morale', 5);
-        return tr`🧹 Klare Zuständigkeiten, funktionierender Drucker. Das Team atmet auf.`/*🧹 Clear responsibilities, a working printer. The team breathes easier.*/;
+        return tr`🧹 Klare Zuständigkeiten, funktionierender Drucker. Das Team atmet auf.`;
       case 'kampfpreise':
         if (win) {
           rival!.power = clamp(rival!.power - 15, 5, 95);
           bump('brand', 4);
-          return tr`🥊 Treffer! ${rival!.name} verliert Kundschaft, ein Teil landet bei dir.`/*🥊 Hit! {0} loses customers, some of them end up with you.*/;
+          return tr`🥊 Treffer! ${rival!.name} verliert Kundschaft, ein Teil landet bei dir.`;
         }
         rival!.war = !m.pact;
         bump('brand', -2);
-        return tr`🥊 Der Angriff verpufft, und ${rival!.name} schlägt zurück: Preiskampf!`/*🥊 The attack fizzles, and {0} strikes back: price war!*/;
+        return tr`🥊 Der Angriff verpufft, und ${rival!.name} schlägt zurück: Preiskampf!`;
       case 'abwerben':
         if (win) {
           rival!.power = clamp(rival!.power - 8, 5, 95);
           b.staff += 1;
           bump('quality', 6);
-          return tr`🎣 Die beste Kraft von ${rival!.name} fängt bei dir an. Und bringt das Rezeptbuch mit.`/*🎣 {0}'s best employee starts working for you. And brings the recipe book.*/;
+          return tr`🎣 Die beste Kraft von ${rival!.name} fängt bei dir an. Und bringt das Rezeptbuch mit.`;
         }
         bump('morale', -4);
-        return tr`🎣 Abgeblitzt. Dein Team fragt sich, warum Fremde mehr bekommen sollten.`/*🎣 Turned down. Your team wonders why strangers should get more.*/;
+        return tr`🎣 Abgeblitzt. Dein Team fragt sich, warum Fremde mehr bekommen sollten.`;
       case 'uebernehmen': {
         m.rivals = m.rivals.filter((r) => r !== rival);
         b.reach = def.scalable ? Math.min(def.maxReach, b.reach * 1.25) : Math.min(def.maxReach, Math.round(b.reach) + 1);
@@ -343,40 +345,40 @@ export function companyMove(state: GameState, content: LifeContent, id: MoveId, 
         b.rivalsBeaten = (b.rivalsBeaten ?? 0) + 1;
         bump('brand', 5);
         setFlag(next, 'rivaleGeschluckt', true);
-        return tr`🤝 ${rival!.name} gehört jetzt dir! Für ${fmt(i.cost)} kommen Leute, Kundschaft und viel Durcheinander.`/*🤝 {0} is yours now! For {1} you get staff, customers and a lot of chaos.*/;
+        return tr`🤝 ${rival!.name} gehört jetzt dir! Für ${fmt(i.cost)} kommen Leute, Kundschaft und viel Durcheinander.`;
       }
       case 'frieden':
         if (win) {
           delete rival!.war;
-          return tr`🍷 Drei Gänge und zwei Flaschen später: ${rival!.name} bläst den Preiskampf ab.`/*🍷 Three courses and two bottles later: {0} calls off the price war.*/;
+          return tr`🍷 Drei Gänge und zwei Flaschen später: ${rival!.name} bläst den Preiskampf ab.`;
         }
-        return tr`🍷 Das Abendessen endet mit einem Glas Wein in deinem Gesicht.`/*🍷 The dinner ends with a glass of wine in your face.*/;
+        return tr`🍷 Das Abendessen endet mit einem Glas Wein in deinem Gesicht.`;
       case 'absprache':
         m.pact = 3;
         for (const r of m.rivals) delete r.war;
         setFlag(next, 'kartell', true);
-        return tr`🤫 Im Hinterzimmer einigt ihr euch auf Preise. Niemand schreibt mit. Hoffentlich.`/*🤫 In a back room you all agree on prices. Nobody takes notes. Hopefully.*/;
+        return tr`🤫 Im Hinterzimmer einigt ihr euch auf Preise. Niemand schreibt mit. Hoffentlich.`;
       case 'spion': {
         const r = [...m.rivals].sort((x, y) => y.power - x.power)[0];
         if (win) {
           for (const p of b.lineup!) p.fresh = Math.min(100, p.fresh + 25);
           bump('quality', 4);
           r.power = clamp(r.power - 5, 5, 95);
-          return tr`🕵️ Dein Spion bei ${r.name} liefert. Verdächtig ähnliche Ideen, nur besser.`/*🕵️ Your spy at {0} delivers. Suspiciously similar ideas, only better.*/;
+          return tr`🕵️ Dein Spion bei ${r.name} liefert. Verdächtig ähnliche Ideen, nur besser.`;
         }
         const fine = Math.round(Math.max(def.startCost * localFactors(next).k * 0.1, b.lastRevenue * 0.04));
         b.cash -= fine;
         bump('brand', -8);
         r.power = clamp(r.power + 5, 5, 95);
-        return tr`🕵️ Aufgeflogen! Dein Spion trug euer Firmenshirt. ${fmt(fine)} Schadenersatz an ${r.name}.`/*🕵️ Busted! Your spy was wearing your company shirt. {0} in damages to {1}.*/;
+        return tr`🕵️ Aufgeflogen! Dein Spion trug euer Firmenshirt. ${fmt(fine)} Schadenersatz an ${r.name}.`;
       }
       case 'fake':
         if (win) {
           bump('brand', 9);
-          return tr`🎭 Plötzlich 4,9 Sterne. „Hat mein Leben verändert“, schreibt Oma_Gerda_47.`/*🎭 Suddenly 4.9 stars. "Changed my life," writes Granny_Gerda_47.*/;
+          return tr`🎭 Plötzlich 4,9 Sterne. „Hat mein Leben verändert“, schreibt Oma_Gerda_47.`;
         }
         bump('brand', -12);
-        return tr`🎭 Alle 200 Bewertungen kommen aus demselben Keller. Das Netz lacht über euch.`/*🎭 All 200 reviews come from the same basement. The internet is laughing at you.*/;
+        return tr`🎭 Alle 200 Bewertungen kommen aus demselben Keller. Das Netz lacht über euch.`;
     }
   });
   m.share = shareOf(b);
@@ -399,19 +401,19 @@ const GOALS: Record<string, { emoji: string; pick: (b: Business, state: GameStat
   gewinn: {
     emoji: '💰',
     pick: (b) => (b.profits.length && b.lastRevenue ? { target: niceUnits(Math.max(b.lastProfit * 1.2, b.lastRevenue * 0.06)) } : null),
-    text: (g, s) => tr`Mindestens ${formatMoney(g.target, s)} Gewinn`/*At least {0} profit*/,
+    text: (g, s) => tr`Mindestens ${formatMoney(g.target, s)} Gewinn`,
     ok: (b, g) => b.lastProfit >= g.target,
   },
   umsatz: {
     emoji: '📈',
     pick: (b) => (b.lastRevenue ? { target: niceUnits(b.lastRevenue * 1.2) } : null),
-    text: (g, s) => tr`Umsatz über ${formatMoney(g.target, s)}`/*Revenue above {0}*/,
+    text: (g, s) => tr`Umsatz über ${formatMoney(g.target, s)}`,
     ok: (b, g) => b.lastRevenue >= g.target,
   },
   punkt: {
     emoji: '🎯',
     pick: () => ({ target: 12 }),
-    text: (g) => tr`Punktlandung: höchstens ${g.target} % daneben geplant`/*Spot on: plan no more than {0}% off*/,
+    text: (g) => tr`Punktlandung: höchstens ${g.target} % daneben geplant`,
     ok: (b, g) => {
       const p = b.report?.products ?? [];
       const d = p.reduce((s, x) => s + x.demand, 0);
@@ -421,7 +423,7 @@ const GOALS: Record<string, { emoji: string; pick: (b: Business, state: GameStat
   anteil: {
     emoji: '🥧',
     pick: (b) => (b.market!.share < 0.8 ? { target: Math.round(b.market!.share * 100) + 4 } : null),
-    text: (g) => tr`Marktanteil auf ${g.target} % heben`/*Raise market share to {0}%*/,
+    text: (g) => tr`Marktanteil auf ${g.target} % heben`,
     ok: (b, g) => b.market!.share * 100 >= g.target - 0.5,
   },
   rivale: {
@@ -431,13 +433,13 @@ const GOALS: Record<string, { emoji: string; pick: (b: Business, state: GameStat
       const r = b.market!.rivals.filter((x) => x.power > own).sort((x, y) => x.power - y.power)[0];
       return r ? { target: r.id, rival: r.name } : null;
     },
-    text: (g) => tr`${g.rival ?? ''} überholen`/*Overtake {0}*/,
+    text: (g) => tr`${g.rival ?? ''} überholen`,
     ok: (b, g) => (b.market!.rivals.find((r) => r.id === g.target)?.power ?? 0) < ownPower(b),
   },
-  qualitaet: { emoji: '💎', pick: (b) => (b.quality < 88 ? { target: Math.round(b.quality) + 5 } : null), text: (g) => tr`Qualität auf ${g.target}`/*Quality to {0}*/, ok: (b, g) => b.quality >= g.target - 0.5 },
-  marke: { emoji: '📣', pick: (b) => (b.brand < 88 ? { target: Math.round(b.brand) + 7 } : null), text: (g) => tr`Bekanntheit auf ${g.target}`/*Brand awareness to {0}*/, ok: (b, g) => b.brand >= g.target - 0.5 },
-  stimmung: { emoji: '😊', pick: (b) => (b.staff > 0 && b.morale < 85 ? { target: Math.round(b.morale) + 7 } : null), text: (g) => tr`Stimmung im Team auf ${g.target}`/*Team morale to {0}*/, ok: (b, g) => b.morale >= g.target - 0.5 },
-  schulden: { emoji: '🏦', pick: (b) => (b.debt > 0 ? { target: 0 } : null), text: () => tr`Schuldenfrei werden`/*Become debt-free*/, ok: (b) => b.debt <= 0 },
+  qualitaet: { emoji: '💎', pick: (b) => (b.quality < 88 ? { target: Math.round(b.quality) + 5 } : null), text: (g) => tr`Qualität auf ${g.target}`, ok: (b, g) => b.quality >= g.target - 0.5 },
+  marke: { emoji: '📣', pick: (b) => (b.brand < 88 ? { target: Math.round(b.brand) + 7 } : null), text: (g) => tr`Bekanntheit auf ${g.target}`, ok: (b, g) => b.brand >= g.target - 0.5 },
+  stimmung: { emoji: '😊', pick: (b) => (b.staff > 0 && b.morale < 85 ? { target: Math.round(b.morale) + 7 } : null), text: (g) => tr`Stimmung im Team auf ${g.target}`, ok: (b, g) => b.morale >= g.target - 0.5 },
+  schulden: { emoji: '🏦', pick: (b) => (b.debt > 0 ? { target: 0 } : null), text: () => tr`Schuldenfrei werden`, ok: (b) => b.debt <= 0 },
 };
 
 export function goalText(g: { id: string; target: number; rival?: string }, state: GameState): { emoji: string; text: string } {
@@ -480,6 +482,6 @@ export function settleGoal(state: GameState, b: Business, age: number) {
     b.morale = clamp(b.morale + 7, 0, 100);
     b.brand = clamp(b.brand + 2, 0, 100);
     addStat(state, 'happiness', 3);
-    businessLog(state, b, tr`${emoji} Jahresziel geschafft: ${text}. Das Team feiert.`/*{0} Annual goal reached: {1}. The team celebrates.*/, age);
+    businessLog(state, b, tr`${emoji} Jahresziel geschafft: ${text}. Das Team feiert.`, age);
   } else b.morale = clamp(b.morale - 3, 0, 100);
 }

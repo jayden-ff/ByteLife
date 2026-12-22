@@ -111,7 +111,7 @@ export interface YearReport {
 }
 
 /** Eicht die Nachfrage so, dass Firmen ohne eigenen Plan etwa so gut laufen wie ein solider Betrieb (./bl sim firma). */
-const DEMAND_SCALE = 1.15;
+const DEMAND_SCALE = 1.17;
 /** Anteil der alten Jahresschwankung, der neben dem Trend als reiner Zufall bleibt. */
 const NOISE = 0.7;
 /** Zusätzliche Angebote bringen immer weniger neue Kundschaft. */
@@ -123,7 +123,7 @@ export const PRICE_MAX = 1.6;
 // Angebote
 
 export function offersOf(def: BusinessDef): OfferDef[] {
-  return def.offers?.length ? def.offers : [{ id: `${def.id}_1`, type: def.id, name: def.name, emoji: def.emoji, price: 100, per: tr`Aufträge`/*orders*/, swing: 0.15, weight: 1 }];
+  return def.offers?.length ? def.offers : [{ id: `${def.id}_1`, type: def.id, name: def.name, emoji: def.emoji, price: 100, per: tr`Aufträge`, swing: 0.15, weight: 1 }];
 }
 
 export function offerDef(def: BusinessDef, id: string): OfferDef {
@@ -188,21 +188,21 @@ export function trendMood(t: Trend): TrendMood {
 }
 
 export const MOODS: Record<TrendMood, { label: string; emoji: string; tone: 'good' | 'mid' | 'bad' }> = {
-  boom: { label: tr`Boom`/*Boom*/, emoji: '🔥', tone: 'good' },
-  steigt: { label: tr`Im Kommen`/*On the rise*/, emoji: '📈', tone: 'good' },
-  stabil: { label: tr`Stabil`/*Stable*/, emoji: '⚖️', tone: 'mid' },
-  faellt: { label: tr`Kühlt ab`/*Cooling off*/, emoji: '📉', tone: 'mid' },
-  flaute: { label: tr`Flaute`/*Slump*/, emoji: '🥶', tone: 'bad' },
+  boom: { label: tr`Boom`, emoji: '🔥', tone: 'good' },
+  steigt: { label: tr`Im Kommen`, emoji: '📈', tone: 'good' },
+  stabil: { label: tr`Stabil`, emoji: '⚖️', tone: 'mid' },
+  faellt: { label: tr`Kühlt ab`, emoji: '📉', tone: 'mid' },
+  flaute: { label: tr`Flaute`, emoji: '🥶', tone: 'bad' },
 };
 
 // ---------------------------------------------------------------------------
 // Rivalen
 
 export const STYLES: Record<RivalStyle, { label: string; emoji: string; base: number }> = {
-  billig: { label: tr`Billigheimer`/*Cut-price rival*/, emoji: '🏷️', base: 40 },
-  platzhirsch: { label: tr`Platzhirsch`/*Top dog*/, emoji: '🦌', base: 55 },
-  edel: { label: tr`Edelmarke`/*Luxury brand*/, emoji: '💎', base: 48 },
-  wild: { label: tr`Junge Wilde`/*Young upstarts*/, emoji: '🚀', base: 38 },
+  billig: { label: tr`Billigheimer`, emoji: '🏷️', base: 40 },
+  platzhirsch: { label: tr`Platzhirsch`, emoji: '🦌', base: 55 },
+  edel: { label: tr`Edelmarke`, emoji: '💎', base: 48 },
+  wild: { label: tr`Junge Wilde`, emoji: '🚀', base: 38 },
 };
 const STYLE_IDS = Object.keys(STYLES) as RivalStyle[];
 
@@ -399,15 +399,15 @@ export function blurFuture(b: Business, rng: Rng) {
 
 export function moveText(def: BusinessDef, m: RivalMove, money: (v: number) => string): { emoji: string; text: string; good: boolean } {
   switch (m.id) {
-    case 'preiskampf': return { emoji: '🏷️', good: false, text: tr`${m.name} kündigt einen Preiskampf an. Nächstes Jahr laufen dir Leute weg.`/*{0} announces a price war. Next year you'll lose customers.*/ };
-    case 'werbung': return { emoji: '📣', good: false, text: tr`${m.name} wirbt an jeder Ecke und wird stärker.`/*{0} is advertising on every corner and getting stronger.*/ };
-    case 'kopie': return { emoji: '🐒', good: false, text: tr`${m.name} kopiert dein Angebot „${offerDef(def, m.offer ?? '').name}“. Es wirkt plötzlich alt.`/*{0} copies your product "{1}". Suddenly it feels old.*/ };
-    case 'abwerben': return { emoji: '🎣', good: false, text: tr`${m.name} wirbt bei dir Leute ab. Die Stimmung sinkt.`/*{0} is poaching your people. Morale drops.*/ };
-    case 'skandal': return { emoji: '🤭', good: true, text: tr`Skandal bei ${m.name}! Jetzt wäre ein guter Moment zum Angreifen.`/*Scandal at {0}! Now would be a good moment to attack.*/ };
-    case 'pleite': return { emoji: '⚰️', good: true, text: tr`${m.name} ist pleite. Ein Teil der Kundschaft kommt zu dir.`/*{0} is bankrupt. Some of their customers come to you.*/ };
-    case 'expansion': return { emoji: '🏗️', good: false, text: tr`${m.name} baut kräftig aus.`/*{0} is expanding fast.*/ };
-    case 'neu': return { emoji: '👋', good: false, text: tr`Neu am Markt: ${m.name}.`/*New on the market: {0}.*/ };
-    case 'frieden': return { emoji: '🕊️', good: true, text: tr`Der Preiskampf mit ${m.name} ist vorbei.`/*The price war with {0} is over.*/ };
-    case 'kartell': return { emoji: '🚔', good: false, text: tr`Die Preisabsprache fliegt auf! ${money(m.amount ?? 0)} Strafe und ein mieser Ruf.`/*The price fixing is exposed! {0} in fines and a terrible reputation.*/ };
+    case 'preiskampf': return { emoji: '🏷️', good: false, text: tr`${m.name} kündigt einen Preiskampf an. Nächstes Jahr laufen dir Leute weg.` };
+    case 'werbung': return { emoji: '📣', good: false, text: tr`${m.name} wirbt an jeder Ecke und wird stärker.` };
+    case 'kopie': return { emoji: '🐒', good: false, text: tr`${m.name} kopiert dein Angebot „${offerDef(def, m.offer ?? '').name}“. Es wirkt plötzlich alt.` };
+    case 'abwerben': return { emoji: '🎣', good: false, text: tr`${m.name} wirbt bei dir Leute ab. Die Stimmung sinkt.` };
+    case 'skandal': return { emoji: '🤭', good: true, text: tr`Skandal bei ${m.name}! Jetzt wäre ein guter Moment zum Angreifen.` };
+    case 'pleite': return { emoji: '⚰️', good: true, text: tr`${m.name} ist pleite. Ein Teil der Kundschaft kommt zu dir.` };
+    case 'expansion': return { emoji: '🏗️', good: false, text: tr`${m.name} baut kräftig aus.` };
+    case 'neu': return { emoji: '👋', good: false, text: tr`Neu am Markt: ${m.name}.` };
+    case 'frieden': return { emoji: '🕊️', good: true, text: tr`Der Preiskampf mit ${m.name} ist vorbei.` };
+    case 'kartell': return { emoji: '🚔', good: false, text: tr`Die Preisabsprache fliegt auf! ${money(m.amount ?? 0)} Strafe und ein mieser Ruf.` };
   }
 }

@@ -363,6 +363,9 @@
   {"id":"doktor_im_knast","category":"kurios","emoji":"🎓","rarity":"gold","title":"Gebildet hinter Gittern","description":"Mit Doktortitel im Gefängnis gesessen.","secret":true,"when":{"qual":["doktor"],"inPrison":true}},
   {"id":"rentner_im_luxus","category":"kurios","emoji":"🥂","rarity":"silber","title":"Ruhestand de luxe","description":"In Rente und im Lebensstil Luxus.","when":{"retired":true,"lifestyle":"luxus"}},
   {"id":"promi_politik","category":"kurios","emoji":"📺","rarity":"platin","title":"Vom Bildschirm ins Amt","description":"Berühmt geworden und ins nationale Parlament gewählt.","secret":true,"when":{"hadFlag":"promi","office":["parlament","senat","praesident","regierungschef"]}},
-  {"id":"sport_und_politik","category":"kurios","emoji":"🏟️","rarity":"platin","title":"Vom Spielfeld ins Rathaus","description":"Profi im Sport gewesen und Bürgermeisterin oder Bürgermeister geworden.","secret":true,"when":{"hadFlag":"sport_profi","office":["buergermeister"]}}
+  {"id":"sport_und_politik","category":"kurios","emoji":"🏟️","rarity":"platin","title":"Vom Spielfeld ins Rathaus","description":"Profi im Sport gewesen und Bürgermeisterin oder Bürgermeister geworden.","secret":true,"when":{"hadFlag":"sport_profi","office":["buergermeister"]}},
+  {"id":"marktfuehrer","category":"firma","emoji":"🥧","rarity":"silber","title":"Das größte Stück","description":"Mit der eigenen Firma die Hälfte des Marktes erobert.","when":{"hadFlag":"marktfuehrer"}},
+  {"id":"rivale_geschluckt","category":"firma","emoji":"🤝","rarity":"silber","title":"Geschluckt","description":"Einen Rivalen aufgekauft.","when":{"hadFlag":"rivaleGeschluckt"}},
+  {"id":"hinterzimmer","category":"firma","emoji":"🤫","rarity":"bronze","title":"Hinterzimmer","description":"Preise mit der Konkurrenz abgesprochen.","when":{"hadFlag":"kartell"}}
  ]
 }
