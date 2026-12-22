@@ -65,7 +65,7 @@
    "id": "jung_rand",
    "title": "Das Kind am Rand",
    "emoji": "🧢",
-   "text": "Die halbe Klasse wirft sich eine Mütze zu. In der Mitte steht {name}, denn es ist {name}s Mütze. Dann landet sie bei dir.",
+   "text": "Die halbe Klasse wirft sich eine Mütze zu. In der Mitte steht {name}, ohne Mütze. Dann landet sie bei dir.",
    "conditions": {"minAge":8,"maxAge":15,"inSchool":true},
    "weight": 5,
    "once": true,
