@@ -86,6 +86,16 @@
 .dial-core:active:not(:disabled) { transform: scale(0.93); transition-duration: 80ms; }
 .dial-next { animation: swap-in 340ms var(--out) both; }
 @keyframes swap-in { from { transform: translateY(45%) scale(0.7); opacity: 0; } }
+/* Knospen: schnelle Wege, die aus dem Rand der Platte wachsen. */
+.dial-bud { left: calc(-31 * var(--u)); top: calc(-31 * var(--u)); width: calc(62 * var(--u)); height: calc(62 * var(--u)); transform: translate(calc(var(--ax) * var(--u)), calc(var(--ay) * var(--u))); transition: transform 420ms var(--out); }
+.bud-body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; height: 100%; border-radius: 50%; background: var(--plate); animation: bud-in 520ms cubic-bezier(0.3, 1.5, 0.5, 1) both; transition: transform 160ms var(--out); }
+.bud-body .sym { width: calc(25 * var(--u)); height: calc(25 * var(--u)); }
+.bud-label { max-width: calc(58 * var(--u)); font: 640 12px/1.1 var(--display); font-stretch: 62%; white-space: nowrap; overflow: hidden; }
+.dial-bud.is-active .bud-body { background: var(--ink); color: var(--ground); --sym-c: var(--ink); }
+.dial-bud:active .bud-body { transform: scale(0.92); }
+.dial-bud .dial-dot { top: 0; right: 2px; }
+@keyframes bud-in { from { transform: scale(0); } }
+[data-buds] .story { padding-bottom: calc(248 * var(--u) + var(--safe-bottom)); }
 .dial-area { left: calc(-34 * var(--u)); top: calc(-30 * var(--u)); width: calc(68 * var(--u)); height: calc(60 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; transform: translate(calc(var(--ax) * var(--u)), calc(var(--ay) * var(--u))); transition: transform 420ms var(--out); }
 .dial-area .sym { width: calc(29 * var(--u)); height: calc(29 * var(--u)); }
 .dial-label { font-weight: 600; font-size: 13px; line-height: 1.1; white-space: nowrap; }
@@ -104,12 +114,18 @@
 .dial[data-mode='area'] .dial-area { transform: translate(calc(var(--slot) * 54 * var(--u)), var(--dip)); }
 .dial[data-mode='area'] .dial-label { font-size: 11.5px; letter-spacing: -0.02em; }
 .dial[data-mode='area'] .dial-area .sym { width: calc(25 * var(--u)); height: calc(25 * var(--u)); }
+.dial[data-mode='area'] .dial-bud { transform: translate(calc(var(--slot) * 54 * var(--u)), var(--dip)) scale(0.72); }
+.dial[data-mode='area'] .bud-label { display: none; }
+.dial[data-mode='area'] .bud-body .sym { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+[data-buds] .area { padding-bottom: calc(132 * var(--u) + var(--safe-bottom)); }
 .dial-area.is-active::before { content: ''; position: absolute; z-index: -1; inset: calc(-1 * var(--u)) calc(6 * var(--u)); border-radius: 18px; background: var(--row); }
 .dial[data-mode='hidden'] { transform: translateY(calc(320 * var(--u))); visibility: hidden; transition: transform 300ms ease-in, visibility 0s 300ms; }
 
 /* --- Rückmeldung --- */
 .echo { position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(230 * var(--u) + var(--safe-bottom)); display: flex; justify-content: center; padding: 0 14px; pointer-events: none; }
+[data-buds] .echo { bottom: calc(262 * var(--u) + var(--safe-bottom)); }
 [data-mode='area'] .echo { bottom: calc(78 * var(--u) + var(--safe-bottom)); }
+[data-buds][data-mode='area'] .echo { bottom: calc(116 * var(--u) + var(--safe-bottom)); }
 .echo-text { pointer-events: auto; max-width: 520px; padding: 13px 18px; border-radius: 24px; background: var(--ink); color: var(--ground); --sym-c: var(--ink); font-weight: 600; line-height: 1.3; text-align: left; animation: rise 260ms var(--out) both; }
 
 /* --- Breite Bildschirme: links das Leben, rechts der Bereich --- */

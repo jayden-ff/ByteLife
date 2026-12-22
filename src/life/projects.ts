@@ -348,6 +348,8 @@ export interface ProjectTile {
   emoji: string;
   name: string;
   status: string | null;
+  /** Läuft gerade und bringt eigene Entscheidungen mit. */
+  active: boolean;
   pitch: string;
   locked: string | null;
   jump?: string;
@@ -360,6 +362,7 @@ export function projectTiles(state: GameState): ProjectTile[] {
     emoji: k.emoji,
     name: k.name,
     status: k.status(state),
+    active: k.active(state),
     pitch: k.pitch,
     locked: age < k.minAge ? tr`ab ${k.minAge}` : null,
     ...(k.jump ? { jump: k.jump } : {}),
