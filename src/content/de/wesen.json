@@ -1,0 +1,19 @@
+{
+ "traits": [
+  {"id":"charmant","emoji":"😏","name":"Charmant","desc":"Dir verzeiht man Dinge, für die andere Hausverbot kriegen."},
+  {"id":"waghalsig","emoji":"🤘","name":"Waghalsig","desc":"Erst springen, dann schauen, ob da Wasser ist."},
+  {"id":"gerissen","emoji":"🦊","name":"Gerissen","desc":"Du findest immer eine Hintertür. Oder baust eine ein."},
+  {"id":"chaotisch","emoji":"🌀","name":"Chaotisch","desc":"Bei dir geht alles schief, aber auf interessante Weise."},
+  {"id":"schlau","emoji":"🧠","name":"Besserwisserisch","desc":"Du hast recht. Das ist ja das Schlimme."},
+  {"id":"romantisch","emoji":"🌹","name":"Romantisch","desc":"Du verliebst dich in Rolltreppen, wenn sie nett surren."},
+  {"id":"hitzig","emoji":"🔥","name":"Hitzköpfig","desc":"Deine Zündschnur ist kürzer als ein Espresso."},
+  {"id":"dramatisch","emoji":"🎭","name":"Dramatisch","desc":"Du verlässt keinen Raum, du trittst ab."},
+  {"id":"geniesserisch","emoji":"🍷","name":"Genießerisch","desc":"Nachtisch zuerst. Und danach noch mal."},
+  {"id":"spirituell","emoji":"🔮","name":"Spirituell","desc":"Dein Horoskop hat das alles kommen sehen."},
+  {"id":"gluecklich","emoji":"🍀","name":"Glückspilz","desc":"Du fällst immer auf die Butterseite, und die ist weich."},
+  {"id":"pedantisch","emoji":"📋","name":"Pedantisch","desc":"Du hast eine Liste. Für die Listen."},
+  {"id":"wild","emoji":"⚡","name":"Wild","desc":"Hast du dir verdient, eine schlechte Idee nach der anderen.","learned":true},
+  {"id":"fies","emoji":"😈","name":"Skrupellos","desc":"Dein Gewissen ist umgezogen, ohne Nachsendeadresse.","learned":true},
+  {"id":"herz","emoji":"💛","name":"Herzensgut","desc":"Selbst Tauben fragen dich um Rat.","learned":true}
+ ]
+}

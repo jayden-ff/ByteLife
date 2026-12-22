@@ -19,6 +19,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?, branch?, rank?, veteran?, study? }`
 - Weltlage: `weltlage: "ki"` oder `{ id, first: true }`. Familie: `custody`, `pet` (siehe `docs/familie.md`)
 - 18+: `adult: true` (Figur, Beziehung und beteiligte Person volljährig, Schalter an). Pflicht dazu: `minAge` ab 18 und bei `subject` ebenfalls `minAge` ab 18, sonst lädt das Spiel nicht. `samtlyFans {min,max}` (laufendes Profil), `coup: true` (schon einen gewagt)
+- Wesen: `wesen: "charmant"` oder Liste, passt bei mindestens einem Zug (Ids in `wesen.json`). Beide Schlüssel gehen auch in `when` von Szenen.
 
 ## Effekte
 - Kern: `stats` (Zahl oder `[min, max]`), `setFlags`, `clearFlags`, `death` (Ursache), `followUp: { event, inYears, keepSubject? }`
@@ -58,3 +59,9 @@ Geldfragen (Crash, Steuerprüfung, Klage) rechnen mit Depot und Firma und liegen
 
 ## 18+ Inhalte (`volljaehrig.ts`, `events-nacht`)
 Frech und anzüglich, nie explizit, nur Text. Alles läuft über `adultOk(state, …personen)`: Figur, Beziehung und jede genannte Person ab 18, Schalter in den Einstellungen an. Neue Bekanntschaften in solchen Inhalten immer mit `minAge: 18`, Kinder kommen darin nicht vor, auch nicht als Pointe.
+
+## Wege und Wiederspielwert
+- **Wesen** (`wesen.ts`): zwei angeborene Züge je Leben, dazu ein erworbener aus `vars` `wild`, `fies`, `herz` (ab 5). Ausgänge zählen sie mit `vars: { wild: 1 }` hoch. Unter der Antwort steht, welcher Zug sie freischaltet.
+- **Zusätzliche Antworten** (`antworten.json`, Liste `answers`): `{ id: <Ereignis>, choices: [...] }` wird beim Laden hinten an das Ereignis gehängt. So bleibt das Original unverändert. Höchstens sechs sichtbare Antworten je Ereignis, mehr passt nicht aufs Handy.
+- **Schnapsidee** (`schnapsidee.ts`): Kachel im Thema Ich, dreimal im Jahr. Zieht aus `events-ideen` (`idee_…`, `weight: 0`, kommt nur dort) und aus noch nicht erlebten `irre_`, `krimi_`, `unfug_`, `nacht_` und `pfad_` Ereignissen mit Gewicht.
+- **Lebenswege** (`events-wege`, auch `nacht_film`, `nacht_minister`, `pfad_tot`, `pfad_mars`, `pfad_million`): Geschichten über mehrere Jahre. Jedes Ende setzt genau ein Flag `weg_…` und braucht einen Eintrag in `wege.json` (Sammelalbum). `wege.test.ts` prüft beides.

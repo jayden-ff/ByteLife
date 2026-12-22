@@ -1,7 +1,7 @@
 /* Thema Ich: Schnellaktionen, Ziele, Akte, Gesundheit, Hobbys, Bildung. */
 import type { Game } from '../../../app/useGame';
 import { useState } from 'react';
-import { licenseOption, partyOption, startLicense, startParty, activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, practiceHobby, competeOption, competeHobby, hobbyLevel, hobbyLevelName, hobbyProgress, HOBBY_LEVELS, quickActions, startHobby, stopHobby, treat, treatmentCost } from '../../../life';
+import { licenseOption, partyOption, startLicense, startParty, activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, practiceHobby, competeOption, competeHobby, hobbyLevel, hobbyLevelName, hobbyProgress, HOBBY_LEVELS, quickActions, startHobby, stopHobby, treat, treatmentCost, ideaBlocker, ideasLeft, startIdea, traitsOf } from '../../../life';
 import { useT } from '../../../i18n/useT';
 import { QUICK_ACTION_EMOJI } from '../../emoji';
 import { EducationPicker } from '../EducationPicker';
@@ -24,6 +24,7 @@ export function SelfTab({ game }: { game: Game }) {
   const available = hobbies.filter((h) => !h.own && h.eligible);
   const party = partyOption(state);
   const license = licenseOption(state);
+  const idea = ideaBlocker(state);
   const showLicense = state.character.age >= 17 && !state.character.flags.includes('fuehrerschein');
 
   return (
@@ -40,8 +41,18 @@ export function SelfTab({ game }: { game: Game }) {
               <span className="btn-hint">{a.used ? tr`Erledigt` : a.hint}</span>
             </button>
           ))}
+          {state.character.age >= 8 && (
+            <button type="button" className={`btn btn-choice btn-tile${ideasLeft(state) ? '' : ' is-done'}`} disabled={!!idea} onClick={() => game.run((s) => startIdea(s, game.catalog))}>
+              <span className="tile-emoji" aria-hidden="true">{ideasLeft(state) ? '🎲' : '✅'}</span>
+              {state.character.age < 16 ? tr`Blöde Idee` : tr`Schnapsidee`}
+              <span className="btn-hint">{idea ?? tr`Zufall, noch ${ideasLeft(state)}×`}</span>
+            </button>
+          )}
         </div>
         <p className="muted small">{t('label.quickActionsHint')}</p>
+        <p className="muted small">
+          {traitsOf(state).map((x) => <span key={x.id} style={{ display: 'block' }}>{x.emoji} <b>{x.name}.</b> {x.desc}</span>)}
+        </p>
       </section>
 
       {(state.character.age >= 14 || showLicense) && (

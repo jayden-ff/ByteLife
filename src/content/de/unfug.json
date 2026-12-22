@@ -54,6 +54,42 @@
    "good": {"text":"Ronny legt die Wasserpistole weg, ruft Sabine an und stellt sich. Die Bank überweist dir eine Belohnung, Sabine eine Einladung.","emoji":"💒","money":4000,"stats":{"happiness":10}},
    "mid": {"text":"Ronny weint sich an deiner Schulter aus, bis die Polizei höflich klopft.","emoji":"😭","stats":{"happiness":2}},
    "bad": {"text":"Ronny flieht zu Fuß, mit deiner Jacke und einem noch schlimmeren Liebeskummer.","emoji":"🏃","money":-150,"stats":{"happiness":-4}}
+  },
+  {
+   "id": "date_teufel",
+   "n": 8,
+   "title": "Der Teufel macht Homeoffice",
+   "speaker": "Luzi F.",
+   "good": {"text":"Der Vertrag ist so schlecht formuliert, dass dir jetzt ein Prozent der Hölle gehört. Die Heizkosten übernimmt er.","emoji":"😈","money":16000,"flag":"hoelle_anteil","stats":{"happiness":12}},
+   "mid": {"text":"Ihr einigt euch auf eine Probeseele. 30 Tage, jederzeit kündbar.","emoji":"📄","money":1500,"stats":{"happiness":3}},
+   "bad": {"text":"Du hast ihm dein Netflix-Passwort und jeden zweiten Sonntag überschrieben.","emoji":"🔥","stats":{"happiness":-7}}
+  },
+  {
+   "id": "quizshow",
+   "n": 9,
+   "title": "Die Quizshow ohne Regeln",
+   "speaker": "Rolf Glanz",
+   "good": {"text":"Hauptgewinn! Ein Koffer voll Geld und ein lebendes Alpaka namens „Trostpreis“.","emoji":"🎉","money":28000,"flag":"alpaka_trostpreis","stats":{"happiness":13}},
+   "mid": {"text":"Du gewinnst das Brettspiel zur Sendung. Es hat auch keine Regeln.","emoji":"🎲","stats":{"happiness":4}},
+   "bad": {"text":"Du verlierst deine Schuhe, deinen Gürtel und das Recht, das Wort „Donnerstag“ zu sagen.","emoji":"🧦","money":-120,"stats":{"happiness":-6}}
+  },
+  {
+   "id": "koerpertausch",
+   "n": 10,
+   "title": "Im falschen Körper",
+   "speaker": "Dein Körper",
+   "good": {"text":"Der Rücktausch klappt. Dein Körper hat in der Zwischenzeit Sport gemacht, einen Preis gewonnen und dein Bad geputzt.","emoji":"🔄","money":3000,"stats":{"fitness":7,"looks":3,"happiness":10}},
+   "mid": {"text":"Ihr tauscht zurück, nur der kleine Zeh gehört jetzt noch ihm.","emoji":"🦶","stats":{"happiness":2}},
+   "bad": {"text":"Rücktausch erst nach einer Woche. Dein Körper hat ein Tattoo auf der Stirn: „Ja“.","emoji":"🙃","stats":{"looks":-6,"happiness":-6}}
+  },
+  {
+   "id": "mafia_backwettbewerb",
+   "n": 11,
+   "title": "Backen bis aufs Blut",
+   "speaker": "Don Biscotto",
+   "good": {"text":"Der Don weint in deinen Käsekuchen. Du gehörst zur Familie und bekommst einen Umschlag, der nach Vanille riecht.","emoji":"🧁","money":14000,"flag":"familie_biscotto","stats":{"happiness":12}},
+   "mid": {"text":"Zweiter Platz. Der Erste ist seit gestern verschwunden, aber damit hast du sicher nichts zu tun.","emoji":"🥈","money":2000,"stats":{"happiness":4}},
+   "bad": {"text":"In deinem Bett liegt am nächsten Morgen ein Lebkuchenpferdekopf.","emoji":"🐴","stats":{"happiness":-6}}
   }
  ],
  "scenes": [
@@ -286,6 +322,106 @@
       {"label":"Ihm durchs Fenster den Text vorsagen","check":{"stat":"smarts","min":45},"pass":5,"fail":-3,"reply":"Er wiederholt alles. Auch „Pause machen, dann seufzen“. Es wirkt trotzdem.","replyFail":"Du sagst aus Versehen den Namen deiner eigenen Flamme."},
       {"label":"Selbst zu Sabine rausgehen","chance":0.35,"pass":3,"fail":-4,"reply":"Sie wollte eigentlich nur ihren Schlüssel. Dann hört sie ihn schluchzen.","replyFail":"Sabine findet DICH nett. Ronny hat es gesehen."}
      ]
+    },
+    {
+     "id": "h1",
+     "group": "a",
+     "when": {"ctx":{"story":{"min":8,"max":8}}},
+     "text": "Videoanruf um 3:33 Uhr. {sprecher}, Hörner, Morgenmantel, Kaffeetasse mit „Bester Chef“. „Hallo? Hört man mich? Es geht um Ihre Seele.“",
+     "choices": [{"label":"„Sie sind noch auf stumm.“","score":3,"reply":"Er redet vier Minuten weiter. Du gewinnst Zeit und Respekt."},{"label":"„Welche? Ich habe mehrere.“","score":4,"reply":"Hektisches Tippen. „Das steht hier nicht.“"},{"label":"Auflegen","score":-3,"reply":"Er ruft über den Toaster zurück."}]
+    },
+    {
+     "id": "h2",
+     "group": "b",
+     "when": {"ctx":{"story":{"min":8,"max":8}}},
+     "text": "„Ich biete: ewige Jugend, Ruhm oder einen Parkplatz in der Innenstadt.“",
+     "choices": [{"label":"„Den Parkplatz.“","score":3,"reply":"„Da mussten selbst wir lange suchen.“"},{"label":"„Alle drei, oder ich rede mit Ihrer Vorgesetzten.“","check":{"stat":"smarts","min":50},"pass":5,"fail":-2,"reply":"Er wird blass. „Nicht nötig. Mama ist sehr beschäftigt.“","replyFail":"Sie ist schon in der Leitung. Sie ist schlimmer."},{"label":"Ewige Jugend, sofort","score":-2,"reply":"Du hast einen Pickel. Das Kleingedruckte."}]
+    },
+    {
+     "id": "h3",
+     "group": "c",
+     "when": {"ctx":{"story":{"min":8,"max":8}}},
+     "text": "Der Vertrag hat 666 Seiten und lädt sehr langsam. „Die meisten klicken einfach auf Zustimmen“, sagt {sprecher}.",
+     "choices": [{"label":"Alles lesen, laut","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"Auf Seite 402 steht noch „Hier Name einfügen“. Er errötet, was man kaum sieht.","replyFail":"Bei Seite 90 schlaft ihr beide ein."},{"label":"Alle Cookies ablehnen","score":4,"reply":"„Das hat noch nie jemand geschafft.“ In der Hölle geht ein Licht aus."},{"label":"Zustimmen","score":-4,"reply":"Konfetti. Kein gutes Zeichen."}]
+    },
+    {
+     "id": "h4",
+     "group": "d",
+     "when": {"ctx":{"story":{"min":8,"max":8}}},
+     "text": "„Letzte Hürde: Wir brauchen eine Unterschrift in Blut.“ Er hält die Kamera erwartungsvoll nah an sein Gesicht.",
+     "choices": [{"label":"Ketchup nehmen","score":4,"reply":"„Blutgruppe Tomate. Selten.“ Stempel drauf."},{"label":"Mit dem Namen deines Vermieters unterschreiben","score":5,"reply":"„Den haben wir schon zweimal.“ Trotzdem gültig."},{"label":"Echtes Blut","score":-2,"reply":"Drei Pflaster später fragt er, ob es auch als PDF geht."}]
+    },
+    {"id":"q1","group":"a","when":{"ctx":{"story":{"min":9,"max":9}}},"text":"Scheinwerfer, Applaus, ein Mann mit zu vielen Zähnen. „Willkommen! Erste Frage: Blau?“","choices":[{"label":"„Nur mittwochs.“","score":4,"reply":"„RICHTIG!“ Eine Kanone feuert Socken ins Publikum."},{"label":"„Was ist die Frage?“","score":-1,"reply":"„Das ist die Antwort auf Frage sieben! Leider sind wir bei eins.“"},{"label":"Den Buzzer aufessen","score":2,"reply":"Er ist aus Marzipan. Das wusste nur die Regie."}]},
+    {
+     "id": "q2",
+     "group": "b",
+     "when": {"ctx":{"story":{"min":9,"max":9}}},
+     "text": "„Sie dürfen jetzt jemanden anrufen oder jemanden ersetzen.“ Im Studio wird es dunkel.",
+     "choices": [{"label":"Den Moderator ersetzen","check":{"stat":"happiness","min":50},"pass":5,"fail":-1,"reply":"Er sitzt jetzt im Publikum und weint vor Freude. Zwanzig Jahre Urlaubssperre.","replyFail":"Der Ersatz ist sein Bruder. Noch mehr Zähne."},{"label":"Eine zufällige Nummer anrufen","score":3,"reply":"Eine Pizzeria in Bari. Sie weiß die Antwort. Auf alles."},{"label":"Deine Mutter anrufen","score":1,"reply":"Sie fragt zuerst, ob du genug isst. Applaus."}]
+    },
+    {
+     "id": "q3",
+     "group": "c",
+     "when": {"ctx":{"story":{"min":9,"max":9}}},
+     "text": "Drei Türen. Hinter einer ist ein Auto, hinter einer ein Alpaka, hinter der dritten hört man Schluchzen.",
+     "choices": [{"label":"Die mit dem Schluchzen","score":4,"reply":"Der Kandidat von letzter Woche. Ihr umarmt euch. Die Quote explodiert."},{"label":"Das Alpaka, bitte","score":3,"reply":"Es kommt heraus und fährt das Auto."},{"label":"Alle Türen aushängen und mitnehmen","check":{"stat":"fitness","min":50},"pass":5,"fail":-2,"reply":"Massive Eiche. Steht nirgends, dass man das nicht darf.","replyFail":"Eine Tür begräbt dich. Sie war aus Pappe. Es war trotzdem peinlich."}]
+    },
+    {
+     "id": "q4",
+     "group": "d",
+     "when": {"ctx":{"story":{"min":9,"max":9}}},
+     "text": "Finale. „Alles oder nichts. Sie müssen nur das Lied summen, an das ich gerade denke.“",
+     "choices": [{"label":"Das Lied der Müllabfuhr","score":4,"reply":"{sprecher} wird kreidebleich. „Seit wann … wissen Sie es?“"},{"label":"Schweigen, vier Minuten lang","score":3,"reply":"„John Cage! Unglaublich!“"},{"label":"Alles auf einmal summen","chance":0.5,"pass":5,"fail":-4,"reply":"Rein rechnerisch war es dabei.","replyFail":"Zwei Lampen platzen. Das Alpaka verlässt den Saal."}]
+    },
+    {
+     "id": "w1",
+     "group": "a",
+     "when": {"ctx":{"story":{"min":10,"max":10}}},
+     "text": "Du wachst auf und liegst neben dir. Du steckst im Körper des Postboten. Dein Körper gähnt: „Ich glaube, da ist etwas schiefgelaufen.“",
+     "choices": [{"label":"Zuerst die Post austragen","score":4,"reply":"Du kennst jetzt alle Hunde beim Namen. Und alle Geheimnisse der Straße."},{"label":"Dir selbst eine kleben","score":0,"reply":"Tut weh. Aber wem?"},{"label":"Den Körper vergleichen","score":2,"reply":"Der Postbote hat hervorragende Waden. Du bist kurz neidisch auf dich."}]
+    },
+    {
+     "id": "w2",
+     "group": "b",
+     "when": {"ctx":{"story":{"min":10,"max":10}}},
+     "text": "{sprecher} hat heute deine Termine. „Was muss ich bei deiner Arbeit sagen?“",
+     "choices": [{"label":"„Nicke und sag: Das nehmen wir mal mit.“","score":4,"reply":"Um elf Uhr bist du befördert. Dein Körper, jedenfalls."},{"label":"„Kündige. Mit Gesang.“","score":1,"reply":"Man hielt es für eine Mitarbeiterschulung."},{"label":"Per Kopfhörer alles vorsagen","check":{"stat":"smarts","min":50},"pass":4,"fail":-2,"reply":"Ihr seid ein hervorragendes Team, zu zweit in einem Lebenslauf.","replyFail":"Dein Körper wiederholt auch „Mist, der Hund!“."}]
+    },
+    {"id":"w3","group":"c","when":{"ctx":{"story":{"min":10,"max":10}}},"text":"Die Frau des Postboten kommt nach Hause. „Hallo, Bärchen!“","choices":[{"label":"„Hallo … andere Bärin.“","score":2,"reply":"Sie schaut lange. „Du hast noch nie mit Pause gesprochen.“"},{"label":"Alles erklären","score":3,"reply":"„Ach, schon wieder?“ Sie holt das Tauschformular aus der Schublade."},{"label":"Durchs Fenster","score":-2,"reply":"Diese Waden sind für das Fahrrad gemacht, nicht für Fenster."}]},
+    {
+     "id": "w4",
+     "group": "d",
+     "when": {"ctx":{"story":{"min":10,"max":10}}},
+     "text": "Mitternacht. Der Rücktausch geht nur, wenn ihr beide gleichzeitig dasselbe denkt.",
+     "choices": [{"label":"An Käse denken","score":4,"reply":"Es knallt. Es riecht nach Gouda."},{"label":"An gar nichts denken","check":{"stat":"happiness","min":50},"pass":5,"fail":-2,"reply":"Der Postbote kann das seit Jahren.","replyFail":"Ihr denkt beide „Nicht denken!“. Das zählt fast."},{"label":"Behalten wollen","score":-3,"reply":"Dein Körper schüttelt deinen Kopf."}]
+    },
+    {
+     "id": "m1",
+     "group": "a",
+     "when": {"ctx":{"story":{"min":11,"max":11}}},
+     "text": "Hinterzimmer, vier Herren in Nadelstreifen, vier Schürzen. {sprecher} legt dir ein Nudelholz hin. „Heute wird gebacken. Bis einer weint.“",
+     "choices": [{"label":"Mehl in die Luft werfen","score":4,"reply":"Eine weiße Wolke. Zwei Herren ziehen reflexartig, einer niest. Respekt."},{"label":"„Gluten?“","score":-3,"reply":"Totenstille. Jemand entsichert eine Spritztülle."},{"label":"Dem Don die Schürze binden","score":3,"reply":"Mit Schleife. Das hat seit seiner Mutter niemand gewagt."}]
+    },
+    {
+     "id": "m2",
+     "group": "b",
+     "when": {"ctx":{"story":{"min":11,"max":11}}},
+     "text": "Der Teig geht nicht auf. „Bei uns“, sagt {sprecher} leise, „geht am Ende immer alles auf.“",
+     "choices": [{"label":"Dem Teig drohen","score":4,"reply":"Er geht auf. Sofort."},{"label":"Heimlich fertigen Teig unterschieben","check":{"stat":"smarts","min":50},"pass":4,"fail":-5,"reply":"Perfekte Fingerarbeit. Niemand merkt es, außer Vito, und der nickt.","replyFail":"Der Kassenbon klebt am Teig."},{"label":"Singen, das beruhigt die Hefe","score":2,"reply":"Die vier Herren fallen ein. Dreistimmig, einer pfeift."}]
+    },
+    {
+     "id": "m3",
+     "group": "c",
+     "when": {"ctx":{"story":{"min":11,"max":11}}},
+     "text": "Der Rivale am Nebentisch, „Tiramisù-Toni“, salzt heimlich deinen Zuckerguss.",
+     "choices": [{"label":"„Gesalzenes Karamell. War so geplant.“","score":5,"reply":"Der Don schließt die Augen. „Modern.“"},{"label":"Tonis Löffelbiskuits befreien","score":3,"reply":"Sie liegen jetzt alle auf der Straße. Toni zählt sie. Es fehlt einer."},{"label":"Toni verpfeifen","score":-4,"reply":"Hier verpfeift niemand jemanden. Nicht mal beim Backen."}]
+    },
+    {
+     "id": "m4",
+     "group": "d",
+     "when": {"ctx":{"story":{"min":11,"max":11}}},
+     "text": "{sprecher} probiert. Er kaut lange. Er legt die Gabel hin. „Wer hat dir dieses Rezept gegeben?“",
+     "choices": [{"label":"„Ihre Großmutter.“","chance":0.55,"pass":6,"fail":-4,"reply":"Eine Träne läuft in die Sahne. „Nonna lebt.“","replyFail":"„Nonna konnte nicht backen.“"},{"label":"„Das kann ich Ihnen sagen, aber dann müsste ich Sie verköstigen.“","score":4,"reply":"Lange Pause. Dann lacht er, dann lachen alle, in der richtigen Reihenfolge."},{"label":"„Rückseite der Packung.“","score":0,"reply":"„Ehrlich. Dumm, aber ehrlich.“"}]
     }
    ]
   }

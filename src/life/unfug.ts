@@ -1,5 +1,5 @@
 /*
- * Völlig verrückte Gespräche (Szene "unfug"): sieben Geschichten mit je vier Fragen in content/de/unfug.json.
+ * Völlig verrückte Gespräche (Szene "unfug"): elf Geschichten mit je vier Fragen in content/de/unfug.json.
  * Ein Ereignis aus events-verrueckt.json startet sie: { "scene": { "kind": "unfug", "story": 3 } }.
  * Neue Geschichte: Eintrag in stories (n fortlaufend), vier Fragen mit when.ctx.story und den Gruppen a bis d.
  */

@@ -45,6 +45,10 @@ export interface SceneWhen {
   hasPartner?: boolean;
   /** Nur in diesen Ländern (Ländercode des Wohnorts). */
   countries?: string[];
+  /** 18+: Figur und Gegenüber volljährig, Schalter an (volljaehrig.ts). */
+  adult?: boolean;
+  /** Mindestens einer dieser Wesenszüge (wesen.ts). */
+  wesen?: string | string[];
 }
 
 export interface SceneChoiceDef {
@@ -132,6 +136,13 @@ function sceneSector(state: GameState, content: LifeContent, sc: SceneState | { 
   return j ? jobDef(content, j.id)?.sector ?? '' : '';
 }
 
+type SceneCheck = (state: GameState, value: unknown, personId?: string) => boolean;
+const whenChecks: Partial<Record<keyof SceneWhen, SceneCheck>> = {};
+/** Prüfung für einen Schlüssel in "when" aus einem anderen Modul. */
+export function registerSceneWhen(key: keyof SceneWhen, fn: SceneCheck) {
+  whenChecks[key] = fn;
+}
+
 function meets(state: GameState, content: LifeContent, sc: { ctx: Record<string, number | string> }, w: SceneWhen | undefined): boolean {
   if (!w) return true;
   const ch = state.character;
@@ -154,7 +165,8 @@ function meets(state: GameState, content: LifeContent, sc: { ctx: Record<string,
     if (r.min !== undefined && v < r.min) return false;
     if (r.max !== undefined && v > r.max) return false;
   }
-  return true;
+  const personId = typeof sc.ctx.personId === 'string' ? sc.ctx.personId : undefined;
+  return (['adult', 'wesen'] as const).every((k) => w[k] === undefined || !!whenChecks[k]?.(state, w[k], personId));
 }
 
 /** Erfolgschance einer Antwort mit Wertprobe oder Glück, sonst null. */
