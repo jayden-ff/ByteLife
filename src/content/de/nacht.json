@@ -1,0 +1,132 @@
+{
+ "scenes": [
+  {
+   "id": "nacht",
+   "kind": "nacht",
+   "title": "Eine wilde Nacht",
+   "emoji": "🌙",
+   "moods": ["🧊","🙄","🙂","😏","🔥"],
+   "flow": [["start"],["club"],["flirt"],["flirt"],["spaet"],["tuer"]],
+   "steps": [
+    {
+     "id": "n_outfit",
+     "group": "start",
+     "text": "Der Spiegel und du. Was ziehst du an?",
+     "choices": [
+      {"label":"Das Teil, das eigentlich zu eng ist","check":{"stat":"looks","min":50},"pass":4,"fail":-1,"reply":"Du kannst nicht atmen. Andere jetzt auch nicht mehr.","replyFail":"Beim Hinsetzen macht es ratsch. Du bleibst heute stehen."},
+      {"label":"Schwarz. Immer schwarz.","score":2,"reply":"Man hält dich für geheimnisvoll oder für die Technik."},
+      {"label":"Unterwäsche mit Glücksschweinen","chance":0.5,"pass":3,"fail":0,"reply":"Nur du weißt es. Noch. Es gibt dir Kraft.","replyFail":"Der Reißverschluss ist offen. Alle kennen die Schweine."}
+     ]
+    },
+    {
+     "id": "n_vorgluehen",
+     "group": "start",
+     "text": "Vorglühen in der Küche. Jemand hat einen Drink gemixt, der leuchtet.",
+     "choices": [{"label":"Runter damit","chance":0.55,"pass":3,"fail":-1,"reply":"Schmeckt nach Mango und schlechten Entscheidungen.","replyFail":"Du siehst kurz Farben, die es nicht gibt.","ctx":{"kater":2}},{"label":"Unauffällig in die Yuccapalme gießen","score":1,"reply":"Die Palme tanzt später am wildesten."},{"label":"Wasser. Und ein Käsebrot.","score":2,"reply":"Um drei Uhr wirst du der einzige Mensch mit Würde sein."}]
+    },
+    {
+     "id": "n_tuer_club",
+     "group": "club",
+     "text": "Der Türsteher mustert dich. „Heute nur mit Motto.“ Welches Motto, sagt er nicht.",
+     "choices": [
+      {"label":"Oberteil aus. Das ist das Motto.","check":{"stat":"fitness","min":55},"pass":5,"fail":-1,"reply":"Er hebt das Seil an und eine Augenbraue.","replyFail":"Er gibt dir seine Jacke. Aus Mitleid.","ctx":{"funken":1}},
+      {"label":"„Ich BIN das Motto.“","check":{"stat":"happiness","min":50},"pass":4,"fail":-1,"reply":"Hinter dir bildet sich eine Schlange von Leuten, die wie du sein wollen.","replyFail":"„Und das Motto ist zu Ende.“ Ihr nehmt den Hintereingang."},
+      {"label":"Ihm einen Fünfziger zustecken","score":2,"reply":"Das Motto war offenbar „Fünfzig“.","cost":50}
+     ]
+    },
+    {
+     "id": "n_tanz",
+     "group": "club",
+     "text": "Die Tanzfläche kocht. {name} tanzt genau in deine Richtung.",
+     "choices": [
+      {"label":"Ganz nah ran","check":{"stat":"fitness","min":45},"pass":4,"fail":-1,"reply":"Hüfte an Hüfte. Zwischen euch passt höchstens noch ein Kassenzettel.","replyFail":"Du trittst {name} auf den Fuß. Zweimal, im Takt.","ctx":{"funken":2}},
+      {"label":"Die Hebefigur","check":{"stat":"fitness","min":65},"pass":6,"fail":-3,"reply":"Der ganze Club hält die Luft an. {name} auch, da oben.","replyFail":"Ihr landet im DJ-Pult. Der Bass ist jetzt aus.","ctx":{"funken":2},"statsFail":{"health":-3}},
+      {"label":"Zwinkern und zur Bar","check":{"stat":"looks","min":50},"pass":3,"fail":0,"reply":"{name} folgt dir. Mission erfüllt.","replyFail":"{name} fragt, ob du etwas im Auge hast.","ctx":{"funken":1}}
+     ]
+    },
+    {
+     "id": "n_spruch",
+     "group": "flirt",
+     "text": "{name} lehnt sich zu dir: „Sag etwas, das ich noch nie gehört habe.“",
+     "choices": [
+      {"label":"„Meine Matratze hat Schulden bei meinem Rücken.“","chance":0.55,"pass":4,"fail":-1,"reply":"{name} verschluckt sich am Strohhalm. Volltreffer.","replyFail":"{name} denkt darüber nach. Zu lange.","ctx":{"funken":1}},
+      {"label":"„Ich kann mit der Zunge einen Knoten in einen Kirschstiel machen.“","check":{"stat":"smarts","min":45},"pass":5,"fail":-1,"reply":"Du beweist es. {name} bestellt eine ganze Schale Kirschen.","replyFail":"Du verschluckst den Stiel. Der Heimlich-Griff ist immerhin Körperkontakt.","ctx":{"funken":2}},
+      {"label":"Gar nichts sagen, nur schauen","check":{"stat":"looks","min":60},"pass":5,"fail":-2,"reply":"Irgendwo schmilzt ein Eiswürfel.","replyFail":"„Alles okay bei dir?“","ctx":{"funken":2}}
+     ]
+    },
+    {
+     "id": "n_wahrheit",
+     "group": "flirt",
+     "text": "„Wahrheit oder Pflicht?“, fragt {name} und dreht eine leere Flasche auf dem Tresen.",
+     "choices": [
+      {"label":"Pflicht","chance":0.6,"pass":5,"fail":-1,"reply":"„Küss mich.“ Einfachste Pflicht deines Lebens.","replyFail":"„Ruf deine Mutter an.“ Sie geht ran. Ihr redet 25 Minuten.","ctx":{"funken":2}},
+      {"label":"Wahrheit","score":2,"reply":"„Woran denkst du gerade?“ Du sagst es. {name} wird rot bis zu den Schultern.","ctx":{"funken":1}},
+      {"label":"„Weder noch. Tattoo.“","score":3,"reply":"Das Studio nebenan hat rund um die Uhr auf. Das sagt eigentlich alles.","cost":120,"ctx":{"funken":1,"tattoo":1}}
+     ]
+    },
+    {
+     "id": "n_ex",
+     "group": "flirt",
+     "text": "Deine alte Flamme betritt den Club, sieht euch und kommt direkt auf den Tisch zu.",
+     "choices": [
+      {"label":"{name} sehr demonstrativ küssen","chance":0.6,"pass":5,"fail":-3,"reply":"{name} macht begeistert mit. Etwas zu begeistert. Der Tisch wackelt.","replyFail":"{name} dreht im falschen Moment den Kopf. Du küsst ein Ohr.","ctx":{"funken":2}},
+      {"label":"Unter den Tisch tauchen","score":-1,"reply":"Unten sitzt schon jemand mit demselben Problem."},
+      {"label":"Einen Drink zu dritt vorschlagen","check":{"stat":"happiness","min":55},"pass":4,"fail":-2,"reply":"Es wird erstaunlich lustig. Und erstaunlich eng auf der Bank.","replyFail":"Die beiden verstehen sich blendend. Über dich.","ctx":{"funken":1}}
+     ]
+    },
+    {
+     "id": "n_strip",
+     "group": "spaet",
+     "text": "Zwei Uhr. In der Ecke läuft Strip-Poker. {name} mischt schon die Karten.",
+     "choices": [
+      {"label":"All in","check":{"stat":"smarts","min":55},"pass":5,"fail":1,"reply":"Du gewinnst drei Hemden, einen Gürtel und sehr viel Aufmerksamkeit.","replyFail":"Du sitzt mit einer Socke da und trägst sie mit Haltung.","ctx":{"funken":2},"ctxFail":{"funken":2}},
+      {"label":"Schummeln, damit du verlierst","chance":0.6,"pass":4,"fail":-1,"reply":"Vier Asse abgelegt. {name} durchschaut dich sofort und legt fünf ab.","replyFail":"Du gewinnst aus Versehen. Alle ziehen sich beleidigt wieder an.","ctx":{"funken":2}},
+      {"label":"Lieber Mau-Mau","score":0,"reply":"Um halb vier spielen alle Mau-Mau. In Unterwäsche, wegen der Heizung."}
+     ]
+    },
+    {
+     "id": "n_pool",
+     "group": "spaet",
+     "text": "Jemand kennt den Code zum Hoteldach. Dort ist ein Pool. Niemand hat Badesachen.",
+     "choices": [
+      {"label":"Genau deswegen. Rein.","check":{"stat":"happiness","min":45},"pass":5,"fail":0,"reply":"Warmes Wasser, kalte Luft, {name} zwei Armlängen entfernt. Dann eine.","replyFail":"Bewegungsmelder. Flutlicht. Eine japanische Reisegruppe applaudiert.","ctx":{"funken":2}},
+      {"label":"Nur die Füße","score":2,"reply":"{name} setzt sich daneben. Eure Zehen führen das bessere Gespräch.","ctx":{"funken":1}},
+      {"label":"Die Kleider der anderen verstecken","chance":0.5,"pass":3,"fail":-2,"reply":"Sechs Leute in Hotelvorhängen. Es sieht aus wie im alten Rom.","replyFail":"Du hast auch deine versteckt. Und vergessen, wo."}
+     ]
+    },
+    {
+     "id": "n_doener",
+     "group": "spaet",
+     "text": "Halb drei. Der Magen übernimmt das Kommando.",
+     "choices": [
+      {"label":"Einen Döner mit {name} teilen, von beiden Seiten","chance":0.65,"pass":4,"fail":-1,"reply":"In der Mitte trefft ihr euch. Mit Knoblauchsoße. Romantischer wird es nicht mehr.","replyFail":"{name} isst schneller. Viel schneller.","ctx":{"funken":1}},
+      {"label":"Allein nach Hause, mit extra scharf","score":0,"reply":"Die einzige Schärfe, auf die immer Verlass ist.","end":true,"ctx":{"heim":1}},
+      {"label":"Tequila zählt als Obst","chance":0.45,"pass":3,"fail":-3,"reply":"Salz vom Handgelenk, Limette von {name}s Lippen.","replyFail":"Du hältst eine Rede über Limetten. Auf einem Mülleimer.","ctx":{"kater":2,"funken":1},"ctxFail":{"kater":3}}
+     ]
+    },
+    {
+     "id": "n_zudir",
+     "group": "tuer",
+     "text": "Vier Uhr, Taxistand. „Zu dir oder zu mir?“, fragt {name}.",
+     "choices": [
+      {"label":"„Zu dir. Bei mir liegt die Steuererklärung im Bett.“","score":3,"reply":"{name} lacht und hält dir die Autotür auf.","ctx":{"funken":1}},
+      {"label":"„Zu mir. Ich habe extra gesaugt.“","check":{"stat":"happiness","min":45},"pass":4,"fail":0,"reply":"„Sag das nochmal, aber langsamer.“","replyFail":"Du hast nicht gesaugt. {name} klebt an deinem Flur fest.","ctx":{"funken":1}},
+      {"label":"„Zu mir nach Hause. Allein. Es war schön mit dir.“","score":1,"reply":"{name} nickt anerkennend. Stil hat, wer gehen kann.","end":true,"ctx":{"heim":1}}
+     ]
+    },
+    {
+     "id": "n_aufzug",
+     "group": "tuer",
+     "text": "Der Aufzug bleibt zwischen dem dritten und vierten Stock stecken. Nur ihr zwei.",
+     "choices": [{"label":"Den Notruf ignorieren","check":{"stat":"looks","min":50},"pass":5,"fail":0,"reply":"Die Scheiben beschlagen. Der Aufzug hat gar keine Scheiben.","replyFail":"{name} drückt den Notruf. Dreimal.","ctx":{"funken":2}},{"label":"Fahrstuhlmusik summen und zum Tanz bitten","score":4,"reply":"Ihr tanzt langsam, bis die Technik kommt. Sie wartet höflich.","ctx":{"funken":1}},{"label":"Panik","score":-3,"reply":"{name} hält dir eine Tüte hin und erzählt von der eigenen Scheidung."}]
+    }
+   ]
+  }
+ ],
+ "lines": {
+  "naehe": ["Ihr habt das Handy ausgemacht, das Licht auch. Die Nachbarn haben geklatscht.","Der Lattenrost hat aufgegeben. Ihr nicht.","„Nur kurz hinlegen“, sagt {name}. Vier Stunden später bestellt ihr Pizza, in eine Decke gewickelt.","Kerzen, Seide, ein Rauchmelder, der leider mitspielt. {name} lacht so laut, dass es wieder von vorn losgeht.","Der Montag beginnt mit zerzausten Haaren und einem Grinsen, das im Büro niemand erwähnt."],
+  "spiel": ["{name} trägt einen Bauhelm und sonst wenig Arbeitsschutz. Ihr nennt es Richtfest.","Das Rollenspiel: strenge Finanzbeamtin trifft Schwarzgeldkoffer. Es wird eine sehr gründliche Prüfung.","Augenbinde, Feder, Erdbeeren. Eine Erdbeere wird nie wieder gefunden.","Ihr probiert Seite 47 aus dem Ratgeber. Man braucht dafür eigentlich drei Knie.","Massageöl ist rutschiger als gedacht. {name} gleitet elegant vom Bett in die Zimmerpalme. Trotzdem fünf Sterne."],
+  "rueckfall": ["Ihr wolltet nur die Kiste mit den alten Sachen übergeben. Die Kiste steht noch im Flur.","{name} riecht noch genauso. Das war das Problem.","„Das zählt nicht, das ist Nostalgie“, sagt {name} um zwei Uhr nachts."],
+  "morgen": ["Sonne, fremde Bettwäsche, {name} mit zwei Kaffeetassen. Dein rechter Schuh ist nie wieder aufgetaucht.","Du wachst neben {name} auf. An der Lampe hängt Unterwäsche. Keinem von euch gehört sie.","Das Bett hat die Nacht nicht überlebt. {name} unterschreibt auf einem der Bretter.","{name} kennt jetzt dein Muttermal, deinen Lachanfall und deine WLAN-Passwortstrategie."]
+ }
+}

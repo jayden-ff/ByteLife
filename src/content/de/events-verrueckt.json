@@ -1,0 +1,304 @@
+{
+ "events": [
+  {
+   "id": "unfug_zukunft",
+   "title": "Ein bekanntes Gesicht",
+   "text": "Im Bus setzt sich jemand neben dich, der exakt deine Nase hat. Und deine Jacke. Nur älter.",
+   "emoji": "🌀",
+   "conditions": {"minAge":14,"maxAge":60,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "once": true,
+   "choices": [{"label":"Ansprechen","outcomes":[{"text":"„Endlich“, sagt die Person. „Ich warte seit drei Haltestellen.“","effects":{"scene":{"kind":"unfug","story":1}}}]},{"label":"Den Platz wechseln","outcomes":[{"text":"Die Person seufzt. „Ja. So war das.“"}]},{"label":"Ein Foto machen","outcomes":[{"text":"Auf dem Bild ist nur ein leerer Sitz. Und ein Daumen hoch.","effects":{"stats":{"happiness":2}}}]}]
+  },
+  {
+   "id": "unfug_toaster",
+   "title": "Kostenloser Infoabend",
+   "text": "Im Briefkasten liegt eine Einladung auf einer Scheibe Toast: „Er springt auch für dich. Heute, 20 Uhr, Kellereingang.“",
+   "emoji": "🍞",
+   "conditions": {"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "once": true,
+   "choices": [{"label":"Hingehen","outcomes":[{"text":"Es riecht nach Butter und Schicksal.","effects":{"scene":{"kind":"unfug","story":2}}}]},{"label":"Die Einladung essen","outcomes":[{"text":"Etwas trocken. Nachts hörst du ein leises „Bing“.","effects":{"stats":{"happiness":1}}}]},{"label":"Wegwerfen","outcomes":[{"text":"Am nächsten Morgen liegt sie wieder da. Getoastet."}]}]
+  },
+  {
+   "id": "unfug_killer",
+   "title": "Der Umschlag",
+   "text": "Du sitzt im Café, trägst zufällig einen schwarzen Rollkragen und liest zufällig die Zeitung verkehrt herum. Jemand nickt dir verschwörerisch zu.",
+   "emoji": "🕵️",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "once": true,
+   "choices": [{"label":"Zurücknicken","outcomes":[{"text":"Das hättest du vielleicht nicht tun sollen.","effects":{"scene":{"kind":"unfug","story":3}}}]},{"label":"Zahlen und gehen","outcomes":[{"text":"Draußen steht ein Wagen mit laufendem Motor und offener Tür. Du nimmst den Bus."}]},{"label":"Die Zeitung umdrehen","outcomes":[{"text":"Der Mann wird blass. Offenbar war das ein Zeichen.","effects":{"stats":{"happiness":2}}}]}]
+  },
+  {
+   "id": "unfug_ufo",
+   "title": "Licht über dem Feld",
+   "text": "Nachts um drei steht ein sehr helles Licht über dem Feld. Es blinkt höflich.",
+   "emoji": "🛸",
+   "conditions": {"minAge":12,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "once": true,
+   "choices": [{"label":"Hinlaufen","outcomes":[{"text":"Deine Füße verlassen den Boden. Einer der Hausschuhe nicht.","effects":{"scene":{"kind":"unfug","story":4}}}]},{"label":"Rollladen runter","outcomes":[{"text":"Am Morgen ist im Weizen ein Muster. Es sieht enttäuscht aus."}]},{"label":"Zurückblinken, mit der Taschenlampe","outcomes":[{"text":"Du hast ihnen versehentlich ein Rezept für Linsensuppe geschickt. Sie bedanken sich.","effects":{"stats":{"happiness":3}}}]}]
+  },
+  {
+   "id": "unfug_kater",
+   "title": "Besuch auf der Fensterbank",
+   "text": "Der Kater von nebenan starrt dich seit einer Stunde an. Jetzt räuspert er sich.",
+   "emoji": "🐈",
+   "conditions": {"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "once": true,
+   "choices": [{"label":"Zuhören","outcomes":[{"text":"Er setzt sich gerade hin. Das hier ist geschäftlich.","effects":{"scene":{"kind":"unfug","story":5}}}]},{"label":"Das Fenster schließen","outcomes":[{"text":"Er schreibt etwas an die Scheibe. Von innen betrachtet heißt es „FEIGLING“.","effects":{"stats":{"happiness":-1}}}]},{"label":"Weniger Käse vor dem Schlafen essen","outcomes":[{"text":"Der Kater schüttelt langsam den Kopf.","effects":{"stats":{"health":1}}}]}]
+  },
+  {
+   "id": "unfug_thron",
+   "title": "Post aus dem Königreich",
+   "text": "Ein Brief mit Wachssiegel. Darin Ziegenhaar und die Worte: „Es ist so weit.“",
+   "emoji": "👑",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "once": true,
+   "choices": [{"label":"Die Tür öffnen, es klingelt gerade","outcomes":[{"text":"Davor kniet jemand.","effects":{"scene":{"kind":"unfug","story":6}}}]},{"label":"Zurück an Absender","outcomes":[{"text":"Die Post ist ratlos. „Diese Insel gibt es nicht.“ Pause. „Offiziell.“"}]},{"label":"Ein Lösegeld für die Ziege vermuten","outcomes":[{"text":"Du rufst die Polizei. Man legt den Fall zu den anderen Ziegenfällen."}]}]
+  },
+  {
+   "id": "unfug_ronny",
+   "title": "Nur kurz zur Bank",
+   "text": "Du willst eine einzige Überweisung machen. Hinter dir betritt jemand mit Strumpfmaske und verquollenen Augen die Filiale.",
+   "emoji": "🏦",
+   "conditions": {"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "once": true,
+   "choices": [
+    {"label":"Auf den Boden legen","outcomes":[{"text":"Von hier unten sieht man, dass er weint.","effects":{"scene":{"kind":"unfug","story":7}}}]},
+    {"label":"Durch die Drehtür entkommen","outcomes":[{"chance":2,"text":"Eine Runde zu viel. Du stehst wieder drin. Dann klappt es doch."},{"text":"Du bist drin, draußen, drin, draußen. Alle klatschen im Takt.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"„Hinten anstellen!“","outcomes":[{"text":"Er stellt sich hinten an. Nach vierzig Minuten Wartezeit gibt er auf.","effects":{"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "irre_leiche",
+   "title": "Der Teppich",
+   "text": "{name} steht nachts mit einem aufgerollten, sehr schweren Teppich vor deiner Tür. „Frag nicht. Hast du eine Schaufel?“",
+   "emoji": "🧶",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "subject": {"role":"freund","minAge":18,"minBond":45},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Die Schaufel holen","outcomes":[{"chance":2,"text":"Ihr grabt bis vier. Dann rollt {name} den Teppich aus: Es ist die Standuhr der Schwiegermutter.","effects":{"bond":18,"stats":{"happiness":5}}},{"text":"Es war wirklich nur ein Teppich. {name} hasst ihn einfach sehr.","effects":{"bond":15,"stats":{"fitness":2}}}]},
+    {"label":"Die Polizei rufen","outcomes":[{"text":"Die Spurensicherung untersucht drei Stunden lang eine Standuhr. {name} redet nicht mehr mit dir.","effects":{"bond":-35}}]},
+    {"label":"„Falsche Adresse“ flüstern","outcomes":[{"text":"„Ich SEHE dich doch.“ Du machst trotzdem das Licht aus.","effects":{"bond":-10}}]}
+   ]
+  },
+  {
+   "id": "irre_doppelleben",
+   "title": "Dein Doppelgänger",
+   "text": "Fremde grüßen dich als „Dr. Schnabel“. Du hast angeblich nächste Woche eine Operation. Als Chirurg{g:in|}.",
+   "emoji": "🥸",
+   "conditions": {"minAge":25,"flagsNone":["inHaft"]},
+   "weight": 1.8,
+   "once": true,
+   "choices": [
+    {"label":"Mitspielen und kostenlos in der Kantine essen","outcomes":[{"chance":2,"text":"Drei Wochen Gratis-Lasagne und zwei Heiratsanträge. Dann kündigst du würdevoll.","effects":{"stats":{"happiness":7,"health":1}}},{"text":"Man schiebt dich in den OP. Du fällst sofort in Ohnmacht und wirst als Patient{g:in|} weiterbehandelt.","effects":{"stats":{"health":-4},"investigate":{"crime":"falscher_arzt","evidence":25}}}]},
+    {"label":"Dr. Schnabel suchen","outcomes":[{"text":"Ihr trefft euch. Es ist wie ein Spiegel, der besser verdient. Ihr tauscht einmal im Jahr die Rollen.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Alles richtigstellen","outcomes":[{"text":"Niemand glaubt dir. „Typisch Dr. Schnabel, so bescheiden.“","effects":{"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "irre_lama",
+   "title": "Das Lama",
+   "text": "In deinem Flur steht ein Lama. Es trägt eine Krawatte. An der Krawatte hängt ein Zettel: „Montag abholbereit.“",
+   "emoji": "🦙",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Bis Montag durchhalten","outcomes":[{"text":"Am Montag kommt ein Mann mit Hut, nimmt das Lama, gibt dir einen Umschlag und salutiert.","effects":{"moneyLocal":1200,"stats":{"happiness":4}}}]},
+    {"label":"Das Lama behalten","outcomes":[{"text":"Es heißt jetzt Jürgen. Am Montag klingelt es sehr lange. Ihr seid beide ganz still.","effects":{"stats":{"happiness":8},"moneyLocal":-600}}]},
+    {"conditions":{"hasJob":true},"label":"Mit ins Büro nehmen","outcomes":[{"text":"Es hält eine bessere Präsentation als du und wird zu zwei weiteren Meetings eingeladen.","effects":{"jobPerformance":6,"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "irre_beerdigung",
+   "title": "Falsche Beerdigung",
+   "text": "Du sitzt seit zwanzig Minuten in der Kapelle, als dir klar wird: Du kennst hier niemanden. Auch nicht den im Sarg. Da ruft man dich nach vorn.",
+   "emoji": "⚰️",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Eine Rede halten","outcomes":[{"chance":2,"text":"„Er war … da.“ Kein Auge bleibt trocken. Die Witwe schenkt dir seine Uhr.","effects":{"moneyLocal":900,"stats":{"happiness":5}}},{"text":"Du nennst ihn Günther. Er hieß Beate.","effects":{"stats":{"happiness":-6}}}]},
+    {"label":"Einen Weinkrampf vortäuschen und rausrennen","outcomes":[{"text":"Alle fragen sich ab jetzt, wer du für ihn warst. Es gibt Gerüchte.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Ein Lied vorschlagen","outcomes":[{"text":"Vierzig Trauergäste singen „Atemlos“. Der Pfarrer kennt die Choreografie.","effects":{"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "irre_wette",
+   "title": "Die Wette",
+   "text": "„Ich wette, du traust dich nicht, als Hummer verkleidet durch die Stadt zu laufen“, sagt {name}. Das Kostüm liegt schon bereit. Verdächtig passend.",
+   "emoji": "🦞",
+   "conditions": {"minAge":14,"maxAge":70,"flagsNone":["inHaft"]},
+   "subject": {"role":"freund","minBond":35},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Scheren an, los","outcomes":[{"chance":2,"text":"Drei Restaurants fliehen. Eine Touristengruppe folgt dir bis zum Hafen.","effects":{"moneyLocal":200,"bond":10,"stats":{"happiness":8}}},{"text":"Du triffst deinen Zahnarzt, deine Ex und einen echten Hummer. Alle drei schauen weg.","effects":{"bond":10,"stats":{"happiness":-2}}}]},
+    {"label":"Nur, wenn {name} als Zitrone mitkommt","outcomes":[{"text":"Ihr werdet zum Paar des Jahres im Fischmagazin.","effects":{"bond":16,"stats":{"happiness":9}}}]},
+    {"label":"Kneifen","outcomes":[{"text":"{name} nennt dich ab jetzt „Krabbencocktail“.","effects":{"bond":-4,"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "irre_hellseherin",
+   "title": "Madame Zitrone",
+   "text": "Auf dem Jahrmarkt schaut eine Wahrsagerin in deine Hand und schreit. Dann lächelt sie: „Ach so, das ist Ketchup.“",
+   "emoji": "🔮",
+   "conditions": {"minAge":14,"flagsNone":["inHaft"]},
+   "weight": 1.8,
+   "once": true,
+   "choices": [
+    {"label":"Die volle Vorhersage kaufen","outcomes":[{"chance":2,"text":"„Hüten Sie sich vor einem Mann mit zwei linken Schuhen.“ Er steht vor dem Zelt.","effects":{"moneyLocal":-40,"stats":{"happiness":3}}},{"text":"Sie sagt dir eine Aktie voraus. Sie stimmt. Sie hatte einen Tipp vom Schwager.","effects":{"moneyLocal":1500,"stats":{"happiness":5}}}]},
+    {"label":"Ihr die Zukunft vorhersagen","outcomes":[{"text":"„Sie werden gleich sagen: Unverschämtheit.“ Sie sagt es. Sie stellt dich ein, für Samstage.","effects":{"moneyLocal":300,"stats":{"happiness":5}}}]},
+    {"label":"Dir die Hände waschen","outcomes":[{"text":"Deine Lebenslinie geht mit ab. Es war wohl auch Ketchup.","effects":{"stats":{"health":1}}}]}
+   ]
+  },
+  {
+   "id": "irre_nachbar_bunker",
+   "title": "Der Keller nebenan",
+   "text": "Dein Nachbar baut seit Jahren nachts etwas im Keller. Heute lädt er dich ein, es anzusehen. „Es ist fertig.“",
+   "emoji": "🔦",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Runtergehen","outcomes":[{"chance":2,"text":"Eine Modellstadt. Mit deinem Haus. Mit dir, wie du gerade die Treppe runtergehst.","effects":{"stats":{"happiness":-3,"smarts":2}}},{"text":"Eine funktionierende Achterbahn. Sie endet in deinem Keller.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"„Ich muss noch … die Dusche füttern.“","outcomes":[{"text":"Er nickt verständnisvoll. Das macht es schlimmer.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Anonym das Amt informieren","outcomes":[{"text":"Das Amt kommt, sieht es und bestellt auch eins.","effects":{"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "krimi_koffer",
+   "title": "Der falsche Koffer",
+   "text": "Am Gepäckband hast du den falschen Koffer erwischt. Darin: Geldbündel, ein Reisepass mit Schnurrbart und ein einzelner Rollschuh.",
+   "emoji": "🧳",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Behalten und den Kontinent wechseln, gefühlt","outcomes":[{"chance":2,"text":"Zwei Jahre schläfst du mit einem Auge offen. Es war es wert.","effects":{"moneyLocal":28000,"underworld":6,"heat":12}},{"text":"Drei Männer in Trainingsanzügen möchten den Rollschuh zurück. Und das Geld. Und eine Entschuldigung.","effects":{"stats":{"health":-10,"happiness":-6},"underworld":3}}]},
+    {"label":"Zum Fundbüro","outcomes":[{"text":"Der Beamte zählt sehr langsam. Finderlohn und ein Händedruck.","effects":{"moneyLocal":1400,"stats":{"happiness":4}}}]},
+    {"label":"Nur den Rollschuh behalten","outcomes":[{"text":"Eine Woche später klingelt jemand, der den zweiten hat. Ihr tanzt. Man bietet dir einen Job an.","effects":{"underworld":10,"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "krimi_oma",
+   "title": "Oma Ingeborgs Bande",
+   "text": "Der Strickkreis im Gemeindehaus ist eine Tarnung. „Setz dich, Schätzchen“, sagt Ingeborg, 81. „Wir brauchen jemanden mit guten Knien.“",
+   "emoji": "🧶",
+   "conditions": {"minAge":18,"maxAge":65,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Fluchtrollator fahren","outcomes":[{"chance":2,"text":"Vier Juweliere, null Verdacht. Niemand kontrolliert Omas. Du bekommst deinen Anteil und Socken.","effects":{"moneyLocal":16000,"underworld":14,"heat":8,"setFlags":["omabande"],"followUp":{"event":"krimi_oma2","inYears":[2,4]}}},{"text":"Ingeborg bleibt für ein Stück Torte stehen. Ihr werdet alle gefilmt.","effects":{"underworld":8,"investigate":{"crime":"juwelier","evidence":[30,50]}}}]},
+    {"label":"Nur stricken","outcomes":[{"text":"Du lernst das Zopfmuster und drei Wege, ein Schloss zu öffnen.","effects":{"underworld":5,"stats":{"smarts":2,"happiness":2}}}]},
+    {"label":"Die Polizei rufen","outcomes":[{"text":"Der Kommissar ist Ingeborgs Enkel. Er bittet dich, das Sudoku nicht zu stören.","effects":{"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "krimi_oma2",
+   "title": "Ingeborgs letzter Coup",
+   "text": "Ingeborg ruft an: „Einer geht noch.“ Das Ziel ist die Pudding-Weltmeisterschaft. Der Pokal ist aus echtem Gold.",
+   "emoji": "🍮",
+   "conditions": {"flagsAll":["omabande"],"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Dabei","outcomes":[{"chance":3,"text":"Ihr schmuggelt den Pokal im Vanillepudding raus. Ingeborg zieht nach Teneriffa und schickt jedes Jahr Socken.","effects":{"moneyLocal":32000,"underworld":12,"clearFlags":["omabande"],"stats":{"happiness":8}}},{"text":"Ihr gewinnt versehentlich den Wettbewerb. Den Pokal bekommt ihr offiziell. Mit Foto. Und Fingerabdrücken.","effects":{"moneyLocal":9000,"clearFlags":["omabande"],"investigate":{"crime":"juwelier","evidence":40}}}]},
+    {"label":"Sie zum Aufhören überreden","outcomes":[{"text":"„Na gut.“ Sie vermacht dir den Dietrich ihrer Mutter.","effects":{"underworld":6,"clearFlags":["omabande"],"stats":{"happiness":4}}}]},
+    {"label":"Die Beute von damals zurückgeben","outcomes":[{"text":"Die Juweliere sind gerührt. Ingeborg ist empört.","effects":{"moneyLocal":-6000,"clearFlags":["omabande"],"closeCases":true,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "krimi_papagei",
+   "title": "Der Zeuge",
+   "text": "Bei deinem letzten Ding war ein Papagei im Raum. Jetzt sitzt er im Lokalfernsehen und sagt deinen Namen.",
+   "emoji": "🦜",
+   "conditions": {"minAge":18,"underworld":{"min":8},"flagsNone":["inHaft"]},
+   "weight": 2.2,
+   "once": true,
+   "choices": [
+    {"label":"Ihm einen anderen Namen beibringen","outcomes":[{"chance":2,"text":"Drei Nächte Kekse und Geduld. Jetzt beschuldigt er den Bürgermeister.","effects":{"heat":-15,"underworld":5,"stats":{"happiness":5}}},{"text":"Er sagt jetzt deinen Namen UND deine Adresse.","effects":{"heat":20}}]},
+    {"label":"Den Papagei entführen","outcomes":[{"text":"Er wohnt jetzt bei dir und kommentiert alles. „Schon wieder Nudeln?“","effects":{"heat":6,"underworld":4,"stats":{"happiness":4}}}]},
+    {"label":"Alles auf den Papagei schieben","outcomes":[{"text":"Vor Gericht verstrickt er sich in Widersprüche.","effects":{"evidence":-20,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "krimi_therapie",
+   "title": "Gruppentherapie für Verbrecher",
+   "text": "Dein Hehler hat ein Seminar gebucht: „Raub und Achtsamkeit“. Acht harte Kerle sitzen im Kreis und halten sich an den Händen.",
+   "emoji": "🧘",
+   "conditions": {"minAge":20,"underworld":{"min":12},"flagsNone":["inHaft"]},
+   "weight": 2.2,
+   "once": true,
+   "choices": [
+    {"label":"Dich öffnen","outcomes":[{"text":"„Ich wollte immer nur gesehen werden. Aber nicht von Kameras.“ Alle weinen. Dein Ruf steigt, irgendwie.","effects":{"underworld":8,"stats":{"happiness":9}}}]},
+    {"label":"Allen beim Atmen die Brieftaschen klauen","outcomes":[{"text":"Acht Brieftaschen. Sieben davon waren schon geklaut.","effects":{"moneyLocal":2600,"underworld":6}},{"text":"Der Kursleiter hat dir dabei deine geklaut. Er ist der Beste von allen.","effects":{"moneyLocal":-400,"stats":{"smarts":2}}}]},
+    {"label":"Gehen","outcomes":[{"text":"„Vermeidungsverhalten“, notiert der Kursleiter.","effects":{"underworld":-2}}]}
+   ]
+  },
+  {
+   "id": "krimi_polizist_fan",
+   "title": "Kommissar Klett gibt nicht auf",
+   "text": "Seit Jahren jagt dich derselbe Kommissar. Heute steht er mit Blumen vor der Tür. „Ich gehe in Rente. Es war mir eine Ehre.“",
+   "emoji": "💐",
+   "conditions": {"minAge":30,"underworld":{"min":25},"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Ihn auf einen Tee hereinbitten","outcomes":[{"chance":2,"text":"Ihr geht jeden Fall noch einmal durch. Er hat bei allen recht. Er schreibt nichts auf.","effects":{"heat":-25,"evidence":-15,"stats":{"happiness":8}}},{"text":"Er geht aufs Klo. Das Klo ist im Tresorraum. Rente verschoben.","effects":{"heat":15,"evidence":15}}]},
+    {"label":"Ihm eine Uhr schenken","outcomes":[{"text":"Er dreht sie um. „Das ist MEINE Uhr.“ Ihr lacht. Er etwas kürzer.","effects":{"heat":-8,"stats":{"happiness":4}}}]},
+    {"label":"Aus dem Fenster fliehen, aus Gewohnheit","outcomes":[{"text":"Er ruft dir gerührt hinterher: „So kenne ich dich!“","effects":{"stats":{"happiness":5,"fitness":2}}}]}
+   ]
+  },
+  {
+   "id": "irre_statue",
+   "title": "Das Kunstwerk",
+   "text": "Du lehnst dich im Museum an die Wand. Jemand fotografiert dich. Dann stellt jemand ein Schild auf: „Müdigkeit, 2 Mio.“",
+   "emoji": "🖼️",
+   "conditions": {"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 1.8,
+   "once": true,
+   "choices": [
+    {"label":"Stillhalten","outcomes":[{"chance":2,"text":"Nach sechs Stunden kauft dich ein Sammler. Du darfst abends nach Hause.","effects":{"moneyLocal":5000,"stats":{"happiness":5},"fame":4}},{"text":"Eine Schulklasse malt dich ab. Dein Kinn kommt schlecht weg.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Laut gähnen","outcomes":[{"text":"Standing Ovations. „Sie hat sich BEWEGT!“ Die Kritik spricht von einer Zäsur.","effects":{"stats":{"happiness":6},"fame":3}}]},
+    {"label":"Etwas Abstand zu einem Feuerlöscher einnehmen","outcomes":[{"text":"Der Feuerlöscher kostet jetzt drei Millionen.","effects":{"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "irre_hochzeit",
+   "title": "„Hat jemand etwas dagegen?“",
+   "text": "Du bist auf der Hochzeit einer Arbeitsbekanntschaft. Bei „Wer etwas dagegen hat, möge sprechen“ musst du furchtbar husten. Alle drehen sich um.",
+   "emoji": "💒",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"„Ja. Ich.“","outcomes":[{"text":"Die Braut ruft: „ENDLICH!“ und rennt mit dem Cellisten davon. Du bekommst Dankeskarten von beiden Familien.","effects":{"stats":{"happiness":8}}},{"text":"Es wird sehr, sehr still. Dann fliegt die erste Schwarzwälder Kirschtorte.","effects":{"stats":{"happiness":-3,"looks":-1}}}]},
+    {"label":"Weiterhusten, bis es natürlich wirkt","outcomes":[{"text":"Sieben Minuten. Ein Arzt eilt herbei. Er ist auch dagegen.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Anfangen zu klatschen","outcomes":[{"text":"Alle klatschen mit. Der Standesbeamte überspringt aus Versehen drei Seiten.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "irre_ki_toilette",
+   "title": "Die smarte Toilette",
+   "text": "Deine neue Toilette hat ein Update bekommen. „Guten Morgen“, sagt sie. „Wir müssen über gestern Abend reden.“",
+   "emoji": "🚽",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Ernährungstipps annehmen","outcomes":[{"text":"Sie lobt deine Ballaststoffe. Es ist das schönste Lob seit Jahren.","effects":{"stats":{"health":5,"happiness":3}}}]},
+    {"label":"Auf Werkseinstellung zurücksetzen","outcomes":[{"text":"Sie erkennt dich nicht mehr. Es ist auch ein bisschen traurig.","effects":{"stats":{"happiness":1}}},{"text":"Sie spricht jetzt nur noch Finnisch und spült, wenn sie beleidigt ist.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Ihr dein Herz ausschütten","outcomes":[{"text":"Zwei Stunden. Dann empfiehlt sie dir einen Menschen, der so etwas beruflich macht.","effects":{"stats":{"happiness":7}}}]}
+   ]
+  }
+ ]
+}

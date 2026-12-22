@@ -22,7 +22,7 @@ import { tr } from '../i18n';
  *   dem bisherigen Sofortergebnis, damit die Balance gleich bleibt. Gute Antworten heben sie deutlich.
  */
 
-export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch' | 'verhoer' | 'anhoerung' | 'debate' | 'presse' | 'klage';
+export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch' | 'verhoer' | 'anhoerung' | 'debate' | 'presse' | 'klage' | 'coup' | 'nacht' | 'unfug';
 
 type Range = { min?: number; max?: number };
 
@@ -500,7 +500,7 @@ export function sceneView(state: GameState, content: LifeContent): SceneView | n
   const mood = moods[Math.min(moods.length - 1, Math.floor(perf * moods.length))];
   return {
     kind: sc.kind,
-    title: def.title,
+    title: String(sc.ctx.sceneTitle ?? def.title),
     emoji: def.emoji,
     mood,
     speaker: String(sc.ctx.speaker ?? ''),

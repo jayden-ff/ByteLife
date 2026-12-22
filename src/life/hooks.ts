@@ -134,6 +134,16 @@ export function ownCareer(jobId: string | undefined): OwnCareer | undefined {
   return jobId ? ownCareers.get(jobId) : undefined;
 }
 
+type IncomeFn = (state: GameState, rng: Rng, age: number) => number;
+const incomeFns: IncomeFn[] = [];
+/** Weiteres Bruttoeinkommen des Jahres, wird wie Lohn versteuert (z. B. Samtly). */
+export function registerIncome(fn: IncomeFn) {
+  incomeFns.push(fn);
+}
+export function extraIncome(state: GameState, rng: Rng, age: number): number {
+  return incomeFns.reduce((sum, fn) => sum + fn(state, rng, age), 0);
+}
+
 type YearHook = (state: GameState, content: LifeContent, rng: Rng, age: number) => void;
 const yearHooks: YearHook[] = [];
 /** Zusätzlicher Jahreslauf nach den Hobbys (z. B. Jugendsport, Wehrpflicht). age = neues Lebensjahr. */

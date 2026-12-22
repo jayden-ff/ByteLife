@@ -1,0 +1,160 @@
+{
+ "targets": [
+  {"id":"spielbank","emoji":"🎰","name":"Spielbank am Kurpark","desc":"Alte Tresortür, neue Kameras, sehr müde Croupiers.","loot":[60000,160000],"base":0.5,"minRep":8,"severity":4,"win":"Um 4:12 Uhr rollt ihr vom Hof. Der Portier wünscht euch noch eine gute Nacht."},
+  {"id":"museum","emoji":"👑","name":"Kronjuwelen im Stadtmuseum","desc":"Eine Krone, zwei Wärter, ein Lichtschrankenlabyrinth.","loot":[120000,320000],"base":0.42,"minRep":25,"severity":4,"win":"Die Krone liegt im Kinderwagen unter einer Decke. Eine Passantin sagt: „Wie der Vater.“"},
+  {"id":"kreuzfahrt","emoji":"🛳️","name":"Tresor der Kreuzfahrt-Königin","desc":"Schwimmender Palast, zwölf Buffets, ein Fluchtweg: Wasser.","loot":[250000,600000],"base":0.36,"minRep":45,"severity":5,"win":"Ihr verlasst das Schiff im aufblasbaren Flamingo. Die Kapelle spielt noch."},
+  {"id":"zentralbank","emoji":"🏦","name":"Goldlager der Zentralbank","desc":"Hat noch nie jemand geschafft. Behaupten die.","loot":[600000,1400000],"base":0.28,"minRep":70,"severity":5,"win":"Vier Barren pro Person und ein Rückenleiden fürs Leben. Die Zentralbank spricht von einer „Inventurdifferenz“."}
+ ],
+ "scenes": [
+  {
+   "id": "coup",
+   "kind": "coup",
+   "title": "Der Coup",
+   "emoji": "💰",
+   "moods": ["🚨","😰","😬","😏","😎"],
+   "flow": [["crew"],["plan"],["rein"],["panne"],["panne"],["tresor"],["flucht"]],
+   "steps": [
+    {
+     "id": "c_crew",
+     "group": "crew",
+     "text": "Drei Leute haben sich auf deine Anzeige „Nachtarbeit, gute Bezahlung“ gemeldet. Wen nimmst du mit?",
+     "choices": [{"label":"Eine Schlangenfrau vom Zirkus","score":3,"reply":"Sie steigt aus deinem Handgepäck und fragt nach Gleitzeit."},{"label":"Einen Hacker, der noch bei Mutti wohnt","check":{"stat":"smarts","min":50},"pass":4,"fail":0,"reply":"Er knackt das Alarmsystem, während Mutti Schnittchen reicht.","replyFail":"Er knackt sofort eine Tüte Chips. Mehr nicht."},{"label":"Rüdiger. Rüdiger ist einfach groß.","score":1,"reply":"Rüdiger füllt den Lieferwagen und die Stille."}]
+    },
+    {
+     "id": "c_crew2",
+     "group": "crew",
+     "text": "Am Treffpunkt steht jemand zu viel. „Ich bin der Neue“, sagt ein Mann mit Kabel im Ohr.",
+     "choices": [
+      {"label":"Ihm den falschen Plan geben","check":{"stat":"smarts","min":48},"pass":4,"fail":-2,"reply":"Die halbe Polizei der Stadt umstellt gerade eine Eisdiele.","replyFail":"Er liest ihn laut in sein Handgelenk vor. Es war der richtige.","ctxFail":{"laerm":2}},
+      {"label":"Umarmen und dabei das Kabel ziehen","check":{"stat":"happiness","min":50},"pass":3,"fail":-1,"reply":"Er weint kurz. Niemand umarmt ihn auf dem Revier.","replyFail":"Er umarmt zurück, sehr lang, mit Abtasten."},
+      {"label":"Ihn fahren lassen","score":-1,"reply":"Er blinkt bei jedem Spurwechsel. Verdächtiger geht es kaum."}
+     ]
+    },
+    {
+     "id": "c_plan",
+     "group": "plan",
+     "text": "Das Ziel: {firma}. Wie kommt ihr rein?",
+     "choices": [
+      {"label":"Als Reinigungskräfte. Niemand sieht Putzleute an.","score":3,"reply":"Man drückt euch Eimer in die Hand und den Generalschlüssel."},
+      {"label":"Im Bauch eines riesigen Holzpferds","chance":0.4,"pass":5,"fail":-3,"reply":"Sie rollen es wirklich rein. Es hat seit 3000 Jahren niemand dazugelernt.","replyFail":"Das Pferd passt nicht durch die Tür. Ihr sitzt vier Stunden drin."},
+      {"label":"Tunnel graben","check":{"stat":"fitness","min":55},"pass":4,"fail":-2,"reply":"Ihr kommt genau unter dem Tresor heraus. Und um zehn Kilo leichter.","replyFail":"Ihr kommt in der Sauna des Nachbarhauses heraus. Man bietet euch Aufguss an.","cost":800},
+      {"label":"Einfach fragen","chance":0.25,"pass":6,"fail":-2,"reply":"„Klar, kommen Sie rein.“ Rüdiger bekreuzigt sich.","replyFail":"„Nein.“ Verständlich.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "c_plan2",
+     "group": "plan",
+     "text": "Die Crew will Decknamen. Alle wollen „Schwarzer Panther“ heißen.",
+     "choices": [{"label":"Käsesorten verteilen","score":3,"reply":"„Gouda an Camembert, ich rieche Ärger.“ Es funktioniert erstaunlich gut."},{"label":"Alle heißen Schwarzer Panther","chance":0.35,"pass":4,"fail":-2,"reply":"Selbst der abhörende Polizist gibt nach zehn Minuten auf.","replyFail":"„Panther, links!“ Alle gehen links. Auch die Leiter.","ctxFail":{"laerm":1}},{"label":"Echte Namen, wir sind doch erwachsen","score":-3,"reply":"Rüdiger stellt sich dem Wachmann vor. Mit Nachnamen.","ctx":{"laerm":2}}]
+    },
+    {
+     "id": "c_wache",
+     "group": "rein",
+     "text": "Ein Wachmann leuchtet dir ins Gesicht: „Was machen Sie denn hier?“",
+     "choices": [
+      {"label":"„Kontrolle. Sie sind durchgefallen.“","check":{"stat":"smarts","min":55},"pass":5,"fail":-2,"reply":"Er entschuldigt sich und trägt dir die Tasche.","replyFail":"Er will den Ausweis sehen. Du zeigst deine Bibliothekskarte.","ctxFail":{"laerm":1}},
+      {"label":"Schaufensterpuppe spielen","check":{"stat":"fitness","min":50},"pass":4,"fail":-1,"reply":"Er richtet dir sogar noch den Kragen.","replyFail":"Er hängt dir ein Preisschild um. 19,99. Das tut weh."},
+      {"label":"Ihn leidenschaftlich küssen","check":{"stat":"looks","min":60},"pass":5,"fail":-3,"reply":"Er heißt Detlef, ist frisch geschieden und hat plötzlich Feierabend.","replyFail":"Er ruft Verstärkung. Und seine Frau.","ctxFail":{"laerm":2}},
+      {"label":"Weglaufen, im Kreis","score":-1,"reply":"Nach sechs Runden setzt er sich hin und schläft ein.","ctx":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "c_laser",
+     "group": "rein",
+     "text": "Vor euch: ein Flur voller Laserstrahlen.",
+     "choices": [
+      {"label":"Hindurchtanzen","check":{"stat":"fitness","min":55},"pass":5,"fail":-2,"reply":"Limbo, Spagat, Rolle. Die Crew vergibt Noten. Viermal die Zehn.","replyFail":"Beim Spagat reißt die Hose. Die Laser hätten nichts gemerkt, dein Schrei schon.","ctxFail":{"laerm":2}},
+      {"label":"Eine Katze vorschicken","chance":0.5,"pass":4,"fail":-1,"reply":"Sie spaziert durch und setzt sich auf den Ausschalter.","replyFail":"Sie setzt sich mitten rein und putzt sich. Zwanzig Minuten."},
+      {"label":"Den Stecker suchen","check":{"stat":"smarts","min":45},"pass":4,"fail":0,"reply":"Hinter der Zimmerpflanze. Es ist immer hinter der Zimmerpflanze.","replyFail":"Du hast den Kühlschrank im Pausenraum ausgesteckt."}
+     ]
+    },
+    {
+     "id": "c_hund",
+     "group": "panne",
+     "text": "Ein Wachhund. Achtzig Kilo, kein Humor.",
+     "choices": [
+      {"label":"Leberwurst werfen","score":3,"reply":"Er frisst sie, dann deinen Handschuh, dann mag er dich.","cost":10},
+      {"label":"Zurückknurren","check":{"stat":"happiness","min":55},"pass":4,"fail":-2,"reply":"Ihr führt ein langes Gespräch. Er hatte eine schwere Kindheit.","replyFail":"Du hast offenbar etwas über seine Mutter gesagt.","statsFail":{"health":-4}},
+      {"label":"Den Hund mitnehmen","chance":0.6,"pass":3,"fail":-1,"reply":"Er bekommt den Decknamen Tilsiter und einen vollen Anteil.","replyFail":"Er nimmt euch mit. Zum Pförtner.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "c_niesen",
+     "group": "panne",
+     "text": "Absolute Stille. Dein Komplize bekommt Schluckauf.",
+     "choices": [
+      {"label":"Ihn erschrecken","chance":0.5,"pass":3,"fail":-3,"reply":"„Deine Ex ist hier.“ Schluckauf weg, Farbe im Gesicht auch.","replyFail":"Er schreit. Der Schluckauf auch.","ctxFail":{"laerm":2}},
+      {"label":"Im Takt des Schluckaufs arbeiten","check":{"stat":"smarts","min":45},"pass":4,"fail":-1,"reply":"Hick, bohr. Hick, bohr. Ihr seid eine Maschine.","replyFail":"Er wechselt in den Dreivierteltakt."},
+      {"label":"Ihn in einen Teppich rollen","score":1,"reply":"Man hört ihn noch, aber es klingt nach Heizung."}
+     ]
+    },
+    {
+     "id": "c_party",
+     "group": "panne",
+     "text": "Tür auf: Der Pausenraum ist voll. Überraschungsparty für den Nachtwächter. Alle starren euch an.",
+     "choices": [
+      {"label":"„ÜBERRASCHUNG!“","check":{"stat":"happiness","min":45},"pass":5,"fail":-1,"reply":"Ihr bekommt Torte und den Code zum Tresorraum. Beides selbst gemacht.","replyFail":"Ihr seid zu früh. Jetzt müsst ihr mit verstecken helfen."},
+      {"label":"Als Stripper ausgeben","when":{"minAge":18},"check":{"stat":"looks","min":55},"pass":5,"fail":-2,"reply":"Bis zu den Hosenträgern habt ihr genug Zeit gewonnen. Und 60 Euro Trinkgeld.","replyFail":"Nach dem ersten Socken bittet man euch höflich, aufzuhören."},
+      {"label":"Die Tür ganz langsam wieder schließen","chance":0.55,"pass":2,"fail":-2,"reply":"Alle einigen sich stillschweigend, dass das nicht passiert ist.","replyFail":"Sie quietscht. Elf Sekunden lang.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "c_andere",
+     "group": "panne",
+     "text": "Im Lüftungsschacht kommt euch eine andere Bande entgegen.",
+     "choices": [
+      {"label":"Rechts vor links","score":2,"reply":"Man nickt sich zu. Berufsehre."},
+      {"label":"Fusionieren","check":{"stat":"smarts","min":50},"pass":4,"fail":0,"reply":"Drei Minuten Verhandlung, ein Handschlag, ein neues Logo.","replyFail":"Ihr streitet über den Firmennamen, bis die Lüftung angeht.","ctx":{"beute":-1}},
+      {"label":"Schere, Stein, Papier um die Beute","chance":0.5,"pass":4,"fail":-3,"reply":"Papier. Sie ziehen ab, mit Tränen in den Sturmhauben.","replyFail":"Stein. Ihr dürft noch die Büroklammern haben.","ctx":{"beute":1}}
+     ]
+    },
+    {
+     "id": "c_selfie",
+     "group": "panne",
+     "text": "Dein Komplize hat ein Selfie gepostet. „Bei der Arbeit 😎“, mit Standort.",
+     "choices": [{"label":"Den Standort in der Antarktis nachtragen","check":{"stat":"smarts","min":50},"pass":4,"fail":-1,"reply":"Eine Forschungsstation meldet sich besorgt. Die Polizei bucht Flüge.","replyFail":"Jetzt steht da „Antalya“. Deine Tante kommentiert: „Bring Tee mit!“"},{"label":"Handy essen lassen","score":1,"reply":"Er kaut beleidigt. Aus seinem Bauch klingelt es.","ctx":{"laerm":1}},{"label":"Wenigstens liken","score":-3,"reply":"Jetzt sind es zwei Verdächtige.","ctx":{"laerm":2}}]
+    },
+    {
+     "id": "c_tresor",
+     "group": "tresor",
+     "text": "Der Tresor. Zwei Meter Stahl und ein Zahlenfeld.",
+     "choices": [
+      {"label":"1-2-3-4","chance":0.4,"pass":5,"fail":-1,"reply":"Klick. Ihr seid erleichtert und als Steuerzahler empört.","replyFail":"Falsch. Auf dem Zettel daneben steht „nicht mehr 1234!!“."},
+      {"label":"Am Schloss lauschen, mit Stethoskop","check":{"stat":"smarts","min":60},"pass":5,"fail":-2,"reply":"Klick, klick, klack. Der Tresor hat leichtes Herzrasen, dann gibt er auf.","replyFail":"Du hörst nur dich selbst atmen. Sehr schnell."},
+      {"label":"Sprengen. Großzügig.","chance":0.65,"pass":3,"fail":-3,"reply":"Die Tür liegt jetzt im Nachbarort.","replyFail":"Alles ist weg, nur die Tür steht noch.","ctx":{"laerm":3},"ctxFail":{"laerm":3}}
+     ]
+    },
+    {
+     "id": "c_gier",
+     "group": "tresor",
+     "text": "Ihr seid drin. In den Regalen liegt viel mehr, als ihr tragen könnt.",
+     "choices": [
+      {"label":"Nur, was geplant war","score":3,"reply":"Disziplin. Du bist selbst überrascht."},
+      {"label":"Alles! In die Hosen, in die Socken, überall!","check":{"stat":"fitness","min":55},"pass":3,"fail":-3,"reply":"Ihr klimpert wie ein Spielautomat, aber ihr kommt voran.","replyFail":"Dir rutscht vor der Kamera die Hose runter. Es klimpert.","ctx":{"beute":3},"ctxFail":{"beute":1,"laerm":2}},
+      {"label":"Das Schließfach mit der Aufschrift „Auf keinen Fall öffnen“","chance":0.5,"pass":4,"fail":-2,"reply":"Darin: Liebesbriefe zweier Minister. Unbezahlbar. Also teuer.","replyFail":"Darin: Glitzer. Sehr viel Glitzer. Ihr leuchtet jetzt wochenlang.","ctx":{"beute":2},"ctxFail":{"laerm":2}}
+     ]
+    },
+    {
+     "id": "c_flucht",
+     "group": "flucht",
+     "text": "Sirenen. Euer Fluchtwagen wird gerade abgeschleppt.",
+     "choices": [
+      {"label":"In den Bus steigen und Fahrscheine lösen","score":2,"reply":"Die Polizei rast an euch vorbei. Eine alte Dame bietet euch Bonbons an."},
+      {"label":"Das Abschleppauto klauen","check":{"stat":"fitness","min":50},"pass":4,"fail":-2,"reply":"Jetzt habt ihr zwei Autos.","replyFail":"Der Fahrer sitzt noch drin. Er hat Feierabend und schlechte Laune.","ctx":{"laerm":1}},
+      {"label":"Einem Junggesellenabschied anschließen","check":{"stat":"looks","min":45},"pass":5,"fail":-1,"reply":"Man gibt euch Hasenohren. Die Polizei macht ein Foto mit euch.","replyFail":"Ihr müsst mitsingen. Ihr kennt den Text nicht."}
+     ]
+    },
+    {
+     "id": "c_flucht2",
+     "group": "flucht",
+     "text": "Am Dach endet der Fluchtweg. Unten blinkt es blau, neben dir steht ein Gleitschirm für zwei. Ihr seid vier.",
+     "choices": [
+      {"label":"Alle vier. Gut festhalten.","chance":0.5,"pass":5,"fail":-3,"reply":"Ihr segelt wie ein sehr schwerer Drachen über die Stadt.","replyFail":"Ihr sinkt. Majestätisch. In den Brunnen vor der Wache.","ctxFail":{"laerm":2}},
+      {"label":"Die Crew zurücklassen","score":-2,"reply":"Du fliegst allein. Rüdiger winkt. Es ist kein nettes Winken.","ctx":{"beute":3,"laerm":1}},
+      {"label":"Euch als Dachdecker ausgeben","check":{"stat":"smarts","min":50},"pass":4,"fail":-1,"reply":"Die Polizei bittet um einen Kostenvoranschlag.","replyFail":"„Nachts um vier?“ Gute Frage."}
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,521 @@
+{
+ "events": [
+  {
+   "id": "nacht_koffer",
+   "title": "Der Koffer brummt",
+   "text": "Sicherheitskontrolle am Flughafen. Dein Koffer brummt. Rhythmisch. Alle schauen. „Was ist das?“, fragt die Beamtin und greift nach den Handschuhen.",
+   "emoji": "🧳",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {"label":"„Eine elektrische Zahnbürste.“","outcomes":[{"text":"Sie hält sie hoch. Es ist keine Zahnbürste. Die Schlange hinter dir applaudiert.","effects":{"stats":{"happiness":-3}}},{"text":"„Für sehr große Zähne“, sagt sie trocken und winkt dich durch.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"„Stufe drei ist die beste.“","outcomes":[{"text":"Sie notiert sich das Modell. Im Flugzeug wirst du hochgestuft.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Behaupten, es sei nicht dein Koffer","outcomes":[{"text":"Dein Name steht drauf. Dein Foto auch. Und die Gravur.","effects":{"stats":{"happiness":-5}}}]}
+   ]
+  },
+  {
+   "id": "nacht_fkk",
+   "title": "Der falsche Strandabschnitt",
+   "text": "Du legst dich in die Sonne und merkst: Hier trägt niemand etwas. Außer du. Und da vorn winkt jemand aus dem Büro.",
+   "emoji": "🏖️",
+   "conditions": {"adult":true,"minAge":18,"hasJob":true,"flagsNone":["inHaft"]},
+   "weight": 2.5,
+   "once": true,
+   "choices": [
+    {"label":"Hose aus, zurückwinken","outcomes":[{"chance":2,"text":"Ihr besprecht das Quartal. Es war nie transparenter.","effects":{"jobPerformance":5,"stats":{"happiness":7}}},{"text":"Sonnenbrand. An Stellen ohne Namen.","effects":{"stats":{"health":-3,"happiness":3}}}]},
+    {"label":"Bis zum Kinn eingraben","outcomes":[{"text":"Jemand steckt dir eine Fahne auf den Kopf. Du bist jetzt eine Burg.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"So tun, als wärst du dein Zwilling","outcomes":[{"text":"Montag im Büro: „Grüß deinen Zwilling. Schönes Muttermal.“","effects":{"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "nacht_sauna",
+   "title": "Aufguss",
+   "text": "Geschäftsreise in den Norden. Der wichtigste Kunde verhandelt grundsätzlich nur in der Sauna. Ohne Handtuch.",
+   "emoji": "🧖",
+   "conditions": {"adult":true,"minAge":21,"hasJob":true,"flagsNone":["inHaft"]},
+   "weight": 2.2,
+   "once": true,
+   "choices": [
+    {"label":"Handtuch fallen lassen, Zahlen nennen","outcomes":[{"chance":2,"text":"„Ein Mensch, der nichts versteckt.“ Unterschrift auf einem Birkenzweig.","effects":{"jobPerformance":12,"salaryBonus":1,"stats":{"happiness":5}}},{"text":"Du setzt dich auf die oberste Bank. Man hört dich bis zur Rezeption.","effects":{"stats":{"health":-3,"happiness":-2}}}]},
+    {"label":"Mit Aktentasche vor dem Schoß","outcomes":[{"text":"Das Leder schmilzt. Ihr seid jetzt ein Stück.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Eine Videokonferenz vorschlagen","outcomes":[{"text":"Der Kunde nimmt an. Aus der Sauna.","effects":{"jobPerformance":2}}]}
+   ]
+  },
+  {
+   "id": "nacht_name",
+   "title": "Guten Morgen, äh …",
+   "text": "Du wachst in einem fremden Bett auf. Es war fantastisch. Du weißt nur den Namen nicht mehr. Aus der Küche ruft es: „Rührei, Schatz?“",
+   "emoji": "🍳",
+   "conditions": {"adult":true,"minAge":18,"maxAge":60,"hasPartner":false,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","origin":"nachtleben","gender":"partner","minAge":18,"ageRange":[-5,6]},
+   "weight": 3,
+   "cooldown": 10,
+   "choices": [
+    {"label":"Heimlich nach Post suchen","outcomes":[{"chance":2,"text":"„An {voll}“. Du rufst den Namen so stolz, dass es drei Dates dauert, bis du es beichtest.","effects":{"subjectRole":"partner","bond":15,"stats":{"happiness":9}}},{"text":"Du findest einen Brief an „Mausi“. Du sagst Mausi. Mausi ist die Katze.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"„Wie schreibt man eigentlich deinen Namen?“","outcomes":[{"text":"„{name}. Wie man es spricht.“ Geschafft.","effects":{"subjectRole":"freund","bond":8,"stats":{"happiness":5}}},{"text":"„T-I-M.“ Es gibt danach kein Rührei.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Durchs Fenster, mit den Schuhen in der Hand","outcomes":[{"text":"Dritter Stock, Regenrinne, Applaus vom Bäcker. Es sind nicht deine Schuhe.","effects":{"stats":{"fitness":2,"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "nacht_gruppenchat",
+   "title": "Falscher Chat",
+   "text": "Das Foto war für eine einzige Person bestimmt. Es ist sehr vorteilhaft. Es ist jetzt in der Gruppe „Kegelverein Vorstand“.",
+   "emoji": "📱",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {"label":"„Gehackt!!“ schreiben","outcomes":[{"text":"Alle glauben es. Der Kassenwart fragt trotzdem nach deinem Trainingsplan.","effects":{"stats":{"happiness":2}}},{"text":"Hildegard, 74, antwortet: „Dann hack bitte weiter.“","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Dazu stehen: „Gern geschehen.“","outcomes":[{"text":"Du wirst einstimmig in den Vorstand gewählt.","effects":{"stats":{"happiness":8,"looks":1}}}]},
+    {"label":"Schnell 40 Katzenbilder hinterherschicken","outcomes":[{"text":"Niemand sieht es mehr. Außer beim Hochscrollen. Alle scrollen hoch.","effects":{"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "nacht_feuerwehr",
+   "title": "Kein Kostüm",
+   "text": "Auf der Geburtstagsparty klingelt ein durchtrainierter Feuerwehrmensch. Du rufst: „Ausziehen!“ Es brennt wirklich.",
+   "emoji": "🚒",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","gender":"partner","minAge":18,"ageRange":[-4,8]},
+   "weight": 2.4,
+   "once": true,
+   "choices": [
+    {"label":"Trotzdem einen Schein in den Gürtel stecken","outcomes":[{"text":"{name} kommt nach Dienstschluss wieder. Mit Kuchen. Und ohne Helm.","effects":{"moneyLocal":-20,"subjectRole":"freund","bond":20,"stats":{"happiness":7}}},{"text":"Du bekommst eine Quittung. Und eine Rechnung über 480 Euro.","effects":{"moneyLocal":-480}}]},
+    {"label":"Löschen helfen, im Partyhut","outcomes":[{"text":"Es war nur die Torte. 40 Kerzen, ein Haarspray. Ihr esst sie flambiert.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Im Boden versinken","outcomes":[{"text":"Geht nicht. Der Boden brennt.","effects":{"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "nacht_aktmodell",
+   "title": "Aktzeichnen",
+   "text": "Die Volkshochschule sucht dringend ein Aktmodell. Zwei Stunden stillhalten, bar auf die Hand. Der Raum ist angeblich geheizt.",
+   "emoji": "🎨",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2.6,
+   "once": true,
+   "choices": [
+    {"label":"Ausziehen, Obstschale halten","outcomes":[{"chance":2,"text":"Zwölf Menschen malen dich. Elf davon die Obstschale. Einer malt sehr genau.","effects":{"moneyLocal":150,"stats":{"happiness":5,"looks":1}}},{"text":"In der ersten Reihe sitzt deine alte Grundschullehrerin. „Haltung!“","effects":{"moneyLocal":150,"stats":{"happiness":-3}}}]},
+    {"label":"Selbst mitzeichnen","outcomes":[{"text":"Dein Bild hängt jetzt im Foyer. Das Modell hat um Anonymität gebeten.","effects":{"stats":{"happiness":4,"smarts":1}}}]},
+    {"label":"Nur die Hände anbieten","outcomes":[{"text":"Sie nehmen an. Deine Hände haben jetzt mehr Verehrer als du.","effects":{"moneyLocal":60,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "nacht_waende",
+   "title": "Dünne Wände",
+   "text": "Ein Zettel im Treppenhaus: „An das Paar im zweiten Stock: Respekt. Aber bitte nicht mehr um sechs Uhr früh. Gruß, das ganze Haus.“",
+   "emoji": "📝",
+   "conditions": {"adult":true,"minAge":18,"hasPartner":true,"flagsNone":["inHaft"]},
+   "subject": {"role":"partner","minAge":18},
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {"label":"Autogrammkarten in die Briefkästen werfen","outcomes":[{"text":"Zwei Nachbarn bitten um eine Widmung. {name} ist seitdem unerträglich stolz.","effects":{"bond":10,"stats":{"happiness":8}}}]},
+    {"label":"Auf sieben Uhr verschieben","outcomes":[{"text":"Das Haus dankt. Jemand hat einen Kuchen vor die Tür gestellt. Mit Traubenzucker.","effects":{"bond":6,"stats":{"happiness":5}}}]},
+    {"label":"„Wir wohnen im dritten.“","outcomes":[{"text":"Ihr schaut euch an. Dann nach unten. Dann kauft ihr ein neues Bett.","effects":{"bond":5,"moneyLocal":-500,"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "nacht_dritte",
+   "title": "Ein Vorschlag im Kerzenschein",
+   "text": "{name} dreht das Weinglas: „Hast du mal darüber nachgedacht … zu dritt?“",
+   "emoji": "🕯️",
+   "conditions": {"adult":true,"minAge":21,"maxAge":65,"hasPartner":true,"flagsNone":["inHaft"]},
+   "subject": {"role":"partner","minAge":18,"minBond":40},
+   "weight": 2.4,
+   "once": true,
+   "choices": [
+    {"label":"„Ja. Oft. Mittwochs.“","outcomes":[{"chance":2,"text":"Es wird eine Nacht mit viel Gelächter, zu wenig Decke und einem neuen Insiderwitz.","effects":{"bond":12,"stats":{"happiness":10}}},{"text":"Die dritte Person und {name} verstehen sich sehr gut. Du machst Schnittchen.","effects":{"bond":-12,"stats":{"happiness":-6}}}]},
+    {"label":"„Du meinst einen Hund, oder?“","outcomes":[{"text":"Lange Pause. „… Ja.“ Ihr schaut euch Welpenfotos an. Es ist auch schön.","effects":{"bond":4,"stats":{"happiness":4}}}]},
+    {"label":"Ehrlich sagen: Das ist nichts für mich","outcomes":[{"text":"{name} nimmt deine Hand. „Gut. Du reichst mir völlig.“","effects":{"bond":9,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "nacht_swinger",
+   "title": "Haus Sonnenschein",
+   "text": "Ihr dachtet, „Haus Sonnenschein, für aufgeschlossene Paare“ sei eine Pension. An der Rezeption gibt es Bademäntel und Schüsseln für Autoschlüssel.",
+   "emoji": "🔑",
+   "conditions": {"adult":true,"minAge":25,"hasPartner":true,"flagsNone":["inHaft"]},
+   "subject": {"role":"partner","minAge":18},
+   "weight": 2.4,
+   "once": true,
+   "choices": [
+    {"label":"Den Schlüssel hineinwerfen","outcomes":[{"chance":2,"text":"Was in Haus Sonnenschein passiert, bleibt in Haus Sonnenschein. Das Buffet war auch gut.","effects":{"bond":8,"stats":{"happiness":9}}},{"text":"Ihr zieht den Schlüssel deines Steuerberaters. Er hat die Unterlagen dabei.","effects":{"bond":5,"moneyLocal":800,"stats":{"happiness":2}}}]},
+    {"label":"Nur das Buffet","outcomes":[{"text":"Der Nudelsalat ist legendär. Die Gespräche am Nudelsalat auch.","effects":{"bond":6,"stats":{"happiness":6}}}]},
+    {"label":"Rückwärts wieder raus","outcomes":[{"text":"Auf dem Parkplatz trefft ihr eure Nachbarn. Beide Paare: „Falsch abgebogen!“","effects":{"bond":4,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "nacht_tantra",
+   "title": "Tantra-Wochenende",
+   "text": "{name} hat ein Tantra-Seminar gebucht. Leiter Björn trägt nur Leinen und sehr wenig davon. „Heute atmen wir uns nackt.“",
+   "emoji": "🕉️",
+   "conditions": {"adult":true,"minAge":25,"hasPartner":true,"flagsNone":["inHaft"]},
+   "subject": {"role":"partner","minAge":18},
+   "weight": 2.2,
+   "once": true,
+   "choices": [
+    {"label":"Mitatmen","outcomes":[{"chance":2,"text":"Nach vier Stunden Blickkontakt braucht ihr dringend das Hotelzimmer. Ihr verpasst das Abendessen. Und das Frühstück.","effects":{"bond":18,"moneyLocal":-400,"stats":{"happiness":10}}},{"text":"Du atmest falsch und wirst ohnmächtig. Björn nennt es Durchbruch.","effects":{"bond":6,"moneyLocal":-400,"stats":{"health":-1}}}]},
+    {"label":"Lachen, bis man euch rausschickt","outcomes":[{"text":"Ihr liegt draußen im Gras und bekommt keine Luft. Das war die Übung.","effects":{"bond":14,"moneyLocal":-400,"stats":{"happiness":9}}}]},
+    {"label":"Björn beim Leinen beraten","outcomes":[{"text":"Er trägt jetzt mehr. Alle danken dir heimlich.","effects":{"moneyLocal":-400,"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "nacht_kopierraum",
+   "title": "Der Kopierraum",
+   "text": "Überstunden. {name} und du, ein Papierstau, ein sehr enger Raum. Der Kopierer ist warm.",
+   "emoji": "🖨️",
+   "conditions": {"adult":true,"minAge":20,"hasJob":true,"hasPartner":false,"flagsNone":["inHaft"]},
+   "subject": {"role":"kollege","minAge":18,"minBond":35},
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {"label":"Das Licht ausmachen","outcomes":[{"chance":2,"text":"Irgendwann drückt jemand mit dem Ellbogen auf „200 Kopien“. Ihr findet sie nicht alle wieder.","effects":{"subjectRole":"partner","bond":15,"stats":{"happiness":10},"jobPerformance":-5}},{"text":"Der Bewegungsmelder hat eine eigene Meinung. Die Nachtwache auch.","effects":{"bond":10,"jobPerformance":-10,"stats":{"happiness":3}}}]},
+    {"label":"Nur den Papierstau beheben","outcomes":[{"text":"Fach zwei, Klappe B. Selten hat jemand so enttäuscht „Danke“ gesagt.","effects":{"jobPerformance":4}}]},
+    {"label":"Einen Kaffee nach Feierabend vorschlagen","outcomes":[{"text":"Aus einem Kaffee werden vier. Nichts wurde kopiert. Noch nicht.","effects":{"bond":14,"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "nacht_goenner",
+   "title": "Ein großzügiges Angebot",
+   "text": "{voll}, Reederei, drei Villen, null Hobbys, schiebt dir eine Karte zu: „Ich suche Gesellschaft. Oper, Austern, vielleicht mehr. Sie sollen es gut haben.“",
+   "emoji": "🦪",
+   "conditions": {"adult":true,"minAge":21,"maxAge":45,"hasPartner":false,"stats":{"looks":{"min":45}},"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","gender":"partner","minAge":40,"ageRange":[20,32]},
+   "weight": 2.4,
+   "once": true,
+   "choices": [
+    {"label":"Annehmen, mit Vertrag","outcomes":[{"chance":2,"text":"Ein Jahr Oper, Austern und Seidenlaken. Ihr trennt euch als Freunde. Du kannst jetzt Wein erkennen, am Geräusch.","effects":{"moneyLocal":22000,"subjectRole":"freund","bond":15,"stats":{"happiness":7}}},{"text":"Die Oper dauert fünf Stunden. Jede. Einzelne.","effects":{"moneyLocal":9000,"stats":{"happiness":-3}}}]},
+    {"label":"Nur die Austern","outcomes":[{"text":"Ihr esst, lacht und geht getrennt nach Hause. Am nächsten Tag kommt eine Kiste Austern.","effects":{"subjectRole":"freund","bond":10,"stats":{"happiness":6}}}]},
+    {"label":"„Ich bin unbezahlbar.“","outcomes":[{"text":"„Das war das Budget“, seufzt {name} beeindruckt.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "nacht_roman",
+   "title": "Glut im Gewächshaus",
+   "text": "Du hast aus Langeweile eine schwüle Kurzgeschichte geschrieben. Ein Verlag will mehr. Viel mehr. „Kapitel drei hat die Lektorin nach Hause geschickt.“",
+   "emoji": "📕",
+   "conditions": {"adult":true,"minAge":20,"stats":{"smarts":{"min":45}},"flagsNone":["inHaft"]},
+   "weight": 2.4,
+   "once": true,
+   "choices": [
+    {"label":"Unter Künstlernamen veröffentlichen","outcomes":[{"chance":2,"text":"Bestseller an jeder Tankstelle. Deine Tante empfiehlt es dir. Mit Eselsohren.","effects":{"moneyLocal":[8000,26000],"stats":{"happiness":9}}},{"text":"312 verkaufte Exemplare. Eines davon ging an den Bischof.","effects":{"moneyLocal":700,"stats":{"happiness":3}}}]},
+    {"label":"Unter echtem Namen","outcomes":[{"text":"Beim Bäcker sagt man jetzt „Guten Morgen“, als wäre es Kapitel fünf.","effects":{"moneyLocal":[6000,18000],"fame":6,"stats":{"happiness":5}}}]},
+    {"label":"Beim Tagebuch bleiben","outcomes":[{"text":"Dein Tagebuch ist jetzt sehr, sehr gut.","effects":{"stats":{"happiness":4,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "nacht_freudenparty",
+   "title": "Tupperparty, aber anders",
+   "text": "Deine Nachbarin lädt zu einer Verkaufsparty. Auf dem Couchtisch liegen keine Dosen. „Der hier“, sagt sie stolz, „hat WLAN.“",
+   "emoji": "🎁",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2.6,
+   "once": true,
+   "choices": [
+    {"label":"Das Modell „Presslufthammer“ kaufen","outcomes":[{"chance":2,"text":"Im ganzen Viertel flackert kurz das Licht. Fünf Sterne.","effects":{"moneyLocal":-120,"stats":{"happiness":9}}},{"text":"Es verbindet sich mit dem Lautsprecher der Nachbarn. Alle kennen jetzt Stufe sechs.","effects":{"moneyLocal":-120,"stats":{"happiness":2}}}]},
+    {"label":"Selbst Verkaufsleitung werden","outcomes":[{"text":"Zwölf Partys, ein Rekordumsatz und ein Pokal, den du nicht ins Regal stellen kannst.","effects":{"moneyLocal":3200,"stats":{"happiness":6}}}]},
+    {"label":"Die Häppchen essen und nichts anfassen","outcomes":[{"text":"Das waren keine Häppchen. Das war essbare Unterwäsche. Erdbeer.","effects":{"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "nacht_praxis",
+   "title": "Es juckt",
+   "text": "Seit der letzten wilden Nacht juckt es. Nicht am Arm. In der Arztpraxis ruft die Empfangskraft durchs volle Wartezimmer: „WEGEN WAS SIND SIE DA?“",
+   "emoji": "🩺",
+   "conditions": {"adult":true,"minAge":18,"flagsAny":["wilde_nacht"],"flagsNone":["inHaft"]},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"label":"Zurückrufen: „ES JUCKT!“","outcomes":[{"text":"Drei Wartende rücken weg, einer nickt solidarisch. Eine Salbe, zwei Wochen, alles gut.","effects":{"stats":{"happiness":4,"health":1},"clearFlags":["wilde_nacht"]}}]},
+    {"label":"„Für einen Freund.“","outcomes":[{"text":"„Dann soll Ihr Freund sich freimachen.“ Es war Waschmittel. Nur Waschmittel.","effects":{"stats":{"happiness":2},"clearFlags":["wilde_nacht"]}}]},
+    {"label":"Mit Naturjoghurt selbst behandeln","outcomes":[{"text":"Es war die falsche Sorte. Mit Müsli.","effects":{"stats":{"health":-5,"happiness":-4},"clearFlags":["wilde_nacht"]}}]}
+   ]
+  },
+  {
+   "id": "nacht_baby",
+   "title": "Zwei Streifen",
+   "text": "{name} aus dieser einen Nacht sitzt dir gegenüber. Auf dem Tisch liegt ein Test. Zwei Streifen. Ihr sagt beide lange nichts.",
+   "emoji": "👶",
+   "conditions": {"adult":true,"minAge":18,"maxAge":44,"flagsAll":["wilde_nacht"],"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","origin":"nachtleben","gender":"partner","minAge":18,"ageRange":[-5,5]},
+   "weight": 1.6,
+   "once": true,
+   "choices": [
+    {"label":"Das Kind gemeinsam großziehen, als Freunde","outcomes":[{"text":"Ihr streitet über Namen, Farben und Kinderwagen. Dann ist es da, und ihr seid beide still.","effects":{"addPerson":{"role":"kind","origin":"familie","ageRange":[-200,-200]},"subjectRole":"freund","bond":25,"setFlags":["elternteil"],"clearFlags":["wilde_nacht"],"stats":{"happiness":10}}}]},
+    {"conditions":{"hasPartner":false},"label":"Es miteinander versuchen","outcomes":[{"text":"Erst das Kind, dann das Kennenlernen. Die Reihenfolge war falsch, das Ergebnis nicht.","effects":{"addPerson":{"role":"kind","origin":"familie","ageRange":[-200,-200]},"subjectRole":"partner","bond":20,"setFlags":["elternteil"],"clearFlags":["wilde_nacht"],"stats":{"happiness":12}}}]},
+    {"label":"Noch einen Test machen","outcomes":[{"chance":2,"text":"Ein Streifen. Der erste war abgelaufen, seit 2019. Ihr atmet aus und bestellt Pizza.","effects":{"clearFlags":["wilde_nacht"],"stats":{"happiness":5}}},{"text":"Zwei Streifen. Und dann, neun Monate später, zwei sehr kleine Hände.","effects":{"addPerson":{"role":"kind","origin":"familie","ageRange":[-200,-200]},"setFlags":["elternteil"],"clearFlags":["wilde_nacht"],"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "nacht_affaere",
+   "title": "Fremdes Parfüm",
+   "text": "{name} hält dein Hemd hoch und riecht daran. „Das ist nicht mein Duft. Und deiner ist es auch nicht.“",
+   "emoji": "👃",
+   "conditions": {"adult":true,"minAge":18,"hasPartner":true,"flagsAll":["affaere"],"flagsNone":["inHaft"]},
+   "subject": {"role":"partner","minAge":18},
+   "weight": 9,
+   "cooldown": 3,
+   "choices": [
+    {"label":"Alles gestehen","outcomes":[{"text":"Zwei Wochen Sofa, ein Monat Paartherapie, dann ein vorsichtiges Lächeln.","effects":{"bond":-15,"clearFlags":["affaere"],"stats":{"happiness":-4}}},{"text":"{name} nickt, packt einen Koffer und nimmt den guten Toaster mit.","effects":{"breakUp":true,"clearFlags":["affaere"]}}]},
+    {"label":"„Ich teste Raumdüfte.“","outcomes":[{"text":"Du musst jetzt für immer Raumdüfte testen. Es ist ein Vollzeitjob.","effects":{"bond":-5,"moneyLocal":-200,"clearFlags":["affaere"]}},{"text":"{name} hat die Nummer auf deinem Kassenbon angerufen. Es ging sofort jemand ran.","effects":{"bond":-35,"breakUp":true,"clearFlags":["affaere"]}}]},
+    {"label":"„Und wem gehört die Krawatte unter unserem Bett?“","outcomes":[{"text":"Stille. Ihr habt beide. Mit derselben Person. Ihr lacht, bis ihr weint, dann umgekehrt.","effects":{"bond":8,"clearFlags":["affaere"],"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "nacht_restaurant",
+   "title": "Zwei Tische",
+   "text": "Romantisches Dinner mit {name}. Am Nebentisch wird deine Affäre platziert. Der Kellner fragt laut: „Wieder das Übliche für Sie beide?“",
+   "emoji": "🍽️",
+   "conditions": {"adult":true,"minAge":18,"hasPartner":true,"flagsAll":["affaere"],"flagsNone":["inHaft"]},
+   "subject": {"role":"partner","minAge":18},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Abwechselnd an beiden Tischen essen","outcomes":[{"text":"Zwei Vorspeisen, zwei Hauptgänge, elf Toilettenbesuche. {name} macht sich Sorgen um deine Blase.","effects":{"bond":4,"moneyLocal":-160,"stats":{"happiness":4,"fitness":1}}},{"text":"Beim siebten Mal setzt du dich falsch hin und sagst den falschen Kosenamen.","effects":{"bond":-40,"breakUp":true,"clearFlags":["affaere"]}}]},
+    {"label":"Dem Kellner fünfzig Euro zuwerfen","outcomes":[{"text":"„Verzeihung, ich habe Sie verwechselt. Mit jemandem mit mehr Moral.“","effects":{"moneyLocal":-50,"stats":{"happiness":-1}}}]},
+    {"label":"Die Affäre beenden, per Speisekarte","outcomes":[{"text":"Du kreist „Nichts mehr“ ein. Vom Nebentisch fliegt ein Brötchen. Verdient.","effects":{"clearFlags":["affaere"],"bond":3,"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "nacht_ehetherapie",
+   "title": "Hausaufgaben für zwei",
+   "text": "Die Paartherapeutin gibt euch einen Umschlag: „Aufgabe eins bis sieben. Eine pro Abend. Nicht lachen.“ {name} liest vor und wird rot.",
+   "emoji": "✉️",
+   "conditions": {"adult":true,"minAge":30,"married":true,"flagsNone":["inHaft"]},
+   "subject": {"role":"ehepartner","minAge":18},
+   "weight": 3,
+   "cooldown": 15,
+   "choices": [
+    {"label":"Alle sieben an einem Abend","outcomes":[{"chance":2,"text":"Um drei Uhr nachts ruft ihr die Therapeutin an und verlangt Band zwei.","effects":{"bond":20,"moneyLocal":-120,"stats":{"happiness":12}}},{"text":"Bei Aufgabe vier hilft euch ein Physiotherapeut.","effects":{"bond":10,"moneyLocal":-300,"stats":{"health":-3,"happiness":4}}}]},
+    {"label":"Brav eine pro Abend","outcomes":[{"text":"Am siebten Abend trefft ihr euch in einer Bar und tut so, als kennt ihr euch nicht. Es knistert wie früher.","effects":{"bond":18,"moneyLocal":-120,"stats":{"happiness":10}}}]},
+    {"label":"Lachen","outcomes":[{"text":"Das war Aufgabe acht.","effects":{"bond":12,"moneyLocal":-120,"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "nacht_junggesellen",
+   "title": "Der letzte Abend in Freiheit",
+   "text": "Junggesellenabschied von {name}. Es gibt einen Bus, eine Stange und niemanden mit einem Plan.",
+   "emoji": "🚌",
+   "conditions": {"adult":true,"minAge":20,"maxAge":50,"flagsNone":["inHaft"]},
+   "subject": {"role":"freund","minAge":18},
+   "weight": 2.6,
+   "once": true,
+   "choices": [
+    {"label":"An die Stange","outcomes":[{"chance":2,"text":"Du bekommst 85 Euro in Kleingeld und einen Künstlernamen.","effects":{"moneyLocal":85,"bond":12,"stats":{"happiness":9,"fitness":1}}},{"text":"Der Bus bremst. Die Stange nicht.","effects":{"bond":10,"stats":{"health":-5,"happiness":3}}}]},
+    {"label":"Den Bus nach Prag umleiten","outcomes":[{"text":"Drei Tage später seid ihr zurück. Einer von euch gehört nicht zur Gruppe. Er bleibt.","effects":{"moneyLocal":-450,"bond":16,"stats":{"happiness":12,"health":-3}}}]},
+    {"label":"Auf die Ringe aufpassen","outcomes":[{"text":"Du bist der einzige Grund, warum die Hochzeit stattfindet.","effects":{"bond":18,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "nacht_vorlieben",
+   "title": "Eine besondere Vorliebe",
+   "text": "Das Date mit {name} läuft traumhaft. Dann, im Schlafzimmer: „Es gibt da etwas, das ich sehr mag.“ {name} öffnet den Schrank. Darin: vierzig Luftballons.",
+   "emoji": "🎈",
+   "conditions": {"adult":true,"minAge":18,"maxAge":65,"hasPartner":false,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","origin":"dating","gender":"partner","minAge":18,"ageRange":[-5,6]},
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {"label":"„Welche Farbe zuerst?“","outcomes":[{"text":"Es quietscht bis zum Morgengrauen. Du siehst Partyläden nie wieder mit denselben Augen.","effects":{"subjectRole":"partner","bond":25,"stats":{"happiness":10}}}]},
+    {"label":"Einen platzen lassen","outcomes":[{"text":"{name} atmet scharf ein. „Noch mal.“","effects":{"subjectRole":"partner","bond":15,"stats":{"happiness":7}}},{"text":"{name} weint. Er hieß Roland.","effects":{"stats":{"happiness":-4}}}]},
+    {"label":"Freundlich gehen, einen Ballon mitnehmen","outcomes":[{"text":"Du gehst durch die Nacht, mit einem gelben Ballon. Es fühlt sich nach Kunstfilm an.","effects":{"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "nacht_senioren",
+   "title": "Flur der Leidenschaft",
+   "text": "In der Seniorenresidenz geht nachts auf Flur drei etwas vor. Es gibt eine Warteliste, einen Dienstplan und Baldrian für die Nachbarn.",
+   "emoji": "👵",
+   "conditions": {"adult":true,"minAge":68,"flagsNone":["inHaft"]},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"label":"Sich eintragen","outcomes":[{"chance":2,"text":"Dienstag, 21 Uhr, Zimmer 312. Du hattest vergessen, dass Knie so etwas können.","effects":{"stats":{"happiness":14,"health":1}}},{"text":"Hexenschuss, zu zweit. Die Pflege trennt euch mit Fingerspitzengefühl.","effects":{"stats":{"happiness":7,"health":-4}}}]},
+    {"label":"Den Dienstplan optimieren","outcomes":[{"text":"Mit deiner Tabelle steigt die Zufriedenheit um 40 %. Man stiftet dir eine Bank im Garten.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Bei der Heimleitung beschweren","outcomes":[{"text":"Die Heimleitung steht auf Platz vier der Warteliste.","effects":{"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "nacht_toastertattoo",
+   "title": "Das Mal",
+   "text": "In der Umkleide starrt ein Fremder auf deine Hüfte. Auf das Toaster-Tattoo aus jener Nacht. Er fällt auf die Knie: „Der Auserwählte …“",
+   "emoji": "🍞",
+   "conditions": {"adult":true,"minAge":18,"flagsAll":["peinlich_tattoo"],"flagsNone":["inHaft"]},
+   "weight": 7,
+   "once": true,
+   "choices": [
+    {"label":"„Erhebe dich, Krümel.“","outcomes":[{"text":"Er bringt dich zu den anderen. Es sind vierhundert. Sie haben Butter mitgebracht und einen Umschlag.","effects":{"moneyLocal":4400,"setFlags":["toaster_kult"],"stats":{"happiness":10}}}]},
+    {"label":"„Das ist ein Drucker.“","outcomes":[{"text":"„KETZER!“ Er rennt schreiend hinaus, nur im Handtuch. Dann ohne.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Lasern lassen","outcomes":[{"text":"Man sieht noch die Umrisse. Und zwei Scheiben.","effects":{"moneyLocal":-900,"clearFlags":["peinlich_tattoo"],"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "nacht_klub_blumen",
+   "title": "Hinter dem Blumenladen",
+   "text": "„Orchideen, bitte. Die nachtblühenden.“ Du wolltest wirklich nur Orchideen. Die Floristin öffnet eine Samttür: „Willkommen im Club.“",
+   "emoji": "🌺",
+   "conditions": {"adult":true,"minAge":21,"flagsNone":["inHaft"]},
+   "weight": 2.4,
+   "once": true,
+   "choices": [
+    {"label":"Eintreten, Maske nehmen","outcomes":[{"chance":2,"text":"Rotes Licht, leiser Bass, Hände auf Seide. Du gehst im Morgengrauen, mit fremden Manschettenknöpfen.","effects":{"moneyLocal":-90,"setFlags":["wilde_nacht"],"stats":{"happiness":11}}},{"text":"Unter der Maske neben dir: die Schulrätin. Ihr nickt euch zu und schweigt bis ins Grab.","effects":{"moneyLocal":-90,"stats":{"happiness":6}}}]},
+    {"label":"Auf den Orchideen bestehen","outcomes":[{"text":"Man bringt dir welche. Vierzig Leute in Latex schauen zu, wie du bezahlst.","effects":{"moneyLocal":-25,"stats":{"happiness":4}}}]},
+    {"label":"An der Bar arbeiten","outcomes":[{"text":"Trinkgeld, Geschichten und eine Schweigepflicht, die jeden Abend schwerer wird.","effects":{"moneyLocal":2600,"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "samtly_partner",
+   "title": "„Bist das … du?“",
+   "text": "{name} hält dir das Handy hin. Dein Samtly-Profil. Dein Kissen im Hintergrund. „Das ist unser Kissen.“",
+   "emoji": "📲",
+   "conditions": {"adult":true,"minAge":18,"hasPartner":true,"samtlyFans":{"min":50},"flagsNone":["inHaft"]},
+   "subject": {"role":"partner","minAge":18},
+   "weight": 8,
+   "once": true,
+   "choices": [
+    {"label":"„Willst du die Kamera halten?“","outcomes":[{"chance":2,"text":"{name} will. Und hat ein Auge fürs Licht. Deine Fans sind begeistert.","effects":{"bond":14,"samtlyFansPct":25,"stats":{"happiness":7}}},{"text":"{name} hält sie. Verkehrt herum. Der Clip zeigt 14 Minuten Nasenloch.","effects":{"bond":6,"stats":{"happiness":5}}}]},
+    {"label":"Die Einnahmen zeigen","outcomes":[{"text":"{name} schaut auf die Zahl. Dann auf das Kissen. „Wir brauchen mehr Kissen.“","effects":{"bond":7,"stats":{"happiness":4}}}]},
+    {"label":"Aufhören, für {name}","outcomes":[{"text":"Du löschst alles. {name} hat vorher noch schnell Screenshots gemacht.","effects":{"samtlyClose":true,"bond":20}}]}
+   ]
+  },
+  {
+   "id": "samtly_mutter",
+   "title": "Mama hat ein Abo",
+   "text": "{name} am Telefon: „Ich hab mich bei diesem Samtly angemeldet, ich dachte, da gibt es Stoffe. Wir müssen reden. Über deine Haltung.“",
+   "emoji": "📞",
+   "conditions": {"adult":true,"minAge":18,"flagsAll":["samtly_bekannt"],"samtlyFans":{"min":30},"flagsNone":["inHaft"]},
+   "subject": {"role":"mutter","minAge":30},
+   "weight": 7,
+   "once": true,
+   "choices": [
+    {"label":"„Mama. Kündige. Sofort.“","outcomes":[{"text":"„Geht nicht, Jahresabo. War günstiger.“","effects":{"bond":3,"stats":{"happiness":-3}}}]},
+    {"label":"Nach Tipps fragen","outcomes":[{"text":"„Rücken gerade. Und mach mal die Fenster sauber, das sieht ja jeder.“ Fans lieben den neuen Glanz.","effects":{"bond":10,"samtlyFansPct":10,"stats":{"happiness":5}}}]},
+    {"label":"Auflegen und umziehen","outcomes":[{"text":"Sie ruft zurück. Auf dem Festnetz. Du hast kein Festnetz.","effects":{"bond":-6,"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "samtly_chef",
+   "title": "Gespräch mit der Personalabteilung",
+   "text": "„Es geht um Ihre … Nebentätigkeit.“ Die Personalabteilung hat eine Mappe. Mit Ausdrucken. In Farbe.",
+   "emoji": "🗂️",
+   "conditions": {"adult":true,"minAge":18,"hasJob":true,"flagsAll":["samtly_bekannt"],"samtlyFans":{"min":100},"flagsNone":["inHaft"]},
+   "weight": 7,
+   "once": true,
+   "choices": [
+    {"label":"„Wer hat die ausgedruckt?“","outcomes":[{"chance":2,"text":"Schweigen. Alle schauen zum Abteilungsleiter. Das Gespräch ist beendet.","effects":{"jobPerformance":3,"stats":{"happiness":7}}},{"text":"„Das tut nichts zur Sache.“ Du bekommst eine Abmahnung. Auf Hochglanzpapier.","effects":{"jobPerformance":-15,"stats":{"happiness":-4}}}]},
+    {"label":"Kündigen und ganz auf Samtly setzen","outcomes":[{"text":"Du gehst durch die Tür, in Zeitlupe. Jemand filmt. Es wird dein erfolgreichster Clip.","effects":{"quitJob":true,"samtlyFansPct":40,"stats":{"happiness":9}}}]},
+    {"label":"Mitarbeiterrabatt anbieten","outcomes":[{"text":"47 Anmeldungen bis Feierabend. Der Betriebsrat fragt nach einem Gruppentarif.","effects":{"samtlyFansPct":15,"jobPerformance":-3,"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "samtly_klassentreffen",
+   "title": "Klassentreffen",
+   "text": "Zwanzig Leute, ein Buffet und ein Flüstern, das dir folgt. Dann hebt jemand das Glas: „Auf die Einzige hier mit richtig vielen Fans!“ Alle schauen dich an.",
+   "emoji": "🥂",
+   "conditions": {"adult":true,"minAge":28,"flagsAll":["samtly_bekannt"],"samtlyFans":{"min":100},"flagsNone":["inHaft"]},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Eine Rede halten","outcomes":[{"text":"Du dankst dem Sportlehrer, der dir „zu wenig Körperspannung“ bescheinigt hat. Stehende Ovationen.","effects":{"samtlyFansPct":8,"stats":{"happiness":10}}}]},
+    {"label":"Fragen, wer hier alles zahlt","outcomes":[{"text":"Neun Hände gehen hoch. Drei Ehen gehen kaputt.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Am Buffet verstecken","outcomes":[{"text":"Der Mann neben dir flüstert: „Nutzer Bärchen74. Freut mich sehr.“","effects":{"stats":{"happiness":-1}}}]}
+   ]
+  },
+  {
+   "id": "samtly_nachbar",
+   "title": "Der Nachbar hat eine Beschwerde",
+   "text": "Der Nachbar klingelt: „Sie drehen doch da drüben. Ich hab nichts dagegen. Aber mein Hund heult immer an derselben Stelle.“",
+   "emoji": "🐕",
+   "conditions": {"adult":true,"minAge":18,"samtlyFans":{"min":30},"flagsNone":["inHaft"]},
+   "weight": 4,
+   "once": true,
+   "choices": [{"label":"Den Hund als Tonspur nutzen","outcomes":[{"text":"Die Fans nennen ihn „den Dirigenten“. Er bekommt ein eigenes Halsband mit Samt.","effects":{"samtlyFansPct":18,"stats":{"happiness":7}}}]},{"label":"Schallschutz einbauen","outcomes":[{"text":"Jetzt hörst du nur noch dich selbst. Das ist schlimmer.","effects":{"moneyLocal":-1200,"stats":{"happiness":2}}}]},{"label":"Leiser arbeiten","outcomes":[{"text":"Der Hund heult trotzdem. Er vermisst es.","effects":{"samtlyFansPct":-5}}]}]
+  },
+  {
+   "id": "samtly_maske",
+   "title": "Die Maske rutscht",
+   "text": "Livestream, 900 Leute, Maske auf. Dann niest du. Die Maske landet im Aquarium.",
+   "emoji": "🎭",
+   "conditions": {"adult":true,"minAge":18,"samtlyFans":{"min":80},"flagsNone":["inHaft","samtly_bekannt"]},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"In die Kamera zwinkern","outcomes":[{"text":"Der Chat explodiert. Ab heute kennt man dein Gesicht. Und mag es.","effects":{"samtlyKnown":true,"samtlyFansPct":45,"fame":4,"stats":{"happiness":5}}}]},
+    {"label":"Kissen vors Gesicht, Kabel ziehen","outcomes":[{"chance":2,"text":"Man sah nur ein Ohr. Es gibt jetzt ein Forum über dein Ohr.","effects":{"samtlyFansPct":12}},{"text":"Zu spät. Dein alter Mathelehrer schreibt: „Ah.“","effects":{"samtlyKnown":true,"samtlyFansPct":15,"stats":{"happiness":-5}}}]},
+    {"label":"Selbst ins Aquarium schauen","outcomes":[{"text":"900 Leute sehen zehn Minuten lang deinen Fisch an. Drei kündigen, dreißig kommen dazu.","effects":{"samtlyFansPct":8,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "samtly_preis",
+   "title": "Der Goldene Pfirsich",
+   "text": "Du bist nominiert für den Goldenen Pfirsich in der Kategorie „Beste Beleuchtung bei wenig Stoff“. Smoking oder Abendkleid ist Pflicht. Zumindest beim Einlass.",
+   "emoji": "🍑",
+   "conditions": {"adult":true,"minAge":18,"samtlyFans":{"min":1500},"flagsNone":["inHaft"]},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Hingehen und gewinnen wollen","outcomes":[{"text":"Du gewinnst! Der Preis ist schwer, golden und passt in keinen Schrank mit Glastür.","effects":{"samtlyFansPct":35,"fame":8,"stats":{"happiness":14}}},{"text":"Es gewinnt eine Stehlampe. Verdient, muss man sagen.","effects":{"samtlyFansPct":8,"stats":{"happiness":2}}}]},
+    {"label":"Die Laudatio halten","outcomes":[{"text":"Du sagst „Pfirsich“ 31-mal. Beim letzten Mal weinen alle.","effects":{"samtlyFansPct":15,"fame":4,"stats":{"happiness":8}}}]},
+    {"label":"Den Dank auf Video schicken, aus der Badewanne","outcomes":[{"text":"Die Übertragung bricht wegen Überlastung zusammen. Zweimal.","effects":{"samtlyFansPct":22,"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "samtly_steuer",
+   "title": "Betriebsausgaben",
+   "text": "Das Finanzamt prüft deine Samtly-Einnahmen. Die Beamtin liest vor: „Federboa, 14 Stück. Schlagsahne, 60 Dosen. Das setzen Sie ab?“",
+   "emoji": "🧾",
+   "conditions": {"adult":true,"minAge":18,"samtlyFans":{"min":400},"flagsNone":["inHaft"]},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Den Zweck vorführen","outcomes":[{"chance":2,"text":"Nach der dritten Dose stempelt sie alles ab. „Plausibel.“","effects":{"moneyLocal":1800,"stats":{"happiness":8}}},{"text":"Sie notiert: „Rutschgefahr“. Es kommt ein Bußgeld vom Arbeitsschutz.","effects":{"moneyLocal":-900,"stats":{"happiness":1}}}]},
+    {"label":"„Die Sahne war privat.“","outcomes":[{"text":"„Dann guten Appetit.“ Nachzahlung.","effects":{"moneyLocal":-1500}}]},
+    {"label":"Alles sauber belegen","outcomes":[{"text":"Sie hat noch nie eine so ordentliche Tabelle gesehen. Sie abonniert dich. Wegen der Tabelle.","effects":{"samtlyFansPct":3,"stats":{"smarts":1,"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "samtly_fan",
+   "title": "Der sehr treue Fan",
+   "text": "Ein Fan schickt dir seit Monaten Geschenke. Heute kommt eine Statue. Von dir. Lebensgroß. Aus Butter.",
+   "emoji": "🧈",
+   "conditions": {"adult":true,"minAge":18,"samtlyFans":{"min":200},"flagsNone":["inHaft"]},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Damit posieren, bis sie schmilzt","outcomes":[{"text":"Der Clip heißt „Schmelzpunkt“. Er läuft auf einem Kunstfestival.","effects":{"samtlyFansPct":28,"stats":{"happiness":7}}}]},
+    {"label":"Freundlich Grenzen setzen","outcomes":[{"text":"Der Fan versteht es, entschuldigt sich und schickt stattdessen Brot.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Kuchen backen","outcomes":[{"text":"Aus dem linken Arm werden 36 Kuchen. Die Nachbarschaft fragt nicht nach.","effects":{"moneyLocal":180,"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "samtly_konkurrenz",
+   "title": "Gemeinsame Sache",
+   "text": "{voll} hat zehnmal so viele Fans wie du und schreibt: „Du, ich, eine Badewanne voller Pudding. Vanille oder Schoko?“",
+   "emoji": "🍮",
+   "conditions": {"adult":true,"minAge":18,"samtlyFans":{"min":100},"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","gender":"partner","minAge":18,"ageRange":[-5,8]},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Vanille","outcomes":[{"chance":3,"text":"Zwei Stunden Dreh, drei Tage duschen. Deine Zahlen gehen durch die Decke.","effects":{"samtlyFansPct":70,"subjectRole":"freund","bond":18,"stats":{"happiness":8}}},{"text":"Es bildet sich eine Haut. Auf dem Pudding. Ihr brecht ab.","effects":{"samtlyFansPct":10,"stats":{"happiness":-1}}}]},
+    {"label":"Schoko","outcomes":[{"text":"Der Vermieter sieht die Wanne und ruft einen Exorzisten. Der Clip geht trotzdem durch die Decke.","effects":{"samtlyFansPct":55,"moneyLocal":-300,"stats":{"happiness":7}}}]},
+    {"label":"„Ich arbeite allein. Und ohne Laktose.“","outcomes":[{"text":"{name} zollt dir Respekt und nennt dich im nächsten Video „eine Legende“.","effects":{"samtlyFansPct":12,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "samtly_vergangenheit",
+   "title": "Lücke im Lebenslauf",
+   "text": "Vorstellungsgespräch. „Hier steht: selbstständig, Bereich Textilreduktion. Kenne ich Sie irgendwoher?“",
+   "emoji": "📄",
+   "conditions": {"adult":true,"minAge":20,"hasJob":true,"flagsAll":["ex_samtly"],"flagsNone":["inHaft"]},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"„Kundenbindung, Vertrieb, Lichttechnik.“","outcomes":[{"text":"„Beeindruckend.“ Du bekommst mehr Verantwortung und einen besseren Stuhl.","effects":{"jobPerformance":8,"salaryBonus":1,"stats":{"happiness":6}}}]},
+    {"label":"„Goldmitglied Karl-Heinz?“","outcomes":[{"text":"Er schließt die Tür. „Wann können Sie anfangen, und wie viel wollen Sie?“","effects":{"salaryBonus":2,"stats":{"happiness":9}}}]},
+    {"label":"Rot werden","outcomes":[{"text":"Er wird auch rot. Ihr sprecht beide nie wieder darüber, jeden Tag.","effects":{"stats":{"happiness":-1}}}]}
+   ]
+  }
+ ]
+}
