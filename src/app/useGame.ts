@@ -17,7 +17,7 @@ import {
   lifeAgeUp,
   quitJob,
   retire,
-  startLife,
+  startLifeAt,
   type AfterSchoolChoice,
   continueAsHeir,
   type Will,
@@ -109,9 +109,10 @@ export function useGame() {
     /** Nur gesetzt, wenn ein Leben läuft. Sonst zeigt die App die Charaktererstellung. */
     state: state as GameState,
     creating: state === null,
-    create: useCallback((options: CharacterOptions) => {
+    /** Neues Leben, auf Wunsch erst ab startAge (die Jahre davor im Zeitraffer). */
+    create: useCallback((options: CharacterOptions, startAge = 0) => {
       setNotice(null);
-      const s = startLife(lifeContent, options);
+      const s = startLifeAt(lifeContent, catalog, options, startAge);
       trackAchievements(s, lifeContent);
       setState(s);
     }, []),

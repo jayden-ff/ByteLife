@@ -185,6 +185,11 @@ export function eulogy(state: GameState, content: LifeContent): Eulogy {
     const def = best && content.hobbies.find((h) => h.id === best.id);
     if (best && def && best.skill >= (HOBBY_LEVELS.at(-1)?.min ?? 90)) say(57,
       tr`${def.name}: Da konnte dir niemand etwas vormachen. Versucht haben es viele, meistens nur einmal.`);
+    // Kindheit, die später zurückkam (events-spaeter, events-erpressung).
+    const flag = (f: string) => ch.flags.includes(f);
+    if (flag('eisdiele_schwur')) say(65, tr`Mit zehn hast du geschworen, eine Eisdiele aufzumachen, und Jahrzehnte später hast du Wort gehalten. Rosinen gab es keine.`);
+    if (flag('erpressung_gestellt')) say(61, tr`Einmal wollte dich jemand mit einer alten Aufnahme erpressen. Du hast sie danach auf jeder Feier selbst gezeigt.`);
+    if (flag('blubb_zurueck')) say(59, tr`Ganz hinten ist ein Stuhl frei. Du hättest gewollt, dass wir ihn für Herrn Blubb freihalten, samt Gummistiefeln.`);
     const pet = l.pets?.find((p) => p.alive);
     if (pet) say(55, tr`${pet.name} liegt seit Tagen vor der Haustür und wartet. Wir haben es erklärt, aber es wird nicht akzeptiert.`);
     const trips = l.reisen?.length ?? 0;

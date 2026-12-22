@@ -43,6 +43,7 @@ export * from './history';
 export * from './odds';
 export { normCdf, percent } from './random';
 export * from './dynasty';
+export * from './spaetstart';
 export * from './housing';
 export * from './relocation';
 export { registerMoveHook, registerOwnCareer, registerYearHook, ownCareer, type MoveInfo, type OwnCareer } from './hooks';

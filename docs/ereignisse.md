@@ -65,3 +65,12 @@ Frech und anzüglich, nie explizit, nur Text. Alles läuft über `adultOk(state,
 - **Zusätzliche Antworten** (`antworten.json`, Liste `answers`): `{ id: <Ereignis>, choices: [...] }` wird beim Laden hinten an das Ereignis gehängt. So bleibt das Original unverändert. Setzen alle ursprünglichen Ausgänge dasselbe Flag (z. B. `erbe_geklaert`), muss die neue Antwort es auch setzen. Höchstens sechs sichtbare Antworten je Ereignis, mehr passt nicht aufs Handy.
 - **Schnapsidee** (`schnapsidee.ts`): Kachel im Thema Ich, dreimal im Jahr. Zieht aus `events-ideen` (`idee_…`, `weight: 0`, kommt nur dort) und aus noch nicht erlebten `irre_`, `krimi_`, `unfug_`, `nacht_` und `pfad_` Ereignissen mit Gewicht.
 - **Lebenswege** (`events-wege`, auch `nacht_film`, `nacht_minister`, `pfad_tot`, `pfad_mars`, `pfad_million`): Geschichten über mehrere Jahre. Jedes Ende setzt genau ein Flag `weg_…` und braucht einen Eintrag in `wege.json` (Sammelalbum). `wege.test.ts` prüft beides.
+
+## Kindheit, die zurückkommt
+- `events-kleinkind` (`klein_`, 1 bis 6 Jahre) und `events-jugend` (`jung_`, 6 bis 17) planen mit `followUp` und langen Fristen (`inYears: [12, 26]`) Ereignisse im Erwachsenenleben. Diese stehen in `events-spaeter` (`spaet_`, `weight: 0`, `minAge` ab 18). Frist und Mindestalter müssen zusammenpassen, sonst verfällt die Folge.
+- Braucht die Folge eine Person von früher: `keepSubject` (Freunde) oder am Folgeereignis `subject: { new: "bekannt", origin: "schule" }`. Der Kern sucht sie erst, wenn das Ereignis kommt.
+- **Erpressung** (`events-erpressung`, `erpr_`): Ein Jugendereignis setzt `aufnahme_<art>` und plant `erpr_<art>`. Danach laufen `erpr_nachschlag`, `erpr_uebergabe`, `erpr_leak` und `erpr_taeter` für alle Arten gemeinsam. Jedes Ende löscht alle `aufnahme_`-Flags, `erpressung_gestellt` steht für ein Ende mit Haltung (Grabrede). Neue Art: beides anlegen und das Flag in allen Enden und in `erpr_promi` ergänzen.
+- Aufnahmen aus Kindheit und Jugend zeigen nur Peinliches oder Verbotenes (Lied, Streich, Diebstahl, Schummeln). Nie Nacktheit oder Sexuelles, auch nicht angedeutet.
+
+## Später einsteigen (`spaetstart.ts`)
+`startLifeAt` spielt die Jahre bis 6, 10, 14 oder 18 mit `lifeAgeUp` und zufälligen Antworten durch. Alle Systeme mit Jahreslauf sind dadurch automatisch dabei. Die Frage des Einstiegsjahres bleibt offen. Neue Startalter: `START_AGES` und `STARTS` in `CharacterCreator.tsx`.

@@ -1,8 +1,35 @@
 {
  "version": 1,
  "events": [
-  {"id":"baby_erstes_wort","title":"Das erste Wort","text":"Deine Familie sitzt beim Abendessen, als du plötzlich mit fester Stimme \"Löffel\" sagst. Alle sind sprachlos.","emoji":"🗣️","conditions":{"minAge":1,"maxAge":2},"weight":3,"once":true,"outcomes":[{"chance":1,"text":"Deine Eltern erzählen die Geschichte noch Jahre später.","effects":{"stats":{"happiness":5,"smarts":2}}}]},
-  {"id":"baby_fieber","title":"Hohes Fieber","text":"Du hast seit zwei Tagen Fieber und quengelst die ganze Nacht.","emoji":"🤒","conditions":{"minAge":0,"maxAge":4},"weight":2,"outcomes":[{"chance":0.8,"text":"Nach ein paar Tagen bist du wieder fit.","effects":{"stats":{"health":-3}}},{"chance":0.2,"text":"Ein Besuch im Krankenhaus war nötig, aber jetzt geht es dir besser.","effects":{"stats":{"health":-10,"happiness":-3}}}]},
+  {
+   "id": "baby_erstes_wort",
+   "title": "Das erste Wort",
+   "emoji": "🗣️",
+   "text": "Die ganze Familie beugt sich über dich und wartet. Eine Kamera läuft. Du spürst: Jetzt muss etwas kommen.",
+   "conditions": {"minAge":1,"maxAge":2},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"„Mama“","outcomes":[{"text":"Mama weint vor Glück. Papa übt ab jetzt heimlich mit dir das Wort „Papa“.","effects":{"stats":{"happiness":5},"bondAll":{"role":"mutter","delta":8}}}]},
+    {"label":"„Nein“","outcomes":[{"text":"Du bleibst dabei. Es ist ein halbes Jahr lang dein einziges Wort, und es passt erstaunlich oft.","effects":{"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"label":"„Löffel“","outcomes":[{"text":"Alle sind sprachlos. Deine Eltern erzählen die Geschichte noch Jahre später.","effects":{"stats":{"happiness":5,"smarts":3}}}]},
+    {"label":"Das Wort, das im Stau immer fällt","outcomes":[{"text":"Stille. Dann zeigen alle Erwachsenen gleichzeitig aufeinander.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "baby_fieber",
+   "title": "Hohes Fieber",
+   "emoji": "🤒",
+   "text": "Seit zwei Tagen glühst du wie eine Herdplatte. Deine Eltern haben zusammen vier Stunden geschlafen.",
+   "conditions": {"minAge":1,"maxAge":4},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Die ganze Nacht brüllen","outcomes":[{"chance":0.8,"text":"Am Morgen bist du wieder fit. Deine Eltern nicht.","effects":{"stats":{"health":-3}}},{"chance":0.2,"text":"Ein Besuch im Krankenhaus war nötig, aber jetzt geht es dir besser.","effects":{"stats":{"health":-9,"happiness":-3}}}]},
+    {"label":"Nur noch Eis akzeptieren","outcomes":[{"text":"Drei Tage Vanilleeis. Du bist gesund und zutiefst enttäuscht.","effects":{"stats":{"health":-2,"happiness":5}}}]},
+    {"label":"Dein Kuscheltier verarzten","outcomes":[{"text":"Es bekommt elf Pflaster und eine strenge Diät. Darüber vergisst du dein Fieber.","effects":{"stats":{"health":-2,"smarts":2,"happiness":2},"vars":{"herz":1}}}]}
+   ]
+  },
   {
    "id": "kind_haustier_wunsch",
    "title": "Ein eigenes Haustier?",

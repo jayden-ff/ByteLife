@@ -1,0 +1,402 @@
+{
+ "events": [
+  {
+   "id": "spaet_kassenvideo",
+   "title": "Drei Millionen Aufrufe",
+   "emoji": "🛒",
+   "text": "Ein altes Video geht um die Welt: ein Kind auf dem Supermarktboden, brüllend, für eine Tafel Schokolade. Das Kind bist du.",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Die Szene heute nachstellen","outcomes":[{"text":"Gleicher Markt, gleicher Boden, gleiche Wut. Elf Leute klatschen, eine Kassiererin gibt dir die Schokolade.","effects":{"stats":{"happiness":9},"vars":{"wild":1},"fame":3}}]},
+    {"label":"Den Schokoladenhersteller anschreiben","outcomes":[{"chance":2,"text":"Du bekommst {€1500} und so viel Schokolade, dass der Schrank nicht mehr zugeht.","effects":{"moneyLocal":1500,"stats":{"happiness":5}}},{"text":"Sie schicken dir eine Tafel. Zartbitter.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Löschen lassen","outcomes":[{"text":"Es verschwindet. Das Standbild mit dem Text „Ich, montags“ bleibt für immer.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Behaupten, das seist gar nicht du","outcomes":[{"text":"Deine Mutter kommentiert öffentlich: „Lüg nicht, Schatz.“ 40.000 Likes.","effects":{"stats":{"happiness":-1},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "spaet_kuscheltier",
+   "title": "Acht Arme oder ein Ohr",
+   "emoji": "🧸",
+   "text": "Beim Ausmisten fällt dir dein Kuscheltier von damals entgegen. Es riecht nach Keller und schaut dich vorwurfsvoll an.",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Es zieht wieder ins Bett","outcomes":[{"text":"Du schläfst so gut wie seit zwanzig Jahren nicht. Niemand muss es wissen.","effects":{"stats":{"happiness":8,"health":3}}}]},
+    {"label":"Es in die Puppenklinik bringen","outcomes":[{"text":"Operation gelungen. Die Rechnung über {€85} ist höher als bei deinem letzten Zahnarztbesuch.","effects":{"moneyLocal":-85,"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Verkaufen, es ist inzwischen selten","outcomes":[{"text":"Ein Sammler zahlt {€640}. Du siehst dem Paket lange nach.","effects":{"moneyLocal":640,"stats":{"happiness":-6}}}]},
+    {"label":"Dich bei ihm entschuldigen","outcomes":[{"text":"Für den Keller, für die Umzüge, für 2011. Es sagt nichts. Aber es fällt dir in den Arm.","effects":{"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "spaet_kartoffel",
+   "title": "Gerda lebt",
+   "emoji": "🥔",
+   "text": "Deine Eltern rufen an. Hinter der Heizung in deinem alten Zimmer wächst eine Pflanze. Es ist Gerda, deine Kartoffel.",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Sofort hinfahren","outcomes":[{"text":"Sie hat vier Kinder. Du nennst alle Gerda.","effects":{"stats":{"happiness":10},"bondAll":{"role":"mutter","delta":6}}}]},
+    {"label":"Sie der Universität melden","outcomes":[{"text":"Eine Botanikerin weint. Gerda bekommt eine eigene Fußnote in einem Fachbuch.","effects":{"stats":{"smarts":5,"happiness":6}}}]},
+    {"label":"Kartoffelsalat","outcomes":[{"text":"Er schmeckt fantastisch. Du kannst eine Woche lang nicht in den Spiegel sehen.","effects":{"stats":{"happiness":-3,"health":2},"vars":{"fies":1}}}]},
+    {"label":"Ihr ein Feld pachten","outcomes":[{"text":"Drei Jahre später isst das halbe Viertel Gerda. Du bekommst {€900} und Ehrfurcht.","effects":{"moneyLocal":900,"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "spaet_blubb",
+   "title": "Er ist wieder da",
+   "emoji": "🫧",
+   "text": "3 Uhr nachts, schwere Woche. In der Küche sitzt Herr Blubb, zwei Meter groß, in Gummistiefeln. „Na“, sagt er. „Du siehst müde aus.“",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Ihm einen Kakao machen und alles erzählen","outcomes":[{"text":"Er hört zu, bis es hell wird. Am Morgen stehen zwei leere Tassen da.","effects":{"stats":{"happiness":12,"health":2},"setFlags":["blubb_zurueck"]}}]},
+    {"label":"Dich für die Sache mit der Vase entschuldigen","outcomes":[{"text":"„Welche Vase?“, fragt er. Er weiß es ganz genau.","effects":{"stats":{"happiness":7},"vars":{"herz":1},"setFlags":["blubb_zurueck"]}}]},
+    {"label":"Einen Termin beim Arzt machen","outcomes":[{"text":"Die Ärztin verschreibt Schlaf. Dann fragt sie leise, ob er noch Gummistiefel trägt.","effects":{"stats":{"health":6,"happiness":3}}}]},
+    {"label":"Ihn um Geld bitten","outcomes":[{"text":"Er greift in den Stiefel und gibt dir drei Murmeln. Es ist sein ganzes Vermögen.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "spaet_keks",
+   "title": "Der angelutschte Keks",
+   "emoji": "🍪",
+   "text": "{name} spricht dich an, fein gekleidet, feuchte Augen. „Kindergarten. Erster Tag. Du hast mir deinen Keks gegeben.“",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","origin":"schule","ageRange":[0,1]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"„Schmeckte er?“","outcomes":[{"text":"„Furchtbar.“ Ihr lacht, bis der Kellner nachfragt.","effects":{"stats":{"happiness":8},"bond":25,"subjectRole":"freund"}}]},
+    {"label":"Dich zum Essen einladen lassen","outcomes":[{"text":"Fünf Gänge. Zum Schluss kommt ein einzelner Keks auf einem Silbertablett.","effects":{"stats":{"happiness":9,"health":-1},"bond":15,"subjectRole":"freund"}}]},
+    {"label":"Mit Zinsen zurückfordern","outcomes":[{"text":"{name} rechnet kurz, nickt und überweist {€1200}. Es war offenbar ein sehr guter Keks.","effects":{"moneyLocal":1200,"vars":{"fies":1}}}]},
+    {"label":"Zugeben, dass du dich nicht erinnerst","outcomes":[{"text":"„Macht nichts“, sagt {name}. „Ich mich schon.“ Du denkst den ganzen Tag daran.","effects":{"stats":{"happiness":4},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "spaet_turm",
+   "title": "Der Turm",
+   "emoji": "🧱",
+   "text": "Beim Amt entscheidet heute {name} über deinen Antrag. Auf dem Schreibtisch steht ein Turm aus Bauklötzen. „Kennen wir uns nicht aus dem Kindergarten?“",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","origin":"schule","ageRange":[0,1]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Alles abstreiten","outcomes":[{"text":"{name} zieht ein Gruppenfoto aus der Schublade. Dein Gesicht ist eingekreist. Der Antrag dauert 14 Monate.","effects":{"moneyLocal":-250,"stats":{"happiness":-6}}}]},
+    {"label":"Dich entschuldigen, nach all den Jahren","outcomes":[{"text":"Stille. Dann der Stempel. „Mehr wollte ich nie hören.“","effects":{"stats":{"happiness":6},"vars":{"herz":1},"bond":20,"subjectRole":"freund"}}]},
+    {"label":"Gemeinsam einen höheren Turm bauen","outcomes":[{"text":"Er reicht bis zur Lampe. Draußen warten 30 Leute. Es ist euch egal.","effects":{"stats":{"happiness":9},"bond":30,"subjectRole":"freund"}}]},
+    {"label":"Ihn noch einmal umwerfen","outcomes":[{"text":"Der Moment dauert eine Sekunde und kostet dich {€600}. Er war jeden Cent wert.","effects":{"moneyLocal":-600,"stats":{"happiness":7},"vars":{"wild":1,"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "spaet_wandbild",
+   "title": "Hinter dem Schrank",
+   "emoji": "🖍️",
+   "text": "In deinem Elternhaus wird der große Schrank verrückt. Dahinter: dein Wandbild von damals, rot, wasserfest, mit viel zu vielen Fingern. Eine Galeristin ist zufällig auch da.",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Die Wand verkaufen","outcomes":[{"chance":2,"text":"Sie zahlt {€3500} und sägt das Kinderzimmer auf. Im Katalog heißt es „Frühphase“.","effects":{"moneyLocal":3500,"stats":{"happiness":5}}},{"text":"Beim Transport bricht die Wand. Und danach ein bisschen das Haus.","effects":{"moneyLocal":-900,"stats":{"happiness":-5}}}]},
+    {"label":"Es rahmen lassen, wo es ist","outcomes":[{"text":"Alle stehen davor. Jeder findet sich wieder, vor allem an den Ohren.","effects":{"stats":{"happiness":9},"moneyLocal":-120,"bondAll":{"role":"mutter","delta":6}}}]},
+    {"label":"Die fehlenden Familienmitglieder ergänzen","outcomes":[{"text":"Mit rotem Stift, wasserfest. Du bist kein Stück besser geworden.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Drüberstreichen","outcomes":[{"text":"Nach zwei Anstrichen schimmert es wieder durch. Es will gesehen werden.","effects":{"stats":{"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "spaet_ponyfoto",
+   "title": "Der Pony",
+   "emoji": "✂️",
+   "text": "Großer Tag, viele Gäste, eine Leinwand. Das erste Bild der Diashow: du mit vier, frisch selbst frisiert. Der Saal hält den Atem an.",
+   "conditions": {"minAge":19,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Aufstehen und verbeugen","outcomes":[{"text":"Tosender Applaus. Drei Leute fragen nach dem Salon.","effects":{"stats":{"happiness":8,"looks":1}}}]},
+    {"label":"Dir vor Ort denselben Schnitt machen","outcomes":[{"text":"Der Abend wird legendär. Die nächsten sechs Wochen werden lang.","effects":{"stats":{"happiness":10,"looks":-5},"vars":{"wild":1}}}]},
+    {"label":"Den Stecker ziehen","outcomes":[{"text":"Im Dunkeln hört man deine Tante sagen: „Ich habe es auch als Poster.“","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Das nächste Bild abwarten: Papa mit Topfschnitt","outcomes":[{"text":"Es ist schlimmer als deins. Die Familie ist gerächt.","effects":{"stats":{"happiness":6},"bondAll":{"role":"vater","delta":4}}}]}
+   ]
+  },
+  {
+   "id": "spaet_baum",
+   "title": "Der Baum kehrt zurück",
+   "emoji": "🌳",
+   "text": "Ein Theaterregisseur hat das Video von eurer Kindergartenaufführung gesehen. „Dieser Baum. Ich suche seit Jahren diesen Baum.“",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Noch einmal der Baum sein","outcomes":[{"text":"14 ausverkaufte Abende. In der Zeitung steht: „Man spürte die Jahreszeiten.“ Gage: {€1800}.","effects":{"moneyLocal":1800,"stats":{"happiness":9},"fame":4}},{"text":"Du rauschst zu laut. Die Hauptdarstellerin kündigt.","effects":{"stats":{"happiness":-2},"moneyLocal":300}}]},
+    {"label":"Endlich die Hauptrolle verlangen","outcomes":[{"text":"Du bekommst sie. In der Pause fragen alle, wo der Baum ist.","effects":{"moneyLocal":900,"stats":{"happiness":3}}}]},
+    {"label":"Ablehnen. Der Baum ist tot","outcomes":[{"text":"Er nickt ergriffen und widmet dir das Stück.","effects":{"stats":{"happiness":4}}}]},
+    {"conditions":{"wesen":["dramatisch","chaotisch","wild"]},"label":"Das Baggerlied anbieten","outcomes":[{"text":"Alle elf Strophen. Es wird ein Musical. Du bekommst {€2600} und nie wieder Ruhe.","effects":{"moneyLocal":2600,"stats":{"happiness":8},"fame":5}}]}
+   ]
+  },
+  {
+   "id": "spaet_freundebuch",
+   "title": "Das will ich mal werden",
+   "emoji": "📒",
+   "text": "Jemand aus der Grundschule schickt dir ein Foto von deiner Seite im Freundebuch. Berufswunsch, Lieblingsessen, sehr viele Rechtschreibfehler. Du vergleichst.",
+   "conditions": {"minAge":24,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Dem Kind von damals einen Brief schreiben","outcomes":[{"text":"„Es ist anders gekommen. Aber wir haben immer Käse im Haus.“ Du musst kurz raus.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Den Berufswunsch noch heute wahr machen","outcomes":[{"text":"Du mietest für einen Nachmittag ein Schlauchboot und eine Flagge. Der See gehört dir.","effects":{"moneyLocal":-90,"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Alle von damals zusammentrommeln","outcomes":[{"text":"Neun kommen. Eine ist wirklich Astronautin geworden und langweilt sich.","effects":{"stats":{"happiness":7},"addPerson":{"role":"freund","origin":"schule","ageRange":[-1,1]}}}]},
+    {"label":"Die Rechtschreibfehler korrigieren und zurückschicken","outcomes":[{"text":"Als Antwort kommt nur: „Du hast dich kein bisschen verändert.“","effects":{"stats":{"smarts":3,"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "spaet_kapsel_brief",
+   "title": "Hallo Opa oder Oma",
+   "emoji": "⏳",
+   "text": "Bei Gartenarbeiten taucht deine Keksdose auf. Im Brief steht: „Bist du nett geworden? Hast du einen Hund? Bitte antworten.“",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Ehrlich antworten und neu vergraben","outcomes":[{"text":"Vier Seiten. Auf der letzten steht: „Wir arbeiten dran.“","effects":{"stats":{"happiness":9,"smarts":2}}}]},
+    {"conditions":{"pet":false},"label":"Endlich einen Hund holen","outcomes":[{"text":"Er heißt Keks. Das Kind in dir hört eine Woche lang nicht auf zu hüpfen.","effects":{"stats":{"happiness":12},"pet":{"kind":"hund","name":"Keks"}}}]},
+    {"label":"Laut vorlesen, beim nächsten Familienessen","outcomes":[{"text":"Es wird sehr still, dann sehr laut, dann werden alle Fotoalben geholt.","effects":{"stats":{"happiness":7},"bondAll":{"role":"geschwister","delta":6}}}]},
+    {"label":"„Oma?“ Du bist beleidigt und schaufelst zu","outcomes":[{"text":"Eine Stunde später gräbst du sie wieder aus.","effects":{"stats":{"happiness":3,"fitness":2}}}]}
+   ]
+  },
+  {
+   "id": "spaet_kapsel_karten",
+   "title": "Der Schatz im Beet",
+   "emoji": "🃏",
+   "text": "In der alten Keksdose liegt dein Sammelkartenalbum, trocken und vollständig. Ein Händler am Telefon atmet plötzlich sehr schwer.",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Alles verkaufen","outcomes":[{"chance":2,"text":"{€4800}. Dein zehnjähriges Ich war der beste Anlageberater deines Lebens.","effects":{"moneyLocal":4800,"stats":{"happiness":6}}},{"text":"Die wertvollste Karte hat einen Marmeladenfleck. {€350}.","effects":{"moneyLocal":350,"stats":{"happiness":1}}}]},
+    {"label":"Alles behalten und wieder sammeln","outcomes":[{"text":"Dir fehlt noch eine Karte. Dir hat immer nur diese eine gefehlt.","effects":{"stats":{"happiness":8},"moneyLocal":-60}}]},
+    {"label":"Sie dem nächsten Kind im Hausflur schenken","outcomes":[{"text":"Es kann nicht sprechen vor Glück. Es tauscht sie noch am selben Tag gegen Gummibärchen.","effects":{"stats":{"happiness":7},"vars":{"herz":2}}}]},
+    {"conditions":{"wesen":["waghalsig","gluecklich","wild"]},"label":"Mit dem Händler um die beste Karte spielen","outcomes":[{"text":"Du gewinnst, und er zahlt trotzdem. {€7000} und ein Tränchen.","effects":{"moneyLocal":7000,"stats":{"happiness":9}}},{"text":"Er spielt seit 30 Jahren. Du seit eben.","effects":{"stats":{"happiness":-7}}}]}
+   ]
+  },
+  {
+   "id": "spaet_kapsel_brot",
+   "title": "Das Pausenbrot",
+   "emoji": "🥪",
+   "text": "Ein Bagger hat deine Zeitkapsel gefunden. Der Bereich ist abgesperrt. Leute in Schutzanzügen fragen nach „der Person mit dem Käsebrot“.",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Dich melden","outcomes":[{"text":"Das Brot hat eine neue Pilzart gezüchtet. Sie trägt deinen Nachnamen.","effects":{"stats":{"smarts":4,"happiness":7},"fame":2}}]},
+    {"label":"Hineinbeißen, der Forschung wegen","outcomes":[{"text":"Würzig. Drei Tage später kannst du wieder sprechen.","effects":{"stats":{"health":-10,"happiness":5},"vars":{"wild":2}}}]},
+    {"label":"Leise weggehen","outcomes":[{"text":"Du wirst nie wieder Gurke essen, ohne daran zu denken.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Finderlohn verlangen","outcomes":[{"text":"Man zahlt dir {€200}, damit du nie wieder etwas vergräbst.","effects":{"moneyLocal":200,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "spaet_eisdiele",
+   "title": "Mit 30 machen wir eine Eisdiele auf",
+   "emoji": "🍦",
+   "text": "{name} steht vor deiner Tür, mit einer Waffel in der Hand und einem Mietvertrag. „Es ist so weit. Du hast geschworen.“",
+   "conditions": {"minAge":24,"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {
+     "conditions": {"money":{"min":4000}},
+     "label": "Schwur ist Schwur: {€3000} einzahlen",
+     "outcomes": [{"chance":2,"text":"Sorte des Sommers: Gurke-Minze. Am Ende bekommst du {€7500} zurück und nie wieder ein leeres Gefrierfach.","effects":{"moneyLocal":4500,"bond":25,"stats":{"happiness":10},"setFlags":["eisdiele_schwur"]}},{"text":"Es regnet elf Wochen. Ihr esst die Ware selbst und lacht trotzdem.","effects":{"moneyLocal":-3000,"bond":18,"stats":{"happiness":3,"health":-3},"setFlags":["eisdiele_schwur"]}}]
+    },
+    {"label":"Einen Sommer lang nur mithelfen","outcomes":[{"text":"Du kannst jetzt 40 Kugeln in der Minute. Das bringt dir niemand mehr bei.","effects":{"bond":15,"moneyLocal":600,"stats":{"happiness":7,"fitness":2},"setFlags":["eisdiele_schwur"]}}]},
+    {"label":"„Das war doch nur ein Spiel“","outcomes":[{"text":"{name} nickt langsam. Das Eis tropft auf deine Fußmatte.","effects":{"bond":-35,"stats":{"happiness":-6}}}]},
+    {"label":"Erst die Sache mit den Rosinen klären","outcomes":[{"text":"Drei Stunden Verhandlung. Rosinen sind raus. Ihr verschiebt die Eröffnung um 30 Jahre.","effects":{"bond":10,"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "spaet_teilen",
+   "title": "Das Kaugummipapier",
+   "emoji": "📃",
+   "text": "{name} legt ein altes Kaugummipapier auf den Tisch. „Wer reich wird, teilt.“ Beide Unterschriften sind deutlich lesbar.",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Den Kontostand zeigen","outcomes":[{"text":"{name} schaut lange drauf und gibt DIR {€200}.","effects":{"moneyLocal":200,"bond":8,"stats":{"happiness":4}}},{"text":"{name} pfeift durch die Zähne. Ihr einigt euch auf {€1000} und ein Abendessen.","effects":{"moneyLocal":-1000,"bond":20,"stats":{"happiness":5}}}]},
+    {"label":"Das Papier aufessen","outcomes":[{"text":"Es schmeckt nach Erdbeere und Verrat. {name} hat eine Kopie.","effects":{"bond":-15,"stats":{"happiness":2},"vars":{"wild":1}}}]},
+    {"label":"Teilen, aber gerecht: auch die Schulden","outcomes":[{"text":"{name} überlegt es sich plötzlich anders. Ihr bestellt Pizza und teilt die.","effects":{"bond":10,"stats":{"smarts":2,"happiness":6}}}]},
+    {"label":"Einen Anwalt fragen","outcomes":[{"text":"Er lacht vier Minuten und schreibt eine Rechnung über {€180}.","effects":{"moneyLocal":-180,"bond":-8,"stats":{"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "spaet_wurst",
+   "title": "„Wurst?!“",
+   "emoji": "🌭",
+   "text": "Ein sehr wichtiges Essen mit sehr wichtigen Leuten. Quer durch das Restaurant ruft jemand: „WURST! Bist du das?“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Aufspringen: „JAWOLL!“","outcomes":[{"text":"Der ganze Tisch will die Geschichte hören. Du bekommst Applaus, einen Auftrag und eine Wurst.","effects":{"stats":{"happiness":8},"jobPerformance":8,"moneyLocal":400}}]},
+    {"label":"Weiter Suppe essen, nichts anmerken lassen","outcomes":[{"text":"Er kommt näher. Er hat Fotos. Er hat ein T-Shirt.","effects":{"stats":{"happiness":-5},"jobPerformance":-3}}]},
+    {"label":"Auf den Kellner zeigen","outcomes":[{"text":"Der Kellner heißt wirklich so. Ihr werdet nie erfahren, warum.","effects":{"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Ihn an den Tisch holen","outcomes":[{"text":"Er rettet den Abend. Seit heute heißt die Chefetage „Senf“.","effects":{"stats":{"happiness":7},"addPerson":{"role":"freund","origin":"schule","ageRange":[-1,1]}}}]}
+   ]
+  },
+  {
+   "id": "spaet_opfer",
+   "title": "Du erkennst mich nicht, oder?",
+   "emoji": "🧢",
+   "text": "{name} sitzt dir gegenüber und entscheidet heute über etwas, das du dringend brauchst. „Wir waren auf derselben Schule“, sagt {name} leise. Dann fällt es dir ein.",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","origin":"schule","ageRange":[-1,1]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Dich ehrlich entschuldigen","outcomes":[{"chance":3,"text":"{name} schaut lange aus dem Fenster. „Danke. Das hat gedauert.“ Der Antrag geht durch.","effects":{"stats":{"happiness":7},"vars":{"herz":2},"moneyLocal":500,"bond":15}},{"text":"„Zu spät“, sagt {name} freundlich und schließt die Mappe.","effects":{"stats":{"happiness":-7},"moneyLocal":-700}}]},
+    {"label":"So tun, als wüsstest du von nichts","outcomes":[{"text":"„Schade“, sagt {name}. Es wird der teuerste Gedächtnisverlust deines Lebens: {€1200}.","effects":{"moneyLocal":-1200,"stats":{"happiness":-4}}}]},
+    {"label":"„Aus dir ist doch was geworden!“","outcomes":[{"text":"Der Raum wird sehr kalt. Du bekommst den Termin in elf Monaten.","effects":{"stats":{"happiness":-5},"vars":{"fies":1},"moneyLocal":-400}}]},
+    {"label":"Fragen, was du gutmachen kannst","outcomes":[{"text":"{name} gibt dir eine Adresse. Du hilfst jetzt samstags im Jugendzentrum, und irgendwann gern.","effects":{"stats":{"happiness":8},"vars":{"herz":2},"bond":20,"subjectRole":"freund"}}]}
+   ]
+  },
+  {
+   "id": "spaet_dank",
+   "title": "Die Mütze",
+   "emoji": "🧢",
+   "text": "{name} leitet heute eine ganze Firma. An der Bürowand hängt, gerahmt, eine alte Mütze. „Du warst der einzige Mensch, der sie mir zurückgegeben hat.“",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","origin":"schule","ageRange":[-1,1]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"„Das war doch selbstverständlich“","outcomes":[{"text":"„War es nicht.“ Eine Woche später liegt ein Scheck über {€3000} im Briefkasten.","effects":{"moneyLocal":3000,"stats":{"happiness":9},"bond":20,"subjectRole":"freund"}}]},
+    {"label":"Nach einem Job fragen","outcomes":[{"text":"„Ich dachte schon, du fragst nie.“","effects":{"jobOffer":{"sector":"subject"},"bond":15,"subjectRole":"freund","stats":{"happiness":5}}}]},
+    {"label":"Die Mütze noch einmal aufsetzen","outcomes":[{"text":"Sie passt keinem von euch. Ihr werft sie euch zu, quer durchs Büro, diesmal richtig.","effects":{"stats":{"happiness":11},"bond":35,"subjectRole":"freund"}}]},
+    {"label":"Vorschlagen, gemeinsam Schulen zu besuchen","outcomes":[{"text":"Ihr erzählt eure Geschichte vor 300 Kindern. Am Ende gibt jemand ganz hinten eine Mütze zurück.","effects":{"stats":{"happiness":12},"vars":{"herz":2},"bond":25,"subjectRole":"freund"}}]}
+   ]
+  },
+  {
+   "id": "spaet_limo",
+   "title": "Der Herr im Anzug",
+   "emoji": "🍋",
+   "text": "Der Mann, der dir damals am Limonadenstand zugesehen hat, ist 80 und sehr reich. Er hat seine Notizen noch. „Preise nach Temperatur. Damit bin ich Milliardär geworden.“",
+   "conditions": {"minAge":21,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Deinen Anteil verlangen","outcomes":[{"chance":2,"text":"Er lacht und zahlt {€5000}. Für ihn ist das ein Becher Limonade.","effects":{"moneyLocal":5000,"stats":{"happiness":6}}},{"text":"Sein Anwalt lacht auch. Das ist kein gutes Zeichen.","effects":{"moneyLocal":-300,"stats":{"happiness":-3}}}]},
+    {"label":"Ihm einen Becher verkaufen","outcomes":[{"text":"Es sind 31 Grad. Du nennst einen Preis. Er zahlt {€2000}, ohne zu blinzeln.","effects":{"moneyLocal":2000,"stats":{"smarts":3,"happiness":7}}}]},
+    {"label":"Um Rat statt Geld bitten","outcomes":[{"text":"„Verkauf nie das Rezept“, sagt er. Du denkst dein Leben lang darüber nach.","effects":{"stats":{"smarts":8,"happiness":3}}}]},
+    {"label":"Ihn fragen, ob er glücklich ist","outcomes":[{"text":"Er schweigt lange. Dann baut ihr einen Klapptisch auf.","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "spaet_villa",
+   "title": "Post von Frau Krähwinkel",
+   "emoji": "🏚️",
+   "text": "Frau Krähwinkel ist mit 97 gestorben. In ihrem Testament stehen eine Katzenstation, die Freiwillige Feuerwehr und „das Kind mit dem Ball“.",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Die Geldkassette nehmen","outcomes":[{"text":"{€6000} in kleinen Scheinen, jeder einzelne gebügelt.","effects":{"moneyLocal":6000,"stats":{"happiness":4}}}]},
+    {"label":"Das Kuchenrezept nehmen","outcomes":[{"text":"Auf der Rückseite steht: „Danke, dass du geklingelt hast.“","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Alle Bälle nehmen","outcomes":[{"text":"Es sind 114. Sie hat sie alle aufgehoben, aufgepumpt und beschriftet. Du verteilst sie in der Straße.","effects":{"stats":{"happiness":10,"fitness":2},"vars":{"herz":2}}}]},
+    {"label":"Eine Nacht in der Villa verbringen","outcomes":[{"text":"Um Mitternacht riecht es nach Kuchen. Du bist allein. Du hast keine Angst.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "spaet_hit",
+   "title": "Mein Herz ist ein Parkhaus",
+   "emoji": "🎶",
+   "text": "Der Song vom Schulfest ist wieder da. Ein DJ hat ihn doppelt so schnell gemacht. Ganze Strände singen: „Ebene drei, du bist vorbei.“",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Tantiemen einfordern","outcomes":[{"chance":2,"text":"{€4200}. Und jedes Jahr zu Silvester ruft jemand an und singt.","effects":{"moneyLocal":4200,"stats":{"happiness":6},"fame":3}},{"text":"Leider hast du damals auf einer Serviette alle Rechte an Oma übertragen. Oma fährt jetzt Cabrio.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Damit auf Tour gehen","outcomes":[{"text":"Zwölf Parkhäuser, alle ausverkauft. Die Akustik ist grausam.","effects":{"moneyLocal":1500,"stats":{"happiness":10,"health":-3},"vars":{"wild":1},"fame":6}}]},
+    {"label":"Leugnen, je gesungen zu haben","outcomes":[{"text":"Du summst es beim Leugnen.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Die traurige Originalversion veröffentlichen","outcomes":[{"text":"Eine Frau schreibt, das Lied habe ihre Ehe gerettet. Sie hat im Parkhaus geheiratet.","effects":{"stats":{"happiness":8},"vars":{"herz":1},"fame":2}}]}
+   ]
+  },
+  {
+   "id": "spaet_forum",
+   "title": "DunkelLord_2000 ist enttarnt",
+   "emoji": "⌨️",
+   "text": "Jemand hat herausgefunden, wer hinter DunkelLord_2000 steckt. Alle 6.200 Beiträge sind wieder online, nach Peinlichkeit sortiert.",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Als DunkelLord antworten","outcomes":[{"text":"„Ihr habt mich geweckt.“ Das Internet liegt dir zu Füßen, für etwa neun Stunden.","effects":{"stats":{"happiness":9},"vars":{"wild":1},"fame":3}}]},
+    {"label":"Dich bei der Arbeit erklären","outcomes":[{"text":"Du musst das Manifest vorlesen. Punkt 7 wird tatsächlich umgesetzt: mehr Pausen.","effects":{"jobPerformance":4,"stats":{"happiness":4}}},{"text":"Beim Satz „Chefs sind NPCs“ räuspert sich deine Chefetage.","effects":{"jobPerformance":-10,"stats":{"happiness":-5}}}]},
+    {"label":"Ein Buch daraus machen","outcomes":[{"text":"„Erwachsene sind Kinder ohne Pause“ verkauft sich 800-mal, vor allem an Eltern. {€1100}.","effects":{"moneyLocal":1100,"stats":{"happiness":6,"smarts":2}}}]},
+    {"label":"Alles auf einen Hacker schieben","outcomes":[{"text":"Der Hacker meldet sich und distanziert sich von deinem Stil.","effects":{"stats":{"happiness":-4},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "spaet_sosse",
+   "title": "Der Mann mit der Soße",
+   "emoji": "🥄",
+   "text": "Neues Lieblingsrestaurant, Kerzen, Musik. Der Koch kommt an den Tisch. Es ist der Pächter der Schulmensa. „Die Soße geht aufs Haus.“",
+   "conditions": {"minAge":21,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Probieren, ihm in die Augen sehen","outcomes":[{"text":"Sie ist göttlich. „Sie haben mich damals gerettet“, sagt er. „Ich musste kochen lernen.“","effects":{"stats":{"happiness":10}}},{"text":"Es ist dieselbe Soße. Es war IMMER dieselbe Soße.","effects":{"stats":{"health":-6,"happiness":-2}}}]},
+    {"label":"Den Teller unauffällig mit dem Nachbartisch tauschen","outcomes":[{"text":"Am Nachbartisch sitzt ein Restaurantkritiker. Das Lokal bekommt einen Stern.","effects":{"stats":{"happiness":6},"vars":{"fies":1}}}]},
+    {"label":"Aufstehen und gehen","outcomes":[{"text":"Er ruft dir hinterher: „Seite drei! Unten links! Ich habe sie noch!“","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Eine neue Kritik schreiben","outcomes":[{"text":"„Zwanzig Jahre gereift.“ Er hängt sie neben die alte.","effects":{"stats":{"happiness":7,"smarts":2},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "spaet_austausch",
+   "title": "Mein Toaster brennt",
+   "emoji": "🧳",
+   "text": "{name} vom Schüleraustausch steht am Bahnhof, mit Koffer und einer Flasche Ketchup. „Überraschung! Ich bleibe drei Wochen.“",
+   "conditions": {"minAge":21,"flagsNone":["inHaft"],"subjectAlive":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Alles stehen und liegen lassen","outcomes":[{"text":"Drei Wochen wie damals, nur mit Rückenschmerzen. Beim Abschied heult ihr wieder wie Sirenen.","effects":{"bond":30,"stats":{"happiness":12},"moneyLocal":-250}}]},
+    {"label":"Als Reiseführer/in Unsinn erzählen","outcomes":[{"text":"{name} glaubt jetzt, dass das Rathaus ein Käse ist, und postet das. Der Tourismus steigt um 4 %.","effects":{"bond":15,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Ein Hotel empfehlen","outcomes":[{"text":"{name} versteht den Hinweis. Der Ketchup bleibt bei dir stehen, als Mahnung.","effects":{"bond":-25,"stats":{"happiness":-4}}}]},
+    {"label":"Zusammen dorthin fahren, wo {name} herkommt","outcomes":[{"text":"Das ganze Dorf begrüßt dich mit „Mein Toaster brennt!“. Es ist dort inzwischen ein Feiertag.","effects":{"bond":25,"stats":{"happiness":13},"moneyLocal":-600}}]}
+   ]
+  },
+  {
+   "id": "spaet_verweis",
+   "title": "Der Verweis von damals",
+   "emoji": "📋",
+   "text": "Deine alte Schule räumt das Archiv und schickt dir deine Akte. Ganz oben: der Verweis. Unterschrieben haben deine Eltern. Mit deiner Handschrift.",
+   "conditions": {"minAge":24,"maxAge":60,"flagsAll":["verweis"],"flagsNone":["inHaft"]},
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {"label":"Deinen Eltern endlich alles beichten","outcomes":[{"text":"Sie wussten es immer. Sie haben sogar eine Kopie, wegen der schönen Unterschrift.","effects":{"stats":{"happiness":7},"bondAll":{"role":"mutter","delta":7}}}]},
+    {"label":"Einrahmen und ins Büro hängen","outcomes":[{"text":"Neben den Zeugnissen wirkt er am ehrlichsten.","effects":{"stats":{"happiness":6},"jobPerformance":3}}]},
+    {"label":"Der Schule eine Gegendarstellung schicken","outcomes":[{"text":"Zwölf Seiten. Die Schule antwortet mit einem neuen Verweis wegen Ton und Länge.","effects":{"stats":{"happiness":5,"smarts":1},"vars":{"wild":1}}}]},
+    {"label":"Schreddern","outcomes":[{"text":"Das Gerät klemmt genau bei deinem Namen.","effects":{"stats":{"happiness":-1}}}]}
+   ]
+  },
+  {
+   "id": "spaet_zettel",
+   "title": "Ja, nein, vielleicht",
+   "emoji": "💌",
+   "text": "Hinter einer Schulheizung wurde dein alter Zettel gefunden: „Willst du mit mir gehen?“ Darunter drei Kästchen. Heute kam er zurück. Angekreuzt ist „vielleicht“.",
+   "conditions": {"minAge":28,"maxAge":70,"flagsAll":["hatte_erste_liebe"],"flagsNone":["inHaft"]},
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {"label":"Auf einen Kaffee treffen","outcomes":[{"text":"Ihr redet vier Stunden über Knie, Steuern und Frau Möllers Vertretungsstunde. Es ist wunderbar.","effects":{"stats":{"happiness":9},"addPerson":{"role":"freund","origin":"schule","ageRange":[-1,1]}}}]},
+    {"label":"Mit einem vierten Kästchen antworten: „zu spät“","outcomes":[{"text":"Als Antwort kommt ein fünftes: „Schade, aber schön.“","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Der Schule zur neuen Heizung gratulieren","outcomes":[{"text":"Du bekommst noch zwölf weitere Zettel. Elf sind nicht von dir.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Den Zettel wieder hinter eine Heizung werfen","outcomes":[{"text":"Diesmal hinter deine eigene. Man weiß ja nie.","effects":{"stats":{"happiness":4}}}]}
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 /* Neues Leben anlegen: Name, Aussehen, Geschlecht und Geburtsort. */
 import { useMemo, useState, type ReactNode } from 'react';
 import { randomSeed } from '../../core';
-import { EYE_COLORS, randomCharacterOptions, type CharacterOptions } from '../../life';
+import { EYE_COLORS, START_AGES, randomCharacterOptions, type CharacterOptions } from '../../life';
 import { WORLD, CITY_SIZE_LABEL, citiesOf, citySize, type Appearance, type Gender, type HairColor, type SkinTone } from '../../world';
 import { tr, decimalSep } from '../../i18n';
 import { Face } from '../symbols/Face';
@@ -38,7 +38,25 @@ const COUNTRY_GROUPS = (() => {
 })();
 
 type Draft = ReturnType<typeof randomCharacterOptions>;
-type Editing = 'name' | 'look' | 'place' | null;
+type Editing = 'name' | 'look' | 'place' | 'start' | null;
+
+const STARTS: Record<number, [title: string, hint: string]> = {
+  0: [tr`Ab der Geburt`, tr`Alles selbst erleben, vom ersten Wort an.`],
+  6: [tr`Mit 6`, tr`Schulranzen statt Windeln.`],
+  10: [tr`Mit 10`, tr`Alt genug für Unsinn, zu jung für Ärger.`],
+  14: [tr`Mit 14`, tr`Pickel, Drama und das erste eigene Geld.`],
+  18: [tr`Mit 18`, tr`Volljährig. Ab jetzt ist alles deine Schuld.`],
+};
+/** Das zuletzt gewählte Startalter gilt auch fürs nächste Leben. */
+const START_KEY = 'bytelife.startalter';
+function savedStart(): number {
+  try {
+    const n = Number(localStorage.getItem(START_KEY));
+    return START_AGES.find((a) => a === n) ?? 0;
+  } catch {
+    return 0;
+  }
+}
 
 /** Eine Zeile Auswahlknöpfe, genau einer ist aktiv. */
 function Options<T extends string | number>({ label, items, value, onPick, render }: { label: string; items: readonly T[]; value: T; onPick: (v: T) => void; render: (v: T) => ReactNode }) {
@@ -55,7 +73,7 @@ function Options<T extends string | number>({ label, items, value, onPick, rende
 }
 
 interface Props {
-  onCreate: (o: CharacterOptions) => void;
+  onCreate: (o: CharacterOptions, startAge: number) => void;
   unseen: number;
   onTrophies: () => void;
   onSettings: () => void;
@@ -66,6 +84,7 @@ export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: P
   const [draft, setDraft] = useState<Draft>(() => randomCharacterOptions(randomSeed()));
   const [edit, setEdit] = useState<Editing>(null);
   const [rolls, setRolls] = useState(0);
+  const [start, setStart] = useState(savedStart);
   const cities = useMemo(() => citiesOf(draft.countryId), [draft.countryId]);
   const city = cities.find((c) => c.id === draft.cityId) ?? cities[0];
   const country = WORLD.countries.find((c) => c.id === draft.countryId)!;
@@ -82,6 +101,11 @@ export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: P
   const rerollName = () => {
     const r = randomCharacterOptions(randomSeed(), { countryId: draft.countryId, cityId: draft.cityId, appearance: a });
     setDraft((d) => ({ ...d, firstName: r.firstName, lastName: r.lastName }));
+  };
+  const pickStart = (age: number) => {
+    setStart(age);
+    setEdit(null);
+    try { localStorage.setItem(START_KEY, String(age)); } catch { /* ohne Speicher gilt es nur für dieses Leben */ }
   };
   const ready = draft.firstName.trim() && draft.lastName.trim();
   const portrait = (age: number) => <Face age={age} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={80} />;
@@ -107,7 +131,9 @@ export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: P
           <button type="button" className="slot" onClick={() => setEdit('place')}>{city.name}, {country.name}</button>{' '}
           {tr`zur Welt und werde mal`}{' '}
           <button type="button" className="slot" onClick={() => setEdit('look')}>{(a.height / 100).toFixed(2).replace('.', decimalSep())} m</button>{' '}
-          {tr`groß.`}
+          {tr`groß.`}{' '}
+          {tr`Ich spiele`}{' '}
+          <button type="button" className="slot" onClick={() => setEdit('start')}>{start === 0 ? tr`ab der Geburt` : tr`ab ${start}`}</button>.
         </p>
         <p className="muted">{tr`Tippe an, was du ändern willst.`}</p>
       </main>
@@ -115,7 +141,7 @@ export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: P
       <Hills
         choices={[
           { key: 'roll', label: tr`Neu würfeln`, onChoose: () => { setRolls((n) => n + 1); reroll(); } },
-          { key: 'start', label: ready ? tr`Zur Welt kommen` : tr`Erst einen Namen eintragen`, onChoose: () => (ready ? onCreate(draft) : setEdit('name')) },
+          { key: 'start', label: ready ? (start === 0 ? tr`Zur Welt kommen` : tr`Mit ${start} einsteigen`) : tr`Erst einen Namen eintragen`, onChoose: () => (ready ? onCreate(draft, start) : setEdit('name')) },
         ]}
       />
 
@@ -151,6 +177,23 @@ export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: P
             <input type="range" min={145} max={210} value={a.height} onChange={(e) => look({ height: Number(e.target.value) })} />
           </label>
           <div className="sheet-actions"><button type="button" className="btn btn-primary" onClick={() => setEdit(null)}>{tr`Fertig`}</button></div>
+        </Sheet>
+      )}
+
+      {edit === 'start' && (
+        <Sheet title={tr`Einstieg`} onClose={() => setEdit(null)}>
+          <p className="muted small">{tr`Die Jahre davor laufen im Zeitraffer. Was dabei passiert, kann dich später einholen.`}</p>
+          <ul className="job-list">
+            {START_AGES.map((age) => (
+              <li key={age}>
+                <button type="button" className="job job-button" aria-pressed={age === start} onClick={() => pickStart(age)}>
+                  <span className="job-emoji" aria-hidden="true">{portrait(Math.max(1, age))}</span>
+                  <span className="job-info"><span className="job-title">{STARTS[age][0]}</span><span className="muted small">{STARTS[age][1]}</span></span>
+                  {age === start && <Sym id="check" />}
+                </button>
+              </li>
+            ))}
+          </ul>
         </Sheet>
       )}
 
