@@ -184,6 +184,19 @@ export function costFactor(state: GameState, kind: string): number {
 }
 
 // ---------------------------------------------------------------------------
+// Eltern
+
+type StudyAidFn = (state: GameState, cost: number, age: number) => void;
+let studyAidFn: StudyAidFn | undefined;
+/** Zuschuss der Eltern zu Bildungskosten (elternhilfe.ts). Läuft direkt nach dem Abbuchen, damit keine Schuldzinsen anfallen. */
+export function registerStudyAid(fn: StudyAidFn) {
+  studyAidFn = fn;
+}
+export function runStudyAid(state: GameState, cost: number, age: number) {
+  studyAidFn?.(state, cost, age);
+}
+
+// ---------------------------------------------------------------------------
 // Ruhm (src/life/fame.ts)
 
 type FameSourceFn = (state: GameState) => number;

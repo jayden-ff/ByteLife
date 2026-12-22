@@ -1,0 +1,355 @@
+{
+ "events": [
+  {
+   "id": "eltern_geld_vergleich",
+   "title": "Alle kriegen mehr",
+   "text": "In der Pause vergleicht die Klasse ihr Taschengeld. Du liegst weit hinten, knapp vor dem Jungen, der in Naturalien bezahlt wird.",
+   "emoji": "📊",
+   "conditions": {"minAge":8,"maxAge":15,"inSchool":true,"hasRole":["mutter","vater"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Eine Präsentation halten, mit Balkendiagramm","outcomes":[{"chance":3,"text":"14 Folien. Bei Folie 9 geben deine Eltern auf und erhöhen.","effects":{"elternPlus":1,"stats":{"smarts":2,"happiness":4}}},{"text":"Deine Eltern finden einen Rechenfehler auf Folie 3. Verhandlung beendet.","effects":{"stats":{"smarts":1,"happiness":-2}}}]},
+    {"label":"Beim Vergleichen einfach übertreiben","outcomes":[{"text":"Du bist jetzt die reichste Person der Klasse. Ab morgen will sich jeder etwas leihen.","effects":{"vars":{"wild":1},"stats":{"happiness":2}}}]},
+    {"label":"Dem Gemüse-Jungen ein Eis ausgeben","outcomes":[{"text":"Er bezahlt am nächsten Tag zurück, mit einer Zucchini.","effects":{"moneyLocal":-3,"vars":{"karma":1,"herz":1},"stats":{"happiness":4}}}]},
+    {"label":"Streik: Müll bleibt, wo er ist","outcomes":[{"text":"Am dritten Tag streiken deine Eltern zurück. Es gibt kein Abendessen und kein WLAN.","effects":{"stats":{"happiness":-4}}},{"text":"Der Geruch verhandelt für dich. Es gibt mehr.","effects":{"elternPlus":1,"vars":{"wild":1},"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_noten",
+   "title": "Prämie fürs Zeugnis",
+   "text": "{Rolle} {name} bietet einen Deal an: Für jede gute Note gibt es Geld. Für jede schlechte ein Gespräch.",
+   "emoji": "📝",
+   "conditions": {"minAge":8,"maxAge":17,"inSchool":true},
+   "subject": {"roles":["mutter","vater"]},
+   "weight": 2,
+   "cooldown": 5,
+   "choices": [
+    {"label":"Abgemacht, ab an den Schreibtisch","outcomes":[{"chance":2,"text":"Du lernst wie besessen und kassierst ab.","effects":{"elternGeld":60,"grades":5,"stats":{"smarts":1}}},{"text":"Es waren vor allem Gespräche.","effects":{"grades":2,"stats":{"happiness":-3}}}]},
+    {"label":"Das Zeugnis „optimieren“","outcomes":[{"text":"Aus einer schlechten Note wird eine Traumnote. Niemand merkt etwas.","effects":{"elternGeld":80,"vars":{"wild":1},"stats":{"happiness":3}}},{"chance":2,"text":"Du hast „Mathematik“ falsch geschrieben. Es fällt auf.","effects":{"elternStop":1,"bond":-8,"stats":{"happiness":-5}}}]},
+    {"label":"Lieber ohne Geld lernen","outcomes":[{"text":"{name} ist kurz sprachlos und dann sehr stolz.","effects":{"bond":8,"stats":{"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_rechnung",
+   "title": "Rechnung Nr. 0001",
+   "text": "Du hast den Müll rausgebracht, zweimal. Es ist Zeit, das ordentlich abzurechnen.",
+   "emoji": "🧾",
+   "conditions": {"minAge":7,"maxAge":13,"hasRole":["mutter","vater"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Rechnung mit Zahlungsziel schreiben","outcomes":[{"text":"Deine Eltern zahlen und bitten um eine Quittung. Du bist jetzt offiziell ein Betrieb.","effects":{"elternGeld":25,"stats":{"smarts":2,"happiness":4}}},{"text":"Zurück kommt eine Gegenrechnung: Miete, Essen, Windeln seit der Geburt.","effects":{"stats":{"smarts":2,"happiness":-1}}}]},
+    {"label":"Preisliste an den Kühlschrank hängen","outcomes":[{"text":"Spülmaschine {€2}, Rasen {€8}, gute Laune {€15}. Die gute Laune wird am häufigsten gebucht.","effects":{"elternGeld":40,"stats":{"happiness":5}}}]},
+    {"label":"Umsonst helfen","outcomes":[{"text":"Deine Eltern messen kurz deine Temperatur.","effects":{"bondAll":2,"vars":{"karma":1},"stats":{"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_handy",
+   "title": "Das erste Handy",
+   "text": "Alle in deiner Klasse haben ein Handy, sagst du. Deine Eltern haben nachgezählt: Es sind vier.",
+   "emoji": "📱",
+   "conditions": {"minAge":10,"maxAge":13,"hasRole":["mutter","vater"],"flagsNone":["erstes_handy"]},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"conditions":{"familyWealth":["wohlhabend","reich"]},"label":"Um das neueste Modell bitten","outcomes":[{"text":"Es liegt am nächsten Tag auf dem Tisch. Mit Hülle, Versicherung und einem Vortrag.","effects":{"setFlags":["erstes_handy"],"stats":{"happiness":9}}}]},
+    {"conditions":{"familyWealth":["arm","mittel"]},"label":"Um das neueste Modell bitten","outcomes":[{"chance":2,"text":"Du bekommst das alte von deinem Onkel. Der Riss im Display sieht aus wie ein Blitz.","effects":{"setFlags":["erstes_handy"],"stats":{"happiness":5}}},{"text":"Du bekommst eins mit Tasten. Der Akku hält bis zum Schulabschluss.","effects":{"setFlags":["erstes_handy"],"stats":{"happiness":1}}}]},
+    {"conditions":{"money":{"min":120}},"label":"Selbst zahlen, von Erspartem","outcomes":[{"text":"Gebraucht, aber deins. Du trägst es wie einen Pokal.","effects":{"moneyLocal":-110,"setFlags":["erstes_handy"],"stats":{"happiness":7,"smarts":1}}}]},
+    {"label":"Einen Vertrag mit deinen Eltern aufsetzen","outcomes":[{"text":"Sieben Paragrafen, eine Unterschrift und ein Handy. Paragraf 4 brichst du am selben Abend.","effects":{"setFlags":["erstes_handy"],"stats":{"smarts":2,"happiness":5}}}]},
+    {"label":"Doch lieber keins","outcomes":[{"text":"Du kennst als Einziges in der Klasse noch Telefonnummern auswendig.","effects":{"stats":{"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_oma",
+   "title": "Aber sag Mama nichts",
+   "text": "Deine Oma drückt dir beim Abschied einen gefalteten Schein in die Hand. „Kauf dir was Schönes. Und sag deiner Mutter nichts.“",
+   "emoji": "👵",
+   "conditions": {"minAge":6,"maxAge":24,"hasRole":["mutter","vater"]},
+   "weight": 2,
+   "cooldown": 6,
+   "choices": [
+    {"label":"Schweigen wie ein Grab","outcomes":[{"text":"Deine Mutter weiß es natürlich längst. Sie bekam früher auch immer einen.","effects":{"elternGeld":40,"stats":{"happiness":4}}}]},
+    {"label":"Nachfragen, was es bei zwei Umarmungen gibt","outcomes":[{"text":"Oma lacht so sehr, dass es zwei Scheine werden.","effects":{"elternGeld":70,"stats":{"happiness":5}}}]},
+    {"label":"Dafür Oma ein Eis ausgeben","outcomes":[{"text":"Sie nimmt drei Kugeln und erzählt vom Krieg mit der Nachbarin.","effects":{"elternGeld":15,"vars":{"karma":1,"herz":1},"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_dose",
+   "title": "Die Keksdose",
+   "text": "Hinter dem Mehl steht eine Keksdose. Darin liegen kleine Scheine, sauber gebündelt, und ein Zettel mit deinem Namen. Deine Eltern haben all die Jahre heimlich für dich gespart.",
+   "emoji": "🎁",
+   "conditions": {"minAge":15,"maxAge":19,"familyWealth":["arm"],"hasRole":["mutter"]},
+   "weight": 8,
+   "once": true,
+   "choices": [
+    {"label":"Annehmen und lange umarmen","outcomes":[{"text":"Niemand sagt etwas. Der Wasserhahn tropft, sonst ist es still.","effects":{"moneyLocal":700,"bondAll":3,"stats":{"happiness":9}}}]},
+    {"label":"Davon die kaputte Waschmaschine ersetzen","outcomes":[{"text":"Deine Mutter schimpft und weint gleichzeitig. Die Maschine läuft heute noch.","effects":{"bondAll":5,"vars":{"karma":2,"herz":1},"stats":{"happiness":7}}}]},
+    {"label":"Zurückstellen und nie erwähnen","outcomes":[{"text":"Du lernst ab da jeden Abend eine Stunde länger.","effects":{"grades":8,"stats":{"smarts":3,"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_beitrag",
+   "title": "Etwas zur Miete",
+   "text": "{name} druckst herum. Das Geld reicht diesen Monat nicht. Ob du von deinem Lohn etwas dazugeben könntest?",
+   "emoji": "🏚️",
+   "conditions": {"minAge":15,"maxAge":25,"familyWealth":["arm"],"money":{"min":200}},
+   "subject": {"roles":["mutter","vater"]},
+   "weight": 4,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Natürlich","outcomes":[{"text":"{name} schreibt es auf, um es zurückzuzahlen. Du wirfst den Zettel weg.","effects":{"moneyLocal":-180,"bond":14,"vars":{"karma":1,"herz":1},"stats":{"happiness":3}}}]},
+    {"label":"Lieber den Einkauf übernehmen","outcomes":[{"text":"Volle Tüten statt peinlicher Gespräche.","effects":{"moneyLocal":-90,"bond":9,"stats":{"happiness":3}}}]},
+    {"label":"Nein, das ist mein Geld","outcomes":[{"text":"{name} nickt. Das Nicken ist schlimmer als jeder Streit.","effects":{"bond":-12,"stats":{"happiness":-4}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_karte",
+   "title": "Die Karte ohne Limit",
+   "text": "Für Notfälle, sagt {name}, und schiebt dir eine schwarze Kreditkarte über den Tisch. Was ein Notfall ist, steht nirgends.",
+   "emoji": "💳",
+   "conditions": {"minAge":14,"maxAge":22,"familyWealth":["reich"]},
+   "subject": {"roles":["mutter","vater"]},
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {"label":"Notfall: neue Garderobe","outcomes":[{"text":"Die Abrechnung hat 14 Seiten. {name} liest sie beim Abendessen laut vor.","effects":{"bond":-6,"stats":{"looks":7,"happiness":6}}}]},
+    {"label":"Notfall: die halbe Klasse nach Ibiza fliegen","outcomes":[{"chance":2,"text":"Eine Legende ist geboren. Die Karte wird am Montag gesperrt, das Taschengeld gleich mit.","effects":{"elternStop":2,"bond":-12,"vars":{"wild":1},"stats":{"happiness":12}}},{"text":"{name} sieht die Fotos und fragt, warum niemand eingeladen hat.","effects":{"bond":4,"vars":{"wild":1},"stats":{"happiness":12}}}]},
+    {"label":"Nie benutzen","outcomes":[{"text":"Nach einem Jahr überweist {name} dir das ungenutzte Budget. Test bestanden.","effects":{"moneyLocal":2500,"bond":10,"stats":{"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_pleite",
+   "title": "Todsicheres Investment",
+   "text": "Dein Vater sitzt blass am Küchentisch. Das todsichere Investment mit den Straußenfarmen war nicht todsicher. Ein großer Teil vom Familiengeld ist weg.",
+   "emoji": "🪶",
+   "conditions": {"minAge":7,"maxAge":20,"familyWealth":["mittel","wohlhabend","reich"],"hasRole":["vater"],"flagsNone":["eltern_aufstieg","eltern_abstieg"]},
+   "weight": 0.5,
+   "once": true,
+   "choices": [
+    {"label":"Ihn in den Arm nehmen","outcomes":[{"text":"„Wir haben noch uns.“ „Und einen Strauß“, sagt er. Es stimmt. Er steht im Garten.","effects":{"familyWealthStep":-1,"bondAll":4,"stats":{"happiness":-4}}}]},
+    {"label":"Den Haushaltsplan übernehmen","outcomes":[{"text":"Du streichst drei Abos und das Golfen. Die Familie salutiert.","effects":{"familyWealthStep":-1,"stats":{"smarts":4,"happiness":-4}}}]},
+    {"label":"Den Strauß verkaufen","outcomes":[{"text":"Er bringt mehr ein als erwartet. Er hatte Papiere.","effects":{"familyWealthStep":-1,"moneyLocal":300,"stats":{"happiness":-2}}},{"text":"Der Strauß ist schneller. Er lebt jetzt im Stadtpark.","effects":{"familyWealthStep":-1,"stats":{"happiness":1,"fitness":1}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_aufstieg",
+   "title": "Mamas Idee",
+   "text": "Deine Mutter hat aus Langeweile eine Socke erfunden, die ihren Partner wiederfindet. Jetzt ruft ein Konzern an.",
+   "emoji": "🧦",
+   "conditions": {"minAge":6,"maxAge":19,"familyWealth":["arm","mittel"],"hasRole":["mutter"],"flagsNone":["eltern_aufstieg","eltern_abstieg"]},
+   "weight": 0.5,
+   "once": true,
+   "choices": [
+    {"label":"Verkaufen!","outcomes":[{"text":"Ein Anruf, eine Unterschrift, eine neue Postleitzahl. Ihr seid jetzt eine andere Sorte Familie.","effects":{"familyWealthStep":1,"stats":{"happiness":8}}}]},
+    {"label":"Selbst produzieren, im Keller","outcomes":[{"chance":2,"text":"Der Keller brummt, das Geschäft auch. Du klebst Etiketten für Taschengeld.","effects":{"familyWealthStep":1,"moneyLocal":150,"stats":{"happiness":6,"smarts":2}}},{"text":"Die Socken finden sich, aber keine Kunden. 4.000 Paar liegen noch da.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Das Patent verschenken","outcomes":[{"text":"Nie wieder verliert die Menschheit eine Socke. Deine Mutter bekommt eine Medaille und eine Socke aus Gold.","effects":{"vars":{"karma":2,"herz":1},"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_bedingung",
+   "title": "Solange wir zahlen",
+   "text": "{name} hat gelesen, dass dein Fach keine Zukunft hat, und zwar in einer Zeitschrift beim Zahnarzt. „Solange wir zahlen, reden wir mit.“",
+   "emoji": "🎓",
+   "conditions": {"minAge":18,"maxAge":26,"flagsAll":["inStudium"],"familyWealth":["mittel","wohlhabend","reich"]},
+   "subject": {"roles":["mutter","vater"]},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"label":"Zahlen und Fakten vorlegen","outcomes":[{"chance":2,"text":"Du überzeugst {name} mit einer Tabelle. Tabellen wirken immer.","effects":{"elternPlus":1,"bond":4,"stats":{"smarts":2}}},{"text":"{name} zieht die Zeitschrift aus der Tasche. Sie wurde mitgenommen.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"„Dann zahle ich eben selbst!“","outcomes":[{"text":"Es fühlt sich großartig an, bis zur ersten Rechnung.","effects":{"elternStop":3,"bond":-8,"stats":{"happiness":5}}}]},
+    {"label":"Nicken und einfach weiterstudieren","outcomes":[{"text":"{name} erzählt überall, du studierst jetzt „etwas mit Zukunft“. Stimmt ja auch, zeitlich.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Weinen, aber strategisch","outcomes":[{"text":"Du bekommst mehr Geld und eine Lasagne.","effects":{"elternPlus":1,"vars":{"wild":1},"stats":{"happiness":3}}},{"text":"{name} weint mit, ebenfalls strategisch. Unentschieden.","effects":{"bond":3}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_paket",
+   "title": "Das Paket von zu Hause",
+   "text": "Ein Paket, neun Kilo. Darin: Suppe, Socken, noch mehr Suppe und ein Umschlag.",
+   "emoji": "📦",
+   "conditions": {"minAge":18,"maxAge":26,"flagsAny":["inStudium","inAusbildung"],"hasRole":["mutter","vater"]},
+   "weight": 4,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Sofort anrufen und danke sagen","outcomes":[{"text":"Das Gespräch dauert zwei Stunden. Es geht vor allem um Suppe.","effects":{"elternGeld":120,"bondAll":2,"stats":{"happiness":6,"health":1}}}]},
+    {"label":"Die Suppe an die Nachbarn verkaufen","outcomes":[{"text":"Ausverkauft in 20 Minuten. Es gibt eine Warteliste. Deine Eltern dürfen das nie erfahren.","effects":{"elternGeld":120,"moneyLocal":60,"vars":{"wild":1},"stats":{"happiness":5}}}]},
+    {"label":"Alles mit dem ganzen Flur teilen","outcomes":[{"text":"Dein Flur nennt deine Eltern ab jetzt „unsere Eltern“.","effects":{"elternGeld":120,"vars":{"karma":1},"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_ausland",
+   "title": "Ein Semester weit weg",
+   "text": "Deine Uni hat noch einen Platz fürs Auslandssemester frei. Kosten: etwa {€4000}. Deine Eltern schauen erst dich an und dann den Kontoauszug.",
+   "emoji": "🌏",
+   "conditions": {"minAge":19,"maxAge":25,"flagsAll":["inStudium"],"flagsNone":["auslandssemester"],"hasRole":["mutter","vater"]},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"conditions":{"familyWealth":["wohlhabend","reich"]},"label":"Eltern zahlen lassen","outcomes":[{"text":"Du lernst eine Sprache, drei Tänze und wie man Eltern Fotos von Bibliotheken schickt.","effects":{"setFlags":["auslandssemester"],"stats":{"happiness":10,"smarts":3}}}]},
+    {"conditions":{"familyWealth":["mittel"],"money":{"min":2000}},"label":"Halbe-halbe machen","outcomes":[{"text":"Ihr legt zusammen. Du schreibst jede Woche eine Postkarte, das war die Bedingung.","effects":{"moneyLocal":-2000,"setFlags":["auslandssemester"],"bondAll":2,"stats":{"happiness":9,"smarts":3}}}]},
+    {"label":"Ein Stipendium suchen","outcomes":[{"text":"Es gibt eins für Menschen mit genau deinem Vornamen. Es gibt genau eine Bewerbung, deine.","effects":{"setFlags":["auslandssemester"],"stats":{"happiness":11,"smarts":3}}},{"chance":2,"text":"41 Seiten Antrag, eine Zeile Absage.","effects":{"stats":{"happiness":-3,"smarts":1}}}]},
+    {"label":"Lieber hierbleiben","outcomes":[{"text":"Du hörst dir ein Semester lang die Geschichten der anderen an. Sie beginnen alle mit „In Lissabon …“.","effects":{"stats":{"happiness":-1}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_heimlich",
+   "title": "Unter uns",
+   "text": "{name} steckt dir beim Besuch einen Umschlag zu. Der andere Elternteil soll nichts davon wissen. Eine Stunde später bekommst du vom anderen Elternteil einen Umschlag. Mit derselben Bitte.",
+   "emoji": "✉️",
+   "conditions": {"minAge":18,"maxAge":28,"familyWealth":["mittel","wohlhabend","reich"],"hasRole":["vater"],"flagsNone":["eltern_getrennt"]},
+   "subject": {"role":"mutter","minBond":40},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Beide behalten, nichts sagen","outcomes":[{"text":"Es ist das bestgehütete Geheimnis der Familie. Alle kennen es.","effects":{"elternGeld":300,"stats":{"happiness":6}}}]},
+    {"label":"Beim Abendessen alles aufdecken","outcomes":[{"text":"Stille. Dann lachen beide, bis die Nachbarn klopfen.","effects":{"elternGeld":300,"bondAll":4,"stats":{"happiness":8}}}]},
+    {"label":"Beide Umschläge vertauscht zurückgeben","outcomes":[{"text":"Sie rätseln noch immer, wer hier wem Geld geschenkt hat.","effects":{"bondAll":3,"vars":{"wild":1,"karma":1},"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_abrechnung",
+   "title": "Die große Abrechnung",
+   "text": "{name} überreicht dir feierlich einen Ordner: alles, was du von der Geburt bis zum Auszug gekostet hast. Mit Diagrammen. Unten steht eine Summe und „zahlbar in 14 Tagen“.",
+   "emoji": "📁",
+   "conditions": {"minAge":26,"maxAge":45},
+   "subject": {"roles":["mutter","vater"]},
+   "weight": 1.5,
+   "once": true,
+   "choices": [
+    {"label":"Gegenrechnung: 18 Jahre Unterhaltung","outcomes":[{"text":"Ihr einigt euch auf null zu null und ein gemeinsames Essen.","effects":{"bond":8,"vars":{"wild":1},"stats":{"happiness":7}}}]},
+    {"conditions":{"money":{"min":3000}},"label":"Tatsächlich etwas zurückzahlen","outcomes":[{"text":"{name} wollte nur einen Witz machen und muss jetzt kurz an die frische Luft.","effects":{"moneyLocal":-2500,"bond":16,"vars":{"karma":2,"herz":1},"stats":{"happiness":6}}}]},
+    {"label":"Den Posten „Klavierunterricht“ anfechten","outcomes":[{"text":"Du hattest nie Klavierunterricht. {name} wird rot. Es war {name}, die ganze Zeit.","effects":{"bond":5,"stats":{"happiness":6}}}]},
+    {"label":"Den Ordner rahmen lassen","outcomes":[{"text":"Er hängt jetzt im Flur. Besuch bleibt vor allem bei „Zahnspange, zweite“ stehen.","effects":{"moneyLocal":-60,"bond":6,"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_us_fonds",
+   "title": "Der College Fund",
+   "text": "Seit deiner Geburt reden deine Eltern vom College Fund. Heute zeigen sie dir endlich den Kontostand.",
+   "emoji": "🏫",
+   "conditions": {"minAge":16,"maxAge":18,"country":["US","CA"],"hasRole":["mutter","vater"]},
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {"conditions":{"familyWealth":["wohlhabend","reich"]},"label":"Augen zu und schauen","outcomes":[{"text":"Mehr Nullen, als du erwartet hast. Und alle auf der richtigen Seite.","effects":{"elternPlus":2,"stats":{"happiness":9}}}]},
+    {"conditions":{"familyWealth":["mittel"]},"label":"Augen zu und schauen","outcomes":[{"chance":2,"text":"Es reicht für ein gutes Stück. Deine Eltern haben dafür zwölf Jahre lang dasselbe Auto repariert.","effects":{"elternPlus":1,"bondAll":3,"stats":{"happiness":6}}},{"text":"Der Fonds heißt inzwischen „Sea Breeze“, ist neun Meter lang und liegt am See.","effects":{"stats":{"happiness":-5}}}]},
+    {"conditions":{"familyWealth":["arm"]},"label":"Augen zu und schauen","outcomes":[{"text":"214 Dollar und ein Gutschein für Pizza. Ihr esst Pizza und füllt zusammen Stipendienanträge aus.","effects":{"grades":6,"bondAll":4,"stats":{"happiness":4,"smarts":1}}}]},
+    {"label":"Vorschlagen, alles in einen Foodtruck zu stecken","outcomes":[{"text":"Deine Eltern lachen. Dann rechnen sie. Dann lachen sie wieder.","effects":{"vars":{"wild":1},"stats":{"happiness":4}}}]},
+    {"label":"Selbst Rasen mähen und einzahlen","outcomes":[{"text":"Ein Sommer, 63 Rasen, ein Sonnenbrand in Form eines T-Shirts.","effects":{"moneyLocal":500,"stats":{"fitness":3,"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_neujahr",
+   "title": "Geld zum neuen Jahr",
+   "text": "Neujahr bei der Verwandtschaft: Du verbeugst dich, wünschst Glück und bekommst Umschläge. Auf der Heimfahrt streckt deine Mutter die Hand aus. „Ich bewahre das für dich auf.“",
+   "emoji": "🧧",
+   "conditions": {"minAge":6,"maxAge":13,"country":["CN","KR","JP"],"hasRole":["mutter"]},
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {"label":"Brav abgeben","outcomes":[{"text":"Mit 30 fragst du nach. „Das hast du alles aufgegessen“, sagt sie.","effects":{"bondAll":2,"stats":{"happiness":2}}},{"text":"Sie eröffnet dir wirklich ein Konto. Du bist der erste belegte Fall.","effects":{"elternGeld":150,"stats":{"happiness":6}}}]},
+    {"label":"Eine Quittung verlangen","outcomes":[{"text":"Sie unterschreibt lachend. Der Zettel wird dir noch sehr nützlich.","effects":{"elternGeld":100,"stats":{"smarts":3,"happiness":4}}}]},
+    {"label":"Einen Umschlag im Schuh verstecken","outcomes":[{"text":"Du gehst den ganzen Abend etwas schief. Es hat sich gelohnt.","effects":{"elternGeld":80,"vars":{"wild":1},"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_fest",
+   "title": "Geld zum Fest",
+   "text": "Zum Fest kommen alle Onkel und Tanten. Jeder steckt dir einen Schein zu, und jeder fragt vorher nach deinen Noten.",
+   "emoji": "🎁",
+   "conditions": {"minAge":7,"maxAge":15,"country":["AE","NG"],"hasRole":["mutter","vater"]},
+   "weight": 8,
+   "once": true,
+   "choices": [
+    {"label":"Alle Noten ehrlich aufsagen","outcomes":[{"text":"Der strengste Onkel gibt am meisten. „Ehrlichkeit“, sagt er, „und eine Drei in Mathe.“","effects":{"elternGeld":90,"stats":{"happiness":5}}}]},
+    {"label":"Zweimal in der Schlange anstellen","outcomes":[{"text":"Beim zweiten Mal trägst du eine Mütze. Niemand sagt etwas, alle wissen es.","effects":{"elternGeld":130,"vars":{"wild":1},"stats":{"happiness":5}}}]},
+    {"label":"Die Hälfte weitergeben","outcomes":[{"text":"Deine Großtante sieht es und erzählt es drei Städten.","effects":{"elternGeld":45,"vars":{"karma":2,"herz":1},"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_in_umschlag",
+   "title": "Eine Rupie extra",
+   "text": "Nach den Prüfungen kommen die Verwandten mit Umschlägen. Darin sind immer ein runder Betrag und eine einzelne Rupie, denn die bringt Glück.",
+   "emoji": "🪙",
+   "conditions": {"minAge":10,"maxAge":18,"country":["IN"],"inSchool":true,"hasRole":["mutter","vater"]},
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {"label":"Füße berühren, Segen und Umschlag abholen","outcomes":[{"text":"23 Segen, 23 Umschläge und die Frage, ob es Medizin oder Technik wird.","effects":{"elternGeld":120,"stats":{"happiness":5}}}]},
+    {"label":"Alles für Nachhilfe zurücklegen","outcomes":[{"text":"Deine Eltern legen dieselbe Summe drauf und erzählen es dem ganzen Haus.","effects":{"elternPlus":1,"grades":6,"stats":{"smarts":2}}}]},
+    {"label":"Nur die Glücksrupien sammeln","outcomes":[{"text":"Du hast jetzt 23 Stück und findest am selben Tag deinen verlorenen Kricketball.","effects":{"elternGeld":120,"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_pl_komunia",
+   "title": "Komunia",
+   "text": "Du trägst Weiß und hast noch nie so viele Umschläge gesehen. Dein Pate schiebt ein neues Fahrrad in den Hof.",
+   "emoji": "🚲",
+   "conditions": {"minAge":8,"maxAge":9,"country":["PL"],"hasRole":["mutter","vater"]},
+   "weight": 14,
+   "once": true,
+   "choices": [
+    {"label":"Sofort losradeln, in Weiß","outcomes":[{"text":"Es war einmal weiß.","effects":{"elternGeld":350,"stats":{"happiness":9,"fitness":2}}}]},
+    {"label":"Erst die Umschläge zählen","outcomes":[{"text":"Du führst eine Liste. Tante Bożena liegt vorn und will das auch hören.","effects":{"elternGeld":420,"stats":{"smarts":2,"happiness":5}}}]},
+    {"label":"Alles den Eltern zum Aufbewahren geben","outcomes":[{"text":"Im Herbst gibt es eine neue Küche. Sie ist wirklich schön.","effects":{"elternGeld":60,"bondAll":4,"stats":{"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_spartag",
+   "title": "Weltspartag",
+   "text": "Du trägst dein Sparschwein zur Bank. Die Dame am Schalter schüttelt es. Es klappert vielversprechend.",
+   "emoji": "🐷",
+   "conditions": {"minAge":6,"maxAge":11,"country":["DE","AT"],"hasRole":["mutter","vater"]},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"label":"Alles aufs Sparbuch","outcomes":[{"text":"Du bekommst ein Plüschtier und 0,01 % Zinsen. Das Plüschtier rentiert sich mehr.","effects":{"elternGeld":50,"stats":{"smarts":2,"happiness":4}}}]},
+    {"label":"Das Schwein verteidigen","outcomes":[{"text":"Du verlässt die Bank mit Schwein, ungeöffnet. Der Filialleiter salutiert.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Nach einem Kredit fragen","outcomes":[{"text":"Für ein Pony. Der Antrag wird „wohlwollend geprüft“. Deine Eltern kaufen dir vor Lachen ein Eis.","effects":{"elternGeld":20,"vars":{"wild":1},"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_gb_karte",
+   "title": "Der Schein in der Karte",
+   "text": "Geburtstag. Aus der Karte von Oma fällt ein Schein, seit Jahren derselbe Betrag, unbeeindruckt von jeder Inflation.",
+   "emoji": "💌",
+   "conditions": {"minAge":7,"maxAge":16,"country":["GB","AU","ZA"],"hasRole":["mutter","vater"]},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Eine Dankeskarte schreiben","outcomes":[{"text":"Oma zeigt sie im ganzen Ort herum. Nächstes Jahr sind es zwei Scheine.","effects":{"elternGeld":40,"vars":{"karma":1},"stats":{"happiness":5}}}]},
+    {"label":"Eine Grafik zur Inflation beilegen","outcomes":[{"text":"Oma antwortet mit einer eigenen Grafik: Besuche pro Jahr. Autsch.","effects":{"elternGeld":20,"stats":{"smarts":2,"happiness":2}}}]},
+    {"label":"Sofort für Süßes ausgeben","outcomes":[{"text":"Dir ist schlecht, aber auf hohem Niveau.","effects":{"stats":{"happiness":6,"health":-1}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_erstes_gehalt",
+   "title": "Das erste Gehalt",
+   "text": "Dein erstes richtiges Gehalt ist da. Bei euch gehört ein Teil davon der Familie, so war es immer. Deine Eltern sagen nichts dazu, aber das sehr laut.",
+   "emoji": "💼",
+   "conditions": {"minAge":18,"maxAge":28,"hasJob":true,"country":["IN","NG","ZA","CN","KR","TR","MX","AE"],"money":{"min":300},"hasRole":["mutter","vater"]},
+   "weight": 8,
+   "once": true,
+   "choices": [
+    {"label":"Einen Teil feierlich überreichen","outcomes":[{"text":"Es wird geweint. Offiziell ist es der Staub.","effects":{"moneyLocal":-600,"bondAll":8,"vars":{"karma":1,"herz":1},"stats":{"happiness":7}}}]},
+    {"label":"Etwas Schönes für sie kaufen","outcomes":[{"text":"Einen Schal und eine Uhr. Sie werden „für besondere Tage“ weggelegt und nie wieder gesehen.","effects":{"moneyLocal":-250,"bondAll":5,"stats":{"happiness":5}}}]},
+    {"label":"Alles behalten und dazu stehen","outcomes":[{"text":"Die Tanten haben eine Meinung. Sie haben sogar eine Chatgruppe dafür.","effects":{"bondAll":-5,"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "eltern_geld_sofa",
+   "title": "Dein altes Zimmer",
+   "text": "Dein Konto ist leer. {name} ruft an und sagt ganz beiläufig, dein altes Zimmer sei übrigens frei. Es steht nur ein Laufband drin.",
+   "emoji": "🛋️",
+   "conditions": {"minAge":19,"maxAge":35,"money":{"max":0}},
+   "subject": {"roles":["mutter","vater"],"minBond":25},
+   "weight": 5,
+   "cooldown": 8,
+   "choices": [
+    {"label":"Um Hilfe bitten","outcomes":[{"text":"{name} überweist etwas und schreibt „Eis“ in den Verwendungszweck, wie früher.","effects":{"elternGeld":500,"stats":{"happiness":5}}}]},
+    {"label":"Ein paar Monate einziehen","outcomes":[{"text":"Du sparst die Miete und wirst um 22 Uhr gefragt, wo du hinwillst.","effects":{"moneyLocal":900,"bond":5,"stats":{"happiness":-2,"fitness":1}}}]},
+    {"label":"Behaupten, alles läuft super","outcomes":[{"text":"{name} glaubt dir kein Wort und schickt Suppe.","effects":{"bond":3,"stats":{"happiness":1,"health":1}}}]}
+   ]
+  }
+ ]
+}

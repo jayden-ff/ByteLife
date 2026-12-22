@@ -6,6 +6,12 @@ Aktionen aus anderen Modulen: `registerInteractions` (`untat.ts`, `nacht.ts`), m
 Nachtleben (`nacht.ts`, `nacht.json`, ab 18): Szene `nacht` einmal im Jahr, intime Aktionen mit Partner, Ex und Bekannten. Wer vergeben ist, riskiert das Flag `affaere`. Flags `wilde_nacht`, `peinlich_tattoo`.
 Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Freunde, Kinder, Hobbys, Rücklagen, Stress, Gesundheit).
 
+## Rückhalt der Eltern (`elternhilfe.ts`, `events-eltern`, `world/parents.json`)
+Hängt am Glück bei der Geburt: Wohlstand (`people(state).wealth`) mal Art der Eltern (`parentStyle`: sparsam, normal, grosszuegig, leistung nach Noten, fest aus Seed und Name), dazu Land, Bindung, Geschwister im Studium. Sichtbar im Thema Menschen und bei jeder Uni in der Auswahl.
+- `pocketMoney` Taschengeld je Monat (6 bis 17, in Schule und Ausbildung bis 24), `studySupport` Anteil an den Bildungskosten (Höchstbetrag je Wohlstand, bis 27), Führerschein über `costFactor('fuehrerschein')`. Alles läuft in der Bilanz unter `eltern`.
+- Je Land in `parents.json`: `pocket`, `study` (Faktoren), `duty` (Unterhaltspflicht: nach Streit bleibt die Hälfte).
+- Effekte: `elternPlus` (Stufe mehr oder weniger, vor 18 Taschengeld, danach Studium), `elternStop` (Jahre ohne Geld), `elternGeld` (Euro für eine mittlere Familie, passt sich dem Wohlstand an, keinen Betrag in den Text schreiben), `familyWealthStep` (+1 oder -1). Bedingung `elternArt`.
+
 ## Sorgerecht und Testament (`familie.ts`, `events-familie`)
 - Sorgerecht (`sorge_*`) beginnt nach einer Trennung mit minderjährigen Kindern über `breakUp`. Effekt `custody` (`ich`, `ex`, `beide`, `gericht`), Bedingung `custody` (Wert oder `true`).
   `breakUp` plant `sorge_start` fürs nächste Jahr, Ergebnis in `person.custody`. Ein verlorenes Verfahren wird ein Fall in der Akte, `registerCaseWon` (`law.ts`) hängt Folgen an gewonnene Klagen.
