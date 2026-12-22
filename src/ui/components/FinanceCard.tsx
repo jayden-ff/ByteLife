@@ -27,6 +27,7 @@ export function lineInfo(key: string): { emoji: string; label: string; group: Gr
     stiftung: ['🎗️', tr`Stiftung`, 'umbuchung'],
     grundsicherung: ['🤝', tr`Grundsicherung`, 'in'],
     zinsen: ['🏦', tr`Zinsen aufs Guthaben`, 'in'],
+    krone: ['👑', tr`Königshaus (steuerfrei)`, 'in'],
     geschenke: ['🎁', tr`Geschenke`, 'in'],
     eltern: ['👪', tr`Von deinen Eltern`, 'in'],
     erbe: ['📜', tr`Erbe`, 'in'],

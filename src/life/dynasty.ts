@@ -11,7 +11,7 @@ import type { LifeContent, LifeData } from './types';
 import { formatMoney, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 import { inheritanceRule, taxOn } from './inheritance';
-import { extraWealth } from './hooks';
+import { extraWealth, runHeirHooks } from './hooks';
 import { openLawCase } from './law';
 import { tr } from '../i18n';
 
@@ -581,6 +581,8 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
     life(s).pets = pets.map((p) => ({ ...p, ageOffset: p.ageOffset - delta }));
     log(s, tr`🐾 Aus dem Elternhaus zieht mit ein: ${pets.map((p) => p.name).join(', ')}.`);
   }
+
+  runHeirHooks(state, s, heirId);
 
   // 6. Dynastie fortschreiben
   dyn.totalTaxEur += toEur(state, plan.tax);

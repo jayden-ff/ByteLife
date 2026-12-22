@@ -1,0 +1,465 @@
+{
+ "events": [
+  {
+   "id": "kr_inkognito",
+   "title": "Kleingeld mit Gesicht",
+   "text": "{name} zahlt neben dir mit einer Münze. Auf der Münze ist {name}. „Oh“, sagt {sie}. „Die sollte ich nicht mitnehmen.“",
+   "emoji": "🪙",
+   "conditions": {"minAge":20,"maxAge":55,"krone":false,"hasPartner":false,"flagsNone":["inHaft"]},
+   "weight": 3,
+   "once": true,
+   "subject": {"new":"bekannt","ageRange":[-5,6],"minAge":19,"gender":"partner"},
+   "choices": [
+    {"label":"„Dann zahle ich. Und du erklärst mir das beim Essen.“","outcomes":[{"chance":4,"text":"Das Essen dauert bis vier Uhr früh. Vor der Tür warten zwei Herren mit Knopf im Ohr und Rückenschmerzen. Ihr seid jetzt ein Paar.","effects":{"subjectRole":"partner","bond":25,"krone":{"adel":true},"stats":{"happiness":8}}},{"text":"Beim Nachtisch landet ein Hubschrauber. Es war trotzdem schön.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Höflich knicksen und dabei die Theke umreißen","outcomes":[{"text":"{name} lacht, bis {sie} weint. Drei Wochen später kennst du den Palast von innen.","effects":{"subjectRole":"partner","bond":20,"krone":{"adel":true},"stats":{"happiness":6}}},{"text":"Du haftest für die Theke. {name} winkt aus der Limousine.","effects":{"moneyLocal":-300}}]},
+    {"label":"Die Münze behalten und gehen","outcomes":[{"text":"Ein Sammler gibt dir {€900} dafür.","effects":{"moneyLocal":900}}]}
+   ]
+  },
+  {
+   "id": "kr_gestaendnis",
+   "title": "Ich muss dir etwas sagen",
+   "text": "{name} schaltet den Fernseher aus. „Du kennst doch dieses Schloss im Hintergrund meiner Familienfotos.“ Pause. „Das ist kein Hintergrund.“",
+   "emoji": "🏰",
+   "conditions": {"minAge":20,"maxAge":60,"krone":false,"flagsNone":["inHaft","verheiratet"]},
+   "weight": 3,
+   "once": true,
+   "subject": {"role":"partner","minBond":45,"minAge":19},
+   "choices": [
+    {"label":"„Solange ich nicht reiten muss.“","outcomes":[{"text":"Du musst reiten. Aber {name} hält deine Hand, und das Pferd heißt Günther.","effects":{"krone":{"adel":true},"bond":12}}]},
+    {"label":"Sofort nach dem WLAN im Schloss fragen","outcomes":[{"text":"Es gibt keins. Es gibt Tauben. {name} findet dich trotzdem wunderbar.","effects":{"krone":{"adel":true},"bond":8,"stats":{"happiness":4}}}]},
+    {"label":"Lüge ist Lüge: Schluss machen","outcomes":[{"text":"{name} geht. Am nächsten Tag bringt ein Bote deine Zahnbürste zurück, auf einem Samtkissen.","effects":{"breakUp":true}}]}
+   ]
+  },
+  {
+   "id": "kr_ball",
+   "title": "Der Winterball",
+   "text": "Du stehst als prominenter Gast auf einem echten Hofball. {name} tritt dir auf den Fuß. Der Saal hält die Luft an, denn {name} gehört das Schloss.",
+   "emoji": "💃",
+   "conditions": {"minAge":20,"maxAge":60,"krone":false,"hasPartner":false,"fame":{"min":35},"flagsNone":["inHaft"]},
+   "weight": 4,
+   "once": true,
+   "subject": {"new":"bekannt","ageRange":[-6,7],"minAge":19,"gender":"partner"},
+   "choices": [
+    {"label":"Auch auf den Fuß treten","outcomes":[{"text":"Nach dem dritten Tanz humpelt ihr beide. Die Presse nennt es Liebe, und sie hat recht.","effects":{"subjectRole":"partner","bond":25,"krone":{"adel":true},"fame":4}}]},
+    {"label":"Einen Tanz lang die Führung übernehmen","outcomes":[{"chance":3,"text":"{name} flüstert: „Das traut sich hier sonst keiner.“ Ihr trefft euch wieder. Und wieder.","effects":{"subjectRole":"partner","bond":20,"krone":{"adel":true}}},{"text":"Du führst euch beide in den Schokobrunnen.","effects":{"stats":{"happiness":-2},"fame":3}}]},
+    {"label":"Nur wegen des Buffets hier sein","outcomes":[{"text":"Elf Lachshäppchen. Kein Prinz der Welt kommt da mit.","effects":{"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "kr_antrittsbesuch",
+   "title": "Essen bei den Schwiegereltern",
+   "text": "{monarch} mustert dich über elf Gabeln hinweg. „Und was machen Ihre Eltern so?“",
+   "emoji": "🍽️",
+   "conditions": {"minAge":18,"krone":"verlobt","flagsNone":["inHaft"]},
+   "weight": 30,
+   "once": true,
+   "choices": [
+    {"label":"Die Wahrheit sagen","outcomes":[{"text":"Langes Schweigen. Dann: „Endlich mal jemand mit richtiger Arbeit in der Familie.“","effects":{"krone":{"hof":12}}}]},
+    {"label":"Einen Grafen in Übersee erfinden","outcomes":[{"text":"Man kennt ihn. Man hat ihm Geld geliehen. Das wird kompliziert.","effects":{"krone":{"hof":-10}}},{"text":"Niemand fragt nach. Adel fragt nie nach.","effects":{"krone":{"hof":8}}}]},
+    {"label":"Mit der falschen Gabel auf den Tisch trommeln","outcomes":[{"text":"Der Butler trommelt mit. Er wird morgen gekündigt, sagt er, und es war es wert.","effects":{"krone":{"hof":-8,"volk":8},"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "kr_ehevertrag",
+   "title": "Das Protokoll hat Fragen",
+   "text": "Vor einer Hochzeit prüft der Hof deine Vergangenheit. Auf dem Tisch liegen ein Ordner, noch ein Ordner und dein altes Profilbild.",
+   "emoji": "🗂️",
+   "conditions": {"minAge":18,"krone":"verlobt","flagsNone":["inHaft"]},
+   "weight": 20,
+   "once": true,
+   "choices": [
+    {"label":"Alles offenlegen","outcomes":[{"text":"Der Beamte liest drei Stunden, lacht zweimal und stempelt.","effects":{"krone":{"hof":8}}}]},
+    {"label":"Den zweiten Ordner aufessen","outcomes":[{"text":"Es gibt Kopien. Aber jetzt haben sie Respekt.","effects":{"krone":{"hof":-4,"volk":5},"stats":{"health":-2}}}]},
+    {"label":"Gegenfragen: Und wer war eigentlich Onkel Theodor?","outcomes":[{"text":"Der Ordner verschwindet sofort. Über Onkel Theodor wird nicht gesprochen.","effects":{"krone":{"hof":4}}}]}
+   ]
+  },
+  {
+   "id": "kr_hochzeit",
+   "title": "Die Hochzeit, die das Land wollte",
+   "text": "Ihr seid verheiratet, aber das {reich} besteht auf eine eigene Feier: Kutsche, Kathedrale, 1.200 Gäste. Die Schleppe hat eine Postleitzahl.",
+   "emoji": "💒",
+   "conditions": {"minAge":18,"flagsAll":["kr_hochzeit"]},
+   "weight": 500,
+   "choices": [
+    {"label":"Das volle Programm","outcomes":[{"text":"Vier Stunden, zwei Ohnmachten, ein Kuss auf dem Balkon. Ab heute bist du offiziell {krontitel}.","effects":{"krone":{"volk":10,"hof":12},"clearFlags":["kr_hochzeit"],"stats":{"happiness":8},"fame":10}}]},
+    {"label":"Klein feiern und das Geld spenden","outcomes":[{"text":"Das Volk liebt dich. Der Hofkonditor sitzt weinend neben einer neunstöckigen Torte.","effects":{"krone":{"volk":20,"hof":-10},"clearFlags":["kr_hochzeit"],"stats":{"happiness":6},"fame":8}}]},
+    {"label":"Die Kutsche selbst lenken","outcomes":[{"text":"Ihr kommt zu früh, zu schnell und durch den Rosengarten. Legendär.","effects":{"krone":{"volk":16,"hof":-4},"clearFlags":["kr_hochzeit"],"stats":{"happiness":10},"fame":10}},{"text":"Die Pferde fahren euch nach Hause. Zu sich nach Hause.","effects":{"krone":{"volk":8,"hof":-8},"clearFlags":["kr_hochzeit"],"stats":{"happiness":5},"fame":9}}]}
+   ]
+  },
+  {
+   "id": "kr_portraet",
+   "title": "Das Staatsporträt",
+   "text": "Der Hofmaler braucht dich sechs Stunden lang still. Du bist noch ein Kind und hast Kekse in der Tasche.",
+   "emoji": "🖼️",
+   "conditions": {"minAge":4,"maxAge":10,"krone":["prinz","erbe","kindkoenig"]},
+   "weight": 20,
+   "once": true,
+   "choices": [
+    {"label":"Tapfer stillhalten","outcomes":[{"text":"Auf dem Bild siehst du aus wie ein sehr müder Admiral. Der Hof ist begeistert.","effects":{"krone":{"hof":8},"stats":{"happiness":-2}}}]},
+    {"label":"Dem Maler einen Keks anbieten","outcomes":[{"text":"Seitdem hängt im Thronsaal ein Kind mit Krümeln im Gesicht. Die Leute stehen Schlange.","effects":{"krone":{"volk":10},"stats":{"happiness":3}}}]},
+    {"label":"Heimlich selbst weitermalen","outcomes":[{"text":"Du ergänzt einen Dinosaurier. Kunstkritiker sprechen von deiner wichtigsten Phase.","effects":{"krone":{"volk":7,"hof":-3},"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "kr_pausenhof",
+   "title": "Krone auf dem Pausenhof",
+   "text": "In der Schule verbeugen sich zwei, drei lachen, und einer will wissen, ob du deine Hausaufgaben per Dekret erlassen kannst.",
+   "emoji": "🎒",
+   "conditions": {"minAge":6,"maxAge":15,"krone":["prinz","erbe","kindkoenig"],"inSchool":true},
+   "weight": 20,
+   "once": true,
+   "choices": [
+    {"label":"Normal sein wollen","outcomes":[{"text":"Du tauschst dein silbernes Pausenbrot gegen Gummibärchen. Bestes Geschäft des Jahres.","effects":{"krone":{"volk":5},"stats":{"happiness":5}}}]},
+    {"label":"Die Hausaufgaben erlassen","outcomes":[{"text":"Die Lehrerin ruft im Palast an. Der Palast gibt ihr recht.","effects":{"grades":-4,"krone":{"hof":-3}}},{"text":"Einen Tag lang glauben es alle, auch der Direktor.","effects":{"krone":{"volk":8},"stats":{"happiness":6}}}]},
+    {"label":"Titel gegen Schokolade verleihen","outcomes":[{"text":"Du regierst jetzt über vier Barone, eine Gräfin und Bauchschmerzen.","effects":{"krone":{"hof":3},"stats":{"happiness":4,"health":-1}}}]}
+   ]
+  },
+  {
+   "id": "kr_ausreisser",
+   "title": "Eine Nacht ohne Krone",
+   "text": "Fenster, Regenrinne, Freiheit. Du stehst zum ersten Mal allein in der Stadt, mit einer Mütze und ohne Plan.",
+   "emoji": "🌃",
+   "conditions": {"minAge":13,"maxAge":17,"krone":["prinz","erbe","kindkoenig"]},
+   "weight": 22,
+   "once": true,
+   "choices": [
+    {"label":"Pommes essen und Bus fahren","outcomes":[{"text":"Dreimal im Kreis mit der Linie 7. Der schönste Staatsbesuch deines Lebens.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Auf einem Straßenfest auf die Bühne steigen","outcomes":[{"text":"Du singst schief und gewinnst einen Schinken. Am Morgen weiß es das ganze Land.","effects":{"krone":{"volk":14,"hof":-8},"stats":{"happiness":7}}},{"text":"Die Leibwache tanzt im Publikum. Sie wusste es die ganze Zeit.","effects":{"krone":{"volk":8},"stats":{"happiness":6}}}]},
+    {"label":"Nach zehn Minuten zurückklettern","outcomes":[{"text":"Die Regenrinne hält beim Hochklettern nicht. Du sagst, es war der Wind.","effects":{"krone":{"hof":2},"stats":{"health":-3}}}]}
+   ]
+  },
+  {
+   "id": "kr_butler",
+   "title": "Der Butler hat geschrieben",
+   "text": "„Was ich sah, während ich abräumte“, 412 Seiten, ab Montag im Handel. Kapitel 7 heißt wie du.",
+   "emoji": "📕",
+   "conditions": {"minAge":18,"krone":["prinz","erbe","gemahl","angeheiratet","herrscher","regent"],"flagsNone":["inHaft"]},
+   "weight": 14,
+   "once": true,
+   "choices": [
+    {"label":"Das Buch verbieten lassen","outcomes":[{"text":"Jetzt will es jeder lesen. Zweite Auflage am Dienstag.","effects":{"krone":{"volk":-12,"hof":4}}}]},
+    {"label":"Zur Lesung gehen, erste Reihe","outcomes":[{"text":"Du lachst an den richtigen Stellen und korrigierst ihn auf Seite 80. Applaus.","effects":{"krone":{"volk":14,"hof":-4},"stats":{"happiness":4}}}]},
+    {"label":"Ihm mehr zahlen als der Verlag","outcomes":[{"text":"Kapitel 7 handelt jetzt von Teelöffeln.","effects":{"moneyLocal":-40000,"krone":{"hof":6}}}]},
+    {"label":"Selbst ein Buch über den Butler schreiben","outcomes":[{"text":"Es verkauft sich besser. Er bittet um ein Autogramm.","effects":{"moneyLocal":25000,"krone":{"volk":6},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "kr_nachttisch",
+   "title": "Das Diadem auf dem falschen Nachttisch",
+   "text": "Ein Zimmermädchen bringt es zurück, auf einem Tablett, zugedeckt. Es lag im Gästehaus. Du warst angeblich nie im Gästehaus.",
+   "emoji": "👑",
+   "conditions": {"minAge":20,"adult":true,"krone":["prinz","erbe","gemahl","angeheiratet","herrscher","regent"],"flagsNone":["inHaft"]},
+   "weight": 14,
+   "once": true,
+   "choices": [
+    {"label":"„Ich habe dort nur gebetet. Laut.“","outcomes":[{"text":"Der Hofkaplan bestätigt es, mit rotem Kopf. Er wohnt nebenan.","effects":{"krone":{"hof":3},"stats":{"happiness":5}}}]},
+    {"label":"Zugeben, dass es eine großartige Nacht war","outcomes":[{"text":"Die Umfragen steigen in allen Altersgruppen. Das Gästehaus bekommt eine Plakette.","effects":{"krone":{"volk":10,"hof":-12},"fame":6,"vars":{"wild":1}}}]},
+    {"label":"Das Zimmermädchen befördern","outcomes":[{"text":"Sie ist jetzt Baronin und weiß von nichts. Wirklich von gar nichts.","effects":{"krone":{"hof":-4},"moneyLocal":-15000}}]}
+   ]
+  },
+  {
+   "id": "kr_podcast",
+   "title": "Ein Mikrofon und viel Wut",
+   "text": "Ein großer Sender bietet dir zwei Stunden, um alles über die Familie zu erzählen. Alles. Auch das mit den Hirschen.",
+   "emoji": "🎙️",
+   "conditions": {"minAge":20,"krone":["prinz","angeheiratet","erbe"],"flagsNone":["inHaft"]},
+   "weight": 14,
+   "once": true,
+   "choices": [
+    {"label":"Alles erzählen","outcomes":[{"text":"Vierzig Millionen hören zu. Zu Weihnachten bekommst du eine Karte ohne Unterschriften.","effects":{"moneyLocal":350000,"krone":{"volk":8,"hof":-30},"fame":15,"bondAll":{"role":"geschwister","delta":-20}}}]},
+    {"label":"Zwei Stunden nur über Hirsche reden","outcomes":[{"text":"Es wird der meistgehörte Tierpodcast des Landes.","effects":{"moneyLocal":40000,"krone":{"volk":10},"vars":{"wild":1}}}]},
+    {"label":"Ablehnen und den Hof informieren","outcomes":[{"text":"Du bekommst ein Dankschreiben und ein besseres Zimmer mit Fenster.","effects":{"krone":{"hof":14}}}]}
+   ]
+  },
+  {
+   "id": "kr_juwelen",
+   "title": "Die Kronjuwelen zur Reinigung",
+   "text": "Du sollst die Kronjuwelen zum Juwelier bringen. Er sagt leise: „Wissen Sie, eine Kopie erkennt niemand.“",
+   "emoji": "💎",
+   "conditions": {"minAge":20,"krone":["prinz","erbe","gemahl","angeheiratet","herrscher","regent"],"flagsNone":["inHaft"]},
+   "weight": 12,
+   "once": true,
+   "choices": [
+    {"label":"Kopie zurückgeben, Original verkaufen","outcomes":[{"chance":3,"text":"{€600000} in einer Kekskiste. Im Museum bewundern sie jetzt Glas.","effects":{"moneyLocal":600000,"setFlags":["kr_glas"],"vars":{"fies":1},"followUp":{"event":"kr_glas","inYears":[3,9]}}},{"chance":2,"text":"Der Juwelier war vom Hof geschickt. Ein Test. Du bist durchgefallen.","effects":{"krone":{"hof":-25,"volk":-8}}}]},
+    {"label":"Ihn anzeigen","outcomes":[{"text":"Der Hof ehrt dich mit einer Brosche. Sie ist aus Glas.","effects":{"krone":{"hof":14}}}]},
+    {"label":"Die Krone auf dem Heimweg aufsetzen","outcomes":[{"text":"Im Bus macht dir jemand Platz. Eine Frau will wissen, wo der Junggesellenabschied ist.","effects":{"krone":{"volk":10,"hof":-3},"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "kr_glas",
+   "title": "Der Experte mit der Lupe",
+   "text": "Ein Fernsehteam filmt die Kronjuwelen. Der Experte beugt sich vor. Dann noch weiter.",
+   "emoji": "🔍",
+   "conditions": {"minAge":21,"krone":true,"flagsAll":["kr_glas"],"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"In Ohnmacht fallen","outcomes":[{"text":"Die Kamera schwenkt auf dich. Gerettet, und eine Beule.","effects":{"clearFlags":["kr_glas"],"stats":{"health":-3}}},{"text":"Er prüft in Ruhe weiter, du liegst ja. Morgen steht es überall.","effects":{"clearFlags":["kr_glas"],"krone":{"volk":-25,"hof":-25},"fame":8}}]},
+    {"label":"Alles gestehen und das Geld zurückzahlen","outcomes":[{"text":"{€600000} ärmer, aber das Land mag reuige Adelige.","effects":{"moneyLocal":-600000,"clearFlags":["kr_glas"],"krone":{"volk":5,"hof":-10}}}]},
+    {"label":"„Diebe! Haltet sie!“ rufen","outcomes":[{"text":"Die Garde jagt drei Stunden lang niemanden. Der Fall bleibt ungelöst.","effects":{"clearFlags":["kr_glas"],"vars":{"fies":1}}},{"text":"Die Garde findet die Quittung in deinem Nachttisch.","effects":{"clearFlags":["kr_glas"],"krone":{"volk":-20,"hof":-30}}}]}
+   ]
+  },
+  {
+   "id": "kr_erbe_falsch",
+   "title": "Der verlorene Erbe",
+   "text": "Ein Mann aus dem Nachbarort behauptet, bei der Geburt vertauscht worden zu sein. Mit dir. Er hat ein Muttermal in Kronenform und einen Anwalt.",
+   "emoji": "🧬",
+   "conditions": {"minAge":18,"krone":{"rang":["prinz","erbe","herrscher"],"via":"geburt"},"flagsNone":["inHaft"]},
+   "weight": 13,
+   "once": true,
+   "choices": [
+    {"label":"Einen DNA-Test machen","outcomes":[{"chance":5,"text":"Du bist echt. Das Muttermal war ein Abziehbild.","effects":{"krone":{"hof":10,"volk":5}}},{"text":"Das Labor bittet dich, dich zu setzen. Danach brennt das Labor ab. Reiner Zufall, sagt der Hof.","effects":{"krone":{"hof":5,"volk":-8},"stats":{"happiness":-6}}}]},
+    {"label":"Mit ihm eine Woche tauschen","outcomes":[{"text":"Er hält die Termine nicht aus. Du hältst seine Schwiegermutter nicht aus. Ihr trennt euch als Freunde.","effects":{"krone":{"volk":12},"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Ihn als Doppelgänger einstellen","outcomes":[{"text":"Er winkt ab sofort dienstags. Niemand merkt etwas, du bist leicht beleidigt.","effects":{"moneyLocal":-20000,"krone":{"volk":6,"hof":4}}}]}
+   ]
+  },
+  {
+   "id": "kr_schwan",
+   "title": "Der königliche Schwan",
+   "text": "Er heißt Admiral, steht unter Schutz und hat soeben den Finanzminister in den Teich getrieben.",
+   "emoji": "🦢",
+   "conditions": {"minAge":12,"krone":["prinz","erbe","kindkoenig","gemahl","angeheiratet","herrscher","regent"],"flagsNone":["inHaft"]},
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {"label":"Mit dem Schwan verhandeln","outcomes":[{"text":"Er akzeptiert Toast und den Titel „Hoheit“.","effects":{"krone":{"volk":8},"stats":{"happiness":4}}},{"text":"Er akzeptiert nichts. Du nimmst das Boot.","effects":{"stats":{"health":-4,"happiness":-1}}}]},
+    {"label":"Den Minister im Teich lassen","outcomes":[{"text":"Der Haushalt wird am Ufer verabschiedet, einstimmig.","effects":{"krone":{"volk":9,"hof":-6}}}]},
+    {"label":"Den Schwan zum Finanzminister machen","outcomes":[{"text":"Zum ersten Mal seit Jahren gibt es keine neuen Schulden.","effects":{"krone":{"volk":13,"hof":-10},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "kr_kosten",
+   "title": "Was kostet die Krone?",
+   "text": "Die Zeitung rechnet vor: Allein die Handtücher im {reich} kosten mehr als ein Kindergarten. Auf der Titelseite trocknest du dir gerade die Hände ab.",
+   "emoji": "📰",
+   "conditions": {"minAge":18,"krone":["prinz","erbe","gemahl","angeheiratet","herrscher","regent"],"flagsNone":["inHaft"]},
+   "weight": 12,
+   "cooldown": 15,
+   "choices": [
+    {"label":"Einen Kindergarten spenden","outcomes":[{"text":"Er heißt „Zum trockenen Händchen“.","effects":{"moneyLocal":-60000,"krone":{"volk":16}}}]},
+    {"label":"Die Handtücher versteigern","outcomes":[{"text":"Dein Gesicht hängt jetzt in 3.000 Badezimmern.","effects":{"moneyLocal":15000,"krone":{"volk":7,"hof":-6}}}]},
+    {"label":"„Dann sollen sie sich die Hände föhnen.“","outcomes":[{"text":"Der Satz steht am nächsten Tag auf Schildern. Vor deinem Fenster.","effects":{"krone":{"volk":-20,"hof":4},"fame":4,"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "kr_kandidaten",
+   "title": "Der Hof hat jemanden für dich",
+   "text": "Der Haushofmeister schiebt dir eine Mappe zu. Darin: {name}, guter Stammbaum, eigene Ländereien, „lacht selten störend“.",
+   "emoji": "💌",
+   "conditions": {"minAge":21,"maxAge":50,"hasPartner":false,"krone":{"rang":["prinz","erbe","herrscher"],"via":"geburt"},"flagsNone":["inHaft"]},
+   "weight": 18,
+   "cooldown": 8,
+   "subject": {"new":"bekannt","ageRange":[-5,6],"minAge":19,"gender":"partner"},
+   "choices": [
+    {"label":"{name} kennenlernen","outcomes":[{"chance":3,"text":"{name} lacht sehr wohl störend, und zwar über deine Witze. Ihr trefft euch heimlich, ganz ohne Mappe.","effects":{"subjectRole":"partner","bond":20,"krone":{"hof":10},"stats":{"happiness":6}}},{"text":"Zwei Stunden Gespräch über Zuckerrüben.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"„Ich heirate, wen ich will.“","outcomes":[{"text":"Das Volk jubelt. Der Haushofmeister legt die Mappe in den Kamin, sehr langsam.","effects":{"krone":{"volk":9,"hof":-9}}}]},
+    {"label":"Eine Castingshow daraus machen","outcomes":[{"text":"„Wer wird Schwiegerkind?“ holt Traumquoten. Gewonnen hat am Ende der Moderator.","effects":{"moneyLocal":80000,"krone":{"volk":5,"hof":-16},"fame":8,"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "kr_warten",
+   "title": "Immer noch Nummer eins in der Schlange",
+   "text": "{monarch} feiert Geburtstag und fühlt sich „frisch wie nie“. Du wartest, seit du laufen kannst.",
+   "emoji": "⏳",
+   "conditions": {"minAge":30,"krone":{"rang":"erbe","via":"geburt"},"flagsNone":["inHaft"]},
+   "weight": 16,
+   "cooldown": 7,
+   "choices": [
+    {"label":"Weiter warten und Haltung bewahren","outcomes":[{"text":"Geduld ist eine königliche Tugend. Du hast inzwischen sehr viel davon.","effects":{"krone":{"hof":8}}}]},
+    {"label":"Beim Kuchen den Ruhestand schmackhaft machen","outcomes":[{"text":"Rosen, Angeln, endlich ausschlafen: Es wirkt. Die Abdankung kommt per Postkarte.","effects":{"krone":{"raeumen":true}}},{"chance":3,"text":"„Netter Versuch“, sagt {monarch} und nimmt sich dein Stück.","effects":{"krone":{"hof":-6}}}]},
+    {"conditions":{"krone":{"hof":{"min":65}}},"label":"Den Adel hinter dir versammeln","outcomes":[{"chance":2,"text":"Eine Delegation, ein Dokument, ein sehr langes Schweigen. Dann eine Unterschrift.","effects":{"krone":{"raeumen":true,"volk":-8},"setFlags":["kr_intrige"],"vars":{"fies":1}}},{"text":"Einer hat geplaudert. Du feierst Weihnachten im Jagdhaus, allein.","effects":{"krone":{"hof":-25}}}]}
+   ]
+  },
+  {
+   "id": "kr_kroenung",
+   "title": "Der Tag der Krone",
+   "text": "Drei Kilo Gold über deinem Kopf, 900 Jahre Geschichte darunter, und es juckt an der Nase. Das {reich} wartet auf ein Wort.",
+   "emoji": "👑",
+   "conditions": {"minAge":18,"flagsAll":["kr_kroenung"],"krone":["herrscher","regent"]},
+   "weight": 500,
+   "choices": [
+    {"label":"Große Krönung mit allem","outcomes":[{"text":"Kanonen, Chöre, ein Pferd im Seitenschiff. Der Hof weint vor Glück, der Buchhalter nur so.","effects":{"krone":{"hof":18,"volk":4},"clearFlags":["kr_kroenung"],"fame":15,"stats":{"happiness":8}}}]},
+    {"label":"In Turnschuhen, für alle offen","outcomes":[{"text":"Zwölftausend Leute bringen Kartoffelsalat mit. Es bleibt keiner übrig.","effects":{"krone":{"volk":22,"hof":-8},"clearFlags":["kr_kroenung"],"fame":15,"stats":{"happiness":10}}}]},
+    {"label":"Dir die Krone selbst aufsetzen","outcomes":[{"text":"Der Erzbischof steht mit leeren Händen da. Alle wissen jetzt, wie das hier läuft.","effects":{"krone":{"hof":6,"volk":-6},"clearFlags":["kr_kroenung"],"fame":15,"vars":{"wild":1},"stats":{"happiness":12}}}]},
+    {"label":"Nein sagen und gehen","outcomes":[{"text":"Du drückst dem Nächsten die Krone in die Hand und nimmst den Bus. Das Land redet jahrelang davon.","effects":{"krone":{"abdanken":true},"clearFlags":["kr_kroenung"],"fame":12,"stats":{"happiness":10}}}]}
+   ]
+  },
+  {
+   "id": "kr_umsturz",
+   "title": "Fackeln vor dem Palast",
+   "text": "Erst waren es hundert, jetzt sind es zehntausend. Die Garde schaut dich an. Dann schaut die Garde auf ihre Schuhe.",
+   "emoji": "🔥",
+   "conditions": {"minAge":18,"flagsAll":["kr_umsturz"],"krone":["herrscher","regent"]},
+   "weight": 500,
+   "choices": [
+    {"label":"Hinausgehen und reden","outcomes":[{"chance":2,"text":"Du redest eine Stunde ohne Mikrofon. Am Ende trägt jemand die Fackeln zum Grillen.","effects":{"krone":{"volk":28},"clearFlags":["kr_umsturz"],"stats":{"happiness":4}}},{"chance":2,"text":"Beim Wort „Handtücher“ fliegt der erste Kohlkopf. Um Mitternacht ist das {reich} eine Republik.","effects":{"krone":{"sturz":true},"moneyPercent":-35,"stats":{"happiness":-15},"fame":8}}]},
+    {"label":"Eine Verfassung versprechen","outcomes":[{"chance":4,"text":"Du unterschreibst auf dem Rücken eines Bäckers. Ab heute wird gewählt, und du bleibst fürs Winken.","effects":{"krone":{"verfassung":true,"volk":24,"hof":-10},"clearFlags":["kr_umsturz"]}},{"text":"Zu spät, ruft die Menge. Den Entwurf behalten sie.","effects":{"krone":{"sturz":true},"moneyPercent":-25,"stats":{"happiness":-12},"fame":6}}]},
+    {"conditions":{"krone":{"hof":{"min":45}}},"label":"Die Garde losschicken","outcomes":[{"chance":3,"text":"Der Platz ist leer. In dieser Nacht schläft niemand im Reich, du auch nicht.","effects":{"krone":{"volk":-10,"hof":8},"clearFlags":["kr_umsturz"],"stats":{"happiness":-10},"vars":{"fies":2}}},{"chance":2,"text":"Die Garde dreht sich um. In die andere Richtung, zu dir.","effects":{"krone":{"sturz":true},"moneyPercent":-50,"stats":{"happiness":-18},"jail":2,"fame":8}}]},
+    {"label":"Als Koch verkleidet fliehen","outcomes":[{"text":"Im Lieferwagen, zwischen Sellerie und Silberbesteck. Über der Grenze bestellst du zum ersten Mal selbst einen Kaffee.","effects":{"krone":{"sturz":true},"moneyPercent":-10,"stats":{"happiness":-8},"fame":6}}]}
+   ]
+  },
+  {
+   "id": "kr_uebergabe",
+   "title": "18 Kerzen und eine Krone",
+   "text": "{monarch} ist volljährig. Deine Zeit als {krontitel} endet heute. Eigentlich. Der Kugelschreiber liegt vor dir.",
+   "emoji": "🖋️",
+   "conditions": {"minAge":18,"flagsAll":["kr_uebergabe"],"krone":"regent"},
+   "weight": 500,
+   "choices": [
+    {"label":"Unterschreiben und stolz sein","outcomes":[{"text":"Du richtest noch schnell die Krone gerade. Dann gehst du zwei Schritte zurück.","effects":{"krone":{"uebergabe":true,"volk":14,"hof":10},"clearFlags":["kr_uebergabe"],"bondAll":{"role":"kind","delta":15},"stats":{"happiness":10}}}]},
+    {"label":"Den Stift verlegen, dauerhaft","outcomes":[{"text":"Du bleibst einfach sitzen. Ab heute regierst du auf eigene Rechnung, und am Familientisch wird es sehr still.","effects":{"krone":{"thron":true,"volk":-22,"hof":-5},"clearFlags":["kr_uebergabe"],"bondAll":{"role":"kind","delta":-40},"vars":{"fies":2}}}]},
+    {"label":"Unterschreiben, aber Berater bleiben","outcomes":[{"text":"Das Kind regiert. Du stehst hinter dem Vorhang und hustest bei schlechten Ideen.","effects":{"krone":{"uebergabe":true,"hof":14},"clearFlags":["kr_uebergabe"],"bondAll":{"role":"kind","delta":4}}}]}
+   ]
+  },
+  {
+   "id": "kr_kronrat",
+   "title": "Der leere Thron",
+   "text": "Keine Kinder, keine Geschwister, kein Plan. Der Kronrat sieht erst sich an, dann aus dem Fenster, dann dich.",
+   "emoji": "🪑",
+   "conditions": {"minAge":18,"flagsAll":["kr_kronrat"],"krone":["gemahl","angeheiratet"]},
+   "weight": 500,
+   "choices": [
+    {"label":"Dich setzen","outcomes":[{"text":"Der Thron ist noch warm und erstaunlich unbequem. Das {reich} hat wieder jemanden.","effects":{"krone":{"thron":true,"hof":-5},"clearFlags":["kr_kronrat"],"setFlags":["kr_kroenung"]}}]},
+    {"label":"Eine entfernte Verwandte suchen lassen","outcomes":[{"text":"Nach vier Monaten Kirchenbüchern steht jemand mit Rollkoffer im Thronsaal.","effects":{"krone":{"nachfolger":true,"volk":5,"hof":8},"clearFlags":["kr_kronrat"]}}]},
+    {"label":"Die Republik ausrufen","outcomes":[{"text":"Du klebst einen Zettel an das Tor: „Ab morgen macht ihr das.“ Man feiert dich drei Tage lang.","effects":{"krone":{"abdanken":true},"clearFlags":["kr_kronrat"],"fame":15,"stats":{"happiness":10},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "kr_grenzstreit",
+   "title": "Krieg um eine Wiese",
+   "text": "Das Nachbarland hat drei Schafe über die Grenze geschickt. Dein General hat Tränen der Freude in den Augen.",
+   "emoji": "🐑",
+   "conditions": {"minAge":18,"krone":["herrscher","regent"],"flagsNone":["inHaft"]},
+   "weight": 16,
+   "once": true,
+   "choices": [
+    {"label":"Die Schafe adeln","outcomes":[{"text":"Als Bürger des Reichs dürfen sie bleiben. Der Nachbar ist sprachlos, der General auch.","effects":{"krone":{"volk":14,"hof":-6}}}]},
+    {"label":"Mobilmachung","outcomes":[{"text":"Alle 40 Soldaten marschieren auf. Der Nachbar zieht die Schafe zurück und entschuldigt sich mit Käse.","effects":{"krone":{"hof":18,"volk":4}}},{"text":"Die Armee verläuft sich und wird im Nachbarland Dritter beim Dorfturnier.","effects":{"krone":{"hof":-12,"volk":-4}}}]},
+    {"label":"Den Nachbarn zum Essen einladen","outcomes":[{"text":"Es gibt Lamm. Das hätte man absprechen können.","effects":{"krone":{"hof":-3,"volk":6},"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "kr_minister",
+   "title": "Der Kanzler und der Koffer",
+   "text": "Dein Kanzler lässt einen Koffer stehen. Er enthält Geld, einen Bauplan für ein Einkaufszentrum und ein Foto vom Naturschutzgebiet.",
+   "emoji": "💼",
+   "conditions": {"minAge":18,"krone":["herrscher","regent"],"flagsNone":["inHaft"]},
+   "weight": 16,
+   "once": true,
+   "choices": [
+    {"label":"Den Koffer behalten","outcomes":[{"text":"{€400000}. Wo früher Frösche quakten, piept jetzt eine Parkschranke.","effects":{"moneyLocal":400000,"krone":{"volk":-18,"hof":6},"vars":{"fies":1}}}]},
+    {"label":"Den Kanzler feuern, live im Fernsehen","outcomes":[{"text":"Beste Einschaltquote seit deiner Krönung.","effects":{"krone":{"volk":18,"hof":-14},"fame":4}}]},
+    {"label":"Koffer nehmen und Froschteich davon bauen","outcomes":[{"text":"Der Kanzler kann sich nirgends beschweren. Die Frösche beschweren sich jede Nacht.","effects":{"krone":{"volk":12,"hof":-4},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "kr_attentat",
+   "title": "Die Torte tickt",
+   "text": "Zum Staatsempfang liefert jemand eine Torte ohne Absender. Der Vorkoster hat heute frei.",
+   "emoji": "🎂",
+   "conditions": {"minAge":18,"krone":{"rang":["herrscher","regent"],"volk":{"max":55}},"flagsNone":["inHaft"]},
+   "weight": 16,
+   "once": true,
+   "choices": [
+    {"label":"In den Schlossgraben werfen","outcomes":[{"text":"Es rumst. Es regnet Karpfen. Am Abend gibt es Fischsuppe für alle.","effects":{"krone":{"volk":10,"hof":6}}}]},
+    {"label":"Nachsehen, was da tickt","outcomes":[{"chance":4,"text":"Eine Eieruhr. Der Konditor wollte nur pünktlich sein.","effects":{"stats":{"happiness":3}}},{"text":"Keine Eieruhr. Du verlierst die Augenbrauen und etwas Gehör.","effects":{"stats":{"health":-25,"looks":-6},"krone":{"volk":18}}}]},
+    {"label":"Dem Kanzler das erste Stück anbieten","outcomes":[{"text":"Er lehnt sehr schnell ab. Jetzt weißt du, wer sie bestellt hat.","effects":{"krone":{"hof":12},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "kr_abstimmung",
+   "title": "Krone: ja oder nein?",
+   "text": "Eine Bürgerinitiative hat genug Unterschriften für eine Volksabstimmung. Auf dem Zettel steht dein Gesicht, daneben ein Kästchen.",
+   "emoji": "🗳️",
+   "conditions": {"minAge":18,"krone":{"rang":["herrscher","regent"],"jahre":{"min":4}},"flagsNone":["inHaft"]},
+   "weight": 14,
+   "once": true,
+   "choices": [
+    {"conditions":{"krone":{"volk":{"min":50}}},"label":"Fair abstimmen lassen","outcomes":[{"text":"71 Prozent für dich. Die übrigen 29 Prozent winken trotzdem zurück.","effects":{"krone":{"volk":18,"hof":5},"stats":{"happiness":8}}}]},
+    {"conditions":{"krone":{"volk":{"max":49}}},"label":"Trotz schlechter Umfragen abstimmen lassen","outcomes":[{"chance":2,"text":"50,3 Prozent. Ein Dorf hat aus Versehen doppelt gewählt, sagt niemand.","effects":{"krone":{"volk":15},"stats":{"happiness":4}}},{"chance":3,"text":"Das Land sagt Nein, höflich und mit Dankeskarte.","effects":{"krone":{"sturz":true},"moneyPercent":-10,"stats":{"happiness":-10}}}]},
+    {"label":"Beide Kästchen mit Ja beschriften","outcomes":[{"text":"100 Prozent. Die Presse nennt es eine kreative Lösung. Du nennst es Demokratie.","effects":{"krone":{"volk":-15,"hof":10},"vars":{"fies":1}}}]},
+    {"label":"Die Abstimmung absagen","outcomes":[{"text":"Die Unterschriften landen im Kamin. Man riecht es bis in die Stadt.","effects":{"krone":{"volk":-22,"hof":6}}}]}
+   ]
+  },
+  {
+   "id": "kr_kind_will_nicht",
+   "title": "„Ich will das nicht erben“",
+   "text": "{name} legt dir beim Abendessen einen Zettel hin. Darauf steht: Bäckerlehre. Unterstrichen, zweimal.",
+   "emoji": "🥐",
+   "conditions": {"minAge":34,"krone":["herrscher","erbe"],"flagsNone":["inHaft"]},
+   "weight": 14,
+   "once": true,
+   "subject": {"role":"kind","minAge":15,"maxAge":30},
+   "choices": [
+    {"label":"Den Zettel unterschreiben","outcomes":[{"text":"Im Palast riecht es jetzt jeden Morgen nach Croissants. Es gibt schlechtere Staatsformen.","effects":{"bond":25,"krone":{"volk":10,"hof":-8},"stats":{"happiness":5}}}]},
+    {"label":"„Pflicht ist Pflicht.“","outcomes":[{"text":"{name} nickt. {Sie} wird es nie vergessen, sagt der Blick.","effects":{"bond":-22,"krone":{"hof":12}}}]},
+    {"label":"Erst backen, dann regieren","outcomes":[{"text":"Der Kompromiss hält. Staatsgäste bekommen ab jetzt Hefezopf mit Wappen.","effects":{"bond":12,"krone":{"volk":7}}}]}
+   ]
+  },
+  {
+   "id": "kr_jubilaeum",
+   "title": "20 Jahre Krone",
+   "text": "Zwei Jahrzehnte regierst du das {reich}. Es gibt Teller mit deinem Gesicht, Tassen mit deinem Gesicht und eine Wurst.",
+   "emoji": "🎆",
+   "conditions": {"minAge":38,"krone":{"rang":"herrscher","jahre":{"min":20}},"flagsNone":["inHaft"]},
+   "weight": 40,
+   "once": true,
+   "choices": [
+    {"label":"Mit dem ganzen Land tanzen","outcomes":[{"text":"Um Mitternacht tanzt sogar das Protokoll. Schlecht, aber mit Gefühl.","effects":{"krone":{"volk":16,"hof":6},"stats":{"happiness":12}}}]},
+    {"label":"Die Wurst essen","outcomes":[{"text":"Du schmeckst nach Majoran.","effects":{"krone":{"volk":10},"stats":{"happiness":6}}}]},
+    {"label":"Die Krone weitergeben, solange es schön ist","outcomes":[{"text":"Du gehst auf dem Höhepunkt. Das machen sonst nur Schauspieler, und die kommen wieder.","effects":{"krone":{"abdanken":true},"stats":{"happiness":14},"fame":8}}]}
+   ]
+  },
+  {
+   "id": "kr_exil",
+   "title": "Eure Majestät, Kasse drei",
+   "text": "Im Exil kennt dich an der Supermarktkasse niemand. Bis ein alter Mann mit deiner früheren Hymne auf dem Klingelton vor dir steht.",
+   "emoji": "🛒",
+   "conditions": {"minAge":18,"krone":"exil","flagsNone":["inHaft"]},
+   "weight": 22,
+   "once": true,
+   "choices": [
+    {"label":"Mitsingen","outcomes":[{"text":"Zwei Strophen zwischen den Kaugummis. Er salutiert mit einem Baguette.","effects":{"stats":{"happiness":9},"krone":{"volk":6}}}]},
+    {"label":"So tun, als wärst du jemand anderes","outcomes":[{"text":"„Schade“, sagt er. „Sie hätten das Kinn dafür.“","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Ihn zum Exil-Außenminister ernennen","outcomes":[{"text":"Er nimmt sein Amt ernst und meldet sich jeden Montag um sieben.","effects":{"krone":{"volk":8},"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "kr_memoiren",
+   "title": "Memoiren aus dem Exil",
+   "text": "Ein Verlag will dein Leben drucken. Arbeitstitel: „Mein Reich, meine Handtücher“.",
+   "emoji": "✒️",
+   "conditions": {"minAge":20,"krone":["exil","buergerlich","ex"],"flagsNone":["inHaft"]},
+   "weight": 18,
+   "once": true,
+   "choices": [
+    {"label":"Ehrlich schreiben","outcomes":[{"text":"Das letzte Kapitel heißt „Entschuldigung“. Es wird das meistzitierte.","effects":{"moneyLocal":120000,"krone":{"volk":18},"fame":6,"vars":{"herz":1}}}]},
+    {"label":"Alle anderen sind schuld","outcomes":[{"text":"Bestseller. Elf Klagen, neun davon aus der eigenen Familie.","effects":{"moneyLocal":260000,"krone":{"volk":-10},"fame":8,"vars":{"fies":1}}}]},
+    {"label":"Ein Kochbuch daraus machen","outcomes":[{"text":"„Regieren mit wenig Butter“ liegt in jeder zweiten Küche.","effects":{"moneyLocal":90000,"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "kr_rueckkehr",
+   "title": "Die Republik ist müde",
+   "text": "Vier Regierungen in drei Jahren, und niemand hat den Palast geputzt. Nachts klingelt das Telefon: „Hoheit, sind Sie noch frei?“",
+   "emoji": "📞",
+   "conditions": {"minAge":20,"krone":"exil","flagsNone":["inHaft"]},
+   "weight": 14,
+   "cooldown": 8,
+   "choices": [
+    {"label":"Mit dem Zug zurückfahren, zweite Klasse","outcomes":[{"chance":2,"text":"Am Bahnhof stehen Tausende. Jemand hat die Krone im Fundbüro abgeholt.","effects":{"krone":{"thron":true,"volk":15},"stats":{"happiness":15},"fame":12}},{"chance":2,"text":"Am Bahnhof steht nur der Schaffner. Es war ein Scherzanruf.","effects":{"stats":{"happiness":-6}}}]},
+    {"label":"Einen Putsch planen","outcomes":[{"text":"Zwölf Getreue, ein Heißluftballon, ein offenes Fenster. Du regierst wieder.","effects":{"krone":{"thron":true,"hof":10,"volk":-12},"vars":{"wild":1},"fame":15}},{"chance":2,"text":"Der Ballon landet auf dem Dach der Polizeiwache.","effects":{"jail":3,"stats":{"happiness":-10}}}]},
+    {"label":"Auflegen und weiterschlafen","outcomes":[{"text":"Zum ersten Mal träumst du nicht vom Balkon.","effects":{"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "kr_supermarkt",
+   "title": "Selbst bezahlen",
+   "text": "Seit du ohne Hof lebst, entdeckst du Pfandautomaten. Eine Reporterin filmt dich beim dritten Versuch.",
+   "emoji": "🍾",
+   "conditions": {"minAge":18,"krone":["buergerlich","ex"],"flagsNone":["inHaft"]},
+   "weight": 14,
+   "once": true,
+   "choices": [{"label":"Ihr das Gerät erklären","outcomes":[{"text":"Falsch, aber mit Autorität. Vier Millionen Aufrufe.","effects":{"fame":5,"stats":{"happiness":5}}}]},{"label":"Den Bon einrahmen","outcomes":[{"text":"Dein erstes selbst verdientes Geld: {€2}. Es hängt über dem Sofa.","effects":{"stats":{"happiness":8}}}]},{"label":"Eine Garde für die Flaschen verlangen","outcomes":[{"text":"Alte Gewohnheiten. Der Filialleiter salutiert aus Mitleid.","effects":{"stats":{"happiness":2},"fame":3}}]}]
+  }
+ ]
+}

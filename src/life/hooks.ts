@@ -228,3 +228,26 @@ export function registerWealth(fn: WealthFn, key: string) {
 export function extraWealth(state: GameState): number {
   return wealthFns.reduce((sum, w) => sum + w.fn(state), 0);
 }
+
+// ---------------------------------------------------------------------------
+// Dynastie und Texte
+
+type HeirFn = (old: GameState, next: GameState, kidId: string) => void;
+const heirFns: HeirFn[] = [];
+/** Nach dem Tod als Kind weiterspielen: old ist der alte Stand, next der neue (wird verändert), kidId die Person-Id im alten. */
+export function registerHeirHook(fn: HeirFn) {
+  heirFns.push(fn);
+}
+export function runHeirHooks(old: GameState, next: GameState, kidId: string) {
+  for (const fn of heirFns) fn(old, next, kidId);
+}
+
+type WordsFn = (state: GameState) => Record<string, string>;
+const wordFns: WordsFn[] = [];
+/** Weitere Platzhalter für Ereignistexte (formatLifeText), z. B. {reich}. */
+export function registerTextWords(fn: WordsFn) {
+  wordFns.push(fn);
+}
+export function textWords(state: GameState): Record<string, string> {
+  return Object.assign({}, ...wordFns.map((fn) => fn(state)));
+}

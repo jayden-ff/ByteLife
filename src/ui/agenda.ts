@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { activeIllnesses, canRetire, currentBusiness, goalHint, hasFlag, lawCases, life, licenseOption, promotionReady, samtly, samtlyVisible, weltlage, willCost, type LifeContent } from '../life';
+import { activeIllnesses, canRetire, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, weltlage, willCost, type LifeContent } from '../life';
 import { tr } from '../i18n';
 import { AREAS, type TopicId } from './areas';
 import type { ShapeId } from './symbols/shapes';
@@ -72,6 +72,14 @@ const SOURCES: Source[] = [
     if (b.cash < 0) return [{ id: 'firma', shape: 'warn', text: tr`Die Kasse von ${b.name} ist leer`, topic: 'firma', weight: 62 }];
     if (war) return [{ id: 'firma', shape: 'fist', text: tr`${war.name} plant einen Preiskampf`, topic: 'firma', weight: 52 }];
     return b.planned ? [] : [{ id: 'firma', shape: 'chartup', text: tr`Jahresplan für ${b.name} machen`, topic: 'firma', weight: 44 }];
+  },
+  // Königshaus: ein wütendes Volk ist dringend, sonst erinnert ein Hinweis an Erlass und Termine.
+  (s) => {
+    const v = hasFlag(s, 'inHaft') ? null : kroneView(s);
+    if (!v?.active || s.character.age < 18) return [];
+    if (v.rules && v.risk >= 0.05) return [{ id: 'krone', shape: 'crown', text: tr`Im Volk brodelt es`, topic: 'menschen', weight: 61 }];
+    if (v.rules && !decreeUsed(s)) return [{ id: 'krone', shape: 'crown', text: tr`Ein Erlass wartet auf dich`, topic: 'menschen', weight: 43 }];
+    return dutiesLeft(s) === MAX_DUTIES ? [{ id: 'krone', shape: 'crown', text: tr`Der Palast erwartet dich`, topic: 'menschen', weight: 41 }] : [];
   },
   (s) => (canRetire(s) && s.character.age >= 63 ? [{ id: 'rente', shape: 'sunset', text: tr`Du kannst in Rente gehen`, topic: 'karriere', weight: 30 }] : []),
   (s) => (licenseOption(s).eligible && s.character.age <= 25 ? [{ id: 'fuehrerschein', shape: 'car', text: tr`Zeit für den Führerschein`, topic: 'du', weight: 25 }] : []),

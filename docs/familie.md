@@ -1,4 +1,4 @@
-# Menschen, Dynastie, Haustiere, Reisen, Lebensziele
+# Menschen, Dynastie, Haustiere, Reisen, Lebensziele, Königshaus
 
 ## Menschen (`people.ts`)
 Jede Person hat Rolle, Alter und Bindung 0 bis 100, die ohne Pflege sinkt. Neue Personen nur über `addPerson` (Vorname passend zum Land, nie doppelt). `Person.estate` ist bekanntes Vermögen für das Erbe, `otherParentId` der andere Elternteil.
@@ -29,3 +29,12 @@ Arten (Preis, Kosten im Jahr, Lebenserwartung, Glück), Eigenarten mit Sätzen f
 
 ## Lebensziele (`ziele.ts`)
 Stehen als Code in `GOALS`: Fortschritt und nächster Schritt, höchstens 31 Zeichen.
+
+## Königshaus (`krone.ts`, `krone.json`, `events-krone`)
+Je Land ein erfundenes Reich (`reiche`, Id = Länderkürzel klein, alle sächlich: „das {reich}“). Hinein kommt man durch Geburt (Auswahl beim Start, sonst 1,5 %) oder durch einen Partner mit dem Effekt `krone: { adel: true }`. Zustand `life.krone`, sichtbar im Thema Menschen (`CrownSection`).
+- **Rang** wird immer abgeleitet (`kroneRank`), nie gespeichert: `prinz`, `erbe`, `herrscher`, `kindkoenig`, `regent` (Kind trägt die Krone, unter 18), `gemahl`, `angeheiratet`, `verlobt`, `exil`, `buergerlich`, `ex`. Beim Einheiraten entscheidet die Rolle des Partners unter Menschen.
+- **Thronfolge** `succession`: alle vor der Figur (`line`), Figur, Kinder (gewähltes zuerst), Enkel, jüngere Geschwister. Nichten und Neffen drängeln sich vor. `registerHeirHook` gibt den Platz in der Dynastie weiter.
+- **Ansehen** `volk` und `hof`: Termine (`pflichten`, drei im Jahr), ein Erlass im Jahr (`erlasse`). Unter 40 beim Volk oder 30 am Hof droht der Umsturz (`coupRisk`), eine Verfassung schützt.
+- Bedingung `krone`: `true`/`false`, Rang, Liste oder `{ rang, volk, hof, jahre, via }`. Effekt `krone`: `volk`, `hof`, `adel`, `abdanken`, `sturz`, `thron`, `uebergabe`, `nachfolger`, `raeumen`, `verfassung`.
+- Pflichtmomente (Gewicht 500) hängen an `kr_hochzeit`, `kr_kroenung`, `kr_umsturz`, `kr_uebergabe`, `kr_kronrat`: Jeder Ausgang muss das Flag löschen. Dauerhaft: `kr_adel`, `kr_gekroent`, `kr_gestuerzt`, `kr_verzicht`.
+- Platzhalter `{reich}`, `{land}`, `{krontitel}`, `{monarch}` nur in Ereignissen mit Bezug zur Krone.

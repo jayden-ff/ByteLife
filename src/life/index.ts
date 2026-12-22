@@ -75,3 +75,4 @@ export * from './own-job';
 export * from './wesen';
 export * from './schnapsidee';
 export * from './wege';
+export * from './krone';

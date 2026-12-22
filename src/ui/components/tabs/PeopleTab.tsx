@@ -6,6 +6,7 @@ import { tr } from '../../../i18n';
 import { PersonFace } from '../PersonFace';
 import { List } from '../List';
 import { Sheet } from '../Sheet';
+import { CrownSection } from './CrownSection';
 
 const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'mutter', 'vater', 'grosseltern', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
 
@@ -24,6 +25,7 @@ export function PeopleTab({ game }: { game: Game }) {
 
   return (
     <>
+      <CrownSection game={game} />
       {age >= 16 && (!partnerOf(state) || nights) && (
         <section className="activity-section">
           <h3 className="section-title">{tr`💘 Liebe`}</h3>
