@@ -1,0 +1,61 @@
+{
+ "typen": [
+  {"id":"koenigreich","herrscher":["Königin","König"],"erbe":["Kronprinzessin","Kronprinz"],"spross":["Prinzessin","Prinz"],"gemahl":["Königin","Prinzgemahl"]},
+  {"id":"kaiserreich","herrscher":["Kaiserin","Kaiser"],"erbe":["Kronprinzessin","Kronprinz"],"spross":["Prinzessin","Prinz"],"gemahl":["Kaiserin","Prinzgemahl"]},
+  {"id":"fuerstentum","herrscher":["Fürstin","Fürst"],"erbe":["Erbprinzessin","Erbprinz"],"spross":["Prinzessin","Prinz"],"gemahl":["Fürstin","Prinzgemahl"]},
+  {"id":"grossherzogtum","herrscher":["Großherzogin","Großherzog"],"erbe":["Erbgroßherzogin","Erbgroßherzog"],"spross":["Prinzessin","Prinz"],"gemahl":["Großherzogin","Prinzgemahl"]},
+  {"id":"emirat","herrscher":["Emirin","Emir"],"erbe":["Kronprinzessin","Kronprinz"],"spross":["Scheicha","Scheich"],"gemahl":["Emirin","Prinzgemahl"]}
+ ],
+ "reiche": [
+  {"id":"de","typ":"fuerstentum","name":"Falkenried","reich":"Fürstentum Falkenried","info":"Liegt zwischen zwei Autobahnausfahrten. Eine davon ist umstritten."},
+  {"id":"at","typ":"kaiserreich","name":"Hinterkogel","reich":"Kaiserreich Hinterkogel","info":"Ein Tal, ein Skilift, eine Kaiserkrone."},
+  {"id":"ch","typ":"grossherzogtum","name":"Oberzwing","reich":"Großherzogtum Oberzwing","info":"Neutral, sogar in Fragen der eigenen Flagge."},
+  {"id":"us","typ":"koenigreich","name":"New Avalon","reich":"Königreich New Avalon","info":"1783 beim Papierkram vergessen und seitdem stolz darauf."},
+  {"id":"gb","typ":"koenigreich","name":"Wexmoor","reich":"Königreich Wexmoor","info":"Drei Burgen, elf Pubs und ein sehr ernst genommener Schwan."},
+  {"id":"fr","typ":"koenigreich","name":"Montclairon","reich":"Königreich Montclairon","info":"Hat jede Revolution verschlafen, wegen der Mittagspause."},
+  {"id":"it","typ":"fuerstentum","name":"Castelrosso","reich":"Fürstentum Castelrosso","info":"Regiert wird bis 13 Uhr, danach ist es zu heiß."},
+  {"id":"es","typ":"koenigreich","name":"Valdorada","reich":"Königreich Valdorada","info":"Das Parlament tagt um 23 Uhr, vorher ist niemand wach."},
+  {"id":"nl","typ":"koenigreich","name":"Zilverdam","reich":"Königreich Zilverdam","info":"Liegt unter dem Meeresspiegel. Der Thron steht vorsichtshalber oben."},
+  {"id":"pl","typ":"grossherzogtum","name":"Bialogród","reich":"Großherzogtum Bialogród","info":"Mehr Störche als Einwohner, beide wahlberechtigt."},
+  {"id":"tr","typ":"emirat","name":"Altinkaya","reich":"Emirat Altinkaya","info":"Verhandelt wird alles, auch die Uhrzeit."},
+  {"id":"ca","typ":"koenigreich","name":"Maplemont","reich":"Königreich Maplemont","info":"Die Hymne beginnt mit einer Entschuldigung."},
+  {"id":"mx","typ":"kaiserreich","name":"Sierra Plata","reich":"Kaiserreich Sierra Plata","info":"Die Palastwache ist gleichzeitig die Mariachi-Kapelle."},
+  {"id":"br","typ":"kaiserreich","name":"Santa Aurora","reich":"Kaiserreich Santa Aurora","info":"Der Thronsaal hat eine Tanzfläche. Eigentlich ist er eine."},
+  {"id":"ar","typ":"koenigreich","name":"Pampa Real","reich":"Königreich Pampa Real","info":"Vierzig Rinder je Einwohner und ein Grillminister."},
+  {"id":"jp","typ":"kaiserreich","name":"Tsukishima","reich":"Kaiserreich Tsukishima","info":"Eine Insel, auf der sogar die Ebbe pünktlich ist."},
+  {"id":"kr","typ":"koenigreich","name":"Haneul","reich":"Königreich Haneul","info":"Der Palast hat das schnellste WLAN der Welt und einen Fanclub."},
+  {"id":"cn","typ":"kaiserreich","name":"Longshan","reich":"Kaiserreich Longshan","info":"Ein Berg mit 9.999 Stufen. Der Aufzug ist seit Jahren bestellt."},
+  {"id":"in","typ":"koenigreich","name":"Ratnapur","reich":"Königreich Ratnapur","info":"Der Hofelefant hat ein eigenes Büro und mehr Termine als du."},
+  {"id":"ae","typ":"emirat","name":"Al Najma","reich":"Emirat Al Najma","info":"Klein, aber klimatisiert, auch draußen."},
+  {"id":"za","typ":"koenigreich","name":"Umvelo","reich":"Königreich Umvelo","info":"Die Grenze wird von sehr meinungsstarken Pavianen bewacht."},
+  {"id":"ng","typ":"koenigreich","name":"Orunla","reich":"Königreich Orunla","info":"Krönungen dauern elf Tage. Das Essen allein vier."},
+  {"id":"au","typ":"fuerstentum","name":"Wattle Bay","reich":"Fürstentum Wattle Bay","info":"Ausgerufen wegen eines Streits um Parkgebühren, bis heute unbesiegt."}
+ ],
+ "pflichten": [
+  {"id":"winken","emoji":"👋","label":"Vom Balkon winken","minAge":3,"stat":"looks","min":30,"volk":5,"hof":2,"good":["Du winkst 40 Minuten. Der Arm gehört danach nicht mehr dir.","Ein Kind winkt zurück und fällt dabei fast vom Papa. Titelseite."],"bad":["Du winkst in die falsche Richtung. Zum Parkhaus.","Beim Winken gähnst du. Das Foto wird ein Sticker."]},
+  {"id":"kinderfest","emoji":"🎈","label":"Kinderfest im Schlosspark","minAge":4,"maxAge":15,"stat":"happiness","min":35,"volk":7,"hof":0,"good":["Du gewinnst beim Sackhüpfen und gibst den Pokal weiter. Drei Hofdamen weinen."],"bad":["Du beißt den Clown. Der Hof spricht von „lebhaftem Interesse“."]},
+  {"id":"band","emoji":"✂️","label":"Etwas feierlich eröffnen","minAge":12,"stat":"smarts","min":35,"volk":6,"hof":3,"good":["Du durchschneidest das Band am neuen Kreisverkehr. Er hat jetzt deinen Namen.","Eine Schwimmhalle ist eröffnet. Du springst nicht hinein, aber man sieht dir an, dass du wolltest."],"bad":["Die Schere ist stumpf. Nach sechs Minuten beißt du das Band durch.","Du eröffnest aus Versehen das Gebäude nebenan. Der Zahnarzt freut sich."]},
+  {"id":"wohltat","emoji":"🤲","label":"Ein Hilfsprojekt besuchen","minAge":14,"stat":"happiness","min":30,"volk":9,"hof":1,"happiness":3,"good":["Du schälst zwei Stunden Kartoffeln in der Suppenküche. Niemand hat Kameras bestellt, und genau das spricht sich herum."],"bad":["Du fragst, wo hier der Personaleingang für Gäste sei. Autsch."]},
+  {"id":"bankett","emoji":"🥂","label":"Staatsbankett","minAge":18,"stat":"smarts","min":45,"volk":1,"hof":9,"good":["Sieben Gänge, elf Gabeln, kein Fehler. Das Protokoll nickt. Es nickt sonst nie.","Du sitzt zwischen zwei verfeindeten Botschaftern. Am Ende tauschen sie Rezepte."],"bad":["Du trinkst aus der Fingerschale. Alle anderen Gäste ziehen aus Höflichkeit nach.","Du nennst den Staatsgast beim Namen seines Vorgängers. Den hatte er gestürzt."]},
+  {"id":"jagd","emoji":"🦌","label":"Jagd mit dem alten Adel","minAge":18,"stat":"fitness","min":40,"volk":-4,"hof":11,"good":["Du triffst nichts, aber du triffst den richtigen Ton. Der alte Adel mag dich."],"bad":["Der Hirsch nimmt dir den Hut weg. Der alte Adel verlangt eine Erklärung, der Hirsch nicht."]},
+  {"id":"parade","emoji":"🎺","label":"Parade abnehmen","minAge":16,"stat":"fitness","min":40,"volk":2,"hof":8,"good":["Drei Stunden stillstehen in Uniform. Eine Taube landet auf dir. Ihr bleibt beide ernst."],"bad":["Du kippst in der Hitze um, sehr langsam und in perfekter Haltung."]},
+  {"id":"interview","emoji":"🎙️","label":"Ehrliches Interview geben","minAge":18,"stat":"smarts","min":55,"volk":13,"hof":-7,"fame":6,"good":["Du redest über Angst, Familie und den Zug im Ostflügel. Das Land hört zu. Der Hof schließt die Vorhänge."],"bad":["Auf die Frage nach dem Brotpreis sagst du „zwölf?“. Es war keine Preisfrage, aber jetzt ist es eine."]},
+  {"id":"rede","emoji":"📺","label":"Neujahrsansprache halten","minAge":18,"raenge":["herrscher","regent"],"stat":"smarts","min":45,"volk":10,"hof":4,"good":["Acht Minuten, ein Witz, eine Träne. Der Witz war Absicht."],"bad":["Der Teleprompter zeigt das Rezept für Linsensuppe. Du liest es zu Ende, mit Würde."]},
+  {"id":"orden","emoji":"🎖️","label":"Orden verleihen","minAge":18,"raenge":["herrscher","regent"],"stat":"looks","min":30,"volk":4,"hof":8,"good":["Du heftest 60 Orden an 60 Brustkörbe und stichst nur zwei davon."],"bad":["Du verleihst den Tapferkeitsorden an den Hausmeister, der nur die Tür aufhalten wollte. Er nimmt an."]}
+ ],
+ "erlasse": [
+  {"id":"feiertag","emoji":"🎂","label":"Deinen Geburtstag zum Feiertag machen","text":"Ein freier Tag für alle. Selbst deine Gegner finden dich einmal im Jahr sympathisch.","volk":14,"hof":-3,"once":true},
+  {"id":"steuer_runter","emoji":"🪙","label":"Steuern senken","text":"Das Volk jubelt. Der Schatzmeister legt sich kurz auf den Boden.","volk":16,"hof":-6,"money":-120000},
+  {"id":"steuer_rauf","emoji":"🧾","label":"Steuern erhöhen","text":"Die Krone braucht ein neues Dach. Das Volk schlägt vor, ohne Dach zu regieren.","volk":-18,"hof":5,"money":260000},
+  {"id":"palast_auf","emoji":"🏰","label":"Palast für Besucher öffnen","text":"Täglich 800 Gäste. Einer findet dein Schlafzimmer, zwei finden die Aussicht enttäuschend.","volk":11,"hof":-6,"money":60000,"once":true},
+  {"id":"verfassung","emoji":"📜","label":"Verfassung unterschreiben","text":"Ab heute entscheidet das Parlament und du winkst. Gestürzt wird man so kaum noch.","volk":20,"hof":-14,"once":true,"setzt":"verfassung"},
+  {"id":"polizei","emoji":"🕶️","label":"Geheimpolizei gründen","text":"Alle grüßen dich jetzt sehr freundlich. Wirklich alle. Sogar nachts.","volk":-20,"hof":16,"money":-80000,"once":true,"setzt":"polizei"},
+  {"id":"begnadigung","emoji":"🕊️","label":"Große Begnadigung","text":"Zweihundert Häftlinge kommen frei. Einer schickt Blumen, einer klaut sie wieder.","volk":7,"hof":-5},
+  {"id":"katzen","emoji":"🐈","label":"Die Hofkatze zur Ministerin ernennen","text":"Sie verschläft jede Sitzung und liegt in den Umfragen vor allen anderen.","volk":9,"hof":-9,"once":true},
+  {"id":"statue","emoji":"🗿","label":"Goldene Statue von dir aufstellen","text":"Zwölf Meter hoch. Die Nase ist nach Meinung aller zu ehrlich geraten.","volk":-10,"hof":8,"money":-90000,"happiness":8,"once":true},
+  {"id":"adeln","emoji":"🤺","label":"Titel an reiche Freunde verkaufen","text":"Ein Matratzenhändler ist jetzt Baron. Er unterschreibt auch Lieferscheine so.","volk":-9,"hof":-7,"money":320000},
+  {"id":"garde","emoji":"💂","label":"Sold der Garde verdoppeln","text":"Die Garde poliert freiwillig deine Schuhe. Auch die, die du gerade trägst.","volk":-3,"hof":17,"money":-110000},
+  {"id":"schulessen","emoji":"🥪","label":"Kostenloses Schulessen","text":"Kein Kind im Reich lernt mehr hungrig. Rosenkohl bleibt trotzdem eine Kampfansage.","volk":13,"hof":-1,"money":-100000},
+  {"id":"duell","emoji":"⚔️","label":"Duelle wieder erlauben, mit Wasserpistolen","text":"Die Zahl der Nachbarschaftsklagen halbiert sich. Der Dorfplatz ist nass.","volk":10,"hof":-4,"once":true}
+ ]
+}

@@ -86,6 +86,7 @@ export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: P
   const [edit, setEdit] = useState<Editing>(null);
   const [rolls, setRolls] = useState(0);
   const [start, setStart] = useState(savedStart);
+  const [royal, setRoyal] = useState(false);
   const cities = useMemo(() => citiesOf(draft.countryId), [draft.countryId]);
   const city = cities.find((c) => c.id === draft.cityId) ?? cities[0];
   const country = WORLD.countries.find((c) => c.id === draft.countryId)!;
@@ -134,7 +135,9 @@ export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: P
           <button type="button" className="slot" onClick={() => setEdit('look')}>{(a.height / 100).toFixed(2).replace('.', decimalSep())} m</button>{' '}
           {tr`groß.`}{' '}
           {tr`Ich spiele`}{' '}
-          <button type="button" className="slot" onClick={() => setEdit('start')}>{start === 0 ? tr`ab der Geburt` : tr`ab ${start}`}</button>.
+          <button type="button" className="slot" onClick={() => setEdit('start')}>{start === 0 ? tr`ab der Geburt` : tr`ab ${start}`}</button>.{' '}
+          {tr`Meine Familie ist`}{' '}
+          <button type="button" className="slot" aria-pressed={royal} onClick={() => setRoyal(!royal)}>{royal ? tr`ein Königshaus` : tr`ganz normal`}</button>.
         </p>
         <p className="muted">{tr`Tippe an, was du ändern willst.`}</p>
       </main>
@@ -142,7 +145,7 @@ export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: P
       <Hills
         choices={[
           { key: 'roll', label: tr`Neu würfeln`, onChoose: () => { setRolls((n) => n + 1); reroll(); } },
-          { key: 'start', label: ready ? (start === 0 ? tr`Zur Welt kommen` : tr`Mit ${start} einsteigen`) : tr`Erst einen Namen eintragen`, onChoose: () => (ready ? onCreate(draft, start) : setEdit('name')) },
+          { key: 'start', label: ready ? (start === 0 ? tr`Zur Welt kommen` : tr`Mit ${start} einsteigen`) : tr`Erst einen Namen eintragen`, onChoose: () => (ready ? onCreate(royal ? { ...draft, royal } : draft, start) : setEdit('name')) },
         ]}
       />
 

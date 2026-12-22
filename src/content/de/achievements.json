@@ -366,6 +366,12 @@
   {"id":"sport_und_politik","category":"kurios","emoji":"🏟️","rarity":"platin","title":"Vom Spielfeld ins Rathaus","description":"Profi im Sport gewesen und Bürgermeisterin oder Bürgermeister geworden.","secret":true,"when":{"hadFlag":"sport_profi","office":["buergermeister"]}},
   {"id":"marktfuehrer","category":"firma","emoji":"🥧","rarity":"silber","title":"Das größte Stück","description":"Mit der eigenen Firma die Hälfte des Marktes erobert.","when":{"hadFlag":"marktfuehrer"}},
   {"id":"rivale_geschluckt","category":"firma","emoji":"🤝","rarity":"silber","title":"Geschluckt","description":"Einen Rivalen aufgekauft.","when":{"hadFlag":"rivaleGeschluckt"}},
-  {"id":"firma_hinterzimmer","category":"firma","emoji":"🤫","rarity":"bronze","title":"Hinterzimmer","description":"Preise mit der Konkurrenz abgesprochen.","when":{"hadFlag":"kartell"}}
+  {"id":"firma_hinterzimmer","category":"firma","emoji":"🤫","rarity":"bronze","title":"Hinterzimmer","description":"Preise mit der Konkurrenz abgesprochen.","when":{"hadFlag":"kartell"}},
+  {"id":"kr_gekroent","category":"dynastie","emoji":"👑","rarity":"silber","title":"Schwerer Kopf","description":"Eine Krone getragen. Der Nacken erinnert sich.","when":{"hadFlag":"kr_gekroent"}},
+  {"id":"kr_eingeheiratet","category":"dynastie","emoji":"💒","rarity":"bronze","title":"Kutsche statt Kombi","description":"In ein Königshaus eingeheiratet.","when":{"all":[{"hadFlag":"kr_adel"},{"kroneVia":"heirat"}]}},
+  {"id":"kr_ewig","category":"dynastie","emoji":"🎆","rarity":"gold","title":"Ewiges Winken","description":"40 Jahre regiert.","when":{"kroneJahre":40}},
+  {"id":"kr_geliebt","category":"dynastie","emoji":"🌹","rarity":"gold","title":"Herz des Landes","description":"Regiert und beim Volk bei mindestens 95 Ansehen.","when":{"kroneVolk":95}},
+  {"id":"kr_gestuerzt","category":"dynastie","emoji":"🔥","rarity":"silber","title":"Durch den Lieferanteneingang","description":"Vom eigenen Volk gestürzt.","when":{"hadFlag":"kr_gestuerzt"}},
+  {"id":"kr_pflicht","category":"dynastie","emoji":"👋","rarity":"silber","title":"Winkarm","description":"50 königliche Termine absolviert.","when":{"kronePflichten":50}}
  ]
 }

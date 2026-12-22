@@ -27,6 +27,7 @@ import { yearPolitics } from './politics';
 import { extraIncome, runYearHooks } from './hooks';
 import { checkAdultEvents } from './volljaehrig';
 import { yearProjects } from './projects';
+import { royalBirth } from './krone';
 import { migrateSport } from './sport';
 import { migrateMilitary } from './military';
 import { tr } from '../i18n';
@@ -78,6 +79,7 @@ export function startLife(content: LifeContent, options: StartOptions = {}): Gam
   // Aussehen speichert female/male/diverse; Beziehungen kennen f/m. Divers wird gewürfelt.
   const pg = g === 'female' || g === 'f' ? 'f' : g === 'male' || g === 'm' ? 'm' : undefined;
   withRng(state, (rng) => initFamily(state, content, rng, pg ?? (rng.chance(0.5) ? 'f' : 'm')));
+  royalBirth(state, content, options.royal);
   return state;
 }
 

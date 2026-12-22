@@ -10,6 +10,7 @@ import { INFO_LINES } from './finance';
 import { genderTitle } from './gender';
 import { statSeries, worthSeries } from './history';
 import { extraWealth } from './hooks';
+import { kroneReigns } from './krone';
 import { EDUCATION_LABEL, life } from './life';
 import { militaryData, rankName } from './military';
 import { personAge, playerGender, type Person } from './people';
@@ -141,6 +142,8 @@ export function cvEntries(state: GameState): CvEntry[] {
   const p = l.politics;
   for (const o of p?.history ?? []) out.push({ kind: 'amt', emoji: '🏛️', title: genderTitle(o.title, g), sub: o.placeName, from: o.fromAge, to: o.toAge });
   if (p?.office) out.push({ kind: 'amt', emoji: '🏛️', title: genderTitle(p.office.title, g), sub: p.office.placeName, from: p.office.sinceAge, to: age });
+
+  for (const r of kroneReigns(state)) out.push({ kind: 'amt', emoji: '👑', title: r.title, sub: r.end === 'gestuerzt' ? tr`${r.place} · gestürzt` : r.place, from: r.from, to: r.to });
 
   for (const r of l.justice?.record ?? []) {
     if (r.outcome !== 'haft' && !(r.outcome === 'jugendstrafe' && r.years)) continue;

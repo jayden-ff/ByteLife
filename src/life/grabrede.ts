@@ -191,6 +191,9 @@ export function eulogy(state: GameState, content: LifeContent): Eulogy {
       tr`${def.name}: Da konnte dir niemand etwas vormachen. Versucht haben es viele, meistens nur einmal.`);
     // Kindheit, die später zurückkam (events-spaeter, events-erpressung).
     const flag = (f: string) => ch.flags.includes(f);
+    if (flag('kr_gestuerzt')) say(82, tr`Man hat dich vom Thron gejagt, und du hast im Exil weiter jeden Morgen aus dem Fenster gewinkt. Die Müllabfuhr winkte zurück.`);
+    else if (flag('kr_gekroent')) say(81, tr`Du hast eine Krone getragen und trotzdem jeden Abend gefragt, ob noch Pudding da ist.`);
+    else if (flag('kr_adel')) say(67, tr`Vor dir hat man sich verbeugt. Du hast dich jedes Mal umgedreht, um zu sehen, wer da kommt.`);
     if (flag('eisdiele_schwur')) say(65, tr`Mit zehn hast du geschworen, eine Eisdiele aufzumachen, und Jahrzehnte später hast du Wort gehalten. Rosinen gab es keine.`);
     if (flag('erpressung_gestellt')) say(61, tr`Einmal wollte dich jemand mit einer alten Aufnahme erpressen. Du hast sie danach auf jeder Feier selbst gezeigt.`);
     if (flag('blubb_zurueck')) say(59, tr`Ganz hinten ist ein Stuhl frei. Du hättest gewollt, dass wir ihn für Herrn Blubb freihalten, samt Gummistiefeln.`);

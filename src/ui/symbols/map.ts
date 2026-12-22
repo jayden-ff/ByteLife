@@ -137,7 +137,7 @@ const TABLE: Partial<Record<ShapeId, string>> = {
   finish: '🏁',
   target: '🎯 🏹',
   vote: '🗳',
-  helmet: '🪖 🏈',
+  helmet: '💂 🪖 🏈',
   anchor: '⚓',
   car: '🅿 🚗 🚙 🚘 🚕 🚐 🛻 🛣',
   racer: '🏎',

@@ -1,7 +1,7 @@
 import { clampStat, deathChance, type GameState, type Rng } from '../core';
 import { canWork, jobDef, makeJobOffer, type JobOfferData } from './career';
 import { openScene } from './scenes';
-import { advisorTier, book, classSubject, registerContactBonus, registerHouseholdCost, schoolFriend, travelBlock } from './hooks';
+import { advisorTier, book, classSubject, registerContactBonus, registerHouseholdCost, schoolFriend, textWords, travelBlock } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
@@ -520,6 +520,7 @@ export function formatLifeText(state: GameState, text: string): string {
     stadt: l.city,
     tier: l.pets?.find((x) => x.alive)?.name ?? tr`dein Tier`,
     ...dynastyWords(state),
+    ...textWords(state),
   };
   const pg = playerGender(state) === 'f';
   return text

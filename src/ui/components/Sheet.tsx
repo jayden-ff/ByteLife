@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { tr } from '../../i18n';
 import { Sym } from '../symbols/Sym';
 
@@ -35,7 +36,8 @@ export function Sheet({ title, onClose, children, className }: Props) {
     };
   }, []);
 
-  return (
+  // Direkt an den body: Bereiche sind animiert und würden das Blatt sonst einsperren (halb verdeckt, falsch platziert).
+  return createPortal(
     <div className="sheet-backdrop" onClick={onClose}>
       <div ref={ref} className={`sheet${className ? ` ${className}` : ''}`} role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabIndex={-1} onClick={(e) => e.stopPropagation()}>
         <div
@@ -51,6 +53,7 @@ export function Sheet({ title, onClose, children, className }: Props) {
         </div>
         <div className="sheet-body">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
