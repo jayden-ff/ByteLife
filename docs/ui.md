@@ -34,3 +34,12 @@ In Daten und Texten weiter Emojis schreiben. Die JSX-Laufzeit (`jsx/`) ersetzt s
 ## Aufbau
 
 `App.tsx` Hülle und offene Fragen, `components/life` Hauptansicht (Kopf, Lebenslauf, Scheibe, Lebensende), `components/tabs` und Geschwister die Themen, `styles/` getrennt nach Grundlagen, Hauptansicht, Entscheidungen, Bereichen und Einzelteilen.
+
+## Lebensende
+
+`EndView` zeigt Scheibe und Name, darunter `LifeSummaryView` mit fünf Reitern (`components/summary`): Rückblick, Lebenslauf, Menschen, Geld, Erfolge. Alle Daten kommen aus `src/life/summary.ts`, nichts wird aus Anzeigetexten erraten.
+
+- **Rückblick**: Holzart (`src/meta/holz.ts`), Grabrede (`src/life/grabrede.ts`: Themen mit Gewicht, die vier stärksten kommen vor, es spricht die lebende Person mit der stärksten Bindung), Kapitel je Lebensphase (`lifeChapters`: feste Wegmarken zuerst, dann seltene Ereignisse).
+- **Lebenslauf**: `cvEntries` sammelt Abschlüsse, Stellen, eigene Firmen, Ämter, Haft, Projekte und Ruhestand auf einer Zeitachse. Neue Laufbahn: dort eine Zeile ergänzen.
+- **Firmen**: `businessRecordOf` (business.ts) hebt Geschäftsjahre, Investoren und Schlüsselpersonen auf. Besonderes als fertiger Satz in `highlights` erscheint von selbst bei der Firma.
+- **Geld**: `lifeLedger` addiert die Jahresbilanzen des ganzen Lebens (`foldLedger` in finance.ts), Beschriftung über `lineInfo`.

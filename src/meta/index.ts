@@ -9,4 +9,5 @@ export * from './conditions';
 export * from './achievements';
 export * from './challenges';
 export * from './collection';
+export { lifeWood, WOOD_COUNT, type TreeShape, type Wood } from './holz';
 export { emptyMemory, updateMemory, eurRate, HOBBY_MASTER_SKILL } from './life-metrics';

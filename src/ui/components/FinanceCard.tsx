@@ -7,7 +7,7 @@ import { tr } from '../../i18n';
 type Group = 'in' | 'abzug' | 'aus' | 'umbuchung';
 
 /** Anzeige der Zeilen der Jahresbilanz (Schlüssel aus finance.ts, hooks.ts book). */
-function lineInfo(key: string): { emoji: string; label: string; group: Group } {
+export function lineInfo(key: string): { emoji: string; label: string; group: Group } {
   const m: Record<string, [string, string, Group]> = {
     lohn: ['💼', tr`Gehalt (brutto)`, 'in'],
     firma: ['🏢', tr`Gewinn eigene Firma`, 'in'],
@@ -51,6 +51,8 @@ function lineInfo(key: string): { emoji: string; label: string; group: Group } {
     sport: ['🏅', tr`Leistungssport (Klinik, Trainerschein)`, 'aus'],
     wehrersatz: ['🪖', tr`Wehrpflichtersatz`, 'aus'],
     berater: ['🧑‍💼', tr`Berater und Anwälte`, 'aus'],
+    rechtsstreit: ['⚖️', tr`Rechtsstreit`, 'aus'],
+    steuern: ['🏛️', tr`Steuernachzahlung`, 'aus'],
     bildung: ['🎓', tr`Schule, Studium, Gebühren`, 'aus'],
     pflege: ['🧑‍⚕️', tr`Pflege`, 'aus'],
     sucht: ['🎰', tr`Spielsucht`, 'aus'],

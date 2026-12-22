@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Game } from '../../../app/useGame';
 import { heirOptions, summarizeLife } from '../../../life';
+import { lifeWood } from '../../../meta';
 import { tr } from '../../../i18n';
 import { useT } from '../../../i18n/useT';
 import { Sym } from '../../symbols/Sym';
@@ -44,13 +45,13 @@ export function EndView({ game, line, onTrophies, onSettings }: { game: Game; li
         <button
           type="button"
           className="btn btn-secondary"
-          onClick={async () => setShared(await shareDisc(rings, name, tr`${character.age} Jahre, ${character.age + 1} Ringe.`))}
+          onClick={async () => setShared(await shareDisc(rings, name, `${tr`${character.age} Jahre, ${character.age + 1} Ringe.`} ${lifeWood(state, game.content).name}.`))}
         >
           {tr`Scheibe als Bild sichern`}
         </button>
         {shared && <p className="muted small" role="status">{shared}</p>}
         <DynastyCard state={state} />
-        <LifeSummaryView state={state} />
+        <LifeSummaryView state={state} content={game.content} />
       </div>
       <Hills
         step="ende"
