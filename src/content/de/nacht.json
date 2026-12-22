@@ -119,7 +119,74 @@
      "group": "tuer",
      "text": "Der Aufzug bleibt zwischen dem dritten und vierten Stock stecken. Nur ihr zwei.",
      "choices": [{"label":"Den Notruf ignorieren","check":{"stat":"looks","min":50},"pass":5,"fail":0,"reply":"Die Scheiben beschlagen. Der Aufzug hat gar keine Scheiben.","replyFail":"{name} drückt den Notruf. Dreimal.","ctx":{"funken":2}},{"label":"Fahrstuhlmusik summen und zum Tanz bitten","score":4,"reply":"Ihr tanzt langsam, bis die Technik kommt. Sie wartet höflich.","ctx":{"funken":1}},{"label":"Panik","score":-3,"reply":"{name} hält dir eine Tüte hin und erzählt von der eigenen Scheidung."}]
-    }
+    },
+    {
+     "id": "n_karaoke",
+     "group": "club",
+     "text": "Karaoke. {name} drückt dir das Mikrofon in die Hand. Das Lied ist nur Stöhnen mit Panflöte.",
+     "choices": [{"label":"Alles geben","check":{"stat":"happiness","min":45},"pass":5,"fail":1,"reply":"Der Barmann fächelt sich Luft zu. {name} auch.","replyFail":"Es klingt nach Rückenschmerzen. Eine Physiotherapeutin gibt dir ihre Karte.","ctx":{"funken":2}},{"label":"Nur die Panflöte übernehmen","score":3,"reply":"„Diese Lippen“, murmelt {name}.","ctx":{"funken":1}},{"label":"Das Mikrofon weitergeben","score":-2,"reply":"An einen Dachdecker. Er gewinnt den Abend."}]
+    },
+    {
+     "id": "n_limbo",
+     "group": "club",
+     "text": "Limbo unter einem Leuchtstab. Die Stange liegt auf Kniehöhe, die Stimmung deutlich höher.",
+     "choices": [{"label":"Hose aus, für die Beweglichkeit","score":4,"reply":"Drunter: eine Unterhose mit Ankern. {name} salutiert.","ctx":{"funken":2}},{"label":"Durchrutschen auf verschüttetem Sekt","check":{"stat":"fitness","min":50},"pass":5,"fail":-1,"reply":"Du kommst bis zur Garderobe. Und zwischen {name}s Schuhe.","replyFail":"Du bleibst stecken. Man baut die Bar um dich herum weiter."},{"label":"Über die Stange springen","score":1,"reply":"Regelwidrig, aber mit Haltung."}]
+    },
+    {
+     "id": "n_kompliment",
+     "group": "flirt",
+     "text": "{name} flüstert: „Sag mir etwas Schmutziges.“",
+     "choices": [
+      {"label":"„Kelleraufgang. Wochenlang nicht gewischt.“","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"{name} beißt sich auf die Lippe. „Weiter. Gibt es Spinnweben?“","replyFail":"{name} wollte etwas anderes. Es bleibt trotzdem hängen.","ctx":{"funken":2}},
+      {"label":"Etwas ins Ohr flüstern, sehr langsam","check":{"stat":"looks","min":50},"pass":5,"fail":-1,"reply":"{name} bestellt ein Glas Wasser. Und kippt es sich über den Kopf.","replyFail":"Die Musik geht genau da aus. Alle haben es gehört. Einer notiert es.","ctx":{"funken":3}},
+      {"label":"„Steuerhinterziehung.“","score":3,"reply":"„Oh, du bist wirklich böse.“","ctx":{"funken":1}},
+      {"label":"„Du riechst nach Vernunft.“","score":-2,"reply":"Das war das Schlimmste, was {name} je gehört hat."}
+     ]
+    },
+    {
+     "id": "n_tattoo",
+     "group": "flirt",
+     "text": "„Ich habe ein Tattoo, das noch niemand gefunden hat“, sagt {name}.",
+     "choices": [
+      {"label":"„Ich bin sehr gründlich.“","score":4,"reply":"„Das hoffe ich.“ {name} trinkt aus.","ctx":{"funken":3}},
+      {"label":"Raten: „Eine Schatzkarte?“","score":4,"reply":"„Woher …“ Das X liegt offenbar interessant.","ctx":{"funken":2}},
+      {"label":"Dein eigenes zeigen, mitten im Club","check":{"stat":"looks","min":45},"pass":4,"fail":-1,"reply":"Ein Delfin. Er bewegt sich beim Atmen. Die halbe Bar will ihn sehen.","replyFail":"„Ist das eine Kartoffel?“ Es war mal ein Delfin."},
+      {"label":"Nach der Tattoo-Nachsorge fragen","score":-1,"reply":"Vaseline, dreimal täglich. Die Stimmung ist trotzdem trocken."}
+     ]
+    },
+    {
+     "id": "n_dreier",
+     "group": "flirt",
+     "text": "Eine Person im Leopardenmantel setzt sich zwischen euch: „Störe ich, oder ergänze ich?“",
+     "choices": [{"label":"„Wir sind für alles offen. Es zieht nur.“","score":4,"reply":"{name} lacht so, dass der Mantel aufgeht. Darunter: noch ein Leopard.","ctx":{"funken":3}},{"label":"{name} an dich ziehen","score":5,"reply":"„Verstanden“, sagt der Leopard und legt euch einen Zettel mit einer Zimmernummer hin.","ctx":{"funken":2}},{"label":"Den Mantel haben wollen","score":2,"reply":"Ihr tauscht. Du bist jetzt der Leopard. Es ist viel Verantwortung.","ctx":{"funken":1}}]
+    },
+    {
+     "id": "n_sauna",
+     "group": "spaet",
+     "text": "Halb drei. Jemand hat den Schlüssel zu einer Nachtsauna. „Handtücher sind aus“, sagt {name}. „Leider.“",
+     "choices": [{"label":"„Dann muss Dampf reichen.“","score":5,"reply":"Man sieht nichts. Man spürt nur Anwesenheit. Und einen Ellenbogen.","ctx":{"funken":3}},{"label":"Den Aufguss machen, mit Wodka","check":{"stat":"health","min":50},"pass":4,"fail":-3,"reply":"Alle atmen ein. Alle duzen sich.","replyFail":"Du wachst im Tauchbecken auf. Jemand hat dir eine Badekappe aufgesetzt."},{"label":"Angezogen reingehen","score":-1,"reply":"Dein Pullover hat jetzt Kindergröße. Ihr schweigt, auch der Pullover."}]
+    },
+    {
+     "id": "n_polizei",
+     "group": "spaet",
+     "text": "Blaulicht. „Uns wurde Lärm gemeldet.“ {name} steht auf dem Autodach und trägt nur noch einen Verkehrskegel. Auf dem Kopf.",
+     "choices": [
+      {"label":"Dazusteigen","score":4,"reply":"Die Beamten suchen einen zweiten Kegel. Es ist noch Platz im Protokoll.","ctx":{"funken":3}},
+      {"label":"„Das ist mein Anwalt.“","check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"{name} nickt würdevoll. Der Kegel nickt mit. Man lässt euch ziehen.","replyFail":"„Dann hat er sicher seine Zulassung dabei.“ Alle schauen. Er hat sie nicht dabei."},
+      {"label":"Abhauen, über die Zäune","check":{"stat":"fitness","min":50},"pass":3,"fail":-3,"reply":"Über drei Zäune, Hand in Hand, der Kegel hält.","replyFail":"Du bleibst am ersten Zaun hängen. Mit der Hose. Die Hose bleibt dort.","ctx":{"funken":1}}
+     ]
+    },
+    {
+     "id": "n_mitbewohner",
+     "group": "tuer",
+     "text": "Vor {name}s Wohnung. Drinnen sitzt die ganze WG am Küchentisch und spielt Brettspiele. Sie schauen auf.",
+     "choices": [
+      {"label":"Wortlos vorbeigehen, erhobenen Hauptes","score":4,"reply":"Hinter euch dreht jemand die Sanduhr um.","ctx":{"funken":2}},
+      {"label":"Eine Runde mitspielen","score":3,"reply":"Du gewinnst Straßen, Schafe und den Respekt der WG. {name} wartet mit verschränkten Armen. Dann ohne.","ctx":{"funken":1}},
+      {"label":"„Wir sind vom Gesundheitsamt.“","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"Alle verlassen fluchtartig die Küche. Ihr habt die Wohnung für euch.","replyFail":"Sie zeigen dir den Kühlschrank. Du bist danach nicht mehr dieselbe Person.","ctx":{"funken":1}}
+     ]
+    },
+    {"id":"n_bett","group":"tuer","text":"{name}s Schlafzimmer. Das Bett hat die Form eines Schwans. An der Wand hängen vierzig Fotos vom Schwan.","choices":[{"label":"Den Schwan begrüßen","score":5,"reply":"„Er mag dich.“ {name} dimmt das Licht. Der Schwan leuchtet.","ctx":{"funken":3}},{"label":"„Wer von uns beiden schläft links?“","score":4,"reply":"„Schlafen?“, fragt {name}.","ctx":{"funken":3}},{"label":"Auf dem Teppich bestehen","score":1,"reply":"Der Teppich ist auch ein Schwan."}]}
    ]
   }
  ],

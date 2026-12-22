@@ -6,6 +6,7 @@
 import type { GameEvent, GameState } from '../core';
 import { partnerOf, personAge, personById, type Person } from './people';
 import { registerLifeCondition } from './rules';
+import { registerSceneWhen } from './scenes';
 
 export const ADULT_AGE = 18;
 const KEY = 'bytelife.adult';
@@ -30,6 +31,7 @@ export function adultOk(state: GameState, ...persons: (Person | undefined)[]): b
 }
 
 registerLifeCondition('adult', (s, v) => adultOk(s, personById(s, s.subjectId)) === Boolean(v));
+registerSceneWhen('adult', (s, v, personId) => adultOk(s, personById(s, personId)) === Boolean(v));
 
 /** Beim Laden: Ein 18+ Ereignis ohne Altersgrenze für Figur und Person ist ein Fehler, kein Hinweis. */
 export function checkAdultEvents(events: unknown): void {

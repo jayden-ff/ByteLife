@@ -1,0 +1,473 @@
+{
+ "events": [
+  {
+   "id": "idee_pudding",
+   "title": "Pudding im Pool",
+   "text": "Das Freibad hat nachts zu, und du kennst jemanden mit einem Tanklaster voll Vanillepudding.",
+   "emoji": "🍮",
+   "conditions": {"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Einfüllen und reinspringen","outcomes":[{"chance":2,"text":"Man schwimmt nicht, man wird getragen. Die Lokalzeitung: „Das gelbe Wunder“.","effects":{"vars":{"wild":1},"stats":{"happiness":9}}},{"text":"Haut. Auf der gesamten Oberfläche. Man muss dich herausstanzen.","effects":{"vars":{"wild":1},"moneyLocal":-700,"stats":{"happiness":3}}}]},
+    {"label":"Eintritt verlangen","outcomes":[{"text":"340 Leute in Badehosen und mit Löffeln.","effects":{"moneyLocal":940,"vars":{"fies":1},"stats":{"happiness":6}}}]},
+    {"label":"Nur probieren","outcomes":[{"text":"Chlor. Viel Chlor.","effects":{"stats":{"health":-2}}}]}
+   ]
+  },
+  {
+   "id": "idee_taxi",
+   "title": "„Folgen Sie dem Wagen!“",
+   "text": "Du steigst in ein Taxi und rufst das, was man immer schon einmal rufen wollte. Der Fahrer hat 31 Jahre darauf gewartet.",
+   "emoji": "🚕",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Bis zum Ende dranbleiben","outcomes":[{"text":"Im anderen Wagen sitzt eine Hochzeitsgesellschaft. Ihr seid jetzt Trauzeugen.","effects":{"addPerson":{"role":"freund","ageRange":[-4,10]},"stats":{"happiness":9}}},{"text":"Im anderen Wagen sitzt die Mafia. Sie dachte, ihr seid die Polizei, und wirft euch eine Tasche zu.","effects":{"moneyLocal":2900,"heat":8,"vars":{"wild":1}}}]},
+    {"label":"Selbst fahren","outcomes":[{"text":"Der Fahrer sitzt hinten und weint vor Glück. Du parkst in einem Brunnen.","effects":{"moneyLocal":-900,"vars":{"wild":2},"stats":{"happiness":8,"health":-2}}}]},
+    {"label":"„Und jetzt überholen!“","outcomes":[{"text":"Jetzt folgen sie euch.","effects":{"vars":{"wild":1},"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "idee_schaufenster",
+   "title": "Eine Nacht im Schaufenster",
+   "text": "Das Möbelhaus schließt um 20 Uhr. Das Himmelbett im Schaufenster sieht sehr bequem aus.",
+   "emoji": "🛏️",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Allein einschließen lassen","outcomes":[{"text":"Du schläfst wie ein König. Um neun Uhr klatschen vierzig Kunden.","effects":{"stats":{"happiness":6}}}]},
+    {"conditions":{"hasPartner":true},"label":"Zu zweit, mit {partner}","outcomes":[{"text":"Ihr vergesst die Kamera. Und die Straßenbahnhaltestelle gegenüber. Das Bett ist am nächsten Tag ausverkauft.","effects":{"vars":{"wild":2},"moneyLocal":660,"stats":{"happiness":12}}}]},
+    {"label":"Als Schaufensterpuppe bis zum Morgen","outcomes":[{"text":"Du wirst verkauft. Für {€180}. Mit Hut.","effects":{"moneyLocal":180,"stats":{"happiness":7}}},{"text":"Eine echte Puppe flüstert: „Nicht bewegen. Er kommt um drei.“","effects":{"vars":{"wild":1},"stats":{"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "idee_nacktkunst",
+   "title": "Lebende Statue, unten ohne",
+   "text": "In der Fußgängerzone steht eine goldene Statue. Du könntest das auch. Nur war im Laden keine Farbe mehr für die Hose.",
+   "emoji": "🗿",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Nur Gold, sonst nichts","outcomes":[{"chance":2,"text":"Eine Kunstkritikerin umrundet dich zweimal. „Endlich Haltung in der Gegenwartskunst.“","effects":{"moneyLocal":350,"fame":2,"vars":{"wild":2},"stats":{"happiness":9}}},{"text":"Es ist kalt. Kunst kann schrumpfen.","effects":{"moneyLocal":45,"vars":{"wild":1},"stats":{"happiness":-3}}}]},
+    {"label":"Feigenblatt aus Karton","outcomes":[{"text":"Es regnet. Karton ist keine Dauerlösung.","effects":{"moneyLocal":210,"stats":{"happiness":4}}}]},
+    {"label":"Der echten Statue kündigen","outcomes":[{"text":"Sie bewegt sich zum ersten Mal seit 2009. Es ist deine alte Chefin.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "idee_blinddate",
+   "title": "Date mit verbundenen Augen",
+   "text": "Ein Restaurant im Dunkeln, ein Tisch, eine Stimme: „Ich heiße {name}. Ich trage nur eine Serviette.“",
+   "emoji": "🕶️",
+   "conditions": {"adult":true,"minAge":18,"hasPartner":false,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","origin":"dating","gender":"partner","minAge":18,"ageRange":[-5,8]},
+   "weight": 0,
+   "choices": [
+    {"label":"Gleichziehen","outcomes":[{"chance":2,"text":"Beim Dessert geht das Licht an. Stromausfall vorbei. Es ist kein Dunkelrestaurant.","effects":{"subjectRole":"partner","bond":35,"vars":{"wild":2},"stats":{"happiness":10}}},{"text":"Du sitzt am falschen Tisch. {name} sitzt drüben. Hier sitzt Familie Brandt.","effects":{"vars":{"wild":1},"stats":{"happiness":-5}}}]},
+    {"label":"Die Serviette erfühlen","outcomes":[{"text":"„Das ist der Kellner“, flüstert {name}. Der Kellner sagt nichts. Er bleibt aber.","effects":{"subjectRole":"freund","bond":20,"stats":{"happiness":7}}}]},
+    {"label":"Nach dem Lieblingsbuch fragen","outcomes":[{"text":"Vier Stunden Gespräch, kein einziges Mal gesehen, völlig verliebt.","effects":{"subjectRole":"partner","bond":45,"vars":{"herz":1},"stats":{"happiness":12}}}]}
+   ]
+  },
+  {
+   "id": "idee_handschellen",
+   "title": "Der Schlüssel",
+   "text": "Handschellen aus dem Scherzartikelladen, das Bett, {partner} und die Frage: „Wo ist eigentlich der Schlüssel?“",
+   "emoji": "🔗",
+   "conditions": {"adult":true,"minAge":18,"hasPartner":true,"flagsNone":["inHaft"]},
+   "subject": {"role":"partner","minAge":18},
+   "weight": 0,
+   "choices": [
+    {"label":"Den Schlüsseldienst rufen","outcomes":[{"text":"Er kommt mit Azubi. „Schau gut zu, Kevin, das sind 30 Prozent vom Geschäft.“","effects":{"moneyLocal":-190,"bond":8,"stats":{"happiness":5}}}]},
+    {"label":"Mitsamt Bettgestell zum Frühstück","outcomes":[{"text":"Der Bäcker hält die Tür auf. Ihr nehmt zwei Croissants und einen Kaffee mit Strohhalm.","effects":{"bond":15,"vars":{"wild":2},"stats":{"happiness":11,"fitness":2}}}]},
+    {"label":"Erst mal nicht so wichtig","outcomes":[{"text":"Der Schlüssel findet sich am Sonntag. Es war Mittwoch.","effects":{"bond":20,"vars":{"wild":1},"stats":{"happiness":13}}}]}
+   ]
+  },
+  {
+   "id": "idee_telefonsex",
+   "title": "Heiße Leitung",
+   "text": "Aushilfe gesucht: „Erotische Telefonstimme, Erfahrung egal, Räuspern erlaubt.“ Der erste Anruf blinkt.",
+   "emoji": "☎️",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Den Wetterbericht sehr langsam vorlesen","outcomes":[{"text":"„Ein Tief … aus Westen …“ Der Anrufer atmet schwer. Du wirst Mitarbeitende/r des Monats.","effects":{"moneyLocal":770,"vars":{"wild":1},"stats":{"happiness":8}}}]},
+    {"label":"Dem Anrufer zuhören","outcomes":[{"text":"Er will nur reden. Über Modelleisenbahnen. Drei Stunden. Er ruft jetzt jeden Dienstag an.","effects":{"moneyLocal":500,"vars":{"herz":1},"stats":{"happiness":6}}}]},
+    {"label":"Eine Stimme erkennen","outcomes":[{"text":"„… Onkel Rainer?“ Ihr legt gleichzeitig auf. Weihnachten wird still.","effects":{"moneyLocal":60,"stats":{"happiness":-4}}}]},
+    {"conditions":{"wesen":["pedantisch","schlau"]},"label":"Stufe zwei: Bedienungsanleitungen","outcomes":[{"text":"„Lösen Sie … vorsichtig … Schraube vier.“ Die Leitung bricht unter dem Andrang zusammen.","effects":{"moneyLocal":2200,"stats":{"happiness":12}}}]}
+   ]
+  },
+  {
+   "id": "idee_sextoy",
+   "title": "Produkttest",
+   "text": "Ein Paket ohne Absender: „Bitte testen Sie den Prototyp. Achtung: Er hat eine eigene Meinung.“ Es summt schon.",
+   "emoji": "📦",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Gewissenhaft testen","outcomes":[{"chance":2,"text":"Dein Bericht hat elf Seiten und ein Ausrufezeichen. Die Firma druckt das Ausrufezeichen auf die Packung.","effects":{"moneyLocal":440,"vars":{"wild":1},"stats":{"happiness":12}}},{"text":"Es verlangt ein Vorgespräch. Dann eine Kerze. Dann Abstand.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Zurückschicken, mit Benotung","outcomes":[{"text":"Eine Drei minus. Es schreibt dir einen Brief. Er ist verletzt, aber fair.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"In die Küchenmaschine einbauen","outcomes":[{"text":"Dein Brotteig ist jetzt sehr entspannt.","effects":{"stats":{"happiness":6,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "idee_pfarrhaus",
+   "title": "Der falsche Junggesellenabschied",
+   "text": "Du springst als Überraschung aus der Torte. In Glitzer. Vor dir sitzt das Jubiläumstreffen der Bibliothekare.",
+   "emoji": "🎂",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Trotzdem tanzen","outcomes":[{"text":"Totenstille. Dann schnippt jemand, denn klatschen ist zu laut. Tosendes Schnippen.","effects":{"moneyLocal":190,"vars":{"wild":2},"stats":{"happiness":10}}}]},
+    {"label":"„Pssst!“ sagen und zurück in die Torte","outcomes":[{"text":"Du bleibst zwei Stunden. Von innen schmeckt sie auch gut.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Aus einem Buch vorlesen, sehr langsam","outcomes":[{"text":"Kapitel drei. Zwei Bibliothekare müssen an die frische Luft.","effects":{"addPerson":{"role":"freund","ageRange":[0,12]},"stats":{"happiness":9,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "idee_strip",
+   "title": "Amateurabend",
+   "text": "Im Stripclub ist Amateurabend. Hauptpreis: {€830} und ein Gutschein für Schienbeinschoner.",
+   "emoji": "🪩",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Auf die Bühne","outcomes":[{"text":"Du hast keine Choreografie, aber eine Lederhose und ein Trauma. Es reicht für Platz eins.","effects":{"moneyLocal":830,"vars":{"wild":2},"stats":{"happiness":14}}},{"text":"Die Lederhose gewinnt. Ohne dich. Sie blieb an der Stange hängen.","effects":{"moneyLocal":40,"vars":{"wild":1},"stats":{"happiness":2,"health":-2}}}]},
+    {"label":"Jurymitglied werden","outcomes":[{"text":"Du vergibst Punkte für Bodenhaftung. Nur Zehnen. Alle lieben dich.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Den Gutschein klauen","outcomes":[{"text":"Schienbeinschoner, Größe L. Du trägst sie zu Vorstellungsgesprächen.","effects":{"vars":{"fies":1},"stats":{"happiness":4}}}]},
+    {"conditions":{"wesen":["dramatisch","charmant"]},"label":"Mit Drama: die Hose in Zeitlupe","outcomes":[{"text":"Elf Minuten für ein Hosenbein. Menschen weinen. Der Club wird nach dir umbenannt.","effects":{"moneyLocal":1900,"fame":3,"stats":{"happiness":16}}}]}
+   ]
+  },
+  {
+   "id": "idee_exanruf",
+   "title": "Drei Uhr nachts, dein Daumen",
+   "text": "„Bist du noch wach?“ Der Text ist fertig. Adressat: {name}. Ihr seid nicht ohne Grund getrennt. Der Grund ist gerade weit weg.",
+   "emoji": "🌃",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "subject": {"role":"ex","minAge":18},
+   "weight": 0,
+   "choices": [
+    {"label":"Abschicken","outcomes":[{"chance":2,"text":"{name} steht 20 Minuten später vor der Tür. Um sechs Uhr wisst ihr beide wieder, was der Grund war. Es war schön, ihn zu treffen.","effects":{"bond":10,"vars":{"wild":1},"stats":{"happiness":7},"setFlags":["wilde_nacht"]}},{"text":"„Wer ist da?“, schreibt {name}. Autsch.","effects":{"stats":{"happiness":-6}}}]},
+    {"label":"An die falsche Person schicken","outcomes":[{"text":"Dein Zahnarzt ist wach. Er hat einen Termin um halb fünf frei.","effects":{"stats":{"happiness":3,"looks":1}}}]},
+    {"conditions":{"wesen":["romantisch","dramatisch"]},"label":"Ein Gedicht schreiben","outcomes":[{"text":"Vier Strophen. {name} antwortet mit einem Komma, das alles sagt.","effects":{"bond":25,"stats":{"happiness":8}}}]},
+    {"label":"Handy ins Aquarium","outcomes":[{"text":"Der Fisch liest mit. Er ist enttäuscht, aber stolz.","effects":{"moneyLocal":-350,"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "idee_bank",
+   "title": "Banküberfall mit Banane",
+   "text": "Du hast eine Banane, eine Skimaske und zehn Minuten Mittagspause.",
+   "emoji": "🍌",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"„Das ist eine Banane!“","outcomes":[{"text":"Der Kassierer ist allergisch. Er schiebt dir alles rüber, sogar den Kugelschreiber mit Kette.","effects":{"moneyLocal":2600,"heat":25,"vars":{"fies":1,"wild":2},"stats":{"happiness":10}}},{"text":"Alle ziehen Bananen. Es war eine Falle.","effects":{"investigate":{"crime":"bankraub","evidence":70},"arrest":true,"vars":{"wild":2}}}]},
+    {"label":"Die Banane einzahlen","outcomes":[{"text":"Zwei Prozent Zinsen. Nach einem Jahr hast du eine Banane und ein Stückchen.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Banane essen","outcomes":[{"text":"Vernünftig. Fad, aber vernünftig.","effects":{"stats":{"health":1}}}]}
+   ]
+  },
+  {
+   "id": "idee_zoo",
+   "title": "Einbruch ins Affenhaus",
+   "text": "Der Zoo sucht ein neues Alphatier. Du hast den Aushang falsch verstanden, aber jetzt bist du schon drin.",
+   "emoji": "🦍",
+   "conditions": {"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Auf die Brust trommeln","outcomes":[{"text":"Du regierst drei Tage. Gerecht, aber streng. Der Abschied ist lausig, im wörtlichen Sinn.","effects":{"vars":{"wild":2},"stats":{"happiness":12,"fitness":3}}},{"text":"Ein Gorilla namens Beate schüttelt langsam den Kopf. Du wirst adoptiert.","effects":{"vars":{"wild":1},"stats":{"happiness":8}}}]},
+    {"label":"Diplomatie: Obst","outcomes":[{"text":"Ihr schließt Frieden. Ein Schimpanse unterschreibt sogar.","effects":{"vars":{"herz":1},"stats":{"happiness":7,"smarts":1}}}]},
+    {"label":"Türen auf, alle raus","outcomes":[{"text":"Vierzig Affen in der S-Bahn. Alle hatten gültige Tickets. Woher?","effects":{"moneyLocal":-1500,"heat":5,"vars":{"wild":3},"stats":{"happiness":11}}}]}
+   ]
+  },
+  {
+   "id": "idee_tattoo",
+   "title": "Würfel-Tattoo",
+   "text": "Im Studio „Schmerz lass nach“ entscheidet der Würfel, was du bekommst. Umtausch ausgeschlossen.",
+   "emoji": "🎲",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Würfeln","outcomes":[{"text":"Ein majestätischer Adler! Er sitzt auf einer Leberwurst. Aber majestätisch.","effects":{"stats":{"looks":3,"happiness":7}}},{"text":"Das Gesicht des Tätowierers. Lächelnd. Auf deinem Rücken.","effects":{"stats":{"looks":-2,"happiness":3},"vars":{"wild":1}}},{"text":"Ein Toaster. Schon wieder ein Toaster.","effects":{"setFlags":["peinlich_tattoo"],"stats":{"happiness":4}}}]},
+    {"label":"Für den Tätowierer würfeln","outcomes":[{"text":"Er trägt jetzt deinen Einkaufszettel. Er ist sehr zufrieden damit.","effects":{"stats":{"happiness":8}}}]},
+    {"conditions":{"wesen":["waghalsig","wild","gluecklich"]},"label":"Zweimal würfeln","outcomes":[{"text":"Der Adler UND der Toaster. Sie kämpfen. Es ist das beste Tattoo der Stadt.","effects":{"setFlags":["peinlich_tattoo"],"stats":{"looks":5,"happiness":12},"fame":2}}]}
+   ]
+  },
+  {
+   "id": "idee_karaoke",
+   "title": "Karaoke auf der Beerdigung",
+   "text": "Du bist auf der falschen Beerdigung. Man bittet dich um ein paar Worte. Es gibt ein Mikrofon und, warum auch immer, eine Discokugel.",
+   "emoji": "🎤",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Singen","outcomes":[{"chance":2,"text":"Beim Refrain singen alle mit. Der Sarg wippt. Die Witwe bucht dich für ihren eigenen.","effects":{"moneyLocal":300,"vars":{"wild":2},"stats":{"happiness":10}}},{"text":"Es war das falsche Lied. „Staying Alive“ ist immer das falsche Lied.","effects":{"vars":{"wild":1},"stats":{"happiness":-3}}}]},
+    {"label":"Eine Rede über Günter halten","outcomes":[{"text":"„Günter war … da.“ Alle nicken unter Tränen. Der Tote hieß Marlene.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Dich zur Affäre des Toten erklären","outcomes":[{"text":"Drei andere stehen auf und sagen dasselbe. Ihr geht danach zusammen essen.","effects":{"addPerson":{"role":"freund","ageRange":[0,15]},"vars":{"fies":1,"wild":1},"stats":{"happiness":9}}}]}
+   ]
+  },
+  {
+   "id": "idee_ufo",
+   "title": "Kornkreis",
+   "text": "Bauer Hinnerk schläft, das Feld ist reif, und du hast ein Brett und eine Vision.",
+   "emoji": "🌾",
+   "conditions": {"minAge":14,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Ein geheimnisvolles Muster","outcomes":[{"text":"Forscher aus elf Ländern reisen an. Hinnerk verkauft Bratwurst. Er schickt dir jedes Jahr eine.","effects":{"moneyLocal":220,"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Deine Telefonnummer","outcomes":[{"text":"Jemand ruft an. Es ist nicht Hinnerk. Es klingt nach Unterwasser und fragt nach Pizza.","effects":{"setFlags":["ufo_erlebt"],"vars":{"wild":1},"stats":{"happiness":7}}},{"text":"Hinnerk ruft an.","effects":{"moneyLocal":-1200,"stats":{"happiness":-3}}}]},
+    {"conditions":{"adult":true},"label":"Etwas sehr Unanständiges","outcomes":[{"text":"Von oben gut zu erkennen. Der Flughafen ändert die Einflugschneise, auf Wunsch der Passagiere.","effects":{"vars":{"wild":2},"fame":2,"stats":{"happiness":12}}}]}
+   ]
+  },
+  {
+   "id": "idee_flugzeug",
+   "title": "Der Club über den Wolken",
+   "text": "Elftausend Meter Höhe. {partner} schaut dich an, dann zur Bordtoilette, dann wieder dich. Vor der Tür: sieben Leute und ein Getränkewagen.",
+   "emoji": "✈️",
+   "conditions": {"adult":true,"minAge":18,"hasPartner":true,"flagsNone":["inHaft"]},
+   "subject": {"role":"partner","minAge":18},
+   "weight": 0,
+   "choices": [
+    {"label":"Nacheinander rein, unauffällig","outcomes":[{"chance":2,"text":"Turbulenzen. Echte. Danach gibt es Applaus und zwei Tomatensäfte aufs Haus.","effects":{"bond":16,"vars":{"wild":2},"stats":{"happiness":13}}},{"text":"Du drückst mit dem Knie den Rufknopf. Vierzehnmal.","effects":{"bond":8,"vars":{"wild":1},"stats":{"happiness":5}}}]},
+    {"label":"Unter der Decke bleiben","outcomes":[{"text":"Das Kabinenpersonal bringt wortlos eine zweite Decke. Und eine dritte.","effects":{"bond":12,"stats":{"happiness":9}}}]},
+    {"label":"Auf den Getränkewagen warten","outcomes":[{"text":"Prioritäten. {partner} heiratet dich trotzdem. Oder deswegen.","effects":{"bond":3,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "idee_partnertausch",
+   "title": "Tauschbörse",
+   "text": "Beim Spieleabend mit Freunden schlägt jemand nach der dritten Flasche vor: „Wir könnten auch einfach die Paare neu mischen.“ Alle lachen. Niemand hört auf zu lachen.",
+   "emoji": "🃏",
+   "conditions": {"adult":true,"minAge":21,"hasPartner":true,"flagsNone":["inHaft"]},
+   "subject": {"role":"partner","minAge":18},
+   "weight": 0,
+   "choices": [
+    {"label":"„Ich gebe.“","outcomes":[{"chance":2,"text":"Am Morgen frühstückt ihr zu sechst, sehr höflich, mit sehr viel Marmelade.","effects":{"bond":8,"vars":{"wild":3},"stats":{"happiness":11}}},{"text":"{name} zieht das bessere Blatt und will es behalten.","effects":{"bond":-30,"vars":{"wild":2},"stats":{"happiness":-10}}}]},
+    {"label":"Beim Kartenspiel bleiben","outcomes":[{"text":"Du gewinnst {€40}. {name} sieht dich an, als hättest du mehr verpasst.","effects":{"moneyLocal":40,"stats":{"happiness":3}}}]},
+    {"label":"{name} an der Hand nehmen und gehen","outcomes":[{"text":"Ihr schafft es genau bis zum Auto.","effects":{"bond":15,"stats":{"happiness":11}}}]}
+   ]
+  },
+  {
+   "id": "idee_reichtum",
+   "title": "Einen Tag lang reich spielen",
+   "text": "Du leihst dir einen Anzug, einen Akzent und einen sehr kleinen Hund. Im teuersten Hotel der Stadt sagt man: „Willkommen zurück.“",
+   "emoji": "🐩",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Die Präsidentensuite, bitte","outcomes":[{"chance":2,"text":"Drei Tage Hummer. Beim Auschecken übernimmt der Hund die Rechnung. Es war sein Hotel.","effects":{"vars":{"wild":1},"stats":{"happiness":14}}},{"text":"Der echte Baron steht hinter dir. Mit demselben Hund.","effects":{"moneyLocal":-3400,"vars":{"wild":1},"stats":{"happiness":-2}}}]},
+    {"label":"Eine andere Betrügerin durchschauen","outcomes":[{"text":"Ihr erkennt euch am Etikett. Aus zwei Lügen wird eine sehr ehrliche Freundschaft.","effects":{"addPerson":{"role":"freund","ageRange":[-4,6]},"stats":{"happiness":10}}}]},
+    {"conditions":{"wesen":["gerissen","fies"]},"label":"Jemandem „die Yacht“ verkaufen","outcomes":[{"text":"Er zahlt an. Es ist nicht deine Yacht. Es ist nicht mal eine Yacht.","effects":{"moneyLocal":5000,"heat":15,"vars":{"fies":2},"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "idee_schrei",
+   "title": "Primal in der Bahn",
+   "text": "Volle Bahn, Montag, 7:42 Uhr. Alle starren ins Leere. Du spürst, wie ein Schrei in dir aufsteigt.",
+   "emoji": "🚇",
+   "conditions": {"minAge":14,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Schreien","outcomes":[{"text":"Stille. Dann schreit eine Frau mit Aktentasche mit. Dann alle. Es ist der beste Montag der Stadtgeschichte.","effects":{"vars":{"wild":1},"stats":{"happiness":12,"health":2}}}]},
+    {"label":"Leise summen","outcomes":[{"text":"Dreistimmig ab Haltestelle zwei. Mit Solo vom Fahrer.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Einen Fremden umarmen","outcomes":[{"chance":2,"text":"Er weint. „Danke. Ich heiße Volker.“","effects":{"vars":{"herz":1},"addPerson":{"role":"freund","ageRange":[0,20]},"stats":{"happiness":9}}},{"text":"Es war ein Kontrolleur. Du hast kein Ticket.","effects":{"moneyLocal":-60,"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "idee_hochstapler",
+   "title": "Einfach mal operieren",
+   "text": "Im Krankenhaus gibt dir jemand einen Kittel. „Gott sei Dank, Sie sind da. Saal drei.“ Du wolltest nur Blumen abgeben.",
+   "emoji": "🏥",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Selbstbewusst reingehen","outcomes":[{"text":"„Was würden SIE tun?“, fragst du jeden im Raum. Am Ende haben alle anderen operiert. Perfekt.","effects":{"moneyLocal":1400,"vars":{"wild":2},"stats":{"happiness":9}}},{"text":"Der Patient wacht auf und ist der bessere Arzt. Er zeigt dich an.","effects":{"heat":15,"moneyLocal":-4000,"vars":{"wild":1}}}]},
+    {"label":"Blumen in den OP stellen","outcomes":[{"text":"Alle atmen auf. Es fehlte genau das.","effects":{"vars":{"herz":1},"stats":{"happiness":7}}}]},
+    {"label":"Alle nach Hause schicken","outcomes":[{"text":"„Heute nicht.“ Man gehorcht dir. Der Patient auch. Er war sehr erleichtert.","effects":{"vars":{"wild":1},"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "idee_lotterie",
+   "title": "Alles auf Rot",
+   "text": "Du stehst mit deinem halben Monatsgeld vor dem Roulettetisch. Eine alte Dame flüstert: „Kindchen, Rot. Vertrau mir. Ich bin tot.“",
+   "emoji": "🎰",
+   "conditions": {"minAge":21,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Rot","outcomes":[{"text":"Rot. Die alte Dame ist weg. Ihr Sessel ist noch warm.","effects":{"moneyLocal":990,"stats":{"happiness":9}}},{"text":"Schwarz. „Ups“, sagt die alte Dame.","effects":{"moneyLocal":-1500,"stats":{"happiness":-5}}}]},
+    {"label":"Schwarz, aus Prinzip","outcomes":[{"text":"Schwarz! Die Dame nickt anerkennend. „Ich lüge immer.“","effects":{"moneyLocal":990,"stats":{"happiness":10}}},{"text":"Rot. Sie sagt nichts. Sie muss nicht.","effects":{"moneyLocal":-1500,"stats":{"happiness":-6}}}]},
+    {"conditions":{"wesen":["gluecklich","waghalsig"]},"label":"Die Null, wie eine Legende","outcomes":[{"text":"NULL. Der Croupier zittert. Man bittet dich höflich, nie wiederzukommen.","effects":{"moneyLocal":6900,"stats":{"happiness":18}}},{"chance":3,"text":"Knapp daneben. Legendär war es trotzdem.","effects":{"moneyLocal":-1500,"stats":{"happiness":2}}}]},
+    {"label":"Mit der toten Dame Champagner trinken","outcomes":[{"text":"Sie erzählt bis vier Uhr. Sie hat fünf Ehemänner überlebt, einen davon zweimal.","effects":{"moneyLocal":-90,"vars":{"herz":1},"stats":{"happiness":9}}}]}
+   ]
+  },
+  {
+   "id": "idee_streich",
+   "title": "Der Klingelstreich",
+   "text": "Die Villa am Ende der Straße. Der Klingelknopf glänzt. Niemand hat je gesehen, wer dort wohnt.",
+   "emoji": "🔔",
+   "conditions": {"minAge":8,"maxAge":14},
+   "weight": 0,
+   "choices": [
+    {"label":"Klingeln und rennen","outcomes":[{"chance":2,"text":"Hinter dir lacht jemand, sehr tief und sehr lange. Ihr macht das jetzt jeden Mittwoch.","effects":{"vars":{"wild":1},"stats":{"happiness":7,"fitness":1}}},{"text":"Es öffnet, bevor du klingelst.","effects":{"vars":{"wild":1},"stats":{"happiness":-3}}}]},
+    {"label":"Klingeln und stehen bleiben","outcomes":[{"text":"Ein sehr alter Mann mit Waffeln. „Endlich bleibt mal jemand.“","effects":{"vars":{"herz":1},"stats":{"happiness":9}}}]},
+    {"label":"Die Klingel abschrauben","outcomes":[{"text":"Sie klingelt jetzt in deinem Zimmer. Nachts. Ohne Strom.","effects":{"vars":{"fies":1},"stats":{"happiness":2,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "idee_seife",
+   "title": "Der Schulbrunnen",
+   "text": "Du hast vier Flaschen Spülmittel, einen Springbrunnen und eine große Pause.",
+   "emoji": "🫧",
+   "conditions": {"minAge":8,"maxAge":18,"inSchool":true},
+   "weight": 0,
+   "choices": [
+    {"label":"Alle vier","outcomes":[{"text":"Schaum bis in den zweiten Stock. Der Rektor taucht nach zwei Stunden wieder auf, sauberer als je zuvor.","effects":{"vars":{"wild":2},"stats":{"happiness":12}}}]},
+    {"label":"Nur eine, sicherheitshalber","outcomes":[{"text":"Ein hübsches Schäumchen. Der Hausmeister gibt dir einen Tipp: „Nächstes Mal warmes Wasser.“","effects":{"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Den Erzfeind beschuldigen","outcomes":[{"text":"Er bekommt Nachsitzen und eine Idee. Morgen ist dein Spind dran.","effects":{"vars":{"fies":2},"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "idee_baumhaus",
+   "title": "Eigener Staat im Baumhaus",
+   "text": "Du rufst im Baumhaus die Unabhängigkeit aus. Währung: Gummibärchen. Außenpolitik: aggressiv.",
+   "emoji": "🌳",
+   "conditions": {"minAge":8,"maxAge":13},
+   "weight": 0,
+   "choices": [
+    {"label":"Den Garten annektieren","outcomes":[{"text":"Deine Eltern erkennen dich an, im Tausch gegen Rasenmähen. Ein schlechter Vertrag.","effects":{"vars":{"wild":1},"stats":{"happiness":8}}}]},
+    {"label":"Steuern erheben","outcomes":[{"text":"Drei Kinder zahlen in Gummibärchen. Du isst die Staatskasse auf. Inflation.","effects":{"vars":{"fies":1},"stats":{"happiness":7,"smarts":2}}}]},
+    {"label":"Asyl für alle Tiere","outcomes":[{"text":"Zwei Katzen, ein Igel, ein Huhn. Das Huhn wird Außenministerin.","effects":{"vars":{"herz":2},"stats":{"happiness":10}}}]}
+   ]
+  },
+  {
+   "id": "idee_mofa",
+   "title": "Der Einkaufswagen-Grand-Prix",
+   "text": "Parkhaus, oberste Etage, sechs Einkaufswagen, Vollmond. Alle schauen dich an: „Du startest auf eins.“",
+   "emoji": "🛒",
+   "conditions": {"minAge":13,"maxAge":40},
+   "weight": 0,
+   "choices": [
+    {"label":"Vollgas","outcomes":[{"chance":2,"text":"Sieben Etagen, drei Kurven, Weltrekord. Der Wagen quietscht vor Stolz.","effects":{"vars":{"wild":2},"stats":{"happiness":12}}},{"text":"Ein Rad klemmt. Es klemmt immer ein Rad.","effects":{"vars":{"wild":1},"stats":{"health":-8,"happiness":3}}}]},
+    {"label":"Wetten annehmen","outcomes":[{"text":"Du verdienst an allen, auch an dem, der in den Glascontainer fährt.","effects":{"moneyLocal":220,"vars":{"fies":1},"stats":{"happiness":6}}}]},
+    {"conditions":{"wesen":["pedantisch","herz","schlau"]},"label":"Regeln und Helme verteilen","outcomes":[{"text":"Es wird eine Liga daraus. Mit Tabelle. Mit dir als Präsident/in auf Lebenszeit.","effects":{"fame":2,"stats":{"happiness":11,"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "idee_heirat_selbst",
+   "title": "Dich selbst heiraten",
+   "text": "Niemand versteht dich so gut wie du. Warum also warten? Der Pfarrer im Internet hat um 15 Uhr Zeit.",
+   "emoji": "🤵",
+   "conditions": {"adult":true,"minAge":21,"hasPartner":false,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"„Ja, ich mich.“","outcomes":[{"text":"Eine rauschende Feier. Beim Hochzeitstanz trittst du dir auf die Füße. Die Hochzeitsnacht ist verlässlich.","effects":{"moneyLocal":-1200,"vars":{"wild":2},"stats":{"happiness":14}}}]},
+    {"label":"Vor dem Altar kalte Füße bekommen","outcomes":[{"text":"Du lässt dich stehen. Es ist peinlich für euch beide.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Nur für die Geschenke","outcomes":[{"text":"Vier Toaster und ein Fonduetopf. Du verkaufst alles und fährst allein in die Flitterwochen.","effects":{"moneyLocal":500,"vars":{"fies":1},"stats":{"happiness":9}}}]}
+   ]
+  },
+  {
+   "id": "idee_rache_glitzer",
+   "title": "Glitzer per Post",
+   "text": "Eine Firma verschickt anonym Briefe voller Glitzer an Menschen, die es verdient haben. Du hast eine Liste.",
+   "emoji": "✨",
+   "conditions": {"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"An deinen schlimmsten Ex-Chef","outcomes":[{"text":"Er glitzert auf der Hauptversammlung. Die Aktie steigt. Du hasst es.","effects":{"vars":{"fies":1},"moneyLocal":-15,"stats":{"happiness":8}}}]},
+    {"label":"An dich selbst","outcomes":[{"text":"Du findest noch mit siebzig Glitzer. An Stellen, die nie Post bekommen haben.","effects":{"vars":{"wild":1},"moneyLocal":-15,"stats":{"happiness":9,"looks":1}}}]},
+    {"label":"An alle Finanzämter","outcomes":[{"text":"Deine Steuererklärung kommt zurück. Sie funkelt. Erstattung genehmigt.","effects":{"vars":{"wild":2},"moneyLocal":360,"stats":{"happiness":11}}}]}
+   ]
+  },
+  {
+   "id": "idee_dachboden",
+   "title": "Séance mit Schnaps",
+   "text": "Mitternacht, Brett mit Buchstaben, sechs Freunde, eine Flasche Pflaumenschnaps. Das Glas bewegt sich. Es schreibt: „W-L-A-N P-A-S-S-W-O-R-T?“",
+   "emoji": "🔮",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Passwort verraten","outcomes":[{"text":"Der Geist bestellt nachts Serien und Pizza. Immerhin räumt er auf.","effects":{"moneyLocal":-80,"stats":{"happiness":8}}}]},
+    {"label":"Nach den Lottozahlen fragen","outcomes":[{"text":"Vier Richtige! Er wollte nicht angeben.","effects":{"moneyLocal":1900,"stats":{"happiness":10}}},{"text":"„K-A-U-F B-U-T-T-E-R.“","effects":{"moneyLocal":-3,"stats":{"happiness":3}}}]},
+    {"conditions":{"adult":true,"hasPartner":false},"label":"Den Geist auf ein Date einladen","outcomes":[{"text":"Kerzenschein, ein leerer Stuhl, eine erstaunlich gute Unterhaltung. Am Morgen ist die andere Betthälfte kalt. Aber benutzt.","effects":{"vars":{"wild":2},"stats":{"happiness":13}}}]},
+    {"conditions":{"wesen":"spirituell"},"label":"Karten legen und übernehmen","outcomes":[{"text":"Der Geist hat Fragen. Zu seiner Kindheit. Du bekommst Trinkgeld aus dem Jenseits.","effects":{"moneyLocal":660,"stats":{"happiness":12}}}]}
+   ]
+  },
+  {
+   "id": "idee_marathon",
+   "title": "Marathon, spontan",
+   "text": "Du wolltest nur über die Straße. Jemand drückt dir eine Startnummer und eine halbe Banane in die Hand.",
+   "emoji": "🏃",
+   "conditions": {"minAge":16,"maxAge":80,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Einfach loslaufen","outcomes":[{"text":"Platz 8.014. Vor einem Mann im Hummerkostüm. Knapp.","effects":{"stats":{"fitness":6,"happiness":10}}},{"text":"Kilometer 19: Du siehst Gott. Er hält einen Pappbecher hin.","effects":{"stats":{"fitness":3,"health":-4,"happiness":4}}}]},
+    {"conditions":{"wesen":["gerissen","fies"]},"label":"Mit der U-Bahn zum Ziel","outcomes":[{"text":"Du gewinnst. Weltbestzeit. Im Anzug. Die Untersuchung läuft noch.","effects":{"moneyLocal":3300,"fame":5,"vars":{"fies":2},"stats":{"happiness":9}}}]},
+    {"label":"Bananen verkaufen","outcomes":[{"text":"Kilometer 30, {€6} das Stück, Schlange bis Kilometer 28.","effects":{"moneyLocal":610,"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Alle mit Wasser anfeuern","outcomes":[{"text":"Der Hummer umarmt dich im Ziel. Er riecht nach Sieg und Hummer.","effects":{"vars":{"herz":1},"stats":{"happiness":9}}}]}
+   ]
+  },
+  {
+   "id": "idee_wahrheit",
+   "title": "Ein Tag ohne Lüge",
+   "text": "Du nimmst dir vor, 24 Stunden lang nur die Wahrheit zu sagen. Es ist 8:03 Uhr, und jemand fragt: „Wie findest du mein Baby?“",
+   "emoji": "🤥",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"„Es sieht aus wie ein Finanzminister.“","outcomes":[{"text":"Die Eltern schauen das Baby an. Dann dich. „… Stimmt.“ Es wird tatsächlich einer.","effects":{"stats":{"happiness":9}}},{"text":"Du hast bis 8:04 Uhr drei Freunde verloren.","effects":{"bondAll":-4,"stats":{"happiness":-4}}}]},
+    {"label":"Bis Mitternacht einschließen","outcomes":[{"text":"Um 23:58 Uhr ruft deine Mutter an und fragt, ob dir ihr Eintopf schmeckt.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Allen sagen, dass du sie liebst","outcomes":[{"text":"Auch dem Paketboten. Er bleibt zum Kaffee.","effects":{"bondAll":7,"vars":{"herz":2},"stats":{"happiness":13}}}]}
+   ]
+  },
+  {
+   "id": "idee_massage",
+   "title": "Der Masseur ist krank",
+   "text": "Im Wellnesshotel verwechselt man dich mit dem Personal. Auf der Liege, mit geschlossenen Augen: {voll}. „Fest bitte. Ich hatte ein schlimmes Jahr.“",
+   "emoji": "💆",
+   "conditions": {"adult":true,"minAge":18,"hasPartner":false,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","gender":"partner","minAge":21,"ageRange":[-4,12]},
+   "weight": 0,
+   "choices": [
+    {"label":"Öl nehmen und anfangen","outcomes":[{"chance":2,"text":"Es knackt an Stellen, die {name} vergessen hatte. „Wer sind Sie?“ Ihr esst zusammen zu Abend. Und zu Morgen.","effects":{"subjectRole":"partner","bond":35,"vars":{"wild":1},"stats":{"happiness":12}}},{"text":"Es war Olivenöl. Mit Knoblauch. {name} riecht drei Tage lang nach Bruschetta.","effects":{"subjectRole":"freund","bond":15,"stats":{"happiness":6}}}]},
+    {"label":"Die Wahrheit sagen","outcomes":[{"text":"„Schade“, sagt {name}, ohne die Augen zu öffnen. „Und wenn Sie es trotzdem versuchen?“","effects":{"subjectRole":"freund","bond":30,"vars":{"herz":1},"stats":{"happiness":9}}}]},
+    {"label":"Dich auf die Nachbarliege legen","outcomes":[{"text":"Ihr wartet beide zwei Stunden auf jemanden, der nie kommt. Es war trotzdem erholsam.","effects":{"stats":{"happiness":7,"health":2}}}]}
+   ]
+  },
+  {
+   "id": "idee_dessous",
+   "title": "Umkleide vier",
+   "text": "Im Dessousladen klemmt der Reißverschluss von etwas, das du nur zum Spaß anprobiert hast. Es hat Federn. Und einen Alarm.",
+   "emoji": "🩱",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Um Hilfe rufen","outcomes":[{"text":"Drei Verkäuferinnen, ein Feuerwehrmensch, ein Szenenapplaus. Es steht dir wirklich gut.","effects":{"moneyLocal":-140,"vars":{"wild":1},"stats":{"happiness":7,"looks":1}}}]},
+    {"label":"Drin bleiben und bezahlen","outcomes":[{"text":"Du trägst es unter dem Mantel nach Hause. Es zwitschert in der Straßenbahn.","effects":{"moneyLocal":-140,"vars":{"wild":2},"stats":{"happiness":10}}}]},
+    {"conditions":{"wesen":["charmant","dramatisch","gerissen"]},"label":"Als Model ausgeben","outcomes":[{"text":"Man stellt dich ins Schaufenster und bezahlt dich. Um 18 Uhr ist die Kollektion ausverkauft.","effects":{"moneyLocal":720,"stats":{"happiness":13,"looks":2}}}]},
+    {"label":"Durch den Notausgang","outcomes":[{"text":"Du rennst, die Federn fliegen, eine Taube verliebt sich.","effects":{"heat":3,"vars":{"wild":2},"stats":{"happiness":9,"fitness":1}}}]}
+   ]
+  },
+  {
+   "id": "idee_orgienkoch",
+   "title": "Catering der besonderen Art",
+   "text": "Du springst als Koch für eine private Feier ein. „Dresscode: Schürze“, stand in der Mail. Die Gäste haben nicht mal Schürzen.",
+   "emoji": "👨‍🍳",
+   "conditions": {"adult":true,"minAge":21,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Professionell bleiben","outcomes":[{"text":"Du servierst Spargel, ohne eine Miene zu verziehen. Man gibt dir {€500} Trinkgeld und einen Orden.","effects":{"moneyLocal":830,"stats":{"happiness":7}}}]},
+    {"label":"Die Schürze ablegen","outcomes":[{"chance":2,"text":"Das Dessert fällt aus. Niemand vermisst es.","effects":{"moneyLocal":330,"vars":{"wild":3},"setFlags":["wilde_nacht"],"stats":{"happiness":13}}},{"text":"Du stehst neben einer Fritteuse. Das war die falsche Reihenfolge.","effects":{"vars":{"wild":2},"stats":{"health":-9,"happiness":-2}}}]},
+    {"label":"Die Gäste zum Abwasch einteilen","outcomes":[{"text":"Vierzehn nackte Menschen, zwei Spülbecken, ein Lied. Es wird Tradition.","effects":{"moneyLocal":500,"vars":{"wild":1},"stats":{"happiness":11}}}]}
+   ]
+  },
+  {
+   "id": "idee_liebestrank",
+   "title": "Liebestrank vom Flohmarkt",
+   "text": "Eine Flasche ohne Etikett. Die Verkäuferin flüstert: „Drei Tropfen Zuneigung, fünf Tropfen Hochzeit, die ganze Flasche … rufen Sie mich dann an.“",
+   "emoji": "🧪",
+   "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"Selbst trinken. Alles.","outcomes":[{"text":"Du verliebst dich für drei Tage in einen Laternenpfahl. Er war ein guter Zuhörer.","effects":{"vars":{"wild":2},"stats":{"happiness":12}}}]},
+    {"label":"Drei Tropfen ins eigene Badewasser","outcomes":[{"text":"Alle in der Straßenbahn lächeln dich an. Der Hund vom Metzger macht dir einen Antrag.","effects":{"stats":{"looks":4,"happiness":9}}}]},
+    {"conditions":{"wesen":["schlau","pedantisch"]},"label":"Chemisch analysieren","outcomes":[{"text":"Pfefferminztee mit Glitzer. Du verkaufst ihn online für das Zwanzigfache.","effects":{"moneyLocal":1800,"stats":{"smarts":2,"happiness":7}}}]},
+    {"label":"Zurückgeben","outcomes":[{"text":"„Kluge Entscheidung“, sagt sie und trinkt sie selbst. Dann schaut sie dich an. Oh nein.","effects":{"stats":{"happiness":5,"fitness":1}}}]}
+   ]
+  }
+ ]
+}

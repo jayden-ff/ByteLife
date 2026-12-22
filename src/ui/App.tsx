@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { pendingChoices, type StatKey } from '../core';
 import { useGame, type Game } from '../app/useGame';
-import { answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, businessPrompt, choiceOdds, famePrompt, life, marketPrompt, politicsPrompt, projectPrompt, sceneView } from '../life';
+import { answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, businessPrompt, choiceOdds, famePrompt, life, marketPrompt, politicsPrompt, projectPrompt, sceneView, traitForChoice } from '../life';
 import { createTranslator, getLocale, tr } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { agendaAll } from './agenda';
@@ -156,8 +156,10 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
 
   // Chancen je Antwort aus den Gewichten der Ausgänge (nur wo wirklich Zufall drin ist).
   const eventChoices = open?.choices.map((c) => {
+    const def = game.catalog.byId.get(open.event.id)?.choices?.[c.index];
     const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
-    return odds.uncertain ? { ...c, chance: odds.good } : c;
+    const trait = traitForChoice(state, def?.conditions);
+    return { ...c, ...(odds.uncertain ? { chance: odds.good } : {}), ...(trait ? { hint: `${trait.emoji} ${trait.name}` } : {}) };
   });
 
   const page = shown && (

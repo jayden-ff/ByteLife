@@ -1133,6 +1133,80 @@
       {"label":"Einen sehr langen Text über deine Gefühle","chance":0.35,"pass":3,"fail":-2,"reply":"{name} liest. Und liest. Und liest.","replyFail":"„Wow, das ist … viel.“"},
       {"label":"Eine Sprachnachricht mit einem gesungenen Ständchen","check":{"stat":"happiness","min":55},"pass":3,"fail":-1,"reply":"{name} hört sie fünfmal an.","replyFail":"Du triffst keinen einzigen Ton."}
      ]
+    },
+    {
+     "id": "d_wahrheitsserum",
+     "group": "moment",
+     "when": {"adult":true},
+     "text": "{name} beugt sich vor: „Schlechteste Nacht deines Lebens. Mit allen Einzelheiten.“",
+     "choices": [
+      {"label":"Die mit dem Wasserbett und dem Igel","score":3,"reply":"{name} weint vor Lachen in die Suppe. Der Igel hat überlebt."},
+      {"label":"„Die wird noch kommen, hoffe ich.“","check":{"stat":"looks","min":50},"pass":3,"fail":-2,"reply":"{name} verschluckt sich und bittet sofort um die Rechnung.","replyFail":"Es klingt wie eine Drohung."},
+      {"label":"„Letzten Dienstag. Mit deiner Cousine.“","when":{"wesen":["fies","chaotisch","waghalsig"]},"chance":0.4,"pass":3,"fail":-4,"reply":"„Mit Beate? Die Ärmste.“ Ihr stoßt auf Beate an.","replyFail":"Beate sitzt am Nebentisch."}
+     ]
+    },
+    {
+     "id": "d_fuss",
+     "group": "moment",
+     "when": {"adult":true},
+     "text": "Unter dem Tisch streicht ein Fuß an deinem Bein entlang. {name} schaut unschuldig in die Karte.",
+     "choices": [
+      {"label":"Zurückfüßeln","score":3,"reply":"Der Tisch wackelt. Der Kellner bringt wortlos einen Bierdeckel für das Tischbein."},
+      {"label":"Unter den Tisch schauen","score":1,"reply":"Es ist der Fuß vom Nachbartisch. Ihr winkt alle freundlich."},
+      {"label":"„Größe 42?“","when":{"wesen":["schlau","charmant","pedantisch","geniesserisch"]},"score":3,"reply":"„Beeindruckend.“ {name} zieht den Schuh ganz aus."},
+      {"label":"Aufspringen und „MAUS!“ rufen","score":-1,"reply":"Vierzehn Menschen stehen auf Stühlen. {name} auch. Der Fuß ist weg."}
+     ]
+    },
+    {
+     "id": "d_zimmer",
+     "group": "ende",
+     "when": {"adult":true},
+     "text": "„Ich habe zu Hause eine Briefmarkensammlung“, sagt {name} mit einem Blick, der nichts mit Post zu tun hat.",
+     "choices": [{"label":"„Ich liebe Zacken.“","score":3,"reply":"Es gibt wirklich eine Sammlung. Ihr schafft es bis Belgien."},{"label":"„Nur wenn ich sie anfeuchten darf.“","check":{"stat":"looks","min":45},"pass":4,"fail":-2,"reply":"{name} winkt drei Taxis gleichzeitig.","replyFail":"Ein Ehepaar am Nebentisch zahlt sofort."},{"label":"„Zeig sie mir nächste Woche.“","score":2,"reply":"Gute Dinge reifen. {name} lächelt den ganzen Heimweg."}]
+    },
+    {
+     "id": "d_doppeldate",
+     "group": "ort",
+     "when": {"minAge":18},
+     "text": "Am Tisch von {name} sitzt schon jemand mit Rose. „Ups“, sagt {name}. „Doppelt gebucht.“",
+     "choices": [
+      {"label":"Dich dazusetzen und bestellen","score":3,"reply":"Nach zwanzig Minuten geht die Person mit der Rose. Die Rose bleibt."},
+      {"label":"Ein Duell in Zungenbrechern","check":{"stat":"smarts","min":50},"pass":4,"fail":-1,"reply":"Fischers Fritz fischt für dich. {name} ist beeindruckt von deiner Zunge.","replyFail":"Du verknotest dich bei „Brautkleid“."},
+      {"label":"Mit der Person mit der Rose weggehen","when":{"wesen":["wild","waghalsig","fies"]},"score":-5,"reply":"{name} schaut euch nach und isst drei Nachspeisen."}
+     ]
+    },
+    {
+     "id": "d_verfolger",
+     "group": "moment",
+     "when": {"minAge":18},
+     "text": "Zwei Männer in Trenchcoats stürmen herein. {name} rutscht unter den Tisch: „Ich bin nicht da.“",
+     "choices": [
+      {"label":"„Hier war nie jemand.“","check":{"stat":"smarts","min":45},"pass":4,"fail":-1,"reply":"Sie gehen. {name} flüstert: „Danke. Bücherei. Es sind elf Jahre.“","replyFail":"Du zeigst beim Sprechen aus Versehen auf {name}."},
+      {"label":"Dich dazulegen","score":3,"reply":"Unter dem Tisch ist es gemütlich. Jemand hat hier „Uwe war hier“ eingeritzt."},
+      {"label":"{name} verpfeifen","when":{"wesen":["fies","gerissen","pedantisch"]},"score":-5,"reply":"Es gibt eine Belohnung: ein Bibliotheksausweis."}
+     ]
+    },
+    {
+     "id": "d_vertrag",
+     "group": "tiefe",
+     "when": {"minAge":18},
+     "text": "{name} zieht einen Ordner hervor: „Bevor wir weitermachen: eine kurze Verzichtserklärung.“",
+     "choices": [{"label":"Ungelesen unterschreiben","score":2,"reply":"Du haftest jetzt für zwei Wellensittiche. {name} ist gerührt."},{"label":"Eine Klausel ergänzen: „Küsse unbegrenzt“","score":3,"reply":"{name} paraphiert jede Seite. Sehr langsam."},{"label":"Nach Paragraf 9 fragen","when":{"wesen":["schlau","pedantisch","gerissen"]},"score":4,"reply":"„Den liest sonst nie jemand.“ {name} hat Tränen in den Augen."},{"label":"Weglaufen","score":-4,"reply":"Seite 4 verbietet das."}]
+    },
+    {"id":"d_hellsehen","group":"tiefe","when":{"minAge":18},"text":"{name} liest dir aus der Hand: „Ich sehe … drei Ehen, eine Verfolgungsjagd und viel Butter.“","choices":[{"label":"„In welcher Reihenfolge?“","score":3,"reply":"„Gleichzeitig.“ Ihr wollt beide plötzlich mehr wissen."},{"label":"{name}s Hand lesen und nicht mehr loslassen","score":3,"reply":"„Steht da was?“ „Ja. Bleib noch.“"},{"label":"Nur wegen der Butter nachfragen","score":1,"reply":"„Darüber darf ich nicht sprechen.“"}]},
+    {
+     "id": "d_mutter_dabei",
+     "group": "ort",
+     "when": {"minAge":20},
+     "text": "{name} ist da. {name}s Mutter auch. „Ich sitze nur hier. Beachtet mich gar nicht.“ Sie hat ein Klemmbrett.",
+     "choices": [{"label":"Mit der Mutter flirten","score":2,"reply":"Neun von zehn Punkten auf dem Klemmbrett. {name} braucht kurz frische Luft."},{"label":"Fragen, wie {name} früher war","score":3,"reply":"Es gibt ein Album. Es gibt eine Blockflötenphase. {name} lacht irgendwann mit."},{"label":"Dein eigenes Klemmbrett herausholen","when":{"wesen":["pedantisch","schlau","dramatisch","gerissen"]},"score":4,"reply":"Zwei Profis nicken sich zu. Die Verhandlungen dauern bis Mitternacht."}]
+    },
+    {
+     "id": "d_diebstahl",
+     "group": "moment",
+     "when": {"minAge":18},
+     "text": "Beim Rausgehen klappert {name}. Aus dem Ärmel fallen sechs Löffel, ein Salzstreuer und die Klingel vom Tresen.",
+     "choices": [{"label":"Zwei Gabeln aus deiner Tasche ziehen","score":4,"reply":"Ihr schaut euch an. Es ist Schicksal, mit Besteck."},{"label":"Alles heimlich zurückbringen","score":1,"reply":"{name} ist beschämt, dann gerührt, dann fehlt der Pfeffer."},{"label":"Einmal klingeln","score":2,"reply":"Der Kellner kommt. Er kommt jetzt immer, wenn {name} klingelt."}]
     }
    ]
   },

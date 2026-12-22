@@ -167,6 +167,8 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
         setFlag(s, 'inBeziehung', true);
       }
       if (role === 'ehepartner') {
+        const current = partnerOf(s);
+        if (current && current.id !== p.id) breakUp(s, current, tr`Für ${p.firstName} hast du ${current.firstName} verlassen.`);
         setFlag(s, 'verheiratet', true);
         setFlag(s, 'warVerheiratet', true);
         setFlag(s, 'inBeziehung', true);
@@ -195,7 +197,9 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
     addPerson: (s, v, rng) => {
       const o = v as { role: Role; origin?: string; ageRange?: [number, number] };
       const age = s.character.age;
-      const range: [number, number] = o.ageRange ? [Math.max(0, age + o.ageRange[0]), Math.max(0, age + o.ageRange[1])] : [Math.max(0, age - 3), age + 3];
+      // Beziehungen Erwachsener beginnen nie mit Minderjährigen.
+      const min = age >= 18 && (o.role === 'partner' || o.role === 'ehepartner') ? 18 : 0;
+      const range = (o.ageRange ?? [-3, 3]).map((d) => Math.max(min, age + d)) as [number, number];
       addPerson(s, content, rng, { role: o.role, origin: o.origin, ageRange: range });
     },
     /** Zähler ändern: { "sucht": 1, "ruf": -2 }. */

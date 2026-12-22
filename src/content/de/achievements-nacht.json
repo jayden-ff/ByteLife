@@ -14,6 +14,16 @@
   {"id":"ziegenkrone","category":"nacht","emoji":"👑","rarity":"gold","title":"Hohe Hörner","description":"Mit einer Suppenkelle zur Majestät von Ziegeninsel gekrönt.","secret":true,"when":{"flag":"ziegenkrone"}},
   {"id":"coup_geschafft","category":"nacht","emoji":"🎩","rarity":"gold","title":"Der perfekte Plan","description":"Einen großen Coup erfolgreich durchgezogen.","when":{"flag":"coup_geschafft"}},
   {"id":"coup_drei","category":"nacht","emoji":"🗝️","rarity":"gold","title":"Berufsrisiko","description":"Drei große Coups gewagt.","when":{"coups":3}},
-  {"id":"moerder","category":"nacht","emoji":"🎹","rarity":"gold","title":"Tragischer Unfall","description":"Jemanden aus dem Weg geräumt.","secret":true,"when":{"flag":"moerder"}}
+  {"id":"moerder","category":"nacht","emoji":"🎹","rarity":"gold","title":"Tragischer Unfall","description":"Jemanden aus dem Weg geräumt.","secret":true,"when":{"flag":"moerder"}},
+  {"id":"weg_eins","category":"nacht","emoji":"🔀","rarity":"bronze","title":"Falsch abgebogen, richtig angekommen","description":"Das Ende eines Lebenswegs gefunden.","when":{"wege":1}},
+  {"id":"weg_vier","category":"nacht","emoji":"🗺️","rarity":"silber","title":"Mehrfachleben","description":"Vier Lebenswege in einem Leben beendet.","when":{"wege":4}},
+  {"id":"weg_sieben","category":"nacht","emoji":"🧭","rarity":"gold","title":"Das passt auf keinen Grabstein","description":"Sieben Lebenswege in einem Leben beendet.","when":{"wege":7}},
+  {"id":"ideen_zehn","category":"nacht","emoji":"🎲","rarity":"bronze","title":"Was soll schon passieren?","description":"Zehn Schnapsideen durchgezogen.","when":{"ideen":10}},
+  {"id":"ideen_fuenfzig","category":"nacht","emoji":"🥃","rarity":"gold","title":"Unbelehrbar","description":"Fünfzig Schnapsideen in einem Leben.","when":{"ideen":50}},
+  {"id":"wesen_wild","category":"nacht","emoji":"⚡","rarity":"silber","title":"Völlig enthemmt","description":"25 Punkte Wildheit gesammelt.","when":{"wild":25}},
+  {"id":"wesen_fies","category":"nacht","emoji":"😈","rarity":"silber","title":"Kein Nachsendeauftrag fürs Gewissen","description":"15 Punkte Skrupellosigkeit gesammelt.","when":{"fies":15}},
+  {"id":"wesen_herz","category":"nacht","emoji":"💛","rarity":"silber","title":"Von Tauben empfohlen","description":"12 Punkte Herz gesammelt.","when":{"herz":12}},
+  {"id":"mars_echt","category":"nacht","emoji":"🔴","rarity":"platin","title":"Kein WLAN auf dem Mars","description":"Wirklich auf dem Mars gewesen.","secret":true,"when":{"flag":"weg_mars_echt"}},
+  {"id":"knopf_b","category":"nacht","emoji":"🍟","rarity":"gold","title":"Pommes für alle","description":"Knopf B gedrückt.","secret":true,"when":{"flag":"weg_million_b"}}
  ]
 }
