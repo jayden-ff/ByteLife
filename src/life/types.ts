@@ -239,6 +239,8 @@ export interface LifeData {
   reisen?: string[];
   /** Haustiere, auch verstorbene (haustiere.ts). */
   pets?: import('./haustiere').Pet[];
+  /** Rückhalt der Eltern: Taschengeld, Studienhilfe (elternhilfe.ts). */
+  eltern?: import('./elternhilfe').ParentAid;
   /** Testament beim Notar (familie.ts). */
   testament?: import('./familie').Testament;
   /** Angestellte Berater: Anwalt, Steuerberater … (src/life/advisors.ts). */

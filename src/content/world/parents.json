@@ -1,0 +1,28 @@
+{
+  "note": "Was Eltern je Land üblicherweise geben. pocket: Faktor aufs Taschengeld (nach Umrechnung der Preise), study: Faktor auf Anteil und Höchstbetrag fürs Studium, duty: Eltern schulden auch volljährigen Kindern in Ausbildung Unterhalt. Grobe Spielwerte.",
+  "countries": {
+    "DE": {"pocket": 1, "study": 1, "duty": true},
+    "AT": {"pocket": 1, "study": 1, "duty": true},
+    "CH": {"pocket": 1, "study": 1, "duty": true},
+    "US": {"pocket": 1.2, "study": 0.8},
+    "GB": {"pocket": 1, "study": 0.7},
+    "FR": {"pocket": 0.9, "study": 1, "duty": true},
+    "IT": {"pocket": 0.9, "study": 1.2, "duty": true},
+    "ES": {"pocket": 0.9, "study": 1.2, "duty": true},
+    "NL": {"pocket": 1, "study": 0.8},
+    "PL": {"pocket": 1, "study": 1.1, "duty": true},
+    "TR": {"pocket": 0.8, "study": 1.2},
+    "CA": {"pocket": 1, "study": 0.9},
+    "MX": {"pocket": 0.7, "study": 1.2},
+    "BR": {"pocket": 0.7, "study": 1.1},
+    "AR": {"pocket": 0.7, "study": 1.1},
+    "JP": {"pocket": 1, "study": 1.2},
+    "KR": {"pocket": 1.2, "study": 1.4},
+    "CN": {"pocket": 1, "study": 1.4},
+    "IN": {"pocket": 0.6, "study": 1.4},
+    "AE": {"pocket": 1.5, "study": 1.3},
+    "ZA": {"pocket": 0.7, "study": 1.1},
+    "NG": {"pocket": 0.5, "study": 1.3},
+    "AU": {"pocket": 1, "study": 0.7}
+  }
+}

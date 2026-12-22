@@ -7,6 +7,7 @@ import { world } from './world';
 import { afterSceneClosed, courtSceneChance, finishCourt, finishInterrogation, finishParole, interrogationChance, paroleChance } from './justice';
 import { escaped } from './crime';
 import { closePitch } from './business-finance';
+import { costFactor } from './hooks';
 import { tr } from '../i18n';
 
 /*
@@ -728,7 +729,8 @@ export const LICENSE_COST = 2800;
 
 export function licenseOption(state: GameState): { eligible: boolean; reason?: string; cost: number } {
   const ch = state.character;
-  const cost = world.localPrice(state, LICENSE_COST);
+  // Eltern zahlen mit (elternhilfe.ts): costFactor < 1.
+  const cost = Math.round(world.localPrice(state, LICENSE_COST) * costFactor(state, 'fuehrerschein'));
   if (hasFlag(state, 'fuehrerschein')) return { eligible: false, reason: tr`Hast du schon.`, cost };
   if (ch.age < 17) return { eligible: false, reason: 'Ab 17.', cost };
   if (hasFlag(state, 'inHaft')) return { eligible: false, reason: tr`Nicht aus der Haft.`, cost };
@@ -745,7 +747,7 @@ export function startLicense(state: GameState, content: LifeContent): SceneStart
   life(next).actionsThisYear.push('fuehrerschein');
   next.character.money -= o.cost;
   withRng(next, (rng) => openScene(next, content, rng, 'license'));
-  return { state: next, success: true, text: tr`Fahrschule bezahlt (${formatMoney(o.cost, next)}). Heute ist Prüfung.` };
+  return { state: next, success: true, text: o.cost > 0 ? tr`Fahrschule bezahlt (${formatMoney(o.cost, next)}). Heute ist Prüfung.` : tr`Deine Eltern haben die Fahrschule bezahlt. Heute ist Prüfung.` };
 }
 
 export function partyOption(state: GameState): { eligible: boolean; reason?: string } {

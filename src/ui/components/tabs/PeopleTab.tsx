@@ -1,7 +1,7 @@
 /* Thema Menschen: Beziehungen, Aktionen mit Personen, Haustiere. */
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { adultOk, nightBlocker, nightCost, startNight, startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, type Person, type Role, formatMoney } from '../../../life';
+import { adultOk, nightBlocker, nightCost, startNight, startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, currentStage, parentView, yearlyStudyCost, type Person, type Role, formatMoney } from '../../../life';
 import { tr } from '../../../i18n';
 import { PersonFace } from '../PersonFace';
 import { List } from '../List';
@@ -49,8 +49,31 @@ export function PeopleTab({ game }: { game: Game }) {
         {list.length === 0 && <p className="muted small">{tr`Noch niemand. Das ändert sich.`}</p>}
         {lost.length > 0 && <p className="muted small" style={{ marginTop: 10 }}>{tr`🕯️ In Erinnerung:`} {lost.map((p) => p.firstName).join(', ')}</p>}
       </section>
+      <ParentSection game={game} />
       <WillSection game={game} />
     </>
+  );
+}
+
+/** Was die Eltern gerade zahlen, bis 30. Mehr herausholen geht über die Person (elternhilfe.ts). */
+function ParentSection({ game }: { game: Game }) {
+  const { state } = game;
+  const cur = currentStage(state);
+  const v = parentView(state, cur ? yearlyStudyCost(state, cur.stage, cur.enrollment.tuition) : 0);
+  if (!v) return null;
+  return (
+    <section className="activity-section">
+      <h3 className="section-title">{tr`👪 Rückhalt deiner Eltern`}</h3>
+      <p>{v.line}</p>
+      <p className="muted small">
+        {v.stopped ? <span style={{ display: 'block' }}>{tr`Der Geldhahn ist zugedreht. Vorerst.`}</span> : <>
+          {v.pocket > 0 && <span style={{ display: 'block' }}>{tr`🪙 Taschengeld: ${formatMoney(v.pocket, state)} im Monat`}</span>}
+          {v.study && <span style={{ display: 'block' }}>{tr`🎓 Ausbildung: Eltern ${formatMoney(v.study.pay, state)}, du ${formatMoney(v.study.cost - v.study.pay, state)} im Jahr`}</span>}
+        </>}
+        {v.total > 0 && <span style={{ display: 'block' }}>{tr`Bisher insgesamt ${formatMoney(v.total, state)}`}</span>}
+        {v.custom && <span style={{ display: 'block' }}>{v.custom}</span>}
+      </p>
+    </section>
   );
 }
 

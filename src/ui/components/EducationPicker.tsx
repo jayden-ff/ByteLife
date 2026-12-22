@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { GameState } from '../../core';
-import { educationOptions, fieldOptions, TARGET_PRESTIGE, universityOptions, vocationOptions } from '../../life';
+import { educationOptions, fieldOptions, getStage, parents, studySupport, TARGET_PRESTIGE, universityOptions, vocationOptions, yearlyStudyCost } from '../../life';
 import { WORLD, formatLocalMoney, qualificationName, world } from '../../world';
 import { tr } from '../../i18n';
 import { List } from './List';
@@ -80,6 +80,14 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
 
   if (step.kind === 'uni') {
     const countryId = world(state).countryId;
+    const stage = getStage(state, step.stageId);
+    /** Jahreskosten mit Lebenshaltung, geteilt zwischen Eltern und Figur. */
+    const split = (tuition: number) => {
+      const cost = yearlyStudyCost(state, stage, tuition);
+      const pay = studySupport(state, cost, state.character.age + 1);
+      if (!parents(state).length || cost <= 0) return null;
+      return pay >= cost ? tr`👪 Deine Eltern zahlen alles` : pay > 0 ? tr`👪 Eltern ${money(pay)}, du ${money(cost - pay)}` : tr`👪 Du zahlst alles selbst: ${money(cost)}`;
+    };
     return (
       <div className="picker" ref={top}>
         <button type="button" className="btn btn-ghost" onClick={() => setStep({ kind: 'field', stageId: step.stageId })}>
@@ -94,6 +102,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
                 <span className="muted small">
                   {o.cityName} · {o.years} {tr`J. ·`} {qualificationName(o.degree, countryId)} · {o.tuition > 0 ? tr`${money(o.tuition)}/Jahr` : tr`gebührenfrei`}
                 </span>
+                {o.eligible && split(o.tuition) && <span className="muted small">{split(o.tuition)}</span>}
                 <span className="muted small">{o.eligible ? tr`Chance ${percent(o.chance)}` : o.reason}</span>
                 <UniPerks prestige={o.university.prestige} />
               </div>

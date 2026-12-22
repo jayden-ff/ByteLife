@@ -1,4 +1,4 @@
-import { book } from './hooks';
+import { book, runStudyAid } from './hooks';
 import { clampStat, Rng, type GameState, type StatKey } from '../core';
 import {
   WORLD,
@@ -37,7 +37,7 @@ import { tr } from '../i18n';
  * - Fach-NC = Beliebtheit des Fachs × Strenge des Landes (Deutschland und Türkei 1,0, USA 0,3). Medizin mindestens 0,95.
  * - Ohne Auswahlverfahren ist der Platz sicher, sobald die Note reicht. Mit Auswahlverfahren (acceptance) entscheidet
  *   der Zufall, gewichtet mit Notenabstand und (USA) SAT.
- * - Studierende zahlen Studiengebühr plus 3.000 € (deutsches Niveau) Lebenshaltung, den Rest tragen Eltern, BAföG oder Nebenjob.
+ * - Studierende zahlen Studiengebühr plus 3.000 € (deutsches Niveau) Lebenshaltung. Wie viel davon die Eltern übernehmen, rechnet elternhilfe.ts.
  * - Azubis, Freiwillige und Doktoranden behalten 30 % ihres Nettos (Rest geht für Wohnen und Alltag drauf).
  */
 
@@ -273,14 +273,11 @@ export function educationYear(state: GameState, rng: Rng, age: number, data: Wor
     state.character.money += pay;
     book(state, 'verguetung', pay);
   }
-  if (stage.cost) {
-    state.character.money -= localPrice(state, stage.cost, 'goods', data);
-    book(state, 'bildung', -localPrice(state, stage.cost, 'goods', data));
-  }
-  if (stage.kind === 'higher') {
-    const cost = (e.tuition ?? 0) + localPrice(state, STUDENT_LIVING_GAP_DE, 'living', data);
+  const cost = yearlyStudyCost(state, stage, e.tuition, data);
+  if (cost > 0) {
     state.character.money -= cost;
     book(state, 'bildung', -cost);
+    runStudyAid(state, cost, age);
   }
 
   if (e.yearsDone >= e.years) finishStage(state, rng, data);
@@ -461,6 +458,12 @@ function acceptsEntry(state: GameState, stage: StageDef, u: UniversityDef, data:
   const nl = world(state).countryId === 'NL' && u.kind === 'fh';
   if (accepts.some((q) => hasQualification(state, q, data)) || (nl && hasQualification(state, 'ausbildung', data))) return null;
   return tr`Braucht ${accepts.map((q) => qualificationName(q, world(state).countryId, data)).join(' oder ')}.`;
+}
+
+/** Alles, was ein Jahr dieser Stufe kostet: Kursgebühr, Studiengebühr und im Studium die Lebenshaltung. Vor dem Zuschuss der Eltern. */
+export function yearlyStudyCost(state: GameState, stage: StageDef, tuition = 0, data: WorldData = WORLD): number {
+  const course = stage.cost ? localPrice(state, stage.cost, 'goods', data) : 0;
+  return course + (stage.kind === 'higher' ? tuition + localPrice(state, STUDENT_LIVING_GAP_DE, 'living', data) : 0);
 }
 
 /** Studiengebühr pro Jahr für diese Figur (US: in-state/out-of-state, Schottland: gebührenfrei für Schotten). */

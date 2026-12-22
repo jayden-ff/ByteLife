@@ -16,7 +16,7 @@ import { WORLD } from '../world';
  *
  * Annahmen:
  * - Familienwohlstand bei Geburt: arm 20 %, mittel 55 %, wohlhabend 20 %, reich 5 %. Er bestimmt Startgeld mit 18,
- *   Taschengeld-Bitten und das Erbe.
+ *   Taschengeld, Studienhilfe (elternhilfe.ts), Bitten um Geld und das Erbe.
  * - Bindung sinkt jährlich um 1 bis 3 (Familie 0 bis 2). Unter 15 droht bei Partnern die Trennung (40 %).
  * - Neue Bekanntschaften: Schulzeit 35 % pro Jahr, im Job 25 %, mit Hobby 20 %. Höchstens 10 Freunde.
  * - Ein Kind kostet bis 18 jährlich 4.200 € (abzüglich Kindergeld, regional umgerechnet).
@@ -187,6 +187,12 @@ export function initFamily(state: GameState, content: LifeContent, rng: Rng, gen
     addPerson(state, content, rng, { role: 'geschwister', age: Math.max(-12, age), origin: 'familie', lastName: last, bond: rng.int(50, 85) });
   }
   // Geschwister mit negativem Alter kommen erst später zur Welt; sie zählen ab Alter 0.
+  log(state, {
+    arm: tr`Deine Familie hat wenig Geld, aber sie macht daraus kein Geheimnis und keine Tragödie.`,
+    mittel: tr`Deine Familie kommt gut über die Runden, solange die Waschmaschine hält.`,
+    wohlhabend: tr`Glück gehabt: Deine Familie ist wohlhabend. Gestritten wird höchstens ums Reiseziel.`,
+    reich: tr`Hauptgewinn: Deine Familie ist reich. Dein Kinderzimmer hat ein eigenes Bad.`,
+  }[pd.wealth], 0);
 }
 
 const WEALTH_START: Record<FamilyWealth, number> = { arm: 0, mittel: 2500, wohlhabend: 12000, reich: 60000 };

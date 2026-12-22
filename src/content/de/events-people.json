@@ -35,7 +35,7 @@
    "conditions": {"minAge":8,"maxAge":15,"hasRole":["mutter","vater"]},
    "cooldown": 3,
    "choices": [
-    {"label":"Verhandeln","conditions":{"familyWealth":["mittel","wohlhabend","reich"]},"outcomes":[{"text":"Du bekommst etwas mehr.","effects":{"moneyLocal":60,"stats":{"happiness":2}}},{"text":"Abgelehnt. \"Zu meiner Zeit …\"","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Verhandeln","conditions":{"familyWealth":["mittel","wohlhabend","reich"]},"outcomes":[{"text":"Du bekommst etwas mehr.","effects":{"elternPlus":1,"stats":{"happiness":2}}},{"text":"Abgelehnt. \"Zu meiner Zeit …\"","effects":{"stats":{"happiness":-1}}}]},
     {"label":"Verhandeln","conditions":{"familyWealth":["arm"]},"outcomes":[{"text":"Deine Mutter sagt leise, dass einfach nicht mehr drin ist.","effects":{"stats":{"happiness":-3}}}]},
     {"label":"Selbst Flaschen sammeln","outcomes":[{"text":"Du verdienst dir dein eigenes Geld.","effects":{"moneyLocal":40}}]}
    ]
