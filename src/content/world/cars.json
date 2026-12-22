@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Neuwagen-Listenpreise in Euro (Deutschland, gerundet, Stand 2025) und Unterhalt pro Jahr je Klasse (Versicherung, Steuer, Sprit/Strom, Wartung). Preis im Land = price × carIndex × eurRate. markets = nur in diesen Ländern erhältlich. Gebrauchtwagen verlieren etwa 15 % pro Jahr. logo ist ein Platzhalter: Es werden keine echten Markenlogos eingebettet, die UI zeigt Emojis.",
+ "note": "Neuwagen-Listenpreise in Euro (Deutschland, gerundet, Stand 2025) und Unterhalt pro Jahr je Klasse (Versicherung, Steuer, Sprit/Strom, Wartung). Preis im Land = price × carIndex × eurRate. markets = nur in diesen Ländern erhältlich. Gebrauchtwagen verlieren etwa 15 % pro Jahr. Marken und Modelle sind erfunden, keine echten Namen verwenden. Die Ids stammen aus alten Spielständen und bleiben, angezeigt werden sie nie.",
  "depreciation": 0.15,
  "classes": {
   "klein": {"name":"Kleinwagen","emoji":"🚗","running":2200},
@@ -16,57 +16,57 @@
  "brands": [
   {
    "id": "vw",
-   "name": "Volkswagen",
+   "name": "Wolfert",
    "origin": "DE",
    "logo": null,
-   "models": [{"id":"vw-polo","name":"Polo","class":"klein","price":21000,"fuel":"benzin"},{"id":"vw-golf","name":"Golf","class":"kompakt","price":30000,"fuel":"benzin"},{"id":"vw-id3","name":"ID.3","class":"kompakt","price":33000,"fuel":"elektro"},{"id":"vw-tiguan","name":"Tiguan","class":"suv","price":38000,"fuel":"benzin"},{"id":"vw-passat","name":"Passat Variant","class":"mittel","price":42000,"fuel":"diesel"},{"id":"vw-id-buzz","name":"ID. Buzz","class":"van","price":60000,"fuel":"elektro"}]
+   "models": [{"id":"vw-polo","name":"Kiesel","class":"klein","price":21000,"fuel":"benzin"},{"id":"vw-golf","name":"Takt","class":"kompakt","price":30000,"fuel":"benzin"},{"id":"vw-id3","name":"Takt E","class":"kompakt","price":33000,"fuel":"elektro"},{"id":"vw-tiguan","name":"Dachs","class":"suv","price":38000,"fuel":"benzin"},{"id":"vw-passat","name":"Marsch Kombi","class":"mittel","price":42000,"fuel":"diesel"},{"id":"vw-id-buzz","name":"Kastell E","class":"van","price":60000,"fuel":"elektro"}]
   },
-  {"id":"audi","name":"Audi","origin":"DE","logo":null,"models":[{"id":"audi-a3","name":"A3 Sportback","class":"kompakt","price":35000,"fuel":"benzin"},{"id":"audi-a5","name":"A5 Avant","class":"mittel","price":47000,"fuel":"diesel"},{"id":"audi-q5","name":"Q5","class":"suv","price":55000,"fuel":"hybrid"},{"id":"audi-a6-etron","name":"A6 e-tron","class":"ober","price":70000,"fuel":"elektro"},{"id":"audi-rs6","name":"RS 6 Avant","class":"sport","price":130000,"fuel":"benzin"}]},
+  {"id":"audi","name":"Falkner","origin":"DE","logo":null,"models":[{"id":"audi-a3","name":"F20","class":"kompakt","price":35000,"fuel":"benzin"},{"id":"audi-a5","name":"F40","class":"mittel","price":47000,"fuel":"diesel"},{"id":"audi-q5","name":"Terra","class":"suv","price":55000,"fuel":"hybrid"},{"id":"audi-a6-etron","name":"F60 E","class":"ober","price":70000,"fuel":"elektro"},{"id":"audi-rs6","name":"Sturm 60","class":"sport","price":130000,"fuel":"benzin"}]},
   {
    "id": "bmw",
-   "name": "BMW",
+   "name": "Bavora",
    "origin": "DE",
    "logo": null,
-   "models": [{"id":"bmw-1er","name":"1er","class":"kompakt","price":33000,"fuel":"benzin"},{"id":"bmw-3er","name":"3er Limousine","class":"mittel","price":46000,"fuel":"benzin"},{"id":"bmw-i4","name":"i4","class":"mittel","price":57000,"fuel":"elektro"},{"id":"bmw-5er","name":"5er","class":"ober","price":60000,"fuel":"diesel"},{"id":"bmw-x5","name":"X5","class":"suv","price":85000,"fuel":"hybrid"},{"id":"bmw-m4","name":"M4 Coupé","class":"sport","price":95000,"fuel":"benzin"}]
+   "models": [{"id":"bmw-1er","name":"Eins","class":"kompakt","price":33000,"fuel":"benzin"},{"id":"bmw-3er","name":"Drei","class":"mittel","price":46000,"fuel":"benzin"},{"id":"bmw-i4","name":"Drei E","class":"mittel","price":57000,"fuel":"elektro"},{"id":"bmw-5er","name":"Fünf","class":"ober","price":60000,"fuel":"diesel"},{"id":"bmw-x5","name":"Gipfel","class":"suv","price":85000,"fuel":"hybrid"},{"id":"bmw-m4","name":"Drei Furor","class":"sport","price":95000,"fuel":"benzin"}]
   },
   {
    "id": "mercedes",
-   "name": "Mercedes-Benz",
+   "name": "Hohenfels",
    "origin": "DE",
    "logo": null,
    "models": [
-    {"id":"mercedes-a-klasse","name":"A-Klasse","class":"kompakt","price":36000,"fuel":"benzin"},
-    {"id":"mercedes-c-klasse","name":"C-Klasse","class":"mittel","price":49000,"fuel":"hybrid"},
-    {"id":"mercedes-e-klasse","name":"E-Klasse","class":"ober","price":62000,"fuel":"diesel"},
-    {"id":"mercedes-eqe","name":"EQE","class":"ober","price":70000,"fuel":"elektro"},
-    {"id":"mercedes-s-klasse","name":"S-Klasse","class":"luxus","price":120000,"fuel":"hybrid"},
-    {"id":"mercedes-g-klasse","name":"G-Klasse","class":"luxus","price":150000,"fuel":"benzin"}
+    {"id":"mercedes-a-klasse","name":"Alma","class":"kompakt","price":36000,"fuel":"benzin"},
+    {"id":"mercedes-c-klasse","name":"Clara","class":"mittel","price":49000,"fuel":"hybrid"},
+    {"id":"mercedes-e-klasse","name":"Elsa","class":"ober","price":62000,"fuel":"diesel"},
+    {"id":"mercedes-eqe","name":"Elsa E","class":"ober","price":70000,"fuel":"elektro"},
+    {"id":"mercedes-s-klasse","name":"Senator","class":"luxus","price":120000,"fuel":"hybrid"},
+    {"id":"mercedes-g-klasse","name":"Gebirge","class":"luxus","price":150000,"fuel":"benzin"}
    ]
   },
-  {"id":"porsche","name":"Porsche","origin":"DE","logo":null,"models":[{"id":"porsche-macan","name":"Macan Electric","class":"suv","price":80000,"fuel":"elektro"},{"id":"porsche-cayenne","name":"Cayenne","class":"suv","price":95000,"fuel":"hybrid"},{"id":"porsche-taycan","name":"Taycan","class":"sport","price":105000,"fuel":"elektro"},{"id":"porsche-911","name":"911 Carrera","class":"sport","price":125000,"fuel":"benzin"}]},
-  {"id":"opel","name":"Opel","origin":"DE","logo":null,"models":[{"id":"opel-corsa","name":"Corsa","class":"klein","price":21000,"fuel":"benzin"},{"id":"opel-astra","name":"Astra","class":"kompakt","price":28000,"fuel":"benzin"},{"id":"opel-mokka","name":"Mokka","class":"suv","price":27000,"fuel":"benzin"}]},
-  {"id":"ford","name":"Ford","origin":"US","logo":null,"models":[{"id":"ford-puma","name":"Puma","class":"klein","price":28000,"fuel":"hybrid"},{"id":"ford-kuga","name":"Kuga","class":"suv","price":36000,"fuel":"hybrid"},{"id":"ford-mustang","name":"Mustang","class":"sport","price":60000,"fuel":"benzin"},{"id":"ford-f150","name":"F-150","class":"pickup","price":55000,"fuel":"benzin","markets":["US"]}]},
-  {"id":"toyota","name":"Toyota","origin":"JP","logo":null,"models":[{"id":"toyota-yaris","name":"Yaris","class":"klein","price":22000,"fuel":"hybrid"},{"id":"toyota-corolla","name":"Corolla","class":"kompakt","price":32000,"fuel":"hybrid"},{"id":"toyota-rav4","name":"RAV4","class":"suv","price":40000,"fuel":"hybrid"},{"id":"toyota-land-cruiser","name":"Land Cruiser","class":"suv","price":75000,"fuel":"diesel"}]},
-  {"id":"skoda","name":"Škoda","origin":"CZ","logo":null,"models":[{"id":"skoda-fabia","name":"Fabia","class":"klein","price":19000,"fuel":"benzin"},{"id":"skoda-octavia","name":"Octavia Combi","class":"kompakt","price":30000,"fuel":"diesel"},{"id":"skoda-kodiaq","name":"Kodiaq","class":"suv","price":42000,"fuel":"benzin"},{"id":"skoda-enyaq","name":"Enyaq","class":"suv","price":45000,"fuel":"elektro"}]},
-  {"id":"seat","name":"Seat / Cupra","origin":"ES","logo":null,"models":[{"id":"seat-ibiza","name":"Ibiza","class":"klein","price":19000,"fuel":"benzin"},{"id":"seat-leon","name":"Leon","class":"kompakt","price":27000,"fuel":"benzin"},{"id":"seat-formentor","name":"Cupra Formentor","class":"suv","price":38000,"fuel":"benzin"}]},
-  {"id":"renault","name":"Renault","origin":"FR","logo":null,"models":[{"id":"renault-clio","name":"Clio","class":"klein","price":19000,"fuel":"benzin"},{"id":"renault-megane","name":"Mégane E-Tech","class":"kompakt","price":38000,"fuel":"elektro"}]},
-  {"id":"dacia","name":"Dacia","origin":"RO","logo":null,"models":[{"id":"dacia-sandero","name":"Sandero","class":"klein","price":13000,"fuel":"benzin"},{"id":"dacia-duster","name":"Duster","class":"suv","price":20000,"fuel":"benzin"},{"id":"dacia-spring","name":"Spring","class":"klein","price":17000,"fuel":"elektro"}]},
-  {"id":"peugeot","name":"Peugeot","origin":"FR","logo":null,"models":[{"id":"peugeot-208","name":"208","class":"klein","price":22000,"fuel":"benzin"},{"id":"peugeot-308","name":"308","class":"kompakt","price":30000,"fuel":"hybrid"}]},
-  {"id":"fiat","name":"Fiat","origin":"IT","logo":null,"models":[{"id":"fiat-panda","name":"Panda","class":"klein","price":16000,"fuel":"hybrid"},{"id":"fiat-500","name":"500e","class":"klein","price":30000,"fuel":"elektro"},{"id":"fiat-egea","name":"Egea","class":"kompakt","price":18000,"fuel":"benzin","markets":["TR"]}]},
-  {"id":"hyundai","name":"Hyundai","origin":"KR","logo":null,"models":[{"id":"hyundai-i10","name":"i10","class":"klein","price":16000,"fuel":"benzin"},{"id":"hyundai-i30","name":"i30","class":"kompakt","price":26000,"fuel":"benzin"},{"id":"hyundai-ioniq5","name":"IONIQ 5","class":"suv","price":45000,"fuel":"elektro"}]},
-  {"id":"kia","name":"Kia","origin":"KR","logo":null,"models":[{"id":"kia-picanto","name":"Picanto","class":"klein","price":15000,"fuel":"benzin"},{"id":"kia-ceed","name":"Ceed","class":"kompakt","price":25000,"fuel":"benzin"},{"id":"kia-ev6","name":"EV6","class":"suv","price":46000,"fuel":"elektro"}]},
-  {"id":"tesla","name":"Tesla","origin":"US","logo":null,"models":[{"id":"tesla-model3","name":"Model 3","class":"mittel","price":42000,"fuel":"elektro"},{"id":"tesla-modely","name":"Model Y","class":"suv","price":45000,"fuel":"elektro"},{"id":"tesla-models","name":"Model S","class":"ober","price":95000,"fuel":"elektro"}]},
-  {"id":"volvo","name":"Volvo","origin":"SE","logo":null,"models":[{"id":"volvo-xc40","name":"EX40","class":"suv","price":45000,"fuel":"elektro"},{"id":"volvo-xc60","name":"XC60","class":"suv","price":58000,"fuel":"hybrid"},{"id":"volvo-xc90","name":"XC90","class":"suv","price":80000,"fuel":"hybrid"}]},
-  {"id":"mini","name":"MINI","origin":"GB","logo":null,"models":[{"id":"mini-cooper","name":"Cooper","class":"klein","price":30000,"fuel":"benzin"}]},
-  {"id":"honda","name":"Honda","origin":"JP","logo":null,"models":[{"id":"honda-jazz","name":"Jazz","class":"klein","price":25000,"fuel":"hybrid"},{"id":"honda-civic","name":"Civic","class":"kompakt","price":34000,"fuel":"hybrid"}]},
-  {"id":"nissan","name":"Nissan","origin":"JP","logo":null,"models":[{"id":"nissan-micra","name":"Micra","class":"klein","price":20000,"fuel":"benzin"},{"id":"nissan-qashqai","name":"Qashqai","class":"suv","price":32000,"fuel":"hybrid"}]},
-  {"id":"byd","name":"BYD","origin":"CN","logo":null,"models":[{"id":"byd-dolphin","name":"Dolphin","class":"kompakt","price":33000,"fuel":"elektro"},{"id":"byd-seal","name":"Seal","class":"mittel","price":45000,"fuel":"elektro"}]},
-  {"id":"chevrolet","name":"Chevrolet","origin":"US","logo":null,"models":[{"id":"chevrolet-silverado","name":"Silverado","class":"pickup","price":45000,"fuel":"benzin","markets":["US"]},{"id":"chevrolet-corvette","name":"Corvette","class":"sport","price":85000,"fuel":"benzin"}]},
-  {"id":"jeep","name":"Jeep","origin":"US","logo":null,"models":[{"id":"jeep-wrangler","name":"Wrangler","class":"suv","price":60000,"fuel":"benzin"}]},
-  {"id":"togg","name":"Togg","origin":"TR","logo":null,"models":[{"id":"togg-t10x","name":"T10X","class":"suv","price":35000,"fuel":"elektro","markets":["TR"]}]},
-  {"id":"ferrari","name":"Ferrari","origin":"IT","logo":null,"models":[{"id":"ferrari-roma","name":"Roma","class":"sport","price":230000,"fuel":"benzin"},{"id":"ferrari-296","name":"296 GTB","class":"sport","price":270000,"fuel":"hybrid"}]},
-  {"id":"lamborghini","name":"Lamborghini","origin":"IT","logo":null,"models":[{"id":"lamborghini-urus","name":"Urus","class":"luxus","price":250000,"fuel":"hybrid"},{"id":"lamborghini-temerario","name":"Temerario","class":"sport","price":300000,"fuel":"hybrid"}]},
-  {"id":"bentley","name":"Bentley","origin":"GB","logo":null,"models":[{"id":"bentley-continental","name":"Continental GT","class":"luxus","price":250000,"fuel":"hybrid"}]},
-  {"id":"rolls-royce","name":"Rolls-Royce","origin":"GB","logo":null,"models":[{"id":"rolls-royce-cullinan","name":"Cullinan","class":"luxus","price":400000,"fuel":"benzin"}]}
+  {"id":"porsche","name":"Raspe","origin":"DE","logo":null,"models":[{"id":"porsche-macan","name":"Luchs E","class":"suv","price":80000,"fuel":"elektro"},{"id":"porsche-cayenne","name":"Bison","class":"suv","price":95000,"fuel":"hybrid"},{"id":"porsche-taycan","name":"Volt","class":"sport","price":105000,"fuel":"elektro"},{"id":"porsche-911","name":"77","class":"sport","price":125000,"fuel":"benzin"}]},
+  {"id":"opel","name":"Rüssing","origin":"DE","logo":null,"models":[{"id":"opel-corsa","name":"Cora","class":"klein","price":21000,"fuel":"benzin"},{"id":"opel-astra","name":"Mika","class":"kompakt","price":28000,"fuel":"benzin"},{"id":"opel-mokka","name":"Tilda","class":"suv","price":27000,"fuel":"benzin"}]},
+  {"id":"ford","name":"Harlan","origin":"US","logo":null,"models":[{"id":"ford-puma","name":"Otter","class":"klein","price":28000,"fuel":"hybrid"},{"id":"ford-kuga","name":"Kojote","class":"suv","price":36000,"fuel":"hybrid"},{"id":"ford-mustang","name":"Wildfang","class":"sport","price":60000,"fuel":"benzin"},{"id":"ford-f150","name":"H-200","class":"pickup","price":55000,"fuel":"benzin","markets":["US"]}]},
+  {"id":"toyota","name":"Tomoda","origin":"JP","logo":null,"models":[{"id":"toyota-yaris","name":"Yuki","class":"klein","price":22000,"fuel":"hybrid"},{"id":"toyota-corolla","name":"Koru","class":"kompakt","price":32000,"fuel":"hybrid"},{"id":"toyota-rav4","name":"Tanuki","class":"suv","price":40000,"fuel":"hybrid"},{"id":"toyota-land-cruiser","name":"Dune King","class":"suv","price":75000,"fuel":"diesel"}]},
+  {"id":"skoda","name":"Šárka","origin":"CZ","logo":null,"models":[{"id":"skoda-fabia","name":"Fara","class":"klein","price":19000,"fuel":"benzin"},{"id":"skoda-octavia","name":"Vltava","class":"kompakt","price":30000,"fuel":"diesel"},{"id":"skoda-kodiaq","name":"Medvěd","class":"suv","price":42000,"fuel":"benzin"},{"id":"skoda-enyaq","name":"Jiskra","class":"suv","price":45000,"fuel":"elektro"}]},
+  {"id":"seat","name":"Soleda","origin":"ES","logo":null,"models":[{"id":"seat-ibiza","name":"Isla","class":"klein","price":19000,"fuel":"benzin"},{"id":"seat-leon","name":"Lince","class":"kompakt","price":27000,"fuel":"benzin"},{"id":"seat-formentor","name":"Tormenta","class":"suv","price":38000,"fuel":"benzin"}]},
+  {"id":"renault","name":"Rivaud","origin":"FR","logo":null,"models":[{"id":"renault-clio","name":"Cléo","class":"klein","price":19000,"fuel":"benzin"},{"id":"renault-megane","name":"Mirabelle E","class":"kompakt","price":38000,"fuel":"elektro"}]},
+  {"id":"dacia","name":"Carpatia","origin":"RO","logo":null,"models":[{"id":"dacia-sandero","name":"Sandu","class":"klein","price":13000,"fuel":"benzin"},{"id":"dacia-duster","name":"Dorna","class":"suv","price":20000,"fuel":"benzin"},{"id":"dacia-spring","name":"Floare","class":"klein","price":17000,"fuel":"elektro"}]},
+  {"id":"peugeot","name":"Pélisson","origin":"FR","logo":null,"models":[{"id":"peugeot-208","name":"Puce","class":"klein","price":22000,"fuel":"benzin"},{"id":"peugeot-308","name":"Comète","class":"kompakt","price":30000,"fuel":"hybrid"}]},
+  {"id":"fiat","name":"Zampetti","origin":"IT","logo":null,"models":[{"id":"fiat-panda","name":"Orsetto","class":"klein","price":16000,"fuel":"hybrid"},{"id":"fiat-500","name":"Cicala","class":"klein","price":30000,"fuel":"elektro"},{"id":"fiat-egea","name":"Egeo","class":"kompakt","price":18000,"fuel":"benzin","markets":["TR"]}]},
+  {"id":"hyundai","name":"Daram","origin":"KR","logo":null,"models":[{"id":"hyundai-i10","name":"Byul","class":"klein","price":16000,"fuel":"benzin"},{"id":"hyundai-i30","name":"Baram","class":"kompakt","price":26000,"fuel":"benzin"},{"id":"hyundai-ioniq5","name":"Haneul","class":"suv","price":45000,"fuel":"elektro"}]},
+  {"id":"kia","name":"Sorim","origin":"KR","logo":null,"models":[{"id":"kia-picanto","name":"Kongi","class":"klein","price":15000,"fuel":"benzin"},{"id":"kia-ceed","name":"Sonu","class":"kompakt","price":25000,"fuel":"benzin"},{"id":"kia-ev6","name":"Nuri","class":"suv","price":46000,"fuel":"elektro"}]},
+  {"id":"tesla","name":"Ohmstead","origin":"US","logo":null,"models":[{"id":"tesla-model3","name":"One","class":"mittel","price":42000,"fuel":"elektro"},{"id":"tesla-modely","name":"Yonder","class":"suv","price":45000,"fuel":"elektro"},{"id":"tesla-models","name":"Sovereign","class":"ober","price":95000,"fuel":"elektro"}]},
+  {"id":"volvo","name":"Nordahl","origin":"SE","logo":null,"models":[{"id":"volvo-xc40","name":"Vik","class":"suv","price":45000,"fuel":"elektro"},{"id":"volvo-xc60","name":"Fjäll","class":"suv","price":58000,"fuel":"hybrid"},{"id":"volvo-xc90","name":"Storskog","class":"suv","price":80000,"fuel":"hybrid"}]},
+  {"id":"mini","name":"Tuppence","origin":"GB","logo":null,"models":[{"id":"mini-cooper","name":"Sprout","class":"klein","price":30000,"fuel":"benzin"}]},
+  {"id":"honda","name":"Hanabi","origin":"JP","logo":null,"models":[{"id":"honda-jazz","name":"Hopp","class":"klein","price":25000,"fuel":"hybrid"},{"id":"honda-civic","name":"Kibo","class":"kompakt","price":34000,"fuel":"hybrid"}]},
+  {"id":"nissan","name":"Minase","origin":"JP","logo":null,"models":[{"id":"nissan-micra","name":"Mame","class":"klein","price":20000,"fuel":"benzin"},{"id":"nissan-qashqai","name":"Kasumi","class":"suv","price":32000,"fuel":"hybrid"}]},
+  {"id":"byd","name":"Longyun","origin":"CN","logo":null,"models":[{"id":"byd-dolphin","name":"Koi","class":"kompakt","price":33000,"fuel":"elektro"},{"id":"byd-seal","name":"Mingyue","class":"mittel","price":45000,"fuel":"elektro"}]},
+  {"id":"chevrolet","name":"Crockett","origin":"US","logo":null,"models":[{"id":"chevrolet-silverado","name":"Sawmill","class":"pickup","price":45000,"fuel":"benzin","markets":["US"]},{"id":"chevrolet-corvette","name":"Rattler","class":"sport","price":85000,"fuel":"benzin"}]},
+  {"id":"jeep","name":"Grizzard","origin":"US","logo":null,"models":[{"id":"jeep-wrangler","name":"Trailhead","class":"suv","price":60000,"fuel":"benzin"}]},
+  {"id":"togg","name":"Anka","origin":"TR","logo":null,"models":[{"id":"togg-t10x","name":"Bozkır","class":"suv","price":35000,"fuel":"elektro","markets":["TR"]}]},
+  {"id":"ferrari","name":"Scarlatti","origin":"IT","logo":null,"models":[{"id":"ferrari-roma","name":"Toccata","class":"sport","price":230000,"fuel":"benzin"},{"id":"ferrari-296","name":"Presto","class":"sport","price":270000,"fuel":"hybrid"}]},
+  {"id":"lamborghini","name":"Bombardini","origin":"IT","logo":null,"models":[{"id":"lamborghini-urus","name":"Ursone","class":"luxus","price":250000,"fuel":"hybrid"},{"id":"lamborghini-temerario","name":"Furioso","class":"sport","price":300000,"fuel":"hybrid"}]},
+  {"id":"bentley","name":"Wexcombe","origin":"GB","logo":null,"models":[{"id":"bentley-continental","name":"Regent","class":"luxus","price":250000,"fuel":"hybrid"}]},
+  {"id":"rolls-royce","name":"Harrington-Pryce","origin":"GB","logo":null,"models":[{"id":"rolls-royce-cullinan","name":"Obsidian","class":"luxus","price":400000,"fuel":"benzin"}]}
  ]
 }

@@ -37,7 +37,7 @@
   {"id":"brotzeit","name":"Brotzeit AG","emoji":"🥨","kind":"stock","sector":"Lebensmittel","mean":0.035,"beta":0.5,"idio":0.15,"buyFee":0.01,"desc":"Backwaren in jedem Supermarkt. Langweilig, aber stabil."},
   {"id":"quantenwerk","name":"Quantenwerk","emoji":"🧮","kind":"stock","sector":"Technik","mean":0.06,"beta":1.6,"idio":0.5,"buyFee":0.01,"desc":"Baut Quantencomputer. Entweder die Zukunft oder ein teurer Traum."},
   {"id":"hafenbank","name":"Hafenstadt Bank","emoji":"⚓","kind":"stock","sector":"Banken","mean":0.035,"beta":1.5,"idio":0.25,"buyFee":0.01,"desc":"Verdient gut in guten Zeiten, leidet in Krisen doppelt."},
-  {"id":"krypto","name":"Bytecoin","emoji":"🪙","kind":"crypto","mean":0.02,"beta":1.8,"idio":0.6,"buyFee":0.015,"desc":"Die bekannteste Kryptowährung im Spiel. Wilde Ausschläge in beide Richtungen."},
+  {"id":"krypto","name":"Murmelcoin","emoji":"🪙","kind":"crypto","mean":0.02,"beta":1.8,"idio":0.6,"buyFee":0.015,"desc":"Die bekannteste Kryptowährung im Spiel. Wilde Ausschläge in beide Richtungen."},
   {"id":"memecoin","name":"Froschmünze","emoji":"🐸","kind":"crypto","mean":-0.25,"beta":2.2,"idio":0.9,"buyFee":0.03,"desc":"Ein Internet-Witz als Coin. Meist wertlos, selten absurd viel wert."}
  ],
  "mortgage": {"downPayment":0.2,"rate":0.037,"years":25}

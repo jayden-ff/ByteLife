@@ -12,7 +12,7 @@
 - `market.ts` Börse mit fünf Phasen: Rendite = `mean + beta · (Markt − Schnitt) + idio · Zufall`. `investing.ts` bündelt den Jahreslauf, `prompts.ts` stellt Geldfragen, `history.ts` liefert Graphen.
 - `business*.ts` eigene Firma, siehe unten. `survivalChance` und `forecast` rechnen mit denselben Regeln wie das Spiel. `branch.ts` Branchenerfahrung.
 - `housing.ts` und `housing.json`: Die passende Wohnung steckt im Grundbedarf, nur Abweichung kostet. Neue Mietstufen, Renovierungen und Schäden nur als JSON. `vermieter.ts`, `tenants.ts` und `landlord.json`: Mieter (Texte geschlechtsneutral). `relocation.ts`: Umzug, Ortswechsel immer über `applyMove`.
-- `cars.ts` mit Modellen aus `world/cars.json`. `casino.ts` Glücksspiel.
+- `cars.ts` mit Modellen aus `world/cars.json`. Automarken, Firmen und Produkte im Spiel sind immer erfunden, nie echte Namen. `refreshNames` frischt gespeicherte Namen beim Laden auf. `casino.ts` Glücksspiel.
 - `advisors.ts` und `advisors.json`: sieben Berater in drei Stufen, `advisorTier(state, id)`, Flags `berater_<id>`, `registerCostFactor` für Rabatte. Anheuern zieht absichtlich keinen Zufall.
 
 ## Eigene Firma

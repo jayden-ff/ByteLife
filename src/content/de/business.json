@@ -146,7 +146,7 @@
   {"id":"restaurant","names":["Goldener Löffel","Trattoria Turbo","Schnitzelpalast","La Cuisine Kaputt","Fischers Fritze"]},
   {"id":"agentur","names":["Pixelpiraten","Büro Lautstark","Klick & Glanz","Agentur Müller-Schmidt-Meier","Hashtag Heinz"]},
   {"id":"handwerk","names":["Röhrich & Söhne","Hammer Harald","Meister Flink","Die Schraubzwinge","Bohrmann Bau"]},
-  {"id":"fitness","names":["Eisenhölle","Fit4Fun Palast","Muckibude Manni","PureSweat","Studio Schwerelos"]},
+  {"id":"fitness","names":["Eisenhölle","Fitpalast Furioso","Muckibude Manni","PureSweat","Studio Schwerelos"]},
   {"id":"pflege","names":["Herzlich Daheim","Pflegestern","Sanfte Hände","Team Morgenrot","Curandis"]},
   {"id":"kanzlei","names":["Recht & Billig","Dr. Paragraf","Winkel Advokaten","Kanzlei Donnerkeil","Streit & Partner"]},
   {"id":"bau","names":["Betonköpfe","Hochbau Hartmann","Kran & Co","Schnellbau Schulze","Fundament Fred"]},
@@ -157,7 +157,7 @@
   {"id":"makler","names":["Schlüsselfertig","Immo Imperator","Haus & Hai","Wohntraum Wagner","Quadratmeter Quentin"]},
   {"id":"modelabel","names":["Fadenscheinig","Zwirn & Zorn","Kragenweite","Stoffwechsel","Naht am Limit"]},
   {"id":"software","names":["Nullpointer","Bugfabrik","Cloudkuckucksheim","Systemhaus Sorglos","Stackwerk"]},
-  {"id":"startup","names":["Disruptly","Zappo","Uno Horn","Moonshotz","Pivotal"]}
+  {"id":"startup","names":["Disruptly","Zappelino","Uno Horn","Moonshotz","Pivotal"]}
  ],
  "rounds": [
   {"id":"angel","name":"Business Angel","emoji":"😇","share":0.15,"maxValuation":4000000,"minQuality":40,"base":0.55,"who":["Erika Sonnleitner","Dr. Bernd Haller","Sabine Okafor","Kemal Arslan","Ines Brückner"]},

@@ -159,7 +159,7 @@
     {"label":"Zum Mittagessen einladen","outcomes":[{"chance":3,"text":"Ihr versteht euch auf Anhieb.","effects":{"subjectRole":"kollege","bond":15}},{"text":"Höflich, aber ihr werdet nicht warm.","effects":{"subjectRole":"kollege"}}]},
     {"label":"Erst mal abwarten","outcomes":[{"text":"Ihr grüßt euch auf dem Flur."}]},
     {"label":"Eine Einarbeitungs-Tour durchs Büro geben","outcomes":[{"text":"{name} findet dank dir die gute Kaffeemaschine. Ewige Dankbarkeit.","effects":{"bond":10,"subjectRole":"kollege"}}]},
-    {"label":"Einen harmlosen Streich zur Begrüßung spielen","outcomes":[{"text":"Die Tastatur ist mit Post-its beklebt. {name} lacht und rächt sich am nächsten Tag.","effects":{"bond":12,"subjectRole":"kollege","stats":{"happiness":3}}},{"text":"{name} findet das gar nicht lustig und beschwert sich.","effects":{"bond":-10,"jobPerformance":-2}}]}
+    {"label":"Einen harmlosen Streich zur Begrüßung spielen","outcomes":[{"text":"Die Tastatur ist mit Haftnotizen beklebt. {name} lacht und rächt sich am nächsten Tag.","effects":{"bond":12,"subjectRole":"kollege","stats":{"happiness":3}}},{"text":"{name} findet das gar nicht lustig und beschwert sich.","effects":{"bond":-10,"jobPerformance":-2}}]}
    ]
   },
   {

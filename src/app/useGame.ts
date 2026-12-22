@@ -5,6 +5,7 @@ import { catalog, lifeContent } from '../content';
 import {
   applyToUniversity,
   migrateState,
+  refreshNames,
   startEducation,
   type CharacterOptions,
   answerScene,
@@ -30,7 +31,7 @@ function loadMigrated(): GameState | null {
   const saved = loadGame();
   try {
     if (!saved) return null;
-    const s = migrateState(saved);
+    const s = refreshNames(migrateState(saved), lifeContent);
     // Ältere Spielstände: Erfolge, die schon zutreffen, gleich nachtragen.
     trackAchievements(s, lifeContent);
     return s;
@@ -184,7 +185,7 @@ export function useGame() {
       if (!result.ok) return result;
       try {
         // Erst komplett validieren und migrieren, dann den alten Stand ersetzen.
-        const s = migrateState(result.state);
+        const s = refreshNames(migrateState(result.state), lifeContent);
         trackAchievements(s, lifeContent);
         commitImport(s);
         setNotice(null);

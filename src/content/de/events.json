@@ -302,7 +302,7 @@
     {"label":"Hingehen","outcomes":[{"chance":0.85,"text":"Alles in Ordnung. Beruhigend.","effects":{"stats":{"health":3,"happiness":2}}},{"chance":0.15,"text":"Man findet etwas früh genug und behandelt es erfolgreich.","effects":{"stats":{"health":6}}}]},
     {"label":"Keine Zeit","outcomes":[{"chance":0.8,"text":"Nichts passiert. Diesmal.","effects":{}},{"chance":0.2,"text":"Ein Jahr später machen dir Beschwerden zu schaffen.","effects":{"stats":{"health":-10}}}]},
     {"label":"Gleich den großen Check-up mit Blutbild","outcomes":[{"chance":2,"text":"Alles bestens. Du bekommst sogar ein Lob für deine Werte.","effects":{"moneyLocal":-120,"stats":{"health":4,"happiness":2}}},{"text":"Ein Wert ist auffällig. Früh erkannt, gut behandelbar.","effects":{"moneyLocal":-120,"stats":{"health":2}}}]},
-    {"label":"Erst googeln, dann entscheiden","outcomes":[{"text":"Laut Internet hast du zwölf seltene Krankheiten. Du gehst doch hin. Alles gut.","effects":{"stats":{"happiness":-2}}}]}
+    {"label":"Erst nachlesen, dann entscheiden","outcomes":[{"text":"Laut Internet hast du zwölf seltene Krankheiten. Du gehst doch hin. Alles gut.","effects":{"stats":{"happiness":-2}}}]}
    ]
   },
   {

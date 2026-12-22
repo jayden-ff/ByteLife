@@ -145,7 +145,7 @@
    "id": "us_prom",
    "title": "Prom",
    "emoji": "🕺",
-   "text": "Der große Abschlussball. Alle fragen einander mit Plakaten, Luftballons und Blaskapellen. Du hast einen Edding und zwei Wochen Zeit.",
+   "text": "Der große Abschlussball. Alle fragen einander mit Plakaten, Luftballons und Blaskapellen. Du hast einen Filzstift und zwei Wochen Zeit.",
    "conditions": {"minAge":16,"maxAge":18,"inSchool":true,"country":["US"]},
    "weight": 10,
    "once": true,
@@ -194,7 +194,7 @@
    "choices": [
     {"label":"Selbstbewusst „26“ rufen","outcomes":[{"chance":1,"text":"Der Quizmaster schaut auf seinen Zettel, dann auf dich. „Ich nehme es.“","effects":{"moneyLocal":30,"stats":{"happiness":7}}},{"chance":1,"text":"Falsch. Das Team „Quizteama Aguilera“ gewinnt schon wieder.","effects":{"stats":{"happiness":-1}}}]},
     {"label":"Die Frage anfechten","outcomes":[{"text":"Du hältst einen Vortrag über Zebraarten. Es gibt eine Abstimmung, zwei Lager und ein Unentschieden.","effects":{"stats":{"happiness":3,"smarts":2}}}]},
-    {"label":"Unter dem Tisch googeln","outcomes":[{"chance":1,"text":"Ihr gewinnt. Der Fleischpreis schmeckt nach Schuld.","effects":{"moneyLocal":30,"stats":{"happiness":1}}},{"chance":1,"text":"Erwischt. Dein Foto hängt jetzt neben der Dartscheibe.","effects":{"stats":{"happiness":-5}}}]}
+    {"label":"Unter dem Tisch im Netz suchen","outcomes":[{"chance":1,"text":"Ihr gewinnt. Der Fleischpreis schmeckt nach Schuld.","effects":{"moneyLocal":30,"stats":{"happiness":1}}},{"chance":1,"text":"Erwischt. Dein Foto hängt jetzt neben der Dartscheibe.","effects":{"stats":{"happiness":-5}}}]}
    ]
   },
   {

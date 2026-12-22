@@ -132,7 +132,7 @@
      "group": "sector",
      "text": "„Kurze Kopfrechenaufgabe: Wie viel sind 15 % von 240?“",
      "when": {"sectors":["finanzen","beratung","handel"]},
-     "choices": [{"label":"„36.“ Blitzschnell.","check":{"stat":"smarts","min":55},"pass":3,"fail":-2,"reply":"Richtig. In Rekordzeit.","replyFail":"Du sagst 32. Es sind 36."},{"label":"Kurz nachdenken und sauber vorrechnen","check":{"stat":"smarts","min":40},"pass":2,"fail":-1,"reply":"„Richtig. Gründlich.“","replyFail":"Du verrechnest dich bei der Zwischensumme."},{"label":"„Dafür gibt es Excel.“","score":-1,"reply":"„Und wenn Excel abstürzt?“"}]
+     "choices": [{"label":"„36.“ Blitzschnell.","check":{"stat":"smarts","min":55},"pass":3,"fail":-2,"reply":"Richtig. In Rekordzeit.","replyFail":"Du sagst 32. Es sind 36."},{"label":"Kurz nachdenken und sauber vorrechnen","check":{"stat":"smarts","min":40},"pass":2,"fail":-1,"reply":"„Richtig. Gründlich.“","replyFail":"Du verrechnest dich bei der Zwischensumme."},{"label":"„Dafür gibt es Tabellen.“","score":-1,"reply":"„Und wenn die Tabelle abstürzt?“"}]
     },
     {
      "id": "s_case",
@@ -142,7 +142,7 @@
      "choices": [
       {"label":"Strukturiert herleiten: Autos, Tankfüllungen, Orte","check":{"stat":"smarts","min":60},"pass":4,"fail":0,"reply":"Du kommst auf 14.000. Echt sind es rund 14.000. {sprecher} legt den Stift weg.","replyFail":"Du landest bei 2 Millionen. Irgendwo war ein Fehler."},
       {"label":"„Eine Million!“","score":-2,"reply":"{sprecher} notiert etwas. Vermutlich nicht „Genie“."},
-      {"label":"„Darf ich googeln?“","score":-1,"reply":"„Nein.“"},
+      {"label":"„Darf ich das nachschlagen?“","score":-1,"reply":"„Nein.“"},
       {"label":"„Ich zähle sie gern für Sie. Bezahlung nach Stunden.“","chance":0.3,"pass":2,"fail":-2,"reply":"{sprecher} muss lachen. Frech, aber gut.","replyFail":"„Wir sind hier nicht im Comedy-Club.“"}
      ]
     },
@@ -622,7 +622,7 @@
       {"label":"Von deinem Verein und den Leuten dort erzählen","when":{"flags":["hobby_social"]},"score":2,"reply":"{sprecher} ist sichtlich angetan."},
       {"label":"Von deiner Band erzählen","when":{"flags":["hobby_musik"]},"score":2,"reply":"„Spielen Sie auch auf der Weihnachtsfeier?“"},
       {"label":"„Lesen, Sport, Freunde.“","score":1,"reply":"Solide, aber austauschbar."},
-      {"label":"„Netflix, ehrlich gesagt.“","chance":0.5,"pass":2,"fail":-1,"reply":"{sprecher} lacht. „Ich auch.“","replyFail":"„Aha.“"},
+      {"label":"„Serien, ehrlich gesagt.“","chance":0.5,"pass":2,"fail":-1,"reply":"{sprecher} lacht. „Ich auch.“","replyFail":"„Aha.“"},
       {"label":"Etwas Ausgefallenes: Imkerei","chance":0.6,"pass":3,"fail":0,"reply":"{sprecher} will alles über Bienen wissen. Gesprächsthema gefunden.","replyFail":"{sprecher} ist allergisch gegen Bienen. Thema durch."}
      ]
     },
@@ -749,7 +749,7 @@
      "text": "„Was machst du so in deiner Freizeit?“, fragt {name}.",
      "choices": [
       {"label":"Von deinem Hobby schwärmen","check":{"stat":"happiness","min":45},"pass":2,"fail":0,"reply":"Deine Begeisterung steckt an.","replyFail":"Du redest zu lange über Details."},
-      {"label":"„Netflix und Schlafen.“","score":-1,"reply":"Ehrlich. Aber nicht aufregend."},
+      {"label":"„Serien und Schlafen.“","score":-1,"reply":"Ehrlich. Aber nicht aufregend."},
       {"label":"„Ich bin Teilzeit-Astronaut.“","chance":0.4,"pass":2,"fail":-2,"reply":"{name} spielt mit: „Ich auch! Welcher Planet?“","replyFail":"„… Ernsthaft?“"},
       {"label":"Zurückfragen und Gemeinsamkeiten finden","score":3,"reply":"Ihr wollt beide mal nach Island!"}
      ]
@@ -970,7 +970,7 @@
     {
      "id": "d_juenger",
      "group": "gespraech",
-     "text": "{name} ist jünger als du und benutzt Wörter, die du googeln müsstest.",
+     "text": "{name} ist jünger als du und benutzt Wörter, die du nachschlagen müsstest.",
      "when": {"ctx":{"olderBy":{"max":-3}}},
      "choices": [{"label":"Ehrlich fragen, was das heißt","score":2,"reply":"{name} erklärt lachend. Ihr habt Spaß dabei."},{"label":"Die Wörter einfach selbst benutzen","chance":0.5,"pass":2,"fail":-1,"reply":"Falsch benutzt. {name} weint vor Lachen. Fast schon gut.","replyFail":"„Bitte sag das nie wieder.“"},{"label":"Über „die Jugend von heute“ reden","score":-3,"reply":"Schlechte Idee."}]
     },
@@ -1471,7 +1471,7 @@
      "when": {"minAge":16},
      "choices": [{"label":"Mitmachen","chance":0.6,"pass":3,"fail":-1,"reply":"Du gewinnst zwei Runden in Folge.","replyFail":"Du verlierst jede Runde.","ctx":{"hangover":3},"ctxFail":{"hangover":4}},{"label":"Mitmachen, aber mit Wasser","score":1,"reply":"Klug. Und niemand merkt es."},{"label":"Schiedsrichter spielen","score":2,"reply":"Du bist streng, aber gerecht. Alle mögen dich.","ctx":{"friend":1}},{"label":"Lieber Chips essen","reply":"Die Chipsschüssel gehört jetzt dir."}]
     },
-    {"id":"p_mentos","group":"mitte","text":"Jemand hat eine Flasche Cola und eine Packung Mentos dabei.","when":{"maxAge":17},"choices":[{"label":"Das Experiment starten","chance":0.7,"pass":3,"fail":-1,"reply":"Eine Fontäne bis zur Decke. Alle jubeln.","replyFail":"Die Fontäne trifft die Eltern des Gastgebers."},{"label":"Abstand halten und filmen","score":1,"reply":"Dein Video bekommt 200 Likes."},{"label":"Die Mentos einfach essen","reply":"Pragmatisch."}]},
+    {"id":"p_mentos","group":"mitte","text":"Jemand hat eine Flasche Cola und eine Packung Kaudragees dabei.","when":{"maxAge":17},"choices":[{"label":"Das Experiment starten","chance":0.7,"pass":3,"fail":-1,"reply":"Eine Fontäne bis zur Decke. Alle jubeln.","replyFail":"Die Fontäne trifft die Eltern des Gastgebers."},{"label":"Abstand halten und filmen","score":1,"reply":"Dein Video bekommt 200 Likes."},{"label":"Die Kaudragees einfach essen","reply":"Pragmatisch."}]},
     {
      "id": "p_karaoke",
      "group": "mitte",
@@ -1652,8 +1652,8 @@
      "id": "p_produkt_it",
      "group": "produkt",
      "when": {"sectors":["it"]},
-     "text": "„Was hält Google davon ab, das nächste Woche nachzubauen?“",
-     "choices": [{"label":"Unser Vorsprung bei Daten und Kundschaft","check":{"stat":"smarts","min":60},"pass":3,"fail":-1,"reply":"„Netzwerkeffekte. Das gefällt mir.“","replyFail":"„Das klingt dünn.“"},{"label":"„Dann verkaufen wir an Google.“","chance":0.5,"pass":2,"fail":-2,"reply":"{sprecher} lacht. „Ehrlich, das mag ich.“","replyFail":"„Das ist kein Geschäftsmodell.“"},{"label":"„Die sind viel zu langsam.“","score":0,"reply":"„Hm. Vielleicht.“"}]
+     "text": "„Was hält einen Techkonzern davon ab, das nächste Woche nachzubauen?“",
+     "choices": [{"label":"Unser Vorsprung bei Daten und Kundschaft","check":{"stat":"smarts","min":60},"pass":3,"fail":-1,"reply":"„Netzwerkeffekte. Das gefällt mir.“","replyFail":"„Das klingt dünn.“"},{"label":"„Dann verkaufen wir an einen Techkonzern.“","chance":0.5,"pass":2,"fail":-2,"reply":"{sprecher} lacht. „Ehrlich, das mag ich.“","replyFail":"„Das ist kein Geschäftsmodell.“"},{"label":"„Die sind viel zu langsam.“","score":0,"reply":"„Hm. Vielleicht.“"}]
     },
     {"id":"p_markt","group":"markt","text":"„Wie groß kann {firma} überhaupt werden?“","choices":[{"label":"Sauber gerechnete Marktgröße zeigen","check":{"stat":"smarts","min":50},"pass":3,"fail":0,"reply":"„Endlich jemand, der rechnen kann.“","replyFail":"Ein Rechenfehler auf der Folie. Peinlich."},{"label":"„Riesig! Jeder Mensch braucht das.“","score":-1,"reply":"„Jeder Mensch? Wirklich?“"},{"label":"Erst eine Stadt, dann das Land, dann Europa","score":2,"reply":"„Ein klarer Plan.“"}]},
     {

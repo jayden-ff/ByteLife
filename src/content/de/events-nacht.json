@@ -206,7 +206,7 @@
   },
   {
    "id": "nacht_freudenparty",
-   "title": "Tupperparty, aber anders",
+   "title": "Dosenparty, aber anders",
    "text": "Deine Nachbarin lädt zu einer Verkaufsparty. Auf dem Couchtisch liegen keine Dosen. „Der hier“, sagt sie stolz, „hat WLAN.“",
    "emoji": "🎁",
    "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},

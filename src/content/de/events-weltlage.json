@@ -142,7 +142,7 @@
     {"label":"Lernen, wie man damit arbeitet","conditions":{"hasJob":true},"outcomes":[{"chance":1,"text":"Nach einem Monat erledigst du in einer Stunde, was früher einen Tag dauerte. Du sagst es niemandem.","effects":{"jobPerformance":9,"stats":{"smarts":4}}},{"chance":1,"text":"Du hast gelernt, wie man das Programm lobt. Es hilft wirklich.","effects":{"jobPerformance":4,"stats":{"smarts":2,"happiness":2}}}]},
     {"label":"Etwas mit den Händen lernen","outcomes":[{"chance":1,"text":"Du baust ein Regal. Kein Programm der Welt hätte es so schief hinbekommen.","effects":{"moneyLocal":-80,"stats":{"happiness":5,"smarts":1}}}]},
     {"label":"Die Hausaufgaben von der KI machen lassen","conditions":{"inSchool":true},"outcomes":[{"chance":1,"text":"Eine Eins. Dein Aufsatz handelt leider von deiner Zeit als Rentner.","effects":{"grades":-3,"stats":{"happiness":3,"smarts":-2}}},{"chance":1,"text":"Du lässt dir alles erklären, bis du es selbst kannst. Hoppla, gelernt.","effects":{"grades":5,"stats":{"smarts":3}}}]},
-    {"label":"Das geht vorbei, wie Tamagotchis","outcomes":[{"chance":1,"text":"Es geht nicht vorbei. Aber du hattest ein ruhiges Jahr.","effects":{"jobPerformance":-3,"stats":{"happiness":3}}}]}
+    {"label":"Das geht vorbei, wie digitale Haustiere","outcomes":[{"chance":1,"text":"Es geht nicht vorbei. Aber du hattest ein ruhiges Jahr.","effects":{"jobPerformance":-3,"stats":{"happiness":3}}}]}
    ]
   },
   {

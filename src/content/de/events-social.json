@@ -432,7 +432,7 @@
    "conditions": {"minAge":8},
    "cooldown": 15,
    "choices": [
-    {"label":"Kerzen und Brettspiele mit den Nachbarn","outcomes":[{"text":"Ihr lernt euch endlich kennen. Monopoly bis Mitternacht.","effects":{"stats":{"happiness":6},"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,20]}}}]},
+    {"label":"Kerzen und Brettspiele mit den Nachbarn","outcomes":[{"text":"Ihr lernt euch endlich kennen. Brettspiele bis Mitternacht.","effects":{"stats":{"happiness":6},"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,20]}}}]},
     {"label":"Den Kühlschrank leer grillen","outcomes":[{"text":"Das beste Grillfest des Jahres, mitten im Winter.","effects":{"stats":{"happiness":5}}}]},
     {"label":"Ins Hotel","conditions":{"minAge":18},"outcomes":[{"text":"Warm, aber teuer.","effects":{"moneyLocal":-200,"stats":{"happiness":1}}}]},
     {"label":"Ein Buch lesen, ganz analog","outcomes":[{"text":"Du hast es endlich durchgelesen.","effects":{"stats":{"smarts":2,"happiness":2}}}]}
