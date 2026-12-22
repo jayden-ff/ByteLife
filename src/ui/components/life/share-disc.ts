@@ -1,5 +1,6 @@
 /* Lebensscheibe als Bild teilen. */
 import { APP_NAME, APP_SLUG } from '../../../app/brand';
+import { shareFile } from '../../../app/native';
 import { tr } from '../../../i18n';
 import { NIGHT } from '../../theme';
 import { drawDisc, type Ring } from './Disc';
@@ -27,20 +28,6 @@ export async function shareDisc(rings: Ring[], name: string, line: string): Prom
   const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
   if (!blob) return tr`Das Bild ließ sich nicht erstellen.`;
   const file = new File([blob], `${APP_SLUG}-scheibe.png`, { type: 'image/png' });
-  if (navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file] });
-      return null;
-    } catch (err) {
-      // Abgebrochen ist kein Fehler; alles andere fällt auf den Download zurück.
-      if (err instanceof DOMException && err.name === 'AbortError') return null;
-    }
-  }
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = file.name;
-  a.click();
-  URL.revokeObjectURL(url);
+  if (!(await shareFile(file))) return null;
   return tr`Bild gespeichert.`;
 }

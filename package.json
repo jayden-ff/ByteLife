@@ -17,15 +17,24 @@
     "typecheck": "tsc --noEmit",
     "sim": "LANGSAM=1 SIM=1 vitest run src/sim/report.test.ts",
     "i18n": "node src/i18n/extract.ts",
-    "symbole": "node src/ui/symbols/check.ts"
+    "symbole": "node src/ui/symbols/check.ts",
+    "app": "npm run build && npx -y node@24 node_modules/@capacitor/cli/bin/capacitor sync"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/share": "^9.0.3",
     "@fontsource-variable/anybody": "^5.3.1",
     "@fontsource-variable/gabarito": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
