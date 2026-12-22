@@ -69,7 +69,7 @@ describe('Königshaus', () => {
     s.character.age = 28;
     const p = addPerson(s, lifeContent, new Rng(1), { role: 'partner', age: 28 });
     s.subjectId = p.id;
-    catalog.effectHandlers.krone(s, { adel: true }, new Rng(2), {} as never);
+    catalog.effectHandlers.krone(s, { adel: true }, new Rng(2));
     expect(kroneRank(s)).toBe('verlobt');
     p.role = 'ehepartner';
     expect(kroneRank(s)).toBe('angeheiratet');
@@ -97,7 +97,7 @@ describe('Königshaus', () => {
 
   it('Umsturz führt ins Exil, die Rückkehr wieder auf den Thron', () => {
     const s = crowned();
-    const fx = (v: unknown) => catalog.effectHandlers.krone(s, v, new Rng(2), {} as never);
+    const fx = (v: unknown) => catalog.effectHandlers.krone(s, v, new Rng(2));
     fx({ sturz: true });
     expect(kroneRank(s)).toBe('exil');
     fx({ thron: true });

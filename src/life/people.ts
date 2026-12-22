@@ -1,7 +1,7 @@
 import { clampStat, deathChance, type GameState, type Rng } from '../core';
 import { canWork, jobDef, makeJobOffer, type JobOfferData } from './career';
 import { openScene } from './scenes';
-import { advisorTier, book, registerContactBonus, registerHouseholdCost, textWords, travelBlock } from './hooks';
+import { advisorTier, book, classSubject, registerContactBonus, registerHouseholdCost, schoolFriend, textWords, travelBlock } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
@@ -58,6 +58,8 @@ export interface Person {
   custody?: import('./familie').Custody;
   /** Eigenes Vermögen, das beim Tod vererbt wird (z. B. Erbteil des verwitweten Elternteils). Ersetzt die Schätzung nach Familienwohlstand. */
   estate?: number;
+  /** Aus der eigenen Schulklasse (klasse.ts): Typ, Platz in der Geschichte, weggezogen. */
+  schule?: import('./klasse').SchoolTie;
 }
 
 export interface PeopleData {
@@ -88,7 +90,15 @@ export function personAge(state: GameState, p: Person): number {
 }
 
 export function personById(state: GameState, id: string | null | undefined): Person | undefined {
-  return id ? people(state).list.find((p) => p.id === id) : undefined;
+  return id ? people(state).list.find((p) => p.id === id) ?? life(state).klasse?.list.find((p) => p.id === id) : undefined;
+}
+
+/** Wer nur aus der Klasse bekannt ist, wandert in den eigenen Bekanntenkreis (Freundschaft, Beziehung). */
+export function joinCircle(state: GameState, p: Person) {
+  const k = life(state).klasse;
+  if (!k?.list.includes(p)) return;
+  k.list = k.list.filter((x) => x !== p);
+  people(state).list.push(p);
 }
 
 export function living(state: GameState, ...roles: Role[]): Person[] {
@@ -123,6 +133,7 @@ interface NewPerson {
 export function takenFirstNames(state: GameState): Set<string> {
   const taken = new Set<string>([state.character.firstName]);
   for (const p of people(state).list) taken.add(p.firstName);
+  for (const p of life(state).klasse?.list ?? []) taken.add(p.firstName);
   return taken;
 }
 
@@ -250,7 +261,7 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
     const target = !!study && study.prestige >= TARGET_PRESTIGE;
     const sector = study?.field ? fieldSector(content, study.field) : undefined;
     if (inSchool && age >= 6 && rng.chance(target ? 0.6 : 0.35)) {
-      const f = addPerson(state, content, rng, {
+      const f = (study ? undefined : schoolFriend(state, rng)) ?? addPerson(state, content, rng, {
         role: 'freund',
         ageRange: [age - 1, age + 1],
         origin: study ? 'studium' : 'schule',
@@ -388,6 +399,8 @@ export interface SubjectSpec {
   maxAge?: number;
   ageRange?: [number, number];
   gender?: Gender | 'partner';
+  /** Jemand aus der eigenen Schulklasse (klasse.ts): "rivale", "schwarm", "lehrer", "schueler" oder ein Typ. Mit "new" als Ersatz. */
+  klasse?: string | string[];
 }
 
 /** Wählt die Person eines Ereignisses. Spezifikation als Rolle ("partner") oder Objekt (SubjectSpec). */
@@ -395,6 +408,10 @@ export function makeSubjectResolver(content: LifeContent) {
   return (state: GameState, raw: unknown, rng: Rng): string | null => {
     const spec: SubjectSpec = typeof raw === 'string' ? { role: raw as Role } : (raw as SubjectSpec);
     const age = state.character.age;
+    if (spec.klasse) {
+      const found = classSubject(state, spec, rng);
+      if (found || !spec.new) return found ?? null;
+    }
     if (spec.new) {
       const l = life(state);
       const origin = spec.origin === 'job' && l.job ? `job:${l.job.id}` : spec.origin;
@@ -440,6 +457,10 @@ const ROLE_WORD_EN: Record<Role, [f: string, m: string]> = {
 };
 const ROLE_WORD = getLocale() === 'en' ? ROLE_WORD_EN : ROLE_WORD_DE;
 
+const SCHOOL_WORD: Record<string, [f: string, m: string]> = getLocale() === 'en'
+  ? { rivale: ['your rival', 'your rival'], schwarm: ['your crush', 'your crush'], lehrer: ['your teacher', 'your teacher'], schueler: ['your classmate', 'your classmate'] }
+  : { rivale: ['deine Rivalin', 'dein Rivale'], schwarm: ['dein Schwarm', 'dein Schwarm'], lehrer: ['deine Lehrerin', 'dein Lehrer'], schueler: ['deine Mitschülerin', 'dein Mitschüler'] };
+
 /** Rolle als Wort für die Personenliste, z. B. "Ehefrau" oder "Kollege". */
 export function roleLabel(p: Pick<Person, 'role' | 'gender'>): string {
   if (p.role === 'mutter' || p.role === 'vater' || p.role === 'ex') return ROLE_LABEL[p.role];
@@ -466,7 +487,7 @@ export function formatLifeText(state: GameState, text: string): string {
   const l = life(state);
   const f = p?.gender !== 'm';
   const en = getLocale() === 'en';
-  const role = p ? ROLE_WORD[p.role][f ? 0 : 1] : en ? 'someone' : 'jemand';
+  const role = p ? (p.schule && p.role === 'bekannt' ? SCHOOL_WORD[p.schule.platz ?? 'schueler'] : ROLE_WORD[p.role])[f ? 0 : 1] : en ? 'someone' : 'jemand';
   const map: Record<string, string> = {
     name: p?.firstName ?? tr`Jemand`,
     voll: p ? `${p.firstName} ${p.lastName}` : tr`Jemand`,
@@ -511,6 +532,8 @@ export interface Interaction {
 export interface InteractionSource {
   options: (state: GameState, p: Person) => Interaction[];
   run: (state: GameState, content: LifeContent, p: Person, action: Interaction, rng: Rng) => { success: boolean; text: string };
+  /** Für diese Personen gelten nur die Aktionen dieser Quelle (z. B. Schulklasse). */
+  only?: (state: GameState, p: Person) => boolean;
 }
 const interactionSources: InteractionSource[] = [];
 export function registerInteractions(source: InteractionSource) {
@@ -521,6 +544,8 @@ export function interactionsFor(state: GameState, p: Person): Interaction[] {
   const age = state.character.age;
   const pAge = personAge(state, p);
   if (!p.alive || pAge < 0) return [];
+  const only = interactionSources.find((x) => x.only?.(state, p));
+  if (only) return only.options(state, p);
   const list: Interaction[] = [{ id: 'zeit', label: tr`Zeit verbringen`, emoji: '☕' }];
   const l = life(state);
   const romantic = p.role === 'partner' || p.role === 'ehepartner';
@@ -756,7 +781,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
         return { success: true, text: tr`Du hast den Kontakt zu ${n} abgebrochen.` };
       }
       default: {
-        const src = interactionSources.find((x) => x.options(state, p0).some((a) => a.id === actionId));
+        const src = interactionSources.find((x) => x.only?.(state, p0)) ?? interactionSources.find((x) => x.options(state, p0).some((a) => a.id === actionId));
         if (!src) throw new Error(`Unbekannte Aktion "${actionId}".`);
         return src.run(next, content, p, action, rng);
       }

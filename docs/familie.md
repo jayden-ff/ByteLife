@@ -6,6 +6,12 @@ Aktionen aus anderen Modulen: `registerInteractions` (`untat.ts`, `nacht.ts`), m
 Nachtleben (`nacht.ts`, `nacht.json`, ab 18): Szene `nacht` einmal im Jahr, intime Aktionen mit Partner, Ex und Bekannten. Wer vergeben ist, riskiert das Flag `affaere`. Flags `wilde_nacht`, `peinlich_tattoo`.
 Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Freunde, Kinder, Hobbys, Rücklagen, Stress, Gesundheit).
 
+## Schulklasse (`klasse.ts`, `klasse.json`, `events-klasse`, `events-klassevonfrueher`)
+Ab der Einschulung acht feste Mitschüler (zwei je Clique, jeder mit Typ) und Lehrkräfte. Sie liegen in `life.klasse.list`, nicht im Bekanntenkreis; `joinCircle` holt sie bei Freundschaft oder Beziehung nach `people.list`, `Person.schule` bleibt. Der Jahreslauf besetzt Rivale (ab 8) und Schwarm (ab 12), mischt beim Schulwechsel zwei Plätze neu und gibt beim Abschluss jedem einen Beruf (`spaeter`). Schulfreunde aus `yearPeople` und `addPerson` kommen zuerst aus der Klasse.
+- Person im Ereignis: `subject: { klasse: "rivale" | "schwarm" | "lehrer" | "schueler" | "freund" | <typ> }`, auch als Liste. Mit `new` daneben gibt es Ersatz, wenn niemand passt (alte Spielstände).
+- Bedingungen: `klasse` (`true` in der Schulzeit, `"frueher"` danach), `klassenrolle`, `clique`. Effekt `klassenrolle: { clown: 1 }`, ab 3 Punkten steht der Ruf fest, nach der Schule bleibt das Flag `rolle_<id>`.
+- Alle sind minderjährig: Schwärmereien bleiben harmlos. Lehrkräfte bleiben Lehrkräfte, sie werden nie Freunde, Partner oder Ziel von `nacht.ts`.
+
 ## Rückhalt der Eltern (`elternhilfe.ts`, `events-eltern`, `world/parents.json`)
 Hängt am Glück bei der Geburt: Wohlstand (`people(state).wealth`) mal Art der Eltern (`parentStyle`: sparsam, normal, grosszuegig, leistung nach Noten, fest aus Seed und Name), dazu Land, Bindung, Geschwister im Studium. Sichtbar im Thema Menschen und bei jeder Uni in der Auswahl.
 - `pocketMoney` Taschengeld je Monat (6 bis 17, in Schule und Ausbildung bis 24), `studySupport` Anteil an den Bildungskosten (Höchstbetrag je Wohlstand, bis 27), Führerschein über `costFactor('fuehrerschein')`. Alles läuft in der Bilanz unter `eltern`.

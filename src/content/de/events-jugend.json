@@ -65,16 +65,17 @@
    "id": "jung_rand",
    "title": "Das Kind am Rand",
    "emoji": "🧢",
-   "text": "Die halbe Klasse wirft sich eine Mütze zu. In der Mitte steht das Kind, dem sie gehört. Dann landet sie bei dir.",
+   "text": "Die halbe Klasse wirft sich eine Mütze zu. In der Mitte steht {name}, ohne Mütze. Dann landet sie bei dir.",
    "conditions": {"minAge":8,"maxAge":15,"inSchool":true},
    "weight": 5,
    "once": true,
    "choices": [
-    {"label":"Weiterwerfen","outcomes":[{"text":"Alle lachen, du auch. Ein Kind lacht nicht und schaut nur dich an.","effects":{"stats":{"happiness":2},"vars":{"fies":1},"followUp":{"event":"spaet_opfer","inYears":[12,26]}}}]},
-    {"label":"Die Mütze zurückgeben","outcomes":[{"text":"Es wird sehr still. Dann sagt jemand leise Danke.","effects":{"stats":{"happiness":4},"vars":{"herz":1},"followUp":{"event":"spaet_dank","inYears":[12,26]}}}]},
-    {"label":"Die Mütze selbst aufsetzen und weitergehen","outcomes":[{"text":"Das verwirrt alle so sehr, dass die Sache vorbei ist.","effects":{"stats":{"happiness":5,"looks":1},"vars":{"wild":1,"herz":1},"followUp":{"event":"spaet_dank","inYears":[12,26]}}}]},
-    {"label":"Fallen lassen und wegsehen","outcomes":[{"text":"Du hast nichts getan. Genau das merkt sich jemand.","effects":{"stats":{"happiness":-4},"followUp":{"event":"spaet_opfer","inYears":[12,26]}}}]}
-   ]
+    {"label":"Weiterwerfen","outcomes":[{"text":"Alle lachen, du auch. Ein Kind lacht nicht und schaut nur dich an.","effects":{"stats":{"happiness":2},"vars":{"fies":1},"followUp":{"event":"spaet_opfer","inYears":[12,26],"keepSubject":true}}}]},
+    {"label":"Die Mütze zurückgeben","outcomes":[{"text":"Es wird sehr still. Dann sagt jemand leise Danke.","effects":{"stats":{"happiness":4},"vars":{"herz":1},"followUp":{"event":"spaet_dank","inYears":[12,26],"keepSubject":true}}}]},
+    {"label":"Die Mütze selbst aufsetzen und weitergehen","outcomes":[{"text":"Das verwirrt alle so sehr, dass die Sache vorbei ist.","effects":{"stats":{"happiness":5,"looks":1},"vars":{"wild":1,"herz":1},"followUp":{"event":"spaet_dank","inYears":[12,26],"keepSubject":true}}}]},
+    {"label":"Fallen lassen und wegsehen","outcomes":[{"text":"Du hast nichts getan. Genau das merkt sich jemand.","effects":{"stats":{"happiness":-4},"followUp":{"event":"spaet_opfer","inYears":[12,26],"keepSubject":true}}}]}
+   ],
+   "subject": {"klasse":"schueler","new":"bekannt","origin":"schule","ageRange":[0,0]}
   },
   {
    "id": "jung_limo",

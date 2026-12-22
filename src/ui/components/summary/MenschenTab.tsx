@@ -1,7 +1,7 @@
 /* Lebensende, Reiter Menschen: Trauerfeier, Lieben, Kinder, Familie, Freunde und Tiere. */
 import { useMemo } from 'react';
 import type { GameState } from '../../../core';
-import { funeral, life, peopleGroups, PET_KINDS, type PersonStory } from '../../../life';
+import { classLine, classmates, classRole, funeral, life, peopleGroups, PET_KINDS, type PersonStory } from '../../../life';
 import { numberLocale, tr } from '../../../i18n';
 import { List } from '../List';
 import { PersonFace } from '../PersonFace';
@@ -10,6 +10,8 @@ export function MenschenTab({ state }: { state: GameState }) {
   const g = useMemo(() => peopleGroups(state), [state]);
   const f = useMemo(() => funeral(state), [state]);
   const pets = life(state).pets ?? [];
+  const role = classRole(state);
+  const mates = classmates(state).filter((p) => p.role === 'bekannt' && (p.schule?.platz || p.bond >= 30)).map((p) => ({ p, line: classLine(state, p) }));
   return (
     <>
       <div className="funeral">
@@ -22,6 +24,7 @@ export function MenschenTab({ state }: { state: GameState }) {
       <Group title={tr`Freunde`} list={g.friends} state={state} />
       {g.lost > 0 && <p className="muted small">{g.lost === 1 ? tr`Eine weitere Bekanntschaft hat sich mit der Zeit verloren.` : tr`${g.lost} weitere Bekanntschaften haben sich mit der Zeit verloren.`}</p>}
       <Group title={tr`Familie`} list={g.family} state={state} />
+      <Group title={role ? tr`Alte Klasse, du warst: ${role.name}` : tr`Alte Klasse`} list={mates} state={state} />
       {pets.length > 0 && (
         <>
           <h3 className="summary-subtitle">{tr`Tiere`}</h3>

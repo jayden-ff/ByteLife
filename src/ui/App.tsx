@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { pendingChoices, type StatKey } from '../core';
 import { useGame, type Game } from '../app/useGame';
-import { answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, businessPrompt, choiceOdds, famePrompt, life, marketPrompt, politicsPrompt, projectPrompt, sceneView, traitForChoice } from '../life';
+import { classRoleForChoice, answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, businessPrompt, choiceOdds, famePrompt, life, marketPrompt, politicsPrompt, projectPrompt, sceneView, traitForChoice } from '../life';
 import { createTranslator, getLocale, tr } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { agendaAll } from './agenda';
@@ -158,7 +158,7 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
   const eventChoices = open?.choices.map((c) => {
     const def = game.catalog.byId.get(open.event.id)?.choices?.[c.index];
     const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
-    const trait = traitForChoice(state, def?.conditions);
+    const trait = traitForChoice(state, def?.conditions) ?? classRoleForChoice(def?.conditions);
     return { ...c, ...(odds.uncertain ? { chance: odds.good } : {}), ...(trait ? { hint: `${trait.emoji} ${trait.name}` } : {}) };
   });
 
