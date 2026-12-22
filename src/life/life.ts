@@ -24,7 +24,8 @@ import { yearDynasty } from './dynasty';
 import { yearHome } from './relocation';
 import { housing } from './housing';
 import { yearPolitics } from './politics';
-import { runYearHooks } from './hooks';
+import { extraIncome, runYearHooks } from './hooks';
+import { checkAdultEvents } from './volljaehrig';
 import { yearProjects } from './projects';
 import { migrateSport } from './sport';
 import { migrateMilitary } from './military';
@@ -58,6 +59,7 @@ function prisonFilter(state: GameState, event: GameEvent): boolean {
 
 /** Ereigniskatalog mit den Zusatzeffekten und -bedingungen der Lebensmodule. */
 export function createLifeCatalog(events: unknown, content: LifeContent): EventCatalog {
+  checkAdultEvents(events);
   return createCatalog(events, {
     effectHandlers: lifeEffectHandlers(content),
     conditionHandlers: lifeConditionHandlers(content),
@@ -218,7 +220,7 @@ function yearStart(state: GameState, content: LifeContent, rng: Rng, age: number
   // Haft, Arbeit, Rente und Geld
   yearJustice(state, content, rng, age);
   // Nebeneinkommen aus Hobbys sowie Werbeverträge und Werbegeld (fame.ts) zählen wie Lohn (versteuert, Lebensstil).
-  const gross = workYear(state, content, rng, age) + yearPolitics(state, content, rng, age) + hobbyIncome(state, content, rng, age) + fameIncome(state, content, rng, age);
+  const gross = workYear(state, content, rng, age) + yearPolitics(state, content, rng, age) + hobbyIncome(state, content, rng, age) + fameIncome(state, content, rng, age) + extraIncome(state, rng, age);
   if (!l.retired && age >= RETIREMENT_AGE) startRetirement(state);
   yearInvesting(state, content, rng, age, gross);
   yearAdvisors(state, content, rng, age);

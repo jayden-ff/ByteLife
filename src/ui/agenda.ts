@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { activeIllnesses, canRetire, currentBusiness, goalHint, hasFlag, lawCases, life, licenseOption, promotionReady, weltlage, willCost, type LifeContent } from '../life';
+import { activeIllnesses, canRetire, currentBusiness, goalHint, hasFlag, lawCases, life, licenseOption, promotionReady, samtly, samtlyVisible, weltlage, willCost, type LifeContent } from '../life';
 import { tr } from '../i18n';
 import { AREAS, type TopicId } from './areas';
 import type { ShapeId } from './symbols/shapes';
@@ -59,6 +59,10 @@ const SOURCES: Source[] = [
     const topic = w && AREAS.flatMap((a) => a.topics).find((t) => t.id === w.topic);
     if (!w || !topic || s.character.age < topic.minAge || hasFlag(s, 'inHaft')) return [];
     return [{ id: 'weltlage', shape: 'globe', text: w.short, topic: topic.id, weight: w.since === s.character.age ? 40 : 28 }];
+  },
+  (s) => {
+    const d = samtlyVisible(s) && !hasFlag(s, 'inHaft') ? samtly(s) : undefined;
+    return d && (d.shootsLeft || d.wishes.length) ? [{ id: 'samtly', shape: 'star', text: d.wishes.length ? tr`Samtly: Ein Fan hat einen Wunsch` : tr`Samtly: Deine Fans warten`, topic: 'ruhm', weight: 26 }] : [];
   },
   // Firma: Preiskampf und leere Kasse sind dringend, sonst erinnert ein Hinweis an den offenen Jahresplan.
   (s) => {

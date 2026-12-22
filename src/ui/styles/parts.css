@@ -331,6 +331,8 @@
 .meta-toast-more { font-weight: 700; }
 .settings-note { margin-top: 8px; }
 
+.samtly-odds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
 /* --- Firma --- */
 .firm-kpis { margin: 10px 0 6px; }
 .chief-time { display: flex; align-items: center; gap: 10px; font-size: 15.5px; margin: 4px 0 10px; }

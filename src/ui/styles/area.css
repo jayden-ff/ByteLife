@@ -46,6 +46,8 @@
 .job > .btn-small:last-child:active:not(:disabled) { transform: translateX(4px); }
 /* Bindung und Leistung füllen die Zeile wie ein Pegel. */
 .bond { display: block; position: static; }
+/* Direkt im Abschnitt (Ruf, Ausbruchsplan) ist der Pegel ein eigener Balken, sonst füllt er die ganze Seite. */
+.activity-section > .bond { position: relative; height: 10px; margin: 6px 0; background: var(--row); }
 .job:not(.hobby) > .job-info, .person-head > .job-info { position: static; }
 .bond > span { position: absolute; z-index: 0; inset: 0; background: color-mix(in oklab, var(--strong) 34%, var(--row)); transform-origin: left; transition: transform 460ms var(--out); pointer-events: none; }
 .person-head { position: static; }

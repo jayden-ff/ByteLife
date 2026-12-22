@@ -28,3 +28,8 @@ Flags: `soldat`, `gedient`, `veteran`, `reservist`, `einsatz`, `orden_tapferkeit
 Bekanntheit 0 bis 100 ist das Maximum aus Followern, Beruf, Politik, Flags und `registerFameSource`. Lesen mit `fameScore(state)`. Accounts ab 13, Werbeverträge ab 16.
 - `posts`: `fit` je Plattform, `skills`, `virality`, `risk`, `image`, `engagement`, `cost`, `needs`, Texte `texts`, `viral`, `flop` mit `{likes}`. `moments`: `when`, `options` mit `check`, `adv`, `fx`. `jobFame` und `flagFame` geben Bekanntheit durch Beruf oder Flags.
 - Flags: `creator`, `viral`, `follower_100k`, `follower_1m`, `verifiziert`, `promi`, `superstar`, `sponsor`, `skandal`, `ruhm_preis`.
+
+## Samtly (`samtly.ts`, `samtly.json`, ab 18)
+Erfundene Bezahlplattform für Erotik-Creator, Abschnitt im Thema Ruhm. Drehs (drei im Jahr, mit Studio vier) bringen Fans, Güte aus Werten, Routine und Abwechslung. Abos laufen über `registerIncome` und werden wie Gehalt versteuert, 20 % behält die Plattform. Mit Maske weniger Fans, aber eher geheim. Sonderwünsche sind kleine Extra-Aufträge.
+- Neuer Dreh: Eintrag in `shoots` (`skill`, `heat` 1 bis 3, `cost?`, `partner?`, `fans?`, `texts`, `flop`). Neuer Wunsch: `wishes`.
+- Flags: `samtly`, `samtly_bekannt` (Umfeld weiß es), `samtly_star` (ab 5.000 Fans), `ex_samtly`.

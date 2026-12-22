@@ -243,6 +243,8 @@ export interface LifeData {
   testament?: import('./familie').Testament;
   /** Angestellte Berater: Anwalt, Steuerberater … (src/life/advisors.ts). */
   advisors?: import('./advisors').AdvisorData;
+  /** Erotik-Plattform Samtly, ab 18 (src/life/samtly.ts). */
+  samtly?: import('./samtly').SamtlyData;
   /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */
   fame?: import('./fame-state').FameData;
 }

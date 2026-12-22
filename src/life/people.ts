@@ -397,7 +397,8 @@ export function makeSubjectResolver(content: LifeContent) {
       const gender = spec.gender === 'partner' ? people(state).partnerGender ?? (playerGender(state) === 'f' ? 'm' : 'f') : spec.gender;
       const p = addPerson(state, content, rng, {
         role: spec.new,
-        ageRange: [Math.max(0, range[0]), Math.max(0, range[1])],
+        // minAge gilt auch für neue Personen (18+ Ereignisse).
+        ageRange: [Math.max(spec.minAge ?? 0, range[0]), Math.max(spec.minAge ?? 0, range[1])],
         origin,
         gender,
         temp: true,
@@ -493,6 +494,20 @@ export interface Interaction {
   label: string;
   emoji: string;
   cost?: number;
+  /** Fiese Aktion: steht in der Ansicht hinter dem Knopf „Hinterhältig“. */
+  dark?: boolean;
+  /** Erfolgschance 0 bis 1, falls sie angezeigt werden soll. */
+  chance?: number;
+}
+
+/** Weitere Aktionen mit Personen aus eigenen Modulen (untat.ts, nacht.ts). run verändert den Zustand direkt. */
+export interface InteractionSource {
+  options: (state: GameState, p: Person) => Interaction[];
+  run: (state: GameState, content: LifeContent, p: Person, action: Interaction, rng: Rng) => { success: boolean; text: string };
+}
+const interactionSources: InteractionSource[] = [];
+export function registerInteractions(source: InteractionSource) {
+  interactionSources.push(source);
 }
 
 export function interactionsFor(state: GameState, p: Person): Interaction[] {
@@ -521,6 +536,7 @@ export function interactionsFor(state: GameState, p: Person): Interaction[] {
   if (p.role === 'partner' && age >= 18) list.push({ id: 'antrag', label: tr`Heiratsantrag`, emoji: '💍', cost: world.localPrice(state, 1500) });
   if ((p.role === 'partner' || p.role === 'ehepartner') && age >= 18 && age <= 55) list.push({ id: 'kind', label: tr`Kinderwunsch`, emoji: '👶' });
   if (p.role === 'partner' || p.role === 'ehepartner') list.push({ id: 'trennen', label: p.role === 'ehepartner' ? tr`Scheidung` : tr`Trennen`, emoji: '💔' });
+  for (const src of interactionSources) list.push(...src.options(state, p));
   if (age >= 6) list.push({ id: 'streit', label: tr`Streit anfangen`, emoji: '😤' });
   if (!FAMILY.includes(p.role) && p.role !== 'ehepartner') list.push({ id: 'abbrechen', label: tr`Kontakt abbrechen`, emoji: '🚫' });
   return list;
@@ -732,8 +748,11 @@ export function interact(state: GameState, content: LifeContent, personId: strin
         people(next).list = people(next).list.filter((x) => x.id !== p.id);
         return { success: true, text: tr`Du hast den Kontakt zu ${n} abgebrochen.` };
       }
-      default:
-        throw new Error(`Unbekannte Aktion "${actionId}".`);
+      default: {
+        const src = interactionSources.find((x) => x.options(state, p0).some((a) => a.id === actionId));
+        if (!src) throw new Error(`Unbekannte Aktion "${actionId}".`);
+        return src.run(next, content, p, action, rng);
+      }
     }
   });
   if (result.text) log(next, result.text);

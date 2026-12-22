@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { changeLocale, getLocale, LOCALES, tr, type Locale } from '../../i18n';
 import { Sheet } from './Sheet';
 import type { GameState } from '../../core';
+import { adultContent, setAdultContent } from '../../life';
 import { exportFileName, exportSave, MAX_IMPORT_BYTES, type SaveError, type SaveResult } from '../../app/storage';
 
 /** Sprachwahl als Chips. Ein Wechsel speichert die Wahl und lädt neu; der Spielstand bleibt erhalten. */
@@ -98,7 +99,23 @@ function SaveSection({ state, onImportSave }: { state?: GameState | null; onImpo
   );
 }
 
-/** Einstellungen: Sprache und Spielstand (Export/Import). */
+/** 18+ Inhalte an oder aus. Unabhängig davon kommen sie nie vor, solange die Figur minderjährig ist. */
+function AdultSection() {
+  const [on, setOn] = useState(adultContent);
+  const set = (v: boolean) => { setAdultContent(v); setOn(v); };
+  return (
+    <>
+      <h3 className="section-title">{tr`18+ Inhalte`}</h3>
+      <div className="chip-row" role="radiogroup" aria-label={tr`18+ Inhalte`}>
+        <button type="button" role="radio" aria-checked={on} className="chip" onClick={() => set(true)}>{tr`An`}</button>
+        <button type="button" role="radio" aria-checked={!on} className="chip" onClick={() => set(false)}>{tr`Aus`}</button>
+      </div>
+      <p className="muted small settings-note">{tr`Freche Ereignisse, wilde Nächte und Samtly. Nur Text, nie explizit und erst, wenn deine Figur 18 ist.`}</p>
+    </>
+  );
+}
+
+/** Einstellungen: Sprache, 18+ Inhalte und Spielstand (Export/Import). */
 export function SettingsSheet({
   onClose,
   state,
@@ -115,6 +132,7 @@ export function SettingsSheet({
         <p className="muted small settings-note">
           {tr`Dein Spielstand bleibt erhalten. Bereits geschriebene Einträge im Lebenslauf bleiben in der Sprache, in der sie entstanden sind.`}
         </p>
+        <AdultSection />
         <SaveSection state={state} onImportSave={onImportSave} />
     </Sheet>
   );

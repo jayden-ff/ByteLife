@@ -51,7 +51,7 @@ export interface CrimeDef {
   loot?: [number, number];
   lootSalary?: number;
   success: number;
-  skill?: 'fitness' | 'smarts';
+  skill?: 'fitness' | 'smarts' | 'looks';
   minStat?: number;
   caught: number;
   severity: number;

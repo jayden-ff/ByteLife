@@ -1,7 +1,7 @@
 /* Thema Menschen: Beziehungen, Aktionen mit Personen, Haustiere. */
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, type Person, type Role, formatMoney } from '../../../life';
+import { adultOk, nightBlocker, nightCost, startNight, startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, type Person, type Role, formatMoney } from '../../../life';
 import { tr } from '../../../i18n';
 import { PersonFace } from '../PersonFace';
 import { List } from '../List';
@@ -20,16 +20,22 @@ export function PeopleTab({ game }: { game: Game }) {
     .sort((a, b) => ORDER.indexOf(a.role) - ORDER.indexOf(b.role) || b.bond - a.bond);
   const lost = pd.list.filter((p) => !p.alive);
   const age = state.character.age;
+  const nights = adultOk(state);
 
   return (
     <>
-      {age >= 16 && !partnerOf(state) && (
+      {age >= 16 && (!partnerOf(state) || nights) && (
         <section className="activity-section">
           <h3 className="section-title">{tr`💘 Liebe`}</h3>
           <div className="chip-row">
+            {!partnerOf(state) && <>
             <button type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => startDate(s, content, 'ausgehen'))}>{tr`🍸 Ausgehen`}</button>
             <button type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => startDate(s, content, 'app'))}>{tr`📱 Dating-App`}</button>
+            </>}
+            {nights && <button type="button" className="btn btn-secondary btn-small" disabled={!!nightBlocker(state)} onClick={() => game.run((s) => startNight(s, content))}>{tr`🌙 Wilde Nacht`} · {formatMoney(nightCost(state), state)}</button>}
           </div>
+          {nights && nightBlocker(state) && <p className="muted small">{nightBlocker(state)}</p>}
+          {nights && partnerOf(state) && !nightBlocker(state) && <p className="muted small">{tr`Du bist vergeben. Die Nacht fragt nicht danach, zu Hause schon.`}</p>}
         </section>
       )}
 
@@ -80,7 +86,9 @@ function WillSection({ game }: { game: Game }) {
 
 function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onToggle: () => void; game: Game }) {
   const { state, content } = game;
-  const acts = interactionsFor(state, p);
+  const all = interactionsFor(state, p);
+  const [dark, setDark] = useState(false);
+  const acts = all.filter((a) => !!a.dark === dark);
   const used = life(state).actionsThisYear.includes(`p:${p.id}`);
   return (
     <li className="person">
@@ -96,9 +104,10 @@ function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onTo
         <div className="chip-row">
           {acts.map((a) => (
             <button key={a.id} type="button" className={`btn btn-secondary btn-small${['trennen', 'streit', 'abbrechen'].includes(a.id) ? ' btn-danger' : ''}`} disabled={!!used} onClick={() => game.run((s) => interact(s, content, p.id, a.id))}>
-              {a.emoji} {a.label}{a.cost ? ` · ${formatMoney(a.cost, state)}` : ''}
+              {a.emoji} {a.label}{a.cost ? ` · ${formatMoney(a.cost, state)}` : ''}{a.chance !== undefined ? ` · ${Math.round(a.chance * 100)} %` : ''}
             </button>
           ))}
+          {all.some((a) => a.dark) && <button type="button" className="btn btn-ghost btn-small" aria-expanded={dark} onClick={() => setDark(!dark)}>{dark ? tr`😇 Doch lieber nett` : tr`😈 Hinterhältig`}</button>}
           {used && <span className="muted small">{tr`Dieses Jahr schon etwas zusammen gemacht.`}</span>}
         </div>
       )}
