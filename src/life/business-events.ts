@@ -1,11 +1,13 @@
 import type { GameState, Rng, StatKey } from '../core';
 import { businessDef, businessLog, currentBusiness, localFactors, staffWage, type Business, type BusinessDef, type BusinessPlan } from './business';
+import { offerDef, PRICE_MAX, PRICE_MIN } from './business-market';
+import { spendTime } from './business-moves';
 import { buyerPrompt, saleOffer, sellBusinessFor } from './business-finance';
 import { applyEquity, keyLeaves } from './business-team';
 import type { MarketPrompt } from './prompts';
 import { percent } from './random';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, setFlag, withRng } from './util';
 import { tr } from '../i18n';
 
 /*
@@ -40,6 +42,19 @@ export interface BizEffects {
   happiness?: number;
   health?: number;
   smarts?: number;
+  /** Frische aller Angebote. */
+  fresh?: number;
+  /** Stärke des stärksten Rivalen. */
+  rival?: number;
+  /** Wachstumsschmerz. */
+  strain?: number;
+  /** Alle Preise mal diesen Faktor. */
+  price?: number;
+  /** Zusätzliche Chef-Zeit in diesem Jahr. */
+  time?: number;
+  flag?: string;
+  /** Dieses Ereignis folgt sicher im nächsten Jahr. */
+  next?: string;
 }
 
 export interface BizOptionDef {
@@ -81,6 +96,18 @@ export interface BizWhen {
   hasInvestors?: boolean;
   ownershipBelow?: number;
   public?: boolean;
+  /** Kommt nur als Folge eines anderen Ereignisses (next). */
+  chain?: boolean;
+  hasRival?: boolean;
+  minRival?: number;
+  minStrain?: number;
+  minShare?: number;
+  minOffers?: number;
+  /** Letztes Jahr ausverkauft bzw. auf Resten sitzen geblieben. */
+  soldOut?: boolean;
+  leftover?: boolean;
+  /** Wichtigstes Angebot läuft laut Trend heiß (true) oder schlecht (false). */
+  hot?: boolean;
 }
 
 export interface BizEventDef {
@@ -106,6 +133,9 @@ export function businessPrompt(state: GameState): MarketPrompt | null {
   return currentBusiness(state)?.prompt ?? null;
 }
 
+const topRival = (b: Business) => [...(b.market?.rivals ?? [])].sort((x, y) => y.power - x.power)[0];
+const topProduct = (b: Business) => [...(b.lineup ?? [])].sort((x, y) => (y.last?.revenue ?? 0) - (x.last?.revenue ?? 0))[0];
+
 function fits(state: GameState, def: BusinessDef, b: Business, w: BizWhen | undefined): boolean {
   if (!w) return true;
   const { k } = localFactors(state);
@@ -124,6 +154,18 @@ function fits(state: GameState, def: BusinessDef, b: Business, w: BizWhen | unde
   if (w.hasInvestors && !b.investors.length) return false;
   if (w.ownershipBelow !== undefined && b.ownership >= w.ownershipBelow) return false;
   if (w.public !== undefined && !!b.listed !== w.public) return false;
+  if (w.chain) return false;
+  const rival = topRival(b);
+  if ((w.hasRival || w.minRival !== undefined) && (!rival || rival.power < (w.minRival ?? 0))) return false;
+  if (w.minStrain !== undefined && (b.strain ?? 0) < w.minStrain) return false;
+  if (w.minShare !== undefined && (b.market?.share ?? 0) < w.minShare) return false;
+  if (w.minOffers !== undefined && (b.lineup?.length ?? 1) < w.minOffers) return false;
+  if (w.soldOut && !((b.report?.missed ?? 0) > b.lastRevenue * 0.2)) return false;
+  if (w.leftover && !((b.report?.wasted ?? 0) > b.lastRevenue * 0.04)) return false;
+  if (w.hot !== undefined) {
+    const t = b.market?.trends[topProduct(b)?.id ?? ''];
+    if (!t || (w.hot ? t.now < 1.3 : t.now > 0.75)) return false;
+  }
   if (b.ousted && w.ownershipBelow === undefined && !w.public) return false;
   return true;
 }
@@ -153,10 +195,15 @@ export function optionChance(state: GameState, b: Business, o: BizOptionDef): nu
 
 const STAT_NAME: Record<string, string> = { smarts: tr`Intelligenz`, looks: tr`Aussehen`, happiness: tr`Glück`, quality: tr`Qualität`, brand: tr`Bekanntheit`, morale: tr`Stimmung` };
 
+type MarketNames = { rivale: string; angebot: string };
+const marketNames = (def: BusinessDef, b: Business): MarketNames => ({ rivale: topRival(b)?.name ?? tr`die Konkurrenz`/*the competition*/, angebot: topProduct(b) ? offerDef(def, topProduct(b).id).name : def.name });
+const fillMarket = (t: string, n: MarketNames) => t.replace(/\{rivale\}/g, n.rivale).replace(/\{angebot\}/g, n.angebot);
+
 function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b: Business, e: BizEventDef, rng: Rng): MarketPrompt {
   const amount = amountOf(state, def, b, e.amount);
   const key = b.team.length ? rng.pick(b.team) : undefined;
-  const fill = (t: string, amt = amount) => t.replace(/\{firma\}/g, b.name).replace(/\{betrag\}/g, formatMoney(amt, state)).replace(/\{key\}/g, key?.name ?? 'Jemand');
+  const names = marketNames(def, b);
+  const fill = (t: string, amt = amount) => fillMarket(t, names).replace(/\{firma\}/g, b.name).replace(/\{betrag\}/g, formatMoney(amt, state)).replace(/\{key\}/g, key?.name ?? 'Jemand');
   const amounts: number[] = [];
   return {
     kind: `biz:${e.id}`,
@@ -175,7 +222,7 @@ function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b
       };
     }),
     defaultIndex: e.defaultIndex,
-    data: { amount, key: key?.id ?? '', ...Object.fromEntries(amounts.map((a, i) => [`a${i}`, a])) },
+    data: { amount, ...names, key: key?.id ?? '', ...Object.fromEntries(amounts.map((a, i) => [`a${i}`, a])) },
   };
 }
 
@@ -199,6 +246,14 @@ function applyEffects(state: GameState, content: LifeContent, b: Business, fx: B
   if (fx.keyLeaves) keyLeaves(b, key?.id);
   if (fx.sentiment && b.listed) b.listed.sentiment = clamp(b.listed.sentiment * (1 + fx.sentiment), 0.3, 3);
   if (fx.ousted) b.ousted = true;
+  if (fx.fresh) for (const p of b.lineup ?? []) p.fresh = clamp(p.fresh + fx.fresh, 15, 100);
+  const rival = topRival(b);
+  if (fx.rival && rival) rival.power = clamp(rival.power + fx.rival, 5, 95);
+  if (fx.strain) b.strain = clamp((b.strain ?? 0) + fx.strain, 0, 100);
+  if (fx.price) for (const p of b.lineup ?? []) p.price = Math.round(clamp(p.price * fx.price, PRICE_MIN, PRICE_MAX) * 100) / 100;
+  if (fx.time) spendTime(state, b, -fx.time);
+  if (fx.flag) setFlag(state, fx.flag, true);
+  if (fx.next) b.queued = fx.next;
   for (const s of ['happiness', 'health', 'smarts'] as const) if (fx[s]) addStat(state, s, fx[s]!);
   return extra;
 }
@@ -222,12 +277,15 @@ function resolve(state: GameState, content: LifeContent, rng: Rng, index: number
   const amount = Number(p.data[`a${index}`] ?? p.data.amount) || 0;
   applyEffects(state, content, b, ok ? o.ok : o.fail ?? o.ok, amount, String(p.data.key ?? ''));
   if (o.plan) {
-    if (o.plan.price) b.plan.price = o.plan.price;
+    // Preise gelten je Angebot: günstiger oder teurer als bisher.
+    const f = o.plan.price === 'guenstig' ? 0.9 : o.plan.price === 'premium' ? 1.12 : 1;
+    if (o.plan.price) applyEffects(state, content, b, { price: f }, 0, '');
     if (o.plan.wageLevel) b.plan.wageLevel = clamp(Math.round((b.plan.wageLevel + o.plan.wageLevel) * 100) / 100, 0.85, 1.3);
     if (o.plan.payout !== undefined) b.plan.payout = o.plan.payout;
   }
   const key = b.team.find((x) => x.id === p.data.key)?.name ?? tr`Die Person`;
-  const reply = (ok ? o.reply : o.replyFail ?? o.reply).replace(/\{betrag\}/g, formatMoney(amount, state)).replace(/\{key\}/g, key).replace(/\{firma\}/g, b.name);
+  const names = { rivale: String(p.data.rivale ?? ''), angebot: String(p.data.angebot ?? '') };
+  const reply = fillMarket(ok ? o.reply : o.replyFail ?? o.reply, names).replace(/\{betrag\}/g, formatMoney(amount, state)).replace(/\{key\}/g, key).replace(/\{firma\}/g, b.name);
   return `${e.emoji} ${reply}`;
 }
 
@@ -246,6 +304,14 @@ export function rollBusinessEvent(state: GameState, content: LifeContent, rng: R
   if (!nb || nb.prompt) return;
   const def = businessDef(content, nb.id);
   if (!def) return;
+
+  // Fortsetzung einer Geschichte vom Vorjahr.
+  const follow = nb.queued && events(content).find((e) => e.id === nb.queued);
+  delete nb.queued;
+  if (follow) {
+    nb.prompt = makePrompt(state, content, def, nb, follow, rng);
+    return;
+  }
 
   // Übernahmeangebot: wächst die Firma stark, klopfen Käufer von selbst an.
   if (!nb.listed && nb.valuation > 0 && nb.growth > 0.3 && nb.lastRevenue > 0 && age - (nb.promptAges?.kaufangebot ?? -99) >= 3 && rng.chance(0.25)) {
@@ -291,5 +357,5 @@ export function businessEventFits(state: GameState, content: LifeContent, id: st
   const b = currentBusiness(state);
   const def = b && businessDef(content, b.id);
   const e = events(content).find((x) => x.id === id);
-  return !!(b && def && e && fits(state, def, b, e.when));
+  return !!(b && def && e && (e.when?.chain || fits(state, def, b, e.when)));
 }
