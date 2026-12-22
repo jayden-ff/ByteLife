@@ -24,7 +24,7 @@ import {
   type Will,
 } from '../life';
 import { syncCollection, trackAchievements, type Collection, type MetaEvent } from '../meta';
-import { commitImport, loadGame, parseSave, saveGame, type SaveResult } from './storage';
+import { commitImport, importCollection, loadGame, parseSave, saveGame, type SaveResult } from './storage';
 import { loadCollection, saveCollection } from './collection-storage';
 
 function loadMigrated(): GameState | null {
@@ -188,6 +188,11 @@ export function useGame() {
         const s = refreshNames(migrateState(result.state), lifeContent);
         trackAchievements(s, lifeContent);
         commitImport(s);
+        const merged = importCollection(text);
+        if (merged) {
+          collectionRef.current = merged;
+          setCollection(merged);
+        }
         setNotice(null);
         setState(s);
         return { ok: true, state: s };

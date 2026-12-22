@@ -1,4 +1,5 @@
 /* Neues Leben anlegen: Name, Aussehen, Geschlecht und Geburtsort. */
+import { APP_NAME } from '../../app/brand';
 import { useMemo, useState, type ReactNode } from 'react';
 import { randomSeed } from '../../core';
 import { EYE_COLORS, START_AGES, randomCharacterOptions, type CharacterOptions } from '../../life';
@@ -113,7 +114,7 @@ export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: P
   return (
     <div className="creator">
       <header className="creator-head">
-        <span className="brand"><Sym id="rings" />{tr`ByteLife`}</span>
+        <span className="brand"><Sym id="rings" />{APP_NAME}</span>
         <span className="creator-tools">
           <button type="button" className="btn-round" onClick={onTrophies} aria-label={unseen > 0 ? tr`Erfolge, ${unseen} neu` : tr`Erfolge`}><Sym id="trophy" /></button>
           <button type="button" className="btn-round" onClick={onSettings} aria-label={tr`Einstellungen`}><Sym id="gear" /></button>

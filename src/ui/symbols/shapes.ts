@@ -1,5 +1,5 @@
 /**
- * Eigene Symbole von ByteLife, gezeichnet auf einem 24er-Raster aus Kreisen, Halbkreisen und dicken Strichen.
+ * Eigene Symbole von NextLife, gezeichnet auf einem 24er-Raster aus Kreisen, Halbkreisen und dicken Strichen.
  * Drei Farben statt fester Töne, damit die Symbole mit der Lebensphase die Farbe wechseln:
  *   a = Tinte (Textfarbe), b = kräftige Phasenfarbe, c = heller Grund.
  *   s/t/u = Strich in Tinte / Phasenfarbe / Hell.

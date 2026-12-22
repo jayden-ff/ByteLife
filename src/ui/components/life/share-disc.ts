@@ -1,4 +1,5 @@
 /* Lebensscheibe als Bild teilen. */
+import { APP_NAME, APP_SLUG } from '../../../app/brand';
 import { tr } from '../../../i18n';
 import { NIGHT } from '../../theme';
 import { drawDisc, type Ring } from './Disc';
@@ -22,10 +23,10 @@ export async function shareDisc(rings: Ring[], name: string, line: string): Prom
   ctx.fillText(name, 540, 1120);
   ctx.font = '500 40px Gabarito, sans-serif';
   ctx.fillText(line, 540, 1190);
-  ctx.fillText('ByteLife', 540, 1280);
+  ctx.fillText(APP_NAME, 540, 1280);
   const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
   if (!blob) return tr`Das Bild ließ sich nicht erstellen.`;
-  const file = new File([blob], 'bytelife-scheibe.png', { type: 'image/png' });
+  const file = new File([blob], `${APP_SLUG}-scheibe.png`, { type: 'image/png' });
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file] });

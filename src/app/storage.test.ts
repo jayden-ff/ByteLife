@@ -3,6 +3,7 @@ import {
   BACKUP_KEY,
   exportFileName,
   exportSave,
+  importCollection,
   importSave,
   loadGame,
   MAX_IMPORT_BYTES,
@@ -11,6 +12,8 @@ import {
   saveGame,
 } from './storage';
 import type { GameState } from '../core';
+import { emptyCollection } from '../meta';
+import { loadCollection, saveCollection } from './collection-storage';
 
 const KEY = 'boltdrive.save.v1';
 
@@ -147,13 +150,45 @@ describe('Export und Import', () => {
     const fixture = v1Fixture();
     const text = exportSave(fixture, new Date('2026-12-21T20:00:00Z'));
     const envelope = JSON.parse(text);
-    expect(envelope.app).toBe('bytelife');
+    expect(envelope.app).toBe('nextlife');
     expect(envelope.version).toBe(1);
     expect(envelope.exportedAt).toBe('2026-12-21T20:00:00.000Z');
 
     const result = importSave(text);
     expect(result).toEqual({ ok: true, state: fixture });
     expect(loadGame()).toEqual(fixture);
+  });
+
+  it('lädt Exporte aus der Zeit als ByteLife', () => {
+    const old = JSON.stringify({ app: 'bytelife', kind: 'save', version: 1, state: v1Fixture() });
+    expect(importSave(old)).toEqual({ ok: true, state: v1Fixture() });
+    expect(importCollection(old)).toBeNull();
+  });
+
+  it('nimmt die Sammlung mit und führt sie mit der vorhandenen zusammen', () => {
+    const text = exportSave(v1Fixture(), new Date(), {
+      ...emptyCollection(),
+      achievements: { a: { first: '2026-01-01', times: 3, name: 'Mia', age: 20 } },
+      albums: { x: ['1', '2'] },
+      records: { alter: { value: 90, name: 'Mia', date: '2026-01-01' } },
+      lives: 4,
+    });
+    saveCollection({
+      ...emptyCollection(),
+      achievements: { a: { first: '2026-02-01', times: 1, name: 'Noah', age: 30 }, b: { first: '2026-02-01', times: 1, name: 'Noah', age: 30 } },
+      albums: { x: ['2', '3'] },
+      records: { alter: { value: 95, name: 'Noah', date: '2026-02-01' } },
+      lives: 2,
+    });
+    const c = importCollection(text)!;
+    expect(c.achievements.a).toEqual({ first: '2026-01-01', times: 3, name: 'Mia', age: 20 });
+    expect(Object.keys(c.achievements)).toEqual(['a', 'b']);
+    expect([...c.albums.x].sort()).toEqual(['1', '2', '3']);
+    expect(c.records.alter.name).toBe('Noah');
+    expect(c.lives).toBe(4);
+    expect(loadCollection()).toEqual(c);
+    for (const bad of ['{kaputt', '{"collection":5}', '{"collection":{"version":9}}']) expect(importCollection(bad)).toBeNull();
+    expect(loadCollection()).toEqual(c);
   });
 
   it('akzeptiert auch einen nackten Stand ohne Export-Hülle', () => {
@@ -189,6 +224,6 @@ describe('Export und Import', () => {
   });
 
   it('Dateiname enthält Spielversion und Datum', () => {
-    expect(exportFileName(new Date('2026-12-21T20:00:00Z'))).toBe('bytelife-spielstand-v1-2026-12-21.json');
+    expect(exportFileName(new Date('2026-12-21T20:00:00Z'))).toBe('nextlife-spielstand-v1-2026-12-21.json');
   });
 });

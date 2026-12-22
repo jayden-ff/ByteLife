@@ -1,6 +1,6 @@
 # Ereignisse, Ketten und Szenen
 
-Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mit Altersfenster und Gewicht: `./bl liste events-<thema>`. Ton: realistisch, die Eskalation darf chaotisch und lustig sein. Alles sind eigene Inhalte, nichts aus BitLife.
+Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mit Altersfenster und Gewicht: `./bl liste events-<thema>`. Ton: realistisch, die Eskalation darf chaotisch und lustig sein. Alles sind eigene Inhalte, nichts aus anderen Spielen.
 
 ## Ereignis
 `{ id, title, text, emoji?, conditions?, weight?, once?, cooldown?, subject?, choices? | outcomes? }`

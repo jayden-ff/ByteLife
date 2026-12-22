@@ -393,3 +393,6 @@
 .trend-dot { fill: var(--ink); }
 .move-list { display: grid; gap: 10px; position: relative; padding: 4px 0 6px; }
 .move-list > li { display: grid; justify-items: start; gap: 3px; }
+
+.licenses { margin-top: 14px; max-height: 50vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.45; user-select: text; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; }

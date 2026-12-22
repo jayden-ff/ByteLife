@@ -2,23 +2,23 @@
 
 <img src="public/icons/icon.svg" width="96" alt="">
 
-# ByteLife
+# NextLife
 
 **Ein ganzes Leben, ein Jahr nach dem anderen — direkt im Browser.**
 
-### ▶️ [Jetzt spielen: jayden-ff.github.io/ByteLife](https://jayden-ff.github.io/ByteLife/)
+### ▶️ [Jetzt spielen](https://jayden-ff.github.io/ByteLife/)
 
 Keine Werbung, kein Account, keine Installation. Auf dem iPhone einfach in Safari öffnen
-und über **Teilen → Zum Home-Bildschirm** als App ablegen — danach läuft ByteLife
+und über **Teilen → Zum Home-Bildschirm** als App ablegen — danach läuft NextLife
 auch offline im Vollbild.
 
 </div>
 
 ---
 
-## Was ist ByteLife?
+## Was ist NextLife?
 
-ByteLife ist ein textbasierter Lebenssimulator: Du wirst geboren, gehst zur Schule,
+NextLife ist ein textbasierter Lebenssimulator: Du wirst geboren, gehst zur Schule,
 triffst Entscheidungen — und jedes Jahr ist eine neue Runde voller Ereignisse.
 Ob Traumkarriere, eigene Firma, Sportstar, Politiker oder Krimineller:
 Dein Leben entwickelt sich aus deinen Entscheidungen, deinem Glück und ein
@@ -50,7 +50,7 @@ und Simulations-Tests spielen tausende Leben durch, damit die Balance stimmt.
 
 ## Technik
 
-ByteLife ist eine **Progressive Web App (PWA)** und läuft komplett auf deinem
+NextLife ist eine **Progressive Web App (PWA)** und läuft komplett auf deinem
 Gerät — Spielstände bleiben lokal im Browser, es gibt keinen Server und kein Tracking.
 
 | | |
@@ -68,7 +68,7 @@ Jeder Push auf `main` baut, testet und veröffentlicht automatisch die
 
 ## Über das Projekt
 
-ByteLife ist ein **Hobbyprojekt** von Jayden — gebaut aus Spaß an
+NextLife ist ein **Hobbyprojekt** von Jayden — gebaut aus Spaß an
 Lebenssimulatoren, mit eigenen Inhalten und eigenen Systemen statt Kopie.
 Es wächst laufend weiter: neue Ereignisse, neue Systeme, neue Länder.
 
