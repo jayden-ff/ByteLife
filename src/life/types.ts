@@ -192,7 +192,12 @@ export interface LifeData {
     lines?: Record<string, number>;
     /** Veränderung des Kontos im Jahr. */
     change?: number;
+    /** Schon in lifeLedger gezählt. */
+    folded?: boolean;
   };
+  /** Bilanz des ganzen Lebens je Zeile und das Alter, seit dem sie läuft (alte Spielstände fangen später an). */
+  lifeLedger?: Record<string, number>;
+  lifeLedgerFrom?: number;
   /** Laufende Jahresbilanz (hooks.ts book) und Kontostand zu Jahresbeginn. */
   ledger?: Record<string, number>;
   ledgerStart?: number;
