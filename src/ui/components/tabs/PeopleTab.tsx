@@ -1,13 +1,14 @@
 /* Thema Menschen: Beziehungen, Aktionen mit Personen, Haustiere. */
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { adultOk, nightBlocker, nightCost, startNight, startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, currentStage, parentView, yearlyStudyCost, type Person, type Role, formatMoney } from '../../../life';
+import { adoptionView, startAdoption, kidView, STAT_ICON, adultOk, nightBlocker, nightCost, startNight, startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, currentStage, parentView, yearlyStudyCost, type Person, type Role, formatMoney } from '../../../life';
+import { STAT_KEYS } from '../../../core';
 import { tr } from '../../../i18n';
 import { PersonFace } from '../PersonFace';
 import { List } from '../List';
 import { Sheet } from '../Sheet';
 
-const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'mutter', 'vater', 'grosseltern', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
+const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'enkel', 'mutter', 'vater', 'grosseltern', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
 
 const CUSTODY = { ich: tr`lebt bei dir`, ex: tr`lebt beim anderen Elternteil`, beide: tr`lebt abwechselnd bei euch` };
 
@@ -49,9 +50,26 @@ export function PeopleTab({ game }: { game: Game }) {
         {list.length === 0 && <p className="muted small">{tr`Noch niemand. Das ändert sich.`}</p>}
         {lost.length > 0 && <p className="muted small" style={{ marginTop: 10 }}>{tr`🕯️ In Erinnerung:`} {lost.map((p) => p.firstName).join(', ')}</p>}
       </section>
+      <AdoptionSection game={game} />
       <ParentSection game={game} />
       <WillSection game={game} />
     </>
+  );
+}
+
+/** Adoption: Antrag stellen oder auf der Warteliste stehen (adoption.ts). */
+function AdoptionSection({ game }: { game: Game }) {
+  const { state, content } = game;
+  const v = adoptionView(state);
+  if (!v) return null;
+  return (
+    <section className="activity-section">
+      <h3 className="section-title">{tr`🧸 Adoption`}</h3>
+      <p className="muted small">{v.waiting ? tr`Du stehst auf der Liste. Der Anruf kann jedes Jahr kommen.` : v.blocker ?? tr`Das Jugendamt kommt vorbei und stellt Fragen. Auch zu deinem Teppich.`}</p>
+      {!v.waiting && <div className="chip-row">
+        <button type="button" className="btn btn-secondary btn-small" disabled={!!v.blocker || state.character.money < v.cost} onClick={() => game.run((s) => startAdoption(s, content))}>{tr`Antrag stellen`} · {formatMoney(v.cost, state)}</button>
+      </div>}
+    </section>
   );
 }
 
@@ -110,8 +128,12 @@ function WillSection({ game }: { game: Game }) {
 function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onToggle: () => void; game: Game }) {
   const { state, content } = game;
   const all = interactionsFor(state, p);
-  const [dark, setDark] = useState(false);
-  const acts = all.filter((a) => !!a.dark === dark);
+  const [group, setGroup] = useState<'nett' | 'dark' | 'raise'>('nett');
+  const dark = group === 'dark';
+  const raise = group === 'raise';
+  const acts = all.filter((a) => !!a.dark === dark && !!a.raise === raise);
+  const kid = kidView(state, p);
+  const pAge = personAge(state, p);
   const used = life(state).actionsThisYear.includes(`p:${p.id}`);
   return (
     <li className="person">
@@ -119,10 +141,18 @@ function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onTo
         <PersonFace p={p} state={state} />
         <span className="job-info">
           <span className="job-title">{p.firstName} {p.lastName}</span>
-          <span className="muted small">{roleLabel(p)} · {personAge(state, p)} {tr`Jahre`}{p.occupation ? ` · ${p.occupation}` : ''}{p.custody ? ` · ${CUSTODY[p.custody]}` : ''}</span>
+          <span className="muted small">{roleLabel(p)} · {personAge(state, p)} {tr`Jahre`}{p.occupation ? ` · ${p.occupation}` : ''}{kid && pAge >= 1 && pAge < 18 ? ` · ${kid.traits.map((t) => t.name).join(', ')}` : ''}{p.custody ? ` · ${CUSTODY[p.custody]}` : ''}</span>
           <span className="bond" aria-label={tr`Bindung ${p.bond} von 100`}><span style={{ transform: `scaleX(${p.bond / 100})` }} /></span>
         </span>
       </button>
+      {open && kid && pAge >= 1 && (
+        <p className="muted small">
+          {pAge >= 18 && <span style={{ display: 'block' }}>{kid.traits.map((t) => `${t.emoji} ${t.name}`).join('  ')}</span>}
+          <span style={{ display: 'block' }}>{STAT_KEYS.map((k) => `${STAT_ICON[k]} ${kid.stats[k]}`).join('  ')}</span>
+          {kid.path && <span style={{ display: 'block' }}>{kid.path.emoji} {kid.path.name} · {tr`Stufe ${kid.level + 1} von 4`}</span>}
+          {kid.family && <span style={{ display: 'block' }}>{kid.family}</span>}
+        </p>
+      )}
       {open && (
         <div className="chip-row">
           {acts.map((a) => (
@@ -130,7 +160,8 @@ function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onTo
               {a.emoji} {a.label}{a.cost ? ` · ${formatMoney(a.cost, state)}` : ''}{a.chance !== undefined ? ` · ${Math.round(a.chance * 100)} %` : ''}
             </button>
           ))}
-          {all.some((a) => a.dark) && <button type="button" className="btn btn-ghost btn-small" aria-expanded={dark} onClick={() => setDark(!dark)}>{dark ? tr`😇 Doch lieber nett` : tr`😈 Hinterhältig`}</button>}
+          {all.some((a) => a.raise) && <button type="button" className="btn btn-ghost btn-small" aria-expanded={raise} onClick={() => setGroup(raise ? 'nett' : 'raise')}>{raise ? tr`Zurück` : pAge < 18 ? tr`🌱 Erziehen` : tr`🌱 Einmischen`}</button>}
+          {all.some((a) => a.dark) && <button type="button" className="btn btn-ghost btn-small" aria-expanded={dark} onClick={() => setGroup(dark ? 'nett' : 'dark')}>{dark ? tr`😇 Doch lieber nett` : tr`😈 Hinterhältig`}</button>}
           {used && <span className="muted small">{tr`Dieses Jahr schon etwas zusammen gemacht.`}</span>}
         </div>
       )}

@@ -1,0 +1,350 @@
+{
+ "events": [
+  {
+   "id": "adoption_anruf",
+   "title": "Der Anruf",
+   "text": "„Es gibt da jemanden, der ein Zuhause sucht“, sagt die Stimme vom Amt. Du musst dich setzen. Auf den Boden.",
+   "emoji": "📞",
+   "weight": 0,
+   "conditions": {"flagsAll":["adoption_liste"],"flagsNone":["inHaft"]},
+   "choices": [
+    {"label":"Das Baby, sechs Wochen alt","outcomes":[{"text":"Du trägst eine Babyschale nach Hause, als wäre sie aus Glas und Nitroglyzerin.","effects":{"adopt":[0],"stats":{"happiness":16}}}]},
+    {"label":"Das Mädchen oder den Jungen, sechs Jahre, mit eigenem Koffer","outcomes":[{"text":"Im Koffer sind drei Pullover und eine Liste mit Regeln für dich. Regel 1: „Kein Rosenkohl.“","effects":{"adopt":[6],"vars":{"herz":1},"stats":{"happiness":15}}}]},
+    {"label":"Die Geschwister, vier und sieben. Nur zusammen.","outcomes":[{"text":"Sie halten sich an den Händen, bis sie dein Bett sehen. Dann hüpfen sie.","effects":{"adopt":[4,7],"vars":{"herz":2},"stats":{"happiness":17}}}]},
+    {"label":"Den Teenager, den sonst niemand nimmt","outcomes":[{"text":"„Zwei Wochen“, sagt der Neuzugang, „dann schmeißt ihr mich eh raus.“ Das ist jetzt drei Wochen her.","effects":{"adopt":[14],"vars":{"herz":2},"stats":{"happiness":10}}}]},
+    {"label":"Doch nicht. Ich schaffe das nicht.","outcomes":[{"text":"Du legst auf. Die Wohnung ist sehr leise.","effects":{"clearFlags":["adoption_liste"],"stats":{"happiness":-9}}}]}
+   ]
+  },
+  {
+   "id": "kinder_wurzeln",
+   "title": "Woher komme ich?",
+   "text": "{name} legt einen Umschlag auf den Tisch. „Ich will wissen, wer meine leiblichen Eltern sind.“",
+   "emoji": "✉️",
+   "weight": 5,
+   "subject": {"role":"kind","minAge":14,"maxAge":30,"kid":{"adopted":true}},
+   "cooldown": 15,
+   "choices": [
+    {"label":"Gemeinsam suchen","outcomes":[{"chance":2,"text":"Ihr findet eine Frau am Meer. Sie hat dieselbe Nase. Auf dem Rückweg sagt {name}: „Fahren wir heim?“","effects":{"bond":18,"stats":{"happiness":8},"kidFx":{"stats":{"happiness":10}}}},{"text":"Die Spur endet in einem Archiv, das 1994 abgebrannt ist. Ihr esst danach sehr viel Kuchen.","effects":{"bond":12}}]},
+    {"label":"Es verstehen, aber daheim warten","outcomes":[{"text":"Drei Tage später steht {name} wieder vor der Tür und erzählt bis Mitternacht.","effects":{"bond":8,"stats":{"happiness":2}}}]},
+    {"label":"„Reichen wir dir nicht?“","outcomes":[{"text":"Doch, sagt {name}. Aber leiser als sonst.","effects":{"bond":-15,"stats":{"happiness":-5}}}]}
+   ]
+  },
+  {
+   "id": "kinder_zwillinge",
+   "title": "Wer ist wer?",
+   "text": "{name} sitzt in der falschen Klasse. Der Zwilling auch. Seit drei Wochen. Niemand hat etwas gemerkt, auch du nicht.",
+   "emoji": "👯",
+   "weight": 6,
+   "once": true,
+   "subject": {"role":"kind","minAge":7,"maxAge":14,"kid":{"twin":true}},
+   "choices": [
+    {"label":"Farbige Mützen einführen","outcomes":[{"text":"Sie tauschen die Mützen. Natürlich tauschen sie die Mützen.","effects":{"bond":5,"stats":{"happiness":5}}}]},
+    {"label":"Mitspielen und die Lehrerin verwirren","outcomes":[{"text":"Du kommst zweimal zum Elternabend, einmal mit Schnurrbart.","effects":{"bond":14,"vars":{"wild":1},"stats":{"happiness":9}}}]},
+    {"label":"Beide zur Rede stellen","outcomes":[{"text":"„Das war {name}!“, sagen beide gleichzeitig.","effects":{"bond":-4,"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "kinder_buffet",
+   "title": "Das Kind von Tisch vier",
+   "text": "Restaurant. {name} hat die Schuhe des Kellners zusammengebunden, die Kerze gegessen und den Aufzug „nach Hause“ geschickt.",
+   "emoji": "🍽️",
+   "weight": 2.5,
+   "cooldown": 12,
+   "subject": {"role":"kind","minAge":3,"maxAge":8,"kid":{"trait":["wildfang","frech","zappelig"]}},
+   "choices": [
+    {"label":"So tun, als gehörte {name} zu Tisch fünf","outcomes":[{"text":"Tisch fünf spielt mit. Sie wollen {name} aber nach dem Dessert zurückgeben.","effects":{"vars":{"fies":1},"bond":-2,"stats":{"happiness":6}}}]},
+    {"label":"Dich entschuldigen und großzügig zahlen","outcomes":[{"text":"Der Kellner hinkt lächelnd zur Kasse.","effects":{"moneyLocal":-140,"bond":3}}]},
+    {"label":"Ruhig erklären, warum das nicht geht","outcomes":[{"chance":2,"text":"{name} nickt ernst und hilft beim Aufräumen. Die Kerze bleibt verschwunden.","effects":{"bond":6,"kidFx":{"stats":{"smarts":3}}}},{"text":"{name} nickt ernst. Dann geht das Licht aus.","effects":{"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "kinder_direktion",
+   "title": "Vorladung ins Direktorat",
+   "text": "{name} hat auf dem Pausenhof ein Geschäft eröffnet: Hausaufgaben, sauber, pünktlich, mit Garantie.",
+   "emoji": "🏫",
+   "weight": 3,
+   "once": true,
+   "subject": {"role":"kind","minAge":9,"maxAge":15,"kid":{"trait":["geschaeftig","frech","ehrgeizig"]}},
+   "choices": [
+    {"label":"„Was nimmst du pro Seite?“","outcomes":[{"text":"{name} zeigt dir die Preisliste. Du erhöhst sie. Die Direktorin hört zu.","effects":{"bond":13,"stats":{"happiness":7},"kidFx":{"nudge":{"firma":2}}}}]},
+    {"label":"Strafe akzeptieren, Geld zurückgeben lassen","outcomes":[{"text":"{name} zahlt alles zurück. Mit Gutscheinen.","effects":{"bond":-5,"kidFx":{"nudge":{"krumm":-1.5},"stats":{"smarts":2}}}}]},
+    {"label":"Behaupten, das sei ein Schulprojekt","outcomes":[{"text":"Die Schule meldet es zu einem Wettbewerb an. {name} gewinnt.","effects":{"bond":10,"stats":{"happiness":8},"kidFx":{"nudge":{"firma":1.5}}}},{"text":"Die Direktorin zeigt dir den Flyer: „Lehrer merken nichts!“","effects":{"bond":4,"stats":{"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "kinder_schildkroete",
+   "title": "Etwas atmet im Schrank",
+   "text": "{name} versteckt seit Tagen ein Tier. Es ist groß. Es hat Hunger. Es sieht aus wie ein Pony, weil es ein Pony ist.",
+   "emoji": "🐴",
+   "weight": 2,
+   "once": true,
+   "subject": {"role":"kind","minAge":6,"maxAge":12},
+   "choices": [
+    {"label":"Das Pony zurückbringen","outcomes":[{"text":"Der Zirkus hatte es noch nicht vermisst. {name} weint, das Pony auch.","effects":{"bond":-4,"stats":{"happiness":-1}}}]},
+    {"label":"Eine Woche behalten","outcomes":[{"text":"Es frisst das Sofa, zwei Gardinen und einen Steuerbescheid. Beste Woche des Jahres.","effects":{"bond":15,"moneyLocal":-900,"stats":{"happiness":11}}}]},
+    {"label":"Reitstunden bezahlen, dafür geht das Pony","outcomes":[{"text":"{name} verhandelt noch einen Helm und Eis heraus.","effects":{"bond":9,"moneyLocal":-600,"kidFx":{"stats":{"fitness":6}}}}]}
+   ]
+  },
+  {
+   "id": "kinder_wahrheit",
+   "title": "Die Wahrheit über dich",
+   "text": "Aufsatz von {name}: „Mein Vorbild“. Du kommst darin vor. Als Warnung.",
+   "emoji": "📄",
+   "weight": 2.5,
+   "once": true,
+   "subject": {"role":"kind","minAge":8,"maxAge":13},
+   "choices": [
+    {"label":"Den Aufsatz einrahmen","outcomes":[{"text":"Er hängt jetzt im Flur. Besuch liest ihn laut vor.","effects":{"bond":10,"stats":{"happiness":7}}}]},
+    {"label":"Eine Gegendarstellung schreiben","outcomes":[{"text":"Vier Seiten. Die Lehrerin gibt dir eine Drei minus.","effects":{"bond":6,"stats":{"happiness":5}}}]},
+    {"label":"Dir etwas davon zu Herzen nehmen","outcomes":[{"text":"Du legst abends das Handy weg. {name} bemerkt es am ersten Tag.","effects":{"bond":15,"vars":{"herz":1},"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "kinder_talent",
+   "title": "Ein Mann mit Klemmbrett",
+   "text": "Er hat {name} beim Training gesehen. „Internat. Vier Einheiten am Tag. Oder ein normales Leben.“",
+   "emoji": "📋",
+   "weight": 5,
+   "once": true,
+   "subject": {"role":"kind","minAge":11,"maxAge":16,"kid":{"stats":{"fitness":{"min":70}}}},
+   "choices": [
+    {"label":"Unterschreiben","outcomes":[{"text":"{name} packt die Tasche und dreht sich nicht um. Dann doch.","effects":{"bond":-3,"stats":{"happiness":-2},"kidFx":{"stats":{"fitness":10,"happiness":-6},"nudge":{"sport":7}}}}]},
+    {"label":"{name} selbst entscheiden lassen","outcomes":[{"text":"„Ich will das.“ Du hast noch nie einen so festen Blick gesehen.","effects":{"bond":10,"kidFx":{"stats":{"fitness":7},"nudge":{"sport":5}}}},{"text":"„Ich will Pfannkuchen.“ Damit ist alles gesagt.","effects":{"bond":10,"stats":{"happiness":6},"kidFx":{"stats":{"happiness":8}}}}]},
+    {"label":"Den Mann mit Klemmbrett wegschicken","outcomes":[{"text":"Er geht rückwärts und notiert noch etwas. {name} atmet auf oder seufzt, du bist dir nicht sicher.","effects":{"bond":2,"kidFx":{"stats":{"happiness":3}}}}]}
+   ]
+  },
+  {
+   "id": "kinder_geist",
+   "title": "Der unsichtbare Freund",
+   "text": "{name} deckt für „Herrn Knorr“ mit. Herr Knorr ist unsichtbar. Heute war sein Teller leer.",
+   "emoji": "👻",
+   "weight": 2.5,
+   "once": true,
+   "subject": {"role":"kind","minAge":4,"maxAge":8,"kid":{"trait":["schuechtern","vertraeumt","sanft","neugierig","musisch"]}},
+   "choices": [
+    {"label":"Herrn Knorr nach seinem Tag fragen","outcomes":[{"text":"Laut {name} arbeitet er bei der Versicherung und ist sehr müde.","effects":{"bond":12,"stats":{"happiness":7},"kidFx":{"nudge":{"kunst":1}}}}]},
+    {"label":"Miete verlangen","outcomes":[{"text":"Am nächsten Morgen liegt eine Münze auf dem Tisch. Von 1911.","effects":{"moneyLocal":180,"bond":4,"stats":{"happiness":5}}}]},
+    {"label":"Erklären, dass es ihn nicht gibt","outcomes":[{"text":"„Das sagt er über dich auch“, antwortet {name}.","effects":{"bond":-6,"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "kinder_party",
+   "title": "Sturmfrei",
+   "text": "Du kommst einen Tag früher heim. Auf dem Dach steht ein DJ. {name} steht in der Tür und sagt: „Es sieht schlimmer aus, als es ist.“ Es ist schlimmer.",
+   "emoji": "🪩",
+   "weight": 4,
+   "once": true,
+   "subject": {"role":"kind","minAge":15,"maxAge":17},
+   "conditions": {"minAge":32},
+   "choices": [
+    {"label":"Alle rauswerfen","outcomes":[{"text":"210 Jugendliche gehen im Gänsemarsch. Einer bedankt sich für den Käse.","effects":{"bond":-8,"moneyLocal":-700,"stats":{"happiness":-2}}}]},
+    {"label":"Pommes für alle machen","outcomes":[{"text":"Du bist jetzt Legende an zwei Schulen. {name} wird darauf angesprochen. Täglich.","effects":{"bond":15,"moneyLocal":-900,"vars":{"wild":1},"stats":{"happiness":10}}}]},
+    {"label":"Umdrehen und noch eine Nacht ins Hotel","outcomes":[{"text":"Am nächsten Tag ist alles geputzt. Auch Dinge, die nie sauber waren. Du fragst nicht.","effects":{"bond":8,"moneyLocal":-130,"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "kinder_polizei",
+   "title": "Zwei Beamte und dein Kind",
+   "text": "Nachts um zwei. Die Polizei bringt {name} heim. In {ihre} Rucksack: neun Straßenschilder und ein Gartenzwerg.",
+   "emoji": "🚓",
+   "weight": 4,
+   "once": true,
+   "subject": {"role":"kind","minAge":13,"maxAge":17,"kid":{"trait":["wildfang","frech","stur","geschaeftig"]}},
+   "choices": [
+    {"label":"Alles gemeinsam zurückbringen","outcomes":[{"text":"Neun Schrauben, neun Entschuldigungen. Der Zwerg bekommt einen Kuss.","effects":{"bond":9,"kidFx":{"nudge":{"krumm":-2}}}}]},
+    {"label":"Hausarrest bis zur Rente","outcomes":[{"text":"{name} zählt die Tage an der Wand ab. Mit deinem guten Stift.","effects":{"bond":-12,"kidFx":{"nudge":{"krumm":-1}}}}]},
+    {"label":"„Der Zwerg gehört mir“ behaupten","outcomes":[{"text":"Die Beamten sehen sich an. {name} sieht dich an wie nie zuvor.","effects":{"bond":16,"vars":{"wild":1},"kidFx":{"nudge":{"krumm":2.5}},"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "kinder_noten",
+   "title": "Die perfekte Eins",
+   "text": "{name} hat eine Zwei plus und sitzt seit Stunden schweigend unter dem Schreibtisch.",
+   "emoji": "💯",
+   "weight": 4,
+   "once": true,
+   "subject": {"role":"kind","minAge":9,"maxAge":17,"kid":{"trait":["ehrgeizig","schuechtern"]}},
+   "choices": [
+    {"label":"Dich dazusetzen","outcomes":[{"text":"Es ist eng. Nach einer Stunde sagt {name}: „Du hast Krümel am Pullover.“ Ihr lacht.","effects":{"bond":15,"kidFx":{"stats":{"happiness":9}}}}]},
+    {"label":"Deine alten Zeugnisse zeigen","outcomes":[{"text":"{name} liest sie zweimal. „Und trotzdem lebst du noch.“","effects":{"bond":11,"stats":{"happiness":6},"kidFx":{"stats":{"happiness":6}}}}]},
+    {"label":"Mehr Nachhilfe buchen","outcomes":[{"text":"Beim nächsten Mal ist es eine Eins. {name} freut sich vier Sekunden lang.","effects":{"bond":-5,"moneyLocal":-600,"kidFx":{"stats":{"smarts":8,"happiness":-9},"nudge":{"wissen":1.5}}}}]}
+   ]
+  },
+  {
+   "id": "kinder_auszug",
+   "title": "Der leere Flur",
+   "text": "{name} ist ausgezogen. Im Zimmer stehen noch ein Bett, ein Poster und 31 Gläser.",
+   "emoji": "📦",
+   "weight": 7,
+   "once": true,
+   "subject": {"role":"kind","minAge":18,"maxAge":21},
+   "choices": [
+    {"label":"Alles so lassen","outcomes":[{"text":"Du staubst einmal im Monat das Poster ab. Die Band gibt es längst nicht mehr.","effects":{"bond":7,"stats":{"happiness":-2}}}]},
+    {"label":"Endlich ein Hobbyraum!","outcomes":[{"text":"Um Mitternacht stehst du zwischen Bastelkleber und Tränen. Schön ist er trotzdem.","effects":{"bond":-3,"stats":{"happiness":7}}}]},
+    {"label":"An einen Austauschstudenten vermieten","outcomes":[{"text":"Er heißt Björn, kocht besser als du und nennt dich „Chef“. {name} ist eifersüchtig.","effects":{"moneyLocal":2600,"bond":-1,"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "kinder_wg",
+   "title": "Notruf um halb eins",
+   "text": "{name} ruft an: „Wie lange kocht man Nudeln? Und wie löscht man die?“",
+   "emoji": "🍝",
+   "weight": 3,
+   "once": true,
+   "subject": {"role":"kind","minAge":18,"maxAge":25},
+   "choices": [
+    {"label":"Am Telefon durch die Küche lotsen","outcomes":[{"text":"Deckel drauf, Fenster auf, Würde weg. Alles gut gegangen.","effects":{"bond":9,"stats":{"happiness":5}}}]},
+    {"label":"Sofort hinfahren, mit Auflauf","outcomes":[{"text":"Fünf Mitbewohner essen im Stehen. Einer nennt dich „Mutti“, obwohl er älter ist als du.","effects":{"bond":13,"moneyLocal":-60,"stats":{"happiness":7}}}]},
+    {"label":"„Falsch verbunden“","outcomes":[{"text":"Am nächsten Tag kommt ein Foto. Schwarze Nudeln, lachendes Gesicht.","effects":{"bond":-4,"vars":{"fies":1},"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "kinder_star",
+   "title": "Mein Kind, der Star",
+   "text": "Im Fernsehen wird {name} gefragt, wem {sie} alles verdankt. Du beugst dich vor.",
+   "emoji": "📺",
+   "weight": 8,
+   "once": true,
+   "subject": {"role":"kind","minAge":20,"kid":{"path":["sport","kunst","netz"],"level":{"min":2}}},
+   "choices": [
+    {"label":"Lauter drehen","outcomes":[{"chance":2,"text":"„Meiner Familie“, sagt {name}. Du rufst alle an, die du kennst.","effects":{"bond":8,"stats":{"happiness":14}}},{"text":"„Meinem Physiotherapeuten.“ Du schaltest um.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Dich als Manager bewerben","outcomes":[{"text":"15 Prozent. Du trägst jetzt drinnen Sonnenbrille. {name} bereut es etwas.","effects":{"moneyLocal":18000,"bond":-9,"stats":{"happiness":6}}}]},
+    {"label":"Kinderfotos an die Presse verkaufen","outcomes":[{"text":"Seite 1: {name} als Kürbis. Es wird ein sehr kurzes Telefonat.","effects":{"moneyLocal":7000,"bond":-28,"vars":{"fies":2}}}]}
+   ]
+  },
+  {
+   "id": "kinder_paket",
+   "title": "Nur ein Paket",
+   "text": "{name} stellt eine Kiste in deinen Keller. „Nicht öffnen. Nicht schütteln. Nicht über 20 Grad.“",
+   "emoji": "📦",
+   "weight": 8,
+   "once": true,
+   "conditions": {"flagsNone":["inHaft"]},
+   "subject": {"role":"kind","minAge":19,"kid":{"path":"krumm"}},
+   "choices": [
+    {"label":"Nichts fragen, Miete nehmen","outcomes":[{"chance":2,"text":"Nach einer Woche ist die Kiste weg und ein Umschlag da.","effects":{"moneyLocal":5000,"bond":9,"vars":{"fies":1}}},{"text":"Nach einer Woche ist die Polizei da und die Kiste auch noch.","effects":{"moneyLocal":-3000,"bond":2,"stats":{"happiness":-9},"heat":12}}]},
+    {"label":"Öffnen","outcomes":[{"text":"Es sind 400 gefälschte Gartenzwerge. Du lachst zu laut, um böse zu sein.","effects":{"bond":-3,"stats":{"happiness":9}}}]},
+    {"label":"„Raus damit. Und dann reden wir.“","outcomes":[{"chance":2,"text":"Ihr redet bis zum Morgen. {name} steigt aus und fängt klein an.","effects":{"bond":6,"vars":{"herz":1},"kidFx":{"path":"handwerk"},"stats":{"happiness":6}}},{"text":"{name} nimmt die Kiste und geht. Der Keller war noch nie so leer.","effects":{"bond":-15,"stats":{"happiness":-5}}}]}
+   ]
+  },
+  {
+   "id": "kinder_schwieger",
+   "title": "Die neue Liebe von {name}",
+   "text": "Das erste gemeinsame Essen. Die neue Liebe von {name} isst nur Dinge mit C und nennt dich „Kumpel“.",
+   "emoji": "🥂",
+   "weight": 3.5,
+   "cooldown": 14,
+   "subject": {"role":"kind","minAge":20,"maxAge":45,"kid":{"partner":true}},
+   "choices": [
+    {"label":"Chicorée, Couscous, Champagner servieren","outcomes":[{"text":"Ihr stoßt an. „Kumpel“ ist gar nicht so schlimm.","effects":{"bond":11,"moneyLocal":-90,"stats":{"happiness":5}}}]},
+    {"label":"Ein kleines Verhör","outcomes":[{"text":"Nach Frage 40 zu den Rentenplänen steht {name} auf.","effects":{"bond":-9,"stats":{"happiness":2}}}]},
+    {"label":"Die peinlichste Geschichte über {name} erzählen","outcomes":[{"text":"Alle lachen Tränen. Die neue Liebe weiß eine noch schlimmere.","effects":{"bond":8,"stats":{"happiness":9}}},{"text":"Stille. Ein Croûton fällt zu Boden.","effects":{"bond":-7}}]},
+    {"label":"{name} heimlich zur Trennung raten","outcomes":[{"text":"{name} hört auf dich. Und weint dann bei dir auf dem Sofa, sechs Wochen lang.","effects":{"bond":-5,"vars":{"fies":1},"kidFx":{"partner":"weg"},"stats":{"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "kinder_kredit",
+   "title": "Eine sichere Sache",
+   "text": "{name} braucht Startkapital. Für ein Café. In einem Heißluftballon.",
+   "emoji": "🎈",
+   "weight": 2.5,
+   "once": true,
+   "subject": {"role":"kind","minAge":22,"maxAge":45,"kid":{"trait":["vertraeumt","geschaeftig","stur","wildfang"]}},
+   "choices": [
+    {"conditions":{"money":{"min":15000}},"label":"Investieren","outcomes":[{"text":"Die Leute stehen Schlange, bis auf 300 Meter. {name} zahlt dir alles doppelt zurück.","effects":{"moneyLocal":10000,"bond":14,"kidFx":{"path":"firma","level":1},"stats":{"happiness":10}}},{"text":"Der Ballon landet in Polen. Der Kuchen war gut.","effects":{"moneyLocal":-10000,"bond":7,"stats":{"happiness":-2}}}]},
+    {"label":"Einen Geschäftsplan verlangen","outcomes":[{"text":"{name} schickt eine Serviette. Die Zahlen darauf gehen sogar auf.","effects":{"bond":3,"kidFx":{"stats":{"smarts":4}}}}]},
+    {"label":"Laut lachen","outcomes":[{"text":"Du lachst allein.","effects":{"bond":-13,"stats":{"happiness":1}}}]},
+    {"conditions":{"money":{"min":40000}},"label":"Nur den Ballon kaufen","outcomes":[{"text":"Ihr fliegt jeden Sonntag. Das Café war eh nur ein Vorwand.","effects":{"moneyLocal":-16000,"bond":20,"stats":{"happiness":13}}}]}
+   ]
+  },
+  {
+   "id": "kinder_rivalen",
+   "title": "Lieblingskind",
+   "text": "Familienessen. {name} fragt in die Runde: „Wen von uns hast du am liebsten?“ Alle Gabeln bleiben stehen.",
+   "emoji": "🍴",
+   "weight": 3.5,
+   "cooldown": 15,
+   "conditions": {"children":{"min":2}},
+   "subject": {"role":"kind","minAge":10},
+   "choices": [
+    {"label":"„Euch alle gleich“","outcomes":[{"text":"Ein Chor aus Stöhnen. Sie haben gewettet.","effects":{"bondAll":{"role":"kind","delta":3}}}]},
+    {"label":"„Dich, {name}“","outcomes":[{"text":"{name} strahlt. Der Rest räumt sehr laut das Geschirr ab.","effects":{"bondAll":{"role":"kind","delta":-9},"bond":25,"vars":{"fies":1}}}]},
+    {"label":"„Den Kartoffelsalat“","outcomes":[{"text":"Einstimmig angenommen.","effects":{"bondAll":{"role":"kind","delta":5},"stats":{"happiness":6}}}]},
+    {"label":"Eine Rangliste vorlesen","outcomes":[{"text":"Mit Punkten, Abzügen und Zeitstrafen. Es gibt einen Einspruch und vier Tränen.","effects":{"bondAll":{"role":"kind","delta":-7},"vars":{"wild":1},"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "kinder_pflege",
+   "title": "Rollentausch",
+   "text": "{name} steht mit Prospekten vor dir. „Wir müssen reden. Du hast den Müll in den Briefkasten geworfen. Schon wieder.“",
+   "emoji": "🧓",
+   "weight": 5,
+   "once": true,
+   "conditions": {"minAge":74},
+   "subject": {"role":"kind","minAge":30,"minBond":45},
+   "choices": [
+    {"label":"Zu {name} ziehen","outcomes":[{"text":"Du bekommst das Zimmer mit dem Morgenlicht. Und Hausregeln. Sie kommen dir bekannt vor.","effects":{"bond":12,"stats":{"happiness":10,"health":4}}}]},
+    {"label":"In eine Senioren-WG gehen","outcomes":[{"text":"Vier Leute, ein Kühlschrank, drei Hörgeräte. Es ist laut und herrlich.","effects":{"moneyLocal":-8000,"bond":4,"stats":{"happiness":12}}}]},
+    {"label":"„Das war Absicht!“","outcomes":[{"text":"Du beweist es, indem du es noch einmal machst.","effects":{"bond":-5,"stats":{"happiness":5,"health":-3}}}]}
+   ]
+  },
+  {
+   "id": "enkel_wochenende",
+   "title": "Ein Wochenende mit {name}",
+   "text": "Die Eltern sind weg. {name} steht mit einem Rucksack da und fragt: „Darf ich hier alles?“",
+   "emoji": "🎒",
+   "weight": 7,
+   "cooldown": 7,
+   "subject": {"role":"enkel","minAge":3,"maxAge":12},
+   "choices": [
+    {"label":"„Ja.“","outcomes":[{"text":"Ihr esst Kuchen aus der Pfanne und baut eine Rakete. Sie fliegt. Leider.","effects":{"bond":18,"moneyLocal":-350,"stats":{"happiness":12}}}]},
+    {"label":"Etwas Richtiges beibringen","outcomes":[{"text":"{name} kann jetzt Feuer machen, pokern und Fahrrad flicken. Zu Hause erzählt {sie} nur vom Poker.","effects":{"bond":13,"stats":{"happiness":8},"kidFx":{"stats":{"smarts":6}}}}]},
+    {"label":"Um acht ins Bett","outcomes":[{"text":"Du schläfst um acht. {name} deckt dich zu und sieht einen Krimi.","effects":{"bond":7,"stats":{"happiness":5,"health":2}}}]}
+   ]
+  },
+  {
+   "id": "enkel_geheimnis",
+   "title": "Nur dir erzähle ich das",
+   "text": "{name} sitzt an deinem Küchentisch und rührt seit zehn Minuten im Kakao. „Versprich, dass du nichts sagst.“",
+   "emoji": "🤫",
+   "weight": 5,
+   "cooldown": 9,
+   "subject": {"role":"enkel","minAge":10,"maxAge":19},
+   "choices": [
+    {"label":"Versprechen und zuhören","outcomes":[{"text":"Es geht um Schule, Angst und einen Hamster. Danach ist alles halb so schwer.","effects":{"bond":17,"vars":{"herz":1},"stats":{"happiness":7},"kidFx":{"stats":{"happiness":9}}}}]},
+    {"label":"Mit einem eigenen Geheimnis tauschen","outcomes":[{"text":"Deins ist schlimmer. {name} fällt fast vom Stuhl und ist getröstet.","effects":{"bond":15,"vars":{"wild":1},"stats":{"happiness":8}}}]},
+    {"label":"Die Eltern anrufen","outcomes":[{"text":"Es war vielleicht richtig. {name} trinkt den Kakao nicht aus.","effects":{"bond":-14,"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "enkel_technik",
+   "title": "{name} erklärt dir die Welt",
+   "text": "Du hast aus Versehen ein Video ins Netz gestellt. Drei Stunden. Dein Ohr. {name} kommt sofort vorbei.",
+   "emoji": "📲",
+   "weight": 5,
+   "once": true,
+   "conditions": {"minAge":60},
+   "subject": {"role":"enkel","minAge":9,"maxAge":25},
+   "choices": [
+    {"label":"Löschen lassen","outcomes":[{"text":"Zu spät. Es gibt schon einen Fanklub.","effects":{"bond":7,"stats":{"happiness":5}}}]},
+    {"label":"Teil 2 drehen: das andere Ohr","outcomes":[{"text":"{name} führt Regie. Eine Hörgerätefirma meldet sich.","effects":{"moneyLocal":4000,"bond":14,"stats":{"happiness":12}}}]},
+    {"label":"Das Gerät in die Spülmaschine legen","outcomes":[{"text":"Es ist jetzt sehr sauber und sehr tot. {name} schenkt dir ein Tastentelefon.","effects":{"bond":4,"moneyLocal":-300,"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "enkel_erbstueck",
+   "title": "Das alte Ding",
+   "text": "{name} findet auf deinem Dachboden deine Lederjacke von damals. Sie passt {ihr} perfekt.",
+   "emoji": "🧥",
+   "weight": 5,
+   "once": true,
+   "conditions": {"minAge":58},
+   "subject": {"role":"enkel","minAge":14,"maxAge":28},
+   "choices": [
+    {"label":"Verschenken","outcomes":[{"text":"In der Tasche steckt noch eine Eintrittskarte. {name} trägt beides jeden Tag.","effects":{"bond":18,"stats":{"happiness":9}}}]},
+    {"label":"Noch einmal selbst anziehen","outcomes":[{"text":"Der Reißverschluss entscheidet sich dagegen. {name} macht trotzdem ein Foto.","effects":{"bond":9,"stats":{"happiness":7}}}]},
+    {"label":"Verkaufen, die ist Vintage","outcomes":[{"text":"{name} hat sie ersteigert. Anonym. Du merkst es an Weihnachten.","effects":{"moneyLocal":420,"bond":-6,"stats":{"happiness":2}}}]}
+   ]
+  }
+ ]
+}

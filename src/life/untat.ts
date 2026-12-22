@@ -41,7 +41,7 @@ const KILL: { id: string; emoji: string; label: string; base: number; cost?: num
 function deeds(state: GameState, p: Person): Deed[] {
   const age = state.character.age;
   const pAge = personAge(state, p);
-  if (age < 14 || p.role === 'kind' || hasFlag(state, 'inHaft')) return [];
+  if (age < 14 || p.role === 'kind' || p.role === 'enkel' || hasFlag(state, 'inHaft')) return [];
   const s = st(state);
   const out: Deed[] = [];
   const add = (d: Omit<Deed, 'dark'>) => out.push({ ...d, chance: clamp(d.chance, 0.05, 0.92), dark: true });
@@ -103,7 +103,7 @@ registerInteractions({
     }
     switch (d.id) {
       case 'geruecht': {
-        const others = people(state).list.filter((x) => x.alive && !x.temp && x.id !== p.id && x.role !== 'kind');
+        const others = people(state).list.filter((x) => x.alive && !x.temp && x.id !== p.id && x.role !== 'kind' && x.role !== 'enkel');
         if (!ok) {
           p.bond = clamp(p.bond - rng.int(12, 25), 0, 100);
           return { success: false, text: tr`Das Gerücht kommt über drei Ecken zurück, mit deinem Namen dran. ${n} ist stinksauer.` };
