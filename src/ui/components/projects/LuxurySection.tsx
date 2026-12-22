@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useKept } from '../../kept';
 import type { Game } from '../../../app/useGame';
 import { buyLuxury, formatMoney, foundationMin, foundFoundation, LUXURY_DATA, luxuryItem, luxurySaleQuote, luxuryShop, netWorth, peekLuxury, richRank, sellLuxury } from '../../../life';
 import { tr } from '../../../i18n';
@@ -9,7 +10,7 @@ import { List } from '../List';
 export function LuxurySection({ game }: { game: Game }) {
   const { state } = game;
   const d = peekLuxury(state);
-  const [view, setView] = useState<'luxus' | 'stiftung' | 'liste'>('luxus');
+  const [view, setView] = useKept<'luxus' | 'stiftung' | 'liste'>('luxus.ansicht', 'luxus');
   const [cause, setCause] = useState(LUXURY_DATA.causes[0].id);
   const min = foundationMin(state);
   const rank = view === 'liste' ? richRank(state) : null;

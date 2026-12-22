@@ -3,6 +3,8 @@
 @keyframes area-in { from { opacity: 0; transform: translateY(26px); } }
 .side .area { animation: none; }
 .area-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px var(--side) 4px; }
+.area-pin { margin-left: auto; }
+.area-pin[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
 .area-title { font: 800 34px/1.05 var(--display); font-stretch: 100%; }
 .area-note { display: block; font: 600 16px/1.3 var(--body); color: var(--low); }
 .topics { position: sticky; top: 0; z-index: 3; display: flex; gap: 22px; padding: 6px var(--side) 0; background: var(--page); }

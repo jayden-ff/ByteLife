@@ -6,6 +6,8 @@ import { createTranslator, getLocale, tr } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { agendaAll } from './agenda';
 import { areaOfTopic, area, openTopics, type AreaId, type TopicId } from './areas';
+import { keep } from './kept';
+import { topicOf, usePlaces, type PlaceId } from './places';
 import { AfterSchoolSheet } from './components/AfterSchoolSheet';
 import { AreaPage } from './components/AreaPage';
 import { CharacterCreator } from './components/CharacterCreator';
@@ -88,7 +90,8 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
   const { state, content } = game;
   const { character } = state;
   const wide = useWide();
-  const [topic, setTopic] = useState<TopicId | null>(null);
+  const [place, setPlace] = useState<PlaceId | null>(null);
+  const { buds, visit, toggle, last, isBud } = usePlaces(state);
   const [stat, setStat] = useState<StatKey | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrub, setScrub] = useState<number | null>(null);
@@ -104,30 +107,38 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
   const blocked = !!open || afterSchool || !!scene || !!prompt;
 
   // Auf breiten Bildschirmen steht rechts immer ein Bereich.
-  const shownTopic = topic ?? (wide ? 'du' : null);
-  const openArea = (id: AreaId) => {
+  const shown = place ?? (wide ? 'du' : null);
+  const shownTopic = shown && topicOf(shown);
+  const go = (id: PlaceId) => {
     game.clearNotice();
-    if (!wide && shownTopic && areaOfTopic(shownTopic).id === id) return setTopic(null);
+    setPlace(id);
+    if (id !== place) visit(id);
+  };
+  const openArea = (id: AreaId) => {
+    if (!wide && shownTopic && areaOfTopic(shownTopic).id === id) return home();
     const topics = openTopics(area(id), character.age);
-    // Zuerst das Thema, in dem etwas ansteht.
-    const urgent = agenda.find((a) => topics.some((x) => x.id === a.topic));
-    setTopic(urgent?.topic ?? topics[0]?.id ?? null);
+    // Dringendes zuerst, sonst dorthin, wo man in diesem Bereich zuletzt war, sonst wo etwas ansteht.
+    const hint = agenda.find((a) => topics.some((x) => x.id === a.topic));
+    const next = (hint && hint.weight >= 50 ? hint.topic : null) ?? last(id) ?? hint?.topic ?? topics[0]?.id;
+    if (next) go(next);
   };
   const openTopic = (id: TopicId) => {
-    if (areaOfTopic(id).topics.some((x) => x.id === id && character.age >= x.minAge)) setTopic(id);
+    if (!areaOfTopic(id).topics.some((x) => x.id === id && character.age >= x.minAge)) return;
+    keep(`scroll.${id}`, 0); // Hinweise zeigen auf den Anfang des Themas
+    go(id);
   };
   const home = () => {
-    setTopic(null);
+    setPlace(null);
     game.clearNotice();
   };
 
-  const inArea = !wide && shownTopic !== null;
+  const inArea = !wide && shown !== null;
   useEffect(() => {
     if (!inArea) return;
     // Zurück-Geste und Zurück-Taste schließen den Bereich, statt die App zu verlassen.
     window.history.pushState({ area: true }, '');
-    const onPop = () => setTopic(null);
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setTopic(null);
+    const onPop = () => setPlace(null);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPlace(null);
     window.addEventListener('popstate', onPop);
     window.addEventListener('keydown', onKey);
     return () => {
@@ -149,13 +160,13 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
     return odds.uncertain ? { ...c, chance: odds.good } : c;
   });
 
-  const page = shownTopic && (
-    <AreaPage game={game} areaId={areaOfTopic(shownTopic).id} topic={shownTopic} onTopic={(id) => { setTopic(id); game.clearNotice(); }} onClose={wide ? undefined : home} />
+  const page = shown && (
+    <AreaPage game={game} place={shown} onPlace={go} pinned={isBud(shown)} onPin={() => { const text = toggle(shown); game.run((s) => ({ state: s, text })); }} onClose={wide ? undefined : home} />
   );
 
   return (
     <>
-      <div className="life" data-mode={inArea ? 'area' : 'life'}>
+      <div className="life" data-mode={inArea ? 'area' : 'life'} data-buds={buds.some(Boolean) || undefined}>
         <Header state={state} compact={inArea || (blocked && !wide)} unseen={game.unseen} onStat={setStat} onMoney={() => (character.age >= 16 ? openTopic('besitz') : game.run((s) => ({ state: s, text: tr`Um dein eigenes Geld kümmerst du dich ab 16.` })))} onMenu={() => setMenuOpen(true)} />
         <div className="below">
           {inArea ? page : <Story entries={character.log} rings={rings} agenda={agenda.slice(0, 3)} focus={scrub} onOpen={openTopic} />}
@@ -166,6 +177,10 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
             line={line}
             active={shownTopic ? areaOfTopic(shownTopic).id : null}
             alerts={alerts}
+            buds={buds}
+            place={shown}
+            urgent={agenda}
+            onBud={(id) => (inArea && id === shown ? home() : go(id))}
             blocked={blocked}
             highlight={scrub}
             caption={caption}

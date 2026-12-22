@@ -9,6 +9,8 @@ Leitidee **Jahresringe**: Ein Leben wächst als Scheibe, jedes Jahr ein Ring. Fa
 - **Hauptaktion im Daumenbereich**, Tippflächen mindestens 44 px, Eingaben mindestens 16 px Schrift.
 - **Farben nur über Variablen**: `--ground`, `--strong`, `--ink`, daraus `--page`, `--row`, `--row-2`, `--muted`, dazu `--good`, `--mid`, `--low`, `--alarm`. Damit stimmen Dunkelmodus und alle Phasen von selbst.
 - **Ruhe**: Die Hauptansicht zeigt nur Pegel, Lebenslauf, höchstens drei Hinweise und die Scheibe. Neues bekommt keinen eigenen Reiter, sondern einen Platz in einem der sechs Bereiche und bei Bedarf einen Hinweis.
+- **Knospen** (`places.ts`): bis zu vier schnelle Wege am Rand der Scheibe. Laufende Firma, Projekte, Ämter und Karrieren wachsen von selbst, oft Besuchtes auch, der Spross im Kopf eines Themas heftet an oder löst. Ein neues System, das jedes Jahr Pflege braucht, in `running()` eintragen. Plätze verschieben sich nie.
+- **Wiederkommen**: Bereiche öffnen das zuletzt besuchte Thema an der alten Scrollposition (nur Dringendes ab `weight` 50 geht vor). Reiter innerhalb eines Themas mit `useKept` aus `kept.ts` statt `useState`, dann bleiben sie offen.
 
 ## Neue Inhalte einbauen
 
