@@ -45,3 +45,6 @@ In Daten und Texten weiter Emojis schreiben. Die JSX-Laufzeit (`jsx/`) ersetzt s
 - **Lebenslauf**: `cvEntries` sammelt Abschlüsse, Stellen, eigene Firmen, Ämter, Haft, Projekte und Ruhestand auf einer Zeitachse. Neue Laufbahn: dort eine Zeile ergänzen.
 - **Firmen**: `businessRecordOf` (business.ts) hebt Geschäftsjahre, Investoren und Schlüsselpersonen auf. Besonderes als fertiger Satz in `highlights` erscheint von selbst bei der Firma.
 - **Geld**: `lifeLedger` addiert die Jahresbilanzen des ganzen Lebens (`foldLedger` in finance.ts), Beschriftung über `lineInfo`.
+
+## Name und Pflichtangaben
+Der Name steht in `src/app/brand.ts`, dazu in `index.html`, `public/manifest.webmanifest` und `public/datenschutz.html`. Speicherschlüssel behalten alte Namen. Datenschutz, Kontakt und Lizenzen stehen in den Einstellungen, die öffentliche Seite für die Stores ist `public/datenschutz.html`. Neue Abhängigkeiten in `public/lizenzen.txt` ergänzen. Der Service Worker zeigt die gespeicherte App auch dann, wenn die Adresse 404 liefert.

@@ -1,3 +1,6 @@
+import { APP_SLUG } from './brand';
+import { mergeCollection, type Collection } from '../meta';
+import { loadCollection, saveCollection } from './collection-storage';
 import { STAT_KEYS, STAT_MAX, STAT_MIN, type GameState } from '../core';
 
 /*
@@ -18,6 +21,7 @@ import { STAT_KEYS, STAT_MAX, STAT_MIN, type GameState } from '../core';
  * 3. validateState auf die neue Form anpassen und Fixture-Tests ergänzen.
  */
 
+// Die Schlüssel behalten die früheren Namen des Spiels, sonst wären alte Spielstände weg.
 const KEY = 'boltdrive.save.v1';
 /** Backup des jeweils vorherigen Stands (Rohdaten), bevor Migration oder Import ihn ersetzt. */
 export const BACKUP_KEY = 'boltdrive.save.backup';
@@ -125,7 +129,7 @@ export function migrateSaveData(data: unknown): SaveResult {
   if (!isRecord(data)) return { ok: false, error: 'not-an-object' };
   // Export-Dateien verpacken den Stand in eine Hülle; nackte Stände (localStorage,
   // alte Exporte) werden genauso akzeptiert.
-  const inner = isRecord(data.state) && (data.app === 'bytelife' || data.kind === 'save') ? data.state : data;
+  const inner = isRecord(data.state) && (data.app === 'bytelife' || data.app === APP_SLUG || data.kind === 'save') ? data.state : data;
   if (!isRecord(inner)) return { ok: false, error: 'not-an-object' };
 
   let version = inner.version;
@@ -196,25 +200,42 @@ export function saveGame(state: GameState): void {
   }
 }
 
-/** Export-Datei: Hülle mit App, Version und Datum, damit Bugreports zuordenbar sind. */
-export function exportSave(state: GameState, now: Date = new Date()): string {
+/** Export-Datei: Hülle mit App, Version, Datum und der Sammlung über alle Leben. */
+export function exportSave(state: GameState, now: Date = new Date(), collection: Collection = loadCollection()): string {
   return JSON.stringify(
     {
-      app: 'bytelife',
+      app: APP_SLUG,
       kind: 'save',
       version: CURRENT_SAVE_VERSION,
       exportedAt: now.toISOString(),
       state,
+      collection,
     },
     null,
     2,
   );
 }
 
-/** Dateiname mit Spielversion und Datum, z. B. bytelife-spielstand-v1-2026-12-21.json */
+/** Dateiname mit Spielversion und Datum, z. B. nextlife-spielstand-v1-2026-12-21.json */
 export function exportFileName(now: Date = new Date()): string {
   const date = now.toISOString().slice(0, 10);
-  return `bytelife-spielstand-v${CURRENT_SAVE_VERSION}-${date}.json`;
+  return `${APP_SLUG}-spielstand-v${CURRENT_SAVE_VERSION}-${date}.json`;
+}
+
+/**
+ * Sammlung aus einer Export-Datei mit der vorhandenen zusammenführen und speichern. Nichts geht verloren:
+ * Ältere Dateien ohne Sammlung und kaputte Sammlungen ändern nichts (null).
+ */
+export function importCollection(text: string): Collection | null {
+  try {
+    const data: unknown = JSON.parse(text);
+    if (!isRecord(data) || !isRecord(data.collection)) return null;
+    const merged = mergeCollection(loadCollection(), data.collection);
+    if (merged) saveCollection(merged);
+    return merged;
+  } catch {
+    return null;
+  }
 }
 
 /**

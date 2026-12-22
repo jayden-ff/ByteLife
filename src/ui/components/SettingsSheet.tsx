@@ -3,6 +3,7 @@ import { changeLocale, getLocale, LOCALES, tr, type Locale } from '../../i18n';
 import { Sheet } from './Sheet';
 import type { GameState } from '../../core';
 import { adultContent, setAdultContent } from '../../life';
+import { APP_NAME, CONTACT_URL } from '../../app/brand';
 import { exportFileName, exportSave, MAX_IMPORT_BYTES, type SaveError, type SaveResult } from '../../app/storage';
 
 /** Sprachwahl als Chips. Ein Wechsel speichert die Wahl und lädt neu; der Spielstand bleibt erhalten. */
@@ -33,7 +34,7 @@ function importErrorText(error: SaveError): string {
     case 'unsupported-version':
       return tr`Dieser Spielstand stammt aus einer anderen Spielversion und kann hier nicht geladen werden.`;
     default:
-      return tr`Das ist kein gültiger ByteLife-Spielstand. Dein aktueller Stand bleibt unverändert.`;
+      return tr`Das ist kein gültiger Spielstand. Dein aktueller Stand bleibt unverändert.`;
   }
 }
 
@@ -88,7 +89,7 @@ function SaveSection({ state, onImportSave }: { state?: GameState | null; onImpo
         />
       </div>
       <p className="muted small settings-note">
-        {tr`Exportiere deinen Spielstand als Datei, um ihn zu sichern oder auf ein anderes Gerät mitzunehmen. Beim Import bleibt der bisherige Stand als Backup erhalten.`}
+        {tr`Exportiere deinen Spielstand samt Erfolgen als Datei, um ihn zu sichern oder auf ein anderes Gerät mitzunehmen. Beim Import bleibt der bisherige Stand als Backup erhalten, Erfolge werden zusammengeführt.`}
       </p>
       {feedback && (
         <p className="small settings-note" role="status">
@@ -115,7 +116,39 @@ function AdultSection() {
   );
 }
 
-/** Einstellungen: Sprache, 18+ Inhalte und Spielstand (Export/Import). */
+/** Datenschutz, Kontakt und Lizenzen. Dieselben Angaben stehen für die Stores in public/datenschutz.html. */
+function AboutSection() {
+  const [licenses, setLicenses] = useState<string | null>(null);
+  const load = () => {
+    if (licenses !== null) return setLicenses(null);
+    fetch('./lizenzen.txt')
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+      .then(setLicenses)
+      .catch(() => setLicenses(tr`Die Lizenzen ließen sich nicht laden.`));
+  };
+  return (
+    <>
+      <h3 className="section-title">{tr`Datenschutz`}</h3>
+      <p className="muted small settings-note">
+        {tr`${APP_NAME} sammelt keine Daten. Spielstände, Erfolge und Einstellungen bleiben auf deinem Gerät. Es gibt kein Konto, keine Werbung und kein Tracking.`}
+      </p>
+      <p className="muted small settings-note">
+        {tr`Im Browser lädt das Spiel von GitHub Pages. GitHub verarbeitet dabei technische Daten wie deine IP-Adresse.`}
+      </p>
+      <h3 className="section-title">{tr`Über das Spiel`}</h3>
+      <p className="muted small settings-note">
+        {tr`Alle Figuren, Firmen und Marken sind erfunden, Ähnlichkeiten sind Zufall. Städte und Hochschulen gibt es wirklich, ihre Werte im Spiel sind geschätzt.`}
+      </p>
+      <div className="chip-row">
+        <a className="btn btn-secondary btn-small" href={CONTACT_URL} target="_blank" rel="noreferrer">{tr`Kontakt`}</a>
+        <button type="button" className="btn btn-secondary btn-small" aria-expanded={licenses !== null} onClick={load}>{tr`Open-Source-Lizenzen`}</button>
+      </div>
+      {licenses && <pre className="licenses">{licenses}</pre>}
+    </>
+  );
+}
+
+/** Einstellungen: Sprache, 18+ Inhalte, Spielstand (Export/Import), Datenschutz und Lizenzen. */
 export function SettingsSheet({
   onClose,
   state,
@@ -134,6 +167,7 @@ export function SettingsSheet({
         </p>
         <AdultSection />
         <SaveSection state={state} onImportSave={onImportSave} />
+        <AboutSection />
     </Sheet>
   );
 }

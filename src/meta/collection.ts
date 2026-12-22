@@ -67,6 +67,37 @@ export function emptyCollection(): Collection {
   return { version: 1, achievements: {}, albums: {}, challenges: {}, records: {}, lives: 0 };
 }
 
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const texts = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+
+/** Zwei Sammlungen vereinen (Import): alles Freigeschaltete bleibt, bei Rekorden zählt der bessere. null = unbrauchbar. */
+export function mergeCollection(own: Collection, incoming: unknown): Collection | null {
+  if (!isObj(incoming) || incoming.version !== 1) return null;
+  const out: Collection = structuredClone(own);
+  for (const [id, raw] of Object.entries(isObj(incoming.achievements) ? incoming.achievements : {})) {
+    if (!isObj(raw) || typeof raw.first !== 'string' || typeof raw.name !== 'string' || !Number.isFinite(raw.age) || !Number.isFinite(raw.times)) continue;
+    const a = raw as unknown as CollectedAchievement;
+    const mine = out.achievements[id];
+    const first = mine && mine.first <= a.first ? mine : a;
+    out.achievements[id] = { first: first.first, name: first.name, age: first.age, times: Math.max(mine?.times ?? 0, a.times) };
+  }
+  for (const key of ['albums', 'challenges'] as const) {
+    for (const [id, list] of Object.entries(isObj(incoming[key]) ? incoming[key] : {})) {
+      out[key][id] = [...new Set([...(out[key][id] ?? []), ...texts(list)])];
+    }
+  }
+  for (const [id, raw] of Object.entries(isObj(incoming.records) ? incoming.records : {})) {
+    if (!isObj(raw) || !Number.isFinite(raw.value) || typeof raw.name !== 'string' || typeof raw.date !== 'string') continue;
+    const r = raw as unknown as RecordEntry;
+    if (!out.records[id] || r.value > out.records[id].value) out.records[id] = { value: r.value, name: r.name, date: r.date };
+  }
+  if (Number.isFinite(incoming.lives)) out.lives = Math.max(out.lives, incoming.lives as number);
+  // Das laufende Leben kommt aus derselben Datei: schon gezählte Erfolge nicht doppelt zählen.
+  const cur = incoming.current;
+  if (isObj(cur) && typeof cur.key === 'string') out.current = { key: cur.key, ids: texts(cur.ids), ...(cur.ended === true ? { ended: true } : {}) };
+  return out;
+}
+
 /** Ein Leben eindeutig erkennen (auch beim Weiterspielen als Kind). */
 export function lifeKey(state: GameState): string {
   const gen = (state.extra.dynasty as { generation?: number } | undefined)?.generation ?? 1;

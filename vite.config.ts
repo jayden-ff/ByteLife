@@ -20,14 +20,14 @@ function serviceWorkerPrecache(): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     generateBundle(_options, bundle) {
-      // Nur der Kern wird vorgeladen. Inhalts- und Sprach-Chunks landen beim ersten
-      // echten Laden im Runtime-Cache (siehe sw.js) und bleiben danach offline verfügbar.
+      // Alles, was zum Starten nötig ist, damit die App gleich nach einem Update offline läuft.
+      // Nur Englisch landet erst beim echten Laden im Cache (siehe sw.js), ohne geht es auf Deutsch weiter.
       files.push(
         ...Object.keys(bundle).filter(
           (f) =>
             !f.endsWith('.map') &&
             f !== 'index.html' &&
-            !/assets\/(content-de|content-world|i18n-en|life-systems)-/.test(f),
+            !/assets\/i18n-en-/.test(f),
         ),
       );
     },
@@ -45,7 +45,7 @@ function serviceWorkerPrecache(): Plugin {
 }
 
 export default defineConfig({
-  // Relative Pfade: funktioniert auf jedem Hosting-Unterpfad (GitHub Pages: /ByteLife/) und später in einer Capacitor-Hülle.
+  // Relative Pfade: funktioniert auf jedem Hosting-Unterpfad (GitHub Pages: /<Repo-Name>/) und später in einer Capacitor-Hülle.
   base: './',
   // Eigene JSX-Laufzeit: ersetzt Emojis in Texten durch die Symbole aus src/ui/symbols.
   plugins: [react({ jsxImportSource: '#ui' }), serviceWorkerPrecache()],

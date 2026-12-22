@@ -1,10 +1,10 @@
-// Offline-Cache für ByteLife. Beim Build trägt vite.config.ts die Build-Kennung und alle Dateien ein.
+// Offline-Cache für NextLife. Beim Build trägt vite.config.ts die Build-Kennung und alle Dateien ein.
 const VERSION = '__BUILD_VERSION__';
 const PRECACHE = [/* __PRECACHE_FILES__ */];
-const PREFIX = 'bytelife-';
+const PREFIX = 'nextlife-';
 const CACHE = PREFIX + VERSION;
 // Ältere Caches, die beim Aktivieren gelöscht werden.
-const LEGACY = ['boltdrive-v1'];
+const LEGACY = /^(boltdrive|bytelife)-/;
 // Wie lange eine Seitenanfrage aufs Netz wartet, bevor die gespeicherte Seite kommt.
 const NAVIGATION_TIMEOUT_MS = 2500;
 
@@ -23,7 +23,7 @@ self.addEventListener('activate', (event) => {
       .keys()
       .then((keys) =>
         Promise.all(
-          keys.filter((k) => (k.startsWith(PREFIX) && k !== CACHE) || LEGACY.includes(k)).map((k) => caches.delete(k)),
+          keys.filter((k) => (k.startsWith(PREFIX) && k !== CACHE) || LEGACY.test(k)).map((k) => caches.delete(k)),
         ),
       )
       .then(() => self.clients.claim()),
@@ -46,7 +46,9 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
   // Seite: bevorzugt frisch aus dem Netz, bei Funkloch oder langsamer Verbindung aus dem Cache.
-  if (request.mode === 'navigate') {
+  // Nur die App selbst: Andere Seiten (datenschutz.html) dürfen ihren Cache-Eintrag nicht überschreiben.
+  const isApp = url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  if (request.mode === 'navigate' && isApp) {
     event.respondWith(
       new Promise((resolve) => {
         let done = false;
@@ -61,7 +63,9 @@ self.addEventListener('fetch', (event) => {
         fromNetwork(request, './')
           .then((response) => {
             clearTimeout(timer);
-            finish(response);
+            if (response.ok) return finish(response);
+            // Adresse weg (z. B. Repo umbenannt): gespeicherte App zeigen, damit der Spielstand exportierbar bleibt.
+            return cached().then((r) => finish(r ?? response));
           })
           .catch(() => {
             clearTimeout(timer);

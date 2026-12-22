@@ -1,4 +1,4 @@
-# ByteLife
+# NextLife
 
 Textbasierter Lebenssimulator als PWA fürs iPhone. TypeScript, React, Vite, Vitest. Hobbyprojekt von Jayden, Texte und Kommentare auf Deutsch.
 
@@ -7,7 +7,7 @@ Textbasierter Lebenssimulator als PWA fürs iPhone. TypeScript, React, Vite, Vit
 - Vor dem Push einmal `./bl check`. Nie die ganze Testsuite lokal starten, die läuft in der CI. Balance (`./bl sim`) nur bei Änderungen an Geld, Gehältern oder Sterblichkeit.
 - Ein Push auf `main` veröffentlicht automatisch, wenn Kerntests und Build durchlaufen.
 - **Erst mergen, wenn der Check `pruefung` am Pull Request grün ist** (Kerntests und Build, etwa 1 Minute). Schlägt erst der Lauf auf `main` fehl, ist das Update nicht online und Jayden bekommt eine Mail.
-- `pruefung` und `balance` verschicken keine Mails: Dort ist der Lauf immer grün, nur der Check wird rot. Also den Check ansehen, nicht den Lauf: `gh api repos/jayden-ff/bytelife/commits/<sha>/check-runs --jq '.check_runs[]|[.name,.conclusion]|@tsv'`.
+- `pruefung` und `balance` verschicken keine Mails: Dort ist der Lauf immer grün, nur der Check wird rot. Also den Check ansehen, nicht den Lauf: `gh api repos/{owner}/{repo}/commits/<sha>/check-runs --jq '.check_runs[]|[.name,.conclusion]|@tsv'`.
 
 ## Lesen, ohne Tokens zu verbrennen
 Inhalte und Übersetzungen sind über 2,5 MB groß, einzelne Module 70 KB. **Nie ganze Dateien aus `src/content`, `src/i18n/en` oder große Module öffnen, dort kein `cat` und kein `grep`.** Stattdessen `./bl` (ohne Argumente: Hilfe):

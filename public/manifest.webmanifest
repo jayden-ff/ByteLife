@@ -1,6 +1,6 @@
 {
-  "name": "ByteLife",
-  "short_name": "ByteLife",
+  "name": "NextLife",
+  "short_name": "NextLife",
   "description": "Textbasierter Lebenssimulator",
   "lang": "de",
   "start_url": "./",

@@ -9,7 +9,7 @@ Alles in `src/meta` ist unabhängig von der Oberfläche. Inhalte liegen als JSON
 | `life-metrics.ts` | Alle Metriken und Prüfungen über ein Leben, Gedächtnis (`mem`) für Werte, die wieder verschwinden, Sammelalben |
 | `achievements.ts` | `trackAchievements(state, content)`: neue Erfolge eintragen, Zeile im Lebenslauf |
 | `challenges.ts` | Drei Challenges je Kalenderwoche (leicht, mittel, schwer), auf jedem Gerät gleich |
-| `collection.ts` | Sammlung über alle Leben (localStorage `bytelife.collection.v1`): Erfolge, Alben, Challenges, Rekorde, Rang |
+| `collection.ts` | Sammlung über alle Leben (localStorage `bytelife.collection.v1`, der alte Name bleibt wegen vorhandener Spielstände; steckt auch im Export): Erfolge, Alben, Challenges, Rekorde, Rang |
 
 ## Eigene Erfolge anlegen (z. B. für einen neuen Bereich)
 

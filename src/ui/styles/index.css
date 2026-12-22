@@ -1,4 +1,4 @@
-/* Oberfläche von ByteLife. Farben setzt theme.ts nach Lebensphase, alles andere leitet sich daraus ab.
+/* Oberfläche von NextLife. Farben setzt theme.ts nach Lebensphase, alles andere leitet sich daraus ab.
    Formensprache: Jahresringe. Bögen und Hügel statt Karten, Füllstände statt Balken. */
 @import './base.css';
 @import './life.css';
