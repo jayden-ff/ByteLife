@@ -1,0 +1,29 @@
+# Prüft jeden Pull Request vor dem Mergen: Kerntests und Build, zusammengeführt mit main.
+# continue-on-error: Der Check am Pull Request wird bei einem Fehler rot, der Lauf selbst aber nicht.
+# So verschickt GitHub keine Mail, und der Fehler fällt trotzdem vor der Veröffentlichung auf.
+name: Prüfung
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruefung-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefung:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test # ohne Simulationen, die laufen in balance.yml
+      - run: npm run build
