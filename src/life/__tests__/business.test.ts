@@ -316,6 +316,15 @@ describe('Firmen-Ereignisse', () => {
           b.quality = 30;
         }
         if (e.when?.maxMorale !== undefined) b.morale = 20;
+        // Markt: großes Team, zweites Angebot, Chaos, viel verpasst oder übrig, Trend passend
+        const w = e.when ?? {};
+        if (w.minStaff && w.minStaff > 6) b.staff = w.minStaff;
+        if (w.minOffers) b.lineup!.push({ id: businessDef(content, type)!.offers![4].id, price: 1, fresh: 60 });
+        if (w.minStrain) b.strain = 80;
+        if (w.minShare) b.market!.share = 0.6;
+        if (w.soldOut || w.leftover) b.report = { products: [], wasted: 500_000, missed: 900_000, shareBefore: 0.2, share: 0.2, moves: [], planned: true };
+        if (w.hot !== undefined) for (const t of Object.values(b.market!.trends)) t.now = w.hot ? 1.6 : 0.5;
+        if (w.minRival) for (const r of b.market!.rivals) r.power = 80;
         if (!businessEventFits(s, content, e.id)) continue;
         seen.add(e.id);
         const f = forceBusinessEvent(s, content, e.id);

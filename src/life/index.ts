@@ -29,6 +29,8 @@ export * from './education';
 export * from './scenes';
 export * from './market';
 export * from './business';
+export * from './business-market';
+export * from './business-moves';
 export * from './business-team';
 export * from './business-finance';
 export * from './business-events';

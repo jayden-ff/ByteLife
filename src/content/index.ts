@@ -25,6 +25,11 @@ const hobbies = localize(hobbiesRaw);
 const assets = localize(assetsRaw);
 const scenes = localize(scenesRaw);
 const business = localize(businessRaw);
+const businessTypes = business.types.map((t) => ({
+  ...t,
+  offers: business.offers.filter((o) => o.type === t.id),
+  rivals: business.rivals.find((r) => r.id === t.id)?.names,
+}));
 const businessEvents = localize(businessEventsRaw);
 const politics = localize(politicsRaw);
 
@@ -39,9 +44,9 @@ export const lifeContent: LifeContent = {
   crimes: crimes.crimes as LifeContent['crimes'],
   crimeData: { categories: crimes.categories, organizations: crimes.organizations, ranks: crimes.ranks, factions: crimes.factions } as LifeContent['crimeData'],
   hobbies: hobbies.hobbies as LifeContent['hobbies'],
-  assets: { ...(assets as unknown as LifeContent['assets']), businesses: business.types as LifeContent['assets']['businesses'] },
+  assets: { ...(assets as unknown as LifeContent['assets']), businesses: businessTypes as LifeContent['assets']['businesses'] },
   business: {
-    types: business.types as NonNullable<LifeContent['business']>['types'],
+    types: businessTypes as unknown as NonNullable<LifeContent['business']>['types'],
     rounds: business.rounds as NonNullable<LifeContent['business']>['rounds'],
     roles: business.roles as NonNullable<LifeContent['business']>['roles'],
     events: businessEvents.events as unknown as NonNullable<LifeContent['business']>['events'],

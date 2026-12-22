@@ -1,6 +1,7 @@
 import { Rng, type GameState } from '../core';
 import { MARKET_MEAN, MARKET_SD, peekMarket } from './market';
 import type { MarketPrompt } from './prompts';
+import { blurFuture, demandNoise, demandUnits, ensureMarket, offerDef, niceUnits, planSlop, shareOf, stepMarket, type CompanyMarket, type OfferDef, type Product, type YearReport } from './business-market';
 import { gauss, percent } from './random';
 import type { LifeContent } from './types';
 import { clamp, formatMoney, hasFlag, life, log } from './util';
@@ -14,13 +15,16 @@ import { tr } from '../i18n';
  * business-events.ts (Ereignisse je Branche), business-year.ts (Jahreslauf).
  *
  * Modell pro Geschäftsjahr (simulateYear):
- * - Nachfrage = Markt · Reichweite^0,95 · Marke (0,5 + Marke/100) · Qualität (0,6 + Qualität/125) · Preiswirkung
- *   · Konjunktur (1 + beta · (Börsenjahr − Schnitt)) · Vertrieb · Zufall (lognormal, sd).
- * - Kapazität = Köpfe (Personal + du, wenn du mitarbeitest) · Umsatz je Kopf · Produktivität (0,7 + Stimmung/250 + Schlüsselpersonen).
- * - Umsatz = min(Nachfrage, Kapazität) · Preisfaktor. Kosten: Wareneinsatz (1 − Marge), Gehälter, Schlüsselpersonen,
+ * - Grundnachfrage = Markt · Reichweite^0,95 · Marke (0,5 + Marke/100) · Qualität (0,6 + Qualität/125)
+ *   · Konjunktur (1 + beta · (Börsenjahr − Schnitt)) · Vertrieb. Sie verteilt sich auf die Angebote (business-market.ts: Trend,
+ *   Frische, Preis, Rivalen).
+ * - Der Jahresplan nennt je Angebot Preis und Menge. Mit "Personal automatisch" stellt die Firma dafür zu Jahresbeginn Leute ein
+ *   (kostet) oder entlässt sie (Abfindung, Stimmung). Ohne Plan schätzt das Team die Mengen selbst (autoPlan).
+ * - Kapazität = Köpfe (Personal + du, wenn du mitarbeitest) · Umsatz je Kopf · Produktivität (0,8 + Stimmung/250 + Schlüsselpersonen
+ *   − Wachstumsschmerz). Hergestellt wird höchstens, was das Team schafft. Verkauft wird min(Nachfrage, hergestellt).
+ * - Kosten: Wareneinsatz (1 − Marge) für alles Hergestellte, Reste zum Teil verloren (waste), Gehälter, Schlüsselpersonen,
  *   Fixkosten je Standort, Marketing (Anteil vom Umsatz), dein Gehalt, Zinsen. Gewinnsteuer 30 % mit Verlustvortrag.
- * - Danach bewegen sich Qualität, Marke, Stimmung und (bei skalierbaren Firmen) die Reichweite. Mit "Personal automatisch"
- *   passt sich das Team an die Nachfrage an (Einstellen kostet, Kündigen kostet Abfindung und Stimmung).
+ * - Danach bewegen sich Qualität, Marke, Stimmung, (bei skalierbaren Firmen) die Reichweite und der Markt samt Rivalen.
  * - Ist die Firmenkasse im Minus, springt zuerst der Kreditrahmen ein, dann (wenn erlaubt) dein privates Geld. Sonst Insolvenz.
  * - Firmenwert = max(Umsatz · Branchenmultiplikator · Wachstum, Gewinn · 4 (skalierbar 10)) + Kasse − Kredit; an der Börse mal Stimmung.
  *   Dein Anteil daran ist businessValue() und zählt zum Vermögen und zum Erbe.
@@ -76,6 +80,12 @@ export interface BusinessDef {
   flagsAll?: string[];
   names?: string[];
   unit?: string;
+  /** Anteil der Warenkosten, der bei Resten verloren ist (0 bis 1). */
+  waste?: number;
+  /** Mögliche Angebote (business.json → offers, beim Laden zugeordnet). */
+  offers?: OfferDef[];
+  /** Namen möglicher Rivalen. */
+  rivals?: string[];
 }
 
 export interface RoundDef {
@@ -210,6 +220,28 @@ export interface Business {
   promptAges?: Record<string, number>;
   peakValue?: number;
   peakStaff?: number;
+  // Markt und Planung (business-market.ts). Fehlt bei alten Ständen, withMarket() legt es an.
+  lineup?: Product[];
+  market?: CompanyMarket;
+  /** Du hast den Plan fürs nächste Geschäftsjahr selbst gemacht. */
+  planned?: boolean;
+  /** Wachstumsschmerz 0 bis 100: steigt mit jedem Ausbau, drückt Tempo und Qualität. */
+  strain?: number;
+  /** Verbrauchte Chef-Zeit in diesem Lebensjahr. */
+  time?: { age: number; used: number };
+  /** Zusätzliche Chef-Zeit in diesem Alter (erreichtes Jahresziel). */
+  bonusTimeAge?: number;
+  goal?: { id: string; target: number; rival?: string };
+  goalsMet?: number;
+  report?: YearReport;
+  peakShare?: number;
+  rivalsBeaten?: number;
+  /** Umsatz je Angebot über alle Jahre. */
+  sales?: Record<string, number>;
+  /** Name des Angebots mit dem meisten Umsatz. */
+  best?: string;
+  /** Folge-Ereignis fürs nächste Jahr. */
+  queued?: string;
   /** Laufende Nummer für Ids. */
   nextId?: number;
   /** Altdaten (vor Version 2). */
@@ -356,23 +388,49 @@ export interface YearResult {
   hired: number;
   fired: number;
   quit: number;
+  report: YearReport;
 }
 
-export function productivity(b: Pick<Business, 'morale' | 'team'>): number {
+export function productivity(b: Pick<Business, 'morale' | 'team' | 'strain'>): number {
   const t = teamBonus(b);
-  return 0.7 + b.morale / 250 + t.betrieb * 0.15 + t.technik * 0.1;
+  return (0.8 + b.morale / 250 + t.betrieb * 0.15 + t.technik * 0.1) * (1 - (b.strain ?? 0) / 450);
 }
 
-export function capacityOf(def: BusinessDef, b: Pick<Business, 'staff' | 'morale' | 'team'>, works: boolean): number {
-  const heads = b.staff + (works ? 1 : 0) + b.team.filter((p) => p.role !== 'finanzen' && p.role !== 'ceo').length * 0.5;
+/** Köpfe neben den Angestellten: du, eine Geschäftsführung und die halbe Kraft jeder Schlüsselperson. */
+export function extraHeads(b: Pick<Business, 'team'>, works: boolean): number {
+  return (works ? 1 : 0) + b.team.filter((p) => p.role !== 'finanzen' && p.role !== 'ceo').length * 0.5;
+}
+
+export function capacityOf(def: BusinessDef, b: Pick<Business, 'staff' | 'morale' | 'team' | 'strain'>, works: boolean): number {
+  const heads = b.staff + extraHeads(b, works);
   return Math.max(0.3, heads) * def.revenuePerHead * productivity(b);
 }
 
-/** Erwartete Nachfrage ohne Zufall und bei normaler Konjunktur, in deutschen Euro. */
-export function baseDemand(def: BusinessDef, b: Pick<Business, 'reach' | 'brand' | 'quality' | 'plan' | 'team'>): number {
+/** Grundnachfrage ohne Zufall und bei normaler Konjunktur, in deutschen Euro. */
+export function baseDemand(def: BusinessDef, b: Pick<Business, 'reach' | 'brand' | 'quality' | 'team'>): number {
   const t = teamBonus(b);
-  const price = b.plan.price === 'guenstig' ? 1.2 : b.plan.price === 'premium' ? 0.62 + b.quality / 200 : 1;
-  return def.market * Math.pow(b.reach, 0.95) * (0.5 + b.brand / 100) * (0.6 + b.quality / 125) * price * (1 + t.vertrieb * 0.3);
+  return def.market * Math.pow(b.reach, 0.95) * (0.5 + b.brand / 100) * (0.6 + b.quality / 125) * (1 + t.vertrieb * 0.3);
+}
+
+const fitFactor = (def: BusinessDef, b: Business) => (def.scalable ? Math.sqrt(b.fit ?? 1) : b.fit ?? 1);
+
+/** Erwartete Nachfrage je Angebot in Stück, so wie der Marktbericht sie sieht. Die Resonanz kennt man erst nach dem ersten Jahr. */
+export function expectedUnits(def: BusinessDef, b: Business, k: number): number[] {
+  const base = baseDemand(def, b) * k * (b.profits.length ? fitFactor(def, b) : 1);
+  return demandUnits(def, b, k, base, (id) => b.market!.trends[id].est);
+}
+
+/** Leute, die der Plan braucht (ohne dich und Schlüsselpersonen). */
+export function staffNeeded(def: BusinessDef, b: Business, units: number[], works: boolean): number {
+  const value = b.lineup!.reduce((s, p, i) => s + units[i] * offerDef(def, p.id).price, 0);
+  return Math.max(0, Math.round(value / Math.max(1, def.revenuePerHead * productivity(b)) - extraHeads(b, works) - 0.1));
+}
+
+/** So viele Leute kommen oder gehen zu Jahresbeginn, wenn sich das Personal selbst anpasst. */
+export function staffShift(b: Business, target: number): number {
+  if (target > b.staff) return Math.min(target - b.staff, Math.max(2, Math.ceil(b.staff * 0.6)));
+  if (target < b.staff - 1) return -Math.min(b.staff - target, Math.max(1, Math.floor(b.staff * 0.25)));
+  return 0;
 }
 
 export function fixedCost(def: BusinessDef, b: Pick<Business, 'reach' | 'plan' | 'team'>, k: number): number {
@@ -392,37 +450,77 @@ export function simulateYear(b: Business, env: YearEnv, rng: Rng): YearResult {
   const ceo = t.ceo > 0;
   const absent = env.absent && !ceo;
 
-  const noise = Math.exp(def.sd * gauss(rng) - (def.sd * def.sd) / 2);
-  const cycle = Math.max(0.3, 1 + def.beta * (env.m - MARKET_MEAN));
-  const fit = b.fit ?? 1;
-  const demand = baseDemand(def, b) * k * cycle * noise * (def.scalable ? Math.sqrt(fit) : fit);
-  const capacity = capacityOf(def, b, env.works || ceo) * k;
-  const sales = Math.min(demand, capacity);
-  const util = capacity > 0 ? demand / capacity : 2;
-  const revenue = Math.round(sales * PRICE[plan.price].factor);
-
-  const goods = revenue * (1 - def.margin);
+  ensureMarket(def, b, rng);
+  const lineup = b.lineup!.slice(0, 5);
+  b.lineup = lineup;
+  const market = b.market!;
+  const planned = !!b.planned;
+  const works = env.works || ceo;
   const wage = staffWage(def, b, kw);
-  const staffCost = b.staff * wage;
-  const teamCost = b.team.reduce((s, p) => s + p.salary, 0);
-  const fixed = fixedCost(def, b, k);
-  const marketing = revenue * plan.marketing;
-  const owner = env.works ? ownerSalary(def, b, kw) : 0;
-  const interest = b.debt * b.rate;
 
-  // Personal für das nächste Jahr anpassen (Kosten fallen dieses Jahr an).
+  // Ohne eigenen Plan schätzt das Team die Mengen, mal gut, mal daneben.
+  if (!planned) {
+    const exp = expectedUnits(def, b, k);
+    const slop = planSlop(b);
+    lineup.forEach((p, i) => { p.units = niceUnits(exp[i] * Math.exp(slop * gauss(rng))); });
+  }
+  const units = lineup.map((p) => Math.max(0, p.units ?? 0));
+
+  // Personal zu Jahresbeginn an den Plan anpassen.
   let hired = 0;
   let fired = 0;
   let hiring = 0;
   if (plan.autoStaff) {
-    const perHead = def.revenuePerHead * productivity(b) * k;
-    const ahead = def.scalable && plan.focus === 'wachstum' ? 1.35 : plan.focus === 'effizienz' ? 0.95 : 1.05;
-    const own = (env.works || ceo ? 1 : 0) + b.team.filter((p) => p.role !== 'finanzen' && p.role !== 'ceo').length * 0.5;
-    const target = Math.max(0, Math.ceil((demand * ahead) / Math.max(1, perHead) - own));
-    if (target > b.staff) hired = Math.min(target - b.staff, Math.max(1, Math.ceil(b.staff * 0.6)));
-    else if (target < b.staff - 1) fired = Math.min(b.staff - target, Math.max(1, Math.floor(b.staff * 0.2)));
+    const d = staffShift(b, staffNeeded(def, b, units, works));
+    hired = Math.max(0, d);
+    fired = Math.max(0, -d);
+    b.staff += d;
     hiring = hired * wage * 0.15 + fired * wage * 0.3;
   }
+
+  const price = lineup.map((p) => offerDef(def, p.id).price * k);
+  const cycle = Math.max(0.3, 1 + def.beta * (env.m - MARKET_MEAN));
+  const fit = b.fit ?? 1;
+  const noise = demandNoise(def, lineup.length, rng);
+  const wanted = demandUnits(def, b, k, baseDemand(def, b) * k * cycle * fitFactor(def, b), (id) => market.trends[id].next).map((d, i) => d * noise[i]);
+  const demand = wanted.reduce((s, d, i) => s + d * price[i], 0);
+  const capacity = capacityOf(def, b, works) * k;
+  const need = units.reduce((s, u, i) => s + u * price[i], 0);
+  const scale = need > capacity ? capacity / need : 1;
+  const util = capacity > 0 ? demand / capacity : 2;
+
+  let revenue = 0;
+  let goods = 0;
+  let wasted = 0;
+  let missed = 0;
+  let madeValue = 0;
+  const products = lineup.map((p, i) => {
+    const made = Math.floor(units[i] * scale);
+    const want = Math.max(0, Math.round(wanted[i]));
+    const sold = Math.min(want, made);
+    const unitCost = price[i] * (1 - def.margin);
+    const rest = (made - sold) * unitCost;
+    const r = Math.round(sold * price[i] * p.price);
+    goods += sold * unitCost + rest * (def.waste ?? 0.5);
+    wasted += rest * (def.waste ?? 0.5);
+    missed += (want - sold) * price[i] * p.price;
+    madeValue += made * price[i];
+    revenue += r;
+    p.last = { demand: want, made, sold, revenue: r };
+    (b.sales ??= {})[p.id] = (b.sales[p.id] ?? 0) + r;
+    return { id: p.id, ...p.last };
+  });
+
+  const top = Object.entries(b.sales ?? {}).sort((x, y) => y[1] - x[1])[0];
+  if (top) b.best = offerDef(def, top[0]).name;
+
+  const staffCost = b.staff * wage;
+  const teamCost = b.team.reduce((s, p) => s + p.salary, 0);
+  // Jedes weitere Angebot macht den Betrieb etwas teurer.
+  const fixed = fixedCost(def, b, k) * (1 + 0.08 * (lineup.length - 1));
+  const marketing = revenue * plan.marketing;
+  const owner = env.works ? ownerSalary(def, b, kw) : 0;
+  const interest = b.debt * b.rate;
 
   const profit = Math.round(revenue - goods - staffCost - teamCost - fixed - marketing - owner - interest - hiring);
   let taxable = profit;
@@ -455,21 +553,22 @@ export function simulateYear(b: Business, env: YearEnv, rng: Rng): YearResult {
   // Entwicklung
   const f = FOCUS[plan.focus];
   const overload = util > 1.15;
+  const soldOut = demand > 0 && madeValue < demand * 0.75;
+  const avgPrice = lineup.reduce((s, p) => s + p.price, 0) / lineup.length;
   // Qualität und Bekanntheit bewegen sich auf einen Zielwert zu (30 % pro Jahr), plus Zufall.
-  const qTarget = 48 + (env.smarts - 50) * 0.3 + f.quality * 3 + t.technik * 20 + (b.morale - 50) * 0.2 - (absent ? 20 : 0) - (overload ? 10 : 0);
+  const qTarget = 48 + (env.smarts - 50) * 0.3 + f.quality * 3 + t.technik * 20 + (b.morale - 50) * 0.2 - (absent ? 20 : 0) - (overload ? 10 : 0) - (b.strain ?? 0) / 8;
   b.quality = clamp(b.quality + (qTarget - b.quality) * 0.3 + rng.int(-4, 4), 0, 100);
-  const bTarget = 20 + b.quality * 0.45 + plan.marketing * 300 * (1 + t.marketing * 0.6) + (plan.price === 'guenstig' ? 5 : 0) + f.brand * 3 - (overload ? 8 : 0);
+  const bTarget = 20 + b.quality * 0.45 + plan.marketing * 300 * (1 + t.marketing * 0.6) + clamp((1 - avgPrice) * 25, -8, 8) + f.brand * 3 - (overload || soldOut ? 8 : 0);
   b.brand = clamp(b.brand + (bTarget - b.brand) * 0.3 + rng.int(-3, 3), 0, 100);
   const targetMorale = 55 + (plan.wageLevel - 1) * 100 + f.morale + t.betrieb * 15 - (util > 1.1 ? 12 : 0) + (profit > 0 ? 3 : -5) - (fired > 0 ? 8 : 0);
   b.morale = clamp(b.morale + (targetMorale - b.morale) * 0.5 + rng.int(-4, 4), 0, 100);
 
   if (def.scalable) {
-    const g = (def.virality ?? 0.2) * Math.pow(fit, 1.5) * Math.pow(Math.max(0, b.quality) / 55, 1.5) * f.growth * (0.6 + plan.marketing * 5) * (1 + t.marketing * 0.3) * (util > 1.2 ? 0.7 : 1) * Math.exp(0.45 * gauss(rng) - 0.1);
+    const g = 0.62 * (def.virality ?? 0.2) * Math.pow(fit, 1.5) * Math.pow(Math.max(0, b.quality) / 55, 1.5) * f.growth * (0.6 + plan.marketing * 5) * (1 + t.marketing * 0.3) * (util > 1.2 ? 0.7 : 1) * Math.exp(0.45 * gauss(rng) - 0.1);
     const churn = b.quality < 35 ? (35 - b.quality) / 60 : 0.03;
     b.reach = clamp(b.reach * (1 + g - churn), 1, def.maxReach);
   }
 
-  b.staff = Math.max(0, b.staff + hired - fired);
   let quit = 0;
   if (b.morale < 30 && b.staff > 0) {
     quit = Math.max(1, Math.round(b.staff * 0.12));
@@ -482,7 +581,15 @@ export function simulateYear(b: Business, env: YearEnv, rng: Rng): YearResult {
   b.lastRevenue = revenue;
   b.lastProfit = profit;
   b.avgProfit = Math.round(b.profits.length ? b.avgProfit * 0.6 + profit * 0.4 : profit);
+
+  const shareBefore = market.share;
+  b.strain = Math.round((b.strain ?? 0) * 0.55);
+  const moves = stepMarket(def, b, rng);
+  market.share = shareOf(b);
   b.valuation = valuationOf(def, b, k);
+  b.planned = false;
+  const report: YearReport = { products, wasted: Math.round(wasted), missed: Math.round(missed), shareBefore, share: market.share, moves, planned };
+  b.report = report;
 
   return {
     demand: Math.round(demand),
@@ -496,6 +603,7 @@ export function simulateYear(b: Business, env: YearEnv, rng: Rng): YearResult {
     hired,
     fired,
     quit,
+    report,
   };
 }
 
@@ -588,6 +696,7 @@ export function coverCash(def: BusinessDef, b: Business, k: number, privateMoney
 
 export function forecast(state: GameState, content: LifeContent, b: Business, runs = 250): BusinessForecast {
   const def = businessDef(content, b.id)!;
+  b = withMarket(state, def, b);
   const env = envFor(state, def, b);
   const rng = new Rng(seedFor(state, b.id + 'f'));
   const revs: number[] = [];
@@ -595,6 +704,7 @@ export function forecast(state: GameState, content: LifeContent, b: Business, ru
   let alive = 0;
   for (let r = 0; r < runs; r++) {
     const x = structuredClone(b);
+    blurFuture(x, rng);
     let money = Math.max(0, state.character.money);
     let ok = true;
     for (let y = 0; y < 3 && ok; y++) {
@@ -661,7 +771,7 @@ export function sectorYears(state: GameState, content: LifeContent, sector: stri
   return years;
 }
 
-export function newBusiness(state: GameState, def: BusinessDef, cash: number, loan: number, name?: string, content?: LifeContent, fit?: number): Business {
+export function newBusiness(state: GameState, def: BusinessDef, cash: number, loan: number, name?: string, content?: LifeContent, fit?: number, starter?: string): Business {
   const { k } = localFactors(state);
   const q = Math.round(startQuality(state, def, content));
   const b: Business = {
@@ -696,6 +806,7 @@ export function newBusiness(state: GameState, def: BusinessDef, cash: number, lo
     rounds: [],
     v: 2,
   };
+  ensureMarket(def, b, new Rng(seedFor(state, def.id + 'm')), starter);
   b.valuation = valuationOf(def, b, k);
   return b;
 }
@@ -724,6 +835,7 @@ export function survivalChance(state: GameState, def: BusinessDef, years = 5, ru
   let alive = 0;
   for (let r = 0; r < runs; r++) {
     const b = newBusiness(state, def, ownMoney + loan - cost, loan, undefined, content, rollFit(def, rng));
+    blurFuture(b, rng);
     let money = Math.max(0, state.character.money - ownMoney);
     let ok = true;
     for (let y = 0; y < years && ok; y++) {
@@ -806,6 +918,19 @@ export function migrateBusiness(state: GameState, def: BusinessDef, b: Business)
   b.valuation = valuationOf(def, b, k);
 }
 
+/** Firma samt Markt. Alte Stände bekommen ihn hier, ohne den Spielstand zu verändern. */
+export function withMarket(state: GameState, def: BusinessDef, b: Business): Business {
+  if (b.market && b.lineup?.length) return b;
+  const x = structuredClone(b);
+  initMarket(state, def, x);
+  return x;
+}
+
+/** Legt einen fehlenden Markt an, immer gleich bei gleichem Alter. Verändert b. */
+export function initMarket(state: GameState, def: BusinessDef, b: Business) {
+  if (!b.market || !b.lineup?.length) ensureMarket(def, b, new Rng(seedFor(state, `${b.id}${b.foundedAge}m`)));
+}
+
 /** Alle Altersangaben verschieben (z. B. beim Erben auf das Alter des Kindes). */
 export function shiftBusinessAges(b: Business, delta: number) {
   b.foundedAge += delta;
@@ -815,7 +940,19 @@ export function shiftBusinessAges(b: Business, delta: number) {
   for (const p of b.team ?? []) p.sinceAge += delta;
   if (b.lastRoundAge !== undefined) b.lastRoundAge += delta;
   if (b.listed) b.listed.ipoAge += delta;
+  if (b.time) b.time.age += delta;
+  if (b.bonusTimeAge !== undefined) b.bonusTimeAge += delta;
   if (b.promptAges) for (const key of Object.keys(b.promptAges)) b.promptAges[key] += delta;
+}
+
+/** Besonderes aus der Firmengeschichte für die Lebensbilanz. */
+function highlightsOf(b: Business): string[] {
+  const out: string[] = [];
+  if (b.best) out.push(tr`Bestseller: ${b.best}`);
+  if ((b.peakShare ?? 0) >= 0.3) out.push(tr`Bis zu ${Math.round(b.peakShare! * 100)} % Marktanteil`);
+  if (b.rivalsBeaten) out.push(b.rivalsBeaten === 1 ? tr`Einen Rivalen vom Markt gedrängt` : tr`${b.rivalsBeaten} Rivalen vom Markt gedrängt`);
+  if (b.goalsMet) out.push(b.goalsMet === 1 ? tr`Ein Jahresziel erreicht` : tr`${b.goalsMet} Jahresziele erreicht`);
+  return out;
 }
 
 /** Rückblick auf eine Firma: für die Firmengeschichte und, solange sie läuft, für die Lebensbilanz. */
@@ -834,6 +971,7 @@ export function businessRecordOf(state: GameState, b: Business): Omit<BusinessRe
     years: (b.years ?? []).map((y) => y.map(Math.round) as BizYear),
     ...(b.listed ? { ipoAge: b.listed.ipoAge } : {}),
     ...(b.investors?.length ? { raised: Math.round(b.investors.reduce((s, i) => s + i.invested, 0)) } : {}),
+    ...(highlightsOf(b).length ? { highlights: highlightsOf(b) } : {}),
     ...(b.team.length ? { team: [...b.team].sort((x, y) => x.sinceAge - y.sinceAge).slice(0, 4).map(({ name, role }) => ({ name, role })) } : {}),
   };
 }
