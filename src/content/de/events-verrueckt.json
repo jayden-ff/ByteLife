@@ -309,7 +309,7 @@
    "weight": 3.5,
    "once": true,
    "choices": [
-    {"label":"Tot bleiben. Keine Steuern!","outcomes":[{"text":"Du zahlst nichts, niemand mahnt dich, und im Bus musst du nicht stempeln. Nur Pakete sind schwierig.","effects":{"moneyLocal":2900,"vars":{"wild":1},"setFlags":["amtlich_tot"],"followUp":{"event":"pfad_tot_2","inYears":1},"stats":{"happiness":8}}}]},
+    {"label":"Tot bleiben. Keine Steuern!","outcomes":[{"text":"Du zahlst nichts, niemand mahnt dich, und im Bus musst du nicht stempeln. Nur Pakete sind schwierig.","effects":{"moneyLocal":1900,"vars":{"wild":1},"setFlags":["amtlich_tot"],"followUp":{"event":"pfad_tot_2","inYears":1},"stats":{"happiness":8}}}]},
     {"label":"Mit Trauerflor ins Amt marschieren","outcomes":[{"text":"Du hältst deine eigene Grabrede. Die Sachbearbeiterin weint und stempelt dich lebendig.","effects":{"setFlags":["weg_tot_stempel"],"stats":{"happiness":9}}},{"text":"„Schöne Rede. Für die Auferstehung brauchen Sie Formular 33.“ Formular 33 gibt es nur für Lebende.","effects":{"setFlags":["amtlich_tot"],"followUp":{"event":"pfad_tot_2","inYears":1},"stats":{"happiness":-4}}}]},
     {"label":"Deine eigene Beerdigung besuchen","outcomes":[{"text":"Vierzig Leute, sieben Schnittchen, ein Verwandter, der schon deine Uhr trägt. Du notierst Namen.","effects":{"vars":{"fies":1,"wild":1},"setFlags":["amtlich_tot"],"followUp":{"event":"pfad_tot_2","inYears":1},"stats":{"happiness":6}}}]}
    ]
@@ -326,26 +326,26 @@
      "conditions": {"minAge":20},
      "label": "Den Scheck einlösen, als dein trauernder Zwilling",
      "outcomes": [
-      {"text":"Du weinst überzeugend. Du bist um dich sehr traurig und um einiges reicher.","effects":{"moneyLocal":8000,"clearFlags":["amtlich_tot"],"setFlags":["weg_tot_zwilling"],"vars":{"fies":3},"investigate":{"crime":"versicherungsbetrug","evidence":25},"stats":{"happiness":5}}},
+      {"text":"Du weinst überzeugend. Du bist um dich sehr traurig und um einiges reicher.","effects":{"moneyLocal":5200,"clearFlags":["amtlich_tot"],"setFlags":["weg_tot_zwilling"],"vars":{"fies":3},"investigate":{"crime":"versicherungsbetrug","evidence":25},"stats":{"happiness":5}}},
       {"text":"„Komisch, laut Akte hatte der Verstorbene keinen Zwilling.“ Du bist jetzt lebendig und angeklagt.","effects":{"clearFlags":["amtlich_tot"],"setFlags":["weg_tot_erwischt"],"investigate":{"crime":"versicherungsbetrug","evidence":60},"stats":{"happiness":-10}}}
      ]
     },
     {"label":"Zur Selbsthilfegruppe","outcomes":[{"text":"Neun Amtstote, Filterkaffee, ein Plan: Ihr gründet die „Partei der Verstorbenen“. Sie bekommt vier Prozent.","effects":{"clearFlags":["amtlich_tot"],"setFlags":["weg_tot_partei"],"addPerson":{"role":"freund","ageRange":[0,20]},"fame":5,"stats":{"happiness":13}}}]},
-    {"label":"Diskrete Aufträge annehmen","outcomes":[{"text":"Du bist der perfekte Kurier: Man kann dich nicht verhaften, du bist ja tot. Der Staatsanwalt hasst dich.","effects":{"moneyLocal":6400,"underworld":30,"clearFlags":["amtlich_tot"],"setFlags":["weg_tot_kurier"],"vars":{"wild":2},"stats":{"happiness":9}}}]},
+    {"label":"Diskrete Aufträge annehmen","outcomes":[{"text":"Du bist der perfekte Kurier: Man kann dich nicht verhaften, du bist ja tot. Der Staatsanwalt hasst dich.","effects":{"moneyLocal":4200,"underworld":30,"clearFlags":["amtlich_tot"],"setFlags":["weg_tot_kurier"],"vars":{"wild":2},"stats":{"happiness":9}}}]},
     {"conditions":{"wesen":["gerissen","schlau","pedantisch"]},"label":"Formular 33 fälschen","outcomes":[{"text":"Es ist so gut, dass das Amt es übernimmt. Du hast nebenbei 60 andere wiederbelebt.","effects":{"clearFlags":["amtlich_tot"],"setFlags":["weg_tot_messias"],"vars":{"herz":2},"fame":4,"stats":{"happiness":15}}}]}
    ]
   },
   {
    "id": "pfad_mars_1",
    "title": "Einmal Mars, einfache Fahrt",
-   "text": "Ein Milliardär im Glitzeranzug sucht Freiwillige: „Kein Rückflug, aber WLAN. Vorher zahle ich {€30000}.“ Der Stift liegt bereit.",
+   "text": "Ein Milliardär im Glitzeranzug sucht Freiwillige: „Kein Rückflug, aber WLAN. Vorher zahle ich {€20000}.“ Der Stift liegt bereit.",
    "emoji": "🚀",
    "conditions": {"minAge":21,"maxAge":60,"flagsNone":["inHaft"]},
    "weight": 3.5,
    "once": true,
    "choices": [
-    {"label":"Unterschreiben","outcomes":[{"text":"Ab jetzt Training: Zentrifuge, Astronautenbrei, ein Seminar namens „Nicht kratzen im Helm“.","effects":{"moneyLocal":30000,"fame":4,"vars":{"wild":2},"stats":{"happiness":8,"fitness":4},"followUp":{"event":"pfad_mars_2","inYears":1}}}]},
-    {"label":"Einen Gebrauchtwagenhändler vorschlagen","outcomes":[{"text":"Er fliegt. Er verkauft dort inzwischen Grundstücke. Du bekommst Provision.","effects":{"moneyLocal":2700,"setFlags":["weg_mars_provision"],"stats":{"happiness":7}}}]},
+    {"label":"Unterschreiben","outcomes":[{"text":"Ab jetzt Training: Zentrifuge, Astronautenbrei, ein Seminar namens „Nicht kratzen im Helm“.","effects":{"moneyLocal":20000,"fame":4,"vars":{"wild":2},"stats":{"happiness":8,"fitness":4},"followUp":{"event":"pfad_mars_2","inYears":1}}}]},
+    {"label":"Einen Gebrauchtwagenhändler vorschlagen","outcomes":[{"text":"Er fliegt. Er verkauft dort inzwischen Grundstücke. Du bekommst Provision.","effects":{"moneyLocal":1800,"setFlags":["weg_mars_provision"],"stats":{"happiness":7}}}]},
     {"label":"„Ich mag Luft.“","outcomes":[{"text":"Eine nachvollziehbare Haltung.","effects":{"stats":{"happiness":2}}}]}
    ]
   },
@@ -359,9 +359,9 @@
    "choices": [
     {
      "label": "Sitzen bleiben",
-     "outcomes": [{"chance":3,"text":"Start! Die Rakete fliegt eine wunderschöne Kurve und landet in einer Wüste. Der Milliardär sagt: „Das IST der Mars.“ Ihr spielt drei Monate mit.","effects":{"fame":12,"moneyLocal":5200,"setFlags":["weg_mars_wueste"],"stats":{"happiness":10}}},{"text":"Ihr kommt wirklich an. Neun Monate, ein roter Horizont, dann ein Rettungsschiff, weil das WLAN nicht ging.","effects":{"fame":25,"setFlags":["weg_mars_echt"],"stats":{"happiness":20,"health":-8}}}]
+     "outcomes": [{"chance":3,"text":"Start! Die Rakete fliegt eine wunderschöne Kurve und landet in einer Wüste. Der Milliardär sagt: „Das IST der Mars.“ Ihr spielt drei Monate mit.","effects":{"fame":12,"moneyLocal":3400,"setFlags":["weg_mars_wueste"],"stats":{"happiness":10}}},{"text":"Ihr kommt wirklich an. Neun Monate, ein roter Horizont, dann ein Rettungsschiff, weil das WLAN nicht ging.","effects":{"fame":25,"setFlags":["weg_mars_echt"],"stats":{"happiness":20,"health":-8}}}]
     },
-    {"label":"Den tickenden Koffer öffnen","outcomes":[{"text":"Eine Eieruhr und ein Zettel: „Wer das hier liest, ist geeignet.“ Der Milliardär macht dich zur Nachfolge.","effects":{"moneyLocal":21000,"fame":8,"setFlags":["weg_mars_erbe"],"stats":{"happiness":14,"smarts":1}}}]},
+    {"label":"Den tickenden Koffer öffnen","outcomes":[{"text":"Eine Eieruhr und ein Zettel: „Wer das hier liest, ist geeignet.“ Der Milliardär macht dich zur Nachfolge.","effects":{"moneyLocal":14000,"fame":8,"setFlags":["weg_mars_erbe"],"stats":{"happiness":14,"smarts":1}}}]},
     {"conditions":{"wesen":["romantisch","waghalsig","wild","charmant"]},"label":"Mit der Seiltänzerin fliehen","outcomes":[{"text":"Über das Haltekabel, 90 Meter hoch, Hand in Hand. Unten wartet ihr Zirkus. Oben explodiert der Zahnarztkoffer, voller Konfetti.","effects":{"addPerson":{"role":"freund","ageRange":[0,6]},"vars":{"wild":2},"setFlags":["weg_mars_zirkus"],"stats":{"happiness":17,"fitness":2}}}]},
     {"conditions":{"wesen":["chaotisch","hitzig","dramatisch"]},"label":"Den roten Knopf drücken","outcomes":[{"text":"Es ist der Schleudersitz. Von allen. Vier Menschen landen in vier Bundesländern. Man trifft sich jetzt jährlich.","effects":{"fame":7,"setFlags":["weg_mars_schleuder"],"stats":{"happiness":9,"health":-5}}}]}
    ]
@@ -369,14 +369,14 @@
   {
    "id": "pfad_million_1",
    "title": "Das unmoralische Angebot",
-   "text": "Eine sehr reiche, sehr gelangweilte Dame setzt sich zu dir. „Ich bezahle Menschen dafür, Dinge zu tun. Heute: {€2100}, wenn Sie der nächsten Person, die hereinkommt, die Pommes vom Teller essen. Schweigend.“",
+   "text": "Eine sehr reiche, sehr gelangweilte Dame setzt sich zu dir. „Ich bezahle Menschen dafür, Dinge zu tun. Heute: {€1400}, wenn Sie der nächsten Person, die hereinkommt, die Pommes vom Teller essen. Schweigend.“",
    "emoji": "💼",
    "conditions": {"minAge":18,"flagsNone":["inHaft"]},
    "weight": 3.5,
    "once": true,
    "choices": [
-    {"label":"Pommes sind Pommes","outcomes":[{"text":"Es ist ein Boxer. Er weint. Er hatte einen schweren Tag. Die Dame klatscht und notiert sich deinen Namen.","effects":{"moneyLocal":2100,"vars":{"fies":1,"wild":1},"stats":{"happiness":5},"followUp":{"event":"pfad_million_2","inYears":1}}}]},
-    {"conditions":{"wesen":["gerissen","charmant","hitzig"]},"label":"Mehr verlangen, mit Ketchup","outcomes":[{"text":"Sie lächelt zum ersten Mal seit 1994. „Sie gefallen mir.“","effects":{"moneyLocal":3200,"vars":{"wild":1},"stats":{"happiness":8},"followUp":{"event":"pfad_million_2","inYears":1}}}]},
+    {"label":"Pommes sind Pommes","outcomes":[{"text":"Es ist ein Boxer. Er weint. Er hatte einen schweren Tag. Die Dame klatscht und notiert sich deinen Namen.","effects":{"moneyLocal":1400,"vars":{"fies":1,"wild":1},"stats":{"happiness":5},"followUp":{"event":"pfad_million_2","inYears":1}}}]},
+    {"conditions":{"wesen":["gerissen","charmant","hitzig"]},"label":"Mehr verlangen, mit Ketchup","outcomes":[{"text":"Sie lächelt zum ersten Mal seit 1994. „Sie gefallen mir.“","effects":{"moneyLocal":2100,"vars":{"wild":1},"stats":{"happiness":8},"followUp":{"event":"pfad_million_2","inYears":1}}}]},
     {"label":"Sie auf Pommes einladen","outcomes":[{"text":"Sie hat noch nie welche gegessen. Mit 70. Sie bestellt vier Portionen und deine Telefonnummer.","effects":{"moneyLocal":-15,"vars":{"herz":2},"stats":{"happiness":9},"followUp":{"event":"pfad_million_2","inYears":1}}}]},
     {"label":"Aufstehen und gehen","outcomes":[{"text":"Draußen fragst du dich drei Straßen lang, was wohl Stufe zwei gewesen wäre.","effects":{"stats":{"happiness":-1}}}]}
    ]
@@ -384,29 +384,29 @@
   {
    "id": "pfad_million_2",
    "title": "Stufe zwei",
-   "text": "Die gelangweilte Dame ruft an: „{€15000}. Drei Möglichkeiten: Sie verraten live im Radio das größte Geheimnis Ihres besten Freundes. Sie tragen ein Jahr lang nur Lila. Oder Sie stehlen mir meinen eigenen Pudel zurück.“",
+   "text": "Die gelangweilte Dame ruft an: „{€9800}. Drei Möglichkeiten: Sie verraten live im Radio das größte Geheimnis Ihres besten Freundes. Sie tragen ein Jahr lang nur Lila. Oder Sie stehlen mir meinen eigenen Pudel zurück.“",
    "emoji": "📞",
    "conditions": {"minAge":18,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Das Geheimnis","outcomes":[{"text":"Das ganze Land weiß jetzt von der Sache mit dem Föhn. Dein Konto ist voll, dein Geburtstag wird leer.","effects":{"moneyLocal":15000,"bondAll":-12,"vars":{"fies":3},"stats":{"happiness":-5},"followUp":{"event":"pfad_million_3","inYears":2}}}]},
-    {"label":"Lila","outcomes":[{"text":"Ab März hält man dich für einen Bischof. Ab Juli segnest du zurück.","effects":{"moneyLocal":15000,"vars":{"wild":2},"fame":2,"stats":{"happiness":8},"followUp":{"event":"pfad_million_3","inYears":2}}}]},
-    {"label":"Der Pudel","outcomes":[{"chance":2,"text":"Er wurde nicht entführt. Er ist ausgezogen, er wohnt bei einem Metzger. Du verhandelst ein Besuchsrecht.","effects":{"moneyLocal":15000,"vars":{"herz":1},"stats":{"happiness":10},"followUp":{"event":"pfad_million_3","inYears":2}}},{"text":"Falscher Pudel. Ihr merkt es beide erst nach Wochen. Der Pudel sagt nichts.","effects":{"moneyLocal":6000,"heat":5,"stats":{"happiness":6},"followUp":{"event":"pfad_million_3","inYears":2}}}]},
+    {"label":"Das Geheimnis","outcomes":[{"text":"Das ganze Land weiß jetzt von der Sache mit dem Föhn. Dein Konto ist voll, dein Geburtstag wird leer.","effects":{"moneyLocal":9800,"bondAll":-12,"vars":{"fies":3},"stats":{"happiness":-5},"followUp":{"event":"pfad_million_3","inYears":2}}}]},
+    {"label":"Lila","outcomes":[{"text":"Ab März hält man dich für einen Bischof. Ab Juli segnest du zurück.","effects":{"moneyLocal":9800,"vars":{"wild":2},"fame":2,"stats":{"happiness":8},"followUp":{"event":"pfad_million_3","inYears":2}}}]},
+    {"label":"Der Pudel","outcomes":[{"chance":2,"text":"Er wurde nicht entführt. Er ist ausgezogen, er wohnt bei einem Metzger. Du verhandelst ein Besuchsrecht.","effects":{"moneyLocal":9800,"vars":{"herz":1},"stats":{"happiness":10},"followUp":{"event":"pfad_million_3","inYears":2}}},{"text":"Falscher Pudel. Ihr merkt es beide erst nach Wochen. Der Pudel sagt nichts.","effects":{"moneyLocal":3900,"heat":5,"stats":{"happiness":6},"followUp":{"event":"pfad_million_3","inYears":2}}}]},
     {"conditions":{"wesen":["herz","spirituell","schlau","romantisch"]},"label":"„Warum machen Sie das eigentlich?“","outcomes":[{"text":"Lange Stille. „Weil sonst niemand anruft.“ Du kommst jetzt donnerstags zum Kartenspielen.","effects":{"vars":{"herz":3},"stats":{"happiness":13},"followUp":{"event":"pfad_million_3","inYears":2}}}]}
    ]
   },
   {
    "id": "pfad_million_3",
    "title": "Der letzte Umschlag",
-   "text": "Der Notar: „Sie hinterlässt Ihnen die letzte Aufgabe. Knopf A: Sie bekommen {€250000}, aber ein Fremder verliert alles. Knopf B: Ein Fremder bekommt es, und Sie erfahren nie, wer.“",
+   "text": "Der Notar: „Sie hinterlässt Ihnen die letzte Aufgabe. Knopf A: Sie bekommen {€120000}, aber ein Fremder verliert alles. Knopf B: Ein Fremder bekommt es, und Sie erfahren nie, wer.“",
    "emoji": "✉️",
    "conditions": {"minAge":18,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Knopf A","outcomes":[{"text":"Der Fremde war der Notar. Er nimmt es mit Fassung und bittet dich um Kleingeld für den Bus.","effects":{"moneyLocal":250000,"vars":{"fies":4},"setFlags":["weg_million_a"],"stats":{"happiness":-6}}}]},
+    {"label":"Knopf A","outcomes":[{"text":"Der Fremde war der Notar. Er nimmt es mit Fassung und bittet dich um Kleingeld für den Bus.","effects":{"moneyLocal":120000,"vars":{"fies":4},"setFlags":["weg_million_a"],"stats":{"happiness":-6}}}]},
     {"label":"Knopf B","outcomes":[{"text":"Am nächsten Tag kauft der Boxer von damals eine Runde Pommes für die ganze Stadt. Du sagst nichts und isst drei Portionen.","effects":{"vars":{"herz":4},"setFlags":["weg_million_b"],"stats":{"happiness":20}}}]},
-    {"conditions":{"wesen":["chaotisch","gerissen","waghalsig","wild"]},"label":"Beide gleichzeitig","outcomes":[{"text":"Der Notar blättert. Und blättert. „Dafür gibt es keinen Fall.“ Ihr teilt durch drei.","effects":{"moneyLocal":30000,"setFlags":["weg_million_ab"],"stats":{"happiness":14}}}]},
-    {"label":"Die Knöpfe mitnehmen und das Spiel weiterführen","outcomes":[{"text":"Du bist jetzt die gelangweilte Person im Café. Jemand kommt herein, mit Pommes.","effects":{"moneyLocal":24000,"vars":{"fies":1,"wild":2},"setFlags":["weg_million_erbe"],"stats":{"happiness":9}}}]}
+    {"conditions":{"wesen":["chaotisch","gerissen","waghalsig","wild"]},"label":"Beide gleichzeitig","outcomes":[{"text":"Der Notar blättert. Und blättert. „Dafür gibt es keinen Fall.“ Ihr teilt durch drei.","effects":{"moneyLocal":20000,"setFlags":["weg_million_ab"],"stats":{"happiness":14}}}]},
+    {"label":"Die Knöpfe mitnehmen und das Spiel weiterführen","outcomes":[{"text":"Du bist jetzt die gelangweilte Person im Café. Jemand kommt herein, mit Pommes.","effects":{"moneyLocal":16000,"vars":{"fies":1,"wild":2},"setFlags":["weg_million_erbe"],"stats":{"happiness":9}}}]}
    ]
   },
   {
@@ -418,8 +418,8 @@
    "weight": 2.2,
    "once": true,
    "choices": [
-    {"label":"Nachts mit Schaufel und Thermoskanne","outcomes":[{"chance":2,"text":"Du bist nicht allein. Die halbe Familie steht schon mit Schaufeln da. Man teilt, man nickt, man schweigt.","effects":{"moneyLocal":7700,"vars":{"wild":3},"stats":{"happiness":6}}},{"text":"Der Schein ist von letzter Woche. Herbert scheint zu grinsen.","effects":{"vars":{"wild":2},"heat":5,"stats":{"happiness":-9}}}]},
-    {"conditions":{"wesen":["pedantisch","schlau","gerissen"]},"label":"Offiziell eine Umbettung beantragen","outcomes":[{"text":"Bearbeitungszeit elf Monate, Abholfrist zwölf. Du gewinnst mit vier Wochen Vorsprung.","effects":{"moneyLocal":22000,"stats":{"happiness":13}}}]},
+    {"label":"Nachts mit Schaufel und Thermoskanne","outcomes":[{"chance":2,"text":"Du bist nicht allein. Die halbe Familie steht schon mit Schaufeln da. Man teilt, man nickt, man schweigt.","effects":{"moneyLocal":5000,"vars":{"wild":3},"stats":{"happiness":6}}},{"text":"Der Schein ist von letzter Woche. Herbert scheint zu grinsen.","effects":{"vars":{"wild":2},"heat":5,"stats":{"happiness":-9}}}]},
+    {"conditions":{"wesen":["pedantisch","schlau","gerissen"]},"label":"Offiziell eine Umbettung beantragen","outcomes":[{"text":"Bearbeitungszeit elf Monate, Abholfrist zwölf. Du gewinnst mit vier Wochen Vorsprung.","effects":{"moneyLocal":14000,"stats":{"happiness":13}}}]},
     {"label":"Ihm den Gewinn lassen","outcomes":[{"text":"Er ist jetzt der reichste Mann auf dem Friedhof. Das hätte ihm gefallen.","effects":{"vars":{"herz":1},"stats":{"happiness":5}}}]}
    ]
   },
@@ -432,10 +432,10 @@
    "weight": 2.2,
    "once": true,
    "choices": [
-    {"label":"Die Mütze aufhalten","outcomes":[{"chance":2,"text":"Mütze, Schal, Stiefel, alles voll. Du gehst sehr langsam und knisterst.","effects":{"moneyLocal":2600,"vars":{"fies":1},"stats":{"happiness":10}}},{"text":"Die Kamera hat dich von der Schokoladenseite erwischt.","effects":{"moneyLocal":2600,"heat":20,"vars":{"fies":1},"stats":{"happiness":-2}}}]},
+    {"label":"Die Mütze aufhalten","outcomes":[{"chance":2,"text":"Mütze, Schal, Stiefel, alles voll. Du gehst sehr langsam und knisterst.","effects":{"moneyLocal":1700,"vars":{"fies":1},"stats":{"happiness":10}}},{"text":"Die Kamera hat dich von der Schokoladenseite erwischt.","effects":{"moneyLocal":1700,"heat":20,"vars":{"fies":1},"stats":{"happiness":-2}}}]},
     {"label":"Eine Schlange organisieren: Jeder darf dreimal","outcomes":[{"text":"Rentner, Studentinnen, ein Dackel. Um Mitternacht singt ihr. Der Automat stirbt um eins, geliebt.","effects":{"moneyLocal":150,"vars":{"herz":2,"wild":1},"stats":{"happiness":16}}}]},
     {"label":"Die Bank anrufen","outcomes":[{"text":"„Alle Leitungen sind belegt.“ Nach 90 Minuten schaltet jemand den Automaten ab. Du bekommst einen Kugelschreiber.","effects":{"vars":{"herz":1},"stats":{"happiness":-1}}}]},
-    {"conditions":{"wesen":["chaotisch","gluecklich","spirituell"]},"label":"Ihn füttern","outcomes":[{"text":"Du schiebst einen Müsliriegel hinein. Er schnurrt, spuckt eine Goldmünze aus und schläft ein.","effects":{"moneyLocal":1000,"stats":{"happiness":12}}}]}
+    {"conditions":{"wesen":["chaotisch","gluecklich","spirituell"]},"label":"Ihn füttern","outcomes":[{"text":"Du schiebst einen Müsliriegel hinein. Er schnurrt, spuckt eine Goldmünze aus und schläft ein.","effects":{"moneyLocal":650,"stats":{"happiness":12}}}]}
    ]
   },
   {
@@ -447,7 +447,7 @@
    "weight": 2.2,
    "once": true,
    "choices": [
-    {"label":"Miete verlangen","outcomes":[{"text":"Er zahlt in Reichsmark. Ein Sammler zahlt dir dafür echtes Geld.","effects":{"moneyLocal":2000,"vars":{"fies":1},"stats":{"happiness":8}}}]},
+    {"label":"Miete verlangen","outcomes":[{"text":"Er zahlt in Reichsmark. Ein Sammler zahlt dir dafür echtes Geld.","effects":{"moneyLocal":1300,"vars":{"fies":1},"stats":{"happiness":8}}}]},
     {"label":"Mit ihm die Nachbarn erschrecken","outcomes":[{"text":"Dritter Stock: weg. Vierter Stock: weg. Ihr habt jetzt eine Dachterrasse.","effects":{"vars":{"fies":1,"wild":2},"stats":{"happiness":13}}}]},
     {"label":"Einen Exorzisten rufen","outcomes":[{"text":"Der Exorzist und Eberhard kennen sich aus der Schule. Es wird ein langer Abend.","effects":{"moneyLocal":-300,"stats":{"happiness":4}}}]},
     {"conditions":{"wesen":["spirituell","schlau","dramatisch"]},"label":"Ihn nach dem Jenseits fragen","outcomes":[{"text":"„Hauptsächlich Warteschlangen.“ Du lebst ab jetzt anders. Besser.","effects":{"stats":{"happiness":15,"smarts":2}}}]}
@@ -479,20 +479,20 @@
     {"label":"Zubeißen","outcomes":[{"text":"Köstlich. Dann kommt der Koch heraus: „Freut mich! Günther mein Name.“ Es ist Rind. Du bist trotzdem ein anderer Mensch.","effects":{"vars":{"wild":3},"stats":{"happiness":5}}}]},
     {"label":"„Ist Günther bio?“","outcomes":[{"text":"Raunen. Man nimmt die Masken ab. Es ist ein Testessen für Humor, du bekommst einen Schlüssel zum Club.","effects":{"fame":1,"bondAll":1,"vars":{"wild":1},"stats":{"happiness":12}}}]},
     {"label":"Die Polizei rufen","outcomes":[{"text":"Vierzehn Beamte stürmen herein und bleiben zum Nachtisch.","effects":{"stats":{"happiness":3}}}]},
-    {"conditions":{"wesen":["herz","waghalsig","hitzig"]},"label":"Durch die Küche fliehen und Günther befreien","outcomes":[{"text":"Du reißt den Koch mit dir hinaus. Er wollte sowieso kündigen. Ihr eröffnet einen Imbiss.","effects":{"addPerson":{"role":"freund","ageRange":[0,20]},"moneyLocal":1800,"vars":{"herz":1},"stats":{"happiness":14}}}]}
+    {"conditions":{"wesen":["herz","waghalsig","hitzig"]},"label":"Durch die Küche fliehen und Günther befreien","outcomes":[{"text":"Du reißt den Koch mit dir hinaus. Er wollte sowieso kündigen. Ihr eröffnet einen Imbiss.","effects":{"addPerson":{"role":"freund","ageRange":[0,20]},"moneyLocal":1200,"vars":{"herz":1},"stats":{"happiness":14}}}]}
    ]
   },
   {
    "id": "irre_ohrfeige",
    "title": "Eine Ohrfeige live",
-   "text": "Livestream, zwei Millionen Zuschauer. „{€5000}, wenn du jetzt deinem Chef eine klebst!“, ruft der Moderator. Dein Chef steht zufällig hinter dir und holt Kaffee.",
+   "text": "Livestream, zwei Millionen Zuschauer. „{€3300}, wenn du jetzt deinem Chef eine klebst!“, ruft der Moderator. Dein Chef steht zufällig hinter dir und holt Kaffee.",
    "emoji": "👋",
    "conditions": {"minAge":18,"hasJob":true,"flagsNone":["inHaft"]},
    "weight": 2.4,
    "once": true,
    "choices": [
-    {"label":"Klatsch","outcomes":[{"text":"Stille. Dann bekommst du das Geld, die Kündigung und 300 Bewerbungen von Leuten, die für dich arbeiten wollen.","effects":{"fire":true,"moneyLocal":5000,"fame":6,"vars":{"wild":3,"fies":1},"stats":{"happiness":9}}}]},
-    {"label":"Den Chef einweihen und teilen","outcomes":[{"text":"Es sieht so echt aus, dass er einen Filmpreis bekommt.","effects":{"moneyLocal":2100,"jobPerformance":10,"fame":3,"stats":{"happiness":11}}}]},
+    {"label":"Klatsch","outcomes":[{"text":"Stille. Dann bekommst du das Geld, die Kündigung und 300 Bewerbungen von Leuten, die für dich arbeiten wollen.","effects":{"fire":true,"moneyLocal":3300,"fame":6,"vars":{"wild":3,"fies":1},"stats":{"happiness":9}}}]},
+    {"label":"Den Chef einweihen und teilen","outcomes":[{"text":"Es sieht so echt aus, dass er einen Filmpreis bekommt.","effects":{"moneyLocal":1400,"jobPerformance":10,"fame":3,"stats":{"happiness":11}}}]},
     {"conditions":{"wesen":["hitzig","herz","fies","dramatisch"]},"label":"Den Moderator ohrfeigen","outcomes":[{"text":"Zwei Millionen jubeln. Der Chef gibt dir einen aus. Der Moderator nennt es „guten Content“.","effects":{"fame":8,"jobPerformance":14,"vars":{"wild":2},"stats":{"happiness":13}}}]},
     {"label":"Weggehen","outcomes":[{"text":"Dein Chef hat alles gehört. Er sagt nichts. Er bringt dir jetzt morgens Kaffee.","effects":{"jobPerformance":6,"stats":{"happiness":3}}}]}
    ]
@@ -506,7 +506,7 @@
    "weight": 2.2,
    "once": true,
    "choices": [
-    {"label":"„Wohin soll es gehen?“","outcomes":[{"text":"Ein Vampirdarsteller, eingeschlafen nach der Vorstellung. Ihr eröffnet einen Taxidienst: „Letzte Fahrt“.","effects":{"moneyLocal":2800,"addPerson":{"role":"freund","ageRange":[0,15]},"vars":{"wild":1},"stats":{"happiness":14}}}]},
+    {"label":"„Wohin soll es gehen?“","outcomes":[{"text":"Ein Vampirdarsteller, eingeschlafen nach der Vorstellung. Ihr eröffnet einen Taxidienst: „Letzte Fahrt“.","effects":{"moneyLocal":1800,"addPerson":{"role":"freund","ageRange":[0,15]},"vars":{"wild":1},"stats":{"happiness":14}}}]},
     {"label":"Vollgas zur Polizei","outcomes":[{"text":"Man winkt dich durch jede rote Ampel. Niemand hält einen Leichenwagen auf. Es war das Radio.","effects":{"moneyLocal":-150,"stats":{"happiness":4}}}]},
     {"conditions":{"wesen":["dramatisch","wild","fies"]},"label":"Damit zum Klassentreffen","outcomes":[{"text":"Du steigst hinten aus. Drei Leute kündigen auf der Stelle ihre Jobs und fangen neu an.","effects":{"vars":{"wild":2},"stats":{"happiness":15}}}]}
    ]
@@ -536,20 +536,20 @@
    "choices": [
     {"label":"Niemandem etwas sagen und beobachten","outcomes":[{"text":"Die Buchhaltung umarmt den Drucker. Der Vorstand liegt im Kreis auf dem Teppich. Es ist das produktivste Meeting des Jahres.","effects":{"jobPerformance":8,"vars":{"wild":2,"fies":1},"stats":{"happiness":14}}}]},
     {"label":"Feueralarm auslösen und alle heimschicken","outcomes":[{"text":"Zwölf Leute umarmen die Feuerwehr. Du räumst auf und spülst die Dose. Dreimal.","effects":{"vars":{"herz":1},"stats":{"happiness":3}}}]},
-    {"conditions":{"wesen":["gerissen","waghalsig","fies","wild"]},"label":"Tante Hilde einen Großauftrag geben","outcomes":[{"text":"„Hildes Heilgebäck“. Sie ist 74, fährt jetzt Cabrio und nennt dich „Partner“.","effects":{"moneyLocal":4900,"underworld":15,"heat":8,"vars":{"wild":2},"stats":{"happiness":12}}}]}
+    {"conditions":{"wesen":["gerissen","waghalsig","fies","wild"]},"label":"Tante Hilde einen Großauftrag geben","outcomes":[{"text":"„Hildes Heilgebäck“. Sie ist 74, fährt jetzt Cabrio und nennt dich „Partner“.","effects":{"moneyLocal":3200,"underworld":15,"heat":8,"vars":{"wild":2},"stats":{"happiness":12}}}]}
    ]
   },
   {
    "id": "irre_niere",
    "title": "Flohmarkt, Stand 14",
-   "text": "Zwischen alten Lampen und Schallplatten steht ein Schild: „ANKAUF: Zähne, Haare, Nieren. Faire Preise.“ Der Händler mustert dich: „Für die linke gebe ich {€9000}.“",
+   "text": "Zwischen alten Lampen und Schallplatten steht ein Schild: „ANKAUF: Zähne, Haare, Nieren. Faire Preise.“ Der Händler mustert dich: „Für die linke gebe ich {€5900}.“",
    "emoji": "🫘",
    "conditions": {"minAge":21,"maxAge":65,"flagsNone":["inHaft"]},
    "weight": 2,
    "once": true,
    "choices": [
-    {"label":"Du hast ja zwei","outcomes":[{"text":"Ein Tierarzt, ein Wohnwagen, ein Radio mit Volksmusik. Dir ist jetzt links immer etwas kalt.","effects":{"moneyLocal":9000,"vars":{"wild":3},"stats":{"health":-22,"happiness":-4}}}]},
-    {"conditions":{"wesen":["gerissen","schlau","dramatisch","fies"]},"label":"Ihm eine Tüte Kidneybohnen verkaufen","outcomes":[{"text":"„Frisch. Sogar mehrere.“ Er zahlt pro Stück. Du rennst.","effects":{"moneyLocal":4000,"vars":{"fies":2},"stats":{"happiness":15,"fitness":1}}}]},
+    {"label":"Du hast ja zwei","outcomes":[{"text":"Ein Tierarzt, ein Wohnwagen, ein Radio mit Volksmusik. Dir ist jetzt links immer etwas kalt.","effects":{"moneyLocal":5900,"vars":{"wild":3},"stats":{"health":-22,"happiness":-4}}}]},
+    {"conditions":{"wesen":["gerissen","schlau","dramatisch","fies"]},"label":"Ihm eine Tüte Kidneybohnen verkaufen","outcomes":[{"text":"„Frisch. Sogar mehrere.“ Er zahlt pro Stück. Du rennst.","effects":{"moneyLocal":2600,"vars":{"fies":2},"stats":{"happiness":15,"fitness":1}}}]},
     {"label":"Haare verkaufen","outcomes":[{"text":"Du bist kahl und um {€200} reicher. Es steht dir. Leider steht es dem Dackel, der jetzt deine Frisur trägt, besser.","effects":{"moneyLocal":200,"stats":{"looks":-3,"happiness":6}}}]},
     {"label":"Eine Lampe kaufen","outcomes":[{"text":"Schöne Lampe. Nachts pocht sie.","effects":{"moneyLocal":-25,"stats":{"happiness":2}}}]}
    ]
@@ -563,8 +563,8 @@
    "weight": 2.2,
    "once": true,
    "choices": [
-    {"label":"„Haben Sie den Kassenbon?“","outcomes":[{"text":"Sie haben ihn. Laminiert. Du verhandelst: Weihnachten bei ihnen, Rest bleibt. Es gibt doppelt Geschenke.","effects":{"moneyLocal":1400,"stats":{"happiness":11}}}]},
-    {"label":"Mitgehen. Sie haben einen Pool.","outcomes":[{"text":"Nach drei Wochen kommt der Richtige. Er ist netter als du. Alle mögen ihn. Du bekommst den Pool.","effects":{"moneyLocal":3700,"bondAll":-6,"vars":{"wild":2},"stats":{"happiness":8}}}]},
+    {"label":"„Haben Sie den Kassenbon?“","outcomes":[{"text":"Sie haben ihn. Laminiert. Du verhandelst: Weihnachten bei ihnen, Rest bleibt. Es gibt doppelt Geschenke.","effects":{"moneyLocal":910,"stats":{"happiness":11}}}]},
+    {"label":"Mitgehen. Sie haben einen Pool.","outcomes":[{"text":"Nach drei Wochen kommt der Richtige. Er ist netter als du. Alle mögen ihn. Du bekommst den Pool.","effects":{"moneyLocal":2400,"bondAll":-6,"vars":{"wild":2},"stats":{"happiness":8}}}]},
     {"conditions":{"wesen":["herz","romantisch","schlau"]},"label":"Den echten Vertauschten suchen","outcomes":[{"text":"Er führt dein Leben, nur mit Schnurrbart. Ihr telefoniert jetzt täglich und wisst beide nie, wer angerufen hat.","effects":{"addPerson":{"role":"freund","ageRange":[0,0]},"vars":{"herz":1},"stats":{"happiness":16}}}]},
     {"label":"Die Tür langsam schließen","outcomes":[{"text":"Sie werfen einen Prospekt ein: „Zehn Gründe für uns als Eltern“. Punkt sieben überzeugt dich fast.","effects":{"stats":{"happiness":2}}}]}
    ]
@@ -579,7 +579,7 @@
    "once": true,
    "choices": [
     {"label":"Angriff, mit Baguette","outcomes":[{"text":"Der Kiosk ist befreit. Es gibt eine Parade. Das Baguette kommt ins Museum.","effects":{"fame":5,"vars":{"wild":2},"stats":{"happiness":15}}},{"text":"Du wirst ehrenhaft gebissen. Überall.","effects":{"stats":{"health":-9,"happiness":-2}}}]},
-    {"conditions":{"wesen":["gerissen","chaotisch","fies","wild"]},"label":"Zu den Schwänen überlaufen","outcomes":[{"text":"Sie ernennen dich zum Außenminister. Der Eispreis steigt. Du bekommst Anteile.","effects":{"moneyLocal":1900,"vars":{"fies":2},"stats":{"happiness":13}}}]},
+    {"conditions":{"wesen":["gerissen","chaotisch","fies","wild"]},"label":"Zu den Schwänen überlaufen","outcomes":[{"text":"Sie ernennen dich zum Außenminister. Der Eispreis steigt. Du bekommst Anteile.","effects":{"moneyLocal":1200,"vars":{"fies":2},"stats":{"happiness":13}}}]},
     {"label":"Friedensvertrag aushandeln","outcomes":[{"text":"Zwei Tage, drei Federn, ein Vertrag auf Brotpapier: Die Schwäne bekommen den Dienstag.","effects":{"vars":{"herz":1},"fame":2,"stats":{"happiness":11,"smarts":1}}}]}
    ]
   },

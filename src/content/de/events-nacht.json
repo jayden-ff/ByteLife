@@ -526,8 +526,8 @@
    "weight": 3,
    "once": true,
    "choices": [
-    {"label":"„Kamera läuft?“","outcomes":[{"chance":3,"text":"Du spielst den Heizungsmonteur. Dein einziger Satz: „Das Ventil klemmt.“ Das Team weint vor Rührung.","effects":{"moneyLocal":1400,"vars":{"wild":2},"stats":{"happiness":9},"followUp":{"event":"nacht_film_2","inYears":1}}},{"text":"Du musst bei jeder Szene lachen. Du wirst trotzdem gebucht, als Komödie.","effects":{"moneyLocal":660,"vars":{"wild":1},"stats":{"happiness":8},"followUp":{"event":"nacht_film_2","inYears":1}}}]},
-    {"label":"„Ich schreibe Ihnen lieber das Drehbuch.“","outcomes":[{"text":"Bisher gab es keins. Dein erstes Wort: „Handlung“. Niemand am Set weiß, was das ist.","effects":{"moneyLocal":990,"stats":{"smarts":1,"happiness":7},"followUp":{"event":"nacht_film_2","inYears":1}}}]},
+    {"label":"„Kamera läuft?“","outcomes":[{"chance":3,"text":"Du spielst den Heizungsmonteur. Dein einziger Satz: „Das Ventil klemmt.“ Das Team weint vor Rührung.","effects":{"moneyLocal":910,"vars":{"wild":2},"stats":{"happiness":9},"followUp":{"event":"nacht_film_2","inYears":1}}},{"text":"Du musst bei jeder Szene lachen. Du wirst trotzdem gebucht, als Komödie.","effects":{"moneyLocal":430,"vars":{"wild":1},"stats":{"happiness":8},"followUp":{"event":"nacht_film_2","inYears":1}}}]},
+    {"label":"„Ich schreibe Ihnen lieber das Drehbuch.“","outcomes":[{"text":"Bisher gab es keins. Dein erstes Wort: „Handlung“. Niemand am Set weiß, was das ist.","effects":{"moneyLocal":640,"stats":{"smarts":1,"happiness":7},"followUp":{"event":"nacht_film_2","inYears":1}}}]},
     {"label":"Ihr ein Taschentuch für die Hauptrolle geben","outcomes":[{"text":"Sie nickt ergriffen. Du stehst im Abspann unter „Gesundheit“.","effects":{"stats":{"happiness":3}}}]}
    ]
   },
@@ -539,10 +539,10 @@
    "conditions": {"adult":true,"minAge":19,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Star","outcomes":[{"text":"Dein Künstlername: „Klemm Ventil“. Autogrammkarten, Fanpost, ein eigenes Parfüm mit Heizungsnote.","effects":{"moneyLocal":5200,"fame":8,"vars":{"wild":3},"stats":{"happiness":9},"followUp":{"event":"nacht_film_3","inYears":2}}}]},
-    {"label":"Regie","outcomes":[{"text":"Du brüllst „Und bitte weniger Pizza!“ und veränderst damit ein ganzes Genre.","effects":{"moneyLocal":4500,"fame":4,"vars":{"wild":1},"stats":{"happiness":9},"followUp":{"event":"nacht_film_3","inYears":2}}}]},
+    {"label":"Star","outcomes":[{"text":"Dein Künstlername: „Klemm Ventil“. Autogrammkarten, Fanpost, ein eigenes Parfüm mit Heizungsnote.","effects":{"moneyLocal":3400,"fame":8,"vars":{"wild":3},"stats":{"happiness":9},"followUp":{"event":"nacht_film_3","inYears":2}}}]},
+    {"label":"Regie","outcomes":[{"text":"Du brüllst „Und bitte weniger Pizza!“ und veränderst damit ein ganzes Genre.","effects":{"moneyLocal":2900,"fame":4,"vars":{"wild":1},"stats":{"happiness":9},"followUp":{"event":"nacht_film_3","inYears":2}}}]},
     {"label":"Kunst","outcomes":[{"text":"Schwarz-weiß, vier Stunden, eine einzige Szene mit einem Apfel. Kritiker verlassen erregt den Saal.","effects":{"fame":7,"image":10,"stats":{"happiness":8,"smarts":1},"followUp":{"event":"nacht_film_3","inYears":2}}}]},
-    {"label":"Aussteigen und nie wieder darüber reden","outcomes":[{"text":"Bis dich der Heizungsmonteur im Treppenhaus um ein Autogramm bittet.","effects":{"moneyLocal":1900,"setFlags":["weg_film_still"],"stats":{"happiness":4}}}]}
+    {"label":"Aussteigen und nie wieder darüber reden","outcomes":[{"text":"Bis dich der Heizungsmonteur im Treppenhaus um ein Autogramm bittet.","effects":{"moneyLocal":1200,"setFlags":["weg_film_still"],"stats":{"happiness":4}}}]}
    ]
   },
   {
@@ -554,8 +554,8 @@
    "subject": {"new":"bekannt","origin":"nachtleben","gender":"partner","minAge":21,"ageRange":[-5,8]},
    "weight": 0,
    "choices": [
-    {"label":"Gewinnen und {name} den Preis widmen","outcomes":[{"chance":2,"text":"Der Saal steht. Aus Respekt. Ihr gründet danach euer eigenes Studio.","effects":{"moneyLocal":8500,"fame":8,"subjectRole":"freund","bond":30,"setFlags":["weg_film_star"],"stats":{"happiness":14}}},{"text":"Den Preis gewinnt der Mann mit dem Apfel. Ihr geht essen. Zu dritt.","effects":{"fame":3,"subjectRole":"freund","bond":20,"setFlags":["weg_film_apfel"],"stats":{"happiness":8}}}]},
-    {"conditions":{"hasPartner":false},"label":"Sofort mit {name} abhauen, für immer","outcomes":[{"text":"Ihr eröffnet eine Pension am Meer. Die Wände sind sehr dick. Ihr wisst, warum.","effects":{"subjectRole":"partner","bond":35,"moneyLocal":3000,"setFlags":["weg_film_pension"],"stats":{"happiness":18}}}]},
+    {"label":"Gewinnen und {name} den Preis widmen","outcomes":[{"chance":2,"text":"Der Saal steht. Aus Respekt. Ihr gründet danach euer eigenes Studio.","effects":{"moneyLocal":5500,"fame":8,"subjectRole":"freund","bond":30,"setFlags":["weg_film_star"],"stats":{"happiness":14}}},{"text":"Den Preis gewinnt der Mann mit dem Apfel. Ihr geht essen. Zu dritt.","effects":{"fame":3,"subjectRole":"freund","bond":20,"setFlags":["weg_film_apfel"],"stats":{"happiness":8}}}]},
+    {"conditions":{"hasPartner":false},"label":"Sofort mit {name} abhauen, für immer","outcomes":[{"text":"Ihr eröffnet eine Pension am Meer. Die Wände sind sehr dick. Ihr wisst, warum.","effects":{"subjectRole":"partner","bond":35,"moneyLocal":2000,"setFlags":["weg_film_pension"],"stats":{"happiness":18}}}]},
     {"label":"Auf der Bühne eine Gewerkschaft ausrufen","outcomes":[{"text":"„Geheizte Studios! Weiche Handtücher!“ Zweitausend Menschen in Bademänteln marschieren durch die Stadt.","effects":{"fame":10,"image":20,"vars":{"herz":2},"setFlags":["weg_film_gewerkschaft"],"stats":{"happiness":15}}}]},
     {"conditions":{"hasRole":"mutter"},"label":"Die eigene Mutter als Überraschungsgast entdecken","outcomes":[{"text":"Sie hält die Laudatio. „Er war schon immer gut mit Ventilen“, sagt sie über deine Filmfigur. Der Saal weint.","effects":{"fame":6,"bondAll":3,"setFlags":["weg_film_mutter"],"stats":{"happiness":7}}}]}
    ]
@@ -571,7 +571,7 @@
    "once": true,
    "choices": [
     {"label":"Eine Nachricht schicken: „Schöne Krawatte. Es ist meine.“","outcomes":[{"text":"Live im Fernsehen blickt {name} an sich herunter und wird rot. Zehn Millionen sehen zu. Dein Handy vibriert.","effects":{"subjectRole":"freund","bond":25,"vars":{"wild":2},"stats":{"happiness":12},"followUp":{"event":"nacht_minister_2","inYears":1,"keepSubject":true}}}]},
-    {"label":"Die Geschichte verkaufen","outcomes":[{"text":"„Sieben Stunden Koalition“. Titelseite. {name} tritt zurück und sieht dabei fantastisch aus.","effects":{"moneyLocal":6400,"fame":5,"image":-10,"vars":{"fies":2},"setFlags":["weg_minister_presse"],"stats":{"happiness":4}}}]},
+    {"label":"Die Geschichte verkaufen","outcomes":[{"text":"„Sieben Stunden Koalition“. Titelseite. {name} tritt zurück und sieht dabei fantastisch aus.","effects":{"moneyLocal":4200,"fame":5,"image":-10,"vars":{"fies":2},"setFlags":["weg_minister_presse"],"stats":{"happiness":4}}}]},
     {"label":"Still genießen","outcomes":[{"text":"Jedes Mal, wenn von „stabilen Verhältnissen“ die Rede ist, lächelst du.","effects":{"stats":{"happiness":7}}}]}
    ]
   },
@@ -585,7 +585,7 @@
    "weight": 0,
    "choices": [
     {"label":"Montage abschaffen","outcomes":[{"text":"Es geht knapp durch. Der Dienstag ist am Boden zerstört. Das Land liebt euch, ohne zu wissen, wen.","effects":{"vars":{"wild":2},"stats":{"happiness":14},"followUp":{"event":"nacht_minister_3","inYears":1,"keepSubject":true}}}]},
-    {"label":"Steuerfrei für dich, namentlich","outcomes":[{"text":"Paragraf 7b, Satz 2: „außer die Person mit dem schönen Rücken“. Niemand fragt nach. Noch.","effects":{"moneyLocal":8000,"vars":{"fies":2},"investigate":{"crime":"steuerbetrug","evidence":15},"followUp":{"event":"nacht_minister_3","inYears":1,"keepSubject":true}}}]},
+    {"label":"Steuerfrei für dich, namentlich","outcomes":[{"text":"Paragraf 7b, Satz 2: „außer die Person mit dem schönen Rücken“. Niemand fragt nach. Noch.","effects":{"moneyLocal":5200,"vars":{"fies":2},"investigate":{"crime":"steuerbetrug","evidence":15},"followUp":{"event":"nacht_minister_3","inYears":1,"keepSubject":true}}}]},
     {"label":"„Kein Gesetz. Ein gemeinsames Frühstück, draußen, am helllichten Tag.“","outcomes":[{"text":"{name} schluckt. Dann nimmt {s:sie|er} die Sonnenbrille ab.","effects":{"bond":20,"stats":{"happiness":10},"followUp":{"event":"nacht_minister_3","inYears":1,"keepSubject":true}}}]}
    ]
   },
@@ -600,7 +600,7 @@
    "choices": [
     {"conditions":{"hasPartner":false},"label":"„Die Wahrheit. Und dann heiraten wir.“","outcomes":[{"text":"Umfragewerte plus zwölf. Bei der Trauung gilt Fraktionszwang.","effects":{"subjectRole":"ehepartner","bond":40,"fame":10,"setFlags":["weg_minister_ehe"],"stats":{"happiness":18}}}]},
     {"label":"„Es war ein Handtuch-Gipfel.“","outcomes":[{"chance":2,"text":"Man glaubt es. Es gibt jetzt jährlich einen Handtuch-Gipfel. Ihr müsst beide hin.","effects":{"bond":15,"fame":5,"setFlags":["weg_minister_gipfel"],"stats":{"happiness":12}}},{"text":"Niemand glaubt es. {name} geht ins Exil, auf eine Alm. Du bekommst jeden Monat Käse.","effects":{"subjectLeaves":true,"fame":4,"setFlags":["weg_minister_alm"],"stats":{"happiness":-2}}}]},
-    {"label":"Selbst kandidieren","outcomes":[{"text":"Dein Wahlspruch: „Ich habe nichts mehr zu verbergen.“ Erdrutschsieg. {name} führt jetzt die Opposition, tagsüber.","effects":{"fame":14,"moneyLocal":6000,"bond":10,"vars":{"wild":2},"setFlags":["weg_minister_wahl"],"stats":{"happiness":15}}}]}
+    {"label":"Selbst kandidieren","outcomes":[{"text":"Dein Wahlspruch: „Ich habe nichts mehr zu verbergen.“ Erdrutschsieg. {name} führt jetzt die Opposition, tagsüber.","effects":{"fame":14,"moneyLocal":3900,"bond":10,"vars":{"wild":2},"setFlags":["weg_minister_wahl"],"stats":{"happiness":15}}}]}
    ]
   },
   {
@@ -745,7 +745,7 @@
    "weight": 2.6,
    "once": true,
    "choices": [
-    {"label":"Veröffentlichen: „Rimini, Zimmer 9“","outcomes":[{"text":"Ein Bestseller. In Rimini wird eine Straße nach ihr benannt. Die Hälfte der Stadtverwaltung hat feuchte Augen.","effects":{"moneyLocal":5900,"fame":4,"stats":{"happiness":11}}}]},
+    {"label":"Veröffentlichen: „Rimini, Zimmer 9“","outcomes":[{"text":"Ein Bestseller. In Rimini wird eine Straße nach ihr benannt. Die Hälfte der Stadtverwaltung hat feuchte Augen.","effects":{"moneyLocal":3800,"fame":4,"stats":{"happiness":11}}}]},
     {"label":"Hinfahren und Luigi suchen","outcomes":[{"text":"Er ist 81, trägt noch die Badehose und weint. „Sie hatte einen Kopfsprung wie ein Delfin.“","effects":{"moneyLocal":-500,"vars":{"herz":2},"stats":{"happiness":14}}}]},
     {"label":"Als Anleitung benutzen","outcomes":[{"text":"Seite 14 ist ohne Boot nicht machbar. Seite 15 schon.","effects":{"vars":{"wild":2},"stats":{"happiness":12,"fitness":1}}}]},
     {"label":"Diskret verbrennen","outcomes":[{"text":"Selbst der Kamin wird rot.","effects":{"stats":{"happiness":1}}}]}
@@ -762,7 +762,7 @@
    "once": true,
    "choices": [
     {"label":"Dich hochziehen","outcomes":[{"text":"Du hängst. Du drehst dich. Du bist ein sehr langsamer Ventilator.","effects":{"subjectRole":"freund","bond":15,"stats":{"fitness":6,"happiness":8,"looks":1}}},{"text":"Du rutschst mit einem Geräusch ab, das man noch im Nebenhaus nachmacht.","effects":{"stats":{"health":-3,"fitness":2,"happiness":3}}}]},
-    {"label":"Gleich beim Auftritt am Abend einspringen","outcomes":[{"text":"Künstlername: „Bohnenstange“. Die Leute werfen Scheine. Und Bohnen.","effects":{"moneyLocal":390,"vars":{"wild":3},"subjectRole":"freund","bond":20,"stats":{"happiness":13}}}]},
+    {"label":"Gleich beim Auftritt am Abend einspringen","outcomes":[{"text":"Künstlername: „Bohnenstange“. Die Leute werfen Scheine. Und Bohnen.","effects":{"moneyLocal":250,"vars":{"wild":3},"subjectRole":"freund","bond":20,"stats":{"happiness":13}}}]},
     {"conditions":{"hasPartner":false},"label":"Nach Privatstunden fragen","outcomes":[{"text":"„Dachte schon, du fragst nie.“ Ihr landet beide auf dem Boden. Mit Absicht.","effects":{"subjectRole":"partner","bond":25,"vars":{"wild":1},"stats":{"happiness":14}}},{"text":"„Klar, 60 die Stunde.“ Es ist wirklich nur Sport.","effects":{"moneyLocal":-60,"stats":{"fitness":4}}}]}
    ]
   },
@@ -775,9 +775,9 @@
    "weight": 2.6,
    "once": true,
    "choices": [
-    {"label":"Als „Glitzernder Günther“ auf die Bühne","outcomes":[{"text":"Du ziehst sieben Handschuhe aus. Du hast nur zwei Hände. Der Saal tobt.","effects":{"moneyLocal":500,"fame":4,"vars":{"wild":2},"stats":{"happiness":14,"looks":1}}}]},
-    {"label":"Als „Baronesse von und zu Aus“","outcomes":[{"text":"Der letzte Fächer klemmt. Dadurch wird es Kunst.","effects":{"moneyLocal":610,"fame":3,"vars":{"wild":3},"stats":{"happiness":13}}}]},
-    {"conditions":{"wesen":["pedantisch","schlau","dramatisch"]},"label":"Angezogen bleiben und Steuertipps vortragen","outcomes":[{"text":"Noch nie hat jemand das Wort „absetzen“ so gehaucht. Stehende Ovationen.","effects":{"moneyLocal":830,"fame":3,"stats":{"happiness":15}}}]},
+    {"label":"Als „Glitzernder Günther“ auf die Bühne","outcomes":[{"text":"Du ziehst sieben Handschuhe aus. Du hast nur zwei Hände. Der Saal tobt.","effects":{"moneyLocal":330,"fame":4,"vars":{"wild":2},"stats":{"happiness":14,"looks":1}}}]},
+    {"label":"Als „Baronesse von und zu Aus“","outcomes":[{"text":"Der letzte Fächer klemmt. Dadurch wird es Kunst.","effects":{"moneyLocal":400,"fame":3,"vars":{"wild":3},"stats":{"happiness":13}}}]},
+    {"conditions":{"wesen":["pedantisch","schlau","dramatisch"]},"label":"Angezogen bleiben und Steuertipps vortragen","outcomes":[{"text":"Noch nie hat jemand das Wort „absetzen“ so gehaucht. Stehende Ovationen.","effects":{"moneyLocal":540,"fame":3,"stats":{"happiness":15}}}]},
     {"label":"Unter dem Tisch verstecken","outcomes":[{"text":"Dort sitzt schon der Direktor.","effects":{"stats":{"happiness":1}}}]}
    ]
   },
@@ -822,8 +822,8 @@
    "weight": 3,
    "once": true,
    "choices": [
-    {"label":"Lippenbalsam drauf und los","outcomes":[{"chance":2,"text":"31 Stunden. Ihr gewinnt. Als ihr euch löst, sagt {name}: „Hallo, übrigens.“","effects":{"moneyLocal":3600,"subjectRole":"partner","bond":35,"fame":2,"vars":{"wild":1},"stats":{"happiness":16}}},{"text":"Nach neun Stunden musst du niesen.","effects":{"subjectRole":"freund","bond":8,"stats":{"happiness":2,"health":-2}}}]},
-    {"conditions":{"wesen":["fies","gerissen","dramatisch"]},"label":"Die Konkurrenz zum Lachen bringen","outcomes":[{"text":"Du tanzt vor ihnen als Pinguin. Ein Paar nach dem anderen prustet los. Sieg ohne Kuss. Fast schade.","effects":{"moneyLocal":2500,"subjectRole":"freund","bond":18,"vars":{"fies":1},"stats":{"happiness":11}}}]},
+    {"label":"Lippenbalsam drauf und los","outcomes":[{"chance":2,"text":"31 Stunden. Ihr gewinnt. Als ihr euch löst, sagt {name}: „Hallo, übrigens.“","effects":{"moneyLocal":2300,"subjectRole":"partner","bond":35,"fame":2,"vars":{"wild":1},"stats":{"happiness":16}}},{"text":"Nach neun Stunden musst du niesen.","effects":{"subjectRole":"freund","bond":8,"stats":{"happiness":2,"health":-2}}}]},
+    {"conditions":{"wesen":["fies","gerissen","dramatisch"]},"label":"Die Konkurrenz zum Lachen bringen","outcomes":[{"text":"Du tanzt vor ihnen als Pinguin. Ein Paar nach dem anderen prustet los. Sieg ohne Kuss. Fast schade.","effects":{"moneyLocal":1600,"subjectRole":"freund","bond":18,"vars":{"fies":1},"stats":{"happiness":11}}}]},
     {"label":"Weitergehen, du brauchst Socken","outcomes":[{"text":"Die Socken sind gut. Du denkst noch jahrelang an das Auto.","effects":{"stats":{"happiness":-1}}}]}
    ]
   },
@@ -875,15 +875,15 @@
   {
    "id": "nacht_fuesse",
    "title": "Eine Anfrage wegen deiner Füße",
-   "text": "Du hast ein Strandfoto gepostet. Jetzt schreibt „Sohlenfreund“: „{€220} für den linken. {€500} für beide. Sandalen erwünscht.“",
+   "text": "Du hast ein Strandfoto gepostet. Jetzt schreibt „Sohlenfreund“: „{€220} für den linken. {€330} für beide. Sandalen erwünscht.“",
    "emoji": "🦶",
    "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
    "weight": 3,
    "once": true,
    "choices": [
-    {"label":"Beide. Sandalen kosten extra.","outcomes":[{"text":"Du kaufst dir von dem Geld Schuhe. „Sohlenfreund“ ist traurig.","effects":{"moneyLocal":610,"vars":{"wild":1},"stats":{"happiness":8}}}]},
-    {"conditions":{"wesen":["gerissen","fies","chaotisch"]},"label":"Die Füße deines Onkels fotografieren","outcomes":[{"text":"„Endlich echte Charakterfüße!“ Er zahlt das Dreifache. Der Onkel will jetzt ein eigenes Studio.","effects":{"moneyLocal":1500,"vars":{"fies":1},"stats":{"happiness":11}}}]},
-    {"label":"Einen Kalender machen: „Zwölf Monate Zeh“","outcomes":[{"text":"Ausverkauft. Der März ist ein Skandal.","effects":{"moneyLocal":2300,"fame":2,"vars":{"wild":2},"stats":{"happiness":10}}}]},
+    {"label":"Beide. Sandalen kosten extra.","outcomes":[{"text":"Du kaufst dir von dem Geld Schuhe. „Sohlenfreund“ ist traurig.","effects":{"moneyLocal":400,"vars":{"wild":1},"stats":{"happiness":8}}}]},
+    {"conditions":{"wesen":["gerissen","fies","chaotisch"]},"label":"Die Füße deines Onkels fotografieren","outcomes":[{"text":"„Endlich echte Charakterfüße!“ Er zahlt das Dreifache. Der Onkel will jetzt ein eigenes Studio.","effects":{"moneyLocal":980,"vars":{"fies":1},"stats":{"happiness":11}}}]},
+    {"label":"Einen Kalender machen: „Zwölf Monate Zeh“","outcomes":[{"text":"Ausverkauft. Der März ist ein Skandal.","effects":{"moneyLocal":1500,"fame":2,"vars":{"wild":2},"stats":{"happiness":10}}}]},
     {"label":"Blockieren und Socken anziehen","outcomes":[{"text":"Du fühlst dich beobachtet, aber warm.","effects":{"stats":{"happiness":1}}}]}
    ]
   },
@@ -911,8 +911,8 @@
    "weight": 3.5,
    "once": true,
    "choices": [
-    {"label":"Alle verführen","outcomes":[{"text":"Folge vier heißt nach dir. Folge fünf auch. Der Sender verlängert um eine Insel.","effects":{"fame":14,"moneyLocal":4800,"image":-8,"vars":{"wild":4},"setFlags":["weg_insel_legende"],"stats":{"happiness":14}}},{"text":"Es haben sich alle abgesprochen. Du schläfst drei Wochen neben der Kokosnuss. Sie bekommt mehr Sendezeit.","effects":{"fame":6,"vars":{"wild":2},"stats":{"happiness":-3}}}]},
-    {"label":"Dich wirklich in {name} verlieben","outcomes":[{"text":"Die Kamera läuft, ihr merkt es nicht mehr. Zur Finalshow kommt ihr nicht, ihr seid beim Frühstück.","effects":{"subjectRole":"partner","bond":40,"fame":7,"moneyLocal":2700,"setFlags":["weg_insel_liebe"],"stats":{"happiness":19}}}]},
+    {"label":"Alle verführen","outcomes":[{"text":"Folge vier heißt nach dir. Folge fünf auch. Der Sender verlängert um eine Insel.","effects":{"fame":14,"moneyLocal":3100,"image":-8,"vars":{"wild":4},"setFlags":["weg_insel_legende"],"stats":{"happiness":14}}},{"text":"Es haben sich alle abgesprochen. Du schläfst drei Wochen neben der Kokosnuss. Sie bekommt mehr Sendezeit.","effects":{"fame":6,"vars":{"wild":2},"stats":{"happiness":-3}}}]},
+    {"label":"Dich wirklich in {name} verlieben","outcomes":[{"text":"Die Kamera läuft, ihr merkt es nicht mehr. Zur Finalshow kommt ihr nicht, ihr seid beim Frühstück.","effects":{"subjectRole":"partner","bond":40,"fame":7,"moneyLocal":1800,"setFlags":["weg_insel_liebe"],"stats":{"happiness":19}}}]},
     {"conditions":{"wesen":["hitzig","waghalsig","gerissen","chaotisch"]},"label":"Einen Aufstand gegen die Regie anzetteln","outcomes":[{"text":"Ihr besetzt die Kantine und erklärt die Insel für unabhängig. Beste Quote seit der Mondlandung.","effects":{"fame":16,"vars":{"wild":3},"setFlags":["weg_insel_aufstand"],"stats":{"happiness":15}}}]},
     {"label":"Absagen und zu Hause gucken","outcomes":[{"text":"Du kommentierst jede Folge in Unterhose. Für dich bleibt es bei der Vertragsklausel.","effects":{"stats":{"happiness":5}}}]}
    ]
@@ -928,7 +928,7 @@
    "choices": [
     {"conditions":{"hasPartner":true},"label":"Nach Hause rennen","outcomes":[{"text":"Ihr meldet euch beide drei Tage krank. Der Husten ist weg. Das Bett auch.","effects":{"moneyLocal":-350,"vars":{"wild":2},"stats":{"happiness":16,"fitness":2}}}]},
     {"label":"Den Keller renovieren, um dich abzulenken","outcomes":[{"text":"In 40 Stunden entstehen eine Sauna, ein Weinregal und eine sehr eindeutige Skulptur.","effects":{"stats":{"fitness":4,"happiness":7}}}]},
-    {"conditions":{"wesen":["gerissen","schlau","fies"]},"label":"Den ganzen Vorrat kaufen und weiterverkaufen","outcomes":[{"text":"Im Seniorenheim fallen die Mittagsschläfchen aus. Alle. Du bekommst Dankeskarten und ein Hausverbot.","effects":{"moneyLocal":2900,"vars":{"fies":1,"wild":1},"stats":{"happiness":12}}}]},
+    {"conditions":{"wesen":["gerissen","schlau","fies"]},"label":"Den ganzen Vorrat kaufen und weiterverkaufen","outcomes":[{"text":"Im Seniorenheim fallen die Mittagsschläfchen aus. Alle. Du bekommst Dankeskarten und ein Hausverbot.","effects":{"moneyLocal":1900,"vars":{"fies":1,"wild":1},"stats":{"happiness":12}}}]},
     {"label":"Kalt duschen. Drei Tage lang.","outcomes":[{"text":"Du bist jetzt sehr sauber und kannst dich an nichts erinnern außer Fliesen.","effects":{"stats":{"health":2,"happiness":-1}}}]}
    ]
   },
