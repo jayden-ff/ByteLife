@@ -138,11 +138,12 @@ function quality(state: GameState, d: SamtlyData, s: ShootDef): number {
   return clamp(st[s.skill] * 0.5 + st.looks * 0.35 + (d.studio ? 12 : 0) + s.heat * 3 - (gap <= 0 ? 30 : gap === 1 ? 15 : gap === 2 ? 6 : 0), 0, 100);
 }
 
-/** So viele Fans trägt ein Dreh dieser Güte. Bekannte Gesichter ziehen viel mehr an. */
+/** So viele Fans trägt ein Dreh dieser Güte. Bekannte Gesichter ziehen viel mehr an, Erfahrung baut sich über etwa 20 Drehs auf. */
 function reach(state: GameState, d: SamtlyData, q: number): number {
   const price = DATA.prices.find((p) => p.id === d.price)!;
   const fame = d.mask ? 0 : fameScore(state);
-  return (40 + 1300 * (q / 100) ** 3) * (1 + (fame / 25) ** 2) * price.reach * (d.mask ? 0.6 : 1) * (0.7 + d.mood / 200);
+  const routine = 0.3 + Math.min(0.9, d.made * 0.045);
+  return (40 + 1300 * (q / 100) ** 3) * routine * (1 + (fame / 25) ** 2) * price.reach * (d.mask ? 0.6 : 1) * (0.7 + d.mood / 200);
 }
 
 /** Chance, dass sich das Profil nach diesem Dreh herumspricht. */
@@ -191,7 +192,7 @@ export function shoot(state: GameState, id: string): Result {
     d.lastMade[def.id] = next.character.age;
     const cap = reach(next, d, q);
     const viral = rng.chance(0.05);
-    const gain = Math.round(Math.max(rng.int(3, 12), (cap - d.fans) * (0.2 + 0.08 * def.heat) * (rng.int(60, 140) / 100)) * (viral ? 2.5 : 1));
+    const gain = Math.round(Math.max(rng.int(3, 12), (cap - d.fans) * (0.1 + 0.05 * def.heat) * (rng.int(60, 140) / 100)) * (viral ? 2.5 : 1));
     d.fans += gain;
     d.lastChange += gain;
     d.peak = Math.max(d.peak, d.fans);

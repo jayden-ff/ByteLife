@@ -2,6 +2,8 @@
 
 ## Menschen (`people.ts`)
 Jede Person hat Rolle, Alter und Bindung 0 bis 100, die ohne Pflege sinkt. Neue Personen nur über `addPerson` (Vorname passend zum Land, nie doppelt). `Person.estate` ist bekanntes Vermögen für das Erbe, `otherParentId` der andere Elternteil.
+Aktionen aus anderen Modulen: `registerInteractions` (`untat.ts`, `nacht.ts`), mit `dark: true` hinter „Hinterhältig“, `chance` wird angezeigt.
+Nachtleben (`nacht.ts`, `nacht.json`, ab 18): Szene `nacht` einmal im Jahr, intime Aktionen mit Partner, Ex und Bekannten. Wer vergeben ist, riskiert das Flag `affaere`. Flags `wilde_nacht`, `peinlich_tattoo`.
 Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Freunde, Kinder, Hobbys, Rücklagen, Stress, Gesundheit).
 
 ## Sorgerecht und Testament (`familie.ts`, `events-familie`)

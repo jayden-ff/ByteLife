@@ -25,6 +25,7 @@ import {
 } from '../../../life';
 import { tr } from '../../../i18n';
 import { List } from '../List';
+import { SamtlySection } from './SamtlySection';
 
 function Meter({ label, value, emoji, hint }: { label: string; value: number; emoji: string; hint?: string }) {
   return (
@@ -97,6 +98,8 @@ export function FameTab({ game }: { game: Game }) {
           ))}
         </List>
       </section>
+
+      <SamtlySection game={game} />
 
       {f && f.feed.length > 0 && (
         <section className="activity-section">

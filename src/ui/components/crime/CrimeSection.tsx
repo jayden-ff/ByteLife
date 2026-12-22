@@ -5,6 +5,7 @@ import {
   canUseCrew,
   caseActions,
   commitCrime,
+  coupOptions,
   crimeOdds,
   crimeOptions,
   crimeStatus,
@@ -20,6 +21,7 @@ import {
   life,
   orgOptions,
   orgStatus,
+  startCoup,
   visibleRecord,
   WANTED_STARS,
   wipeChance,
@@ -52,6 +54,7 @@ export function CrimeSection({ game }: { game: Game }) {
       <WantedCard game={game} />
       {status.cases.length > 0 && <CasesCard game={game} />}
       {age >= 16 && <UnderworldCard game={game} />}
+      {age >= 18 && status.rep >= 5 && <CoupCard game={game} />}
 
       <section className="activity-section">
         <h3 className="section-title">{tr`🕶️ Straftaten`}</h3>
@@ -135,6 +138,34 @@ function PlanPanel({ game, crime, eligible, onDone }: { game: Game; crime: Crime
         {crime.emoji} {tr`Durchziehen`}
       </button>
     </div>
+  );
+}
+
+/** Der große Coup: ein Einbruch als Gespräch. Gesperrte Ziele stehen als eine Zeile darunter, damit die Liste ruhig bleibt. */
+function CoupCard({ game }: { game: Game }) {
+  const { state, content } = game;
+  const options = coupOptions(state);
+  const open = options.filter((o) => o.eligible);
+  const next = options.find((o) => !o.eligible);
+  return (
+    <section className="activity-section">
+      <h3 className="section-title">{tr`🎩 Der große Coup`}</h3>
+      <p className="muted small">{tr`Schritt für Schritt geplant. Jede Antwort zählt.`}</p>
+      <List className="job-list">
+        {open.map(({ target, loot }) => (
+          <li key={target.id} className="job">
+            <span className="job-emoji" aria-hidden="true">{target.emoji}</span>
+            <div className="job-info">
+              <span className="job-title">{target.name}</span>
+              <span className="muted small">{target.desc}</span>
+              <span className="muted small">{formatMoney(loot[0], state)} – {formatMoney(loot[1], state)}</span>
+            </div>
+            <button type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => startCoup(s, content, target.id))}>{tr`Planen`}</button>
+          </li>
+        ))}
+      </List>
+      {next && <p className="muted small">{next.target.emoji} {next.target.name}: {next.reason}</p>}
+    </section>
   );
 }
 

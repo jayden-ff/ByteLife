@@ -330,3 +330,5 @@
 .meta-toast-title { font-weight: 700; line-height: 1.2; }
 .meta-toast-more { font-weight: 700; }
 .settings-note { margin-top: 8px; }
+
+.samtly-odds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }

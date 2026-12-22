@@ -18,12 +18,14 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?, sports?, kind?: "team"|"solo", injured?, national? }`
 - Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?, branch?, rank?, veteran?, study? }`
 - Weltlage: `weltlage: "ki"` oder `{ id, first: true }`. Familie: `custody`, `pet` (siehe `docs/familie.md`)
+- 18+: `adult: true` (Figur, Beziehung und beteiligte Person volljährig, Schalter an). Pflicht dazu: `minAge` ab 18 und bei `subject` ebenfalls `minAge` ab 18, sonst lädt das Spiel nicht. `samtlyFans {min,max}` (laufendes Profil), `coup: true` (schon einen gewagt)
 
 ## Effekte
 - Kern: `stats` (Zahl oder `[min, max]`), `setFlags`, `clearFlags`, `death` (Ursache), `followUp: { event, inYears, keepSubject? }`
-- Geld und Job: `moneyLocal`, `moneyPercent`, `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Monatsgehälter), `promote`, `fire`, `jobOffer: { sector: "subject"|"current"|<id>, jobs?, levelUp?, salary? }`
+- Geld und Job: `moneyLocal`, `moneyPercent`, `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Prozent des Jahresgehalts), `promote`, `fire`, `jobOffer: { sector: "subject"|"current"|<id>, jobs?, levelUp?, salary? }`
 - Menschen: `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `custody`, `testament`, `pet`, `petBond`, `petGone`
 - Sonst: `vars` (Zähler addieren), `jail` (Jahre), `scene: { kind: "party" }`
+- Samtly: `samtlyFansPct`, `samtlyKnown` (Umfeld weiß Bescheid), `samtlyClose`
 - Ruhm: `fame`, `followersPct`, `image`. Sport: `sport: { form?, skill?, offers?, quit?, ban? }`. Militär: `militaer: { merit?, medal?, mission?, promote?, ptbs? }`
 - Kriminalität: `underworld`, `heat`, `evidence`, `investigate: { crime, evidence? }`, `arrest`, `closeCases`, `joinOrg`, `leaveOrg`
 - Recht: `legalCase` (Fallart oder `{ kind, secured?, claim?, claimPercent? }`, vor `moneyPercent` und `fire` schreiben), `legalWrong` (Id aus `law.json`, Liste `wrongs`)
@@ -48,7 +50,11 @@ Gespräch Frage für Frage, Arten siehe `./bl liste scenes`.
 - Antwort `{ label, score, when?, check?: { stat, min }, chance?, pass?, fail?, reply, replyFail?, cost?, stats?, ctx?, end? }`. Die Punkte ergeben die Leistung 0 bis 1.
 - Platzhalter: `{sprecher}` `{stelle}` `{firma}` `{tat}` `{gericht}` `{anstalt}` `{beruf}` `{gegner}` `{streitwert}`.
 - Boni klein halten (Bewerbung höchstens +5 % Gehalt, Gehaltsgespräch `pct` höchstens +1), sonst kippt die Balance.
+- Verrückte Geschichten: Szene `unfug` (`unfug.json`). Neue Geschichte: Eintrag in `stories` (`n` fortlaufend, Ausgänge `good`, `mid`, `bad`), vier Fragen mit `when.ctx.story`, Start per Ereignis in `events-verrueckt`: `scene: { kind: "unfug", story: 3 }`.
 - Neue Art: `registerSceneKind`. Antworten von Beratern: `registerSceneExtras`.
 
 ## Entscheidungen mit echten Beträgen
 Geldfragen (Crash, Steuerprüfung, Klage) rechnen mit Depot und Firma und liegen deshalb im Code: `registerPrompt` in `src/life/prompts.ts`. Höchstens eine pro Jahr, ohne Antwort gilt `defaultIndex`.
+
+## 18+ Inhalte (`volljaehrig.ts`, `events-nacht`)
+Frech und anzüglich, nie explizit, nur Text. Alles läuft über `adultOk(state, …personen)`: Figur, Beziehung und jede genannte Person ab 18, Schalter in den Einstellungen an. Neue Bekanntschaften in solchen Inhalten immer mit `minAge: 18`, Kinder kommen darin nicht vor, auch nicht als Pointe.

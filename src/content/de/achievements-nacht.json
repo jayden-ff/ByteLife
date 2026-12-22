@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "categories": [{"id":"nacht","emoji":"🌙","title":"Nacht und Unfug","order":19}],
+ "achievements": [
+  {"id":"samtly_start","category":"nacht","emoji":"🍑","rarity":"bronze","title":"Samt und Seide","description":"Ein Profil auf Samtly eröffnet.","when":{"any":[{"flag":"samtly"},{"flag":"ex_samtly"}]}},
+  {"id":"samtly_fans","category":"nacht","emoji":"💋","rarity":"silber","title":"Gefragtes Kissen","description":"500 Fans auf Samtly gleichzeitig.","when":{"samtlyFans":500}},
+  {"id":"samtly_star","category":"nacht","emoji":"👠","rarity":"gold","title":"Königlicher Pfirsich","description":"5.000 Fans auf Samtly gleichzeitig.","when":{"samtlyFans":5000}},
+  {"id":"samtly_wuensche","category":"nacht","emoji":"💌","rarity":"silber","title":"Wunscherfüllung","description":"Zehn Sonderwünsche von Fans erfüllt.","when":{"samtlyWishes":10}},
+  {"id":"wilde_naechte","category":"nacht","emoji":"🌙","rarity":"silber","title":"Nachteule mit Lippenstift","description":"Fünf wilde Nächte bis zum Morgen erlebt.","when":{"abenteuer":5}},
+  {"id":"toaster_tattoo","category":"nacht","emoji":"🍞","rarity":"silber","title":"Für immer knusprig","description":"Mit einem Toaster auf der Hüfte aufgewacht.","secret":true,"when":{"flag":"peinlich_tattoo"}},
+  {"id":"unfug_eins","category":"nacht","emoji":"🛸","rarity":"bronze","title":"Das glaubt dir keiner","description":"Ein völlig verrücktes Gespräch bis zum Ende geführt.","when":{"unfug":1}},
+  {"id":"unfug_fuenf","category":"nacht","emoji":"🤪","rarity":"gold","title":"Nicht ganz normal","description":"Fünf völlig verrückte Geschichten in einem Leben.","when":{"unfug":5}},
+  {"id":"toaster_kult","category":"nacht","emoji":"🔥","rarity":"gold","title":"Gelobt sei der Toast","description":"Von einem Toasterkult verehrt worden.","secret":true,"when":{"flag":"toaster_kult"}},
+  {"id":"ziegenkrone","category":"nacht","emoji":"👑","rarity":"gold","title":"Hohe Hörner","description":"Mit einer Suppenkelle zur Majestät von Ziegeninsel gekrönt.","secret":true,"when":{"flag":"ziegenkrone"}},
+  {"id":"coup_geschafft","category":"nacht","emoji":"🎩","rarity":"gold","title":"Der perfekte Plan","description":"Einen großen Coup erfolgreich durchgezogen.","when":{"flag":"coup_geschafft"}},
+  {"id":"coup_drei","category":"nacht","emoji":"🗝️","rarity":"gold","title":"Berufsrisiko","description":"Drei große Coups gewagt.","when":{"coups":3}},
+  {"id":"moerder","category":"nacht","emoji":"🎹","rarity":"gold","title":"Tragischer Unfall","description":"Jemanden aus dem Weg geräumt.","secret":true,"when":{"flag":"moerder"}}
+ ]
+}

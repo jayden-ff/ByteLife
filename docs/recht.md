@@ -18,3 +18,5 @@ Unrecht, das der Figur passiert, liegt als Fall in der Akte, bis sie handelt ode
 - Flags: `inHaft`, `gesucht`, `bewaehrung`, `vorbestraft` (sichtbarer Eintrag), `warVorbestraft`, `verraeter`, `unterwelt`, `pate`, `exil`.
 - Beute und Schwarzgeld sind Landeswährung, `registerMoveHook` rechnet sie beim Umzug um.
 - Balance: Kriminelle wurden anfangs Multimillionäre. Dagegen wirken Einziehung bei Urteil, Schwarzgeld-Verbrauch 45 % im Jahr und Haftkosten. Bericht: `./bl sim krimi`.
+- Großer Coup (`coup.ts`, `coup.json`, ab 18): Einbruch als Szene in sieben Schritten. Ziel mit `minRep`, `base`, `loot`. Kontext `laerm` bringt Ermittler, `beute` hebt den Anteil. Zählt als Tat des Jahres (`tat`). Flag `coup_geschafft`.
+- Fiese Taten gegen Personen (`untat.ts`): Gerücht, Diebstahl, Sabotage, Prügelei, Erpressung, tödliche „Unfälle“. Stehen an der Person hinter „Hinterhältig“, nie gegen eigene Kinder, Gewalt und Erpressung nur unter Erwachsenen. Flag `moerder`.
