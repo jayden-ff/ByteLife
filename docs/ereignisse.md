@@ -24,6 +24,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 ## Effekte
 - Kern: `stats` (Zahl oder `[min, max]`), `setFlags`, `clearFlags`, `death` (Ursache), `followUp: { event, inYears, keepSubject? }`
 - Geld und Job: `moneyLocal`, `moneyPercent`, `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Prozent des Jahresgehalts), `promote`, `fire`, `jobOffer: { sector: "subject"|"current"|<id>, jobs?, levelUp?, salary? }`
+- Eltern: `elternPlus`, `elternStop`, `elternGeld`, `familyWealthStep` (siehe `docs/familie.md`)
 - Menschen: `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `custody`, `testament`, `pet`, `petBond`, `petGone`
 - Sonst: `vars` (Zähler addieren), `jail` (Jahre), `scene: { kind: "party" }`
 - Samtly: `samtlyFansPct`, `samtlyKnown` (Umfeld weiß Bescheid), `samtlyClose`

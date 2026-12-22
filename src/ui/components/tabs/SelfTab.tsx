@@ -67,7 +67,7 @@ export function SelfTab({ game }: { game: Game }) {
             )}
             {showLicense && (
               <button type="button" className="btn btn-secondary btn-small" disabled={!license.eligible} onClick={() => game.run((s) => startLicense(s, content))}>
-                {tr`🚗 Führerscheinprüfung ·`} {license.eligible ? formatMoney(license.cost, state) : license.reason}
+                {tr`🚗 Führerscheinprüfung ·`} {!license.eligible ? license.reason : license.cost > 0 ? formatMoney(license.cost, state) : tr`zahlen deine Eltern`}
               </button>
             )}
           </div>

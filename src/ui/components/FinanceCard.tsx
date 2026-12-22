@@ -28,6 +28,7 @@ export function lineInfo(key: string): { emoji: string; label: string; group: Gr
     grundsicherung: ['🤝', tr`Grundsicherung`, 'in'],
     zinsen: ['🏦', tr`Zinsen aufs Guthaben`, 'in'],
     geschenke: ['🎁', tr`Geschenke`, 'in'],
+    eltern: ['👪', tr`Von deinen Eltern`, 'in'],
     erbe: ['📜', tr`Erbe`, 'in'],
     nebeneinkommen: ['🎨', tr`Nebeneinkommen`, 'in'],
     militaer: ['🎖️', tr`Militär: Zulagen, Übergangsbeihilfe (steuerfrei)`, 'in'],
