@@ -62,6 +62,6 @@ Frech und anzüglich, nie explizit, nur Text. Alles läuft über `adultOk(state,
 
 ## Wege und Wiederspielwert
 - **Wesen** (`wesen.ts`): zwei angeborene Züge je Leben, dazu ein erworbener aus `vars` `wild`, `fies`, `herz` (ab 5). Ausgänge zählen sie mit `vars: { wild: 1 }` hoch. Unter der Antwort steht, welcher Zug sie freischaltet.
-- **Zusätzliche Antworten** (`antworten.json`, Liste `answers`): `{ id: <Ereignis>, choices: [...] }` wird beim Laden hinten an das Ereignis gehängt. So bleibt das Original unverändert. Höchstens sechs sichtbare Antworten je Ereignis, mehr passt nicht aufs Handy.
+- **Zusätzliche Antworten** (`antworten.json`, Liste `answers`): `{ id: <Ereignis>, choices: [...] }` wird beim Laden hinten an das Ereignis gehängt. So bleibt das Original unverändert. Setzen alle ursprünglichen Ausgänge dasselbe Flag (z. B. `erbe_geklaert`), muss die neue Antwort es auch setzen. Höchstens sechs sichtbare Antworten je Ereignis, mehr passt nicht aufs Handy.
 - **Schnapsidee** (`schnapsidee.ts`): Kachel im Thema Ich, dreimal im Jahr. Zieht aus `events-ideen` (`idee_…`, `weight: 0`, kommt nur dort) und aus noch nicht erlebten `irre_`, `krimi_`, `unfug_`, `nacht_` und `pfad_` Ereignissen mit Gewicht.
 - **Lebenswege** (`events-wege`, auch `nacht_film`, `nacht_minister`, `pfad_tot`, `pfad_mars`, `pfad_million`): Geschichten über mehrere Jahre. Jedes Ende setzt genau ein Flag `weg_…` und braucht einen Eintrag in `wege.json` (Sammelalbum). `wege.test.ts` prüft beides.

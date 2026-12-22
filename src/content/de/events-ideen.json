@@ -9,7 +9,7 @@
    "weight": 0,
    "choices": [
     {"label":"Einfüllen und reinspringen","outcomes":[{"chance":2,"text":"Man schwimmt nicht, man wird getragen. Die Lokalzeitung: „Das gelbe Wunder“.","effects":{"vars":{"wild":1},"stats":{"happiness":9}}},{"text":"Haut. Auf der gesamten Oberfläche. Man muss dich herausstanzen.","effects":{"vars":{"wild":1},"moneyLocal":-700,"stats":{"happiness":3}}}]},
-    {"label":"Eintritt verlangen","outcomes":[{"text":"340 Leute in Badehosen und mit Löffeln.","effects":{"moneyLocal":940,"vars":{"fies":1},"stats":{"happiness":6}}}]},
+    {"label":"Eintritt verlangen","outcomes":[{"text":"340 Leute in Badehosen und mit Löffeln.","effects":{"moneyLocal":610,"vars":{"fies":1},"stats":{"happiness":6}}}]},
     {"label":"Nur probieren","outcomes":[{"text":"Chlor. Viel Chlor.","effects":{"stats":{"health":-2}}}]}
    ]
   },
@@ -21,7 +21,7 @@
    "conditions": {"minAge":18,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Bis zum Ende dranbleiben","outcomes":[{"text":"Im anderen Wagen sitzt eine Hochzeitsgesellschaft. Ihr seid jetzt Trauzeugen.","effects":{"addPerson":{"role":"freund","ageRange":[-4,10]},"stats":{"happiness":9}}},{"text":"Im anderen Wagen sitzt die Mafia. Sie dachte, ihr seid die Polizei, und wirft euch eine Tasche zu.","effects":{"moneyLocal":2900,"heat":8,"vars":{"wild":1}}}]},
+    {"label":"Bis zum Ende dranbleiben","outcomes":[{"text":"Im anderen Wagen sitzt eine Hochzeitsgesellschaft. Ihr seid jetzt Trauzeugen.","effects":{"addPerson":{"role":"freund","ageRange":[-4,10]},"stats":{"happiness":9}}},{"text":"Im anderen Wagen sitzt die Mafia. Sie dachte, ihr seid die Polizei, und wirft euch eine Tasche zu.","effects":{"moneyLocal":1900,"heat":8,"vars":{"wild":1}}}]},
     {"label":"Selbst fahren","outcomes":[{"text":"Der Fahrer sitzt hinten und weint vor Glück. Du parkst in einem Brunnen.","effects":{"moneyLocal":-900,"vars":{"wild":2},"stats":{"happiness":8,"health":-2}}}]},
     {"label":"„Und jetzt überholen!“","outcomes":[{"text":"Jetzt folgen sie euch.","effects":{"vars":{"wild":1},"stats":{"happiness":5}}}]}
    ]
@@ -35,7 +35,7 @@
    "weight": 0,
    "choices": [
     {"label":"Allein einschließen lassen","outcomes":[{"text":"Du schläfst wie ein König. Um neun Uhr klatschen vierzig Kunden.","effects":{"stats":{"happiness":6}}}]},
-    {"conditions":{"hasPartner":true},"label":"Zu zweit, mit {partner}","outcomes":[{"text":"Ihr vergesst die Kamera. Und die Straßenbahnhaltestelle gegenüber. Das Bett ist am nächsten Tag ausverkauft.","effects":{"vars":{"wild":2},"moneyLocal":660,"stats":{"happiness":12}}}]},
+    {"conditions":{"hasPartner":true},"label":"Zu zweit, mit {partner}","outcomes":[{"text":"Ihr vergesst die Kamera. Und die Straßenbahnhaltestelle gegenüber. Das Bett ist am nächsten Tag ausverkauft.","effects":{"vars":{"wild":2},"moneyLocal":430,"stats":{"happiness":12}}}]},
     {"label":"Als Schaufensterpuppe bis zum Morgen","outcomes":[{"text":"Du wirst verkauft. Für {€180}. Mit Hut.","effects":{"moneyLocal":180,"stats":{"happiness":7}}},{"text":"Eine echte Puppe flüstert: „Nicht bewegen. Er kommt um drei.“","effects":{"vars":{"wild":1},"stats":{"happiness":-3}}}]}
    ]
   },
@@ -47,7 +47,7 @@
    "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Nur Gold, sonst nichts","outcomes":[{"chance":2,"text":"Eine Kunstkritikerin umrundet dich zweimal. „Endlich Haltung in der Gegenwartskunst.“","effects":{"moneyLocal":350,"fame":2,"vars":{"wild":2},"stats":{"happiness":9}}},{"text":"Es ist kalt. Kunst kann schrumpfen.","effects":{"moneyLocal":45,"vars":{"wild":1},"stats":{"happiness":-3}}}]},
+    {"label":"Nur Gold, sonst nichts","outcomes":[{"chance":2,"text":"Eine Kunstkritikerin umrundet dich zweimal. „Endlich Haltung in der Gegenwartskunst.“","effects":{"moneyLocal":230,"fame":2,"vars":{"wild":2},"stats":{"happiness":9}}},{"text":"Es ist kalt. Kunst kann schrumpfen.","effects":{"moneyLocal":45,"vars":{"wild":1},"stats":{"happiness":-3}}}]},
     {"label":"Feigenblatt aus Karton","outcomes":[{"text":"Es regnet. Karton ist keine Dauerlösung.","effects":{"moneyLocal":210,"stats":{"happiness":4}}}]},
     {"label":"Der echten Statue kündigen","outcomes":[{"text":"Sie bewegt sich zum ersten Mal seit 2009. Es ist deine alte Chefin.","effects":{"stats":{"happiness":5}}}]}
    ]
@@ -88,10 +88,10 @@
    "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Den Wetterbericht sehr langsam vorlesen","outcomes":[{"text":"„Ein Tief … aus Westen …“ Der Anrufer atmet schwer. Du wirst Mitarbeitende/r des Monats.","effects":{"moneyLocal":770,"vars":{"wild":1},"stats":{"happiness":8}}}]},
-    {"label":"Dem Anrufer zuhören","outcomes":[{"text":"Er will nur reden. Über Modelleisenbahnen. Drei Stunden. Er ruft jetzt jeden Dienstag an.","effects":{"moneyLocal":500,"vars":{"herz":1},"stats":{"happiness":6}}}]},
+    {"label":"Den Wetterbericht sehr langsam vorlesen","outcomes":[{"text":"„Ein Tief … aus Westen …“ Der Anrufer atmet schwer. Du wirst Mitarbeitende/r des Monats.","effects":{"moneyLocal":500,"vars":{"wild":1},"stats":{"happiness":8}}}]},
+    {"label":"Dem Anrufer zuhören","outcomes":[{"text":"Er will nur reden. Über Modelleisenbahnen. Drei Stunden. Er ruft jetzt jeden Dienstag an.","effects":{"moneyLocal":330,"vars":{"herz":1},"stats":{"happiness":6}}}]},
     {"label":"Eine Stimme erkennen","outcomes":[{"text":"„… Onkel Rainer?“ Ihr legt gleichzeitig auf. Weihnachten wird still.","effects":{"moneyLocal":60,"stats":{"happiness":-4}}}]},
-    {"conditions":{"wesen":["pedantisch","schlau"]},"label":"Stufe zwei: Bedienungsanleitungen","outcomes":[{"text":"„Lösen Sie … vorsichtig … Schraube vier.“ Die Leitung bricht unter dem Andrang zusammen.","effects":{"moneyLocal":2200,"stats":{"happiness":12}}}]}
+    {"conditions":{"wesen":["pedantisch","schlau"]},"label":"Stufe zwei: Bedienungsanleitungen","outcomes":[{"text":"„Lösen Sie … vorsichtig … Schraube vier.“ Die Leitung bricht unter dem Andrang zusammen.","effects":{"moneyLocal":1400,"stats":{"happiness":12}}}]}
    ]
   },
   {
@@ -102,7 +102,7 @@
    "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Gewissenhaft testen","outcomes":[{"chance":2,"text":"Dein Bericht hat elf Seiten und ein Ausrufezeichen. Die Firma druckt das Ausrufezeichen auf die Packung.","effects":{"moneyLocal":440,"vars":{"wild":1},"stats":{"happiness":12}}},{"text":"Es verlangt ein Vorgespräch. Dann eine Kerze. Dann Abstand.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Gewissenhaft testen","outcomes":[{"chance":2,"text":"Dein Bericht hat elf Seiten und ein Ausrufezeichen. Die Firma druckt das Ausrufezeichen auf die Packung.","effects":{"moneyLocal":290,"vars":{"wild":1},"stats":{"happiness":12}}},{"text":"Es verlangt ein Vorgespräch. Dann eine Kerze. Dann Abstand.","effects":{"stats":{"happiness":3}}}]},
     {"label":"Zurückschicken, mit Benotung","outcomes":[{"text":"Eine Drei minus. Es schreibt dir einen Brief. Er ist verletzt, aber fair.","effects":{"stats":{"happiness":4}}}]},
     {"label":"In die Küchenmaschine einbauen","outcomes":[{"text":"Dein Brotteig ist jetzt sehr entspannt.","effects":{"stats":{"happiness":6,"smarts":1}}}]}
    ]
@@ -123,15 +123,15 @@
   {
    "id": "idee_strip",
    "title": "Amateurabend",
-   "text": "Im Stripclub ist Amateurabend. Hauptpreis: {€830} und ein Gutschein für Schienbeinschoner.",
+   "text": "Im Stripclub ist Amateurabend. Hauptpreis: {€540} und ein Gutschein für Schienbeinschoner.",
    "emoji": "🪩",
    "conditions": {"adult":true,"minAge":18,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Auf die Bühne","outcomes":[{"text":"Du hast keine Choreografie, aber eine Lederhose und ein Trauma. Es reicht für Platz eins.","effects":{"moneyLocal":830,"vars":{"wild":2},"stats":{"happiness":14}}},{"text":"Die Lederhose gewinnt. Ohne dich. Sie blieb an der Stange hängen.","effects":{"moneyLocal":40,"vars":{"wild":1},"stats":{"happiness":2,"health":-2}}}]},
+    {"label":"Auf die Bühne","outcomes":[{"text":"Du hast keine Choreografie, aber eine Lederhose und ein Trauma. Es reicht für Platz eins.","effects":{"moneyLocal":540,"vars":{"wild":2},"stats":{"happiness":14}}},{"text":"Die Lederhose gewinnt. Ohne dich. Sie blieb an der Stange hängen.","effects":{"moneyLocal":40,"vars":{"wild":1},"stats":{"happiness":2,"health":-2}}}]},
     {"label":"Jurymitglied werden","outcomes":[{"text":"Du vergibst Punkte für Bodenhaftung. Nur Zehnen. Alle lieben dich.","effects":{"stats":{"happiness":7}}}]},
     {"label":"Den Gutschein klauen","outcomes":[{"text":"Schienbeinschoner, Größe L. Du trägst sie zu Vorstellungsgesprächen.","effects":{"vars":{"fies":1},"stats":{"happiness":4}}}]},
-    {"conditions":{"wesen":["dramatisch","charmant"]},"label":"Mit Drama: die Hose in Zeitlupe","outcomes":[{"text":"Elf Minuten für ein Hosenbein. Menschen weinen. Der Club wird nach dir umbenannt.","effects":{"moneyLocal":1900,"fame":3,"stats":{"happiness":16}}}]}
+    {"conditions":{"wesen":["dramatisch","charmant"]},"label":"Mit Drama: die Hose in Zeitlupe","outcomes":[{"text":"Elf Minuten für ein Hosenbein. Menschen weinen. Der Club wird nach dir umbenannt.","effects":{"moneyLocal":1200,"fame":3,"stats":{"happiness":16}}}]}
    ]
   },
   {
@@ -157,7 +157,7 @@
    "conditions": {"minAge":18,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"„Das ist eine Banane!“","outcomes":[{"text":"Der Kassierer ist allergisch. Er schiebt dir alles rüber, sogar den Kugelschreiber mit Kette.","effects":{"moneyLocal":2600,"heat":25,"vars":{"fies":1,"wild":2},"stats":{"happiness":10}}},{"text":"Alle ziehen Bananen. Es war eine Falle.","effects":{"investigate":{"crime":"bankraub","evidence":70},"arrest":true,"vars":{"wild":2}}}]},
+    {"label":"„Das ist eine Banane!“","outcomes":[{"text":"Der Kassierer ist allergisch. Er schiebt dir alles rüber, sogar den Kugelschreiber mit Kette.","effects":{"moneyLocal":1700,"heat":25,"vars":{"fies":1,"wild":2},"stats":{"happiness":10}}},{"text":"Alle ziehen Bananen. Es war eine Falle.","effects":{"investigate":{"crime":"bankraub","evidence":70},"arrest":true,"vars":{"wild":2}}}]},
     {"label":"Die Banane einzahlen","outcomes":[{"text":"Zwei Prozent Zinsen. Nach einem Jahr hast du eine Banane und ein Stückchen.","effects":{"stats":{"happiness":6}}}]},
     {"label":"Banane essen","outcomes":[{"text":"Vernünftig. Fad, aber vernünftig.","effects":{"stats":{"health":1}}}]}
    ]
@@ -252,7 +252,7 @@
    "choices": [
     {"label":"Die Präsidentensuite, bitte","outcomes":[{"chance":2,"text":"Drei Tage Hummer. Beim Auschecken übernimmt der Hund die Rechnung. Es war sein Hotel.","effects":{"vars":{"wild":1},"stats":{"happiness":14}}},{"text":"Der echte Baron steht hinter dir. Mit demselben Hund.","effects":{"moneyLocal":-3400,"vars":{"wild":1},"stats":{"happiness":-2}}}]},
     {"label":"Eine andere Betrügerin durchschauen","outcomes":[{"text":"Ihr erkennt euch am Etikett. Aus zwei Lügen wird eine sehr ehrliche Freundschaft.","effects":{"addPerson":{"role":"freund","ageRange":[-4,6]},"stats":{"happiness":10}}}]},
-    {"conditions":{"wesen":["gerissen","fies"]},"label":"Jemandem „die Yacht“ verkaufen","outcomes":[{"text":"Er zahlt an. Es ist nicht deine Yacht. Es ist nicht mal eine Yacht.","effects":{"moneyLocal":5000,"heat":15,"vars":{"fies":2},"stats":{"happiness":6}}}]}
+    {"conditions":{"wesen":["gerissen","fies"]},"label":"Jemandem „die Yacht“ verkaufen","outcomes":[{"text":"Er zahlt an. Es ist nicht deine Yacht. Es ist nicht mal eine Yacht.","effects":{"moneyLocal":3300,"heat":15,"vars":{"fies":2},"stats":{"happiness":6}}}]}
    ]
   },
   {
@@ -276,7 +276,7 @@
    "conditions": {"minAge":20,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Selbstbewusst reingehen","outcomes":[{"text":"„Was würden SIE tun?“, fragst du jeden im Raum. Am Ende haben alle anderen operiert. Perfekt.","effects":{"moneyLocal":1400,"vars":{"wild":2},"stats":{"happiness":9}}},{"text":"Der Patient wacht auf und ist der bessere Arzt. Er zeigt dich an.","effects":{"heat":15,"moneyLocal":-4000,"vars":{"wild":1}}}]},
+    {"label":"Selbstbewusst reingehen","outcomes":[{"text":"„Was würden SIE tun?“, fragst du jeden im Raum. Am Ende haben alle anderen operiert. Perfekt.","effects":{"moneyLocal":910,"vars":{"wild":2},"stats":{"happiness":9}}},{"text":"Der Patient wacht auf und ist der bessere Arzt. Er zeigt dich an.","effects":{"heat":15,"moneyLocal":-4000,"vars":{"wild":1}}}]},
     {"label":"Blumen in den OP stellen","outcomes":[{"text":"Alle atmen auf. Es fehlte genau das.","effects":{"vars":{"herz":1},"stats":{"happiness":7}}}]},
     {"label":"Alle nach Hause schicken","outcomes":[{"text":"„Heute nicht.“ Man gehorcht dir. Der Patient auch. Er war sehr erleichtert.","effects":{"vars":{"wild":1},"stats":{"happiness":8}}}]}
    ]
@@ -289,9 +289,9 @@
    "conditions": {"minAge":21,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Rot","outcomes":[{"text":"Rot. Die alte Dame ist weg. Ihr Sessel ist noch warm.","effects":{"moneyLocal":990,"stats":{"happiness":9}}},{"text":"Schwarz. „Ups“, sagt die alte Dame.","effects":{"moneyLocal":-1500,"stats":{"happiness":-5}}}]},
-    {"label":"Schwarz, aus Prinzip","outcomes":[{"text":"Schwarz! Die Dame nickt anerkennend. „Ich lüge immer.“","effects":{"moneyLocal":990,"stats":{"happiness":10}}},{"text":"Rot. Sie sagt nichts. Sie muss nicht.","effects":{"moneyLocal":-1500,"stats":{"happiness":-6}}}]},
-    {"conditions":{"wesen":["gluecklich","waghalsig"]},"label":"Die Null, wie eine Legende","outcomes":[{"text":"NULL. Der Croupier zittert. Man bittet dich höflich, nie wiederzukommen.","effects":{"moneyLocal":6900,"stats":{"happiness":18}}},{"chance":3,"text":"Knapp daneben. Legendär war es trotzdem.","effects":{"moneyLocal":-1500,"stats":{"happiness":2}}}]},
+    {"label":"Rot","outcomes":[{"text":"Rot. Die alte Dame ist weg. Ihr Sessel ist noch warm.","effects":{"moneyLocal":640,"stats":{"happiness":9}}},{"text":"Schwarz. „Ups“, sagt die alte Dame.","effects":{"moneyLocal":-1500,"stats":{"happiness":-5}}}]},
+    {"label":"Schwarz, aus Prinzip","outcomes":[{"text":"Schwarz! Die Dame nickt anerkennend. „Ich lüge immer.“","effects":{"moneyLocal":640,"stats":{"happiness":10}}},{"text":"Rot. Sie sagt nichts. Sie muss nicht.","effects":{"moneyLocal":-1500,"stats":{"happiness":-6}}}]},
+    {"conditions":{"wesen":["gluecklich","waghalsig"]},"label":"Die Null, wie eine Legende","outcomes":[{"text":"NULL. Der Croupier zittert. Man bittet dich höflich, nie wiederzukommen.","effects":{"moneyLocal":4500,"stats":{"happiness":18}}},{"chance":3,"text":"Knapp daneben. Legendär war es trotzdem.","effects":{"moneyLocal":-1500,"stats":{"happiness":2}}}]},
     {"label":"Mit der toten Dame Champagner trinken","outcomes":[{"text":"Sie erzählt bis vier Uhr. Sie hat fünf Ehemänner überlebt, einen davon zweimal.","effects":{"moneyLocal":-90,"vars":{"herz":1},"stats":{"happiness":9}}}]}
    ]
   },
@@ -357,7 +357,7 @@
    "choices": [
     {"label":"„Ja, ich mich.“","outcomes":[{"text":"Eine rauschende Feier. Beim Hochzeitstanz trittst du dir auf die Füße. Die Hochzeitsnacht ist verlässlich.","effects":{"moneyLocal":-1200,"vars":{"wild":2},"stats":{"happiness":14}}}]},
     {"label":"Vor dem Altar kalte Füße bekommen","outcomes":[{"text":"Du lässt dich stehen. Es ist peinlich für euch beide.","effects":{"stats":{"happiness":-3}}}]},
-    {"label":"Nur für die Geschenke","outcomes":[{"text":"Vier Toaster und ein Fonduetopf. Du verkaufst alles und fährst allein in die Flitterwochen.","effects":{"moneyLocal":500,"vars":{"fies":1},"stats":{"happiness":9}}}]}
+    {"label":"Nur für die Geschenke","outcomes":[{"text":"Vier Toaster und ein Fonduetopf. Du verkaufst alles und fährst allein in die Flitterwochen.","effects":{"moneyLocal":330,"vars":{"fies":1},"stats":{"happiness":9}}}]}
    ]
   },
   {
@@ -370,7 +370,7 @@
    "choices": [
     {"label":"An deinen schlimmsten Ex-Chef","outcomes":[{"text":"Er glitzert auf der Hauptversammlung. Die Aktie steigt. Du hasst es.","effects":{"vars":{"fies":1},"moneyLocal":-15,"stats":{"happiness":8}}}]},
     {"label":"An dich selbst","outcomes":[{"text":"Du findest noch mit siebzig Glitzer. An Stellen, die nie Post bekommen haben.","effects":{"vars":{"wild":1},"moneyLocal":-15,"stats":{"happiness":9,"looks":1}}}]},
-    {"label":"An alle Finanzämter","outcomes":[{"text":"Deine Steuererklärung kommt zurück. Sie funkelt. Erstattung genehmigt.","effects":{"vars":{"wild":2},"moneyLocal":360,"stats":{"happiness":11}}}]}
+    {"label":"An alle Finanzämter","outcomes":[{"text":"Deine Steuererklärung kommt zurück. Sie funkelt. Erstattung genehmigt.","effects":{"vars":{"wild":2},"moneyLocal":230,"stats":{"happiness":11}}}]}
    ]
   },
   {
@@ -382,9 +382,9 @@
    "weight": 0,
    "choices": [
     {"label":"Passwort verraten","outcomes":[{"text":"Der Geist bestellt nachts Serien und Pizza. Immerhin räumt er auf.","effects":{"moneyLocal":-80,"stats":{"happiness":8}}}]},
-    {"label":"Nach den Lottozahlen fragen","outcomes":[{"text":"Vier Richtige! Er wollte nicht angeben.","effects":{"moneyLocal":1900,"stats":{"happiness":10}}},{"text":"„K-A-U-F B-U-T-T-E-R.“","effects":{"moneyLocal":-3,"stats":{"happiness":3}}}]},
+    {"label":"Nach den Lottozahlen fragen","outcomes":[{"text":"Vier Richtige! Er wollte nicht angeben.","effects":{"moneyLocal":1200,"stats":{"happiness":10}}},{"text":"„K-A-U-F B-U-T-T-E-R.“","effects":{"moneyLocal":-3,"stats":{"happiness":3}}}]},
     {"conditions":{"adult":true,"hasPartner":false},"label":"Den Geist auf ein Date einladen","outcomes":[{"text":"Kerzenschein, ein leerer Stuhl, eine erstaunlich gute Unterhaltung. Am Morgen ist die andere Betthälfte kalt. Aber benutzt.","effects":{"vars":{"wild":2},"stats":{"happiness":13}}}]},
-    {"conditions":{"wesen":"spirituell"},"label":"Karten legen und übernehmen","outcomes":[{"text":"Der Geist hat Fragen. Zu seiner Kindheit. Du bekommst Trinkgeld aus dem Jenseits.","effects":{"moneyLocal":660,"stats":{"happiness":12}}}]}
+    {"conditions":{"wesen":"spirituell"},"label":"Karten legen und übernehmen","outcomes":[{"text":"Der Geist hat Fragen. Zu seiner Kindheit. Du bekommst Trinkgeld aus dem Jenseits.","effects":{"moneyLocal":430,"stats":{"happiness":12}}}]}
    ]
   },
   {
@@ -396,8 +396,8 @@
    "weight": 0,
    "choices": [
     {"label":"Einfach loslaufen","outcomes":[{"text":"Platz 8.014. Vor einem Mann im Hummerkostüm. Knapp.","effects":{"stats":{"fitness":6,"happiness":10}}},{"text":"Kilometer 19: Du siehst Gott. Er hält einen Pappbecher hin.","effects":{"stats":{"fitness":3,"health":-4,"happiness":4}}}]},
-    {"conditions":{"wesen":["gerissen","fies"]},"label":"Mit der U-Bahn zum Ziel","outcomes":[{"text":"Du gewinnst. Weltbestzeit. Im Anzug. Die Untersuchung läuft noch.","effects":{"moneyLocal":3300,"fame":5,"vars":{"fies":2},"stats":{"happiness":9}}}]},
-    {"label":"Bananen verkaufen","outcomes":[{"text":"Kilometer 30, {€6} das Stück, Schlange bis Kilometer 28.","effects":{"moneyLocal":610,"stats":{"happiness":6,"smarts":1}}}]},
+    {"conditions":{"wesen":["gerissen","fies"]},"label":"Mit der U-Bahn zum Ziel","outcomes":[{"text":"Du gewinnst. Weltbestzeit. Im Anzug. Die Untersuchung läuft noch.","effects":{"moneyLocal":2100,"fame":5,"vars":{"fies":2},"stats":{"happiness":9}}}]},
+    {"label":"Bananen verkaufen","outcomes":[{"text":"Kilometer 30, {€6} das Stück, Schlange bis Kilometer 28.","effects":{"moneyLocal":400,"stats":{"happiness":6,"smarts":1}}}]},
     {"label":"Alle mit Wasser anfeuern","outcomes":[{"text":"Der Hummer umarmt dich im Ziel. Er riecht nach Sieg und Hummer.","effects":{"vars":{"herz":1},"stats":{"happiness":9}}}]}
    ]
   },
@@ -438,7 +438,7 @@
    "choices": [
     {"label":"Um Hilfe rufen","outcomes":[{"text":"Drei Verkäuferinnen, ein Feuerwehrmensch, ein Szenenapplaus. Es steht dir wirklich gut.","effects":{"moneyLocal":-140,"vars":{"wild":1},"stats":{"happiness":7,"looks":1}}}]},
     {"label":"Drin bleiben und bezahlen","outcomes":[{"text":"Du trägst es unter dem Mantel nach Hause. Es zwitschert in der Straßenbahn.","effects":{"moneyLocal":-140,"vars":{"wild":2},"stats":{"happiness":10}}}]},
-    {"conditions":{"wesen":["charmant","dramatisch","gerissen"]},"label":"Als Model ausgeben","outcomes":[{"text":"Man stellt dich ins Schaufenster und bezahlt dich. Um 18 Uhr ist die Kollektion ausverkauft.","effects":{"moneyLocal":720,"stats":{"happiness":13,"looks":2}}}]},
+    {"conditions":{"wesen":["charmant","dramatisch","gerissen"]},"label":"Als Model ausgeben","outcomes":[{"text":"Man stellt dich ins Schaufenster und bezahlt dich. Um 18 Uhr ist die Kollektion ausverkauft.","effects":{"moneyLocal":470,"stats":{"happiness":13,"looks":2}}}]},
     {"label":"Durch den Notausgang","outcomes":[{"text":"Du rennst, die Federn fliegen, eine Taube verliebt sich.","effects":{"heat":3,"vars":{"wild":2},"stats":{"happiness":9,"fitness":1}}}]}
    ]
   },
@@ -450,9 +450,9 @@
    "conditions": {"adult":true,"minAge":21,"flagsNone":["inHaft"]},
    "weight": 0,
    "choices": [
-    {"label":"Professionell bleiben","outcomes":[{"text":"Du servierst Spargel, ohne eine Miene zu verziehen. Man gibt dir {€500} Trinkgeld und einen Orden.","effects":{"moneyLocal":830,"stats":{"happiness":7}}}]},
-    {"label":"Die Schürze ablegen","outcomes":[{"chance":2,"text":"Das Dessert fällt aus. Niemand vermisst es.","effects":{"moneyLocal":330,"vars":{"wild":3},"setFlags":["wilde_nacht"],"stats":{"happiness":13}}},{"text":"Du stehst neben einer Fritteuse. Das war die falsche Reihenfolge.","effects":{"vars":{"wild":2},"stats":{"health":-9,"happiness":-2}}}]},
-    {"label":"Die Gäste zum Abwasch einteilen","outcomes":[{"text":"Vierzehn nackte Menschen, zwei Spülbecken, ein Lied. Es wird Tradition.","effects":{"moneyLocal":500,"vars":{"wild":1},"stats":{"happiness":11}}}]}
+    {"label":"Professionell bleiben","outcomes":[{"text":"Du servierst Spargel, ohne eine Miene zu verziehen. Man gibt dir {€330} Trinkgeld und einen Orden.","effects":{"moneyLocal":540,"stats":{"happiness":7}}}]},
+    {"label":"Die Schürze ablegen","outcomes":[{"chance":2,"text":"Das Dessert fällt aus. Niemand vermisst es.","effects":{"moneyLocal":210,"vars":{"wild":3},"setFlags":["wilde_nacht"],"stats":{"happiness":13}}},{"text":"Du stehst neben einer Fritteuse. Das war die falsche Reihenfolge.","effects":{"vars":{"wild":2},"stats":{"health":-9,"happiness":-2}}}]},
+    {"label":"Die Gäste zum Abwasch einteilen","outcomes":[{"text":"Vierzehn nackte Menschen, zwei Spülbecken, ein Lied. Es wird Tradition.","effects":{"moneyLocal":330,"vars":{"wild":1},"stats":{"happiness":11}}}]}
    ]
   },
   {
@@ -465,7 +465,7 @@
    "choices": [
     {"label":"Selbst trinken. Alles.","outcomes":[{"text":"Du verliebst dich für drei Tage in einen Laternenpfahl. Er war ein guter Zuhörer.","effects":{"vars":{"wild":2},"stats":{"happiness":12}}}]},
     {"label":"Drei Tropfen ins eigene Badewasser","outcomes":[{"text":"Alle in der Straßenbahn lächeln dich an. Der Hund vom Metzger macht dir einen Antrag.","effects":{"stats":{"looks":4,"happiness":9}}}]},
-    {"conditions":{"wesen":["schlau","pedantisch"]},"label":"Chemisch analysieren","outcomes":[{"text":"Pfefferminztee mit Glitzer. Du verkaufst ihn online für das Zwanzigfache.","effects":{"moneyLocal":1800,"stats":{"smarts":2,"happiness":7}}}]},
+    {"conditions":{"wesen":["schlau","pedantisch"]},"label":"Chemisch analysieren","outcomes":[{"text":"Pfefferminztee mit Glitzer. Du verkaufst ihn online für das Zwanzigfache.","effects":{"moneyLocal":1200,"stats":{"smarts":2,"happiness":7}}}]},
     {"label":"Zurückgeben","outcomes":[{"text":"„Kluge Entscheidung“, sagt sie und trinkt sie selbst. Dann schaut sie dich an. Oh nein.","effects":{"stats":{"happiness":5,"fitness":1}}}]}
    ]
   }

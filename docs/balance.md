@@ -5,7 +5,7 @@
 ## Zielwerte (Bot „aktiv“, der alles optimiert)
 - Vermögen beim Tod im Median 130.000 bis 270.000 €, 12 bis 20 % werden einmal Millionär, Lebensdauer um 77.
 - Dynastie: Median unter 2 Mio. je Generation. Der Test schwankt, im Zweifel mit `SIM_N=120` gegen `main` vergleichen.
-- Stand 2026-12-22, nach den Lebenswegen: Median 310.000 bis 360.000 € bei 60 bis 90 Leben, also über dem Ziel. Ursache sind die vielen Gewinne aus neuen Ereignissen (ohne sie 203.000 €), weil der Bot jeden früh anlegt. Neue Ereignisse deshalb sparsam mit `moneyLocal`, ab 10.000 € nur am Ende einer Geschichte.
+- Stand 2026-12-22, nach den Lebenswegen: Median 310.000 bis 360.000 € bei 60 bis 90 Leben, also über dem Ziel. Ursache sind die vielen Gewinne aus neuen Ereignissen (ohne sie 203.000 €), weil der Bot jeden früh anlegt. Danach alle neuen Gewinne um 35 % gekürzt, die Leitplanken in `src/sim` halten wieder. Neue Ereignisse deshalb sparsam mit `moneyLocal`, ab 10.000 € nur am Ende einer Geschichte.
 - Kriminell um 225.000 €, Korruption lohnt im Mittel nicht. Vollzeit-Creator: 35 % erreichen 1 Mio. Follower, 2 % werden Superstar. Sport-Bot: 52 % Profi, 14 % erste Liga.
 
 ## Stellschrauben
