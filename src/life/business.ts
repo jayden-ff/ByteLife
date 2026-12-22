@@ -230,6 +230,19 @@ export interface BusinessRecord {
   peakStaff: number;
   /** Was du am Ende bekommen hast. */
   payout?: number;
+  // Für die Lebensbilanz (summary.ts). Fehlt bei alten Einträgen.
+  invested?: number;
+  /** Dein Anteil am Ende, 0 bis 1. */
+  ownership?: number;
+  /** Alle Geschäftsjahre. */
+  years?: BizYear[];
+  ipoAge?: number;
+  /** Geld von Investoren insgesamt. */
+  raised?: number;
+  /** Schlüsselpersonen am Ende, die treuesten zuerst. */
+  team?: { name: string; role: RoleId }[];
+  /** Fertige kurze Sätze über Besonderes (Auszeichnungen, Rivalen, Produkte), erscheinen in der Lebensbilanz. */
+  highlights?: string[];
 }
 
 // ---------------------------------------------------------------------------
@@ -805,23 +818,32 @@ export function shiftBusinessAges(b: Business, delta: number) {
   if (b.promptAges) for (const key of Object.keys(b.promptAges)) b.promptAges[key] += delta;
 }
 
-/** Firma beenden und in der Firmengeschichte vermerken. Verändert state. */
-export function endBusiness(state: GameState, outcome: BusinessRecord['outcome'], payout?: number) {
-  const l = life(state) as { business?: Business | null; businessHistory?: BusinessRecord[] };
-  const b = l.business;
-  if (!b) return;
-  (l.businessHistory ??= []).push({
+/** Rückblick auf eine Firma: für die Firmengeschichte und, solange sie läuft, für die Lebensbilanz. */
+export function businessRecordOf(state: GameState, b: Business): Omit<BusinessRecord, 'outcome' | 'payout'> {
+  return {
     id: b.id,
     name: b.name,
     emoji: b.emoji,
     sector: b.sector ?? '',
     fromAge: b.foundedAge,
     toAge: state.character.age,
-    outcome,
     peakValue: Math.round(Math.max(b.peakValue ?? 0, b.valuation * b.ownership)),
     peakStaff: Math.max(b.peakStaff ?? 0, b.staff + b.team.length),
-    ...(payout !== undefined ? { payout: Math.round(payout) } : {}),
-  });
+    invested: Math.round(b.invested),
+    ownership: b.ownership,
+    years: (b.years ?? []).map((y) => y.map(Math.round) as BizYear),
+    ...(b.listed ? { ipoAge: b.listed.ipoAge } : {}),
+    ...(b.investors?.length ? { raised: Math.round(b.investors.reduce((s, i) => s + i.invested, 0)) } : {}),
+    ...(b.team.length ? { team: [...b.team].sort((x, y) => x.sinceAge - y.sinceAge).slice(0, 4).map(({ name, role }) => ({ name, role })) } : {}),
+  };
+}
+
+/** Firma beenden und in der Firmengeschichte vermerken. Verändert state. */
+export function endBusiness(state: GameState, outcome: BusinessRecord['outcome'], payout?: number) {
+  const l = life(state) as { business?: Business | null; businessHistory?: BusinessRecord[] };
+  const b = l.business;
+  if (!b) return;
+  (l.businessHistory ??= []).push({ ...businessRecordOf(state, b), outcome, ...(payout !== undefined ? { payout: Math.round(payout) } : {}) });
   l.business = null;
 }
 

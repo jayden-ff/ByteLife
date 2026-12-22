@@ -2,6 +2,7 @@ import type { GameState } from '../core';
 import { book, commitments, householdCostLines, taxRelief } from './hooks';
 import { baselineRent, currentHome } from './housing';
 import { addStat, clone, formatMoney, hasFlag, life, log, setFlag } from './util';
+import type { LifeData } from './types';
 import { world } from './world';
 import { tr } from '../i18n';
 
@@ -62,9 +63,19 @@ export function setLifestyle(state: GameState, id: LifestyleId): GameState {
   return next;
 }
 
+/** Zählt die abgeschlossene Jahresbilanz zur Bilanz des ganzen Lebens (Lebensende: summary.ts). Jedes Jahr nur einmal. */
+export function foldLedger(l: LifeData) {
+  if (!l.lastYear?.lines || l.lastYear.folded) return;
+  l.lifeLedger ??= {};
+  for (const [k, v] of Object.entries(l.lastYear.lines)) l.lifeLedger[k] = (l.lifeLedger[k] ?? 0) + v;
+  l.lastYear.folded = true;
+}
+
 /** Zu Jahresbeginn: neue Jahresbilanz anfangen. */
 export function openLedger(state: GameState) {
   const l = life(state);
+  foldLedger(l);
+  if (l.lifeLedger) l.lifeLedgerFrom ??= state.character.age;
   l.ledger = {};
   l.ledgerStart = state.character.money;
 }

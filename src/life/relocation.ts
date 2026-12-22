@@ -6,6 +6,7 @@ import { endJob } from './career';
 import { hasVisibleRecord } from './justice';
 import { HOUSING, housing, householdSize, peekHousing, yearHousing } from './housing';
 import { registerContactBonus, runMoveHooks, type MoveInfo } from './hooks';
+import { foldLedger } from './finance';
 import { breakUp, partnerOf, people, personAge } from './people';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
@@ -279,6 +280,7 @@ export function convertCurrency(state: GameState, rate: number) {
   const ch = state.character;
   ch.money = r(ch.money)!;
   const l = life(state);
+  foldLedger(l);
   if (l.job) {
     l.job.salary = r(l.job.salary)!;
     if (l.job.maxSalary !== undefined) l.job.maxSalary = r(l.job.maxSalary);
@@ -310,7 +312,11 @@ export function convertCurrency(state: GameState, rate: number) {
     m.allowanceUsed = r(m.allowanceUsed)!;
     for (const p of m.pending) p.amount = r(p.amount)!;
   }
-  for (const b of l.businessHistory ?? []) (b.peakValue = r(b.peakValue)!), (b.payout = r(b.payout));
+  for (const b of l.businessHistory ?? []) {
+    (b.peakValue = r(b.peakValue)!), (b.payout = r(b.payout)), (b.invested = r(b.invested)), (b.raised = r(b.raised));
+    b.years = b.years?.map(([age, revenue, profit, value, staff, cash]) => [age, r(revenue)!, r(profit)!, r(value)!, staff, r(cash)!]);
+  }
+  for (const k of Object.keys(l.lifeLedger ?? {})) l.lifeLedger![k] = r(l.lifeLedger![k])!;
   for (const p of l.people?.list ?? []) if (p.estate !== undefined) p.estate = r(p.estate);
   for (const e of l.history ?? []) (e[1] = r(e[1])!), (e[2] = r(e[2])!);
 }
