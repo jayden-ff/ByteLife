@@ -228,7 +228,7 @@ function RunningBusiness({ game, b: raw }: { game: Game; b: Business }) {
 
   return (
     <>
-      <section className="activity-section firm">
+      <section className="activity-section company">
         <h3 className="section-title">{b.emoji} {b.name}</h3>
         <p className="muted small">
           {def.name}{b.listed ? tr` · 🔔 an der Börse` : ''} · {years ? tr`${years} J.` : tr`neu`} · {team} {tr`Leute`}{def.scalable ? '' : ` · ${Math.round(b.reach)} ${def.unit ?? tr`Standort`}${b.reach >= 2 ? 'e' : ''}`}{b.ousted ? tr` · du führst nicht mehr` : sideline ? tr` · nebenher` : ''}

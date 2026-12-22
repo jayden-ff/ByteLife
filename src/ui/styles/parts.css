@@ -352,10 +352,10 @@
 @keyframes firm-in { from { opacity: 0; transform: translateY(10px); } }
 .firm-pane > .section-title.small { margin-top: 20px; }
 .firm-pane > .section-title.small:first-child { margin-top: 0; }
-.goal-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin: 6px calc(-1 * var(--side)) 8px; }
-.goal-row > button { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 14px 8px; background: var(--row); font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; hyphens: auto; }
-.goal-row > .is-active { background: var(--ink); color: var(--ground); --sym-c: var(--ink); }
-.goal-row > .is-active .sym .b { fill: color-mix(in oklab, var(--ground) 55%, var(--strong)); }
+.year-goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin: 6px calc(-1 * var(--side)) 8px; }
+.year-goals > button { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 14px 8px; background: var(--row); font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; hyphens: auto; }
+.year-goals > .is-active { background: var(--ink); color: var(--ground); --sym-c: var(--ink); }
+.year-goals > .is-active .sym .b { fill: color-mix(in oklab, var(--ground) 55%, var(--strong)); }
 
 /* Nachfrage-Hügel: Breite = Menge, gefüllt bis zum Plan. Der Regler liegt genau auf der Grundlinie. */
 .demand { margin: 12px calc(-1 * var(--side)) 2px; padding: 12px var(--side) 12px; background: var(--row); }
@@ -369,6 +369,7 @@
 .demand-flag.is-left { transform: translateX(-100%); padding: 0 8px 0 0; border-left: 0; border-right: 3px solid var(--ink); }
 .demand-last { position: absolute; top: 14px; bottom: 0; border-left: 2px dotted var(--ink); opacity: 0.55; pointer-events: none; }
 .demand-last > i { position: absolute; bottom: 4px; left: 5px; font-style: normal; font-size: 13px; line-height: 1; white-space: nowrap; }
+.demand-last.is-left > i { left: auto; right: 5px; }
 .demand-range { display: block; margin-top: -16px; position: relative; }
 .demand-range::-webkit-slider-runnable-track { background: color-mix(in oklab, var(--ink) 18%, var(--row)); height: 6px; }
 .demand-range::-webkit-slider-thumb { margin-top: -14px; }
@@ -383,8 +384,8 @@
 .sold-bar > .is-sold { background: var(--strong); }
 .sold-bar > .is-rest { background: color-mix(in oklab, var(--ink) 55%, var(--page)); }
 .sold-bar > .is-miss { background: repeating-linear-gradient(115deg, color-mix(in oklab, var(--strong) 45%, transparent) 0 5px, transparent 5px 10px); }
-.firm .job-info > .scene-badge { justify-self: start; margin-top: 3px; }
-.firm .trend { position: relative; z-index: 1; }
+.company .job-info > .scene-badge { justify-self: start; margin-top: 3px; }
+.company .trend { position: relative; z-index: 1; }
 .firm-news { display: grid; gap: 5px; margin: 8px 0; }
 .trend { position: relative; flex: none; overflow: visible; }
 .trend-line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }

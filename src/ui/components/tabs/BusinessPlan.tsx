@@ -160,7 +160,7 @@ function DemandHill({ line: l, game, disabled, onDraft, onCommit }: { line: Plan
           <path className="demand-hill" d={path} />
           <path className="demand-fill" d={path} style={{ clipPath: `inset(0 ${(1 - cut) * 100}% 0 0)` } as CSSProperties} />
         </svg>
-        {lastX !== null && <span className="demand-last" style={{ left: `${lastX * 100}%` }}><i>{tr`letztes Jahr`}</i></span>}
+        {lastX !== null && <span className={`demand-last${lastX < cut ? ' is-left' : ''}`} style={{ left: `${lastX * 100}%` }}><i>{tr`letztes Jahr`}</i></span>}
         <span className={`demand-flag${cut > 0.62 ? ' is-left' : ''}`} style={{ left: `${cut * 100}%` }}>{num(l.units)} {o.per}</span>
       </div>
       <input
@@ -237,7 +237,7 @@ function Goal({ game, b }: { game: Game; b: Business }) {
   return (
     <>
       <h4 className="section-title small">{tr`Dein Ziel fürs nächste Jahr`}</h4>
-      <div className="goal-row">
+      <div className="year-goals">
         {options.map((g) => {
           const on = b.goal?.id === g.id;
           return <button key={g.id} type="button" className={on ? 'is-active' : ''} aria-pressed={on} onClick={() => game.apply((s) => setGoal(s, content, g))}><span className="tab-sym" aria-hidden="true">{g.emoji}</span><span>{g.text}</span></button>;
