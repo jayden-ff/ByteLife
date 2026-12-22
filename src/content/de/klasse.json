@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "cliquen": [{"id":"reihe","emoji":"😎","name":"Die letzte Reihe"},{"id":"turn","emoji":"⚽","name":"Die Turnbeutel"},{"id":"buch","emoji":"📚","name":"Die Bibliothek"},{"id":"kunst","emoji":"🎭","name":"Der Theaterkeller"}],
+ "rollen": [
+  {"id":"clown","emoji":"🤡","name":"Klassenclown","desc":"Man lacht mit dir. Meistens.","happiness":1},
+  {"id":"streber","emoji":"🤓","name":"Streberseele","desc":"Du erinnerst Lehrkräfte an vergessene Hausaufgaben.","grades":2},
+  {"id":"rebell","emoji":"🔥","name":"Rebellion auf zwei Beinen","desc":"Das Sekretariat kennt deinen Schritt.","grades":-1,"happiness":1},
+  {"id":"sprecher","emoji":"📣","name":"Stimme der Klasse","desc":"Wenn etwas ist, schauen alle zu dir.","bond":1},
+  {"id":"sport","emoji":"🏅","name":"Pausenhoflegende","desc":"Du wirst als Erstes in jede Mannschaft gewählt.","happiness":1},
+  {"id":"kummer","emoji":"🫶","name":"Kummerkasten","desc":"Alle erzählen dir alles. Auch das, was du nie wissen wolltest.","bond":1}
+ ],
+ "typen": [
+  {"id":"handel","emoji":"💼","clique":"reihe","name":"Schwarzmarkt mit Schulranzen","line":"„Radiergummi? Hab ich. Welche Preisklasse?“","spaeter":[{"beruf":"Immobilienmakler/in","sector":"immobilien"},{"beruf":"Gebrauchtwagenhändler/in","sector":"handel"}]},
+  {"id":"schlaf","emoji":"😴","clique":"reihe","name":"Schläft mit offenen Augen","line":"„Ist schon Donnerstag?“","spaeter":[{"beruf":"Matratzentester/in","sector":"handel"},{"beruf":"Nachtportier/in","sector":"dienstleistung"}]},
+  {"id":"geruecht","emoji":"👂","clique":"reihe","name":"Weiß alles, auch über dich","line":"„Ich sag ja nichts. Aber …“","spaeter":[{"beruf":"Journalist/in","sector":"medien"},{"beruf":"Privatdetektiv/in","sector":"dienstleistung"}]},
+  {"id":"mutprobe","emoji":"🩹","clique":"reihe","name":"Hatte schon jeden Arm in Gips","line":"„Halt mal kurz mein Pausenbrot.“","spaeter":[{"beruf":"Stuntdouble","sector":"unterhaltung"},{"beruf":"Dachdecker/in","sector":"handwerk"}]},
+  {"id":"pokal","emoji":"🏆","clique":"turn","name":"Zählt Tore, auch beim Tischdecken","line":"„Zwölf zu null. Du hast gar nicht gemerkt, dass wir spielen.“","spaeter":[{"beruf":"Fitnesstrainer/in","sector":"sport"},{"beruf":"Vertriebsleiter/in","sector":"handel"}]},
+  {"id":"pfeife","emoji":"📯","clique":"turn","name":"Hat eine eigene Trillerpfeife","line":"„Das war Abseits. Ja, auch in der Kantine.“","spaeter":[{"beruf":"Polizist/in","sector":"staat"},{"beruf":"Schiedsrichter/in","sector":"sport"}]},
+  {"id":"hunger","emoji":"🥨","clique":"turn","name":"Isst schneller, als man gucken kann","line":"„Isst du das noch? Zu spät.“","spaeter":[{"beruf":"Koch/Köchin","sector":"gastro"},{"beruf":"Metzger/in","sector":"handwerk"}]},
+  {"id":"sanft","emoji":"🐻","clique":"turn","name":"Zwei Köpfe größer, weint bei Tierfilmen","line":"„Der Pinguin schafft es doch, oder?“","spaeter":[{"beruf":"Tierpfleger/in","sector":"natur"},{"beruf":"Erzieher/in","sector":"sozial"}]},
+  {"id":"genie","emoji":"🧪","clique":"buch","name":"Hat die Garage schon zweimal gesprengt","line":"„Theoretisch ist das ungefährlich.“","spaeter":[{"beruf":"Forscher/in","sector":"forschung"},{"beruf":"Gründer/in","sector":"it"}]},
+  {"id":"petze","emoji":"📋","clique":"buch","name":"Führt eine Liste. Du stehst drauf","line":"„Das muss ich leider melden.“","spaeter":[{"beruf":"Steuerprüfer/in","sector":"staat"},{"beruf":"Richter/in","sector":"recht"}]},
+  {"id":"fakten","emoji":"🐙","clique":"buch","name":"Wusstest du, dass Kraken drei Herzen haben?","line":"„Und neun Gehirne. Frag ruhig weiter.“","spaeter":[{"beruf":"Bibliothekar/in","sector":"kultur"},{"beruf":"Meeresbiologe/Meeresbiologin","sector":"forschung"}]},
+  {"id":"plan","emoji":"🗂️","clique":"buch","name":"Plant die eigene Rente seit der ersten Klasse","line":"„In deinem Alter hatte ich schon einen Ordner.“","spaeter":[{"beruf":"Versicherungsmathematiker/in","sector":"finanzen"},{"beruf":"Notar/in","sector":"recht"}]},
+  {"id":"drama","emoji":"🎬","clique":"kunst","name":"Stirbt in jeder Pause einen Bühnentod","line":"„Vergiss mich nicht! … Kommst du mit zu Mathe?“","spaeter":[{"beruf":"Schauspieler/in","sector":"kultur"},{"beruf":"Bestatter/in","sector":"dienstleistung"}]},
+  {"id":"band","emoji":"🎸","clique":"kunst","name":"Hat eine Band, aber noch keine Lieder","line":"„Wir sind eher ein Lebensgefühl.“","spaeter":[{"beruf":"Musiker/in","sector":"unterhaltung"},{"beruf":"Hörgeräteakustiker/in","sector":"gesundheit"}]},
+  {"id":"zeichnet","emoji":"✏️","clique":"kunst","name":"Zeichnet alle als Gemüse","line":"„Du bist ein Lauch. Das ist ein Kompliment.“","spaeter":[{"beruf":"Illustrator/in","sector":"medien"},{"beruf":"Gärtner/in","sector":"natur"}]},
+  {"id":"mystik","emoji":"🔮","clique":"kunst","name":"Liest die Zukunft aus Milchreis","line":"„Ich sehe Zimt. Und einen Umzug.“","spaeter":[{"beruf":"Heilpraktiker/in","sector":"gesundheit"},{"beruf":"Unternehmensberater/in","sector":"beratung"}]}
+ ],
+ "lehrer": [
+  {"id":"mathe","emoji":"📐","name":"Mathe, ohne Gnade","line":"„Das ist trivial. Setzen.“"},
+  {"id":"chemie","emoji":"⚗️","name":"Chemie, ohne Augenbrauen","line":"„Bitte einen Schritt zurück. Noch einen.“"},
+  {"id":"turnen","emoji":"🤸","name":"Sport und Durchsagen","line":"„Schmerz ist nur ein Muskelkater mit Meinung!“"},
+  {"id":"kunstl","emoji":"🎨","name":"Kunst und Räucherstäbchen","line":"„Es gibt kein Falsch. Außer das da.“"},
+  {"id":"geschichte","emoji":"🏺","name":"Geschichte, gefühlt dabei gewesen","line":"„Damals in Rom … also ich meine: Man sagt.“"},
+  {"id":"musikl","emoji":"🎼","name":"Musik und Nervenzusammenbruch","line":"„Wer hat der Triangel das angetan?“"},
+  {"id":"sprache","emoji":"🖋️","name":"Sprachen und spitze Bemerkungen","line":"„Ein Aufsatz wie ein Autounfall. Ich konnte nicht wegsehen.“"},
+  {"id":"bio","emoji":"🐸","name":"Bio, mit eigenem Frosch","line":"„Günther unterrichtet heute mit.“"}
+ ]
+}
