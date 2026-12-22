@@ -17,7 +17,7 @@ const BUILTIN = new Set(['all', 'any', 'not', 'byAge', 'fromAge', 'dead']);
 
 export type Range = { min?: number; max?: number };
 
-function metricValue(ctx: MetaContext, id: string): number {
+export function metricValue(ctx: MetaContext, id: string): number {
   const cached = ctx.cache.get(id);
   if (cached !== undefined) return cached;
   const m = getMetric(id);
