@@ -49,6 +49,9 @@ export interface Person {
   /** Nur für ein Ereignis angelegt; verschwindet zum Jahreswechsel, wenn daraus nichts wird. */
   temp?: boolean;
   diedAge?: number;
+  /** Alter der Figur bei Hochzeit und Trennung (fehlt bei alten Spielständen). */
+  marriedAge?: number;
+  splitAge?: number;
   /** Nur Kinder: der andere Elternteil (Person-Id), für die Dynastie. */
   otherParentId?: string;
   /** Nur minderjährige Kinder nach einer Trennung: bei wem sie leben (familie.ts). */
@@ -342,6 +345,7 @@ export function personDies(state: GameState, p: Person, age: number, cause: stri
 export function breakUp(state: GameState, p: Person, text: string) {
   const wasMarried = p.role === 'ehepartner';
   p.role = 'ex';
+  p.splitAge = state.character.age;
   p.bond = Math.min(p.bond, 20);
   addStat(state, 'happiness', wasMarried ? -15 : -8);
   setFlag(state, 'verheiratet', false);
@@ -595,6 +599,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
       case 'antrag': {
         if (rng.chance(clamp((p.bond - 30) / 60, 0.05, 0.92))) {
           p.role = 'ehepartner';
+          p.marriedAge = next.character.age;
           p.bond = clampStat(p.bond + 10);
           setFlag(next, 'verheiratet', true);
           setFlag(next, 'warVerheiratet', true);

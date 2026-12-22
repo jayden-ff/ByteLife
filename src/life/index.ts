@@ -25,6 +25,7 @@ export * from './cars';
 export { world, setWorldApi, gradeScore, meetsQualification, matchingQualifications, QUAL_ISCED, TARGET_PRESTIGE, bestUniPrestige, type WorldApi, type Qualification, type PriceKind } from './world';
 export { life, formatMoney, hasFlag } from './util';
 export * from './summary';
+export * from './grabrede';
 export * from './character';
 export * from './education';
 export * from './scenes';

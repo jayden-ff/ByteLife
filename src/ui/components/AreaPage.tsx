@@ -1,8 +1,10 @@
-import { useEffect, useRef, type MouseEvent } from 'react';
+import { useLayoutEffect, useRef, type MouseEvent } from 'react';
 import type { Game } from '../../app/useGame';
 import { hasFlag } from '../../life';
 import { tr } from '../../i18n';
-import { area, openTopics, type AreaId, type TopicId } from '../areas';
+import { areaOfTopic, openTopics } from '../areas';
+import { keep, kept } from '../kept';
+import { canPin, projectOf, topicOf, type PlaceId } from '../places';
 import { Sym } from '../symbols/Sym';
 import { AdvisorsTab } from './tabs/AdvisorsTab';
 import { AssetsTab } from './tabs/AssetsTab';
@@ -22,21 +24,25 @@ import { SportTab } from './tabs/SportTab';
 
 interface Props {
   game: Game;
-  areaId: AreaId;
-  topic: TopicId;
-  onTopic: (topic: TopicId) => void;
+  place: PlaceId;
+  onPlace: (place: PlaceId) => void;
+  /** Hängt dieser Ort als Knospe an der Scheibe? */
+  pinned: boolean;
+  onPin: () => void;
   /** Fehlt auf breiten Bildschirmen, dort bleibt der Bereich immer offen. */
   onClose?: () => void;
 }
 
 /** Ein Lebensbereich mit seinen Themen. */
-export function AreaPage({ game, areaId, topic, onTopic, onClose }: Props) {
+export function AreaPage({ game, place, onPlace, pinned, onPin, onClose }: Props) {
   const ref = useRef<HTMLElement>(null);
-  const a = area(areaId);
+  const topic = topicOf(place);
+  const a = areaOfTopic(topic);
   const topics = openTopics(a, game.state.character.age);
   const inPrison = hasFlag(game.state, 'inHaft');
 
-  useEffect(() => { ref.current?.scrollTo({ top: 0 }); }, [topic]);
+  // Jeder Ort öffnet sich dort, wo man ihn verlassen hat.
+  useLayoutEffect(() => { ref.current?.scrollTo({ top: kept(`scroll.${place}`, 0) }); }, [place]);
 
   // Klappt eine Zeile auf, rutscht ihr Inhalt über die Steuerung, damit nichts verdeckt bleibt.
   const reveal = (e: MouseEvent<HTMLElement>) => {
@@ -55,19 +61,22 @@ export function AreaPage({ game, areaId, topic, onTopic, onClose }: Props) {
   };
 
   return (
-    <section ref={ref} className="area" aria-labelledby="area-title" onClick={reveal}>
+    <section ref={ref} className="area" aria-labelledby="area-title" onClick={reveal} onScroll={(e) => e.target === ref.current && keep(`scroll.${place}`, ref.current.scrollTop)}>
       <div className="area-head">
         <h2 id="area-title" className="area-title">{a.label}{inPrison && <span className="area-note">{tr`Du sitzt in Haft`}</span>}</h2>
+        {canPin(place) && (
+          <button type="button" className="btn-round area-pin" aria-pressed={pinned} onClick={onPin} aria-label={tr`An die Lebensscheibe heften`}><Sym id="sprout" /></button>
+        )}
         {onClose && <button type="button" className="btn-round" onClick={onClose} aria-label={tr`Zurück zum Leben`}><Sym id="close" /></button>}
       </div>
       {topics.length > 1 && (
         <div className="topics" role="tablist">
           {topics.map((x) => (
-            <button key={x.id} type="button" role="tab" aria-selected={topic === x.id} className={topic === x.id ? 'is-active' : ''} onClick={() => onTopic(x.id)}>{x.label}</button>
+            <button key={x.id} type="button" role="tab" aria-selected={topic === x.id} className={topic === x.id ? 'is-active' : ''} onClick={() => onPlace(x.id)}>{x.label}</button>
           ))}
         </div>
       )}
-      <div key={topic} className="area-body">
+      <div key={place} className="area-body">
         {topic === 'du' && <SelfTab game={game} />}
         {topic === 'menschen' && <PeopleTab game={game} />}
         {topic === 'karriere' && <CareerTab game={game} />}
@@ -77,7 +86,7 @@ export function AreaPage({ game, areaId, topic, onTopic, onClose }: Props) {
         {topic === 'wohnen' && <><HousingTab game={game} /><PetSection game={game} /></>}
         {topic === 'anlegen' && <InvestTab game={game} />}
         {topic === 'firma' && <BusinessTab game={game} />}
-        {topic === 'projekte' && <ProjectsTab game={game} onJump={(id) => onTopic(id as TopicId)} />}
+        {topic === 'projekte' && <ProjectsTab game={game} open={projectOf(place)} onOpen={(id) => onPlace(id ? `projekte:${id}` : 'projekte')} onJump={(id) => onPlace(id as PlaceId)} />}
         {topic === 'politik' && <PoliticsTab game={game} />}
         {topic === 'risiko' && <RiskTab game={game} />}
         {topic === 'berater' && <AdvisorsTab game={game} />}

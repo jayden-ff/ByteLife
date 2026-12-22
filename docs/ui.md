@@ -9,6 +9,8 @@ Leitidee **Jahresringe**: Ein Leben wächst als Scheibe, jedes Jahr ein Ring. Fa
 - **Hauptaktion im Daumenbereich**, Tippflächen mindestens 44 px, Eingaben mindestens 16 px Schrift.
 - **Farben nur über Variablen**: `--ground`, `--strong`, `--ink`, daraus `--page`, `--row`, `--row-2`, `--muted`, dazu `--good`, `--mid`, `--low`, `--alarm`. Damit stimmen Dunkelmodus und alle Phasen von selbst.
 - **Ruhe**: Die Hauptansicht zeigt nur Pegel, Lebenslauf, höchstens drei Hinweise und die Scheibe. Neues bekommt keinen eigenen Reiter, sondern einen Platz in einem der sechs Bereiche und bei Bedarf einen Hinweis.
+- **Knospen** (`places.ts`): bis zu vier schnelle Wege am Rand der Scheibe. Laufende Firma, Projekte, Ämter und Karrieren wachsen von selbst, oft Besuchtes auch, der Spross im Kopf eines Themas heftet an oder löst. Ein neues System, das jedes Jahr Pflege braucht, in `running()` eintragen. Plätze verschieben sich nie.
+- **Wiederkommen**: Bereiche öffnen das zuletzt besuchte Thema an der alten Scrollposition (nur Dringendes ab `weight` 50 geht vor). Reiter innerhalb eines Themas mit `useKept` aus `kept.ts` statt `useState`, dann bleiben sie offen.
 
 ## Neue Inhalte einbauen
 
@@ -34,3 +36,12 @@ In Daten und Texten weiter Emojis schreiben. Die JSX-Laufzeit (`jsx/`) ersetzt s
 ## Aufbau
 
 `App.tsx` Hülle und offene Fragen, `components/life` Hauptansicht (Kopf, Lebenslauf, Scheibe, Lebensende), `components/tabs` und Geschwister die Themen, `styles/` getrennt nach Grundlagen, Hauptansicht, Entscheidungen, Bereichen und Einzelteilen.
+
+## Lebensende
+
+`EndView` zeigt Scheibe und Name, darunter `LifeSummaryView` mit fünf Reitern (`components/summary`): Rückblick, Lebenslauf, Menschen, Geld, Erfolge. Alle Daten kommen aus `src/life/summary.ts`, nichts wird aus Anzeigetexten erraten.
+
+- **Rückblick**: Holzart (`src/meta/holz.ts`), Grabrede (`src/life/grabrede.ts`: Themen mit Gewicht, die vier stärksten kommen vor, es spricht die lebende Person mit der stärksten Bindung), Kapitel je Lebensphase (`lifeChapters`: feste Wegmarken zuerst, dann seltene Ereignisse).
+- **Lebenslauf**: `cvEntries` sammelt Abschlüsse, Stellen, eigene Firmen, Ämter, Haft, Projekte und Ruhestand auf einer Zeitachse. Neue Laufbahn: dort eine Zeile ergänzen.
+- **Firmen**: `businessRecordOf` (business.ts) hebt Geschäftsjahre, Investoren und Schlüsselpersonen auf. Besonderes als fertiger Satz in `highlights` erscheint von selbst bei der Firma.
+- **Geld**: `lifeLedger` addiert die Jahresbilanzen des ganzen Lebens (`foldLedger` in finance.ts), Beschriftung über `lineInfo`.
