@@ -47,7 +47,7 @@ function need(state: GameState, content: LifeContent) {
 // ---------------------------------------------------------------------------
 // Gründung
 
-export function foundBusiness(state: GameState, content: LifeContent, id: string, optionIndex = 0, name?: string) {
+export function foundBusiness(state: GameState, content: LifeContent, id: string, optionIndex = 0, name?: string, starter?: string) {
   const offer = businessOffers(state, content).find((o) => o.def.id === id);
   if (!offer) throw new Error(`Unbekannte Firma "${id}".`);
   if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
@@ -58,7 +58,7 @@ export function foundBusiness(state: GameState, content: LifeContent, id: string
   const { k } = localFactors(next);
   next.character.money -= opt.own;
   const fit = withRng(next, (rng) => rollFit(def, rng));
-  const b = newBusiness(next, def, opt.own + opt.loan - Math.round(def.startCost * k), opt.loan, name, content, fit);
+  const b = newBusiness(next, def, opt.own + opt.loan - Math.round(def.startCost * k), opt.loan, name, content, fit, starter);
   b.invested = opt.own;
   (life(next) as { business?: Business | null }).business = b;
   setFlag(next, 'gruender', true);

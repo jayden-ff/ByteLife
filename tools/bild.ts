@@ -8,7 +8,7 @@ const HILFE = `./bl bild [Optionen]   → /tmp/bild.png
 --thema wohnen   Bereich öffnen (Ids siehe src/ui/areas.ts)
 --ereignis id    Ereignis als offene Frage zeigen
 --js "s.character.money = 5e5"   Spielstand s ändern (l = s.extra.life, L = src/life, C = src/content, K = src/core)
---klick "Text"   danach auf ein Element tippen (mehrfach möglich)
+--klick "Text"   danach auf ein Element tippen (mehrfach möglich, auch "css=.firm-tabs > :nth-child(3)")
 --dunkel  --en  --ganz (ganze Seite)  --nach /tmp/x.png`;
 
 const PORT = 5199;
@@ -83,7 +83,7 @@ export async function bild(args: string[]) {
       await page.locator('nav.dial').getByRole('button', { name: bereich, exact: true }).click();
       if (thema) await page.locator('.area').getByText(thema, { exact: true }).first().click();
     }
-    for (const k of klicks) await page.getByText(k).first().click();
+    for (const k of klicks) await (k.startsWith('css=') ? page.locator(k) : page.getByText(k)).first().click({ timeout: 6000 });
     await page.waitForTimeout(900);
     const nach = o.nach ?? '/tmp/bild.png';
     if (o.ganz) {

@@ -6,6 +6,7 @@ import {
   businessValue,
   coverCash,
   currentBusiness,
+  initMarket,
   localFactors,
   marketReturn,
   migrateBusiness,
@@ -21,6 +22,8 @@ import {
   type BusinessPlan,
 } from './business';
 import { resolvePendingBusinessPrompt, rollBusinessEvent } from './business-events';
+import { moveText } from './business-market';
+import { chiefTime, settleGoal, spendTime } from './business-moves';
 import { goBankrupt, pctText } from './business-finance';
 import { yearTeam } from './business-team';
 import { MARKET_MEAN } from './market';
@@ -43,6 +46,7 @@ export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, a
   const def = businessDef(content, b.id);
   if (!def) return 0;
   migrateBusiness(state, def, b);
+  initMarket(state, def, b);
   resolvePendingBusinessPrompt(state, content, rng, age);
   const cur = currentBusiness(state);
   if (!cur) return 0;
@@ -63,6 +67,7 @@ export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, a
   }
 
   // Fehlt Geld? Erst Kreditrahmen, dann dein Konto.
+  settleGoal(state, cur, age);
   const c = coverCash(def, cur, k, Math.max(0, state.character.money));
   if (c.fromOwner > 0) {
     state.character.money -= c.fromOwner;
@@ -92,6 +97,16 @@ export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, a
   if (cur.valuation >= k * 1_000_000_000) setFlag(state, 'einhorn', true);
   if (cur.staff + cur.team.length >= 100) setFlag(state, 'grossunternehmer', true);
 
+  cur.peakShare = Math.max(cur.peakShare ?? 0, res.report.share);
+  if (res.report.share >= 0.5) setFlag(state, 'marktfuehrer', true);
+  for (const m of res.report.moves) {
+    if (m.id === 'pleite') cur.rivalsBeaten = (cur.rivalsBeaten ?? 0) + 1;
+    if (m.id === 'pleite' || m.id === 'kartell' || m.id === 'preiskampf') {
+      const t = moveText(def, m, (v) => formatMoney(v, state));
+      businessLog(state, cur, `${t.emoji} ${t.text}`, age);
+    }
+  }
+
   addStat(state, 'happiness', res.profit > 0 ? 1 : -2);
   if (works) addStat(state, 'health', -1);
 
@@ -115,6 +130,8 @@ export interface BusinessActionInfo {
   id: BusinessAction;
   label: string;
   hint: string;
+  /** Chef-Zeit, die die Aktion kostet. */
+  time: number;
   cost?: number;
   chance?: number;
   enabled: boolean;
@@ -130,7 +147,7 @@ function expandCost(state: GameState, content: LifeContent, b: Business): number
 
 export function expandChance(b: Business): number {
   const t = teamBonus(b);
-  return clamp(0.35 + b.quality / 200 + t.betrieb * 0.2 + (b.morale - 50) / 200, 0.15, 0.9);
+  return clamp(0.4 + b.quality / 200 + t.betrieb * 0.2 + (b.morale - 50) / 200 - (b.strain ?? 0) / 160, 0.08, 0.9);
 }
 
 export function businessActions(state: GameState, content: LifeContent): BusinessActionInfo[] {
@@ -144,12 +161,14 @@ export function businessActions(state: GameState, content: LifeContent): Busines
   const train = Math.round(Math.max(1000 * k, (b.staff + b.team.length) * staffWage(def, b, kw) * 0.04));
   const atMax = b.reach >= def.maxReach - 0.01;
   const lead = !b.ousted;
-  return [
-    { id: 'einsatz', label: tr`💪 Voll reinhängen`, hint: tr`Qualität rauf, kostet Kraft`, enabled: lead && !done('einsatz'), reason: !lead ? tr`Du führst die Firma nicht mehr.` : undefined },
-    { id: 'werbung', label: tr`📣 Kampagne`, hint: tr`Kostet ${formatMoney(ad, state)} aus der Kasse`, cost: ad, chance: 65, enabled: lead && !done('werbung') && b.cash >= ad, reason: b.cash < ad ? tr`Kasse reicht nicht.` : undefined },
-    { id: 'weiterbildung', label: tr`🎓 Weiterbildung`, hint: tr`Kostet ${formatMoney(train, state)}, Qualität und Stimmung rauf`, cost: train, enabled: lead && !done('weiterbildung') && b.cash >= train && b.staff + b.team.length > 0 },
+  const left = chiefTime(state, b).left;
+  const list: BusinessActionInfo[] = [
+    { id: 'einsatz', time: 1, label: tr`💪 Voll reinhängen`, hint: tr`Qualität rauf, kostet Kraft`, enabled: lead && !done('einsatz'), reason: !lead ? tr`Du führst die Firma nicht mehr.` : undefined },
+    { id: 'werbung', time: 1, label: tr`📣 Kampagne`, hint: tr`Kostet ${formatMoney(ad, state)} aus der Kasse`, cost: ad, chance: 65, enabled: lead && !done('werbung') && b.cash >= ad, reason: b.cash < ad ? tr`Kasse reicht nicht.` : undefined },
+    { id: 'weiterbildung', time: 1, label: tr`🎓 Weiterbildung`, hint: tr`Kostet ${formatMoney(train, state)}, Qualität und Stimmung rauf`, cost: train, enabled: lead && !done('weiterbildung') && b.cash >= train && b.staff + b.team.length > 0 },
     {
       id: 'expandieren',
+      time: 2,
       label: def.scalable ? tr`🌍 Neuer Markt` : tr`🏗️ Neue ${def.unit ?? tr`Filiale`}`,
       hint: def.scalable ? tr`Kostet ${formatMoney(grow, state)}, Reichweite +40 %` : tr`Kostet ${formatMoney(grow, state)}, dann ${Math.round(b.reach) + 1} Standorte`,
       cost: grow,
@@ -158,6 +177,7 @@ export function businessActions(state: GameState, content: LifeContent): Busines
       reason: atMax ? tr`Mehr geht in dieser Branche nicht.` : b.cash < grow ? tr`Kasse reicht nicht.` : b.lastRevenue <= 0 ? tr`Erst ein Jahr Geschäft.` : undefined,
     },
   ];
+  return list.map((a) => (a.enabled && left < a.time ? { ...a, enabled: false, reason: tr`Deine Zeit für dieses Jahr ist verplant.` } : a));
 }
 
 export function businessAction(state: GameState, content: LifeContent, action: BusinessAction) {
@@ -168,6 +188,7 @@ export function businessAction(state: GameState, content: LifeContent, action: B
   const b = currentBusiness(next)!;
   const def = businessDef(content, b.id)!;
   if (!useYearlySlot(next, `firma:${action}`)) return { state, success: false, text: tr`Dieses Jahr schon gemacht.` };
+  spendTime(next, b, info.time);
   let text = '';
   let success = true;
   switch (action) {
@@ -203,6 +224,9 @@ export function businessAction(state: GameState, content: LifeContent, action: B
       const ok = withRng(next, (x) => x.chance(expandChance(b)));
       if (def.scalable) b.reach = Math.min(def.maxReach, b.reach * (ok ? 1.4 : 1.1));
       else b.reach = Math.min(def.maxReach, Math.round(b.reach) + 1);
+      // Wachstumsschmerz: Wer Jahr für Jahr ausbaut, verliert die Ordnung. Und die Rivalen merken es.
+      b.strain = Math.min(100, (b.strain ?? 0) + (ok ? 30 : 45));
+      for (const r of b.market?.rivals ?? []) r.power = clamp(r.power + 3, 5, 95);
       if (!ok) {
         b.quality = clamp(b.quality - 10, 0, 100);
         b.morale = clamp(b.morale - 8, 0, 100);

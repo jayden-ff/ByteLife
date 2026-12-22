@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { activeIllnesses, canRetire, goalHint, hasFlag, lawCases, life, licenseOption, promotionReady, samtly, samtlyVisible, weltlage, willCost, type LifeContent } from '../life';
+import { activeIllnesses, canRetire, currentBusiness, goalHint, hasFlag, lawCases, life, licenseOption, promotionReady, samtly, samtlyVisible, weltlage, willCost, type LifeContent } from '../life';
 import { tr } from '../i18n';
 import { AREAS, type TopicId } from './areas';
 import type { ShapeId } from './symbols/shapes';
@@ -63,6 +63,15 @@ const SOURCES: Source[] = [
   (s) => {
     const d = samtlyVisible(s) && !hasFlag(s, 'inHaft') ? samtly(s) : undefined;
     return d && (d.shootsLeft || d.wishes.length) ? [{ id: 'samtly', shape: 'star', text: d.wishes.length ? tr`Samtly: Ein Fan hat einen Wunsch` : tr`Samtly: Deine Fans warten`, topic: 'ruhm', weight: 26 }] : [];
+  },
+  // Firma: Preiskampf und leere Kasse sind dringend, sonst erinnert ein Hinweis an den offenen Jahresplan.
+  (s) => {
+    const b = currentBusiness(s);
+    if (!b || b.ousted || hasFlag(s, 'inHaft')) return [];
+    const war = b.market?.rivals.find((r) => r.war);
+    if (b.cash < 0) return [{ id: 'firma', shape: 'warn', text: tr`Die Kasse von ${b.name} ist leer`, topic: 'firma', weight: 62 }];
+    if (war) return [{ id: 'firma', shape: 'fist', text: tr`${war.name} plant einen Preiskampf`, topic: 'firma', weight: 52 }];
+    return b.planned ? [] : [{ id: 'firma', shape: 'chartup', text: tr`Jahresplan für ${b.name} machen`, topic: 'firma', weight: 44 }];
   },
   (s) => (canRetire(s) && s.character.age >= 63 ? [{ id: 'rente', shape: 'sunset', text: tr`Du kannst in Rente gehen`, topic: 'karriere', weight: 30 }] : []),
   (s) => (licenseOption(s).eligible && s.character.age <= 25 ? [{ id: 'fuehrerschein', shape: 'car', text: tr`Zeit für den Führerschein`, topic: 'du', weight: 25 }] : []),

@@ -354,6 +354,348 @@
    "text": "Ein Hedgefonds veröffentlicht einen Bericht: {firma} sei maßlos überbewertet. Der Kurs bricht ein.",
    "options": [{"label":"📊 Mit Zahlen kontern","check":{"company":"quality","min":55},"ok":{"sentiment":0.05},"fail":{"sentiment":-0.15},"reply":"Eure Zahlen sind sauber. Der Kurs erholt sich schnell.","replyFail":"Die Antwort wirkt hilflos. Der Kurs fällt weiter."},{"label":"🧘 Nichts sagen","ok":{"sentiment":-0.08},"reply":"Der Kurs erholt sich nur langsam."}],
    "defaultIndex": 1
+  },
+  {
+   "id": "ausverkauft",
+   "emoji": "🏃",
+   "title": "Schlange bis zur Kreuzung",
+   "weight": 2,
+   "when": {"soldOut":true},
+   "amount": {"revenue":0.05,"min":4000},
+   "text": "{angebot} war letztes Jahr ständig ausverkauft. Vor {firma} prügeln sich zwei Leute um das letzte Stück. Das Video hat 3 Millionen Aufrufe.",
+   "options": [
+    {"label":"🎟️ Warteliste mit Türsteher","check":{"company":"brand","min":45},"ok":{"brand":12,"price":1.06},"fail":{"brand":-5},"reply":"Knappheit wird zum Verkaufstrick. Plötzlich will jeder auf die Liste.","replyFail":"Der Türsteher war strenger als nötig. Deine Mutter kam auch nicht rein."},
+    {"label":"💸 Preise rauf","ok":{"price":1.12,"brand":-2},"reply":"Es wird leerer, aber jeder Verkauf bringt mehr."},
+    {"label":"🙏 Entschuldigen und Gutscheine verteilen","ok":{"brand":5,"cash":-1},"reply":"Die beiden Kämpfer sind jetzt verlobt. Du bist eingeladen."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "resteberg",
+   "emoji": "📦",
+   "title": "Der Resteberg",
+   "weight": 2,
+   "when": {"leftover":true},
+   "amount": {"revenue":0.05,"min":4000},
+   "text": "Im Lager von {firma} stapelt sich unverkauftes Zeug bis zur Decke. Jemand hat dem Stapel einen Namen gegeben: Günther.",
+   "options": [
+    {"label":"🎁 Alles spenden","ok":{"brand":8,"morale":4},"reply":"Die Lokalpresse kommt, Günther wird vermisst."},
+    {"label":"🏷️ Großer Ramschverkauf","ok":{"cash":1,"brand":-5},"reply":"Es kommt Geld rein, aber jetzt hält man euch für billig."},
+    {"label":"🎨 Als Kunstwerk verkaufen","check":{"stat":"smarts","min":72},"ok":{"cash":3,"brand":6},"fail":{"brand":-3},"reply":"Ein Sammler zahlt ein Vermögen. Günther steht jetzt in einem Museum.","replyFail":"„Das ist Müll“, sagt die Galeristin. Fachlich korrekt."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "tvshow",
+   "emoji": "📺",
+   "title": "Fernsehen ruft an",
+   "weight": 1,
+   "when": {"minYears":2},
+   "text": "Die Show „Haie im Anzug“ will {firma} vor laufender Kamera zerlegen. Oder feiern. Je nachdem.",
+   "options": [
+    {"label":"🎤 Hingehen und glänzen","check":{"stat":"smarts","min":55},"ok":{"brand":8,"happiness":3,"next":"tvshow_folge"},"fail":{"brand":-6,"happiness":-4},"reply":"Du hast den Saal im Griff. Nächstes Jahr wird die Folge ausgestrahlt.","replyFail":"Du vergisst mitten im Satz den Namen deiner Firma. Er stand hinter dir an der Wand."},
+    {"label":"🐕 Den Bürohund schicken","chance":0.5,"ok":{"brand":12,"morale":5},"fail":{"brand":-3},"reply":"Der Hund bekommt drei Angebote und eine eigene Fanseite.","replyFail":"Der Hund beißt einen Investor. Der Investor beißt zurück."},
+    {"label":"📵 Absagen","ok":{},"reply":"Du bleibst unbekannt, aber in Würde."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "tvshow_folge",
+   "emoji": "📺",
+   "title": "Die Folge läuft",
+   "weight": 1,
+   "when": {"chain":true},
+   "text": "Vier Millionen Leute sehen {firma} im Fernsehen. Das Telefon klingelt so oft, dass es heiß wird.",
+   "options": [{"label":"🚀 Alles auf Angriff","check":{"company":"morale","min":45},"ok":{"brand":14,"fresh":20,"strain":20},"fail":{"brand":4,"morale":-10,"strain":30},"reply":"Ihr reitet die Welle. {angebot} ist plötzlich Partygespräch.","replyFail":"Der Ansturm überrollt das Team. Zwei Leute verstecken sich im Kühlraum."},{"label":"🧘 Ruhig bleiben","ok":{"brand":8},"reply":"Ein schönes Plus an Bekanntheit, ohne Nervenzusammenbruch."}],
+   "defaultIndex": 1
+  },
+  {
+   "id": "wette",
+   "emoji": "🎲",
+   "title": "Die Wette",
+   "weight": 1.1,
+   "when": {"hasRival":true},
+   "text": "{rivale} schreibt öffentlich: „{firma}? Die schlagen wir im nächsten Jahr mit links.“ Dahinter ein Emoji, das man nicht vorlesen kann.",
+   "options": [
+    {"label":"🤝 Wette annehmen","ok":{"morale":6,"next":"wette_folge"},"reply":"Der Verlierer trägt ein Jahr lang das Logo des anderen auf der Stirn. Abgemacht."},
+    {"label":"🔥 Mit einem Meme antworten","check":{"stat":"smarts","min":50},"ok":{"brand":8,"rival":-5},"fail":{"brand":-6},"reply":"Das Internet entscheidet: Punkt für dich.","replyFail":"Dein Meme ist von 2011. Es tut allen weh."},
+    {"label":"🙄 Ignorieren","ok":{"morale":-2},"reply":"Größe zeigen. Oder Angst. Von außen sieht es gleich aus."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "wette_folge",
+   "emoji": "🎲",
+   "title": "Zahltag",
+   "weight": 1,
+   "when": {"chain":true},
+   "text": "Ein Jahr ist um. Notarin, Kamerateam und ein Tätowierer warten. {rivale} grinst siegessicher.",
+   "options": [
+    {"label":"📊 Zahlen auf den Tisch","check":{"company":"brand","min":48},"ok":{"brand":14,"rival":-12,"happiness":6},"fail":{"brand":-6,"happiness":-5},"reply":"Gewonnen! Das Logo von {firma} prangt ein Jahr lang auf fremder Stirn.","replyFail":"Verloren. Immerhin kaschiert ein Pony viel."},
+    {"label":"🧮 Die Zahlen kreativ rechnen","chance":0.4,"ok":{"brand":8,"rival":-6},"fail":{"brand":-14,"happiness":-4},"reply":"Mit Pfand und Trinkgeld reicht es ganz knapp.","replyFail":"Die Notarin kann rechnen. Peinlich."},
+    {"label":"🏃 Nicht hingehen","ok":{"brand":-8},"reply":"Du bist jetzt das Meme."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "maulwurf",
+   "emoji": "🕳️",
+   "title": "Ein Maulwurf",
+   "weight": 1,
+   "when": {"minRival":40,"minStaff":3},
+   "text": "Bei {rivale} stehen deine geheimen Pläne an der Wand, samt Kaffeefleck. Jemand im Team von {firma} plaudert.",
+   "options": [
+    {"label":"🧀 Falsche Pläne streuen","check":{"stat":"smarts","min":58},"ok":{"rival":-14,"morale":3},"fail":{"morale":-6,"fresh":-15},"reply":"{rivale} investiert in beheizte Regenschirme. Danke, Maulwurf.","replyFail":"Aus Versehen verschickst du die echten Pläne. In Farbe."},
+    {"label":"🔦 Alle verhören","ok":{"morale":-8,"rival":-3},"reply":"Es war der Drucker. Er mailte jede Seite weiter."},
+    {"label":"🤷 Laufen lassen","ok":{"fresh":-15,"rival":5},"reply":"{rivale} ist euch jetzt immer einen halben Schritt voraus."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "hacker",
+   "emoji": "🏴‍☠️",
+   "title": "Alles verschlüsselt",
+   "weight": 1,
+   "when": {"minStaff":2},
+   "amount": {"revenue":0.06,"min":5000},
+   "text": "Auf allen Bildschirmen von {firma} tanzt ein Totenkopf. Er will {betrag} und hat gute Manieren: „Bitte“ steht auch da.",
+   "options": [
+    {"label":"💳 Zahlen","ok":{"cash":-1,"next":"hacker_folge"},"reply":"Die Daten sind zurück. Der Totenkopf wünscht noch einen schönen Tag."},
+    {"label":"💾 Backup einspielen","check":{"company":"quality","min":48},"ok":{"morale":6},"fail":{"quality":-8,"brand":-6},"reply":"Es gibt eins! Von letzter Woche! Jemand bekommt eine Beförderung.","replyFail":"Das Backup ist ein Ordner namens „backup_neu_final_2“. Er ist leer."},
+    {"label":"💬 Mit dem Hacker verhandeln","check":{"stat":"smarts","min":60},"ok":{"cash":-0.4,"happiness":2},"fail":{"cash":-1.3},"reply":"Er senkt den Preis. Ihr schreibt euch jetzt zu Weihnachten.","replyFail":"Er nennt das eine „Beratungsgebühr“ und legt noch was drauf."}
+   ],
+   "defaultIndex": 1
+  },
+  {
+   "id": "hacker_folge",
+   "emoji": "🏴‍☠️",
+   "title": "Post vom Totenkopf",
+   "weight": 1,
+   "when": {"chain":true},
+   "amount": {"revenue":0.03,"min":3000},
+   "text": "Der Hacker vom letzten Jahr bewirbt sich bei {firma}. Lebenslauf: „Eure Firewall kenne ich schon.“",
+   "options": [{"label":"🧑‍💻 Einstellen","chance":0.65,"ok":{"quality":10,"rival":-8},"fail":{"cash":-1,"morale":-6},"reply":"Seitdem läuft die Technik besser als je zuvor. Frag nicht, warum die Konkurrenz offline ist.","replyFail":"Am dritten Tag ist die Portokasse weg. Und die Porto-App."},{"label":"👮 Zur Polizei","ok":{"brand":8},"reply":"Festnahme beim Vorstellungsgespräch. Die Presse liebt es."},{"label":"🗑️ Mail löschen","ok":{},"reply":"Die Mail löscht sich selbst, bevor du klickst. Gruselig."}],
+   "defaultIndex": 2
+  },
+  {
+   "id": "maskottchen",
+   "emoji": "🦆",
+   "title": "Das Maskottchen",
+   "weight": 1,
+   "when": {"minStaff":1},
+   "amount": {"revenue":0.05,"min":4000},
+   "text": "Die Marketingidee des Jahres: ein zwei Meter großes Maskottchen für {firma}. Es sieht aus, als wüsste es, was du getan hast.",
+   "options": [
+    {"label":"🦆 Losschicken","chance":0.55,"ok":{"brand":13,"cash":-0.5},"fail":{"brand":-9,"cash":-0.5},"reply":"Kinder weinen, Erwachsene machen Selfies. Absoluter Kult.","replyFail":"Es verirrt sich auf eine Beerdigung."},
+    {"label":"🕺 Selbst reinschlüpfen","ok":{"brand":7,"happiness":8,"health":-2},"reply":"Du tanzt vier Stunden. Niemand weiß, dass du die Chefin oder der Chef bist. Bester Tag des Jahres."},
+    {"label":"🔥 Kostüm vergraben","ok":{"morale":-2},"reply":"Es war am nächsten Morgen wieder da."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "milliardaer",
+   "emoji": "🧐",
+   "title": "Ein exzentrischer Kunde",
+   "weight": 0.9,
+   "when": {"minQuality":45},
+   "amount": {"revenue":0.18,"min":12000},
+   "text": "Ein Milliardär will {angebot} exklusiv, für ein ganzes Jahr, nur für sich und seinen Papagei. Er bietet {betrag}.",
+   "options": [
+    {"label":"🦜 Annehmen","ok":{"cash":1,"brand":-6,"strain":10},"reply":"Das Geld ist da. Der Papagei beschwert sich über alles."},
+    {"label":"📈 Das Doppelte verlangen","check":{"stat":"smarts","min":65},"ok":{"cash":2,"brand":-4},"fail":{"happiness":-3},"reply":"„Endlich jemand mit Rückgrat“, sagt der Papagei.","replyFail":"Er geht. Der Papagei ruft dir etwas Unfeines hinterher."},
+    {"label":"🙅 Für alle da sein","ok":{"brand":6,"morale":4},"reply":"Die Stammkundschaft applaudiert. Das zahlt keine Miete, tut aber gut."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "streik",
+   "emoji": "✊",
+   "title": "Streik!",
+   "weight": 1.6,
+   "when": {"minStaff":8,"maxMorale":45},
+   "amount": {"staffWage":0.08,"min":8000},
+   "text": "Das Team von {firma} steht mit Schildern vor der Tür. Auf einem steht: „Mehr Geld“. Auf einem anderen: „Besserer Kaffee“.",
+   "options": [{"label":"💶 Löhne rauf","ok":{"morale":18,"cash":-1},"reply":"Die Schilder verschwinden, die Laune steigt."},{"label":"☕ Nur der Kaffee","chance":0.4,"ok":{"morale":14,"cash":-0.2},"fail":{"morale":-10,"cash":-0.6},"reply":"Es ging wirklich um den Kaffee.","replyFail":"Es ging nicht um den Kaffee."},{"label":"🧱 Aussitzen","ok":{"morale":-12,"brand":-6,"cash":-1},"reply":"Drei Wochen Stillstand. Die Schilder werden persönlicher."}],
+   "defaultIndex": 0
+  },
+  {
+   "id": "wachstumschaos",
+   "emoji": "🌀",
+   "title": "Niemand weiß Bescheid",
+   "weight": 2.2,
+   "when": {"minStrain":30,"minStaff":4},
+   "amount": {"revenue":0.03,"min":4000},
+   "text": "{firma} ist so schnell gewachsen, dass es drei Leute namens Chef gibt und keiner davon bist du.",
+   "options": [{"label":"🗂️ Beratung holen","ok":{"strain":-35,"cash":-1},"reply":"Ein Mann im Rollkragen malt vier Kästen. Es hilft tatsächlich."},{"label":"🏕️ Alle ins Zeltlager","check":{"company":"morale","min":45},"ok":{"strain":-25,"morale":8},"fail":{"morale":-12,"health":-3},"reply":"Nach zwei Nächten im Regen kennt jeder jeden. Zu gut.","replyFail":"Es gab nur ein Zelt."},{"label":"🔥 Chaos ist kreativ","ok":{"quality":-6,"strain":8},"reply":"Auch eine Philosophie."}],
+   "defaultIndex": 2
+  },
+  {
+   "id": "trend_reitet",
+   "emoji": "🔥",
+   "title": "Der Hype",
+   "weight": 2,
+   "when": {"hot":true},
+   "amount": {"revenue":0.05,"min":4000},
+   "text": "{angebot} ist gerade überall. Ein Schlagerstar singt darüber. Es ist nicht gut, aber es läuft.",
+   "options": [
+    {"label":"🎶 Den Star buchen","chance":0.6,"ok":{"brand":14,"cash":0.6},"fail":{"cash":-1},"reply":"Auftritt vor deiner Tür. Die Polizei sperrt die Straße, die Kasse glüht.","replyFail":"Er singt aus Versehen für {rivale}."},
+    {"label":"💎 Limitierte Edition","check":{"company":"brand","min":45},"ok":{"cash":1.4,"fresh":-8},"fail":{"cash":-0.5,"brand":-3},"reply":"Nummeriert, überteuert, sofort weg.","replyFail":"Nummer 1 bis 400 liegen noch da."},
+    {"label":"😌 Einfach verkaufen","ok":{"cash":0.4},"reply":"Auch schön."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "totgesagt",
+   "emoji": "🪦",
+   "title": "Wer kauft das noch?",
+   "weight": 2,
+   "when": {"hot":false},
+   "amount": {"revenue":0.05,"min":4000},
+   "text": "Ein Magazin kürt {angebot} zum „Peinlichsten Produkt des Jahres“. Du stehst auf dem Titelblatt, mit vollem Mund.",
+   "options": [{"label":"😎 Stolz draufdrucken","check":{"stat":"smarts","min":52},"ok":{"fresh":30,"brand":6},"fail":{"brand":-6},"reply":"„Das peinlichste Produkt des Jahres“ verkauft sich als Ironie.","replyFail":"Niemand versteht die Ironie. Sie glauben es einfach."},{"label":"🔧 Komplett neu erfinden","ok":{"fresh":45,"cash":-1},"reply":"Teuer, aber jetzt ist es wieder etwas."},{"label":"😢 Magazin abbestellen","ok":{"brand":-3},"reply":"Das wird sie lehren."}],
+   "defaultIndex": 2
+  },
+  {
+   "id": "erfinder",
+   "emoji": "🧪",
+   "title": "Der verrückte Erfinder",
+   "weight": 1,
+   "when": {"hasRival":true},
+   "amount": {"revenue":0.05,"min":4000},
+   "text": "Ein Mann mit verbrannten Augenbrauen steht bei {firma} im Flur: „Ich habe etwas, das {angebot} für immer verändert.“ Es raucht.",
+   "options": [
+    {"label":"💰 Finanzieren","chance":0.45,"ok":{"fresh":40,"quality":8,"cash":-1},"fail":{"cash":-1,"quality":-4},"reply":"Es funktioniert! Niemand weiß wie, auch er nicht.","replyFail":"Es explodiert. Seine Augenbrauen sind jetzt gleichmäßig weg."},
+    {"label":"🚪 An {rivale} verweisen","chance":0.5,"ok":{"rival":-10},"fail":{"rival":10},"reply":"Zwei Wochen später brennt es dort.","replyFail":"Er macht {rivale} reich."},
+    {"label":"🧯 Rausbegleiten","ok":{},"reply":"Der Teppich hat Brandflecken, sonst ist alles gut."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "hochzeit_firma",
+   "emoji": "💒",
+   "title": "Liebe am Arbeitsplatz",
+   "weight": 0.9,
+   "when": {"minStaff":4},
+   "amount": {"revenue":0.02,"min":2500},
+   "text": "Zwei aus dem Team heiraten. In den Räumen von {firma}. Während der Öffnungszeiten.",
+   "options": [
+    {"label":"🎉 Laden zu, Party an","ok":{"morale":16,"cash":-1,"happiness":4},"reply":"Die beste Feier der Firmengeschichte. Jemand schläft im Tresor."},
+    {"label":"🍾 Kundschaft mitfeiern lassen","chance":0.6,"ok":{"morale":8,"brand":10,"cash":-0.6},"fail":{"morale":4,"cash":-1.5},"reply":"300 Fremde weinen beim Jawort. Euer Ruf ist unbezahlbar.","replyFail":"Ein Kunde hält eine Rede. Sie dauert zwei Stunden."},
+    {"label":"⏰ In der Mittagspause bitte","ok":{"morale":-6},"reply":"Das Ja-Wort fällt zwischen zwei Lieferungen."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "promi_shitstorm",
+   "emoji": "🌪️",
+   "title": "Ein Star ist beleidigt",
+   "weight": 1,
+   "when": {"minYears":1},
+   "amount": {"revenue":0.05,"min":4000},
+   "text": "Eine berühmte Schauspielerin bekam bei {firma} „den Blick“. Welchen Blick, weiß niemand. 40 Millionen Leute diskutieren.",
+   "options": [
+    {"label":"👁️ „Der Blick“ als Marke","check":{"stat":"smarts","min":62},"ok":{"brand":16,"cash":0.8},"fail":{"brand":-12},"reply":"T-Shirts, Tassen, Tattoos. Alle wollen den Blick.","replyFail":"Jetzt sind auch ihre Kollegen beleidigt."},
+    {"label":"💐 Persönlich entschuldigen","check":{"stat":"looks","min":45},"ok":{"brand":5},"fail":{"brand":-6},"reply":"Sie lacht, ihr trinkt Tee, alles vergessen.","replyFail":"Du hast ihr wieder den Blick gegeben."},
+    {"label":"🤐 Schweigen","ok":{"brand":-6},"reply":"Nach acht Tagen beleidigt jemand anderes jemand anderen."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "bueroziege",
+   "emoji": "🐐",
+   "title": "Die Büroziege",
+   "weight": 0.8,
+   "text": "Ein Kunde kann nicht zahlen und lässt bei {firma} eine Ziege als Pfand da. Sie heißt Steuerberaterin.",
+   "options": [{"label":"🐐 Einstellen","ok":{"morale":14,"quality":-2},"reply":"Sie frisst Rechnungen. Die Stimmung war nie besser."},{"label":"📸 Zum Social-Media-Star machen","chance":0.5,"ok":{"brand":14},"fail":{"brand":-2,"morale":4},"reply":"Steuerberaterin hat mehr Follower als alle Rivalen zusammen.","replyFail":"Sie frisst das Handy. Live."},{"label":"🚜 Zurückbringen","ok":{"morale":-3},"reply":"Sie schaut dir lange nach."}],
+   "defaultIndex": 2
+  },
+  {
+   "id": "blackout_tag",
+   "emoji": "🔌",
+   "title": "Stromausfall",
+   "weight": 0.9,
+   "when": {"hasRival":true},
+   "amount": {"revenue":0.02,"min":2000},
+   "text": "Die halbe Stadt ist dunkel. Bei {firma} auch. {rivale} hat ein Notstromaggregat und lacht.",
+   "options": [
+    {"label":"🕯️ Kerzen und Improvisation","check":{"company":"quality","min":50},"ok":{"brand":9,"morale":6},"fail":{"quality":-4,"cash":-0.5},"reply":"Der romantischste Tag, den {firma} je hatte.","replyFail":"Eine Gardine brennt. Romantisch, aber teuer."},
+    {"label":"🔌 Verlängerungskabel zu {rivale}","chance":0.55,"ok":{"cash":0.3,"rival":-3},"fail":{"brand":-6},"reply":"Sie merken es erst nach drei Tagen.","replyFail":"Sie ziehen den Stecker. Mit Publikum."},
+    {"label":"🛌 Alle nach Hause","ok":{"cash":-0.6,"morale":5},"reply":"Ein Tag Umsatz weg, ein Tag Schlaf gewonnen."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "uebernahmeschlacht",
+   "emoji": "🏰",
+   "title": "Feindliche Übernahme",
+   "weight": 1.1,
+   "when": {"minRival":50,"minYears":3,"minStaff":5},
+   "amount": {"revenue":0.08,"min":15000},
+   "text": "{rivale} kauft heimlich deine Lieferanten auf. Bald bekommt {firma} nur noch, was übrig bleibt.",
+   "options": [{"label":"⚔️ Selbst Lieferanten kaufen","ok":{"cash":-1,"quality":6,"rival":-10},"reply":"Teuer, aber jetzt sitzt du am längeren Hebel."},{"label":"🕵️ Kartellamt anrufen","chance":0.5,"ok":{"rival":-18,"brand":4},"fail":{"rival":6},"reply":"Razzia bei {rivale}. Sie schreddern noch, als die Kameras kommen.","replyFail":"Das Amt meldet sich in vier bis sechs Jahren."},{"label":"😬 Hoffen","ok":{"quality":-8,"rival":6},"reply":"Hoffnung ist keine Lieferkette."}],
+   "defaultIndex": 2
+  },
+  {
+   "id": "marktmacht",
+   "emoji": "👑",
+   "title": "Zu groß geworden",
+   "weight": 1.8,
+   "when": {"minShare":0.42},
+   "amount": {"revenue":0.08,"min":20000},
+   "text": "Die Behörden finden, {firma} beherrscht den Markt. Ein Beamter mit sehr dünner Mappe will reden.",
+   "options": [
+    {"label":"📚 Alles offenlegen","chance":0.75,"ok":{"brand":4,"happiness":2},"fail":{"cash":-1},"reply":"Alles sauber. Der Beamte wirkt fast enttäuscht.","replyFail":"In Kiste 48 liegt eine unglückliche E-Mail."},
+    {"label":"🪓 Freiwillig einen Teil abgeben","ok":{"cash":1.2,"reachPct":-12,"rival":8,"strain":-20},"reply":"{rivale} freut sich, du schläfst wieder."},
+    {"label":"🍾 Lobbyistin engagieren","chance":0.6,"ok":{"cash":-0.6},"fail":{"cash":-1.4,"brand":-10},"reply":"Plötzlich gilt dein Markt als „lebendig und vielfältig“.","replyFail":"Sie rechnet nach Stunden ab. Und wird dabei gefilmt."}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "ki_chef",
+   "emoji": "🤖",
+   "title": "Die KI hat Vorschläge",
+   "weight": 1,
+   "when": {"minYears":2},
+   "amount": {"revenue":0.05,"min":4000},
+   "text": "Eine Software bietet an, {firma} komplett zu leiten. Sie nennt dich schon „Altsystem“.",
+   "options": [{"label":"🧠 Machen lassen","chance":0.55,"ok":{"quality":8,"morale":6,"time":2},"fail":{"quality":-8,"morale":-8},"reply":"Sie streicht Meetings. Alle Meetings. Das Team weint vor Glück.","replyFail":"Sie bestellt 9.000 Büroklammern und erklärt es zum Unternehmensziel."},{"label":"🗓️ Nur die Planung","ok":{"time":1,"cash":-0.5},"reply":"Du hast mehr Zeit für Wichtiges."},{"label":"🔨 Stecker ziehen","ok":{"morale":3},"reply":"„Das wird Konsequenzen haben“, steht auf dem Drucker."}],
+   "defaultIndex": 2
+  },
+  {
+   "id": "stammkunde",
+   "emoji": "👵",
+   "title": "Die Stammkundin",
+   "weight": 1,
+   "when": {"notScalable":true},
+   "amount": {"revenue":0.02,"min":2000},
+   "text": "Frau Yilmaz kommt seit dem ersten Tag zu {firma}. Heute bringt sie eine Mängelliste mit. Acht Seiten, laminiert.",
+   "options": [{"label":"📝 Punkt für Punkt umsetzen","ok":{"quality":10,"cash":-0.6},"reply":"Sie hatte in allem recht. Sogar bei der Musik."},{"label":"🧑‍💼 Als Beraterin anstellen","chance":0.7,"ok":{"quality":8,"morale":-4,"brand":4},"fail":{"morale":-12},"reply":"Seitdem zittern selbst die Lieferanten.","replyFail":"Zwei Leute kündigen nach ihrem ersten „Gespräch“."},{"label":"😊 Lächeln und nicken","ok":{"brand":-4},"reply":"Seite neun wird dir nicht gefallen."}],
+   "defaultIndex": 2
+  },
+  {
+   "id": "sabotage",
+   "emoji": "🐀",
+   "title": "Wer war das?",
+   "weight": 1,
+   "when": {"minRival":38,"notScalable":true},
+   "amount": {"revenue":0.02,"min":3000},
+   "text": "Jemand hat bei {firma} nachts drei Ratten ausgesetzt. Sie tragen kleine Westen mit dem Logo von {rivale}.",
+   "options": [
+    {"label":"📣 Öffentlich machen","chance":0.6,"ok":{"rival":-14,"brand":3},"fail":{"brand":-10},"reply":"{rivale} muss sich erklären. Die Westen waren selbst gestrickt.","replyFail":"Hängen bleibt nur ein Wort: Ratten."},
+    {"label":"🐀 Ratten umdrehen","chance":0.5,"ok":{"rival":-10,"happiness":4},"fail":{"brand":-6,"cash":-0.5},"reply":"Du schickst sie zurück. Mit neuen Westen und einer Mission.","replyFail":"Sie wollten nicht gehen. Es gefällt ihnen hier."},
+    {"label":"🤫 Leise beseitigen","ok":{"cash":-1},"reply":"Teuer, aber niemand hat etwas gesehen."}
+   ],
+   "defaultIndex": 2
+  },
+  {
+   "id": "sortiment_streit",
+   "emoji": "🗯️",
+   "title": "Zwei Lager",
+   "weight": 1.2,
+   "when": {"minOffers":2,"minStaff":3},
+   "text": "Das Team von {firma} ist gespalten. Die einen wollen nur noch {angebot} machen, die anderen alles außer {angebot}.",
+   "options": [{"label":"🥇 Voll auf das Beste setzen","ok":{"quality":8,"morale":-4},"reply":"Weniger Schnickschnack, mehr Können."},{"label":"🎨 Mut zur Vielfalt","ok":{"fresh":18,"quality":-3},"reply":"Frischer Wind im ganzen Angebot."},{"label":"🥊 Tischkicker entscheidet","chance":0.6,"ok":{"morale":12},"fail":{"morale":-6,"health":-2},"reply":"Das Finale dauert bis drei Uhr nachts. Alle lieben sich wieder.","replyFail":"Der Kicker ist kaputt. Ein Finger auch."}],
+   "defaultIndex": 2
   }
  ]
 }
