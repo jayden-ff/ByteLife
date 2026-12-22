@@ -16,6 +16,7 @@ import {
 } from '../../../life';
 import { ChanceBar, LineChart, RiskDots } from '../charts/LineChart';
 import { tr, decimalSep } from '../../../i18n';
+import { useKept } from '../../kept';
 import { List } from '../List';
 
 const GROUPS: { id: string; label: string; kinds: InvestmentKind[] }[] = [
@@ -30,7 +31,7 @@ const pct = (x: number) => `${x > 0 ? '+' : ''}${Math.round(x * 100)} %`;
 /** Börse, Depot, Sparplan und eigene Firma. */
 export function InvestTab({ game }: { game: Game }) {
   const { state, content } = game;
-  const [group, setGroup] = useState('fonds');
+  const [group, setGroup] = useKept('anlegen.gruppe', 'fonds');
   const [openId, setOpenId] = useState<string | null>(null);
   const money = state.character.money;
   const m = peekMarket(state);
