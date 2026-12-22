@@ -1,3 +1,4 @@
+import type { KidPartner } from './kinder';
 import { clampStat, Rng, STAT_KEYS, type GameState, type StatKey } from '../core';
 import { getCountry, highestQualification, qualificationName, world as worldState, type Appearance } from '../world';
 import { assets, netWorth, type Assets, type Holding, type OwnedHome } from './assets';
@@ -296,6 +297,17 @@ function wealthClass(state: GameState, worth: number): FamilyWealth {
 interface FamilyPlan {
   marriedAt: number | null;
   births: number[];
+  /** Schon gelebtes Leben des Kindes (kinder.ts): Partner und Enkel der alten Figur. */
+  partner?: KidPartner;
+  kids?: Person[];
+}
+
+/** Familie des Kindes aus dem alten Spielstand, damit Partner und Enkel beim Weiterspielen erhalten bleiben. */
+function knownFamily(state: GameState, kid: Person): FamilyPlan | null {
+  if (!kid.kid?.path) return null;
+  const kids = people(state).list.filter((p) => p.role === 'enkel' && p.parentId === kid.id && p.alive).map((p) => ({ ...p, ageOffset: p.ageOffset - kid.ageOffset }));
+  const partner = kid.kid.partner;
+  return { marriedAt: partner?.since ?? null, births: kids.map((k) => -k.ageOffset), kids, ...(partner ? { partner } : {}) };
 }
 
 function planOwnFamily(rng: Rng, age: number): FamilyPlan {
@@ -315,16 +327,22 @@ function catchUp(s: GameState, content: LifeContent, target: number, plan: Famil
     s.character.age = age;
     life(s).actionsThisYear = [];
     if (plan.marriedAt === age) {
-      const sp = withRng(s, (rng) => addPerson(s, content, rng, { role: 'ehepartner', gender: playerGender(s) === 'f' ? 'm' : 'f', ageRange: [age - 3, age + 4], origin: 'dating', bond: rng.int(55, 85) }));
+      const sp = withRng(s, (rng) => addPerson(s, content, rng, { role: plan.partner && !plan.partner.married ? 'partner' : 'ehepartner', gender: plan.partner?.gender ?? (playerGender(s) === 'f' ? 'm' : 'f'), ageRange: [age - 3, age + 4], origin: 'dating', bond: rng.int(55, 85) }));
+      if (plan.partner) sp.firstName = plan.partner.firstName;
       spouseId = sp.id;
-      setFlag(s, 'verheiratet', true);
-      setFlag(s, 'warVerheiratet', true);
       setFlag(s, 'inBeziehung', true);
-      log(s, tr`Du hast ${sp.firstName} geheiratet.`, age);
+      if (sp.role === 'ehepartner') {
+        sp.marriedAge = age;
+        setFlag(s, 'verheiratet', true);
+        setFlag(s, 'warVerheiratet', true);
+        log(s, tr`Du hast ${sp.firstName} geheiratet.`, age);
+      }
     }
-    for (const _b of plan.births.filter((b) => b === age)) {
+    const known = plan.kids?.filter((k) => -k.ageOffset === age) ?? [];
+    for (const [i] of plan.births.filter((b) => b === age).entries()) {
       const kid = withRng(s, (rng) => addPerson(s, content, rng, { role: 'kind', age, origin: 'familie', lastName: s.character.lastName, bond: rng.int(70, 95) }));
       kid.ageOffset = -age;
+      if (known[i]) Object.assign(kid, { firstName: known[i].firstName, gender: known[i].gender, bond: Math.max(60, known[i].bond), ...(known[i].kid ? { kid: known[i].kid } : {}), ...(known[i].occupation ? { occupation: known[i].occupation } : {}) });
       if (spouseId) kid.otherParentId = spouseId;
       setFlag(s, 'elternteil', true);
       log(s, tr`Ihr bekommt ein Baby: ${kid.firstName}!`, age);
@@ -369,7 +387,7 @@ export function autoAfterSchool(s: GameState): GameState {
 }
 
 function copyPerson(p: Person, id: string, over: Partial<Person>): Person {
-  const { otherParentId: _o, estate: _e, temp: _t, ...rest } = p;
+  const { otherParentId: _o, estate: _e, temp: _t, kid: _k, twinId: _w, parentId: _p, ...rest } = p;
   return { ...rest, id, ...over };
 }
 
@@ -437,7 +455,8 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   let s = createCharacter({ seed, firstName: kid.firstName, lastName: kid.lastName, countryId: parentWorld.countryId, cityId: parentWorld.cityId, appearance });
   const prime = primeStats(state);
   for (const k of ['smarts', 'looks', 'health', 'fitness'] as const) {
-    s.character.stats[k] = clampStat(Math.round(s.character.stats[k] * 0.65 + prime[k] * 0.35));
+    // Hat das Kind eigene Werte (kinder.ts), zählen vor allem die: Erziehung zahlt sich aus.
+    s.character.stats[k] = clampStat(Math.round(kid.kid ? kid.kid.stats[k] * 0.75 + s.character.stats[k] * 0.25 : s.character.stats[k] * 0.65 + prime[k] * 0.35));
   }
   life(s).grades = s.character.stats.smarts;
 
@@ -486,7 +505,7 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   log(s, tr`Deine Eltern: ${parentLine}.`, 0);
 
   // 4. Kindheit und Bildung im Zeitraffer
-  s = catchUp(s, content, kidAge, planOwnFamily(bot, kidAge));
+  s = catchUp(s, content, kidAge, knownFamily(state, kid) ?? planOwnFamily(bot, kidAge));
   const l = life(s);
   // Alte Rechnungen aus dem Zeitraffer (Studium) haben die Eltern bezahlt; Ersparnisse aus eigener Arbeit.
   s.character.money = Math.max(0, s.character.money) + Math.max(0, kidAge - 22) * world.localPrice(s, 2000);

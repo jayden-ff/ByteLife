@@ -1,5 +1,5 @@
 /* Lädt alle Inhalte: lifeContent (Daten der Systeme), allEvents und catalog (Ereignisse). */
-import { COUP_SCENES, createLifeCatalog, MILITARY_SCENES, NACHT_SCENES, SPORT_SCENES, UNFUG_SCENES, type LifeContent } from '../life';
+import { ADOPTION_SCENES, COUP_SCENES, createLifeCatalog, MILITARY_SCENES, NACHT_SCENES, SPORT_SCENES, UNFUG_SCENES, WEDDING_SCENES, type LifeContent } from '../life';
 import jobsRaw from './de/jobs.json';
 import namesRaw from './de/names.json';
 import fieldsRaw from './de/fields.json';
@@ -53,7 +53,7 @@ export const lifeContent: LifeContent = {
     events: businessEvents.events as unknown as NonNullable<LifeContent['business']>['events'],
   },
   names,
-  scenes: [...scenes.scenes, ...politics.scenes, ...SPORT_SCENES, ...MILITARY_SCENES, ...COUP_SCENES, ...NACHT_SCENES, ...UNFUG_SCENES] as LifeContent['scenes'],
+  scenes: [...scenes.scenes, ...politics.scenes, ...SPORT_SCENES, ...MILITARY_SCENES, ...COUP_SCENES, ...NACHT_SCENES, ...UNFUG_SCENES, ...ADOPTION_SCENES, ...WEDDING_SCENES] as LifeContent['scenes'],
   politics: politics as unknown as LifeContent['politics'],
 };
 

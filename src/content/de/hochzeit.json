@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "id": "hochzeit",
+   "kind": "hochzeit",
+   "title": "Deine Hochzeit",
+   "emoji": "💒",
+   "moods": ["😱","😬","🙂","🥰","🥳"],
+   "flow": [["budget"],["gaeste"],["ja"],["katastrophe"],["rede"],["finale"]],
+   "steps": [
+    {
+     "id": "h_budget",
+     "group": "budget",
+     "text": "{sprecher} hat eine Tabelle angelegt. Oben steht „Hochzeit mit {name}“, darunter: „Was darf es kosten?“",
+     "choices": [
+      {"label":"Standesamt und danach Pommes","score":1,"reply":"Schlicht, schnell, salzig. {name} strahlt.","ctx":{"stil":1}},
+      {"label":"Gasthof mit Saal und Tante am Akkordeon","score":2,"cost":6000,"reply":"Der Saal riecht nach Holz und Rotkohl. Genau richtig.","ctx":{"stil":2}},
+      {"label":"Schloss, Feuerwerk, zwei Pfauen","score":1,"cost":28000,"chance":0.7,"pass":3,"fail":-2,"reply":"Es sieht aus wie im Film. Die Pfauen haben Künstlernamen.","replyFail":"Die Pfauen sind in der Mauser und in schlechter Stimmung.","ctx":{"stil":3}},
+      {"label":"Alles in Weiß, auch das Essen","cost":14000,"score":-1,"reply":"Es gibt Reis, Quark und Blumenkohl. Mutig.","ctx":{"stil":3}}
+     ]
+    },
+    {
+     "id": "h_gaeste",
+     "group": "gaeste",
+     "text": "Die Gästeliste. {name} hat 14 Namen, deine Familie hat 140.",
+     "choices": [
+      {"label":"Nur wir und ein paar Lieblingsmenschen","score":2,"reply":"Zwölf Gäste, null Verpflichtungen. Drei Cousins sind beleidigt, das waren sie vorher auch.","ctx":{"gaeste":12}},
+      {"label":"Alle, die uns je gegrüßt haben","cost":9000,"score":0,"chance":0.6,"pass":3,"fail":-2,"reply":"180 Leute, eine Polonaise bis auf den Parkplatz.","replyFail":"180 Leute, 90 Stühle. Es entsteht ein Wettbewerb.","ctx":{"gaeste":180},"ctxFail":{"gaeste":180}},
+      {"label":"{name} entscheidet","score":2,"reply":"{name} streicht mit rotem Stift und großer Freude.","ctx":{"gaeste":55}},
+      {"label":"Auslosen, live im Internet","score":-1,"reply":"Ein Mann namens Detlef gewinnt vier Plätze. Niemand kennt Detlef.","ctx":{"gaeste":70}}
+     ]
+    },
+    {
+     "id": "h_sitzplan",
+     "group": "gaeste",
+     "text": "Der Sitzplan. Zwei Tanten reden seit 1998 nicht miteinander, und {sprecher} hat nur einen Bleistift.",
+     "choices": [
+      {"label":"Die Tanten nebeneinander setzen","score":0,"chance":0.5,"pass":3,"fail":-3,"reply":"Um 23 Uhr singen sie im Duett.","replyFail":"Um 19 Uhr fliegt der erste Knödel.","ctx":{"gaeste":65},"ctxFail":{"gaeste":65}},
+      {"label":"Ein Tisch je Tante, an entgegengesetzten Enden","score":2,"reply":"Diplomatie auf 40 Metern. Sie winken sich böse zu.","ctx":{"gaeste":80}},
+      {"label":"Keine Stühle, dann streitet niemand","score":-1,"reply":"Oma sitzt auf dem Lautsprecher. Sie spürt den Bass.","ctx":{"gaeste":90}},
+      {"label":"Nur eine Tante einladen","score":1,"reply":"Die andere kommt trotzdem. Als Kellnerin.","ctx":{"gaeste":45}}
+     ]
+    },
+    {
+     "id": "h_ex_liste",
+     "group": "gaeste",
+     "when": {"ctx":{"ex":{"min":1}}},
+     "text": "{name} tippt auf die Liste. „Warum steht {gegner} hier? Mit Ausrufezeichen?“",
+     "choices": [
+      {"label":"Das Ausrufezeichen heißt „Vorsicht“","score":2,"reply":"{name} lacht und streicht den Namen sehr gründlich durch.","ctx":{"gaeste":50}},
+      {"label":"„Wir sind doch alle erwachsen“","score":-1,"chance":0.45,"pass":4,"fail":-2,"reply":"{gegner} schenkt euch einen Toaster und benimmt sich tadellos.","replyFail":"{gegner} kommt in Weiß.","ctx":{"gaeste":60},"ctxFail":{"gaeste":60}},
+      {"label":"Die Liste aufessen","score":0,"reply":"Problem gelöst. Allerdings standen da auch alle anderen drauf.","ctx":{"gaeste":20}}
+     ]
+    },
+    {
+     "id": "h_ja",
+     "group": "ja",
+     "text": "Der große Moment. {name} sieht dich an, alle halten die Luft an. Du sollst ein paar eigene Worte sagen.",
+     "choices": [
+      {"label":"Ehrlich sagen, was du fühlst","score":3,"reply":"Der Standesbeamte muss sich setzen. {name} auch.","stats":{"happiness":2}},
+      {"label":"Ein Gelübde aus dem Internet vorlesen","score":-1,"reply":"„… und deshalb, liebe Sabine“, liest du. {name} heißt nicht Sabine."},
+      {"label":"Rappen","score":0,"chance":0.45,"pass":4,"fail":-3,"reply":"Vier saubere Strophen. Der Pfarrer macht die Beats.","replyFail":"Dir fällt kein Reim auf den Nachnamen ein. Lange nicht."},
+      {"label":"„Ja, ich will. Meistens.“","score":1,"reply":"{name} antwortet: „Ich auch. Außer montags.“"}
+     ]
+    },
+    {
+     "id": "h_ringe",
+     "group": "ja",
+     "text": "{sprecher} greift in die Jacke, wird blass und flüstert: „Die Ringe liegen noch im Bus.“",
+     "choices": [
+      {"label":"Zwei Zwiebelringe vom Buffet","score":3,"reply":"Sie passen perfekt. {name} weint. Vielleicht wegen der Zwiebel."},
+      {"label":"Dem Bus hinterherrennen","score":0,"chance":0.5,"pass":3,"fail":-2,"reply":"Drei Haltestellen später hast du ihn. Der ganze Bus kommt mit.","replyFail":"Falsche Linie. Du heiratest verschwitzt und ohne Ring."},
+      {"label":"{sprecher} vor allen ausschimpfen","score":-3,"reply":"Die Akustik der Kapelle ist hervorragend. Leider."},
+      {"label":"Ringe aufmalen","score":2,"reply":"Wasserfester Stift. Hält länger als manche Ehe."}
+     ]
+    },
+    {
+     "id": "h_einspruch",
+     "group": "ja",
+     "text": "„Hat jemand etwas einzuwenden?“ Stille. Dann steht in der letzten Reihe ein Mann mit Hut auf.",
+     "choices": [
+      {"label":"Ihn ausreden lassen","score":2,"reply":"„Falsche Hochzeit“, sagt er. „Aber ihr seid ein schönes Paar.“ Er bleibt bis vier."},
+      {"label":"„Setzen, Onkel Rolf!“","score":1,"reply":"Es ist nicht Onkel Rolf. Er setzt sich trotzdem."},
+      {"label":"{name} küssen, bevor er etwas sagt","score":3,"reply":"Applaus. Der Mann mit Hut nickt und setzt sich wieder."},
+      {"label":"Selbst Einspruch erheben, aus Nervosität","score":-4,"reply":"Du wolltest nur husten. {name} hebt eine Augenbraue bis zum Haaransatz."}
+     ]
+    },
+    {
+     "id": "h_torte",
+     "group": "katastrophe",
+     "text": "Die fünfstöckige Torte kippt. Langsam. Richtung Schwiegermutter.",
+     "choices": [{"label":"Dich dazwischenwerfen","score":1,"check":{"stat":"fitness","min":50},"pass":3,"fail":-1,"reply":"Du fängst drei Stockwerke. Eine Legende in Sahne.","replyFail":"Jetzt seid ihr beide Torte."},{"label":"Filmen","score":-1,"reply":"Vier Millionen Aufrufe. Die Schwiegermutter schaut es oft. Ohne Ton."},{"label":"„Buffet ist eröffnet!“ rufen","score":3,"reply":"Mit Löffeln vom Boden schmeckt sie sowieso besser."}]
+    },
+    {
+     "id": "h_regen",
+     "group": "katastrophe",
+     "text": "Wolkenbruch. Das Zelt füllt sich, der DJ steht bis zum Knie im Wasser und spielt weiter.",
+     "choices": [{"label":"Schuhe aus und tanzen","score":4,"reply":"Das beste Foto des Abends: ihr zwei, klatschnass, im Scheinwerferlicht."},{"label":"Alle in die Scheune des Nachbarn","score":2,"reply":"Drei Kühe feiern mit. Eine fängt den Strauß."},{"label":"Den Wetterdienst anrufen und dich beschweren","score":-2,"reply":"Du bist Platz 14 in der Warteschleife. Die Musik ist besser als eure."}]
+    },
+    {
+     "id": "h_band",
+     "group": "katastrophe",
+     "text": "Die Band ist da. Gebucht war Jazz. Es stehen fünf Männer mit Dudelsäcken im Saal.",
+     "choices": [{"label":"„Spielt, so laut ihr könnt!“","score":3,"reply":"Der Eröffnungstanz wird ein Marsch. Opa salutiert."},{"label":"Selbst ans Mikrofon","score":0,"chance":0.5,"pass":3,"fail":-2,"reply":"Du triffst jeden Ton. Fast jeden. Den wichtigen.","replyFail":"Ein Glas zerspringt. Dann noch eins."},{"label":"Geld zurück verlangen","score":-1,"reply":"Sie antworten mit einem sehr langen Ton."}]
+    },
+    {
+     "id": "h_ex_auftritt",
+     "group": "katastrophe",
+     "when": {"ctx":{"ex":{"min":1}}},
+     "text": "{gegner} greift zum Mikrofon. „Ich möchte auch ein paar Worte sagen.“ Im Hintergrund startet eine Diashow.",
+     "choices": [{"label":"Den Stecker ziehen","score":2,"reply":"Alles dunkel. Auch die Küche. Es gibt kalte Suppe und viel Kerzenlicht."},{"label":"Alles laufen lassen","score":0,"chance":0.5,"pass":4,"fail":-4,"reply":"„… und deshalb passt ihr besser zusammen als wir.“ Alle atmen aus.","replyFail":"Bild 1: du, im Entenkostüm. Es gibt 86 Bilder."},{"label":"Ganz laut die Polonaise starten","score":3,"reply":"{gegner} wird mitgerissen und landet zwischen zwei Onkeln."}]
+    },
+    {"id":"h_hund","group":"katastrophe","text":"Ein fremder Hund frisst den Brautstrauß, das Gästebuch und einen Umschlag mit Bargeld.","choices":[{"label":"Den Hund zum Ehrengast erklären","score":3,"reply":"Er bekommt eine Fliege und ist auf jedem Foto."},{"label":"Warten, bis der Umschlag wieder auftaucht","score":0,"reply":"{sprecher} übernimmt die Nachtschicht. Wahre Freundschaft."},{"label":"Dem Hund den Strauß entreißen","score":-2,"reply":"Der Hund gewinnt. Dein Hosenbein verliert."}]},
+    {
+     "id": "h_verwechslung",
+     "group": "katastrophe",
+     "text": "Im Saal nebenan ist auch Hochzeit. Nach zwei Stunden merkst du: Du sitzt auf der falschen.",
+     "choices": [
+      {"label":"Beide Feiern zusammenlegen","score":4,"reply":"Die Trennwand fällt, die Stimmung steigt. Es gibt zwei Torten.","ctx":{"gaeste":60}},
+      {"label":"Unauffällig zurückschleichen","score":0,"check":{"stat":"smarts","min":50},"pass":2,"fail":-2,"reply":"{name} hat nichts gemerkt. {name} saß auch dort.","replyFail":"Du musst erst noch eine Rede auf das fremde Paar halten."},
+      {"label":"Bleiben, das Buffet ist besser","score":-4,"reply":"{name} findet dich um Mitternacht. Mit Garnelen in der Tasche."}
+     ]
+    },
+    {
+     "id": "h_toilette",
+     "group": "katastrophe",
+     "text": "Das Kleid deiner Schwägerin, die Klotür und ein Fondue. Mehr weiß man noch nicht. Es brennt ein bisschen.",
+     "choices": [{"label":"Mit Sekt löschen","score":3,"reply":"Neun Flaschen später ist alles nass und alle sind glücklich."},{"label":"Ruhig die Feuerwehr rufen","score":2,"reply":"Sie kommen zu zwölft und bleiben zum Tanzen.","ctx":{"gaeste":12}},{"label":"Das Fondue retten","score":-2,"reply":"Der Käse lebt. Die Schwägerin spricht nicht mehr mit dir."}]
+    },
+    {
+     "id": "h_rede",
+     "group": "rede",
+     "text": "{sprecher} klopft ans Glas: „Und jetzt eine Rede! Nein, nicht ich. Du.“",
+     "choices": [
+      {"label":"Kurz und aus dem Herzen","score":3,"reply":"Drei Sätze. Der letzte ist: „Und es gibt Nachtisch.“ Tosender Applaus."},
+      {"label":"Mit 64 Folien","score":-2,"reply":"Bei Folie 31, „Marktumfeld“, geht das Licht im Saal von selbst an."},
+      {"label":"Alle Geheimnisse der Familie","score":0,"chance":0.45,"pass":4,"fail":-4,"reply":"Alle lachen, sogar die, um die es geht.","replyFail":"Drei Ehen im Saal bekommen heute Abend Gesprächsbedarf."},
+      {"label":"Frei sprechen, ohne Plan","score":0,"check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"reply":"Du landest nach fünf Umwegen bei einem Satz, den alle aufschreiben.","replyFail":"Du dankst dem Finanzamt. Niemand weiß, warum."}
+     ]
+    },
+    {
+     "id": "h_rede_trauzeuge",
+     "group": "rede",
+     "text": "{sprecher} hält die Rede: „Ich kenne da eine Geschichte über euch, die mit einem Einkaufswagen beginnt …“",
+     "choices": [{"label":"„Erzähl weiter!“","score":1,"chance":0.65,"pass":3,"fail":-2,"reply":"Am Ende weinen alle, besonders der Einkaufswagenbesitzer.","replyFail":"Die Geschichte endet mit einem Aktenzeichen."},{"label":"Laut husten, bis es vorbei ist","score":-1,"reply":"Zwei Ärzte im Saal springen auf."},{"label":"Die Geschichte selbst zu Ende erzählen","score":2,"reply":"In deiner Fassung kommt ein Drache vor. Er rettet alles."}]
+    },
+    {
+     "id": "h_rede_eltern",
+     "group": "rede",
+     "when": {"ctx":{"eltern":{"min":1}}},
+     "text": "Deine Familie hat ein Lied gedichtet. 19 Strophen. Zum Mitsingen. Es gibt Zettel.",
+     "choices": [{"label":"Alle 19 mitsingen","score":3,"reply":"Bei Strophe 12 kommt deine Kindheit vor. Du verzeihst ihnen."},{"label":"Nach Strophe 3 heftig klatschen","score":1,"reply":"Sie halten es für eine Zugabe. Es sind jetzt 22."},{"label":"Die Zettel verschwinden lassen","score":-1,"reply":"Sie können es auswendig. Natürlich können sie es auswendig."}]
+    },
+    {
+     "id": "h_tanz",
+     "group": "finale",
+     "text": "Der Eröffnungstanz. {name} zählt leise mit. Du auch. Ihr zählt verschieden.",
+     "choices": [{"label":"Walzer, sauber geübt","score":1,"check":{"stat":"fitness","min":45},"pass":3,"fail":-1,"reply":"Ihr schwebt. Jemand flüstert: „Profis.“","replyFail":"Du stehst auf {ihr}. Sehr lange."},{"label":"Einfach festhalten und wackeln","score":3,"reply":"Drei Minuten lang gibt es nur euch zwei."},{"label":"Hebefigur!","score":0,"chance":0.4,"pass":5,"fail":-3,"reply":"Wie im Film. Der Saal steht auf den Stühlen.","replyFail":"Ihr landet im Schokobrunnen. Er war noch warm."}]
+    },
+    {
+     "id": "h_nacht",
+     "group": "finale",
+     "when": {"adult":true},
+     "text": "Vier Uhr früh. Die Tür der Hochzeitssuite fällt zu. {name} lehnt am Pfosten, der vom Bett übrig ist.",
+     "choices": [
+      {"label":"Die Ehe sofort in Kraft setzen","score":3,"reply":"Das Zimmer darunter bittet schriftlich um Ruhe. Zweimal.","stats":{"happiness":3}},
+      {"label":"Geldumschläge zählen, nackt","score":2,"reply":"Bei jedem Schein ein Kuss. Bei der Münze von Onkel Rolf nur ein Nicken."},
+      {"label":"Kalte Pizza im Bett","score":3,"reply":"Romantischer wird es nicht mehr. Ihr schlaft mit Salami im Haar ein."},
+      {"label":"Schon beim Schuheausziehen einschlafen","score":-1,"reply":"{name} macht ein Foto. Es wird das Hochzeitsbild im Flur."}
+     ]
+    },
+    {
+     "id": "h_strauss",
+     "group": "finale",
+     "text": "Der Strauß fliegt. Er fliegt weit. Er fliegt über alle hinweg.",
+     "choices": [{"label":"„Noch mal, mit Anlauf!“","score":2,"reply":"Beim zweiten Versuch fängt ihn der Koch. Er kündigt noch am Abend und macht jemandem einen Antrag."},{"label":"Selbst hinterherspringen","score":-1,"reply":"Du fängst deinen eigenen Strauß. Rechtlich unklar."},{"label":"Den Baum heiraten lassen, in dem er hängt","score":3,"reply":"{sprecher} hält auch dafür eine Rede. Die Birke sagt Ja."}]
+    }
+   ]
+  }
+ ]
+}

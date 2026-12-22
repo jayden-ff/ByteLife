@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "achievements": [
+  {"id":"wunschkind","category":"menschen","emoji":"🧸","rarity":"silber","title":"Wunschkind","description":"Ein Kind adoptiert.","when":{"adopted":1}},
+  {"id":"doppelpack","category":"menschen","emoji":"👯","rarity":"silber","title":"Doppelpack","description":"Zwillinge bekommen.","when":{"flag":"zwillinge"}},
+  {"id":"enkelschar","category":"menschen","emoji":"🍼","rarity":"silber","title":"Volle Keksdose","description":"Drei Enkelkinder bekommen.","when":{"grandchildren":3}},
+  {"id":"stolze_eltern","category":"menschen","emoji":"🌠","rarity":"silber","title":"Das ist meins!","description":"Ein Kind ist auf seinem Weg ganz oben angekommen.","when":{"flag":"kind_ganz_oben"}},
+  {"id":"traumhochzeit","category":"menschen","emoji":"🥳","rarity":"bronze","title":"Wie im Film","description":"Eine Traumhochzeit gefeiert.","when":{"flag":"hochzeit_traum"}},
+  {"id":"chaoshochzeit","category":"menschen","emoji":"🔥","rarity":"silber","title":"Wir sprechen nicht darüber","description":"Eine Hochzeit im völligen Chaos überstanden.","secret":true,"when":{"flag":"hochzeit_chaos"}},
+  {"id":"toilettenfenster","category":"menschen","emoji":"🪟","rarity":"gold","title":"Kühle Zugluft","description":"Am Altar stehen gelassen worden.","secret":true,"when":{"flag":"hochzeit_geplatzt"}},
+  {"id":"polonaise","category":"menschen","emoji":"🎊","rarity":"silber","title":"Polonaise bis zum Parkplatz","description":"Mit mindestens 180 Gästen geheiratet.","when":{"weddingGuests":180}}
+ ]
+}

@@ -3,7 +3,7 @@ import { personAge, type Person, type Role } from '../../life';
 import { world } from '../../world';
 import { Face, variantOf } from '../symbols/Face';
 
-const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind', 'grosseltern'];
+const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind', 'grosseltern', 'enkel'];
 const HAIR = ['schwarz', 'braun', 'blond', 'rot', 'braun', 'schwarz'] as const;
 const EYES = ['braun', 'blau', 'grün', 'braun', 'grau'] as const;
 
@@ -11,7 +11,7 @@ const EYES = ['braun', 'blau', 'grün', 'braun', 'grau'] as const;
 export function PersonFace({ p, state }: { p: Person; state: GameState }) {
   const v = variantOf(p.id + p.firstName);
   const look = world(state).appearance;
-  const family = FAMILY.includes(p.role) && look;
+  const family = FAMILY.includes(p.role) && p.origin !== 'adoption' && look;
   return (
     <Face
       className="person-face"

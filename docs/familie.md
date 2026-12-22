@@ -18,6 +18,17 @@ Hängt am Glück bei der Geburt: Wohlstand (`people(state).wealth`) mal Art der 
 - Je Land in `parents.json`: `pocket`, `study` (Faktoren), `duty` (Unterhaltspflicht: nach Streit bleibt die Hälfte).
 - Effekte: `elternPlus` (Stufe mehr oder weniger, vor 18 Taschengeld, danach Studium), `elternStop` (Jahre ohne Geld), `elternGeld` (Euro für eine mittlere Familie, passt sich dem Wohlstand an, keinen Betrag in den Text schreiben), `familyWealthStep` (+1 oder -1). Bedingung `elternArt`.
 
+## Kinder und Enkel (`kinder.ts`, `kinder.json`, `events-kinder`)
+Jedes Kind und jeder Enkel (Rolle `enkel`, `parentId`) hat zwei Züge, fünf Werte und ab 18 einen Weg mit vier Stufen (`Person.kid`). Ohne gespeicherte Daten liefert `kidOf` feste Werte aus Seed und Name, deshalb laufen alte Stände weiter.
+- Jahreslauf: Sätze zum Charakter (`traits.lines` für 1 bis 5, 6 bis 12, 13 bis 17), Weg mit 18 nach Zügen, Wert, Bindung und Erziehung (`nudge`), Auf- und Abstieg, Partner, Hochzeit (`kind_hochzeit`), Enkel (`enkelkind` beim ersten). Urenkel gibt es nicht als Personen.
+- Aktionen mit `raise: true` stehen hinter „Erziehen“ (unter 18) oder „Einmischen“.
+- Kind für ein Ereignis wählen: `subject: { role: "kind", kid: { trait, path, level, stats, adopted, twin, partner, kids } }`. Dieselbe Angabe als Bedingung `kid` für Antworten. Effekt `kidFx: { stats, nudge, path, level, partner: "weg" }`.
+- Geburt immer über `haveChild` (4 % Zwillinge, `twinId`). Wer als Kind weiterspielt, übernimmt dessen Werte, Partner und Kinder (`knownFamily` in `dynasty.ts`).
+- Adoption (`adoption.ts`, 25 bis 58 Jahre, auch allein): Szene `adoption`, Flag `adoption_liste`, nach 1 bis 3 Jahren `adoption_anruf`, Effekt `adopt: [Alter, …]`, `origin: "adoption"`. Klinik und Leihmutter hängen am Partner, wenn `childChance` klein oder 0 ist.
+
+## Hochzeit (`hochzeit.ts`, `hochzeit.json`)
+Szene `hochzeit` nach dem Antrag oder über den Effekt `scene: { kind: "hochzeit" }` (nach `subjectRole: "ehepartner"`). Sechs Fragen: Budget, Gäste (`ctx.gaeste`), Jawort, Katastrophe, Rede, Finale. Verheiratet ist man schon vorher, das Ergebnis steht in `Person.wedding` und den Flags `hochzeit_traum`, `hochzeit_schoen`, `hochzeit_chaos`, `hochzeit_geplatzt`. Pro Gast gibt es ein Geldgeschenk. Fragen zum Ex brauchen `when.ctx.ex`, Name über `{gegner}`.
+
 ## Sorgerecht und Testament (`familie.ts`, `events-familie`)
 - Sorgerecht (`sorge_*`) beginnt nach einer Trennung mit minderjährigen Kindern über `breakUp`. Effekt `custody` (`ich`, `ex`, `beide`, `gericht`), Bedingung `custody` (Wert oder `true`).
   `breakUp` plant `sorge_start` fürs nächste Jahr, Ergebnis in `person.custody`. Ein verlorenes Verfahren wird ein Fall in der Akte, `registerCaseWon` (`law.ts`) hängt Folgen an gewonnene Klagen.
