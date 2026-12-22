@@ -9,7 +9,7 @@ import { world } from './world';
 import { tr } from '../i18n';
 
 /*
- * Autos: echte Modelle aus content/world/cars.json (Marke, Klasse, Antrieb), neu oder gebraucht,
+ * Autos: erfundene Modelle aus content/world/cars.json (Marke, Klasse, Antrieb), neu oder gebraucht,
  * bar, auf Kredit oder geleast. Besitz hat Vor- und Nachteile:
  * - Kosten: Unterhalt je Klasse (Versicherung, Steuer, Sprit/Strom, Wartung), Elektro günstiger im Betrieb,
  *   Vollkasko kostet extra, Kredit- und Leasingraten, Wertverlust.
@@ -385,12 +385,12 @@ export function yearCars(state: GameState, rng: Rng) {
       addStat(state, 'happiness', -8);
       continue;
     }
-    // Sehr alte Alltagsautos: TÜV sagt nein.
+    // Sehr alte Alltagsautos: Hauptuntersuchung nicht bestanden.
     if (carAge > 15 && !CLASSIC_CLASSES.includes(car.cls ?? '') && rng.chance(0.15)) {
       a.cars = a.cars.filter((c) => c !== car);
       const scrap = world.localPrice(state, 300);
       ch.money += scrap;
-      log(state, tr`🪦 Der ${car.name} kommt nicht mehr durch den TÜV. Der Schrotthändler zahlt ${formatMoney(scrap, state)}.`, age);
+      log(state, tr`🪦 Der ${car.name} kommt nicht mehr durch die Hauptuntersuchung. Der Schrotthändler zahlt ${formatMoney(scrap, state)}.`, age);
     }
   }
   syncCarFlags(state);
@@ -402,6 +402,21 @@ function safeModel(id: string): CarModelDef | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** Beim Laden: gespeicherte Auto- und Arbeitgebernamen aus den Daten auffrischen (früher hießen sie wie echte Marken). */
+export function refreshNames(state: GameState, content: LifeContent): GameState {
+  const next = clone(state);
+  const l = life(next);
+  for (const car of l.assets?.cars ?? []) {
+    for (const b of WORLD.cars.brands) {
+      const m = b.models.find((x) => x.id === car.modelId);
+      if (m) car.name = `${b.name} ${m.name}`;
+    }
+  }
+  const employer = content.employers.find((e) => e.id === l.job?.employerId);
+  if (l.job && employer) l.job.employer = employer.name;
+  return next;
 }
 
 /** Alte Spielstände: Autos ohne Modell bekommen Klasse und Alter aus den Daten. */

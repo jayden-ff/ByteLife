@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalog, lifeContent as content } from '../../content';
 import type { GameState } from '../../core';
-import { buyCarModel, carShop, life, lifeAgeUp, sellCar, setLifestyle, startLife, world, INFO_LINES } from '..';
+import { buyCarModel, carShop, life, lifeAgeUp, refreshNames, sellCar, setLifestyle, startLife, world, INFO_LINES } from '..';
 
 function adult(money = 60_000, seed = 31, cityId = 'leipzig'): GameState {
   const s = startLife(content, { seed, countryId: 'DE', cityId });
@@ -61,7 +61,7 @@ describe('Jahresbilanz', () => {
 });
 
 describe('Autos', () => {
-  it('ohne Führerschein kein Auto, mit Führerschein echte Modelle neu und gebraucht', () => {
+  it('ohne Führerschein kein Auto, mit Führerschein Modelle neu und gebraucht', () => {
     const s = adult();
     s.character.flags = s.character.flags.filter((f) => f !== 'fuehrerschein');
     expect(carShop(s).every((o) => o.financing.every((f) => !f.eligible))).toBe(true);
@@ -70,6 +70,17 @@ describe('Autos', () => {
     const golfUsed = shop.find((o) => o.model.id === 'vw-golf' && o.used)!;
     expect(golfUsed.price).toBeLessThan(golfNew.price * 0.6);
     expect(golfNew.financing.map((f) => f.id)).toEqual(['bar', 'kredit', 'leasing']);
+  });
+
+  it('alte Spielstände: gespeicherte Auto- und Firmennamen werden beim Laden aufgefrischt', () => {
+    const s = buyCarModel(adult(), 'vw-golf', { used: true, financing: 'bar' }).state;
+    const name = life(s).assets!.cars[0].name;
+    life(s).assets!.cars[0].name = 'Alter Name';
+    life(s).job!.employerId = 'industrie_1';
+    life(s).job!.employer = 'Alte Firma';
+    const r = refreshNames(s, content);
+    expect(life(r).assets!.cars[0].name).toBe(name);
+    expect(life(r).job!.employer).toBe(content.employers.find((e) => e.id === 'industrie_1')!.name);
   });
 
   it('Kauf, Unterhalt in der Bilanz, Wertverlust und Verkauf', () => {

@@ -25,7 +25,7 @@ import { List } from '../List';
 const CLASS_ORDER = ['klein', 'kompakt', 'mittel', 'suv', 'van', 'pickup', 'ober', 'sport', 'luxus'];
 const FUEL: Record<string, string> = { elektro: '🔋', hybrid: '🌿', diesel: '⛽', benzin: '⛽' };
 
-/** Autos: eigene Autos, Autohaus mit echten Modellen, neu/gebraucht, Kredit, Leasing, Vollkasko. */
+/** Autos: eigene Autos, Autohaus mit erfundenen Modellen, neu/gebraucht, Kredit, Leasing, Vollkasko. */
 export function CarSection({ game }: { game: Game }) {
   const { state } = game;
   const fmt = (v: number) => formatMoney(v, state);

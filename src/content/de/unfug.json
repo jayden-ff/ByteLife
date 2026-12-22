@@ -62,7 +62,7 @@
    "speaker": "Luzi F.",
    "good": {"text":"Der Vertrag ist so schlecht formuliert, dass dir jetzt ein Prozent der Hölle gehört. Die Heizkosten übernimmt er.","emoji":"😈","money":16000,"flag":"hoelle_anteil","stats":{"happiness":12}},
    "mid": {"text":"Ihr einigt euch auf eine Probeseele. 30 Tage, jederzeit kündbar.","emoji":"📄","money":1500,"stats":{"happiness":3}},
-   "bad": {"text":"Du hast ihm dein Netflix-Passwort und jeden zweiten Sonntag überschrieben.","emoji":"🔥","stats":{"happiness":-7}}
+   "bad": {"text":"Du hast ihm dein Streaming-Passwort und jeden zweiten Sonntag überschrieben.","emoji":"🔥","stats":{"happiness":-7}}
   },
   {
    "id": "quizshow",
