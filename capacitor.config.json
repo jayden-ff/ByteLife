@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.jaydenff.lebenssimulator",
+  "appName": "NextLife",
+  "webDir": "dist",
+  "backgroundColor": "#ffd640",
+  "ios": { "contentInset": "never" }
+}

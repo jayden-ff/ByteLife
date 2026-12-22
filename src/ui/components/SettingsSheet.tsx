@@ -4,6 +4,7 @@ import { Sheet } from './Sheet';
 import type { GameState } from '../../core';
 import { adultContent, setAdultContent } from '../../life';
 import { APP_NAME, CONTACT_URL } from '../../app/brand';
+import { isNative, shareFile } from '../../app/native';
 import { exportFileName, exportSave, MAX_IMPORT_BYTES, type SaveError, type SaveResult } from '../../app/storage';
 
 /** Sprachwahl als Chips. Ein Wechsel speichert die Wahl und lädt neu; der Spielstand bleibt erhalten. */
@@ -43,16 +44,10 @@ function SaveSection({ state, onImportSave }: { state?: GameState | null; onImpo
   const fileRef = useRef<HTMLInputElement>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
 
-  const download = () => {
+  const download = async () => {
     if (!state) return;
-    const blob = new Blob([exportSave(state)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = exportFileName();
-    a.click();
-    URL.revokeObjectURL(url);
-    setFeedback(tr`Spielstand exportiert.`);
+    const file = new File([exportSave(state)], exportFileName(), { type: 'application/json' });
+    if (await shareFile(file)) setFeedback(tr`Spielstand exportiert.`);
   };
 
   const pick = async (file: File | undefined) => {
@@ -132,9 +127,11 @@ function AboutSection() {
       <p className="muted small settings-note">
         {tr`${APP_NAME} sammelt keine Daten. Spielstände, Erfolge und Einstellungen bleiben auf deinem Gerät. Es gibt kein Konto, keine Werbung und kein Tracking.`}
       </p>
-      <p className="muted small settings-note">
-        {tr`Im Browser lädt das Spiel von GitHub Pages. GitHub verarbeitet dabei technische Daten wie deine IP-Adresse.`}
-      </p>
+      {!isNative() && (
+        <p className="muted small settings-note">
+          {tr`Im Browser lädt das Spiel von GitHub Pages. GitHub verarbeitet dabei technische Daten wie deine IP-Adresse.`}
+        </p>
+      )}
       <h3 className="section-title">{tr`Über das Spiel`}</h3>
       <p className="muted small settings-note">
         {tr`Alle Figuren, Firmen und Marken sind erfunden, Ähnlichkeiten sind Zufall. Städte und Hochschulen gibt es wirklich, ihre Werte im Spiel sind geschätzt.`}

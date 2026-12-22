@@ -48,3 +48,6 @@ In Daten und Texten weiter Emojis schreiben. Die JSX-Laufzeit (`jsx/`) ersetzt s
 
 ## Name und Pflichtangaben
 Der Name steht in `src/app/brand.ts`, dazu in `index.html`, `public/manifest.webmanifest` und `public/datenschutz.html`. Speicherschlüssel behalten alte Namen. Datenschutz, Kontakt und Lizenzen stehen in den Einstellungen, die öffentliche Seite für die Stores ist `public/datenschutz.html`. Neue Abhängigkeiten in `public/lizenzen.txt` ergänzen. Der Service Worker zeigt die gespeicherte App auch dann, wenn die Adresse 404 liefert.
+
+## App für iOS und Android
+Capacitor-Hülle in `ios/` und `android/`, App-Id `io.github.jaydenff.lebenssimulator` (vor dem ersten Hochladen änderbar, danach nie mehr). `npm run app` baut das Spiel und kopiert es in beide Hüllen. `src/app/native.ts` sichert Spielstände zusätzlich in den Preferences, teilt Dateien und behandelt die Zurück-Taste. Der Workflow `App` baut beide Fassungen ohne Signatur und legt eine Test-APK ab. Zum Veröffentlichen fehlen noch die Konten bei Apple und Google samt Signatur.
