@@ -383,7 +383,11 @@
     {"label":"Teuer sanieren","lean":[-0.3,0.1],"approval":5,"ind":{"haushalt":-7,"soziales":5},"reply":"Das Bad wird saniert. Eltern und Vereine sind begeistert, der Kämmerer weniger.","law":"Hallenbad saniert"},
     {"label":"Schließen","lean":[0.5,0],"approval":-6,"ind":{"haushalt":6,"soziales":-4},"reply":"Das Bad schließt. Vor dem Rathaus demonstrieren Kinder mit Schwimmflügeln."},
     {"label":"Einen Investor suchen","chance":0.5,"lean":[0.6,0],"approval":3,"ind":{"wirtschaft":3},"reply":"Ein Freizeitbetreiber übernimmt und baut sogar eine Rutsche an.","fail":{"approval":-3,"reply":"Kein Investor will das Bad. Es bleibt monatelang zu."}},
-    {"label":"Selbst mit Pinsel und Vereinen anpacken","chance":0.55,"reply":"Nach sechs Wochenenden ist das Bad dicht, nur etwas bunt. Das Seepferdchen an der Wand sieht aus wie du.","approval":4,"ind":{"haushalt":-2,"soziales":3},"fail":{"approval":-3,"ind":{"haushalt":-4},"reply":"Beim Streichen fällt die Decke herunter. Niemand ist verletzt, aber jetzt ist es ein Freibad."}}
+    {"label":"Selbst mit Pinsel und Vereinen anpacken","chance":0.55,"reply":"Nach sechs Wochenenden ist das Bad dicht, nur etwas bunt. Das Seepferdchen an der Wand sieht aus wie du.","approval":4,"ind":{"haushalt":-2,"soziales":3},"fail":{"approval":-3,"ind":{"haushalt":-4},"reply":"Beim Streichen fällt die Decke herunter. Niemand ist verletzt, aber jetzt ist es ein Freibad."}},
+    {"label":"Nur das Kinderbecken retten","reply":"Erwachsene schwimmen jetzt im Sitzen. Der Unterricht läuft weiter.","approval":2,"ind":{"haushalt":-3,"soziales":2}},
+    {"label":"Den Rathausbrunnen beheizen","chance":0.5,"reply":"Vierzig Kinder lernen dort schwimmen. Zwei Stadträte auch.","approval":4,"fame":3,"ind":{"haushalt":-2,"soziales":2},"fail":{"approval":-3,"fame":2,"ind":{"haushalt":-1},"reply":"Die Tauben haben ihn zum Wellnessbereich erklärt. Sie teilen nicht."}},
+    {"label":"Mit der Nachbarstadt zusammen bauen","chance":0.65,"reply":"Die Grenze verläuft quer durchs Becken. Man schwimmt jetzt international.","approval":3,"ind":{"haushalt":-3,"soziales":4},"fail":{"approval":-3,"ind":{"haushalt":-1},"reply":"Ihr streitet elf Monate darüber, auf welcher Seite die Rutsche steht."}},
+    {"label":"Einen Förderverein gründen und Mitglied Nummer eins werden","reply":"Bis zum Sommer sind es 3.000 Mitglieder. Der Kuchenverkauf hat eine Warteliste.","approval":3,"ind":{"haushalt":-1,"soziales":2}}
    ]
   },
   {
@@ -397,7 +401,11 @@
     {"label":"Radwege bauen","lean":[-0.1,0.6],"approval":1,"ind":{"umwelt":6,"wirtschaft":-2},"reply":"Die neuen Radwege sind voll. Die Ladenbesitzer schimpfen trotzdem.","law":"Radwegenetz"},
     {"label":"Parkplätze behalten","lean":[0.3,-0.4],"approval":1,"ind":{"wirtschaft":2,"umwelt":-3},"reply":"Alles bleibt, wie es ist. Der Einzelhandel atmet auf."},
     {"label":"Bürger abstimmen lassen","approval":3,"fame":1,"ind":{"haushalt":-1},"reply":"Die Bürgerbefragung ist knapp. Aber alle fühlen sich gehört."},
-    {"label":"Die Straße tageweise wechseln lassen","chance":0.5,"reply":"Montags Räder, dienstags Autos. Nach drei Wochen stellen die Geschäfte Stühle dazwischen, und alle bleiben.","approval":3,"ind":{"umwelt":3,"wirtschaft":1},"fail":{"approval":-3,"fame":2,"reply":"Niemand weiß, welcher Tag ist. Es kommt zu einem sehr höflichen Stau."}}
+    {"label":"Die Straße tageweise wechseln lassen","chance":0.5,"reply":"Montags Räder, dienstags Autos. Nach drei Wochen stellen die Geschäfte Stühle dazwischen, und alle bleiben.","approval":3,"ind":{"umwelt":3,"wirtschaft":1},"fail":{"approval":-3,"fame":2,"reply":"Niemand weiß, welcher Tag ist. Es kommt zu einem sehr höflichen Stau."}},
+    {"label":"Ein Parkhaus am Rand, Radwege in der Mitte","reply":"Teuer, aber plötzlich haben alle einen Grund weniger zu hupen.","approval":3,"ind":{"umwelt":4,"haushalt":-5}},
+    {"label":"Die Straße einfach breiter malen","chance":0.35,"reply":"Es sieht jetzt aus, als wäre Platz für alle. Erstaunlicherweise funktioniert es.","approval":4,"fame":3,"ind":{"umwelt":2},"fail":{"approval":-4,"fame":2,"ind":{"haushalt":-1},"reply":"Farbe ist keine Fläche. Der erste Bus bleibt stecken."}},
+    {"label":"Einen Sommer lang mit Blumenkübeln testen","reply":"Nach drei Wochen gießen die Ladenbesitzer die Kübel. Nach acht wollen sie sie behalten.","approval":2,"ind":{"umwelt":3,"haushalt":-1}},
+    {"label":"Mit dem Lastenrad zur Sitzung kommen","chance":0.6,"reply":"Vorne liegen Brötchen für alle. Die Mehrheit ist dir sicher.","lean":[-0.1,0.3],"approval":3,"fame":2,"ind":{"umwelt":3},"fail":{"approval":-3,"fame":3,"reply":"Du parkst auf dem Radweg. Das Foto ist sehr scharf."}}
    ]
   },
   {
@@ -411,7 +419,11 @@
     {"label":"Strenge Mietbremse","lean":[-0.7,0.3],"approval":6,"ind":{"soziales":6,"wirtschaft":-4},"policy":{"rentFactor":0.92,"buildFactor":1.03},"reply":"Die Mietbremse gilt. Mieter jubeln, Neubauprojekte stocken.","law":"Mietbremse"},
     {"label":"Bauoffensive statt Bremse","lean":[0.5,0],"approval":2,"ind":{"wirtschaft":4,"haushalt":-3,"umwelt":-2},"policy":{"buildFactor":0.94,"rentFactor":0.97},"reply":"Neue Baugebiete werden ausgewiesen. In ein paar Jahren soll es entspannter werden.","law":"Bauoffensive","follow":{"issue":"baustelle","inYears":3}},
     {"label":"Nichts tun","lean":[0.7,0],"approval":-5,"ind":{"soziales":-4},"reply":"Du hältst dich raus. Die Initiative sammelt jetzt Unterschriften gegen dich."},
-    {"label":"Selbst eine Woche lang eine Wohnung suchen","chance":0.6,"reply":"Bei der 41. Besichtigung erkennt dich jemand. Danach sitzen beide Seiten am Tisch, und du weißt, wovon du redest.","lean":[-0.2,0.1],"approval":4,"fame":2,"ind":{"soziales":2},"fail":{"approval":-5,"fame":2,"reply":"Du bekommst die Wohnung. Vor einer Familie mit drei Kindern."}}
+    {"label":"Selbst eine Woche lang eine Wohnung suchen","chance":0.6,"reply":"Bei der 41. Besichtigung erkennt dich jemand. Danach sitzen beide Seiten am Tisch, und du weißt, wovon du redest.","lean":[-0.2,0.1],"approval":4,"fame":2,"ind":{"soziales":2},"fail":{"approval":-5,"fame":2,"reply":"Du bekommst die Wohnung. Vor einer Familie mit drei Kindern."}},
+    {"label":"Leerstand besteuern","reply":"Plötzlich gehen in 400 dunklen Wohnungen die Lichter an.","lean":[-0.4,0],"approval":4,"ind":{"soziales":4,"wirtschaft":-1},"policy":{"rentFactor":0.97}},
+    {"label":"Ein öffentliches Wohnhaus bauen, mit deinem Namen dran","reply":"80 Wohnungen. Der Name bröckelt schon. Die Wohnungen halten.","lean":[-0.3,0],"approval":3,"fame":2,"ind":{"soziales":4,"haushalt":-5}},
+    {"label":"Vermieter und Mieter für einen Tag tauschen lassen","chance":0.5,"reply":"Am Abend ist überall das Treppenlicht repariert.","approval":4,"fame":4,"ind":{"soziales":3},"fail":{"approval":-2,"fame":4,"reply":"Die Mieter wollen nicht mehr zurück. Es gibt dort eine Sauna."}},
+    {"label":"Einen Mietspiegel veröffentlichen, Straße für Straße","reply":"Zum ersten Mal sieht jeder, was der Nachbar zahlt. Es wird sehr viel telefoniert.","approval":3,"ind":{"soziales":2,"haushalt":-1}}
    ]
   },
   {
@@ -426,7 +438,11 @@
     {"label":"Nachzahlen","approval":-2,"ind":{"haushalt":-8,"wirtschaft":3},"policy":{"buildFactor":0.97},"reply":"Die Häuser werden fertig, das Budget nicht."},
     {"label":"Projekt halbieren","approval":-3,"ind":{"haushalt":-2},"reply":"Nur die Hälfte wird gebaut. Viele Wartende gehen leer aus."},
     {"label":"Vor Gericht gehen","chance":0.45,"approval":2,"ind":{"haushalt":2},"reply":"Das Gericht gibt der Stadt recht. Die Firmen müssen zum alten Preis bauen.","fail":{"approval":-5,"ind":{"haushalt":-6},"reply":"Verloren. Jetzt kommen noch die Anwaltskosten dazu."}},
-    {"label":"Die Bauleitung um 6 Uhr mit Klappstuhl erwarten","chance":0.5,"reply":"Du sitzt vier Wochen lang jeden Morgen da. Ab Woche zwei wird wirklich gebaut.","approval":4,"ind":{"haushalt":-3},"fail":{"approval":-2,"ind":{"haushalt":-6},"reply":"Man baut dich versehentlich ein. Das Fundament muss noch mal auf."}}
+    {"label":"Die Bauleitung um 6 Uhr mit Klappstuhl erwarten","chance":0.5,"reply":"Du sitzt vier Wochen lang jeden Morgen da. Ab Woche zwei wird wirklich gebaut.","approval":4,"ind":{"haushalt":-3},"fail":{"approval":-2,"ind":{"haushalt":-6},"reply":"Man baut dich versehentlich ein. Das Fundament muss noch mal auf."}},
+    {"label":"Neu ausschreiben, nur zum Festpreis","chance":0.55,"reply":"Zwei Firmen halten sich wirklich daran. Fachleute reisen an, um sie zu sehen.","approval":3,"ind":{"haushalt":-3},"fail":{"approval":-3,"ind":{"haushalt":-2,"wirtschaft":-1},"reply":"Es bewirbt sich niemand. Eine Firma schickt eine Postkarte mit einem Smiley."}},
+    {"label":"Die goldenen Wasserhähne streichen","reply":"Wer hatte die eigentlich bestellt? Vier Leute im Raum schauen auf ihre Schuhe.","approval":2,"ind":{"haushalt":-3}},
+    {"label":"Die Baustelle als Abenteuerspielplatz öffnen","chance":0.4,"reply":"Die Familien stehen Schlange. Der Kran ist bis Herbst ausgebucht.","approval":4,"fame":3,"ind":{"haushalt":-1},"fail":{"approval":-4,"fame":2,"ind":{"haushalt":-4},"reply":"Ein Kind findet die Kostenaufstellung und malt sie für die Presse nach."}},
+    {"label":"Jeden Nachtrag laut begründen lassen","reply":"Bei „Sonstiges“ wird die Stimme des Bauleiters sehr leise.","approval":1,"ind":{"haushalt":-4}}
    ]
   },
   {
@@ -441,7 +457,11 @@
     {"label":"Grundsteuer erhöhen","lean":[-0.3,0],"approval":-5,"ind":{"haushalt":9},"policy":{"propertyTaxFactor":1.15},"reply":"Die Grundsteuer steigt. Hausbesitzer und Mieter zahlen mehr, die Kasse erholt sich.","law":"Höhere Grundsteuer"},
     {"label":"Sparen bei der Verwaltung","lean":[0.5,0],"approval":1,"ind":{"haushalt":4,"soziales":-2},"reply":"Die Ämter haben kürzere Öffnungszeiten. Die Wartezeiten werden länger."},
     {"label":"Grundsteuer senken","lean":[0.7,-0.1],"approval":4,"ind":{"haushalt":-6,"wirtschaft":2},"policy":{"propertyTaxFactor":0.9},"reply":"Die Grundsteuer sinkt. Beliebt, aber das Loch wird größer.","law":"Niedrigere Grundsteuer"},
-    {"label":"Den Rathauskeller auf dem Flohmarkt verkaufen","chance":0.55,"reply":"Vierzig Aktenschränke, elf Ritterhelme und ein Ölgemälde, das doch echt war.","approval":4,"fame":2,"ind":{"haushalt":5},"fail":{"approval":-3,"ind":{"haushalt":1},"reply":"Du verkaufst aus Versehen den Stadtschlüssel. Für vier Euro."}}
+    {"label":"Den Rathauskeller auf dem Flohmarkt verkaufen","chance":0.55,"reply":"Vierzig Aktenschränke, elf Ritterhelme und ein Ölgemälde, das doch echt war.","approval":4,"fame":2,"ind":{"haushalt":5},"fail":{"approval":-3,"ind":{"haushalt":1},"reply":"Du verkaufst aus Versehen den Stadtschlüssel. Für vier Euro."}},
+    {"label":"Eine Steuer auf Zweitwohnungen","reply":"Viele Zweitwohnungen sind über Nacht Erstwohnungen. Auch das hilft.","lean":[-0.4,0],"approval":2,"ind":{"haushalt":5,"wirtschaft":-1}},
+    {"label":"Blitzer aufstellen. Sehr viele.","reply":"Die Kasse klingelt. Der allererste Blitz erwischt dich.","lean":[0,-0.2],"approval":-4,"ind":{"haushalt":6,"sicherheit":2}},
+    {"label":"Ein Rathausfest mit Tombola","chance":0.5,"reply":"Hauptgewinn: ein Tag als Kämmerer. Die Gewinnerin findet zwei Millionen.","approval":4,"fame":3,"ind":{"haushalt":4},"fail":{"approval":-2,"ind":{"haushalt":-1},"reply":"Der Hauptgewinn geht an den Kämmerer."}},
+    {"label":"Den Leuten selbst den Rotstift geben","chance":0.6,"reply":"Sie streichen den Empfang mit Lachs. Niemand vermisst ihn. Außer dir.","approval":5,"ind":{"haushalt":5,"soziales":-1},"fail":{"approval":-3,"ind":{"haushalt":1},"reply":"Alle streichen die Straße der anderen."}}
    ]
   },
   {
@@ -455,7 +475,11 @@
     {"label":"Riesig, mit Feuerwerk","approval":5,"fame":3,"ind":{"haushalt":-4,"umwelt":-1},"stats":{"happiness":3},"reply":"Ein Fest, von dem die ganze Region spricht. Du hältst die Eröffnungsrede."},
     {"label":"Bescheiden","approval":1,"ind":{"haushalt":-1},"reply":"Ein nettes Fest mit Blasmusik und Bratwurst."},
     {"label":"Absagen, kein Geld","lean":[0.4,0],"approval":-4,"ind":{"haushalt":2},"reply":"Die Absage kommt schlecht an. Ein Spaßvogel plakatiert dein Foto als „Festverhinderer“."},
-    {"label":"Alle bringen etwas mit","chance":0.65,"reply":"Achthundert Nudelsalate. Aber auch achthundert Gespräche.","approval":5,"ind":{"soziales":2},"stats":{"happiness":3},"fail":{"approval":-2,"fame":2,"reply":"Alle verlassen sich aufeinander. Es gibt einen einzigen Nudelsalat, von 1974."}}
+    {"label":"Alle bringen etwas mit","chance":0.65,"reply":"Achthundert Nudelsalate. Aber auch achthundert Gespräche.","approval":5,"ind":{"soziales":2},"stats":{"happiness":3},"fail":{"approval":-2,"fame":2,"reply":"Alle verlassen sich aufeinander. Es gibt einen einzigen Nudelsalat, von 1974."}},
+    {"label":"Ein Umzug mit allen Vereinen","reply":"214 Vereine, vom Kanarienzüchter bis zum Kanu-Klub. Du winkst drei Stunden.","approval":4,"fame":1,"ind":{"haushalt":-2,"soziales":2}},
+    {"label":"Selbst auf der Bühne singen","chance":0.45,"reply":"Nicht schön, aber laut. {stadt} singt mit.","approval":5,"fame":5,"ind":{"haushalt":-1},"stats":{"happiness":4},"fail":{"approval":-2,"fame":3,"ind":{"haushalt":-1},"reply":"Nach der ersten Strophe setzt zum Glück der Regen ein."}},
+    {"label":"Einen Sponsor suchen","reply":"„Stadtfest, präsentiert von Wurst Krause“. Immerhin gibt es Wurst.","lean":[0.3,0],"approval":2,"ind":{"wirtschaft":1}},
+    {"label":"Den längsten Kuchen der Welt backen lassen","chance":0.5,"reply":"Rekord! 1,4 Kilometer Streuselkuchen. Er reicht bis zum Ortsschild.","approval":5,"fame":5,"ind":{"haushalt":-3},"fail":{"approval":-2,"fame":4,"ind":{"haushalt":-3},"reply":"Nachts kommen die Wildschweine. Alle."}}
    ]
   },
   {
@@ -469,7 +493,11 @@
     {"label":"Mehr Polizei und Kameras","lean":[0.2,-0.6],"approval":4,"ind":{"sicherheit":7,"haushalt":-3},"policy":{"policeFactor":1.12},"reply":"Mehr Streifen, mehr Kameras. Die Zahl der Überfälle sinkt.","law":"Sicherheitspaket"},
     {"label":"Sozialarbeit und Licht","lean":[-0.5,0.5],"approval":1,"ind":{"soziales":5,"sicherheit":3,"haushalt":-2},"reply":"Streetworker und bessere Beleuchtung. Langsam wird es ruhiger."},
     {"label":"Abwarten","approval":-4,"ind":{"sicherheit":-3},"reply":"Die Lokalzeitung titelt: „Wo ist eigentlich die Politik?“"},
-    {"label":"Nachts selbst dort Tee ausschenken","chance":0.6,"reply":"Nach zwei Wochen kennen sich dort alle beim Namen. Wer sich kennt, überfällt sich seltener.","lean":[-0.2,0.2],"approval":4,"fame":2,"ind":{"sicherheit":2,"soziales":2},"fail":{"approval":-2,"fame":2,"ind":{"sicherheit":-1},"reply":"Man klaut dir den Samowar. Und das Mikrofon der Presse gleich mit."}}
+    {"label":"Nachts selbst dort Tee ausschenken","chance":0.6,"reply":"Nach zwei Wochen kennen sich dort alle beim Namen. Wer sich kennt, überfällt sich seltener.","lean":[-0.2,0.2],"approval":4,"fame":2,"ind":{"sicherheit":2,"soziales":2},"fail":{"approval":-2,"fame":2,"ind":{"sicherheit":-1},"reply":"Man klaut dir den Samowar. Und das Mikrofon der Presse gleich mit."}},
+    {"label":"Die leeren Läden an Künstler vergeben","reply":"Aus dem Wettbüro wird ein Puppentheater. Nachts traut sich jetzt fast jeder hin.","lean":[-0.2,0.5],"approval":2,"ind":{"sicherheit":2,"soziales":2,"haushalt":-1}},
+    {"label":"Klassische Musik aus den Lautsprechern","chance":0.5,"reply":"Es wird ruhiger. Zwei Taschendiebe kaufen sich ein Konzert-Abo.","approval":3,"fame":2,"ind":{"sicherheit":3},"fail":{"approval":-2,"fame":2,"reply":"Jetzt wird im Takt geklaut."}},
+    {"label":"Eine Nachbarschaftswache mit Warnwesten und Thermoskannen","chance":0.6,"reply":"Im Schnitt 71 Jahre alt, und niemand kommt an ihnen vorbei.","approval":4,"ind":{"sicherheit":3,"soziales":1},"fail":{"approval":-1,"ind":{"sicherheit":1,"haushalt":-1},"reply":"Sie melden alles. Auch Tauben."}},
+    {"label":"Eine Wache direkt am Gleis eröffnen","reply":"Rund um die Uhr besetzt. Auch die Kaffeemaschine ist neu.","lean":[0.1,-0.3],"approval":4,"ind":{"sicherheit":5,"haushalt":-5},"policy":{"policeFactor":1.06}}
    ]
   },
   {
@@ -483,7 +511,11 @@
     {"label":"Ansiedeln, mit Auflagen","lean":[0.4,0],"approval":4,"ind":{"wirtschaft":9,"umwelt":-6,"haushalt":4},"reply":"Das Werk kommt. Die Gewerbesteuer sprudelt, der Naturschutzbund klagt.","law":"Werksansiedlung"},
     {"label":"Ablehnen","lean":[-0.2,0.6],"approval":-3,"ind":{"umwelt":3,"wirtschaft":-3},"reply":"Der Konzern baut im Nachbarort. Die Vögel bleiben."},
     {"label":"Anderen Standort anbieten","chance":0.55,"approval":5,"ind":{"wirtschaft":7,"umwelt":-1},"reply":"Der Konzern nimmt die alte Industriebrache. Alle sind zufrieden.","fail":{"approval":-2,"ind":{"wirtschaft":-2},"reply":"Der Konzern winkt ab und geht ganz woanders hin."}},
-    {"label":"Die Vögel zuerst zählen lassen","chance":0.5,"reply":"Es sind elf, und sie brüten alle an einer Ecke. Das Werk rückt 200 Meter weiter und trägt jetzt einen Vogel im Logo.","approval":5,"ind":{"wirtschaft":6,"umwelt":-1},"fail":{"approval":-1,"ind":{"umwelt":2,"wirtschaft":-3},"reply":"Es sind elftausend."}}
+    {"label":"Die Vögel zuerst zählen lassen","chance":0.5,"reply":"Es sind elf, und sie brüten alle an einer Ecke. Das Werk rückt 200 Meter weiter und trägt jetzt einen Vogel im Logo.","approval":5,"ind":{"wirtschaft":6,"umwelt":-1},"fail":{"approval":-1,"ind":{"umwelt":2,"wirtschaft":-3},"reply":"Es sind elftausend."}},
+    {"label":"Ein Dach voller Nistkästen vorschreiben","chance":0.6,"reply":"Die Vögel ziehen ein, bevor die Halle fertig ist. Sie zahlen keine Miete.","approval":5,"ind":{"wirtschaft":7,"umwelt":-2},"fail":{"approval":-1,"ind":{"wirtschaft":4,"umwelt":-4},"reply":"Die Vögel bevorzugen das Büro vom Vorstand."}},
+    {"label":"Die Steuern im Voraus verlangen","chance":0.45,"reply":"Der Konzern zahlt. Dein Kämmerer rahmt die Überweisung ein.","lean":[-0.2,0],"approval":3,"ind":{"haushalt":8,"wirtschaft":4,"umwelt":-5},"fail":{"approval":-3,"ind":{"wirtschaft":-3},"reply":"Der Konzern lacht. Dann legt er auf."}},
+    {"label":"Alle darüber abstimmen lassen","reply":"Knappe Mehrheit für das Werk. Alle fühlen sich als Sieger, auch die Vögel.","approval":3,"fame":1,"ind":{"wirtschaft":4,"umwelt":-3,"haushalt":-1}},
+    {"label":"Fragen, was da eigentlich hergestellt wird","chance":0.5,"reply":"Gartenzwerge. 2.000 Arbeitsplätze für Gartenzwerge. Alle sind sofort dafür.","approval":4,"fame":3,"ind":{"wirtschaft":6,"umwelt":-3},"fail":{"approval":-3,"fame":2,"ind":{"wirtschaft":-1},"reply":"„Das dürfen wir nicht sagen.“ Jetzt will es jeder wissen."}}
    ]
   },
   {
@@ -497,7 +529,11 @@
     {"label":"Kitas bauen, Gebühren frei","lean":[-0.5,0.3],"approval":6,"ind":{"soziales":7,"haushalt":-7},"reply":"Neue Kitas, keine Gebühren. Junge Familien lieben dich.","law":"Gebührenfreie Kita"},
     {"label":"Kitas bauen, Gebühren bleiben","approval":3,"ind":{"soziales":4,"haushalt":-3},"reply":"Mehr Plätze, gleiche Preise. Ein solider Schritt."},
     {"label":"Private Träger holen","lean":[0.6,0],"approval":0,"ind":{"soziales":2,"wirtschaft":1},"reply":"Private Kitas eröffnen. Gut für alle, die sie sich leisten können."},
-    {"label":"Das halbe Rathaus zur Kita machen","chance":0.6,"reply":"Sitzungen dauern seitdem genau so lange wie ein Mittagsschlaf. Niemand will zurück.","lean":[-0.2,0.2],"approval":5,"ind":{"soziales":4,"haushalt":-2},"fail":{"approval":1,"ind":{"soziales":2,"haushalt":-3},"reply":"Jemand hat den Haushaltsplan ausgemalt. Schön, aber nicht mehr lesbar."}}
+    {"label":"Das halbe Rathaus zur Kita machen","chance":0.6,"reply":"Sitzungen dauern seitdem genau so lange wie ein Mittagsschlaf. Niemand will zurück.","lean":[-0.2,0.2],"approval":5,"ind":{"soziales":4,"haushalt":-2},"fail":{"approval":1,"ind":{"soziales":2,"haushalt":-3},"reply":"Jemand hat den Haushaltsplan ausgemalt. Schön, aber nicht mehr lesbar."}},
+    {"label":"Großeltern zum Vorlesen einladen","reply":"Opa Heinz macht alle Stimmen, auch die der Raupe. Es gibt eine Warteliste für Opa Heinz.","approval":4,"ind":{"soziales":3,"haushalt":-1}},
+    {"label":"Firmen verpflichten, eigene Kitas zu öffnen","reply":"Im Konferenzraum B liegt jetzt eine Krabbeldecke. Die Sitzungen sind kürzer geworden.","lean":[-0.3,0.1],"approval":3,"ind":{"soziales":4,"wirtschaft":-2}},
+    {"label":"Das Personal endlich ordentlich bezahlen","reply":"Auf einmal bewerben sich Leute. Sogar ein Bankangestellter. Er kann sehr gut kneten.","lean":[-0.4,0.1],"approval":4,"ind":{"soziales":5,"haushalt":-5}},
+    {"label":"Eine Waldkita, ganz ohne Gebäude","chance":0.6,"reply":"Vierzig glückliche Kinder. Die Waschmaschinen der Eltern sehen das anders.","lean":[0,0.3],"approval":4,"ind":{"soziales":3,"umwelt":1,"haushalt":-1},"fail":{"approval":-3,"ind":{"soziales":1},"reply":"Im November fragt die Presse, wo eigentlich die Heizung ist."}}
    ]
   },
   {
@@ -512,7 +548,11 @@
     {"label":"Mitfinanzieren","approval":4,"fame":3,"ind":{"haushalt":-8,"wirtschaft":3},"reply":"Das Stadion wird gebaut. Bei der Eröffnung skandieren 40.000 Fans deinen Namen. Fast.","law":"Stadionneubau","follow":{"issue":"baustelle","inYears":2}},
     {"label":"Nur das Grundstück geben","approval":2,"ind":{"haushalt":-2,"wirtschaft":1},"reply":"Der Verein baut selbst, kleiner als geplant."},
     {"label":"Nein, die Stadt hat andere Sorgen","lean":[0.3,0],"approval":-3,"ind":{"haushalt":1},"reply":"Die Fankurve zeigt ein wenig schmeichelhaftes Banner über dich."},
-    {"label":"Ein Elfmeterschießen entscheidet","chance":0.45,"reply":"Du hältst zwei. Der Verein zahlt drei Viertel und bittet dich ums Trikot.","approval":5,"fame":5,"ind":{"haushalt":-3,"wirtschaft":2},"fail":{"approval":-1,"fame":4,"ind":{"haushalt":-7},"reply":"Du hältst keinen. Einer trifft dich am Ohr. Es gibt eine Zeitlupe."}}
+    {"label":"Ein Elfmeterschießen entscheidet","chance":0.45,"reply":"Du hältst zwei. Der Verein zahlt drei Viertel und bittet dich ums Trikot.","approval":5,"fame":5,"ind":{"haushalt":-3,"wirtschaft":2},"fail":{"approval":-1,"fame":4,"ind":{"haushalt":-7},"reply":"Du hältst keinen. Einer trifft dich am Ohr. Es gibt eine Zeitlupe."}},
+    {"label":"Nur, wenn dort auch das Schulsportfest stattfindet","reply":"Der Rekord im Sackhüpfen fällt vor 8.000 Zuschauern.","approval":4,"ind":{"haushalt":-5,"soziales":2,"wirtschaft":2}},
+    {"label":"Die Fans Anteile kaufen lassen","chance":0.6,"reply":"9.000 Leute besitzen jetzt je einen Sitz. Manche bringen ihr eigenes Kissen mit.","approval":5,"fame":3,"ind":{"haushalt":-1,"wirtschaft":2},"fail":{"approval":-2,"ind":{"haushalt":-3},"reply":"Elf Anteile werden verkauft. Zehn davon an die Mutter vom Torwart."}},
+    {"label":"Erst den Aufstieg abwarten","chance":0.4,"reply":"Der Verein steigt auf, aus reinem Trotz.","approval":5,"fame":4,"ind":{"haushalt":-3,"wirtschaft":3},"fail":{"approval":-1,"ind":{"haushalt":1},"reply":"Der Verein steigt ab. Jetzt ist sogar das alte Stadion zu groß."}},
+    {"label":"Das alte Stadion mit Farbe und neuen Toiletten retten","reply":"Es gibt stehenden Applaus. Vor allem für die Toiletten.","approval":3,"ind":{"haushalt":-3}}
    ]
   },
   {
@@ -526,7 +566,11 @@
     {"label":"Ticket fürs halbe Geld","lean":[-0.5,0.4],"approval":6,"ind":{"umwelt":4,"soziales":3,"haushalt":-6},"reply":"Busse und Bahnen sind voll wie nie.","law":"Günstiges Nahverkehrsticket"},
     {"label":"Takt verdichten","approval":3,"ind":{"umwelt":3,"wirtschaft":2,"haushalt":-4},"reply":"Alle zehn Minuten eine Bahn. Pendler sind zufrieden."},
     {"label":"Linien streichen","lean":[0.6,0],"approval":-5,"ind":{"haushalt":5,"umwelt":-3},"reply":"Wer auf dem Land wohnt, steht jetzt öfter an der leeren Haltestelle."},
-    {"label":"Einen Monat nur noch Bus fahren","chance":0.6,"reply":"Du kommst zu allem zu spät und weißt danach genau, an welchen drei Kreuzungen es hakt.","approval":5,"fame":2,"ind":{"umwelt":2,"haushalt":-1},"fail":{"approval":-1,"fame":3,"reply":"Du schläfst ein und wachst in einem anderen Bundesland auf."}}
+    {"label":"Einen Monat nur noch Bus fahren","chance":0.6,"reply":"Du kommst zu allem zu spät und weißt danach genau, an welchen drei Kreuzungen es hakt.","approval":5,"fame":2,"ind":{"umwelt":2,"haushalt":-1},"fail":{"approval":-1,"fame":3,"reply":"Du schläfst ein und wachst in einem anderen Bundesland auf."}},
+    {"label":"Nachtbusse einführen","reply":"Der N7 bringt alle heim. Der Fahrer kennt inzwischen jede Liebesgeschichte in {stadt}.","approval":4,"ind":{"soziales":2,"umwelt":1,"haushalt":-3}},
+    {"label":"Eine Seilbahn über die Innenstadt","chance":0.45,"reply":"Touristen kommen, nur um zu schweben. Pendler auch.","approval":5,"fame":5,"ind":{"umwelt":3,"wirtschaft":3,"haushalt":-6},"fail":{"approval":-4,"fame":3,"ind":{"haushalt":-7},"reply":"Bei Wind hängt man drei Stunden über dem Finanzamt."}},
+    {"label":"Die Leute am Steuer besser bezahlen","reply":"Die Busse kommen pünktlich. Es war also nie die Straße.","lean":[-0.3,0],"approval":3,"ind":{"soziales":3,"haushalt":-4}},
+    {"label":"Dich für jede Verspätung persönlich entschuldigen","chance":0.5,"reply":"Am ersten Tag schreibst du 900 Karten. Am dreißigsten nur noch zwölf.","approval":5,"fame":2,"ind":{"haushalt":-1},"fail":{"approval":-3,"fame":2,"reply":"Deine Entschuldigungen kommen zu spät."}}
    ]
   },
   {
@@ -540,7 +584,11 @@
     {"label":"Unterkünfte und Integration","lean":[-0.2,0.7],"approval":-2,"ind":{"soziales":4,"haushalt":-4},"reply":"Sprachkurse, Wohnungen, Patenschaften. Viele packen mit an, manche sind wütend."},
     {"label":"Nur das Nötigste","lean":[0.2,-0.5],"approval":1,"ind":{"haushalt":-1,"soziales":-2},"reply":"Container am Stadtrand. Es funktioniert, irgendwie."},
     {"label":"Bürgerrat einberufen","approval":2,"fame":1,"ind":{"soziales":2,"haushalt":-2},"reply":"Am runden Tisch kühlen die Gemüter ab. Ein Kompromiss steht."},
-    {"label":"Zu einem großen gemeinsamen Essen einladen","chance":0.55,"reply":"Es wird erst leise, dann laut, dann getanzt. Am Ende melden sich 60 Patenfamilien.","lean":[-0.1,0.4],"approval":3,"ind":{"soziales":4,"haushalt":-1},"fail":{"approval":-2,"ind":{"soziales":1},"reply":"Die eine Hälfte sitzt links, die andere rechts. In der Mitte sitzt du mit sehr viel Suppe."}}
+    {"label":"Zu einem großen gemeinsamen Essen einladen","chance":0.55,"reply":"Es wird erst leise, dann laut, dann getanzt. Am Ende melden sich 60 Patenfamilien.","lean":[-0.1,0.4],"approval":3,"ind":{"soziales":4,"haushalt":-1},"fail":{"approval":-2,"ind":{"soziales":1},"reply":"Die eine Hälfte sitzt links, die andere rechts. In der Mitte sitzt du mit sehr viel Suppe."}},
+    {"label":"Sprachkurse und Arbeitserlaubnis ab dem ersten Tag","reply":"Nach einem Jahr hat die halbe Unterkunft Arbeit. Die Bäckerei an der Ecke ist wieder offen.","lean":[0.1,0.6],"approval":0,"ind":{"wirtschaft":3,"soziales":3,"haushalt":-3}},
+    {"label":"Familien suchen, die ein Zimmer frei haben","chance":0.6,"reply":"Es melden sich mehr, als irgendwer gedacht hätte.","lean":[-0.2,0.5],"approval":3,"ind":{"soziales":4},"fail":{"approval":-1,"ind":{"soziales":1,"haushalt":-1},"reply":"Es melden sich sieben. Eine davon bietet den Keller an."}},
+    {"label":"Lieber viele kleine Häuser als ein großes Lager","reply":"Mehr Orte, weniger Streit. Fast langweilig. Fast schön.","approval":2,"ind":{"haushalt":-3,"soziales":3}},
+    {"label":"In der Versammlung alle ausreden lassen, und wenn es bis zwei Uhr dauert","chance":0.65,"reply":"Um halb drei ist es sehr leise. Um drei räumen alle zusammen die Stühle weg.","approval":4,"ind":{"soziales":3},"fail":{"approval":-2,"fame":1,"reply":"Um zwei Uhr sind nur noch die Lautesten da."}}
    ]
   },
   {
@@ -554,7 +602,11 @@
     {"label":"Mehr Lehrkräfte, kleinere Klassen","lean":[-0.3,0.2],"approval":5,"ind":{"soziales":5,"haushalt":-7},"reply":"Tausende neue Stellen. In ein paar Jahren soll man den Unterschied sehen.","law":"Bildungsoffensive"},
     {"label":"Digitalisierung zuerst","lean":[0.3,0.3],"approval":2,"ind":{"wirtschaft":3,"haushalt":-4},"reply":"Tablets für alle. Das WLAN reicht nur für die Hälfte."},
     {"label":"Leistungstests verschärfen","lean":[0.3,-0.4],"approval":-2,"ind":{"soziales":-2},"reply":"Strengere Prüfungen. Eltern- und Schülervertreter sind auf den Barrikaden."},
-    {"label":"Eine Woche lang selbst Mathe unterrichten","check":"smarts","min":50,"reply":"Am Freitag verstehst du endlich, was fehlt: Kreide, Ruhe und Lehrkräfte. In dieser Reihenfolge schreibst du es ins Papier.","approval":5,"fame":3,"ind":{"soziales":3,"haushalt":-3},"fail":{"approval":-1,"fame":3,"ind":{"soziales":1},"reply":"Die 8b bringt dich am zweiten Tag zum Weinen. Sie entschuldigt sich schriftlich, mit Fehlern."}}
+    {"label":"Eine Woche lang selbst Mathe unterrichten","check":"smarts","min":50,"reply":"Am Freitag verstehst du endlich, was fehlt: Kreide, Ruhe und Lehrkräfte. In dieser Reihenfolge schreibst du es ins Papier.","approval":5,"fame":3,"ind":{"soziales":3,"haushalt":-3},"fail":{"approval":-1,"fame":3,"ind":{"soziales":1},"reply":"Die 8b bringt dich am zweiten Tag zum Weinen. Sie entschuldigt sich schriftlich, mit Fehlern."}},
+    {"label":"Den Unterricht eine Stunde später beginnen","reply":"Die Noten steigen. In der ersten Reihe sind jetzt beide Augen offen.","lean":[0,0.3],"approval":3,"ind":{"soziales":3}},
+    {"label":"Kochen und Steuererklärung als Schulfach","chance":0.65,"reply":"Die Neunte kocht Risotto und holt für ihren Lehrer eine Rückzahlung heraus.","approval":5,"fame":3,"ind":{"soziales":2,"wirtschaft":1,"haushalt":-2},"fail":{"approval":-2,"fame":2,"ind":{"haushalt":-2},"reply":"Es raucht. Nicht in der Küche, bei den Steuern."}},
+    {"label":"Quereinsteiger ins Lehrerzimmer holen","chance":0.55,"reply":"Die neue Physiklehrerin war Stuntfrau. Seitdem fehlt niemand mehr.","approval":4,"ind":{"soziales":3,"haushalt":-3},"fail":{"approval":-2,"ind":{"soziales":1,"haushalt":-3},"reply":"Der neue Sportlehrer war Stuntman. Die Turnhalle ist gesperrt."}},
+    {"label":"Zuerst die Schultoiletten sanieren","reply":"Kein Bildungskonzept hat je so viele Dankesbriefe bekommen.","approval":5,"ind":{"soziales":3,"haushalt":-4}}
    ]
   },
   {
@@ -568,7 +620,11 @@
     {"label":"Gebühren einführen","lean":[0.6,-0.1],"approval":-6,"ind":{"haushalt":6,"soziales":-4},"reply":"Die Gebühren kommen. Studierende besetzen den Hörsaal.","law":"Studiengebühren"},
     {"label":"Mehr Geld aus dem Haushalt","lean":[-0.4,0.2],"approval":3,"ind":{"haushalt":-6,"soziales":3},"reply":"Die Unis bekommen mehr Geld. Der Finanzminister seufzt."},
     {"label":"Kooperation mit der Wirtschaft","lean":[0.4,0],"approval":1,"ind":{"wirtschaft":3,"haushalt":-1},"reply":"Stiftungsprofessuren werden eingerichtet. Kritiker sprechen von Käuflichkeit."},
-    {"label":"Nur für alle, die nie erscheinen","chance":0.5,"reply":"Die Hörsäle sind plötzlich voll. Geld bringt es keins, aber zum ersten Mal hört jemand zu.","approval":3,"ind":{"soziales":2,"wirtschaft":1},"fail":{"approval":-2,"ind":{"haushalt":1},"reply":"Sie erscheinen alle nicht zur Anhörung."}}
+    {"label":"Nur für alle, die nie erscheinen","chance":0.5,"reply":"Die Hörsäle sind plötzlich voll. Geld bringt es keins, aber zum ersten Mal hört jemand zu.","approval":3,"ind":{"soziales":2,"wirtschaft":1},"fail":{"approval":-2,"ind":{"haushalt":1},"reply":"Sie erscheinen alle nicht zur Anhörung."}},
+    {"label":"Erst zahlen lassen, wenn man später gut verdient","reply":"Die Philosophen sind zufrieden. Sie rechnen nicht damit, je zahlen zu müssen.","lean":[0.3,0.1],"approval":0,"ind":{"haushalt":4,"soziales":-1}},
+    {"label":"Ehemalige um Spenden bitten, mit Fotos von damals","chance":0.6,"reply":"Viele zahlen, damit die Fotos NICHT gezeigt werden.","approval":2,"fame":2,"ind":{"haushalt":5,"soziales":2},"fail":{"approval":-2,"fame":4,"reply":"Auf Foto 31 ist der Rektor. Als Nixe."}},
+    {"label":"Wohnheime bauen statt über Gebühren reden","reply":"1.200 Zimmer, 1.200 Wasserkocher, eine Sicherung.","lean":[-0.3,0.2],"approval":4,"ind":{"soziales":4,"haushalt":-5}},
+    {"label":"Die Professoren ein Konzert geben lassen","chance":0.45,"reply":"Die Chemie am Schlagzeug, die Theologie am Bass. Dreimal ausverkauft.","approval":3,"fame":3,"ind":{"haushalt":3,"soziales":1},"fail":{"approval":-1,"ind":{"haushalt":-1},"reply":"Es wird ein Vortrag über Musik. Mit 90 Folien."}}
    ]
   },
   {
@@ -582,7 +638,11 @@
     {"label":"Neue Bauleitung, mehr Geld","chance":0.55,"approval":4,"fame":3,"ind":{"haushalt":-6,"wirtschaft":6},"reply":"Der Flughafen eröffnet tatsächlich! Du schneidest das Band durch.","fail":{"approval":-6,"ind":{"haushalt":-8},"reply":"Wieder verschoben. Satiresendungen haben ein neues Lieblingsthema."}},
     {"label":"Projekt einfrieren","lean":[0.3,0.2],"approval":-2,"ind":{"haushalt":3,"wirtschaft":-3},"reply":"Das Projekt ruht. Eine Bauruine mehr."},
     {"label":"Untersuchungsausschuss","approval":2,"fame":2,"partyRank":-2,"reply":"Der Ausschuss findet viel Schlamperei. Auch in deiner Partei."},
-    {"label":"Ihn als größte Rollschuhbahn des Landes eröffnen","chance":0.5,"reply":"Drei Monate lang rollen Familien durch Terminal zwei. Der Brandschutz ist dabei irgendwie auch fertig geworden.","approval":5,"fame":5,"ind":{"haushalt":-1,"wirtschaft":2},"fail":{"approval":-4,"fame":3,"ind":{"haushalt":-3},"reply":"Es stellt sich heraus: Der Boden ist nicht gerade."}}
+    {"label":"Ihn als größte Rollschuhbahn des Landes eröffnen","chance":0.5,"reply":"Drei Monate lang rollen Familien durch Terminal zwei. Der Brandschutz ist dabei irgendwie auch fertig geworden.","approval":5,"fame":5,"ind":{"haushalt":-1,"wirtschaft":2},"fail":{"approval":-4,"fame":3,"ind":{"haushalt":-3},"reply":"Es stellt sich heraus: Der Boden ist nicht gerade."}},
+    {"label":"Ein ehrliches Datum nennen: in sechs Jahren","reply":"Kurz ist alles still. Dann glaubt man dir. Zum ersten Mal seit Jahren.","approval":1,"fame":2,"ind":{"haushalt":-3}},
+    {"label":"Führungen durch die Baustelle verkaufen","chance":0.6,"reply":"„Kabel, die nirgendwohin führen“ ist Monate im Voraus ausgebucht.","approval":3,"fame":4,"ind":{"haushalt":2,"wirtschaft":1},"fail":{"approval":-4,"fame":3,"ind":{"haushalt":-2},"reply":"Eine Gruppe ist seit Dienstag verschollen. Terminal C."}},
+    {"label":"Der Bauleitung Feldbetten hinstellen","chance":0.45,"reply":"Nach sieben Monaten: Eröffnung. Nach acht wollen sie nicht mehr ausziehen.","approval":5,"fame":3,"ind":{"haushalt":-5,"wirtschaft":6},"fail":{"approval":-4,"ind":{"haushalt":-5},"reply":"Sie bauen zuerst die Betten um. Auch die werden nicht fertig."}},
+    {"label":"Wohnungen daraus machen","reply":"Wohnen am Gate. Der Flur von B12 ist sehr, sehr lang.","lean":[-0.2,0.2],"approval":2,"ind":{"soziales":5,"haushalt":-4,"wirtschaft":-3}}
    ]
   },
   {
@@ -596,7 +656,11 @@
     {"label":"Abstandsregeln lockern","lean":[-0.1,0.6],"approval":-2,"ind":{"umwelt":8,"wirtschaft":2},"reply":"Überall entstehen Windparks. Bürgerinitiativen gründen sich im Wochentakt.","law":"Windkraftgesetz"},
     {"label":"Bürger finanziell beteiligen","approval":3,"ind":{"umwelt":5,"haushalt":-2},"reply":"Wer ein Windrad in Sichtweite hat, bekommt Geld. Plötzlich sind viele dafür."},
     {"label":"Lieber Gaskraftwerke","lean":[0.4,-0.3],"approval":1,"ind":{"umwelt":-6,"wirtschaft":3},"reply":"Neue Gaskraftwerke. Der Strom fließt, die Klimabilanz leidet."},
-    {"label":"Die Räder von Kindern bemalen lassen","chance":0.6,"reply":"Eines ist jetzt eine Giraffe. Die Dörfer streiten sich, wer sie bekommt.","lean":[0,0.3],"approval":4,"ind":{"umwelt":4,"haushalt":-1},"fail":{"approval":-3,"fame":3,"ind":{"umwelt":2},"reply":"Bei Sturm wird aus der Giraffe etwas, das man Kindern nicht erklären möchte."}}
+    {"label":"Die Räder von Kindern bemalen lassen","chance":0.6,"reply":"Eines ist jetzt eine Giraffe. Die Dörfer streiten sich, wer sie bekommt.","lean":[0,0.3],"approval":4,"ind":{"umwelt":4,"haushalt":-1},"fail":{"approval":-3,"fame":3,"ind":{"umwelt":2},"reply":"Bei Sturm wird aus der Giraffe etwas, das man Kindern nicht erklären möchte."}},
+    {"label":"Das erste Windrad neben dein eigenes Haus stellen","chance":0.65,"reply":"Danach gibt es erstaunlich wenige Gegenargumente.","lean":[0,0.3],"approval":5,"fame":3,"ind":{"umwelt":5},"fail":{"approval":-2,"fame":3,"ind":{"umwelt":1},"reply":"Dein eigener Nachbar klagt. Er gewinnt. Er winkt."}},
+    {"label":"Solar auf jedes Behördendach","reply":"Das Finanzamt erzeugt jetzt mehr Energie, als es verbraucht. Manche nennen es ein Wunder.","approval":3,"ind":{"umwelt":5,"haushalt":-4}},
+    {"label":"Dem Ort mit den meisten Windrädern ein Freibad schenken","chance":0.6,"reply":"Plötzlich zählen die Dörfer gegenseitig nach.","approval":4,"fame":2,"ind":{"umwelt":7,"haushalt":-4},"fail":{"approval":-2,"ind":{"umwelt":1,"haushalt":-3},"reply":"Drei Dörfer stellen Attrappen auf. Eine davon ist sehr überzeugend."}},
+    {"label":"Alles lassen, wie es ist, und leiser reden","reply":"Der Streit legt sich. Der Wind weht weiter, ganz umsonst.","approval":-1,"ind":{"umwelt":-3}}
    ]
   },
   {
@@ -611,7 +675,11 @@
     {"label":"Steuern für alle senken","lean":[0.8,0],"approval":6,"ind":{"haushalt":-9,"wirtschaft":5},"policy":{"taxFactor":0.95},"reply":"Alle haben mehr Netto. Der Haushalt hat weniger von allem.","law":"Steuersenkung"},
     {"label":"Reiche stärker besteuern","lean":[-0.8,0.2],"approval":3,"ind":{"haushalt":7,"soziales":4,"wirtschaft":-3},"policy":{"taxFactor":1.03},"reply":"Höhere Steuern für Spitzenverdiener. Ein paar Unternehmer drohen mit Wegzug.","law":"Reichensteuer"},
     {"label":"Vereinfachen, aufkommensneutral","lean":[0.2,0.1],"approval":2,"fame":2,"ind":{"wirtschaft":2},"reply":"Die Steuererklärung passt jetzt auf einen Bierdeckel. Fast."},
-    {"label":"Die Steuererklärung muss auf eine Postkarte passen","check":"smarts","min":60,"reply":"Vorne das Meer, hinten vier Zahlen. Das ganze Land weint vor Rührung.","lean":[0.1,0.2],"approval":6,"fame":4,"ind":{"wirtschaft":2,"haushalt":-2},"fail":{"approval":-3,"fame":2,"ind":{"haushalt":-2},"reply":"Die Ausfüllhilfe zur Postkarte hat 900 Seiten."}}
+    {"label":"Die Steuererklärung muss auf eine Postkarte passen","check":"smarts","min":60,"reply":"Vorne das Meer, hinten vier Zahlen. Das ganze Land weint vor Rührung.","lean":[0.1,0.2],"approval":6,"fame":4,"ind":{"wirtschaft":2,"haushalt":-2},"fail":{"approval":-3,"fame":2,"ind":{"haushalt":-2},"reply":"Die Ausfüllhilfe zur Postkarte hat 900 Seiten."}},
+    {"label":"Eine Steuer auf Privatjets und Jachten","reply":"Im Jachthafen liegen plötzlich lauter „Fischerboote“.","lean":[-0.5,0.2],"approval":5,"ind":{"haushalt":3,"wirtschaft":-1}},
+    {"label":"Arbeit entlasten, große Erbschaften belasten","reply":"Die Mitte jubelt leise. Drei Familien jubeln gar nicht.","lean":[-0.5,0.1],"approval":4,"ind":{"soziales":3,"wirtschaft":1,"haushalt":1},"policy":{"taxFactor":0.985}},
+    {"label":"Ein einziger Satz für alle","reply":"Einfach ist es. Ob es gerecht ist, diskutiert das Land jetzt beim Abendessen.","lean":[0.7,0],"approval":-1,"fame":2,"ind":{"wirtschaft":5,"soziales":-4,"haushalt":-3}},
+    {"label":"Live im Fernsehen gegen eine Steuerberaterin antreten","check":"smarts","min":60,"reply":"Du findest die Lücke vor ihr. Am nächsten Tag ist sie geschlossen.","approval":5,"fame":5,"ind":{"haushalt":4},"fail":{"approval":-3,"fame":4,"ind":{"haushalt":1},"reply":"Sie spart dem Staat in vier Minuten eine Million. Du hast noch nicht umgeblättert."}}
    ]
   },
   {
@@ -626,7 +694,11 @@
     {"label":"Rentenalter anheben","lean":[0.5,0],"approval":-8,"ind":{"haushalt":8},"reply":"Länger arbeiten. Die Gewerkschaften rufen zum Generalstreik.","law":"Rente mit 69"},
     {"label":"Beiträge erhöhen","lean":[-0.3,0],"approval":-3,"ind":{"haushalt":4,"wirtschaft":-2},"policy":{"taxFactor":1.02},"reply":"Die Beiträge steigen. Weniger Netto, aber die Rente ist sicher. Vorerst."},
     {"label":"Aktienrente aufbauen","lean":[0.6,0.2],"approval":1,"ind":{"haushalt":-3,"wirtschaft":3},"reply":"Ein Staatsfonds investiert für die Rente. Ob das klappt, weiß man in 30 Jahren.","law":"Aktienrente"},
-    {"label":"Oma und Enkel ein Konzept schreiben lassen","chance":0.5,"reply":"Zwölf Seiten, ein Kuchenrezept und eine Formel, die tatsächlich aufgeht.","lean":[-0.1,0.1],"approval":4,"fame":2,"ind":{"haushalt":3,"soziales":2},"fail":{"approval":2,"ind":{"haushalt":-5},"reply":"Sie einigen sich darauf, dass alle früher aufhören. Auch die Enkel."}}
+    {"label":"Oma und Enkel ein Konzept schreiben lassen","chance":0.5,"reply":"Zwölf Seiten, ein Kuchenrezept und eine Formel, die tatsächlich aufgeht.","lean":[-0.1,0.1],"approval":4,"fame":2,"ind":{"haushalt":3,"soziales":2},"fail":{"approval":2,"ind":{"haushalt":-5},"reply":"Sie einigen sich darauf, dass alle früher aufhören. Auch die Enkel."}},
+    {"label":"Länger arbeiten nur freiwillig, dafür steuerfrei","reply":"Tischler Jansen, 74, ist wieder da. Er war nie richtig weg.","lean":[0.3,0.1],"approval":3,"ind":{"haushalt":2,"wirtschaft":2}},
+    {"label":"Alle einzahlen lassen, auch Abgeordnete","reply":"Das Volk applaudiert. Deine Fraktion klatscht mit einem Finger.","lean":[-0.4,0.1],"approval":7,"partyRank":-4,"ind":{"haushalt":4,"soziales":2}},
+    {"label":"Eine garantierte Mindestrente","reply":"Viele alte Menschen kaufen zum ersten Mal seit Jahren wieder Blumen.","lean":[-0.6,0.1],"approval":6,"ind":{"soziales":6,"haushalt":-7},"law":"Mindestrente"},
+    {"label":"Das Problem auf nach der Wahl verschieben","reply":"Deine Nachfolge wird dich nicht mögen. Das hat Tradition.","approval":1,"partyRank":2,"ind":{"haushalt":-3}}
    ]
   },
   {
@@ -641,7 +713,11 @@
     {"label":"Kräftig erhöhen","lean":[-0.7,0.1],"approval":6,"ind":{"soziales":6,"wirtschaft":-3},"reply":"Millionen bekommen mehr Lohn. Manche kleine Betriebe stöhnen.","law":"Höherer Mindestlohn"},
     {"label":"Moderat erhöhen","approval":2,"ind":{"soziales":2},"reply":"Ein Kompromiss. Niemand jubelt, niemand protestiert."},
     {"label":"Einfrieren","lean":[0.7,0],"approval":-5,"ind":{"wirtschaft":2,"soziales":-4},"reply":"Der Mindestlohn bleibt. Die Gewerkschaften nennen dich „kalt wie ein Kühlhaus“."},
-    {"label":"Einen Monat selbst davon leben","chance":0.6,"reply":"In Woche drei gibt es nur noch Nudeln. In Woche vier hast du eine Zahl, an der niemand mehr rüttelt.","lean":[-0.4,0],"approval":6,"fame":3,"ind":{"soziales":4,"wirtschaft":-1},"fail":{"approval":-6,"fame":4,"reply":"Am vierten Tag fotografiert man dich beim Austernessen. „Resteverwertung“, sagst du."}}
+    {"label":"Einen Monat selbst davon leben","chance":0.6,"reply":"In Woche drei gibt es nur noch Nudeln. In Woche vier hast du eine Zahl, an der niemand mehr rüttelt.","lean":[-0.4,0],"approval":6,"fame":3,"ind":{"soziales":4,"wirtschaft":-1},"fail":{"approval":-6,"fame":4,"reply":"Am vierten Tag fotografiert man dich beim Austernessen. „Resteverwertung“, sagst du."}},
+    {"label":"Jedes Jahr automatisch anpassen","reply":"Endlich ein Streit weniger pro Jahr. Die Talkshows suchen ein neues Thema.","lean":[-0.3,0],"approval":4,"ind":{"soziales":4,"wirtschaft":-1}},
+    {"label":"Die Chefs einen Tag an die Kasse setzen","chance":0.55,"reply":"Am Abend haben alle Rückenschmerzen. Und plötzlich eine Meinung.","approval":5,"fame":4,"ind":{"soziales":4,"wirtschaft":-1},"fail":{"approval":-2,"fame":4,"reply":"Die Schlange reicht bis zum Parkplatz. „Wo ist hier der Strichcode?“"}},
+    {"label":"Gewerkschaften und Betriebe gemeinsam entscheiden lassen","reply":"Nach elf Stunden und 40 belegten Broten gibt es eine Zahl.","approval":2,"ind":{"soziales":3,"wirtschaft":1}},
+    {"label":"Kleine Betriebe beim Umstellen unterstützen","reply":"Der Friseur an der Ecke stellt sogar jemanden ein.","lean":[-0.2,0],"approval":3,"ind":{"soziales":4,"haushalt":-4}}
    ]
   },
   {
@@ -656,7 +732,11 @@
     {"label":"Ehrgeiziges Klimagesetz","lean":[-0.2,0.7],"approval":1,"ind":{"umwelt":10,"wirtschaft":-4,"haushalt":-3},"reply":"Das Gesetz ist streng. Die Industrie klagt, die Jugend applaudiert.","law":"Klimaschutzgesetz"},
     {"label":"CO₂-Preis mit Klimageld","lean":[0.2,0.4],"approval":3,"ind":{"umwelt":6,"soziales":2},"reply":"Wer wenig CO₂ verbraucht, bekommt am Ende Geld zurück. Ein kluger Kompromiss.","law":"Klimageld"},
     {"label":"Ziele verschieben","lean":[0.4,-0.4],"approval":-2,"ind":{"umwelt":-6,"wirtschaft":2},"reply":"Die Ziele rutschen nach hinten. Das Verfassungsgericht schaut schon genau hin."},
-    {"label":"Dich freitags dazustellen und zuhören","chance":0.6,"reply":"Eine Elfjährige diktiert dir drei Sätze. Es sind die besten im ganzen Gesetz.","lean":[-0.1,0.5],"approval":4,"fame":3,"ind":{"umwelt":5,"wirtschaft":-1},"fail":{"approval":-3,"fame":3,"reply":"Man drückt dir ein Schild in die Hand. Dein eigener Name steht drauf, und kein Dankeschön."}}
+    {"label":"Dich freitags dazustellen und zuhören","chance":0.6,"reply":"Eine Elfjährige diktiert dir drei Sätze. Es sind die besten im ganzen Gesetz.","lean":[-0.1,0.5],"approval":4,"fame":3,"ind":{"umwelt":5,"wirtschaft":-1},"fail":{"approval":-3,"fame":3,"reply":"Man drückt dir ein Schild in die Hand. Dein eigener Name steht drauf, und kein Dankeschön."}},
+    {"label":"Häuser dämmen, kostenlos, Straße für Straße","reply":"Im Winter ist es warm, die Rechnung ist klein. Nur die Spatzen sind sauer.","lean":[-0.4,0.3],"approval":5,"ind":{"umwelt":6,"soziales":2,"haushalt":-8}},
+    {"label":"Kurze Flüge verbieten, auch deine","reply":"Zur nächsten Konferenz kommst du mit dem Nachtzug. Zerknittert, aber glaubwürdig.","lean":[-0.2,0.5],"approval":1,"fame":3,"ind":{"umwelt":5,"wirtschaft":-2}},
+    {"label":"Eine Million Bäume pflanzen","chance":0.6,"reply":"Den ersten pflanzt du selbst. Er heißt jetzt wie du und wächst schief.","approval":4,"fame":2,"ind":{"umwelt":5,"haushalt":-3},"fail":{"approval":-6,"fame":4,"ind":{"haushalt":-3},"reply":"Es sind eine Million Plastikbäume. Das stand klein im Angebot."}},
+    {"label":"Einen Rat aus Sechzehnjährigen einsetzen","chance":0.55,"reply":"Sie sind pünktlich, vorbereitet und gnadenlos. Das Gesetz steht nach drei Wochen.","lean":[-0.1,0.5],"approval":4,"fame":3,"ind":{"umwelt":7,"wirtschaft":-2},"fail":{"approval":-1,"fame":3,"ind":{"umwelt":2},"reply":"Erster Beschluss: Deine Rede war zu lang. Einstimmig."}}
    ]
   },
   {
@@ -671,7 +751,11 @@
     {"label":"Pflege besser bezahlen","lean":[-0.5,0.2],"approval":7,"ind":{"soziales":6,"haushalt":-7},"reply":"Pflegekräfte verdienen deutlich mehr. Einige kommen in den Beruf zurück.","law":"Pflegereform"},
     {"label":"Kliniken zusammenlegen","lean":[0.5,0],"approval":-4,"ind":{"haushalt":5,"soziales":-3},"reply":"Weniger, aber größere Kliniken. Auf dem Land wird der Weg weiter."},
     {"label":"Kommission einsetzen","approval":0,"fame":1,"reply":"Eine Kommission soll bis nächstes Jahr Vorschläge machen. Ein Klassiker."},
-    {"label":"Eine Nachtschicht auf Station mitmachen","chance":0.65,"reply":"Um vier Uhr früh weißt du, was fehlt. Um acht Uhr früh steht es im Entwurf, mit Kaffeeflecken.","lean":[-0.2,0.1],"approval":6,"fame":2,"ind":{"soziales":4,"haushalt":-3},"stats":{"health":-1},"fail":{"approval":-3,"fame":4,"stats":{"health":-2},"reply":"Du wirst nach zwanzig Minuten ohnmächtig und bekommst selbst ein Bett. Das letzte."}}
+    {"label":"Eine Nachtschicht auf Station mitmachen","chance":0.65,"reply":"Um vier Uhr früh weißt du, was fehlt. Um acht Uhr früh steht es im Entwurf, mit Kaffeeflecken.","lean":[-0.2,0.1],"approval":6,"fame":2,"ind":{"soziales":4,"haushalt":-3},"stats":{"health":-1},"fail":{"approval":-3,"fame":4,"stats":{"health":-2},"reply":"Du wirst nach zwanzig Minuten ohnmächtig und bekommst selbst ein Bett. Das letzte."}},
+    {"label":"Landärzte mit Haus und Garten locken","chance":0.65,"reply":"Vierzig Praxen öffnen wieder. Eine mit Esel im Wartezimmer.","approval":5,"ind":{"soziales":4,"haushalt":-4},"fail":{"approval":-1,"ind":{"soziales":1,"haushalt":-3},"reply":"Es melden sich drei Ärzte und 900 Gärtner."}},
+    {"label":"Den Papierkram halbieren","reply":"Eine Pflegerin hat plötzlich Zeit für ein Gespräch. Der Patient erzählt seit zwei Stunden.","lean":[0.1,0.1],"approval":4,"ind":{"soziales":3,"haushalt":1}},
+    {"label":"Vorsorge belohnen","reply":"Der Bonus ist klein, die Schlange bei der Zahnärztin ist lang.","approval":3,"ind":{"soziales":2,"haushalt":-1}},
+    {"label":"Das Krankenhausessen selbst probieren","chance":0.55,"reply":"Am nächsten Tag gibt es neue Köche. Überall.","approval":5,"fame":3,"ind":{"soziales":3,"haushalt":-3},"fail":{"approval":2,"fame":4,"stats":{"health":-2},"ind":{"haushalt":-1},"reply":"Danach bleibst du drei Tage dort. Im Bett."}}
    ]
   },
   {
@@ -686,7 +770,11 @@
     {"label":"Befugnisse ausweiten","lean":[0.3,-0.7],"approval":3,"ind":{"sicherheit":8,"soziales":-2},"policy":{"policeFactor":1.15},"reply":"Mehr Kameras, mehr Befugnisse. Datenschützer ziehen vor Gericht.","law":"Neues Polizeigesetz"},
     {"label":"Mehr Personal, gleiche Regeln","approval":3,"ind":{"sicherheit":5,"haushalt":-4},"policy":{"policeFactor":1.06},"reply":"Tausende neue Stellen bei der Polizei."},
     {"label":"Prävention stärken","lean":[-0.4,0.5],"approval":-1,"ind":{"soziales":4,"sicherheit":2},"reply":"Aussteigerprogramme und Jugendarbeit. Wirkt langsam, aber nachhaltig."},
-    {"label":"Die Kameras zuerst im Parlament testen","chance":0.5,"reply":"Nach einer Woche ist die Begeisterung deutlich kleiner und das Gesetz deutlich besser.","lean":[0,0.3],"approval":4,"fame":4,"ind":{"sicherheit":3},"fail":{"approval":-4,"fame":4,"partyRank":-3,"reply":"Man sieht vor allem, wer schläft. Du bist auch dabei."}}
+    {"label":"Die Kameras zuerst im Parlament testen","chance":0.5,"reply":"Nach einer Woche ist die Begeisterung deutlich kleiner und das Gesetz deutlich besser.","lean":[0,0.3],"approval":4,"fame":4,"ind":{"sicherheit":3},"fail":{"approval":-4,"fame":4,"partyRank":-3,"reply":"Man sieht vor allem, wer schläft. Du bist auch dabei."}},
+    {"label":"Das Gesetz auf zwei Jahre befristen","reply":"Beide Seiten knurren. In der Politik ist das das Geräusch eines Kompromisses.","lean":[0.1,-0.2],"approval":3,"ind":{"sicherheit":5,"soziales":-1}},
+    {"label":"Eine unabhängige Beschwerdestelle einrichten","reply":"Die erste Beschwerde betrifft den Drucker der Beschwerdestelle.","lean":[-0.2,0.5],"approval":2,"ind":{"sicherheit":2,"soziales":3,"haushalt":-2}},
+    {"label":"Zuerst mit den Angehörigen der Opfer reden","reply":"Danach schreibst du die Rede neu. Sie ist kürzer. Und ehrlicher.","approval":4,"ind":{"soziales":2,"sicherheit":2}},
+    {"label":"Gesichtserkennung an allen Bahnhöfen","chance":0.5,"reply":"Die Zahl der Überfälle sinkt. Die Zahl der Sonnenbrillen steigt.","lean":[0.2,-0.8],"approval":2,"ind":{"sicherheit":8,"haushalt":-3,"soziales":-2},"fail":{"approval":-6,"fame":4,"ind":{"haushalt":-4},"reply":"Das System meldet einen ganzen Wanderverein. Und zweimal dich."}}
    ]
   },
   {
@@ -701,7 +789,11 @@
     {"label":"Milliarden-Investitionspaket","lean":[-0.3,0],"approval":4,"ind":{"wirtschaft":6,"haushalt":-8},"reply":"Überall Baustellen. Erst wird es schlimmer, dann besser.","law":"Infrastrukturpaket"},
     {"label":"Maut für alle","lean":[0.3,0.1],"approval":-6,"ind":{"haushalt":6,"umwelt":2},"reply":"Die Maut kommt. Autofahrerverbände toben.","law":"Pkw-Maut"},
     {"label":"Private Investoren","chance":0.5,"lean":[0.7,0],"approval":1,"ind":{"wirtschaft":4},"reply":"Ein Fonds finanziert neue Strecken. Die Ticketpreise steigen ein bisschen.","fail":{"approval":-4,"ind":{"haushalt":-5},"reply":"Das Investorenmodell platzt. Am Ende zahlt doch der Staat, nur teurer."}},
-    {"label":"Jede Brücke bekommt eine Patin","chance":0.55,"reply":"Schulklassen, Kegelclubs und eine Heavy-Metal-Band melden Risse schneller als jede Behörde.","approval":4,"fame":2,"ind":{"wirtschaft":3,"haushalt":-2},"fail":{"approval":-3,"ind":{"haushalt":-3},"reply":"Ein Kegelclub hat seine Brücke eigenhändig „verstärkt“. Mit Kegeln."}}
+    {"label":"Jede Brücke bekommt eine Patin","chance":0.55,"reply":"Schulklassen, Kegelclubs und eine Heavy-Metal-Band melden Risse schneller als jede Behörde.","approval":4,"fame":2,"ind":{"wirtschaft":3,"haushalt":-2},"fail":{"approval":-3,"ind":{"haushalt":-3},"reply":"Ein Kegelclub hat seine Brücke eigenhändig „verstärkt“. Mit Kegeln."}},
+    {"label":"Die zehn schlimmsten Brücken zuerst","reply":"Nummer eins stand nur noch aus Gewohnheit. Jetzt steht sie wieder richtig.","approval":4,"ind":{"wirtschaft":4,"haushalt":-5}},
+    {"label":"Den Bahnchef jeden Tag Bahn fahren lassen","chance":0.6,"reply":"Nach zwei Wochen fahren die Züge pünktlich. Zumindest seine.","approval":6,"fame":3,"ind":{"wirtschaft":2,"umwelt":2},"fail":{"approval":1,"fame":3,"reply":"Er kündigt. Telefonisch. Aus einem Tunnel."}},
+    {"label":"Güter auf die Schiene verlagern","reply":"Auf der Autobahn hört man wieder Vögel. Einer hupt.","lean":[-0.2,0.3],"approval":2,"ind":{"umwelt":5,"haushalt":-5,"wirtschaft":1}},
+    {"label":"Die erste Brücke mit einem Volksfest eröffnen","chance":0.55,"reply":"40.000 Leute tanzen darauf. Damit ist bewiesen, dass sie hält.","approval":5,"fame":4,"ind":{"haushalt":-5,"wirtschaft":3},"fail":{"approval":0,"fame":3,"ind":{"haushalt":-5,"wirtschaft":2},"reply":"Die Schere klemmt. Das Band wird erst am Donnerstag durchgeschnitten."}}
    ]
   },
   {
@@ -716,7 +808,11 @@
     {"label":"Diplomatisch vermitteln","chance":0.4,"approval":3,"fame":6,"reply":"Deine Vermittlung bringt einen Waffenstillstand. Die Welt schaut auf dich.","fail":{"approval":0,"fame":2,"reply":"Die Gespräche scheitern. Immerhin hast du es versucht."}},
     {"label":"Hilfsgüter schicken","lean":[-0.2,0.4],"approval":2,"ind":{"haushalt":-2},"reply":"Flugzeuge mit Medikamenten und Zelten heben ab."},
     {"label":"Sich raushalten","lean":[0.1,-0.5],"approval":-1,"fame":-1,"reply":"Die Verbündeten sind verstimmt. Zuhause interessiert es kaum jemanden."},
-    {"label":"Beide Seiten zum Kartenspielen einsperren","chance":0.35,"reply":"Nach 19 Stunden kommt jemand heraus und fragt nach mehr Kaffee, für alle. Danach schweigen die Waffen.","approval":6,"fame":8,"fail":{"approval":-2,"fame":3,"reply":"Es gibt jetzt zwei Konflikte. Einer davon ist über Rommé."}}
+    {"label":"Beide Seiten zum Kartenspielen einsperren","chance":0.35,"reply":"Nach 19 Stunden kommt jemand heraus und fragt nach mehr Kaffee, für alle. Danach schweigen die Waffen.","approval":6,"fame":8,"fail":{"approval":-2,"fame":3,"reply":"Es gibt jetzt zwei Konflikte. Einer davon ist über Rommé."}},
+    {"label":"Eine Friedensmission mit klarem Enddatum","chance":0.55,"reply":"Sie kommen pünktlich zurück. Alle.","approval":4,"fame":5,"ind":{"haushalt":-4},"fail":{"approval":-5,"fame":3,"ind":{"haushalt":-6},"reply":"Das Enddatum wird verschoben. Dann noch einmal."}},
+    {"label":"Einen Sondergesandten schicken, der nie schläft","chance":0.5,"reply":"Nach 40 Stunden unterschreiben alle, nur damit er endlich geht.","approval":4,"fame":5,"fail":{"approval":-2,"fame":2,"reply":"Er schläft ein. Im falschen Zelt."}},
+    {"label":"Dort Krankenhäuser und Schulen aufbauen","reply":"Eine Schule trägt deinen Namen. Falsch geschrieben, aber herzlich.","lean":[-0.3,0.4],"approval":2,"fame":3,"ind":{"haushalt":-5}},
+    {"label":"Zuerst das eigene Parlament fragen","reply":"Die Debatte dauert neun Stunden. Es ist die beste seit Jahren.","approval":2,"fame":1,"partyRank":2}
    ]
   },
   {
@@ -731,7 +827,11 @@
     {"label":"Staatlicher Netzausbau","lean":[-0.3,0],"approval":4,"ind":{"wirtschaft":6,"haushalt":-6},"reply":"Glasfaser bis ins letzte Dorf. Endlich.","law":"Glasfaser für alle"},
     {"label":"Anbieter verpflichten","approval":3,"ind":{"wirtschaft":3},"reply":"Die Mobilfunkanbieter müssen nachrüsten. Sie tun es. Langsam."},
     {"label":"Dem Markt überlassen","lean":[0.7,0],"approval":-3,"ind":{"wirtschaft":-1},"reply":"Nichts passiert. Die Funklöcher bleiben."},
-    {"label":"Brieftauben als Übergangslösung vorschlagen","chance":0.45,"reply":"Eine Taube schlägt die Leitung um elf Minuten. Aus Scham bauen die Anbieter sofort aus.","approval":5,"fame":5,"ind":{"wirtschaft":3},"fail":{"approval":-3,"fame":3,"reply":"Die Taube bleibt im Nachbarland. Mit deinem Passwort."}}
+    {"label":"Brieftauben als Übergangslösung vorschlagen","chance":0.45,"reply":"Eine Taube schlägt die Leitung um elf Minuten. Aus Scham bauen die Anbieter sofort aus.","approval":5,"fame":5,"ind":{"wirtschaft":3},"fail":{"approval":-3,"fame":3,"reply":"Die Taube bleibt im Nachbarland. Mit deinem Passwort."}},
+    {"label":"Funkmasten als Palmen verkleiden","chance":0.55,"reply":"Alle finden sie hässlich. Alle haben Empfang.","approval":4,"fame":3,"ind":{"wirtschaft":4,"haushalt":-3},"fail":{"approval":-1,"fame":3,"ind":{"haushalt":-3,"wirtschaft":1},"reply":"Touristen fragen nach dem Strand."}},
+    {"label":"Die Dörfer graben, der Staat zahlt das Kabel","reply":"Unterdorf gräbt schneller als Oberdorf. Ums Internet geht es längst nicht mehr.","approval":5,"ind":{"wirtschaft":4,"haushalt":-3,"soziales":2}},
+    {"label":"Das Funkloch als Erholungsgebiet vermarkten","chance":0.35,"reply":"Ein Trend. Leute aus der Großstadt zahlen dafür, kein Netz zu haben.","approval":3,"fame":5,"ind":{"wirtschaft":2},"fail":{"approval":-5,"fame":3,"ind":{"wirtschaft":-2},"reply":"Die Beschwerden kommen per Brief. In Säcken."}},
+    {"label":"Kostenloses WLAN in jedem Bus","reply":"Manche fahren jetzt einfach im Kreis.","approval":3,"ind":{"wirtschaft":1,"soziales":2,"haushalt":-2}}
    ]
   },
   {
@@ -746,7 +846,11 @@
     {"label":"Mehr Richterstellen","approval":3,"ind":{"sicherheit":4,"haushalt":-4},"policy":{"policeFactor":1.05},"reply":"Neue Stellen, kürzere Verfahren.","law":"Justizoffensive"},
     {"label":"Strafen verschärfen","lean":[0.2,-0.6],"approval":2,"ind":{"sicherheit":3,"soziales":-2},"reply":"Härtere Strafen. Die Gefängnisse werden voll."},
     {"label":"Kleinkram entkriminalisieren","lean":[0.2,0.7],"approval":-1,"ind":{"sicherheit":1,"haushalt":2},"reply":"Schwarzfahren ist jetzt nur noch eine Ordnungswidrigkeit. Die Gerichte atmen auf."},
-    {"label":"Zwei Wochen lang auch nachts verhandeln","chance":0.55,"reply":"Um drei Uhr früh gestehen die Leute erstaunlich schnell. Der Stapel halbiert sich.","approval":4,"ind":{"sicherheit":4,"haushalt":-2},"fail":{"approval":-2,"fame":2,"ind":{"sicherheit":-1,"haushalt":-2},"reply":"Um drei Uhr früh gestehen die Leute alles. Auch die Richter."}}
+    {"label":"Zwei Wochen lang auch nachts verhandeln","chance":0.55,"reply":"Um drei Uhr früh gestehen die Leute erstaunlich schnell. Der Stapel halbiert sich.","approval":4,"ind":{"sicherheit":4,"haushalt":-2},"fail":{"approval":-2,"fame":2,"ind":{"sicherheit":-1,"haushalt":-2},"reply":"Um drei Uhr früh gestehen die Leute alles. Auch die Richter."}},
+    {"label":"Akten endlich digital führen","chance":0.6,"reply":"Der letzte Rollwagen kommt ins Museum. Verfahren dauern nur noch halb so lang.","approval":4,"ind":{"sicherheit":4,"haushalt":-3},"fail":{"approval":-4,"ind":{"haushalt":-4,"sicherheit":-1},"reply":"Das System stürzt ab. Mit allen Akten. Auch mit deiner."}},
+    {"label":"Mehr schlichten, weniger prozessieren","reply":"Der berühmte Heckenstreit endet nach elf Jahren. Mit Kaffee. An der Hecke.","lean":[0,0.3],"approval":2,"ind":{"soziales":3,"sicherheit":1,"haushalt":1}},
+    {"label":"Einen Tag der offenen Gerichtstür ausrufen","reply":"Alle dürfen mit dem Hammer hauen. Ein Richter wollte das schon immer.","approval":2,"fame":2,"ind":{"haushalt":-1}},
+    {"label":"Kleine Strafen durch gemeinnützige Arbeit ersetzen","reply":"Die Parks waren nie so sauber. Jemand hat sogar die Enten sortiert.","lean":[-0.2,0.4],"approval":2,"ind":{"sicherheit":2,"soziales":2}}
    ]
   },
   {
@@ -762,7 +866,11 @@
     {"label":"Harter Sparkurs","lean":[0.6,0],"approval":-7,"ind":{"haushalt":12,"soziales":-6,"wirtschaft":-2},"reply":"Überall wird gekürzt. Es tut weh, aber die Zahlen werden besser."},
     {"label":"Steuern erhöhen","lean":[-0.6,0],"approval":-5,"ind":{"haushalt":10,"wirtschaft":-3},"policy":{"taxFactor":1.02},"reply":"Höhere Steuern. Niemand freut sich, aber die Lücke schließt sich."},
     {"label":"Neue Schulden","lean":[-0.2,0],"approval":1,"ind":{"haushalt":-4,"wirtschaft":2},"reply":"Neue Kredite. Das Problem wird vertagt."},
-    {"label":"Den Haushalt im Fernsehen durchgehen, Zeile für Zeile","chance":0.5,"reply":"Neun Stunden, sechs Millionen Zuschauer. Bei „Zierbrunnen, beheizt“ ruft das ganze Land gleichzeitig „Streichen!“.","approval":3,"fame":5,"ind":{"haushalt":7,"soziales":-1},"fail":{"approval":-7,"fame":3,"ind":{"haushalt":3},"reply":"Bei Zeile 40 findet jemand dein eigenes Büro. „Teppich, mundgewebt.“"}}
+    {"label":"Den Haushalt im Fernsehen durchgehen, Zeile für Zeile","chance":0.5,"reply":"Neun Stunden, sechs Millionen Zuschauer. Bei „Zierbrunnen, beheizt“ ruft das ganze Land gleichzeitig „Streichen!“.","approval":3,"fame":5,"ind":{"haushalt":7,"soziales":-1},"fail":{"approval":-7,"fame":3,"ind":{"haushalt":3},"reply":"Bei Zeile 40 findet jemand dein eigenes Büro. „Teppich, mundgewebt.“"}},
+    {"label":"Dein eigenes Gehalt halbieren","reply":"Der Kasse hilft es kaum. Aber es hilft.","approval":5,"fame":3,"money":-8000,"ind":{"haushalt":2}},
+    {"label":"Doppelte Behörden zusammenlegen","chance":0.55,"reply":"Das Amt für Formulare und das Formularamt teilen sich jetzt einen Stempel.","lean":[0.4,0],"approval":3,"ind":{"haushalt":8,"soziales":-1},"fail":{"approval":-4,"ind":{"haushalt":-2},"reply":"Für die Zusammenlegung wird eine neue Behörde gegründet."}},
+    {"label":"Steuerhinterzieher jagen","chance":0.55,"reply":"Eine Taucherin findet drei Jachten, die angeblich gesunken waren.","lean":[-0.3,-0.1],"approval":6,"fame":3,"ind":{"haushalt":9,"wirtschaft":-1},"fail":{"approval":-3,"partyRank":-3,"ind":{"haushalt":2},"reply":"Ihr findet acht Verdächtige. Fünf haben für dich gespendet."}},
+    {"label":"Eine Sondermünze mit deinem Gesicht prägen","chance":0.4,"reply":"Sammler zahlen das Zehnfache. Du bist jetzt ein Zahlungsmittel.","approval":2,"fame":6,"ind":{"haushalt":5},"fail":{"approval":-4,"fame":3,"ind":{"haushalt":-1},"reply":"Niemand will sie. Nicht einmal als Wechselgeld."}}
    ]
   },
   {
@@ -777,7 +885,11 @@
     {"label":"Schulden tilgen","lean":[0.5,0],"approval":0,"ind":{"haushalt":8},"reply":"Vorbildlich. Nur bei der nächsten Wahl erinnert sich keiner daran."},
     {"label":"Entlastung für alle","lean":[0.3,0],"approval":6,"ind":{"haushalt":2},"policy":{"taxFactor":0.98},"reply":"Eine Steuerentlastung zum Jahresende. Sehr beliebt."},
     {"label":"In Schulen und Kliniken investieren","lean":[-0.4,0.2],"approval":4,"ind":{"soziales":6},"reply":"Neue Turnhallen, neue OP-Säle. Man sieht, wo das Geld hinfließt."},
-    {"label":"Jeder Haushalt bekommt ein Los","chance":0.55,"reply":"Hauptpreis: eine Woche lang mitregieren. Eine Bäckerin gewinnt und streicht vier unsinnige Formulare.","approval":5,"fame":3,"ind":{"wirtschaft":1,"haushalt":1},"fail":{"approval":-6,"fame":3,"reply":"Dein Schwager gewinnt. Er wohnt nicht einmal hier."}}
+    {"label":"Jeder Haushalt bekommt ein Los","chance":0.55,"reply":"Hauptpreis: eine Woche lang mitregieren. Eine Bäckerin gewinnt und streicht vier unsinnige Formulare.","approval":5,"fame":3,"ind":{"wirtschaft":1,"haushalt":1},"fail":{"approval":-6,"fame":3,"reply":"Dein Schwager gewinnt. Er wohnt nicht einmal hier."}},
+    {"label":"Eine Rücklage für schlechte Zeiten","reply":"Unspektakulär. In fünf Jahren wird man dich dafür umarmen.","lean":[0.2,0],"approval":1,"ind":{"haushalt":7}},
+    {"label":"Ein kostenloses Konzert für alle","reply":"Drei Tage Musik. Nur die Frösche am See beschweren sich.","approval":4,"fame":3,"ind":{"haushalt":-1,"soziales":2},"stats":{"happiness":2}},
+    {"label":"Straßen, Schienen, Rohre: endlich alles reparieren","reply":"Das Schlagloch an der Post hatte schon einen Namen. Es gibt eine kleine Abschiedsfeier.","approval":3,"ind":{"wirtschaft":5,"haushalt":-1}},
+    {"label":"Forschung fördern, auch die seltsame","chance":0.5,"reply":"Ein Team entdeckt aus Versehen etwas Nützliches. Beim Erforschen von Toast.","lean":[0,0.3],"approval":3,"fame":3,"ind":{"wirtschaft":6},"fail":{"approval":-2,"fame":3,"reply":"Ergebnis nach zwei Jahren: Toast fällt wirklich auf die Butterseite."}}
    ]
   },
   {
@@ -791,7 +903,11 @@
     {"label":"Begnadigen","lean":[-0.2,0.6],"approval":-2,"fame":3,"reply":"Du begnadigst ihn. Die eine Hälfte des Landes jubelt, die andere tobt."},
     {"label":"Ablehnen","lean":[0.2,-0.4],"approval":1,"reply":"Du lehnst ab. Recht bleibt Recht."},
     {"label":"Zur Versöhnung aufrufen","approval":3,"fame":2,"reply":"Deine Rede zur Versöhnung wird millionenfach geteilt."},
-    {"label":"Selbst ins Gefängnis fahren und reden","chance":0.6,"reply":"Zwei Stunden, ein Tisch, kein Protokoll. Du findest eine Lösung, die beide Lager zähneknirschend respektieren.","approval":4,"fame":4,"fail":{"approval":-1,"fame":5,"reply":"Am Ausgang verwechselt man euch. Es dauert bis zum Abend."}}
+    {"label":"Selbst ins Gefängnis fahren und reden","chance":0.6,"reply":"Zwei Stunden, ein Tisch, kein Protokoll. Du findest eine Lösung, die beide Lager zähneknirschend respektieren.","approval":4,"fame":4,"fail":{"approval":-1,"fame":5,"reply":"Am Ausgang verwechselt man euch. Es dauert bis zum Abend."}},
+    {"label":"Die ganze Akte selbst lesen","reply":"Vier Nächte, zwei Kannen Tee. Danach entscheidest du und erklärst es allen.","approval":3,"fame":1},
+    {"label":"Die Familien beider Seiten einladen","chance":0.6,"reply":"Sie reden zum ersten Mal miteinander. Du räumst leise die Tassen weg.","approval":5,"fame":3,"fail":{"approval":-1,"fame":2,"reply":"Eine Tasse fliegt. Es war das gute Porzellan."}},
+    {"label":"Die Strafe mildern, aber nicht aufheben","reply":"Niemand jubelt, niemand tobt. Hier ist das fast ein Wunder.","approval":2,"fame":1},
+    {"label":"Eine Münze werfen. Nur für dich.","chance":0.4,"reply":"Noch in der Luft merkst du, was du hoffst. Also machst du das.","approval":3,"fame":2,"fail":{"approval":-7,"fame":4,"reply":"Im Garten steht ein Fotograf."}}
    ]
   },
   {
@@ -805,7 +921,11 @@
     {"label":"Unterschreiben","approval":-1,"partyRank":2,"reply":"Du unterschreibst. Das Verfassungsgericht wird sich trotzdem damit befassen."},
     {"label":"Nicht unterschreiben","approval":3,"fame":4,"partyRank":-3,"reply":"Du stoppst das Gesetz. Ein seltener Schritt, der Schlagzeilen macht."},
     {"label":"Mit Bedenken unterschreiben","approval":1,"fame":1,"reply":"Du unterschreibst, mahnst aber Nachbesserungen an. Diplomatisch."},
-    {"label":"Es laut auf dem Marktplatz vorlesen","chance":0.55,"reply":"Bei Paragraf 12 lacht jemand, bei Paragraf 14 lachen alle. Das Parlament holt es kleinlaut zurück.","approval":5,"fame":4,"partyRank":-2,"fail":{"approval":-1,"fame":2,"reply":"Bei Paragraf 3 bist du allein. Es regnet. Du liest weiter."}}
+    {"label":"Es laut auf dem Marktplatz vorlesen","chance":0.55,"reply":"Bei Paragraf 12 lacht jemand, bei Paragraf 14 lachen alle. Das Parlament holt es kleinlaut zurück.","approval":5,"fame":4,"partyRank":-2,"fail":{"approval":-1,"fame":2,"reply":"Bei Paragraf 3 bist du allein. Es regnet. Du liest weiter."}},
+    {"label":"Ans Verfassungsgericht weitergeben","reply":"Acht Monate später bekommst du recht. Auf 140 Seiten.","approval":3,"partyRank":-1},
+    {"label":"Drei Professorinnen um Rat fragen","chance":0.5,"reply":"Zwei sagen Nein. Die dritte sagt auch Nein, nur länger.","approval":4,"fame":2,"fail":{"approval":-1,"reply":"Du bekommst vier Meinungen."}},
+    {"label":"Den Füller verschwinden lassen","chance":0.4,"reply":"Ohne Füller kein Gesetz. Sie bessern nach, bevor er wieder auftaucht.","approval":4,"fame":4,"partyRank":-2,"fail":{"approval":-2,"partyRank":1,"reply":"Jemand leiht dir einen."}},
+    {"label":"Mit roter Tinte zurückschicken","reply":"37 Anmerkungen. Die letzte lautet: „Bitte noch einmal.“","approval":3,"fame":3,"partyRank":-3}
    ]
   },
   {
@@ -819,7 +939,11 @@
     {"label":"Roter Teppich, Verträge unterschreiben","lean":[0.5,-0.2],"approval":-2,"ind":{"wirtschaft":5},"reply":"Milliardenaufträge für die heimische Industrie. Menschenrechtler sind empört."},
     {"label":"Menschenrechte offen ansprechen","lean":[-0.1,0.6],"approval":4,"fame":3,"ind":{"wirtschaft":-1},"reply":"Die Pressekonferenz wird frostig. Zu Hause bekommst du viel Respekt."},
     {"label":"Besuch kurzfristig absagen","approval":1,"fame":2,"ind":{"wirtschaft":-3},"reply":"Ein diplomatischer Eklat. Die Handelsverträge liegen auf Eis."},
-    {"label":"Statt Bankett Currywurst am Kiosk","chance":0.5,"reply":"Er hat noch nie selbst bezahlt und findet es großartig. Die Verträge sind gut, und einen Gefangenen lässt er auch frei.","approval":4,"fame":4,"ind":{"wirtschaft":3},"fail":{"approval":-1,"fame":4,"ind":{"wirtschaft":-3},"reply":"Die Soße trifft die Uniform. Zwei Botschafter reisen ab."}}
+    {"label":"Statt Bankett Currywurst am Kiosk","chance":0.5,"reply":"Er hat noch nie selbst bezahlt und findet es großartig. Die Verträge sind gut, und einen Gefangenen lässt er auch frei.","approval":4,"fame":4,"ind":{"wirtschaft":3},"fail":{"approval":-1,"fame":4,"ind":{"wirtschaft":-3},"reply":"Die Soße trifft die Uniform. Zwei Botschafter reisen ab."}},
+    {"label":"Nur eine halbe Stunde, ohne Fotos","reply":"Der Händedruck dauert eine Sekunde. Die Dolmetscherin schwitzt trotzdem.","approval":1,"ind":{"wirtschaft":2}},
+    {"label":"Den Gast zum Singen ins Altersheim mitnehmen","chance":0.45,"reply":"Bei der dritten Strophe wird der Gast ganz weich. Am nächsten Tag kommen zwölf Gefangene frei.","approval":6,"fame":6,"ind":{"wirtschaft":2},"fail":{"approval":3,"fame":5,"ind":{"wirtschaft":-3},"reply":"Frau Lindner, 94, hält eine sehr direkte Rede. Die Verträge sind vom Tisch."}},
+    {"label":"Die Verträge an Bedingungen knüpfen","check":"smarts","min":55,"reply":"Zwölf Seiten Kleingedrucktes. Der Gast unterschreibt und merkt es im Flugzeug.","approval":4,"fame":3,"ind":{"wirtschaft":4},"fail":{"approval":-1,"ind":{"wirtschaft":-2},"reply":"Der Gast liest das Kleingedruckte. Sehr langsam. Laut."}},
+    {"label":"Den Protest direkt vor der Tür erlauben","reply":"Drinnen klirren Gläser, draußen klirren Töpfe. Der Gast hört beides.","lean":[0,0.5],"approval":3,"fame":2,"ind":{"wirtschaft":1}}
    ]
   },
   {
@@ -834,7 +958,11 @@
     {"label":"In Gummistiefeln hinfahren","approval":4,"fame":4,"stats":{"health":-1},"reply":"Die Bilder von dir im Schlamm gehen durchs Land. Die Menschen fühlen sich gesehen."},
     {"label":"Schnelle Soforthilfe","approval":6,"ind":{"haushalt":-5,"soziales":3},"reply":"Das Geld kommt unbürokratisch an. Selten so viel Lob bekommen."},
     {"label":"Erst mal Urlaub zu Ende machen","approval":-12,"fame":5,"reply":"Ein Foto von dir am Strand macht die Runde. Ein Desaster."},
-    {"label":"Dein Büro zur Notunterkunft machen","chance":0.7,"reply":"Auf dem Konferenztisch schlafen drei Kinder und ein Dackel. Das Foto hast du nicht bestellt.","approval":7,"fame":3,"ind":{"soziales":2,"haushalt":-2},"fail":{"approval":-3,"fame":3,"reply":"Das Büro liegt im Erdgeschoss. Daran hatte niemand gedacht."}}
+    {"label":"Dein Büro zur Notunterkunft machen","chance":0.7,"reply":"Auf dem Konferenztisch schlafen drei Kinder und ein Dackel. Das Foto hast du nicht bestellt.","approval":7,"fame":3,"ind":{"soziales":2,"haushalt":-2},"fail":{"approval":-3,"fame":3,"reply":"Das Büro liegt im Erdgeschoss. Daran hatte niemand gedacht."}},
+    {"label":"Sandsäcke schleppen, ohne Kamera","chance":0.7,"reply":"Nach neun Stunden erkennt dich jemand. Da ist der Damm schon dicht.","approval":6,"fame":3,"ind":{"soziales":2},"stats":{"health":-2,"fitness":1},"fail":{"approval":-2,"fame":3,"reply":"Ein Foto gibt es doch. Du sitzt gerade auf dem Sandsack und isst."}},
+    {"label":"Betten, Suppe, Steckdosen: alles in die Turnhalle","reply":"Die Suppe ist besser als in jedem Restaurant. Das liegt an Herrn Yilmaz.","approval":5,"ind":{"soziales":3,"haushalt":-3}},
+    {"label":"Die Versicherungen an einen Tisch holen","chance":0.55,"reply":"Nach sechs Stunden ohne Kaffee zahlen sie sofort.","approval":5,"ind":{"wirtschaft":2},"fail":{"approval":-2,"reply":"„Wasser von unten ist im Tarif leider nicht drin.“"}},
+    {"label":"Den Deich endlich höher bauen","reply":"Beim nächsten Regen passiert: nichts. Für nichts bedankt sich niemand. Du weißt es trotzdem.","approval":3,"ind":{"haushalt":-7,"sicherheit":2,"umwelt":1}}
    ]
   },
   {
@@ -848,7 +976,11 @@
     {"label":"Mit der Fraktion stimmen","partyRank":4,"approval":-2,"reply":"Du stimmst zu. Die Fraktionsspitze nickt dir anerkennend zu."},
     {"label":"Dagegen stimmen","partyRank":-6,"approval":4,"fame":2,"reply":"Du stimmst dagegen. Die Lokalpresse feiert dich, die Fraktion schneidet dich."},
     {"label":"Nachverhandeln","check":"smarts","min":55,"partyRank":2,"approval":3,"reply":"Du holst Geld für deinen Wahlkreis heraus und stimmst zu. Meisterhaft.","fail":{"partyRank":-2,"approval":-1,"reply":"Die Verhandlungen scheitern. Du stimmst am Ende doch zu, mit leeren Händen."}},
-    {"label":"Zu spät kommen und dich im Fahrstuhl einsperren","chance":0.5,"reply":"Niemand kann dir etwas vorwerfen. Der Hausmeister zwinkert.","approval":2,"partyRank":1,"fail":{"partyRank":-5,"approval":-1,"reply":"Im Fahrstuhl steht schon die Fraktionsspitze. Ihr habt vier Stunden."}}
+    {"label":"Zu spät kommen und dich im Fahrstuhl einsperren","chance":0.5,"reply":"Niemand kann dir etwas vorwerfen. Der Hausmeister zwinkert.","approval":2,"partyRank":1,"fail":{"partyRank":-5,"approval":-1,"reply":"Im Fahrstuhl steht schon die Fraktionsspitze. Ihr habt vier Stunden."}},
+    {"label":"Zustimmen und eine persönliche Erklärung vorlesen","reply":"Die Fraktion bekommt deine Stimme. Dein Wahlkreis bekommt die Worte „mit Bauchschmerzen“.","partyRank":1,"approval":1},
+    {"label":"Jede Kürzung im Saal beim Namen nennen","chance":0.55,"reply":"Beim Spielplatz „Regenbogen“ senken alle den Kopf. Er bleibt.","approval":5,"fame":3,"partyRank":-2,"fail":{"approval":1,"partyRank":-2,"reply":"Nach vier Namen ist deine Redezeit um."}},
+    {"label":"Stimmen gegen Kuchen tauschen","chance":0.5,"reply":"Drei Abweichler, ein Blech Butterkuchen, ein neuer Kompromiss.","approval":3,"partyRank":3,"fail":{"approval":-1,"partyRank":-2,"fame":1,"reply":"Kuchen gilt ab heute als Vorteil. Es gibt eine Rüge."}},
+    {"label":"Dich enthalten und sehr interessiert aus dem Fenster schauen","reply":"Draußen sitzt eine Taube. Sie enthält sich auch.","partyRank":-2,"approval":1}
    ]
   },
   {
@@ -862,7 +994,11 @@
     {"label":"Bezahlbares Wohnen","vote":true,"lean":[-0.5,0.2],"approval":3,"ind":{"soziales":3},"policy":{"rentFactor":0.97},"reply":"Dein Antrag wird angenommen. Dein Name steht unter einem Gesetz.","law":"Wohnraumgesetz","fail":{"approval":1,"reply":"Der Antrag scheitert an der Mehrheit, aber du hast dich profiliert."}},
     {"label":"Steuern für Kleinbetriebe senken","vote":true,"lean":[0.6,0],"approval":2,"ind":{"wirtschaft":3,"haushalt":-2},"reply":"Angenommen! Der Mittelstand bedankt sich mit einem Präsentkorb.","law":"Mittelstandsentlastung","fail":{"approval":1,"reply":"Abgelehnt. Die Mehrheit sieht es anders."}},
     {"label":"Mehr Grünflächen","vote":true,"lean":[-0.1,0.5],"approval":2,"ind":{"umwelt":4},"reply":"Angenommen. Es wird gepflanzt.","law":"Grünflächenprogramm","fail":{"approval":1,"reply":"Knapp abgelehnt."}},
-    {"label":"Ein Recht auf ein Nickerchen am Nachmittag","chance":0.4,"reply":"Die Debatte wird um 14 Uhr angesetzt. Die halbe Fraktion schläft, die andere stimmt zu.","lean":[-0.2,0.4],"approval":5,"fame":5,"fail":{"approval":1,"fame":3,"reply":"Abgelehnt, aber mit auffällig vielen Gähnern."}}
+    {"label":"Ein Recht auf ein Nickerchen am Nachmittag","chance":0.4,"reply":"Die Debatte wird um 14 Uhr angesetzt. Die halbe Fraktion schläft, die andere stimmt zu.","lean":[-0.2,0.4],"approval":5,"fame":5,"fail":{"approval":1,"fame":3,"reply":"Abgelehnt, aber mit auffällig vielen Gähnern."}},
+    {"label":"Kostenloses Mittagessen in allen Schulen","reply":"Angenommen. Am Freitag gibt es Fischstäbchen. Die Zustimmung liegt bei 100 Prozent.","vote":true,"lean":[-0.4,0.2],"approval":4,"ind":{"soziales":4,"haushalt":-3},"law":"Schulessen","fail":{"approval":1,"reply":"Abgelehnt. Die Kantine des Parlaments bleibt trotzdem sehr gut."}},
+    {"label":"Strenge Regeln für Laubbläser","reply":"Angenommen. Das ganze Land hört zum ersten Mal den Herbst.","vote":true,"lean":[0,0.2],"approval":3,"fame":2,"ind":{"umwelt":2},"law":"Laubbläsergesetz","fail":{"approval":1,"fame":1,"reply":"Abgelehnt. Vor dem Fenster startet jemand demonstrativ einen Laubbläser."}},
+    {"label":"Mehr Geld für Feuerwehr und Rettungsdienst","reply":"Angenommen. Vor der Tür hupt ein Löschzug. Sehr lange.","vote":true,"lean":[0,-0.2],"approval":3,"ind":{"sicherheit":4,"haushalt":-2},"law":"Rettungspaket","fail":{"approval":1,"reply":"Abgelehnt, zu teuer. Der Rauchmelder im Saal ist übrigens auch kaputt."}},
+    {"label":"Ein Denkmal für die unbekannte Putzkraft","chance":0.5,"reply":"Einstimmig. Morgens ist es immer schon blank poliert.","approval":5,"fame":4,"ind":{"soziales":1},"fail":{"approval":1,"fame":2,"reply":"Vertagt. Am nächsten Tag ist der Saal auffällig ungeputzt."}}
    ]
   },
   {
@@ -876,7 +1012,11 @@
     {"label":"Für eine liberale Regelung","lean":[0,0.6],"approval":1,"fame":2,"reply":"Du hältst eine bewegende Rede. Viele schreiben dir danach."},
     {"label":"Für eine strenge Regelung","lean":[0,-0.6],"approval":1,"fame":2,"reply":"Du argumentierst mit dem Schutz des Lebens. Respekt auch von der Gegenseite."},
     {"label":"Enthalten","approval":-1,"reply":"Du enthältst dich. Ein Kommentator nennt es „feige“."},
-    {"label":"Einen Brief aus dem Hospiz vorlesen, ohne Kommentar","chance":0.65,"reply":"Danach redet im Saal minutenlang niemand. Es wird die beste Debatte seit Jahren.","approval":4,"fame":4,"fail":{"approval":-1,"fame":2,"reply":"Man wirft dir vor, mit Gefühlen Politik zu machen. Du hast nur vorgelesen."}}
+    {"label":"Einen Brief aus dem Hospiz vorlesen, ohne Kommentar","chance":0.65,"reply":"Danach redet im Saal minutenlang niemand. Es wird die beste Debatte seit Jahren.","approval":4,"fame":4,"fail":{"approval":-1,"fame":2,"reply":"Man wirft dir vor, mit Gefühlen Politik zu machen. Du hast nur vorgelesen."}},
+    {"label":"Zuerst mit Ärztinnen, Pflegern und Familien sprechen","reply":"Du stimmst anders, als du gedacht hattest. Und du kannst erklären, warum.","approval":3,"fame":1},
+    {"label":"Deine eigene Unsicherheit offen aussprechen","chance":0.65,"reply":"Selten war es im Saal so still. Danach reden alle ein bisschen ehrlicher.","approval":4,"fame":3,"fail":{"approval":-2,"fame":1,"reply":"„Wofür haben wir Sie gewählt?“, ruft jemand."}},
+    {"label":"Mehr Geld für Hospize verlangen, egal wie es ausgeht","reply":"Dafür gibt es eine Mehrheit aus allen Lagern.","lean":[-0.2,0],"approval":4},
+    {"label":"Deine Fraktion heimlich nach ihrer Linie fragen","reply":"„Es gibt keine Linie.“ „Und inoffiziell?“ „Auch nicht.“","partyRank":2,"approval":-2}
    ]
   },
   {
@@ -890,7 +1030,11 @@
     {"label":"Scharf nachhaken","check":"smarts","min":60,"fame":6,"approval":3,"partyRank":2,"reply":"Deine Fragen bringen den Minister ins Schwitzen. Abends bist du in allen Nachrichten.","fail":{"fame":2,"approval":-1,"reply":"Du verhedderst dich in Akten. Der Minister lächelt."}},
     {"label":"Sachlich bleiben","fame":2,"approval":1,"reply":"Gründlich und fair. Fachleute loben deine Arbeit."},
     {"label":"Die eigene Partei schonen","partyRank":4,"approval":-3,"reply":"Du stellst nur harmlose Fragen. Die Opposition spricht von Vertuschung."},
-    {"label":"Nur schweigen und mit dem Kugelschreiber klicken","chance":0.5,"reply":"Nach neun Minuten Klicken gibt der Minister alles zu, auch etwas, das niemand wusste.","fame":7,"approval":4,"partyRank":1,"fail":{"fame":3,"approval":-2,"reply":"Der Kugelschreiber geht kaputt. Du hattest keinen anderen Plan."}}
+    {"label":"Nur schweigen und mit dem Kugelschreiber klicken","chance":0.5,"reply":"Nach neun Minuten Klicken gibt der Minister alles zu, auch etwas, das niemand wusste.","fame":7,"approval":4,"partyRank":1,"fail":{"fame":3,"approval":-2,"reply":"Der Kugelschreiber geht kaputt. Du hattest keinen anderen Plan."}},
+    {"label":"Nur eine einzige Frage stellen, die richtige","check":"smarts","min":58,"reply":"„Wer hat das unterschrieben?“ Der Minister trinkt ein ganzes Glas Wasser.","fame":6,"approval":4,"partyRank":1,"fail":{"fame":2,"approval":-2,"reply":"„Könnten Sie die Frage wiederholen?“ Du kannst es nicht."}},
+    {"label":"In der Nacht davor das Archiv durchsuchen","chance":0.55,"reply":"Ordner 212. Ein Kaffeefleck, eine Unterschrift, eine Schlagzeile.","fame":6,"approval":4,"fail":{"fame":1,"stats":{"health":-1},"reply":"Die Ordner 1 bis 211 waren auch sehr interessant."}},
+    {"label":"Den Minister ausreden lassen. Sehr lange.","chance":0.5,"reply":"Nach 50 Minuten widerspricht er sich. Zweimal. In einem Satz.","fame":5,"approval":3,"partyRank":1,"fail":{"approval":-1,"reply":"Nach 50 Minuten ist Mittagspause."}},
+    {"label":"Ein Stofftier als Zeugen mitbringen","chance":0.35,"reply":"„Herr Fuchs hat alles gesehen.“ Das Bild läuft in allen Nachrichten.","fame":8,"approval":2,"fail":{"fame":3,"approval":-3,"reply":"Herr Fuchs verweigert die Aussage."}}
    ]
   },
   {
@@ -904,7 +1048,11 @@
     {"label":"Ablehnen","partyRank":5,"reply":"Du bleibst. Deine Partei rechnet dir die Treue hoch an."},
     {"label":"Wechseln","switchParty":true,"fame":4,"approval":-4,"reply":"Du wechselst die Fraktion. Ein politisches Erdbeben, zumindest im Ortsverband."},
     {"label":"Öffentlich machen","fame":3,"partyRank":3,"approval":2,"reply":"Du machst das Angebot öffentlich. Die andere Fraktion ist blamiert."},
-    {"label":"Beide Fraktionen auf dieselbe Bank einladen","chance":0.45,"reply":"Sie wollten beide nur nicht allein sein. Es gibt jetzt eine gemeinsame Kaffeekasse und zwei gemeinsame Anträge.","approval":4,"fame":3,"partyRank":1,"fail":{"partyRank":-5,"fame":2,"reply":"Beide glauben jetzt, du gehörst zur anderen."}}
+    {"label":"Beide Fraktionen auf dieselbe Bank einladen","chance":0.45,"reply":"Sie wollten beide nur nicht allein sein. Es gibt jetzt eine gemeinsame Kaffeekasse und zwei gemeinsame Anträge.","approval":4,"fame":3,"partyRank":1,"fail":{"partyRank":-5,"fame":2,"reply":"Beide glauben jetzt, du gehörst zur anderen."}},
+    {"label":"Bedenkzeit erbitten und deine Leute fragen","reply":"612 Antworten. 598 lauten „Nein“, vierzehn lauten „Wer sind Sie?“","partyRank":1,"approval":3},
+    {"label":"So tun, als wäre der Brief nie angekommen","reply":"Sie schicken ihn noch dreimal. Beim letzten Mal mit Pralinen.","partyRank":1},
+    {"label":"Einen noch besseren Posten verlangen, nur aus Neugier","chance":0.4,"reply":"Sie sagen Ja. Du sagst Nein. Deine Partei ist tief beeindruckt.","partyRank":5,"fame":2,"fail":{"partyRank":-5,"approval":-2,"fame":2,"reply":"Sie erzählen es weiter. Und machen dabei deine Stimme nach."}},
+    {"label":"Lieber von Thema zu Thema zusammenarbeiten","chance":0.6,"reply":"Zwei Gesetze gehen mit Stimmen aus beiden Lagern durch.","approval":4,"partyRank":-1,"fame":1,"fail":{"partyRank":-4,"approval":-1,"reply":"Beide Seiten fragen sich, wo du stehst. Du auch."}}
    ]
   }
  ],
@@ -920,7 +1068,11 @@
     {"label":"Unabhängige Prüfung fordern","chance":0.6,"approval":2,"reply":"Die Prüfung entlastet dich. Ein paar Fußnoten fehlten, mehr nicht.","fail":{"approval":-10,"partyRank":-8,"reply":"Die Uni entzieht dir den Titel. Peinlich.","loseDoctor":true}},
     {"label":"Alles abstreiten","chance":0.35,"approval":0,"reply":"Der Vorwurf verläuft im Sand.","fail":{"approval":-15,"partyRank":-12,"reply":"Es wird immer schlimmer. Neue Stellen tauchen jeden Tag auf.","loseDoctor":true}},
     {"label":"Den Titel freiwillig abgeben","approval":-4,"fame":2,"reply":"Du gibst den Titel zurück und entschuldigst dich. Respekt für die Ehrlichkeit, aber es bleibt hängen.","loseDoctor":true},
-    {"label":"Alle Fußnoten live im Fernsehen nachtragen","chance":0.4,"reply":"Elf Stunden, 340 Fußnoten. Am Ende applaudiert sogar der Blog.","approval":4,"fame":5,"fail":{"approval":-9,"partyRank":-7,"fame":3,"loseDoctor":true,"reply":"Fußnote 1 verweist auf Fußnote 2. Fußnote 2 verweist auf dich."}}
+    {"label":"Alle Fußnoten live im Fernsehen nachtragen","chance":0.4,"reply":"Elf Stunden, 340 Fußnoten. Am Ende applaudiert sogar der Blog.","approval":4,"fame":5,"fail":{"approval":-9,"partyRank":-7,"fame":3,"loseDoctor":true,"reply":"Fußnote 1 verweist auf Fußnote 2. Fußnote 2 verweist auf dich."}},
+    {"label":"Die Arbeit öffentlich neu schreiben, in einem Jahr","check":"smarts","min":62,"reply":"Die neue ist besser als die alte. Die Prüfer verbeugen sich fast.","approval":5,"fame":4,"fail":{"approval":-5,"partyRank":-3,"loseDoctor":true,"reply":"Nach elf Monaten hast du ein sehr schönes Inhaltsverzeichnis."}},
+    {"label":"Den Blogger einladen, mit Textmarker","chance":0.5,"reply":"Am Ende ist mehr weiß als gelb. Er entschuldigt sich und lässt den Stift da.","approval":4,"fame":2,"fail":{"approval":-9,"partyRank":-6,"loseDoctor":true,"reply":"Er braucht einen zweiten Stift."}},
+    {"label":"„So zitiert man bei uns im Fach.“","reply":"Dreißig Fachleute schreiben einen offenen Brief. Er ist sehr gut belegt.","approval":-6,"partyRank":-3,"fame":2},
+    {"label":"Zugeben, was stimmt, und erklären, was nicht","reply":"Vier Stellen waren schlampig. Du zeigst jede einzeln. Den Titel behältst du, den roten Kopf auch.","approval":-2,"partyRank":-1}
    ]
   },
   {
@@ -933,7 +1085,11 @@
     {"label":"Pressekonferenz geben","scene":"presse","approval":0,"reply":"Du stellst dich den Fragen."},
     {"label":"Alles abstreiten","chance":0.5,"approval":-1,"reply":"Die Fotos waren tatsächlich harmlos. Die Zeitung muss eine Gegendarstellung drucken.","fail":{"approval":-8,"partnerBond":-25,"reply":"Weitere Fotos tauchen auf. {partner} packt die Koffer."}},
     {"label":"Kein Kommentar","approval":-4,"partnerBond":-10,"reply":"Du schweigst. Die Gerüchte wuchern weiter."},
-    {"label":"{partner} alles erzählen, bevor es jemand liest","chance":0.6,"reply":"Es wird eine lange Nacht. Am Morgen steht ihr gemeinsam vor den Kameras und sagt nur „Guten Morgen“.","approval":2,"partnerBond":-3,"fail":{"approval":-3,"partnerBond":-18,"reply":"Es wird eine kurze Nacht. {partner} schläft im Hotel."}}
+    {"label":"{partner} alles erzählen, bevor es jemand liest","chance":0.6,"reply":"Es wird eine lange Nacht. Am Morgen steht ihr gemeinsam vor den Kameras und sagt nur „Guten Morgen“.","approval":2,"partnerBond":-3,"fail":{"approval":-3,"partnerBond":-18,"reply":"Es wird eine kurze Nacht. {partner} schläft im Hotel."}},
+    {"label":"„Das ist meine Physiotherapeutin. Mein Rücken ist hin.“","chance":0.45,"reply":"Drei Kollegen fragen nach ihrer Nummer. Thema erledigt.","approval":1,"partnerBond":-2,"fail":{"approval":-7,"partnerBond":-20,"fame":3,"reply":"Auf dem Foto kümmert sich niemand um einen Rücken."}},
+    {"label":"Mit {partner} Hand in Hand zum Bäcker gehen","reply":"Ein Croissant, vierzig Fotografen. {partner} lächelt nur auf den Fotos.","approval":1,"fame":2,"partnerBond":-4},
+    {"label":"Dem Blatt ein besseres Foto anbieten","chance":0.4,"reply":"Du mit einer Katze auf dem Arm. Über das andere redet niemand mehr.","approval":2,"fame":5,"partnerBond":-4,"fail":{"approval":-6,"fame":5,"partnerBond":-12,"reply":"Sie drucken beide. Nebeneinander."}},
+    {"label":"Eine Anwältin einschalten","chance":0.5,"reply":"Das Blatt zieht die Fotos zurück. Die Seite bleibt am nächsten Tag weiß.","approval":-1,"money":-2500,"partnerBond":-6,"fail":{"approval":-5,"money":-2500,"fame":3,"partnerBond":-10,"reply":"Jetzt berichten alle anderen über die Anwältin."}}
    ]
   },
   {
@@ -946,7 +1102,11 @@
     {"label":"Kosten zurückzahlen","money":-3000,"approval":-1,"reply":"Du zahlst alles zurück und entschuldigst dich. Nach einer Woche redet keiner mehr darüber."},
     {"label":"„Ich war dienstlich erreichbar“","chance":0.4,"approval":0,"reply":"Die Ausrede zieht erstaunlicherweise.","fail":{"approval":-7,"fame":3,"reply":"Die Ausrede wird zum Running Gag in den Satiresendungen."}},
     {"label":"Gegenangriff auf die Presse","approval":-5,"partyRank":1,"reply":"Du wetterst gegen die „Lügenpresse“. Deine Fans jubeln, alle anderen sind entsetzt."},
-    {"label":"Den Wagen einen Monat dem Fahrdienst für Ältere leihen","chance":0.6,"reply":"Er riecht jetzt nach Hustenbonbons und hat mehr Kilometer als im ganzen Jahr davor.","approval":4,"fail":{"approval":1,"money":-1500,"fame":3,"reply":"Frau Kessler, 88, gibt ihn nicht zurück."}}
+    {"label":"Den Wagen einen Monat dem Fahrdienst für Ältere leihen","chance":0.6,"reply":"Er riecht jetzt nach Hustenbonbons und hat mehr Kilometer als im ganzen Jahr davor.","approval":4,"fail":{"approval":1,"money":-1500,"fame":3,"reply":"Frau Kessler, 88, gibt ihn nicht zurück."}},
+    {"label":"Ab sofort mit dem Fahrrad kommen","reply":"Dein Fahrer rollt noch eine Woche lang traurig neben dir her.","approval":2,"fame":2,"stats":{"fitness":2}},
+    {"label":"Das Fahrtenbuch veröffentlichen, mit Kommentaren","chance":0.5,"reply":"„Seite 14: Eis. Drei Kugeln. Privat.“ Das Land schmunzelt.","approval":3,"fame":3,"fail":{"approval":-6,"fame":3,"reply":"Seite 31 hättest du vorher lesen sollen."}},
+    {"label":"Dienstwagen abschaffen. Für alle.","reply":"In der Tiefgarage herrscht Trauer. Sonst nirgends.","approval":5,"partyRank":-6,"fame":2},
+    {"label":"Behaupten, das Auto sei allein losgefahren","chance":0.25,"reply":"Der Hersteller lädt dich begeistert als Testperson ein.","approval":1,"fame":5,"fail":{"approval":-7,"fame":4,"reply":"Es ist ein sehr altes Auto. Es hat Kurbelfenster."}}
    ]
   },
   {
@@ -959,7 +1119,11 @@
     {"label":"Mit Humor nehmen","check":"smarts","min":50,"approval":3,"fame":3,"reply":"Du postest selbst das peinlichste Foto. Das Netz liebt dich.","fail":{"approval":-3,"reply":"Der Witz kommt falsch an."}},
     {"label":"Ernsthaft entschuldigen","approval":-1,"reply":"Du entschuldigst dich. Die meisten akzeptieren es."},
     {"label":"Ignorieren","chance":0.5,"approval":0,"reply":"Nach drei Tagen hat das Netz ein neues Thema.","fail":{"approval":-5,"reply":"Es kommen immer mehr Posts ans Licht."}},
-    {"label":"Die schlimmsten selbst vorlesen, auf einer Bühne","check":"happiness","min":50,"reply":"„Mit 15 hielt ich mich für einen Wolf.“ Der Saal tobt. Man fragt nach einer Tournee.","approval":4,"fame":5,"fail":{"approval":-4,"fame":3,"reply":"Beim siebten Post lacht niemand mehr. Es sind noch 40."}}
+    {"label":"Die schlimmsten selbst vorlesen, auf einer Bühne","check":"happiness","min":50,"reply":"„Mit 15 hielt ich mich für einen Wolf.“ Der Saal tobt. Man fragt nach einer Tournee.","approval":4,"fame":5,"fail":{"approval":-4,"fame":3,"reply":"Beim siebten Post lacht niemand mehr. Es sind noch 40."}},
+    {"label":"„Es war zwei Uhr nachts.“","chance":0.5,"reply":"„Wer hat um zwei Uhr noch nie etwas gepostet?“ Im ganzen Land wird es still.","approval":2,"fame":2,"fail":{"approval":-4,"fame":2,"reply":"Auf dem Post steht 14:07 Uhr."}},
+    {"label":"Deinem jüngeren Ich öffentlich antworten","reply":"„Lieber Mensch mit der schlimmen Frisur: Es wird besser.“ Tausende teilen es.","approval":3,"fame":3},
+    {"label":"Alles mitten in der Nacht löschen","chance":0.35,"reply":"Am Morgen ist alles weg. Und dein Daumen taub.","approval":0,"fail":{"approval":-6,"fame":3,"reply":"Jemand hat alles gespeichert. Auch, wie du löschst."}},
+    {"label":"Auf die alten Posts der Konkurrenz zeigen","chance":0.5,"reply":"Deren Jugend war noch schlimmer. Es ging um Frettchen.","approval":1,"fame":3,"partyRank":2,"fail":{"approval":-4,"reply":"Deren Jugend war tadellos. Leider."}}
    ]
   },
   {
@@ -972,7 +1136,11 @@
     {"label":"Offenlegen und zurückzahlen","money":-6000,"approval":-2,"reply":"Du legst alles offen. Es bleibt ein Schatten, aber kein Skandal."},
     {"label":"„Das war privat“","chance":0.4,"approval":-1,"heat":10,"reply":"Die Geschichte verliert an Fahrt.","fail":{"approval":-9,"heat":15,"reply":"Die Staatsanwaltschaft interessiert sich jetzt auch dafür."}},
     {"label":"Zurücktreten","resign":true,"approval":4,"partyRank":3,"reply":"Du trittst zurück, um Schaden von der Partei abzuwenden."},
-    {"label":"Den Betrag spenden und die Urlaubsfotos versteigern","chance":0.5,"reply":"„Ich, Sonnenbrand, Pool, moralisch fragwürdig“ geht für eine Rekordsumme weg.","money":-6000,"approval":3,"fame":4,"fail":{"money":-6000,"approval":-8,"fame":2,"heat":8,"reply":"Auf Foto 12 winkt der Vorstand."}}
+    {"label":"Den Betrag spenden und die Urlaubsfotos versteigern","chance":0.5,"reply":"„Ich, Sonnenbrand, Pool, moralisch fragwürdig“ geht für eine Rekordsumme weg.","money":-6000,"approval":3,"fame":4,"fail":{"money":-6000,"approval":-8,"fame":2,"heat":8,"reply":"Auf Foto 12 winkt der Vorstand."}},
+    {"label":"Ab jetzt jeden Termin mit Lobbyisten veröffentlichen","reply":"Noch am selben Tag werden zwölf Termine abgesagt. Von der anderen Seite.","approval":4,"money":-6000,"partyRank":-2},
+    {"label":"„Das Hotel war nicht einmal gut.“","chance":0.3,"reply":"Deine Bewertung ist so vernichtend, dass man dir glaubt.","approval":0,"fame":4,"heat":5,"fail":{"approval":-9,"fame":4,"heat":12,"reply":"Es hatte fünf Sterne und einen Butler namens Rupert."}},
+    {"label":"Ein Gesetz gegen bezahlte Reisen einbringen","chance":0.55,"reply":"Es gilt ab sofort. Auch rückwirkend, für dich.","approval":5,"fame":3,"partyRank":-5,"money":-6000,"fail":{"approval":-4,"fame":2,"partyRank":-3,"reply":"„Ausgerechnet Sie?“ Der ganze Saal lacht."}},
+    {"label":"Erklären, du hättest die Reise gewonnen","chance":0.25,"reply":"Es gab wirklich ein Gewinnspiel. Du hast sogar die Karte noch.","approval":1,"heat":3,"fail":{"approval":-8,"heat":15,"reply":"„Und wer hat noch teilgenommen?“ Schweigen."}}
    ]
   },
   {
@@ -985,7 +1153,11 @@
     {"label":"Zur Pressekonferenz","scene":"presse","approval":0,"reply":"Du stellst dich."},
     {"label":"Klarstellung posten","approval":-2,"reply":"Ein ausführlicher Post. Die Hälfte liest nur die Überschrift."},
     {"label":"Dabei bleiben","lean":[0,-0.6],"approval":-4,"fame":4,"partyRank":-2,"reply":"Du rudert nicht zurück. Einige feiern dich dafür, viele nicht."},
-    {"label":"Den Satz auf T-Shirts drucken, für einen guten Zweck","chance":0.5,"reply":"Ausverkauft. Der Satz gehört jetzt allen und tut niemandem mehr weh.","approval":3,"fame":5,"fail":{"approval":-6,"fame":4,"reply":"Auf den T-Shirts ist auch ein Druckfehler. Er ist noch schlimmer."}}
+    {"label":"Den Satz auf T-Shirts drucken, für einen guten Zweck","chance":0.5,"reply":"Ausverkauft. Der Satz gehört jetzt allen und tut niemandem mehr weh.","approval":3,"fame":5,"fail":{"approval":-6,"fame":4,"reply":"Auf den T-Shirts ist auch ein Druckfehler. Er ist noch schlimmer."}},
+    {"label":"Den Satz rückwärts sagen und hoffen","chance":0.3,"reply":"Niemand versteht etwas. Das Thema ist vom Tisch.","approval":1,"fame":4,"fail":{"approval":-5,"fame":4,"reply":"Rückwärts klingt er noch schlimmer."}},
+    {"label":"Die Betroffenen persönlich anrufen","reply":"Eine Stunde am Telefon. Am Ende lacht ihr zusammen. Es spricht sich herum.","approval":2,"partyRank":1},
+    {"label":"Es auf die Müdigkeit schieben und ein Nickerchen ankündigen","chance":0.5,"reply":"Einen Tag lang redet das Land nur noch über Mittagsschlaf.","approval":2,"fame":4,"fail":{"approval":-5,"reply":"„Und so jemanden haben wir gewählt?“"}},
+    {"label":"Den Satz in jeder Talkshow anders betonen","chance":0.35,"reply":"Mit der richtigen Betonung ist es fast Poesie.","approval":2,"fame":5,"fail":{"approval":-6,"fame":5,"reply":"Es gibt nur falsche Betonungen."}}
    ]
   },
   {
@@ -998,7 +1170,11 @@
     {"label":"Alles offenlegen","approval":-6,"partyRank":-6,"heat":-15,"reply":"Du legst die Bücher offen. Ein paar Spender sind wütend, aber du bist aus der Schusslinie."},
     {"label":"Abstreiten","chance":0.45,"heat":5,"reply":"Die Recherche bleibt dünn. Glück gehabt.","fail":{"approval":-12,"heat":20,"reply":"Die Journalisten legen Belege vor. Jetzt wird ermittelt."}},
     {"label":"Einen Mitarbeiter opfern","chance":0.6,"approval":-3,"partyRank":-2,"reply":"Dein Büroleiter nimmt alles auf sich. Moralisch fragwürdig, aber wirksam.","fail":{"approval":-10,"heat":15,"reply":"Der Mitarbeiter packt aus. Gegen dich."}},
-    {"label":"Die Journalisten an einen Tisch mit den Ordnern setzen","chance":0.5,"reply":"Nach drei Tagen finden sie zwei Fehler und viel Langeweile. Sie schreiben über beides fair.","approval":-2,"partyRank":-3,"heat":-12,"fail":{"approval":-10,"partyRank":-4,"heat":12,"reply":"Ordner sieben hättest du vorher ansehen sollen."}}
+    {"label":"Die Journalisten an einen Tisch mit den Ordnern setzen","chance":0.5,"reply":"Nach drei Tagen finden sie zwei Fehler und viel Langeweile. Sie schreiben über beides fair.","approval":-2,"partyRank":-3,"heat":-12,"fail":{"approval":-10,"partyRank":-4,"heat":12,"reply":"Ordner sieben hättest du vorher ansehen sollen."}},
+    {"label":"Das Geld zurückgeben, mit Zinsen","reply":"Manche Spender sind überrascht. Einer hatte es schon abgeschrieben.","approval":-1,"money":-9000,"heat":-10,"partyRank":-2},
+    {"label":"Eine externe Prüferin alles durchsehen lassen","chance":0.55,"reply":"„Chaos, aber kein Betrug.“ Der schönste Satz des Jahres.","approval":2,"heat":-14,"fail":{"approval":-7,"heat":10,"partyRank":-4,"reply":"Sie hat Fragen. 61 Stück. Sie sind gut."}},
+    {"label":"Die Bücher einem Club pensionierter Buchhalter geben","chance":0.6,"reply":"Sie finden jeden Cent. Und einen Fehler von 1987.","approval":3,"fame":2,"heat":-10,"fail":{"approval":-10,"heat":15,"reply":"Sie finden auch den Umschlag hinter der Heizung."}},
+    {"label":"Auf eine lange Reise ohne Telefon gehen","reply":"Das Meer ist sehr schön. Die Schlagzeilen hörst du bis hierher.","approval":-9,"partyRank":-5,"heat":8,"stats":{"happiness":2}}
    ]
   },
   {
@@ -1011,7 +1187,11 @@
     {"label":"Ganzes Video veröffentlichen","chance":0.65,"approval":2,"reply":"Im Zusammenhang wirkt alles ganz anders. Der Sturm dreht sich gegen die Verbreiter.","fail":{"approval":-4,"reply":"Auch das ganze Video hilft nicht viel."}},
     {"label":"Abwarten","approval":-3,"reply":"Nach einer Woche ist es vorbei. Ein paar Prozentpunkte hat es gekostet."},
     {"label":"Zurückschießen","approval":-2,"fame":4,"reply":"Ein Schlagabtausch im Netz. Du bist jetzt bekannter, aber nicht beliebter."},
-    {"label":"Das Video selbst parodieren","chance":0.55,"reply":"Deine Version ist kürzer, lustiger und hat einen Hund. Sie überholt das Original am Abend.","approval":3,"fame":5,"fail":{"approval":-5,"fame":3,"reply":"Man schneidet auch aus der Parodie etwas heraus."}}
+    {"label":"Das Video selbst parodieren","chance":0.55,"reply":"Deine Version ist kürzer, lustiger und hat einen Hund. Sie überholt das Original am Abend.","approval":3,"fame":5,"fail":{"approval":-5,"fame":3,"reply":"Man schneidet auch aus der Parodie etwas heraus."}},
+    {"label":"Jeden Kommentar freundlich beantworten","chance":0.5,"reply":"Um vier Uhr früh schreibt dein größter Kritiker: „Na gut. Schlaf schön.“","approval":4,"fame":2,"stats":{"health":-1},"fail":{"approval":-4,"fame":3,"reply":"Bei Kommentar 3.000 wirst du kurz unfreundlich. Nur der wird geteilt."}},
+    {"label":"Dein Handy ins Gemüsefach legen","reply":"Nach drei Tagen ist es kalt und der Sturm vorbei.","approval":-1,"stats":{"happiness":3}},
+    {"label":"Ein Video drehen, in dem du nur Kartoffeln schälst","chance":0.55,"reply":"Neun Millionen Menschen schauen zu. Niemand weiß mehr, worum es ging.","approval":3,"fame":6,"fail":{"approval":-2,"fame":4,"reply":"„Sogar die Kartoffel leidet.“"}},
+    {"label":"Dich bei denen entschuldigen, die es wirklich getroffen hat","reply":"Keine Kamera, drei Briefe. Auf zwei kommt eine Antwort.","approval":2}
    ]
   },
   {
@@ -1024,7 +1204,11 @@
     {"label":"Aussprache unter vier Augen","check":"smarts","min":45,"partyRank":4,"reply":"Ihr räumt den Streit aus. Er wird sogar ein Verbündeter.","fail":{"partyRank":-3,"reply":"Das Gespräch eskaliert. Jetzt hast du einen Feind."}},
     {"label":"Öffentlich kontern","partyRank":-4,"fame":3,"approval":1,"reply":"Du teilst aus. Die Presse liebt es, die Parteispitze nicht."},
     {"label":"Ignorieren","partyRank":-1,"reply":"Du schweigst. Es bleibt ein leises Grummeln."},
-    {"label":"Ihn um einen Karriererat bitten","chance":0.55,"reply":"Er ist so verdutzt, dass er zwei Stunden redet. Danach hält er dich für sein Projekt.","partyRank":4,"fail":{"partyRank":-4,"fame":1,"reply":"Sein Rat lautet: kündigen. Er sagt es auch der Presse."}}
+    {"label":"Ihn um einen Karriererat bitten","chance":0.55,"reply":"Er ist so verdutzt, dass er zwei Stunden redet. Danach hält er dich für sein Projekt.","partyRank":4,"fail":{"partyRank":-4,"fame":1,"reply":"Sein Rat lautet: kündigen. Er sagt es auch der Presse."}},
+    {"label":"„Stimmt. Ich habe es eilig.“","chance":0.5,"reply":"Der ganze Parteitag lacht. Er auch, mit Verspätung.","partyRank":4,"fame":3,"approval":1,"fail":{"partyRank":-5,"reply":"Er rahmt den Satz ein und hängt ihn in der Zentrale auf."}},
+    {"label":"Ihm eine wichtige Aufgabe geben","chance":0.55,"reply":"Er ist beschäftigt, du hast Ruhe, und die Aufgabe wird sogar gut.","partyRank":5,"fail":{"partyRank":-4,"reply":"Er macht sie so gut, dass ihn jetzt alle wollen."}},
+    {"label":"Beim Parteifest den ganzen Abend Teller spülen","reply":"An der Spüle erfährt man mehr als im Vorstand.","partyRank":3,"approval":1},
+    {"label":"Eine Liste seiner eigenen Karriereschritte veröffentlichen","chance":0.5,"reply":"Sie ist vier Seiten lang. Eine Weile sagt er nichts mehr.","partyRank":2,"fame":3,"fail":{"partyRank":-4,"approval":-2,"reply":"Das wirkt kleinlich. Weil es das ist."}}
    ]
   }
  ],
@@ -1040,7 +1224,11 @@
     {"label":"Umschlag einstecken","take":true,"heat":25,"reply":"Du steckst das Geld ein. Der Zuschlag geht an ihn."},
     {"label":"Ablehnen","reply":"Du lehnst ab. Er zuckt mit den Schultern und geht."},
     {"label":"Anzeigen","approval":4,"fame":3,"partyRank":-1,"reply":"Du erstattest Anzeige. Die Presse feiert dich als unbestechlich."},
-    {"label":"Den Umschlag laut für ein Klettergerüst quittieren","chance":0.5,"reply":"„Spende, Spielplatz Nord, danke!“ Der ganze Flur hört es. Es gibt jetzt eine sehr teure Rutsche.","approval":6,"fame":3,"fail":{"approval":-4,"fame":2,"heat":6,"reply":"Auf dem Klettergerüst steht jetzt sein Name. Und deiner. Mit einem Pluszeichen."}}
+    {"label":"Den Umschlag laut für ein Klettergerüst quittieren","chance":0.5,"reply":"„Spende, Spielplatz Nord, danke!“ Der ganze Flur hört es. Es gibt jetzt eine sehr teure Rutsche.","approval":6,"fame":3,"fail":{"approval":-4,"fame":2,"heat":6,"reply":"Auf dem Klettergerüst steht jetzt sein Name. Und deiner. Mit einem Pluszeichen."}},
+    {"label":"Den Umschlag wortlos zurückschieben","reply":"Er schiebt ihn wieder hin. Nach elf Runden gibt er auf.","partyRank":1},
+    {"label":"Das Fenster öffnen und „VERSTECKTE KAMERA!“ rufen","chance":0.5,"reply":"Er rennt. Der Umschlag bleibt. Du bringst ihn zur Polizei.","approval":3,"fame":4,"fail":{"fame":2,"reply":"Er winkt aus dem Fenster und lächelt in alle Richtungen."}},
+    {"label":"Den Auftrag neu ausschreiben, mit Publikum","reply":"Plötzlich sind alle Angebote ein Drittel billiger.","approval":3,"ind":{"haushalt":2}},
+    {"label":"Nehmen und alles dem Tierheim spenden","chance":0.45,"reply":"Das Tierheim baut an. Zwei Hunde heißen jetzt wie du.","approval":3,"heat":12,"fail":{"approval":-5,"heat":22,"reply":"Das Tierheim bedankt sich. Öffentlich. Mit Betrag."}}
    ]
   },
   {
@@ -1054,7 +1242,11 @@
     {"label":"Unterschreiben","take":true,"heat":30,"reply":"Das Geld fließt aufs Konto. Beim nächsten Gesetz stimmst du „richtig“ ab."},
     {"label":"Ablehnen","reply":"Du lehnst ab."},
     {"label":"Öffentlich machen","approval":5,"fame":4,"partyRank":-2,"reply":"Du machst das Angebot publik. Der Konzern dementiert hastig."},
-    {"label":"Zusagen, aber nur Beratung zu Zimmerpflanzen","chance":0.45,"reply":"Nach zwei Terminen über Wurzelfäule verstehen sie, dass da nichts zu holen ist. Es spricht sich herum.","approval":4,"fame":3,"fail":{"approval":-4,"heat":10,"reply":"„Pflanze“ war ihr Codewort."}}
+    {"label":"Zusagen, aber nur Beratung zu Zimmerpflanzen","chance":0.45,"reply":"Nach zwei Terminen über Wurzelfäule verstehen sie, dass da nichts zu holen ist. Es spricht sich herum.","approval":4,"fame":3,"fail":{"approval":-4,"heat":10,"reply":"„Pflanze“ war ihr Codewort."}},
+    {"label":"Den Vertrag im Plenum vorlesen","chance":0.55,"reply":"Bei „ein offenes Ohr“ hält sich der halbe Saal die Ohren zu.","approval":6,"fame":5,"partyRank":-2,"fail":{"approval":1,"partyRank":-6,"reply":"Zwei aus deiner Fraktion können den Text schon auswendig."}},
+    {"label":"Fragen, ob das Ohr auch einfach nur zuhören darf","reply":"„Natürlich“, sagt der Konzern enttäuscht. Von dem Geld ist keine Rede mehr.","approval":1},
+    {"label":"Gegenvorschlag: Der Konzern hört dir zu","chance":0.4,"reply":"Vier Stunden lang. Danach ändern sie wirklich etwas.","approval":4,"fame":2,"ind":{"wirtschaft":1},"fail":{"money":-400,"reply":"Sie hören zu. Dann schicken sie die Rechnung für den Raum."}},
+    {"label":"„Fragen Sie mich nach meiner Amtszeit noch einmal.“","reply":"Eine Drehtür ist auch eine Tür. Die Presse notiert sich das Datum.","heat":8,"approval":-1,"partyRank":1}
    ]
   },
   {
@@ -1068,7 +1260,11 @@
     {"label":"Annehmen (für die Wahlkampfkasse)","takeFunds":true,"heat":15,"partyRank":2,"reply":"Die Wahlkampfkasse ist prall gefüllt."},
     {"label":"Nur offiziell annehmen","fundsShare":0.4,"reply":"Er spendet offiziell, aber deutlich weniger."},
     {"label":"Ablehnen","reply":"Du lehnst ab."},
-    {"label":"Um Naturalien bitten: tausend Klappstühle","chance":0.6,"reply":"Alles ordentlich verbucht, unter „S“. Beim Wahlkampf sitzt zum ersten Mal jeder.","approval":3,"partyRank":2,"fundsShare":0.2,"fail":{"approval":-1,"fame":2,"reply":"Sie sind alle für Kinder."}}
+    {"label":"Um Naturalien bitten: tausend Klappstühle","chance":0.6,"reply":"Alles ordentlich verbucht, unter „S“. Beim Wahlkampf sitzt zum ersten Mal jeder.","approval":3,"partyRank":2,"fundsShare":0.2,"fail":{"approval":-1,"fame":2,"reply":"Sie sind alle für Kinder."}},
+    {"label":"Die vielen kleinen Beträge laut nachrechnen","reply":"„Also spenden 300 Cousins genau dasselbe?“ Er steht schon im Flur.","approval":1},
+    {"label":"Ein Spendenessen mit öffentlicher Gästeliste","chance":0.6,"reply":"Alles sauber verbucht. Sogar der Nachtisch.","approval":2,"fundsShare":0.6,"fail":{"fundsShare":0.1,"reply":"Es kommt nur einer. Er isst für zwölf."}},
+    {"label":"Annehmen und jeden Cent veröffentlichen","reply":"Der Unternehmer wird blass. Die Kasse wird voll.","approval":3,"partyRank":-1,"fundsShare":0.5},
+    {"label":"Fragen, was er sich davon verspricht","chance":0.5,"reply":"„Nur einen kurzen Draht.“ Du gibst ihm ein Stück Draht.","approval":2,"fame":2,"fail":{"heat":8,"reply":"Er sagt es dir. Sehr genau. Jetzt hast du davon gewusst."}}
    ]
   },
   {
@@ -1082,7 +1278,11 @@
     {"label":"Posten vergeben","take":true,"heat":20,"approval":-1,"reply":"Er bekommt den Job. Im Amt wird getuschelt."},
     {"label":"Ablehnen","reply":"Du lehnst ab. Die Freundschaft kühlt ab."},
     {"label":"Faires Bewerbungsverfahren","approval":1,"reply":"Er darf sich bewerben wie alle. Er bekommt den Job nicht."},
-    {"label":"Ihm stattdessen eine ehrliche Bewerbung schreiben helfen","chance":0.6,"reply":"„Stärken: keine, aber pünktlich.“ Er bekommt eine Stelle am Empfang und blüht auf.","approval":2,"partyRank":1,"fail":{"approval":-1,"fame":1,"reply":"Er bewirbt sich auf deine Stelle."}}
+    {"label":"Ihm stattdessen eine ehrliche Bewerbung schreiben helfen","chance":0.6,"reply":"„Stärken: keine, aber pünktlich.“ Er bekommt eine Stelle am Empfang und blüht auf.","approval":2,"partyRank":1,"fail":{"approval":-1,"fame":1,"reply":"Er bewirbt sich auf deine Stelle."}},
+    {"label":"Ihm einen Posten geben, den es nicht gibt","chance":0.45,"reply":"Der „Beauftragte für Windstille“ macht seine Sache erstaunlich gut.","approval":1,"fame":4,"fail":{"approval":-4,"heat":8,"reply":"Er stellt sofort zwölf Leute ein."}},
+    {"label":"Ihn erst einmal ein Praktikum machen lassen","reply":"Er kocht Kaffee. Sehr schlechten. Danach fragt er nie wieder.","approval":2,"partyRank":1},
+    {"label":"Mit ihm angeln gehen und darüber reden","reply":"Ihr fangt nichts. Am Abend sagt er: „War eine blöde Idee.“ Das Angeln meint er nicht.","stats":{"happiness":3}},
+    {"label":"Eine Prüfung ansetzen, für alle gleich","chance":0.4,"reply":"Er besteht. Mit Bestnote. Ihr seid beide verblüfft.","approval":2,"partyRank":2,"fail":{"approval":1,"reply":"Er schreibt seinen eigenen Namen falsch."}}
    ]
   }
  ],

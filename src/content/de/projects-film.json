@@ -47,7 +47,11 @@
     {"label":"🤝 Gemeinsam eine Lösung finden","check":{"stat":"smarts","min":50},"ok":{"quality":5},"fail":{"quality":-3},"reply":"Ihr sitzt eine Nacht zusammen. Die neue Szene ist besser als beide Ideen.","replyFail":"Der Kompromiss wirkt wie ein Kompromiss. Man sieht es dem Film an."},
     {"label":"🎬 Ich bin die Regie","chance":0.5,"ok":{"quality":4,"rep":2},"fail":{"quality":-6,"rep":-3},"reply":"Der Star gibt nach und spielt die beste Szene seiner Laufbahn.","replyFail":"Der Star spielt lustlos und lästert in Interviews über dich."},
     {"label":"✏️ Er bekommt seinen Willen","ok":{"quality":-2,"crowd":0.05},"reply":"Die Figur wird glatter. Das Publikum mag es, die Kritik weniger."},
-    {"label":"🐕 Der Figur einen Hund geben","chance":0.6,"reply":"Jeder ist sympathisch mit Hund. Das Drehbuch bleibt, der Hund bekommt die Titelseite.","ok":{"quality":3,"crowd":0.06},"replyFail":"Der Hund spielt besser. Jetzt reisen beide ab.","fail":{"quality":-4,"crowd":0.03}}
+    {"label":"🐕 Der Figur einen Hund geben","chance":0.6,"reply":"Jeder ist sympathisch mit Hund. Das Drehbuch bleibt, der Hund bekommt die Titelseite.","ok":{"quality":3,"crowd":0.06},"replyFail":"Der Hund spielt besser. Jetzt reisen beide ab.","fail":{"quality":-4,"crowd":0.03}},
+    {"label":"🎥 Einfach beide Fassungen drehen","chance":0.55,"reply":"Die Fassung vom Star ist schlechter. Das sieht am Ende sogar der Star.","ok":{"quality":4,"crowd":0.02},"replyFail":"Jetzt gibt es zwei halbe Filme.","fail":{"quality":-3,"rep":-1}},
+    {"label":"🍿 Eine Nacht lang zusammen alte Filme schauen","chance":0.6,"reply":"Um zwei Uhr früh versteht ihr beide, worum es in der Szene geht.","ok":{"quality":5,"rep":1,"effects":{"stats":{"happiness":2}}},"replyFail":"Es sind Filme mit dem Star in der Hauptrolle. Alle vier.","fail":{"quality":-2}},
+    {"label":"🥸 Die Rolle dem Stuntdouble geben","chance":0.35,"reply":"Eine Entdeckung! Und jemand, der durch Fenster springt, ohne zu diskutieren.","ok":{"quality":4,"rep":3,"crowd":-0.03},"replyFail":"Der Unterschied fällt auf. Es sind dreißig Zentimeter.","fail":{"quality":-6,"rep":-2,"crowd":-0.1}},
+    {"label":"🤐 Ja sagen und es später im Schnitt ändern","chance":0.5,"reply":"Bei der Premiere weint der Star. Vor Rührung, hoffst du.","ok":{"quality":4},"replyFail":"Bei der Premiere sitzt der Star direkt neben dir.","fail":{"quality":2,"rep":-6}}
    ],
    "defaultIndex": 2
   },
@@ -62,7 +66,11 @@
     {"label":"✂️ Szenen streichen","ok":{"quality":-4},"reply":"Ihr kürzt die Verfolgungsjagd. Ganz ehrlich: Sie fehlt ein bisschen."},
     {"label":"📞 Beim Studio nachverhandeln","check":{"stat":"looks","min":50},"ok":{"quality":1},"fail":{"quality":-3,"rep":-2},"reply":"Das Studio legt nach. Der Film bleibt, wie er sein soll.","replyFail":"Das Studio lehnt ab und ist verstimmt. Ihr müsst trotzdem kürzen."},
     {"label":"💶 Aus eigener Tasche","ok":{"money":-1,"quality":3},"reply":"Du zahlst {betrag} selbst. Dafür wird es genau dein Film."},
-    {"label":"🎭 Die fehlenden Szenen mit Handpuppen drehen","chance":0.45,"reply":"Kritiker nennen es „kühn“. Du nennst es Mittwoch.","ok":{"quality":5,"rep":1},"replyFail":"Kritiker nennen es „Handpuppen“.","fail":{"quality":-5,"rep":-1}}
+    {"label":"🎭 Die fehlenden Szenen mit Handpuppen drehen","chance":0.45,"reply":"Kritiker nennen es „kühn“. Du nennst es Mittwoch.","ok":{"quality":5,"rep":1},"replyFail":"Kritiker nennen es „Handpuppen“.","fail":{"quality":-5,"rep":-1}},
+    {"label":"🌧️ Das Chaos einfach ins Drehbuch schreiben","check":{"stat":"smarts","min":55},"reply":"Es wird die stärkste Szene im ganzen Film.","ok":{"quality":6},"replyFail":"Jetzt handelt der Film sehr lange von einer Plane.","fail":{"quality":-4}},
+    {"label":"🧃 Ein Getränk sehr deutlich ins Bild stellen","reply":"Das Geld ist da. Der Bösewicht trinkt jetzt auffällig gern Limonade.","ok":{"quality":-2}},
+    {"label":"🤝 Dem Team eine Beteiligung am Gewinn anbieten","chance":0.6,"reply":"Alle bleiben. Alle strengen sich mehr an als vorher.","ok":{"quality":4,"rep":2},"replyFail":"„Welcher Gewinn?“, fragt der Beleuchter. Es wird sehr dunkel.","fail":{"quality":-2,"rep":-4}},
+    {"label":"🎟️ Fans schon jetzt Karten kaufen lassen","chance":0.5,"reply":"Achttausend Leute glauben an einen Film, den es noch nicht gibt.","ok":{"quality":2,"crowd":0.05,"rep":1},"replyFail":"Elf Karten. Zehn davon hat ein Mann namens Uwe gekauft.","fail":{"quality":-3,"rep":-2}}
    ],
    "defaultIndex": 0,
    "amount": 0.08
@@ -77,7 +85,12 @@
    "options": [
     {"label":"🤑 Verkaufen","ok":{"money":1,"streaming":true},"reply":"Der Film läuft weltweit im Stream. Gesehen wird er viel, ins Kino kommt er nie."},
     {"label":"🍿 Lieber ins Kino","ok":{"rep":1},"reply":"Du glaubst an die große Leinwand. Jetzt muss der Film es zeigen."},
-    {"label":"🤝 Erst drei Wochen Kino, dann verkaufen","check":{"stat":"smarts","min":55},"reply":"Sie unterschreiben und zahlen den Popcorngutschein mit.","ok":{"money":0.6,"rep":1},"replyFail":"Sie nehmen einen anderen Film. Er heißt fast genauso.","fail":{"rep":-1}}
+    {"label":"🤝 Erst drei Wochen Kino, dann verkaufen","check":{"stat":"smarts","min":55},"reply":"Sie unterschreiben und zahlen den Popcorngutschein mit.","ok":{"money":0.6,"rep":1},"replyFail":"Sie nehmen einen anderen Film. Er heißt fast genauso.","fail":{"rep":-1}},
+    {"label":"📈 Das Doppelte verlangen","check":{"stat":"smarts","min":60},"reply":"„Einverstanden.“ Das ging so schnell, dass du dich ärgerst.","ok":{"money":1.9,"streaming":true},"replyFail":"Sie legen auf und kaufen den Film von nebenan.","fail":{"rep":0}},
+    {"label":"🏘️ Lieber mit dem Film durch Dorfkinos ziehen","reply":"41 Leute auf 40 Stühlen. Danach reden alle bis Mitternacht mit dir.","ok":{"rep":3,"crowd":0.04,"effects":{"stats":{"happiness":3}}}},
+    {"label":"✂️ Nur als Serie verkaufen, in sechs Teilen","chance":0.5,"reply":"Folge 4 besteht nur aus Pausen. Sie gilt als Meisterwerk.","ok":{"money":1.3,"streaming":true},"replyFail":"„Sechs Teile? Wir hatten auf neunzig Minuten gehofft.“","fail":{"rep":-1}},
+    {"label":"🛏️ Eine Nacht darüber schlafen","chance":0.55,"reply":"Am Morgen bieten sie mehr. Schlafen lohnt sich.","ok":{"money":1.2,"streaming":true,"effects":{"stats":{"health":1}}},"replyFail":"Am Morgen ist das Angebot weg. Der Film ist noch da.","fail":{"rep":1}},
+    {"label":"🙃 Fragen, ob jemand dort den Film gesehen hat","chance":0.5,"reply":"Lange Stille. „Wir melden uns.“ Die Geschichte erzählst du jahrelang.","ok":{"rep":3,"effects":{"stats":{"happiness":3}}},"replyFail":"„Nein.“ Sie zahlen trotzdem. Etwas weniger.","fail":{"money":0.7,"streaming":true}}
    ],
    "defaultIndex": 1,
    "amount": 0.05
@@ -92,7 +105,12 @@
    "options": [
     {"label":"🎬 Mein Film, mein Ende","chance":0.55,"ok":{"quality":4,"rep":3},"fail":{"quality":2,"crowd":-0.1,"rep":-1},"reply":"Das Studio lenkt ein. Die Kritik wird dir dafür danken.","replyFail":"Du setzt dich durch, aber das Studio spart dafür bei der Werbung."},
     {"label":"👍 Einverstanden","ok":{"quality":-3,"crowd":0.12},"reply":"Das Happy End testet blendend. Ein Kritiker nennt es feige."},
-    {"label":"🎲 Beide Enden drehen und jedes Kino losen lassen","chance":0.5,"reply":"Die Leute gehen zweimal hinein, um das andere zu sehen. Manche dreimal, aus Pech.","ok":{"quality":1,"crowd":0.12,"rep":2},"replyFail":"Ein Kino zeigt beide hintereinander. Alle leben, dann nicht.","fail":{"quality":-4,"crowd":0.02}}
+    {"label":"🎲 Beide Enden drehen und jedes Kino losen lassen","chance":0.5,"reply":"Die Leute gehen zweimal hinein, um das andere zu sehen. Manche dreimal, aus Pech.","ok":{"quality":1,"crowd":0.12,"rep":2},"replyFail":"Ein Kino zeigt beide hintereinander. Alle leben, dann nicht.","fail":{"quality":-4,"crowd":0.02}},
+    {"label":"👥 Noch einmal testen, mit ganz anderen Leuten","chance":0.55,"reply":"Der Kegelklub findet alles perfekt. Das Studio glaubt dem Kegelklub.","ok":{"quality":2,"crowd":0.06},"replyFail":"Der Kegelklub will mehr Kegeln.","fail":{"quality":-2,"crowd":-0.02}},
+    {"label":"✂️ Selbst noch einmal in den Schneideraum","check":{"stat":"smarts","min":55},"reply":"Du findest neun Minuten, die niemand braucht. Danach stimmt alles.","ok":{"quality":5,"crowd":0.04,"effects":{"stats":{"health":-1}}},"replyFail":"Du schneidest aus Versehen den Hund heraus.","fail":{"quality":-4,"effects":{"stats":{"health":-2}}}},
+    {"label":"🎁 Die andere Fassung später als Extra herausbringen","reply":"Alle bekommen, was sie wollen. Nur nicht gleichzeitig.","ok":{"quality":-1,"crowd":0.08,"rep":1}},
+    {"label":"😭 Dem Studio den Schluss selbst vorspielen","chance":0.45,"reply":"Der Produzent weint. Es bleibt alles, wie es ist.","ok":{"quality":4,"rep":4},"replyFail":"Der Produzent weint. Vor Lachen.","fail":{"quality":-2,"crowd":0.05,"rep":-2}},
+    {"label":"🦖 Einen Dinosaurier einbauen","chance":0.35,"reply":"Es ergibt keinen Sinn. Es ist der Höhepunkt des Jahres.","ok":{"crowd":0.18,"rep":1},"replyFail":"Der Dinosaurier wirkt lustlos.","fail":{"quality":-7,"crowd":0.03,"rep":-2}}
    ],
    "defaultIndex": 1
   },
@@ -107,7 +125,11 @@
     {"label":"🙇 Öffentlich entschuldigen","ok":{"rep":-2,"effects":{"stats":{"happiness":-2}}},"reply":"Die Entschuldigung wirkt ehrlich. Nach einer Woche redet keiner mehr darüber."},
     {"label":"🗣️ Alles abstreiten","chance":0.5,"ok":{"rep":0},"fail":{"rep":-8,"image":-10},"reply":"Die Geschichte verläuft im Sand.","replyFail":"Weitere Leute melden sich. Zwei Festivals laden dich wieder aus."},
     {"label":"🧑‍⚖️ Anwalt einschalten","adv":"anwalt","chance":0.7,"ok":{"money":-0.3},"fail":{"money":-0.3,"rep":-5},"reply":"Das Blatt druckt eine Richtigstellung.","replyFail":"Das Gericht sieht es anders. Jetzt steht es in noch mehr Zeitungen."},
-    {"label":"🍜 Einen Tag lang für das ganze Team kochen und zuhören","chance":0.6,"reply":"Beim Abwasch hörst du, was wirklich war. Ab da wird leiser gedreht, und besser.","ok":{"rep":2,"effects":{"stats":{"happiness":2}}},"replyFail":"Der Caterer fühlt sich vorgeführt.","fail":{"rep":-5}}
+    {"label":"🍜 Einen Tag lang für das ganze Team kochen und zuhören","chance":0.6,"reply":"Beim Abwasch hörst du, was wirklich war. Ab da wird leiser gedreht, und besser.","ok":{"rep":2,"effects":{"stats":{"happiness":2}}},"replyFail":"Der Caterer fühlt sich vorgeführt.","fail":{"rep":-5}},
+    {"label":"👂 Mit allen Beteiligten reden, ohne Presse","chance":0.7,"reply":"Es wird ein schweres Gespräch. Danach wird am Set leiser gesprochen. Auch von dir.","ok":{"rep":1,"quality":1,"effects":{"stats":{"happiness":2}}},"replyFail":"Jemand hat das Gespräch weitergegeben. Wort für Wort.","fail":{"rep":-4}},
+    {"label":"🧑‍🏫 Eine Vertrauensperson fürs Set einstellen","reply":"Am ersten Tag ist die Schlange lang. Am zehnten ist sie weg.","ok":{"money":-0.2,"quality":1,"rep":1}},
+    {"label":"🧘 Einen Kurs gegen Wut machen und offen darüber reden","chance":0.6,"reply":"„Ich zähle jetzt bis zehn.“ Manchmal bis vierhundert. Es hilft.","ok":{"rep":3,"effects":{"stats":{"happiness":3,"health":1}}},"replyFail":"Im Kurs brüllst du den Kursleiter an. Es gibt ein Video.","fail":{"rep":-5}},
+    {"label":"🎞️ Alle Aufnahmen vom Set veröffentlichen","chance":0.45,"reply":"Man hört wirklich jemanden brüllen. Es ist ein Statist im Bärenkostüm.","ok":{"rep":4},"replyFail":"Man hört wirklich jemanden brüllen.","fail":{"rep":-9}}
    ],
    "defaultIndex": 0,
    "amount": 0.1
@@ -123,7 +145,11 @@
     {"label":"😄 Mit Humor nehmen","check":{"stat":"happiness","min":50},"ok":{"rep":3,"effects":{"stats":{"happiness":2}}},"fail":{"rep":-1},"reply":"Dein Auftritt geht viral. Selbstironie steht dir.","replyFail":"Der Witz kommt schief an. Na ja."},
     {"label":"🔥 Zurückschlagen","chance":0.35,"ok":{"rep":2},"fail":{"rep":-4},"reply":"Du argumentierst so gut, dass die Kritikerin einlenkt.","replyFail":"Ein Streit, den niemand gewinnen kann. Du am wenigsten."},
     {"label":"🏝️ Ruhe und Abstand","ok":{"effects":{"stats":{"happiness":3,"health":2}}},"reply":"Du fährst ans Meer und denkst an den nächsten Film."},
-    {"label":"🖼️ Den Verriss aufs Plakat drucken","chance":0.5,"reply":"„Der Tiefpunkt des Jahres!“ Plötzlich wollen ihn alle sehen, um mitreden zu können.","ok":{"rep":4,"effects":{"stats":{"happiness":3}}},"replyFail":"Man hält es für Einsicht.","fail":{"rep":-3}}
+    {"label":"🖼️ Den Verriss aufs Plakat drucken","chance":0.5,"reply":"„Der Tiefpunkt des Jahres!“ Plötzlich wollen ihn alle sehen, um mitreden zu können.","ok":{"rep":4,"effects":{"stats":{"happiness":3}}},"replyFail":"Man hält es für Einsicht.","fail":{"rep":-3}},
+    {"label":"💌 Einen handgeschriebenen Dankesbrief schicken","chance":0.6,"reply":"Die Antwort lautet: „Den nächsten sehe ich mir gern an.“","ok":{"rep":3,"effects":{"stats":{"happiness":2}}},"replyFail":"Der Brief wird rezensiert. „Zu lang.“","fail":{"rep":-1}},
+    {"label":"🎬 Sofort mit dem nächsten Film anfangen","chance":0.5,"reply":"Nach drei Tagen Arbeit weißt du nicht mehr, wie man „Tiefpunkt“ schreibt.","ok":{"rep":2,"effects":{"stats":{"happiness":3}}},"replyFail":"Der nächste Film handelt von einer Kritikerin. Das merkt jeder.","fail":{"rep":-3,"effects":{"stats":{"health":-1}}}},
+    {"label":"🗒️ Den eigenen Film noch einmal ansehen, mit Notizblock","reply":"Auf Seite 1 steht nur: „Oh.“ Du lernst trotzdem viel.","ok":{"rep":1,"effects":{"stats":{"smarts":1,"happiness":-1}}}},
+    {"label":"🎙️ Hingehen und noch mehr Fehler aufzählen","check":{"stat":"happiness","min":50},"reply":"In Minute 40 sieht man deinen Schuh. Das Publikum liegt am Boden.","ok":{"rep":5,"effects":{"fame":1,"stats":{"happiness":3}}},"replyFail":"Du findest so viele, dass es still wird.","fail":{"rep":-3,"effects":{"stats":{"happiness":-3}}}}
    ],
    "defaultIndex": 2
   },
@@ -134,7 +160,16 @@
    "weight": 1.2,
    "when": {"lastHit":true},
    "text": ["{letzter} war ein Hit. Das Studio bietet dir {betrag}, wenn du sofort Teil zwei drehst.","Nach dem Erfolg von {letzter} stehen die Studios Schlange. Eines bietet {betrag} für eine Fortsetzung."],
-   "options": [{"label":"✍️ Unterschreiben","ok":{"money":1,"sequel":true},"reply":"Der Vertrag ist unterschrieben. Dein nächster Film heißt: {letzter} 2."},{"label":"🎨 Lieber etwas Neues","ok":{"rep":2},"reply":"Du willst dich nicht wiederholen. Die Kritik mag das."},{"label":"🥔 Nur zusagen, wenn Teil zwei ein Musical wird","chance":0.45,"reply":"Lange Stille am Telefon. Dann singt der Studiochef leise.","ok":{"money":1.1,"sequel":true,"rep":2},"replyFail":"Lange Stille am Telefon.","fail":{"rep":-1}}],
+   "options": [
+    {"label":"✍️ Unterschreiben","ok":{"money":1,"sequel":true},"reply":"Der Vertrag ist unterschrieben. Dein nächster Film heißt: {letzter} 2."},
+    {"label":"🎨 Lieber etwas Neues","ok":{"rep":2},"reply":"Du willst dich nicht wiederholen. Die Kritik mag das."},
+    {"label":"🥔 Nur zusagen, wenn Teil zwei ein Musical wird","chance":0.45,"reply":"Lange Stille am Telefon. Dann singt der Studiochef leise.","ok":{"money":1.1,"sequel":true,"rep":2},"replyFail":"Lange Stille am Telefon.","fail":{"rep":-1}},
+    {"label":"📈 Gleich einen Vertrag über drei Teile verlangen","chance":0.5,"reply":"Sie unterschreiben. Teil drei hat jetzt schon ein Maskottchen.","ok":{"money":2.2,"sequel":true},"replyFail":"„Wir dachten an zwei. Oder an jemand anderen.“","fail":{"rep":-1}},
+    {"label":"🌱 Eine jüngere Regie vorschlagen und nur beraten","reply":"Du sitzt im Klappstuhl, nickst und wirst dafür bezahlt.","ok":{"money":0.5,"rep":3}},
+    {"label":"⏪ Lieber erzählen, was davor geschah","chance":0.6,"reply":"Alle wollten immer wissen, woher der Koffer kam. Jetzt wissen sie es.","ok":{"money":1,"sequel":true,"rep":1},"replyFail":"Davor geschah, wie sich zeigt, nicht viel.","fail":{"money":0.4,"rep":-2}},
+    {"label":"🤫 Teil zwei ganz ohne Explosionen verlangen","chance":0.45,"reply":"Das Studio schwitzt. Die Kritik jubelt. Beides ist gut für dich.","ok":{"money":0.8,"sequel":true,"rep":4},"replyFail":"Das Studio schweigt so laut wie eine Explosion.","fail":{"rep":0}},
+    {"label":"🏖️ Das Geld nehmen und nie anfangen","chance":0.3,"reply":"„Ich bin in der Recherche.“ Seit vierzehn Monaten. Am Strand.","ok":{"money":0.6,"effects":{"stats":{"happiness":3}}},"replyFail":"Das Studio besucht dich. Am Strand. Mit einem Kalender.","fail":{"money":-0.3,"rep":-7}}
+   ],
    "defaultIndex": 0,
    "amount": 0.03
   },
@@ -148,7 +183,12 @@
    "options": [
     {"label":"🤲 Unterstützen","chance":0.6,"ok":{"rep":4,"money":-1,"effects":{"stats":{"happiness":3}}},"fail":{"money":-1,"effects":{"stats":{"happiness":1}}},"reply":"Ihr Film läuft auf einem Festival. In jedem Interview dankt sie dir.","replyFail":"Der Film findet keinen Verleih. Ihr habt es versucht."},
     {"label":"📬 Freundlich absagen","ok":{},"reply":"Du wünschst viel Glück. Vielleicht später."},
-    {"label":"🎧 Ein Praktikum anbieten, bei dem du lernst","chance":0.6,"reply":"Nach zwei Wochen weißt du, was junge Leute sehen wollen, und sie, wie man mit Studios schreit, ohne zu schreien.","ok":{"rep":5,"effects":{"stats":{"happiness":4}}},"replyFail":"Danach macht die Presse den besseren Film des Jahres aus. Es ist nicht deiner.","fail":{"rep":1,"effects":{"stats":{"happiness":-1}}}}
+    {"label":"🎧 Ein Praktikum anbieten, bei dem du lernst","chance":0.6,"reply":"Nach zwei Wochen weißt du, was junge Leute sehen wollen, und sie, wie man mit Studios schreit, ohne zu schreien.","ok":{"rep":5,"effects":{"stats":{"happiness":4}}},"replyFail":"Danach macht die Presse den besseren Film des Jahres aus. Es ist nicht deiner.","fail":{"rep":1,"effects":{"stats":{"happiness":-1}}}},
+    {"label":"📝 Zehn Seiten ehrliche Anmerkungen schreiben","chance":0.65,"reply":"„So genau hat noch nie jemand hingesehen.“ Der nächste Film ist doppelt so gut.","ok":{"rep":3,"effects":{"stats":{"happiness":3}}},"replyFail":"Neun Seiten davon handeln von einer Lampe.","fail":{"rep":-1}},
+    {"label":"🎬 Für eine Woche ans eigene Set einladen","reply":"Am dritten Tag kommt der beste Vorschlag von hinten links.","ok":{"rep":3,"effects":{"stats":{"happiness":3}}}},
+    {"label":"📞 Einen einzigen Anruf machen","chance":0.6,"reply":"Zwei Minuten für dich. Für jemand anderen ein ganzes Leben.","ok":{"rep":4,"effects":{"stats":{"happiness":4}}},"replyFail":"Falsch verbunden. Der Bäcker drückt beide Daumen.","fail":{"effects":{"stats":{"happiness":1}}}},
+    {"label":"🎭 Vorschlagen, dass du im nächsten Kurzfilm mitspielst","chance":0.55,"reply":"Du spielst eine Leiche. Es ist deine beste Rolle.","ok":{"rep":4,"effects":{"fame":1,"stats":{"happiness":5}}},"replyFail":"Du wirst aus dem Film geschnitten. Höflich, aber vollständig.","fail":{"effects":{"stats":{"happiness":-1}}}},
+    {"label":"🦊 Die Idee klauen","chance":0.35,"reply":"Niemand merkt es. Du bei jeder Vorführung.","ok":{"rep":2,"effects":{"stats":{"happiness":-5}}},"replyFail":"Der Kurzfilm lief schon auf elf Festivals.","fail":{"rep":-10,"effects":{"stats":{"happiness":-4}}}}
    ],
    "defaultIndex": 1,
    "amount": 0.02
@@ -163,7 +203,11 @@
    "options": [
     {"label":"🎒 Wir fahren hin","chance":0.6,"ok":{"quality":5,"effects":{"stats":{"health":-2}}},"fail":{"quality":-2,"effects":{"stats":{"health":-4}}},"reply":"Die Bilder sind atemberaubend.","replyFail":"Das Wetter spielt nicht mit. Ihr kommt mit halben Szenen zurück."},
     {"label":"🖥️ Lieber im Studio","ok":{"quality":0},"reply":"Studio ist Studio. Sauber, aber man sieht es."},
-    {"label":"🏕️ Den Ort aus Pappe im Wald nachbauen","chance":0.5,"reply":"Aus dreißig Metern perfekt. Ihr dreht alles aus dreißig Metern.","ok":{"quality":5,"rep":1},"replyFail":"Es regnet. Der Ort wird wieder Wald.","fail":{"quality":-3}}
+    {"label":"🏕️ Den Ort aus Pappe im Wald nachbauen","chance":0.5,"reply":"Aus dreißig Metern perfekt. Ihr dreht alles aus dreißig Metern.","ok":{"quality":5,"rep":1},"replyFail":"Es regnet. Der Ort wird wieder Wald.","fail":{"quality":-3}},
+    {"label":"🎨 Die Landschaft malen lassen, wie früher","chance":0.55,"reply":"Niemand merkt etwas. Ein Vogel fliegt dagegen.","ok":{"quality":4,"rep":2},"replyFail":"In der dritten Szene lehnt sich jemand an den Horizont.","fail":{"quality":-2}},
+    {"label":"🔍 Etwas Ähnliches gleich um die Ecke suchen","chance":0.6,"reply":"Hinter dem Baumarkt sieht es aus wie am Ende der Welt.","ok":{"quality":3,"effects":{"stats":{"happiness":1}}},"replyFail":"Hinter dem Baumarkt sieht es aus wie hinter dem Baumarkt.","fail":{"quality":-2}},
+    {"label":"🌙 Alles dort in einer einzigen Nacht drehen","chance":0.45,"reply":"Elf Stunden, eine Einstellung, alle weinen vor Müdigkeit und Glück.","ok":{"quality":7,"rep":2,"effects":{"stats":{"health":-2}}},"replyFail":"Um vier Uhr früh schläft die Kamera um. Der Kameramann auch.","fail":{"quality":-4,"effects":{"stats":{"health":-3}}}},
+    {"label":"🤝 Leute aus der Gegend als Statisten holen","chance":0.65,"reply":"Eine alte Fischerin sagt einen einzigen Satz. Er steht später auf dem Plakat.","ok":{"quality":4,"rep":3},"replyFail":"Alle schauen in die Kamera. Alle winken.","fail":{"quality":-2,"rep":1}}
    ],
    "defaultIndex": 1
   }

@@ -223,7 +223,7 @@ function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b
       };
     }),
     defaultIndex: Math.max(0, idx.indexOf(e.defaultIndex)),
-    data: { amount, idx: idx.join(','), ...names, key: key?.id ?? '', ...Object.fromEntries(amounts.map((a, i) => [`a${i}`, a])) },
+    data: { amount, idx: idx.join(','), ...names, key: key?.id ?? '', ...Object.fromEntries(idx.map((i) => [`a${i}`, amounts[i]])) },
   };
 }
 

@@ -66,7 +66,11 @@
     {"label":"🤝 Feierlich zurückgeben","ok":{"returnPiece":1,"rep":10,"effects":{"fame":3,"stats":{"happiness":5}}},"reply":"Bei der Übergabe stehen Minister und Kameras. Du verlierst ein Stück und gewinnst einen Ruf."},
     {"label":"⚖️ Vor Gericht kämpfen","adv":"anwalt","chance":0.5,"ok":{"rep":-4,"money":-0.5},"fail":{"returnPiece":1,"rep":-6,"money":-1},"reply":"Das Gericht sieht die Beweise nicht. Das Stück bleibt, aber dein Image leidet.","replyFail":"Das Gericht ordnet die Rückgabe an. Die Kosten trägst du."},
     {"label":"🙅 Ablehnen","chance":0.35,"ok":{"rep":-8},"fail":{"returnPiece":1,"rep":-12,"effects":{"investigate":{"crime":"raubkunst","evidence":40}}},"reply":"Du sitzt es aus. Die Anfragen werden leiser.","replyFail":"Die Staatsanwaltschaft beschlagnahmt das Stück und ermittelt gegen dich."},
-    {"label":"🎟️ Eine gemeinsame Ausstellung in beiden Ländern","chance":0.55,"reply":"Ein halbes Jahr hier, dann für immer dort. Zur Verabschiedung kommen 9.000 Leute und winken.","ok":{"returnPiece":1,"rep":11,"money":0.3,"effects":{"fame":3}},"replyFail":"Beide Seiten streiten über das Schild. Am Ende steht darauf nur „Topf“.","fail":{"returnPiece":1,"rep":2,"money":-0.3}}
+    {"label":"🎟️ Eine gemeinsame Ausstellung in beiden Ländern","chance":0.55,"reply":"Ein halbes Jahr hier, dann für immer dort. Zur Verabschiedung kommen 9.000 Leute und winken.","ok":{"returnPiece":1,"rep":11,"money":0.3,"effects":{"fame":3}},"replyFail":"Beide Seiten streiten über das Schild. Am Ende steht darauf nur „Topf“.","fail":{"returnPiece":1,"rep":2,"money":-0.3}},
+    {"label":"📋 Zurückgeben und eine gute Kopie ausstellen","reply":"Auf dem Schild steht, wo das Original jetzt ist: zu Hause.","ok":{"returnPiece":1,"rep":7,"museumBoost":0.04}},
+    {"label":"🔎 Selbst die Herkunft untersuchen lassen","chance":0.35,"reply":"Überraschung: Es wurde vor hundert Jahren ganz legal verkauft. Alle geben sich die Hand.","ok":{"money":-0.2,"rep":4},"replyFail":"Der Bericht gibt der anderen Seite recht. Du auch.","fail":{"money":-0.2,"returnPiece":1,"rep":4}},
+    {"label":"👂 Fragen, was man dort darüber erzählt","chance":0.65,"reply":"Am Abend hörst du, was eine Großmutter darüber wusste. Am Morgen packst du es ein.","ok":{"returnPiece":1,"rep":12,"effects":{"stats":{"happiness":6}}},"replyFail":"„Dass es fehlt.“ Mehr muss niemand sagen.","fail":{"returnPiece":1,"rep":6}},
+    {"label":"🌙 Es nachts anonym vor die Botschaft stellen","chance":0.4,"reply":"Am Morgen gibt es dort Tränen, Fotos und ein großes Rätsel.","ok":{"returnPiece":1,"rep":2,"effects":{"stats":{"happiness":4}}},"replyFail":"Die Kamera an der Botschaft ist sehr gut. Du trägst Hausschuhe.","fail":{"returnPiece":1,"rep":-4,"effects":{"fame":2}}}
    ],
    "defaultIndex": 0,
    "amount": 0.3
@@ -81,7 +85,11 @@
     {"label":"🚓 Polizei rufen und warten","chance":0.6,"ok":{"rep":2},"fail":{"losePiece":1,"rep":-4},"reply":"Die Polizei ist schnell. Die Diebe flüchten ohne Beute.","replyFail":"Bis die Polizei kommt, ist die Vitrine leer."},
     {"label":"🏃 Selbst hinfahren","check":{"stat":"fitness","min":60},"ok":{"rep":5,"effects":{"fame":3}},"fail":{"losePiece":1,"effects":{"stats":{"health":-12}}},"reply":"Du stellst die Diebe im Treppenhaus. Am nächsten Tag bist du auf jeder Titelseite.","replyFail":"Ein Schlag, ein Sturz. Als du aufwachst, ist die Vitrine leer."},
     {"label":"🛡️ Ab jetzt Hochsicherheit","ok":{"money":-0.6,"setSecurity":"hoch"},"reply":"Die Diebe kommen nicht weit. Und es kommen keine neuen mehr."},
-    {"label":"🗿 Dich als Statue dazustellen und warten","chance":0.45,"reply":"Als du niest, rennt einer gegen die Tür, der andere wird ohnmächtig. {stueck} steht noch.","ok":{"rep":6,"effects":{"fame":4}},"replyFail":"Sie finden dich so überzeugend, dass sie dich mitnehmen. Bis zum Parkplatz.","fail":{"losePiece":1,"effects":{"stats":{"health":-5}}}}
+    {"label":"🗿 Dich als Statue dazustellen und warten","chance":0.45,"reply":"Als du niest, rennt einer gegen die Tür, der andere wird ohnmächtig. {stueck} steht noch.","ok":{"rep":6,"effects":{"fame":4}},"replyFail":"Sie finden dich so überzeugend, dass sie dich mitnehmen. Bis zum Parkplatz.","fail":{"losePiece":1,"effects":{"stats":{"health":-5}}}},
+    {"label":"🔊 Mit tiefer Stimme durch die Lautsprecher sprechen","chance":0.55,"reply":"„WER STÖRT MEINEN SCHLAF?“ Zwei Gestalten, vier Beine, null Beute.","ok":{"rep":5,"effects":{"fame":2,"stats":{"happiness":3}}},"replyFail":"Deine Stimme kippt. Sie lachen. Dann nehmen sie es mit.","fail":{"losePiece":1,"rep":-2}},
+    {"label":"💡 Alle Lichter gleichzeitig anmachen","chance":0.6,"reply":"Sie stehen da wie auf einer Bühne. Einer verbeugt sich. Dann rennen sie.","ok":{"rep":2},"replyFail":"Jetzt sehen sie wenigstens, was sie mitnehmen.","fail":{"losePiece":1,"rep":-3}},
+    {"label":"🔒 Von außen alles verriegeln","chance":0.55,"reply":"Am Morgen sitzen sie im Mittelalter und haben Hunger.","ok":{"rep":5,"effects":{"fame":2}},"replyFail":"Das Oberlicht war offenbar auch eine Tür.","fail":{"losePiece":1,"rep":-3}},
+    {"label":"💬 Hingehen und fragen: „Warum gerade dieses Stück?“","chance":0.4,"reply":"Es gehörte einmal der Urgroßmutter. Ihr findet eine Lösung. Ohne Brecheisen.","ok":{"rep":3,"effects":{"stats":{"happiness":5}}},"replyFail":"„Weil es am nächsten am Fenster steht.“","fail":{"losePiece":1,"effects":{"stats":{"health":-4}}}}
    ],
    "defaultIndex": 0,
    "amount": 0.3
@@ -96,7 +104,11 @@
     {"label":"🔬 Labor-Gutachten bestellen","ok":{"appraiseContext":1,"money":-0.2},"reply":"Das Labor nimmt Proben."},
     {"label":"🗣️ Öffentlich widersprechen","check":{"stat":"smarts","min":55},"ok":{"rep":2},"fail":{"rep":-8},"reply":"Deine Antwort ist so fundiert, dass die Kritikerin zurückrudert.","replyFail":"Deine Antwort enthält drei Fehler. Die Kritikerin zerlegt sie genüsslich."},
     {"label":"🙈 Stück still aus der Ausstellung nehmen","ok":{"hideContext":1,"rep":-2},"reply":"Das Stück verschwindet im Depot. Gerüchte bleiben."},
-    {"label":"🗳️ Die Besucher über Echt oder Falsch abstimmen lassen","chance":0.55,"reply":"Die Schlange reicht um den Block. Niemand interessiert sich mehr für den Aufsatz, alle für die Frage.","ok":{"rep":3,"museumBoost":0.06},"replyFail":"92 Prozent sagen: falsch. Einer sagt: Sperrmüll.","fail":{"rep":-6}}
+    {"label":"🗳️ Die Besucher über Echt oder Falsch abstimmen lassen","chance":0.55,"reply":"Die Schlange reicht um den Block. Niemand interessiert sich mehr für den Aufsatz, alle für die Frage.","ok":{"rep":3,"museumBoost":0.06},"replyFail":"92 Prozent sagen: falsch. Einer sagt: Sperrmüll.","fail":{"rep":-6}},
+    {"label":"🔍 Zu einer gemeinsamen Untersuchung einladen","chance":0.6,"reply":"Drei Tage Lupe, ein Ergebnis, eine neue Freundschaft.","ok":{"appraiseContext":1,"rep":4},"replyFail":"Drei Tage Lupe, ein Ergebnis, sehr viel Schweigen.","fail":{"appraiseContext":1,"rep":-1}},
+    {"label":"❓ Aufs Schild schreiben: „Echt? Falsch? Wer weiß.“","reply":"Davor stehen jetzt mehr Leute als je zuvor.","ok":{"rep":1,"museumBoost":0.05}},
+    {"label":"🎨 Eine ganze Ausstellung über Fälschungen machen","chance":0.55,"reply":"Das Plakat ist auch gefälscht. Die Leute lieben es.","ok":{"money":-0.3,"rep":4,"museumBoost":0.09},"replyFail":"Jemand fragt, ob auch das Museum echt ist.","fail":{"money":-0.3,"rep":-4}},
+    {"label":"🧼 Behaupten, das Original sei gerade in der Reinigung","chance":0.3,"reply":"Alle nicken verständnisvoll. Du schwitzt sehr verständnisvoll.","ok":{"rep":1,"effects":{"stats":{"happiness":1}}},"replyFail":"„Seit vier Jahren?“","fail":{"rep":-9}}
    ],
    "defaultIndex": 0,
    "amount": 0.2
@@ -111,7 +123,11 @@
     {"label":"✅ Verleihen","chance":0.94,"ok":{"money":1,"rep":4,"effects":{"fame":2}},"fail":{"money":1,"damageContext":0.4},"reply":"Dein Stück hängt neben den ganz Großen. Im Katalog steht dein Name.","replyFail":"Beim Transport bricht eine Ecke ab. Die Versicherung zahlt nur einen Teil."},
     {"label":"💶 Mehr Gebühr verlangen","check":{"stat":"smarts","min":50},"ok":{"money":1.6,"rep":2},"fail":{"rep":-1},"reply":"Sie zahlen. Gute Stücke haben ihren Preis.","replyFail":"Sie nehmen ein anderes Stück. Schade."},
     {"label":"🙅 Das Stück bleibt hier","ok":{},"reply":"Du trennst dich nicht gern von deinen Schätzen."},
-    {"label":"🧸 Verleihen, aber du reist im Kurierflugzeug mit","chance":0.8,"reply":"Du sitzt 14 Stunden neben einer Kiste und erzählst ihr alles. Ihr kommt beide heil an.","ok":{"money":0.9,"rep":5,"effects":{"stats":{"happiness":3}}},"replyFail":"Die Kiste landet pünktlich. Du in einer anderen Stadt.","fail":{"money":0.9,"rep":1,"effects":{"stats":{"happiness":-3}}}}
+    {"label":"🧸 Verleihen, aber du reist im Kurierflugzeug mit","chance":0.8,"reply":"Du sitzt 14 Stunden neben einer Kiste und erzählst ihr alles. Ihr kommt beide heil an.","ok":{"money":0.9,"rep":5,"effects":{"stats":{"happiness":3}}},"replyFail":"Die Kiste landet pünktlich. Du in einer anderen Stadt.","fail":{"money":0.9,"rep":1,"effects":{"stats":{"happiness":-3}}}},
+    {"label":"🔄 Nur im Tausch gegen eines ihrer Stücke","chance":0.6,"reply":"Sechs Monate lang steht bei dir etwas, das sonst nur in Büchern vorkommt.","ok":{"rep":5,"museumBoost":0.07},"replyFail":"Sie bieten dir einen Löffel an. Einen sehr alten Löffel.","fail":{"rep":1}},
+    {"label":"🎈 Nur, wenn Kinder dort freien Eintritt bekommen","chance":0.65,"reply":"Sie führen es ein und schaffen es nie wieder ab.","ok":{"money":0.7,"rep":7,"effects":{"stats":{"happiness":4}}},"replyFail":"„Das entscheidet bei uns ein Ausschuss.“ Er tagt im Herbst.","fail":{"rep":2}},
+    {"label":"📋 Eine Kopie anbieten und das offen sagen","chance":0.6,"reply":"„Die Kopie ist besser erhalten als wir alle.“ Sie nehmen sie gern.","ok":{"money":0.4,"rep":3},"replyFail":"„Kopien haben wir selbst.“ Ein kühles Telefonat.","fail":{"rep":-1}},
+    {"label":"📜 Verleihen, mit einem Vertrag über 90 Seiten","reply":"Auf Seite 71 steht, wer es schief ansehen darf. Es kommt heil zurück.","ok":{"money":0.6,"rep":2}}
    ],
    "defaultIndex": 0,
    "amount": 0.08
@@ -126,7 +142,11 @@
     {"label":"🎁 Annehmen","ok":{"gift":2,"rep":3,"effects":{"stats":{"happiness":4}}},"reply":"Zwei neue Stücke für die Sammlung. Du hängst ein kleines Schild mit ihrem Namen dazu."},
     {"label":"🤝 Mit der Familie teilen","ok":{"gift":1,"rep":5},"reply":"Ein Stück für dich, der Rest für die Familie. Alle gehen versöhnt nach Hause."},
     {"label":"🙅 Ablehnen","ok":{"rep":1},"reply":"Du lehnst ab. Die Familie ist erleichtert."},
-    {"label":"🪑 Einen Stuhl mit Namen in ihren Lieblingssaal stellen","chance":0.7,"reply":"Die Familie setzt sich nacheinander darauf, schweigt und zieht die Klage zurück.","ok":{"gift":2,"rep":6,"effects":{"stats":{"happiness":5}}},"replyFail":"Die Familie nimmt den Stuhl mit. Und die Hälfte der Sammlung.","fail":{"gift":1,"rep":2}}
+    {"label":"🪑 Einen Stuhl mit Namen in ihren Lieblingssaal stellen","chance":0.7,"reply":"Die Familie setzt sich nacheinander darauf, schweigt und zieht die Klage zurück.","ok":{"gift":2,"rep":6,"effects":{"stats":{"happiness":5}}},"replyFail":"Die Familie nimmt den Stuhl mit. Und die Hälfte der Sammlung.","fail":{"gift":1,"rep":2}},
+    {"label":"📖 Zu jedem Stück die Geschichte dahinter erzählen","chance":0.7,"reply":"Vor dem alten Kamm bleiben die Leute am längsten stehen.","ok":{"gift":2,"rep":7,"museumBoost":0.03},"replyFail":"Die Familie findet elf Fehler in den Texten. Und bedankt sich trotzdem.","fail":{"gift":2,"rep":2}},
+    {"label":"☕ Jeden aus der Familie ein Lieblingsstück aussuchen lassen","reply":"Die Enkelin nimmt den hässlichen Aschenbecher. Genau den wollte sie immer.","ok":{"gift":1,"rep":6,"effects":{"stats":{"happiness":4}}}},
+    {"label":"🏛️ Einen eigenen kleinen Raum dafür bauen","reply":"Am Eingang steht der Name. Sonntags ist es dort besonders voll.","ok":{"gift":2,"money":-0.8,"rep":5,"museumBoost":0.05}},
+    {"label":"⚖️ Es auf einen Prozess ankommen lassen","chance":0.5,"reply":"Du gewinnst. Im Saal schaut dich niemand an.","ok":{"gift":2,"money":-0.4,"rep":-2},"replyFail":"Du verlierst. Und zahlst. Und schämst dich ein bisschen.","fail":{"money":-0.6,"rep":-4}}
    ],
    "defaultIndex": 1,
    "amount": 0.1
@@ -141,7 +161,11 @@
     {"label":"💸 Blind kaufen","chance":0.25,"ok":{"money":-1,"treasure":1,"effects":{"underworld":3}},"fail":{"money":-1,"fakeTreasure":1},"reply":"Du hältst etwas Echtes in den Händen. Etwas sehr Echtes. Und sehr Heißes.","replyFail":"Das „Meisterwerk“ hat noch feuchte Farbe. Ein teurer Abend."},
     {"label":"🔬 Nur mit eigenem Gutachter","check":{"stat":"smarts","min":55},"ok":{"money":-1,"treasure":1,"effects":{"underworld":2}},"fail":{"rep":0},"reply":"Dein Gutachter nickt kaum merklich. Das Stück ist echt.","replyFail":"Der Händler lässt keinen Gutachter ran und verschwindet."},
     {"label":"🚪 Finger weg","ok":{},"reply":"Wenn etwas zu gut klingt, ist es das meistens auch."},
-    {"label":"🍷 Erst einen langen Abend mit ihm verbringen","chance":0.45,"reply":"Nach der dritten Flasche warnt {haendler} dich selbst: „Kauf es nicht. Kauf das hier.“ Und das ist echt.","ok":{"money":-1,"treasure":1,"effects":{"underworld":3}},"replyFail":"Du wachst mit Kopfschmerzen und einem Kaufvertrag auf.","fail":{"money":-1,"fakeTreasure":1}}
+    {"label":"🍷 Erst einen langen Abend mit ihm verbringen","chance":0.45,"reply":"Nach der dritten Flasche warnt {haendler} dich selbst: „Kauf es nicht. Kauf das hier.“ Und das ist echt.","ok":{"money":-1,"treasure":1,"effects":{"underworld":3}},"replyFail":"Du wachst mit Kopfschmerzen und einem Kaufvertrag auf.","fail":{"money":-1,"fakeTreasure":1}},
+    {"label":"📸 Fotos verlangen und sie der Polizei schicken","chance":0.55,"reply":"Eine Woche später liegt das Stück in einem Labor. Auf deinem Dankesbrief klebt ein Siegel.","ok":{"rep":6,"effects":{"fame":1,"underworld":-4}},"replyFail":"{haendler} schickt dir auch ein Foto. Von deiner Haustür.","fail":{"effects":{"underworld":-2,"stats":{"happiness":-4}}}},
+    {"label":"🤏 Den Preis auf die Hälfte drücken","check":{"stat":"smarts","min":55},"reply":"{haendler} seufzt, flucht und schlägt ein.","ok":{"money":-0.5,"treasure":1,"effects":{"underworld":2}},"replyFail":"Halber Preis, halbes Alter, ganzer Betrug.","fail":{"money":-0.5,"fakeTreasure":1}},
+    {"label":"👃 Lange und gründlich daran riechen","chance":0.4,"reply":"Erde, Rauch, dreitausend Jahre. Das kann niemand fälschen.","ok":{"money":-1,"treasure":1,"effects":{"underworld":2}},"replyFail":"Schuhcreme. Eindeutig Schuhcreme. Du behältst dein Geld.","fail":{"effects":{"stats":{"happiness":2}}}},
+    {"label":"❓ Nach dem genauen Fundort fragen","chance":0.5,"reply":"„Äh … in der Erde.“ Du gehst. Es war die richtige Entscheidung.","ok":{"rep":2,"effects":{"stats":{"happiness":2}}},"replyFail":"„Fragen kosten extra.“ {haendler} lächelt nicht dabei.","fail":{"effects":{"underworld":1,"stats":{"happiness":-1}}}}
    ],
    "defaultIndex": 2,
    "amount": 0.6
@@ -156,7 +180,11 @@
     {"label":"📄 Papiere vorlegen","chance":0.4,"ok":{"rep":0},"fail":{"losePieceContext":1,"effects":{"investigate":{"crime":"raubkunst","evidence":35}}},"reply":"Die Papiere sehen überzeugend aus. Die Beamten gehen.","replyFail":"Die Papiere sind schlecht gefälscht. Das Stück wird beschlagnahmt."},
     {"label":"⚖️ Anwalt regelt das","adv":"anwalt","chance":0.7,"ok":{"money":-0.2},"fail":{"losePieceContext":1},"reply":"Dein Anwalt verweist auf Fristen und Lücken. Die Sache ist erledigt.","replyFail":"Auch dein Anwalt kann das Stück nicht retten, aber eine Anklage gibt es nicht."},
     {"label":"🙇 Freiwillig herausgeben","ok":{"losePieceContext":1,"rep":2},"reply":"Du gibst das Stück heraus und kooperierst. Das Verfahren wird eingestellt."},
-    {"label":"🧥 Eine sehr lange Führung mit sehr viel Geschichte","chance":0.45,"reply":"Nach vier Stunden Bronzezeit bitten sie darum, gehen zu dürfen.","ok":{"rep":1},"replyFail":"Einer hat Archäologie studiert. Er korrigiert dich zweimal und nimmt das Stück mit.","fail":{"losePieceContext":1,"rep":-1}}
+    {"label":"🧥 Eine sehr lange Führung mit sehr viel Geschichte","chance":0.45,"reply":"Nach vier Stunden Bronzezeit bitten sie darum, gehen zu dürfen.","ok":{"rep":1},"replyFail":"Einer hat Archäologie studiert. Er korrigiert dich zweimal und nimmt das Stück mit.","fail":{"losePieceContext":1,"rep":-1}},
+    {"label":"🗄️ Das ganze Archiv für sie aufschließen","chance":0.55,"reply":"In Ordner 14 liegt die alte Quittung. Mit Kaffeefleck und Stempel.","ok":{"rep":3},"replyFail":"In Ordner 14 liegt ein Zettel: „Lieber nicht fragen.“","fail":{"losePieceContext":1,"rep":-3}},
+    {"label":"🤝 Anbieten, bei der Suche nach dem Händler zu helfen","chance":0.6,"reply":"Das Stück geht zurück. Drei weitere auch, die sonst nie jemand gefunden hätte.","ok":{"losePieceContext":1,"rep":6,"effects":{"underworld":-3}},"replyFail":"Der Händler ist umgezogen. Schon 1998.","fail":{"losePieceContext":1,"rep":1}},
+    {"label":"🧺 „Das? Das ist vom Flohmarkt.“","chance":0.25,"reply":"„Ach, diese Nachbildungen sind wirklich gut geworden.“","ok":{"effects":{"stats":{"happiness":2}}},"replyFail":"„Welcher Flohmarkt verkauft Grabbeigaben?“","fail":{"losePieceContext":1,"effects":{"investigate":{"crime":"raubkunst","evidence":35}}}},
+    {"label":"📅 Um einen Termin in zwei Wochen bitten","chance":0.5,"reply":"Nach zwei Wochen hast du alle Papiere. Sogar die echten.","ok":{"money":-0.1,"rep":1},"replyFail":"„Gern. Das Stück kommt solange mit uns.“","fail":{"losePieceContext":1}}
    ],
    "defaultIndex": 2,
    "amount": 0.2
@@ -171,7 +199,11 @@
     {"label":"🧑‍🔬 Spitzenrestaurator","ok":{"money":-0.5,"damageContext":0.05},"reply":"Nach drei Monaten sieht man nichts mehr. Fast nichts."},
     {"label":"🔧 Selbst kleben","check":{"stat":"smarts","min":60},"ok":{"damageContext":0.15},"fail":{"damageContext":0.6},"reply":"Erstaunlich gut geworden.","replyFail":"Man sieht es. Man sieht es sehr."},
     {"label":"📸 Die Scherben ausstellen","ok":{"damageContext":0.5,"museumBoost":0.08,"effects":{"fame":1}},"reply":"„Das zerbrochene Selfie“ wird die beliebteste Vitrine im Haus."},
-    {"label":"🧩 Alle Besucher beim Zusammensetzen helfen lassen","chance":0.55,"reply":"Zwei Wochen, 800 Hände, ein fehlendes Teil. Ein Kind findet es unter der Heizung.","ok":{"damageContext":0.1,"museumBoost":0.07,"rep":3},"replyFail":"Es sind drei Teile übrig. Niemand sagt etwas.","fail":{"damageContext":0.45,"museumBoost":0.03}}
+    {"label":"🧩 Alle Besucher beim Zusammensetzen helfen lassen","chance":0.55,"reply":"Zwei Wochen, 800 Hände, ein fehlendes Teil. Ein Kind findet es unter der Heizung.","ok":{"damageContext":0.1,"museumBoost":0.07,"rep":3},"replyFail":"Es sind drei Teile übrig. Niemand sagt etwas.","fail":{"damageContext":0.45,"museumBoost":0.03}},
+    {"label":"🫂 Zuerst einmal trösten","reply":"„Es hat drei Kriege überlebt. Es überlebt auch einen Dienstag.“","ok":{"damageContext":0.3,"rep":5,"effects":{"stats":{"happiness":3}}}},
+    {"label":"✨ Die Risse mit Gold füllen lassen","chance":0.7,"reply":"Jetzt kommen die Leute wegen der Risse.","ok":{"money":-0.4,"damageContext":0.05,"museumBoost":0.08,"rep":3},"replyFail":"Es sieht aus wie Zahnersatz.","fail":{"money":-0.4,"damageContext":0.4}},
+    {"label":"📞 Die Versicherung anrufen","chance":0.6,"reply":"Sie zahlen. Nach nur 31 Formularen.","ok":{"money":0.3,"damageContext":0.25},"replyFail":"Stolpern ist ausgeschlossen. Selfies auch. Eigentlich ist alles ausgeschlossen.","fail":{"money":-0.1,"damageContext":0.3}},
+    {"label":"🧹 Schnell einen Teppich darüberlegen","chance":0.2,"reply":"Der Teppich bekommt sehr gute Kritiken.","ok":{"damageContext":0.35,"museumBoost":0.03},"replyFail":"Es knirscht. Der ganze Raum hört es.","fail":{"damageContext":0.55,"rep":-6}}
    ],
    "defaultIndex": 0,
    "amount": 0.2
@@ -186,7 +218,11 @@
     {"label":"🎉 Ja, gern","chance":0.8,"ok":{"money":1,"museumBoost":0.05},"fail":{"money":1,"damageContext":0.3},"reply":"Eine gelungene Nacht, und morgen stehen neue Gäste an der Kasse.","replyFail":"Ein Gast tanzt gegen eine Vitrine. Das Buffet war es nicht wert."},
     {"label":"🍷 Nur stiller Empfang","ok":{"money":0.4},"reply":"Ein ruhiger Abend mit Sekt und Führungen."},
     {"label":"🙅 Kunst ist keine Partylocation","ok":{"rep":2},"reply":"Deine Kuratorinnen nicken zufrieden."},
-    {"label":"🩰 Ja, aber alle in Filzpantoffeln","chance":0.75,"reply":"Vierhundert Leute rutschen lautlos zu Walzer durch die Antike. Der Boden glänzt wie nie.","ok":{"money":0.8,"museumBoost":0.05,"rep":2},"replyFail":"Der Vorstand rutscht am weitesten. Bis in die Vitrine.","fail":{"money":0.8,"damageContext":0.25}}
+    {"label":"🩰 Ja, aber alle in Filzpantoffeln","chance":0.75,"reply":"Vierhundert Leute rutschen lautlos zu Walzer durch die Antike. Der Boden glänzt wie nie.","ok":{"money":0.8,"museumBoost":0.05,"rep":2},"replyFail":"Der Vorstand rutscht am weitesten. Bis in die Vitrine.","fail":{"money":0.8,"damageContext":0.25}},
+    {"label":"🔦 Ja, aber im Dunkeln, mit Taschenlampen und dir als Führung","chance":0.65,"reply":"Im Saal der Masken flüstert sogar der Vorstand.","ok":{"money":0.9,"museumBoost":0.06,"rep":3,"effects":{"stats":{"happiness":3}}},"replyFail":"Im Saal der Masken kreischen alle. Du zuerst.","fail":{"money":0.6,"rep":-1}},
+    {"label":"💰 Das Dreifache verlangen","chance":0.5,"reply":"Sie zahlen, ohne zu blinzeln. Du hättest das Vierfache sagen sollen.","ok":{"money":2.6},"replyFail":"Sie feiern jetzt im Aquarium.","fail":{"rep":-1}},
+    {"label":"🏫 Lieber eine Schulklasse übernachten lassen","reply":"Um Mitternacht fragt jemand, ob Mumien auch Zähne putzen.","ok":{"rep":6,"museumBoost":0.04,"effects":{"stats":{"happiness":5}}}},
+    {"label":"📦 Ja, aber alles Zerbrechliche kommt vorher in den Keller","chance":0.7,"reply":"Oben wird getanzt, unten wird geschlafen. Alles bleibt heil.","ok":{"money":0.9,"rep":1},"replyFail":"Im Keller stolpert der Hausmeister.","fail":{"money":0.9,"damageContext":0.2}}
    ],
    "defaultIndex": 1,
    "amount": 0.1
@@ -201,7 +237,11 @@
     {"label":"📇 Karte einstecken","ok":{"unlockBlackMarket":1,"effects":{"underworld":3}},"reply":"Du hast jetzt einen Kontakt zum Schwarzmarkt. Was du daraus machst, liegt bei dir."},
     {"label":"🗑️ Karte wegwerfen","ok":{},"reply":"Du sammelst lieber mit Quittung."},
     {"label":"👮 Der Polizei melden","ok":{"rep":2,"effects":{"underworld":-3}},"reply":"Die Kripo bedankt sich. Der Mann wird nie wieder gesehen."},
-    {"label":"☎️ Die Nummer sofort laut im Saal anrufen","chance":0.5,"reply":"Es klingelt in der Jacke des Auktionators. Danach gibt es viel zu erzählen und einen neuen Auktionator.","ok":{"rep":4,"effects":{"fame":2,"underworld":-2}},"replyFail":"Es ist eine Pizzeria. Sie ist allerdings hervorragend.","fail":{"effects":{"stats":{"happiness":2}}}}
+    {"label":"☎️ Die Nummer sofort laut im Saal anrufen","chance":0.5,"reply":"Es klingelt in der Jacke des Auktionators. Danach gibt es viel zu erzählen und einen neuen Auktionator.","ok":{"rep":4,"effects":{"fame":2,"underworld":-2}},"replyFail":"Es ist eine Pizzeria. Sie ist allerdings hervorragend.","fail":{"effects":{"stats":{"happiness":2}}}},
+    {"label":"📷 Das Wappen fotografieren und nachforschen","check":{"stat":"smarts","min":55},"reply":"Es führt zu einem Lagerhaus voller Kisten. Die Polizei bedankt sich.","ok":{"rep":4,"effects":{"fame":1,"underworld":-2}},"replyFail":"Es ist das Wappen einer Reinigung.","fail":{"effects":{"stats":{"happiness":1}}}},
+    {"label":"🎣 Zum Schein anrufen, während die Polizei mithört","chance":0.55,"reply":"Du klingst sehr überzeugend. Etwas zu überzeugend, findet die Kommissarin.","ok":{"rep":6,"effects":{"fame":2,"underworld":-4}},"replyFail":"„Schönen Gruß an die Leute im Lieferwagen.“ Aufgelegt.","fail":{"rep":1,"effects":{"underworld":-1,"stats":{"happiness":-3}}}},
+    {"label":"🎟️ Deine eigene Karte zurückgeben: „Eintritt frei“","chance":0.5,"reply":"Am Sonntag steht er wirklich da. Er bleibt vier Stunden und klaut nichts.","ok":{"rep":2,"effects":{"stats":{"happiness":4}}},"replyFail":"Am Sonntag steht er wirklich da. Und misst die Fenster aus.","fail":{"effects":{"underworld":1,"stats":{"happiness":-1}}}},
+    {"label":"🥂 So tun, als gehörtest du zum Personal","chance":0.6,"reply":"Er bestellt ein Wasser und sucht sich jemand anderen.","ok":{"effects":{"stats":{"happiness":3}}},"replyFail":"Jetzt musst du wirklich servieren. Zwei Stunden lang.","fail":{"effects":{"stats":{"happiness":-1}}}}
    ],
    "defaultIndex": 1
   }
