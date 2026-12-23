@@ -1,8 +1,9 @@
 /* Ereigniskatalog: prüfen, passende Ereignisse finden, ziehen, Wiederholungen dämpfen. */
 import { checkConditions, CORE_CONDITION_KEYS, type ConditionContext, type ConditionHandlers } from './conditions';
+import { pickPool } from './pool';
 import type { Rng } from './rng';
 import { CORE_EFFECT_KEYS, type EffectHandlers } from './effects';
-import { STAT_KEYS, type Amount, type Character, type GameEvent, type GameState, type Outcome } from './types';
+import { STAT_KEYS, type Amount, type Character, type Choice, type GameEvent, type GameState, type Outcome } from './types';
 
 /**
  * Findet die beteiligte Person eines Ereignisses (siehe GameEvent.subject) und gibt ihre Id zurück.
@@ -74,27 +75,45 @@ export function isEligible(event: GameEvent, ch: Character, seen: readonly strin
   return true;
 }
 
-/** So viele Antworten stehen höchstens da, wenn ein Ereignis Zusatzantworten hat (mindestens eine davon ist immer dabei). */
-const VISIBLE_CHOICES = 5;
-
-/**
- * Erlaubte Antworten. Zusatzantworten (ab event.extraFrom) wechseln sich ab, wenn nicht alle hinpassen.
- * Das hängt nur am Zustand und verbraucht keinen Seed-Zufall.
- */
+/** Alle erlaubten Antworten eines Ereignisses. Welche davon zu sehen sind, bestimmt pickChoices. */
 export function availableChoiceIndexes(event: GameEvent, ch: Character, ctx?: ConditionContext): number[] {
-  const open = (event.choices ?? []).flatMap((c, i) => (checkConditions(c.conditions, ch, ctx) ? [i] : []));
-  if (event.extraFrom === undefined || !ctx || open.length <= VISIBLE_CHOICES) return open;
-  const base = open.filter((i) => i < event.extraFrom!);
-  const room = Math.max(1, VISIBLE_CHOICES - base.length);
-  const extras = open.filter((i) => i >= event.extraFrom!).sort((a, b) => mix(event.id, ctx.state.rngState + a) - mix(event.id, ctx.state.rngState + b));
-  return [...base, ...extras.slice(0, room).sort((a, b) => a - b)];
+  return (event.choices ?? []).flatMap((c, i) => (checkConditions(c.conditions, ch, ctx) ? [i] : []));
 }
 
-/** Kleiner Streuwert (FNV) aus Text und Zahl. */
-function mix(text: string, n: number): number {
-  let h = 2166136261 ^ n;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
-  return (h ^ (h >>> 13)) >>> 0;
+/** Wirkungen, die eine Geschichte weiterführen. Führen Antworten verschieden weiter, bleibt jeder Weg wählbar. */
+const STORY = new Set(['followUp', 'setFlags', 'clearFlags', 'subjectRole', 'breakUp', 'scene', 'jobOffer', 'adopt', 'joinOrg', 'leaveOrg', 'promote', 'pet', 'petGone', 'testament', 'custody', 'elternStop', 'arrest', 'jail', 'subjectLeaves', 'klassenrolle', 'legalCase', 'militaer']);
+
+function branchOf(c: Choice): string {
+  const parts = new Set<string>();
+  for (const o of c.outcomes) {
+    for (const [k, v] of Object.entries(o.effects ?? {})) {
+      if (!STORY.has(k)) continue;
+      const ids = k === 'followUp' ? [v].flat().map((f) => (f as { event: string }).event) : Array.isArray(v) ? v : [typeof v === 'string' ? v : ''];
+      for (const id of ids) parts.add(`${k}:${id}`);
+    }
+  }
+  return [...parts].sort().join();
+}
+
+const branchCache = new WeakMap<GameEvent, (string | undefined)[]>();
+
+/** Zweig je Antwort. Zusatzantworten zählen nur mit, wenn sie einen ursprünglichen Weg weiterführen. */
+function branches(event: GameEvent): (string | undefined)[] {
+  let list = branchCache.get(event);
+  if (!list) {
+    const all = (event.choices ?? []).map(branchOf);
+    const own = new Set(all.slice(0, event.extraFrom ?? all.length));
+    list = own.size > 1 ? all.map((z) => (own.has(z) ? z : undefined)) : all.map(() => undefined);
+    branchCache.set(event, list);
+  }
+  return list;
+}
+
+/** Die sichtbaren Antworten für ein Ereignis, das jetzt offen ist (merkt sie sich in state). */
+export function pickChoices(event: GameEvent, state: GameState, ctx: ConditionContext): number[] {
+  const zweig = branches(event);
+  const from = event.extraFrom ?? Infinity;
+  return pickPool(state, `e:${event.id}`, availableChoiceIndexes(event, state.character, ctx).map((i) => ({ i, zweig: zweig[i], neu: i >= from, besonders: !!event.choices![i].conditions })));
 }
 
 /**

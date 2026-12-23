@@ -6,7 +6,7 @@
 
 **Ein ganzes Leben, ein Jahr nach dem anderen — direkt im Browser.**
 
-### ▶️ [Jetzt spielen](https://jayden-ff.github.io/ByteLife/)
+### ▶️ [Jetzt spielen](https://jayden-ff.github.io/NextLife/)
 
 Keine Werbung, kein Account, keine Installation. Auf dem iPhone einfach in Safari öffnen
 und über **Teilen → Zum Home-Bildschirm** als App ablegen — danach läuft NextLife
@@ -64,7 +64,7 @@ Gerät — Spielstände bleiben lokal im Browser, es gibt keinen Server und kein
 | Offline | Service Worker mit Cache, installierbar als App |
 
 Jeder Push auf `main` baut, testet und veröffentlicht automatisch die
-[Live-Version](https://jayden-ff.github.io/ByteLife/).
+[Live-Version](https://jayden-ff.github.io/NextLife/).
 
 ## Über das Projekt
 

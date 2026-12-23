@@ -597,7 +597,7 @@
      "id": "o_lebenslauf",
      "group": "opening",
      "text": "{sprecher} blättert in deinem Lebenslauf und runzelt die Stirn.",
-     "show": 4,
+     
      "choices": [
       {"label":"Proaktiv anbieten, Fragen zu klären","score":2,"reply":"„Gern. Erzählen Sie mir von Ihrer letzten Station.“"},
       {"label":"Nervös auf den Stuhl rutschen","score":-1,"reply":"{sprecher} bemerkt es."},
@@ -611,7 +611,7 @@
      "id": "m_staerke",
      "group": "motivation",
      "text": "„Was ist Ihre größte Stärke?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Eine Stärke mit einem konkreten Beispiel belegen","check":{"stat":"smarts","min":45},"pass":3,"fail":1,"reply":"„Sehr überzeugend.“","replyFail":"Das Beispiel passt nicht ganz."},
       {"label":"„Ich bin Perfektionist.“","score":-1,"reply":"{sprecher} hat das heute schon sechsmal gehört."},
@@ -626,7 +626,7 @@
      "id": "m_vorbereitet",
      "group": "motivation",
      "text": "„Was wissen Sie über {firma}?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Aktuelle Zahlen und Projekte nennen","check":{"stat":"smarts","min":50},"pass":3,"fail":0,"reply":"{sprecher} ist sichtlich beeindruckt.","replyFail":"Du nennst die Zahlen vom Konkurrenten."},
       {"label":"„Ehrlich gesagt nicht so viel.“","score":-2,"reply":"„Dann haben wir ja Gesprächsstoff.“ Kühl."},
@@ -657,7 +657,7 @@
      "id": "m_fehler",
      "group": "motivation",
      "text": "„Erzählen Sie von einem Fehler, den Sie gemacht haben.“",
-     "show": 4,
+     
      "choices": [
       {"label":"Einen echten Fehler und was du daraus gelernt hast","score":2,"reply":"„Selbstreflexion. Sehr gut.“"},
       {"label":"„Ich mache keine Fehler.“","score":-3,"reply":"{sprecher} notiert: „Arrogant?“"},
@@ -671,7 +671,7 @@
      "group": "motivation",
      "text": "„Die Stelle hat Personalverantwortung. Wie führen Sie?“",
      "when": {"ctx":{"level":{"min":2}}},
-     "show": 4,
+     
      "choices": [
       {"label":"Klare Ziele, viel Vertrauen, regelmäßiges Feedback","check":{"stat":"smarts","min":50},"pass":3,"fail":1,"reply":"„Genau so stellen wir uns das vor.“","replyFail":"Klingt gut, aber sehr nach Lehrbuch."},
       {"label":"„Mit eiserner Hand.“","score":-3,"reply":"{sprecher} denkt an die Kündigungswelle beim letzten Chef dieser Art."},
@@ -873,7 +873,7 @@
      "id": "t_stress",
      "group": "tricky",
      "text": "„Sie haben drei dringende Aufgaben und Zeit für eine. Was tun Sie?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Priorisieren nach Wirkung und Rücksprache halten","check":{"stat":"smarts","min":45},"pass":3,"fail":1,"reply":"„Strukturiert. Gefällt mir.“","replyFail":"Deine Prioritäten wirken zufällig."},
       {"label":"Alle drei gleichzeitig, mit Überstunden","score":0,"reply":"„Und wie lange halten Sie das durch?“"},
@@ -903,7 +903,7 @@
      "id": "t_kreativ",
      "group": "tricky",
      "text": "„Verkaufen Sie mir diesen Kugelschreiber.“",
-     "show": 4,
+     
      "choices": [
       {"label":"Erst fragen, wofür {sprecher} schreibt, dann gezielt verkaufen","check":{"stat":"smarts","min":50},"pass":4,"fail":0,"reply":"„Bedarf ermitteln. Lehrbuch. Gekauft!“","replyFail":"Du kommst vom Thema ab."},
       {"label":"„Das ist ein Kugelschreiber. Er schreibt.“","score":-1,"reply":"Ehrlich. Nicht verkaufsstark."},
@@ -916,7 +916,7 @@
      "id": "t_hobbys",
      "group": "tricky",
      "text": "„Was machen Sie in Ihrer Freizeit?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Vom Teamsport erzählen","when":{"flags":["hobby_sport"]},"score":2,"reply":"„Teamgeist. Sehr gut.“"},
       {"label":"Von deinem Verein und den Leuten dort erzählen","when":{"flags":["hobby_social"]},"score":2,"reply":"{sprecher} ist sichtlich angetan."},
@@ -943,7 +943,7 @@
      "id": "t_wert",
      "group": "tricky",
      "text": "„Was ist Ihnen bei einem Arbeitgeber am wichtigsten?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Entwicklungsmöglichkeiten","score":2,"reply":"„Das bieten wir.“"},
       {"label":"Ein gutes Team","score":2,"reply":"„Unser Team ist großartig.“"},
@@ -1034,7 +1034,7 @@
      "id": "c_gegenfrage",
      "group": "closing",
      "text": "„Wir sind durch. Gibt es noch etwas, das wir wissen sollten?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Kurz zusammenfassen, warum du passt","check":{"stat":"smarts","min":45},"pass":3,"fail":1,"reply":"Starker Abschluss.","replyFail":"Die Zusammenfassung wird zu lang."},
       {"label":"„Nein, alles gesagt.“","score":0,"reply":"Okay."},
@@ -1059,7 +1059,7 @@
      "group": "closing",
      "text": "„Zum Schluss: Ihre Gehaltsvorstellung?“",
      "when": {"ctx":{"level":{"min":1}}},
-     "show": 4,
+     
      "choices": [
       {"label":"Selbstbewusst eine begründete Zahl nennen","check":{"stat":"smarts","min":55},"pass":1,"fail":-2,"reply":"„Das ist machbar.“ (Gehalt +4 %)","replyFail":"„Das ist über unserem Budget.“","ctx":{"salary":0.04},"ctxFail":{"salary":0}},
       {"label":"Die Zahl aus dem Coaching nennen","when":{"flags":["berater_coach"]},"score":2,"reply":"Gut vorbereitet. (Gehalt +5 %)","ctx":{"salary":0.05}},
@@ -1224,7 +1224,7 @@
      "id": "d_ort2",
      "group": "ort",
      "text": "{name} schreibt: „Du entscheidest, wohin es geht!“",
-     "show": 4,
+     
      "choices": [
       {"label":"Rooftop-Bar mit Blick über die Stadt","when":{"minAge":18},"score":3,"reply":"Lichter, Musik, Cocktails. {name} macht ein Foto nach dem anderen.","cost":70},
       {"label":"Streetfood-Markt","score":2,"reply":"Ihr probiert euch durch zehn Stände. Großartig.","cost":30},
@@ -1240,7 +1240,7 @@
      "id": "d_outfit",
      "group": "ort",
      "text": "Noch eine Stunde bis zum Date. Was ziehst du an?",
-     "show": 4,
+     
      "choices": [
       {"label":"Lieblingsoutfit, in dem du dich wohlfühlst","score":2,"reply":"Du strahlst Selbstbewusstsein aus.","stats":{"happiness":1}},
       {"label":"Neu kaufen, schnell noch in die Stadt","chance":0.6,"pass":3,"fail":0,"reply":"Sieht top aus. Das Preisschild hängt noch hinten dran.","replyFail":"{name} zupft dir das Preisschild ab. Peinlich, aber lustig.","cost":80},
@@ -1292,7 +1292,7 @@
      "group": "gespraech",
      "text": "{name} erzählt von {s:ihrem|seinem} Job als {beruf}.",
      "when": {"ctx":{"olderBy":{"min":-99}}},
-     "show": 4,
+     
      "choices": [
       {"label":"Echte Neugier: „Was ist das Beste daran?“","score":3,"reply":"{name} blüht auf und erzählt mit leuchtenden Augen."},
       {"label":"„Ach, das könnte ich auch.“","score":-2,"reply":"{name} zieht eine Augenbraue hoch."},
@@ -1345,7 +1345,7 @@
      "id": "d_fragen",
      "group": "gespraech",
      "text": "Kurze Pause im Gespräch. {name} spielt mit dem Strohhalm.",
-     "show": 4,
+     
      "choices": [
       {"label":"„Was würdest du tun, wenn Geld keine Rolle spielt?“","score":3,"reply":"Ihr träumt gemeinsam von einer Bäckerei am Meer."},
       {"label":"„Bist du eher Hund oder Katze?“","score":1,"reply":"Leichte Frage, gute Stimmung."},
@@ -1361,7 +1361,7 @@
      "id": "d_reise",
      "group": "gespraech",
      "text": "„Wo warst du schon überall?“, fragt {name}.",
-     "show": 4,
+     
      "choices": [
       {"label":"Von deinem letzten Abenteuer erzählen","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"Deine Geschichte vom verpassten Zug in den Bergen kommt super an.","replyFail":"Du erzählst von einem All-inclusive-Hotel. Ausführlich."},
       {"label":"Mit 30 Ländern angeben","score":-1,"reply":"{name} nickt. Etwas weniger beeindruckt als gehofft."},
@@ -1375,7 +1375,7 @@
      "id": "d_essen",
      "group": "gespraech",
      "text": "Die Karte ist riesig. {name} kann sich nicht entscheiden.",
-     "show": 4,
+     
      "choices": [
       {"label":"Vorschlagen, zwei Gerichte zu teilen","score":3,"reply":"Ihr probiert voneinander. Vertraut und lustig."},
       {"label":"Für {name} mitbestellen","chance":0.4,"pass":2,"fail":-2,"reply":"Entweder sehr charmant oder sehr übergriffig.","replyFail":"„Ich kann selbst bestellen, danke.“"},
@@ -1425,7 +1425,7 @@
      "id": "d_hobbys2",
      "group": "gespraech",
      "text": "{name} fragt: „Was machst du am Wochenende am liebsten?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Vom Sport schwärmen","when":{"flags":["hobby_sport"]},"score":3,"reply":"{name} will dich mal zum Training begleiten."},
       {"label":"Von deiner Musik erzählen","when":{"flags":["hobby_musik"]},"score":3,"reply":"„Spielst du mir mal was vor?“"},
@@ -1579,7 +1579,7 @@
      "id": "d_traum",
      "group": "tiefe",
      "text": "{name} wird plötzlich ernst: „Was ist dein größter Traum?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Ehrlich deinen echten Traum erzählen","score":3,"reply":"{name} hört gebannt zu und erzählt dann {s:ihren|seinen}."},
       {"label":"„Reich werden.“","score":-1,"reply":"Ehrlich, aber flach."},
@@ -1611,7 +1611,7 @@
      "id": "d_werte",
      "group": "tiefe",
      "text": "Ihr redet darüber, was im Leben wirklich zählt.",
-     "show": 4,
+     
      "choices": [
       {"label":"Freunde und Familie","score":2,"reply":"{name} sieht das genauso."},
       {"label":"Freiheit und Abenteuer","chance":0.6,"pass":3,"fail":0,"reply":"{name}s Augen leuchten.","replyFail":"{name} wünscht sich eher Ruhe."},
@@ -1625,7 +1625,7 @@
      "id": "d_geheimnis",
      "group": "tiefe",
      "text": "„Erzähl mir etwas, das niemand über dich weiß.“",
-     "show": 4,
+     
      "choices": [
       {"label":"Etwas Liebenswert-Peinliches","score":3,"reply":"„Du hast als Kind Schnecken Namen gegeben?“ {name} liebt es."},
       {"label":"Etwas sehr Persönliches","chance":0.6,"pass":3,"fail":-1,"reply":"Ein ehrlicher Moment. {name} nimmt deine Hand.","replyFail":"Zu viel, zu früh. Stille."},
@@ -1650,7 +1650,7 @@
      "group": "ende",
      "text": "Ihr steht vor {name}s Haustür.",
      "when": {"minAge":16},
-     "show": 4,
+     
      "choices": [
       {"label":"Einen Kuss wagen","check":{"stat":"looks","min":50},"pass":4,"fail":-2,"reply":"Der perfekte Abschluss.","replyFail":"{name} dreht den Kopf. Wange statt Mund."},
       {"label":"Fest umarmen","score":2,"reply":"Warm und ehrlich."},
@@ -1676,7 +1676,7 @@
      "id": "d_nachricht",
      "group": "ende",
      "text": "Eine Stunde nach dem Date. Das Handy liegt vor dir.",
-     "show": 4,
+     
      "choices": [
       {"label":"„Danke für den schönen Abend 😊“","score":2,"reply":"Antwort nach 30 Sekunden: „Fand ich auch! 😊“"},
       {"label":"Ein Insider-Meme vom Abend schicken","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"{name} schickt drei Lach-Emojis und ein Herz.","replyFail":"{name} versteht den Insider nicht."},
@@ -1892,7 +1892,7 @@
      "id": "r_vorbereitung",
      "group": "auftakt",
      "text": "Vor dem Gespräch: Wie bereitest du dich vor?",
-     "show": 4,
+     
      "choices": [
       {"label":"Gehaltsvergleiche recherchieren","check":{"stat":"smarts","min":45},"pass":3,"fail":1,"reply":"Du kennst den Marktwert deiner Stelle.","replyFail":"Die Zahlen sind widersprüchlich."},
       {"label":"Erfolge des Jahres auflisten","score":2,"reply":"Eine überzeugende Liste."},
@@ -1928,7 +1928,7 @@
      "id": "r_markt",
      "group": "argument",
      "text": "„Und was macht Sie so sicher, dass Sie mehr wert sind?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Marktvergleiche zeigen","check":{"stat":"smarts","min":50},"pass":3,"fail":0,"reply":"„Hm. Die Zahlen sind nicht falsch.“","replyFail":"{sprecher} hat andere Zahlen."},
       {"label":"Einen konkreten Erfolg mit Euro-Betrag nennen","score":2,"reply":"„Das hat uns tatsächlich viel gebracht.“"},
@@ -1963,7 +1963,7 @@
      "id": "r_kuendigung",
      "group": "reaktion",
      "text": "„Und wenn ich Nein sage?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Ruhig: „Dann schaue ich mich um.“","chance":0.55,"pass":3,"fail":-2,"reply":"{sprecher} wird nachdenklich. Wirkung erzielt.","replyFail":"„Dann viel Erfolg.“ Ups."},
       {"label":"„Dann bleibe ich trotzdem gern.“","score":0,"reply":"Ehrlich, aber Verhandlungsmacht weg.","ctx":{"pct":-2}},
@@ -1976,7 +1976,7 @@
      "id": "r_benefits",
      "group": "reaktion",
      "text": "„Gehalt ist schwierig. Aber vielleicht etwas anderes?“",
-     "show": 4,
+     
      "choices": [
       {"label":"Weiterbildung auf Firmenkosten","score":2,"reply":"„Machen wir.“ Du lernst dazu.","stats":{"smarts":2},"ctx":{"pct":-3,"bonus":0.25}},
       {"label":"Mehr Homeoffice","score":2,"reply":"„Zwei Tage. Okay.“","stats":{"happiness":3},"ctx":{"pct":-3,"bonus":0.25}},
@@ -2000,7 +2000,7 @@
      "id": "r_abschluss2",
      "group": "abschluss",
      "text": "„Gut, ich nehme das mit in die Budgetrunde.“",
-     "show": 4,
+     
      "choices": [
       {"label":"Ein konkretes Datum für die Rückmeldung vereinbaren","score":2,"reply":"Verbindlich. Gut so.","ctx":{"bonus":0.05}},
       {"label":"Eine kurze E-Mail mit allen Argumenten nachschicken","check":{"stat":"smarts","min":45},"pass":2,"fail":0,"reply":"{sprecher} kann es direkt weiterleiten. Clever.","replyFail":"Die E-Mail ist drei Seiten lang."},
@@ -2356,7 +2356,7 @@
      "id": "p_eingang",
      "group": "ankunft",
      "text": "Du kennst auf der Party fast niemanden.",
-     "show": 4,
+     
      "choices": [
       {"label":"Dich zur Küche durchschlagen. Da sind immer die besten Gespräche.","score":3,"reply":"Treffer. Drei neue Bekannte.","ctx":{"friend":1}},
       {"label":"Am Handy festhalten","score":-1,"reply":"Die Zeit vergeht langsam."},
@@ -2402,7 +2402,7 @@
      "id": "p_dj",
      "group": "mitte",
      "text": "Der DJ macht Pause. Jemand drückt dir das Handy für die Musik in die Hand.",
-     "show": 4,
+     
      "choices": [
       {"label":"Einen Klassiker, den alle kennen","score":3,"reply":"Die ganze Wohnung grölt mit."},
       {"label":"Dein experimenteller Lieblings-Jazz","score":-2,"reply":"Die Tanzfläche leert sich."},

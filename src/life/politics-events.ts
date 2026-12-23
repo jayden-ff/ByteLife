@@ -2,7 +2,7 @@ import type { GameState, Rng, StatKey } from '../core';
 import { citySize, getCity, getCountry, world as worldState } from '../world';
 import { sentence } from './crime';
 import { formatLifeText, partnerOf } from './people';
-import type { MarketPrompt, PromptOption } from './prompts';
+import { pickOptions, poolIndex, type MarketPrompt, type PromptOption } from './prompts';
 import { percent } from './random';
 import { openCase } from './justice';
 import { advisorTier } from './hooks';
@@ -114,19 +114,21 @@ function optionHint(state: GameState, content: LifeContent, o: PolOption): strin
 }
 
 function issuePrompt(state: GameState, content: LifeContent, issue: IssueDef, src: Source, amount = 0): MarketPrompt {
-  const options: PromptOption[] = issue.options.map((o) => {
+  const safe = Math.max(0, issue.options.findIndex((o) => polOptionChance(state, o) === null && !o.take && !o.takeFunds && !o.resign && !o.scene && !o.switchParty));
+  const idx = pickOptions(state, `pol/${issue.id}`, issue.options, issue.options.map((_, i) => i), safe);
+  const options: PromptOption[] = idx.map((i) => {
+    const o = issue.options[i];
     const c = polOptionChance(state, o);
     return { label: placeText(state, o.label, amount), hint: o.hint ?? optionHint(state, content, o), ...(c !== null ? { chance: percent(c) } : {}) };
   });
-  const safe = issue.options.findIndex((o) => polOptionChance(state, o) === null && !o.take && !o.takeFunds && !o.resign && !o.scene && !o.switchParty);
   return {
     kind: `${src}:${issue.id}`,
     emoji: issue.emoji,
     title: issue.title,
     text: placeText(state, issue.text, amount),
     options,
-    defaultIndex: Math.max(0, safe),
-    data: { amount },
+    defaultIndex: Math.max(0, idx.indexOf(safe)),
+    data: { amount, idx: idx.join(',') },
   };
 }
 
@@ -414,7 +416,7 @@ function resolveIssue(state: GameState, content: LifeContent, rng: Rng, prompt: 
   const [src, id] = prompt.kind.split(':') as [Source, string];
   const list = src === 'issue' ? polContent(content).issues : src === 'scandal' ? polContent(content).scandals : polContent(content).offers;
   const issue = list.find((i) => i.id === id);
-  const o = issue?.options[index];
+  const o = issue?.options[poolIndex(prompt, index)];
   if (!issue || !o) return '';
   const p = politics(state)!;
   const c = polOptionChance(state, o);

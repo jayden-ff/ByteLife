@@ -19,7 +19,7 @@ describe('Reisen und Lebensziele', () => {
       const s = takeTrip(adult(country === 'DE' ? 'AT' : 'DE'), catalog, country);
       expect(life(s).reisen).toEqual([country]);
       expect(ids).toContain(s.pendingEvent!.eventId);
-      expect(choose(s, catalog, 0).state.pendingEvent).toBeNull();
+      expect(choose(s, catalog, s.pendingEvent!.choiceIndexes[0]).state.pendingEvent).toBeNull();
       expect(tripBlocker(s)).toBeTruthy();
     }
   });

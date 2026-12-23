@@ -3,7 +3,7 @@ import { businessDef, businessLog, currentBusiness, localFactors, staffWage, typ
 import { offerDef, PRICE_MAX, PRICE_MIN } from './business-market';
 import { buyerPrompt, saleOffer, sellBusinessFor } from './business-finance';
 import { applyEquity, keyLeaves } from './business-team';
-import type { MarketPrompt } from './prompts';
+import { pickOptions, poolIndex, type MarketPrompt } from './prompts';
 import { percent } from './random';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, setFlag, withRng } from './util';
@@ -204,12 +204,14 @@ function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b
   const names = marketNames(def, b);
   const fill = (t: string, amt = amount) => fillMarket(t, names).replace(/\{firma\}/g, b.name).replace(/\{betrag\}/g, formatMoney(amt, state)).replace(/\{key\}/g, key?.name ?? 'Jemand');
   const amounts: number[] = [];
+  const idx = pickOptions(state, `biz/${e.id}`, e.options, e.options.map((_, i) => i), e.defaultIndex);
   return {
     kind: `biz:${e.id}`,
     emoji: e.emoji,
     title: fill(e.title),
     text: fill(e.text),
-    options: e.options.map((o, i) => {
+    options: idx.map((i) => {
+      const o = e.options[i];
       const amt = o.amountOverride ? amountOf(state, def, b, o.amountOverride) : amount;
       amounts[i] = amt;
       const p = optionChance(state, b, o);
@@ -220,8 +222,8 @@ function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b
         ...(o.hint || by ? { hint: o.hint ?? tr`Hängt an ${by}` } : {}),
       };
     }),
-    defaultIndex: e.defaultIndex,
-    data: { amount, ...names, key: key?.id ?? '', ...Object.fromEntries(amounts.map((a, i) => [`a${i}`, a])) },
+    defaultIndex: Math.max(0, idx.indexOf(e.defaultIndex)),
+    data: { amount, idx: idx.join(','), ...names, key: key?.id ?? '', ...Object.fromEntries(amounts.map((a, i) => [`a${i}`, a])) },
   };
 }
 
@@ -268,11 +270,12 @@ function resolve(state: GameState, content: LifeContent, rng: Rng, index: number
   }
   const e = events(content).find((x) => `biz:${x.id}` === p.kind);
   if (!e) return '';
-  const o = e.options[index];
+  const at = poolIndex(p, index);
+  const o = e.options[at];
   if (!o) return '';
   const chance = optionChance(state, b, o);
   const ok = chance === null ? true : rng.chance(chance);
-  const amount = Number(p.data[`a${index}`] ?? p.data.amount) || 0;
+  const amount = Number(p.data[`a${at}`] ?? p.data.amount) || 0;
   applyEffects(state, content, b, ok ? o.ok : o.fail ?? o.ok, amount, String(p.data.key ?? ''));
   if (o.plan) {
     // Preise gelten je Angebot: günstiger oder teurer als bisher.

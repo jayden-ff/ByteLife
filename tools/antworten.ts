@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { dateien, kurz, lies, ROOT } from './code.ts';
+import { MAX_POOL } from '../src/core/pool.ts';
 import { enDatei, englisch, format, platzhalterGleich, setzeEnglisch } from './inhalte.ts';
 
 type Obj = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -20,8 +21,12 @@ const HOF: Record<string, string> = { V: 'volk', O: 'hof' };
 const ZAHLEN = new Set(['stats', 'vars', 'jobPerformance', 'fame', 'bond', 'bondAll', 'grades', 'heat', 'underworld', 'krone', 'moneyLocal', 'image', 'evidence',
   'followersPct', 'salaryBonus', 'salaryPercent', 'moneyPercent', 'petBond', 'elternGeld', 'kidFx', 'samtlyFansPct']);
 
-const wert = (s: string): unknown => {
-  try { return JSON.parse(s); } catch { return s.includes(',') && !/["{[]/.test(s) ? s.split(',') : s; }
+const einzeln = (s: string): unknown => { try { return JSON.parse(s); } catch { return s; } };
+/** `a,b` wird eine Liste, Zahlen bleiben Zahlen. Bei Flags reicht auch ein einzelnes Wort. */
+const wert = (k: string, s: string): unknown => {
+  try { return JSON.parse(s); } catch { /* keine fertige JSON-Angabe */ }
+  if (/["{[]/.test(s)) throw new Error(`„${k}:${s}“ ist kein gültiges JSON`);
+  return s.includes(',') || k === 'setFlags' || k === 'clearFlags' ? s.split(',').map(einzeln) : s;
 };
 
 function wirkung(s: string): Obj {
@@ -33,7 +38,7 @@ function wirkung(s: string): Obj {
     else if (m && VARS[m[1]]) (out.vars ??= {})[VARS[m[1]]] = Number(m[2]);
     else if (m && HOF[m[1]]) (out.krone ??= {})[HOF[m[1]]] = Number(m[2]);
     else if (m && FELD[m[1]]) out[FELD[m[1]]] = Number(m[2]);
-    else if (kv) out[kv[1]] = wert(kv[2]);
+    else if (kv) out[kv[1]] = wert(kv[1], kv[2]);
     else throw new Error(`Unbekanntes Kürzel „${t}“`);
   }
   return out;
@@ -47,7 +52,7 @@ function gemeinsam(choices: Obj[]): Obj {
   return Object.fromEntries(Object.entries(alle[0] ?? {}).filter(([k, v]) => alle.every((x) => JSON.stringify(x[k]) === JSON.stringify(v))));
 }
 
-interface Ziel { art: 'ereignis' | 'szene' | 'moment'; datei: string; liste: Obj[]; vorbild: Obj[] }
+interface Ziel { id: string; art: 'ereignis' | 'szene' | 'moment'; datei: string; liste: Obj[]; vorbild: Obj[] }
 
 /** Politik: Wirkungen stehen direkt an der Antwort statt unter "ok". */
 const flach = (z: Ziel): boolean => z.art === 'moment' && z.datei.endsWith('/politics.json');
@@ -66,21 +71,21 @@ export function antwort() {
     if (id.includes('/')) {
       const s = szenen.get(id);
       if (!s) throw new Error(`Szenenfrage ${id} nicht gefunden`);
-      return { art: 'szene', datei: s.datei, liste: s.schritt.choices, vorbild: s.schritt.choices };
+      return { id, art: 'szene', datei: s.datei, liste: s.schritt.choices, vorbild: s.schritt.choices };
     }
     if (id.includes(':')) {
       const [datei, name] = id.split(':');
       const f = `src/content/de/${datei}.json`;
       const e = (Object.values(lade(f)).filter(Array.isArray).flat() as Obj[]).find((x) => x?.id === name && x.options);
       if (!e) throw new Error(`${id} nicht gefunden oder ohne options`);
-      return { art: 'moment', datei: f, liste: e.options, vorbild: e.options };
+      return { id, art: 'moment', datei: f, liste: e.options, vorbild: e.options };
     }
     const e = ereignisse.get(id);
     if (!e?.choices) throw new Error(`Ereignis ${id} nicht gefunden oder ohne Auswahl`);
     const extra = lade(EXTRA).answers as Obj[];
     let eintrag = extra.find((x) => x.id === id);
     if (!eintrag) extra.push((eintrag = { id, choices: [] }));
-    return { art: 'ereignis', datei: EXTRA, liste: eintrag.choices, vorbild: e.choices };
+    return { id, art: 'ereignis', datei: EXTRA, liste: eintrag.choices, vorbild: e.choices };
   };
 
   const paare = new Map<string, Map<string, string>>();
@@ -89,6 +94,7 @@ export function antwort() {
   let ziel: Ziel | undefined;
   let aktuell: Obj | undefined;
   let zahl = 0;
+  const groessen = new Map<string, number>();
   const deutsch = (s: string): string => {
     const [de, en] = s.trim().split(TRENNER).map((x) => x.trim());
     if (!en && !englisch().has(de)) warnungen.push(`Ohne Übersetzung: „${kurz(de, 70)}“`);
@@ -135,6 +141,7 @@ export function antwort() {
         if (hint !== undefined) aktuell.hint = hint;
         const alt = ziel.liste.findIndex((c) => c.label === label);
         if (alt >= 0) ziel.liste[alt] = aktuell; else ziel.liste.push(aktuell);
+        groessen.set(ziel.id, ziel.liste.length + (ziel.art === 'ereignis' ? ziel.vorbild.length : 0));
         beruehrt.add(ziel.datei);
         zahl++;
         return;
@@ -168,6 +175,7 @@ export function antwort() {
     }
   });
 
+  for (const [id, n] of groessen) if (n > MAX_POOL) warnungen.push(`${id}: ${n} Antworten, gemerkt werden nur ${MAX_POOL}`);
   for (const f of beruehrt) fs.writeFileSync(path.join(ROOT, f), `${format(lade(f))}\n`);
   for (const [f, p] of paare) setzeEnglisch(f, p);
   console.log(`${zahl} Antworten eingetragen`);

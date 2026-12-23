@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { catalog, lifeContent as content } from '../../content';
-import { Rng, type GameState } from '../../core';
+import { Rng, SHOWN, type GameState } from '../../core';
 import {
   answerBusinessPrompt,
   applyRound,
@@ -329,7 +329,7 @@ describe('Firmen-Ereignisse', () => {
         seen.add(e.id);
         const f = forceBusinessEvent(s, content, e.id);
         const p = businessPrompt(f)!;
-        expect(p.options.length).toBe(e.options.length);
+        expect(p.options.length).toBe(Math.min(SHOWN, e.options.length));
         expect(p.text).not.toMatch(/\{/);
         for (let i = 0; i < p.options.length; i++) {
           const r = answerBusinessPrompt(f, content, i);

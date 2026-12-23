@@ -1,4 +1,4 @@
-import type { GameState, Rng, StatKey } from '../core';
+import { pickPool, SHOWN, type GameState, type Rng, type StatKey } from '../core';
 import { employerChance, endJob, hire, jobDef, jobOffers, pickEmployer, screeningChance, STAT_LABEL } from './career';
 import { addPerson, formatLifeText, partnerOf, people, playerGender, type Gender } from './people';
 import type { LifeContent } from './types';
@@ -82,8 +82,6 @@ export interface SceneStepDef {
   text: string;
   when?: SceneWhen;
   weight?: number;
-  /** Aus einem größeren Antwort-Pool nur so viele zufällig zeigen (gemischt). */
-  show?: number;
   choices: SceneChoiceDef[];
 }
 
@@ -200,10 +198,12 @@ export function registerSceneOpen(fn: SceneOpenFn) {
   openFns.push(fn);
 }
 
+const affordable = (state: GameState, c: SceneChoiceDef) => !c.cost || state.character.money >= world.localPrice(state, c.cost);
+
 function visibleChoices(state: GameState, content: LifeContent, sc: SceneState, step: SceneStepDef): SceneChoiceDef[] {
   const picked = sc.picks?.[step.id];
   const pool = picked ? picked.map((i) => step.choices[i]).filter((c) => !!c) : step.choices;
-  const ok = (c: SceneChoiceDef) => meets(state, content, sc, c.when) && (!c.cost || state.character.money >= world.localPrice(state, c.cost));
+  const ok = (c: SceneChoiceDef) => meets(state, content, sc, c.when) && affordable(state, c);
   let base = pool.filter(ok);
   // Passt keine der gezogenen Antworten (z. B. alle kosten Geld, das Konto ist leer), dann aus allen Antworten wählen.
   if (!base.length && picked) base = step.choices.filter(ok).slice(0, Math.max(2, picked.length));
@@ -413,9 +413,6 @@ function kindOf(kind: SceneKind): KindDef {
 // ---------------------------------------------------------------------------
 // Ablauf
 
-/** So viele Antworten stehen höchstens da, wenn die Frage kein eigenes show hat. Der Rest wechselt sich ab. */
-const MAX_CHOICES = 5;
-
 /** Startet eine Szene im übergebenen Zustand (verändert ihn direkt). */
 export function openScene(state: GameState, content: LifeContent, rng: Rng, kind: SceneKind, ctx: Record<string, number | string> = {}): SceneState {
   const def = sceneDef(content, kind);
@@ -440,21 +437,21 @@ export function openScene(state: GameState, content: LifeContent, rng: Rng, kind
     if (!pool.length) continue;
     const step = pool[rng.weightedIndex(pool.map((s) => (s.weight ?? 1) * (s.when?.sectors || s.when?.jobs || s.when?.countries ? 4 : 1) * (seen.has(s.id) ? 0.08 : 1)))];
     sc.steps.push(step.id);
-    const show = step.show ?? MAX_CHOICES;
-    if (step.choices.length > show) {
-      const open = step.choices.map((c, i) => ({ c, i })).filter(({ c }) => meets(state, content, sc, c.when));
-      if (open.length > show) {
-        const picks: number[] = [];
-        while (picks.length < show) picks.push(open.splice(rng.int(0, open.length - 1), 1)[0].i);
-        (sc.picks ??= {})[step.id] = picks;
-      }
-    }
   }
   // Gedächtnis: etwa die letzten drei Szenen dieser Art.
   seenAll[kind] = [...sc.steps, ...(seenAll[kind] ?? []).filter((id) => !sc.steps.includes(id))].slice(0, def.flow.length * 3);
   sc.startChance = kindOf(kind).chance(state, sc, 0.5);
   life(state).scene = sc;
+  drawAnswers(state, content, sc);
   return sc;
+}
+
+/** Zieht die sichtbaren Antworten für die Frage, die jetzt dran ist (erst dann stehen alle Bedingungen fest). */
+function drawAnswers(state: GameState, content: LifeContent, sc: SceneState) {
+  const step = sc.result ? undefined : stepOf(content, sc);
+  if (!step || step.choices.length <= SHOWN) return;
+  const open = step.choices.map((c, i) => ({ c, i })).filter(({ c }) => meets(state, content, sc, c.when) && affordable(state, c));
+  (sc.picks ??= {})[step.id] = pickPool(state, `s:${sc.kind}/${step.id}`, open.map(({ c, i }) => ({ i, zweig: c.end ? 'ende' : undefined, besonders: !!c.when })));
 }
 
 function stepOf(content: LifeContent, sc: SceneState): SceneStepDef | undefined {
@@ -589,6 +586,7 @@ export function answerScene(state: GameState, content: LifeContent, choiceIndex:
       sc.result = kindOf(sc.kind).finish(next, content, sc, scenePerformance({ ...sc, index: sc.steps.length }), rng);
     }
   });
+  drawAnswers(next, content, sc);
   return next;
 }
 

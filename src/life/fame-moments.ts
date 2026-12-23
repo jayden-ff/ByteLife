@@ -19,7 +19,7 @@ import {
   type MomentOption,
   type MomentWhen,
 } from './fame-state';
-import type { MarketPrompt } from './prompts';
+import { pickOptions, poolIndex, type MarketPrompt } from './prompts';
 import { clamp, clone, formatMoney, log, withRng } from './util';
 import { tr } from '../i18n';
 
@@ -91,7 +91,7 @@ interface MomentCtx {
 
 function makePrompt(state: GameState, f: FameData, def: MomentDef, rng: Rng, ctx: MomentCtx = {}): MarketPrompt {
   const amount = def.amount ? momentAmount(state, f, def.amount.min) : 0;
-  const idx = visibleOptions(state, def);
+  const idx = pickOptions(state, `fame/${def.id}`, def.options, visibleOptions(state, def), def.defaultIndex);
   const biggest = Object.entries(f.accounts).sort((a, b) => b[1].followers - a[1].followers)[0]?.[0];
   const platform = ctx.platform ?? biggest;
   const brandId = ctx.brand ?? f.deals.find((d) => brandDef(d.brandId)?.dubious)?.brandId ?? f.deals[0]?.brandId;
@@ -136,8 +136,7 @@ function resolve(state: GameState, rng: Rng, index: number): string {
   f.prompt = null;
   const def = momentById(p.kind.replace(/^fame:/, ''));
   if (!def) return '';
-  const idx = String(p.data.idx ?? '').split(',').filter(Boolean).map(Number);
-  const o = def.options[idx[index] ?? -1];
+  const o = def.options[poolIndex(p, index)];
   if (!o) return '';
   const chance = momentOptionChance(state, o);
   const ok = chance === null ? true : rng.chance(chance);

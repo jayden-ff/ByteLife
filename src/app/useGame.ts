@@ -27,6 +27,7 @@ import { dailyOf, dailyResult, dailyStart, decodeDaily, syncCollection, trackAch
 import { commitImport, importCollection, loadGame, parseSave, saveGame, type SaveResult } from './storage';
 import { tr } from '../i18n';
 import { loadCollection, saveCollection } from './collection-storage';
+import { loadShown, saveShown } from './pool-storage';
 import { addFriend, addOwn, clearParked, loadDaily, park, parked, saveDaily, takeSharedCode, type DailyBook } from './daily-storage';
 
 function loadMigrated(): GameState | null {
@@ -34,6 +35,7 @@ function loadMigrated(): GameState | null {
   try {
     if (!saved) return null;
     const s = refreshNames(migrateState(saved), lifeContent);
+    if (dailyOf(s) === null) s.gezeigt ??= loadShown();
     // Ältere Spielstände: Erfolge, die schon zutreffen, gleich nachtragen.
     trackAchievements(s, lifeContent);
     return s;
@@ -84,6 +86,8 @@ export function useGame() {
   useEffect(() => {
     if (!state) return;
     saveGame(state);
+    // Ein Leben des Tages läuft bei allen gleich ab und bleibt deshalb ohne Gedächtnis.
+    if (dailyOf(state) === null) saveShown(state.gezeigt);
     const nr = state.character.alive ? null : dailyOf(state);
     if (nr !== null) setDaily((b) => addOwn(b, dailyResult(state, lifeContent, nr)));
   }, [state]);
@@ -141,6 +145,7 @@ export function useGame() {
     create: useCallback((options: CharacterOptions, startAge = 0) => {
       setNotice(null);
       const s = startLifeAt(lifeContent, catalog, options, startAge);
+      s.gezeigt = loadShown();
       trackAchievements(s, lifeContent);
       setState(s);
     }, []),
@@ -197,7 +202,7 @@ export function useGame() {
     /** Nach dem Tod als Kind weiterspielen (Dynastie). */
     continueAs: useCallback((heirId: string, will: Will) => {
       setNotice(null);
-      update((s) => continueAsHeir(s, lifeContent, heirId, will));
+      update((s) => ({ ...continueAsHeir(s, lifeContent, heirId, will), gezeigt: s.gezeigt }));
     }, [update]),
     /** Neues Leben. Wartet noch ein normales Leben auf das Ende eines Lebens des Tages, geht es dort weiter. */
     restart: useCallback(() => {

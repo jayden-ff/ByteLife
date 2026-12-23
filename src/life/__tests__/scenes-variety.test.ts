@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Rng, type GameState } from '../../core';
+import { SHOWN, Rng, type GameState } from '../../core';
 import { lifeContent } from '../../content';
 import { autoScene, currentScene, life, openScene, sceneView, startLife, type SceneKind } from '..';
 
@@ -46,9 +46,9 @@ describe('Szenen-Abwechslung', () => {
     expect(life(s).sceneSeen?.raise?.length).toBeGreaterThan(4);
   });
 
-  it('Fragen mit Pool zeigen höchstens so viele Antworten wie vorgesehen', () => {
+  it('Fragen mit Pool zeigen vier Antworten daraus', () => {
     const def = lifeContent.scenes!.find((d) => d.kind === 'date')!;
-    const pooled = new Set(def.steps.filter((st) => st.show).map((st) => st.id));
+    const pooled = new Set(def.steps.filter((st) => st.choices.length > SHOWN).map((st) => st.id));
     expect(pooled.size).toBeGreaterThan(5);
     const rng = new Rng(99);
     let checked = 0;
@@ -56,9 +56,8 @@ describe('Szenen-Abwechslung', () => {
       const s = adult(seed);
       const sc = openScene(s, lifeContent, rng, 'date');
       for (const id of sc.steps) {
-        const step = def.steps.find((x) => x.id === id)!;
-        if (!step.show || currentScene(s)?.steps[currentScene(s)!.index] !== id) continue;
-        expect(sceneView(s, lifeContent)!.choices.length).toBeLessThanOrEqual(step.show);
+        if (!pooled.has(id) || currentScene(s)?.steps[currentScene(s)!.index] !== id) continue;
+        expect(sceneView(s, lifeContent)!.choices.length).toBeLessThanOrEqual(SHOWN);
         checked++;
       }
     }
