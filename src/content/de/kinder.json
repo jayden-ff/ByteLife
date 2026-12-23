@@ -106,7 +106,11 @@
       {"label":"Ehrlich durch alle Zimmer führen","score":3,"reply":"Auch das Chaoszimmer. „Endlich mal ein echtes“, sagt {sprecher}."},
       {"label":"Mit frisch gebackenem Kuchen ablenken","score":1,"reply":"Der Kuchen ist gekauft. Das Preisschild klebt noch. {sprecher} nimmt zwei Stücke."},
       {"label":"Einen Schrank mit dem Körper zuhalten","score":-3,"reply":"Er geht trotzdem auf. 14 aufblasbare Flamingos. Du hast keine Erklärung."},
-      {"label":"Eine Tasse Tee anbieten und fragen, was {sprecher} zuerst sehen will","score":3,"reply":"„Den Kühlschrank.“ Darin ist Gemüse. Du atmest zum ersten Mal wieder aus."}
+      {"label":"Eine Tasse Tee anbieten und fragen, was {sprecher} zuerst sehen will","score":3,"reply":"„Den Kühlschrank.“ Darin ist Gemüse. Du atmest zum ersten Mal wieder aus."},
+      {"label":"Fragen, was da gerade notiert wurde","chance":0.6,"pass":3,"fail":-1,"reply":"„Schöner Teppich.“ Du atmest aus.","replyFail":"„Fragt sofort, was notiert wird“, notiert {sprecher}."},
+      {"label":"Auch etwas notieren","when":{"wesen":["chaotisch","gerissen"]},"chance":0.4,"pass":3,"fail":-2,"reply":"Ihr notiert eine Weile. Dann zeigt ihr euch die Blöcke. Auf beiden steht „nett“.","replyFail":"„Und was schreiben Sie da?“ Eine Einkaufsliste. Für Kekse."},
+      {"label":"„Ich habe drei Tage geputzt. Bitte schauen Sie auch unter das Sofa.“","when":{"wesen":["pedantisch","herz"]},"score":3,"reply":"{sprecher} schaut. Dort liegt ein Zettel: „Danke fürs Nachsehen.“"},
+      {"label":"Die Hausschuhe für Gäste anbieten","score":3,"reply":"Sie haben Ohren. {sprecher} notiert ab jetzt in Hasenschuhen weiter."}
      ]
     },
     {
@@ -117,7 +121,11 @@
       {"label":"„Noch nicht. Hier ist meine Liste.“","score":3,"reply":"47 Punkte, abgehakt sind neun. {sprecher} ist beeindruckt von Punkt 31: „Mich beruhigen“."},
       {"label":"Alles ist gepolstert, auch du","score":1,"reply":"Du trägst Luftpolsterfolie. Es knistert bei jedem Satz."},
       {"label":"„Kinder lernen durch Schmerz“","score":-5,"reply":"{sprecher} schreibt sehr lange, ohne aufzusehen."},
-      {"label":"Auf allen vieren vorführen, was ein Kind alles sieht","chance":0.65,"pass":4,"fail":1,"reply":"{sprecher} krabbelt mit. Ihr findet drei Kanten und einen verlorenen Knopf.","replyFail":"Du kommst nicht mehr hoch. {sprecher} hilft dir auf und notiert „Rücken“."}
+      {"label":"Auf allen vieren vorführen, was ein Kind alles sieht","chance":0.65,"pass":4,"fail":1,"reply":"{sprecher} krabbelt mit. Ihr findet drei Kanten und einen verlorenen Knopf.","replyFail":"Du kommst nicht mehr hoch. {sprecher} hilft dir auf und notiert „Rücken“."},
+      {"label":"„Ab morgen ohne dieses Kabel.“","score":3,"reply":"Du rollst es schon auf, während ihr noch redet."},
+      {"label":"„Das war der Test. Danke fürs Mitmachen.“","when":{"wesen":["charmant","gerissen"]},"chance":0.5,"pass":3,"fail":-2,"reply":"{sprecher} lacht und reibt sich den Knöchel. Beides wird notiert.","replyFail":"{sprecher} reibt sich den Knöchel. Nur das."},
+      {"label":"Mit einem Plüschelefanten alle Ecken testen","when":{"wesen":["chaotisch","gluecklich"]},"chance":0.6,"pass":4,"fail":0,"reply":"Der Elefant übersteht alles bis auf die Küchenschublade. Die kommt auf die Liste.","replyFail":"Der Elefant verliert ein Ohr. Das war die Tür."},
+      {"label":"Eine Fachfrau für Kindersicherheit bestellen","cost":180,"score":4,"reply":"Sie hat selbst drei Kinder. Sie findet elf Stellen und schraubt gleich los."}
      ]
     },
     {
@@ -129,14 +137,27 @@
       {"label":"„Mitweinen“","score":1,"reply":"{sprecher} lacht. „Machen am Ende alle.“"},
       {"label":"„Kopfhörer“","score":-4,"reply":"„Für das Kind?“ – „Für mich.“ Falsche Antwort."},
       {"label":"Das Schlaflied vorsingen, das du geübt hast","score":0,"chance":0.55,"pass":4,"fail":-1,"reply":"{sprecher} nickt kurz weg. Test bestanden.","replyFail":"Der Hund der Nachbarn stimmt ein."},
-      {"label":"„Licht ganz klein, Stimme ganz leise, Zeit ganz viel“","score":4,"reply":"{sprecher} schreibt den Satz auf. Nicht ins Formular. Für zu Hause."}
+      {"label":"„Licht ganz klein, Stimme ganz leise, Zeit ganz viel“","score":4,"reply":"{sprecher} schreibt den Satz auf. Nicht ins Formular. Für zu Hause."},
+      {"label":"„Fragen, ob es reden will oder nur jemanden braucht.“","when":{"wesen":["herz","spirituell"]},"score":4,"reply":"{sprecher} schreibt den ganzen Satz auf."},
+      {"label":"„Unter dem Bett nachsehen. Gründlich.“","when":{"wesen":["dramatisch","charmant"]},"chance":0.65,"pass":4,"fail":0,"reply":"„Und wenn da ein Monster ist?“ „Dann bekommt es auch Kakao.“","replyFail":"„Haben Sie denn Monster?“ Das kommt jetzt in die Akte."},
+      {"label":"„Warme Milch, Decke, drei Seiten vorlesen.“","score":3,"reply":"„Drei?“ „Elf.“ {sprecher} kennt sich aus."},
+      {"label":"„Um drei bin ich sowieso wach.“","chance":0.5,"pass":2,"fail":-2,"reply":"Ehrlich und praktisch. {sprecher} nickt langsam.","replyFail":"„Jede Nacht?“ Das war vielleicht zu ehrlich."}
      ]
     },
     {
      "id": "a_herkunft",
      "group": "frage",
      "text": "„Was sagen Sie, wenn das Kind eines Tages fragt, woher es kommt?“",
-     "choices": [{"label":"„Die Wahrheit, von Anfang an“","score":3,"reply":"{sprecher} legt zum ersten Mal den Stift weg."},{"label":"„Vom Mars“","score":-1,"reply":"„Charmant“, sagt {sprecher}, „aber bis wann?“"},{"label":"„Das klären wir mit 18“","score":-3,"reply":"{sprecher} blättert zurück und streicht etwas durch."},{"label":"Eine Kiste zeigen, in der alles gesammelt werden soll","score":3,"reply":"Sie ist noch leer. Auf dem Deckel steht schon: „Deine Geschichte“."}]
+     "choices": [
+      {"label":"„Die Wahrheit, von Anfang an“","score":3,"reply":"{sprecher} legt zum ersten Mal den Stift weg."},
+      {"label":"„Vom Mars“","score":-1,"reply":"„Charmant“, sagt {sprecher}, „aber bis wann?“"},
+      {"label":"„Das klären wir mit 18“","score":-3,"reply":"{sprecher} blättert zurück und streicht etwas durch."},
+      {"label":"Eine Kiste zeigen, in der alles gesammelt werden soll","score":3,"reply":"Sie ist noch leer. Auf dem Deckel steht schon: „Deine Geschichte“."},
+      {"label":"„Dann setze ich mich erst einmal hin. Mit Zeit.“","score":4,"reply":"{sprecher} legt zum ersten Mal den Stift weg."},
+      {"label":"„Dass zwei Geschichten dazugehören. Die davor und unsere.“","when":{"wesen":["herz","romantisch"]},"score":4,"reply":"Das kommt in die Akte. Unterstrichen."},
+      {"label":"Fragen, wie andere Familien das machen","when":{"wesen":["schlau","pedantisch"]},"score":3,"reply":"{sprecher} empfiehlt ein Buch. Und eine Gruppe, jeden ersten Montag."},
+      {"label":"„Ehrlich? Davor habe ich Angst.“","chance":0.7,"pass":4,"fail":1,"reply":"„Gut“, sagt {sprecher}. „Wer keine Angst hat, hat nicht darüber nachgedacht.“","replyFail":"{sprecher} nickt. Die Frage kommt beim nächsten Besuch noch einmal."}
+     ]
     },
     {
      "id": "a_geld",
@@ -146,7 +167,11 @@
       {"label":"Kontoauszüge zeigen","when":{"money":15000},"score":3,"reply":"Ordentlich abgeheftet, mit Trennblättern. {sprecher} seufzt glücklich."},
       {"label":"„Es reicht für zwei Kugeln Eis, jede Woche“","score":2,"reply":"„Das ist die Währung, die zählt“, sagt {sprecher}."},
       {"label":"„Ich habe da was mit Lotto am Laufen“","score":-4,"reply":"{sprecher} fragt nicht nach. Das ist kein gutes Zeichen."},
-      {"label":"Dein Haushaltsbuch aufschlagen, mit Kaffeefleck","check":{"stat":"smarts","min":40},"pass":4,"fail":1,"reply":"Alles ehrlich, jede Zeile. Ganz unten steht schon ein Posten: „Gummistiefel, klein“.","replyFail":"Du hast dich verrechnet. {sprecher} rechnet mit. Es reicht trotzdem."}
+      {"label":"Dein Haushaltsbuch aufschlagen, mit Kaffeefleck","check":{"stat":"smarts","min":40},"pass":4,"fail":1,"reply":"Alles ehrlich, jede Zeile. Ganz unten steht schon ein Posten: „Gummistiefel, klein“.","replyFail":"Du hast dich verrechnet. {sprecher} rechnet mit. Es reicht trotzdem."},
+      {"label":"„Der Becher ist von der Tankstelle. Die Rücklage nicht.“","chance":0.6,"pass":3,"fail":-2,"reply":"{sprecher} rechnet nach. Es geht auf.","replyFail":"„Welche Rücklage?“ Gute Frage."},
+      {"label":"Vorrechnen, was du für das Kind streichst","when":{"wesen":["pedantisch","herz"]},"score":4,"reply":"Zwei Abos, eine Mitgliedschaft, der Traum vom Motorroller. {sprecher} streicht den Roller wieder von der Liste."},
+      {"label":"„Ich kann aus nichts vier Abendessen machen.“","when":{"wesen":["geniesserisch","gluecklich"]},"chance":0.65,"pass":3,"fail":0,"reply":"{sprecher} bleibt zum Probieren. Nudeln, viermal anders.","replyFail":"{sprecher} schaut in den Kühlschrank. Nichts heißt hier wirklich nichts."},
+      {"label":"„Das ist Keramik.“","chance":0.4,"pass":2,"fail":-2,"reply":"{sprecher} hat denselben Becher. Sogar zwei.","replyFail":"Auf der anderen Seite steht „Super bleifrei“."}
      ]
     },
     {
@@ -157,7 +182,11 @@
       {"label":"„Welche Party?“","score":-1,"reply":"„Na, die mit dem Trampolin!“ {sprecher} notiert: Trampolin."},
       {"label":"Ihn als künftigen Babysitter vorstellen","score":1,"reply":"Er war 30 Jahre Kinderkrankenpfleger. Das wusstest nicht einmal du."},
       {"label":"„Kindergeburtstag. Wir üben.“","score":3,"reply":"Der Nachbar spielt mit und fragt nach dem Topfschlagen."},
-      {"label":"Ihn hereinbitten und die Wahrheit sagen","chance":0.65,"pass":4,"fail":0,"reply":"„Dann höre ich ab heute mit dem Schlagzeug auf“, sagt er. Du hattest nie gefragt, woher das kam.","replyFail":"Er erzählt von der letzten Party. Ausführlich."}
+      {"label":"Ihn hereinbitten und die Wahrheit sagen","chance":0.65,"pass":4,"fail":0,"reply":"„Dann höre ich ab heute mit dem Schlagzeug auf“, sagt er. Du hattest nie gefragt, woher das kam.","replyFail":"Er erzählt von der letzten Party. Ausführlich."},
+      {"label":"„Nein, heute ist Jugendamt.“","when":{"wesen":["waghalsig","charmant"]},"chance":0.55,"pass":3,"fail":-1,"reply":"„Ach so. Viel Glück!“ Er meint es ernst. Er kommt später mit Suppe.","replyFail":"„Oh“, sagt er. „OH.“ Dann geht er sehr langsam rückwärts."},
+      {"label":"Erklären, dass die Party ein Spieleabend ist","chance":0.7,"pass":3,"fail":-1,"reply":"Er hält das Spiel hoch. {sprecher} kennt es. {sprecher} gewinnt.","replyFail":"Er hält eine Discokugel hoch."},
+      {"label":"Ihn bitten, etwas Nettes über dich zu sagen","when":{"wesen":["herz","gerissen"]},"chance":0.6,"pass":4,"fail":-1,"reply":"„Hat mir um Mitternacht die Heizung repariert.“ Das hattest du ganz vergessen.","replyFail":"Er denkt nach. Er denkt sehr lange nach."},
+      {"label":"Die Tür langsam wieder schließen","score":-1,"reply":"Durch die Tür hört man: „Also ja?“"}
      ]
     },
     {
@@ -168,7 +197,11 @@
       {"label":"Mit dem Glas nach draußen tragen","score":3,"reply":"„Tschüss, Renate“, sagst du. {sprecher} ist gerührt und erleichtert."},
       {"label":"Schreiend auf den Tisch springen","score":0,"reply":"{sprecher} steht schon da. Ihr redet dort oben weiter. Es verbindet."},
       {"label":"Mit dem Formular draufhauen","score":-3,"reply":"Seite 4 muss neu ausgefüllt werden. Seite 4 war die mit der Geduld."},
-      {"label":"Ihr einen Namen geben und sie vorstellen","chance":0.55,"pass":3,"fail":0,"reply":"„Das ist Gerda.“ {sprecher} atmet aus. „Guten Tag, Gerda.“ Gerda verlässt den Raum mit Stil.","replyFail":"Gerda läuft in den nächsten offenen Ärmel. {sprecher} sitzt sehr, sehr still."}
+      {"label":"Ihr einen Namen geben und sie vorstellen","chance":0.55,"pass":3,"fail":0,"reply":"„Das ist Gerda.“ {sprecher} atmet aus. „Guten Tag, Gerda.“ Gerda verlässt den Raum mit Stil.","replyFail":"Gerda läuft in den nächsten offenen Ärmel. {sprecher} sitzt sehr, sehr still."},
+      {"label":"Sie das Formular zu Ende lesen lassen","when":{"wesen":["spirituell","gluecklich"]},"chance":0.5,"pass":4,"fail":0,"reply":"Bei Punkt sieben biegt sie ab. {sprecher} atmet wieder.","replyFail":"Sie setzt sich auf das Unterschriftenfeld. Sie bleibt."},
+      {"label":"„Die zahlt hier keine Miete.“","chance":0.6,"pass":3,"fail":0,"reply":"{sprecher} lacht so laut, dass die Spinne umdreht.","replyFail":"{sprecher} notiert: „Mitbewohner?“"},
+      {"label":"Sie auf die Hand krabbeln lassen","when":{"wesen":["waghalsig","herz"]},"chance":0.7,"pass":4,"fail":1,"reply":"Sie wandert bis zum Ellbogen. {sprecher} schreibt: „Nerven: sehr gut.“","replyFail":"Sie wandert in den Ärmel. Du lächelst. Sehr tapfer."},
+      {"label":"Erst ein Glas Wasser bringen, dann ein Glas für die Spinne","score":3,"reply":"In der richtigen Reihenfolge. {sprecher} trinkt. Die Spinne zieht um."}
      ]
     },
     {
@@ -180,7 +213,11 @@
       {"label":"„Jemand muss später den Computer reparieren“","score":-1,"reply":"{sprecher} lacht kurz. Schreibt es dann aber auf."},
       {"label":"„Ich habe selbst lange auf jemanden gewartet“","score":3,"reply":"Ihr schweigt beide. Es ist ein gutes Schweigen."},
       {"label":"„Wegen der Steuer“","score":-5,"reply":"Der Stift bricht ab."},
-      {"label":"Eine Zeichnung zeigen: das Zimmer, wie es werden könnte","check":{"stat":"happiness","min":40},"pass":4,"fail":1,"reply":"Sie ist schief und sehr bunt. {sprecher} fragt, ob das am Fenster eine Rutsche ist. Es ist eine Rutsche.","replyFail":"Man erkennt nichts. Du erklärst alles. Es dauert, und es hilft."}
+      {"label":"Eine Zeichnung zeigen: das Zimmer, wie es werden könnte","check":{"stat":"happiness","min":40},"pass":4,"fail":1,"reply":"Sie ist schief und sehr bunt. {sprecher} fragt, ob das am Fenster eine Rutsche ist. Es ist eine Rutsche.","replyFail":"Man erkennt nichts. Du erklärst alles. Es dauert, und es hilft."},
+      {"label":"„Weil am Tisch ein Stuhl frei ist, den ich nicht wegstellen will.“","score":4,"reply":"{sprecher} schaut zum Stuhl. Dann lange zu dir."},
+      {"label":"„Ich habe keine schöne Antwort. Nur eine echte.“","when":{"wesen":["herz","spirituell"]},"chance":0.7,"pass":4,"fail":1,"reply":"Du redest zwanzig Minuten. {sprecher} schreibt nichts auf. Das ist ein gutes Zeichen.","replyFail":"Du redest zwanzig Minuten. Das Ende hast du selbst nicht verstanden."},
+      {"label":"„Damit jemand meine Witze hört.“","when":{"wesen":["charmant","gluecklich"]},"check":{"stat":"happiness","min":50},"pass":3,"fail":-1,"reply":"„Erzählen Sie einen.“ Er ist schlecht. Er ist perfekt.","replyFail":"„Erzählen Sie einen.“ Dir fällt keiner ein."},
+      {"label":"Erst einmal schlucken","score":3,"reply":"Manche Antworten brauchen einen Moment. {sprecher} hat einen."}
      ]
     }
    ]

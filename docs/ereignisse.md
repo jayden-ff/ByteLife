@@ -48,7 +48,7 @@ Eine Geschichte in 3 bis 5 Ereignissen über mehrere Jahre. `chains.test.ts` pr�
 ## Szenen (`scenes.json`, Logik `src/life/scenes.ts`)
 Gespräch Frage für Frage, Arten siehe `./bl liste scenes`.
 - `{ kind, flow: [[gruppe, …], …], steps }`. Je Slot wird eine Frage gezogen, passender `sector` oder `jobs` zählt vierfach. Zuletzt gestellte Fragen kommen kaum wieder.
-- Frage `{ id, group, text, mood?, when?, sector?, jobs?, show?, choices }`. `when` wie Bedingungen, dazu `countries` und `ctx`. `show: 4` zieht vier Antworten aus einem größeren Pool, ohne `show` sind es höchstens fünf.
+- Frage `{ id, group, text, mood?, when?, sector?, jobs?, choices }`. `when` wie Bedingungen, dazu `countries` und `ctx`. Sichtbar sind immer höchstens vier Antworten aus dem Pool (siehe „Antwort-Pools“). Antworten mit `end` oder mit `deal`, `confess`, `snitch`, `noWinNoFee` im `ctx` sind eigene Zweige: Von jedem steht immer eine da.
 - Antwort `{ label, score, when?, check?: { stat, min }, chance?, pass?, fail?, reply, replyFail?, cost?, stats?, ctx?, end? }`. Die Punkte ergeben die Leistung 0 bis 1.
 - Platzhalter: `{sprecher}` `{stelle}` `{firma}` `{tat}` `{gericht}` `{anstalt}` `{beruf}` `{gegner}` `{streitwert}`.
 - Boni klein halten (Bewerbung höchstens +5 % Gehalt, Gehaltsgespräch `pct` höchstens +1), sonst kippt die Balance.
@@ -63,7 +63,8 @@ Frech und anzüglich, nie explizit, nur Text. Alles läuft über `adultOk(state,
 
 ## Wege und Wiederspielwert
 - **Wesen** (`wesen.ts`): zwei angeborene Züge je Leben, dazu ein erworbener aus `vars` `wild`, `fies`, `herz` (ab 5). Ausgänge zählen sie mit `vars: { wild: 1 }` hoch. Unter der Antwort steht, welcher Zug sie freischaltet.
-- **Zusätzliche Antworten** (`antworten.json`, Liste `answers`): `{ id: <Ereignis>, choices: [...] }` wird beim Laden hinten an das Ereignis gehängt. So bleibt das Original unverändert. Setzen alle ursprünglichen Ausgänge dasselbe Flag (z. B. `erbe_geklaert`), muss die neue Antwort es auch setzen. Sichtbar sind höchstens fünf Antworten (alle ursprünglichen, dazu immer mindestens eine zusätzliche). Gibt es mehr Zusatzantworten, wechseln sie sich ab (`availableChoiceIndexes`), ohne den Seed-Zufall zu verändern.
+- **Antwort-Pools** (`src/core/pool.ts`): Ereignisse, Szenen und Momente haben große Pools, zu sehen sind immer `SHOWN` = 4. Zuerst kommt, was noch nie zu sehen war (`state.gezeigt`, wird in neue Leben mitgenommen), eine ursprüngliche Antwort ist immer dabei. Neue Fragen gleich mit 8 bis 10 Antworten anlegen, höchstens 30 (`MAX_POOL`). Höchstens die Hälfte der neuen Antworten mit `wesen`, sonst sehen die meisten Leben zu wenig davon. Antworten müssen allein verständlich sein, die Nachbarn wechseln.
+- **Zusätzliche Antworten** (`antworten.json`, Liste `answers`): `{ id: <Ereignis>, choices: [...] }` wird beim Laden hinten an das Ereignis gehängt. So bleibt das Original unverändert. Setzen alle ursprünglichen Ausgänge dasselbe Flag (z. B. `erbe_geklaert`), muss die neue Antwort es auch setzen.
 - **Antworten in Serie** (`./bl antwort < datei`): hängt beide Sprachen auf einmal an Ereignisse, Szenen und Momente an (Firma, Ruhm, Vermieten, Politik, Projekte). Gleiche Beschriftung am selben Ziel ersetzt die alte Antwort.
 
 ```
@@ -73,6 +74,7 @@ Antwort || Answer [cost:50]        Zusatzfelder in eckigen Klammern
 > Klappt nicht. || Fails. {h-3}
 ```
 
+  Wirkungen in `{…}` stehen immer ganz am Zeilenende, hinter dem englischen Text. In Szenen heißen sie `{ctx:{"stil":2} stats:{"happiness":3}}`. `evidence` ändert in Strafsachen die Beweise GEGEN die Figur, in `recht_`-Ereignissen also nie verwenden.
   In Szenen und Momenten steht vorn die Probe, `<` ist das Scheitern: `>.6 Text` (Chance), `>smarts50 Text` (Wert), `>q45 Text` (Qualität der Firma); in Szenen mit Punkten: `>.6:3/-1 Text`. Momente nutzen die Schlüssel ihrer Datei: `{cash:-0.3 brand:4 effects:{"stats":{"happiness":3}}}`.
 - **Schnapsidee** (`schnapsidee.ts`): Kachel im Thema Ich, dreimal im Jahr. Zieht aus `events-ideen` (`idee_…`, `weight: 0`, kommt nur dort) und aus noch nicht erlebten `irre_`, `krimi_`, `unfug_`, `nacht_` und `pfad_` Ereignissen mit Gewicht.
 - **Lebenswege** (`events-wege`, auch `nacht_film`, `nacht_minister`, `pfad_tot`, `pfad_mars`, `pfad_million`): Geschichten über mehrere Jahre. Jedes Ende setzt genau ein Flag `weg_…` und braucht einen Eintrag in `wege.json` (Sammelalbum). `wege.test.ts` prüft beides.
