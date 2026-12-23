@@ -44,7 +44,8 @@ export function eintraege(datei: string, daten = lade(datei)): Eintrag[] {
 
 // Englische Texte ----------------------------------------------------------
 
-export const enDateien = () => [...dateien('src/content/en', /\.json$/), ...dateien('src/i18n/en', /\.json$/)];
+/** Reihenfolge wie im Spiel (src/i18n/en.ts): Bei doppelten Texten gewinnt die Übersetzung der Inhalte. */
+export const enDateien = () => [...dateien('src/i18n/en', /\.json$/), ...dateien('src/content/en', /\.json$/)];
 let woerterbuch: Map<string, string> | null = null;
 export const englisch = () => (woerterbuch ??= new Map(enDateien().flatMap((f) => Object.entries(JSON.parse(lies(f)) as Record<string, string>).filter(([, v]) => v))));
 

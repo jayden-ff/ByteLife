@@ -30,7 +30,16 @@
     {"label":"Schätzen lassen","outcomes":[{"chance":4,"text":"Der Gutachter lächelt höflich: hübsch, aber nichts wert. Du behältst es trotzdem.","effects":{"moneyLocal":-150,"stats":{"happiness":2},"clearFlags":["erbstueck"],"setFlags":["erbstueckBehalten"]}},{"chance":1,"text":"Ein seltenes Stück! Ein Museum zahlt dir eine stattliche Summe.","effects":{"moneyLocal":[15000,40000],"stats":{"happiness":8},"clearFlags":["erbstueck"]}}]}
    ]
   },
-  {"id":"dyn_grab","title":"Am Grab","emoji":"🕯️","text":"Heute wäre {ahn} Geburtstag gehabt. Du stehst am Grab und erzählst, was sich alles getan hat.","conditions":{"flagsAll":["dynastie"],"minAge":8},"cooldown":9,"weight":2,"outcomes":[{"chance":2,"text":"Es tut weh und gut zugleich.","effects":{"stats":{"happiness":2}}},{"chance":1,"text":"Ein alter Freund von {ahn} steht plötzlich neben dir und erzählt Geschichten, die du nie gehört hast.","effects":{"stats":{"happiness":5}}}]},
+  {
+   "id": "dyn_grab",
+   "title": "Am Grab",
+   "emoji": "🕯️",
+   "text": "Heute hätte {ahn} Geburtstag. Du stehst am Grab und erzählst, was sich alles getan hat.",
+   "conditions": {"flagsAll":["dynastie"],"minAge":8},
+   "cooldown": 9,
+   "weight": 2,
+   "choices": [{"label":"Einfach weitererzählen","outcomes":[{"chance":2,"text":"Es tut weh und gut zugleich.","effects":{"stats":{"happiness":2}}},{"chance":1,"text":"Ein alter Freund von {ahn} steht plötzlich neben dir und erzählt Geschichten, die du nie gehört hast.","effects":{"stats":{"happiness":5}}}]}]
+  },
   {
    "id": "dyn_tagebuch",
    "title": "Das Tagebuch",
@@ -69,7 +78,16 @@
     {"label":"Absagen","outcomes":[{"text":"Auf den Fotos fehlst du.","effects":{"bondAll":{"role":"geschwister","delta":-5}}}]}
    ]
   },
-  {"id":"dyn_vergleich","title":"Wie aus dem Gesicht geschnitten","emoji":"🪞","text":"Eine alte Nachbarin sagt: Du bist {elternteil} wie aus dem Gesicht geschnitten.","conditions":{"flagsAll":["dynastie"],"minAge":20},"once":true,"weight":2,"outcomes":[{"chance":2,"text":"Du nimmst das als Kompliment.","effects":{"stats":{"happiness":3}}},{"chance":1,"text":"Du weißt nicht, ob das ein Kompliment war.","effects":{"stats":{"happiness":-1}}}]},
+  {
+   "id": "dyn_vergleich",
+   "title": "Wie aus dem Gesicht geschnitten",
+   "emoji": "🪞",
+   "text": "Eine alte Nachbarin schaut dich lange an und sagt: „Ganz {elternteil}! Wie aus dem Gesicht geschnitten.“",
+   "conditions": {"flagsAll":["dynastie"],"minAge":20},
+   "once": true,
+   "weight": 2,
+   "choices": [{"label":"Höflich lächeln","outcomes":[{"chance":2,"text":"Du nimmst das als Kompliment.","effects":{"stats":{"happiness":3}}},{"chance":1,"text":"Du weißt nicht, ob das ein Kompliment war.","effects":{"stats":{"happiness":-1}}}]}]
+  },
   {
    "id": "dyn_ahnenforschung",
    "title": "Ahnenforschung",

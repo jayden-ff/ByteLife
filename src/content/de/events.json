@@ -290,7 +290,7 @@
     {"label":"Mit dem Partner anmelden","conditions":{"hasPartner":true},"outcomes":[{"text":"Ein Abend in der Woche nur für euch. Und das Essen ist gut.","effects":{"moneyLocal":-240,"stats":{"happiness":6},"setFlags":["kann_kochen"],"bondAll":{"role":"partner","delta":6}}}]}
    ]
   },
-  {"id":"erwachsen_erbe","title":"Ein Brief vom Notar","text":"Eine Großtante, die du kaum kanntest, hat dir etwas vermacht.","emoji":"💰","conditions":{"minAge":20,"maxAge":70},"weight":1,"once":true,"outcomes":[{"chance":0.7,"text":"Du erbst {€3000} und eine Kiste alter Schallplatten.","effects":{"moneyLocal":3000,"stats":{"happiness":4}}},{"chance":0.3,"text":"Du erbst ihren Ohrensessel. Er ist erstaunlich bequem.","effects":{"stats":{"happiness":2}}}]},
+  {"id":"erwachsen_erbe","title":"Ein Brief vom Notar","text":"Eine Großtante, die du kaum kanntest, hat dir etwas vermacht.","emoji":"💰","conditions":{"minAge":20,"maxAge":70},"weight":1,"once":true,"choices":[{"label":"Zum Notar gehen","outcomes":[{"chance":0.7,"text":"Du erbst {€3000} und eine Kiste alter Schallplatten.","effects":{"moneyLocal":3000,"stats":{"happiness":4}}},{"chance":0.3,"text":"Du erbst ihren Ohrensessel. Er ist erstaunlich bequem.","effects":{"stats":{"happiness":2}}}]}]},
   {
    "id": "erwachsen_arztbesuch",
    "title": "Vorsorgeuntersuchung",
@@ -334,8 +334,8 @@
    ],
    "cooldown": 8
   },
-  {"id":"alter_enkel","title":"Besuch der Familie","text":"Die jüngere Verwandtschaft kommt zu Besuch und will deine alten Geschichten hören.","emoji":"👶","conditions":{"minAge":60},"weight":2,"outcomes":[{"chance":1,"text":"Ein warmer Nachmittag voller Lachen.","effects":{"stats":{"happiness":8}}}]},
-  {"id":"alter_sturz","title":"Glatteis","text":"Auf dem Weg zum Bäcker rutschst du auf dem Gehweg aus.","emoji":"🩹","conditions":{"minAge":65},"weight":2,"outcomes":[{"chance":0.6,"text":"Nur ein blauer Fleck.","effects":{"stats":{"health":-3}}},{"chance":0.4,"text":"Die Hüfte ist gebrochen. Die Reha dauert Monate.","effects":{"stats":{"health":-18,"fitness":-10,"happiness":-6}}}]},
+  {"id":"alter_enkel","title":"Besuch der Familie","text":"Die jüngere Verwandtschaft kommt zu Besuch und will deine alten Geschichten hören.","emoji":"👶","conditions":{"minAge":60},"weight":2,"choices":[{"label":"Geschichten erzählen","outcomes":[{"chance":1,"text":"Ein warmer Nachmittag voller Lachen.","effects":{"stats":{"happiness":8}}}]}]},
+  {"id":"alter_sturz","title":"Glatteis","text":"Auf dem Weg zum Bäcker rutschst du auf dem Gehweg aus.","emoji":"🩹","conditions":{"minAge":65},"weight":2,"choices":[{"label":"Dich mit den Händen abfangen","outcomes":[{"chance":0.6,"text":"Nur ein blauer Fleck.","effects":{"stats":{"health":-3}}},{"chance":0.4,"text":"Die Hüfte ist gebrochen. Die Reha dauert Monate.","effects":{"stats":{"health":-18,"fitness":-10,"happiness":-6}}}]}]},
   {
    "id": "alter_ehrenamt",
    "title": "Ehrenamt",

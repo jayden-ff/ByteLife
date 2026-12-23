@@ -3,7 +3,7 @@ import { applyEffects, Rng, type GameEvent, type GameState, type Outcome } from 
 import { allEvents, catalog, lifeContent } from '../../content';
 import { localPrice, WORLD } from '../../world';
 import {
-  addPerson, answerMarketPrompt, autoScene, currentScene, LAW_KINDS, LAW_WRONGS, lawAction, lawCases, lawKind, lawRule, life, lifeAgeUp, market, marketPrompt, openLawCase, peekLaw,
+  addPerson, answerMarketPrompt, autoScene, currentScene, LAW_KINDS, LAW_WRONGS, lawAction, lawCases, lawKind, lawRule, life, lifeAgeUp, market, marketPrompt, visibleIndex, openLawCase, peekLaw,
   startLife, type LawActionId, type NewLawCase,
 } from '..';
 import { runMoveHooks } from '../hooks';
@@ -86,8 +86,8 @@ describe('Akte', () => {
     const p = marketPrompt(s)!;
     expect(p.kind).toBe('recht_frist');
     expect(p.options.length).toBeLessThanOrEqual(4);
-    expect(p.defaultIndex).toBe(p.options.length - 1);
-    const sued = answerMarketPrompt(s, lifeContent, 0).state;
+    expect(p.defaultIndex).toBe(visibleIndex(p, Number(p.data.base) - 1));
+    const sued = answerMarketPrompt(s, lifeContent, visibleIndex(p, 0)).state;
     expect(currentScene(sued)?.kind).toBe('klage');
     expect(peekLaw(answerMarketPrompt(s, lifeContent, p.defaultIndex).state)!.cases).toEqual([]);
   });
@@ -126,7 +126,7 @@ describe('Akte', () => {
       expect(marketPrompt(s)?.title).toBe('Noch eine Runde?');
       expect(lawCases(s)[0].yearsLeft).toBe(0);
       expect(peekLaw(answerMarketPrompt(s, lifeContent, marketPrompt(s)!.defaultIndex).state)!.cases).toEqual([]);
-      s = answerMarketPrompt(s, lifeContent, 0).state;
+      s = answerMarketPrompt(s, lifeContent, visibleIndex(marketPrompt(s)!, 0)).state;
       expect(currentScene(s)?.kind).toBe('klage');
       s = autoScene(s, lifeContent, 'random');
       expect(peekLaw(s)!.cases).toEqual([]);

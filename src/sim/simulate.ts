@@ -34,6 +34,7 @@ import {
   startPitch,
   marketPrompt,
   answerMarketPrompt,
+  visibleIndex,
   lawAction,
   lawCases,
   jobOffers,
@@ -380,7 +381,10 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     s = lifeAgeUp(s, catalog, content).state;
     const mp = marketPrompt(s);
     // Ein Kaufangebot fürs eigene Zuhause nimmt der Bot selten an; sonst antwortet er zufällig.
-    if (mp && policy !== 'passiv') s = answerMarketPrompt(s, content, mp.kind === 'kaufangebot_haus' ? (bot.chance(0.2) ? 0 : 1) : bot.int(0, mp.options.length - 1)).state;
+    if (mp && policy !== 'passiv') {
+      const sell = mp.kind === 'kaufangebot_haus' ? (bot.chance(0.2) ? visibleIndex(mp, 0) : mp.defaultIndex) : -1;
+      s = answerMarketPrompt(s, content, sell >= 0 ? sell : bot.int(0, mp.options.length - 1)).state;
+    }
     const bp = businessPrompt(s);
     if (bp && policy !== 'passiv') s = answerBusinessPrompt(s, content, bot.int(0, bp.options.length - 1)).state;
     const open = pendingChoices(s, catalog);

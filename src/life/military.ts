@@ -1203,7 +1203,7 @@ registerPrompt({
           { label: tr`🗑️ Ignorieren`, hint: tr`Wer nicht antwortet, bekommt ein Bußgeld.` },
         ],
         defaultIndex: 1,
-        data: { months: short.months, name: short.name },
+        data: { months: short.months, name: short.name, ids: 'dienen,nein,ignorieren', truppe: c.force },
       };
     }
     const options: PromptOption[] = [{ label: tr`🪖 Wehrdienst leisten (${c.months} Monate)`, hint: tr`Rund ${sold} im Monat. Ein laufender Job ruht und wartet auf dich.` }];
@@ -1228,7 +1228,7 @@ registerPrompt({
       text: tr`Die ${c.force} hat dich gemustert. Wie leistest du deine Wehrpflicht?`,
       options,
       defaultIndex: 0,
-      data: { ids: ids.join(','), cost: c.buyout ? world.localPrice(s, c.buyout) : 0 },
+      data: { ids: ids.join(','), cost: c.buyout ? world.localPrice(s, c.buyout) : 0, truppe: c.force },
     };
   },
   resolve: (s, _c, rng, p, i) => {
@@ -1290,7 +1290,7 @@ registerPrompt({
         { label: tr`👋 Weiterscrollen`, hint: tr`Nichts passiert.` },
       ],
       defaultIndex: 1,
-      data: { months: short.months, name: short.name },
+      data: { months: short.months, name: short.name, truppe: c.force },
     };
   },
   resolve: (s, _c, _rng, p, i) => {
@@ -1327,7 +1327,7 @@ registerPrompt({
       text: tr`Deine Dienstzeit als ${rankName(s, ml)} ist um. {firma} würde dich gern behalten.`.replace('{firma}', militaryCountry(s).force),
       options,
       defaultIndex: 1,
-      data: { ids: ids.join(',') },
+      data: { ids: ids.join(','), truppe: militaryCountry(s).force },
     };
   },
   resolve: (s, _c, rng, p, i) => {

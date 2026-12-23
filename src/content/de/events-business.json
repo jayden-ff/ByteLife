@@ -347,6 +347,53 @@
       "quality": 5,
       "morale": 2
      }
+    },
+    {
+     "label": "🧑‍🍳 Die Küche stolz von oben bis unten zeigen",
+     "check": {
+      "company": "quality",
+      "min": 55
+     },
+     "reply": "„So eine saubere Fuge habe ich noch nie gesehen.“ Sie macht ein Foto davon, für zu Hause.",
+     "ok": {
+      "brand": 6,
+      "quality": 1
+     },
+     "replyFail": "Hinter dem Herd liegt etwas. Es war einmal ein Brötchen.",
+     "fail": {
+      "cash": -2,
+      "brand": -6
+     }
+    },
+    {
+     "label": "🎨 Behaupten, der Kühlschrank sei Kunst",
+     "chance": 0.25,
+     "reply": "Sie geht dreimal darum herum. „Mutig.“ Im Bericht steht „Installation“.",
+     "ok": {
+      "brand": 6,
+      "morale": 3
+     },
+     "replyFail": "„Dann ist das Bußgeld jetzt auch eins.“",
+     "fail": {
+      "cash": -2,
+      "brand": -4
+     }
+    },
+    {
+     "label": "😋 Alles aufessen, bevor jemand nachmisst",
+     "chance": 0.5,
+     "reply": "Keine Ware, kein Mangel. Das Team liegt satt auf dem Boden.",
+     "ok": {
+      "cash": -0.4,
+      "morale": 6,
+      "health": -1
+     },
+     "replyFail": "Die halbe Belegschaft ist jetzt selbst ein Fall fürs Amt.",
+     "fail": {
+      "cash": -1.2,
+      "morale": -4,
+      "health": -3
+     }
     }
    ],
    "defaultIndex": 0
@@ -453,6 +500,49 @@
       "morale": 9,
       "happiness": 4,
       "health": -1
+     }
+    },
+    {
+     "label": "🚿 Statt Essen heiße Duschen verkaufen",
+     "chance": 0.55,
+     "reply": "Am dritten Tag ist die Schlange länger als vor der Hauptbühne.",
+     "ok": {
+      "cash": 2.8,
+      "brand": 9
+     },
+     "replyFail": "Das Wasser ist kalt. Die Bewertungen sind es auch.",
+     "fail": {
+      "cash": -1,
+      "brand": -3
+     }
+    },
+    {
+     "label": "😴 Einen Ruhe-Stand mit Liegestühlen und Ohrstöpseln aufbauen",
+     "chance": 0.65,
+     "reply": "Um vier Uhr nachts bist du der beliebteste Mensch auf dem Gelände.",
+     "ok": {
+      "cash": 1.2,
+      "brand": 8,
+      "happiness": 2
+     },
+     "replyFail": "Alle schlafen. Niemand bestellt.",
+     "fail": {
+      "cash": -0.7,
+      "brand": 2
+     }
+    },
+    {
+     "label": "💶 Fünffache Preise verlangen, es ist schließlich Festival",
+     "chance": 0.5,
+     "reply": "Niemand schaut nachts um zwei auf den Preis.",
+     "ok": {
+      "cash": 3.2,
+      "brand": -5
+     },
+     "replyFail": "Jemand schreibt ein Lied über eure Preise. Es wird der Hit des Wochenendes.",
+     "fail": {
+      "cash": 0.4,
+      "brand": -10
      }
     }
    ],
@@ -565,6 +655,52 @@
       "cash": -0.3,
       "brand": 6,
       "morale": 4
+     }
+    },
+    {
+     "label": "🥪 Mit belegten Broten bezahlen",
+     "chance": 0.5,
+     "reply": "Sie nimmt an. Vierzig Brote später ist der Beitrag online.",
+     "ok": {
+      "cash": -0.2,
+      "brand": 9,
+      "reachPct": 5
+     },
+     "replyFail": "„Brote kann man nicht überweisen.“",
+     "fail": {
+      "brand": -2
+     }
+    },
+    {
+     "label": "❓ Fragen, ob sie euch wirklich gut findet",
+     "chance": 0.55,
+     "reply": "Lange Pause. Dann sagt sie, was ihr verbessern könntet. Sie hat recht.",
+     "ok": {
+      "cash": -0.2,
+      "quality": 6,
+      "morale": 2
+     },
+     "replyFail": "„Wer seid ihr noch mal?“",
+     "fail": {
+      "happiness": -2
+     }
+    },
+    {
+     "label": "🧾 Zusagen, aber der Text muss ehrlich sein",
+     "check": {
+      "company": "quality",
+      "min": 50
+     },
+     "reply": "„Das Beste daran: Es ist einfach gut.“ So etwas hat dort noch nie jemand gelesen.",
+     "ok": {
+      "cash": -1,
+      "brand": 15,
+      "reachPct": 6
+     },
+     "replyFail": "Sie ist sehr ehrlich. Erschreckend ehrlich.",
+     "fail": {
+      "cash": -1,
+      "brand": -9
      }
     }
    ],
@@ -798,6 +934,52 @@
       "brand": 4,
       "morale": 1
      }
+    },
+    {
+     "label": "🥁 Rabatt geben, solange es hämmert",
+     "chance": 0.5,
+     "reply": "Die Bauarbeiter bekommen davon Wind und hämmern länger als nötig. Der Laden ist voll.",
+     "ok": {
+      "cash": 0.1,
+      "brand": 7,
+      "morale": 3
+     },
+     "replyFail": "Nach einer Woche zuckt das ganze Team im Takt. Auch nach Feierabend.",
+     "fail": {
+      "cash": -1,
+      "morale": -4
+     }
+    },
+    {
+     "label": "🛒 Die Kundschaft mit der Schubkarre abholen",
+     "chance": 0.55,
+     "reply": "Zwanzig Meter über Bretter, mit Hupe. Niemand will wieder aussteigen.",
+     "ok": {
+      "cash": -0.3,
+      "brand": 9,
+      "morale": 3
+     },
+     "replyFail": "Die erste Fahrt endet im Kies. Die zweite auch.",
+     "fail": {
+      "cash": -1,
+      "brand": -1,
+      "health": -1
+     }
+    },
+    {
+     "label": "🚚 Für ein Jahr woanders aufbauen",
+     "chance": 0.6,
+     "reply": "Die neue Ecke ist so gut, dass du am liebsten beide behalten möchtest.",
+     "ok": {
+      "cash": -0.8,
+      "brand": 5,
+      "reachPct": 4
+     },
+     "replyFail": "Dort wird nach zwei Wochen auch die Straße aufgerissen.",
+     "fail": {
+      "cash": -1.6,
+      "morale": -3
+     }
     }
    ],
    "defaultIndex": 1
@@ -1020,6 +1202,38 @@
       "brand": -7,
       "morale": -5
      }
+    },
+    {
+     "label": "🗣️ Das Team fragen, was sonst noch gefährlich ist",
+     "reply": "Die Liste ist lang. Ganz oben steht die Leiter, die alle „Wackel-Werner“ nennen.",
+     "ok": {
+      "cash": -0.7,
+      "morale": 7,
+      "quality": 4
+     }
+    },
+    {
+     "label": "🍲 Seiner Familie einen Monat lang Essen bringen lassen",
+     "reply": "Er kommt gesund zurück und zwei Kilo schwerer.",
+     "ok": {
+      "cash": -0.4,
+      "morale": 8
+     }
+    },
+    {
+     "label": "💶 Ihm Geld geben, damit er „gestolpert“ sagt",
+     "chance": 0.25,
+     "reply": "Er sagt „gestolpert“. Er sagt es sehr, sehr langsam.",
+     "ok": {
+      "cash": -0.6,
+      "morale": -4
+     },
+     "replyFail": "Er sagt alles. Auch das mit dem Geld.",
+     "fail": {
+      "cash": -3,
+      "brand": -12,
+      "morale": -8
+     }
     }
    ],
    "defaultIndex": 0
@@ -1121,6 +1335,44 @@
      "replyFail": "Ein Gutachter kommt, tritt gegen den Reifen und geht wieder.",
      "fail": {
       "rate": 0.015
+     }
+    },
+    {
+     "label": "🥔 Drei Monate eisern sparen und alles abgeben",
+     "reply": "Kein Licht im Flur, kein Kuchen am Freitag. Aber der Kredit schrumpft.",
+     "ok": {
+      "cash": -0.7,
+      "debtPct": -22,
+      "morale": -6
+     }
+    },
+    {
+     "label": "🎂 Der Bank eine Torte zum gemeinsamen Kredit schenken",
+     "chance": 0.4,
+     "reply": "„Auf uns!“ Jemand schneidet an. Die Frist ist vergessen.",
+     "ok": {
+      "brand": 2,
+      "happiness": 3
+     },
+     "replyFail": "Sie essen die Torte. Dann legen sie dir die Rechnung hin.",
+     "fail": {
+      "cash": -0.5,
+      "rate": 0.01
+     }
+    },
+    {
+     "label": "🧑‍🤝‍🧑 Die Kundschaft um kleine Darlehen bitten",
+     "chance": 0.6,
+     "reply": "Hundert Leute geben je ein bisschen. Als Zinsen wollen sie einmal im Jahr eingeladen werden.",
+     "ok": {
+      "debtPct": -20,
+      "brand": 6,
+      "morale": 3
+     },
+     "replyFail": "Es kommen drei Umschläge. In einem liegt ein Knopf.",
+     "fail": {
+      "rate": 0.015,
+      "brand": -2
      }
     }
    ],
@@ -1656,6 +1908,44 @@
       "brand": 4,
       "quality": 2
      }
+    },
+    {
+     "label": "🗑️ Ab sofort kaum noch Daten sammeln",
+     "reply": "„Wir wissen jetzt nichts mehr über Sie.“ Die Leute finden das herrlich.",
+     "ok": {
+      "cash": -0.8,
+      "brand": 5,
+      "quality": 4
+     }
+    },
+    {
+     "label": "🎭 So tun, als wären es nur Testdaten",
+     "chance": 0.3,
+     "reply": "„Max Mustermann, vierzigtausend Mal.“ Erstaunlicherweise glaubt man euch.",
+     "ok": {
+      "brand": 1,
+      "happiness": -1
+     },
+     "replyFail": "Die Testdaten melden sich einzeln zu Wort.",
+     "fail": {
+      "cash": -2.5,
+      "brand": -16
+     }
+    },
+    {
+     "label": "🧑‍🏫 Das ganze Team in Passwörtern schulen",
+     "chance": 0.7,
+     "reply": "„Passwort1“ ist ausgestorben. Eine Ära geht zu Ende.",
+     "ok": {
+      "cash": -0.5,
+      "quality": 6
+     },
+     "replyFail": "Alle haben jetzt dasselbe, sehr sichere Passwort. Es hängt am Kühlschrank.",
+     "fail": {
+      "cash": -1.2,
+      "quality": -2,
+      "brand": -5
+     }
     }
    ],
    "defaultIndex": 0
@@ -1762,6 +2052,47 @@
       "brand": 2,
       "morale": 3
      }
+    },
+    {
+     "label": "🧓 Die pensionierte Technikerin anrufen",
+     "chance": 0.65,
+     "reply": "Sie kommt im Morgenmantel, drückt zwei Tasten und geht wieder.",
+     "ok": {
+      "brand": 5,
+      "quality": 4
+     },
+     "replyFail": "„Das habe ich damals schon gesagt“, sagt sie. Zwei Stunden lang.",
+     "fail": {
+      "brand": -5,
+      "quality": 2
+     }
+    },
+    {
+     "label": "😌 Allen einen freien Abend wünschen",
+     "chance": 0.45,
+     "reply": "„Geht raus“, schreibt ihr. Viele tun es und schicken Fotos vom Sonnenuntergang.",
+     "ok": {
+      "brand": 9,
+      "happiness": 2
+     },
+     "replyFail": "„Ich bin draußen. Ich will bestellen.“",
+     "fail": {
+      "brand": -7
+     }
+    },
+    {
+     "label": "🤥 Der Konkurrenz die Schuld geben",
+     "chance": 0.25,
+     "reply": "Alle glauben es. Du hast den Rest der Woche einen Kloß im Hals.",
+     "ok": {
+      "brand": 4,
+      "happiness": -2
+     },
+     "replyFail": "Deren Server laufen einwandfrei. Sie posten ein Foto davon.",
+     "fail": {
+      "brand": -10,
+      "morale": -2
+     }
     }
    ],
    "defaultIndex": 0
@@ -1860,6 +2191,45 @@
       "reachPct": 12,
       "brand": 9,
       "health": -1
+     }
+    },
+    {
+     "label": "🔧 Erst die Qualität sichern, dann wachsen",
+     "reply": "Halb so viele Neue, aber sie bleiben doppelt so lange.",
+     "ok": {
+      "reachPct": 14,
+      "quality": 6,
+      "brand": 4
+     }
+    },
+    {
+     "label": "🌍 Das Video in zwölf Sprachen übersetzen",
+     "chance": 0.5,
+     "reply": "In Island ist es jetzt ein Sprichwort.",
+     "ok": {
+      "reachPct": 32,
+      "brand": 6
+     },
+     "replyFail": "In einer Sprache bedeutet euer Name „Vorsicht, nass“.",
+     "fail": {
+      "reachPct": 12,
+      "brand": -2
+     }
+    },
+    {
+     "label": "🎥 Zeigen, wie es hinter den Kulissen wirklich aussieht",
+     "chance": 0.6,
+     "reply": "Kabelsalat, kalter Kaffee, gute Laune. Das zweite Video schlägt das erste.",
+     "ok": {
+      "reachPct": 26,
+      "brand": 10,
+      "morale": 3
+     },
+     "replyFail": "Im Hintergrund schläft jemand. Er ist jetzt berühmter als ihr.",
+     "fail": {
+      "reachPct": 14,
+      "brand": 1,
+      "morale": 2
      }
     }
    ],
@@ -1972,6 +2342,47 @@
      "replyFail": "Es ist ein ganzer Turm. Mit eigenem Anwalt pro Stockwerk.",
      "fail": {
       "cash": -1.2
+     }
+    },
+    {
+     "label": "🧓 Den ursprünglichen Erfinder ausfindig machen",
+     "chance": 0.5,
+     "reply": "Er ist 84 und wusste von nichts. Vor Gericht sagt er nur: „Das war für alle gedacht.“",
+     "ok": {
+      "cash": -0.3,
+      "brand": 8,
+      "happiness": 3
+     },
+     "replyFail": "Er ist 84 und will jetzt auch Geld.",
+     "fail": {
+      "cash": -1.6
+     }
+    },
+    {
+     "label": "🗄️ Das Patent einfach kaufen",
+     "chance": 0.5,
+     "reply": "Es ist billiger als der Streit. Ab jetzt liegt es still in eurer Schublade.",
+     "ok": {
+      "cash": -0.8,
+      "quality": 3
+     },
+     "replyFail": "Kaum unterschrieben, kommt die nächste Klage. Mit demselben Briefkopf.",
+     "fail": {
+      "cash": -1.7
+     }
+    },
+    {
+     "label": "🐌 So langsam antworten, dass alle die Lust verlieren",
+     "chance": 0.5,
+     "reply": "Nach dem vierzehnten „Wir melden uns“ geben sie auf.",
+     "ok": {
+      "cash": -0.3,
+      "happiness": 2
+     },
+     "replyFail": "Das Gericht hat auch Zeit. Und Zinsen.",
+     "fail": {
+      "cash": -2,
+      "health": -1
      }
     }
    ],
@@ -2098,6 +2509,51 @@
       "brand": -3,
       "morale": -4
      }
+    },
+    {
+     "label": "☎️ Nur mit einer festen Ansprechperson zusagen",
+     "chance": 0.6,
+     "reply": "Sie heißt Frau Albers. Sie geht ans Telefon. Ein Wunder in einem Konzern.",
+     "ok": {
+      "cash": 0.4,
+      "brand": 5,
+      "morale": 2
+     },
+     "replyFail": "Ihr bekommt elf. Sie kennen sich untereinander nicht.",
+     "fail": {
+      "cash": 0.1,
+      "morale": -5,
+      "strain": 8
+     }
+    },
+    {
+     "label": "🍕 Die ganze Abteilung zum Pizzaessen einladen",
+     "chance": 0.55,
+     "reply": "Nach der dritten Pizza sind aus Sonderwünschen Vorschläge geworden.",
+     "ok": {
+      "cash": 0.4,
+      "brand": 4,
+      "morale": 5
+     },
+     "replyFail": "Pizza ist laut Richtlinie 14b ein Geschenk. Alle essen mit Blick zum Fenster.",
+     "fail": {
+      "cash": -0.1,
+      "morale": 1
+     }
+    },
+    {
+     "label": "💰 Aus Neugier den dreifachen Preis nennen",
+     "chance": 0.35,
+     "reply": "„In Ordnung.“ Du hättest den vierfachen nennen sollen.",
+     "ok": {
+      "cash": 1,
+      "brand": 5,
+      "morale": 3
+     },
+     "replyFail": "„Interessant“, schreibt der Konzern. Danach schreibt er nichts mehr.",
+     "fail": {
+      "brand": -2
+     }
     }
    ],
    "defaultIndex": 1
@@ -2192,6 +2648,50 @@
      "replyFail": "Überschrift am nächsten Tag: „Kekse statt Personal“.",
      "fail": {
       "brand": -9
+     }
+    },
+    {
+     "label": "👵 Die Menschen reden lassen, um die ihr euch kümmert",
+     "chance": 0.65,
+     "reply": "„Hier hört mir jemand zu“, sagt eine Frau von 91 Jahren. Es wird die Überschrift.",
+     "ok": {
+      "brand": 13,
+      "morale": 6
+     },
+     "replyFail": "Herr Lindner beschwert sich elf Minuten lang über den Pudding. Der Pudding wird besser.",
+     "fail": {
+      "brand": -4,
+      "quality": 3
+     }
+    },
+    {
+     "label": "🏛️ Mit anderen Häusern gemeinsam vor das Rathaus ziehen",
+     "chance": 0.55,
+     "reply": "Zweitausend Menschen in Kitteln. Zum ersten Mal schaut jemand aus dem Fenster.",
+     "ok": {
+      "brand": 9,
+      "morale": 8,
+      "happiness": 3
+     },
+     "replyFail": "Es regnet. Nur der Hausmeister hört zu. Er ist immerhin gerührt.",
+     "fail": {
+      "brand": 2,
+      "morale": 3,
+      "health": -1
+     }
+    },
+    {
+     "label": "💐 Vor dem Besuch hastig alles schön machen",
+     "chance": 0.35,
+     "reply": "Die Zeitung lobt die frischen Blumen. Das Team lächelt mit zusammengebissenen Zähnen.",
+     "ok": {
+      "brand": 4,
+      "morale": -5
+     },
+     "replyFail": "An einer Blume hängt noch das Preisschild. Von heute.",
+     "fail": {
+      "brand": -11,
+      "morale": -5
      }
     }
    ],
@@ -2295,6 +2795,51 @@
      "fail": {
       "cash": -0.2,
       "health": -2
+     }
+    },
+    {
+     "label": "🧾 Den Vertrag selbst neu schreiben, auf einer Seite",
+     "check": {
+      "stat": "smarts",
+      "min": 58
+     },
+     "reply": "Endlich versteht ihn jemand. Aus Dankbarkeit unterschreiben sie.",
+     "ok": {
+      "cash": 0.55,
+      "quality": 1
+     },
+     "replyFail": "Die eine Seite kommt zurück. Mit 48 Seiten Anmerkungen.",
+     "fail": {
+      "cash": -0.2,
+      "happiness": -1
+     }
+    },
+    {
+     "label": "🩺 Der Gegenseite nebenbei den Blutdruck messen",
+     "chance": 0.5,
+     "reply": "„Sie sollten sich weniger aufregen.“ Es wird sich weniger aufgeregt. Und unterschrieben.",
+     "ok": {
+      "cash": 0.5,
+      "brand": 3
+     },
+     "replyFail": "Die Werte dort sind besser als deine.",
+     "fail": {
+      "cash": -0.2,
+      "health": -1
+     }
+    },
+    {
+     "label": "📺 Den ganzen Streit öffentlich machen",
+     "chance": 0.45,
+     "reply": "Drei Talkshows später gibt es plötzlich einen Topf, der vorher nicht da war.",
+     "ok": {
+      "cash": 0.7,
+      "brand": 7
+     },
+     "replyFail": "Die Kasse hat auch eine Pressestelle. Eine größere.",
+     "fail": {
+      "cash": -0.35,
+      "brand": -6
      }
     }
    ],
@@ -2416,6 +2961,51 @@
       "brand": -3,
       "happiness": -1
      }
+    },
+    {
+     "label": "🧑‍🎓 Die jüngste Anwältin im Haus ranlassen",
+     "chance": 0.55,
+     "reply": "Sie zerlegt die Gegenseite so höflich, dass diese sich bedankt.",
+     "ok": {
+      "cash": 0.9,
+      "brand": 12,
+      "morale": 7
+     },
+     "replyFail": "Sie ist brillant. Leider erst in der zweiten Instanz.",
+     "fail": {
+      "cash": 0.2,
+      "brand": -4,
+      "morale": 2
+     }
+    },
+    {
+     "label": "🤝 Auf einen stillen Vergleich drängen",
+     "chance": 0.7,
+     "reply": "Keine Schlagzeile, kein Drama, ein sehr zufriedener Koch.",
+     "ok": {
+      "cash": 0.7,
+      "brand": 4
+     },
+     "replyFail": "Der Koch wollte Drama. Mit Musik.",
+     "fail": {
+      "cash": 0.2,
+      "brand": -3
+     }
+    },
+    {
+     "label": "🧑‍🍳 Ihn im Gerichtssaal kochen lassen, als Beweis",
+     "chance": 0.35,
+     "reply": "Das Gericht nimmt Nachschlag. Das Urteil riecht nach Butter.",
+     "ok": {
+      "cash": 1.2,
+      "brand": 17,
+      "happiness": 4
+     },
+     "replyFail": "Der Rauchmelder legt Einspruch ein.",
+     "fail": {
+      "cash": 0.1,
+      "brand": -9
+     }
     }
    ],
    "defaultIndex": 1
@@ -2527,6 +3117,46 @@
       "cash": -1,
       "morale": 2
      }
+    },
+    {
+     "label": "🎪 Endlich Hagelnetze spannen",
+     "reply": "Der Hof sieht jetzt aus wie ein sehr großer Zirkus. Beim nächsten Mal hält es.",
+     "ok": {
+      "cash": -1,
+      "quality": 6,
+      "morale": 2
+     }
+    },
+    {
+     "label": "🥕 Den Acker beetweise an Leute aus der Stadt vermieten",
+     "chance": 0.6,
+     "reply": "Achtzig Familien, achtzig Gießkannen, ein Streit um einen Klappstuhl. Der Hof lebt.",
+     "ok": {
+      "cash": 0.1,
+      "brand": 9,
+      "morale": 3
+     },
+     "replyFail": "Nach drei Wochen gießt niemand mehr. Außer Herrn Vogt. Der gießt alles.",
+     "fail": {
+      "cash": -0.8,
+      "brand": 3
+     }
+    },
+    {
+     "label": "🌩️ Den Himmel laut und ausführlich beschimpfen",
+     "chance": 0.5,
+     "reply": "Es hört auf zu hageln. Die Nachbarn klatschen.",
+     "ok": {
+      "cash": -0.7,
+      "happiness": 4,
+      "morale": 3
+     },
+     "replyFail": "Der Himmel legt noch einmal nach.",
+     "fail": {
+      "cash": -1.3,
+      "happiness": -1,
+      "health": -1
+     }
     }
    ],
    "defaultIndex": 0
@@ -2635,6 +3265,46 @@
      "fail": {
       "cash": -0.3
      }
+    },
+    {
+     "label": "🐕 Einen Kurs für Mensch und Hund anbieten",
+     "chance": 0.6,
+     "reply": "Beim Dehnen sind die Hunde klar im Vorteil. Alle kommen wieder.",
+     "ok": {
+      "cash": 0.5,
+      "brand": 10,
+      "morale": 3
+     },
+     "replyFail": "Ein Dackel übernimmt die Leitung.",
+     "fail": {
+      "cash": -0.3,
+      "brand": 3,
+      "quality": -2
+     }
+    },
+    {
+     "label": "🗳️ Die Mitglieder abstimmen lassen",
+     "reply": "Sie wollen keinen Trend. Sie wollen, dass die Dusche warm wird. Jetzt wird sie warm.",
+     "ok": {
+      "cash": -0.4,
+      "brand": 5,
+      "quality": 5
+     }
+    },
+    {
+     "label": "🕺 Einen Trend erfinden und sagen, er komme aus Finnland",
+     "chance": 0.4,
+     "reply": "„In Helsinki macht man das seit Jahren.“ Stimmt nicht. Ist trotzdem ausgebucht.",
+     "ok": {
+      "cash": 0.7,
+      "brand": 13,
+      "reachPct": 6
+     },
+     "replyFail": "Im ersten Kurs sitzt eine Finnin.",
+     "fail": {
+      "brand": -6,
+      "happiness": 2
+     }
     }
    ],
    "defaultIndex": 1
@@ -2730,6 +3400,52 @@
      "replyFail": "Die Eltern hätten lieber etwas anderes gehört.",
      "fail": {
       "brand": -4
+     }
+    },
+    {
+     "label": "🍵 Auch einen Kurs für nervöse Eltern anbieten",
+     "chance": 0.65,
+     "reply": "„Atmen Sie. Es ist nicht Ihre Prüfung.“ Der Kurs ist voller als alle anderen.",
+     "ok": {
+      "brand": 9,
+      "morale": 2
+     },
+     "replyFail": "Die Eltern wollen am Ende eine Note.",
+     "fail": {
+      "brand": 1,
+      "morale": -3
+     }
+    },
+    {
+     "label": "💶 Die Preise verdoppeln, solange alle Angst haben",
+     "chance": 0.4,
+     "reply": "Sie zahlen. Du fühlst dich dabei ein bisschen wie eine Matheklausur.",
+     "ok": {
+      "reachPct": 8,
+      "brand": -6,
+      "happiness": -2
+     },
+     "replyFail": "Im Elternchat fällt ein Wort über dich, das du nachschlagen musst.",
+     "fail": {
+      "brand": -11
+     }
+    },
+    {
+     "label": "🧠 Bei allen genau eine Schwäche finden und nur die üben",
+     "check": {
+      "stat": "smarts",
+      "min": 55
+     },
+     "reply": "Drei Stunden statt dreißig. Und es reicht.",
+     "ok": {
+      "brand": 11,
+      "quality": 6,
+      "morale": 2
+     },
+     "replyFail": "Bei den meisten ist es die Motivation. Die lässt sich schlecht abfragen.",
+     "fail": {
+      "brand": -1,
+      "morale": -2
      }
     }
    ],
@@ -2842,6 +3558,47 @@
       "brand": -3,
       "morale": 3
      }
+    },
+    {
+     "label": "🏡 Bezahlbare Wohnungen zur Bedingung machen",
+     "chance": 0.5,
+     "reply": "Der Bauträger stöhnt. Dann rechnet er: voll belegt ab dem ersten Tag.",
+     "ok": {
+      "cash": 0.45,
+      "brand": 12,
+      "morale": 3
+     },
+     "replyFail": "Er findet jemanden mit weniger Bedingungen. Und weniger Freunden.",
+     "fail": {
+      "cash": -0.1,
+      "brand": 5
+     }
+    },
+    {
+     "label": "🛏️ Alle im Musterhaus probewohnen lassen",
+     "chance": 0.6,
+     "reply": "Vierzig Familien schlafen Probe. Dreißig wollen nicht mehr ausziehen.",
+     "ok": {
+      "cash": 0.7,
+      "brand": 7
+     },
+     "replyFail": "Jemand hat das Plastikobst gegessen.",
+     "fail": {
+      "cash": -0.2,
+      "brand": 1
+     }
+    },
+    {
+     "label": "🗝️ Selbst ein Grundstück kaufen und warten",
+     "chance": 0.5,
+     "reply": "Zwei Jahre später ist daraus die beste Ecke des Viertels geworden.",
+     "ok": {
+      "cash": 1.1
+     },
+     "replyFail": "Zwei Jahre später ist daraus eine Umgehungsstraße geworden.",
+     "fail": {
+      "cash": -0.7
+     }
     }
    ],
    "defaultIndex": 1
@@ -2944,6 +3701,45 @@
      "fail": {
       "cash": -1.1,
       "morale": 4
+     }
+    },
+    {
+     "label": "🧰 Selbst reparieren, nach einem Video",
+     "chance": 0.4,
+     "reply": "Nach elf Stunden läuft er. Zwei Schrauben bleiben übrig. Ihr redet nicht darüber.",
+     "ok": {
+      "cash": -0.2,
+      "happiness": 4,
+      "morale": 3
+     },
+     "replyFail": "Er läuft. Rückwärts.",
+     "fail": {
+      "cash": -1.5,
+      "health": -1
+     }
+    },
+    {
+     "label": "⚡ Gleich auf Strom umsteigen",
+     "reply": "Leise, sauber, und die Nachbarn winken wieder.",
+     "ok": {
+      "cash": -1.4,
+      "brand": 7,
+      "quality": 3
+     }
+    },
+    {
+     "label": "🔨 Eine Tombola: ein Los, ein Hammerschlag",
+     "chance": 0.65,
+     "reply": "Siebzig Leute lassen Dampf ab. Die neue Maschine ist fast bezahlt.",
+     "ok": {
+      "cash": -0.4,
+      "brand": 6,
+      "morale": 5
+     },
+     "replyFail": "Der dritte Schlag repariert ihn. Das Publikum ist enttäuscht.",
+     "fail": {
+      "cash": -0.1,
+      "brand": 2
      }
     }
    ],
@@ -3059,6 +3855,48 @@
      "fail": {
       "brand": -2
      }
+    },
+    {
+     "label": "🔄 Alles so schneiden, dass man es umdrehen kann",
+     "check": {
+      "stat": "smarts",
+      "min": 55
+     },
+     "reply": "Zwei Outfits in einem. Die Leute kaufen trotzdem zwei.",
+     "ok": {
+      "brand": 12,
+      "quality": 5,
+      "reachPct": 10
+     },
+     "replyFail": "Beide Seiten sind die falsche.",
+     "fail": {
+      "cash": -0.6,
+      "brand": -2
+     }
+    },
+    {
+     "label": "🛏️ Mode, in der man schlafen kann",
+     "chance": 0.6,
+     "reply": "Das Land trägt jetzt Bettwäsche im Büro. Niemand schämt sich.",
+     "ok": {
+      "brand": 13,
+      "reachPct": 16,
+      "morale": 4
+     },
+     "replyFail": "Auf dem Laufsteg schlafen drei Models ein. Die Presse auch.",
+     "fail": {
+      "cash": -0.4,
+      "brand": 1
+     }
+    },
+    {
+     "label": "🧵 Nur auf Bestellung nähen",
+     "reply": "Kein Stück zu viel im Lager. Und in jedem Kragen steht ein Name.",
+     "ok": {
+      "cash": 0.2,
+      "brand": 5,
+      "quality": 5
+     }
     }
    ],
    "defaultIndex": 1
@@ -3163,6 +4001,53 @@
      "replyFail": "Die Hunde wollen lieber das Original.",
      "fail": {
       "brand": 2
+     }
+    },
+    {
+     "label": "🔬 Beide eine Woche lang öffentlich testen",
+     "check": {
+      "company": "quality",
+      "min": 50
+     },
+     "reply": "„Tag 3: Die Kopie riecht.“ Das Original hält durch.",
+     "ok": {
+      "brand": 13,
+      "quality": 2
+     },
+     "replyFail": "Das Original gibt am zweiten Tag auf. Die Kopie hält.",
+     "fail": {
+      "brand": -9,
+      "morale": -3
+     }
+    },
+    {
+     "label": "💌 Dem Konzern einen Dankesbrief schreiben",
+     "chance": 0.5,
+     "reply": "„Endlich nimmt uns jemand ernst genug, um bei uns zu klauen.“ Der Brief geht um die Welt.",
+     "ok": {
+      "brand": 12,
+      "happiness": 3
+     },
+     "replyFail": "Der Konzern rahmt ihn ein. Und kopiert das Briefpapier.",
+     "fail": {
+      "brand": -1,
+      "happiness": 2
+     }
+    },
+    {
+     "label": "💸 Den Preis der Kopie unterbieten",
+     "chance": 0.35,
+     "reply": "Es tut weh. Aber die Regale der Kopie bleiben voll.",
+     "ok": {
+      "reachPct": 16,
+      "quality": -4,
+      "brand": 2
+     },
+     "replyFail": "Der Konzern kann das länger. Viel länger.",
+     "fail": {
+      "brand": -4,
+      "morale": -6,
+      "quality": -3
      }
     }
    ],
@@ -3274,6 +4159,43 @@
       "quality": 3,
       "health": -1
      }
+    },
+    {
+     "label": "❓ Fünfmal „Und warum?“ fragen",
+     "chance": 0.6,
+     "reply": "Nach dem fünften Warum liegt eine viel bessere Idee auf dem Tisch.",
+     "ok": {
+      "cash": -0.4,
+      "quality": 6,
+      "morale": 3
+     },
+     "replyFail": "Nach dem dritten Warum weint jemand. Nicht der Praktikant.",
+     "fail": {
+      "morale": -3
+     }
+    },
+    {
+     "label": "🏆 Einen Ideenwettbewerb für alle daraus machen",
+     "reply": "61 Vorschläge. 58 davon betreffen den Kaffee. Drei sind Gold wert.",
+     "ok": {
+      "cash": -0.5,
+      "morale": 7,
+      "quality": 4
+     }
+    },
+    {
+     "label": "🗄️ Die Idee in der Schublade „Verrückt“ ablegen",
+     "chance": 0.35,
+     "reply": "Ein Jahr später macht es die ganze Branche. Ihr habt die Skizze und seid schneller.",
+     "ok": {
+      "quality": 6,
+      "brand": 6
+     },
+     "replyFail": "Ein Jahr später macht es die ganze Branche. Der Praktikant leitet sie.",
+     "fail": {
+      "brand": -2,
+      "happiness": -2
+     }
     }
    ],
    "defaultIndex": 1
@@ -3380,6 +4302,50 @@
      "fail": {
       "cash": -1.1
      }
+    },
+    {
+     "label": "🌈 Alle Belege nach Farben sortieren",
+     "chance": 0.45,
+     "reply": "„So habe ich das noch nie gesehen“, flüstert die Prüferin. Es ist Bewunderung.",
+     "ok": {
+      "cash": -0.1,
+      "happiness": 3
+     },
+     "replyFail": "Die wichtigsten sind verblichen. Sie liegen jetzt alle bei „Weiß“.",
+     "fail": {
+      "cash": -1.6
+     }
+    },
+    {
+     "label": "🧮 Alles selbst doppelt nachrechnen",
+     "check": {
+      "stat": "smarts",
+      "min": 60
+     },
+     "reply": "Du findest einen Fehler zu euren Gunsten. Die Prüferin gibt dir die Hand.",
+     "ok": {
+      "cash": 0.4,
+      "health": -1
+     },
+     "replyFail": "Du findest einen Fehler. Er ist von dir. Er ist groß.",
+     "fail": {
+      "cash": -1.8
+     }
+    },
+    {
+     "label": "🧓 Die alte Buchhalterin aus der Rente holen",
+     "chance": 0.7,
+     "reply": "Sie hat jede Quittung im Kopf. Auch die mit dem Fischbrötchen.",
+     "ok": {
+      "cash": -0.2,
+      "morale": 5,
+      "quality": 2
+     },
+     "replyFail": "Sie hat jede Quittung im Kopf. Auch die, von denen niemand wissen sollte.",
+     "fail": {
+      "cash": -1.2,
+      "morale": 3
+     }
     }
    ],
    "defaultIndex": 0
@@ -3479,6 +4445,45 @@
       "cash": -0.4,
       "quality": 4,
       "brand": 2
+     }
+    },
+    {
+     "label": "🪑 Nichts Neues mehr kaufen, nur noch gebraucht",
+     "reply": "Jeder Stuhl hat jetzt eine Geschichte. Einer erzählt sie, wenn man sich setzt.",
+     "ok": {
+      "cash": -0.3,
+      "brand": 5,
+      "morale": 3
+     }
+    },
+    {
+     "label": "🥬 Nur noch bei Leuten aus der Umgebung einkaufen",
+     "chance": 0.65,
+     "reply": "Der Kaffee kommt von nebenan, der Strom vom Dach gegenüber. Alle kennen sich beim Namen.",
+     "ok": {
+      "cash": -0.6,
+      "brand": 8,
+      "morale": 4
+     },
+     "replyFail": "Es gibt jetzt sehr viel Rosenkohl.",
+     "fail": {
+      "cash": -0.7,
+      "brand": 3,
+      "morale": -2
+     }
+    },
+    {
+     "label": "📢 Erst groß ankündigen, später anfangen",
+     "chance": 0.4,
+     "reply": "„Klimaneutral bis 2080“. Alle klatschen. Nur eine Studentin rechnet nach.",
+     "ok": {
+      "brand": 6,
+      "happiness": -1
+     },
+     "replyFail": "Die Studentin, die nachrechnet, hat einen Kanal. Einen großen.",
+     "fail": {
+      "brand": -10,
+      "morale": -2
      }
     }
    ],
@@ -3583,6 +4588,51 @@
       "ousted": true,
       "happiness": -3
      }
+    },
+    {
+     "label": "🧑‍🤝‍🧑 Die Belegschaft für dich sprechen lassen",
+     "chance": 0.55,
+     "reply": "Plötzlich steht das ganze Team im Sitzungssaal. Es gibt zu wenig Stühle und keine Gegenargumente.",
+     "ok": {
+      "morale": 8,
+      "brand": 2
+     },
+     "replyFail": "Sie sprechen. Leider sehr ehrlich.",
+     "fail": {
+      "ousted": true,
+      "morale": 3
+     }
+    },
+    {
+     "label": "🍽️ Jeden Beirat einzeln zum Essen einladen",
+     "check": {
+      "stat": "looks",
+      "min": 55
+     },
+     "reply": "Beim Nachtisch versteht man sich. Nach dem fünften Nachtisch bleibst du im Amt.",
+     "ok": {
+      "morale": 1,
+      "health": -1
+     },
+     "replyFail": "Hinterher vergleichen sie die Restaurants. Eines war billiger.",
+     "fail": {
+      "ousted": true
+     }
+    },
+    {
+     "label": "🔁 Vorschlagen, dass zwei sich den Posten teilen",
+     "chance": 0.5,
+     "reply": "Ihr streitet jeden Morgen zehn Minuten. Danach läuft der Laden besser als je zuvor.",
+     "ok": {
+      "quality": 7,
+      "morale": 3,
+      "strain": -6
+     },
+     "replyFail": "Ihr teilt euch den Posten genau sechs Wochen. Dann ist es nicht mehr deiner.",
+     "fail": {
+      "ousted": true,
+      "happiness": 1
+     }
     }
    ],
    "defaultIndex": 1
@@ -3684,6 +4734,42 @@
      "fail": {
       "sentiment": -0.06,
       "brand": 2
+     }
+    },
+    {
+     "label": "📉 Ehrlich sagen, was dieses Jahr schiefging",
+     "chance": 0.6,
+     "reply": "So still war es hier noch nie. Dann steht jemand auf und klatscht.",
+     "ok": {
+      "sentiment": 0.07,
+      "brand": 5
+     },
+     "replyFail": "Auf Folie vier gehen die Ersten. Auf Folie neun geht der Beamer.",
+     "fail": {
+      "sentiment": -0.1,
+      "brand": 2
+     }
+    },
+    {
+     "label": "🎁 Unter jeden Stuhl ein Geschenk legen",
+     "chance": 0.55,
+     "reply": "Achthundert Leute kriechen gleichzeitig unter ihre Stühle. Die Stimmung ist gelöst.",
+     "ok": {
+      "sentiment": 0.06,
+      "brand": 4,
+      "morale": 2
+     },
+     "replyFail": "Unter einem Stuhl liegt nichts. Genau dort sitzt die größte Aktionärin.",
+     "fail": {
+      "sentiment": -0.07
+     }
+    },
+    {
+     "label": "⚖️ Die Hälfte ausschütten, die Hälfte investieren",
+     "reply": "Niemand ist begeistert. Niemand ist sauer. Das nennt man hier Erfolg.",
+     "ok": {
+      "sentiment": 0.04,
+      "quality": 2
      }
     }
    ],
@@ -3794,6 +4880,49 @@
      "replyFail": "Auf Seite 9 steht etwas, das stimmt.",
      "fail": {
       "sentiment": -0.14
+     }
+    },
+    {
+     "label": "🚪 Die Analysten eine Woche durch den Betrieb führen",
+     "check": {
+      "company": "quality",
+      "min": 50
+     },
+     "reply": "Am Freitag kauft einer von ihnen privat ein paar Aktien.",
+     "ok": {
+      "sentiment": 0.08,
+      "quality": 1
+     },
+     "replyFail": "Am Mittwoch finden sie die Tür, hinter die niemand schauen sollte.",
+     "fail": {
+      "sentiment": -0.15
+     }
+    },
+    {
+     "label": "🎯 Öffentlich vorhersagen, wann der Kurs dreht",
+     "chance": 0.4,
+     "reply": "„Donnerstag, elf Uhr.“ Du hast recht. Danach traut man dir alles zu.",
+     "ok": {
+      "sentiment": 0.06,
+      "brand": 7
+     },
+     "replyFail": "Die Börsenaufsicht hat Fragen. Sehr viele Fragen.",
+     "fail": {
+      "sentiment": -0.13,
+      "happiness": -3
+     }
+    },
+    {
+     "label": "🍰 Die Verfasserin des Berichts zum Kaffee einladen",
+     "chance": 0.5,
+     "reply": "Sie streicht zwei Absätze und das Wort „maßlos“.",
+     "ok": {
+      "sentiment": 0.05,
+      "happiness": 1
+     },
+     "replyFail": "Sie bringt einen zweiten Bericht mit. Er ist dicker.",
+     "fail": {
+      "sentiment": -0.12
      }
     }
    ],
@@ -4251,6 +5380,45 @@
      "replyFail": "Nach einer Woche fragt niemand mehr.",
      "fail": {
       "brand": 3
+     }
+    },
+    {
+     "label": "☎️ Freunde und Nachbarn ans Telefon setzen",
+     "chance": 0.6,
+     "reply": "Dein Nachbar verkauft mehr als ihr alle. Er redet dabei nur über seinen Garten.",
+     "ok": {
+      "brand": 10,
+      "fresh": 8,
+      "morale": 5
+     },
+     "replyFail": "Jemand verspricht lebenslange Garantie. Allen.",
+     "fail": {
+      "brand": 3,
+      "strain": 14
+     }
+    },
+    {
+     "label": "🖼️ Den peinlichsten Moment selbst zum Plakat machen",
+     "chance": 0.55,
+     "reply": "Dein Gesicht hängt jetzt an jeder Haltestelle. Mit offenem Mund. Es verkauft.",
+     "ok": {
+      "brand": 13,
+      "fresh": 14,
+      "happiness": -1
+     },
+     "replyFail": "Dein Gesicht hängt jetzt an jeder Haltestelle. Es verkauft nicht.",
+     "fail": {
+      "brand": 2,
+      "happiness": -3
+     }
+    },
+    {
+     "label": "📋 Eine ehrliche Warteliste machen",
+     "reply": "„Elf Wochen. Wir sagen lieber die Wahrheit.“ Fast alle warten.",
+     "ok": {
+      "brand": 9,
+      "quality": 3,
+      "strain": 4
      }
     }
    ],
@@ -6930,6 +8098,51 @@
      "ok": {
       "cash": -0.4,
       "strain": -12
+     }
+    },
+    {
+     "label": "🖼️ Die doppelte Rechnung rahmen und aufhängen",
+     "chance": 0.6,
+     "reply": "Darunter steht „Nie wieder“. Es passiert nur noch selten.",
+     "ok": {
+      "cash": -0.4,
+      "morale": 6,
+      "strain": -5
+     },
+     "replyFail": "Nach einer Woche hängt eine zweite daneben.",
+     "fail": {
+      "cash": -0.5,
+      "strain": 4
+     }
+    },
+    {
+     "label": "🔀 Das zweite Ergebnis jemand anderem verkaufen",
+     "chance": 0.5,
+     "reply": "Es passt erstaunlich gut. Niemand fragt, warum ihr so schnell wart.",
+     "ok": {
+      "cash": 0.9,
+      "brand": 2
+     },
+     "replyFail": "Auf der Rückseite steht noch der Name vom ersten Mal.",
+     "fail": {
+      "cash": -0.3,
+      "brand": -5
+     }
+    },
+    {
+     "label": "🕵️ Herausfinden, wer angefangen hat",
+     "chance": 0.35,
+     "reply": "Es war ein Missverständnis an der Kaffeemaschine. Ihr habt jetzt zwei.",
+     "ok": {
+      "cash": -0.3,
+      "morale": 3,
+      "strain": -6
+     },
+     "replyFail": "Nach zwei Tagen reden mehrere Leute nicht mehr miteinander.",
+     "fail": {
+      "cash": -0.3,
+      "morale": -7,
+      "strain": 6
      }
     }
    ],

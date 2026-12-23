@@ -3,7 +3,7 @@ import { citySize, getCity, getCountry, hasWorld, world as worldState } from '..
 import { endJob } from './career';
 import { registerHouseholdCost, registerMoveHook, type MoveInfo } from './hooks';
 import { formatLifeText } from './people';
-import type { MarketPrompt, PromptOption } from './prompts';
+import { widenWindow, type MarketPrompt, type PromptOption } from './prompts';
 import { gauss, normCdf, percent } from './random';
 import { openScene, registerSceneKind } from './scenes';
 import { hasVisibleRecord } from './justice';
@@ -1229,6 +1229,7 @@ function resolveElection(state: GameState, content: LifeContent, rng: Rng, age: 
       }
       if (tied && p.office?.id !== def.id) takeOffice(state, content, tied);
       p.prompt = coalitionPrompt(state, content, def, share, camp.reelection);
+      widenWindow(state, p.prompt);
       return null;
     }
     if (camp.reelection) endOffice(state, content, tr`Wahl verloren`);
@@ -1306,6 +1307,8 @@ function coalitionPrompt(state: GameState, content: LifeContent, def: OfficeDef,
   options.push({ label: tr`Minderheitsregierung wagen`, hint: tr`Sofort im Amt, aber jedes Jahr kann sie stürzen` });
   options.push({ label: tr`In die Opposition gehen`, hint: formatLifeText(state, tr`Du bleibst {g:Abgeordnete|Abgeordneter} und sammelst Kräfte`) });
   const title = officeTitle(state, def);
+  data.ids = [...picks.map((_, i) => `c${i}`), 'minderheit', 'opposition'].join(',');
+  data.amt = title;
   return {
     kind: 'koalition',
     emoji: '🤝',
@@ -1322,7 +1325,7 @@ export function resolveCoalition(state: GameState, content: LifeContent, rng: Rn
   const def = officeDef(state, content, String(prompt.data.officeId));
   if (!def) return '';
   const title = officeTitle(state, def);
-  const combos = prompt.options.length - 2;
+  const combos = ['c0', 'c1'].filter((k) => prompt.data[k] !== undefined).length;
   const age = now(state);
   if (index < combos) {
     const partners = String(prompt.data[`c${index}`]).split(',');
@@ -1455,7 +1458,11 @@ function yearPoliticsInner(state: GameState, content: LifeContent, rng: Rng, age
 
   if (result) {
     // Das Wahlergebnis hat Vorrang vor allen anderen Entscheidungen.
-    if (!p.prompt || p.prompt.kind !== 'koalition') p.prompt = { kind: 'wahl', emoji: result.startsWith('🎉') ? '🎉' : '🗳️', title: tr`Wahlabend`, text: result.replace(/^\S+\s/, ''), options: [{ label: tr`Weiter` }], defaultIndex: 0, data: {} };
+    if (!p.prompt || p.prompt.kind !== 'koalition') {
+      const sieg = result.startsWith('🎉');
+      p.prompt = { kind: 'wahl', emoji: sieg ? '🎉' : '🗳️', title: tr`Wahlabend`, text: result.replace(/^\S+\s/, ''), options: [{ label: tr`Weiter` }], defaultIndex: 0, data: { sieg: sieg ? 1 : 0 } };
+      widenWindow(state, p.prompt);
+    }
     log(state, result, age);
   } else if (!p.prompt) {
     politicsEvents.roll(state, content, rng, age);

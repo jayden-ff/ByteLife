@@ -418,7 +418,7 @@ registerPrompt({
           ]),
       options,
       defaultIndex: options.length - 1,
-      data: { due, fee: h ? 0 : fee, tier: h?.tier ?? 0, self },
+      data: { due, fee: h ? 0 : fee, tier: h?.tier ?? 0, self, ...(h ? { rat: 0 } : {}) },
     };
   },
   resolve: (s, _c, rng, p, i) => {
@@ -479,7 +479,7 @@ registerPrompt({
       text: tr`${suit.text} Gefordert: ${formatMoney(claim, s)}.`,
       options,
       defaultIndex: 2,
-      data: { claim, fee: h ? 0 : fee, tier: h?.tier ?? 0 },
+      data: { claim, fee: h ? 0 : fee, tier: h?.tier ?? 0, ...(h ? { rat: 0 } : {}) },
     };
   },
   resolve: (s, _c, rng, p, i) => {
@@ -530,6 +530,8 @@ registerPromptAdvice((state, _content, p: MarketPrompt) => {
     index = home && Number(p.data.price) >= home.value * 1.15 ? 0 : 1;
   }
   if (index < 0 || !who || !p.options[index]) return;
+  // Die empfohlene Antwort bleibt sichtbar, auch wenn der Pool wechselt (fenster.ts).
+  p.data.rat = index;
   const o = p.options[index];
   o.hint = o.hint ? tr`📊 Rat von ${who.person} · ${o.hint}` : tr`📊 Rat von ${who.person}`;
 });

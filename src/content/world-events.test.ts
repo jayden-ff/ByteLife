@@ -48,7 +48,7 @@ describe('Länder-Ereignisse', () => {
   it('das Erbe der Großtante kommt in Japan in Yen an', () => {
     const s = startLife(lifeContent, { seed: 4, countryId: 'JP' });
     const before = s.character.money;
-    const o = catalog.byId.get('erwachsen_erbe')!.outcomes![0];
+    const o = outcomesOf(catalog.byId.get('erwachsen_erbe')!)[0];
     applyEffects(s, o.effects, new Rng(1), catalog.effectHandlers);
     expect(s.character.money - before).toBeGreaterThan(100_000);
     expect(formatLifeText(s, o.text!)).not.toContain('€');

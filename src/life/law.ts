@@ -7,7 +7,7 @@ import { currentHome, peekHousing } from './housing';
 import { justiceRule } from './justice';
 import { market } from './market';
 import { localNames, personById } from './people';
-import { registerPrompt, type PromptOption } from './prompts';
+import { registerPrompt, widenWindow, type PromptOption } from './prompts';
 import { registerLifeCondition, registerLifeEffect } from './rules';
 import { currentScene, openScene, registerSceneKind, type SceneState } from './scenes';
 import { seededRng } from './tenants';
@@ -663,13 +663,16 @@ function deadlinePrompt(state: GameState, c: LawCase) {
       : tr`${k.text} Schaden: ${formatMoney(c.claim, state)}, Beweislage: ${c.evidence} %. Der Täter ist unbekannt, und nach diesem Jahr ermittelt niemand mehr.`,
     options,
     defaultIndex: options.length - 1,
-    data: { caseId: c.id, actions: offered.map((a) => a.id).join(',') },
+    data: { caseId: c.id, actions: offered.map((a) => a.id).join(','), ids: [...offered.map((a) => a.id), 'ablegen'].join(','), gegner: c.opponent ?? '', summe: c.claim, art: c.appeal ? 'berufung' : c.opponent ? 'gegner' : 'unbekannt' },
   };
 }
 
 /** Endet die Frist noch im selben Jahr, sofort fragen: Nächstes Jahr wäre es zu spät. */
 function offerNow(state: GameState, c: LawCase) {
-  if (dueCase(state, state.character.age) === c && !market(state).prompt) market(state).prompt = deadlinePrompt(state, c);
+  if (dueCase(state, state.character.age) !== c || market(state).prompt) return;
+  const p = deadlinePrompt(state, c);
+  widenWindow(state, p);
+  market(state).prompt = p;
 }
 
 registerPrompt({
@@ -713,7 +716,7 @@ registerPrompt({
       text: tr`${c.opponent} hat gehört, dass du gute Beweise hast (${k.title}), und bietet dir ${formatMoney(amount, s)}, wenn du nicht klagst.`,
       options,
       defaultIndex: 2,
-      data: { caseId: c.id, amount, more: roundNice(c.claim * 0.7) },
+      data: { caseId: c.id, amount, more: roundNice(c.claim * 0.7), gegner: c.opponent! },
     };
   },
   resolve: (s, _c, rng, p, i) => {
@@ -778,7 +781,7 @@ registerPrompt({
         { label: tr`🙈 Ignorieren`, chance: pct(IGNORE_CHANCE), hint: tr`Sonst wird es die Hälfte teurer.` },
       ],
       defaultIndex: 0,
-      data: { wrong: w.kind },
+      data: { wrong: w.kind, gegner: w.opponent, summe: w.claim },
     };
   },
   resolve: (s, _c, rng, p, i) => {

@@ -16,6 +16,8 @@ import { tr } from '../i18n';
 
 const lifeOf = (state: GameState) => state.extra.life as LifeData | undefined;
 const asArr = (v: unknown): string[] => (Array.isArray(v) ? v.map(String) : [String(v)]);
+/** Wen `bondAll` mit einer bloßen Zahl meint: Familie, Partner und Freunde, aber nicht Ex, Chefs und Bekannte. */
+const NAHESTEHENDE: Role[] = ['mutter', 'vater', 'geschwister', 'partner', 'ehepartner', 'kind', 'grosseltern', 'enkel', 'freund'];
 
 /** Weitere Bedingungen und Effekte aus eigenen Modulen (z. B. sport, militaer). Vor dem Laden der Ereignisse registrieren. */
 const extraConditions: Record<string, ConditionHandlers[string]> = {};
@@ -150,10 +152,10 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       const p = subject(s);
       if (p) p.bond = clampStat(p.bond + num(v, rng));
     },
-    /** Bindung aller Personen einer Rolle ändern: { "role": "kind", "delta": 5 }. */
+    /** Bindung mehrerer Personen ändern: { "role": "kind", "delta": 5 }, oder nur eine Zahl für alle Nahestehenden. */
     bondAll: (s, v, rng) => {
-      const { role, delta } = v as { role: Role; delta: number | [number, number] };
-      const roles: Role[] = role === 'partner' ? ['partner', 'ehepartner'] : [role];
+      const { role, delta } = (typeof v === 'number' ? { delta: v } : v) as { role?: Role; delta: number | [number, number] };
+      const roles: Role[] = !role ? NAHESTEHENDE : role === 'partner' ? ['partner', 'ehepartner'] : [role];
       for (const r of roles) for (const p of living(s, r)) p.bond = clampStat(p.bond + num(delta, rng));
     },
     /** Beteiligte Person bekommt eine neue Rolle (z. B. aus "bekannt" wird "freund" oder "partner"). */

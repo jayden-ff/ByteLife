@@ -75,7 +75,7 @@
     {"label":"Bei der Konkurrenz bewerben, bevor es ernst wird","outcomes":[{"text":"Ein Kontakt meldet sich mit einem Angebot.","effects":{"jobOffer":{"sector":"current"}}},{"text":"Gerade sucht niemand. Du bleibst und hoffst.","effects":{"stats":{"happiness":-2}}}]}
    ]
   },
-  {"id":"job_insolvenz","title":"Insolvenz","text":"Der Arbeitgeber meldet Insolvenz an. Die letzten zwei Gehälter zahlt die Arbeitsagentur.","emoji":"🏚️","conditions":{"hasJob":true,"minAge":18},"weight":0.4,"cooldown":15,"outcomes":[{"text":"Du stehst ohne Job da.","effects":{"fire":true,"stats":{"happiness":-8}}}]},
+  {"id":"job_insolvenz","title":"Insolvenz","text":"Der Arbeitgeber meldet Insolvenz an. Die letzten zwei Gehälter zahlt die Arbeitsagentur.","emoji":"🏚️","conditions":{"hasJob":true,"minAge":18},"weight":0.4,"cooldown":15,"choices":[{"label":"Den Schreibtisch räumen","outcomes":[{"text":"Du stehst ohne Job da.","effects":{"fire":true,"stats":{"happiness":-8}}}]}]},
   {
    "id": "job_weiterbildung",
    "title": "Weiterbildung",
@@ -90,7 +90,7 @@
     {"label":"Mitmachen und vor allem Kontakte knüpfen","outcomes":[{"text":"Du lernst jemanden aus der Führungsetage kennen.","effects":{"jobPerformance":3,"addPerson":{"role":"bekannt","origin":"job","ageRange":[5,20]}}}]}
    ]
   },
-  {"id":"job_jubilaeum","title":"Firmenjubiläum","text":"Zehn Jahre im selben Job. Es gibt Blumen, eine Urkunde und eine Prämie.","emoji":"🎖️","conditions":{"hasJob":true,"jobYears":{"min":10,"max":10}},"weight":5,"outcomes":[{"text":"Die Kollegen haben sogar einen Kuchen gebacken.","effects":{"salaryBonus":8,"stats":{"happiness":4}}}]},
+  {"id":"job_jubilaeum","title":"Firmenjubiläum","text":"Zehn Jahre im selben Job. Es gibt Blumen, eine Urkunde und eine Prämie.","emoji":"🎖️","conditions":{"hasJob":true,"jobYears":{"min":10,"max":10}},"weight":5,"choices":[{"label":"Danke sagen und Kuchen essen","outcomes":[{"text":"Die Kollegen haben sogar einen Kuchen gebacken.","effects":{"salaryBonus":8,"stats":{"happiness":4}}}]}]},
   {
    "id": "job_headhunter",
    "title": "Anruf vom Headhunter",
@@ -118,8 +118,8 @@
     {"label":"Eine Schulung für das Team anbieten","outcomes":[{"text":"Du bist jetzt die KI-Expertin der Abteilung.","effects":{"jobPerformance":6,"stats":{"smarts":2}}}]}
    ]
   },
-  {"id":"job_ki_folgen","title":"Effizienzprogramm","text":"Die Firma rechnet nach, wie viele Stellen die KI ersetzt.","emoji":"🧮","conditions":{"hasJob":true},"weight":0,"outcomes":[{"text":"Deine Stelle fällt weg.","effects":{"fire":true,"stats":{"happiness":-8}}},{"chance":2,"text":"Diesmal trifft es andere.","effects":{"stats":{"happiness":-2}}}]},
-  {"id":"job_homeoffice","title":"Homeoffice","text":"Die Firma erlaubt zwei Tage Homeoffice pro Woche.","emoji":"🏠","conditions":{"sector":["it","finanzen","beratung","medien","industrie","recht"],"minAge":20},"once":true,"outcomes":[{"text":"Du sparst dir die Pendelei und bist entspannter.","effects":{"stats":{"happiness":4}}}]},
+  {"id":"job_ki_folgen","title":"Effizienzprogramm","text":"Die Firma rechnet nach, wie viele Stellen die KI ersetzt.","emoji":"🧮","conditions":{"hasJob":true},"weight":0,"choices":[{"label":"Weiterarbeiten und abwarten","outcomes":[{"text":"Deine Stelle fällt weg.","effects":{"fire":true,"stats":{"happiness":-8}}},{"chance":2,"text":"Diesmal trifft es andere.","effects":{"stats":{"happiness":-2}}}]}]},
+  {"id":"job_homeoffice","title":"Homeoffice","text":"Die Firma erlaubt zwei Tage Homeoffice pro Woche.","emoji":"🏠","conditions":{"sector":["it","finanzen","beratung","medien","industrie","recht"],"minAge":20},"once":true,"choices":[{"label":"Gern annehmen","outcomes":[{"text":"Du sparst dir die Pendelei und bist entspannter.","effects":{"stats":{"happiness":4}}}]}]},
   {
    "id": "job_whistleblower",
    "title": "Krumme Geschäfte",
@@ -220,7 +220,7 @@
     {"label":"Die Einladung öffentlich machen","outcomes":[{"text":"Ein Artikel in der Fachzeitschrift. Du bist jetzt bekannt. Bei der Industrie eher unbeliebt.","effects":{"jobPerformance":3,"stats":{"happiness":2}}}]}
    ]
   },
-  {"id":"med_dankbarkeit","title":"Ein Brief","text":"Eine frühere Patientin, {voll}, schreibt dir, dass du ihr Leben gerettet hast.","emoji":"💌","conditions":{"job":["medizin","pflege","psychotherapie"]},"cooldown":10,"subject":{"new":"bekannt","ageRange":[-30,30],"gender":"f"},"outcomes":[{"text":"Du hängst den Brief über deinen Schreibtisch.","effects":{"stats":{"happiness":10}}}]},
+  {"id":"med_dankbarkeit","title":"Ein Brief","text":"Eine frühere Patientin, {voll}, schreibt dir, dass du ihr Leben gerettet hast.","emoji":"💌","conditions":{"job":["medizin","pflege","psychotherapie"]},"cooldown":10,"subject":{"new":"bekannt","ageRange":[-30,30],"gender":"f"},"choices":[{"label":"Den Brief über den Schreibtisch hängen","outcomes":[{"text":"Du hängst den Brief über deinen Schreibtisch.","effects":{"stats":{"happiness":10}}}]}]},
   {
    "id": "pflege_doppelschicht",
    "title": "Unterbesetzt",
@@ -342,9 +342,18 @@
    "emoji": "🦄",
    "conditions": {"flagsAll":["gruender"]},
    "weight": 0,
-   "outcomes": [{"text":"Ein großer Konzern kauft euch. Dein Anteil: {€1800000}.","effects":{"moneyLocal":1800000,"stats":{"happiness":20},"clearFlags":["gruender"]}},{"chance":3,"text":"Ihr verkauft an einen Mittelständler. Dein Anteil: {€150000}.","effects":{"moneyLocal":150000,"stats":{"happiness":8},"clearFlags":["gruender"]}},{"chance":6,"text":"Das Geld ist aufgebraucht. Ihr müsst aufgeben.","effects":{"stats":{"happiness":-10},"clearFlags":["gruender"]}}]
+   "choices": [
+    {"label":"Den Notartermin abwarten","outcomes":[{"text":"Ein großer Konzern kauft euch. Dein Anteil: {€1800000}.","effects":{"moneyLocal":1800000,"stats":{"happiness":20},"clearFlags":["gruender"]}},{"chance":3,"text":"Ihr verkauft an einen Mittelständler. Dein Anteil: {€150000}.","effects":{"moneyLocal":150000,"stats":{"happiness":8},"clearFlags":["gruender"]}},{"chance":6,"text":"Das Geld ist aufgebraucht. Ihr müsst aufgeben.","effects":{"stats":{"happiness":-10},"clearFlags":["gruender"]}}]}
+   ]
   },
-  {"id":"it_startup_ohne_dich","title":"Schlagzeile","text":"Du liest in der Zeitung über {name}. Das Startup, bei dem du hättest einsteigen können …","emoji":"🗞️","weight":0,"outcomes":[{"text":"Das Startup von {name}, bei dem du fast eingestiegen wärst, wurde gerade für viel Geld verkauft. Hätte, hätte.","effects":{"stats":{"happiness":-8}}},{"chance":4,"text":"Das Startup von {name}, bei dem du fast eingestiegen wärst, ist pleite. Puh.","effects":{"stats":{"happiness":3}}}]},
+  {
+   "id": "it_startup_ohne_dich",
+   "title": "Schlagzeile",
+   "text": "Du liest in der Zeitung über {name}. Das Startup, bei dem du hättest einsteigen können …",
+   "emoji": "🗞️",
+   "weight": 0,
+   "choices": [{"label":"Den Artikel zu Ende lesen","outcomes":[{"text":"Das Startup von {name}, bei dem du fast eingestiegen wärst, wurde gerade für viel Geld verkauft. Hätte, hätte.","effects":{"stats":{"happiness":-8}}},{"chance":4,"text":"Das Startup von {name}, bei dem du fast eingestiegen wärst, ist pleite. Puh.","effects":{"stats":{"happiness":3}}}]}]
+  },
   {
    "id": "it_hack",
    "title": "Sicherheitslücke",
@@ -394,10 +403,10 @@
    "conditions": {"job":["ibanking","beratung","kanzlei","controlling"],"jobYears":{"min":1}},
    "weight": 2,
    "cooldown": 1,
-   "outcomes": [{"text":"Rekordjahr! Dein Bonus ist riesig.","effects":{"salaryBonus":[40,80],"stats":{"happiness":6}}},{"chance":3,"text":"Solider Bonus.","effects":{"salaryBonus":[10,25],"stats":{"happiness":2}}},{"text":"Schlechtes Jahr. Kein Bonus.","effects":{"stats":{"happiness":-4}}}]
+   "choices": [{"label":"Den Umschlag öffnen","outcomes":[{"text":"Rekordjahr! Dein Bonus ist riesig.","effects":{"salaryBonus":[40,80],"stats":{"happiness":6}}},{"chance":3,"text":"Solider Bonus.","effects":{"salaryBonus":[10,25],"stats":{"happiness":2}}},{"text":"Schlechtes Jahr. Kein Bonus.","effects":{"stats":{"happiness":-4}}}]}]
   },
-  {"id":"finanzkrise","title":"Finanzkrise","text":"Die Märkte brechen ein. In der Branche gehen die Lichter aus.","emoji":"📉","conditions":{"sector":["finanzen","beratung"],"minAge":20},"weight":0.5,"cooldown":20,"outcomes":[{"text":"Deine Abteilung wird geschlossen.","effects":{"fire":true,"stats":{"happiness":-10}}},{"chance":2,"text":"Du überstehst die Krise, aber die Boni fallen aus.","effects":{"stats":{"happiness":-4}}}]},
-  {"id":"beratung_reisen","title":"Montag bis Donnerstag","text":"Dein Projekt ist 600 Kilometer entfernt. Hotel, Flughafen, Hotel.","emoji":"🛫","conditions":{"job":["beratung"]},"weight":3,"cooldown":3,"outcomes":[{"text":"Deine Beziehung leidet, dein Bonuskonto nicht.","effects":{"bondAll":{"role":"partner","delta":-12},"jobPerformance":4}},{"text":"Du sammelst Meilen und siehst die Welt nur aus Taxis.","effects":{"stats":{"happiness":-3}}}]},
+  {"id":"finanzkrise","title":"Finanzkrise","text":"Die Märkte brechen ein. In der Branche gehen die Lichter aus.","emoji":"📉","conditions":{"sector":["finanzen","beratung"],"minAge":20},"weight":0.5,"cooldown":20,"choices":[{"label":"Weiterarbeiten und hoffen","outcomes":[{"text":"Deine Abteilung wird geschlossen.","effects":{"fire":true,"stats":{"happiness":-10}}},{"chance":2,"text":"Du überstehst die Krise, aber die Boni fallen aus.","effects":{"stats":{"happiness":-4}}}]}]},
+  {"id":"beratung_reisen","title":"Montag bis Donnerstag","text":"Dein Projekt ist 600 Kilometer entfernt. Hotel, Flughafen, Hotel.","emoji":"🛫","conditions":{"job":["beratung"]},"weight":3,"cooldown":3,"choices":[{"label":"Den Koffer packen","outcomes":[{"text":"Deine Beziehung leidet, dein Bonuskonto nicht.","effects":{"bondAll":{"role":"partner","delta":-12},"jobPerformance":4}},{"text":"Du sammelst Meilen und siehst die Welt nur aus Taxis.","effects":{"stats":{"happiness":-3}}}]}]},
   {
    "id": "polizei_einsatz",
    "title": "Einsatz",
@@ -426,7 +435,7 @@
     {"label":"{name} unter vier Augen zur Rede stellen","outcomes":[{"text":"{name} schämt sich und entschuldigt sich beim Festgenommenen.","effects":{"bond":3,"stats":{"happiness":2}}},{"text":"{name} droht dir. Die Stimmung ist vergiftet.","effects":{"bond":-15,"stats":{"happiness":-4}}}]}
    ]
   },
-  {"id":"polizei_video","title":"Das Video","text":"Ein Handyvideo von damals taucht im Netz auf. Man sieht dich im Hintergrund.","emoji":"📱","conditions":{"job":["polizei"]},"weight":0,"outcomes":[{"text":"Du wirst suspendiert.","effects":{"fire":true,"stats":{"happiness":-10}}},{"text":"Ein Disziplinarverfahren, aber du darfst bleiben.","effects":{"jobPerformance":-15,"stats":{"happiness":-6}}}]},
+  {"id":"polizei_video","title":"Das Video","text":"Ein Handyvideo von damals taucht im Netz auf. Man sieht dich im Hintergrund.","emoji":"📱","conditions":{"job":["polizei"]},"weight":0,"choices":[{"label":"Schweigen und abwarten","outcomes":[{"text":"Du wirst suspendiert.","effects":{"fire":true,"stats":{"happiness":-10}}},{"text":"Ein Disziplinarverfahren, aber du darfst bleiben.","effects":{"jobPerformance":-15,"stats":{"happiness":-6}}}]}]},
   {
    "id": "auslandseinsatz",
    "title": "Auslandseinsatz",
@@ -437,7 +446,7 @@
    "cooldown": 5,
    "choices": [{"label":"Melden","outcomes":[{"text":"Du packst deine Sachen.","effects":{"militaer":{"mission":true}}}]},{"label":"Nein danke","outcomes":[{"text":"Andere fahren.","effects":{"militaer":{"merit":-2}}}]},{"label":"Sich für den Innendienst im Feldlager melden","outcomes":[{"text":"Kein Konvoi, aber trotzdem Zulage. Und gutes Essen in der Kantine.","effects":{"moneyLocal":4000,"stats":{"happiness":2},"militaer":{"merit":1}}}]}]
   },
-  {"id":"lehrer_dank","title":"Ehemalige Schülerin","text":"Eine junge Frau spricht dich im Supermarkt an. Sie war vor Jahren in deiner Klasse und ist jetzt Ärztin.","emoji":"🍎","conditions":{"job":["schule"],"jobYears":{"min":12}},"once":true,"outcomes":[{"text":"Sie sagt, ohne dich hätte sie das nie geschafft.","effects":{"stats":{"happiness":10}}}]},
+  {"id":"lehrer_dank","title":"Ehemalige Schülerin","text":"Eine junge Frau spricht dich im Supermarkt an. Sie war vor Jahren in deiner Klasse und ist jetzt Ärztin.","emoji":"🍎","conditions":{"job":["schule"],"jobYears":{"min":12}},"once":true,"choices":[{"label":"Ihr einfach zuhören","outcomes":[{"text":"Sie sagt, ohne dich hätte sie das nie geschafft.","effects":{"stats":{"happiness":10}}}]}]},
   {
    "id": "lehrer_eltern",
    "title": "Elternabend",
@@ -452,7 +461,7 @@
     {"label":"Zum Elterngespräch mit der Schulleitung einladen","outcomes":[{"text":"Mit Schulleitung im Raum bleibt er sachlich. Die Note bleibt.","effects":{"jobPerformance":2}},{"text":"Er bringt tatsächlich seinen Anwalt mit. Ein langer Nachmittag.","effects":{"stats":{"happiness":-3}}}]}
    ]
   },
-  {"id":"lehrer_klassenfahrt","title":"Klassenfahrt","text":"Fünf Tage Jugendherberge an der Ostsee mit der 8b.","emoji":"🚌","conditions":{"job":["schule","kita"]},"weight":2,"cooldown":3,"outcomes":[{"text":"Nachts um drei findest du drei Schüler auf dem Dach. Ansonsten: schön.","effects":{"stats":{"happiness":-2,"health":-1}}},{"text":"Die Klasse wächst zusammen. Du auch.","effects":{"stats":{"happiness":5}}}]},
+  {"id":"lehrer_klassenfahrt","title":"Klassenfahrt","text":"Fünf Tage Jugendherberge an der Ostsee mit der 8b.","emoji":"🚌","conditions":{"job":["schule","kita"]},"weight":2,"cooldown":3,"choices":[{"label":"Mitfahren und wach bleiben","outcomes":[{"text":"Nachts um drei findest du drei Schüler auf dem Dach. Ansonsten: schön.","effects":{"stats":{"happiness":-2,"health":-1}}},{"text":"Die Klasse wächst zusammen. Du auch.","effects":{"stats":{"happiness":5}}}]}]},
   {
    "id": "handwerk_schwarz",
    "title": "Unter der Hand",
@@ -489,7 +498,7 @@
    "conditions": {"sector":["bau","handwerk"]},
    "weight": 2,
    "cooldown": 8,
-   "outcomes": [{"chance":3,"text":"Gebrochenes Bein, sechs Wochen Pause.","effects":{"legalCase":"arbeitsunfall","stats":{"health":-12,"fitness":-6}}},{"chance":4,"text":"Glück gehabt, nur Prellungen.","effects":{"stats":{"health":-3}}},{"chance":0.5,"text":"Ein schwerer Sturz. Du überlebst knapp.","effects":{"legalCase":"arbeitsunfall","stats":{"health":-35,"fitness":-15}}}]
+   "choices": [{"label":"Dich irgendwo festhalten","outcomes":[{"chance":3,"text":"Gebrochenes Bein, sechs Wochen Pause.","effects":{"legalCase":"arbeitsunfall","stats":{"health":-12,"fitness":-6}}},{"chance":4,"text":"Glück gehabt, nur Prellungen.","effects":{"stats":{"health":-3}}},{"chance":0.5,"text":"Ein schwerer Sturz. Du überlebst knapp.","effects":{"legalCase":"arbeitsunfall","stats":{"health":-35,"fitness":-15}}}]}]
   },
   {
    "id": "kueche_kritiker",
@@ -520,8 +529,8 @@
     {"label":"Ihm die Schokolade schenken und mit ihm reden","outcomes":[{"text":"Er kommt jede Woche zum Reden vorbei. Jahre später bedankt er sich.","effects":{"stats":{"happiness":5},"vars":{"karma":1}}}]}
    ]
   },
-  {"id":"fahrer_unfall","title":"Glatteis","text":"Auf der Tour rutscht dein Wagen in einen Graben.","emoji":"🧊","conditions":{"job":["zustellung","fahrer","lager"]},"weight":2,"cooldown":6,"outcomes":[{"chance":3,"text":"Nur Blechschaden. Der Chef schimpft trotzdem.","effects":{"jobPerformance":-4}},{"text":"Schleudertrauma, zwei Wochen krankgeschrieben.","effects":{"legalCase":"arbeitsunfall","stats":{"health":-8}}}]},
-  {"id":"lager_akkord","title":"Pakete im Akkord","text":"Kurz vor Weihnachten wird die Taktzahl im Lager verdoppelt.","emoji":"📦","conditions":{"job":["lager","zustellung"]},"weight":2,"cooldown":2,"outcomes":[{"text":"Dein Rücken meldet sich.","effects":{"stats":{"health":-4,"fitness":2}}},{"text":"Du schaffst den Rekord der Schicht.","effects":{"jobPerformance":5,"salaryBonus":2}}]},
+  {"id":"fahrer_unfall","title":"Glatteis","text":"Auf der Tour rutscht dein Wagen in einen Graben.","emoji":"🧊","conditions":{"job":["zustellung","fahrer","lager"]},"weight":2,"cooldown":6,"choices":[{"label":"Auf den Abschleppwagen warten","outcomes":[{"chance":3,"text":"Nur Blechschaden. Der Chef schimpft trotzdem.","effects":{"jobPerformance":-4}},{"text":"Schleudertrauma, zwei Wochen krankgeschrieben.","effects":{"legalCase":"arbeitsunfall","stats":{"health":-8}}}]}]},
+  {"id":"lager_akkord","title":"Pakete im Akkord","text":"Kurz vor Weihnachten wird die Taktzahl im Lager verdoppelt.","emoji":"📦","conditions":{"job":["lager","zustellung"]},"weight":2,"cooldown":2,"choices":[{"label":"Die Zähne zusammenbeißen","outcomes":[{"text":"Dein Rücken meldet sich.","effects":{"stats":{"health":-4,"fitness":2}}},{"text":"Du schaffst den Rekord der Schicht.","effects":{"jobPerformance":5,"salaryBonus":2}}]}]},
   {
    "id": "journal_leak",
    "title": "Die Akte",
@@ -588,11 +597,20 @@
     {"label":"Einen alkoholfreien Cocktail bestellen und Selfies machen","outcomes":[{"text":"Dein Foto mit dem Mocktail wird zum Trend. Gesunde Werbung.","effects":{"stats":{"happiness":4},"jobPerformance":2}}]}
    ]
   },
-  {"id":"sport_verletzung","title":"Bänderriss","text":"Bei einer Trainingsstunde knickst du um. Bänderriss.","emoji":"🦵","conditions":{"job":["sport_lehrer"]},"weight":3,"cooldown":6,"outcomes":[{"chance":3,"text":"Sechs Wochen Pause. Dann bist du wieder fit.","effects":{"jobPerformance":-8,"stats":{"fitness":-6,"happiness":-4}}},{"text":"Das Knie bleibt empfindlich. Du gibst nur noch Kurse ohne Sprünge.","effects":{"jobPerformance":-12,"stats":{"fitness":-10,"happiness":-6}}}]},
-  {"id":"wiss_paper","title":"Großer Durchbruch","text":"Eure Studie wird in einer der wichtigsten Fachzeitschriften angenommen.","emoji":"🧬","conditions":{"job":["wissenschaft","labor"]},"weight":2,"cooldown":5,"outcomes":[{"text":"Plötzlich wollen dich alle auf Konferenzen.","effects":{"jobPerformance":15,"stats":{"happiness":10}}}]},
-  {"id":"wiss_befristung","title":"Kettenvertrag","text":"Dein befristeter Vertrag läuft aus. Verlängerung? Unklar.","emoji":"📄","conditions":{"job":["wissenschaft"]},"weight":2,"cooldown":3,"outcomes":[{"chance":3,"text":"Wieder zwei Jahre verlängert.","effects":{"stats":{"happiness":-2}}},{"text":"Nicht verlängert. Die Uni hat kein Geld.","effects":{"fire":true,"stats":{"happiness":-8}}}]},
-  {"id":"pilot_notlandung","title":"Notlandung","text":"Über den Alpen fällt ein Triebwerk aus.","emoji":"🛬","conditions":{"job":["pilot"]},"weight":2,"cooldown":10,"outcomes":[{"text":"Du landest die Maschine sicher. Die Passagiere applaudieren, die Presse auch.","effects":{"jobPerformance":15,"stats":{"happiness":10},"vars":{"ruf":2}}}]},
-  {"id":"pilot_jetlag","title":"Jetlag","text":"Frankfurt, Singapur, São Paulo. Dein Körper weiß nicht mehr, welcher Tag ist.","emoji":"🌏","conditions":{"job":["pilot"]},"weight":2,"cooldown":3,"outcomes":[{"text":"Dein Schlaf leidet.","effects":{"stats":{"health":-3,"happiness":-1}}}]},
-  {"id":"design_pitch","title":"Der Pitch","text":"Eure Agentur pitcht für einen großen Autokonzern. Du leitest die Präsentation.","emoji":"🖼️","conditions":{"job":["design","marketing"]},"weight":3,"cooldown":4,"outcomes":[{"text":"Ihr gewinnt den Etat!","effects":{"jobPerformance":12,"salaryBonus":5}},{"chance":2,"text":"Zweiter Platz. Knapp daneben.","effects":{"jobPerformance":-2}}]}
+  {
+   "id": "sport_verletzung",
+   "title": "Bänderriss",
+   "text": "Bei einer Trainingsstunde knickst du um. Bänderriss.",
+   "emoji": "🦵",
+   "conditions": {"job":["sport_lehrer"]},
+   "weight": 3,
+   "cooldown": 6,
+   "choices": [{"label":"Schonen und Geduld haben","outcomes":[{"chance":3,"text":"Sechs Wochen Pause. Dann bist du wieder fit.","effects":{"jobPerformance":-8,"stats":{"fitness":-6,"happiness":-4}}},{"text":"Das Knie bleibt empfindlich. Du gibst nur noch Kurse ohne Sprünge.","effects":{"jobPerformance":-12,"stats":{"fitness":-10,"happiness":-6}}}]}]
+  },
+  {"id":"wiss_paper","title":"Großer Durchbruch","text":"Eure Studie wird in einer der wichtigsten Fachzeitschriften angenommen.","emoji":"🧬","conditions":{"job":["wissenschaft","labor"]},"weight":2,"cooldown":5,"choices":[{"label":"Mit dem Team anstoßen","outcomes":[{"text":"Plötzlich wollen dich alle auf Konferenzen.","effects":{"jobPerformance":15,"stats":{"happiness":10}}}]}]},
+  {"id":"wiss_befristung","title":"Kettenvertrag","text":"Dein befristeter Vertrag läuft aus. Verlängerung? Unklar.","emoji":"📄","conditions":{"job":["wissenschaft"]},"weight":2,"cooldown":3,"choices":[{"label":"Auf die Verlängerung hoffen","outcomes":[{"chance":3,"text":"Wieder zwei Jahre verlängert.","effects":{"stats":{"happiness":-2}}},{"text":"Nicht verlängert. Die Uni hat kein Geld.","effects":{"fire":true,"stats":{"happiness":-8}}}]}]},
+  {"id":"pilot_notlandung","title":"Notlandung","text":"Über den Alpen fällt ein Triebwerk aus.","emoji":"🛬","conditions":{"job":["pilot"]},"weight":2,"cooldown":10,"choices":[{"label":"Ruhig bleiben und landen","outcomes":[{"text":"Du landest die Maschine sicher. Die Passagiere applaudieren, die Presse auch.","effects":{"jobPerformance":15,"stats":{"happiness":10},"vars":{"ruf":2}}}]}]},
+  {"id":"pilot_jetlag","title":"Jetlag","text":"Frankfurt, Singapur, São Paulo. Dein Körper weiß nicht mehr, welcher Tag ist.","emoji":"🌏","conditions":{"job":["pilot"]},"weight":2,"cooldown":3,"choices":[{"label":"Irgendwie durchhalten","outcomes":[{"text":"Dein Schlaf leidet.","effects":{"stats":{"health":-3,"happiness":-1}}}]}]},
+  {"id":"design_pitch","title":"Der Pitch","text":"Eure Agentur pitcht für einen großen Autokonzern. Du leitest die Präsentation.","emoji":"🖼️","conditions":{"job":["design","marketing"]},"weight":3,"cooldown":4,"choices":[{"label":"Die geplante Präsentation halten","outcomes":[{"text":"Ihr gewinnt den Etat!","effects":{"jobPerformance":12,"salaryBonus":5}},{"chance":2,"text":"Zweiter Platz. Knapp daneben.","effects":{"jobPerformance":-2}}]}]}
  ]
 }

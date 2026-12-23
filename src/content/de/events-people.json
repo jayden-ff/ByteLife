@@ -15,7 +15,7 @@
     {"label":"Mit Oma oder Opa darüber reden","outcomes":[{"text":"Sie erzählen dir, dass sich deine Eltern schon immer gestritten und wieder vertragen haben.","effects":{"stats":{"happiness":3}}}]}
    ]
   },
-  {"id":"eltern_trennung","title":"Trennung der Eltern","text":"Deine Eltern erklären dir am Küchentisch, dass sie sich trennen.","emoji":"💔","conditions":{"minAge":3,"maxAge":17,"hasRole":["vater"],"flagsNone":["eltern_getrennt"]},"weight":0.4,"once":true,"outcomes":[{"text":"Ab jetzt hast du zwei Kinderzimmer.","effects":{"stats":{"happiness":-12},"setFlags":["eltern_getrennt"]}}]},
+  {"id":"eltern_trennung","title":"Trennung der Eltern","text":"Deine Eltern erklären dir am Küchentisch, dass sie sich trennen.","emoji":"💔","conditions":{"minAge":3,"maxAge":17,"hasRole":["vater"],"flagsNone":["eltern_getrennt"]},"weight":0.4,"once":true,"choices":[{"label":"Still zuhören","outcomes":[{"text":"Ab jetzt hast du zwei Kinderzimmer.","effects":{"stats":{"happiness":-12},"setFlags":["eltern_getrennt"]}}]}]},
   {
    "id": "geschwister_streit",
    "title": "Geschwisterkrieg",
@@ -26,7 +26,7 @@
    "subject": {"role":"geschwister","minAge":3},
    "choices": [{"label":"Zurückschlagen","outcomes":[{"text":"Beide habt ihr Hausarrest.","effects":{"bond":-10,"stats":{"happiness":-2}}}]},{"label":"Petzen","outcomes":[{"text":"{name} bekommt Ärger.","effects":{"bond":-6}}]},{"label":"Verzeihen","outcomes":[{"text":"Ihr baut zusammen etwas Neues.","effects":{"bond":10,"stats":{"happiness":2}}}]}]
   },
-  {"id":"oma_besuch","title":"Bei Oma","text":"Die Ferien verbringst du bei deiner Großmutter auf dem Land.","emoji":"👵","conditions":{"minAge":4,"maxAge":12},"cooldown":4,"outcomes":[{"text":"Pfannkuchen zum Frühstück und Kühe streicheln.","effects":{"stats":{"happiness":6}}},{"text":"Sie bringt dir Stricken bei.","effects":{"stats":{"happiness":3,"smarts":1}}}]},
+  {"id":"oma_besuch","title":"Bei Oma","text":"Die Ferien verbringst du bei deiner Großmutter auf dem Land.","emoji":"👵","conditions":{"minAge":4,"maxAge":12},"cooldown":4,"choices":[{"label":"Machen, was Oma macht","outcomes":[{"text":"Pfannkuchen zum Frühstück und Kühe streicheln.","effects":{"stats":{"happiness":6}}},{"text":"Sie bringt dir Stricken bei.","effects":{"stats":{"happiness":3,"smarts":1}}}]}]},
   {
    "id": "taschengeld",
    "title": "Taschengeld",
@@ -180,7 +180,7 @@
     {"label":"Statt Geld Hilfe beim Budget anbieten","outcomes":[{"text":"Ihr macht einen Haushaltsplan. {name} kommt wieder auf die Beine.","effects":{"bond":6,"stats":{"smarts":1}}},{"text":"{name} wollte Geld, keinen Vortrag.","effects":{"bond":-6}}]}
    ]
   },
-  {"id":"freund_geld_zurueck","title":"Das geliehene Geld","text":"Es ist Zeit, dass {name} dir die {€1000} zurückzahlt.","emoji":"💶","weight":0,"outcomes":[{"chance":3,"text":"{name} zahlt alles zurück, mit einer Flasche Wein als Dank.","effects":{"moneyLocal":1000,"bond":8}},{"chance":2,"text":"{name} vertröstet dich immer wieder. Das Geld siehst du nie wieder.","effects":{"legalCase":"leihgeld","bond":-25,"stats":{"happiness":-4}}}]},
+  {"id":"freund_geld_zurueck","title":"Das geliehene Geld","text":"Es ist Zeit, dass {name} dir die {€1000} zurückzahlt.","emoji":"💶","weight":0,"choices":[{"label":"Freundlich daran erinnern","outcomes":[{"chance":3,"text":"{name} zahlt alles zurück, mit einer Flasche Wein als Dank.","effects":{"moneyLocal":1000,"bond":8}},{"chance":2,"text":"{name} vertröstet dich immer wieder. Das Geld siehst du nie wieder.","effects":{"legalCase":"leihgeld","bond":-25,"stats":{"happiness":-4}}}]}]},
   {
    "id": "freund_hochzeit",
    "title": "Trauzeuge gesucht",
@@ -394,7 +394,7 @@
    "subject": {"roles":["mutter","vater"],"minAge":70},
    "choices": [{"label":"Bei dir aufnehmen","outcomes":[{"text":"Es ist anstrengend, aber ihr wachst zusammen.","effects":{"bond":20,"stats":{"happiness":-6,"health":-2},"moneyLocal":-4000}}]},{"label":"Gutes Pflegeheim bezahlen","outcomes":[{"text":"Teuer, aber gut versorgt.","effects":{"moneyLocal":-15000,"bond":5}}]},{"label":"Geschwister sollen sich kümmern","outcomes":[{"text":"Der Familienfrieden leidet.","effects":{"bond":-15,"bondAll":{"role":"geschwister","delta":-15}}}]}]
   },
-  {"id":"eltern_lebensweisheit","title":"Ein langer Spaziergang","text":"{name} erzählt dir auf einem Spaziergang von früher. Dinge, die du nie wusstest.","emoji":"🍂","conditions":{"minAge":25},"cooldown":8,"subject":{"roles":["mutter","vater"],"minAge":60,"minBond":40},"outcomes":[{"text":"Du siehst {name} danach mit anderen Augen.","effects":{"bond":15,"stats":{"happiness":5}}}]},
+  {"id":"eltern_lebensweisheit","title":"Ein langer Spaziergang","text":"{name} erzählt dir auf einem Spaziergang von früher. Dinge, die du nie wusstest.","emoji":"🍂","conditions":{"minAge":25},"cooldown":8,"subject":{"roles":["mutter","vater"],"minAge":60,"minBond":40},"choices":[{"label":"Zuhören, bis es dunkel wird","outcomes":[{"text":"Du siehst {name} danach mit anderen Augen.","effects":{"bond":15,"stats":{"happiness":5}}}]}]},
   {
    "id": "erbe_streit",
    "title": "Streit ums Erbe",
@@ -410,7 +410,7 @@
     {"label":"Gemeinsam renovieren und vermieten","outcomes":[{"text":"Zusammen schafft ihr es. Das Haus bringt Miete und euch wieder näher.","effects":{"bond":10,"moneyLocal":-8000,"stats":{"happiness":5},"setFlags":["erbe_geklaert"]}},{"text":"Ihr streitet über jede Fliese.","effects":{"bond":-10,"moneyLocal":-8000,"setFlags":["erbe_geklaert"]}}]}
    ]
   },
-  {"id":"kind_erstes_wort","title":"Erstes Wort","text":"{name} sagt das erste Wort!","emoji":"🗣️","conditions":{"youngestChild":{"min":1,"max":1}},"weight":3,"cooldown":1,"subject":{"role":"kind","maxAge":1},"outcomes":[{"text":"Es war \"Auto\". Na gut.","effects":{"bond":5,"stats":{"happiness":6}}}]},
+  {"id":"kind_erstes_wort","title":"Erstes Wort","text":"{name} sagt das erste Wort!","emoji":"🗣️","conditions":{"youngestChild":{"min":1,"max":1}},"weight":3,"cooldown":1,"subject":{"role":"kind","maxAge":1},"choices":[{"label":"Ganz genau hinhören","outcomes":[{"text":"Es war \"Auto\". Na gut.","effects":{"bond":5,"stats":{"happiness":6}}}]}]},
   {
    "id": "kind_schule",
    "title": "Elterngespräch",
@@ -506,8 +506,8 @@
     {"label":"Aufs Land ziehen und pendeln","outcomes":[{"text":"Ruhe, Garten, aber jeden Tag zwei Stunden Zug.","effects":{"stats":{"happiness":2,"health":1}}}]}
    ]
   },
-  {"id":"dorffest","title":"Schützenfest","text":"Im Ort ist Schützenfest. Alle sind da.","emoji":"🎪","conditions":{"minAge":6,"country":["DE"],"flagsAny":["citysize:kleinstadt","citysize:dorf"]},"cooldown":3,"outcomes":[{"text":"Du gewinnst am Schießstand eine Plastikrose.","effects":{"stats":{"happiness":4}}},{"text":"Du triffst halb die Schule und bleibst bis zum Feuerwerk.","effects":{"stats":{"happiness":3}}}]},
-  {"id":"dorffest_welt","title":"Dorffest","text":"Im Ort ist Fest. Alle sind da.","emoji":"🎪","conditions":{"minAge":6,"flagsNone":["country:DE"],"flagsAny":["citysize:kleinstadt","citysize:dorf"]},"cooldown":3,"outcomes":[{"text":"Du gewinnst an der Wurfbude eine Plastikrose.","effects":{"stats":{"happiness":4}}},{"text":"Du triffst halb die Schule und bleibst bis zum Feuerwerk.","effects":{"stats":{"happiness":3}}}]},
+  {"id":"dorffest","title":"Schützenfest","text":"Im Ort ist Schützenfest. Alle sind da.","emoji":"🎪","conditions":{"minAge":6,"country":["DE"],"flagsAny":["citysize:kleinstadt","citysize:dorf"]},"cooldown":3,"choices":[{"label":"Über den Platz schlendern","outcomes":[{"text":"Du gewinnst am Schießstand eine Plastikrose.","effects":{"stats":{"happiness":4}}},{"text":"Du triffst halb die Schule und bleibst bis zum Feuerwerk.","effects":{"stats":{"happiness":3}}}]}]},
+  {"id":"dorffest_welt","title":"Dorffest","text":"Im Ort ist Fest. Alle sind da.","emoji":"🎪","conditions":{"minAge":6,"flagsNone":["country:DE"],"flagsAny":["citysize:kleinstadt","citysize:dorf"]},"cooldown":3,"choices":[{"label":"Über den Platz schlendern","outcomes":[{"text":"Du gewinnst an der Wurfbude eine Plastikrose.","effects":{"stats":{"happiness":4}}},{"text":"Du triffst halb die Schule und bleibst bis zum Feuerwerk.","effects":{"stats":{"happiness":3}}}]}]},
   {
    "id": "us_arztrechnung",
    "title": "Arztrechnung",
@@ -517,8 +517,8 @@
    "cooldown": 5,
    "choices": [{"label":"Zahlen","outcomes":[{"text":"Das tut weh.","effects":{"moneyLocal":-4000,"stats":{"happiness":-4}}}]},{"label":"Ratenzahlung verhandeln","outcomes":[{"text":"Das Krankenhaus willigt ein.","effects":{"moneyLocal":-2000}}]},{"label":"Die Rechnung Zeile für Zeile prüfen","outcomes":[{"text":"Du findest drei doppelt berechnete Posten. Die Rechnung halbiert sich.","effects":{"moneyLocal":-2000,"stats":{"smarts":1}}},{"text":"Alles korrekt. Leider.","effects":{"moneyLocal":-4000}}]}]
   },
-  {"id":"rundfunk","title":"Post vom Beitragsservice","text":"Ein Brief: Du sollst Rundfunkbeitrag nachzahlen.","emoji":"📺","conditions":{"minAge":18,"country":["DE"]},"once":true,"outcomes":[{"text":"Seufzend überweist du das Geld.","effects":{"moneyLocal":-220}}]},
-  {"id":"nebenkosten","title":"Nebenkostenabrechnung","text":"Die Nebenkostenabrechnung ist da.","emoji":"🧾","conditions":{"minAge":19},"cooldown":3,"outcomes":[{"chance":2,"text":"Nachzahlung. Heizen war teuer dieses Jahr.","effects":{"moneyLocal":[-900,-200],"stats":{"happiness":-2}}},{"text":"Du bekommst Geld zurück!","effects":{"moneyLocal":[100,400],"stats":{"happiness":2}}}]},
+  {"id":"rundfunk","title":"Post vom Beitragsservice","text":"Ein Brief: Du sollst Rundfunkbeitrag nachzahlen.","emoji":"📺","conditions":{"minAge":18,"country":["DE"]},"once":true,"choices":[{"label":"Seufzen und bezahlen","outcomes":[{"text":"Seufzend überweist du das Geld.","effects":{"moneyLocal":-220}}]}]},
+  {"id":"nebenkosten","title":"Nebenkostenabrechnung","text":"Die Nebenkostenabrechnung ist da.","emoji":"🧾","conditions":{"minAge":19},"cooldown":3,"choices":[{"label":"Tief durchatmen und den Umschlag öffnen","outcomes":[{"chance":2,"text":"Nachzahlung. Heizen war teuer dieses Jahr.","effects":{"moneyLocal":[-900,-200],"stats":{"happiness":-2}}},{"text":"Du bekommst Geld zurück!","effects":{"moneyLocal":[100,400],"stats":{"happiness":2}}}]}]},
   {
    "id": "wasserschaden",
    "title": "Wasserschaden",
