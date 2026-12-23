@@ -163,10 +163,16 @@ describe('Politik: Partei und Wahl', () => {
 });
 
 describe('Politik: Entscheidungen', () => {
+  /** Ohne idx zählt die Stelle im ganzen Pool statt der sichtbaren: So ist die erste Antwort immer dieselbe. */
+  const wholePool = (s: GameState) => {
+    delete politics(s)!.prompt!.data.idx;
+    return s;
+  };
+
   it('Mietbremse als Bürgermeister wirkt am Wohnort', () => {
     let s = member('DE');
     takeOffice(s, content, officeDef(s, content, 'buergermeister')!);
-    s = forcePoliticsPrompt(s, content, 'issue', 'mietbremse');
+    s = wholePool(forcePoliticsPrompt(s, content, 'issue', 'mietbremse'));
     s = answerPoliticsPrompt(s, content, 0).state;
     const p = politics(s)!;
     expect(p.policy.rentFactor).toBeCloseTo(0.92);
@@ -176,7 +182,7 @@ describe('Politik: Entscheidungen', () => {
   it('Bestechung bringt Geld und Verdacht', () => {
     let s = member('DE');
     takeOffice(s, content, officeDef(s, content, 'buergermeister')!);
-    s = forcePoliticsPrompt(s, content, 'offer', 'bauauftrag');
+    s = wholePool(forcePoliticsPrompt(s, content, 'offer', 'bauauftrag'));
     const money = s.character.money;
     s = answerPoliticsPrompt(s, content, 0).state;
     expect(s.character.money).toBeGreaterThan(money);
