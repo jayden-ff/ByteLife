@@ -168,7 +168,7 @@ describe('Event-Ketten: Ablauf', () => {
     const first = ageUp(ready('rivale_sportfest', 8), only).state;
     const id = first.subjectId!;
     expect(personById(first, id)?.temp).toBe(true);
-    const after = lifeAgeUp(choose(first, only, 0).state, createLifeCatalog([], lifeContent), lifeContent).state;
+    const after = lifeAgeUp(choose(first, only, Math.min(...first.pendingEvent!.choiceIndexes)).state, createLifeCatalog([], lifeContent), lifeContent).state;
     expect(personById(after, id)).toMatchObject({ role: 'bekannt', temp: false });
   });
 
