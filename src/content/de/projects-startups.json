@@ -34,7 +34,8 @@
    "text": ["{firma} braucht dringend Geld, sonst reicht es nur noch für drei Monate. Die Gründerin fragt, ob du {betrag} nachschießt.","Bei {firma} ist ein Großkunde abgesprungen. Ohne {betrag} von den Investoren wird es eng."],
    "options": [
     {"label":"💶 Nachschießen","chance":0.6,"ok":{"money":-1,"rescue":1.3},"fail":{"money":-1,"rescue":0},"reply":"Die Rettung klappt. {firma} findet einen neuen Kunden, und dein Anteil wächst.","replyFail":"Das Geld verschafft nur Zeit. Am Ende muss {firma} trotzdem aufgeben."},
-    {"label":"🙅 Nicht mehr investieren","chance":0.4,"ok":{"dilute":0.5},"fail":{"rescue":0},"reply":"Andere Investoren springen ein. Dein Anteil schrumpft, aber {firma} lebt.","replyFail":"Ohne dein Geld ist bei {firma} Schluss."}
+    {"label":"🙅 Nicht mehr investieren","chance":0.4,"ok":{"dilute":0.5},"fail":{"rescue":0},"reply":"Andere Investoren springen ein. Dein Anteil schrumpft, aber {firma} lebt.","replyFail":"Ohne dein Geld ist bei {firma} Schluss."},
+    {"label":"🛋️ Statt Geld dein Gästezimmer als Büro anbieten","chance":0.5,"reply":"Ohne Miete reicht das Geld bis zum nächsten Kunden. Dein WLAN hat jetzt elf Benutzer.","ok":{"growth":1.05},"replyFail":"Sie arbeiten sehr leise. Es gibt nichts mehr zu tun.","fail":{"rescue":0}}
    ],
    "defaultIndex": 1,
    "amount": 0.5
@@ -46,7 +47,11 @@
    "weight": 1,
    "when": {"holdings":1,"minStage":1},
    "text": ["Ein großer Konzern will {firma} kaufen, zum Doppelten der letzten Bewertung. Die Gründer zögern. Deine Stimme zählt.","Für {firma} liegt ein Übernahmeangebot auf dem Tisch. Die Gründer würden gern weitermachen."],
-   "options": [{"label":"✅ Verkaufen","ok":{"exit":2},"reply":"Der Deal geht durch. Ein schöner Gewinn."},{"label":"🚀 Weitermachen","chance":0.5,"ok":{"growth":1.6},"fail":{"growth":0.6},"reply":"Die Gründer danken dir. Ein Jahr später ist {firma} viel mehr wert.","replyFail":"Das Angebot kommt nie wieder. Der Markt kühlt ab."}],
+   "options": [
+    {"label":"✅ Verkaufen","ok":{"exit":2},"reply":"Der Deal geht durch. Ein schöner Gewinn."},
+    {"label":"🚀 Weitermachen","chance":0.5,"ok":{"growth":1.6},"fail":{"growth":0.6},"reply":"Die Gründer danken dir. Ein Jahr später ist {firma} viel mehr wert.","replyFail":"Das Angebot kommt nie wieder. Der Markt kühlt ab."},
+    {"label":"🃏 Das Angebot laut dem Konkurrenten vorlesen","chance":0.4,"reply":"Der Konkurrent legt drauf, aus reiner Bosheit. Alle bei {firma} umarmen sich.","ok":{"exit":2.4},"replyFail":"Beide springen ab. Man hat eine Umarmung schon geübt.","fail":{"growth":0.8}}
+   ],
    "defaultIndex": 0
   },
   {
@@ -56,7 +61,11 @@
    "weight": 0.9,
    "when": {"holdings":1},
    "text": ["Die beiden Gründer von {firma} reden nicht mehr miteinander. Einer will gehen und seine Anteile mitnehmen.","Bei {firma} eskaliert ein Streit über die Strategie. Beide Gründer rufen dich an."],
-   "options": [{"label":"🧑‍⚖️ Vermitteln","check":{"stat":"smarts","min":55},"ok":{"growth":1.15},"fail":{"growth":0.75},"reply":"Nach einem langen Abend vertragen sie sich. Die Firma wird stärker daraus.","replyFail":"Einer geht doch. Die Firma verliert Tempo."},{"label":"🙈 Nicht einmischen","chance":0.5,"ok":{"growth":1},"fail":{"growth":0.7},"reply":"Sie raufen sich selbst zusammen.","replyFail":"Der Streit kostet Monate."}],
+   "options": [
+    {"label":"🧑‍⚖️ Vermitteln","check":{"stat":"smarts","min":55},"ok":{"growth":1.15},"fail":{"growth":0.75},"reply":"Nach einem langen Abend vertragen sie sich. Die Firma wird stärker daraus.","replyFail":"Einer geht doch. Die Firma verliert Tempo."},
+    {"label":"🙈 Nicht einmischen","chance":0.5,"ok":{"growth":1},"fail":{"growth":0.7},"reply":"Sie raufen sich selbst zusammen.","replyFail":"Der Streit kostet Monate."},
+    {"label":"🚣 Beide in ein Ruderboot setzen","chance":0.5,"reply":"Zwei Stunden lang fahren sie im Kreis. Dann verstehen sie, warum. {firma} läuft wieder.","ok":{"growth":1.2},"replyFail":"Einer schwimmt zurück.","fail":{"growth":0.72}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -66,7 +75,11 @@
    "weight": 0.8,
    "when": {"holdings":1,"minStage":1},
    "text": ["{firma} ist plötzlich überall in den Nachrichten. Ein Fonds will dir deinen Anteil abkaufen, mit 50 % Aufschlag.","Ein Investor aus Übersee bietet dir für deinen Anteil an {firma} deutlich mehr, als er wert ist."],
-   "options": [{"label":"💰 Verkaufen","ok":{"sellStake":1.5},"reply":"Du verkaufst. Ob es zu früh war, zeigt die Zeit."},{"label":"💎 Halten","ok":{},"reply":"Du glaubst an {firma}. Mal sehen."}],
+   "options": [
+    {"label":"💰 Verkaufen","ok":{"sellStake":1.5},"reply":"Du verkaufst. Ob es zu früh war, zeigt die Zeit."},
+    {"label":"💎 Halten","ok":{},"reply":"Du glaubst an {firma}. Mal sehen."},
+    {"label":"🎂 Nur ein kleines Stück verkaufen und eine Torte dazu","check":{"stat":"smarts","min":55},"reply":"Der Fonds bekommt ein Prozent und drei Etagen Buttercreme. Er ist zufrieden, warum auch immer.","ok":{"growth":1.12},"replyFail":"In der Zeit zwischen Torte und Vertrag ist der Hype vorbei.","fail":{"growth":0.92}}
+   ],
    "defaultIndex": 1
   }
  ]

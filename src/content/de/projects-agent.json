@@ -42,7 +42,8 @@
    "options": [
     {"label":"📣 Sofort melden","ok":{"standing":10,"flag":"loyal"},"reply":"Die Spionageabwehr übernimmt. Dein Chef nickt dir anerkennend zu."},
     {"label":"🎭 Zum Schein annehmen und melden","chance":0.55,"ok":{"standing":15,"flag":"loyal"},"fail":{"standing":-5,"cover":-20},"reply":"Ein Jahr lang fütterst du den anderen Dienst mit falschen Akten. Ein Meisterstück.","replyFail":"Der andere Dienst durchschaut das Spiel. Deine Tarnung ist angekratzt."},
-    {"label":"💰 Annehmen","ok":{"double":true},"reply":"Ihr vereinbart einen toten Briefkasten. Ab jetzt lebst du zwei Leben."}
+    {"label":"💰 Annehmen","ok":{"double":true},"reply":"Ihr vereinbart einen toten Briefkasten. Ab jetzt lebst du zwei Leben."},
+    {"label":"🧾 Um einen Kostenvoranschlag bitten","chance":0.5,"reply":"Er schickt ihn tatsächlich, mit Briefkopf. Deine Dienststelle rahmt ihn ein.","ok":{"standing":12,"flag":"loyal"},"replyFail":"Er schickt ihn. An dein Büro. Man hat Fragen.","fail":{"standing":-4,"cover":-8}}
    ],
    "defaultIndex": 0,
    "amount": 1
@@ -54,7 +55,11 @@
    "weight": 1,
    "when": {"inService":true,"partner":true},
    "text": ["{partner} findet ein Flugticket nach {stadt} in deiner Jacke. Offiziell warst du auf einer Messe in Hannover.","{partner} fragt beim Abendessen ganz ruhig: „Was machst du eigentlich wirklich?“"],
-   "options": [{"label":"🤥 Eine gute Geschichte","check":{"stat":"smarts","min":50},"ok":{"cover":2},"fail":{"effects":{"stats":{"happiness":-6}}},"reply":"Die Geschichte sitzt. {partner} lacht und glaubt dir.","replyFail":"{partner} glaubt dir kein Wort. Es wird ein langer, stiller Abend."},{"label":"🫶 Die halbe Wahrheit","ok":{"cover":-5,"effects":{"stats":{"happiness":4}}},"reply":"Du sagst, dass du für den Staat arbeitest und nicht mehr sagen darfst. {partner} nimmt deine Hand."}],
+   "options": [
+    {"label":"🤥 Eine gute Geschichte","check":{"stat":"smarts","min":50},"ok":{"cover":2},"fail":{"effects":{"stats":{"happiness":-6}}},"reply":"Die Geschichte sitzt. {partner} lacht und glaubt dir.","replyFail":"{partner} glaubt dir kein Wort. Es wird ein langer, stiller Abend."},
+    {"label":"🫶 Die halbe Wahrheit","ok":{"cover":-5,"effects":{"stats":{"happiness":4}}},"reply":"Du sagst, dass du für den Staat arbeitest und nicht mehr sagen darfst. {partner} nimmt deine Hand."},
+    {"label":"🎩 Einen Zaubertrick zeigen und verschwinden","chance":0.5,"reply":"{partner} lacht so sehr, dass die Frage im Raum bleibt und dort langsam einschläft.","ok":{"cover":3,"effects":{"stats":{"happiness":3}}},"replyFail":"{partner} wartet draußen. {partner} kennt den Hinterausgang.","fail":{"cover":-6,"effects":{"stats":{"happiness":-3}}}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -67,7 +72,8 @@
    "options": [
     {"label":"🫡 Ausführen","ok":{"standing":5,"effects":{"stats":{"happiness":-5}}},"reply":"Du machst es. Gut schläfst du danach nicht."},
     {"label":"✋ Widersprechen","chance":0.5,"ok":{"standing":4,"effects":{"stats":{"happiness":3}}},"fail":{"standing":-10},"reply":"Der Vorgesetzte lenkt ein. Insgeheim respektiert er dich dafür.","replyFail":"Du landest im Archiv. Deine Beförderung rückt in die Ferne."},
-    {"label":"📨 An den Kontrollausschuss melden","ok":{"standing":-15,"effects":{"stats":{"happiness":6}},"flag":"whistleblower"},"reply":"Der Ausschuss untersucht den Fall. Im Haus redet man jetzt hinter deinem Rücken. Draußen würde man dich feiern, wenn jemand davon wüsste."}
+    {"label":"📨 An den Kontrollausschuss melden","ok":{"standing":-15,"effects":{"stats":{"happiness":6}},"flag":"whistleblower"},"reply":"Der Ausschuss untersucht den Fall. Im Haus redet man jetzt hinter deinem Rücken. Draußen würde man dich feiern, wenn jemand davon wüsste."},
+    {"label":"🐌 Zustimmen und es unendlich langsam tun","chance":0.6,"reply":"Nach acht Monaten fehlt noch das Formular zum Formular. Der Auftrag stirbt an Altersschwäche.","ok":{"standing":1,"effects":{"stats":{"happiness":4}}},"replyFail":"Man lobt deine Gründlichkeit und gibt dir noch einen davon.","fail":{"standing":3,"effects":{"stats":{"happiness":-5}}}}
    ],
    "defaultIndex": 0
   },
@@ -78,7 +84,11 @@
    "weight": 1.2,
    "when": {"inService":true,"maxCover":45},
    "text": ["Eine ausländische Zeitung druckt ein unscharfes Foto von dir. Darunter: „Agent im Einsatz in {stadt}?“","Ein Blog veröffentlicht eine Liste mutmaßlicher Agenten. Dein Deckname steht darauf."],
-   "options": [{"label":"🪪 Neue Identität","ok":{"cover":35,"effects":{"stats":{"happiness":-4}}},"reply":"Neue Haare, neuer Name, neue Wohnung. Du fängst von vorn an."},{"label":"🖥️ Wechsel in die Analyse","ok":{"cover":50,"track":"analyse"},"reply":"Ab jetzt arbeitest du am Schreibtisch in der Zentrale. Sicherer ist es allemal."}],
+   "options": [
+    {"label":"🪪 Neue Identität","ok":{"cover":35,"effects":{"stats":{"happiness":-4}}},"reply":"Neue Haare, neuer Name, neue Wohnung. Du fängst von vorn an."},
+    {"label":"🖥️ Wechsel in die Analyse","ok":{"cover":50,"track":"analyse"},"reply":"Ab jetzt arbeitest du am Schreibtisch in der Zentrale. Sicherer ist es allemal."},
+    {"label":"🥸 Zwanzig weitere falsche Fotos streuen","chance":0.55,"reply":"Am Abend sind laut Internet ein Bäcker, eine Opernsängerin und ein Alpaka Agenten in {stadt}.","ok":{"cover":28},"replyFail":"Das Alpaka ist wirklich eins. Der Partnerdienst ist wütend.","fail":{"cover":12,"standing":-8}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -88,7 +98,11 @@
    "weight": 0.8,
    "when": {"inService":true,"track":"aussen"},
    "text": ["Die Zielperson in {stadt}, die du ausspähen sollst, ist klug, lustig und offenbar harmlos. Ihr kommt euch näher.","Ein Kontakt in {stadt} ist mehr als ein Kontakt geworden. Der Dienst darf es nie erfahren."],
-   "options": [{"label":"🧊 Professionell bleiben","ok":{"standing":3,"effects":{"stats":{"happiness":-3}}},"reply":"Du ziehst dich zurück. Der Bericht wird gut. Das Herz tut weh."},{"label":"❤️ Dem Gefühl folgen","chance":0.4,"ok":{"effects":{"stats":{"happiness":8}},"cover":-10},"fail":{"standing":-12,"cover":-25,"effects":{"stats":{"happiness":-6}}},"reply":"Ein paar gestohlene Wochen. Niemand erfährt davon.","replyFail":"Die Kollegen haben die Fotos. Disziplinarverfahren."}],
+   "options": [
+    {"label":"🧊 Professionell bleiben","ok":{"standing":3,"effects":{"stats":{"happiness":-3}}},"reply":"Du ziehst dich zurück. Der Bericht wird gut. Das Herz tut weh."},
+    {"label":"❤️ Dem Gefühl folgen","chance":0.4,"ok":{"effects":{"stats":{"happiness":8}},"cover":-10},"fail":{"standing":-12,"cover":-25,"effects":{"stats":{"happiness":-6}}},"reply":"Ein paar gestohlene Wochen. Niemand erfährt davon.","replyFail":"Die Kollegen haben die Fotos. Disziplinarverfahren."},
+    {"label":"🍝 Einen einzigen normalen Abend verbringen","chance":0.6,"reply":"Nudeln, schlechter Wein, kein Mikrofon. Danach verabschiedet ihr euch, und beide wissen, warum.","ok":{"effects":{"stats":{"happiness":5}},"standing":1},"replyFail":"Am Nebentisch sitzt dein eigener Dienst. Er hat mitgeschrieben, sogar das Dessert.","fail":{"standing":-7,"cover":-8,"effects":{"stats":{"happiness":-2}}}}
+   ],
    "defaultIndex": 0
   },
   {
@@ -101,7 +115,8 @@
    "options": [
     {"label":"📁 Liefern","chance":0.6,"ok":{"doublePay":1},"fail":{"expose":70},"reply":"Die Übergabe klappt. Wieder ein Monat mit Herzrasen.","replyFail":"Die Übergabe wird beobachtet."},
     {"label":"🚪 Aussteigen","chance":0.5,"ok":{"double":false},"fail":{"expose":50},"reply":"Du brichst den Kontakt ab. Drüben schweigt man, vorerst.","replyFail":"Drüben rächt man sich mit einem anonymen Hinweis an die Spionageabwehr."},
-    {"label":"🙋 Sich stellen","ok":{"surrender":true},"reply":"Du gehst zur Spionageabwehr und erzählst alles."}
+    {"label":"🙋 Sich stellen","ok":{"surrender":true},"reply":"Du gehst zur Spionageabwehr und erzählst alles."},
+    {"label":"🧀 Wertlose Akten liefern: den Speiseplan","chance":0.55,"reply":"Drüben analysiert ein ganzes Team den „Auflauf am Mittwoch“. Du bekommst dein Geld und eine Atempause.","ok":{"doublePay":0.7},"replyFail":"Sie kochen ihn nach. Dann wissen sie Bescheid.","fail":{"expose":55}}
    ],
    "defaultIndex": 0,
    "amount": 0.5
@@ -113,7 +128,11 @@
    "weight": 0.7,
    "when": {"inService":true,"minSuccess":8},
    "text": ["In einem fensterlosen Raum überreicht dir die Präsidentin eine Medaille. Niemand außerhalb wird je davon erfahren.","Für deine Arbeit in {stadt} bekommst du eine Auszeichnung, die in keiner Zeitung stehen wird."],
-   "options": [{"label":"🙏 Danke","ok":{"standing":6,"flag":"geheime_ehrung","effects":{"stats":{"happiness":6}}},"reply":"Die Medaille liegt jetzt in einem Safe. Du weißt, dass es sie gibt."}],
+   "options": [
+    {"label":"🙏 Danke","ok":{"standing":6,"flag":"geheime_ehrung","effects":{"stats":{"happiness":6}}},"reply":"Die Medaille liegt jetzt in einem Safe. Du weißt, dass es sie gibt."},
+    {"label":"🎤 Eine Dankesrede halten, in der alles geschwärzt ist","chance":0.65,"reply":"„Ich danke [piep] für [piep] in [piep].“ Die Präsidentin weint, glaubst du. Es ist sehr dunkel.","ok":{"standing":8,"flag":"geheime_ehrung","effects":{"stats":{"happiness":7}}},"replyFail":"Ein Name rutscht dir heraus. Man lacht höflich und zieht jemanden aus {stadt} ab.","fail":{"standing":-3,"flag":"geheime_ehrung","effects":{"stats":{"happiness":3}}}},
+    {"label":"🏅 Fragen, ob du sie einer Person zeigen darfst","reply":"„Einer. Und die Person muss die Augen zumachen.“ Es wird trotzdem ein schöner Abend.","ok":{"standing":3,"flag":"geheime_ehrung","effects":{"stats":{"happiness":8}}}}
+   ],
    "defaultIndex": 0
   }
  ]

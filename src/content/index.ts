@@ -73,7 +73,7 @@ const baseEvents = Object.keys(eventFiles)
 const extra = new Map((localize(antwortenRaw).answers as { id: string; choices: unknown[] }[]).map((a) => [a.id, a.choices]));
 for (const id of extra.keys()) if (!baseEvents.find((e) => e.id === id)?.choices) throw new Error(`antworten.json: Ereignis "${id}" fehlt oder hat keine Auswahl`);
 
-export const allEvents: unknown[] = baseEvents.map((e) => (extra.has(e.id) ? { ...e, choices: [...e.choices!, ...extra.get(e.id)!] } : e));
+export const allEvents: unknown[] = baseEvents.map((e) => (extra.has(e.id) ? { ...e, extraFrom: e.choices!.length, choices: [...e.choices!, ...extra.get(e.id)!] } : e));
 
 /** Ereigniskatalog inklusive Zusatzeffekten und -bedingungen. Wird beim Laden geprüft. */
 export const catalog = createLifeCatalog(allEvents, lifeContent);

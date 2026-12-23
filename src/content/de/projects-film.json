@@ -46,7 +46,8 @@
    "options": [
     {"label":"🤝 Gemeinsam eine Lösung finden","check":{"stat":"smarts","min":50},"ok":{"quality":5},"fail":{"quality":-3},"reply":"Ihr sitzt eine Nacht zusammen. Die neue Szene ist besser als beide Ideen.","replyFail":"Der Kompromiss wirkt wie ein Kompromiss. Man sieht es dem Film an."},
     {"label":"🎬 Ich bin die Regie","chance":0.5,"ok":{"quality":4,"rep":2},"fail":{"quality":-6,"rep":-3},"reply":"Der Star gibt nach und spielt die beste Szene seiner Laufbahn.","replyFail":"Der Star spielt lustlos und lästert in Interviews über dich."},
-    {"label":"✏️ Er bekommt seinen Willen","ok":{"quality":-2,"crowd":0.05},"reply":"Die Figur wird glatter. Das Publikum mag es, die Kritik weniger."}
+    {"label":"✏️ Er bekommt seinen Willen","ok":{"quality":-2,"crowd":0.05},"reply":"Die Figur wird glatter. Das Publikum mag es, die Kritik weniger."},
+    {"label":"🐕 Der Figur einen Hund geben","chance":0.6,"reply":"Jeder ist sympathisch mit Hund. Das Drehbuch bleibt, der Hund bekommt die Titelseite.","ok":{"quality":3,"crowd":0.06},"replyFail":"Der Hund spielt besser. Jetzt reisen beide ab.","fail":{"quality":-4,"crowd":0.03}}
    ],
    "defaultIndex": 2
   },
@@ -60,7 +61,8 @@
    "options": [
     {"label":"✂️ Szenen streichen","ok":{"quality":-4},"reply":"Ihr kürzt die Verfolgungsjagd. Ganz ehrlich: Sie fehlt ein bisschen."},
     {"label":"📞 Beim Studio nachverhandeln","check":{"stat":"looks","min":50},"ok":{"quality":1},"fail":{"quality":-3,"rep":-2},"reply":"Das Studio legt nach. Der Film bleibt, wie er sein soll.","replyFail":"Das Studio lehnt ab und ist verstimmt. Ihr müsst trotzdem kürzen."},
-    {"label":"💶 Aus eigener Tasche","ok":{"money":-1,"quality":3},"reply":"Du zahlst {betrag} selbst. Dafür wird es genau dein Film."}
+    {"label":"💶 Aus eigener Tasche","ok":{"money":-1,"quality":3},"reply":"Du zahlst {betrag} selbst. Dafür wird es genau dein Film."},
+    {"label":"🎭 Die fehlenden Szenen mit Handpuppen drehen","chance":0.45,"reply":"Kritiker nennen es „kühn“. Du nennst es Mittwoch.","ok":{"quality":5,"rep":1},"replyFail":"Kritiker nennen es „Handpuppen“.","fail":{"quality":-5,"rep":-1}}
    ],
    "defaultIndex": 0,
    "amount": 0.08
@@ -72,7 +74,11 @@
    "weight": 1,
    "when": {"shooting":true,"minBudget":1,"maxBudget":3},
    "text": ["Ein großer Streamingdienst will {titel} direkt kaufen, ohne Kinostart. Angebot: {betrag} für dich.","{titel} ist noch nicht fertig, da bietet ein Streamingdienst schon {betrag}, wenn der Film nie ins Kino kommt."],
-   "options": [{"label":"🤑 Verkaufen","ok":{"money":1,"streaming":true},"reply":"Der Film läuft weltweit im Stream. Gesehen wird er viel, ins Kino kommt er nie."},{"label":"🍿 Lieber ins Kino","ok":{"rep":1},"reply":"Du glaubst an die große Leinwand. Jetzt muss der Film es zeigen."}],
+   "options": [
+    {"label":"🤑 Verkaufen","ok":{"money":1,"streaming":true},"reply":"Der Film läuft weltweit im Stream. Gesehen wird er viel, ins Kino kommt er nie."},
+    {"label":"🍿 Lieber ins Kino","ok":{"rep":1},"reply":"Du glaubst an die große Leinwand. Jetzt muss der Film es zeigen."},
+    {"label":"🤝 Erst drei Wochen Kino, dann verkaufen","check":{"stat":"smarts","min":55},"reply":"Sie unterschreiben und zahlen den Popcorngutschein mit.","ok":{"money":0.6,"rep":1},"replyFail":"Sie nehmen einen anderen Film. Er heißt fast genauso.","fail":{"rep":-1}}
+   ],
    "defaultIndex": 1,
    "amount": 0.05
   },
@@ -83,7 +89,11 @@
    "weight": 1,
    "when": {"shooting":true,"minBudget":2},
    "text": ["Testvorführung von {titel}: Das Publikum mag das traurige Ende nicht. Das Studio will ein Happy End nachdrehen.","Das Studio findet {titel} zu lang und will eine halbe Stunde kürzen."],
-   "options": [{"label":"🎬 Mein Film, mein Ende","chance":0.55,"ok":{"quality":4,"rep":3},"fail":{"quality":2,"crowd":-0.1,"rep":-1},"reply":"Das Studio lenkt ein. Die Kritik wird dir dafür danken.","replyFail":"Du setzt dich durch, aber das Studio spart dafür bei der Werbung."},{"label":"👍 Einverstanden","ok":{"quality":-3,"crowd":0.12},"reply":"Das Happy End testet blendend. Ein Kritiker nennt es feige."}],
+   "options": [
+    {"label":"🎬 Mein Film, mein Ende","chance":0.55,"ok":{"quality":4,"rep":3},"fail":{"quality":2,"crowd":-0.1,"rep":-1},"reply":"Das Studio lenkt ein. Die Kritik wird dir dafür danken.","replyFail":"Du setzt dich durch, aber das Studio spart dafür bei der Werbung."},
+    {"label":"👍 Einverstanden","ok":{"quality":-3,"crowd":0.12},"reply":"Das Happy End testet blendend. Ein Kritiker nennt es feige."},
+    {"label":"🎲 Beide Enden drehen und jedes Kino losen lassen","chance":0.5,"reply":"Die Leute gehen zweimal hinein, um das andere zu sehen. Manche dreimal, aus Pech.","ok":{"quality":1,"crowd":0.12,"rep":2},"replyFail":"Ein Kino zeigt beide hintereinander. Alle leben, dann nicht.","fail":{"quality":-4,"crowd":0.02}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -96,7 +106,8 @@
    "options": [
     {"label":"🙇 Öffentlich entschuldigen","ok":{"rep":-2,"effects":{"stats":{"happiness":-2}}},"reply":"Die Entschuldigung wirkt ehrlich. Nach einer Woche redet keiner mehr darüber."},
     {"label":"🗣️ Alles abstreiten","chance":0.5,"ok":{"rep":0},"fail":{"rep":-8,"image":-10},"reply":"Die Geschichte verläuft im Sand.","replyFail":"Weitere Leute melden sich. Zwei Festivals laden dich wieder aus."},
-    {"label":"🧑‍⚖️ Anwalt einschalten","adv":"anwalt","chance":0.7,"ok":{"money":-0.3},"fail":{"money":-0.3,"rep":-5},"reply":"Das Blatt druckt eine Richtigstellung.","replyFail":"Das Gericht sieht es anders. Jetzt steht es in noch mehr Zeitungen."}
+    {"label":"🧑‍⚖️ Anwalt einschalten","adv":"anwalt","chance":0.7,"ok":{"money":-0.3},"fail":{"money":-0.3,"rep":-5},"reply":"Das Blatt druckt eine Richtigstellung.","replyFail":"Das Gericht sieht es anders. Jetzt steht es in noch mehr Zeitungen."},
+    {"label":"🍜 Einen Tag lang für das ganze Team kochen und zuhören","chance":0.6,"reply":"Beim Abwasch hörst du, was wirklich war. Ab da wird leiser gedreht, und besser.","ok":{"rep":2,"effects":{"stats":{"happiness":2}}},"replyFail":"Der Caterer fühlt sich vorgeführt.","fail":{"rep":-5}}
    ],
    "defaultIndex": 0,
    "amount": 0.1
@@ -111,7 +122,8 @@
    "options": [
     {"label":"😄 Mit Humor nehmen","check":{"stat":"happiness","min":50},"ok":{"rep":3,"effects":{"stats":{"happiness":2}}},"fail":{"rep":-1},"reply":"Dein Auftritt geht viral. Selbstironie steht dir.","replyFail":"Der Witz kommt schief an. Na ja."},
     {"label":"🔥 Zurückschlagen","chance":0.35,"ok":{"rep":2},"fail":{"rep":-4},"reply":"Du argumentierst so gut, dass die Kritikerin einlenkt.","replyFail":"Ein Streit, den niemand gewinnen kann. Du am wenigsten."},
-    {"label":"🏝️ Ruhe und Abstand","ok":{"effects":{"stats":{"happiness":3,"health":2}}},"reply":"Du fährst ans Meer und denkst an den nächsten Film."}
+    {"label":"🏝️ Ruhe und Abstand","ok":{"effects":{"stats":{"happiness":3,"health":2}}},"reply":"Du fährst ans Meer und denkst an den nächsten Film."},
+    {"label":"🖼️ Den Verriss aufs Plakat drucken","chance":0.5,"reply":"„Der Tiefpunkt des Jahres!“ Plötzlich wollen ihn alle sehen, um mitreden zu können.","ok":{"rep":4,"effects":{"stats":{"happiness":3}}},"replyFail":"Man hält es für Einsicht.","fail":{"rep":-3}}
    ],
    "defaultIndex": 2
   },
@@ -122,7 +134,7 @@
    "weight": 1.2,
    "when": {"lastHit":true},
    "text": ["{letzter} war ein Hit. Das Studio bietet dir {betrag}, wenn du sofort Teil zwei drehst.","Nach dem Erfolg von {letzter} stehen die Studios Schlange. Eines bietet {betrag} für eine Fortsetzung."],
-   "options": [{"label":"✍️ Unterschreiben","ok":{"money":1,"sequel":true},"reply":"Der Vertrag ist unterschrieben. Dein nächster Film heißt: {letzter} 2."},{"label":"🎨 Lieber etwas Neues","ok":{"rep":2},"reply":"Du willst dich nicht wiederholen. Die Kritik mag das."}],
+   "options": [{"label":"✍️ Unterschreiben","ok":{"money":1,"sequel":true},"reply":"Der Vertrag ist unterschrieben. Dein nächster Film heißt: {letzter} 2."},{"label":"🎨 Lieber etwas Neues","ok":{"rep":2},"reply":"Du willst dich nicht wiederholen. Die Kritik mag das."},{"label":"🥔 Nur zusagen, wenn Teil zwei ein Musical wird","chance":0.45,"reply":"Lange Stille am Telefon. Dann singt der Studiochef leise.","ok":{"money":1.1,"sequel":true,"rep":2},"replyFail":"Lange Stille am Telefon.","fail":{"rep":-1}}],
    "defaultIndex": 0,
    "amount": 0.03
   },
@@ -133,7 +145,11 @@
    "weight": 0.8,
    "when": {"minRep":45},
    "text": ["Eine Studentin der Filmhochschule schickt dir ihren Kurzfilm. Er ist wirklich gut. Sie fragt, ob du ihren ersten Langfilm produzierst.","Ein junger Regisseur bittet dich um Rat und eine Empfehlung bei deinem Studio."],
-   "options": [{"label":"🤲 Unterstützen","chance":0.6,"ok":{"rep":4,"money":-1,"effects":{"stats":{"happiness":3}}},"fail":{"money":-1,"effects":{"stats":{"happiness":1}}},"reply":"Ihr Film läuft auf einem Festival. In jedem Interview dankt sie dir.","replyFail":"Der Film findet keinen Verleih. Ihr habt es versucht."},{"label":"📬 Freundlich absagen","ok":{},"reply":"Du wünschst viel Glück. Vielleicht später."}],
+   "options": [
+    {"label":"🤲 Unterstützen","chance":0.6,"ok":{"rep":4,"money":-1,"effects":{"stats":{"happiness":3}}},"fail":{"money":-1,"effects":{"stats":{"happiness":1}}},"reply":"Ihr Film läuft auf einem Festival. In jedem Interview dankt sie dir.","replyFail":"Der Film findet keinen Verleih. Ihr habt es versucht."},
+    {"label":"📬 Freundlich absagen","ok":{},"reply":"Du wünschst viel Glück. Vielleicht später."},
+    {"label":"🎧 Ein Praktikum anbieten, bei dem du lernst","chance":0.6,"reply":"Nach zwei Wochen weißt du, was junge Leute sehen wollen, und sie, wie man mit Studios schreit, ohne zu schreien.","ok":{"rep":5,"effects":{"stats":{"happiness":4}}},"replyFail":"Danach macht die Presse den besseren Film des Jahres aus. Es ist nicht deiner.","fail":{"rep":1,"effects":{"stats":{"happiness":-1}}}}
+   ],
    "defaultIndex": 1,
    "amount": 0.02
   },
@@ -144,7 +160,11 @@
    "weight": 0.8,
    "when": {"shooting":true},
    "text": ["Für {titel} wäre eine abgelegene Insel perfekt. Das kostet Zeit und Nerven, sähe aber großartig aus.","Ein altes Schloss wäre ideal für {titel}. Der Besitzer will aber nur nachts drehen lassen."],
-   "options": [{"label":"🎒 Wir fahren hin","chance":0.6,"ok":{"quality":5,"effects":{"stats":{"health":-2}}},"fail":{"quality":-2,"effects":{"stats":{"health":-4}}},"reply":"Die Bilder sind atemberaubend.","replyFail":"Das Wetter spielt nicht mit. Ihr kommt mit halben Szenen zurück."},{"label":"🖥️ Lieber im Studio","ok":{"quality":0},"reply":"Studio ist Studio. Sauber, aber man sieht es."}],
+   "options": [
+    {"label":"🎒 Wir fahren hin","chance":0.6,"ok":{"quality":5,"effects":{"stats":{"health":-2}}},"fail":{"quality":-2,"effects":{"stats":{"health":-4}}},"reply":"Die Bilder sind atemberaubend.","replyFail":"Das Wetter spielt nicht mit. Ihr kommt mit halben Szenen zurück."},
+    {"label":"🖥️ Lieber im Studio","ok":{"quality":0},"reply":"Studio ist Studio. Sauber, aber man sieht es."},
+    {"label":"🏕️ Den Ort aus Pappe im Wald nachbauen","chance":0.5,"reply":"Aus dreißig Metern perfekt. Ihr dreht alles aus dreißig Metern.","ok":{"quality":5,"rep":1},"replyFail":"Es regnet. Der Ort wird wieder Wald.","fail":{"quality":-3}}
+   ],
    "defaultIndex": 1
   }
  ]

@@ -107,6 +107,8 @@ export interface GameEvent {
   subject?: unknown;
   /** Mit choices muss der Spieler wählen. */
   choices?: Choice[];
+  /** Ab dieser Stelle in choices stehen Zusatzantworten (antworten.json), die sich abwechseln dürfen. Setzt src/content/index.ts. */
+  extraFrom?: number;
   /** Ohne choices: Ereignis ist informativ und wirkt sofort. */
   outcomes?: Outcome[];
 }

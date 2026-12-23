@@ -102,44 +102,86 @@
      "id": "a_teppich",
      "group": "haus",
      "text": "{sprecher} vom Jugendamt steht in deiner Wohnung und notiert etwas. Du hast bisher nur „Guten Tag“ gesagt.",
-     "choices": [{"label":"Ehrlich durch alle Zimmer führen","score":3,"reply":"Auch das Chaoszimmer. „Endlich mal ein echtes“, sagt {sprecher}."},{"label":"Mit frisch gebackenem Kuchen ablenken","score":1,"reply":"Der Kuchen ist gekauft. Das Preisschild klebt noch. {sprecher} nimmt zwei Stücke."},{"label":"Einen Schrank mit dem Körper zuhalten","score":-3,"reply":"Er geht trotzdem auf. 14 aufblasbare Flamingos. Du hast keine Erklärung."}]
+     "choices": [
+      {"label":"Ehrlich durch alle Zimmer führen","score":3,"reply":"Auch das Chaoszimmer. „Endlich mal ein echtes“, sagt {sprecher}."},
+      {"label":"Mit frisch gebackenem Kuchen ablenken","score":1,"reply":"Der Kuchen ist gekauft. Das Preisschild klebt noch. {sprecher} nimmt zwei Stücke."},
+      {"label":"Einen Schrank mit dem Körper zuhalten","score":-3,"reply":"Er geht trotzdem auf. 14 aufblasbare Flamingos. Du hast keine Erklärung."},
+      {"label":"Eine Tasse Tee anbieten und fragen, was {sprecher} zuerst sehen will","score":3,"reply":"„Den Kühlschrank.“ Darin ist Gemüse. Du atmest zum ersten Mal wieder aus."}
+     ]
     },
     {
      "id": "a_steckdosen",
      "group": "haus",
      "text": "„Wie kindersicher ist es hier?“, fragt {sprecher} und stolpert über ein Verlängerungskabel.",
-     "choices": [{"label":"„Noch nicht. Hier ist meine Liste.“","score":3,"reply":"47 Punkte, abgehakt sind neun. {sprecher} ist beeindruckt von Punkt 31: „Mich beruhigen“."},{"label":"Alles ist gepolstert, auch du","score":1,"reply":"Du trägst Luftpolsterfolie. Es knistert bei jedem Satz."},{"label":"„Kinder lernen durch Schmerz“","score":-5,"reply":"{sprecher} schreibt sehr lange, ohne aufzusehen."}]
+     "choices": [
+      {"label":"„Noch nicht. Hier ist meine Liste.“","score":3,"reply":"47 Punkte, abgehakt sind neun. {sprecher} ist beeindruckt von Punkt 31: „Mich beruhigen“."},
+      {"label":"Alles ist gepolstert, auch du","score":1,"reply":"Du trägst Luftpolsterfolie. Es knistert bei jedem Satz."},
+      {"label":"„Kinder lernen durch Schmerz“","score":-5,"reply":"{sprecher} schreibt sehr lange, ohne aufzusehen."},
+      {"label":"Auf allen vieren vorführen, was ein Kind alles sieht","chance":0.65,"pass":4,"fail":1,"reply":"{sprecher} krabbelt mit. Ihr findet drei Kanten und einen verlorenen Knopf.","replyFail":"Du kommst nicht mehr hoch. {sprecher} hilft dir auf und notiert „Rücken“."}
+     ]
     },
     {
      "id": "a_nacht",
      "group": "frage",
      "text": "„Es ist drei Uhr nachts. Das Kind weint. Was tun Sie?“",
-     "choices": [{"label":"„Hingehen und da sein“","score":3,"reply":"„Kürzeste Antwort heute“, sagt {sprecher}. „Und die beste.“"},{"label":"„Mitweinen“","score":1,"reply":"{sprecher} lacht. „Machen am Ende alle.“"},{"label":"„Kopfhörer“","score":-4,"reply":"„Für das Kind?“ – „Für mich.“ Falsche Antwort."},{"label":"Das Schlaflied vorsingen, das du geübt hast","score":0,"chance":0.55,"pass":4,"fail":-1,"reply":"{sprecher} nickt kurz weg. Test bestanden.","replyFail":"Der Hund der Nachbarn stimmt ein."}]
+     "choices": [
+      {"label":"„Hingehen und da sein“","score":3,"reply":"„Kürzeste Antwort heute“, sagt {sprecher}. „Und die beste.“"},
+      {"label":"„Mitweinen“","score":1,"reply":"{sprecher} lacht. „Machen am Ende alle.“"},
+      {"label":"„Kopfhörer“","score":-4,"reply":"„Für das Kind?“ – „Für mich.“ Falsche Antwort."},
+      {"label":"Das Schlaflied vorsingen, das du geübt hast","score":0,"chance":0.55,"pass":4,"fail":-1,"reply":"{sprecher} nickt kurz weg. Test bestanden.","replyFail":"Der Hund der Nachbarn stimmt ein."},
+      {"label":"„Licht ganz klein, Stimme ganz leise, Zeit ganz viel“","score":4,"reply":"{sprecher} schreibt den Satz auf. Nicht ins Formular. Für zu Hause."}
+     ]
     },
-    {"id":"a_herkunft","group":"frage","text":"„Was sagen Sie, wenn das Kind eines Tages fragt, woher es kommt?“","choices":[{"label":"„Die Wahrheit, von Anfang an“","score":3,"reply":"{sprecher} legt zum ersten Mal den Stift weg."},{"label":"„Vom Mars“","score":-1,"reply":"„Charmant“, sagt {sprecher}, „aber bis wann?“"},{"label":"„Das klären wir mit 18“","score":-3,"reply":"{sprecher} blättert zurück und streicht etwas durch."}]},
+    {
+     "id": "a_herkunft",
+     "group": "frage",
+     "text": "„Was sagen Sie, wenn das Kind eines Tages fragt, woher es kommt?“",
+     "choices": [{"label":"„Die Wahrheit, von Anfang an“","score":3,"reply":"{sprecher} legt zum ersten Mal den Stift weg."},{"label":"„Vom Mars“","score":-1,"reply":"„Charmant“, sagt {sprecher}, „aber bis wann?“"},{"label":"„Das klären wir mit 18“","score":-3,"reply":"{sprecher} blättert zurück und streicht etwas durch."},{"label":"Eine Kiste zeigen, in der alles gesammelt werden soll","score":3,"reply":"Sie ist noch leer. Auf dem Deckel steht schon: „Deine Geschichte“."}]
+    },
     {
      "id": "a_geld",
      "group": "frage",
      "text": "„Und wie sieht es finanziell aus?“ {sprecher} betrachtet deinen Kaffeebecher. Er kommt von einer Tankstelle.",
-     "choices": [{"label":"Kontoauszüge zeigen","when":{"money":15000},"score":3,"reply":"Ordentlich abgeheftet, mit Trennblättern. {sprecher} seufzt glücklich."},{"label":"„Es reicht für zwei Kugeln Eis, jede Woche“","score":2,"reply":"„Das ist die Währung, die zählt“, sagt {sprecher}."},{"label":"„Ich habe da was mit Lotto am Laufen“","score":-4,"reply":"{sprecher} fragt nicht nach. Das ist kein gutes Zeichen."}]
+     "choices": [
+      {"label":"Kontoauszüge zeigen","when":{"money":15000},"score":3,"reply":"Ordentlich abgeheftet, mit Trennblättern. {sprecher} seufzt glücklich."},
+      {"label":"„Es reicht für zwei Kugeln Eis, jede Woche“","score":2,"reply":"„Das ist die Währung, die zählt“, sagt {sprecher}."},
+      {"label":"„Ich habe da was mit Lotto am Laufen“","score":-4,"reply":"{sprecher} fragt nicht nach. Das ist kein gutes Zeichen."},
+      {"label":"Dein Haushaltsbuch aufschlagen, mit Kaffeefleck","check":{"stat":"smarts","min":40},"pass":4,"fail":1,"reply":"Alles ehrlich, jede Zeile. Ganz unten steht schon ein Posten: „Gummistiefel, klein“.","replyFail":"Du hast dich verrechnet. {sprecher} rechnet mit. Es reicht trotzdem."}
+     ]
     },
     {
      "id": "a_nachbar",
      "group": "panne",
      "text": "Es klingelt. Dein Nachbar, im Bademantel: „Ist die Party heute wieder bei dir?“",
-     "choices": [{"label":"„Welche Party?“","score":-1,"reply":"„Na, die mit dem Trampolin!“ {sprecher} notiert: Trampolin."},{"label":"Ihn als künftigen Babysitter vorstellen","score":1,"reply":"Er war 30 Jahre Kinderkrankenpfleger. Das wusstest nicht einmal du."},{"label":"„Kindergeburtstag. Wir üben.“","score":3,"reply":"Der Nachbar spielt mit und fragt nach dem Topfschlagen."}]
+     "choices": [
+      {"label":"„Welche Party?“","score":-1,"reply":"„Na, die mit dem Trampolin!“ {sprecher} notiert: Trampolin."},
+      {"label":"Ihn als künftigen Babysitter vorstellen","score":1,"reply":"Er war 30 Jahre Kinderkrankenpfleger. Das wusstest nicht einmal du."},
+      {"label":"„Kindergeburtstag. Wir üben.“","score":3,"reply":"Der Nachbar spielt mit und fragt nach dem Topfschlagen."},
+      {"label":"Ihn hereinbitten und die Wahrheit sagen","chance":0.65,"pass":4,"fail":0,"reply":"„Dann höre ich ab heute mit dem Schlagzeug auf“, sagt er. Du hattest nie gefragt, woher das kam.","replyFail":"Er erzählt von der letzten Party. Ausführlich."}
+     ]
     },
     {
      "id": "a_spinne",
      "group": "panne",
      "text": "Eine riesige Spinne läuft über das Formular. {sprecher} erstarrt.",
-     "choices": [{"label":"Mit dem Glas nach draußen tragen","score":3,"reply":"„Tschüss, Renate“, sagst du. {sprecher} ist gerührt und erleichtert."},{"label":"Schreiend auf den Tisch springen","score":0,"reply":"{sprecher} steht schon da. Ihr redet dort oben weiter. Es verbindet."},{"label":"Mit dem Formular draufhauen","score":-3,"reply":"Seite 4 muss neu ausgefüllt werden. Seite 4 war die mit der Geduld."}]
+     "choices": [
+      {"label":"Mit dem Glas nach draußen tragen","score":3,"reply":"„Tschüss, Renate“, sagst du. {sprecher} ist gerührt und erleichtert."},
+      {"label":"Schreiend auf den Tisch springen","score":0,"reply":"{sprecher} steht schon da. Ihr redet dort oben weiter. Es verbindet."},
+      {"label":"Mit dem Formular draufhauen","score":-3,"reply":"Seite 4 muss neu ausgefüllt werden. Seite 4 war die mit der Geduld."},
+      {"label":"Ihr einen Namen geben und sie vorstellen","chance":0.55,"pass":3,"fail":0,"reply":"„Das ist Gerda.“ {sprecher} atmet aus. „Guten Tag, Gerda.“ Gerda verlässt den Raum mit Stil.","replyFail":"Gerda läuft in den nächsten offenen Ärmel. {sprecher} sitzt sehr, sehr still."}
+     ]
     },
     {
      "id": "a_warum",
      "group": "warum",
      "text": "Letzte Frage. {sprecher} sieht dich lange an: „Warum wollen Sie das?“",
-     "choices": [{"label":"„Weil hier Platz ist. Und ich viel Liebe übrig habe.“","score":4,"reply":"{sprecher} hat etwas im Auge. Beruflich natürlich."},{"label":"„Jemand muss später den Computer reparieren“","score":-1,"reply":"{sprecher} lacht kurz. Schreibt es dann aber auf."},{"label":"„Ich habe selbst lange auf jemanden gewartet“","score":3,"reply":"Ihr schweigt beide. Es ist ein gutes Schweigen."},{"label":"„Wegen der Steuer“","score":-5,"reply":"Der Stift bricht ab."}]
+     "choices": [
+      {"label":"„Weil hier Platz ist. Und ich viel Liebe übrig habe.“","score":4,"reply":"{sprecher} hat etwas im Auge. Beruflich natürlich."},
+      {"label":"„Jemand muss später den Computer reparieren“","score":-1,"reply":"{sprecher} lacht kurz. Schreibt es dann aber auf."},
+      {"label":"„Ich habe selbst lange auf jemanden gewartet“","score":3,"reply":"Ihr schweigt beide. Es ist ein gutes Schweigen."},
+      {"label":"„Wegen der Steuer“","score":-5,"reply":"Der Stift bricht ab."},
+      {"label":"Eine Zeichnung zeigen: das Zimmer, wie es werden könnte","check":{"stat":"happiness","min":40},"pass":4,"fail":1,"reply":"Sie ist schief und sehr bunt. {sprecher} fragt, ob das am Fenster eine Rutsche ist. Es ist eine Rutsche.","replyFail":"Man erkennt nichts. Du erklärst alles. Es dauert, und es hilft."}
+     ]
     }
    ]
   }

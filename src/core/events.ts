@@ -74,8 +74,27 @@ export function isEligible(event: GameEvent, ch: Character, seen: readonly strin
   return true;
 }
 
+/** So viele Antworten stehen höchstens da, wenn ein Ereignis Zusatzantworten hat (mindestens eine davon ist immer dabei). */
+const VISIBLE_CHOICES = 5;
+
+/**
+ * Erlaubte Antworten. Zusatzantworten (ab event.extraFrom) wechseln sich ab, wenn nicht alle hinpassen.
+ * Das hängt nur am Zustand und verbraucht keinen Seed-Zufall.
+ */
 export function availableChoiceIndexes(event: GameEvent, ch: Character, ctx?: ConditionContext): number[] {
-  return (event.choices ?? []).flatMap((c, i) => (checkConditions(c.conditions, ch, ctx) ? [i] : []));
+  const open = (event.choices ?? []).flatMap((c, i) => (checkConditions(c.conditions, ch, ctx) ? [i] : []));
+  if (event.extraFrom === undefined || !ctx || open.length <= VISIBLE_CHOICES) return open;
+  const base = open.filter((i) => i < event.extraFrom!);
+  const room = Math.max(1, VISIBLE_CHOICES - base.length);
+  const extras = open.filter((i) => i >= event.extraFrom!).sort((a, b) => mix(event.id, ctx.state.rngState + a) - mix(event.id, ctx.state.rngState + b));
+  return [...base, ...extras.slice(0, room).sort((a, b) => a - b)];
+}
+
+/** Kleiner Streuwert (FNV) aus Text und Zahl. */
+function mix(text: string, n: number): number {
+  let h = 2166136261 ^ n;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return (h ^ (h >>> 13)) >>> 0;
 }
 
 /**
@@ -235,7 +254,7 @@ export function validateEvents(data: unknown, options: ValidateOptions = {}): st
   data.forEach((ev, i) => {
     const where = isObj(ev) && typeof ev.id === 'string' ? `Ereignis "${ev.id}"` : `Ereignis [${i}]`;
     if (!isObj(ev)) return void errors.push(`${where}: erwartet ein Objekt`);
-    checkKeys(ev, ['id', 'title', 'text', 'emoji', 'conditions', 'weight', 'once', 'cooldown', 'subject', 'choices', 'outcomes'], where, errors);
+    checkKeys(ev, ['id', 'title', 'text', 'emoji', 'conditions', 'weight', 'once', 'cooldown', 'subject', 'choices', 'extraFrom', 'outcomes'], where, errors);
     if (ev.cooldown !== undefined && (!isNum(ev.cooldown) || ev.cooldown < 0)) errors.push(`${where}.cooldown: erwartet Zahl >= 0`);
     if (ev.subject !== undefined && !options.allowSubject) errors.push(`${where}.subject: kein SubjectResolver registriert`);
     if (ev.emoji !== undefined && (typeof ev.emoji !== 'string' || ev.emoji === '')) errors.push(`${where}.emoji: erwartet ein Emoji`);

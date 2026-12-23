@@ -3,6 +3,7 @@
  * Alle Ausgaben entstehen frisch aus Code und Inhalten und sind absichtlich kurz.
  */
 import { karte, sucheCode, umriss, zeigCode } from './code.ts';
+import { antwort } from './antworten.ts';
 import { flagInhalt, liste, neu, sucheInhalt, weg, zeigInhalt } from './inhalte.ts';
 import { check, en, sim } from './pruefen.ts';
 
@@ -13,6 +14,7 @@ const HILFE = `./bl karte [filter]            Module: Zeilen, Datei, Zweck
 ./bl liste [datei] [filter]    Einträge einer Inhaltsdatei, eine Zeile je Eintrag
 ./bl flag <flag>               wer ein Flag setzt, löscht oder verlangt
 ./bl neu <datei> [liste] <<E   Einträge anlegen oder ersetzen (JSON, Texte als "Deutsch || English")
+./bl antwort <<E              weitere Antworten in Serie anhängen (Kurzform: docs/ereignisse.md)
 ./bl weg <id> …                Einträge löschen
 ./bl en [<<E]                  fehlende Übersetzungen zeigen oder ausfüllen ("nr Text" je Zeile)
 ./bl check [testname …]        Übersetzungen, Typen und passende Tests (höchstens 50)
@@ -43,6 +45,7 @@ switch (befehl) {
   case 'liste': liste(args[0], args[1]); break;
   case 'flag': brauche(1); flagInhalt(args[0]); sucheCode(`['"\`]${args[0]}['"\`]`); break;
   case 'neu': brauche(1); neu(args[0], args[1]); break;
+  case 'antwort': antwort(); break;
   case 'weg': brauche(1); weg(args); break;
   case 'en': en(); break;
   case 'check': check(args); break;

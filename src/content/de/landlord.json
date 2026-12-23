@@ -23,7 +23,11 @@
    "weight": 1,
    "when": {},
    "text": ["{mieter} aus deinem {objekt} fragt höflich, ob zwei Katzen einziehen dürfen. Eine Kaution für Schäden wäre kein Problem.","{mieter} hat einen Hund aus dem Tierheim im Blick und bittet um deine Erlaubnis."],
-   "options": [{"label":"😺 Klar, gern","ok":{"tenantQuality":6,"conditionRisk":0.3},"reply":"{mieter} schickt dir ein Foto der neuen Mitbewohner. Ziemlich süß."},{"label":"🙅 Lieber nicht","ok":{"tenantQuality":-5},"reply":"{mieter} ist enttäuscht, bleibt aber."}],
+   "options": [
+    {"label":"😺 Klar, gern","ok":{"tenantQuality":6,"conditionRisk":0.3},"reply":"{mieter} schickt dir ein Foto der neuen Mitbewohner. Ziemlich süß."},
+    {"label":"🙅 Lieber nicht","ok":{"tenantQuality":-5},"reply":"{mieter} ist enttäuscht, bleibt aber."},
+    {"label":"🐾 Ein Vorstellungsgespräch mit dem Tier führen","chance":0.65,"reply":"Es setzt sich auf deinen Schoß und beantwortet keine Frage. Eingestellt.","ok":{"tenantQuality":8,"effects":{"stats":{"happiness":3}}},"replyFail":"Es beißt in den Mietvertrag. {mieter} bringt trotzdem Kuchen.","fail":{"tenantQuality":3,"conditionRisk":0.25}}
+   ],
    "defaultIndex": 0
   },
   {
@@ -36,7 +40,8 @@
    "options": [
     {"label":"🚗 Sofort hinfahren","ok":{"tenantQuality":8,"money":-0.15,"effects":{"stats":{"health":-2}}},"reply":"Du drehst das Wasser ab und organisierst einen Notdienst. {mieter} ist dir sehr dankbar."},
     {"label":"📞 Notdienst schicken","ok":{"money":-0.25,"tenantQuality":2},"reply":"Der Notdienst kommt nach zwei Stunden. Teuer, aber erledigt."},
-    {"label":"😴 Morgen kümmern","chance":0.4,"ok":{"money":-0.1},"fail":{"money":-0.6,"condition":-10,"tenantQuality":-12},"reply":"Der Hausmeister hat es zum Glück schon abgedreht.","replyFail":"Bis morgen ist die Wohnung darunter auch nass. Der Schaden ist groß."}
+    {"label":"😴 Morgen kümmern","chance":0.4,"ok":{"money":-0.1},"fail":{"money":-0.6,"condition":-10,"tenantQuality":-12},"reply":"Der Hausmeister hat es zum Glück schon abgedreht.","replyFail":"Bis morgen ist die Wohnung darunter auch nass. Der Schaden ist groß."},
+    {"label":"🦆 Am Telefon durch die Reparatur lotsen","check":{"stat":"smarts","min":50},"reply":"„Der rote Hahn. Nein, der ANDERE rote Hahn.“ Um vier ist es dicht, und ihr duzt euch.","ok":{"tenantQuality":9,"money":-0.05},"replyFail":"Es war die Gasleitung. Zum Glück ist nur das Wasser weg, dafür im ganzen Viertel.","fail":{"money":-0.5,"tenantQuality":-6}}
    ],
    "defaultIndex": 1,
    "amount": 0.25
@@ -51,7 +56,8 @@
    "options": [
     {"label":"🤝 Ratenzahlung anbieten","chance":0.7,"ok":{"rentLoss":0.1,"tenantQuality":10},"fail":{"rentLoss":0.4},"reply":"{mieter} zahlt alles in Raten zurück und bedankt sich mit einem Kuchen.","replyFail":"Die Raten kommen unregelmäßig. Ein Teil ist wohl verloren."},
     {"label":"⚖️ Räumungsklage","adv":"anwalt","chance":0.8,"ok":{"rentLoss":0.3,"evict":true},"fail":{"rentLoss":0.5,"money":-0.2},"reply":"Nach Monaten ist die Wohnung wieder frei.","replyFail":"Das Verfahren zieht sich. Der Anwalt kostet extra."},
-    {"label":"✉️ Mahnung schicken","chance":0.5,"ok":{"rentLoss":0.15},"fail":{"rentLoss":0.5,"evict":true},"reply":"Die Mahnung wirkt. Das Geld kommt.","replyFail":"Eines Morgens ist die Wohnung leer und die Schlüssel liegen im Briefkasten. Das Geld bleibt weg."}
+    {"label":"✉️ Mahnung schicken","chance":0.5,"ok":{"rentLoss":0.15},"fail":{"rentLoss":0.5,"evict":true},"reply":"Die Mahnung wirkt. Das Geld kommt.","replyFail":"Eines Morgens ist die Wohnung leer und die Schlüssel liegen im Briefkasten. Das Geld bleibt weg."},
+    {"label":"🍲 Mit einem Topf Suppe vorbeischauen und fragen","chance":0.65,"reply":"Beim zweiten Teller erzählt {mieter} alles. Ihr schreibt zusammen eine Bewerbung, und im nächsten Monat kommt die Miete wieder.","ok":{"rentLoss":0.15,"tenantQuality":14},"replyFail":"{mieter} behält auch den Topf.","fail":{"rentLoss":0.4,"tenantQuality":-2}}
    ],
    "defaultIndex": 2
   },
@@ -62,7 +68,11 @@
    "weight": 0.9,
    "when": {"trait":["party","wg"]},
    "text": ["Die Nachbarn vom {objekt} schreiben dir: Jedes Wochenende Party bis vier Uhr früh bei {mieter}.","Die Hausverwaltung leitet dir eine Unterschriftenliste weiter. Es geht um den Lärm bei {mieter}."],
-   "options": [{"label":"🗣️ Ein ernstes Gespräch","check":{"stat":"looks","min":45},"ok":{"tenantQuality":8},"fail":{"tenantQuality":-4},"reply":"{mieter} verspricht Ruhe und hält sich tatsächlich daran.","replyFail":"Ein Wochenende ist Ruhe, dann geht es weiter."},{"label":"📜 Abmahnung","ok":{"tenantQuality":4,"leaveRisk":0.3},"reply":"Die Abmahnung sitzt. Ob {mieter} bleibt, ist offen."}],
+   "options": [
+    {"label":"🗣️ Ein ernstes Gespräch","check":{"stat":"looks","min":45},"ok":{"tenantQuality":8},"fail":{"tenantQuality":-4},"reply":"{mieter} verspricht Ruhe und hält sich tatsächlich daran.","replyFail":"Ein Wochenende ist Ruhe, dann geht es weiter."},
+    {"label":"📜 Abmahnung","ok":{"tenantQuality":4,"leaveRisk":0.3},"reply":"Die Abmahnung sitzt. Ob {mieter} bleibt, ist offen."},
+    {"label":"🕺 Hingehen und mittanzen, bis alle gehen","chance":0.6,"reply":"Um Mitternacht erklärst du allen die Nebenkostenabrechnung. Um fünf nach zwölf ist Ruhe, für immer.","ok":{"tenantQuality":9,"effects":{"stats":{"happiness":3}}},"replyFail":"Du bist jetzt Stammgast. Die Nachbarn schreiben über dich.","fail":{"tenantQuality":-3,"effects":{"stats":{"happiness":4,"health":-2}}}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -72,7 +82,12 @@
    "weight": 0.7,
    "when": {"minYears":5,"minQuality":55},
    "text": ["{mieter} wohnt seit Jahren in deinem {objekt} und fragt, ob du verkaufen würdest. Geboten wird der Marktwert, ohne Makler.","{mieter} hat geerbt und will das gemietete {objekt} kaufen."],
-   "options": [{"label":"🤝 Verkaufen","ok":{"sellToTenant":1},"reply":"Beim Notar fließen Tränen. Für {mieter} wird ein Traum wahr."},{"label":"📈 Nur mit Aufschlag","chance":0.45,"ok":{"sellToTenant":1.08},"fail":{"tenantQuality":-6},"reply":"{mieter} schluckt und unterschreibt.","replyFail":"Zu teuer. {mieter} wohnt weiter zur Miete, ist aber verstimmt."},{"label":"🙅 Nicht verkaufen","ok":{},"reply":"Das {objekt} bleibt in deiner Hand."}],
+   "options": [
+    {"label":"🤝 Verkaufen","ok":{"sellToTenant":1},"reply":"Beim Notar fließen Tränen. Für {mieter} wird ein Traum wahr."},
+    {"label":"📈 Nur mit Aufschlag","chance":0.45,"ok":{"sellToTenant":1.08},"fail":{"tenantQuality":-6},"reply":"{mieter} schluckt und unterschreibt.","replyFail":"Zu teuer. {mieter} wohnt weiter zur Miete, ist aber verstimmt."},
+    {"label":"🙅 Nicht verkaufen","ok":{},"reply":"Das {objekt} bleibt in deiner Hand."},
+    {"label":"📖 Um ein Fotoalbum aus den Jahren dort bitten","chance":0.6,"reply":"Du blätterst: erste Schritte, Geburtstage, der schiefe Baum. Du verkaufst zum Marktwert und bekommst einen Schlüssel „für Notfälle“.","ok":{"sellToTenant":1,"effects":{"stats":{"happiness":5}}},"replyFail":"Auf Seite drei ist eine Wand zu sehen, die es nicht mehr gibt.","fail":{"tenantQuality":-3}}
+   ],
    "defaultIndex": 2
   },
   {
@@ -82,7 +97,11 @@
    "weight": 0.8,
    "when": {},
    "text": ["Bei der Ablesung der Heizung siehst du: {mieter} hat eine Wand im {objekt} durchgebrochen. Für eine offene Küche.","{mieter} hat den Altbauboden im {objekt} dunkelgrün lackiert. Ohne zu fragen."],
-   "options": [{"label":"😮 Eigentlich ganz schön","chance":0.5,"ok":{"condition":4,"tenantQuality":5},"fail":{"condition":-6},"reply":"Ehrlich: Es sieht besser aus als vorher.","replyFail":"Bei genauerem Hinsehen ist es gepfuscht."},{"label":"🔨 Rückbau verlangen","ok":{"tenantQuality":-8,"leaveRisk":0.25},"reply":"{mieter} baut zurück, mit spürbar schlechter Laune."}],
+   "options": [
+    {"label":"😮 Eigentlich ganz schön","chance":0.5,"ok":{"condition":4,"tenantQuality":5},"fail":{"condition":-6},"reply":"Ehrlich: Es sieht besser aus als vorher.","replyFail":"Bei genauerem Hinsehen ist es gepfuscht."},
+    {"label":"🔨 Rückbau verlangen","ok":{"tenantQuality":-8,"leaveRisk":0.25},"reply":"{mieter} baut zurück, mit spürbar schlechter Laune."},
+    {"label":"📐 Eine Statikerin mitbringen, ohne zu klingeln","chance":0.55,"reply":"„Hält“, sagt sie, „wundert mich aber.“ Ihr unterschreibt eine Vereinbarung auf der neuen Küchentheke.","ok":{"condition":5,"tenantQuality":3},"replyFail":"Sie sagt nichts, sie geht nur sehr schnell hinaus.","fail":{"condition":-7,"tenantQuality":-2}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -92,10 +111,27 @@
    "weight": 1,
    "when": {"maxCondition":60},
    "text": ["Im {objekt} fällt mitten im Januar die Heizung aus. {mieter} kündigt eine Mietminderung an.","Die alte Heizung im {objekt} macht es nicht mehr lange. {mieter} friert und beschwert sich."],
-   "options": [{"label":"🔥 Neue Heizung einbauen","ok":{"money":-1,"condition":8,"tenantQuality":6},"reply":"Die neue Heizung kostet {betrag}, steigert aber den Wert."},{"label":"🔧 Flicken lassen","chance":0.6,"ok":{"money":-0.2},"fail":{"money":-0.2,"rentLoss":0.2},"reply":"Sie läuft wieder. Fürs Erste.","replyFail":"Nach zwei Wochen ist sie wieder aus. {mieter} mindert die Miete."}],
+   "options": [
+    {"label":"🔥 Neue Heizung einbauen","ok":{"money":-1,"condition":8,"tenantQuality":6},"reply":"Die neue Heizung kostet {betrag}, steigert aber den Wert."},
+    {"label":"🔧 Flicken lassen","chance":0.6,"ok":{"money":-0.2},"fail":{"money":-0.2,"rentLoss":0.2},"reply":"Sie läuft wieder. Fürs Erste.","replyFail":"Nach zwei Wochen ist sie wieder aus. {mieter} mindert die Miete."},
+    {"label":"🧣 Decken, Heizlüfter und eine Entschuldigung bringen","chance":0.65,"reply":"Der Handwerker kommt am dritten Tag. Bis dahin habt ihr bei Kerzenlicht Karten gespielt.","ok":{"money":-0.3,"tenantQuality":8,"condition":2},"replyFail":"Mit vier Heizlüftern fliegt die Sicherung. Im ganzen Haus.","fail":{"money":-0.4,"rentLoss":0.15,"tenantQuality":-4}}
+   ],
    "defaultIndex": 1,
    "amount": 0.5
   },
-  {"id":"vm_dank","emoji":"💐","title":"Post von den Mietern","weight":0.6,"when":{"minQuality":70,"minYears":3},"text":["In deinem Briefkasten liegt eine Karte von {mieter}: „Danke, dass Sie so fair sind.“","{mieter} lädt dich zum Sommerfest im Hof des {objekt} ein."],"options":[{"label":"😊 Freuen","ok":{"effects":{"stats":{"happiness":4}},"tenantQuality":3},"reply":"Manchmal ist Vermieten einfach schön."}],"defaultIndex":0}
+  {
+   "id": "vm_dank",
+   "emoji": "💐",
+   "title": "Post von den Mietern",
+   "weight": 0.6,
+   "when": {"minQuality":70,"minYears":3},
+   "text": ["In deinem Briefkasten liegt eine Karte von {mieter}: „Danke, dass Sie so fair sind.“","{mieter} lädt dich zum Sommerfest im Hof des {objekt} ein."],
+   "options": [
+    {"label":"😊 Freuen","ok":{"effects":{"stats":{"happiness":4}},"tenantQuality":3},"reply":"Manchmal ist Vermieten einfach schön."},
+    {"label":"🍰 Mit selbst gebackenem Kuchen hingehen","chance":0.75,"reply":"Er ist furchtbar. {mieter} isst zwei Stücke und sagt nichts. So sehen gute Leute aus.","ok":{"tenantQuality":6,"effects":{"stats":{"happiness":5}}},"replyFail":"Alle bekommen Bauchweh. Es ist eure erste gemeinsame Erinnerung.","fail":{"tenantQuality":-2,"effects":{"stats":{"happiness":1}}}},
+    {"label":"📮 Eine Karte zurückschreiben","reply":"Sie hängt noch drei Jahre am Kühlschrank von {mieter}.","ok":{"tenantQuality":5,"effects":{"stats":{"happiness":2}}}}
+   ],
+   "defaultIndex": 0
+  }
  ]
 }

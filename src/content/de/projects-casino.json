@@ -65,7 +65,8 @@
    "options": [
     {"label":"🎲 Kein Limit, wir spielen","chance":0.58,"ok":{"money":1,"rep":3},"fail":{"money":-1.3,"rep":2},"reply":"Die Nacht endet im Morgengrauen. Der Gast verliert und lacht dabei. Du gewinnst {betrag}.","replyFail":"Er hat einen Lauf. Am Ende zahlt dein Casino ihm mehr als {betrag} aus. Autsch."},
     {"label":"⚖️ Limit bei der Hälfte","chance":0.58,"ok":{"money":0.5},"fail":{"money":-0.6},"reply":"Er murrt, spielt aber. Ein guter Abend fürs Haus.","replyFail":"Er gewinnt auch mit Limit. Wenigstens war es nur die Hälfte."},
-    {"label":"🙅 Zu riskant, freundlich ablehnen","ok":{"rep":-2},"reply":"Der Gast zieht weiter ins Casino nebenan. Dein Puls bleibt ruhig."}
+    {"label":"🙅 Zu riskant, freundlich ablehnen","ok":{"rep":-2},"reply":"Der Gast zieht weiter ins Casino nebenan. Dein Puls bleibt ruhig."},
+    {"label":"🎣 Ihn stattdessen zum Angeln überreden","chance":0.5,"reply":"Ihr sitzt bis Sonnenaufgang am Hafen. Er hat lange nicht mehr so wenig verloren und lässt ein fürstliches Trinkgeld da.","ok":{"money":0.4,"rep":4},"replyFail":"Er fängt nichts und kauft aus Trotz den Hafen. Gespielt wird nicht mehr.","fail":{"rep":1}}
    ],
    "defaultIndex": 1,
    "amount": 0.8
@@ -79,7 +80,8 @@
    "options": [
     {"label":"🚫 Hausverbot","ok":{"rep":-1},"reply":"Höflich, aber bestimmt wird der Gast hinausbegleitet."},
     {"label":"🃏 Mehr Decks, öfter mischen","ok":{"money":-0.2,"yieldNext":-0.03},"reply":"Gegen Zähler hilft Mischen. Gegen Gäste, die Mischpausen hassen, nicht."},
-    {"label":"💼 Anheuern als Berater","check":{"stat":"smarts","min":55},"ok":{"cheatNext":-0.5,"rep":2},"fail":{"money":-0.4},"reply":"Sie wechselt die Seiten und zeigt deinem Team jeden Trick.","replyFail":"Sie nimmt das Honorar, gibt ein paar Tipps und spielt danach im Casino gegenüber."}
+    {"label":"💼 Anheuern als Berater","check":{"stat":"smarts","min":55},"ok":{"cheatNext":-0.5,"rep":2},"fail":{"money":-0.4},"reply":"Sie wechselt die Seiten und zeigt deinem Team jeden Trick.","replyFail":"Sie nimmt das Honorar, gibt ein paar Tipps und spielt danach im Casino gegenüber."},
+    {"label":"🎓 Eine öffentliche Mathestunde daraus machen","chance":0.55,"reply":"Der Saal hört gebannt zu. Danach zählen alle mit, und zwar falsch. Bester Abend des Jahres.","ok":{"money":0.6,"rep":4},"replyFail":"Der Saal hört gebannt zu. Danach zählen alle mit.","fail":{"money":-0.8,"rep":3}}
    ],
    "defaultIndex": 0,
    "amount": 0.2
@@ -93,7 +95,8 @@
    "options": [
     {"label":"🤝 Einschlagen","chance":0.6,"ok":{"money":1,"effects":{"underworld":8,"heat":6}},"fail":{"money":1,"rep":-10,"effects":{"underworld":6,"investigate":{"crime":"geldwaesche","evidence":40}}},"reply":"Das Geld fließt. Niemand fragt, noch nicht.","replyFail":"Die Finanzaufsicht hatte den Herrn längst im Visier. Jetzt auch dich."},
     {"label":"📞 Die Aufsicht informieren","ok":{"rep":4,"effects":{"underworld":-6}},"reply":"Die Ermittler bedanken sich. In gewissen Kreisen bist du jetzt unbeliebt."},
-    {"label":"🚪 Höflich ablehnen","ok":{},"reply":"„Schade.“ Er lässt seine Visitenkarte trotzdem liegen."}
+    {"label":"🚪 Höflich ablehnen","ok":{},"reply":"„Schade.“ Er lässt seine Visitenkarte trotzdem liegen."},
+    {"label":"🧺 Einen Waschsalon empfehlen, ganz wörtlich","chance":0.6,"reply":"Kurzes Schweigen, dann lautes Lachen. Man lässt dich in Ruhe und schickt zu Weihnachten Weichspüler.","ok":{"rep":2,"effects":{"underworld":1}},"replyFail":"Sie waschen dort wirklich. Der Salon nennt dich als Referenz.","fail":{"rep":-4,"effects":{"heat":4}}}
    ],
    "defaultIndex": 2,
    "amount": 0.5
@@ -107,7 +110,8 @@
    "options": [
     {"label":"🛟 Sperren und Hilfe vermitteln","ok":{"rep":4,"money":-0.1,"effects":{"stats":{"happiness":3}}},"reply":"Ihr sperrt den Gast und gebt ihm die Nummer einer Beratungsstelle. Wochen später kommt eine Dankeskarte."},
     {"label":"💳 Kredit geben","chance":0.4,"ok":{"money":0.3,"rep":-6},"fail":{"money":-0.2,"rep":-14,"effects":{"fame":2}},"reply":"Der Gast verliert auch das. Er geht ohne ein Wort.","replyFail":"Die Geschichte landet in der Zeitung: „Casino trieb Vater in den Ruin.“"},
-    {"label":"🤷 Seine Sache","ok":{"rep":-4},"reply":"Du schaust weg. Die Frau ruft ein paar Wochen später einen Reporter an."}
+    {"label":"🤷 Seine Sache","ok":{"rep":-4},"reply":"Du schaust weg. Die Frau ruft ein paar Wochen später einen Reporter an."},
+    {"label":"🍵 Gemeinsam Tee trinken, bis das Casino schließt","chance":0.65,"reply":"Um vier Uhr früh geht die Person nach Hause, mit einer Telefonnummer für Hilfe und deinem Schal.","ok":{"rep":4,"effects":{"stats":{"happiness":3}}},"replyFail":"Am nächsten Tag steht die Person wieder da. Mit deinem Schal als Einsatz. Du sperrst sie doch.","fail":{"rep":2,"money":-0.1}}
    ],
    "defaultIndex": 0,
    "amount": 0.2
@@ -121,7 +125,8 @@
    "options": [
     {"label":"🚔 Anzeige erstatten","ok":{"money":0.3,"rep":1},"reply":"Beide werden verurteilt, ein Teil des Geldes kommt zurück."},
     {"label":"🤫 Leise kündigen","ok":{"money":-0.2},"reply":"Kein Skandal, aber das Geld ist weg."},
-    {"label":"🎣 Laufen lassen und die Hintermänner finden","check":{"stat":"smarts","min":60},"ok":{"money":0.8,"rep":3,"cheatNext":-0.4},"fail":{"money":-0.8},"reply":"Ihr lasst sie noch zwei Wochen gewähren und hebt dann eine ganze Bande aus.","replyFail":"Die Bande merkt etwas und verschwindet mit einem letzten großen Gewinn."}
+    {"label":"🎣 Laufen lassen und die Hintermänner finden","check":{"stat":"smarts","min":60},"ok":{"money":0.8,"rep":3,"cheatNext":-0.4},"fail":{"money":-0.8},"reply":"Ihr lasst sie noch zwei Wochen gewähren und hebt dann eine ganze Bande aus.","replyFail":"Die Bande merkt etwas und verschwindet mit einem letzten großen Gewinn."},
+    {"label":"🪞 Heimlich einen Spiegel hinter ihn hängen","chance":0.6,"reply":"Er sieht sich beim Betrügen zu und kündigt aus Scham. Den Rest zahlt er in Raten zurück.","ok":{"money":0.4,"rep":1},"replyFail":"Im Spiegel sehen jetzt auch alle Gäste die Karten.","fail":{"money":-0.6,"rep":-2}}
    ],
    "defaultIndex": 1,
    "amount": 0.3
@@ -135,7 +140,8 @@
    "options": [
     {"label":"🛡️ Sicherheit sofort hochfahren","ok":{"money":-0.4,"setSecurity":"festung"},"reply":"Neue Kameras, neue Wachleute. Der Samstag bleibt ruhig."},
     {"label":"👮 Mit der Polizei eine Falle stellen","chance":0.7,"ok":{"rep":5,"effects":{"fame":2}},"fail":{"money":-1.5,"rep":-5,"effects":{"stats":{"happiness":-6}}},"reply":"Zugriff um 2:13 Uhr. Die Bande sitzt, dein Casino ist in den Nachrichten.","replyFail":"Die Bande kommt früher als gedacht. Sie entkommt mit der Kasse."},
-    {"label":"🤞 Wird schon nichts passieren","chance":0.5,"ok":{},"fail":{"money":-2,"rep":-8},"reply":"Nichts passiert. War wohl ein Gerücht.","replyFail":"Doch passiert. Die Kasse ist leer, das Personal unter Schock."}
+    {"label":"🤞 Wird schon nichts passieren","chance":0.5,"ok":{},"fail":{"money":-2,"rep":-8},"reply":"Nichts passiert. War wohl ein Gerücht.","replyFail":"Doch passiert. Die Kasse ist leer, das Personal unter Schock."},
+    {"label":"🧀 Die Kasse mit Käse füllen und warten","chance":0.5,"reply":"Sie erbeuten 80 Kilo Gouda. Die Polizei folgt dem Geruch.","ok":{"rep":5,"money":-0.2,"effects":{"fame":3}},"replyFail":"Sie nehmen den Käse. Und danach das Geld aus dem Kühlraum.","fail":{"money":-1.6,"rep":-3}}
    ],
    "defaultIndex": 0,
    "amount": 0.4
@@ -149,7 +155,8 @@
    "options": [
     {"label":"📂 Alles offenlegen","ok":{"audit":1},"reply":"Die Prüfer gehen jeden Ordner durch."},
     {"label":"⚖️ Mit Anwältin","adv":"anwalt","ok":{"audit":0.5,"money":-0.1},"reply":"Deine Anwältin kennt jede Vorschrift. Die Prüfung läuft glatt."},
-    {"label":"💶 Einen Prüfer „einladen“","chance":0.45,"ok":{"audit":0,"money":-0.3},"fail":{"audit":2,"effects":{"investigate":{"crime":"bestechung","evidence":45}}},"reply":"Ein Wochenende im Hotel, ein freundlicher Bericht.","replyFail":"Der Prüfer zeigt dich an. Bestechungsversuch."}
+    {"label":"💶 Einen Prüfer „einladen“","chance":0.45,"ok":{"audit":0,"money":-0.3},"fail":{"audit":2,"effects":{"investigate":{"crime":"bestechung","evidence":45}}},"reply":"Ein Wochenende im Hotel, ein freundlicher Bericht.","replyFail":"Der Prüfer zeigt dich an. Bestechungsversuch."},
+    {"label":"🎰 Die Prüfer eine Runde spielen lassen, mit Spielgeld","chance":0.55,"reply":"Sie verlieren alles und loben die korrekten Quoten.","ok":{"audit":0.7,"rep":2},"replyFail":"Einer gewinnt den Jackpot und will ihn ausgezahlt haben.","fail":{"audit":1.5,"money":-0.3}}
    ],
    "defaultIndex": 0,
    "amount": 0.4
@@ -164,7 +171,8 @@
    "options": [
     {"label":"🏃 Alles abbauen und verschwinden","chance":0.6,"ok":{"close":1,"effects":{"heat":-5}},"fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":55}}},"reply":"Bis die Polizei reinkommt, ist das Hinterzimmer ein Lager voller Getränkekisten.","replyFail":"Ihr seid zu langsam. Die Tische werden beschlagnahmt, gegen dich wird ermittelt."},
     {"label":"💶 Den Revierleiter schmieren","chance":0.45,"ok":{"money":-1,"effects":{"underworld":4}},"fail":{"close":1,"effects":{"investigate":{"crime":"bestechung","evidence":50}}},"reply":"Ein Umschlag wechselt den Besitzer. Die Streife fährt woanders Streife.","replyFail":"Der Revierleiter ist nicht käuflich. Jetzt ermittelt er doppelt."},
-    {"label":"🤐 Nichts sagen, Anwalt anrufen","adv":"anwalt","ok":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":30}}},"reply":"Der Laden ist dicht, aber dein Anwalt hält die Beweislage dünn."}
+    {"label":"🤐 Nichts sagen, Anwalt anrufen","adv":"anwalt","ok":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":30}}},"reply":"Der Laden ist dicht, aber dein Anwalt hält die Beweislage dünn."},
+    {"label":"🧶 In drei Minuten einen Strickkreis daraus machen","chance":0.4,"reply":"Zwölf harte Kerle stricken. Der Beamte bekommt Topflappen und geht.","ok":{"money":-0.2,"rep":2},"replyFail":"Unter der Wolle klackern die Chips.","fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":45}}}}
    ],
    "defaultIndex": 0,
    "amount": 0.5
@@ -178,7 +186,8 @@
    "options": [
     {"label":"🌟 Buchen","chance":0.65,"ok":{"money":0.6,"trafficNext":0.1,"rep":3,"effects":{"fame":2}},"fail":{"money":-1,"rep":1},"reply":"Ausverkauft. Die Spieltische sind voll bis zum Morgen.","replyFail":"Die Show ist schön, aber halb leer. Die Gage frisst den Abend."},
     {"label":"🤝 Gage teilen, Eintritt teilen","check":{"stat":"smarts","min":50},"ok":{"money":0.3,"trafficNext":0.05},"fail":{"money":-0.2},"reply":"Ein fairer Deal, ein guter Abend.","replyFail":"Der Agent lacht dich aus. Ihr verhandelt zu lange, die Tour ist weg."},
-    {"label":"🙅 Kein Interesse","ok":{},"reply":"Dein Casino braucht keinen Star. Glaubst du."}
+    {"label":"🙅 Kein Interesse","ok":{},"reply":"Dein Casino braucht keinen Star. Glaubst du."},
+    {"label":"🎤 Eine offene Bühne für die Putzkolonne machen","chance":0.55,"reply":"Frau Özdemir von der Nachtschicht singt Arien. Niemand spielt mehr, alle bestellen Sekt.","ok":{"money":0.3,"trafficNext":0.06,"rep":4},"replyFail":"Der Hausmeister zaubert. Der Tisch ist weg und kommt nicht wieder.","fail":{"money":-0.2,"rep":1}}
    ],
    "defaultIndex": 2,
    "amount": 0.3
@@ -192,7 +201,8 @@
    "options": [
     {"label":"🎉 Auszahlen und feiern","ok":{"money":-1,"rep":6,"trafficNext":0.08,"effects":{"fame":2}},"reply":"Ihr überreicht einen Riesenscheck. Das Foto hängt bald in jeder Lokalzeitung."},
     {"label":"⚖️ Defekt prüfen lassen","check":{"stat":"smarts","min":50},"ok":{"money":-0.2,"rep":-2},"fail":{"money":-1.3,"rep":-8},"reply":"Der Gutachter bestätigt den Defekt. Ihr zahlt eine kleine Entschädigung.","replyFail":"Das Gericht entscheidet für die Gewinnerin, mit Zinsen. Und die Presse liebt die Geschichte."},
-    {"label":"🙅 Verweigern","ok":{"rep":-12},"reply":"„Casino betrügt Rentnerin“: Die Schlagzeile hält sich wochenlang."}
+    {"label":"🙅 Verweigern","ok":{"rep":-12},"reply":"„Casino betrügt Rentnerin“: Die Schlagzeile hält sich wochenlang."},
+    {"label":"🤝 Alles erklären und eine lebenslange Suite anbieten","check":{"stat":"looks","min":50},"reply":"Sie nimmt an und frühstückt seitdem jeden Tag bei dir. Sie ist die beste Werbung, die du je hattest.","ok":{"money":-0.4,"rep":5,"trafficNext":0.05},"replyFail":"Sie nimmt die Suite. Und das Geld.","fail":{"money":-1.2,"rep":1}}
    ],
    "defaultIndex": 0,
    "amount": 0.15
@@ -203,7 +213,12 @@
    "title": "Besuch aus der Unterwelt",
    "when": {"maxSize":1},
    "text": ["Zwei Männer erklären dir, dass „in dieser Gegend schnell mal etwas kaputtgeht“. Ihr Angebot: Schutz für {betrag} im Jahr.","Ein höflicher Herr bietet „Versicherung gegen Unfälle“ an. Die Prämie: {betrag}."],
-   "options": [{"label":"💶 Zahlen","ok":{"money":-1,"effects":{"underworld":3}},"reply":"Ab jetzt passiert nichts. Und du zahlst, Jahr für Jahr."},{"label":"👮 Zur Polizei","chance":0.6,"ok":{"rep":3},"fail":{"money":-1.5,"rep":-3},"reply":"Die Polizei nimmt die Männer fest. Ruhe.","replyFail":"Eine Woche später brennt der Hinterhof. Zufall, natürlich."},{"label":"🛡️ Eigene Sicherheitsleute","ok":{"money":-0.5,"setSecurity":"festung"},"reply":"Du rüstest auf. Die Männer kommen nicht wieder."}],
+   "options": [
+    {"label":"💶 Zahlen","ok":{"money":-1,"effects":{"underworld":3}},"reply":"Ab jetzt passiert nichts. Und du zahlst, Jahr für Jahr."},
+    {"label":"👮 Zur Polizei","chance":0.6,"ok":{"rep":3},"fail":{"money":-1.5,"rep":-3},"reply":"Die Polizei nimmt die Männer fest. Ruhe.","replyFail":"Eine Woche später brennt der Hinterhof. Zufall, natürlich."},
+    {"label":"🛡️ Eigene Sicherheitsleute","ok":{"money":-0.5,"setSecurity":"festung"},"reply":"Du rüstest auf. Die Männer kommen nicht wieder."},
+    {"label":"🃏 Um die Prämie Karten spielen","check":{"stat":"smarts","min":55},"reply":"Nach drei Stunden schulden sie dir Schutz, zwei Mäntel und ein Auto.","ok":{"money":0.6,"rep":1,"effects":{"underworld":2}},"replyFail":"Jetzt ist es das Doppelte.","fail":{"money":-2,"effects":{"underworld":3}}}
+   ],
    "defaultIndex": 0,
    "amount": 0.15
   }

@@ -347,7 +347,8 @@
     {"label":"🙈 Abtauchen, bis es vorbei ist","ok":{"image":-6,"followersPct":-6,"engagement":-8,"happiness":-4,"scandal":true},"reply":"Drei Wochen offline. Dann interessiert sich niemand mehr dafür."},
     {"label":"⚔️ Zurückschießen","chance":0.35,"ok":{"followersPct":12,"image":-4,"fame":3,"scandal":true},"fail":{"image":-15,"followersPct":-12,"endDeal":"one","happiness":-6,"scandal":true},"reply":"Deine Fans stellen sich hinter dich. Die Gegenseite gibt auf.","replyFail":"Es eskaliert. Ein Sponsor zieht sich zurück."},
     {"label":"😂 Mit Humor nehmen","check":{"stat":"happiness","min":60},"ok":{"followersPct":8,"image":2,"scandal":true},"fail":{"image":-8,"followersPct":-5,"scandal":true},"reply":"Dein selbstironisches Video dreht die Stimmung komplett.","replyFail":"Der Witz kommt als Verhöhnung an."},
-    {"label":"📣 PR-Beratung übernimmt","adv":"pr","chance":0.55,"ok":{"image":-1,"scandal":true},"fail":{"image":-5,"followersPct":-3,"scandal":true},"reply":"Ein klares Statement zur richtigen Zeit. Die Sache verpufft.","replyFail":"Auch die Profis können das nicht mehr ganz retten."}
+    {"label":"📣 PR-Beratung übernimmt","adv":"pr","chance":0.55,"ok":{"image":-1,"scandal":true},"fail":{"image":-5,"followersPct":-3,"scandal":true},"reply":"Ein klares Statement zur richtigen Zeit. Die Sache verpufft.","replyFail":"Auch die Profis können das nicht mehr ganz retten."},
+    {"label":"🫖 Live gehen und jeden Kommentar bei Tee vorlesen","chance":0.45,"reply":"Nach drei Stunden schreiben die Leute nur noch, damit du ihre Namen aussprichst.","ok":{"followersPct":7,"image":2,"engagement":4,"scandal":true},"replyFail":"Bei Kommentar 4.000 weinst du in den Tee.","fail":{"image":-5,"followersPct":-3,"happiness":-5,"scandal":true}}
    ],
    "defaultIndex": 1
   },
@@ -361,7 +362,8 @@
    "options": [
     {"label":"🙏 „Ich habe mich verändert.“","check":{"stat":"smarts","min":50},"ok":{"image":-2,"scandal":true},"fail":{"image":-8,"followersPct":-5,"scandal":true},"reply":"Die meisten glauben dir. Jeder hat mal Unsinn geschrieben.","replyFail":"„Klingt auswendig gelernt“, schreiben die Leute."},
     {"label":"🗑️ Alles Alte löschen","ok":{"image":-5,"followersPct":-3,"scandal":true},"reply":"Gelöscht. Die Screenshots bleiben trotzdem."},
-    {"label":"😂 Mit einem Video über dein früheres Ich kontern","check":{"stat":"happiness","min":55},"ok":{"followersPct":10,"image":3},"fail":{"image":-6,"scandal":true},"reply":"„Teenie-Ich gegen heutiges Ich“ wird ein Hit.","replyFail":"Zu früh für Witze, finden die Leute."}
+    {"label":"😂 Mit einem Video über dein früheres Ich kontern","check":{"stat":"happiness","min":55},"ok":{"followersPct":10,"image":3},"fail":{"image":-6,"scandal":true},"reply":"„Teenie-Ich gegen heutiges Ich“ wird ein Hit.","replyFail":"Zu früh für Witze, finden die Leute."},
+    {"label":"📬 Deinem früheren Ich öffentlich antworten","chance":0.55,"reply":"„Lieber Kevin-Fan mit Zahnspange …“ Es wird der ehrlichste Text des Jahres.","ok":{"image":4,"followersPct":5},"replyFail":"Dein früheres Ich hatte leider noch mehr Posts.","fail":{"image":-6,"followersPct":-3,"scandal":true}}
    ],
    "defaultIndex": 1
   },
@@ -375,7 +377,8 @@
    "options": [
     {"label":"🙋 Zugeben und aufräumen","ok":{"fakeClear":true,"image":-6,"engagement":6,"scandal":true},"reply":"Ehrlich währt am längsten. Ein paar Fans rechnen es dir sogar an."},
     {"label":"🤥 Alles abstreiten","chance":0.3,"ok":{"image":-1},"fail":{"fakeClear":true,"image":-16,"endDeal":"all","scandal":true},"reply":"Die Geschichte verläuft im Sand. Glück gehabt.","replyFail":"Die Beweise sind erdrückend. Alle Sponsoren springen ab."},
-    {"label":"📣 PR-Beratung übernimmt","adv":"pr","chance":0.5,"ok":{"fakeClear":true,"image":-2},"fail":{"fakeClear":true,"image":-9,"endDeal":"one","scandal":true},"reply":"„Ein Fehler meines alten Managements.“ Die Geschichte ist erzählt.","replyFail":"Die Ausrede glaubt niemand."}
+    {"label":"📣 PR-Beratung übernimmt","adv":"pr","chance":0.5,"ok":{"fakeClear":true,"image":-2},"fail":{"fakeClear":true,"image":-9,"endDeal":"one","scandal":true},"reply":"„Ein Fehler meines alten Managements.“ Die Geschichte ist erzählt.","replyFail":"Die Ausrede glaubt niemand."},
+    {"label":"🤖 Eine Willkommensfeier für die Bots geben","chance":0.5,"reply":"„Endlich kennen wir uns.“ Das Netz lacht, die Bots schweigen, dann löschst du sie einzeln, mit Namen.","ok":{"fakeClear":true,"image":-3,"engagement":8},"replyFail":"Nur die Bots finden es lustig.","fail":{"fakeClear":true,"image":-10,"scandal":true}}
    ],
    "defaultIndex": 1
   },
@@ -386,7 +389,12 @@
    "weight": 2.5,
    "when": {"dubiousDeal":true},
    "text": ["Verbraucherschützer warnen vor {marke}. Und du hast Werbung dafür gemacht.","Ein Fernsehbeitrag über {marke} zeigt dein Gesicht. Die Kommentare fragen, wie viel du bekommen hast."],
-   "options": [{"label":"✂️ Vertrag sofort kündigen","ok":{"endDeal":"dubious","image":-2},"reply":"Ein klarer Schnitt. Die meisten verzeihen es dir."},{"label":"💰 Weitermachen, die Gage stimmt","ok":{"money":1,"image":-10,"scandal":true},"reply":"Das Geld fließt. Dein Ruf leidet."},{"label":"💚 Kündigen und die Gage spenden","ok":{"endDeal":"dubious","money":-1,"image":5},"reply":"Du spendest {betrag}. Die Leute sind beeindruckt."}],
+   "options": [
+    {"label":"✂️ Vertrag sofort kündigen","ok":{"endDeal":"dubious","image":-2},"reply":"Ein klarer Schnitt. Die meisten verzeihen es dir."},
+    {"label":"💰 Weitermachen, die Gage stimmt","ok":{"money":1,"image":-10,"scandal":true},"reply":"Das Geld fließt. Dein Ruf leidet."},
+    {"label":"💚 Kündigen und die Gage spenden","ok":{"endDeal":"dubious","money":-1,"image":5},"reply":"Du spendest {betrag}. Die Leute sind beeindruckt."},
+    {"label":"🧪 Das Produkt live selbst testen","chance":0.4,"reply":"Es ist schlecht, und du sagst es genau so. {marke} ist beleidigt, dein Publikum nicht.","ok":{"endDeal":"dubious","image":4},"replyFail":"Es wirkt. Auf deine Augenbrauen.","fail":{"endDeal":"dubious","image":-5,"health":-2}}
+   ],
    "amount": {"min":1500},
    "defaultIndex": 0
   },
@@ -400,7 +408,8 @@
    "options": [
     {"label":"😎 Selbstbewusst selbst posten","check":{"stat":"looks","min":55},"ok":{"followersPct":5,"image":3,"happiness":2},"fail":{"happiness":-6,"image":-2},"reply":"Du bist schneller als die Zeitung. Dein Post bekommt mehr Likes als ihr Artikel.","replyFail":"Die Kommentare sind gemein. Das tut weh."},
     {"label":"⚖️ Anwalt gegen das Blatt","adv":"anwalt","chance":0.5,"ok":{"money":1,"happiness":3},"fail":{"money":-0.3,"happiness":-2},"reply":"Das Blatt zahlt {betrag} Schadensersatz.","replyFail":"Das Gericht sieht „öffentliches Interesse“. Die Kosten bleiben an dir hängen."},
-    {"label":"🤷 Ignorieren","ok":{"happiness":-3},"reply":"Nach einer Woche erscheint das nächste Promi-Foto, und deins ist vergessen."}
+    {"label":"🤷 Ignorieren","ok":{"happiness":-3},"reply":"Nach einer Woche erscheint das nächste Promi-Foto, und deins ist vergessen."},
+    {"label":"🩴 Dem Fotografen Sonnencreme anbieten","chance":0.6,"reply":"Er bekommt sofort ein schlechtes Gewissen und löscht die schlimmsten drei.","ok":{"happiness":3,"image":3},"replyFail":"Das Bild mit der Sonnencreme ist das schlimmste.","fail":{"happiness":-4,"image":-1}}
    ],
    "amount": {"min":4000},
    "defaultIndex": 2
@@ -412,7 +421,12 @@
    "weight": 1.4,
    "when": {"minFame":45,"partner":true},
    "text": ["Paparazzi fotografieren dich und {partner} beim Abendessen. Die Klatschpresse rätselt.","„Neue Liebe?“ steht über einem verwackelten Foto von dir und {partner}."],
-   "options": [{"label":"💑 Beziehung offiziell machen","ok":{"followersPct":6,"bond":8,"fame":2},"reply":"Ein gemeinsames Foto, ein Herz. Die Leute sind entzückt, {partner} auch."},{"label":"🙅 „Nur gute Freunde“","ok":{"bond":-12,"image":-1},"reply":"{partner} liest das in der Zeitung. Das Abendessen danach ist still."},{"label":"🤐 Kein Kommentar","ok":{"happiness":-2,"bond":2},"reply":"Die Spekulationen gehen weiter. {partner} findet das irgendwie romantisch."}],
+   "options": [
+    {"label":"💑 Beziehung offiziell machen","ok":{"followersPct":6,"bond":8,"fame":2},"reply":"Ein gemeinsames Foto, ein Herz. Die Leute sind entzückt, {partner} auch."},
+    {"label":"🙅 „Nur gute Freunde“","ok":{"bond":-12,"image":-1},"reply":"{partner} liest das in der Zeitung. Das Abendessen danach ist still."},
+    {"label":"🤐 Kein Kommentar","ok":{"happiness":-2,"bond":2},"reply":"Die Spekulationen gehen weiter. {partner} findet das irgendwie romantisch."},
+    {"label":"🥸 Beide mit falschem Bart weiteressen","chance":0.55,"reply":"Am nächsten Tag steht {partner} mit Bart auf dem Titel. Ihr rahmt ihn gemeinsam ein.","ok":{"followersPct":5,"bond":6,"fame":2},"replyFail":"Der Kleber hält. Vier Tage.","fail":{"bond":-3,"happiness":-2}}
+   ],
    "defaultIndex": 2
   },
   {
@@ -425,7 +439,8 @@
    "options": [
     {"label":"👊 Die Kamera wegschlagen","chance":0.45,"ok":{"happiness":3,"image":-3},"fail":{"image":-12,"money":-1,"scandal":true},"reply":"Er zieht ab. Niemand hat es gesehen.","replyFail":"Ein anderer Fotograf hat alles im Bild. Du zahlst {betrag} Schmerzensgeld, und die Bilder sind überall."},
     {"label":"👮 Ruhig bleiben, Polizei rufen","ok":{"happiness":-2},"reply":"Die Polizei spricht ein Annäherungsverbot aus. Für eine Weile ist Ruhe."},
-    {"label":"🕶️ Sicherheitsdienst engagieren","ok":{"security":1,"happiness":2},"reply":"Ab jetzt begleitet dich ein Bodyguard. Die Fotografen halten Abstand."}
+    {"label":"🕶️ Sicherheitsdienst engagieren","ok":{"security":1,"happiness":2},"reply":"Ab jetzt begleitet dich ein Bodyguard. Die Fotografen halten Abstand."},
+    {"label":"🥐 Ihm ein Brötchen mitbringen","chance":0.6,"reply":"Er wohnt seit Tagen im Auto. Ab jetzt ruft er vorher an.","ok":{"happiness":3,"image":4},"replyFail":"Er fotografiert das Brötchen. „DIÄT AM ENDE?“","fail":{"happiness":-3,"image":-1}}
    ],
    "amount": {"min":3000},
    "defaultIndex": 1
@@ -440,7 +455,8 @@
    "options": [
     {"label":"🕶️ Bodyguard engagieren","ok":{"security":1},"reply":"Ab jetzt ist immer jemand an deiner Seite. Du schläfst wieder ruhiger."},
     {"label":"👮 Zur Polizei","chance":0.65,"ok":{"happiness":-2},"fail":{"health":-8,"happiness":-10},"reply":"Die Person wird gefunden und bekommt ein Kontaktverbot.","replyFail":"Die Polizei kann nichts tun. Eines Abends steht die Person vor dir. Es geht glimpflich aus, aber der Schreck sitzt."},
-    {"label":"🏨 Eine Weile ins Hotel","ok":{"money":-1,"happiness":-3},"reply":"Ein paar Wochen Hotel für {betrag}. Danach scheint die Sache vorbei."}
+    {"label":"🏨 Eine Weile ins Hotel","ok":{"money":-1,"happiness":-3},"reply":"Ein paar Wochen Hotel für {betrag}. Danach scheint die Sache vorbei."},
+    {"label":"🐕 Drei sehr große Hunde adoptieren","chance":0.65,"reply":"Danach kommen keine Briefe mehr, nur noch Haare auf dem Sofa.","ok":{"happiness":4},"replyFail":"Sie mögen ihn. Sie mögen alle.","fail":{"happiness":-7,"health":-3}}
    ],
    "amount": {"min":4000},
    "defaultIndex": 1
@@ -456,7 +472,8 @@
     {"label":"🧠 Zusagen und gut vorbereiten","check":{"stat":"smarts","min":50},"ok":{"fame":4,"followersPct":10,"image":4},"fail":{"followersPct":3,"image":-6},"reply":"Klug, witzig, sympathisch. Am nächsten Tag zitieren dich alle.","replyFail":"Bei der dritten Frage fällt dir nichts mehr ein. Der Clip davon geht um."},
     {"label":"😂 Zusagen und frei Schnauze","check":{"stat":"happiness","min":55},"ok":{"fame":3,"followersPct":12,"image":1},"fail":{"followersPct":4,"image":-5},"reply":"Das Publikum lacht Tränen. Du bist der Star des Abends.","replyFail":"Ein Witz geht daneben. Das ganze Studio ist still."},
     {"label":"📣 Mit PR-Beratung vorbereiten","adv":"pr","chance":0.6,"ok":{"fame":4,"followersPct":10,"image":6},"fail":{"followersPct":4},"reply":"Jede Antwort sitzt. Ein Auftritt wie aus dem Lehrbuch.","replyFail":"Solide, aber ein bisschen glatt."},
-    {"label":"🙅 Absagen","ok":{},"reply":"Lieber nicht. Die Sendung lädt jemand anderen ein."}
+    {"label":"🙅 Absagen","ok":{},"reply":"Lieber nicht. Die Sendung lädt jemand anderen ein."},
+    {"label":"🧣 Zusagen, aber beim Reden stricken","chance":0.5,"reply":"Auf jede fiese Frage folgt eine Masche. Am Ende bekommt die Moderatorin einen Schal und hat Tränen in den Augen.","ok":{"fame":3,"followersPct":10,"image":6},"replyFail":"Du verstrickst dich. Wörtlich.","fail":{"followersPct":4,"image":-3}}
    ],
    "defaultIndex": 3
   },
@@ -470,7 +487,8 @@
    "options": [
     {"label":"🏝️ Zusagen","chance":0.5,"ok":{"money":1,"followersPct":20,"fame":6,"image":3,"happiness":-2},"fail":{"money":1,"followersPct":10,"fame":4,"image":-10,"happiness":-8},"reply":"Du wirst Publikumsliebling. Das ganze Land hat mit dir mitgefiebert.","replyFail":"Der Schnitt macht dich zur Zicke der Staffel. Das Geld ist trotzdem da."},
     {"label":"💰 Mehr Geld verlangen","chance":0.4,"ok":{"money":1.6,"followersPct":18,"fame":5,"happiness":-3},"fail":{},"reply":"Sie zahlen mehr. Und du machst eine gute Figur.","replyFail":"Sie nehmen lieber jemand Günstigeren."},
-    {"label":"🙅 Absagen","ok":{"image":1},"reply":"Deine Würde bleibt zu Hause. Die Gage auch."}
+    {"label":"🙅 Absagen","ok":{"image":1},"reply":"Deine Würde bleibt zu Hause. Die Gage auch."},
+    {"label":"🐚 Nur zusagen, wenn du kochen darfst","chance":0.55,"reply":"Wer den Topf hat, hat die Macht. Du verlässt die Insel mit acht Freunden und einem Rezeptbuch.","ok":{"money":0.9,"followersPct":14,"fame":4,"image":6},"replyFail":"Alle bekommen Bauchschmerzen. Die Sendezeit ist hervorragend.","fail":{"money":0.9,"followersPct":9,"fame":3,"image":-5,"health":-2}}
    ],
    "amount": {"min":8000},
    "defaultIndex": 2
@@ -482,7 +500,12 @@
    "weight": 0.9,
    "when": {"minFame":50,"minAge":25},
    "text": ["Ein Verlag will deine Lebensgeschichte. Vorschuss: {betrag}.","„Ihre Geschichte muss erzählt werden!“ Der Verlag bietet {betrag} Vorschuss für deine Biografie."],
-   "options": [{"label":"✍️ Selbst schreiben","check":{"stat":"smarts","min":60},"ok":{"money":1.5,"image":5,"fame":2},"fail":{"money":0.6,"image":-2},"reply":"Ein Bestseller! Die Kritik lobt die Ehrlichkeit.","replyFail":"Das Buch erscheint, liegt aber bald im Grabbeltisch."},{"label":"👻 Mit Ghostwriter","ok":{"money":0.8,"image":1},"reply":"Ein ordentliches Buch. Du hast es sogar gelesen."},{"label":"🙅 Ablehnen","ok":{},"reply":"Manches bleibt besser privat."}],
+   "options": [
+    {"label":"✍️ Selbst schreiben","check":{"stat":"smarts","min":60},"ok":{"money":1.5,"image":5,"fame":2},"fail":{"money":0.6,"image":-2},"reply":"Ein Bestseller! Die Kritik lobt die Ehrlichkeit.","replyFail":"Das Buch erscheint, liegt aber bald im Grabbeltisch."},
+    {"label":"👻 Mit Ghostwriter","ok":{"money":0.8,"image":1},"reply":"Ein ordentliches Buch. Du hast es sogar gelesen."},
+    {"label":"🙅 Ablehnen","ok":{},"reply":"Manches bleibt besser privat."},
+    {"label":"🖍️ Als Bilderbuch zeichnen","chance":0.45,"reply":"Zwölf Seiten, alles drin. Eltern lesen es abends vor und weinen mehr als die Kinder.","ok":{"money":1.3,"image":7,"fame":2},"replyFail":"Man erkennt dich nur an der Nase. Der Verlag auch nicht immer.","fail":{"money":0.4,"image":-1}}
+   ],
    "amount": {"min":5000},
    "defaultIndex": 2
   },
@@ -493,7 +516,12 @@
    "weight": 1.1,
    "when": {"minFame":30,"minAge":16},
    "text": ["Deine Community will Merch. Ein Hersteller bietet eine Kollektion an, du müsstest {betrag} vorstrecken.","Hoodies mit deinem Spruch? Die Druckerei braucht {betrag} Vorkasse."],
-   "options": [{"label":"👕 Große Kollektion","chance":0.55,"ok":{"money":2.2,"engagement":5},"fail":{"money":-1,"image":-2},"reply":"Ausverkauft in zwei Stunden! Es bleibt ein schöner Gewinn.","replyFail":"Kartons voller Hoodies im Keller. Das Geld ist weg."},{"label":"📝 Nur auf Vorbestellung","ok":{"money":0.5,"engagement":2},"reply":"Kein Risiko, kleiner Gewinn. Die Fans freuen sich."},{"label":"🙅 Kein Merch","ok":{},"reply":"Vielleicht später."}],
+   "options": [
+    {"label":"👕 Große Kollektion","chance":0.55,"ok":{"money":2.2,"engagement":5},"fail":{"money":-1,"image":-2},"reply":"Ausverkauft in zwei Stunden! Es bleibt ein schöner Gewinn.","replyFail":"Kartons voller Hoodies im Keller. Das Geld ist weg."},
+    {"label":"📝 Nur auf Vorbestellung","ok":{"money":0.5,"engagement":2},"reply":"Kein Risiko, kleiner Gewinn. Die Fans freuen sich."},
+    {"label":"🙅 Kein Merch","ok":{},"reply":"Vielleicht später."},
+    {"label":"🧦 Nur eine einzige Socke verkaufen","chance":0.5,"reply":"„Die andere hat jemand anderes.“ Fans suchen weltweit nach ihrem Gegenstück. Zwei haben geheiratet.","ok":{"money":1.4,"engagement":8},"replyFail":"Alle wollen die linke.","fail":{"money":-0.5,"engagement":2}}
+   ],
    "amount": {"min":2000},
    "defaultIndex": 2
   },
@@ -507,7 +535,8 @@
    "options": [
     {"label":"✨ Hingehen und hoffen","chance":0.35,"ok":{"award":true,"fame":6,"happiness":8,"followersPct":8},"fail":{"happiness":-2,"followersPct":2},"reply":"Dein Name wird genannt! Du stolperst fast auf dem Weg zur Bühne.","replyFail":"Jemand anderes gewinnt. Du klatschst tapfer."},
     {"label":"📝 Mit vorbereiteter Rede","check":{"stat":"smarts","min":55},"ok":{"award":true,"fame":5,"image":4,"happiness":6},"fail":{"followersPct":4,"image":-3},"reply":"Du gewinnst, und deine Rede rührt den ganzen Saal.","replyFail":"Du gewinnst nicht, liest aber trotzdem aus Versehen die Rede vor."},
-    {"label":"🛋️ Nicht hingehen","ok":{},"reply":"Gewonnen hat jemand, der da war."}
+    {"label":"🛋️ Nicht hingehen","ok":{},"reply":"Gewonnen hat jemand, der da war."},
+    {"label":"🎁 Den Preis mitbringen, den du dir selbst gebastelt hast","chance":0.5,"reply":"Du gewinnst nicht, aber dein Pappmaché-Pokal geht am nächsten Tag durch alle Zeitungen.","ok":{"fame":4,"image":5,"happiness":4},"replyFail":"Beim Klatschen fällt er auseinander. Du auch, ein bisschen.","fail":{"happiness":-3,"followersPct":3}}
    ],
    "defaultIndex": 2
   },
@@ -518,7 +547,12 @@
    "weight": 1.3,
    "when": {"minFame":25},
    "text": ["Fans wollen dich auf einer Convention treffen. Hunderte haben sich schon angemeldet.","Ein Meet & Greet in deiner Heimatstadt. Die Schlange reicht bis zum Bahnhof."],
-   "options": [{"label":"🤗 Hingehen, für alle Zeit nehmen","ok":{"happiness":5,"engagement":8,"health":-1},"reply":"Sechs Stunden Selfies und Umarmungen. Du gehst glücklich nach Hause."},{"label":"🎫 VIP-Tickets verkaufen","ok":{"money":1,"engagement":-6,"image":-2},"reply":"{betrag} Einnahmen. Ein paar Fans finden die Preise frech."},{"label":"🙅 Absagen","ok":{"engagement":-3},"reply":"Die Fans sind enttäuscht, aber verständnisvoll."}],
+   "options": [
+    {"label":"🤗 Hingehen, für alle Zeit nehmen","ok":{"happiness":5,"engagement":8,"health":-1},"reply":"Sechs Stunden Selfies und Umarmungen. Du gehst glücklich nach Hause."},
+    {"label":"🎫 VIP-Tickets verkaufen","ok":{"money":1,"engagement":-6,"image":-2},"reply":"{betrag} Einnahmen. Ein paar Fans finden die Preise frech."},
+    {"label":"🙅 Absagen","ok":{"engagement":-3},"reply":"Die Fans sind enttäuscht, aber verständnisvoll."},
+    {"label":"🪑 Dich selbst hinten in die Schlange stellen","chance":0.6,"reply":"Du plauderst dich drei Stunden lang nach vorne. Vorne ist dann niemand mehr übrig, den du nicht kennst.","ok":{"happiness":7,"engagement":9,"image":2},"replyFail":"Jemand sagt dir, du siehst dir gar nicht ähnlich.","fail":{"happiness":-2,"engagement":4}}
+   ],
    "amount": {"min":1000},
    "defaultIndex": 2
   },
@@ -529,7 +563,12 @@
    "weight": 0.8,
    "when": {"minFame":55,"minAge":20},
    "text": ["Ein Investor will mit dir eine eigene Marke gründen. Du gibst dein Gesicht, er das Geld. Geschätzter Gewinn: {betrag}.","Eine eigene Pflegeserie unter deinem Namen? Ein Konzern bietet eine Gewinnbeteiligung."],
-   "options": [{"label":"🚀 Einsteigen","chance":0.45,"ok":{"money":3,"image":3,"fame":2},"fail":{"image":-5},"reply":"Die Marke schlägt ein. Deine Beteiligung zahlt sich aus.","replyFail":"Das Produkt floppt. Die Kritiken sind gnadenlos, und dein Name steht drauf."},{"label":"📈 Nur Lizenz, kein Risiko","ok":{"money":0.6},"reply":"Ein fester Betrag für deinen Namen. Solide."},{"label":"🙅 Ablehnen","ok":{},"reply":"Du bleibst lieber unabhängig."}],
+   "options": [
+    {"label":"🚀 Einsteigen","chance":0.45,"ok":{"money":3,"image":3,"fame":2},"fail":{"image":-5},"reply":"Die Marke schlägt ein. Deine Beteiligung zahlt sich aus.","replyFail":"Das Produkt floppt. Die Kritiken sind gnadenlos, und dein Name steht drauf."},
+    {"label":"📈 Nur Lizenz, kein Risiko","ok":{"money":0.6},"reply":"Ein fester Betrag für deinen Namen. Solide."},
+    {"label":"🙅 Ablehnen","ok":{},"reply":"Du bleibst lieber unabhängig."},
+    {"label":"🧼 Einsteigen, aber nur mit einem absurden Produkt","chance":0.4,"reply":"„Seife, die nach Montag riecht.“ Ausverkauft. Der Investor versteht nichts und zählt.","ok":{"money":2.4,"image":5,"fame":3},"replyFail":"Sie riecht wirklich nach Montag.","fail":{"image":-3,"money":-0.2}}
+   ],
    "amount": {"min":10000},
    "defaultIndex": 2
   },
@@ -543,7 +582,8 @@
    "options": [
     {"label":"😂 Darüber lachen und posten","check":{"stat":"happiness","min":50},"ok":{"followersPct":4,"image":2},"fail":{"image":-3},"reply":"Deine Antwort ist witziger als der Artikel. Die Zeitung steht blöd da.","replyFail":"Die Leute fragen sich, ob doch etwas dran ist."},
     {"label":"⚖️ Anwalt auf Gegendarstellung","adv":"anwalt","chance":0.6,"ok":{"money":1,"image":3},"fail":{"money":-0.3},"reply":"Gegendarstellung auf Seite eins und {betrag} Schadensersatz.","replyFail":"Das Verfahren zieht sich und kostet."},
-    {"label":"🤷 Ignorieren","ok":{"image":-2},"reply":"Die Geschichte verschwindet. Ein bisschen bleibt hängen."}
+    {"label":"🤷 Ignorieren","ok":{"image":-2},"reply":"Die Geschichte verschwindet. Ein bisschen bleibt hängen."},
+    {"label":"📰 Ein noch absurderes Gerücht über dich streuen","chance":0.5,"reply":"„Heimlich ein Leuchtturm.“ Danach glaubt niemand mehr irgendetwas, auch nicht das erste.","ok":{"followersPct":6,"image":3},"replyFail":"Zwei Leute wollen dich seitdem an der Küste aufstellen.","fail":{"image":-3,"happiness":1}}
    ],
    "amount": {"min":5000},
    "defaultIndex": 2
@@ -558,7 +598,8 @@
    "options": [
     {"label":"🎥 Aufklärungsvideo drehen","check":{"stat":"smarts","min":50},"ok":{"image":3,"followersPct":5},"fail":{"image":-5},"reply":"Du zeigst, woran man Fakes erkennt. Lehrreich und viral.","replyFail":"Das Fake verbreitet sich schneller als deine Richtigstellung."},
     {"label":"⚖️ Anwalt einschalten","adv":"anwalt","chance":0.7,"ok":{"image":2},"fail":{"image":-3},"reply":"Die Plattformen löschen das Video. Der Urheber bekommt Post vom Gericht.","replyFail":"Gelöscht, wieder hochgeladen, gelöscht, wieder hochgeladen …"},
-    {"label":"🤷 Ignorieren","ok":{"image":-6},"reply":"Einige glauben das Video bis heute."}
+    {"label":"🤷 Ignorieren","ok":{"image":-6},"reply":"Einige glauben das Video bis heute."},
+    {"label":"🎭 Das Video Satz für Satz schlechter nachspielen","check":{"stat":"happiness","min":50},"reply":"Deine Version ist so mies, dass alle die Fälschung erkennen. Sie wird trotzdem öfter geteilt.","ok":{"image":5,"followersPct":7},"replyFail":"Man hält deine für die Fälschung.","fail":{"image":-5}}
    ],
    "defaultIndex": 2
   },
@@ -569,7 +610,11 @@
    "weight": 1.3,
    "when": {"minFollowers":5000},
    "text": ["Ein deutlich größerer Kanal schlägt ein gemeinsames Video vor.","Eine bekannte Creatorin schreibt dir: „Lust auf ein Projekt zusammen?“"],
-   "options": [{"label":"🤝 Zusagen","chance":0.65,"ok":{"followersPct":25,"happiness":3},"fail":{"followersPct":4,"happiness":-3},"reply":"Die Collab ist ein Volltreffer. Eure Communitys verschmelzen.","replyFail":"Ihr streitet beim Dreh. Das Video ist eher peinlich."},{"label":"🙅 Ablehnen","ok":{},"reply":"Du bleibst bei deinem eigenen Ding."}],
+   "options": [
+    {"label":"🤝 Zusagen","chance":0.65,"ok":{"followersPct":25,"happiness":3},"fail":{"followersPct":4,"happiness":-3},"reply":"Die Collab ist ein Volltreffer. Eure Communitys verschmelzen.","replyFail":"Ihr streitet beim Dreh. Das Video ist eher peinlich."},
+    {"label":"🙅 Ablehnen","ok":{},"reply":"Du bleibst bei deinem eigenen Ding."},
+    {"label":"🧅 Zusagen, aber nur zum gemeinsamen Zwiebelschneiden","chance":0.6,"reply":"Vier Minuten Tränen, zwei Lebensgeschichten. Es wird euer beider meistgesehenes Video.","ok":{"followersPct":22,"image":4,"happiness":3},"replyFail":"Einer von euch schneidet sich. Der andere filmt weiter.","fail":{"followersPct":6,"happiness":-3,"health":-1}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -582,7 +627,8 @@
    "options": [
     {"label":"🧘 Eine Pause machen","ok":{"detox":true,"happiness":4,"followersPct":-4},"reply":"Ein Jahr Social-Media-Pause. Du merkst, wie gut dir das tut."},
     {"label":"👮 Anzeige erstatten","chance":0.45,"ok":{"image":3,"happiness":5},"fail":{"happiness":-3},"reply":"Der Account wird ermittelt. Plötzlich ist es still.","replyFail":"Das Verfahren wird eingestellt. Der Hass geht weiter."},
-    {"label":"💪 Weitermachen","ok":{"happiness":-6,"health":-2},"reply":"Du liest die Kommentare nicht mehr. Meistens."}
+    {"label":"💪 Weitermachen","ok":{"happiness":-6,"health":-2},"reply":"Du liest die Kommentare nicht mehr. Meistens."},
+    {"label":"🌻 Jeden Hasskommentar zu einem Gedicht machen","check":{"stat":"smarts","min":45},"reply":"„Du bist peinlich / sagt Dirk / vielleicht heimlich / mein größtes Werk.“ Sogar Dirk liked es.","ok":{"image":5,"happiness":4,"followersPct":4},"replyFail":"Dirk dichtet zurück. Er ist besser.","fail":{"happiness":-5}}
    ],
    "defaultIndex": 2
   },
@@ -596,7 +642,8 @@
    "options": [
     {"label":"🗣️ Ruhig erklären, was du da machst","check":{"stat":"smarts","min":45},"ok":{"happiness":2},"fail":{"detox":true,"happiness":-4},"reply":"Sie sind fast ein bisschen stolz. Nur die Bildschirmzeit wird begrenzt.","replyFail":"Handyverbot. Ein Jahr lang wird nicht gepostet."},
     {"label":"🔒 Account auf privat stellen","ok":{"followersPct":-10,"happiness":-1},"reply":"Privat. Ein paar Follower verlierst du dabei."},
-    {"label":"😅 „Folgt mir doch einfach!“","ok":{"happiness":-2,"image":2,"engagement":2},"reply":"Jetzt kommentiert deine Mutter jedes Video mit „Toll gemacht, Schatz!“."}
+    {"label":"😅 „Folgt mir doch einfach!“","ok":{"happiness":-2,"image":2,"engagement":2},"reply":"Jetzt kommentiert deine Mutter jedes Video mit „Toll gemacht, Schatz!“."},
+    {"label":"🎥 Sie in einem Video mitmachen lassen","chance":0.6,"reply":"Dein Vater tanzt. Niemand hat ihn darum gebeten. 40.000 Leute wollen mehr.","ok":{"followersPct":15,"happiness":4,"image":2},"replyFail":"Sie wollen jetzt bei allen mitmachen.","fail":{"happiness":-3,"followersPct":5}}
    ],
    "defaultIndex": 1
   },
@@ -610,7 +657,8 @@
    "options": [
     {"label":"😂 Selbst neu posten, mit Humor","check":{"stat":"happiness","min":50},"ok":{"followersPct":15,"fame":2,"happiness":3},"fail":{"happiness":-6},"reply":"Dein Remix ist lustiger als das Original. Plötzlich bist du der Star der Schule.","replyFail":"Jetzt gibt es zwei peinliche Videos."},
     {"label":"🧑‍🏫 Eine Lehrkraft einschalten","ok":{"happiness":-1},"reply":"Das Video wird gelöscht, und es gibt ein ernstes Gespräch für die anderen."},
-    {"label":"🤐 Ignorieren","ok":{"happiness":-3},"reply":"Nach zwei Wochen redet niemand mehr darüber."}
+    {"label":"🤐 Ignorieren","ok":{"happiness":-3},"reply":"Nach zwei Wochen redet niemand mehr darüber."},
+    {"label":"🏅 Für die eleganteste Bruchlandung eine Urkunde basteln","chance":0.6,"reply":"Du überreichst sie dir vor der Klasse. Danach will jeder auch eine.","ok":{"happiness":5,"followersPct":6,"fame":1},"replyFail":"Du stolperst auf dem Weg nach vorn.","fail":{"happiness":-4}}
    ],
    "defaultIndex": 2
   },
@@ -621,7 +669,11 @@
    "weight": 1.2,
    "when": {"minFame":30,"minAge":16,"managed":false},
    "text": ["Eine Agentur will dich unter Vertrag nehmen. Bessere Deals, mehr Angebote, dafür nimmt sie 20 % deiner Werbeeinnahmen.","„Mit uns spielst du in einer anderen Liga.“ Eine Talentagentur bietet dir einen Vertrag an."],
-   "options": [{"label":"✍️ Unterschreiben","ok":{"management":true},"reply":"Ab jetzt verhandelt jemand für dich. Die Angebote werden größer."},{"label":"🙅 Lieber selbstständig bleiben","ok":{},"reply":"Du behältst alles, machst aber auch alles selbst."}],
+   "options": [
+    {"label":"✍️ Unterschreiben","ok":{"management":true},"reply":"Ab jetzt verhandelt jemand für dich. Die Angebote werden größer."},
+    {"label":"🙅 Lieber selbstständig bleiben","ok":{},"reply":"Du behältst alles, machst aber auch alles selbst."},
+    {"label":"🧒 Deine Oma verhandeln lassen","chance":0.45,"reply":"„Zwanzig? Junger Mann, zehn. Und Sie essen jetzt was.“ Er isst, er nickt, er unterschreibt.","ok":{"management":true,"happiness":4,"image":2},"replyFail":"Oma bekommt ein Angebot. Du nicht.","fail":{"happiness":-1,"image":2}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -634,7 +686,8 @@
    "options": [
     {"label":"🙅 Ablehnen und weiterfeiern","ok":{"happiness":3,"image":1},"reply":"Du tanzt bis morgens, ganz ohne Hilfe."},
     {"label":"😵 Mitmachen","chance":0.5,"ok":{"happiness":4,"sucht":1,"health":-3},"fail":{"image":-14,"health":-6,"sucht":1,"scandal":true},"reply":"Die Nacht ist endlos. Niemand hat Fotos gemacht. Diesmal.","replyFail":"Am nächsten Morgen sind die Fotos überall."},
-    {"label":"🚪 Früh nach Hause","ok":{"health":1},"reply":"Ausgeschlafen am nächsten Tag. Du hast nichts verpasst."}
+    {"label":"🚪 Früh nach Hause","ok":{"health":1},"reply":"Ausgeschlafen am nächsten Tag. Du hast nichts verpasst."},
+    {"label":"🧹 Den Glastisch „aus Versehen“ abwischen","chance":0.55,"reply":"Drei Leute schauen erschrocken, eine sagt leise Danke. Danach spielt ihr Scharade.","ok":{"happiness":4,"image":3},"replyFail":"Der Gastgeber führt dich persönlich hinaus. Es ist kalt.","fail":{"happiness":-2,"image":1}}
    ],
    "defaultIndex": 2
   },
@@ -645,7 +698,12 @@
    "weight": 1,
    "when": {"minFame":40,"minAge":18},
    "text": ["Eine Kinderhilfsorganisation fragt, ob du ihr Gesicht wirst.","Eine Stiftung gegen Einsamkeit im Alter sucht ein bekanntes Gesicht."],
-   "options": [{"label":"🎗️ Zusagen","ok":{"image":8,"happiness":4},"reply":"Du besuchst Projekte und erzählst davon. Es fühlt sich sinnvoll an."},{"label":"💚 Zusagen und selbst groß spenden","ok":{"money":-1,"image":12,"fame":2,"happiness":6},"reply":"Du spendest {betrag}. Die Organisation kann ein neues Projekt starten."},{"label":"🙅 Absagen","ok":{},"reply":"Gerade passt es nicht."}],
+   "options": [
+    {"label":"🎗️ Zusagen","ok":{"image":8,"happiness":4},"reply":"Du besuchst Projekte und erzählst davon. Es fühlt sich sinnvoll an."},
+    {"label":"💚 Zusagen und selbst groß spenden","ok":{"money":-1,"image":12,"fame":2,"happiness":6},"reply":"Du spendest {betrag}. Die Organisation kann ein neues Projekt starten."},
+    {"label":"🙅 Absagen","ok":{},"reply":"Gerade passt es nicht."},
+    {"label":"🧤 Zusagen, aber nur zum Mitarbeiten, ohne Kamera","chance":0.7,"reply":"Drei Wochen lang erkennt dich niemand unter der Schürze. Dann doch. Man sagt dir Danke, nicht dem Gesicht.","ok":{"image":9,"happiness":7},"replyFail":"Jemand filmt dich beim Kartoffelschälen. Du kannst es wirklich nicht.","fail":{"image":4,"happiness":3,"followersPct":3}}
+   ],
    "amount": {"min":3000},
    "defaultIndex": 2
   },
@@ -656,7 +714,11 @@
    "weight": 0.8,
    "when": {"minFame":55},
    "text": ["Ein Kinofilm will dich für eine Gastrolle. Drei Drehtage, Gage: {betrag}.","Eine Serie fragt nach einem Cameo-Auftritt. Gage: {betrag}."],
-   "options": [{"label":"🎬 Zusagen","check":{"stat":"looks","min":50},"ok":{"money":1,"fame":4,"image":2},"fail":{"money":1,"image":-4},"reply":"Dein Auftritt ist kurz, aber legendär.","replyFail":"Die Kritiken nennen deinen Auftritt „hölzern“. Die Gage ist trotzdem da."},{"label":"🙅 Absagen","ok":{},"reply":"Schauspielerei ist nichts für dich."}],
+   "options": [
+    {"label":"🎬 Zusagen","check":{"stat":"looks","min":50},"ok":{"money":1,"fame":4,"image":2},"fail":{"money":1,"image":-4},"reply":"Dein Auftritt ist kurz, aber legendär.","replyFail":"Die Kritiken nennen deinen Auftritt „hölzern“. Die Gage ist trotzdem da."},
+    {"label":"🙅 Absagen","ok":{},"reply":"Schauspielerei ist nichts für dich."},
+    {"label":"🌵 Zusagen, aber ohne Text","chance":0.6,"reply":"Du gehst einmal quer durchs Bild und schaust. Kritiker schreiben ganze Absätze darüber.","ok":{"money":0.8,"fame":4,"image":5},"replyFail":"Man schneidet dich heraus. Dein Schatten bleibt drin.","fail":{"money":0.8,"image":-1}}
+   ],
    "amount": {"min":6000},
    "defaultIndex": 1
   },
@@ -670,7 +732,8 @@
    "options": [
     {"label":"⚖️ Anwalt einschalten","adv":"anwalt","chance":0.75,"ok":{"money":1,"happiness":3},"fail":{"happiness":-3},"reply":"Das Magazin muss die Fotos zurückziehen und {betrag} zahlen.","replyFail":"Die Fotos bleiben im Netz."},
     {"label":"📣 Öffentlich um Rücksicht bitten","check":{"stat":"smarts","min":45},"ok":{"image":5,"happiness":2},"fail":{"image":-1,"happiness":-3},"reply":"Viele Medien verpixeln ab jetzt die Gesichter. Respekt.","replyFail":"Die Bitte wird zur nächsten Schlagzeile."},
-    {"label":"😔 Hinnehmen","ok":{"happiness":-4},"reply":"Es ist der Preis des Ruhms. Er fühlt sich zu hoch an."}
+    {"label":"😔 Hinnehmen","ok":{"happiness":-4},"reply":"Es ist der Preis des Ruhms. Er fühlt sich zu hoch an."},
+    {"label":"🎨 Alle Kinder der Schule mit Papiertüten auf dem Kopf","chance":0.65,"reply":"Vierhundert bemalte Tüten kommen aus dem Tor. Das Foto rührt das ganze Land, und die Kinder haben ihre Ruhe.","ok":{"image":7,"happiness":5},"replyFail":"Eins läuft gegen den Zaun. Nichts passiert, aber die Schlagzeile.","fail":{"image":1,"happiness":-2}}
    ],
    "amount": {"min":5000},
    "defaultIndex": 2
@@ -682,7 +745,11 @@
    "weight": 2,
    "when": {"maxFame":40,"minPeakFame":55},
    "text": ["Eine Sendung will zeigen, was aus dir geworden ist. „Was macht eigentlich {name}?“","Ein Retro-Magazin will eine Geschichte über deine großen Jahre machen."],
-   "options": [{"label":"🔥 Comeback starten","check":{"stat":"happiness","min":50},"ok":{"fame":10,"followersPct":25,"happiness":6},"fail":{"fame":3,"happiness":-4},"reply":"Das Land erinnert sich, und liebt dich wieder.","replyFail":"Ein paar Leute erinnern sich. Das war es."},{"label":"🛋️ Ruhiges Leben genießen","ok":{"happiness":2},"reply":"Du lehnst freundlich ab. Ruhm war gestern."}],
+   "options": [
+    {"label":"🔥 Comeback starten","check":{"stat":"happiness","min":50},"ok":{"fame":10,"followersPct":25,"happiness":6},"fail":{"fame":3,"happiness":-4},"reply":"Das Land erinnert sich, und liebt dich wieder.","replyFail":"Ein paar Leute erinnern sich. Das war es."},
+    {"label":"🛋️ Ruhiges Leben genießen","ok":{"happiness":2},"reply":"Du lehnst freundlich ab. Ruhm war gestern."},
+    {"label":"🎪 Eine sehr kleine Tour durch Wohnzimmer","chance":0.6,"reply":"Zwölf Leute, ein Sofa, Schnittchen. Es war nie schöner, berühmt gewesen zu sein.","ok":{"fame":4,"happiness":7,"image":4},"replyFail":"In Wohnzimmer drei schläft jemand ein. Es ist der Gastgeber.","fail":{"happiness":-1,"fame":1}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -695,7 +762,8 @@
    "options": [
     {"label":"🎥 Alles zeigen","chance":0.5,"ok":{"money":1.4,"fame":5,"image":5,"happiness":-3},"fail":{"money":1.4,"fame":3,"image":-8,"happiness":-6,"scandal":true},"reply":"Die Doku zeigt dich ehrlich und nahbar. Ein Erfolg.","replyFail":"Der Schnitt ist gnadenlos. Das ganze Land lacht über deine schlechtesten Momente."},
     {"label":"✂️ Nur mit Mitspracherecht","ok":{"money":0.7,"fame":2,"image":1},"reply":"Eine schöne, etwas brave Doku."},
-    {"label":"🙅 Absagen","ok":{},"reply":"Dein Privatleben bleibt privat."}
+    {"label":"🙅 Absagen","ok":{},"reply":"Dein Privatleben bleibt privat."},
+    {"label":"🐈 Zusagen, aber aus Sicht deiner Katze","chance":0.5,"reply":"Sechs Folgen Knöchel und Verachtung. Man nennt es das ehrlichste Porträt des Jahrzehnts.","ok":{"money":1,"fame":4,"image":6},"replyFail":"Die Katze verlangt eine eigene Garderobe. Und den Schnitt.","fail":{"money":0.6,"image":1,"happiness":-2}}
    ],
    "amount": {"min":15000},
    "defaultIndex": 2
@@ -707,7 +775,11 @@
    "weight": 1,
    "when": {"creatorJob":true},
    "text": ["Jeden Tag Content, jeden Tag Zahlen. Du bist erschöpft, aber der Algorithmus schläft nie.","Du hast seit Monaten keinen freien Tag gehabt. Die Kamera fühlt sich schwer an."],
-   "options": [{"label":"🧘 Ehrlich sagen, dass du Pause brauchst","ok":{"detox":true,"happiness":8,"health":3,"engagement":4,"image":3},"reply":"Deine Community schickt nur gute Wünsche. Nach der Pause bist du wieder da."},{"label":"☕ Durchziehen","ok":{"happiness":-6,"health":-4,"jobPerformance":3},"reply":"Die Zahlen stimmen. Du nicht."}],
+   "options": [
+    {"label":"🧘 Ehrlich sagen, dass du Pause brauchst","ok":{"detox":true,"happiness":8,"health":3,"engagement":4,"image":3},"reply":"Deine Community schickt nur gute Wünsche. Nach der Pause bist du wieder da."},
+    {"label":"☕ Durchziehen","ok":{"happiness":-6,"health":-4,"jobPerformance":3},"reply":"Die Zahlen stimmen. Du nicht."},
+    {"label":"📺 Acht Stunden live nur eine Pflanze filmen","chance":0.55,"reply":"Du schläfst daneben. 90.000 Menschen auch. „Bitte morgen wieder“, schreiben sie.","ok":{"happiness":7,"health":3,"engagement":5},"replyFail":"Die Pflanze hat jetzt mehr Follower als du.","fail":{"happiness":-2,"health":1,"engagement":2}}
+   ],
    "defaultIndex": 1
   }
  ],
