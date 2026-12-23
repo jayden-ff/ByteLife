@@ -21,9 +21,9 @@ describe('Länder-Ereignisse', () => {
     expect(events.length).toBe(countries.length * 4);
   });
 
-  it('jedes Ereignis hat drei Antworten und kommt nicht jedes Jahr', () => {
+  it('jedes Ereignis hat mindestens drei Antworten und kommt nicht jedes Jahr', () => {
     for (const e of events) {
-      expect(e.choices?.length, e.id).toBe(3);
+      expect(e.choices?.length, e.id).toBeGreaterThanOrEqual(3);
       expect(e.once || (e.cooldown ?? 0) >= 5, e.id).toBe(true);
       expect(e.conditions?.country, e.id).toHaveLength(1);
     }

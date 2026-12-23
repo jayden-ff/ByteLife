@@ -106,43 +106,84 @@
      "group": "a",
      "when": {"ctx":{"story":{"min":1,"max":1}}},
      "text": "„Ich bin du, in dreißig Jahren“, sagt die Person mit deiner Nase. „Ich habe vier Minuten.“",
-     "choices": [{"label":"„Beweis es. Was habe ich in der 2. Klasse unter dem Tisch versteckt?“","score":3,"reply":"„Eine Fischstäbchensammlung. Sieben Stück.“ Es stimmt. Niemand weiß das."},{"label":"„Wieso siehst du so müde aus?“","score":0,"reply":"„Wegen dem, was du heute noch zu Abend isst.“"},{"label":"Laut nach Hilfe rufen","score":-3,"reply":"„Ja, das hatte ich peinlicher in Erinnerung. Nein, doch genau so.“"}]
+     "choices": [
+      {"label":"„Beweis es. Was habe ich in der 2. Klasse unter dem Tisch versteckt?“","score":3,"reply":"„Eine Fischstäbchensammlung. Sieben Stück.“ Es stimmt. Niemand weiß das."},
+      {"label":"„Wieso siehst du so müde aus?“","score":0,"reply":"„Wegen dem, was du heute noch zu Abend isst.“"},
+      {"label":"Laut nach Hilfe rufen","score":-3,"reply":"„Ja, das hatte ich peinlicher in Erinnerung. Nein, doch genau so.“"},
+      {"label":"„Vier Minuten? Setz dich, ich mach Tee.“","chance":0.6,"pass":4,"fail":0,"reply":"„Genau das hast du damals auch gesagt“, flüstert sie gerührt.","replyFail":"Der Tee braucht fünf."}
+     ]
     },
     {
      "id": "z2",
      "group": "b",
      "when": {"ctx":{"story":{"min":1,"max":1}}},
      "text": "„Du darfst eine Frage stellen. Wähle klug. Letztes Mal hast du nach dem Wetter gefragt.“",
-     "choices": [{"label":"„Lottozahlen?“","chance":0.6,"pass":5,"fail":-1,"reply":"„Endlich fragt mal einer von uns.“","replyFail":"„Es gibt kein Lotto mehr. Es gibt nur noch das Große Rad.“"},{"label":"„Werde ich glücklich?“","score":2,"reply":"Lange Pause. „Dienstags sehr.“"},{"label":"„Wie wird das Wetter?“","score":-2,"reply":"Dein zukünftiges Ich hält sich die Hände vors Gesicht."}]
+     "choices": [
+      {"label":"„Lottozahlen?“","chance":0.6,"pass":5,"fail":-1,"reply":"„Endlich fragt mal einer von uns.“","replyFail":"„Es gibt kein Lotto mehr. Es gibt nur noch das Große Rad.“"},
+      {"label":"„Werde ich glücklich?“","score":2,"reply":"Lange Pause. „Dienstags sehr.“"},
+      {"label":"„Wie wird das Wetter?“","score":-2,"reply":"Dein zukünftiges Ich hält sich die Hände vors Gesicht."},
+      {"label":"„Was hast du letztes Mal vergessen zu sagen?“","check":{"stat":"smarts","min":45},"pass":5,"fail":1,"reply":"„DAS ist die richtige Frage!“ Dann kommt eine sehr lange Liste über Rückenübungen.","replyFail":"„Vergessen.“"}
+     ]
     },
-    {"id":"z3","group":"c","when":{"ctx":{"story":{"min":1,"max":1}}},"text":"„Wichtig: Am 14. darfst du auf keinen Fall die Ente ansehen.“","choices":[{"label":"„Welche Ente?“","score":1,"reply":"„GENAU DAS hat er auch gesagt.“ Wer, bleibt offen."},{"label":"Feierlich die Hand heben: „Keine Ente.“","score":4,"reply":"Eine Träne rollt über deine zukünftige Wange."},{"label":"„Ich habe schon eine angesehen.“","score":-3,"reply":"Am Rand deines Sichtfelds verschwindet ein Kirchturm."}]},
+    {
+     "id": "z3",
+     "group": "c",
+     "when": {"ctx":{"story":{"min":1,"max":1}}},
+     "text": "„Wichtig: Am 14. darfst du auf keinen Fall die Ente ansehen.“",
+     "choices": [
+      {"label":"„Welche Ente?“","score":1,"reply":"„GENAU DAS hat er auch gesagt.“ Wer, bleibt offen."},
+      {"label":"Feierlich die Hand heben: „Keine Ente.“","score":4,"reply":"Eine Träne rollt über deine zukünftige Wange."},
+      {"label":"„Ich habe schon eine angesehen.“","score":-3,"reply":"Am Rand deines Sichtfelds verschwindet ein Kirchturm."},
+      {"label":"Schon mal üben, keine Ente anzusehen","chance":0.6,"pass":4,"fail":0,"reply":"Draußen quakt es. Du schaust an die Decke. „Perfekt. Genau so.“","replyFail":"An der Decke hängt ein Entenmobile."}
+     ]
+    },
     {
      "id": "z4",
      "group": "d",
      "when": {"ctx":{"story":{"min":1,"max":1}}},
      "text": "Die Uhr am Handgelenk piept. „Noch zehn Sekunden. Letzte Worte an dich selbst?“",
-     "choices": [{"label":"Dich selbst umarmen","check":{"stat":"happiness","min":40},"pass":5,"fail":-1,"reply":"Ihr riecht gleich. Es ist seltsam tröstlich.","replyFail":"Es knistert. Ihr habt jetzt beide dieselbe Frisur."},{"label":"„Kauf bessere Schuhe.“","score":3,"reply":"„Das wollte ICH sagen!“"},{"label":"Die Uhr klauen","chance":0.3,"pass":6,"fail":-4,"reply":"Sie zeigt nur die Zeit an. Aber die von übermorgen.","replyFail":"Du greifst durch dich hindurch. Niemand sollte so etwas fühlen."}]
+     "choices": [
+      {"label":"Dich selbst umarmen","check":{"stat":"happiness","min":40},"pass":5,"fail":-1,"reply":"Ihr riecht gleich. Es ist seltsam tröstlich.","replyFail":"Es knistert. Ihr habt jetzt beide dieselbe Frisur."},
+      {"label":"„Kauf bessere Schuhe.“","score":3,"reply":"„Das wollte ICH sagen!“"},
+      {"label":"Die Uhr klauen","chance":0.3,"pass":6,"fail":-4,"reply":"Sie zeigt nur die Zeit an. Aber die von übermorgen.","replyFail":"Du greifst durch dich hindurch. Niemand sollte so etwas fühlen."},
+      {"label":"„Komm wieder, wenn du Zeit hast.“","chance":0.6,"pass":4,"fail":1,"reply":"„Zeit habe ich als Einziges genug.“ Ein Zwinkern mit deinem eigenen Auge, dann ist der Stuhl leer.","replyFail":"Du kommst sofort wieder. Mit Koffer."}
+     ]
     },
     {
      "id": "t1",
      "group": "a",
      "when": {"ctx":{"story":{"min":2,"max":2}}},
      "text": "Ein Keller voller Kerzen. Auf dem Altar steht ein Toaster. „Willkommen“, haucht {sprecher}, „bist du Schlitz oder Hebel?“",
-     "choices": [{"label":"„Ich bin die Glühspirale.“","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"Ein Raunen. Drei Menschen fallen auf die Knie.","replyFail":"„So weit sind wir im Kurs noch nicht.“"},{"label":"„Hebel?“","score":2,"reply":"„Ein Drücker.“ Man gibt dir eine beige Schürze."},{"label":"„Wo ist hier das Klo?“","score":-2,"reply":"„Das Klo ist eine Lüge der Mikrowelle.“"}]
+     "choices": [
+      {"label":"„Ich bin die Glühspirale.“","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"Ein Raunen. Drei Menschen fallen auf die Knie.","replyFail":"„So weit sind wir im Kurs noch nicht.“"},
+      {"label":"„Hebel?“","score":2,"reply":"„Ein Drücker.“ Man gibt dir eine beige Schürze."},
+      {"label":"„Wo ist hier das Klo?“","score":-2,"reply":"„Das Klo ist eine Lüge der Mikrowelle.“"},
+      {"label":"„Ich bin das Brot, das nicht hochspringt.“","chance":0.55,"pass":5,"fail":-1,"reply":"Ein Raunen. Zwei fallen auf die Knie. So steht es in der Prophezeiung.","replyFail":"„Ein Ketzer.“ Man reicht dir trotzdem Butter."}
+     ]
     },
     {
      "id": "t2",
      "group": "b",
      "when": {"ctx":{"story":{"min":2,"max":2}}},
      "text": "Alle summen auf einem Ton. Dann schauen dich alle an. Offenbar bist du dran mit der heiligen Strophe.",
-     "choices": [{"label":"„Bing!“","score":5,"reply":"Totenstille. Dann Tränen. Dann Konfetti aus Röstzwiebeln."},{"label":"Eine Waschmaschinenwerbung singen","chance":0.4,"pass":3,"fail":-3,"reply":"„Ökumene“, flüstert jemand ergriffen.","replyFail":"„KETZEREI!“ Jemand wirft Zwieback."},{"label":"Mitsummen und hoffen","score":1,"reply":"Du summst eine halbe Stunde. Dein Kiefer kribbelt spirituell."}]
+     "choices": [
+      {"label":"„Bing!“","score":5,"reply":"Totenstille. Dann Tränen. Dann Konfetti aus Röstzwiebeln."},
+      {"label":"Eine Waschmaschinenwerbung singen","chance":0.4,"pass":3,"fail":-3,"reply":"„Ökumene“, flüstert jemand ergriffen.","replyFail":"„KETZEREI!“ Jemand wirft Zwieback."},
+      {"label":"Mitsummen und hoffen","score":1,"reply":"Du summst eine halbe Stunde. Dein Kiefer kribbelt spirituell."},
+      {"label":"Sehr langsam aus der Hocke hochspringen","check":{"stat":"fitness","min":40},"pass":5,"fail":0,"reply":"Die Gemeinde springt mit. Kerzen flackern. Du bist ein Naturtalent.","replyFail":"Dein Knie macht „Bing“. Das zählt."}
+     ]
     },
     {
      "id": "t3",
      "group": "c",
      "when": {"ctx":{"story":{"min":2,"max":2}}},
      "text": "„Und nun die Prüfung.“ Vor dir liegen drei Scheiben: hell, goldbraun, schwarz. „Welche bist du?“",
-     "choices": [{"label":"Die helle: „Ich habe noch alles vor mir.“","score":3,"reply":"„Demut“, nickt {sprecher}. „Selten in dieser Bräunung.“"},{"label":"Alle drei essen","chance":0.5,"pass":5,"fail":-2,"reply":"„Die Prophezeiung!“ Man blättert hektisch in einer Bedienungsanleitung.","replyFail":"Das war die Reliquie von 1974."},{"label":"Fragen, ob es auch Marmelade gibt","score":-1,"reply":"„Marmelade ist Stufe sieben.“"}]
+     "choices": [
+      {"label":"Die helle: „Ich habe noch alles vor mir.“","score":3,"reply":"„Demut“, nickt {sprecher}. „Selten in dieser Bräunung.“"},
+      {"label":"Alle drei essen","chance":0.5,"pass":5,"fail":-2,"reply":"„Die Prophezeiung!“ Man blättert hektisch in einer Bedienungsanleitung.","replyFail":"Das war die Reliquie von 1974."},
+      {"label":"Fragen, ob es auch Marmelade gibt","score":-1,"reply":"„Marmelade ist Stufe sieben.“"},
+      {"label":"„Ich bin die Krümel.“","chance":0.6,"pass":5,"fail":0,"reply":"{sprecher} weint. „Er ist überall. Er ist im Bett.“","replyFail":"Man holt einen Handfeger."}
+     ]
     },
     {
      "id": "t4",
@@ -152,7 +193,8 @@
      "choices": [
       {"label":"Die Seele ja, den Dauerauftrag nein","check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"„Das ist verhandelbar.“ Er respektiert dich jetzt.","replyFail":"„Die Seele ist im Dauerauftrag enthalten.“"},
       {"label":"Mit „Max Mustermann“ unterschreiben","chance":0.6,"pass":3,"fail":-2,"reply":"„Willkommen, Bruder Rührstab.“ Niemand prüft das.","replyFail":"„So heiße ICH schon.“"},
-      {"label":"Den Stecker des Toasters ziehen","chance":0.35,"pass":6,"fail":-5,"reply":"Dunkelheit. Dann springt eine Scheibe heraus. Ohne Strom. Alle knien vor dir.","replyFail":"Zweiundvierzig Menschen schreien im selben Ton."}
+      {"label":"Den Stecker des Toasters ziehen","chance":0.35,"pass":6,"fail":-5,"reply":"Dunkelheit. Dann springt eine Scheibe heraus. Ohne Strom. Alle knien vor dir.","replyFail":"Zweiundvierzig Menschen schreien im selben Ton."},
+      {"label":"Vorschlagen, erst einmal eine Probe-Seele zu hinterlegen","chance":0.5,"pass":4,"fail":-1,"reply":"„Dreißig Tage kostenlos.“ {sprecher} muss in den Statuten nachsehen und gibt auf.","replyFail":"Sie verlängert sich automatisch."}
      ]
     },
     {
@@ -160,7 +202,12 @@
      "group": "a",
      "when": {"ctx":{"story":{"min":3,"max":3}}},
      "text": "Ein Fremder setzt sich zu dir ins Café und schiebt dir einen Umschlag hin. „Die Tauben fliegen tief.“",
-     "choices": [{"label":"„Nur im Oktober.“","chance":0.6,"pass":5,"fail":0,"reply":"Er atmet auf. „Man sagte mir, Sie seien gut.“","replyFail":"„… es ist Oktober.“ Schweißperlen auf seiner Stirn."},{"label":"„Sie haben da Milchschaum.“","score":2,"reply":"Er wischt ihn ab und notiert sich „eiskalt“."},{"label":"„Sie verwechseln mich.“","score":-1,"reply":"„Genau das würde der Beste sagen.“"}]
+     "choices": [
+      {"label":"„Nur im Oktober.“","chance":0.6,"pass":5,"fail":0,"reply":"Er atmet auf. „Man sagte mir, Sie seien gut.“","replyFail":"„… es ist Oktober.“ Schweißperlen auf seiner Stirn."},
+      {"label":"„Sie haben da Milchschaum.“","score":2,"reply":"Er wischt ihn ab und notiert sich „eiskalt“."},
+      {"label":"„Sie verwechseln mich.“","score":-1,"reply":"„Genau das würde der Beste sagen.“"},
+      {"label":"Den Umschlag zurückschieben, mit einem Keks darauf","chance":0.55,"pass":4,"fail":0,"reply":"Er starrt auf den Keks. „Verstehe. Doppelt so viel.“","replyFail":"Er isst den Keks. Er wirkt jetzt nur zufrieden."}
+     ]
     },
     {
      "id": "k2",
@@ -170,7 +217,8 @@
      "choices": [
       {"label":"„Kreuzfahrtgutschein. Drei Wochen. Problem weg.“","score":5,"reply":"Er starrt dich an. „Brillant. Und legal!“"},
       {"label":"Schweigend den Kaffee umrühren. Sehr lange.","check":{"stat":"happiness","min":35},"pass":4,"fail":-1,"reply":"Nach vier Minuten erhöht er von selbst das Honorar.","replyFail":"Der Löffel fällt runter. Ihr erschreckt euch beide."},
-      {"label":"„Mit einem Klavier.“","chance":0.4,"pass":3,"fail":-3,"reply":"„Ein Künstler“, flüstert er.","replyFail":"Die Topfpflanze neben euch schreibt mit."}
+      {"label":"„Mit einem Klavier.“","chance":0.4,"pass":3,"fail":-3,"reply":"„Ein Künstler“, flüstert er.","replyFail":"Die Topfpflanze neben euch schreibt mit."},
+      {"label":"„Ich melde ihn bei einem Chor an. Danach hat er nie wieder Zeit.“","chance":0.65,"pass":5,"fail":0,"reply":"„Dienstags UND donnerstags? Sie sind eiskalt.“","replyFail":"Er ist schon in einem Chor. Tenor."}
      ]
     },
     {
@@ -178,28 +226,48 @@
      "group": "c",
      "when": {"ctx":{"story":{"min":3,"max":3}}},
      "text": "Die Tür geht auf. Ein sehr breiter Mensch mit Geigenkasten sieht sich um. Es ist wohl der echte Profi.",
-     "choices": [{"label":"Ihn heranwinken: „Mein Praktikant.“","check":{"stat":"smarts","min":50},"pass":5,"fail":-3,"reply":"Er ist so verwirrt, dass er sich hinsetzt und Notizen macht.","replyFail":"Er öffnet den Geigenkasten. Es ist eine Geige. Er spielt sehr bedrohlich."},{"label":"Unter den Tisch","score":-2,"reply":"Dort klebt ein Mikrofon. Es sagt: „Können Sie das wiederholen?“"},{"label":"Käsekuchen für alle bestellen","score":3,"reply":"Auch Profis haben einen Zuckerspiegel."}]
+     "choices": [
+      {"label":"Ihn heranwinken: „Mein Praktikant.“","check":{"stat":"smarts","min":50},"pass":5,"fail":-3,"reply":"Er ist so verwirrt, dass er sich hinsetzt und Notizen macht.","replyFail":"Er öffnet den Geigenkasten. Es ist eine Geige. Er spielt sehr bedrohlich."},
+      {"label":"Unter den Tisch","score":-2,"reply":"Dort klebt ein Mikrofon. Es sagt: „Können Sie das wiederholen?“"},
+      {"label":"Käsekuchen für alle bestellen","score":3,"reply":"Auch Profis haben einen Zuckerspiegel."},
+      {"label":"Ihm Komplimente zum Geigenkasten machen","chance":0.5,"pass":4,"fail":-1,"reply":"Er macht ihn auf. Es ist eine Geige. Er weint und spielt.","replyFail":"Es ist keine Geige."}
+     ]
     },
     {
      "id": "k4",
      "group": "d",
      "when": {"ctx":{"story":{"min":3,"max":3}}},
      "text": "„Also, nehmen Sie den Auftrag an?“ Alle im Café haben plötzlich aufgehört zu reden.",
-     "choices": [{"label":"„Ich nehme das Geld und rate Ihnen zu einer Paartherapie.“","check":{"stat":"smarts","min":45},"pass":5,"fail":-1,"reply":"„Wir HABEN früher viel zusammen gelacht …“ Er schluchzt.","replyFail":"„Er ist mein Bruder.“ Gut, dann Familientherapie."},{"label":"„Nein. Und Ihr Bart ist angeklebt.“","score":2,"reply":"Er betastet ihn. Die halbe Kundschaft betastet ihren auch."},{"label":"„Klar! Wo muss ich unterschreiben?“","score":-5,"reply":"Neun Tische stehen gleichzeitig auf."}]
+     "choices": [
+      {"label":"„Ich nehme das Geld und rate Ihnen zu einer Paartherapie.“","check":{"stat":"smarts","min":45},"pass":5,"fail":-1,"reply":"„Wir HABEN früher viel zusammen gelacht …“ Er schluchzt.","replyFail":"„Er ist mein Bruder.“ Gut, dann Familientherapie."},
+      {"label":"„Nein. Und Ihr Bart ist angeklebt.“","score":2,"reply":"Er betastet ihn. Die halbe Kundschaft betastet ihren auch."},
+      {"label":"„Klar! Wo muss ich unterschreiben?“","score":-5,"reply":"Neun Tische stehen gleichzeitig auf."},
+      {"label":"„Ich müsste erst meine Katze fragen.“","chance":0.6,"pass":4,"fail":0,"reply":"Alle nicken verständnisvoll. Echte Profis haben immer eine Katze.","replyFail":"„Sie sitzt draußen im Wagen“, sagt er. „Sie hat schon zugesagt.“"}
+     ]
     },
     {
      "id": "u1",
      "group": "a",
      "when": {"ctx":{"story":{"min":4,"max":4}}},
      "text": "Ein grelles Licht, ein Summen, ein Wartezimmer. Du ziehst Nummer 8.041. Aufgerufen wird: 8.040.",
-     "choices": [{"label":"Nummer mit der Kuh neben dir tauschen","chance":0.6,"pass":4,"fail":-1,"reply":"Sie hat keinen Termindruck.","replyFail":"Die Kuh hat Priorität. Sie ist Stammkundin."},{"label":"In einer drei Jahre alten Zeitschrift blättern","score":2,"reply":"Das Titelthema: „Erde, lohnt sich das noch?“"},{"label":"An die Scheibe hämmern: „ICH WILL HIER RAUS!“","score":-3,"reply":"Eine Durchsage in 14 Sprachen bittet um Zimmerlautstärke."}]
+     "choices": [
+      {"label":"Nummer mit der Kuh neben dir tauschen","chance":0.6,"pass":4,"fail":-1,"reply":"Sie hat keinen Termindruck.","replyFail":"Die Kuh hat Priorität. Sie ist Stammkundin."},
+      {"label":"In einer drei Jahre alten Zeitschrift blättern","score":2,"reply":"Das Titelthema: „Erde, lohnt sich das noch?“"},
+      {"label":"An die Scheibe hämmern: „ICH WILL HIER RAUS!“","score":-3,"reply":"Eine Durchsage in 14 Sprachen bittet um Zimmerlautstärke."},
+      {"label":"Dich als Aushilfe ausgeben und selbst aufrufen","check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"„Achttausendeinundvierzig!“ Du gehst hin. Niemand stellt Fragen, nicht einmal die Kuh.","replyFail":"Jetzt hast du Schicht bis Donnerstag."}
+     ]
     },
     {
      "id": "u2",
      "group": "b",
      "when": {"ctx":{"story":{"min":4,"max":4}}},
      "text": "{sprecher} hat sechs Augen und ein Klemmbrett. „Auf einer Skala von eins bis Blorb: Wie zufrieden sind Sie mit Ihrem Planeten?“",
-     "choices": [{"label":"„Blorb. Mit Sternchen.“","score":4,"reply":"„Endlich jemand, der die Skala versteht.“"},{"label":"„Die Meere sind gut, die Meetings nicht.“","score":3,"reply":"Alle sechs Augen werden feucht. „Bei uns genauso.“"},{"label":"„Drei. Zu viele Tauben.“","chance":0.4,"pass":4,"fail":-3,"reply":"„Danke. Das sind unsere. Wir rufen sie zurück.“","replyFail":"„Die Tauben SIND die Geschäftsleitung.“"}]
+     "choices": [
+      {"label":"„Blorb. Mit Sternchen.“","score":4,"reply":"„Endlich jemand, der die Skala versteht.“"},
+      {"label":"„Die Meere sind gut, die Meetings nicht.“","score":3,"reply":"Alle sechs Augen werden feucht. „Bei uns genauso.“"},
+      {"label":"„Drei. Zu viele Tauben.“","chance":0.4,"pass":4,"fail":-3,"reply":"„Danke. Das sind unsere. Wir rufen sie zurück.“","replyFail":"„Die Tauben SIND die Geschäftsleitung.“"},
+      {"label":"„Kann ich den Vorbesitzer sprechen?“","chance":0.55,"pass":4,"fail":0,"reply":"Alle sechs Augen blinzeln. „Dinosaurier. Sehr schwierige Mieter.“","replyFail":"{sprecher} legt dir die Nebenkosten vor. Seit Beginn."}
+     ]
     },
     {
      "id": "u3",
@@ -209,7 +277,8 @@
      "choices": [
       {"label":"„Vorher will ich wenigstens zum Essen eingeladen werden.“","check":{"stat":"happiness","min":45},"pass":5,"fail":0,"reply":"Es gibt Suppe. Sie lobt deine Ohren.","replyFail":"{sprecher} blättert ratlos im Wörterbuch."},
       {"label":"Tief durchatmen","score":2,"reply":"Es misst nur deinen Hut. Du trägst keinen. Ergebnis: null."},
-      {"label":"Das Gerät untersuchen","check":{"stat":"smarts","min":60},"pass":5,"fail":-3,"reply":"Es war falsch eingestellt. Seit 1962. Sie sind peinlich berührt.","replyFail":"Jetzt spricht es mit der Stimme deiner Mathelehrerin."}
+      {"label":"Das Gerät untersuchen","check":{"stat":"smarts","min":60},"pass":5,"fail":-3,"reply":"Es war falsch eingestellt. Seit 1962. Sie sind peinlich berührt.","replyFail":"Jetzt spricht es mit der Stimme deiner Mathelehrerin."},
+      {"label":"Es zuerst untersuchen lassen, ob du kitzlig bist","chance":0.6,"pass":4,"fail":0,"reply":"Das Gerät hält inne. Es kitzelt. Der ganze Raum gluckst, auch die Wand.","replyFail":"Es notiert: „Lacht grundlos. Weiter testen.“"}
      ]
     },
     {
@@ -217,21 +286,31 @@
      "group": "d",
      "when": {"ctx":{"story":{"min":4,"max":4}}},
      "text": "„Letzte Frage: Würden Sie die Erde weiterempfehlen?“ Hinter {sprecher} schwebt ein sehr großer roter Knopf.",
-     "choices": [{"label":"„Ja. Wegen der Pommes.“","score":5,"reply":"Man probiert deine Pommes. Der Knopf wird feierlich abgebaut."},{"label":"„Wofür ist der Knopf?“","score":1,"reply":"„Kaffee.“ Alle lachen etwas zu lange."},{"label":"Den Knopf drücken","chance":0.35,"pass":6,"fail":-6,"reply":"Es IST Kaffee. Der beste deines Lebens.","replyFail":"Irgendwo fehlt jetzt ein Mond. Zum Glück nicht eurer."}]
+     "choices": [
+      {"label":"„Ja. Wegen der Pommes.“","score":5,"reply":"Man probiert deine Pommes. Der Knopf wird feierlich abgebaut."},
+      {"label":"„Wofür ist der Knopf?“","score":1,"reply":"„Kaffee.“ Alle lachen etwas zu lange."},
+      {"label":"Den Knopf drücken","chance":0.35,"pass":6,"fail":-6,"reply":"Es IST Kaffee. Der beste deines Lebens.","replyFail":"Irgendwo fehlt jetzt ein Mond. Zum Glück nicht eurer."},
+      {"label":"„Nur mit Reservierung.“","chance":0.6,"pass":5,"fail":0,"reply":"{sprecher} notiert es. Die Erde ist ab jetzt bis 2340 ausgebucht. Du hast sie gerettet.","replyFail":"„Wir sind zu acht Milliarden“, sagt {sprecher}. „Fensterplatz.“"}
+     ]
     },
     {
      "id": "b1",
      "group": "a",
      "when": {"ctx":{"story":{"min":5,"max":5}}},
      "text": "Der Kater von nebenan springt auf deine Fensterbank, räuspert sich und sagt: „Wir müssen reden.“",
-     "choices": [{"label":"„Tee?“","score":4,"reply":"„Earl Grey. Und tun Sie nicht so überrascht.“"},{"label":"Dich kneifen","score":0,"reply":"Er kneift dich auch, mit Krallen. „Überzeugt?“"},{"label":"„Miau?“","chance":0.3,"pass":3,"fail":-3,"reply":"„Ihr Akzent ist furchtbar, aber die Geste zählt.“","replyFail":"„Wie können Sie es wagen. Meine MUTTER?“"}]
+     "choices": [{"label":"„Tee?“","score":4,"reply":"„Earl Grey. Und tun Sie nicht so überrascht.“"},{"label":"Dich kneifen","score":0,"reply":"Er kneift dich auch, mit Krallen. „Überzeugt?“"},{"label":"„Miau?“","chance":0.3,"pass":3,"fail":-3,"reply":"„Ihr Akzent ist furchtbar, aber die Geste zählt.“","replyFail":"„Wie können Sie es wagen. Meine MUTTER?“"},{"label":"Ihm wortlos einen Stuhl hinstellen","score":5,"reply":"Er setzt sich, schlägt die Beine übereinander und legt eine Mappe auf den Tisch."}]
     },
     {
      "id": "b2",
      "group": "b",
      "when": {"ctx":{"story":{"min":5,"max":5}}},
      "text": "„Der Dackel aus dem Erdgeschoss beansprucht den Balkon. Ich brauche eine Rechtsvertretung mit Daumen.“",
-     "choices": [{"label":"„Haben Sie Beweise?“","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"Er legt Haare, Kratzspuren und ein notariell beglaubigtes Nickerchen vor.","replyFail":"„Sie sind der Beweis, dass ich verzweifelt bin.“"},{"label":"„Was zahlen Sie?“","score":2,"reply":"„Eine Maus im Monat. Frisch.“ Du handelst dich auf Bargeld hoch."},{"label":"„Ich bin eher ein Hundemensch.“","score":-4,"reply":"Er schiebt, ohne wegzusehen, deine Lieblingstasse vom Tisch."}]
+     "choices": [
+      {"label":"„Haben Sie Beweise?“","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"Er legt Haare, Kratzspuren und ein notariell beglaubigtes Nickerchen vor.","replyFail":"„Sie sind der Beweis, dass ich verzweifelt bin.“"},
+      {"label":"„Was zahlen Sie?“","score":2,"reply":"„Eine Maus im Monat. Frisch.“ Du handelst dich auf Bargeld hoch."},
+      {"label":"„Ich bin eher ein Hundemensch.“","score":-4,"reply":"Er schiebt, ohne wegzusehen, deine Lieblingstasse vom Tisch."},
+      {"label":"„Mit Daumen kostet extra.“","check":{"stat":"happiness","min":45},"pass":4,"fail":-1,"reply":"„Ich zahle in Mäusen. Lebend oder verarbeitet?“ Ihr einigt euch auf Schnurren.","replyFail":"Er sieht deine Daumen genauer an und wird stiller."}
+     ]
     },
     {
      "id": "b3",
@@ -241,7 +320,8 @@
      "choices": [
       {"label":"Bis zum Ende zuhören","score":3,"reply":"Um 16 Uhr sagt sie: „… Hallo.“ Der Richter, ein Papagei, ist beeindruckt von deiner Geduld."},
       {"label":"Einen Ball werfen","chance":0.7,"pass":5,"fail":-2,"reply":"Der Dackel verlässt die Verhandlung. In vollem Lauf.","replyFail":"Dein Mandant rennt auch hinterher."},
-      {"label":"„Einspruch!“","check":{"stat":"happiness","min":45},"pass":3,"fail":-1,"reply":"„EINSPRUCH! EINSPRUCH!“, ruft der Papagei. Stattgegeben, offenbar.","replyFail":"„Einspruch wogegen?“ Du weißt es auch nicht."}
+      {"label":"„Einspruch!“","check":{"stat":"happiness","min":45},"pass":3,"fail":-1,"reply":"„EINSPRUCH! EINSPRUCH!“, ruft der Papagei. Stattgegeben, offenbar.","replyFail":"„Einspruch wogegen?“ Du weißt es auch nicht."},
+      {"label":"Der Schildkröte den Satz zu Ende führen","check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"„… und deshalb ziehen wir alles zurück?“ Sie nickt. Es dauert zwanzig Minuten.","replyFail":"Es war ein Schachtelsatz. Mit Fußnoten."}
      ]
     },
     {
@@ -252,7 +332,8 @@
      "choices": [
       {"label":"Annehmen, aber die Sonnenstunden für Bismarck","check":{"stat":"smarts","min":45},"pass":5,"fail":1,"reply":"Der Kater blinzelt langsam. Mehr Dank gibt es in seiner Kultur nicht.","replyFail":"Ihr habt versehentlich November bekommen."},
       {"label":"„Niemals! Bis zur letzten Instanz!“","chance":0.45,"pass":5,"fail":-4,"reply":"Der Papagei spricht dir den ganzen Balkon zu. Und den Dackel.","replyFail":"Die Schildkröte lächelt. Sie hat das geplant, seit Jahren."},
-      {"label":"Die Nachbarn fragen, ob sie das auch hören","score":-3,"reply":"„Was hören?“ Alle Tiere schweigen und schauen unschuldig."}
+      {"label":"Die Nachbarn fragen, ob sie das auch hören","score":-3,"reply":"„Was hören?“ Alle Tiere schweigen und schauen unschuldig."},
+      {"label":"Eine Katzenklappe zwischen beide Hälften einbauen lassen","chance":0.6,"pass":4,"fail":0,"reply":"Ab Mai liegt der Dackel in der Klappe fest. Bismarck bringt ihm Wasser. Es ist fast Liebe.","replyFail":"Beide Seiten fordern eine Klappe in der Klappe."}
      ]
     },
     {
@@ -260,21 +341,31 @@
      "group": "a",
      "when": {"ctx":{"story":{"min":6,"max":6}}},
      "text": "Eine Dame mit Schärpe kniet vor deiner Tür. „Majestät! Ihr Großonkel ist vom Felsen gefallen. Die Ziegeninsel braucht Sie.“",
-     "choices": [{"label":"„Erheben Sie sich.“","score":4,"reply":"Es ging dir erschreckend leicht über die Lippen."},{"label":"„Welcher Großonkel?“","score":2,"reply":"„Horst der Unvorsichtige.“ Es passt zu allem, was man weiß."},{"label":"„Wir kaufen nichts.“","score":-2,"reply":"Sie schiebt die Krone durch den Briefschlitz."}]
+     "choices": [{"label":"„Erheben Sie sich.“","score":4,"reply":"Es ging dir erschreckend leicht über die Lippen."},{"label":"„Welcher Großonkel?“","score":2,"reply":"„Horst der Unvorsichtige.“ Es passt zu allem, was man weiß."},{"label":"„Wir kaufen nichts.“","score":-2,"reply":"Sie schiebt die Krone durch den Briefschlitz."},{"label":"Fragen, ob die Ziegen schon Bescheid wissen","chance":0.6,"pass":4,"fail":1,"reply":"„Sie haben Sie vorgeschlagen, Majestät.“","replyFail":"„Sie waren dagegen. Einstimmig.“"}]
     },
     {
      "id": "g2",
      "group": "b",
      "when": {"ctx":{"story":{"min":6,"max":6}}},
      "text": "Dein erster Staatsbesuch. Der König der Nachbarinsel reicht dir zur Begrüßung den Fuß.",
-     "choices": [{"label":"Den Fuß feierlich schütteln","score":4,"reply":"Jubel. Der Handel mit Schafskäse ist gesichert."},{"label":"Deinen Fuß dagegenhalten","chance":0.6,"pass":5,"fail":-3,"reply":"Ein uralter Friedensgruß! Du wusstest es nicht. Sag es niemandem.","replyFail":"Ihr seid jetzt verlobt. Die Auflösung kostet neun Ziegen."},{"label":"Lachen","score":-4,"reply":"Man erklärt euch den Krieg. Er findet donnerstags statt."}]
+     "choices": [
+      {"label":"Den Fuß feierlich schütteln","score":4,"reply":"Jubel. Der Handel mit Schafskäse ist gesichert."},
+      {"label":"Deinen Fuß dagegenhalten","chance":0.6,"pass":5,"fail":-3,"reply":"Ein uralter Friedensgruß! Du wusstest es nicht. Sag es niemandem.","replyFail":"Ihr seid jetzt verlobt. Die Auflösung kostet neun Ziegen."},
+      {"label":"Lachen","score":-4,"reply":"Man erklärt euch den Krieg. Er findet donnerstags statt."},
+      {"label":"Ihm die Schuhe zubinden","chance":0.6,"pass":5,"fail":-1,"reply":"Er schaut lange auf die Schleife. „Das hat seit meiner Krönung niemand getan.“","replyFail":"Aneinander."}
+     ]
     },
     {
      "id": "g3",
      "group": "c",
      "when": {"ctx":{"story":{"min":6,"max":6}}},
      "text": "Regierungskrise: Die Ziegen haben die Verfassung gefressen.",
-     "choices": [{"label":"Eine neue aus dem Kopf aufsagen","check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"Artikel 1: „Bitte nicht.“ Das Volk ist zu Tränen gerührt.","replyFail":"Es ist der Text eines Schlagers. Er gilt jetzt."},{"label":"Warten, bis sie wieder rauskommt","chance":0.5,"pass":3,"fail":-2,"reply":"Etwas kürzer, aber lesbar.","replyFail":"Nur der Paragraf über Steuern hat überlebt."},{"label":"Die Ziegen zum Parlament erklären","score":4,"reply":"Die Debatten werden sachlicher."}]
+     "choices": [
+      {"label":"Eine neue aus dem Kopf aufsagen","check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"Artikel 1: „Bitte nicht.“ Das Volk ist zu Tränen gerührt.","replyFail":"Es ist der Text eines Schlagers. Er gilt jetzt."},
+      {"label":"Warten, bis sie wieder rauskommt","chance":0.5,"pass":3,"fail":-2,"reply":"Etwas kürzer, aber lesbar.","replyFail":"Nur der Paragraf über Steuern hat überlebt."},
+      {"label":"Die Ziegen zum Parlament erklären","score":4,"reply":"Die Debatten werden sachlicher."},
+      {"label":"Die Verfassung ab jetzt backen","chance":0.55,"pass":4,"fail":0,"reply":"Paragraf eins knuspert. Alle Ziegen kennen ihn nach einer Woche auswendig.","replyFail":"Die Opposition ist jetzt auch satt."}
+     ]
     },
     {
      "id": "g4",
@@ -284,7 +375,8 @@
      "choices": [
       {"label":"Briefmarken mit Ziegen drucken statt verkaufen","check":{"stat":"smarts","min":40},"pass":5,"fail":1,"reply":"Ausverkauft in vier Stunden. Die Welt will Gerlinde, gezackt.","replyFail":"Die Ziegen haben die erste Auflage gegessen."},
       {"label":"Verkaufen und fliehen","score":-4,"reply":"Die Ziegen haben es gehört."},
-      {"label":"Den Konzern an den Klippen empfangen, mit Nebel","chance":0.6,"pass":4,"fail":-2,"reply":"Sie sehen 340 Augenpaare leuchten und ziehen das Angebot zurück.","replyFail":"Sie finden es „authentisch“ und verdoppeln."}
+      {"label":"Den Konzern an den Klippen empfangen, mit Nebel","chance":0.6,"pass":4,"fail":-2,"reply":"Sie sehen 340 Augenpaare leuchten und ziehen das Angebot zurück.","replyFail":"Sie finden es „authentisch“ und verdoppeln."},
+      {"label":"Den Konzern zum Untertanen erklären","check":{"stat":"smarts","min":50},"pass":5,"fail":-2,"reply":"Er muss jetzt Steuern zahlen, in Käse. Der Vorstand reist beschämt ab.","replyFail":"Er zahlt pünktlich und verlangt ein Mitspracherecht."}
      ]
     },
     {
@@ -292,7 +384,12 @@
      "group": "a",
      "when": {"ctx":{"story":{"min":7,"max":7}}},
      "text": "Bankfiliale, 10:14 Uhr. „Alle auf den Boden!“, ruft ein Maskierter. Dann schluchzt er. „Sabine hat mich verlassen.“",
-     "choices": [{"label":"Ein Taschentuch anbieten","score":4,"reply":"Er schnäuzt sich durch die Maske. Es ist ein Prozess."},{"label":"„Haben Sie es mit Reden versucht?“","score":2,"reply":"„Ich rede doch gerade! Mit elf Leuten!“"},{"label":"„Kann ich verstehen, bei der Maske.“","score":-3,"reply":"Die Geiseln machen „Uuuh“. Ronny auch."}]
+     "choices": [
+      {"label":"Ein Taschentuch anbieten","score":4,"reply":"Er schnäuzt sich durch die Maske. Es ist ein Prozess."},
+      {"label":"„Haben Sie es mit Reden versucht?“","score":2,"reply":"„Ich rede doch gerade! Mit elf Leuten!“"},
+      {"label":"„Kann ich verstehen, bei der Maske.“","score":-3,"reply":"Die Geiseln machen „Uuuh“. Ronny auch."},
+      {"label":"„Setzen Sie sich, Schalter drei hat Kekse.“","chance":0.65,"pass":5,"fail":1,"reply":"Er setzt sich. Die Filialleiterin nimmt seine Hand. „Meiner hieß Uwe.“","replyFail":"Schalter drei macht gerade Mittag."}
+     ]
     },
     {
      "id": "r2",
@@ -302,7 +399,8 @@
      "choices": [
       {"label":"Einen Stuhlkreis vorschlagen","check":{"stat":"happiness","min":40},"pass":5,"fail":0,"reply":"Der Filialleiter moderiert. Er blüht richtig auf.","replyFail":"Es gibt nur neun Stühle. Es kommt zu Spannungen."},
       {"label":"Ihm einen Brief an Sabine diktieren","check":{"stat":"smarts","min":45},"pass":5,"fail":-1,"reply":"„Deine Augen sind wie ein offener Tresor.“ Die Kassiererin weint.","replyFail":"„Sehr geehrte Damen und Herren“ war kein guter Anfang."},
-      {"label":"„Andere Mütter haben auch schöne Töchter.“","score":-2,"reply":"„SABINE IST KEIN FISCH.“ Sie ist Meeresbiologin. Es ist kompliziert."}
+      {"label":"„Andere Mütter haben auch schöne Töchter.“","score":-2,"reply":"„SABINE IST KEIN FISCH.“ Sie ist Meeresbiologin. Es ist kompliziert."},
+      {"label":"Es noch einmal sagen, aber gesungen","chance":0.5,"pass":4,"fail":-1,"reply":"Diesmal hört er zu. Der ganze Boden summt mit.","replyFail":"„Das war unser Lied“, schluchzt er."}
      ]
     },
     {
@@ -310,7 +408,12 @@
      "group": "c",
      "when": {"ctx":{"story":{"min":7,"max":7}}},
      "text": "Das Telefon klingelt. Die Polizei fragt nach Forderungen. Ronny schaut dich flehend an.",
-     "choices": [{"label":"„Einen Hubschrauber und Sabines Lieblingsblumen.“","score":4,"reply":"„Nelken oder Lilien?“ Die Polizei ist jetzt auch emotional dabei."},{"label":"„Zwölf Pizzen, eine ohne Käse.“","score":3,"reply":"Hunger war offenbar das halbe Problem."},{"label":"„Holt uns hier raus, er ist unbewaffnet!“","chance":0.4,"pass":3,"fail":-4,"reply":"Ronny nickt traurig. „Stimmt schon.“","replyFail":"Ronny ist verletzt. Nicht körperlich. Schlimmer."}]
+     "choices": [
+      {"label":"„Einen Hubschrauber und Sabines Lieblingsblumen.“","score":4,"reply":"„Nelken oder Lilien?“ Die Polizei ist jetzt auch emotional dabei."},
+      {"label":"„Zwölf Pizzen, eine ohne Käse.“","score":3,"reply":"Hunger war offenbar das halbe Problem."},
+      {"label":"„Holt uns hier raus, er ist unbewaffnet!“","chance":0.4,"pass":3,"fail":-4,"reply":"Ronny nickt traurig. „Stimmt schon.“","replyFail":"Ronny ist verletzt. Nicht körperlich. Schlimmer."},
+      {"label":"„Moment, ich verbinde.“ Und Warteschleifenmusik summen","chance":0.55,"pass":5,"fail":-1,"reply":"Die Polizei wartet elf Minuten höflich. In der Zeit schreibt Ronny den Brief fertig.","replyFail":"„Ihr Anruf ist uns wichtig“, antwortet die Polizei."}
+     ]
     },
     {
      "id": "r4",
@@ -320,7 +423,8 @@
      "choices": [
       {"label":"Ronny den Kragen richten und ihn rausschicken","score":4,"reply":"„Sag einfach, was du fühlst. Und leg die Wasserpistole weg.“"},
       {"label":"Ihm durchs Fenster den Text vorsagen","check":{"stat":"smarts","min":45},"pass":5,"fail":-3,"reply":"Er wiederholt alles. Auch „Pause machen, dann seufzen“. Es wirkt trotzdem.","replyFail":"Du sagst aus Versehen den Namen deiner eigenen Flamme."},
-      {"label":"Selbst zu Sabine rausgehen","chance":0.35,"pass":3,"fail":-4,"reply":"Sie wollte eigentlich nur ihren Schlüssel. Dann hört sie ihn schluchzen.","replyFail":"Sabine findet DICH nett. Ronny hat es gesehen."}
+      {"label":"Selbst zu Sabine rausgehen","chance":0.35,"pass":3,"fail":-4,"reply":"Sie wollte eigentlich nur ihren Schlüssel. Dann hört sie ihn schluchzen.","replyFail":"Sabine findet DICH nett. Ronny hat es gesehen."},
+      {"label":"Alle Geiseln einen Chor bilden lassen","chance":0.55,"pass":5,"fail":-1,"reply":"„Sabiiine“, vierstimmig. Das Megafon wird weggelegt. Man hört Schritte, dann eine Umarmung.","replyFail":"Sabine hasst Chöre. Das hatte sie ihm auch gesagt."}
      ]
     },
     {
@@ -328,100 +432,192 @@
      "group": "a",
      "when": {"ctx":{"story":{"min":8,"max":8}}},
      "text": "Videoanruf um 3:33 Uhr. {sprecher}, Hörner, Morgenmantel, Kaffeetasse mit „Bester Chef“. „Hallo? Hört man mich? Es geht um Ihre Seele.“",
-     "choices": [{"label":"„Sie sind noch auf stumm.“","score":3,"reply":"Er redet vier Minuten weiter. Du gewinnst Zeit und Respekt."},{"label":"„Welche? Ich habe mehrere.“","score":4,"reply":"Hektisches Tippen. „Das steht hier nicht.“"},{"label":"Auflegen","score":-3,"reply":"Er ruft über den Toaster zurück."}]
+     "choices": [
+      {"label":"„Sie sind noch auf stumm.“","score":3,"reply":"Er redet vier Minuten weiter. Du gewinnst Zeit und Respekt."},
+      {"label":"„Welche? Ich habe mehrere.“","score":4,"reply":"Hektisches Tippen. „Das steht hier nicht.“"},
+      {"label":"Auflegen","score":-3,"reply":"Er ruft über den Toaster zurück."},
+      {"label":"„Wir haben schon einen Teufel. Er wohnt oben.“","chance":0.55,"pass":4,"fail":0,"reply":"„Frau Krüger? Die ist freie Mitarbeiterin.“ Ihr habt sofort ein Thema.","replyFail":"Er bittet dich, sie kurz zu holen."}
+     ]
     },
     {
      "id": "h2",
      "group": "b",
      "when": {"ctx":{"story":{"min":8,"max":8}}},
      "text": "„Ich biete: ewige Jugend, Ruhm oder einen Parkplatz in der Innenstadt.“",
-     "choices": [{"label":"„Den Parkplatz.“","score":3,"reply":"„Da mussten selbst wir lange suchen.“"},{"label":"„Alle drei, oder ich rede mit Ihrer Vorgesetzten.“","check":{"stat":"smarts","min":50},"pass":5,"fail":-2,"reply":"Er wird blass. „Nicht nötig. Mama ist sehr beschäftigt.“","replyFail":"Sie ist schon in der Leitung. Sie ist schlimmer."},{"label":"Ewige Jugend, sofort","score":-2,"reply":"Du hast einen Pickel. Das Kleingedruckte."}]
+     "choices": [
+      {"label":"„Den Parkplatz.“","score":3,"reply":"„Da mussten selbst wir lange suchen.“"},
+      {"label":"„Alle drei, oder ich rede mit Ihrer Vorgesetzten.“","check":{"stat":"smarts","min":50},"pass":5,"fail":-2,"reply":"Er wird blass. „Nicht nötig. Mama ist sehr beschäftigt.“","replyFail":"Sie ist schon in der Leitung. Sie ist schlimmer."},
+      {"label":"Ewige Jugend, sofort","score":-2,"reply":"Du hast einen Pickel. Das Kleingedruckte."},
+      {"label":"„Haben Sie auch Gutscheine?“","chance":0.6,"pass":4,"fail":0,"reply":"„Unbegrenzt gültig.“ Du legst ihn in die Schublade zu den anderen.","replyFail":"Nur online einlösbar, und die Seite gehört auch ihm."}
+     ]
     },
     {
      "id": "h3",
      "group": "c",
      "when": {"ctx":{"story":{"min":8,"max":8}}},
      "text": "Der Vertrag hat 666 Seiten und lädt sehr langsam. „Die meisten klicken einfach auf Zustimmen“, sagt {sprecher}.",
-     "choices": [{"label":"Alles lesen, laut","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"Auf Seite 402 steht noch „Hier Name einfügen“. Er errötet, was man kaum sieht.","replyFail":"Bei Seite 90 schlaft ihr beide ein."},{"label":"Alle Cookies ablehnen","score":4,"reply":"„Das hat noch nie jemand geschafft.“ In der Hölle geht ein Licht aus."},{"label":"Zustimmen","score":-4,"reply":"Konfetti. Kein gutes Zeichen."}]
+     "choices": [
+      {"label":"Alles lesen, laut","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"Auf Seite 402 steht noch „Hier Name einfügen“. Er errötet, was man kaum sieht.","replyFail":"Bei Seite 90 schlaft ihr beide ein."},
+      {"label":"Alle Cookies ablehnen","score":4,"reply":"„Das hat noch nie jemand geschafft.“ In der Hölle geht ein Licht aus."},
+      {"label":"Zustimmen","score":-4,"reply":"Konfetti. Kein gutes Zeichen."},
+      {"label":"Nach der barrierefreien Fassung fragen","check":{"stat":"smarts","min":40},"pass":5,"fail":1,"reply":"„Seele weg. Parkplatz da.“ So klar war es noch nie. Er überlegt es sich selbst noch einmal.","replyFail":"Sie hat 667 Seiten."}
+     ]
     },
     {
      "id": "h4",
      "group": "d",
      "when": {"ctx":{"story":{"min":8,"max":8}}},
      "text": "„Letzte Hürde: Wir brauchen eine Unterschrift in Blut.“ Er hält die Kamera erwartungsvoll nah an sein Gesicht.",
-     "choices": [{"label":"Ketchup nehmen","score":4,"reply":"„Blutgruppe Tomate. Selten.“ Stempel drauf."},{"label":"Mit dem Namen deines Vermieters unterschreiben","score":5,"reply":"„Den haben wir schon zweimal.“ Trotzdem gültig."},{"label":"Echtes Blut","score":-2,"reply":"Drei Pflaster später fragt er, ob es auch als PDF geht."}]
+     "choices": [
+      {"label":"Ketchup nehmen","score":4,"reply":"„Blutgruppe Tomate. Selten.“ Stempel drauf."},
+      {"label":"Mit dem Namen deines Vermieters unterschreiben","score":5,"reply":"„Den haben wir schon zweimal.“ Trotzdem gültig."},
+      {"label":"Echtes Blut","score":-2,"reply":"Drei Pflaster später fragt er, ob es auch als PDF geht."},
+      {"label":"Mit unsichtbarer Tinte unterschreiben","chance":0.6,"pass":5,"fail":-1,"reply":"„Sehr … elegant“, sagt er und will nicht zugeben, dass er nichts sieht.","replyFail":"Er hat eine Speziallampe. Er hat immer eine Speziallampe."}
+     ]
     },
-    {"id":"q1","group":"a","when":{"ctx":{"story":{"min":9,"max":9}}},"text":"Scheinwerfer, Applaus, ein Mann mit zu vielen Zähnen. „Willkommen! Erste Frage: Blau?“","choices":[{"label":"„Nur mittwochs.“","score":4,"reply":"„RICHTIG!“ Eine Kanone feuert Socken ins Publikum."},{"label":"„Was ist die Frage?“","score":-1,"reply":"„Das ist die Antwort auf Frage sieben! Leider sind wir bei eins.“"},{"label":"Den Buzzer aufessen","score":2,"reply":"Er ist aus Marzipan. Das wusste nur die Regie."}]},
+    {
+     "id": "q1",
+     "group": "a",
+     "when": {"ctx":{"story":{"min":9,"max":9}}},
+     "text": "Scheinwerfer, Applaus, ein Mann mit zu vielen Zähnen. „Willkommen! Erste Frage: Blau?“",
+     "choices": [
+      {"label":"„Nur mittwochs.“","score":4,"reply":"„RICHTIG!“ Eine Kanone feuert Socken ins Publikum."},
+      {"label":"„Was ist die Frage?“","score":-1,"reply":"„Das ist die Antwort auf Frage sieben! Leider sind wir bei eins.“"},
+      {"label":"Den Buzzer aufessen","score":2,"reply":"Er ist aus Marzipan. Das wusste nur die Regie."},
+      {"label":"„Rot, aber emotional.“","chance":0.55,"pass":5,"fail":0,"reply":"Konfetti. Sieben Millionen Punkte. Niemand weiß, warum.","replyFail":"„Das war die Antwort auf Frage zwei.“"}
+     ]
+    },
     {
      "id": "q2",
      "group": "b",
      "when": {"ctx":{"story":{"min":9,"max":9}}},
      "text": "„Sie dürfen jetzt jemanden anrufen oder jemanden ersetzen.“ Im Studio wird es dunkel.",
-     "choices": [{"label":"Den Moderator ersetzen","check":{"stat":"happiness","min":50},"pass":5,"fail":-1,"reply":"Er sitzt jetzt im Publikum und weint vor Freude. Zwanzig Jahre Urlaubssperre.","replyFail":"Der Ersatz ist sein Bruder. Noch mehr Zähne."},{"label":"Eine zufällige Nummer anrufen","score":3,"reply":"Eine Pizzeria in Bari. Sie weiß die Antwort. Auf alles."},{"label":"Deine Mutter anrufen","score":1,"reply":"Sie fragt zuerst, ob du genug isst. Applaus."}]
+     "choices": [
+      {"label":"Den Moderator ersetzen","check":{"stat":"happiness","min":50},"pass":5,"fail":-1,"reply":"Er sitzt jetzt im Publikum und weint vor Freude. Zwanzig Jahre Urlaubssperre.","replyFail":"Der Ersatz ist sein Bruder. Noch mehr Zähne."},
+      {"label":"Eine zufällige Nummer anrufen","score":3,"reply":"Eine Pizzeria in Bari. Sie weiß die Antwort. Auf alles."},
+      {"label":"Deine Mutter anrufen","score":1,"reply":"Sie fragt zuerst, ob du genug isst. Applaus."},
+      {"label":"Dich selbst anrufen","chance":0.5,"pass":5,"fail":0,"reply":"Du gehst ran. „Ich hatte gehofft, dass du fragst“, sagst du.","replyFail":"Besetzt."}
+     ]
     },
     {
      "id": "q3",
      "group": "c",
      "when": {"ctx":{"story":{"min":9,"max":9}}},
      "text": "Drei Türen. Hinter einer ist ein Auto, hinter einer ein Alpaka, hinter der dritten hört man Schluchzen.",
-     "choices": [{"label":"Die mit dem Schluchzen","score":4,"reply":"Der Kandidat von letzter Woche. Ihr umarmt euch. Die Quote explodiert."},{"label":"Das Alpaka, bitte","score":3,"reply":"Es kommt heraus und fährt das Auto."},{"label":"Alle Türen aushängen und mitnehmen","check":{"stat":"fitness","min":50},"pass":5,"fail":-2,"reply":"Massive Eiche. Steht nirgends, dass man das nicht darf.","replyFail":"Eine Tür begräbt dich. Sie war aus Pappe. Es war trotzdem peinlich."}]
+     "choices": [
+      {"label":"Die mit dem Schluchzen","score":4,"reply":"Der Kandidat von letzter Woche. Ihr umarmt euch. Die Quote explodiert."},
+      {"label":"Das Alpaka, bitte","score":3,"reply":"Es kommt heraus und fährt das Auto."},
+      {"label":"Alle Türen aushängen und mitnehmen","check":{"stat":"fitness","min":50},"pass":5,"fail":-2,"reply":"Massive Eiche. Steht nirgends, dass man das nicht darf.","replyFail":"Eine Tür begräbt dich. Sie war aus Pappe. Es war trotzdem peinlich."},
+      {"label":"Anklopfen und warten, wer „Herein“ sagt","chance":0.6,"pass":4,"fail":0,"reply":"Das Alpaka. Es hat das Auto. Das Schluchzen war der Vorbesitzer.","replyFail":"Alle drei sagen „Besetzt“."}
+     ]
     },
     {
      "id": "q4",
      "group": "d",
      "when": {"ctx":{"story":{"min":9,"max":9}}},
      "text": "Finale. „Alles oder nichts. Sie müssen nur das Lied summen, an das ich gerade denke.“",
-     "choices": [{"label":"Das Lied der Müllabfuhr","score":4,"reply":"{sprecher} wird kreidebleich. „Seit wann … wissen Sie es?“"},{"label":"Schweigen, vier Minuten lang","score":3,"reply":"„John Cage! Unglaublich!“"},{"label":"Alles auf einmal summen","chance":0.5,"pass":5,"fail":-4,"reply":"Rein rechnerisch war es dabei.","replyFail":"Zwei Lampen platzen. Das Alpaka verlässt den Saal."}]
+     "choices": [
+      {"label":"Das Lied der Müllabfuhr","score":4,"reply":"{sprecher} wird kreidebleich. „Seit wann … wissen Sie es?“"},
+      {"label":"Schweigen, vier Minuten lang","score":3,"reply":"„John Cage! Unglaublich!“"},
+      {"label":"Alles auf einmal summen","chance":0.5,"pass":5,"fail":-4,"reply":"Rein rechnerisch war es dabei.","replyFail":"Zwei Lampen platzen. Das Alpaka verlässt den Saal."},
+      {"label":"Den Moderator zum Mitsummen bringen","check":{"stat":"smarts","min":45},"pass":5,"fail":-1,"reply":"Er summt es sich selbst vor. Du summst es einfach nach. Du hast alles gewonnen.","replyFail":"Er summt jetzt etwas anderes. Er hat umentschieden."}
+     ]
     },
     {
      "id": "w1",
      "group": "a",
      "when": {"ctx":{"story":{"min":10,"max":10}}},
      "text": "Du wachst auf und liegst neben dir. Du steckst im Körper des Postboten. Dein Körper gähnt: „Ich glaube, da ist etwas schiefgelaufen.“",
-     "choices": [{"label":"Zuerst die Post austragen","score":4,"reply":"Du kennst jetzt alle Hunde beim Namen. Und alle Geheimnisse der Straße."},{"label":"Dir selbst eine kleben","score":0,"reply":"Tut weh. Aber wem?"},{"label":"Den Körper vergleichen","score":2,"reply":"Der Postbote hat hervorragende Waden. Du bist kurz neidisch auf dich."}]
+     "choices": [
+      {"label":"Zuerst die Post austragen","score":4,"reply":"Du kennst jetzt alle Hunde beim Namen. Und alle Geheimnisse der Straße."},
+      {"label":"Dir selbst eine kleben","score":0,"reply":"Tut weh. Aber wem?"},
+      {"label":"Den Körper vergleichen","score":2,"reply":"Der Postbote hat hervorragende Waden. Du bist kurz neidisch auf dich."},
+      {"label":"„Nicht bewegen. Ich kenne meinen Rücken.“","chance":0.65,"pass":4,"fail":0,"reply":"Du hilfst dir selbst fachkundig hoch. Ihr versteht euch sofort.","replyFail":"Der Postbotenrücken ist viel besser. Du wirst nachdenklich."}
+     ]
     },
     {
      "id": "w2",
      "group": "b",
      "when": {"ctx":{"story":{"min":10,"max":10}}},
      "text": "{sprecher} hat heute deine Termine. „Was muss ich bei deiner Arbeit sagen?“",
-     "choices": [{"label":"„Nicke und sag: Das nehmen wir mal mit.“","score":4,"reply":"Um elf Uhr bist du befördert. Dein Körper, jedenfalls."},{"label":"„Kündige. Mit Gesang.“","score":1,"reply":"Man hielt es für eine Mitarbeiterschulung."},{"label":"Per Kopfhörer alles vorsagen","check":{"stat":"smarts","min":50},"pass":4,"fail":-2,"reply":"Ihr seid ein hervorragendes Team, zu zweit in einem Lebenslauf.","replyFail":"Dein Körper wiederholt auch „Mist, der Hund!“."}]
+     "choices": [
+      {"label":"„Nicke und sag: Das nehmen wir mal mit.“","score":4,"reply":"Um elf Uhr bist du befördert. Dein Körper, jedenfalls."},
+      {"label":"„Kündige. Mit Gesang.“","score":1,"reply":"Man hielt es für eine Mitarbeiterschulung."},
+      {"label":"Per Kopfhörer alles vorsagen","check":{"stat":"smarts","min":50},"pass":4,"fail":-2,"reply":"Ihr seid ein hervorragendes Team, zu zweit in einem Lebenslauf.","replyFail":"Dein Körper wiederholt auch „Mist, der Hund!“."},
+      {"label":"„Sag einfach das Gegenteil von dem, was du denkst.“","chance":0.55,"pass":4,"fail":-1,"reply":"Am Nachmittag ist {sprecher} befördert. Also du.","replyFail":"{sprecher} denkt sehr nette Sachen."}
+     ]
     },
-    {"id":"w3","group":"c","when":{"ctx":{"story":{"min":10,"max":10}}},"text":"Die Frau des Postboten kommt nach Hause. „Hallo, Bärchen!“","choices":[{"label":"„Hallo … andere Bärin.“","score":2,"reply":"Sie schaut lange. „Du hast noch nie mit Pause gesprochen.“"},{"label":"Alles erklären","score":3,"reply":"„Ach, schon wieder?“ Sie holt das Tauschformular aus der Schublade."},{"label":"Durchs Fenster","score":-2,"reply":"Diese Waden sind für das Fahrrad gemacht, nicht für Fenster."}]},
+    {
+     "id": "w3",
+     "group": "c",
+     "when": {"ctx":{"story":{"min":10,"max":10}}},
+     "text": "Die Frau des Postboten kommt nach Hause. „Hallo, Bärchen!“",
+     "choices": [
+      {"label":"„Hallo … andere Bärin.“","score":2,"reply":"Sie schaut lange. „Du hast noch nie mit Pause gesprochen.“"},
+      {"label":"Alles erklären","score":3,"reply":"„Ach, schon wieder?“ Sie holt das Tauschformular aus der Schublade."},
+      {"label":"Durchs Fenster","score":-2,"reply":"Diese Waden sind für das Fahrrad gemacht, nicht für Fenster."},
+      {"label":"Ein Paket überreichen und um eine Unterschrift bitten","chance":0.6,"pass":4,"fail":0,"reply":"Sie lacht. Das macht ihr Mann nie. Im Paket ist zufällig genau das, was sie sich gewünscht hat.","replyFail":"„Du hast es wieder an die Nachbarn geliefert, oder?“"}
+     ]
+    },
     {
      "id": "w4",
      "group": "d",
      "when": {"ctx":{"story":{"min":10,"max":10}}},
      "text": "Mitternacht. Der Rücktausch geht nur, wenn ihr beide gleichzeitig dasselbe denkt.",
-     "choices": [{"label":"An Käse denken","score":4,"reply":"Es knallt. Es riecht nach Gouda."},{"label":"An gar nichts denken","check":{"stat":"happiness","min":50},"pass":5,"fail":-2,"reply":"Der Postbote kann das seit Jahren.","replyFail":"Ihr denkt beide „Nicht denken!“. Das zählt fast."},{"label":"Behalten wollen","score":-3,"reply":"Dein Körper schüttelt deinen Kopf."}]
+     "choices": [
+      {"label":"An Käse denken","score":4,"reply":"Es knallt. Es riecht nach Gouda."},
+      {"label":"An gar nichts denken","check":{"stat":"happiness","min":50},"pass":5,"fail":-2,"reply":"Der Postbote kann das seit Jahren.","replyFail":"Ihr denkt beide „Nicht denken!“. Das zählt fast."},
+      {"label":"Behalten wollen","score":-3,"reply":"Dein Körper schüttelt deinen Kopf."},
+      {"label":"Rückwärts zählen und „Jetzt!“ rufen","chance":0.6,"pass":4,"fail":-1,"reply":"Ihr denkt beide „Jetzt“. Es klappt. Nur deine linke Socke ist noch seine.","replyFail":"Er zählt von zehn, du von drei."}
+     ]
     },
     {
      "id": "m1",
      "group": "a",
      "when": {"ctx":{"story":{"min":11,"max":11}}},
      "text": "Hinterzimmer, vier Herren in Nadelstreifen, vier Schürzen. {sprecher} legt dir ein Nudelholz hin. „Heute wird gebacken. Bis einer weint.“",
-     "choices": [{"label":"Mehl in die Luft werfen","score":4,"reply":"Eine weiße Wolke. Zwei Herren ziehen reflexartig, einer niest. Respekt."},{"label":"„Gluten?“","score":-3,"reply":"Totenstille. Jemand entsichert eine Spritztülle."},{"label":"Dem Don die Schürze binden","score":3,"reply":"Mit Schleife. Das hat seit seiner Mutter niemand gewagt."}]
+     "choices": [
+      {"label":"Mehl in die Luft werfen","score":4,"reply":"Eine weiße Wolke. Zwei Herren ziehen reflexartig, einer niest. Respekt."},
+      {"label":"„Gluten?“","score":-3,"reply":"Totenstille. Jemand entsichert eine Spritztülle."},
+      {"label":"Dem Don die Schürze binden","score":3,"reply":"Mit Schleife. Das hat seit seiner Mutter niemand gewagt."},
+      {"label":"Das Nudelholz an die Stirn legen und schweigen","chance":0.55,"pass":5,"fail":0,"reply":"Alle nehmen die Hüte ab. So hat der alte Don auch immer angefangen.","replyFail":"Es rollt weg. Unter die Kommode. Zwei Schränke von Männern suchen es."}
+     ]
     },
     {
      "id": "m2",
      "group": "b",
      "when": {"ctx":{"story":{"min":11,"max":11}}},
      "text": "Der Teig geht nicht auf. „Bei uns“, sagt {sprecher} leise, „geht am Ende immer alles auf.“",
-     "choices": [{"label":"Dem Teig drohen","score":4,"reply":"Er geht auf. Sofort."},{"label":"Heimlich fertigen Teig unterschieben","check":{"stat":"smarts","min":50},"pass":4,"fail":-5,"reply":"Perfekte Fingerarbeit. Niemand merkt es, außer Vito, und der nickt.","replyFail":"Der Kassenbon klebt am Teig."},{"label":"Singen, das beruhigt die Hefe","score":2,"reply":"Die vier Herren fallen ein. Dreistimmig, einer pfeift."}]
+     "choices": [
+      {"label":"Dem Teig drohen","score":4,"reply":"Er geht auf. Sofort."},
+      {"label":"Heimlich fertigen Teig unterschieben","check":{"stat":"smarts","min":50},"pass":4,"fail":-5,"reply":"Perfekte Fingerarbeit. Niemand merkt es, außer Vito, und der nickt.","replyFail":"Der Kassenbon klebt am Teig."},
+      {"label":"Singen, das beruhigt die Hefe","score":2,"reply":"Die vier Herren fallen ein. Dreistimmig, einer pfeift."},
+      {"label":"Ihm eine warme Decke und etwas Zeit geben","score":4,"reply":"Nach einer Stunde ist er doppelt so groß. {sprecher} wischt sich ein Auge. „Genau wie bei meinem Sohn.“"}
+     ]
     },
     {
      "id": "m3",
      "group": "c",
      "when": {"ctx":{"story":{"min":11,"max":11}}},
      "text": "Der Rivale am Nebentisch, „Tiramisù-Toni“, salzt heimlich deinen Zuckerguss.",
-     "choices": [{"label":"„Gesalzenes Karamell. War so geplant.“","score":5,"reply":"Der Don schließt die Augen. „Modern.“"},{"label":"Tonis Löffelbiskuits befreien","score":3,"reply":"Sie liegen jetzt alle auf der Straße. Toni zählt sie. Es fehlt einer."},{"label":"Toni verpfeifen","score":-4,"reply":"Hier verpfeift niemand jemanden. Nicht mal beim Backen."}]
+     "choices": [
+      {"label":"„Gesalzenes Karamell. War so geplant.“","score":5,"reply":"Der Don schließt die Augen. „Modern.“"},
+      {"label":"Tonis Löffelbiskuits befreien","score":3,"reply":"Sie liegen jetzt alle auf der Straße. Toni zählt sie. Es fehlt einer."},
+      {"label":"Toni verpfeifen","score":-4,"reply":"Hier verpfeift niemand jemanden. Nicht mal beim Backen."},
+      {"label":"Ihm deinen Löffel zum Probieren reichen","chance":0.6,"pass":5,"fail":-1,"reply":"Toni probiert, hustet, weint, gesteht. „So hat mich noch niemand behandelt.“","replyFail":"Es schmeckt ihm. Jetzt will er das Rezept."}
+     ]
     },
     {
      "id": "m4",
      "group": "d",
      "when": {"ctx":{"story":{"min":11,"max":11}}},
      "text": "{sprecher} probiert. Er kaut lange. Er legt die Gabel hin. „Wer hat dir dieses Rezept gegeben?“",
-     "choices": [{"label":"„Ihre Großmutter.“","chance":0.55,"pass":6,"fail":-4,"reply":"Eine Träne läuft in die Sahne. „Nonna lebt.“","replyFail":"„Nonna konnte nicht backen.“"},{"label":"„Das kann ich Ihnen sagen, aber dann müsste ich Sie verköstigen.“","score":4,"reply":"Lange Pause. Dann lacht er, dann lachen alle, in der richtigen Reihenfolge."},{"label":"„Rückseite der Packung.“","score":0,"reply":"„Ehrlich. Dumm, aber ehrlich.“"}]
+     "choices": [
+      {"label":"„Ihre Großmutter.“","chance":0.55,"pass":6,"fail":-4,"reply":"Eine Träne läuft in die Sahne. „Nonna lebt.“","replyFail":"„Nonna konnte nicht backen.“"},
+      {"label":"„Das kann ich Ihnen sagen, aber dann müsste ich Sie verköstigen.“","score":4,"reply":"Lange Pause. Dann lacht er, dann lachen alle, in der richtigen Reihenfolge."},
+      {"label":"„Rückseite der Packung.“","score":0,"reply":"„Ehrlich. Dumm, aber ehrlich.“"},
+      {"label":"Nichts sagen und langsam die Schürze abnehmen","chance":0.5,"pass":5,"fail":-2,"reply":"„Kein Name. Kein Rezept. Respekt.“ Er lässt dich in der Limousine nach Hause fahren. Mit Kuchen.","replyFail":"Darunter ist noch eine Schürze. Und noch eine. Er wird ungeduldig."}
+     ]
     }
    ]
   }

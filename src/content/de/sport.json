@@ -213,7 +213,8 @@
       {"label":"Pünktlich, Hand geben, kurz vorstellen","score":3,"reply":"{sprecher} nickt. Ein guter erster Eindruck."},
       {"label":"Gleich fragen, wann du spielen darfst","score":-2,"reply":"„Erst mal sehen, ob du überhaupt laufen kannst.“"},
       {"label":"Locker einen Witz machen","chance":0.5,"pass":2,"fail":-2,"reply":"{sprecher} muss grinsen.","replyFail":"Der Witz kommt nicht an. Peinliche Stille."},
-      {"label":"Still in die Ecke stellen und beobachten","score":0,"reply":"Niemand bemerkt dich. Auch nicht gut, aber nicht schlimm."}
+      {"label":"Still in die Ecke stellen und beobachten","score":0,"reply":"Niemand bemerkt dich. Auch nicht gut, aber nicht schlimm."},
+      {"label":"Dem Platzwart helfen, die Tore zu tragen","score":3,"reply":"{sprecher} hat es vom Fenster gesehen. „Name?“"}
      ]
     },
     {
@@ -224,7 +225,8 @@
       {"label":"Ruhig bleiben und dich aufs Aufwärmen konzentrieren","score":3,"reply":"Du bist bei dir. Das merkt man später."},
       {"label":"Dagegenhalten: „Mal sehen, wer am Ende lacht.“","chance":0.5,"pass":2,"fail":-1,"reply":"Ein paar lachen mit dir.","replyFail":"Jetzt hast du dir einen Rivalen gemacht."},
       {"label":"Nervös werden und noch mal aufs Klo","stats":{"happiness":-1},"score":-1,"reply":"Fast hättest du den Start verpasst."},
-      {"label":"Dich mit dem Ruhigsten im Raum anfreunden","score":2,"reply":"Ihr wärmt euch zusammen auf. Das hilft gegen die Nerven."}
+      {"label":"Dich mit dem Ruhigsten im Raum anfreunden","score":2,"reply":"Ihr wärmt euch zusammen auf. Das hilft gegen die Nerven."},
+      {"label":"Den Prahler fragen, wie er das macht","chance":0.6,"pass":3,"fail":0,"reply":"Er erklärt es dir zehn Minuten lang. Danach weißt du genau, wo seine Schwächen sind.","replyFail":"Er zeigt es dir. Es stimmt leider alles."}
      ]
     },
     {
@@ -232,13 +234,23 @@
      "group": "ankunft",
      "text": "Deine Eltern stehen am Rand und winken heftig. {sprecher} schaut kurz hin.",
      "when": {"maxAge":17},
-     "choices": [{"label":"Kurz zurückwinken und dann fokussieren","score":2,"reply":"Gute Mischung aus Herz und Kopf."},{"label":"So tun, als würdest du sie nicht kennen","score":0,"reply":"Deine Mutter ist etwas gekränkt. {sprecher} hat nichts gemerkt."},{"label":"Rübergehen und sagen, dass sie im Auto warten sollen","chance":0.6,"pass":1,"fail":-2,"reply":"Sie verstehen das.","replyFail":"Diskussion am Spielfeldrand. Alle schauen zu."}]
+     "choices": [
+      {"label":"Kurz zurückwinken und dann fokussieren","score":2,"reply":"Gute Mischung aus Herz und Kopf."},
+      {"label":"So tun, als würdest du sie nicht kennen","score":0,"reply":"Deine Mutter ist etwas gekränkt. {sprecher} hat nichts gemerkt."},
+      {"label":"Rübergehen und sagen, dass sie im Auto warten sollen","chance":0.6,"pass":1,"fail":-2,"reply":"Sie verstehen das.","replyFail":"Diskussion am Spielfeldrand. Alle schauen zu."},
+      {"label":"Sie {sprecher} vorstellen","chance":0.6,"pass":3,"fail":0,"reply":"Ein Händedruck, ein „Wir sind sehr stolz“. {sprecher} mag sie sofort.","replyFail":"Dein Vater hat Vorschläge zur Aufstellung."}
+     ]
     },
     {
      "id": "pt_sprint",
      "group": "uebung",
      "text": "Sprinttest: 30 Meter, die Stoppuhr läuft. Neben dir startet der Schnellste der Gruppe.",
-     "choices": [{"label":"Alles reinlegen","check":{"stat":"fitness","min":55},"pass":4,"fail":-1,"reply":"Bestzeit der Gruppe! {sprecher} schreibt etwas auf.","replyFail":"Du gibst alles, aber die anderen sind schneller."},{"label":"Den Start perfekt erwischen","check":{"stat":"smarts","min":45},"pass":3,"fail":0,"reply":"Der Start macht den Unterschied.","replyFail":"Fehlstart. Zweiter Versuch, solide."},{"label":"Kräfte sparen für später","score":-1,"reply":"Mittelfeld. {sprecher} runzelt die Stirn."}]
+     "choices": [
+      {"label":"Alles reinlegen","check":{"stat":"fitness","min":55},"pass":4,"fail":-1,"reply":"Bestzeit der Gruppe! {sprecher} schreibt etwas auf.","replyFail":"Du gibst alles, aber die anderen sind schneller."},
+      {"label":"Den Start perfekt erwischen","check":{"stat":"smarts","min":45},"pass":3,"fail":0,"reply":"Der Start macht den Unterschied.","replyFail":"Fehlstart. Zweiter Versuch, solide."},
+      {"label":"Kräfte sparen für später","score":-1,"reply":"Mittelfeld. {sprecher} runzelt die Stirn."},
+      {"label":"Neben dem Schnellsten einfach nicht hinschauen","chance":0.55,"pass":4,"fail":0,"reply":"Du schaust nur auf die Linie. Als du dich umdrehst, ist er hinter dir.","replyFail":"Du schaust auch nicht auf die Linie."}
+     ]
     },
     {
      "id": "pt_ausdauer",
@@ -247,7 +259,8 @@
      "choices": [
       {"label":"Durchbeißen bis zum Schluss","check":{"stat":"fitness","min":60},"pass":4,"fail":-2,"reply":"Du bist unter den letzten drei!","replyFail":"Bei Stufe 11 knicken dir die Beine weg.","stats":{"health":-1}},
       {"label":"Gleichmäßig laufen und Atmung kontrollieren","check":{"stat":"health","min":50},"pass":3,"fail":0,"reply":"Klug eingeteilt. Starkes Ergebnis.","replyFail":"Ordentlich, aber nicht herausragend."},
-      {"label":"Früh aufhören, um dich nicht zu verletzen","score":-2,"reply":"{sprecher} notiert: „Gibt schnell auf.“"}
+      {"label":"Früh aufhören, um dich nicht zu verletzen","score":-2,"reply":"{sprecher} notiert: „Gibt schnell auf.“"},
+      {"label":"Dem Nachbarn bei jeder Wende „Eine noch“ zurufen","check":{"stat":"happiness","min":45},"pass":4,"fail":0,"reply":"Ihr zieht euch gegenseitig bis Stufe 13. {sprecher} notiert zwei Namen.","replyFail":"Er glaubt dir ab Stufe 11 nicht mehr."}
      ]
     },
     {
@@ -258,7 +271,8 @@
      "choices": [
       {"label":"Sauber und sicher spielen","check":{"stat":"smarts","min":45},"pass":3,"fail":0,"reply":"Fehlerfrei. Unspektakulär, aber stark.","replyFail":"Zwei kleine Fehler. Okay."},
       {"label":"Mit einem Trick glänzen","chance":0.45,"pass":5,"fail":-3,"reply":"Ein Raunen geht durch die Halle!","replyFail":"Der Trick misslingt. Der Ball rollt ins Aus."},
-      {"label":"So schnell wie möglich durch","check":{"stat":"fitness","min":55},"pass":3,"fail":-2,"reply":"Schnell und präzise.","replyFail":"Zu hektisch. Viele Fehler."}
+      {"label":"So schnell wie möglich durch","check":{"stat":"fitness","min":55},"pass":3,"fail":-2,"reply":"Schnell und präzise.","replyFail":"Zu hektisch. Viele Fehler."},
+      {"label":"Fehler machen, grinsen, sofort weiterspielen","chance":0.6,"pass":4,"fail":0,"reply":"„Genau das will ich sehen“, murmelt {sprecher}. „Kopf oben.“","replyFail":"Es ist jedes Mal derselbe Fehler."}
      ]
     },
     {
@@ -269,14 +283,20 @@
      "choices": [
       {"label":"Die Bewegung so sauber wie möglich zeigen","check":{"stat":"smarts","min":45},"pass":3,"fail":0,"reply":"„Sauber. Daran kann man arbeiten.“","replyFail":"Ein paar Ungenauigkeiten, aber Potenzial."},
       {"label":"Volle Kraft, Technik egal","check":{"stat":"fitness","min":60},"pass":3,"fail":-2,"reply":"Rohe Kraft. {sprecher} ist beeindruckt.","replyFail":"Kraft ohne Technik. „Das wird so nichts.“"},
-      {"label":"Fragen, worauf {sprecher} besonders achtet","score":2,"reply":"„Gute Frage. Auf den Rhythmus.“ Du passt dich an."}
+      {"label":"Fragen, worauf {sprecher} besonders achtet","score":2,"reply":"„Gute Frage. Auf den Rhythmus.“ Du passt dich an."},
+      {"label":"Das Video danach selbst sehen und dich selbst kritisieren","check":{"stat":"smarts","min":45},"pass":4,"fail":1,"reply":"Du siehst den Fehler vor {sprecher}. Mehr muss man gar nicht können.","replyFail":"Du siehst nur deine Frisur."}
      ]
     },
     {
      "id": "pt_kraft",
      "group": "uebung",
      "text": "Krafttest im Kraftraum. Die anderen schauen zu, wie viel du schaffst.",
-     "choices": [{"label":"Mehr Gewicht als geplant auflegen","chance":0.5,"pass":4,"fail":-3,"reply":"Geschafft! Applaus aus der Gruppe.","replyFail":"Zu viel. Der Rücken zwickt.","statsFail":{"health":-2}},{"label":"Saubere Wiederholungen mit normalem Gewicht","check":{"stat":"fitness","min":45},"pass":3,"fail":1,"reply":"Technisch einwandfrei.","replyFail":"Solide, mehr nicht."},{"label":"Den Physio um Tipps bitten","score":1,"reply":"Er zeigt dir einen Trick für die Atmung."}]
+     "choices": [
+      {"label":"Mehr Gewicht als geplant auflegen","chance":0.5,"pass":4,"fail":-3,"reply":"Geschafft! Applaus aus der Gruppe.","replyFail":"Zu viel. Der Rücken zwickt.","statsFail":{"health":-2}},
+      {"label":"Saubere Wiederholungen mit normalem Gewicht","check":{"stat":"fitness","min":45},"pass":3,"fail":1,"reply":"Technisch einwandfrei.","replyFail":"Solide, mehr nicht."},
+      {"label":"Den Physio um Tipps bitten","score":1,"reply":"Er zeigt dir einen Trick für die Atmung."},
+      {"label":"Den anderen beim Heben die Stange sichern","score":2,"reply":"Zwei bedanken sich, einer wäre sonst gerade sehr flach."}
+     ]
     },
     {
      "id": "pt_spiel_team",
@@ -287,7 +307,8 @@
       {"label":"Abspielen auf den freien Mitspieler","check":{"stat":"smarts","min":50},"pass":4,"fail":1,"reply":"Der Mitspieler trifft. Starke Übersicht!","replyFail":"Der Pass kommt an, aber die Chance verpufft."},
       {"label":"Selbst durchziehen","check":{"stat":"fitness","min":60},"pass":5,"fail":-2,"reply":"Du lässt beide stehen und triffst!","replyFail":"Ballverlust. Konter. Gegentor."},
       {"label":"Den Ball sichern und Zeit gewinnen","score":1,"reply":"Sicher, aber nicht spektakulär."},
-      {"label":"Foul ziehen","chance":0.4,"pass":2,"fail":-3,"reply":"Freistoß! Clever.","replyFail":"Der Schiri zeigt Gelb. Schwalbe."}
+      {"label":"Foul ziehen","chance":0.4,"pass":2,"fail":-3,"reply":"Freistoß! Clever.","replyFail":"Der Schiri zeigt Gelb. Schwalbe."},
+      {"label":"Laut „LASS!“ rufen und an beiden vorbeilaufen","chance":0.45,"pass":5,"fail":-2,"reply":"Beide lassen. Du bist selbst überrascht und triffst.","replyFail":"Dein eigener Mitspieler lässt auch."}
      ]
     },
     {
@@ -295,7 +316,12 @@
      "group": "spiel",
      "text": "Im Trainingsspiel geht dein Gegenspieler hart rein. Du liegst am Boden.",
      "when": {"ctx":{"solo":{"max":0}}},
-     "choices": [{"label":"Aufstehen und weiterspielen","check":{"stat":"health","min":55},"pass":3,"fail":-1,"reply":"Zäh. {sprecher} mag das.","replyFail":"Du humpelst den Rest des Spiels.","statsFail":{"health":-2}},{"label":"Zurückfoulen","score":-4,"reply":"{sprecher} pfeift ab: „Hier nicht.“"},{"label":"Dem Gegenspieler die Hand reichen","score":3,"reply":"Fair Play. Das merkt sich {sprecher}."}]
+     "choices": [
+      {"label":"Aufstehen und weiterspielen","check":{"stat":"health","min":55},"pass":3,"fail":-1,"reply":"Zäh. {sprecher} mag das.","replyFail":"Du humpelst den Rest des Spiels.","statsFail":{"health":-2}},
+      {"label":"Zurückfoulen","score":-4,"reply":"{sprecher} pfeift ab: „Hier nicht.“"},
+      {"label":"Dem Gegenspieler die Hand reichen","score":3,"reply":"Fair Play. Das merkt sich {sprecher}."},
+      {"label":"Liegen bleiben und die Wolken bewerten","check":{"stat":"happiness","min":50},"pass":2,"fail":-2,"reply":"„Die da: ein Pferd.“ Der Gegenspieler lacht, hilft dir hoch und tritt nicht mehr.","replyFail":"{sprecher} schreibt etwas Langes auf."}
+     ]
     },
     {
      "id": "pt_spiel_solo",
@@ -305,7 +331,8 @@
      "choices": [
       {"label":"Risiko gehen und angreifen","check":{"stat":"fitness","min":60},"pass":5,"fail":-2,"reply":"Du drehst das Ding! {sprecher} pfeift anerkennend.","replyFail":"Zu viel riskiert. Klar verloren."},
       {"label":"Geduldig auf Fehler warten","check":{"stat":"smarts","min":50},"pass":4,"fail":0,"reply":"Der Fehler kommt. Knapper Sieg!","replyFail":"Der Fehler kommt nicht. Knapp verloren, aber ordentlich."},
-      {"label":"Nicht unterkriegen lassen, Kopf hoch","check":{"stat":"happiness","min":55},"pass":3,"fail":0,"reply":"Deine Ausstrahlung beeindruckt.","replyFail":"Man sieht dir den Frust an."}
+      {"label":"Nicht unterkriegen lassen, Kopf hoch","check":{"stat":"happiness","min":55},"pass":3,"fail":0,"reply":"Deine Ausstrahlung beeindruckt.","replyFail":"Man sieht dir den Frust an."},
+      {"label":"Den Rhythmus ständig wechseln","check":{"stat":"smarts","min":50},"pass":4,"fail":-1,"reply":"Schnell, langsam, gar nicht, schnell. Die Person aus dem Kader schwitzt vor allem im Kopf.","replyFail":"Du verlierst selbst den Faden."}
      ]
     },
     {
@@ -316,14 +343,20 @@
       {"label":"„Weil ich jeden Tag besser werden will.“","score":3,"reply":"„Das hören wir oft. Aber bei dir glaube ich es.“"},
       {"label":"„Weil ich der Beste hier bin.“","check":{"stat":"fitness","min":70},"pass":3,"fail":-3,"reply":"Selbstbewusst, und es stimmt sogar.","replyFail":"„Das sah heute aber anders aus.“"},
       {"label":"„Das müssen Sie entscheiden.“","score":0,"reply":"{sprecher} zuckt mit den Schultern."},
-      {"label":"Von deinem Vorbild erzählen","chance":0.6,"pass":2,"fail":0,"reply":"{sprecher} lächelt: „Der war auch mal hier im Probetraining.“","replyFail":"{sprecher} hört höflich zu."}
+      {"label":"Von deinem Vorbild erzählen","chance":0.6,"pass":2,"fail":0,"reply":"{sprecher} lächelt: „Der war auch mal hier im Probetraining.“","replyFail":"{sprecher} hört höflich zu."},
+      {"label":"„Weil ich auch auf der Bank gute Laune mache.“","check":{"stat":"happiness","min":50},"pass":4,"fail":1,"reply":"{sprecher} denkt an die Bank. Sie ist sehr traurig. Du passt.","replyFail":"„Dann fangen wir damit an.“"}
      ]
     },
     {
      "id": "pt_abschluss2",
      "group": "abschluss",
      "text": "Nach dem Training bleiben noch Bälle und Hütchen liegen. Alle gehen schon duschen.",
-     "choices": [{"label":"Beim Aufräumen helfen","score":3,"reply":"{sprecher} sieht es. „Teamplayer.“"},{"label":"Noch eine Extrarunde laufen","check":{"stat":"fitness","min":50},"pass":2,"fail":0,"reply":"Ehrgeizig. Das fällt auf.","replyFail":"Du bist zu erschöpft. Keiner hat es gesehen."},{"label":"Schnell nach Hause","score":0,"reply":"Nichts falsch gemacht. Nichts Besonderes."}]
+     "choices": [
+      {"label":"Beim Aufräumen helfen","score":3,"reply":"{sprecher} sieht es. „Teamplayer.“"},
+      {"label":"Noch eine Extrarunde laufen","check":{"stat":"fitness","min":50},"pass":2,"fail":0,"reply":"Ehrgeizig. Das fällt auf.","replyFail":"Du bist zu erschöpft. Keiner hat es gesehen."},
+      {"label":"Schnell nach Hause","score":0,"reply":"Nichts falsch gemacht. Nichts Besonderes."},
+      {"label":"Den letzten Ball vom anderen Ende ins Tor schießen","chance":0.35,"pass":5,"fail":0,"reply":"Er fliegt, fliegt, sitzt. {sprecher} stand in der Tür und hat alles gesehen.","replyFail":"Er fliegt aufs Parkdeck. Ein Alarm geht an."}
+     ]
     }
    ]
   },
@@ -339,20 +372,35 @@
      "group": "vorher",
      "text": "{stelle}. Das Stadion bebt. In der Kabine wird es still, alle schauen auf {sprecher}.",
      "when": {"ctx":{"solo":{"max":0}}},
-     "choices": [{"label":"Selbst ein paar Worte an das Team richten","check":{"stat":"happiness","min":55},"pass":4,"fail":0,"reply":"Gänsehaut. Das Team ist bereit.","replyFail":"Gut gemeint, aber die Worte verpuffen."},{"label":"Kopfhörer auf, im Tunnel bleiben","score":2,"reply":"Du bist fokussiert wie nie."},{"label":"Witze machen, um die Nerven zu beruhigen","chance":0.5,"pass":3,"fail":-1,"reply":"Die Stimmung lockert sich.","replyFail":"Keiner lacht. Zu nervös."}]
+     "choices": [
+      {"label":"Selbst ein paar Worte an das Team richten","check":{"stat":"happiness","min":55},"pass":4,"fail":0,"reply":"Gänsehaut. Das Team ist bereit.","replyFail":"Gut gemeint, aber die Worte verpuffen."},
+      {"label":"Kopfhörer auf, im Tunnel bleiben","score":2,"reply":"Du bist fokussiert wie nie."},
+      {"label":"Witze machen, um die Nerven zu beruhigen","chance":0.5,"pass":3,"fail":-1,"reply":"Die Stimmung lockert sich.","replyFail":"Keiner lacht. Zu nervös."},
+      {"label":"Allen das Butterbrot zeigen, das dir deine Oma gemacht hat","chance":0.6,"pass":4,"fail":1,"reply":"Elf Leute lachen, elf Leute atmen aus. „Für Oma!“, ruft jemand.","replyFail":"{sprecher} isst es."}
+     ]
     },
     {
      "id": "fi_vorher_solo",
      "group": "vorher",
      "text": "{stelle}. Du sitzt allein im Aufwärmraum. Draußen rufen tausende Fans deinen Namen und den deines Gegners.",
      "when": {"ctx":{"solo":{"min":1}}},
-     "choices": [{"label":"Deine Routine abspulen, wie immer","score":3,"reply":"Alles wie im Training. Das gibt Ruhe."},{"label":"Dir das Video vom letzten Duell anschauen","check":{"stat":"smarts","min":50},"pass":4,"fail":0,"reply":"Du entdeckst eine Schwäche.","replyFail":"Das macht dich eher nervöser."},{"label":"Familie anrufen","chance":0.6,"pass":3,"fail":-1,"reply":"Ihre Stimmen geben dir Kraft.","replyFail":"Die Verbindung ist schlecht. Ablenkung."}]
+     "choices": [
+      {"label":"Deine Routine abspulen, wie immer","score":3,"reply":"Alles wie im Training. Das gibt Ruhe."},
+      {"label":"Dir das Video vom letzten Duell anschauen","check":{"stat":"smarts","min":50},"pass":4,"fail":0,"reply":"Du entdeckst eine Schwäche.","replyFail":"Das macht dich eher nervöser."},
+      {"label":"Familie anrufen","chance":0.6,"pass":3,"fail":-1,"reply":"Ihre Stimmen geben dir Kraft.","replyFail":"Die Verbindung ist schlecht. Ablenkung."},
+      {"label":"Durch den Türspalt schauen und zurückwinken","chance":0.6,"pass":4,"fail":1,"reply":"Ein Kind in der ersten Reihe winkt mit beiden Armen. Du weißt wieder, warum du das machst.","replyFail":"Dein Gegner winkt auch. Er hat bessere Handschuhe."}
+     ]
     },
     {
      "id": "fi_vorher2",
      "group": "vorher",
      "text": "Beim Aufwärmen zwickt es im Oberschenkel. Der Physio schaut dich fragend an.",
-     "choices": [{"label":"Tapen und spielen","check":{"stat":"health","min":55},"pass":2,"fail":-2,"reply":"Hält. Du merkst nichts mehr.","replyFail":"Es zwickt das ganze Spiel."},{"label":"Schmerzmittel nehmen","score":1,"stats":{"health":-2},"reply":"Der Schmerz ist weg. Fürs Erste."},{"label":"Ehrlich sagen und kürzer treten","score":-1,"reply":"Du startest, aber mit angezogener Handbremse."}]
+     "choices": [
+      {"label":"Tapen und spielen","check":{"stat":"health","min":55},"pass":2,"fail":-2,"reply":"Hält. Du merkst nichts mehr.","replyFail":"Es zwickt das ganze Spiel."},
+      {"label":"Schmerzmittel nehmen","score":1,"stats":{"health":-2},"reply":"Der Schmerz ist weg. Fürs Erste."},
+      {"label":"Ehrlich sagen und kürzer treten","score":-1,"reply":"Du startest, aber mit angezogener Handbremse."},
+      {"label":"Mit dem Oberschenkel ein ernstes Wort reden","chance":0.45,"pass":3,"fail":-1,"reply":"„Nur heute.“ Er hört zu. Der Physio schreibt das nicht in den Bericht.","replyFail":"Er hat Gegenargumente.","statsFail":{"health":-1}}
+     ]
     },
     {
      "id": "fi_moment_team1",
@@ -362,7 +410,8 @@
      "choices": [
       {"label":"Dich anbieten und das Spiel ruhig machen","check":{"stat":"smarts","min":50},"pass":4,"fail":-1,"reply":"Du bringst Ruhe rein. Das Spiel kippt.","replyFail":"Ballverlust im eigenen Drittel. Glück, dass nichts passiert."},
       {"label":"Tempo machen, schnelle Gegenstöße","check":{"stat":"fitness","min":60},"pass":4,"fail":0,"reply":"Ein Sprint, ein Pass, Treffer!","replyFail":"Die Gegenstöße verpuffen."},
-      {"label":"Hart in die Zweikämpfe gehen","chance":0.5,"pass":3,"fail":-3,"reply":"Du gewinnst die wichtigen Duelle.","replyFail":"Gelbe Karte. Ab jetzt musst du aufpassen."}
+      {"label":"Hart in die Zweikämpfe gehen","chance":0.5,"pass":3,"fail":-3,"reply":"Du gewinnst die wichtigen Duelle.","replyFail":"Gelbe Karte. Ab jetzt musst du aufpassen."},
+      {"label":"Den Einwurf so lange ausführen, bis alle wieder atmen","chance":0.6,"pass":3,"fail":0,"reply":"Elf Puls-Schläge weniger pro Kopf. Dann läuft der Ball plötzlich.","replyFail":"Der Schiri zeigt auf die Uhr. Auf seine und dann auf deine."}
      ]
     },
     {
@@ -373,10 +422,22 @@
      "choices": [
       {"label":"Alles nach vorne","check":{"stat":"fitness","min":65},"pass":5,"fail":-2,"reply":"Ausgleich! Die Halle explodiert.","replyFail":"Konter. Fast ist alles vorbei."},
       {"label":"Geduldig bleiben, die Lücke suchen","check":{"stat":"smarts","min":55},"pass":4,"fail":0,"reply":"Die Lücke kommt. Ausgleich!","replyFail":"Die Lücke kommt nicht."},
-      {"label":"Die Fans anfeuern","check":{"stat":"happiness","min":60},"pass":3,"fail":0,"reply":"Die Kurve wird laut. Der Gegner wackelt.","replyFail":"Im Lärm geht es unter."}
+      {"label":"Die Fans anfeuern","check":{"stat":"happiness","min":60},"pass":3,"fail":0,"reply":"Die Kurve wird laut. Der Gegner wackelt.","replyFail":"Im Lärm geht es unter."},
+      {"label":"Eine Variante spielen, die ihr nur einmal im Bus besprochen habt","chance":0.45,"pass":6,"fail":-2,"reply":"Alle erinnern sich. Sogar der Busfahrer springt auf der Tribüne auf.","replyFail":"Drei Leute saßen in einem anderen Bus."}
      ]
     },
-    {"id":"fi_moment_team3","group":"moment","text":"Ein Gegenspieler provoziert dich seit Minuten und tritt dir immer wieder auf die Füße.","when":{"ctx":{"solo":{"max":0}}},"choices":[{"label":"Ignorieren","score":3,"reply":"Er verliert die Lust. Du bleibst konzentriert."},{"label":"Zurückschubsen","score":-4,"reply":"Gelb für dich. Genau das wollte er."},{"label":"Den Schiri darauf hinweisen","chance":0.5,"pass":2,"fail":0,"reply":"Gelb für ihn!","replyFail":"Der Schiri winkt ab."}]},
+    {
+     "id": "fi_moment_team3",
+     "group": "moment",
+     "text": "Ein Gegenspieler provoziert dich seit Minuten und tritt dir immer wieder auf die Füße.",
+     "when": {"ctx":{"solo":{"max":0}}},
+     "choices": [
+      {"label":"Ignorieren","score":3,"reply":"Er verliert die Lust. Du bleibst konzentriert."},
+      {"label":"Zurückschubsen","score":-4,"reply":"Gelb für dich. Genau das wollte er."},
+      {"label":"Den Schiri darauf hinweisen","chance":0.5,"pass":2,"fail":0,"reply":"Gelb für ihn!","replyFail":"Der Schiri winkt ab."},
+      {"label":"Ihm ein Kompliment für die Schuhe machen","chance":0.6,"pass":4,"fail":0,"reply":"Er wird rot, bedankt sich und ist für zehn Minuten zu nett. Das reicht.","replyFail":"„Neu“, sagt er und tritt damit."}
+     ]
+    },
     {
      "id": "fi_moment_solo1",
      "group": "moment",
@@ -385,7 +446,8 @@
      "choices": [
       {"label":"Dagegenhalten, Tempo mitgehen","check":{"stat":"fitness","min":65},"pass":5,"fail":-2,"reply":"Du hältst mit und gehst sogar vorbei!","replyFail":"Das Tempo ist zu hoch für dich."},
       {"label":"Den eigenen Plan durchziehen","check":{"stat":"smarts","min":55},"pass":4,"fail":0,"reply":"Er hat sich übernommen. Du kommst ran.","replyFail":"Der Rückstand wächst."},
-      {"label":"Ein kleines Psychospiel","chance":0.45,"pass":4,"fail":-2,"reply":"Er ist irritiert. Fehler!","replyFail":"Er lacht nur. Du wirkst unsicher."}
+      {"label":"Ein kleines Psychospiel","chance":0.45,"pass":4,"fail":-2,"reply":"Er ist irritiert. Fehler!","replyFail":"Er lacht nur. Du wirkst unsicher."},
+      {"label":"Ihn sich austoben lassen und lächeln","check":{"stat":"health","min":50},"pass":4,"fail":-1,"reply":"Nach zehn Minuten wird er langsamer. Du lächelst immer noch. Das macht ihn fertig.","replyFail":"Er wird nicht langsamer. Dein Lächeln schon."}
      ]
     },
     {
@@ -396,7 +458,8 @@
      "choices": [
       {"label":"Auf die Zähne beißen","check":{"stat":"health","min":55},"pass":4,"fail":-1,"reply":"Der Schmerz vergeht. Du bist wieder da.","replyFail":"Die Kraft lässt nach."},
       {"label":"Kurz Tempo rausnehmen und neu sammeln","check":{"stat":"smarts","min":50},"pass":3,"fail":0,"reply":"Genau richtig dosiert.","replyFail":"Ein bisschen zu lange gewartet."},
-      {"label":"Das Publikum mitnehmen","check":{"stat":"happiness","min":60},"pass":3,"fail":0,"reply":"Die Halle trägt dich.","replyFail":"Die Fans des Gegners sind lauter."}
+      {"label":"Das Publikum mitnehmen","check":{"stat":"happiness","min":60},"pass":3,"fail":0,"reply":"Die Halle trägt dich.","replyFail":"Die Fans des Gegners sind lauter."},
+      {"label":"Das Zeichen vom Trainer falsch verstehen und angreifen","chance":0.4,"pass":6,"fail":-2,"reply":"Er meinte „Trinken“. Es war der beste Angriff deines Lebens.","replyFail":"Er meinte „Trinken“. Du hättest trinken sollen."}
      ]
     },
     {
@@ -407,7 +470,8 @@
      "choices": [
       {"label":"Nehmen. Links unten, wie immer.","check":{"stat":"happiness","min":55},"pass":6,"fail":-4,"reply":"Drin!!! Du drehst jubelnd ab.","replyFail":"Gehalten. Du sinkst auf die Knie."},
       {"label":"Nehmen. Mitte, volle Kraft.","chance":0.55,"pass":7,"fail":-5,"reply":"Der Torwart springt, der Ball fliegt in die Mitte. Tor!","replyFail":"Latte. Die Welt hält den Atem an."},
-      {"label":"Dem sichersten Schützen überlassen","chance":0.7,"pass":3,"fail":-2,"reply":"Er verwandelt. Ihr liegt euch in den Armen.","replyFail":"Er verschießt. Niemand macht dir einen Vorwurf."}
+      {"label":"Dem sichersten Schützen überlassen","chance":0.7,"pass":3,"fail":-2,"reply":"Er verwandelt. Ihr liegt euch in den Armen.","replyFail":"Er verschießt. Niemand macht dir einen Vorwurf."},
+      {"label":"Dem Torwart vorher sagen, wohin du schießt","chance":0.5,"pass":7,"fail":-4,"reply":"„Rechts oben.“ Er glaubt dir nicht. Es ist rechts oben.","replyFail":"Er glaubt dir."}
      ]
     },
     {
@@ -415,7 +479,12 @@
      "group": "entscheidung",
      "text": "Verlängerung, letzte Aktion. Du hast den Ball, vor dir nur noch der Torwart.",
      "when": {"ctx":{"tor":{"min":1}}},
-     "choices": [{"label":"Abschließen, flach ins Eck","check":{"stat":"fitness","min":60},"pass":6,"fail":-3,"reply":"Tor! Der Titel!","replyFail":"Knapp vorbei. Elfmeterschießen."},{"label":"Den Torwart umkurven","chance":0.5,"pass":7,"fail":-4,"reply":"Du umkurvst ihn und schiebst ein!","replyFail":"Er spitzelt dir den Ball weg."},{"label":"Querlegen auf den Mitspieler","check":{"stat":"smarts","min":55},"pass":5,"fail":-2,"reply":"Er muss nur noch einschieben. Tor!","replyFail":"Der Pass ist zu ungenau."}]
+     "choices": [
+      {"label":"Abschließen, flach ins Eck","check":{"stat":"fitness","min":60},"pass":6,"fail":-3,"reply":"Tor! Der Titel!","replyFail":"Knapp vorbei. Elfmeterschießen."},
+      {"label":"Den Torwart umkurven","chance":0.5,"pass":7,"fail":-4,"reply":"Du umkurvst ihn und schiebst ein!","replyFail":"Er spitzelt dir den Ball weg."},
+      {"label":"Querlegen auf den Mitspieler","check":{"stat":"smarts","min":55},"pass":5,"fail":-2,"reply":"Er muss nur noch einschieben. Tor!","replyFail":"Der Pass ist zu ungenau."},
+      {"label":"Den Schuss antäuschen und warten, bis er liegt","check":{"stat":"smarts","min":50},"pass":6,"fail":-3,"reply":"Er liegt. Du rollst den Ball vorbei, so langsam, dass alle mitzählen.","replyFail":"Er wartet auch. Ihr wartet beide. Ein Verteidiger wartet nicht."}
+     ]
     },
     {
      "id": "fi_entscheidung_team3",
@@ -425,7 +494,8 @@
      "choices": [
       {"label":"Selbst abschließen","check":{"stat":"fitness","min":60},"pass":6,"fail":-3,"reply":"Getroffen! Mit dem Schlusspfiff!","replyFail":"Daneben. Der Gegner jubelt."},
       {"label":"Den freien Mitspieler suchen","check":{"stat":"smarts","min":55},"pass":5,"fail":-2,"reply":"Der Pass ist perfekt. Punkt. Sieg!","replyFail":"Der Pass wird abgefangen."},
-      {"label":"Auf ein Foul spekulieren","chance":0.45,"pass":5,"fail":-3,"reply":"Foul! Ihr bekommt die letzte Chance und nutzt sie.","replyFail":"Kein Pfiff. Das Spiel ist aus."}
+      {"label":"Auf ein Foul spekulieren","chance":0.45,"pass":5,"fail":-3,"reply":"Foul! Ihr bekommt die letzte Chance und nutzt sie.","replyFail":"Kein Pfiff. Das Spiel ist aus."},
+      {"label":"Den Spielzug auf der Tafel spiegelverkehrt spielen","chance":0.5,"pass":7,"fail":-3,"reply":"Der Gegner hatte euch zugesehen und deckt perfekt die falsche Seite.","replyFail":"Deine eigene Mannschaft deckt auch die falsche Seite."}
      ]
     },
     {
@@ -436,7 +506,8 @@
      "choices": [
       {"label":"Alles riskieren","chance":0.5,"pass":7,"fail":-4,"reply":"Es klappt! Du reißt die Arme hoch.","replyFail":"Zu viel gewollt. Der Sieg ist weg."},
       {"label":"Sauber und kontrolliert","check":{"stat":"smarts","min":55},"pass":5,"fail":-1,"reply":"Perfekt ausgeführt. Sieg!","replyFail":"Kontrolliert, aber einen Tick zu langsam."},
-      {"label":"Alles, was die Beine noch hergeben","check":{"stat":"fitness","min":70},"pass":6,"fail":-2,"reply":"Ein unglaubliches Finish!","replyFail":"Die Beine sind leer."}
+      {"label":"Alles, was die Beine noch hergeben","check":{"stat":"fitness","min":70},"pass":6,"fail":-2,"reply":"Ein unglaubliches Finish!","replyFail":"Die Beine sind leer."},
+      {"label":"Kurz die Augen schließen und dann erst starten","check":{"stat":"happiness","min":50},"pass":6,"fail":-2,"reply":"Eine Sekunde ist es ganz still. Dann ist es sehr laut, und zwar für dich.","replyFail":"Eine Sekunde ist in diesem Sport sehr lang."}
      ]
     }
    ]

@@ -58,7 +58,8 @@
     {"label":"☎️ Persönlich anrufen und zuhören","check":{"stat":"smarts","min":50},"ok":{"image":3,"suspicion":-3,"devotion":1},"fail":{"image":-3,"suspicion":2},"reply":"Ihr redet zwei Stunden. Am Ende sagt sie öffentlich, dass ihr sie fair behandelt habt.","replyFail":"Sie nimmt das Gespräch auf und veröffentlicht es. Du klingst schlechter, als du wolltest."},
     {"label":"📣 Gegendarstellung veröffentlichen","chance":0.5,"ok":{"image":1,"devotion":3},"fail":{"image":-5,"suspicion":4},"reply":"Die Mitglieder stellen sich hinter dich. Draußen interessiert es kaum jemanden.","replyFail":"Die Gegendarstellung macht alles nur lauter. Jetzt berichten auch Zeitungen."},
     {"label":"⚖️ Anwalt schickt eine Abmahnung","adv":"anwalt","chance":0.65,"ok":{"money":-0.2,"suspicion":1},"fail":{"money":-0.4,"image":-6,"suspicion":5},"reply":"Der Podcast wird offline genommen. Gut fühlt es sich trotzdem nicht an.","replyFail":"Die Abmahnung geht viral. Jetzt wirkt ihr wie eine Gruppe, die Kritik verbietet."},
-    {"label":"🤐 Nichts sagen","ok":{"image":-2,"devotion":-2},"reply":"Nach ein paar Wochen ist es ruhiger. Ein paar Mitglieder fragen trotzdem nach."}
+    {"label":"🤐 Nichts sagen","ok":{"image":-2,"devotion":-2},"reply":"Nach ein paar Wochen ist es ruhiger. Ein paar Mitglieder fragen trotzdem nach."},
+    {"label":"🎧 Dich als nächsten Gast in den Podcast einladen","chance":0.55,"reply":"Ihr redet drei Stunden, ihr weint beide, und danach hören dir sogar die Kritiker zu.","ok":{"image":5,"suspicion":-4},"replyFail":"Das Mikrofon läuft schon, als du dich noch über den Podcast aufregst.","fail":{"image":-5,"suspicion":3,"devotion":1}}
    ],
    "defaultIndex": 3,
    "amount": 0.3
@@ -73,7 +74,8 @@
    "options": [
     {"label":"🚪 Alle Türen öffnen","when":{"noFraud":true},"chance":0.75,"ok":{"image":10,"suspicion":-10},"fail":{"image":-4,"suspicion":3},"reply":"Der Bericht ist neugierig und fair. Danach melden sich viele Interessierte.","replyFail":"Sie findet trotzdem ein paar unschöne Szenen. Der Bericht bleibt gemischt."},
     {"label":"🎙️ Nur ein Interview mit dir","check":{"stat":"looks","min":45},"ok":{"image":5,"suspicion":-3},"fail":{"image":-4,"suspicion":4},"reply":"Du wirkst offen und sympathisch. Das Magazin zeigt dich in einem guten Licht.","replyFail":"Du weichst Fragen aus. Der Schnitt macht den Rest."},
-    {"label":"🙅 Ablehnen","ok":{"suspicion":6,"image":-3},"reply":"Der Bericht kommt trotzdem, mit dem Satz: Die Gruppe wollte sich nicht äußern."}
+    {"label":"🙅 Ablehnen","ok":{"suspicion":6,"image":-3},"reply":"Der Bericht kommt trotzdem, mit dem Satz: Die Gruppe wollte sich nicht äußern."},
+    {"label":"🥔 Sie zum Küchendienst einteilen","chance":0.6,"reply":"Nach 40 Kilo Kartoffeln hat sie alle Geschichten gehört. Der Artikel heißt „Schälen und glauben“ und ist freundlich.","ok":{"image":7,"suspicion":-6},"replyFail":"Sie schreibt eine ganze Seite über die Kartoffeln. Auch darüber, wer sie sonst schält.","fail":{"image":-3,"suspicion":4}}
    ],
    "defaultIndex": 2
   },
@@ -87,7 +89,8 @@
    "options": [
     {"label":"🤝 Ihr eine eigene Gruppe überlassen","ok":{"members":-0.18,"image":3,"devotion":4},"reply":"Sie gründet einen Ableger. Ihr trennt euch im Guten, und wer bleibt, steht fester zu dir."},
     {"label":"🎤 Vor allen sprechen","check":{"stat":"smarts","min":55},"ok":{"devotion":8,"members":-0.03},"fail":{"members":-0.3,"devotion":-6,"image":-3},"reply":"Deine Rede überzeugt. Sie bleibt, ab jetzt als Verbündete.","replyFail":"Die Rede geht schief. Fast ein Drittel geht mit ihr."},
-    {"label":"🚫 Sie ausschließen","chance":0.5,"ok":{"devotion":6,"members":-0.08,"suspicion":3},"fail":{"members":-0.25,"image":-5,"suspicion":5},"reply":"Hart, aber wirksam. Ruhe kehrt ein.","replyFail":"Viele finden das unfair und gehen mit ihr."}
+    {"label":"🚫 Sie ausschließen","chance":0.5,"ok":{"devotion":6,"members":-0.08,"suspicion":3},"fail":{"members":-0.25,"image":-5,"suspicion":5},"reply":"Hart, aber wirksam. Ruhe kehrt ein.","replyFail":"Viele finden das unfair und gehen mit ihr."},
+    {"label":"🪢 Ein Tauziehen auf der Wiese","chance":0.5,"reply":"Das Seil reißt, alle liegen übereinander im Gras und lachen. Danach ist die Frage irgendwie weg.","ok":{"devotion":7,"image":2},"replyFail":"{mitglied} gewinnt. Mit einer Hand.","fail":{"members":-0.22,"devotion":-4}}
    ],
    "defaultIndex": 0
   },
@@ -98,7 +101,11 @@
    "weight": 0.8,
    "when": {"minMembers":100},
    "text": ["Eine bekannte Schauspielerin kommt seit Wochen zu euren Treffen. Sie fragt, ob sie öffentlich über {projekt} sprechen darf.","Ein Fußballprofi schwärmt im Training von {projekt}. Sein Berater will wissen, ob ihr das wollt."],
-   "options": [{"label":"📸 Ja, gern öffentlich","chance":0.7,"ok":{"growthNext":0.35,"image":3,"fame":3,"suspicion":2},"fail":{"growthNext":0.1,"image":-4,"suspicion":5},"reply":"Ein Post von ihr, und euer Postfach läuft über.","replyFail":"Die Klatschpresse hat ihren eigenen Blick darauf. Neugierige kommen trotzdem."},{"label":"🤫 Lieber im Stillen","ok":{"devotion":2},"reply":"Sie bleibt, ohne Aufsehen. Das schätzen alle."}],
+   "options": [
+    {"label":"📸 Ja, gern öffentlich","chance":0.7,"ok":{"growthNext":0.35,"image":3,"fame":3,"suspicion":2},"fail":{"growthNext":0.1,"image":-4,"suspicion":5},"reply":"Ein Post von ihr, und euer Postfach läuft über.","replyFail":"Die Klatschpresse hat ihren eigenen Blick darauf. Neugierige kommen trotzdem."},
+    {"label":"🤫 Lieber im Stillen","ok":{"devotion":2},"reply":"Sie bleibt, ohne Aufsehen. Das schätzen alle."},
+    {"label":"🧹 Gern, aber erst den Hof fegen","chance":0.65,"reply":"Das Foto mit dem Besen geht um die Welt. Es wirkt ehrlicher als jede Rede.","ok":{"growthNext":0.2,"image":5,"devotion":3},"replyFail":"Der Berater schickt eine Rechnung für das Fegen.","fail":{"image":-1,"suspicion":1}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -111,7 +118,8 @@
    "options": [
     {"label":"🙏 Dankbar annehmen","chance":0.7,"ok":{"treasury":1,"suspicion":4},"fail":{"treasury":1,"suspicion":12,"image":-6},"reply":"Die Spende geht in die Kasse der Bewegung.","replyFail":"Die Familie zieht vor Gericht und an die Presse. Das Geld bleibt, der Ruf leidet."},
     {"label":"🤲 Nur einen Teil, Rest an die Familie","ok":{"treasury":0.3,"image":4,"devotion":2},"reply":"Ihr nehmt ein Drittel. Die Familie bedankt sich sogar."},
-    {"label":"🚫 Freundlich ablehnen","ok":{"image":3,"suspicion":-3},"reply":"Ihr wollt kein Geld, das Streit bringt. Das spricht sich herum."}
+    {"label":"🚫 Freundlich ablehnen","ok":{"image":3,"suspicion":-3},"reply":"Ihr wollt kein Geld, das Streit bringt. Das spricht sich herum."},
+    {"label":"🏡 Aus dem Geschenk ein offenes Haus für alle machen","chance":0.6,"reply":"Auch die eigene Familie bekommt einen Schlüssel. Sonntags gibt es Suppe, für jeden, der klingelt.","ok":{"treasury":0.5,"image":6,"suspicion":-2},"replyFail":"Alle haben einen Schlüssel. Auch ein Mann, den niemand kennt. Er wohnt jetzt dort.","fail":{"treasury":0.3,"image":1,"suspicion":3}}
    ],
    "defaultIndex": 1,
    "amount": 1.5
@@ -126,7 +134,8 @@
    "options": [
     {"label":"🫖 Alle an einen Tisch holen","check":{"stat":"smarts","min":45},"ok":{"image":4,"suspicion":-4},"fail":{"image":-2,"suspicion":2},"reply":"Das Gespräch ist schwer, aber ehrlich. Die Familie hat wieder Kontakt.","replyFail":"Es endet mit Tränen und einer Anzeige wegen Hausfriedensbruch, gegen die Eltern. Keine gute Presse."},
     {"label":"🧭 Das Mitglied entscheiden lassen","ok":{"devotion":1},"reply":"Du sagst den Eltern, dass es nicht deine Entscheidung ist. Sie gehen enttäuscht."},
-    {"label":"🔒 Den Kontakt abschirmen","ok":{"devotion":5,"suspicion":9,"image":-5},"reply":"Die Eltern kommen nicht mehr rein. Dafür kommt bald ein Brief vom Jugendamt, obwohl die Tochter erwachsen ist."}
+    {"label":"🔒 Den Kontakt abschirmen","ok":{"devotion":5,"suspicion":9,"image":-5},"reply":"Die Eltern kommen nicht mehr rein. Dafür kommt bald ein Brief vom Jugendamt, obwohl die Tochter erwachsen ist."},
+    {"label":"📞 Ein wöchentliches Familientelefon einführen","chance":0.7,"reply":"Jeden Sonntag um sechs klingelt es überall. Am Anfang reden alle übers Wetter, am Ende über alles.","ok":{"image":5,"suspicion":-6,"devotion":-1},"replyFail":"Eine Mutter ruft jetzt dich an. Täglich.","fail":{"suspicion":-1,"devotion":-2,"effects":{"stats":{"happiness":-2}}}}
    ],
    "defaultIndex": 1
   },
@@ -140,7 +149,8 @@
    "options": [
     {"label":"📂 Alles offenlegen","chance":0.8,"when":{"noFraud":true},"ok":{"suspicion":-10,"image":2},"fail":{"money":-0.5,"suspicion":2},"reply":"Die Prüfung findet nichts Wesentliches. Die Unterlagen sind in Ordnung.","replyFail":"Ein paar Kurse waren keine Spenden, sondern Umsatz. Nachzahlung: {betrag}."},
     {"label":"🧮 Steuerberater übernimmt","adv":"steuerberater","chance":0.7,"ok":{"suspicion":-6},"fail":{"money":-0.4,"suspicion":3},"reply":"Deine Steuerberaterin regelt alles. Kein Befund.","replyFail":"Auch sie kann eine Nachzahlung nicht verhindern."},
-    {"label":"🗂️ Unterlagen sortieren, bevor sie kommen","chance":0.45,"ok":{"suspicion":-2},"fail":{"investigate":{"crime":"spendenbetrug","evidence":40},"suspicion":10},"reply":"Die Prüfung läuft glatt. Nichts fällt auf.","replyFail":"Die Prüferin bemerkt fehlende Belege und gibt den Fall an die Staatsanwaltschaft."}
+    {"label":"🗂️ Unterlagen sortieren, bevor sie kommen","chance":0.45,"ok":{"suspicion":-2},"fail":{"investigate":{"crime":"spendenbetrug","evidence":40},"suspicion":10},"reply":"Die Prüfung läuft glatt. Nichts fällt auf.","replyFail":"Die Prüferin bemerkt fehlende Belege und gibt den Fall an die Staatsanwaltschaft."},
+    {"label":"🧺 Die Belege auf einer Wäscheleine aufhängen","chance":0.55,"reply":"Alles sichtbar, nach Farben sortiert. Die Prüfung dauert nur einen Nachmittag, mit Limonade.","ok":{"suspicion":-7,"image":2},"replyFail":"Wind.","fail":{"suspicion":4,"money":-0.4}}
    ],
    "defaultIndex": 0,
    "amount": 0.3
@@ -152,7 +162,12 @@
    "weight": 0.8,
    "when": {"minMembers":20},
    "text": ["Nach tagelangem Regen stehen ganze Straßen unter Wasser. Deine Mitglieder fragen, ob {projekt} helfen soll.","Ein Sturm hat das Nachbardorf verwüstet. Die Feuerwehr bittet um Freiwillige."],
-   "options": [{"label":"🦺 Alle packen mit an","ok":{"image":9,"devotion":4,"suspicion":-3,"money":-0.2,"effects":{"stats":{"happiness":3}}},"reply":"Eure Leute schippen Schlamm und kochen für Hunderte. Die Lokalzeitung bedankt sich auf der Titelseite."},{"label":"💶 Aus der Kasse spenden","ok":{"treasury":-0.5,"image":4},"reply":"Ihr spendet {betrag} an die Hilfswerke."},{"label":"🏠 Wir kümmern uns um uns selbst","ok":{"image":-3},"reply":"Das fällt auf. Nicht positiv."}],
+   "options": [
+    {"label":"🦺 Alle packen mit an","ok":{"image":9,"devotion":4,"suspicion":-3,"money":-0.2,"effects":{"stats":{"happiness":3}}},"reply":"Eure Leute schippen Schlamm und kochen für Hunderte. Die Lokalzeitung bedankt sich auf der Titelseite."},
+    {"label":"💶 Aus der Kasse spenden","ok":{"treasury":-0.5,"image":4},"reply":"Ihr spendet {betrag} an die Hilfswerke."},
+    {"label":"🏠 Wir kümmern uns um uns selbst","ok":{"image":-3},"reply":"Das fällt auf. Nicht positiv."},
+    {"label":"🛶 Alle Boote, Badewannen und Türen einsammeln","chance":0.6,"reply":"Eure Flotte ist peinlich und rettet elf Menschen, zwei Schafe und ein Klavier.","ok":{"image":11,"devotion":5,"suspicion":-3,"effects":{"stats":{"happiness":4}}},"replyFail":"Die Feuerwehr muss auch euch retten. In der Badewanne.","fail":{"image":-1,"devotion":3}}
+   ],
    "defaultIndex": 0,
    "amount": 0.2
   },
@@ -163,7 +178,11 @@
    "weight": 0.7,
    "when": {"minMembers":1000},
    "text": ["Ein Streamingdienst will eine Serie über {projekt} drehen. Mit dir im Mittelpunkt.","Eine Filmemacherin will {projekt} ein Jahr lang begleiten. Sie verspricht nichts, außer Ehrlichkeit."],
-   "options": [{"label":"🎥 Zusagen","chance":0.55,"ok":{"fame":12,"growthNext":0.4,"image":6},"fail":{"fame":10,"image":-12,"suspicion":12},"reply":"Die Serie wird ein Hit. Plötzlich kennt jeder dein Gesicht und {projekt}.","replyFail":"Die Serie wird ein Hit, aber anders als gedacht. Der Titel: „Die dunkle Seite von {projekt}“."},{"label":"🙅 Absagen","ok":{"suspicion":2},"reply":"Ihr bleibt unter euch. Die Filmemacherin dreht über eine andere Gruppe."}],
+   "options": [
+    {"label":"🎥 Zusagen","chance":0.55,"ok":{"fame":12,"growthNext":0.4,"image":6},"fail":{"fame":10,"image":-12,"suspicion":12},"reply":"Die Serie wird ein Hit. Plötzlich kennt jeder dein Gesicht und {projekt}.","replyFail":"Die Serie wird ein Hit, aber anders als gedacht. Der Titel: „Die dunkle Seite von {projekt}“."},
+    {"label":"🙅 Absagen","ok":{"suspicion":2},"reply":"Ihr bleibt unter euch. Die Filmemacherin dreht über eine andere Gruppe."},
+    {"label":"📷 Zusagen, wenn die Mitglieder die Kamera halten","chance":0.6,"reply":"Es ist verwackelt, ehrlich und 14 Minuten lang nur eine Ziege. Festivals lieben es.","ok":{"fame":7,"growthNext":0.25,"image":7},"replyFail":"Jemand filmt den Streit über den Abwaschplan. Alle vier Folgen lang.","fail":{"fame":6,"image":-6,"suspicion":3}}
+   ],
    "defaultIndex": 1
   },
   {
@@ -173,7 +192,11 @@
    "weight": 1,
    "when": {"rule":"schrift"},
    "text": ["Ein großer Verlag will deine Schrift neu herausbringen, mit Werbung im ganzen Land. Vorschuss: {betrag}.","Deine Schrift verkauft sich in den Buchhandlungen von selbst. Ein Verlag bietet {betrag} für eine Fortsetzung."],
-   "options": [{"label":"✍️ Unterschreiben","chance":0.75,"ok":{"money":1,"fame":6,"growthNext":0.15},"fail":{"money":0.5,"fame":3,"image":-3},"reply":"Das Buch landet auf der Bestsellerliste. Neue Leute stehen vor eurer Tür.","replyFail":"Die Kritiken sind gnadenlos. Verkaufen tut es sich trotzdem ein bisschen."},{"label":"📖 Lieber im eigenen Kreis","ok":{"devotion":3},"reply":"Die Schrift bleibt etwas Besonderes für die Mitglieder."}],
+   "options": [
+    {"label":"✍️ Unterschreiben","chance":0.75,"ok":{"money":1,"fame":6,"growthNext":0.15},"fail":{"money":0.5,"fame":3,"image":-3},"reply":"Das Buch landet auf der Bestsellerliste. Neue Leute stehen vor eurer Tür.","replyFail":"Die Kritiken sind gnadenlos. Verkaufen tut es sich trotzdem ein bisschen."},
+    {"label":"📖 Lieber im eigenen Kreis","ok":{"devotion":3},"reply":"Die Schrift bleibt etwas Besonderes für die Mitglieder."},
+    {"label":"✏️ Unterschreiben, aber jedes Mitglied schreibt eine Seite","chance":0.6,"reply":"Seite 88 ist ein Rezept, Seite 89 ein Liebesbrief. Es wird ein Bestseller.","ok":{"money":0.8,"devotion":5,"image":3,"fame":3},"replyFail":"Seite 90 ist eine Beschwerde. Seite 91 bis 140 auch.","fail":{"money":0.4,"devotion":2,"image":-4}}
+   ],
    "defaultIndex": 0,
    "amount": 0.4
   },
@@ -187,7 +210,8 @@
    "options": [
     {"label":"🔥 Eine Rede, die alles neu entfacht","check":{"stat":"looks","min":50},"ok":{"devotion":12,"image":1},"fail":{"devotion":-4,"members":-0.08},"reply":"Am Ende des Abends stehen alle auf und applaudieren.","replyFail":"Die Rede verpufft. Einige gehen schon vor dem Ende."},
     {"label":"🗳️ Alle mitentscheiden lassen","ok":{"devotion":6,"image":3,"suspicion":-2},"reply":"Ihr stimmt über die nächsten Ziele ab. Die Leute fühlen sich gehört."},
-    {"label":"🏕️ Gemeinsame Reise auf Kosten der Kasse","ok":{"devotion":9,"treasury":-0.6},"reply":"Eine Woche am See schweißt zusammen. Kostet die Kasse {betrag}."}
+    {"label":"🏕️ Gemeinsame Reise auf Kosten der Kasse","ok":{"devotion":9,"treasury":-0.6},"reply":"Eine Woche am See schweißt zusammen. Kostet die Kasse {betrag}."},
+    {"label":"🤷 Zugeben, dass du es auch nicht weißt","chance":0.6,"reply":"Kurze Stille. Dann rückt jemand seinen Stuhl näher. „Endlich“, sagt {mitglied}.","ok":{"devotion":9,"image":3,"suspicion":-2},"replyFail":"Kurze Stille. Dann rückt jemand seinen Stuhl weg.","fail":{"devotion":-5,"members":-0.06}}
    ],
    "defaultIndex": 1,
    "amount": 0.25
@@ -202,7 +226,8 @@
    "options": [
     {"label":"📐 Alles nachträglich genehmigen lassen","ok":{"treasury":-0.5,"suspicion":-3},"reply":"Teuer, aber sauber. Die Genehmigungen kosten {betrag}."},
     {"label":"🍰 Die Nachbarn zum Fest einladen","check":{"stat":"looks","min":40},"ok":{"image":5,"suspicion":-2},"fail":{"suspicion":4,"treasury":-0.3},"reply":"Die Nachbarn kommen, essen und ziehen ihre Beschwerde zurück.","replyFail":"Kaum jemand kommt. Das Amt verhängt ein Bußgeld."},
-    {"label":"🙈 Abwarten","chance":0.4,"ok":{},"fail":{"treasury":-0.8,"suspicion":6,"image":-3},"reply":"Die Akte verschwindet in einem Stapel. Glück gehabt.","replyFail":"Ein Gebäude wird versiegelt. Strafe und Rückbau kosten {betrag}."}
+    {"label":"🙈 Abwarten","chance":0.4,"ok":{},"fail":{"treasury":-0.8,"suspicion":6,"image":-3},"reply":"Die Akte verschwindet in einem Stapel. Glück gehabt.","replyFail":"Ein Gebäude wird versiegelt. Strafe und Rückbau kosten {betrag}."},
+    {"label":"⛺ Bis zur Begehung schlafen alle in Zelten","chance":0.5,"reply":"„Ein Zeltlager“, notiert der Beamte und fragt, ob noch ein Platz frei ist.","ok":{"devotion":4,"suspicion":-1},"replyFail":"Es ist November.","fail":{"devotion":-6,"suspicion":3,"image":-2}}
    ],
    "defaultIndex": 0,
    "amount": 0.3
@@ -217,7 +242,8 @@
    "options": [
     {"label":"🧑‍⚖️ Mit Anwalt kooperieren","adv":"anwalt","chance":0.7,"ok":{"suspicion":-15,"money":-0.3},"fail":{"suspicion":-5,"money":-0.3,"fraudCase":45},"reply":"Dein Anwalt legt alles sauber vor. Das Verfahren wird eingestellt.","replyFail":"Trotz Anwalt: Die Ermittler finden genug für eine Anklage."},
     {"label":"📂 Alles offenlegen","ok":{"suspicion":-12,"fraudCase":60},"reply":"Du legst die Bücher auf den Tisch."},
-    {"label":"🔥 Unterlagen verschwinden lassen","chance":0.4,"ok":{"suspicion":-6,"effects":{"heat":6}},"fail":{"fraudCase":80,"image":-10},"reply":"Die Ermittler finden nichts. Diesmal.","replyFail":"Ein Mitglied hat alles kopiert und übergibt es der Polizei."}
+    {"label":"🔥 Unterlagen verschwinden lassen","chance":0.4,"ok":{"suspicion":-6,"effects":{"heat":6}},"fail":{"fraudCase":80,"image":-10},"reply":"Die Ermittler finden nichts. Diesmal.","replyFail":"Ein Mitglied hat alles kopiert und übergibt es der Polizei."},
+    {"label":"🍞 Die Ermittler zum Abendbrot einladen","chance":0.5,"reply":"Sie sitzen zwischen den Mitgliedern, hören zu und stellen danach bessere Fragen. Auf die meisten hast du eine Antwort.","ok":{"suspicion":-13,"image":2,"fraudCase":20},"replyFail":"{mitglied} erzählt beim Nachtisch von „der anderen Kasse“.","fail":{"suspicion":-3,"fraudCase":65}}
    ],
    "defaultIndex": 1,
    "amount": 0.25

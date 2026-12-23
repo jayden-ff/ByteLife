@@ -73,7 +73,8 @@
    "options": [
     {"label":"🎯 Fangteam mit Betäubungsgewehr","chance":0.8,"ok":{"rep":-2},"fail":{"rep":-12,"money":-2,"effects":{"stats":{"happiness":-8}}},"reply":"Nach zwei Stunden schläft das Tier im Netz. Kurze Schlagzeile, keine Verletzten.","replyFail":"Der Einsatz dauert bis in die Nacht. Ein Besucher wird leicht verletzt, die Klage kommt sicher."},
     {"label":"🥩 Mit Futter zurücklocken","check":{"stat":"smarts","min":55},"ok":{"rep":3,"effects":{"fame":2}},"fail":{"rep":-10,"loseAnimal":1},"reply":"Du legst eine Futterspur. Das Tier trottet zurück, als wäre nichts gewesen. Das Video geht durch die Netze.","replyFail":"Das Tier flieht in den Wald. Am Ende muss es erlegt werden. Ein schwarzer Tag."},
-    {"label":"🚪 Zoo räumen, Polizei rufen","ok":{"rep":-5,"money":-1},"reply":"Der Zoo bleibt zwei Tage zu. Sicher, aber teuer und peinlich."}
+    {"label":"🚪 Zoo räumen, Polizei rufen","ok":{"rep":-5,"money":-1},"reply":"Der Zoo bleibt zwei Tage zu. Sicher, aber teuer und peinlich."},
+    {"label":"🎷 Ruhige Musik über alle Lautsprecher","chance":0.55,"reply":"Beim dritten Saxofonsolo legt sich das Tier vor die Eisbude und schläft. Viele Besucher auch.","ok":{"rep":4,"effects":{"fame":3}},"replyFail":"Es war das falsche Band. Jetzt laufen alle Flamingos in dieselbe Richtung.","fail":{"rep":-7,"money":-0.7}}
    ],
    "defaultIndex": 2,
    "amount": 0.4
@@ -88,7 +89,8 @@
    "options": [
     {"label":"🗳️ Namen per Abstimmung suchen","ok":{"visitors":0.12,"rep":3,"effects":{"fame":2}},"reply":"Zehntausende stimmen ab. Der Gewinnername ist albern und perfekt. Die Besucher strömen."},
     {"label":"📺 Exklusivrechte ans Fernsehen","ok":{"money":1,"visitors":0.06},"reply":"Ein Sender zahlt {betrag} für die ersten Bilder. Die Leute wollen das Original sehen."},
-    {"label":"🤫 Ruhe für Mutter und Kind","ok":{"welfare":6,"rep":2},"reply":"Kein Blitzlicht, keine Kameras. Die Tierschützer loben euch ausdrücklich."}
+    {"label":"🤫 Ruhe für Mutter und Kind","ok":{"welfare":6,"rep":2},"reply":"Kein Blitzlicht, keine Kameras. Die Tierschützer loben euch ausdrücklich."},
+    {"label":"👵 Das Seniorenheim nebenan Oma und Opa sein lassen","chance":0.7,"reply":"Jeden Mittwoch sitzen 14 Leute am Gehege und geben Erziehungstipps. Alle blühen auf, das Jungtier auch.","ok":{"rep":5,"visitors":0.05,"welfare":2},"replyFail":"Jemand strickt Pullover. Das Tier frisst sie. Es geht ihm gut.","fail":{"rep":2,"money":-0.2}}
    ],
    "defaultIndex": 0,
    "amount": 0.5
@@ -102,7 +104,8 @@
    "options": [
     {"label":"🏗️ Sofort in die Gehege investieren","ok":{"money":-1.5,"welfare":14,"rep":4},"reply":"Du kündigst größere Anlagen an und lässt die Bagger anrollen. Die Proteste verstummen."},
     {"label":"🗣️ Mit den Demonstrierenden reden","check":{"stat":"smarts","min":50},"ok":{"rep":3,"welfare":3},"fail":{"rep":-8},"reply":"Du lädst sie zur Führung hinter die Kulissen ein. Am Ende gibt es sogar einen gemeinsamen Plan.","replyFail":"Das Gespräch eskaliert. Das Zitat „Tiere sind auch nur Inventar“ verfolgt dich wochenlang."},
-    {"label":"🙈 Aussitzen","ok":{"rep":-9,"visitors":-0.08},"reply":"Die Proteste gehen weiter. Schulen sagen ihre Ausflüge ab."}
+    {"label":"🙈 Aussitzen","ok":{"rep":-9,"visitors":-0.08},"reply":"Die Proteste gehen weiter. Schulen sagen ihre Ausflüge ab."},
+    {"label":"📐 Die Gruppe ein neues Gehege entwerfen lassen","chance":0.55,"reply":"Der Plan ist gut. Zwei von ihnen arbeiten inzwischen bei dir, die Plakate hängen im Pausenraum.","ok":{"money":-1,"welfare":11,"rep":6},"replyFail":"Ihr Entwurf hat keine Zäune. „Das ist der Punkt“, sagen sie.","fail":{"rep":-4,"money":-0.3}}
    ],
    "defaultIndex": 2,
    "amount": 1
@@ -116,7 +119,8 @@
    "options": [
     {"label":"✅ Annehmen und ein Gehege bauen","ok":{"gainOffer":1,"money":-1},"reply":"Das {angebot} zieht ein. Die Eröffnung des neuen Geheges wird ein Volksfest."},
     {"label":"🤝 Erst die Haltung prüfen lassen","check":{"stat":"smarts","min":45},"ok":{"gainOffer":1,"money":-0.6,"rep":2},"fail":{"rep":-1},"reply":"Gut vorbereitet zieht das {angebot} ein und lebt sich schnell ein.","replyFail":"Die Gutachter finden, dass euch die Erfahrung fehlt. Das Tier geht woandershin."},
-    {"label":"🙅 Ablehnen","ok":{},"reply":"Du lehnst höflich ab. Nicht jedes Tier passt in jeden Zoo."}
+    {"label":"🙅 Ablehnen","ok":{},"reply":"Du lehnst höflich ab. Nicht jedes Tier passt in jeden Zoo."},
+    {"label":"🎁 Annehmen und im Gegenzug einen Pfleger ausleihen","chance":0.6,"reply":"Er kommt nach drei Monaten zurück, braun gebrannt, mit zwei neuen Sprachen und einem guten Futterplan.","ok":{"gainOffer":1,"money":-0.7,"welfare":2},"replyFail":"Er bleibt dort. Er hat geheiratet.","fail":{"gainOffer":1,"money":-1,"welfare":-2}}
    ],
    "defaultIndex": 2,
    "amount": 0.5
@@ -127,7 +131,12 @@
    "title": "Ein Gehege mit Firmennamen?",
    "when": {"minVisitors":60000},
    "text": ["Eine Versicherung will das Raubtierhaus nach sich benennen und zahlt {betrag} im Jahr.","Ein Energydrink-Hersteller bietet {betrag}, wenn das Affenhaus seinen Namen trägt. Mit Leuchtreklame."],
-   "options": [{"label":"💰 Annehmen","ok":{"money":1,"rep":-3},"reply":"Das Geld fließt. Ein paar Stammgäste rümpfen die Nase über die Schilder."},{"label":"🤝 Nur dezent, für weniger Geld","check":{"stat":"smarts","min":45},"ok":{"money":0.6},"fail":{"rep":0},"reply":"Ein kleines Schild statt Leuchtreklame. Beide Seiten sind zufrieden.","replyFail":"Der Sponsor will groß oder gar nicht. Er geht."},{"label":"🙅 Ablehnen","ok":{"rep":2},"reply":"Dein Zoo bleibt werbefrei. Die Lokalpresse lobt das."}],
+   "options": [
+    {"label":"💰 Annehmen","ok":{"money":1,"rep":-3},"reply":"Das Geld fließt. Ein paar Stammgäste rümpfen die Nase über die Schilder."},
+    {"label":"🤝 Nur dezent, für weniger Geld","check":{"stat":"smarts","min":45},"ok":{"money":0.6},"fail":{"rep":0},"reply":"Ein kleines Schild statt Leuchtreklame. Beide Seiten sind zufrieden.","replyFail":"Der Sponsor will groß oder gar nicht. Er geht."},
+    {"label":"🙅 Ablehnen","ok":{"rep":2},"reply":"Dein Zoo bleibt werbefrei. Die Lokalpresse lobt das."},
+    {"label":"🦧 Das Haus nach dem ältesten Tier benennen und beide einladen","chance":0.55,"reply":"„Haus Gerlinde, mit freundlicher Unterstützung.“ Die Versicherung ist entzückt, Gerlinde schläft.","ok":{"money":0.7,"rep":3},"replyFail":"Gerlinde wirft etwas auf den Vorstand. Es war kein Obst.","fail":{"rep":2,"effects":{"fame":1}}}
+   ],
    "defaultIndex": 0,
    "amount": 0.3
   },
@@ -140,7 +149,8 @@
    "options": [
     {"label":"🧊 Eisbomben und Sprinkler für alle","ok":{"money":-0.4,"welfare":4,"rep":2,"effects":{"fame":1}},"reply":"Gefrorene Obstberge für die Affen, Sprinkler für die Elefanten. Die Fotos gehen um die Welt."},
     {"label":"🌙 Abends länger öffnen","check":{"stat":"smarts","min":40},"ok":{"visitors":0.05},"fail":{"money":-0.2},"reply":"Die Sommerabende im Zoo werden zum Geheimtipp.","replyFail":"Kaum jemand kommt, die Personalkosten bleiben."},
-    {"label":"🤷 Durchhalten","ok":{"welfare":-6,"visitors":-0.06},"reply":"Es wird ein zäher Sommer. Zwei Tiere müssen vom Tierarzt behandelt werden."}
+    {"label":"🤷 Durchhalten","ok":{"welfare":-6,"visitors":-0.06},"reply":"Es wird ein zäher Sommer. Zwei Tiere müssen vom Tierarzt behandelt werden."},
+    {"label":"🍉 Alle Besucher bringen eine Wassermelone mit","chance":0.65,"reply":"Freier Eintritt gegen Melone. Das Flusspferd macht das Geräusch des Jahres.","ok":{"welfare":4,"rep":4,"visitors":0.03},"replyFail":"Es kommen 4.000 Melonen. Danach kommen die Wespen.","fail":{"welfare":1,"rep":-3,"money":-0.3}}
    ],
    "defaultIndex": 2,
    "amount": 0.4
@@ -154,7 +164,8 @@
    "options": [
     {"label":"🏥 Spezialklinik und Quarantäne","ok":{"money":-1,"welfare":4},"reply":"Teuer, aber nach drei Wochen sind alle wieder gesund."},
     {"label":"💊 Eigene Tierärztin, Breitband-Medikament","chance":0.65,"ok":{"money":-0.3},"fail":{"loseAnimal":2,"rep":-5},"reply":"Es schlägt an. Durchatmen.","replyFail":"Zu spät. Zwei Tiere sterben, die Presse fragt nach."},
-    {"label":"⏳ Abwarten","chance":0.35,"ok":{},"fail":{"loseAnimal":3,"rep":-8,"welfare":-8},"reply":"Glück gehabt: Es war nur eine Magenverstimmung.","replyFail":"Die Krankheit rafft mehrere Tiere dahin. Das Veterinäramt ermittelt."}
+    {"label":"⏳ Abwarten","chance":0.35,"ok":{},"fail":{"loseAnimal":3,"rep":-8,"welfare":-8},"reply":"Glück gehabt: Es war nur eine Magenverstimmung.","replyFail":"Die Krankheit rafft mehrere Tiere dahin. Das Veterinäramt ermittelt."},
+    {"label":"🍯 Den alten Pfleger im Ruhestand anrufen","chance":0.55,"reply":"Er riecht am Heu, brummt „Schimmel“ und geht wieder. Am nächsten Tag fressen alle.","ok":{"money":-0.2,"welfare":3,"rep":1},"replyFail":"Er kommt, umarmt jedes Tier einzeln und steckt sich an.","fail":{"money":-0.6,"loseAnimal":1,"rep":-2}}
    ],
    "defaultIndex": 1,
    "amount": 0.6
@@ -168,7 +179,8 @@
    "options": [
     {"label":"🏃 Selbst hinspringen","check":{"stat":"fitness","min":55},"ok":{"rep":6,"effects":{"fame":5,"stats":{"happiness":6},"setFlags":["zoo_held"]}},"fail":{"rep":-4,"effects":{"stats":{"health":-15}}},"reply":"Du ziehst das Kind über den Zaun, bevor etwas passiert. Die Eltern weinen, das Video geht viral.","replyFail":"Du rutschst ab und verletzt dich. Die Pfleger holen euch beide raus. Alles gut, aber schmerzhaft."},
     {"label":"📢 Pfleger lenken die Tiere ab","chance":0.8,"ok":{"rep":1},"fail":{"rep":-15,"money":-2},"reply":"Mit Futter auf der anderen Seite gewinnen die Pfleger die nötige Minute.","replyFail":"Es geht schief. Das Kind wird verletzt, wenn auch nicht lebensgefährlich. Der Zoo bleibt wochenlang in den Schlagzeilen."},
-    {"label":"🧱 Danach höhere Zäune bauen","ok":{"money":-0.5,"rep":-2},"reply":"Diesmal geht es glimpflich aus. Die neuen Zäune kosten, aber du schläfst ruhiger."}
+    {"label":"🧱 Danach höhere Zäune bauen","ok":{"money":-0.5,"rep":-2},"reply":"Diesmal geht es glimpflich aus. Die neuen Zäune kosten, aber du schläfst ruhiger."},
+    {"label":"🎶 Laut das Fütterungslied am anderen Ende singen","chance":0.7,"reply":"Alle Tiere drehen sich um und traben zu dir. Das Kind klettert heraus und will ein Autogramm.","ok":{"rep":5,"effects":{"fame":3}},"replyFail":"Die Tiere kommen. Das Kind singt mit und bleibt, bis die Feuerwehr es holt.","fail":{"rep":-4,"money":-0.4}}
    ],
    "defaultIndex": 1,
    "amount": 0.6
@@ -179,7 +191,12 @@
    "title": "Prominenter Besuch",
    "when": {"minRep":45},
    "text": ["Ein bekannter Musiker will seinen Geburtstag nachts im Zoo feiern. Er zahlt {betrag}.","Eine Schauspielerin möchte ein Tier-Patenschaftsvideo bei dir drehen."],
-   "options": [{"label":"🎉 Ja, mit allen Kameras","ok":{"money":1,"visitors":0.06,"effects":{"fame":3}},"reply":"Die Bilder sind überall. Plötzlich ist dein Zoo angesagt."},{"label":"🕯️ Ja, aber ruhig und ohne Lärm","ok":{"money":0.6,"rep":2},"reply":"Ein schöner, leiser Abend. Die Tiere merken kaum etwas."},{"label":"🙅 Nein, nachts schlafen die Tiere","ok":{"rep":3,"welfare":1},"reply":"Du lehnst ab. Die Pflegerinnen sind stolz auf dich."}],
+   "options": [
+    {"label":"🎉 Ja, mit allen Kameras","ok":{"money":1,"visitors":0.06,"effects":{"fame":3}},"reply":"Die Bilder sind überall. Plötzlich ist dein Zoo angesagt."},
+    {"label":"🕯️ Ja, aber ruhig und ohne Lärm","ok":{"money":0.6,"rep":2},"reply":"Ein schöner, leiser Abend. Die Tiere merken kaum etwas."},
+    {"label":"🙅 Nein, nachts schlafen die Tiere","ok":{"rep":3,"welfare":1},"reply":"Du lehnst ab. Die Pflegerinnen sind stolz auf dich."},
+    {"label":"🧺 Ja, aber die Gäste misten morgens mit aus","chance":0.65,"reply":"Um sieben Uhr früh steht der halbe Jetset in Gummistiefeln im Stall und ist glücklich wie lange nicht.","ok":{"money":0.8,"rep":4,"effects":{"fame":2}},"replyFail":"Um sieben ist niemand mehr da. Ein Flamingo trägt einen Hut.","fail":{"money":0.9,"rep":-2,"welfare":-1}}
+   ],
    "defaultIndex": 1,
    "amount": 0.3
   },
@@ -192,7 +209,8 @@
    "options": [
     {"label":"💸 Kaufen","chance":0.55,"ok":{"gainOffer":1,"money":-0.3,"effects":{"underworld":4}},"fail":{"gainOffer":1,"money":-0.3,"rep":-15,"effects":{"investigate":{"crime":"artenschmuggel","evidence":45}}},"reply":"Das Tier taucht als „Nachzucht aus Privathaltung“ in deinen Büchern auf. Niemand fragt nach.","replyFail":"Der Zoll war dem Händler längst auf der Spur. Jetzt ermittelt die Staatsanwaltschaft auch gegen dich."},
     {"label":"📞 Den Zoll informieren","ok":{"rep":5,"effects":{"stats":{"happiness":3}}},"reply":"Der Händler wird gefasst. Das Tier kommt in eine Auffangstation, und du bekommst einen Dankesbrief."},
-    {"label":"🚪 Wegschicken","ok":{},"reply":"Du schickst den Mann weg. Manche Geschäfte macht man einfach nicht."}
+    {"label":"🚪 Wegschicken","ok":{},"reply":"Du schickst den Mann weg. Manche Geschäfte macht man einfach nicht."},
+    {"label":"🎁 Mit Plüschtieren bezahlen und den Käfig nehmen","chance":0.45,"reply":"Bis er in den Koffer schaut, sitzt das Tier schon beim Amtstierarzt. Du bekommst eine Urkunde.","ok":{"rep":7,"effects":{"fame":2,"underworld":-3}},"replyFail":"Er schaut sofort in den Koffer.","fail":{"money":-0.3,"effects":{"stats":{"health":-4}}}}
    ],
    "defaultIndex": 2,
    "amount": 0.4
@@ -206,7 +224,8 @@
    "options": [
     {"label":"🗂️ Alles offenlegen","ok":{"inspect":1},"reply":"Du führst die Prüfer durch jedes Gehege."},
     {"label":"🧹 Die schlimmsten Ecken schnell aufräumen","chance":0.6,"ok":{"inspect":0.5},"fail":{"inspect":1.6,"rep":-5},"reply":"Die Prüfer sehen vor allem das Schöne.","replyFail":"Die Prüfer merken, dass gerade aufgeräumt wurde. Jetzt schauen sie besonders genau hin."},
-    {"label":"⚖️ Anwalt einschalten","adv":"anwalt","ok":{"inspect":0.6,"money":-0.2},"reply":"Deine Anwältin begleitet die Kontrolle und verhindert überzogene Auflagen."}
+    {"label":"⚖️ Anwalt einschalten","adv":"anwalt","ok":{"inspect":0.6,"money":-0.2},"reply":"Deine Anwältin begleitet die Kontrolle und verhindert überzogene Auflagen."},
+    {"label":"🦜 Den Papagei die Führung machen lassen","chance":0.55,"reply":"Er kennt jede Gehegegröße auswendig und wünscht am Ausgang „Schönen Feierabend“.","ok":{"inspect":0.7,"rep":2},"replyFail":"„Schnell, versteck das!“, sagt der Papagei. Woher er das nur hat.","fail":{"inspect":1.5,"rep":-2}}
    ],
    "defaultIndex": 0,
    "amount": 0.8
@@ -220,7 +239,8 @@
    "options": [
     {"label":"🌍 Ja, mit Filmteam","ok":{"loseAnimal":2,"rep":10,"effects":{"fame":3,"setFlags":["auswilderung"],"stats":{"happiness":8}}},"reply":"Die Kiste öffnet sich, die Tiere laufen in die Freiheit. Dir laufen Tränen über die Wangen."},
     {"label":"💸 Nur gegen Kostenbeteiligung","check":{"stat":"smarts","min":50},"ok":{"loseAnimal":2,"rep":5,"money":0.5,"effects":{"setFlags":["auswilderung"]}},"fail":{"rep":-3},"reply":"Das Programm zahlt die Transportkosten, die Tiere kommen frei.","replyFail":"Das Programm sucht sich einen anderen Zoo. Etwas peinlich."},
-    {"label":"🙅 Die Tiere bleiben hier","ok":{"rep":-2},"reply":"Du behältst die Tiere. Die Besucher freuen sich, das Programm nicht."}
+    {"label":"🙅 Die Tiere bleiben hier","ok":{"rep":-2},"reply":"Du behältst die Tiere. Die Besucher freuen sich, das Programm nicht."},
+    {"label":"📡 Ja, mit Sender und einer Karte für alle Kinder","chance":0.7,"reply":"Jeden Morgen schaut die halbe Stadt nach, wo die beiden gerade sind. Meistens am Fluss.","ok":{"loseAnimal":2,"rep":9,"visitors":0.05,"effects":{"setFlags":["auswilderung"],"stats":{"happiness":7}}},"replyFail":"Einer der Sender fährt Bus. Seit Tagen.","fail":{"loseAnimal":2,"rep":4,"effects":{"setFlags":["auswilderung"],"stats":{"happiness":3}}}}
    ],
    "defaultIndex": 0,
    "amount": 0.3
@@ -234,7 +254,8 @@
    "options": [
     {"label":"💶 Mehr Lohn und neue Stellen","ok":{"setCare":"normal","rep":3,"money":-0.5},"reply":"Das Team kommt zurück, die Tiere sind erleichtert."},
     {"label":"🗣️ Verhandeln","check":{"stat":"smarts","min":55},"ok":{"rep":1,"money":-0.2},"fail":{"rep":-6,"welfare":-6},"reply":"Ein Kompromiss. Alle sind halb zufrieden, und das ist ein guter Ausgang.","replyFail":"Der Streik zieht sich. Die Tiere leiden darunter."},
-    {"label":"🧹 Selbst füttern","check":{"stat":"fitness","min":50},"ok":{"effects":{"stats":{"fitness":3,"happiness":-3}}},"fail":{"welfare":-8,"rep":-4,"effects":{"stats":{"health":-4}}},"reply":"Eine Woche schleppst du Futtereimer. Du lernst jedes Tier persönlich kennen.","replyFail":"Du schaffst es nicht. Ein paar Tiere bekommen tagelang zu wenig."}
+    {"label":"🧹 Selbst füttern","check":{"stat":"fitness","min":50},"ok":{"effects":{"stats":{"fitness":3,"happiness":-3}}},"fail":{"welfare":-8,"rep":-4,"effects":{"stats":{"health":-4}}},"reply":"Eine Woche schleppst du Futtereimer. Du lernst jedes Tier persönlich kennen.","replyFail":"Du schaffst es nicht. Ein paar Tiere bekommen tagelang zu wenig."},
+    {"label":"🥪 Mitstreiken, mit einem eigenen Schild","chance":0.5,"reply":"„Ich brauche euch.“ Mehr steht nicht darauf. Um elf wird wieder gefüttert, um zwölf neu eingestellt.","ok":{"rep":4,"money":-0.4,"welfare":2},"replyFail":"Die Pinguine stehen inzwischen auch davor. Sie haben Hunger.","fail":{"rep":-3,"welfare":-5}}
    ],
    "defaultIndex": 1,
    "amount": 0.4
@@ -245,7 +266,12 @@
    "title": "Tierpatenschaften",
    "when": {"minRep":30},
    "text": ["Eine Schulklasse fragt, ob sie eine Patenschaft im Gehege {tier} übernehmen kann. Daraus könnte ein Programm werden.","Immer wieder wollen Besucher „ihr“ Tier unterstützen. Eine Mitarbeiterin schlägt Patenschaften vor."],
-   "options": [{"label":"📜 Patenschaftsprogramm starten","ok":{"money":0.5,"rep":3},"reply":"Hunderte Patenschaften in wenigen Wochen. Jede Urkunde hängt in einem Kinderzimmer."},{"label":"🎒 Nur für Schulen, kostenlos","ok":{"rep":5,"visitors":0.03},"reply":"Die Kinder kommen jede Woche zu „ihrem“ Tier. Die Eltern kaufen Jahreskarten."},{"label":"🙅 Zu viel Aufwand","ok":{},"reply":"Du lässt es. Vielleicht später."}],
+   "options": [
+    {"label":"📜 Patenschaftsprogramm starten","ok":{"money":0.5,"rep":3},"reply":"Hunderte Patenschaften in wenigen Wochen. Jede Urkunde hängt in einem Kinderzimmer."},
+    {"label":"🎒 Nur für Schulen, kostenlos","ok":{"rep":5,"visitors":0.03},"reply":"Die Kinder kommen jede Woche zu „ihrem“ Tier. Die Eltern kaufen Jahreskarten."},
+    {"label":"🙅 Zu viel Aufwand","ok":{},"reply":"Du lässt es. Vielleicht später."},
+    {"label":"💌 Das Tier schreibt einmal im Monat zurück","chance":0.65,"reply":"„Heute viel gelegen. Danke fürs Heu.“ Kinder in elf Ländern warten auf den nächsten Brief.","ok":{"money":0.6,"rep":5,"visitors":0.02},"replyFail":"Du schreibst jetzt jeden Abend 300 Briefe aus der Sicht eines Tieres.","fail":{"money":0.4,"rep":3,"effects":{"stats":{"happiness":-3}}}}
+   ],
    "defaultIndex": 1,
    "amount": 0.2
   },
@@ -258,7 +284,8 @@
    "options": [
     {"label":"🎬 Ja, alles zeigen","chance":0.7,"ok":{"money":0.8,"visitors":0.15,"effects":{"fame":4}},"fail":{"money":0.8,"rep":-8},"reply":"Die Serie wird ein Hit. Die Pfleger bekommen Fanpost.","replyFail":"Die Serie zeigt auch hässliche Momente. Die Kommentare sind gnadenlos."},
     {"label":"✂️ Ja, mit Mitspracherecht","check":{"stat":"smarts","min":50},"ok":{"money":0.4,"visitors":0.08,"effects":{"fame":2}},"fail":{"money":0},"reply":"Eine schöne, ehrliche Serie. Die Leute kommen.","replyFail":"Ohne vollen Zugang zieht der Sender zurück."},
-    {"label":"🙅 Kein Interesse","ok":{},"reply":"Kein Kamerateam, keine Unruhe."}
+    {"label":"🙅 Kein Interesse","ok":{},"reply":"Kein Kamerateam, keine Unruhe."},
+    {"label":"🐧 Nur die Pinguine dürfen moderieren","chance":0.55,"reply":"Zwölf Folgen Watscheln mit sehr ernsten Untertiteln. Beste Quote des Senders.","ok":{"money":0.6,"visitors":0.14,"effects":{"fame":3}},"replyFail":"Sie stehen immer mit dem Rücken zur Kamera. Aus Prinzip, glaubt man.","fail":{"money":0.4,"visitors":0.02}}
    ],
    "defaultIndex": 1,
    "amount": 0.5

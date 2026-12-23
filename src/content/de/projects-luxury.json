@@ -32,7 +32,11 @@
    "weight": 1,
    "when": {"group":"yacht"},
    "text": ["Der Kapitän deiner Yacht kündigt mitten in der Saison. Er will {betrag} mehr im Jahr, sonst geht die halbe Crew mit.","Die Crew deiner Yacht beschwert sich über zu viel Arbeit und zu wenig Lohn. Der Kapitän vermittelt."],
-   "options": [{"label":"💶 Mehr zahlen","ok":{"money":-1,"effects":{"stats":{"happiness":1}}},"reply":"Die Crew bleibt. Der Kapitän serviert zum Dank deinen Lieblingsdrink."},{"label":"🚪 Neue Crew suchen","chance":0.5,"ok":{},"fail":{"money":-0.5,"effects":{"stats":{"happiness":-3}}},"reply":"Die neue Crew ist jünger, billiger und ziemlich gut.","replyFail":"Die neue Crew rammt den Steg in Monaco. Teuer und peinlich."}],
+   "options": [
+    {"label":"💶 Mehr zahlen","ok":{"money":-1,"effects":{"stats":{"happiness":1}}},"reply":"Die Crew bleibt. Der Kapitän serviert zum Dank deinen Lieblingsdrink."},
+    {"label":"🚪 Neue Crew suchen","chance":0.5,"ok":{},"fail":{"money":-0.5,"effects":{"stats":{"happiness":-3}}},"reply":"Die neue Crew ist jünger, billiger und ziemlich gut.","replyFail":"Die neue Crew rammt den Steg in Monaco. Teuer und peinlich."},
+    {"label":"🧽 Eine Woche selbst mitarbeiten","chance":0.6,"reply":"Du schrubbst, kochst und wirst seekrank. Danach bleiben alle, auch ohne Zulage, solange du nie wieder kochst.","ok":{"effects":{"stats":{"happiness":4,"health":-1}}},"replyFail":"Der Kapitän steuert, du bist das neue Crewmitglied. So steht es jetzt im Vertrag.","fail":{"money":-0.6,"effects":{"stats":{"happiness":-2}}}}
+   ],
    "defaultIndex": 0,
    "amount": 0.02
   },
@@ -43,7 +47,11 @@
    "weight": 1,
    "when": {"minItems":2},
    "text": ["Eine Zeitung rechnet vor, wie viel CO₂ dein Jet und deine Yacht ausstoßen. Der Artikel wird tausendfach geteilt.","Eine Talkshow diskutiert über Superreiche. Dein Name fällt öfter als dir lieb ist."],
-   "options": [{"label":"🌳 Große Spende fürs Klima","ok":{"money":-2,"fame":3,"effects":{"stats":{"happiness":2}}},"reply":"Du spendest {betrag} für Aufforstung. Die Schlagzeilen drehen sich."},{"label":"🤷 Aussitzen","ok":{"fame":-2},"reply":"Nach zwei Wochen ist das nächste Thema dran."}],
+   "options": [
+    {"label":"🌳 Große Spende fürs Klima","ok":{"money":-2,"fame":3,"effects":{"stats":{"happiness":2}}},"reply":"Du spendest {betrag} für Aufforstung. Die Schlagzeilen drehen sich."},
+    {"label":"🤷 Aussitzen","ok":{"fame":-2},"reply":"Nach zwei Wochen ist das nächste Thema dran."},
+    {"label":"🚲 Mit dem Tretboot zur eigenen Yacht fahren","chance":0.5,"reply":"Das Foto ist so absurd, dass alle lachen. Du auch. Danach verkaufst du heimlich den halben Treibstoff.","ok":{"fame":3,"effects":{"stats":{"happiness":3}}},"replyFail":"Die Strömung ist stark. Dich rettet ein Jet.","fail":{"fame":3,"effects":{"stats":{"happiness":-3}}}}
+   ],
    "defaultIndex": 1,
    "amount": 0.5
   },
@@ -54,7 +62,11 @@
    "weight": 1,
    "when": {"foundation":true},
    "text": ["Ein Mädchen, das mit einem Stipendium deiner Stiftung studiert hat, hält die Abschlussrede ihres Jahrgangs und erwähnt dich.","Die Stiftung hat ein Projekt geschafft, auf das alle stolz sind. Die Leitung fragt, ob du zur Eröffnung kommst."],
-   "options": [{"label":"🙌 Hinfahren","ok":{"fame":2,"effects":{"stats":{"happiness":6}}},"reply":"Ein Tag, den du nicht vergisst."},{"label":"💌 Einen Brief schicken","ok":{"effects":{"stats":{"happiness":2}}},"reply":"Der Brief wird vorgelesen. Viele sind gerührt."}],
+   "options": [
+    {"label":"🙌 Hinfahren","ok":{"fame":2,"effects":{"stats":{"happiness":6}}},"reply":"Ein Tag, den du nicht vergisst."},
+    {"label":"💌 Einen Brief schicken","ok":{"effects":{"stats":{"happiness":2}}},"reply":"Der Brief wird vorgelesen. Viele sind gerührt."},
+    {"label":"🤫 Unerkannt in die letzte Reihe setzen","chance":0.7,"reply":"Neben dir flüstert eine Mutter: „Wer immer das bezahlt hat, dem würde ich gern was kochen.“","ok":{"effects":{"stats":{"happiness":9}}},"replyFail":"Man hält dich für die Lichttechnik. Du machst das Licht aus.","fail":{"fame":1,"effects":{"stats":{"happiness":3}}}}
+   ],
    "defaultIndex": 0
   },
   {
@@ -64,7 +76,11 @@
    "weight": 0.8,
    "when": {"listed":true},
    "text": ["{rivale}, Platz {platz} auf der Reichenliste, kauft eine noch größere Yacht als alle anderen und lädt dich zur Taufe ein.","Bei einer Gala stichelt {rivale}: Du seist doch „nur Platz {platz}“."],
-   "options": [{"label":"😎 Gelassen bleiben","check":{"stat":"happiness","min":50},"ok":{"effects":{"stats":{"happiness":3}}},"fail":{"effects":{"stats":{"happiness":-2}}},"reply":"Du lächelst. Reichtum ist kein Wettrennen.","replyFail":"Es nagt doch an dir."},{"label":"🔥 Konter mit großer Geste","ok":{"money":-1,"fame":4},"reply":"Du spendest am selben Abend {betrag} an ein Kinderhospiz. Die Schlagzeilen gehören dir."}],
+   "options": [
+    {"label":"😎 Gelassen bleiben","check":{"stat":"happiness","min":50},"ok":{"effects":{"stats":{"happiness":3}}},"fail":{"effects":{"stats":{"happiness":-2}}},"reply":"Du lächelst. Reichtum ist kein Wettrennen.","replyFail":"Es nagt doch an dir."},
+    {"label":"🔥 Konter mit großer Geste","ok":{"money":-1,"fame":4},"reply":"Du spendest am selben Abend {betrag} an ein Kinderhospiz. Die Schlagzeilen gehören dir."},
+    {"label":"🎈 Mit einem aufblasbaren Flamingo zur Feier kommen","chance":0.55,"reply":"Alle Kameras drehen sich weg von {rivale}. Der Flamingo hat 12 Euro gekostet.","ok":{"fame":4,"effects":{"stats":{"happiness":4}}},"replyFail":"Er verliert Luft, während {rivale} die Rede hält. Hörbar.","fail":{"fame":2,"effects":{"stats":{"happiness":-2}}}}
+   ],
    "defaultIndex": 0,
    "amount": 0.003
   }

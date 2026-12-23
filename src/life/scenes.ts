@@ -413,6 +413,9 @@ function kindOf(kind: SceneKind): KindDef {
 // ---------------------------------------------------------------------------
 // Ablauf
 
+/** So viele Antworten stehen höchstens da, wenn die Frage kein eigenes show hat. Der Rest wechselt sich ab. */
+const MAX_CHOICES = 5;
+
 /** Startet eine Szene im übergebenen Zustand (verändert ihn direkt). */
 export function openScene(state: GameState, content: LifeContent, rng: Rng, kind: SceneKind, ctx: Record<string, number | string> = {}): SceneState {
   const def = sceneDef(content, kind);
@@ -437,11 +440,12 @@ export function openScene(state: GameState, content: LifeContent, rng: Rng, kind
     if (!pool.length) continue;
     const step = pool[rng.weightedIndex(pool.map((s) => (s.weight ?? 1) * (s.when?.sectors || s.when?.jobs || s.when?.countries ? 4 : 1) * (seen.has(s.id) ? 0.08 : 1)))];
     sc.steps.push(step.id);
-    if (step.show && step.choices.length > step.show) {
+    const show = step.show ?? MAX_CHOICES;
+    if (step.choices.length > show) {
       const open = step.choices.map((c, i) => ({ c, i })).filter(({ c }) => meets(state, content, sc, c.when));
-      if (open.length > step.show) {
+      if (open.length > show) {
         const picks: number[] = [];
-        while (picks.length < step.show) picks.push(open.splice(rng.int(0, open.length - 1), 1)[0].i);
+        while (picks.length < show) picks.push(open.splice(rng.int(0, open.length - 1), 1)[0].i);
         (sc.picks ??= {})[step.id] = picks;
       }
     }
