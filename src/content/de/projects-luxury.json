@@ -35,7 +35,12 @@
    "options": [
     {"label":"💶 Mehr zahlen","ok":{"money":-1,"effects":{"stats":{"happiness":1}}},"reply":"Die Crew bleibt. Der Kapitän serviert zum Dank deinen Lieblingsdrink."},
     {"label":"🚪 Neue Crew suchen","chance":0.5,"ok":{},"fail":{"money":-0.5,"effects":{"stats":{"happiness":-3}}},"reply":"Die neue Crew ist jünger, billiger und ziemlich gut.","replyFail":"Die neue Crew rammt den Steg in Monaco. Teuer und peinlich."},
-    {"label":"🧽 Eine Woche selbst mitarbeiten","chance":0.6,"reply":"Du schrubbst, kochst und wirst seekrank. Danach bleiben alle, auch ohne Zulage, solange du nie wieder kochst.","ok":{"effects":{"stats":{"happiness":4,"health":-1}}},"replyFail":"Der Kapitän steuert, du bist das neue Crewmitglied. So steht es jetzt im Vertrag.","fail":{"money":-0.6,"effects":{"stats":{"happiness":-2}}}}
+    {"label":"🧽 Eine Woche selbst mitarbeiten","chance":0.6,"reply":"Du schrubbst, kochst und wirst seekrank. Danach bleiben alle, auch ohne Zulage, solange du nie wieder kochst.","ok":{"effects":{"stats":{"happiness":4,"health":-1}}},"replyFail":"Der Kapitän steuert, du bist das neue Crewmitglied. So steht es jetzt im Vertrag.","fail":{"money":-0.6,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"🍽️ Alle zum Essen einladen und einfach zuhören","chance":0.65,"reply":"Es geht nicht ums Geld. Es geht um die Matratzen.","ok":{"money":-0.4,"effects":{"stats":{"happiness":3}}},"replyFail":"Es geht doch ums Geld. Und um den Nachtisch.","fail":{"money":-1,"effects":{"stats":{"happiness":-1}}}},
+    {"label":"⚓ Die Yacht diese Saison im Hafen lassen","reply":"Du sparst ein Vermögen und merkst: Du warst immer seekrank.","ok":{"money":0.5,"effects":{"stats":{"happiness":1}}}},
+    {"label":"🧭 Selbst den Kapitänsschein machen","check":{"stat":"smarts","min":55},"reply":"Beim ersten Anlegen klatscht der ganze Hafen.","ok":{"money":-0.3,"effects":{"stats":{"happiness":6,"smarts":1}}},"replyFail":"Die Yacht parkt jetzt in einem Fischrestaurant.","fail":{"money":-1.4,"effects":{"stats":{"happiness":-3}}}},
+    {"label":"🎁 Der Crew einen Anteil an jeder Charterfahrt geben","reply":"Plötzlich ist die Yacht jedes Wochenende ausgebucht. Auch wenn du sie brauchst.","ok":{"money":-0.5,"effects":{"stats":{"happiness":3}}}},
+    {"label":"🦜 Dem Kapitän einen Papagei schenken","chance":0.4,"reply":"Er ist gerührt. Der Papagei übernimmt die Durchsagen.","ok":{"money":-0.1,"effects":{"stats":{"happiness":4}}},"replyFail":"Der Papagei kennt nach zwei Tagen alle Beschwerden auswendig.","fail":{"money":-1,"effects":{"stats":{"happiness":-2}}}}
    ],
    "defaultIndex": 0,
    "amount": 0.02
@@ -50,7 +55,12 @@
    "options": [
     {"label":"🌳 Große Spende fürs Klima","ok":{"money":-2,"fame":3,"effects":{"stats":{"happiness":2}}},"reply":"Du spendest {betrag} für Aufforstung. Die Schlagzeilen drehen sich."},
     {"label":"🤷 Aussitzen","ok":{"fame":-2},"reply":"Nach zwei Wochen ist das nächste Thema dran."},
-    {"label":"🚲 Mit dem Tretboot zur eigenen Yacht fahren","chance":0.5,"reply":"Das Foto ist so absurd, dass alle lachen. Du auch. Danach verkaufst du heimlich den halben Treibstoff.","ok":{"fame":3,"effects":{"stats":{"happiness":3}}},"replyFail":"Die Strömung ist stark. Dich rettet ein Jet.","fail":{"fame":3,"effects":{"stats":{"happiness":-3}}}}
+    {"label":"🚲 Mit dem Tretboot zur eigenen Yacht fahren","chance":0.5,"reply":"Das Foto ist so absurd, dass alle lachen. Du auch. Danach verkaufst du heimlich den halben Treibstoff.","ok":{"fame":3,"effects":{"stats":{"happiness":3}}},"replyFail":"Die Strömung ist stark. Dich rettet ein Jet.","fail":{"fame":3,"effects":{"stats":{"happiness":-3}}}},
+    {"label":"🚆 Ein Jahr lang nur noch Zug fahren","chance":0.6,"reply":"Im Speisewagen lernst du mehr Menschen kennen als in zehn Jahren Jet.","ok":{"fame":4,"effects":{"stats":{"happiness":3}}},"replyFail":"Du verpasst elf Anschlüsse. Alle Fotos davon sind sehr beliebt.","fail":{"fame":1,"effects":{"stats":{"happiness":-3,"health":-1}}}},
+    {"label":"🎙️ In eine Sendung gehen und vor allem zuhören","check":{"stat":"smarts","min":52},"reply":"Du sagst dreimal „Stimmt“. Das hatte dort noch niemand gesagt.","ok":{"fame":4,"effects":{"stats":{"happiness":3}}},"replyFail":"„Aber meine Yacht ist blau!“ Du weißt selbst nicht, warum du das sagst.","fail":{"fame":-4,"effects":{"stats":{"happiness":-3}}}},
+    {"label":"🌞 Alles auf Sonnenenergie umrüsten","chance":0.55,"reply":"Die Yacht fährt jetzt lautlos. Die Delfine sind verwirrt und begeistert.","ok":{"money":-1,"fame":3,"effects":{"stats":{"happiness":3}}},"replyFail":"Bei Wolken schiebt die Crew.","fail":{"money":-1.2,"fame":-1}},
+    {"label":"🧮 Alles nachrechnen lassen","check":{"stat":"smarts","min":60},"reply":"Es war ein Fehler drin. Eine Null zu viel. Sie entschuldigen sich.","ok":{"fame":1,"effects":{"stats":{"happiness":2}}},"replyFail":"Es war ein Fehler drin. Eine Null zu wenig.","fail":{"fame":-4}},
+    {"label":"🤝 Mitfahrgelegenheiten im Jet anbieten","chance":0.5,"reply":"Ein Klassentreffen, zwei Nonnen und ein Cellist. Der beste Flug deines Lebens.","ok":{"fame":4,"effects":{"stats":{"happiness":5}}},"replyFail":"Alle zwölf wollen woandershin.","fail":{"money":-0.6,"fame":1}}
    ],
    "defaultIndex": 1,
    "amount": 0.5
@@ -65,7 +75,11 @@
    "options": [
     {"label":"🙌 Hinfahren","ok":{"fame":2,"effects":{"stats":{"happiness":6}}},"reply":"Ein Tag, den du nicht vergisst."},
     {"label":"💌 Einen Brief schicken","ok":{"effects":{"stats":{"happiness":2}}},"reply":"Der Brief wird vorgelesen. Viele sind gerührt."},
-    {"label":"🤫 Unerkannt in die letzte Reihe setzen","chance":0.7,"reply":"Neben dir flüstert eine Mutter: „Wer immer das bezahlt hat, dem würde ich gern was kochen.“","ok":{"effects":{"stats":{"happiness":9}}},"replyFail":"Man hält dich für die Lichttechnik. Du machst das Licht aus.","fail":{"fame":1,"effects":{"stats":{"happiness":3}}}}
+    {"label":"🤫 Unerkannt in die letzte Reihe setzen","chance":0.7,"reply":"Neben dir flüstert eine Mutter: „Wer immer das bezahlt hat, dem würde ich gern was kochen.“","ok":{"effects":{"stats":{"happiness":9}}},"replyFail":"Man hält dich für die Lichttechnik. Du machst das Licht aus.","fail":{"fame":1,"effects":{"stats":{"happiness":3}}}},
+    {"label":"🎓 Sofort zehn weitere Stipendien zusagen","reply":"Die Leitung hatte die Anträge schon ausgedruckt. Nur für den Fall.","ok":{"fame":2,"effects":{"stats":{"happiness":7}}}},
+    {"label":"📹 Eine Videobotschaft aufnehmen","chance":0.6,"reply":"Kurz, warm, ein bisschen wackelig. Alle klatschen einem Bildschirm zu.","ok":{"fame":2,"effects":{"stats":{"happiness":4}}},"replyFail":"Elf Versuche. Gezeigt wird der, in dem du niest.","fail":{"fame":1,"effects":{"stats":{"happiness":1}}}},
+    {"label":"🍲 Für alle Beteiligten selbst kochen","chance":0.65,"reply":"Achtzig Teller Eintopf. Niemand fragt nach Champagner.","ok":{"effects":{"stats":{"happiness":8}}},"replyFail":"Der Eintopf ist angebrannt. Sie essen ihn trotzdem. Das ist auch schön.","fail":{"effects":{"stats":{"happiness":4,"health":-1}}}},
+    {"label":"🎤 Eine Rede halten, in der du nicht vorkommst","chance":0.6,"reply":"Vier Minuten über die anderen. Es ist die beste Rede deines Lebens.","ok":{"fame":3,"effects":{"stats":{"happiness":7}}},"replyFail":"Nach vier Sätzen sagst du „ich“. Achtzehnmal.","fail":{"effects":{"stats":{"happiness":2}}}}
    ],
    "defaultIndex": 0
   },
@@ -79,7 +93,12 @@
    "options": [
     {"label":"😎 Gelassen bleiben","check":{"stat":"happiness","min":50},"ok":{"effects":{"stats":{"happiness":3}}},"fail":{"effects":{"stats":{"happiness":-2}}},"reply":"Du lächelst. Reichtum ist kein Wettrennen.","replyFail":"Es nagt doch an dir."},
     {"label":"🔥 Konter mit großer Geste","ok":{"money":-1,"fame":4},"reply":"Du spendest am selben Abend {betrag} an ein Kinderhospiz. Die Schlagzeilen gehören dir."},
-    {"label":"🎈 Mit einem aufblasbaren Flamingo zur Feier kommen","chance":0.55,"reply":"Alle Kameras drehen sich weg von {rivale}. Der Flamingo hat 12 Euro gekostet.","ok":{"fame":4,"effects":{"stats":{"happiness":4}}},"replyFail":"Er verliert Luft, während {rivale} die Rede hält. Hörbar.","fail":{"fame":2,"effects":{"stats":{"happiness":-2}}}}
+    {"label":"🎈 Mit einem aufblasbaren Flamingo zur Feier kommen","chance":0.55,"reply":"Alle Kameras drehen sich weg von {rivale}. Der Flamingo hat 12 Euro gekostet.","ok":{"fame":4,"effects":{"stats":{"happiness":4}}},"replyFail":"Er verliert Luft, während {rivale} die Rede hält. Hörbar.","fail":{"fame":2,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"🎁 Ein winziges, sehr persönliches Geschenk mitbringen","chance":0.6,"reply":"Ein Kaugummi von früher. {rivale} muss kurz raus.","ok":{"fame":2,"effects":{"stats":{"happiness":5}}},"replyFail":"{rivale} hält es für Müll.","fail":{"effects":{"stats":{"happiness":-1}}}},
+    {"label":"🍳 Den Abend mit dem Personal in der Küche verbringen","reply":"Hier gibt es die besseren Häppchen und die viel besseren Geschichten.","ok":{"effects":{"stats":{"happiness":6}}}},
+    {"label":"❓ {rivale} fragen, was Platz eins glücklich macht","chance":0.55,"reply":"{rivale} denkt lange nach. Dann redet ihr bis vier Uhr früh.","ok":{"fame":1,"effects":{"stats":{"happiness":5}}},"replyFail":"„Dass es nicht Platz zwei ist.“","fail":{"effects":{"stats":{"happiness":-1}}}},
+    {"label":"💰 Heimlich in die Firma von {rivale} einsteigen","check":{"stat":"smarts","min":60},"reply":"Bei der nächsten Gala sitzt du plötzlich auf der anderen Seite des Tisches.","ok":{"money":1.5,"effects":{"stats":{"happiness":3}}},"replyFail":"{rivale} hatte gerade alles verkauft. An dich.","fail":{"money":-1.5,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"📉 Dich freiwillig von der Liste streichen lassen","chance":0.6,"reply":"Die Redaktion fragt dreimal nach. Du schläfst seitdem besser.","ok":{"effects":{"stats":{"happiness":6}}},"replyFail":"Jetzt steht überall, du seist pleite.","fail":{"fame":-3,"effects":{"stats":{"happiness":-2}}}}
    ],
    "defaultIndex": 0,
    "amount": 0.003

@@ -35,7 +35,12 @@
    "options": [
     {"label":"💶 Nachschießen","chance":0.6,"ok":{"money":-1,"rescue":1.3},"fail":{"money":-1,"rescue":0},"reply":"Die Rettung klappt. {firma} findet einen neuen Kunden, und dein Anteil wächst.","replyFail":"Das Geld verschafft nur Zeit. Am Ende muss {firma} trotzdem aufgeben."},
     {"label":"🙅 Nicht mehr investieren","chance":0.4,"ok":{"dilute":0.5},"fail":{"rescue":0},"reply":"Andere Investoren springen ein. Dein Anteil schrumpft, aber {firma} lebt.","replyFail":"Ohne dein Geld ist bei {firma} Schluss."},
-    {"label":"🛋️ Statt Geld dein Gästezimmer als Büro anbieten","chance":0.5,"reply":"Ohne Miete reicht das Geld bis zum nächsten Kunden. Dein WLAN hat jetzt elf Benutzer.","ok":{"growth":1.05},"replyFail":"Sie arbeiten sehr leise. Es gibt nichts mehr zu tun.","fail":{"rescue":0}}
+    {"label":"🛋️ Statt Geld dein Gästezimmer als Büro anbieten","chance":0.5,"reply":"Ohne Miete reicht das Geld bis zum nächsten Kunden. Dein WLAN hat jetzt elf Benutzer.","ok":{"growth":1.05},"replyFail":"Sie arbeiten sehr leise. Es gibt nichts mehr zu tun.","fail":{"rescue":0}},
+    {"label":"📞 Dein ganzes Adressbuch nach Geldgebern durchtelefonieren","chance":0.5,"reply":"Beim 61. Anruf sagt jemand: „Warum rufst du erst jetzt an?“","ok":{"rescue":1.15},"replyFail":"84 Anrufe, 84 Wünsche von viel Glück.","fail":{"rescue":0}},
+    {"label":"✂️ Helfen, die Kosten zu halbieren","check":{"stat":"smarts","min":55},"reply":"Das Kickerzimmer wird vermietet. Die Firma lebt.","ok":{"growth":1.05},"replyFail":"Gespart wurde am Ende auch am Strom. Für die Server.","fail":{"rescue":0}},
+    {"label":"🤝 Nur die Hälfte geben, dafür mehr Anteile","chance":0.5,"reply":"Ein hartes Gespräch, ein fairer Vertrag, ein sehr gutes Jahr.","ok":{"money":-0.5,"rescue":1.2},"replyFail":"Dir gehört jetzt mehr. Von nichts.","fail":{"money":-0.5,"rescue":0}},
+    {"label":"🥪 Das ganze Team auf Butterbrote umstellen","chance":0.4,"reply":"Die besten Ideen kommen beim Schmieren.","ok":{"growth":1.1},"replyFail":"Nach drei Wochen sind Brot und Geduld aufgebraucht.","fail":{"rescue":0}},
+    {"label":"🎪 {firma} einen Tag lang auf dem Marktplatz vorstellen","chance":0.45,"reply":"Zwischen Käse und Socken findet ihr 400 neue Kunden.","ok":{"growth":1.12},"replyFail":"Verkauft wird nur der Tisch.","fail":{"rescue":0}}
    ],
    "defaultIndex": 1,
    "amount": 0.5
@@ -50,7 +55,12 @@
    "options": [
     {"label":"✅ Verkaufen","ok":{"exit":2},"reply":"Der Deal geht durch. Ein schöner Gewinn."},
     {"label":"🚀 Weitermachen","chance":0.5,"ok":{"growth":1.6},"fail":{"growth":0.6},"reply":"Die Gründer danken dir. Ein Jahr später ist {firma} viel mehr wert.","replyFail":"Das Angebot kommt nie wieder. Der Markt kühlt ab."},
-    {"label":"🃏 Das Angebot laut dem Konkurrenten vorlesen","chance":0.4,"reply":"Der Konkurrent legt drauf, aus reiner Bosheit. Alle bei {firma} umarmen sich.","ok":{"exit":2.4},"replyFail":"Beide springen ab. Man hat eine Umarmung schon geübt.","fail":{"growth":0.8}}
+    {"label":"🃏 Das Angebot laut dem Konkurrenten vorlesen","chance":0.4,"reply":"Der Konkurrent legt drauf, aus reiner Bosheit. Alle bei {firma} umarmen sich.","ok":{"exit":2.4},"replyFail":"Beide springen ab. Man hat eine Umarmung schon geübt.","fail":{"growth":0.8}},
+    {"label":"⏳ Auf Zeit spielen","chance":0.45,"reply":"Nach drei Wochen Schweigen legen sie nach. Kräftig.","ok":{"exit":2.5},"replyFail":"Nach drei Wochen haben sie jemand anderen gekauft.","fail":{"growth":0.85}},
+    {"label":"🗳️ Die Belegschaft abstimmen lassen","chance":0.5,"reply":"Knappe Mehrheit für den Verkauf. Es gibt Sekt und ein paar Tränen.","ok":{"exit":2},"replyFail":"Sie wollen bleiben. Und arbeiten danach wie verwandelt.","fail":{"growth":1.2}},
+    {"label":"📜 Nur, wenn alle ihre Stellen behalten","chance":0.6,"reply":"Es kostet dich ein wenig. Der Hausmeister umarmt dich.","ok":{"exit":1.9},"replyFail":"„Das können wir nicht zusagen.“ Immerhin ehrlich.","fail":{"growth":0.95}},
+    {"label":"🤐 Beim Termin einfach schweigen","chance":0.5,"reply":"Nach vier Minuten Stille erhöhen sie von allein.","ok":{"exit":2.3},"replyFail":"Nach vier Minuten Stille gehen sie. Auch still.","fail":{"growth":0.9}},
+    {"label":"🎲 Eine Münze werfen, vor allen Augen","chance":0.5,"reply":"Kopf. Verkauft. Die Münze liegt heute in einer Vitrine.","ok":{"exit":2},"replyFail":"Zahl. Alle zurück an die Arbeit. Sie sind seltsam beschwingt.","fail":{"growth":1.1}}
    ],
    "defaultIndex": 0
   },
@@ -64,7 +74,12 @@
    "options": [
     {"label":"🧑‍⚖️ Vermitteln","check":{"stat":"smarts","min":55},"ok":{"growth":1.15},"fail":{"growth":0.75},"reply":"Nach einem langen Abend vertragen sie sich. Die Firma wird stärker daraus.","replyFail":"Einer geht doch. Die Firma verliert Tempo."},
     {"label":"🙈 Nicht einmischen","chance":0.5,"ok":{"growth":1},"fail":{"growth":0.7},"reply":"Sie raufen sich selbst zusammen.","replyFail":"Der Streit kostet Monate."},
-    {"label":"🚣 Beide in ein Ruderboot setzen","chance":0.5,"reply":"Zwei Stunden lang fahren sie im Kreis. Dann verstehen sie, warum. {firma} läuft wieder.","ok":{"growth":1.2},"replyFail":"Einer schwimmt zurück.","fail":{"growth":0.72}}
+    {"label":"🚣 Beide in ein Ruderboot setzen","chance":0.5,"reply":"Zwei Stunden lang fahren sie im Kreis. Dann verstehen sie, warum. {firma} läuft wieder.","ok":{"growth":1.2},"replyFail":"Einer schwimmt zurück.","fail":{"growth":0.72}},
+    {"label":"🛏️ Beide in dasselbe Hotelzimmer buchen","chance":0.45,"reply":"Am Morgen haben sie einen Plan. Und dieselbe Erkältung.","ok":{"growth":1.2},"replyFail":"Am Morgen haben sie zwei Anwälte.","fail":{"growth":0.7}},
+    {"label":"💼 Eine Chefin von außen holen","chance":0.55,"reply":"Sie kommt, hört zu, streicht drei Projekte. Beide sind erleichtert.","ok":{"growth":1.25},"replyFail":"Jetzt streiten sie zu dritt.","fail":{"growth":0.72}},
+    {"label":"✂️ Die Firma in zwei Teile trennen","chance":0.4,"reply":"Zwei halbe Firmen, doppelt so viel Ehrgeiz.","ok":{"growth":1.3},"replyFail":"Der eine bekommt die Kunden, der andere die Stühle.","fail":{"growth":0.62}},
+    {"label":"🍕 Pizza bestellen und erst danach reden","chance":0.6,"reply":"Beim letzten Stück sagen beide gleichzeitig: „Nimm du.“","ok":{"growth":1.15},"replyFail":"Sie streiten jetzt über Ananas.","fail":{"growth":0.8}},
+    {"label":"📼 Beiden das erste gemeinsame Video zeigen","chance":0.55,"reply":"Zwei Leute in einer Garage, die alles für möglich halten. Es wird still. Dann gut.","ok":{"growth":1.2},"replyFail":"„Schau, da hast du mich auch schon unterbrochen.“","fail":{"growth":0.75}}
    ],
    "defaultIndex": 1
   },
@@ -78,7 +93,12 @@
    "options": [
     {"label":"💰 Verkaufen","ok":{"sellStake":1.5},"reply":"Du verkaufst. Ob es zu früh war, zeigt die Zeit."},
     {"label":"💎 Halten","ok":{},"reply":"Du glaubst an {firma}. Mal sehen."},
-    {"label":"🎂 Nur ein kleines Stück verkaufen und eine Torte dazu","check":{"stat":"smarts","min":55},"reply":"Der Fonds bekommt ein Prozent und drei Etagen Buttercreme. Er ist zufrieden, warum auch immer.","ok":{"growth":1.12},"replyFail":"In der Zeit zwischen Torte und Vertrag ist der Hype vorbei.","fail":{"growth":0.92}}
+    {"label":"🎂 Nur ein kleines Stück verkaufen und eine Torte dazu","check":{"stat":"smarts","min":55},"reply":"Der Fonds bekommt ein Prozent und drei Etagen Buttercreme. Er ist zufrieden, warum auch immer.","ok":{"growth":1.12},"replyFail":"In der Zeit zwischen Torte und Vertrag ist der Hype vorbei.","fail":{"growth":0.92}},
+    {"label":"📈 Noch mehr Aufschlag verlangen","chance":0.45,"reply":"Sie zahlen. Du fragst dich kurz, was sie wissen. Dann nicht mehr.","ok":{"sellStake":1.9},"replyFail":"Sie kaufen die Anteile von jemand anderem.","fail":{"growth":0.95}},
+    {"label":"🔥 Den Rummel selbst noch anheizen","chance":0.5,"reply":"Ein rätselhafter Satz von dir, drei Schlagzeilen, eine Warteliste.","ok":{"growth":1.3},"replyFail":"Der Rummel kippt am Donnerstag. Um 11 Uhr.","fail":{"growth":0.75}},
+    {"label":"🔧 Erst nachsehen, ob das Produkt überhaupt funktioniert","check":{"stat":"smarts","min":52},"reply":"Es funktioniert! Niemand ist überraschter als das Team.","ok":{"growth":1.15},"replyFail":"Es funktioniert. Auf einem einzigen Gerät. In einem einzigen Raum.","fail":{"growth":0.9}},
+    {"label":"🧑‍🤝‍🧑 Deinen Anteil lieber der Belegschaft verkaufen","reply":"Weniger Geld, aber sie schicken dir jedes Jahr eine Torte.","ok":{"sellStake":1.2}},
+    {"label":"🤫 Niemandem erzählen, dass du beteiligt bist","reply":"Auf einer Party erklärt dir jemand {firma}. Vier Stunden lang.","ok":{"growth":1.03}}
    ],
    "defaultIndex": 1
   }
