@@ -18,10 +18,10 @@
       {"label":"Schloss, Feuerwerk, zwei Pfauen","score":1,"cost":28000,"chance":0.7,"pass":3,"fail":-2,"reply":"Es sieht aus wie im Film. Die Pfauen haben Künstlernamen.","replyFail":"Die Pfauen sind in der Mauser und in schlechter Stimmung.","ctx":{"stil":3}},
       {"label":"Alles in Weiß, auch das Essen","cost":14000,"score":-1,"reply":"Es gibt Reis, Quark und Blumenkohl. Mutig.","ctx":{"stil":3}},
       {"label":"Gartenfest, jeder bringt einen Stuhl und einen Salat mit","chance":0.7,"pass":3,"fail":1,"reply":"63 Stühle, kein einziger passt zum anderen. {name} findet es schöner als jedes Schloss.","cost":900,"ctx":{"stil":2},"replyFail":"Es sind 63 Stühle und 61 Nudelsalate.","ctxFail":{"stil":1}},
-      {"label":"Im Zoo, zwischen den Pinguinen","cost":5000,"chance":0.65,"pass":3,"fail":0,"reply":"Alle sind passend angezogen. Auch die Pinguine. {ctx:{\"stil\":2}}","replyFail":"Ein Pinguin legt {name} einen Kieselstein vor die Füße. Es wird kurz ernst. {ctx:{\"stil\":2}}"},
-      {"label":"Mit Sponsoren. Auf der Torte ist noch Platz.","when":{"wesen":["gerissen","fies"]},"chance":0.5,"pass":2,"fail":-3,"reply":"„Diese Ehe wird präsentiert von Fliesen Hübner.“ Umsonst, immerhin. {ctx:{\"stil\":2}}","replyFail":"Der Reifenhändler besteht auf einer Rede. {ctx:{\"stil\":2}}"},
-      {"label":"Auf einem gemieteten Floß, mit Lampions","cost":4000,"chance":0.6,"pass":4,"fail":-1,"reply":"Der Fluss trägt euch genau in den Sonnenuntergang. {ctx:{\"stil\":2}}","replyFail":"Der Fluss trägt euch bis zur Schleuse. Sie ist zu. {ctx:{\"stil\":2}}"},
-      {"label":"Alles selbst machen. Auch den Strom.","cost":300,"check":{"stat":"fitness","min":45},"pass":3,"fail":-2,"reply":"Zwölf Gäste auf zwölf Fahrrädern. Wer tanzen will, muss treten. {ctx:{\"stil\":1}}","replyFail":"Beim Jawort geht das Licht aus. Onkel Rolf hat einen Krampf. {ctx:{\"stil\":1}}"}
+      {"label":"Im Zoo, zwischen den Pinguinen","cost":5000,"chance":0.65,"pass":3,"fail":0,"reply":"Alle sind passend angezogen. Auch die Pinguine.","ctx":{"stil":2},"replyFail":"Ein Pinguin legt {name} einen Kieselstein vor die Füße. Es wird kurz ernst.","ctxFail":{"stil":2}},
+      {"label":"Mit Sponsoren. Auf der Torte ist noch Platz.","when":{"wesen":["gerissen","fies"]},"chance":0.5,"pass":2,"fail":-3,"reply":"„Diese Ehe wird präsentiert von Fliesen Hübner.“ Umsonst, immerhin.","ctx":{"stil":2},"replyFail":"Der Reifenhändler besteht auf einer Rede.","ctxFail":{"stil":2}},
+      {"label":"Auf einem gemieteten Floß, mit Lampions","cost":4000,"chance":0.6,"pass":4,"fail":-1,"reply":"Der Fluss trägt euch genau in den Sonnenuntergang.","ctx":{"stil":2},"replyFail":"Der Fluss trägt euch bis zur Schleuse. Sie ist zu.","ctxFail":{"stil":2}},
+      {"label":"Alles selbst machen. Auch den Strom.","cost":300,"check":{"stat":"fitness","min":45},"pass":3,"fail":-2,"reply":"Zwölf Gäste auf zwölf Fahrrädern. Wer tanzen will, muss treten.","ctx":{"stil":1},"replyFail":"Beim Jawort geht das Licht aus. Onkel Rolf hat einen Krampf.","ctxFail":{"stil":1}}
      ]
     },
     {
@@ -34,10 +34,10 @@
       {"label":"{name} entscheidet","score":2,"reply":"{name} streicht mit rotem Stift und großer Freude.","ctx":{"gaeste":55}},
       {"label":"Auslosen, live im Internet","score":-1,"reply":"Ein Mann namens Detlef gewinnt vier Plätze. Niemand kennt Detlef.","ctx":{"gaeste":70}},
       {"label":"Jeder Gast muss dafür jemanden mitbringen, der tanzen kann","chance":0.6,"pass":3,"fail":0,"reply":"Die Tanzfläche ist voll, bevor die Musik läuft.","ctx":{"gaeste":95},"replyFail":"Alle bringen dieselbe Person mit. Sie heißt Enrico und ist sehr müde.","ctxFail":{"gaeste":60}},
-      {"label":"Nur Leute, die beim letzten Umzug geholfen haben","when":{"wesen":["herz","pedantisch"]},"score":3,"reply":"Neun Menschen. Neun sehr gute Menschen. {ctx:{\"gaeste\":9}}"},
-      {"label":"Alle einladen und das Datum „vergessen“","when":{"wesen":["fies","gerissen"]},"chance":0.5,"pass":2,"fail":-3,"reply":"Es kommen die, die nachfragen. Also die Richtigen. {ctx:{\"gaeste\":40}}","replyFail":"Sie kommen alle. Einen Tag zu früh. {ctx:{\"gaeste\":154}}"},
-      {"label":"Es entscheidet: {name} gegen deine Familie, im Armdrücken","chance":0.55,"pass":3,"fail":0,"reply":"88 Siege in Folge. Deine Familie ist verliebt. {ctx:{\"gaeste\":66}}","replyFail":"Eine deiner Cousinen ist Möbelpackerin. {ctx:{\"gaeste\":150}}"},
-      {"label":"Alle 140 einladen, aber in Schichten","cost":5000,"score":2,"reply":"Frühschicht, Spätschicht, Nachtschicht. Die Nachtschicht wird Legende. {ctx:{\"gaeste\":140}}"}
+      {"label":"Nur Leute, die beim letzten Umzug geholfen haben","when":{"wesen":["herz","pedantisch"]},"score":3,"reply":"Neun Menschen. Neun sehr gute Menschen.","ctx":{"gaeste":9}},
+      {"label":"Alle einladen und das Datum „vergessen“","when":{"wesen":["fies","gerissen"]},"chance":0.5,"pass":2,"fail":-3,"reply":"Es kommen die, die nachfragen. Also die Richtigen.","ctx":{"gaeste":40},"replyFail":"Sie kommen alle. Einen Tag zu früh.","ctxFail":{"gaeste":154}},
+      {"label":"Es entscheidet: {name} gegen deine Familie, im Armdrücken","chance":0.55,"pass":3,"fail":0,"reply":"88 Siege in Folge. Deine Familie ist verliebt.","ctx":{"gaeste":66},"replyFail":"Eine deiner Cousinen ist Möbelpackerin.","ctxFail":{"gaeste":150}},
+      {"label":"Alle 140 einladen, aber in Schichten","cost":5000,"score":2,"reply":"Frühschicht, Spätschicht, Nachtschicht. Die Nachtschicht wird Legende.","ctx":{"gaeste":140}}
      ]
     },
     {
@@ -50,10 +50,10 @@
       {"label":"Keine Stühle, dann streitet niemand","score":-1,"reply":"Oma sitzt auf dem Lautsprecher. Sie spürt den Bass.","ctx":{"gaeste":90}},
       {"label":"Nur eine Tante einladen","score":1,"reply":"Die andere kommt trotzdem. Als Kellnerin.","ctx":{"gaeste":45}},
       {"label":"Alle Tischkarten in einen Hut werfen","chance":0.55,"pass":3,"fail":0,"reply":"Die Tanten landen nebeneinander, finden es „Schicksal“ und weinen beim Nachtisch gemeinsam.","ctx":{"gaeste":75},"replyFail":"Der Hut landet neben dem Hut von Onkel Rolf. Er setzt den falschen auf.","ctxFail":{"gaeste":75}},
-      {"label":"Beide Tanten an den Kindertisch","chance":0.6,"pass":3,"fail":-1,"reply":"Um neun malen sie zusammen ein Pferd aus. {ctx:{\"gaeste\":70}}","replyFail":"Sie streiten um den roten Stift. {ctx:{\"gaeste\":70}}"},
-      {"label":"Einen riesigen Blumenstrauß zwischen sie stellen","chance":0.6,"pass":3,"fail":0,"reply":"Sie reden wieder. Durch die Blume. {ctx:{\"gaeste\":75}}","replyFail":"Um zehn ist der Strauß weg. Beide halten eine Vase. {ctx:{\"gaeste\":75}}"},
-      {"label":"Fragen, was 1998 eigentlich los war","when":{"wesen":["herz","schlau","spirituell"]},"chance":0.5,"pass":5,"fail":-1,"reply":"Es ging um einen geliehenen Topf. Keine von beiden hat ihn. Umarmung. {ctx:{\"gaeste\":80}}","replyFail":"Jetzt erinnern sich alle wieder daran. ALLE. {ctx:{\"gaeste\":80}}"},
-      {"label":"Den Radiergummi verschwinden lassen","when":{"wesen":["pedantisch","fies"]},"score":1,"reply":"„Es steht so da“, sagst du ab jetzt bei jeder Beschwerde. {ctx:{\"gaeste\":72}}"}
+      {"label":"Beide Tanten an den Kindertisch","chance":0.6,"pass":3,"fail":-1,"reply":"Um neun malen sie zusammen ein Pferd aus.","ctx":{"gaeste":70},"replyFail":"Sie streiten um den roten Stift.","ctxFail":{"gaeste":70}},
+      {"label":"Einen riesigen Blumenstrauß zwischen sie stellen","chance":0.6,"pass":3,"fail":0,"reply":"Sie reden wieder. Durch die Blume.","ctx":{"gaeste":75},"replyFail":"Um zehn ist der Strauß weg. Beide halten eine Vase.","ctxFail":{"gaeste":75}},
+      {"label":"Fragen, was 1998 eigentlich los war","when":{"wesen":["herz","schlau","spirituell"]},"chance":0.5,"pass":5,"fail":-1,"reply":"Es ging um einen geliehenen Topf. Keine von beiden hat ihn. Umarmung.","ctx":{"gaeste":80},"replyFail":"Jetzt erinnern sich alle wieder daran. ALLE.","ctxFail":{"gaeste":80}},
+      {"label":"Den Radiergummi verschwinden lassen","when":{"wesen":["pedantisch","fies"]},"score":1,"reply":"„Es steht so da“, sagst du ab jetzt bei jeder Beschwerde.","ctx":{"gaeste":72}}
      ]
     },
     {
@@ -66,10 +66,10 @@
       {"label":"„Wir sind doch alle erwachsen“","score":-1,"chance":0.45,"pass":4,"fail":-2,"reply":"{gegner} schenkt euch einen Toaster und benimmt sich tadellos.","replyFail":"{gegner} kommt in Weiß.","ctx":{"gaeste":60},"ctxFail":{"gaeste":60}},
       {"label":"Die Liste aufessen","score":0,"reply":"Problem gelöst. Allerdings standen da auch alle anderen drauf.","ctx":{"gaeste":20}},
       {"label":"„Als abschreckendes Beispiel“","chance":0.55,"pass":3,"fail":-1,"reply":"{name} lacht und schreibt daneben: „Tisch 9, beim Lautsprecher“.","ctx":{"gaeste":55},"replyFail":"„Für wen?“","ctxFail":{"gaeste":55}},
-      {"label":"„Das ist kein Ausrufezeichen. Das ist eine Kerze.“","when":{"wesen":["chaotisch","gerissen"]},"chance":0.4,"pass":3,"fail":-2,"reply":"{name} muss lachen. Thema erledigt. {ctx:{\"gaeste\":50}}","replyFail":"„Und das Herz daneben?“ {ctx:{\"gaeste\":50}}"},
-      {"label":"„Damit ALLE sehen, wie gut es mir geht.“","when":{"wesen":["fies","dramatisch"]},"score":2,"reply":"{name} denkt nach. „Dann brauche ich ein besseres Outfit.“ {ctx:{\"gaeste\":55}}"},
-      {"label":"Den Stift hinhalten: „Entscheide du.“","when":{"wesen":["herz","schlau"]},"score":3,"reply":"{name} streicht das Ausrufezeichen. Sonst nichts. {ctx:{\"gaeste\":50}}"},
-      {"label":"„{gegner} macht die Musik. Zum halben Preis.“","chance":0.5,"pass":3,"fail":-2,"reply":"Der Rabatt überzeugt. {ctx:{\"gaeste\":60}}","replyFail":"Das erste Lied heißt „Du wirst schon sehen“. {ctx:{\"gaeste\":60}}"}
+      {"label":"„Das ist kein Ausrufezeichen. Das ist eine Kerze.“","when":{"wesen":["chaotisch","gerissen"]},"chance":0.4,"pass":3,"fail":-2,"reply":"{name} muss lachen. Thema erledigt.","ctx":{"gaeste":50},"replyFail":"„Und das Herz daneben?“","ctxFail":{"gaeste":50}},
+      {"label":"„Damit ALLE sehen, wie gut es mir geht.“","when":{"wesen":["fies","dramatisch"]},"score":2,"reply":"{name} denkt nach. „Dann brauche ich ein besseres Outfit.“","ctx":{"gaeste":55}},
+      {"label":"Den Stift hinhalten: „Entscheide du.“","when":{"wesen":["herz","schlau"]},"score":3,"reply":"{name} streicht das Ausrufezeichen. Sonst nichts.","ctx":{"gaeste":50}},
+      {"label":"„{gegner} macht die Musik. Zum halben Preis.“","chance":0.5,"pass":3,"fail":-2,"reply":"Der Rabatt überzeugt.","ctx":{"gaeste":60},"replyFail":"Das erste Lied heißt „Du wirst schon sehen“.","ctxFail":{"gaeste":60}}
      ]
     },
     {
@@ -82,8 +82,8 @@
       {"label":"Rappen","score":0,"chance":0.45,"pass":4,"fail":-3,"reply":"Vier saubere Strophen. Der Pfarrer macht die Beats.","replyFail":"Dir fällt kein Reim auf den Nachnamen ein. Lange nicht."},
       {"label":"„Ja, ich will. Meistens.“","score":1,"reply":"{name} antwortet: „Ich auch. Außer montags.“"},
       {"label":"Den ersten Satz sagen, den {name} je zu dir gesagt hat","score":4,"reply":"„Ist hier noch frei?“ {name} lacht und weint gleichzeitig. Die dritte Reihe auch.","stats":{"happiness":2}},
-      {"label":"Weinen, bis {name} auch weint","score":3,"reply":"Kein einziges Wort. Es war trotzdem alles drin. {stats:{\"happiness\":2}}"},
-      {"label":"Die drei vorbereiteten Seiten fallen lassen","when":{"wesen":["romantisch","charmant"]},"score":4,"reply":"„Ich brauche sie nicht. Ich brauche nur dich.“ Hinten schluchzt ein Kellner. {stats:{\"happiness\":2}}"},
+      {"label":"Weinen, bis {name} auch weint","score":3,"reply":"Kein einziges Wort. Es war trotzdem alles drin.","stats":{"happiness":2}},
+      {"label":"Die drei vorbereiteten Seiten fallen lassen","when":{"wesen":["romantisch","charmant"]},"score":4,"reply":"„Ich brauche sie nicht. Ich brauche nur dich.“ Hinten schluchzt ein Kellner.","stats":{"happiness":2}},
       {"label":"Eine Liste mit Vor- und Nachteilen vorlesen","when":{"wesen":["pedantisch","schlau"]},"chance":0.55,"pass":4,"fail":-2,"reply":"Nachteile: „schnarcht“. Vorteile: vier Seiten.","replyFail":"Du fängst mit den Nachteilen an. Du kommst nicht bis zu den Vorteilen."},
       {"label":"Schwören, ab jetzt die Spülmaschine richtig einzuräumen","score":3,"reply":"{name} schnappt nach Luft. DAS hatte niemand erwartet."}
      ]
@@ -145,7 +145,7 @@
       {"label":"Den Wetterdienst anrufen und dich beschweren","score":-2,"reply":"Du bist Platz 14 in der Warteschleife. Die Musik ist besser als eure."},
       {"label":"Die Torte auf einem Tablett zu Wasser lassen","chance":0.6,"pass":3,"fail":0,"reply":"Sie treibt von Tisch zu Tisch. Jeder nimmt sich im Vorbeischwimmen ein Stück.","replyFail":"Sie verlässt das Zelt Richtung Bach. Man winkt ihr nach."},
       {"label":"Das Zelt zum Freibad erklären","when":{"wesen":["chaotisch","gluecklich"]},"score":3,"reply":"Onkel Rolf ist Bademeister. Er hat eine Trillerpfeife dabei. Warum?"},
-      {"label":"Mit {name} unter einen Tisch kriechen","when":{"wesen":["romantisch","herz"]},"score":4,"reply":"Zwei Gläser, eine Kerze, Regen auf dem Holz. Der beste Teil des Tages. {stats:{\"happiness\":2}}"},
+      {"label":"Mit {name} unter einen Tisch kriechen","when":{"wesen":["romantisch","herz"]},"score":4,"reply":"Zwei Gläser, eine Kerze, Regen auf dem Holz. Der beste Teil des Tages.","stats":{"happiness":2}},
       {"label":"Regenschirme verkaufen","when":{"wesen":"gerissen"},"chance":0.5,"pass":2,"fail":-2,"reply":"Das Geschäft läuft. Es läuft wie das Wasser.","replyFail":"Auf deiner eigenen Hochzeit. An deine eigenen Gäste."},
       {"label":"„Das Motto ist Atlantis!“","check":{"stat":"happiness","min":50},"pass":3,"fail":-1,"reply":"Der DJ spielt sofort etwas mit Walen.","replyFail":"Ein Stuhl treibt vorbei. Darauf sitzt jemand."}
      ]
@@ -269,7 +269,7 @@
       {"label":"Eine zwanzigste Strophe dichten","check":{"stat":"smarts","min":45},"pass":4,"fail":0,"reply":"Du reimst „Schwiegermama“ auf „wunderbar“. Es stimmt fast, und sie weint ganz.","replyFail":"Dir fällt kein Reim ein. Die Familie wartet. Sie summt."},
       {"label":"Mit {name} dazu tanzen. Alle 19.","check":{"stat":"fitness","min":45},"pass":4,"fail":1,"reply":"Bei Strophe elf führt {name}. Bei Strophe siebzehn führt niemand mehr.","replyFail":"Ab Strophe neun lehnt ihr nur noch aneinander. Auch schön."},
       {"label":"Den Refrain jedes Mal anders singen","when":{"wesen":["chaotisch","fies"]},"chance":0.5,"pass":3,"fail":-2,"reply":"Deine Familie macht mit. Das Lied heißt jetzt „Wurst“.","replyFail":"Sie haben sechs Monate lang geprobt. Sie schauen."},
-      {"label":"Zuhören und dir jeden Reim merken","when":{"wesen":["herz","romantisch"]},"score":4,"reply":"„Glück“ auf „zurück“. Den Zettel hebst du dein Leben lang auf. {stats:{\"happiness\":2}}"},
+      {"label":"Zuhören und dir jeden Reim merken","when":{"wesen":["herz","romantisch"]},"score":4,"reply":"„Glück“ auf „zurück“. Den Zettel hebst du dein Leben lang auf.","stats":{"happiness":2}},
       {"label":"Bei Strophe zwölf „Bravo!“ rufen und aufstehen","when":{"wesen":"gerissen"},"chance":0.4,"pass":3,"fail":-2,"reply":"Der Trick klappt. Alle setzen sich und sind stolz.","replyFail":"„Setz dich. Jetzt kommt der gute Teil.“"}
      ]
     },
@@ -299,10 +299,10 @@
       {"label":"Kalte Pizza im Bett","score":3,"reply":"Romantischer wird es nicht mehr. Ihr schlaft mit Salami im Haar ein."},
       {"label":"Schon beim Schuheausziehen einschlafen","score":-1,"reply":"{name} macht ein Foto. Es wird das Hochzeitsbild im Flur."},
       {"label":"Dem Personal ein Schild raushängen: „Ab jetzt offiziell“","chance":0.7,"pass":4,"fail":1,"reply":"Um elf steht Frühstück vor der Tür, mit Sekt und einem sehr respektvollen Klopfen.","stats":{"happiness":3},"replyFail":"Das Schild hängt außen am Nachbarzimmer. Dort liegt Tante Hilde."},
-      {"label":"Die 48 Knöpfe öffnen und dabei mitzählen","when":{"wesen":["romantisch","pedantisch"]},"chance":0.7,"pass":4,"fail":1,"reply":"Ab Knopf 31 zählt niemand mehr mit. {stats:{\"happiness\":3}}","replyFail":"Knopf zwölf klemmt. Ihr lacht, bis es hell wird. {stats:{\"happiness\":2}}"},
-      {"label":"„Verzeihung, sind Sie noch zu haben?“","when":{"wesen":["charmant","chaotisch"]},"score":3,"reply":"„Seit heute nicht mehr“, sagt {name} und zieht dich am Kragen herein. {stats:{\"happiness\":3}}"},
-      {"label":"Den zweiten Bettpfosten auch noch schaffen","when":{"wesen":["waghalsig","hitzig"]},"check":{"stat":"fitness","min":50},"pass":4,"fail":0,"reply":"Um fünf liegt die Matratze auf dem Boden. Ihr auch. Sehr zufrieden. {stats:{\"happiness\":3}}","replyFail":"Um fünf klopft der Nachtportier. Mit einem Werkzeugkasten."},
-      {"label":"Vier müde Füße in eine Badewanne","score":3,"reply":"Warmes Wasser, kalter Sekt, acht Blasen. Das ist sie also, die Ehe. {stats:{\"happiness\":2}}"}
+      {"label":"Die 48 Knöpfe öffnen und dabei mitzählen","when":{"wesen":["romantisch","pedantisch"]},"chance":0.7,"pass":4,"fail":1,"reply":"Ab Knopf 31 zählt niemand mehr mit.","stats":{"happiness":3},"replyFail":"Knopf zwölf klemmt. Ihr lacht, bis es hell wird.","statsFail":{"happiness":2}},
+      {"label":"„Verzeihung, sind Sie noch zu haben?“","when":{"wesen":["charmant","chaotisch"]},"score":3,"reply":"„Seit heute nicht mehr“, sagt {name} und zieht dich am Kragen herein.","stats":{"happiness":3}},
+      {"label":"Den zweiten Bettpfosten auch noch schaffen","when":{"wesen":["waghalsig","hitzig"]},"check":{"stat":"fitness","min":50},"pass":4,"fail":0,"reply":"Um fünf liegt die Matratze auf dem Boden. Ihr auch. Sehr zufrieden.","stats":{"happiness":3},"replyFail":"Um fünf klopft der Nachtportier. Mit einem Werkzeugkasten."},
+      {"label":"Vier müde Füße in eine Badewanne","score":3,"reply":"Warmes Wasser, kalter Sekt, acht Blasen. Das ist sie also, die Ehe.","stats":{"happiness":2}}
      ]
     },
     {

@@ -446,12 +446,19 @@ export function openScene(state: GameState, content: LifeContent, rng: Rng, kind
   return sc;
 }
 
+/** Antworten, die den Verlauf ändern (Schluss machen, gestehen, verraten, Vergleich): Von jeder Richtung steht immer eine da. */
+function turnOf(c: SceneChoiceDef): string | undefined {
+  if (c.end) return 'ende';
+  const key = ['deal', 'confess', 'snitch', 'noWinNoFee'].find((k) => c.ctx?.[k] !== undefined);
+  return key && `${key}${c.ctx![key]}`;
+}
+
 /** Zieht die sichtbaren Antworten für die Frage, die jetzt dran ist (erst dann stehen alle Bedingungen fest). */
 function drawAnswers(state: GameState, content: LifeContent, sc: SceneState) {
   const step = sc.result ? undefined : stepOf(content, sc);
   if (!step || step.choices.length <= SHOWN) return;
   const open = step.choices.map((c, i) => ({ c, i })).filter(({ c }) => meets(state, content, sc, c.when) && affordable(state, c));
-  (sc.picks ??= {})[step.id] = pickPool(state, `s:${sc.kind}/${step.id}`, open.map(({ c, i }) => ({ i, zweig: c.end ? 'ende' : undefined, besonders: !!c.when })));
+  (sc.picks ??= {})[step.id] = pickPool(state, `s:${sc.kind}/${step.id}`, open.map(({ c, i }) => ({ i, zweig: turnOf(c), besonders: !!c.when })));
 }
 
 function stepOf(content: LifeContent, sc: SceneState): SceneStepDef | undefined {

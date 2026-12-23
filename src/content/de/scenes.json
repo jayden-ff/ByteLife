@@ -463,10 +463,10 @@
       {"label":"„Zwei Millionen und ein Pony.“","chance":0.25,"pass":2,"fail":-3,"reply":"{sprecher} lacht. „Das Pony ist drin.“","replyFail":"{sprecher} lacht nicht."},
       {"label":"Mit Marktdaten argumentieren","check":{"stat":"smarts","min":60},"pass":2,"fail":0,"reply":"„Gut recherchiert.“ (Gehalt +5 %)","replyFail":"Deine Zahlen sind von 2015.","ctx":{"salary":0.05}},
       {"label":"„Schreiben Sie eine Zahl auf, ich auch. Dann drehen wir um.“","check":{"stat":"smarts","min":55},"pass":2,"fail":-1,"reply":"Eure Zettel sind fast gleich. Beide tun überrascht.","ctx":{"salary":0.03},"replyFail":"Du hast das Komma falsch gesetzt. Zu deinen Ungunsten."},
-      {"label":"„So viel, dass wir nie wieder darüber reden müssen.“","chance":0.5,"pass":2,"fail":-1,"reply":"{sprecher} schreibt eine Zahl auf. Sie ist nicht schlecht. {ctx:{\"salary\":0.02}}","replyFail":"{sprecher} schreibt eine Zahl auf. Ihr müsst doch noch einmal darüber reden. {ctx:{\"salary\":-0.01}}"},
-      {"label":"Schweigen und freundlich schauen","when":{"wesen":["gerissen","fies"]},"check":{"stat":"smarts","min":50},"pass":2,"fail":-1,"reply":"{sprecher} nennt eine Zahl. Dann, weil du weiter schaust, eine höhere. {ctx:{\"salary\":0.04}}","replyFail":"{sprecher} schaut freundlich zurück. Ihr seid beide sehr gut darin. {ctx:{\"salary\":0}}"},
+      {"label":"„So viel, dass wir nie wieder darüber reden müssen.“","chance":0.5,"pass":2,"fail":-1,"reply":"{sprecher} schreibt eine Zahl auf. Sie ist nicht schlecht.","ctx":{"salary":0.02},"replyFail":"{sprecher} schreibt eine Zahl auf. Ihr müsst doch noch einmal darüber reden.","ctxFail":{"salary":-0.01}},
+      {"label":"Schweigen und freundlich schauen","when":{"wesen":["gerissen","fies"]},"check":{"stat":"smarts","min":50},"pass":2,"fail":-1,"reply":"{sprecher} nennt eine Zahl. Dann, weil du weiter schaust, eine höhere.","ctx":{"salary":0.04},"replyFail":"{sprecher} schaut freundlich zurück. Ihr seid beide sehr gut darin.","ctxFail":{"salary":0}},
       {"label":"„Fangen wir mit dem Urlaub an.“","score":1,"reply":"Du hast zwei Tage mehr, bevor das Wort Geld überhaupt fällt."},
-      {"label":"Die Zahl so leise sagen, dass niemand sie versteht","score":-1,"reply":"„Wie bitte?“ Beim dritten Mal sagst du einfach eine kleinere. {ctx:{\"salary\":-0.02}}"}
+      {"label":"Die Zahl so leise sagen, dass niemand sie versteht","score":-1,"reply":"„Wie bitte?“ Beim dritten Mal sagst du einfach eine kleinere.","ctx":{"salary":-0.02}}
      ]
     },
     {
@@ -665,10 +665,10 @@
       {"label":"Freundlich auf dem Gehalt bestehen","check":{"stat":"smarts","min":50},"pass":1,"fail":-2,"reply":"„Na gut. Wir bleiben beim Angebot.“ (Gehalt +5 %)","replyFail":"„Hm. Dann müssen wir intern nochmal sprechen.“","ctx":{"salary":0.05}},
       {"label":"„Wie oft wird der Kicker benutzt?“","reply":"„Nie. Alle haben zu viel zu tun.“ Aha."},
       {"label":"„Dann nehme ich die Differenz in Bananen.“","check":{"stat":"happiness","min":50},"pass":2,"fail":-1,"reply":"{sprecher} rechnet es aus. Es sind sehr viele Bananen. Man legt lieber etwas drauf.","ctx":{"salary":0.02},"replyFail":"„Äpfel“, sagt {sprecher}. „Es sind immer nur Äpfel.“"},
-      {"label":"„Wie viel Obst ist das in Kilo? Pro Jahr?“","when":{"wesen":["pedantisch","schlau"]},"score":2,"reply":"Nach der Rechnung legen sie freiwillig etwas drauf. {ctx:{\"salary\":0.02}}"},
-      {"label":"„Ich bin sehr gut am Kicker. Das kostet extra.“","when":{"wesen":["waghalsig","gerissen"]},"chance":0.5,"pass":2,"fail":-1,"reply":"Fünf Minuten später steht es 10:3, und dein Gehalt steht etwas höher. {ctx:{\"salary\":0.04}}","replyFail":"3:10. Danach sagst du zu allem Ja. {ctx:{\"salary\":-0.04}}"},
+      {"label":"„Wie viel Obst ist das in Kilo? Pro Jahr?“","when":{"wesen":["pedantisch","schlau"]},"score":2,"reply":"Nach der Rechnung legen sie freiwillig etwas drauf.","ctx":{"salary":0.02}},
+      {"label":"„Ich bin sehr gut am Kicker. Das kostet extra.“","when":{"wesen":["waghalsig","gerissen"]},"chance":0.5,"pass":2,"fail":-1,"reply":"Fünf Minuten später steht es 10:3, und dein Gehalt steht etwas höher.","ctx":{"salary":0.04},"replyFail":"3:10. Danach sagst du zu allem Ja.","ctxFail":{"salary":-0.04}},
       {"label":"„Dann hätte ich gern jeden zweiten Freitag frei.“","chance":0.5,"pass":2,"fail":0,"reply":"„Abgemacht.“ Das ist mehr wert als jede Banane.","replyFail":"„Freitags ist Obsttag. Da brauchen wir alle.“"},
-      {"label":"Wortlos in einen Apfel beißen","check":{"stat":"happiness","min":50},"pass":2,"fail":-1,"reply":"Knack. {sprecher} hält die Stille nicht aus und legt etwas drauf. {ctx:{\"salary\":0.03}}","replyFail":"Er ist aus Wachs. {ctx:{\"salary\":-0.02}}"}
+      {"label":"Wortlos in einen Apfel beißen","check":{"stat":"happiness","min":50},"pass":2,"fail":-1,"reply":"Knack. {sprecher} hält die Stille nicht aus und legt etwas drauf.","ctx":{"salary":0.03},"replyFail":"Er ist aus Wachs.","ctxFail":{"salary":-0.02}}
      ]
     },
     {
@@ -941,9 +941,9 @@
       {"label":"„Ich kann morgen anfangen.“","score":0,"reply":"„Haben Sie eine Kündigungsfrist?“ – „Ähm.“"},
       {"label":"Charmant zurückfragen, was die Stelle wert ist","check":{"stat":"looks","min":45},"pass":2,"fail":-1,"reply":"{sprecher} lächelt und nennt zuerst eine Zahl. Genau so geht das.","ctx":{"salary":0.02},"replyFail":"„Ich habe zuerst gefragt.“"},
       {"label":"„Zwei gute Fragen. Welche zuerst?“","score":1,"reply":"„Die zweite.“ War ja klar."},
-      {"label":"Nur die erste beantworten und weiterlächeln","when":{"wesen":["gerissen","charmant"]},"chance":0.55,"pass":2,"fail":-1,"reply":"{sprecher} vergisst die zweite. Dein Vorteil. {ctx:{\"salary\":0.03}}","replyFail":"{sprecher} lächelt mit. Und wartet. {ctx:{\"salary\":0}}"},
+      {"label":"Nur die erste beantworten und weiterlächeln","when":{"wesen":["gerissen","charmant"]},"chance":0.55,"pass":2,"fail":-1,"reply":"{sprecher} vergisst die zweite. Dein Vorteil.","ctx":{"salary":0.03},"replyFail":"{sprecher} lächelt mit. Und wartet.","ctxFail":{"salary":0}},
       {"label":"„Meine Frist ist kurz. Mein Abschiedskuchen ist groß.“","score":2,"reply":"{sprecher} fragt, ob man dazu kommen darf."},
-      {"label":"Eine sauber gelochte Lohnabrechnung vorlegen","when":{"wesen":"pedantisch"},"score":2,"reply":"„Das hat noch nie jemand gemacht.“ Dafür gibt es einen kleinen Aufschlag. {ctx:{\"salary\":0.02}}"}
+      {"label":"Eine sauber gelochte Lohnabrechnung vorlegen","when":{"wesen":"pedantisch"},"score":2,"reply":"„Das hat noch nie jemand gemacht.“ Dafür gibt es einen kleinen Aufschlag.","ctx":{"salary":0.02}}
      ]
     },
     {
@@ -1429,7 +1429,7 @@
       {"label":"„Ich würde mir das gern einen Tag überlegen.“","score":1,"reply":"Professionell. Die Chance sinkt kaum."},
       {"label":"„Das hängt vom Gehalt ab.“","check":{"stat":"smarts","min":55},"pass":1,"fail":-1,"reply":"{sprecher} legt eine Zahl auf den Tisch. Sie ist besser als gedacht. (Gehalt +3 %)","replyFail":"„Dann reden wir nochmal.“ Kühl.","ctx":{"salary":0.03},"ctxFail":{"salary":0}},
       {"label":"„Nur mit Trommelwirbel.“","check":{"stat":"happiness","min":50},"pass":2,"fail":0,"reply":"{sprecher} trommelt mit zwei Kulis. „Und?“ – „Ja.“","replyFail":"Der Wirbel dauert länger als geplant. Danach ist die Luft raus."},
-      {"label":"„Sagen SIE denn sofort zu, wenn ich etwas brauche?“","when":{"wesen":["schlau","gerissen"]},"check":{"stat":"smarts","min":50},"pass":2,"fail":-1,"reply":"„Äh, ja.“ Damit gehört dir ein Parkplatz. {ctx:{\"salary\":0.02}}","replyFail":"„Nein.“ {ctx:{\"salary\":0}}"},
+      {"label":"„Sagen SIE denn sofort zu, wenn ich etwas brauche?“","when":{"wesen":["schlau","gerissen"]},"check":{"stat":"smarts","min":50},"pass":2,"fail":-1,"reply":"„Äh, ja.“ Damit gehört dir ein Parkplatz.","ctx":{"salary":0.02},"replyFail":"„Nein.“","ctxFail":{"salary":0}},
       {"label":"„Zeigen Sie das Angebot. Dann zeige ich die Freude.“","score":2,"reply":"{sprecher} grinst und dreht das Blatt um."},
       {"label":"Schon einmal deine Tasse auf den Tisch stellen","when":{"wesen":["waghalsig","charmant"]},"chance":0.5,"pass":3,"fail":-1,"reply":"Sie bleibt stehen. Du wohl auch.","replyFail":"„Da steht schon eine“, sagt {sprecher}."},
       {"label":"Vor Freude kurz aufstehen und dich wieder setzen","check":{"stat":"happiness","min":45},"pass":2,"fail":0,"reply":"{sprecher} muss grinsen.","replyFail":"Der Stuhl hatte Rollen."}
@@ -1446,10 +1446,10 @@
       {"label":"Bescheiden bleiben","score":2,"reply":"„Sehr gern.“ (Gehalt −4 %)","ctx":{"salary":-0.04}},
       {"label":"„Überraschen Sie mich.“","score":0,"reply":"{sprecher} überrascht dich. Nicht positiv. (Gehalt −3 %)","ctx":{"salary":-0.03}},
       {"label":"„Eine Zahl, bei der wir beide kurz schlucken.“","check":{"stat":"smarts","min":50},"pass":2,"fail":-1,"reply":"Ihr schluckt gleichzeitig. Es passt.","ctx":{"salary":0.02},"replyFail":"Nur du schluckst.","ctxFail":{"salary":-0.02}},
-      {"label":"„Was die Person vor mir bekam. Plus Blumen.“","when":{"wesen":["gerissen","charmant"]},"chance":0.5,"pass":2,"fail":-1,"reply":"{sprecher} verplappert sich. Jetzt kennst du die Zahl. {ctx:{\"salary\":0.03}}","replyFail":"Die Person vor dir war im Praktikum. {ctx:{\"salary\":-0.03}}"},
-      {"label":"„Was zahlen Sie Leuten, die Sie behalten wollen?“","when":{"wesen":"schlau"},"check":{"stat":"smarts","min":55},"pass":2,"fail":-1,"reply":"{sprecher} überlegt und schreibt dann doch die größere Zahl auf. {ctx:{\"salary\":0.04}}","replyFail":"„In Kuchen.“ {ctx:{\"salary\":0}}"},
-      {"label":"Eine Zahl nennen und dabei husten","chance":0.4,"pass":1,"fail":-1,"reply":"{sprecher} versteht eine höhere. Du korrigierst das nicht. {ctx:{\"salary\":0.04}}","replyFail":"{sprecher} versteht eine niedrigere. Du korrigierst das zu spät. {ctx:{\"salary\":-0.03}}"},
-      {"label":"„Genug für die Miete und einmal im Monat richtig gutes Essen.“","score":2,"reply":"„Welches Restaurant?“ Ihr redet noch eine halbe Stunde. {ctx:{\"salary\":-0.01}}"}
+      {"label":"„Was die Person vor mir bekam. Plus Blumen.“","when":{"wesen":["gerissen","charmant"]},"chance":0.5,"pass":2,"fail":-1,"reply":"{sprecher} verplappert sich. Jetzt kennst du die Zahl.","ctx":{"salary":0.03},"replyFail":"Die Person vor dir war im Praktikum.","ctxFail":{"salary":-0.03}},
+      {"label":"„Was zahlen Sie Leuten, die Sie behalten wollen?“","when":{"wesen":"schlau"},"check":{"stat":"smarts","min":55},"pass":2,"fail":-1,"reply":"{sprecher} überlegt und schreibt dann doch die größere Zahl auf.","ctx":{"salary":0.04},"replyFail":"„In Kuchen.“","ctxFail":{"salary":0}},
+      {"label":"Eine Zahl nennen und dabei husten","chance":0.4,"pass":1,"fail":-1,"reply":"{sprecher} versteht eine höhere. Du korrigierst das nicht.","ctx":{"salary":0.04},"replyFail":"{sprecher} versteht eine niedrigere. Du korrigierst das zu spät.","ctxFail":{"salary":-0.03}},
+      {"label":"„Genug für die Miete und einmal im Monat richtig gutes Essen.“","score":2,"reply":"„Welches Restaurant?“ Ihr redet noch eine halbe Stunde.","ctx":{"salary":-0.01}}
      ]
     }
    ]
@@ -2488,10 +2488,10 @@
       {"label":"Statt Geld lieber mehr Urlaub","score":2,"reply":"„Das geht.“ Freizeit ist auch was wert.","ctx":{"pct":-3,"bonus":0.2},"stats":{"happiness":3}},
       {"label":"Ablehnen und gehen","score":-2,"reply":"Du stehst auf. Das Gespräch ist beendet.","end":true},
       {"label":"„Zwei Prozent wovon? Von allem?“","chance":0.4,"pass":3,"fail":-1,"reply":"{sprecher} lacht so, dass aus Versehen eine Drei daraus wird.","ctx":{"pct":1},"replyFail":"„Vom Kaffeebudget.“","ctxFail":{"pct":-1}},
-      {"label":"„Und wenn Sie dabei lächeln?“","when":{"wesen":["charmant","waghalsig"]},"check":{"stat":"looks","min":45},"pass":2,"fail":-1,"reply":"{sprecher} lächelt. Drei. {ctx:{\"pct\":1}}","replyFail":"{sprecher} lächelt nicht. {ctx:{\"pct\":0}}"},
-      {"label":"„Zwei jetzt und zwei im Sommer.“","when":{"wesen":["schlau","gerissen"]},"chance":0.6,"pass":3,"fail":0,"reply":"Es klingt nach weniger. Es ist mehr. {sprecher} merkt es im Sommer. {ctx:{\"pct\":1}}","replyFail":"„Zwei. Und im Sommer reden wir weiter.“ {ctx:{\"bonus\":0.1}}"},
-      {"label":"7353 in den Taschenrechner tippen und ihn umdrehen","when":{"wesen":["chaotisch","gluecklich"]},"chance":0.5,"pass":2,"fail":-1,"reply":"„ESEL“, liest {sprecher}. Ihr lacht beide, und es wird doch noch etwas mehr. {ctx:{\"pct\":1}}","replyFail":"„Soll ich das sein?“ {ctx:{\"pct\":0}}"},
-      {"label":"„Dann die 2 % und den Parkplatz am Eingang.“","score":2,"reply":"Der Parkplatz ist mehr wert, als irgendjemand ahnt. {ctx:{\"pct\":-2,\"bonus\":0.25} stats:{\"happiness\":2}}"}
+      {"label":"„Und wenn Sie dabei lächeln?“","when":{"wesen":["charmant","waghalsig"]},"check":{"stat":"looks","min":45},"pass":2,"fail":-1,"reply":"{sprecher} lächelt. Drei.","ctx":{"pct":1},"replyFail":"{sprecher} lächelt nicht.","ctxFail":{"pct":0}},
+      {"label":"„Zwei jetzt und zwei im Sommer.“","when":{"wesen":["schlau","gerissen"]},"chance":0.6,"pass":3,"fail":0,"reply":"Es klingt nach weniger. Es ist mehr. {sprecher} merkt es im Sommer.","ctx":{"pct":1},"replyFail":"„Zwei. Und im Sommer reden wir weiter.“","ctxFail":{"bonus":0.1}},
+      {"label":"7353 in den Taschenrechner tippen und ihn umdrehen","when":{"wesen":["chaotisch","gluecklich"]},"chance":0.5,"pass":2,"fail":-1,"reply":"„ESEL“, liest {sprecher}. Ihr lacht beide, und es wird doch noch etwas mehr.","ctx":{"pct":1},"replyFail":"„Soll ich das sein?“","ctxFail":{"pct":0}},
+      {"label":"„Dann die 2 % und den Parkplatz am Eingang.“","score":2,"reply":"Der Parkplatz ist mehr wert, als irgendjemand ahnt.","ctx":{"pct":-2,"bonus":0.25},"stats":{"happiness":2}}
      ]
     },
     {
@@ -2503,10 +2503,10 @@
       {"label":"Auf einer dauerhaften Erhöhung bestehen","check":{"stat":"smarts","min":50},"pass":2,"fail":-1,"reply":"„Verstehe. Wir finden eine Lösung.“","replyFail":"„Dann eben nicht.“"},
       {"label":"Beides fordern","chance":0.3,"pass":3,"fail":-2,"reply":"{sprecher} seufzt. „Na gut.“","replyFail":"„Jetzt werden Sie gierig.“","ctx":{"pct":1,"bonusPay":5}},
       {"label":"„Einmal pro Monat?“","check":{"stat":"smarts","min":50},"pass":3,"fail":0,"reply":"Kurze Stille, dann ein Grinsen. „Netter Versuch. Ich rechne noch mal.“","ctx":{"pct":1},"replyFail":"„Einmal pro Arbeitsleben.“","ctxFail":{"pct":0}},
-      {"label":"„Wie hoch?“ Und dabei sehr ruhig atmen","when":{"wesen":"gerissen"},"check":{"stat":"smarts","min":45},"pass":2,"fail":-1,"reply":"Deine Ruhe kostet die Firma noch einen Schein extra. {ctx:{\"bonusPay\":9,\"pct\":-4,\"bonus\":0.25}}","replyFail":"Du atmest zu ruhig. {sprecher} denkt, du schläfst. {ctx:{\"bonusPay\":6,\"pct\":-4,\"bonus\":0.2}}"},
-      {"label":"„Und nächstes Jahr reden wir wieder?“","score":2,"reply":"„Nächstes Jahr reden wir wieder.“ Das steht jetzt im Protokoll. {ctx:{\"bonusPay\":7,\"pct\":-4,\"bonus\":0.25}}"},
-      {"label":"Fragen, ob das auch in Urlaubstagen geht","when":{"wesen":["geniesserisch","gluecklich"]},"score":2,"reply":"Fünf Tage. Du riechst schon das Meer. {ctx:{\"pct\":-3,\"bonus\":0.2} stats:{\"happiness\":3}}"},
-      {"label":"Dasselbe für die ganze Abteilung fordern","when":{"wesen":["herz","waghalsig"]},"chance":0.4,"pass":4,"fail":-2,"reply":"Im Großraumbüro bricht Jubel aus. Dein Name fällt. {ctx:{\"bonusPay\":4} stats:{\"happiness\":3}}","replyFail":"„Dann gibt es Gutscheine. Für alle.“ Auch jetzt fällt dein Name."}
+      {"label":"„Wie hoch?“ Und dabei sehr ruhig atmen","when":{"wesen":"gerissen"},"check":{"stat":"smarts","min":45},"pass":2,"fail":-1,"reply":"Deine Ruhe kostet die Firma noch einen Schein extra.","ctx":{"bonusPay":9,"pct":-4,"bonus":0.25},"replyFail":"Du atmest zu ruhig. {sprecher} denkt, du schläfst.","ctxFail":{"bonusPay":6,"pct":-4,"bonus":0.2}},
+      {"label":"„Und nächstes Jahr reden wir wieder?“","score":2,"reply":"„Nächstes Jahr reden wir wieder.“ Das steht jetzt im Protokoll.","ctx":{"bonusPay":7,"pct":-4,"bonus":0.25}},
+      {"label":"Fragen, ob das auch in Urlaubstagen geht","when":{"wesen":["geniesserisch","gluecklich"]},"score":2,"reply":"Fünf Tage. Du riechst schon das Meer.","ctx":{"pct":-3,"bonus":0.2},"stats":{"happiness":3}},
+      {"label":"Dasselbe für die ganze Abteilung fordern","when":{"wesen":["herz","waghalsig"]},"chance":0.4,"pass":4,"fail":-2,"reply":"Im Großraumbüro bricht Jubel aus. Dein Name fällt.","ctx":{"bonusPay":4},"stats":{"happiness":3},"replyFail":"„Dann gibt es Gutscheine. Für alle.“ Auch jetzt fällt dein Name."}
      ]
     },
     {
@@ -2520,7 +2520,7 @@
       {"label":"Ein Foto deines Kindes auf den Tisch legen","score":1,"reply":"„Süß.“ Es hilft ein kleines bisschen.","when":{"flags":["elternteil"]}},
       {"label":"Eine Schale Gummibärchen als „Denkhilfe“ dalassen","score":2,"reply":"Am Abend ist sie leer. Am nächsten Morgen hast du eine Einladung."},
       {"label":"„Gern auch laut.“","check":{"stat":"happiness","min":45},"pass":3,"fail":-1,"reply":"{sprecher} denkt laut. Nach vier Sätzen klingt es wie ein Ja.","replyFail":"{sprecher} denkt laut. Du hättest nicht fragen sollen."},
-      {"label":"Den Kalender aufschlagen und freundlich warten","when":{"wesen":["pedantisch","charmant"]},"score":3,"reply":"„Donnerstag?“ „Donnerstag.“ Es gibt kein Entkommen. {ctx:{\"bonus\":0.05}}"},
+      {"label":"Den Kalender aufschlagen und freundlich warten","when":{"wesen":["pedantisch","charmant"]},"score":3,"reply":"„Donnerstag?“ „Donnerstag.“ Es gibt kein Entkommen.","ctx":{"bonus":0.05}},
       {"label":"Aufstehen, nicken, wortlos gehen","when":{"wesen":"dramatisch"},"chance":0.5,"pass":3,"fail":-1,"reply":"{sprecher} denkt wirklich nach. Die ganze Nacht.","replyFail":"{sprecher} hat am Abend vergessen, dass du da warst."},
       {"label":"„Ich auch. Vor allem über den Markt.“","chance":0.5,"pass":2,"fail":-2,"reply":"Eine elegante kleine Drohung. Sie kommt an.","replyFail":"„Den Wochenmarkt?“ Der Moment ist vorbei."}
      ]
@@ -2538,7 +2538,7 @@
       {"label":"Mit der Katze üben, sie verhandelt hart","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"Sie hat nicht einmal geblinzelt. Dagegen ist {sprecher} ein Kinderspiel.","replyFail":"Du hast der Katze eine Erhöhung gegeben."},
       {"label":"Vor dem Spiegel „Nein“ üben","check":{"stat":"happiness","min":45},"pass":2,"fail":0,"reply":"Beim zwanzigsten Mal glaubst du dir.","replyFail":"Dein Spiegelbild gibt nach."},
       {"label":"Die gute Bluse oder das gute Hemd bügeln. Zweimal.","when":{"wesen":"pedantisch"},"score":2,"reply":"Mit so scharfen Falten wurden schon Verträge geschlossen."},
-      {"label":"Mit jemandem aus der Buchhaltung Mittag essen","when":{"wesen":["gerissen","charmant"]},"chance":0.6,"pass":3,"fail":0,"reply":"„Von mir hast du das nicht.“ Jetzt kennst du den Spielraum. {ctx:{\"pct\":1}}","replyFail":"Ihr redet eine Stunde lang über Katzen. Auch schön. {ctx:{\"pct\":0}}"},
+      {"label":"Mit jemandem aus der Buchhaltung Mittag essen","when":{"wesen":["gerissen","charmant"]},"chance":0.6,"pass":3,"fail":0,"reply":"„Von mir hast du das nicht.“ Jetzt kennst du den Spielraum.","ctx":{"pct":1},"replyFail":"Ihr redet eine Stunde lang über Katzen. Auch schön.","ctxFail":{"pct":0}},
       {"label":"Früh schlafen gehen","score":2,"reply":"Ausgeschlafen klingst du gleich viel teurer."}
      ]
     },
@@ -2583,7 +2583,7 @@
       {"label":"Neue Verantwortung anbieten","score":2,"reply":"„Dann reden wir über eine neue Rolle.“"},
       {"label":"„Ich war drei Tage krank, und die Kaffeemaschine hat geweint.“","check":{"stat":"happiness","min":50},"pass":3,"fail":0,"reply":"„Sie tropft seitdem“, bestätigt {sprecher}.","replyFail":"Sie wurde repariert. Von deiner Vertretung."},
       {"label":"„Ich habe mich verglichen. Mit mir, vor einem Jahr.“","when":{"wesen":["spirituell","schlau"]},"score":3,"reply":"Das ist so vernünftig, dass {sprecher} kurz keine Antwort hat."},
-      {"label":"„Drei Anrufe von Headhuntern. Diese Woche.“","when":{"wesen":"gerissen"},"chance":0.55,"pass":3,"fail":-2,"reply":"Genau jetzt klingelt dein Telefon. Perfekt. {ctx:{\"pct\":1}}","replyFail":"„Geben Sie mir die Nummern.“ Äh. {ctx:{\"pct\":0}}"},
+      {"label":"„Drei Anrufe von Headhuntern. Diese Woche.“","when":{"wesen":"gerissen"},"chance":0.55,"pass":3,"fail":-2,"reply":"Genau jetzt klingelt dein Telefon. Perfekt.","ctx":{"pct":1},"replyFail":"„Geben Sie mir die Nummern.“ Äh.","ctxFail":{"pct":0}},
       {"label":"„Fragen Sie mein Team. Ich warte draußen.“","chance":0.6,"pass":3,"fail":-1,"reply":"Zwei Minuten später hörst du Applaus durch die Wand.","replyFail":"Das Team ist beim Mittagessen. Alle. Ohne dich."},
       {"label":"„Bauchgefühl.“","score":-1,"reply":"„Meins sagt etwas anderes“, sagt {sprecher}."}
      ]
@@ -2599,7 +2599,7 @@
       {"label":"Das Team hereinrufen und abstimmen lassen","chance":0.6,"pass":3,"fail":-1,"reply":"Sechs Hände oben, eine davon hält ein Brötchen. {sprecher} seufzt und rechnet.","replyFail":"Alle nutzen die Gelegenheit und fragen auch."},
       {"label":"„Ja. Und ich war der Kleber.“","when":{"wesen":["charmant","gerissen"]},"check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"„Und ohne Kleber?“ „Haben Sie sehr schöne Einzelteile.“","replyFail":"„Kleber gibt es im Zehnerpack.“"},
       {"label":"Die Mails von zwei Uhr nachts zeigen","score":2,"reply":"Dein Name. Dein Name. Dein Name. Einmal eine Abwesenheitsnotiz."},
-      {"label":"„Dann bekommen bitte alle mehr.“","when":{"wesen":["herz","waghalsig"]},"chance":0.5,"pass":3,"fail":-1,"reply":"{sprecher} rechnet, erschrickt und einigt sich lieber schnell mit dir. {ctx:{\"pct\":1}}","replyFail":"„Genau das kann ich nicht bezahlen.“ {ctx:{\"pct\":0}}"},
+      {"label":"„Dann bekommen bitte alle mehr.“","when":{"wesen":["herz","waghalsig"]},"chance":0.5,"pass":3,"fail":-1,"reply":"{sprecher} rechnet, erschrickt und einigt sich lieber schnell mit dir.","ctx":{"pct":1},"replyFail":"„Genau das kann ich nicht bezahlen.“","ctxFail":{"pct":0}},
       {"label":"Eine Diashow vom Projekt starten","when":{"wesen":["pedantisch","dramatisch"]},"chance":0.5,"pass":3,"fail":-1,"reply":"Auf acht von zehn Bildern arbeitest du. Auf zwei schläfst du vor Erschöpfung.","replyFail":"Auf dem ersten Bild isst du Kuchen. Auf dem zweiten auch."}
      ]
     },
@@ -2628,9 +2628,9 @@
       {"label":"Mit Konkurrenzangebot wedeln","check":{"stat":"smarts","min":55},"pass":3,"fail":-2,"reply":"„Wie viel bieten die?“ Es wird ernst.","replyFail":"{sprecher} durchschaut den Bluff.","ctx":{"pct":1}},
       {"label":"Einen Kompromiss vorschlagen: Überprüfung in sechs Monaten","score":2,"reply":"„Das kann ich zusagen.“","ctx":{"bonus":0.15,"pct":-2}},
       {"label":"„Dann bringe ich ab morgen meinen Dudelsack mit.“","check":{"stat":"happiness","min":55},"pass":3,"fail":-1,"reply":"{sprecher} prüft kurz dein Gesicht und schreibt eine höhere Zahl auf.","replyFail":"{sprecher} liebt Dudelsack."},
-      {"label":"„Dann frage ich im Frühling noch einmal. Und im Sommer.“","when":{"wesen":["pedantisch","gluecklich"]},"score":2,"reply":"Du meinst das ernst. {sprecher} sieht es und rechnet. {ctx:{\"bonus\":0.1}}"},
+      {"label":"„Dann frage ich im Frühling noch einmal. Und im Sommer.“","when":{"wesen":["pedantisch","gluecklich"]},"score":2,"reply":"Du meinst das ernst. {sprecher} sieht es und rechnet.","ctx":{"bonus":0.1}},
       {"label":"„Dann wüsste ich gern, was ein Ja kostet.“","when":{"wesen":["schlau","gerissen"]},"score":3,"reply":"{sprecher} nennt drei Dinge. Zwei davon hast du schon erledigt."},
-      {"label":"Langsam das Foto von deinem Schreibtisch einpacken","when":{"wesen":"dramatisch"},"chance":0.4,"pass":3,"fail":-3,"reply":"„Warten Sie“, sagt {sprecher}. {ctx:{\"pct\":1}}","replyFail":"Jemand hält dir hilfsbereit einen Karton hin. {ctx:{\"pct\":0}}"},
+      {"label":"Langsam das Foto von deinem Schreibtisch einpacken","when":{"wesen":"dramatisch"},"chance":0.4,"pass":3,"fail":-3,"reply":"„Warten Sie“, sagt {sprecher}.","ctx":{"pct":1},"replyFail":"Jemand hält dir hilfsbereit einen Karton hin.","ctxFail":{"pct":0}},
       {"label":"„Sagen Sie es doch mal. Nur zur Probe.“","when":{"wesen":["charmant","fies"]},"chance":0.5,"pass":3,"fail":-1,"reply":"„Nnn… ach, was soll es.“","replyFail":"„Nein.“ Es klang geübt."}
      ]
     },
@@ -2644,10 +2644,10 @@
       {"label":"Ein Dienstwagen","chance":0.25,"pass":3,"fail":-1,"reply":"{sprecher} lacht. „Netter Versuch.“","replyFail":"„Nein.“"},
       {"label":"Nein, es geht ums Geld","check":{"stat":"smarts","min":50},"pass":1,"fail":-1,"reply":"Klare Kante.","replyFail":"„Dann wird es schwer.“"},
       {"label":"„Einen Titel. Mit mindestens drei Wörtern.“","score":2,"reply":"Ab heute bist du „Leitung Strategische Angelegenheiten“. Es kostet nichts und fühlt sich nach viel an.","stats":{"happiness":3},"ctx":{"pct":-3,"bonus":0.25}},
-      {"label":"Einen Stuhl, der nicht quietscht","when":{"wesen":"geniesserisch"},"score":2,"reply":"Die ganze Etage kommt zum Probesitzen. {ctx:{\"pct\":-3,\"bonus\":0.25} stats:{\"happiness\":3}}"},
-      {"label":"Vier Tage Arbeit für fünf Tage Geld","when":{"wesen":["waghalsig","gerissen"]},"chance":0.3,"pass":4,"fail":-1,"reply":"„Probieren wir es.“ Freitags schläfst du ab jetzt bis zehn. {ctx:{\"pct\":-2} stats:{\"happiness\":5}}","replyFail":"{sprecher} lacht. Dann merkt {sprecher}, dass du es ernst meinst."},
-      {"label":"Ein Tag im Monat nur für eigene Ideen","when":{"wesen":["schlau","romantisch","spirituell"]},"score":2,"reply":"Am ersten erfindest du etwas gegen Montage. {ctx:{\"pct\":-3,\"bonus\":0.25} stats:{\"smarts\":2}}"},
-      {"label":"„Einen Hund. Fürs Büro.“","when":{"wesen":["herz","chaotisch"]},"chance":0.55,"pass":3,"fail":0,"reply":"Er heißt Bonus. {ctx:{\"pct\":-2} stats:{\"happiness\":4}}","replyFail":"Die Buchhaltung ist allergisch. Auch gegen die Idee."}
+      {"label":"Einen Stuhl, der nicht quietscht","when":{"wesen":"geniesserisch"},"score":2,"reply":"Die ganze Etage kommt zum Probesitzen.","ctx":{"pct":-3,"bonus":0.25},"stats":{"happiness":3}},
+      {"label":"Vier Tage Arbeit für fünf Tage Geld","when":{"wesen":["waghalsig","gerissen"]},"chance":0.3,"pass":4,"fail":-1,"reply":"„Probieren wir es.“ Freitags schläfst du ab jetzt bis zehn.","ctx":{"pct":-2},"stats":{"happiness":5},"replyFail":"{sprecher} lacht. Dann merkt {sprecher}, dass du es ernst meinst."},
+      {"label":"Ein Tag im Monat nur für eigene Ideen","when":{"wesen":["schlau","romantisch","spirituell"]},"score":2,"reply":"Am ersten erfindest du etwas gegen Montage.","ctx":{"pct":-3,"bonus":0.25},"stats":{"smarts":2}},
+      {"label":"„Einen Hund. Fürs Büro.“","when":{"wesen":["herz","chaotisch"]},"chance":0.55,"pass":3,"fail":0,"reply":"Er heißt Bonus.","ctx":{"pct":-2},"stats":{"happiness":4},"replyFail":"Die Buchhaltung ist allergisch. Auch gegen die Idee."}
      ]
     },
     {
@@ -2676,7 +2676,7 @@
       {"label":"Drängeln: „Ich brauche das bis Freitag.“","chance":0.4,"pass":2,"fail":-2,"reply":"Druck kann helfen. Oder nerven.","replyFail":"{sprecher} ist genervt."},
       {"label":"Der Budgetrunde Kekse mitgeben","score":2,"reply":"Mit deinem Namen in Zuckerguss. Niemand kürzt jemanden, dessen Namen er gerade isst.","cost":8},
       {"label":"„Nehmen Sie doch gleich mich mit.“","when":{"wesen":["waghalsig","charmant"]},"chance":0.45,"pass":4,"fail":-1,"reply":"Am nächsten Tag sitzt du am großen Tisch. Drei Minuten lang. Sie reichen.","replyFail":"„Da ist kein Stuhl mehr frei.“"},
-      {"label":"Alles auf eine einzige Seite schreiben","when":{"wesen":["schlau","pedantisch"]},"score":3,"reply":"Eine einzige Seite liest sogar die Finanzchefin. {ctx:{\"bonus\":0.05}}"},
+      {"label":"Alles auf eine einzige Seite schreiben","when":{"wesen":["schlau","pedantisch"]},"score":3,"reply":"Eine einzige Seite liest sogar die Finanzchefin.","ctx":{"bonus":0.05}},
       {"label":"„Sagen Sie ruhig, es war Ihre Idee.“","when":{"wesen":["gerissen","fies"]},"chance":0.6,"pass":3,"fail":-1,"reply":"{sprecher} strahlt. Eigene Ideen kommen in der Runde immer durch.","replyFail":"{sprecher} sagt, es war DEINE Idee. Die Stimmung war gerade schlecht."},
       {"label":"Fragen, wer in der Runde welchen Kuchen mag","score":2,"reply":"Die Vorsitzende. Käsekuchen. Das war die wichtigste Auskunft des Tages."}
      ]
@@ -2811,10 +2811,10 @@
       {"label":"Härter verhandeln","check":{"stat":"smarts","min":60},"pass":2,"fail":-1,"ctx":{"deal":1,"confess":1,"mult":-0.15},"ctxFail":{"deal":-1},"end":true,"endFail":false,"reply":"Du holst noch etwas heraus. Deal.","replyFail":"Das Angebot wird zurückgezogen. Dann eben Verhandlung."},
       {"label":"Ablehnen und auf Freispruch setzen","score":0,"ctx":{"deal":-1},"reply":"„Wie Sie meinen.“ Die Akte wird zugeklappt."},
       {"label":"„Darf ich eine Nacht darüber schlafen? Zu Hause?“","chance":0.4,"pass":2,"fail":-1,"reply":"Man lächelt kurz. Das Angebot bleibt nicht liegen, aber der gute Eindruck.","ctx":{"deal":-1},"replyFail":"„Nein.“ Der Prozess beginnt.","ctxFail":{"deal":-1}},
-      {"label":"Annehmen, aber vorher jedes Wort prüfen lassen","end":true,"score":2,"reply":"Drei Kommas werden verschoben. Eines davon hilft dir sehr. {ctx:{\"deal\":1,\"confess\":1,\"mult\":-0.05}}"},
-      {"label":"Annehmen und dich ehrlich bedanken","end":true,"score":2,"reply":"Die Anklage ist kurz sprachlos. Das kommt hier nie vor. {ctx:{\"deal\":1,\"confess\":1}}"},
-      {"label":"Ablehnen und lächeln, als hättest du ein Ass im Ärmel","when":{"wesen":["gerissen","waghalsig"]},"chance":0.4,"pass":2,"fail":-1,"reply":"Die Anklage sucht die ganze Pause lang in der Akte, was sie übersehen hat. {ctx:{\"deal\":-1}}","replyFail":"„Was ist so lustig?“ {ctx:{\"deal\":-1}}"},
-      {"label":"Ablehnen. Es soll alles auf den Tisch.","score":1,"reply":"Mutig. Ob es klug war, siehst du in zwei Stunden. {ctx:{\"deal\":-1}}"}
+      {"label":"Annehmen, aber vorher jedes Wort prüfen lassen","end":true,"score":2,"reply":"Drei Kommas werden verschoben. Eines davon hilft dir sehr.","ctx":{"deal":1,"confess":1,"mult":-0.05}},
+      {"label":"Annehmen und dich ehrlich bedanken","end":true,"score":2,"reply":"Die Anklage ist kurz sprachlos. Das kommt hier nie vor.","ctx":{"deal":1,"confess":1}},
+      {"label":"Ablehnen und lächeln, als hättest du ein Ass im Ärmel","when":{"wesen":["gerissen","waghalsig"]},"chance":0.4,"pass":2,"fail":-1,"reply":"Die Anklage sucht die ganze Pause lang in der Akte, was sie übersehen hat.","ctx":{"deal":-1},"replyFail":"„Was ist so lustig?“","ctxFail":{"deal":-1}},
+      {"label":"Ablehnen. Es soll alles auf den Tisch.","score":1,"reply":"Mutig. Ob es klug war, siehst du in zwei Stunden.","ctx":{"deal":-1}}
      ]
     }
    ]
@@ -3526,10 +3526,10 @@
       {"label":"Ein bisschen nachgeben","score":2,"reply":"„Darüber können wir reden.“","ctx":{"terms":-0.1}},
       {"label":"„Dann gehe ich eben zur Konkurrenz.“","chance":0.35,"pass":2,"fail":-3,"reply":"{sprecher} wird hellhörig. Die Verhandlung dreht sich.","replyFail":"„Bitte, die Tür ist dort.“","ctx":{"terms":0.12}},
       {"label":"„Ich auch. Vor einem Jahr war sie noch höher.“","chance":0.45,"pass":3,"fail":-2,"reply":"So viel Ehrlichkeit hat {sprecher} heute noch nicht gehört.","replyFail":"„Und nächstes Jahr?“"},
-      {"label":"„Dann zahlen Sie weniger, falls ich mein Ziel verfehle.“","when":{"wesen":["schlau","waghalsig"]},"check":{"stat":"smarts","min":50},"pass":3,"fail":0,"reply":"{sprecher} mag Leute, die auf sich selbst wetten. {ctx:{\"terms\":0.03}}","replyFail":"„Und falls nur knapp?“ Es wird eine lange Liste. {ctx:{\"terms\":-0.04}}"},
-      {"label":"„Welche Zahl hätten Sie gern?“","score":2,"reply":"Sie ist gar nicht so weit weg. Ihr trefft euch in der Mitte. {ctx:{\"terms\":-0.05}}"},
+      {"label":"„Dann zahlen Sie weniger, falls ich mein Ziel verfehle.“","when":{"wesen":["schlau","waghalsig"]},"check":{"stat":"smarts","min":50},"pass":3,"fail":0,"reply":"{sprecher} mag Leute, die auf sich selbst wetten.","ctx":{"terms":0.03},"replyFail":"„Und falls nur knapp?“ Es wird eine lange Liste.","ctxFail":{"terms":-0.04}},
+      {"label":"„Welche Zahl hätten Sie gern?“","score":2,"reply":"Sie ist gar nicht so weit weg. Ihr trefft euch in der Mitte.","ctx":{"terms":-0.05}},
       {"label":"Schweigend das Fenster öffnen und dich wieder setzen","when":{"wesen":["dramatisch","spirituell"]},"chance":0.45,"pass":3,"fail":-2,"reply":"„Na ja“, sagt {sprecher} in die frische Luft. „Hoch. Aber nicht ZU hoch.“","replyFail":"Ein Windstoß. Alle Verträge liegen jetzt im Hof."},
-      {"label":"„Das heißt es bei allen guten.“","chance":0.4,"pass":3,"fail":-2,"reply":"{sprecher} hat die letzten zwei guten verpasst. Das saß. {ctx:{\"terms\":0.05}}","replyFail":"„Bei den schlechten auch.“ {ctx:{\"terms\":0}}"}
+      {"label":"„Das heißt es bei allen guten.“","chance":0.4,"pass":3,"fail":-2,"reply":"{sprecher} hat die letzten zwei guten verpasst. Das saß.","ctx":{"terms":0.05},"replyFail":"„Bei den schlechten auch.“","ctxFail":{"terms":0}}
      ]
     },
     {
@@ -3590,10 +3590,10 @@
       {"label":"Am oberen Ende der Spanne","chance":0.5,"pass":2,"fail":-3,"reply":"Die Nachfrage reicht. Mehr Geld für die Firma.","replyFail":"Zu gierig. Einige Fonds springen ab.","ctx":{"terms":0.12}},
       {"label":"Die Bank entscheiden lassen","score":1,"reply":"Solide in der Mitte."},
       {"label":"Einen Preis mit deiner Glückszahl am Ende","chance":0.5,"pass":3,"fail":0,"reply":"Die Presse deutet ihn als „Signal der Präzision“.","replyFail":"Deine Glückszahl ist die Null."},
-      {"label":"So, dass sich auch die Kundschaft eine leisten kann","score":3,"reply":"Am ersten Tag kaufen 9.000 Leute genau eine. {ctx:{\"terms\":-0.08}}"},
-      {"label":"Eine Nacht lang selbst nachrechnen","when":{"wesen":["pedantisch","schlau"]},"check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"reply":"Um vier Uhr früh steht die Zahl. Sie stimmt auf den Cent. {ctx:{\"terms\":0.03}}","replyFail":"Um vier Uhr früh steht nur noch der Kaffee. {ctx:{\"terms\":0}}"},
-      {"label":"„Überraschen Sie die Leute.“","chance":0.4,"pass":2,"fail":-2,"reply":"Die Bank überrascht. Im Guten.","replyFail":"Die Bank überrascht vor allem dich. {ctx:{\"terms\":-0.06}}"},
-      {"label":"Die höchste Zahl, die du sagen kannst, ohne zu blinzeln","when":{"wesen":["waghalsig","gerissen"]},"chance":0.4,"pass":3,"fail":-3,"reply":"Du hast genau das richtige Gesicht dafür. {ctx:{\"terms\":0.1}}","replyFail":"Du blinzelst. {ctx:{\"terms\":0}}"}
+      {"label":"So, dass sich auch die Kundschaft eine leisten kann","score":3,"reply":"Am ersten Tag kaufen 9.000 Leute genau eine.","ctx":{"terms":-0.08}},
+      {"label":"Eine Nacht lang selbst nachrechnen","when":{"wesen":["pedantisch","schlau"]},"check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"reply":"Um vier Uhr früh steht die Zahl. Sie stimmt auf den Cent.","ctx":{"terms":0.03},"replyFail":"Um vier Uhr früh steht nur noch der Kaffee.","ctxFail":{"terms":0}},
+      {"label":"„Überraschen Sie die Leute.“","chance":0.4,"pass":2,"fail":-2,"reply":"Die Bank überrascht. Im Guten.","replyFail":"Die Bank überrascht vor allem dich.","ctxFail":{"terms":-0.06}},
+      {"label":"Die höchste Zahl, die du sagen kannst, ohne zu blinzeln","when":{"wesen":["waghalsig","gerissen"]},"chance":0.4,"pass":3,"fail":-3,"reply":"Du hast genau das richtige Gesicht dafür.","ctx":{"terms":0.1},"replyFail":"Du blinzelst.","ctxFail":{"terms":0}}
      ]
     }
    ]
@@ -4068,7 +4068,7 @@
       {"label":"Erst mal fragen, ob das der Automatenkaffee aus ihm macht","chance":0.5,"pass":3,"fail":-1,"reply":"Er lacht und verplappert sich dabei.","replyFail":"Er lacht nicht."},
       {"label":"„Und eine Entschuldigung, laut genug für den Flur.“","chance":0.5,"pass":3,"fail":0,"reply":"{gegner} holt Luft und überlegt es sich dann. Du gehst mit geradem Rücken wieder hinein.","replyFail":"Der Flur ist leer. Die Entschuldigung auch."},
       {"label":"„Etwas mehr als etwas mehr.“","when":{"wesen":["gerissen","charmant"]},"chance":0.45,"pass":3,"fail":-1,"reply":"{gegner} rechnet. {gegner} schwitzt. Gut zu wissen für gleich.","replyFail":"„Dann eben nicht.“ Einen Versuch war es wert."},
-      {"label":"Einwilligen, unter einer Bedingung: Kuchen","end":true,"score":2,"reply":"Ein Vergleich mit Sahne. Das Gericht nimmt auch ein Stück. {ctx:{\"deal\":1}}"},
+      {"label":"Einwilligen, unter einer Bedingung: Kuchen","end":true,"score":2,"reply":"Ein Vergleich mit Sahne. Das Gericht nimmt auch ein Stück.","ctx":{"deal":1}},
       {"label":"Sehr langsam in den Mantel schlüpfen","chance":0.5,"pass":3,"fail":-1,"reply":"„Warten Sie!“ Da ist jemand sehr nervös. Du wartest nicht.","replyFail":"Jetzt stehst du im Mantel da. Es ist warm."},
       {"label":"Um Bedenkzeit bitten und ein Brötchen essen","score":2,"reply":"Mit Käse. Danach siehst du klarer: Du willst ein Urteil."}
      ],

@@ -97,6 +97,7 @@ export function antwort() {
   const groessen = new Map<string, number>();
   const deutsch = (s: string): string => {
     const [de, en] = s.trim().split(TRENNER).map((x) => x.trim());
+    if (/\{(ctx|stats|effects):/.test(de)) throw new Error('Wirkung in {…} gehört ganz ans Zeilenende, hinter den englischen Text');
     if (!en && !englisch().has(de)) warnungen.push(`Ohne Übersetzung: „${kurz(de, 70)}“`);
     if (en) {
       if (!platzhalterGleich(de, en)) warnungen.push(`Platzhalter verschieden: „${kurz(de, 70)}“`);

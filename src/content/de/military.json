@@ -136,7 +136,7 @@
       {"label":"Fragen, wer hier schon am längsten ist, und zuhören","score":4,"reply":"Nach einer halben Stunde weißt du mehr über das Lager als jede Karte."},
       {"label":"Ein Straßenschild mit deinem Heimatort aufhängen","chance":0.6,"pass":3,"fail":0,"reply":"Bis zum Abend hängen elf darunter. Die Heimat ist jetzt überall gleich weit weg.","stats":{"happiness":1},"replyFail":"Es zeigt in die falsche Richtung. Zwei Leute laufen los."},
       {"label":"Das Bett am Zelteingang nehmen","when":{"wesen":["gerissen","schlau"]},"chance":0.5,"pass":3,"fail":-2,"reply":"Nachts kühl, morgens als Erstes beim Kaffee.","replyFail":"Nachts läuft das ganze Zelt über dich drüber."},
-      {"label":"Den Sand aus den Stiefeln kippen und lachen","when":{"wesen":["gluecklich","charmant"]},"score":3,"reply":"Drei Betten weiter lacht jemand mit. Das ist jetzt dein Zelt. {stats:{\"happiness\":1}}"},
+      {"label":"Den Sand aus den Stiefeln kippen und lachen","when":{"wesen":["gluecklich","charmant"]},"score":3,"reply":"Drei Betten weiter lacht jemand mit. Das ist jetzt dein Zelt.","stats":{"happiness":1}},
       {"label":"Das Bett exakt auf Kante bauen","when":{"wesen":"pedantisch"},"score":3,"reply":"Niemand schaut. Doch: {sprecher} schaut. Und nickt."},
       {"label":"Einem Neuen mit dem Gepäck helfen","score":4,"reply":"40 Kilo, davon zwölf Kilo Bücher. Ihr werdet Freunde."}
      ]
@@ -169,10 +169,10 @@
       {"label":"Mit der Küchencrew anfreunden","score":2,"reply":"Ab jetzt gibt es für dich immer eine Extraportion.","stats":{"happiness":2}},
       {"label":"Die Kojen sind zu eng: Beschwerde einreichen","score":-2,"reply":"Der Bootsmann lacht nur."},
       {"label":"Dem Schiff einen Spitznamen geben","chance":0.55,"pass":3,"fail":0,"reply":"„Tante Wackel.“ Nach zwei Tagen sagt es sogar die Brücke.","stats":{"happiness":1},"replyFail":"Es bringt Unglück, sagt der Bootsmann, und verteilt Putzdienst."},
-      {"label":"Die Koje mit Fotos tapezieren","score":3,"reply":"Auf zwei Quadratmetern hängt jetzt dein halbes Leben. {stats:{\"happiness\":2}}"},
+      {"label":"Die Koje mit Fotos tapezieren","score":3,"reply":"Auf zwei Quadratmetern hängt jetzt dein halbes Leben.","stats":{"happiness":2}},
       {"label":"Ingwer kauen und zum Horizont schauen","when":{"wesen":["schlau","spirituell"]},"chance":0.65,"pass":3,"fail":0,"reply":"Dein Magen und das Meer schließen Frieden.","replyFail":"Der Horizont schaut zurück. Er bewegt sich."},
       {"label":"Breitbeinig über Deck gehen, als wäre es nichts","when":{"wesen":["waghalsig","gerissen"]},"check":{"stat":"fitness","min":50},"pass":3,"fail":-2,"reply":"„Alte Seele“, brummt der Bootsmann.","replyFail":"Bei der ersten Welle umarmst du den Bootsmann."},
-      {"label":"Am Heck stehen, bis die Küste weg ist","when":{"wesen":["romantisch","dramatisch"]},"score":2,"reply":"Neben dir steht noch jemand. Ihr sagt beide nichts. Es hilft. {stats:{\"happiness\":1}}"}
+      {"label":"Am Heck stehen, bis die Küste weg ist","when":{"wesen":["romantisch","dramatisch"]},"score":2,"reply":"Neben dir steht noch jemand. Ihr sagt beide nichts. Es hilft.","stats":{"happiness":1}}
      ]
     },
     {
@@ -285,8 +285,8 @@
       {"label":"Die Arbeit organisieren: Kette bilden","check":{"stat":"smarts","min":45},"pass":4,"fail":1,"reply":"Mit einer Kette geht es doppelt so schnell.","replyFail":"Die Kette klappt nicht ganz, aber es hilft."},
       {"label":"Pausen einfordern","score":0,"reply":"Verständlich, aber die Zeit drängt."},
       {"label":"Ein Lied anstimmen, das zum Schleppen passt","chance":0.6,"pass":4,"fail":1,"reply":"Nach zwei Strophen läuft die Kette im Takt, und das halbe Dorf singt mit.","stats":{"happiness":2},"replyFail":"Alle kennen nur den Refrain. Er hat vier Wörter. Es wird eine lange Nacht."},
-      {"label":"Jedem Sack einen Namen geben","when":{"wesen":["chaotisch","gluecklich"]},"chance":0.6,"pass":4,"fail":1,"reply":"„Kevin hält. Renate auch.“ Nach 800 Säcken lacht noch jemand. {stats:{\"happiness\":2}}","replyFail":"Bei Sack 90 gehen dir die Namen aus. Er hält trotzdem. {stats:{\"happiness\":1}}"},
-      {"label":"Die Frau mit der Suppe zur Chefin erklären","when":{"wesen":["herz","geniesserisch","charmant"]},"score":4,"reply":"Sie teilt ein, sie teilt aus, sie duldet keine Pause ohne Brot. {stats:{\"happiness\":2}}"},
+      {"label":"Jedem Sack einen Namen geben","when":{"wesen":["chaotisch","gluecklich"]},"chance":0.6,"pass":4,"fail":1,"reply":"„Kevin hält. Renate auch.“ Nach 800 Säcken lacht noch jemand.","stats":{"happiness":2},"replyFail":"Bei Sack 90 gehen dir die Namen aus. Er hält trotzdem.","statsFail":{"happiness":1}},
+      {"label":"Die Frau mit der Suppe zur Chefin erklären","when":{"wesen":["herz","geniesserisch","charmant"]},"score":4,"reply":"Sie teilt ein, sie teilt aus, sie duldet keine Pause ohne Brot.","stats":{"happiness":2}},
       {"label":"Nachsehen, wo es unten schon sickert","when":{"wesen":"schlau"},"check":{"stat":"smarts","min":50},"pass":5,"fail":1,"reply":"Du findest die Stelle, bevor das Wasser sie findet.","replyFail":"Nur eine Pfütze. Aber jetzt weiß man es."},
       {"label":"Dich kurz auf den Deich setzen","score":-1,"reply":"Dein Hosenboden ist nass. Der Deich auch. Weiter."}
      ]
@@ -318,10 +318,10 @@
       {"label":"Deckung halten, wie gelernt","score":2,"reply":"Nach Minuten, die wie Stunden wirken, ist es vorbei.","ctx":{"gefecht":1}},
       {"label":"Erstarren","score":-3,"reply":"Ein Kamerad zieht dich hinter die Mauer. Es geht gut, aber du zitterst noch Stunden.","stats":{"happiness":-3},"ctx":{"gefecht":1}},
       {"label":"Deinem Nebenmann in die Augen schauen: „Atmen.“","check":{"stat":"happiness","min":50},"pass":4,"fail":1,"reply":"Ihr atmet. Dann tut ihr, was ihr geübt habt, Schritt für Schritt.","ctx":{"gefecht":1},"replyFail":"Du vergisst selbst zu atmen. Er erinnert dich.","ctxFail":{"gefecht":1}},
-      {"label":"Rauch werfen und alle hinter die Mauer holen","check":{"stat":"fitness","min":55},"pass":5,"fail":1,"reply":"Dreißig Sekunden lang sieht niemand etwas. Dreißig Sekunden reichen. {ctx:{\"gefecht\":1}}","replyFail":"Der Wind dreht. Ihr kriecht. Es reicht trotzdem. {ctx:{\"gefecht\":1}}"},
-      {"label":"Durchzählen: Wer ist da?","when":{"wesen":["pedantisch","schlau","herz"]},"score":5,"reply":"„Acht!“ Alle acht. Jetzt kann man wieder denken. {ctx:{\"gefecht\":1}}"},
-      {"label":"Die Fenster beobachten und ansagen","score":4,"reply":"„Zweites von links.“ Ruhig und klar. Die anderen verlassen sich darauf. {ctx:{\"gefecht\":1}}"},
-      {"label":"Losrennen, egal wohin","when":{"wesen":"hitzig"},"score":-3,"reply":"Jemand zieht dich am Gurt zurück. Danke, Jemand. {ctx:{\"gefecht\":1}}"}
+      {"label":"Rauch werfen und alle hinter die Mauer holen","check":{"stat":"fitness","min":55},"pass":5,"fail":1,"reply":"Dreißig Sekunden lang sieht niemand etwas. Dreißig Sekunden reichen.","ctx":{"gefecht":1},"replyFail":"Der Wind dreht. Ihr kriecht. Es reicht trotzdem.","ctxFail":{"gefecht":1}},
+      {"label":"Durchzählen: Wer ist da?","when":{"wesen":["pedantisch","schlau","herz"]},"score":5,"reply":"„Acht!“ Alle acht. Jetzt kann man wieder denken.","ctx":{"gefecht":1}},
+      {"label":"Die Fenster beobachten und ansagen","score":4,"reply":"„Zweites von links.“ Ruhig und klar. Die anderen verlassen sich darauf.","ctx":{"gefecht":1}},
+      {"label":"Losrennen, egal wohin","when":{"wesen":"hitzig"},"score":-3,"reply":"Jemand zieht dich am Gurt zurück. Danke, Jemand.","ctx":{"gefecht":1}}
      ]
     },
     {
@@ -337,7 +337,7 @@
       {"label":"Den Fahrer fragen, ob das gestern schon da lag","score":4,"reply":"Lag es nicht. Das genügt. Ihr haltet an und meldet es."},
       {"label":"Aus sicherer Entfernung fotografieren, dann die Spezialisten rufen","when":{"wesen":["schlau","pedantisch"]},"score":5,"reply":"Sie danken dir. Am meisten für den Abstand."},
       {"label":"Einen großen Umweg fahren","score":4,"reply":"Vierzig Minuten länger. Niemand beschwert sich."},
-      {"label":"Einen Stein danach werfen","when":{"wesen":["waghalsig","chaotisch"]},"chance":0.5,"pass":0,"fail":-4,"reply":"Es war ein Kochtopf. Ärger bekommst du trotzdem.","replyFail":"Es war kein Kochtopf. {ctx:{\"wound\":1}}"}
+      {"label":"Einen Stein danach werfen","when":{"wesen":["waghalsig","chaotisch"]},"chance":0.5,"pass":0,"fail":-4,"reply":"Es war ein Kochtopf. Ärger bekommst du trotzdem.","replyFail":"Es war kein Kochtopf.","ctxFail":{"wound":1}}
      ]
     },
     {
@@ -351,7 +351,7 @@
       {"label":"Die Position markieren und nicht aus den Augen lassen","score":4,"reply":"Dank dir findet das Boot ihn sofort."},
       {"label":"Eine Menschenkette am Geländer bilden","check":{"stat":"fitness","min":55},"pass":5,"fail":0,"reply":"Sechs Hände, ein Kragen, ein sehr nasser Kamerad. Er schenkt euch allen später Schokolade.","ctx":{"held":1},"replyFail":"Die Kette reißt. Der Rettungsring kommt im selben Moment an."},
       {"label":"„Maschine stopp!“ in den Hörer rufen","score":4,"reply":"Die Brücke reagiert in zwei Sekunden. Endlich lohnt sich die Übung."},
-      {"label":"Dich anleinen und bis zum Rand gehen","when":{"wesen":["pedantisch","waghalsig"]},"check":{"stat":"fitness","min":55},"pass":6,"fail":1,"reply":"Die Leine spannt sich. Deine Hand hat die Weste. {ctx:{\"held\":1}}","replyFail":"Dein Arm ist zu kurz. Der Bootshaken reicht."},
+      {"label":"Dich anleinen und bis zum Rand gehen","when":{"wesen":["pedantisch","waghalsig"]},"check":{"stat":"fitness","min":55},"pass":6,"fail":1,"reply":"Die Leine spannt sich. Deine Hand hat die Weste.","ctx":{"held":1},"replyFail":"Dein Arm ist zu kurz. Der Bootshaken reicht."},
       {"label":"Ihm zurufen: „Auf den Rücken! Atmen!“","when":{"wesen":["herz","dramatisch"]},"score":4,"reply":"Er hört dich. Später sagt er, das war das Wichtigste."},
       {"label":"Das Geländer festhalten und hoffen","score":-3,"reply":"Die anderen handeln. Du hältst das Geländer. Es hätte auch allein gehalten."}
      ]
@@ -368,7 +368,7 @@
       {"label":"Die Unverletzten zu Helfern machen","check":{"stat":"smarts","min":50},"pass":5,"fail":1,"reply":"„Du drückst hier. Du redest mit ihm.“ Aus zwanzig Verletzten werden zwölf und acht Helfer.","replyFail":"Einer wird beim Helfen ohnmächtig. Jetzt sind es wieder zwanzig."},
       {"label":"„Wer laufen kann, kommt zu mir!“","score":5,"reply":"Elf stehen auf. Jetzt siehst du die neun, die dich brauchen."},
       {"label":"Mit dem Filzstift Nummern auf die Hände schreiben","when":{"wesen":["pedantisch","schlau"]},"check":{"stat":"smarts","min":50},"pass":5,"fail":1,"reply":"Als der Hubschrauber kommt, ist alles sortiert.","replyFail":"Der Stift ist leer. Du merkst dir die Gesichter."},
-      {"label":"Den Busfahrer beruhigen, er zittert am meisten","when":{"wesen":"herz"},"score":3,"reply":"Er kennt alle Namen. Das hilft mehr, als du dachtest. {stats:{\"happiness\":1}}"},
+      {"label":"Den Busfahrer beruhigen, er zittert am meisten","when":{"wesen":"herz"},"score":3,"reply":"Er kennt alle Namen. Das hilft mehr, als du dachtest.","stats":{"happiness":1}},
       {"label":"Zuerst ein Foto für die Meldung machen","score":-3,"reply":"Jemand schlägt dir das Handy aus der Hand. Zu Recht."}
      ]
     },
@@ -382,9 +382,9 @@
       {"label":"Die Feuerwehr einweisen","score":4,"reply":"Die Profis holen sie raus. Saubere Arbeit."},
       {"label":"Draußen bleiben, zu gefährlich","score":1,"reply":"Andere gehen. Du hilfst beim Absichern."},
       {"label":"Durchs Fenster reden, bis die Leiter da ist","check":{"stat":"happiness","min":50},"pass":4,"fail":1,"reply":"Ihr redet über Rezepte. Die Dame nimmt beim Rausklettern sogar das Kochbuch mit.","stats":{"happiness":2},"replyFail":"Die Dame will nicht über Rezepte reden. Die Leiter kommt trotzdem rechtzeitig."},
-      {"label":"Ein Seil um die Hüfte, drei Leute am anderen Ende","when":{"wesen":["schlau","waghalsig"]},"check":{"stat":"fitness","min":50},"pass":6,"fail":0,"reply":"Rein, Person, raus. Dann rutscht das Haus. {ctx:{\"held\":1}}","replyFail":"Das Seil ist zu kurz. Die Feuerwehr hat ein längeres."},
+      {"label":"Ein Seil um die Hüfte, drei Leute am anderen Ende","when":{"wesen":["schlau","waghalsig"]},"check":{"stat":"fitness","min":50},"pass":6,"fail":0,"reply":"Rein, Person, raus. Dann rutscht das Haus.","ctx":{"held":1},"replyFail":"Das Seil ist zu kurz. Die Feuerwehr hat ein längeres."},
       {"label":"„Nicht bewegen! Wir kommen!“","score":4,"reply":"Drinnen wird es ruhig. Ruhig ist gut."},
-      {"label":"Fragen, ob noch jemand drin ist. Auch mit Fell.","when":{"wesen":"herz"},"score":4,"reply":"„Die Katze!“ Beide kommen heraus. Die Katze kratzt. Alle sind glücklich. {stats:{\"happiness\":2}}"},
+      {"label":"Fragen, ob noch jemand drin ist. Auch mit Fell.","when":{"wesen":"herz"},"score":4,"reply":"„Die Katze!“ Beide kommen heraus. Die Katze kratzt. Alle sind glücklich.","stats":{"happiness":2}},
       {"label":"Dich gegen die Hauswand stemmen","when":{"wesen":["hitzig","chaotisch"]},"score":-2,"reply":"Das Haus wiegt 90 Tonnen. Du nicht."}
      ]
     },
@@ -399,10 +399,10 @@
       {"label":"Um Geld Karten spielen","chance":0.5,"pass":1,"fail":-2,"reply":"Du gewinnst ein bisschen.","replyFail":"Du verlierst und schuldest dem halben Zug ein Bier."},
       {"label":"Alkohol ins Lager schmuggeln","score":-5,"reply":"{sprecher} erwischt dich. Ein Eintrag in die Akte."},
       {"label":"Eine Lagerzeitung gründen","chance":0.65,"pass":3,"fail":1,"reply":"Schlagzeile: „Nichts passiert, schon wieder!“ Die Auflage ist zwölf, die Begeisterung größer.","stats":{"happiness":2},"replyFail":"Die Karikatur von {sprecher} ist zu gut getroffen."},
-      {"label":"Eine Talentshow ansetzen","when":{"wesen":["dramatisch","gluecklich","chaotisch"]},"chance":0.6,"pass":3,"fail":0,"reply":"Der Koch jongliert mit Granatäpfeln. Alle hoffen, dass es Granatäpfel sind. {stats:{\"happiness\":3}}","replyFail":"Drei Leute treten auf. Alle singen dasselbe Lied. {stats:{\"happiness\":1}}"},
-      {"label":"Ein Beet anlegen","chance":0.6,"pass":3,"fail":1,"reply":"Sechs Wochen später: eine Tomate. Sie wird feierlich in zwanzig Teile geschnitten. {stats:{\"happiness\":2}}","replyFail":"Eine Ziege findet es zuerst. {stats:{\"happiness\":1}}"},
+      {"label":"Eine Talentshow ansetzen","when":{"wesen":["dramatisch","gluecklich","chaotisch"]},"chance":0.6,"pass":3,"fail":0,"reply":"Der Koch jongliert mit Granatäpfeln. Alle hoffen, dass es Granatäpfel sind.","stats":{"happiness":3},"replyFail":"Drei Leute treten auf. Alle singen dasselbe Lied.","statsFail":{"happiness":1}},
+      {"label":"Ein Beet anlegen","chance":0.6,"pass":3,"fail":1,"reply":"Sechs Wochen später: eine Tomate. Sie wird feierlich in zwanzig Teile geschnitten.","stats":{"happiness":2},"replyFail":"Eine Ziege findet es zuerst.","statsFail":{"happiness":1}},
       {"label":"Die Ausrüstung putzen, bis sie glänzt","when":{"wesen":"pedantisch"},"score":3,"reply":"Zwei Tage später kommt die Inspektion. Unangekündigt."},
-      {"label":"Wetten, welcher Skorpion zuerst über die Linie läuft","when":{"wesen":["waghalsig","gerissen"]},"chance":0.4,"pass":2,"fail":-3,"reply":"„Blitz“ gewinnt. Es gewinnt immer „Blitz“. {stats:{\"happiness\":2}}","replyFail":"„Blitz“ läuft in deinen Stiefel."}
+      {"label":"Wetten, welcher Skorpion zuerst über die Linie läuft","when":{"wesen":["waghalsig","gerissen"]},"chance":0.4,"pass":2,"fail":-3,"reply":"„Blitz“ gewinnt. Es gewinnt immer „Blitz“.","stats":{"happiness":2},"replyFail":"„Blitz“ läuft in deinen Stiefel."}
      ]
     },
     {
@@ -415,10 +415,10 @@
       {"label":"Den Vorgesetzten fragen","score":3,"reply":"{sprecher} erlaubt es. Gute Entscheidung, gefragt zu haben."},
       {"label":"Vorschriften sind Vorschriften","score":0,"reply":"Die Frau geht. Der Gedanke an das Kind lässt dich nicht los.","stats":{"happiness":-2}},
       {"label":"Mit der Sanitätstasche selbst vor das Tor gehen","chance":0.65,"pass":5,"fail":1,"reply":"Niemand ist ins Lager gekommen, und das Kind hat seine Medizin. Man muss Vorschriften nur gut lesen.","stats":{"happiness":3},"replyFail":"Es gibt eine Rüge. Du würdest es wieder tun.","statsFail":{"happiness":1}},
-      {"label":"Erst Wasser und einen Stuhl in den Schatten bringen","score":4,"reply":"Zwei Minuten, die nichts kosten. Für sie sind sie alles. {stats:{\"happiness\":2}}"},
+      {"label":"Erst Wasser und einen Stuhl in den Schatten bringen","score":4,"reply":"Zwei Minuten, die nichts kosten. Für sie sind sie alles.","stats":{"happiness":2}},
       {"label":"Den Dolmetscher holen und genau nachfragen","when":{"wesen":["schlau","pedantisch"]},"score":4,"reply":"Fieber, seit drei Tagen. Jetzt weiß der Sanitäter, was er mitbringen muss."},
-      {"label":"Einen Wagen zum nächsten Krankenhaus organisieren","when":{"wesen":["herz","charmant"]},"check":{"stat":"smarts","min":45},"pass":5,"fail":2,"reply":"Eine Woche später steht sie wieder am Tor. Mit Brot. Das Kind winkt. {stats:{\"happiness\":3}}","replyFail":"Kein Wagen frei. Der Sanitäter kommt ans Tor. {stats:{\"happiness\":1}}"},
-      {"label":"So tun, als hättest du sie nicht gesehen","score":-4,"reply":"Du hast sie gesehen. Du siehst sie noch lange. {stats:{\"happiness\":-3}}"}
+      {"label":"Einen Wagen zum nächsten Krankenhaus organisieren","when":{"wesen":["herz","charmant"]},"check":{"stat":"smarts","min":45},"pass":5,"fail":2,"reply":"Eine Woche später steht sie wieder am Tor. Mit Brot. Das Kind winkt.","stats":{"happiness":3},"replyFail":"Kein Wagen frei. Der Sanitäter kommt ans Tor.","statsFail":{"happiness":1}},
+      {"label":"So tun, als hättest du sie nicht gesehen","score":-4,"reply":"Du hast sie gesehen. Du siehst sie noch lange.","stats":{"happiness":-3}}
      ]
     },
     {
@@ -446,8 +446,8 @@
       {"label":"Den Truppenpsychologen informieren","score":3,"reply":"Er bekommt Hilfe. Später dankt er dir."},
       {"label":"Das ist nicht deine Sache","score":-2,"reply":"Eine Woche später wird er ausgeflogen. Du fragst dich, ob du etwas hättest tun können.","stats":{"happiness":-2}},
       {"label":"Nachts zwei Becher Tee machen und dich danebensetzen","chance":0.75,"pass":5,"fail":2,"reply":"Ihr redet nicht viel. Um vier schläft er ein. Am Morgen sagt er Danke.","stats":{"happiness":1},"replyFail":"Er schweigt. Am nächsten Abend stellt er selbst zwei Becher hin."},
-      {"label":"Jeden Abend mit ihm eine Runde um das Lager gehen","score":5,"reply":"In der vierten Runde fängt er an zu erzählen. {stats:{\"happiness\":1}}"},
-      {"label":"„Mir ging es auch mal so.“","when":{"wesen":["herz","dramatisch"]},"score":4,"reply":"Er schaut zum ersten Mal seit Tagen auf. {stats:{\"happiness\":1}}"},
+      {"label":"Jeden Abend mit ihm eine Runde um das Lager gehen","score":5,"reply":"In der vierten Runde fängt er an zu erzählen.","stats":{"happiness":1}},
+      {"label":"„Mir ging es auch mal so.“","when":{"wesen":["herz","dramatisch"]},"score":4,"reply":"Er schaut zum ersten Mal seit Tagen auf.","stats":{"happiness":1}},
       {"label":"Seine Nachtwache übernehmen","when":{"wesen":["charmant","herz","gluecklich"]},"score":4,"reply":"Er schläft elf Stunden. Am Tag danach geht ihr zusammen zum Truppenpsychologen."},
       {"label":"Einen Witz reißen und ihm auf die Schulter hauen","score":-1,"reply":"Er lächelt, weil man das so macht. Geholfen hat es nicht."}
      ]
@@ -462,10 +462,10 @@
       {"label":"Erst mal Ruhe brauchen","score":1,"reply":"Du ziehst dich ein paar Tage zurück. Das ist in Ordnung."},
       {"label":"Abends mit den Kameraden feiern","chance":0.7,"pass":2,"fail":-1,"reply":"Ein Abend, den keiner von euch vergisst.","replyFail":"Der nächste Morgen ist hart.","stats":{"happiness":2}},
       {"label":"Zuerst eine Stunde barfuß im Garten stehen","score":3,"reply":"Gras. Niemand sagt etwas. Dann stellt sich jemand aus der Familie einfach daneben.","stats":{"happiness":3}},
-      {"label":"Den Rucksack fallen lassen und rennen","when":{"wesen":["romantisch","hitzig","dramatisch"]},"score":4,"reply":"Der halbe Terminal klatscht. Der Rucksack wird als herrenlos gemeldet. {stats:{\"happiness\":4}}"},
-      {"label":"Zuerst die eigene Dusche begrüßen","score":2,"reply":"Vierzig Minuten. Niemand klopft. {stats:{\"happiness\":3}}"},
-      {"label":"Im Supermarkt vor 40 Sorten Joghurt stehen","score":2,"reply":"Du nimmst Erdbeere. Es dauert eine Viertelstunde. Jemand Nettes wartet mit dir. {stats:{\"happiness\":1}}"},
-      {"label":"Selbst ein Schild hochhalten: „Familie gesucht“","when":{"wesen":["charmant","chaotisch"]},"check":{"stat":"happiness","min":45},"pass":4,"fail":2,"reply":"Sie halten auch eins hoch. Mit deinem Namen. Beide Schilder sind verkehrt herum. {stats:{\"happiness\":3}}","replyFail":"Zwei fremde Familien melden sich. Die dritte ist deine. {stats:{\"happiness\":2}}"}
+      {"label":"Den Rucksack fallen lassen und rennen","when":{"wesen":["romantisch","hitzig","dramatisch"]},"score":4,"reply":"Der halbe Terminal klatscht. Der Rucksack wird als herrenlos gemeldet.","stats":{"happiness":4}},
+      {"label":"Zuerst die eigene Dusche begrüßen","score":2,"reply":"Vierzig Minuten. Niemand klopft.","stats":{"happiness":3}},
+      {"label":"Im Supermarkt vor 40 Sorten Joghurt stehen","score":2,"reply":"Du nimmst Erdbeere. Es dauert eine Viertelstunde. Jemand Nettes wartet mit dir.","stats":{"happiness":1}},
+      {"label":"Selbst ein Schild hochhalten: „Familie gesucht“","when":{"wesen":["charmant","chaotisch"]},"check":{"stat":"happiness","min":45},"pass":4,"fail":2,"reply":"Sie halten auch eins hoch. Mit deinem Namen. Beide Schilder sind verkehrt herum.","stats":{"happiness":3},"replyFail":"Zwei fremde Familien melden sich. Die dritte ist deine.","statsFail":{"happiness":2}}
      ]
     },
     {
@@ -478,10 +478,10 @@
       {"label":"Noch einen Tag freiwillig helfen","score":4,"reply":"Der Bürgermeister bedankt sich persönlich."},
       {"label":"Nur noch schlafen wollen","score":1,"reply":"Verdient."},
       {"label":"Im Ort nach dem Rezept für die Suppe fragen","chance":0.7,"pass":4,"fail":2,"reply":"Du bekommst das Rezept, einen Topf und eine Einladung zum Sommerfest.","stats":{"happiness":3},"replyFail":"„Was gerade da war“, sagt die Köchin. Es war trotzdem die beste Suppe deines Lebens.","statsFail":{"happiness":2}},
-      {"label":"Allen die Hand geben, auch dem Hund","score":3,"reply":"Der Hund hat die besten Umgangsformen. {stats:{\"happiness\":3}}"},
-      {"label":"Die Mütze ziehen und dich verneigen","when":{"wesen":["dramatisch","charmant"]},"score":3,"reply":"Aus der Mütze läuft ein Liter Wasser. Riesiger Applaus. {stats:{\"happiness\":3}}"},
-      {"label":"Versprechen, zum Sommerfest wiederzukommen","when":{"wesen":"herz"},"score":4,"reply":"Und im Sommer kommst du. Du bekommst den Ehrenplatz neben dem Grill. {stats:{\"happiness\":3}}"},
-      {"label":"Nachsehen, ob der Keller von Nummer neun fertig ist","when":{"wesen":"pedantisch"},"score":5,"reply":"War er nicht. Jetzt ist er es. Der Bus wartet gern. {stats:{\"happiness\":2}}"}
+      {"label":"Allen die Hand geben, auch dem Hund","score":3,"reply":"Der Hund hat die besten Umgangsformen.","stats":{"happiness":3}},
+      {"label":"Die Mütze ziehen und dich verneigen","when":{"wesen":["dramatisch","charmant"]},"score":3,"reply":"Aus der Mütze läuft ein Liter Wasser. Riesiger Applaus.","stats":{"happiness":3}},
+      {"label":"Versprechen, zum Sommerfest wiederzukommen","when":{"wesen":"herz"},"score":4,"reply":"Und im Sommer kommst du. Du bekommst den Ehrenplatz neben dem Grill.","stats":{"happiness":3}},
+      {"label":"Nachsehen, ob der Keller von Nummer neun fertig ist","when":{"wesen":"pedantisch"},"score":5,"reply":"War er nicht. Jetzt ist er es. Der Bus wartet gern.","stats":{"happiness":2}}
      ]
     },
     {
