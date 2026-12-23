@@ -18,7 +18,11 @@
       {"label":"Erst mal eine Runde spielen","check":{"stat":"fitness","min":50},"pass":3,"fail":0,"reply":"Ihr spielt bis elf. {sprecher} strahlt und nennt dich Champion.","replyFail":"Der Ball landet in der Kaffeemaschine. Sie macht jetzt Geräusche."},
       {"label":"„Zahlen auf den Tisch.“","score":-1,"ctx":{"rabatt":4},"reply":"{sprecher} schluckt. Das Netz wird abgebaut."},
       {"label":"Den Obstkorb loben","score":1,"reply":"„Der ist geleast“, sagt {sprecher} stolz."},
-      {"label":"Fragen, wo das Auto jetzt parkt","chance":0.6,"pass":3,"fail":0,"reply":"„Das war unser erster Investor“, sagt {sprecher} bewegt. Du hast den richtigen Ton getroffen.","replyFail":"Im Halteverbot. Es wird gerade abgeschleppt."}
+      {"label":"Fragen, wo das Auto jetzt parkt","chance":0.6,"pass":3,"fail":0,"reply":"„Das war unser erster Investor“, sagt {sprecher} bewegt. Du hast den richtigen Ton getroffen.","replyFail":"Im Halteverbot. Es wird gerade abgeschleppt."},
+      {"label":"Mit der falschen Hand spielen und trotzdem gewinnen","when":{"wesen":["waghalsig","fies"]},"check":{"stat":"fitness","min":60},"pass":4,"fail":-2,"reply":"21:4. {sprecher} ist begeistert. Endlich jemand mit Biss.","replyFail":"4:21. „Mit der anderen wäre es knapp geworden.“ Niemand glaubt dir."},
+      {"label":"Nachsehen, ob die Heizung geht","when":{"wesen":["pedantisch","herz"]},"score":2,"reply":"Geht sie nicht. Sie programmieren mit Handschuhen. Traurig. Oder großartig. {ctx:{\"rabatt\":2}}"},
+      {"label":"„In Garagen fangen die Guten an.“","score":3,"reply":"{sprecher} strahlt. „Und Bands.“"},
+      {"label":"Auf den Knopf vom Rolltor drücken","chance":0.5,"pass":3,"fail":-2,"reply":"Sonnenlicht. Das Team blinzelt. Einige haben es lange nicht gesehen.","replyFail":"Das Tor geht zu. Es geht nicht mehr auf."}
      ]
     },
     {
@@ -29,7 +33,11 @@
       {"label":"Schuhe ausziehen","score":3,"reply":"Ab jetzt seid ihr Familie. Deine Socken haben ein Loch, das hilft."},
       {"label":"Auf die Uhr zeigen","score":-2,"ctx":{"rabatt":6},"reply":"„Zeit ist ein Konstrukt“, sagt {sprecher}. Aber etwas leiser."},
       {"label":"Länger umarmen","chance":0.5,"pass":3,"fail":-1,"reply":"Nach zwei Minuten weint jemand. Der Deal fängt gut an.","replyFail":"Nach zwei Minuten ruft jemand die Hausverwaltung."},
-      {"label":"Ein Paar Socken aus der Tasche ziehen","chance":0.65,"pass":4,"fail":0,"reply":"„Du denkst mit“, sagt {sprecher} und trägt sie den ganzen Termin. An den Händen.","replyFail":"{sprecher} lehnt Socken aus Prinzip ab. Es folgt ein Vortrag."}
+      {"label":"Ein Paar Socken aus der Tasche ziehen","chance":0.65,"pass":4,"fail":0,"reply":"„Du denkst mit“, sagt {sprecher} und trägt sie den ganzen Termin. An den Händen.","replyFail":"{sprecher} lehnt Socken aus Prinzip ab. Es folgt ein Vortrag."},
+      {"label":"„Wo sind die Schuhe?“","chance":0.55,"pass":3,"fail":0,"reply":"„Verkauft. Für die Server.“ Das nennt man Einsatz. {ctx:{\"wissen\":1}}","replyFail":"„Welche Schuhe?“"},
+      {"label":"In der Umarmung leise eine Zahl flüstern","when":{"wesen":["gerissen","charmant"]},"check":{"stat":"looks","min":45},"pass":2,"fail":-2,"reply":"{sprecher} flüstert „okay“. Dabei hat das Treffen noch gar nicht angefangen. {ctx:{\"rabatt\":8}}","replyFail":"{sprecher} lässt los. {ctx:{\"rabatt\":0}}"},
+      {"label":"Einatmen, ausatmen, mitmachen","when":{"wesen":["spirituell","gluecklich"]},"score":4,"reply":"Vier Minuten. Danach seid ihr quasi verwandt."},
+      {"label":"Schnell den Reißnagel vom Boden aufheben","when":{"wesen":["herz","schlau"]},"score":3,"reply":"{sprecher} merkt es gar nicht. Das restliche Team schon."}
      ]
     },
     {
@@ -40,7 +48,11 @@
       {"label":"„Wer zahlt das?“","score":-1,"ctx":{"rabatt":5},"reply":"„Der letzte Investor.“ Kurze Stille. Nur die Möwe redet weiter."},
       {"label":"Auf die Möwe anstoßen","score":2,"reply":"Sie heißt Gisela und ist angeblich für Personal zuständig."},
       {"label":"Selbst einen Strand einblenden","check":{"stat":"smarts","min":45},"pass":3,"fail":-1,"reply":"Jetzt sitzt ihr nebeneinander. {sprecher} reicht dir virtuell Sonnencreme.","replyFail":"Du bist jetzt eine Kartoffel und bekommst den Filter nicht weg."},
-      {"label":"Der Möwe eine Stelle anbieten","chance":0.5,"pass":3,"fail":0,"reply":"„Leitung Beschaffung.“ {sprecher} lacht so, dass der Laptop in den Sand fällt.","replyFail":"Sie ist schon Teilhaberin.","ctxFail":{"wissen":0}}
+      {"label":"Der Möwe eine Stelle anbieten","chance":0.5,"pass":3,"fail":0,"reply":"„Leitung Beschaffung.“ {sprecher} lacht so, dass der Laptop in den Sand fällt.","replyFail":"Sie ist schon Teilhaberin.","ctxFail":{"wissen":0}},
+      {"label":"Deinen Hintergrund auf „Finanzamt“ stellen","when":{"wesen":["fies","chaotisch"]},"chance":0.5,"pass":3,"fail":-2,"reply":"{sprecher} setzt sich schlagartig gerade hin. Dann lacht ihr beide. {ctx:{\"rabatt\":4}}","replyFail":"{sprecher} legt auf. Schnell. Interessant schnell. {ctx:{\"wissen\":1}}"},
+      {"label":"„Arbeit oder Urlaub?“","chance":0.6,"pass":2,"fail":-1,"reply":"„Ja.“ Immerhin ehrlich. {ctx:{\"wissen\":1}}","replyFail":"Eine Welle beantwortet die Frage."},
+      {"label":"Fragen, warum das WLAN so gut ist","when":{"wesen":["schlau","pedantisch"]},"score":3,"reply":"„Selbst gebaut.“ Eine Antenne aus einer Keksdose. Du würdest auch in die Dose investieren."},
+      {"label":"Dir auch ein Brötchen holen und mitessen","when":{"wesen":["geniesserisch","charmant"]},"score":3,"reply":"Zwei Minuten Kauen und Meeresrauschen. Das ehrlichste Meeting deines Jahres."}
      ]
     },
     {
@@ -53,7 +65,11 @@
       {"label":"„Wie viele Leute zahlen wirklich?“","when":{"ctx":{"q":{"min":70}}},"score":1,"ctx":{"wissen":1},"reply":"{sprecher} dreht den Laptop um. Die Kurve geht aus dem Bildschirm hinaus."},
       {"label":"„Wie kamt ihr auf die Idee?“","score":3,"reply":"Eine Geschichte mit einem Fahrstuhl, einer Ziege und einem Heiratsantrag. {sprecher} erzählt sie sichtlich gern."},
       {"label":"In den Kühlschrank schauen","chance":0.55,"pass":2,"fail":-1,"ctx":{"wissen":1},"reply":"Selbst gekochtes Essen mit Namensschildern. Ein Kühlschrank lügt nie.","replyFail":"Nur Energydrinks und eine Mahnung. Jemand macht die Tür wieder zu."},
-      {"label":"„Was fragt sonst nie jemand?“","chance":0.6,"pass":3,"fail":0,"reply":"{sprecher} denkt lange nach und erzählt dann etwas sehr Ehrliches über die Kaffeekasse und die Buchhaltung.","ctx":{"wissen":1},"replyFail":"„Das.“ Dann ist es lange still."}
+      {"label":"„Was fragt sonst nie jemand?“","chance":0.6,"pass":3,"fail":0,"reply":"{sprecher} denkt lange nach und erzählt dann etwas sehr Ehrliches über die Kaffeekasse und die Buchhaltung.","ctx":{"wissen":1},"replyFail":"„Das.“ Dann ist es lange still."},
+      {"label":"„Was hast du den anderen verschwiegen?“","when":{"wesen":["fies","schlau","waghalsig"]},"chance":0.5,"pass":2,"fail":-2,"reply":"Lange Pause. Dann holt {sprecher} einen zweiten Ordner. {ctx:{\"wissen\":1,\"rabatt\":5}}","replyFail":"„Nichts!“ Das kam eine halbe Sekunde zu schnell. {ctx:{\"rabatt\":3}}"},
+      {"label":"„Wer war der allererste Kunde?“","score":3,"reply":"„Meine Oma. Sie war auch der zweite.“ {sprecher} strahlt."},
+      {"label":"„Was kannst du überhaupt nicht?“","when":{"wesen":["herz","pedantisch"]},"score":3,"reply":"„Nein sagen. Und Tabellen.“ Endlich eine echte Antwort. {ctx:{\"wissen\":1}}"},
+      {"label":"„Kannst du zaubern?“","when":{"wesen":["chaotisch","gluecklich"]},"chance":0.4,"pass":4,"fail":-1,"reply":"{sprecher} kann es. Deine Uhr ist weg.","replyFail":"Aus dem Ärmel fallen vier Karten und eine Mahnung. {ctx:{\"wissen\":1,\"rabatt\":4}}"}
      ]
     },
     {
@@ -66,7 +82,11 @@
       {"label":"„Was passiert, wenn ihr streitet?“","when":{"ctx":{"q":{"min":70}}},"score":1,"ctx":{"wissen":1},"reply":"„Freitags, eine Stunde, danach Pizza.“ Alle nicken gleichzeitig."},
       {"label":"Den Bürohund kraulen","score":3,"reply":"Er heißt Umsatz. „Umsatz läuft gut“, sagt {sprecher}. Alle lachen, wie jeden Tag."},
       {"label":"Heimlich den Praktikanten ausfragen","chance":0.55,"pass":1,"fail":-3,"ctx":{"wissen":1,"rabatt":5},"reply":"Er redet zwölf Minuten ohne Luft zu holen. Du weißt jetzt alles.","replyFail":"Er ist der Bruder von {sprecher}. Oh."},
-      {"label":"Ein Klassenfoto machen und jeden nach dem Lieblingsfach fragen","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"Zweimal Mathe, dreimal Pause. Du verstehst die Firma jetzt besser als jede Folie.","ctx":{"wissen":1},"replyFail":"Alle blinzeln. Auf allen 14 Bildern."}
+      {"label":"Ein Klassenfoto machen und jeden nach dem Lieblingsfach fragen","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"Zweimal Mathe, dreimal Pause. Du verstehst die Firma jetzt besser als jede Folie.","ctx":{"wissen":1},"replyFail":"Alle blinzeln. Auf allen 14 Bildern."},
+      {"label":"Allen die Hand geben, auch der Topfpflanze","score":2,"reply":"„Das ist Gerda. Sie macht Personal.“"},
+      {"label":"„Wer geht abends als Letztes?“","when":{"wesen":["schlau","herz"]},"score":3,"reply":"Alle zeigen auf dieselbe Person. Mit der redest du später. {ctx:{\"wissen\":1}}"},
+      {"label":"„Rührt euch!“","when":{"wesen":["hitzig","waghalsig"]},"chance":0.5,"pass":3,"fail":-1,"reply":"Alle lachen und fallen in sich zusammen wie ein Zelt.","replyFail":"Niemand rührt sich. Sie haben Angst."},
+      {"label":"Fragen, wer hier eigentlich bezahlt wird","chance":0.5,"pass":1,"fail":-2,"reply":"Zwei Hände gehen hoch. Eine geht wieder runter. {ctx:{\"wissen\":1,\"rabatt\":6}}","replyFail":"Stille. {sprecher} klatscht in die Hände: „Weiter geht es!“ {ctx:{\"rabatt\":4}}"}
      ]
     },
     {
@@ -79,7 +99,11 @@
       {"label":"„Darf ich es ausprobieren?“","when":{"ctx":{"q":{"min":70}}},"score":1,"ctx":{"wissen":1},"reply":"Du willst es gar nicht mehr hergeben. Zwei Leute müssen ziehen."},
       {"label":"Den Namen {firma} genial finden","score":2,"reply":"„Den hat ein Automat gewürfelt“, sagt {sprecher} gerührt."},
       {"label":"Alle Knöpfe gleichzeitig drücken","chance":0.5,"pass":3,"fail":-2,"ctx":{"wissen":1},"reply":"Es überlebt. {sprecher} atmet zum ersten Mal seit einer Minute.","replyFail":"Im Nebenraum geht eine Sirene los. Dann das Licht aus."},
-      {"label":"Es zuerst dem Bürohund zeigen","chance":0.55,"pass":3,"fail":0,"reply":"Er schnuppert, wedelt, bleibt. Mehr Marktforschung hatte {firma} bisher nicht.","replyFail":"Er vergräbt es."}
+      {"label":"Es zuerst dem Bürohund zeigen","chance":0.55,"pass":3,"fail":0,"reply":"Er schnuppert, wedelt, bleibt. Mehr Marktforschung hatte {firma} bisher nicht.","replyFail":"Er vergräbt es."},
+      {"label":"Zuerst das Tuch loben","chance":0.6,"pass":3,"fail":0,"reply":"„Das habe ich genäht“, sagt der Praktikant leise. Er blüht auf.","replyFail":"{sprecher} überlegt kurz, ob das Tuch das bessere Produkt wäre."},
+      {"label":"„Was macht es, wenn man es fallen lässt?“","when":{"wesen":["waghalsig","chaotisch"]},"chance":0.5,"pass":3,"fail":-3,"reply":"Es hüpft. Das wusste niemand. Ab heute ist es eine Funktion. {ctx:{\"wissen\":1}}","replyFail":"Es geht kaputt. Das wussten alle. {ctx:{\"wissen\":1,\"rabatt\":6}}"},
+      {"label":"Die Anleitung lesen. Ganz.","when":{"wesen":["pedantisch","schlau"]},"check":{"stat":"smarts","min":50},"pass":3,"fail":-1,"reply":"Auf Seite drei steht: „Hier noch etwas erfinden.“ {ctx:{\"wissen\":1,\"rabatt\":4}}","replyFail":"Es gibt keine. Auch das ist eine Antwort. {ctx:{\"rabatt\":3}}"},
+      {"label":"Einen Trommelwirbel nachreichen","when":{"wesen":["charmant","dramatisch"]},"score":3,"reply":"{sprecher} deckt es wieder zu und macht es noch einmal. Viel besser."}
      ]
     },
     {
@@ -92,7 +116,11 @@
       {"label":"„Wofür genau?“","when":{"ctx":{"q":{"min":70}}},"score":1,"ctx":{"wissen":1},"reply":"Eine Liste, 14 Zeilen, jede mit Datum. Dir wird warm ums Herz."},
       {"label":"Von deinem größten Reinfall erzählen","score":3,"reply":"Aufblasbare Regenschirme. {sprecher} lacht so sehr, dass die Folie weiterspringt."},
       {"label":"Schweigen und warten","chance":0.5,"pass":1,"fail":-2,"ctx":{"rabatt":9},"reply":"Nach 40 Sekunden senkt {sprecher} von ganz allein den Preis.","replyFail":"Nach 40 Sekunden holt {sprecher} eine Gitarre."},
-      {"label":"Darunter schreiben: „Vielleicht.“","chance":0.6,"pass":3,"fail":0,"reply":"{sprecher} fotografiert die Folie. Es ist die ehrlichste Zusage, die hier je stand.","replyFail":"Es war ein Bildschirm. Der Stift ist wasserfest."}
+      {"label":"Darunter schreiben: „Vielleicht.“","chance":0.6,"pass":3,"fail":0,"reply":"{sprecher} fotografiert die Folie. Es ist die ehrlichste Zusage, die hier je stand.","replyFail":"Es war ein Bildschirm. Der Stift ist wasserfest."},
+      {"label":"„Kunden?“ danebenschreiben","when":{"wesen":["schlau","gerissen"]},"chance":0.55,"pass":2,"fail":-1,"reply":"{sprecher} schluckt und holt die echten Zahlen. {ctx:{\"wissen\":1,\"rabatt\":4}}","replyFail":"{sprecher} schreibt „Bald!“ darunter."},
+      {"label":"„Bitte zurückblättern. Bis es schön war.“","when":{"wesen":["charmant","romantisch"]},"check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"Folie vier: ein Foto vom ersten Tag. Alle werden weich.","replyFail":"Es gibt nur diese eine Folie."},
+      {"label":"„Das Fragezeichen gefällt mir.“","score":3,"reply":"{sprecher} gibt zu: Bis gestern war es ein Ausrufezeichen."},
+      {"label":"Aufstehen und den Beamer ausschalten","when":{"wesen":["dramatisch","waghalsig"]},"chance":0.5,"pass":3,"fail":-2,"reply":"„Und jetzt ohne Folien.“ Zum ersten Mal klingt es echt. {ctx:{\"wissen\":1}}","replyFail":"Im Dunkeln stolpert jemand über den Bürohund."}
      ]
     },
     {
@@ -103,7 +131,11 @@
       {"label":"Ruhig bleiben und genau hinhören","check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"ctx":{"rabatt":6},"reply":"Die Stimme kommt aus dem Nebenraum. „Hallo, Kevin“, sagst du.","replyFail":"Du hörst vor allem dein eigenes Herz."},
       {"label":"Sofort mehr bieten","score":3,"ctx":{"rabatt":-12},"reply":"„Verkauft!“, ruft {sprecher}. Im Nebenraum jubelt jemand."},
       {"label":"„Glückwunsch!“ und Jacke anziehen","chance":0.55,"pass":1,"fail":-4,"ctx":{"rabatt":14},"reply":"An der Tür hast du plötzlich drei Leute am Ärmel.","replyFail":"Niemand hält dich auf. Du kehrst um und sagst, du hättest den Schirm vergessen."},
-      {"label":"Mitreden: „Hier ist die Mutter vom Investor“","chance":0.45,"pass":4,"fail":-2,"reply":"Lange Pause. „Mama?“ Aufgelegt. Es war der Cousin von {sprecher}.","ctx":{"rabatt":8},"replyFail":"„Meine Mutter sitzt neben mir.“"}
+      {"label":"Mitreden: „Hier ist die Mutter vom Investor“","chance":0.45,"pass":4,"fail":-2,"reply":"Lange Pause. „Mama?“ Aufgelegt. Es war der Cousin von {sprecher}.","ctx":{"rabatt":8},"replyFail":"„Meine Mutter sitzt neben mir.“"},
+      {"label":"Die Stimme nach dem Wetter fragen","when":{"wesen":["gerissen","schlau"]},"chance":0.55,"pass":3,"fail":-2,"reply":"„Äh … wie bei euch?“ Die Stimme sitzt im Nebenraum. {ctx:{\"rabatt\":9}}","replyFail":"„Sonnig. Hier in Singapur.“ Im Hintergrund hört man Singapur."},
+      {"label":"„Dann teilen wir doch.“","when":{"wesen":["herz","charmant"]},"score":3,"reply":"Zwei Geldgeber, ein Handschlag, halbes Risiko. {ctx:{\"rabatt\":-2}}"},
+      {"label":"Auflegen. Es ist nicht dein Telefon.","when":{"wesen":["fies","waghalsig","hitzig"]},"chance":0.5,"pass":2,"fail":-3,"reply":"Stille. {sprecher} sieht fast erleichtert aus. {ctx:{\"rabatt\":7}}","replyFail":"Die Stimme ruft zurück. Sie ist jetzt lauter."},
+      {"label":"Die Stimme nachmachen","chance":0.45,"pass":3,"fail":-1,"reply":"„HIER IST NOCH EIN INVESTOR.“ Alle lachen. Es war der Onkel. {ctx:{\"rabatt\":5}}","replyFail":"Jetzt reden zwei tiefe Stimmen miteinander. Ihr versteht euch gut."}
      ]
     },
     {
@@ -114,7 +146,11 @@
       {"label":"Für die Ehrlichkeit danken","score":3,"reply":"{sprecher} wirkt drei Kilo leichter."},
       {"label":"„Das kostet euch was.“","score":-2,"ctx":{"rabatt":12},"reply":"Der Preis sinkt. Die Stimmung auch."},
       {"label":"Auch etwas gestehen","chance":0.6,"pass":4,"fail":-2,"reply":"Jetzt kennt ihr eure Geheimnisse. So entstehen Partnerschaften.","replyFail":"Das war zu ehrlich. Jemand schreibt mit."},
-      {"label":"„Fast?“","chance":0.6,"pass":2,"fail":-1,"reply":"„Es fehlt nur der März.“ Der März war ohnehin schlecht. Ihr lacht beide etwas zu lange.","ctx":{"wissen":1,"rabatt":5},"replyFail":"Es fehlt auch der Rest.","ctxFail":{"rabatt":6}}
+      {"label":"„Fast?“","chance":0.6,"pass":2,"fail":-1,"reply":"„Es fehlt nur der März.“ Der März war ohnehin schlecht. Ihr lacht beide etwas zu lange.","ctx":{"wissen":1,"rabatt":5},"replyFail":"Es fehlt auch der Rest.","ctxFail":{"rabatt":6}},
+      {"label":"Eine Festplatte auf den Tisch legen: „Geschenk.“","when":{"wesen":["pedantisch","herz"]},"score":3,"reply":"{sprecher} drückt sie wortlos an sich."},
+      {"label":"Laut lachen","chance":0.5,"pass":3,"fail":-1,"reply":"{sprecher} lacht mit. So lachen Menschen, die zwei Wochen nicht geschlafen haben.","replyFail":"{sprecher} lacht nicht. Das ganze Büro lacht nicht."},
+      {"label":"Eine Schweigeminute für die Daten","when":{"wesen":["dramatisch","spirituell"]},"score":3,"reply":"Bei Sekunde vierzig piept der Server. Er lebt."},
+      {"label":"„Wer hat auf ‚Löschen‘ gedrückt?“","when":{"wesen":"hitzig"},"score":-1,"reply":"Alle schauen zur Decke. Nur einer schaut auf den Boden. {ctx:{\"wissen\":1,\"rabatt\":4}}"}
      ]
     },
     {
@@ -125,7 +161,11 @@
       {"label":"„Welcher Dienstag?“","score":2,"reply":"„Genau das ist die richtige Frage“, sagt {sprecher} beeindruckt."},
       {"label":"Einen Plan mit echten Daten malen","check":{"stat":"smarts","min":60},"pass":4,"fail":-1,"reply":"Sie hängen deinen Plan daneben. Mit Rahmen.","replyFail":"In deinem Plan hat der Februar 31 Tage."},
       {"label":"Das Plakat als Verhandlungsmasse nehmen","chance":0.5,"pass":0,"fail":-3,"ctx":{"rabatt":15},"reply":"„Ein Tag Verspätung, 15 Prozent weniger.“ Niemand hat ein Gegenargument.","replyFail":"Das Plakat hat die Oma von {sprecher} gemalt."},
-      {"label":"Einen Kalender mit acht Tagen pro Woche schenken","check":{"stat":"happiness","min":50},"pass":3,"fail":0,"reply":"{sprecher} hängt ihn sofort auf. Der achte Tag heißt „Doch noch“.","replyFail":"{sprecher} verschiebt sofort drei Fristen darauf."}
+      {"label":"Einen Kalender mit acht Tagen pro Woche schenken","check":{"stat":"happiness","min":50},"pass":3,"fail":0,"reply":"{sprecher} hängt ihn sofort auf. Der achte Tag heißt „Doch noch“.","replyFail":"{sprecher} verschiebt sofort drei Fristen darauf."},
+      {"label":"„Dienstag“ durchstreichen und „irgendwann“ hinschreiben","chance":0.6,"pass":3,"fail":-1,"reply":"Das Team atmet hörbar auf.","replyFail":"{sprecher} hängt sofort ein neues auf. „Donnerstag!“"},
+      {"label":"„Um wie viel Uhr?“","when":{"wesen":["pedantisch","fies"]},"check":{"stat":"happiness","min":45},"pass":3,"fail":-1,"reply":"„Gegen Mittag.“ „Dann ist ja noch Zeit.“ Ihr grinst.","replyFail":"{sprecher} stellt einen Wecker."},
+      {"label":"Das Plakat abkaufen","when":{"wesen":["charmant","romantisch"]},"score":3,"reply":"Es hängt jetzt bei dir im Flur. Es wirkt auch dort. {ctx:{\"rabatt\":-1}}"},
+      {"label":"„Dann seid ihr ja schon fertig. Glückwunsch!“","chance":0.5,"pass":3,"fail":-2,"reply":"Kurze Verwirrung, dann eine spontane Party mit Limo.","replyFail":"{sprecher} glaubt es kurz. Das beunruhigt dich."}
      ]
     },
     {
@@ -136,7 +176,11 @@
       {"label":"Alles geben","check":{"stat":"fitness","min":55},"pass":4,"fail":-1,"reply":"Du landest im Spagat. {sprecher} filmt weinend mit.","replyFail":"Du landest im Drucker."},
       {"label":"Würdevoll mit dem Fuß wippen","score":1,"reply":"Man respektiert dein Tempo."},
       {"label":"„Ich zahle, damit das aufhört.“","score":-2,"ctx":{"rabatt":8},"reply":"Die Musik geht aus. {sprecher} hat verstanden, wie du verhandelst."},
-      {"label":"Nur mit den Augenbrauen tanzen","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"Präzise, würdevoll, im Takt. Morgen heißt das hier „der Investor“.","replyFail":"Man fragt, ob du etwas im Auge hast."}
+      {"label":"Nur mit den Augenbrauen tanzen","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"Präzise, würdevoll, im Takt. Morgen heißt das hier „der Investor“.","replyFail":"Man fragt, ob du etwas im Auge hast."},
+      {"label":"Die Schritte vorher schriftlich verlangen","when":{"wesen":"pedantisch"},"chance":0.5,"pass":3,"fail":0,"reply":"Es gibt ein Diagramm. Mit Pfeilen. Die Firma ist ordentlicher, als sie aussieht. {ctx:{\"wissen\":1}}","replyFail":"„Man FÜHLT sie“, sagt {sprecher}."},
+      {"label":"Dem Schüchternsten die Hand hinhalten","when":{"wesen":["herz","charmant"]},"score":4,"reply":"Er tanzt. Er tanzt UNGLAUBLICH. Niemand hatte es gewusst."},
+      {"label":"Um 14:59 Uhr einen dringenden Anruf bekommen","when":{"wesen":"gerissen"},"chance":0.5,"pass":0,"fail":-2,"reply":"Drei Minuten lang redest du ernst mit deiner Wetter-App.","replyFail":"Dein Handy liegt auf dem Tisch. Es ist aus."},
+      {"label":"Das Tempo verdoppeln","when":{"wesen":["waghalsig","chaotisch"]},"check":{"stat":"fitness","min":60},"pass":4,"fail":-2,"reply":"Nach zwei Minuten liegen alle auf dem Boden und lieben dich.","replyFail":"Nach zwei Minuten liegst nur du auf dem Boden."}
      ]
     },
     {
@@ -147,7 +191,11 @@
       {"label":"Fairer Preis, Handschlag","score":3,"reply":"Der Handschlag dauert ewig. Beide warten, dass der andere loslässt."},
       {"label":"Gut begründet weniger bieten","check":{"stat":"smarts","min":55},"pass":1,"fail":-2,"ctx":{"rabatt":12},"reply":"Deine Argumente sitzen. {sprecher} rechnet nach und seufzt.","replyFail":"Du verrechnest dich laut."},
       {"label":"„Ein Drittel weniger, sonst gehe ich.“","chance":0.35,"pass":0,"fail":-6,"ctx":{"rabatt":30},"reply":"Stille. Dann ein sehr langsames Nicken.","replyFail":"„Die Tür klemmt etwas. Du musst sie anheben.“"},
-      {"label":"Den Preis lassen, aber einen Tischtennis-Rückkampf verlangen","score":4,"reply":"{sprecher} schreibt es wirklich in den Vertrag. Paragraf 7: „Rückkampf, jederzeit.“"}
+      {"label":"Den Preis lassen, aber einen Tischtennis-Rückkampf verlangen","score":4,"reply":"{sprecher} schreibt es wirklich in den Vertrag. Paragraf 7: „Rückkampf, jederzeit.“"},
+      {"label":"„Eine Bedingung: Einmal pro Woche geht ihr früh nach Hause.“","when":{"wesen":["herz","geniesserisch"]},"score":4,"reply":"Hinten schnieft jemand. {sprecher} schlägt ein."},
+      {"label":"Die Hälfte jetzt, die Hälfte, wenn es läuft","when":{"wesen":["schlau","gerissen"]},"check":{"stat":"smarts","min":55},"pass":2,"fail":-1,"reply":"„Fair“, sagt {sprecher} nach einem Blick in die Runde. {ctx:{\"rabatt\":7}}","replyFail":"„Dann gibt es auch nur den halben Handschlag.“ {ctx:{\"rabatt\":2}}"},
+      {"label":"Um den Preis eine Partie Tischtennis spielen","when":{"wesen":["waghalsig","chaotisch"]},"check":{"stat":"fitness","min":55},"pass":3,"fail":-2,"reply":"11:9. {sprecher} verlangt eine Revanche und bekommt keine. {ctx:{\"rabatt\":14}}","replyFail":"3:11. Du zahlst drauf. {ctx:{\"rabatt\":-8}}"},
+      {"label":"Eine Nacht darüber schlafen","score":2,"reply":"Am Morgen gefällt es dir immer noch. Das ist das beste Zeichen."}
      ]
     },
     {
@@ -158,7 +206,11 @@
       {"label":"Ein zweites Herz malen","score":3,"reply":"Die Serviette kommt hinter Glas."},
       {"label":"Die letzte Null dezent abtupfen","chance":0.35,"pass":1,"fail":-3,"ctx":{"rabatt":25},"reply":"„Verwischt ist verwischt“, sagt {sprecher} und grinst.","replyFail":"Jetzt fehlt der halbe Preis und dein ganzer guter Ruf."},
       {"label":"Gegenangebot, auch mit Herz","check":{"stat":"looks","min":50},"pass":2,"fail":-1,"ctx":{"rabatt":10},"reply":"Wer kann da Nein sagen?","replyFail":"Dein Herz sieht aus wie eine Niere."},
-      {"label":"Die Serviette einrahmen lassen, samt Preis","chance":0.6,"pass":4,"fail":0,"reply":"„So hat noch niemand Ja gesagt.“ Sie hängt ab jetzt über der Tischtennisplatte.","replyFail":"Du putzt dir aus Versehen den Mund damit ab."}
+      {"label":"Die Serviette einrahmen lassen, samt Preis","chance":0.6,"pass":4,"fail":0,"reply":"„So hat noch niemand Ja gesagt.“ Sie hängt ab jetzt über der Tischtennisplatte.","replyFail":"Du putzt dir aus Versehen den Mund damit ab."},
+      {"label":"Die Serviette umdrehen","when":{"wesen":["schlau","gerissen"]},"chance":0.5,"pass":2,"fail":-1,"reply":"Hinten steht der Preis, den sie sich zuerst nicht getraut haben. Er ist kleiner. {ctx:{\"rabatt\":13}}","replyFail":"Hinten steht ein Kuchenrezept. Auch wertvoll. {ctx:{\"rabatt\":0}}"},
+      {"label":"Die Zusage auf einen Bierdeckel schreiben","when":{"wesen":["charmant","chaotisch"]},"score":3,"reply":"{sprecher} rahmt ihn ein. Er hängt bis heute im Flur."},
+      {"label":"Dir damit den Mund abwischen","when":{"wesen":["geniesserisch","fies"]},"chance":0.4,"pass":1,"fail":-3,"reply":"„Das war der PREIS!“ „Oh. Wie war er noch?“ Beim zweiten Mal ist er kleiner. {ctx:{\"rabatt\":16}}","replyFail":"Jetzt klebt dir eine Zahl an der Backe."},
+      {"label":"Fragen, wem das Herz gilt","chance":0.6,"pass":3,"fail":0,"reply":"„Der Firma.“ {sprecher} wird trotzdem rot.","replyFail":"„Das ist eine Birne.“"}
      ]
     },
     {
@@ -169,7 +221,11 @@
       {"label":"Kurz etwas Nettes sagen","score":3,"reply":"Drei Stimmen dafür. Vier, wenn man den Hund mitzählt."},
       {"label":"Einen Rabatt zur Abstimmung stellen","chance":0.5,"pass":0,"fail":-2,"ctx":{"rabatt":14},"reply":"Zwei zu eins für den Rabatt. Demokratie ist schön.","replyFail":"Null zu drei. Der Hund knurrt."},
       {"label":"Selbst mitstimmen","score":-1,"ctx":{"rabatt":4},"reply":"Vier Zettel bei drei Leuten. Alle tun, als wäre nichts."},
-      {"label":"Eine Wahlurne basteln, mit Glitzer","chance":0.6,"pass":3,"fail":0,"reply":"Drei Stimmen, vier Ja. Niemand will es nachprüfen.","replyFail":"Eine Stimme ist enthalten. Es ist die vom Praktikanten, und sie ist beleidigt.","ctxFail":{"rabatt":3}}
+      {"label":"Eine Wahlurne basteln, mit Glitzer","chance":0.6,"pass":3,"fail":0,"reply":"Drei Stimmen, vier Ja. Niemand will es nachprüfen.","replyFail":"Eine Stimme ist enthalten. Es ist die vom Praktikanten, und sie ist beleidigt.","ctxFail":{"rabatt":3}},
+      {"label":"Hinausgehen und nicht lauschen","score":3,"reply":"Durch die Tür hörst du trotzdem „Drei zu null!“ und dann „Psst!“."},
+      {"label":"Stimmzettel mit „Ja“ und „Natürlich“ verteilen","when":{"wesen":["gerissen","charmant"]},"chance":0.55,"pass":4,"fail":-2,"reply":"Zweimal „Natürlich“, einmal ein Smiley.","replyFail":"Jemand malt ein drittes Kästchen dazu."},
+      {"label":"Sagen, was bei einem Nein passiert: nichts","when":{"wesen":["herz","spirituell"]},"score":4,"reply":"„Zum Sommerfest komme ich trotzdem.“ Einstimmig."},
+      {"label":"Während der Auszählung Eis ausgeben","when":{"wesen":"geniesserisch"},"score":2,"reply":"Bestechung mit Streuseln. Sie wirkt. {ctx:{\"rabatt\":2}}"}
      ]
     }
    ]
@@ -191,7 +247,11 @@
       {"label":"Erst die Zahlen, dann der Kuchen","check":{"stat":"smarts","min":55},"pass":3,"fail":0,"ctx":{"dq":9},"ctxFail":{"dq":2},"reply":"Ihr findet drei Löcher und stopft zwei. Der Kuchen ist auch gut.","replyFail":"Die Zahlen sind auf dem Kopf. Oder du."},
       {"label":"Zwei Wochen selbst mitarbeiten","score":2,"stats":{"health":-2},"ctx":{"dq":11},"reply":"Du beantwortest Mails, schleppst Kisten und weißt jetzt, wo es klemmt."},
       {"label":"Kuchen essen, Mut zusprechen","score":0,"stats":{"happiness":2},"ctx":{"dq":3},"reply":"„Danke“, sagt {sprecher} mit vollem Mund."},
-      {"label":"Den Kuchen in Stücke teilen, genau wie die Ausgaben","chance":0.6,"pass":3,"fail":0,"reply":"Das größte Stück heißt „Bürodeko“. Niemand möchte es essen. Es wird gestrichen.","ctx":{"dq":9},"replyFail":"{sprecher} isst alle Ausgaben auf.","ctxFail":{"dq":2}}
+      {"label":"Den Kuchen in Stücke teilen, genau wie die Ausgaben","chance":0.6,"pass":3,"fail":0,"reply":"Das größte Stück heißt „Bürodeko“. Niemand möchte es essen. Es wird gestrichen.","ctx":{"dq":9},"replyFail":"{sprecher} isst alle Ausgaben auf.","ctxFail":{"dq":2}},
+      {"label":"„Was ist im Kuchen, und was ist in der Bilanz?“","when":{"wesen":["schlau","fies"]},"check":{"stat":"smarts","min":50},"pass":3,"fail":-1,"reply":"„Rosinen. Und Löcher.“ Ab jetzt redet ihr offen. {ctx:{\"dq\":9}}","replyFail":"„In beiden viel Luft.“ {ctx:{\"dq\":2}}"},
+      {"label":"Alle Rechnungen auf dem Boden auslegen und sortieren","when":{"wesen":"pedantisch"},"score":3,"reply":"Drei Stapel: sofort, bald, nie wieder. {ctx:{\"dq\":10}}"},
+      {"label":"Den Kuchen verkaufen","when":{"wesen":["gerissen","geniesserisch"]},"chance":0.5,"pass":3,"fail":-1,"reply":"Er macht im ersten Monat mehr Umsatz als {firma}. {ctx:{\"wert\":10,\"dq\":4}}","replyFail":"Es ist eine Backmischung. {ctx:{\"dq\":1}}"},
+      {"label":"„Hier geht niemand raus, bis es einen Plan gibt.“","when":{"wesen":["hitzig","dramatisch"]},"check":{"stat":"health","min":45},"pass":3,"fail":0,"reply":"Um vier Uhr früh steht er. Auf einem Pizzakarton. {ctx:{\"dq\":11}}","replyFail":"Um vier Uhr früh schlaft ihr alle auf dem Teppich. Auch das verbindet. {ctx:{\"dq\":4}}"}
      ]
     },
     {
@@ -203,7 +263,11 @@
       {"label":"Auf ein einziges Ziel festnageln","check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"ctx":{"dq":8},"ctxFail":{"dq":-2},"reply":"Ein Ziel, ein Zettel, ein Team. Es klappt fast unheimlich gut.","replyFail":"Am Ende gibt es sieben einzige Ziele."},
       {"label":"Mehr Werbung fordern","score":1,"ctx":{"wert":9,"dq":-2},"reply":"Plötzlich kennt man {firma}. Nur die Hotline ist überlastet."},
       {"label":"Deine Kontakte anrufen","check":{"stat":"looks","min":55},"pass":3,"fail":0,"ctx":{"wert":12,"dq":3},"reply":"Drei Anrufe, zwei Zusagen, ein Rezept für Linsensuppe.","replyFail":"Alle freuen sich, von dir zu hören. Dann haben alle schlechten Empfang."},
-      {"label":"Die Wand vergrößern, damit die Kurve wieder draufpasst","chance":0.5,"pass":3,"fail":-1,"reply":"Auf dem neuen Teil sieht man es: Es geht jeden Dienstag bergab. Man schafft den Dienstag ab.","ctx":{"dq":7,"wert":3},"replyFail":"Auf dem neuen Teil sieht man es. Man hätte es lieber nicht gesehen.","ctxFail":{"dq":-2}}
+      {"label":"Die Wand vergrößern, damit die Kurve wieder draufpasst","chance":0.5,"pass":3,"fail":-1,"reply":"Auf dem neuen Teil sieht man es: Es geht jeden Dienstag bergab. Man schafft den Dienstag ab.","ctx":{"dq":7,"wert":3},"replyFail":"Auf dem neuen Teil sieht man es. Man hätte es lieber nicht gesehen.","ctxFail":{"dq":-2}},
+      {"label":"Einen Kunden anrufen, laut gestellt","when":{"wesen":["waghalsig","herz"]},"chance":0.6,"pass":3,"fail":-1,"reply":"„Ich mag euch, aber der Knopf ist zu klein.“ Der Knopf war das ganze Problem. {ctx:{\"dq\":9}}","replyFail":"„Wer ist da?“ Er ist seit Monaten kein Kunde mehr. {ctx:{\"dq\":2}}"},
+      {"label":"Die Kurve „Charakter“ nennen","when":{"wesen":["gerissen","chaotisch"]},"chance":0.4,"pass":2,"fail":-2,"reply":"„Wachstum mit Charakter.“ Die Presse liebt es. {ctx:{\"wert\":10}}","replyFail":"Darauf fällt niemand herein. Nicht einmal der Bürohund. {ctx:{\"dq\":-2}}"},
+      {"label":"Einen Monat lang nichts Neues anfangen","when":{"wesen":["spirituell","geniesserisch"]},"score":3,"reply":"Danach funktioniert plötzlich alles Alte. {ctx:{\"dq\":8}}"},
+      {"label":"Den Praktikanten fragen","check":{"stat":"smarts","min":45},"pass":3,"fail":0,"reply":"„Donnerstags ist der Shop immer offline.“ „IMMER?“ „Hat nie jemand gefragt.“ {ctx:{\"dq\":8}}","replyFail":"Er wusste nicht, dass er reden darf. {ctx:{\"dq\":3}}"}
      ]
     },
     {
@@ -215,7 +279,11 @@
       {"label":"Vollgas!","chance":0.5,"pass":3,"fail":-3,"ctx":{"wert":26},"ctxFail":{"dq":-12},"reply":"Die Bestellungen kommen schneller als das Konfetti.","replyFail":"Zu schnell. Zwei Räder sind ab, und das ist nicht nur ein Bild."},
       {"label":"Erst das Fundament festigen","score":2,"ctx":{"dq":7,"wert":-3},"reply":"Unsexy, vernünftig, goldrichtig."},
       {"label":"Das Konfetti aufheben für nächstes Mal","score":1,"ctx":{"dq":3},"reply":"{sprecher} notiert: „sparsam“. Mit Glitzer am Stift."},
-      {"label":"Nach dem Warum fragen, während das Konfetti noch fällt","check":{"stat":"smarts","min":50},"pass":3,"fail":0,"reply":"Es war eine einzige Kundin mit sehr vielen Freundinnen. Ihr schickt ihr Blumen und fragt sie alles.","ctx":{"dq":8,"wert":4},"replyFail":"„Keine Ahnung!“, ruft {sprecher} glücklich.","ctxFail":{"dq":1}}
+      {"label":"Nach dem Warum fragen, während das Konfetti noch fällt","check":{"stat":"smarts","min":50},"pass":3,"fail":0,"reply":"Es war eine einzige Kundin mit sehr vielen Freundinnen. Ihr schickt ihr Blumen und fragt sie alles.","ctx":{"dq":8,"wert":4},"replyFail":"„Keine Ahnung!“, ruft {sprecher} glücklich.","ctxFail":{"dq":1}},
+      {"label":"Dem ganzen Team einen Bonus geben","when":{"wesen":["herz","charmant"]},"score":3,"reply":"Am nächsten Tag kommen alle freiwillig früher. {ctx:{\"dq\":8,\"wert\":-2}}"},
+      {"label":"Das Konfetti auffegen","when":{"wesen":"pedantisch"},"score":2,"reply":"Darunter liegt eine unbezahlte Rechnung. Gut, dass jemand fegt. {ctx:{\"dq\":5}}"},
+      {"label":"Sofort die Presse einladen","when":{"wesen":["dramatisch","gerissen"]},"check":{"stat":"looks","min":50},"pass":3,"fail":-1,"reply":"„Das Wunder aus dem Hinterhof.“ Der Name bleibt. {ctx:{\"wert\":16}}","replyFail":"Der Reporter fotografiert nur den Bürohund. {ctx:{\"wert\":5}}"},
+      {"label":"„Und was war der schlechteste Monat?“","when":{"wesen":["schlau","fies"]},"score":2,"reply":"{sprecher} erzählt es. Danach schmeckt der Sekt noch besser. {ctx:{\"dq\":7}}"}
      ]
     },
     {
@@ -226,7 +294,11 @@
       {"label":"Mitgehen","chance":0.45,"pass":3,"fail":-3,"ctx":{"wert":40,"dq":4},"ctxFail":{"dq":-14},"reply":"Es stellt sich heraus: Die Welt hat genau darauf gewartet.","replyFail":"Die Hunde haben sich nicht registriert."},
       {"label":"Erst mit zehn Leuten testen","score":2,"ctx":{"dq":7},"reply":"Neun sagen Nein, eine Person kauft drei. Ihr lernt eine Menge."},
       {"label":"„Auf keinen Fall.“","score":0,"ctx":{"dq":-2},"reply":"{sprecher} schmollt. Der Hund auch."},
-      {"label":"Einen Hund in den Beirat holen","chance":0.55,"pass":3,"fail":-1,"reply":"Er lehnt den Plan ab, indem er darauf schläft. Alle akzeptieren das.","ctx":{"dq":8},"replyFail":"Er ist begeistert. Von allem.","ctxFail":{"dq":-5}}
+      {"label":"Einen Hund in den Beirat holen","chance":0.55,"pass":3,"fail":-1,"reply":"Er lehnt den Plan ab, indem er darauf schläft. Alle akzeptieren das.","ctx":{"dq":8},"replyFail":"Er ist begeistert. Von allem.","ctxFail":{"dq":-5}},
+      {"label":"„Welche Rasse?“","when":{"wesen":["gluecklich","herz","chaotisch"]},"chance":0.5,"pass":3,"fail":-2,"reply":"„Alle.“ Das ist keine Strategie. Das ist eine Haltung. Sie verkauft sich. {ctx:{\"wert\":20,\"dq\":4}}","replyFail":"„Egal.“ Das war die falsche Antwort. {ctx:{\"dq\":-8}}"},
+      {"label":"Einen Hund den Businessplan prüfen lassen","chance":0.5,"pass":3,"fail":0,"reply":"Er frisst Seite acht. Seite acht war wirklich schlecht. {ctx:{\"dq\":7}}","replyFail":"Er frisst alles. {ctx:{\"dq\":1}}"},
+      {"label":"Das Alte weiterführen und die Hunde nebenbei","when":{"wesen":["schlau","pedantisch"]},"score":3,"reply":"Zwei Beine und vier Pfoten. Das steht stabil. {ctx:{\"dq\":5,\"wert\":6}}"},
+      {"label":"„Wann war dein letzter Urlaub?“","score":2,"reply":"„Was ist das?“ Nach einer Woche am Meer sind die Hunde wieder aus dem Plan. {ctx:{\"dq\":6}}"}
      ]
     },
     {
@@ -237,7 +309,11 @@
       {"label":"Klagen","cost":15000,"chance":0.5,"pass":3,"fail":-2,"ctx":{"wert":28},"ctxFail":{"dq":-5},"reply":"Der Konzern zahlt und entschuldigt sich ganzseitig.","replyFail":"Die Gegenseite hat 40 Anwälte. Und einen Shuttlebus."},
       {"label":"Schneller und besser sein","check":{"stat":"smarts","min":58},"pass":3,"fail":-1,"ctx":{"dq":10},"ctxFail":{"dq":-4},"reply":"Als sie Version eins kopiert haben, seid ihr bei Version vier.","replyFail":"Schneller, ja. Besser wird noch geprüft."},
       {"label":"Dem Konzern Seife schicken","chance":0.4,"pass":4,"fail":-1,"ctx":{"wert":32},"reply":"„Für saubere Hände.“ Das Foto geht um die Welt.","replyFail":"Sie bedanken sich und kopieren auch die Seife."},
-      {"label":"In deren Werbung heimlich mitspielen","chance":0.4,"pass":4,"fail":-1,"reply":"Du läufst mit einem Schild durchs Bild: „Original gibt es bei {firma}“. Es läuft zur besten Sendezeit.","ctx":{"wert":30},"replyFail":"Du bekommst die Hauptrolle. Und bist jetzt deren Gesicht.","ctxFail":{"wert":-6}}
+      {"label":"In deren Werbung heimlich mitspielen","chance":0.4,"pass":4,"fail":-1,"reply":"Du läufst mit einem Schild durchs Bild: „Original gibt es bei {firma}“. Es läuft zur besten Sendezeit.","ctx":{"wert":30},"replyFail":"Du bekommst die Hauptrolle. Und bist jetzt deren Gesicht.","ctxFail":{"wert":-6}},
+      {"label":"Werben mit: „Das Original. Mit Fehlern.“","when":{"wesen":["charmant","fies"]},"chance":0.5,"pass":3,"fail":-2,"reply":"Jetzt wollen alle das mit den Fehlern. {ctx:{\"wert\":24}}","replyFail":"Niemand versteht den Witz. Die Kundschaft fragt nach den Fehlern. {ctx:{\"wert\":-5}}"},
+      {"label":"Dort anrufen und Nachhilfe anbieten","when":{"wesen":["gerissen","waghalsig"]},"chance":0.4,"pass":4,"fail":-1,"reply":"Sie nehmen an. Für ein Honorar, das wehtut. Ihnen. {ctx:{\"wert\":28}}","replyFail":"„Haben wir schon.“ Euer Ex-Praktikant arbeitet dort. {ctx:{\"dq\":-3}}"},
+      {"label":"Der ganzen Kundschaft persönlich schreiben","when":{"wesen":["herz","pedantisch"]},"score":3,"reply":"4.000 Briefe, vier Blasen, keine einzige Kündigung. {ctx:{\"dq\":9}}"},
+      {"label":"Etwas Unsinniges einbauen und schauen, ob sie es kopieren","when":{"wesen":["chaotisch","schlau"]},"chance":0.6,"pass":4,"fail":0,"reply":"Nach drei Wochen hat ihr Produkt auch eine Trillerpfeife. Das Internet lacht. {ctx:{\"wert\":22}}","replyFail":"Alle lieben die Trillerpfeife. Bei beiden. {ctx:{\"dq\":4}}"}
      ]
     },
     {
@@ -248,7 +324,11 @@
       {"label":"Etwas von deinem Anteil abgeben","score":3,"ctx":{"anteil":-6,"dq":13},"reply":"Wer mitbesitzt, bleibt. Und macht abends das Licht aus."},
       {"label":"Massagesessel kaufen","cost":3500,"chance":0.6,"pass":3,"fail":-2,"ctx":{"dq":9},"ctxFail":{"dq":-6},"reply":"Problem gelöst. Es gibt jetzt allerdings eine Warteliste.","replyFail":"Der Sessel bleibt. Der Kopf geht."},
       {"label":"Ziehen lassen","score":-1,"ctx":{"dq":-8},"reply":"Zum Abschied gibt es eine Karte. Alle unterschreiben, auch der Drucker."},
-      {"label":"Eine Woche lang jeden Abend gemeinsam kochen","chance":0.55,"pass":3,"fail":-1,"reply":"Am Freitag, bei Risotto, fällt der Satz: „Drüben gibt es nur Automaten.“","ctx":{"dq":10},"replyFail":"Das Risotto brennt an. Die Kündigung liegt daneben.","ctxFail":{"dq":-7}}
+      {"label":"Eine Woche lang jeden Abend gemeinsam kochen","chance":0.55,"pass":3,"fail":-1,"reply":"Am Freitag, bei Risotto, fällt der Satz: „Drüben gibt es nur Automaten.“","ctx":{"dq":10},"replyFail":"Das Risotto brennt an. Die Kündigung liegt daneben.","ctxFail":{"dq":-7}},
+      {"label":"„Was würde dich hier halten?“","when":{"wesen":["herz","schlau"]},"score":3,"reply":"„Weniger Meetings.“ Das war alles. Das war wirklich alles. {ctx:{\"dq\":10}}"},
+      {"label":"Eine Abschiedsrede halten, bei der niemand gehen kann","when":{"wesen":["dramatisch","romantisch"]},"chance":0.5,"pass":3,"fail":-1,"reply":"Bei „unser gemeinsamer Drucker“ kippt die Entscheidung. Sie bleiben. {ctx:{\"dq\":10}}","replyFail":"„Schön gesagt.“ Und weg. {ctx:{\"dq\":-7}}"},
+      {"label":"Einen neuen Titel anbieten","when":{"wesen":"gerissen"},"chance":0.4,"pass":2,"fail":-2,"reply":"„Oberstes Genie.“ Es steht jetzt auf der Visitenkarte. Es wirkt. {ctx:{\"dq\":6}}","replyFail":"„Dort bekomme ich zwei Titel.“ {ctx:{\"dq\":-7}}"},
+      {"label":"Vorschlagen, den Sessel vorher zu testen","chance":0.5,"pass":3,"fail":-1,"reply":"Er kneift. Er kneift SEHR. Der beste Kopf bleibt. {ctx:{\"dq\":8}}","replyFail":"Er ist fantastisch. {ctx:{\"dq\":-6}}"}
      ]
     },
     {
@@ -259,7 +339,11 @@
       {"label":"Beide in einen Fahrstuhl stecken","chance":0.6,"pass":4,"fail":-3,"ctx":{"dq":13},"ctxFail":{"dq":-9},"reply":"Nach drei Stunden kommen sie mit einer gemeinsamen Idee heraus.","replyFail":"Nach drei Stunden kommen sie mit zwei Kündigungen heraus."},
       {"label":"Ruhig vermitteln","check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"ctx":{"dq":9},"ctxFail":{"dq":-4},"reply":"Es ging die ganze Zeit um einen Parkplatz.","replyFail":"Jetzt kleben auch Zettel an dir."},
       {"label":"Einen Gründer auszahlen","cost":25000,"score":1,"ctx":{"anteil":9,"dq":2},"reply":"Die Wand ist wieder weiß. Dein Anteil wächst."},
-      {"label":"Selbst Zettel dazwischenkleben: „Du hast recht“","chance":0.5,"pass":4,"fail":-1,"reply":"Beide halten sie für die des anderen. Am Abend umarmen sie sich an der Wand.","ctx":{"dq":11},"replyFail":"Sie erkennen deine Schrift. Jetzt reden sie wieder miteinander. Über dich.","ctxFail":{"dq":2}}
+      {"label":"Selbst Zettel dazwischenkleben: „Du hast recht“","chance":0.5,"pass":4,"fail":-1,"reply":"Beide halten sie für die des anderen. Am Abend umarmen sie sich an der Wand.","ctx":{"dq":11},"replyFail":"Sie erkennen deine Schrift. Jetzt reden sie wieder miteinander. Über dich.","ctxFail":{"dq":2}},
+      {"label":"Die Zettel verstecken","when":{"wesen":["fies","chaotisch"]},"chance":0.55,"pass":3,"fail":-2,"reply":"„WO SIND DIE ZETTEL?“ Es ist ihr erstes Gespräch seit Wochen. {ctx:{\"dq\":10}}","replyFail":"Sie nehmen Servietten. {ctx:{\"dq\":-5}}"},
+      {"label":"Den allerersten Zettel suchen","when":{"wesen":["romantisch","herz"]},"chance":0.6,"pass":4,"fail":0,"reply":"Ganz unten, vergilbt: „Wir machen das, oder?“ „JA.“ Beide schniefen. {ctx:{\"dq\":12}}","replyFail":"Er ist weg. Aber beim Suchen reden sie. {ctx:{\"dq\":5}}"},
+      {"label":"Neue Regel: höchstens vier Wörter pro Zettel","when":{"wesen":"pedantisch"},"score":2,"reply":"„Tut mir leid. Kaffee?“ Geht doch. {ctx:{\"dq\":6}}"},
+      {"label":"Einen gemeinsamen Feind erfinden","when":{"wesen":"gerissen"},"chance":0.5,"pass":3,"fail":-2,"reply":"„Der Vermieter will die Wand zurück!“ Schon halten sie zusammen. {ctx:{\"dq\":9}}","replyFail":"Sie haben schon einen. Dich. {ctx:{\"dq\":-5}}"}
      ]
     },
     {
@@ -270,7 +354,11 @@
       {"label":"Lila!","score":2,"ctx":{"wert":18,"dq":-3},"reply":"Der Vertrag ist da. Die Farbe geht nicht mehr ab."},
       {"label":"„Wir haben auch unseren Stolz.“","chance":0.45,"pass":3,"fail":-1,"ctx":{"dq":7,"wert":14},"ctxFail":{"wert":-6},"reply":"„Endlich jemand mit Rückgrat.“ Er unterschreibt trotzdem.","replyFail":"Stolz lässt sich schlecht überweisen."},
       {"label":"Nur zu seinen Terminen lila","check":{"stat":"smarts","min":60},"pass":3,"fail":-2,"ctx":{"wert":18},"ctxFail":{"wert":-8},"reply":"Ein Lichtschalter, drei lila Lampen. Genial.","replyFail":"Er kommt unangemeldet. An einem weißen Tag."},
-      {"label":"Einen Lila-Mittwoch einführen","chance":0.65,"pass":3,"fail":0,"reply":"Der Großkunde kommt jeden Mittwoch, unterschreibt und bleibt zum Essen.","ctx":{"wert":15,"dq":3},"replyFail":"Er kommt an einem Donnerstag.","ctxFail":{"wert":-5}}
+      {"label":"Einen Lila-Mittwoch einführen","chance":0.65,"pass":3,"fail":0,"reply":"Der Großkunde kommt jeden Mittwoch, unterschreibt und bleibt zum Essen.","ctx":{"wert":15,"dq":3},"replyFail":"Er kommt an einem Donnerstag.","ctxFail":{"wert":-5}},
+      {"label":"„Welches Lila genau?“","when":{"wesen":["pedantisch","schlau"]},"score":3,"reply":"Nach 40 Farbkarten ist der Kunde so müde, dass ein lila Knopf reicht. {ctx:{\"wert\":13,\"dq\":2}}"},
+      {"label":"Ihm stattdessen Grün verkaufen","when":{"wesen":["gerissen","charmant"]},"check":{"stat":"looks","min":50},"pass":4,"fail":-2,"reply":"„Grün ist das neue Lila.“ Er unterschreibt. {ctx:{\"wert\":18,\"dq\":2}}","replyFail":"„Grün“, sagt er leise, „ist die Farbe der Konkurrenz.“ {ctx:{\"wert\":-6}}"},
+      {"label":"Selbst komplett lila zum Termin kommen","when":{"wesen":["waghalsig","chaotisch"]},"chance":0.6,"pass":3,"fail":-1,"reply":"Haare, Schuhe, Zunge. Er weint vor Glück. {ctx:{\"wert\":15}}","replyFail":"Er hatte „Flieder“ gemeint. {ctx:{\"wert\":-4}}"},
+      {"label":"Das ganze Team abstimmen lassen","score":2,"reply":"Elf zu eins gegen Lila. Die eine Stimme ist schon lila. {ctx:{\"dq\":7}}"}
      ]
     },
     {
@@ -281,7 +369,11 @@
       {"label":"Tickets verkaufen","chance":0.6,"pass":3,"fail":-2,"ctx":{"wert":14,"dq":3},"ctxFail":{"dq":-6},"reply":"Das Riesenrad macht mehr Gewinn als die Firma. Vorerst.","replyFail":"Es quietscht. Die Nachbarschaft auch."},
       {"label":"Meetings in den Gondeln","score":2,"ctx":{"dq":6},"reply":"Eine Runde, eine Entscheidung. Niemand redet mehr zu lange."},
       {"label":"Ausgabenstopp verhängen","score":1,"ctx":{"dq":8,"wert":-6},"reply":"Ab jetzt braucht auch Druckerpapier drei Unterschriften."},
-      {"label":"Die Einweihung der höchsten Bürotür der Stadt feiern","chance":0.5,"pass":3,"fail":-1,"reply":"Neue Adresse: „Gondel 4, oben“. Die Post braucht länger, die Presse nicht.","ctx":{"wert":18},"replyFail":"Es bleibt stehen. Mit der Buchhaltung ganz oben.","ctxFail":{"dq":-5}}
+      {"label":"Die Einweihung der höchsten Bürotür der Stadt feiern","chance":0.5,"pass":3,"fail":-1,"reply":"Neue Adresse: „Gondel 4, oben“. Die Post braucht länger, die Presse nicht.","ctx":{"wert":18},"replyFail":"Es bleibt stehen. Mit der Buchhaltung ganz oben.","ctxFail":{"dq":-5}},
+      {"label":"Lange Sitzungen nach ganz oben verlegen","when":{"wesen":["fies","gerissen"]},"chance":0.5,"pass":3,"fail":-2,"reply":"Noch nie waren Sitzungen so kurz. {ctx:{\"dq\":6,\"wert\":5}}","replyFail":"Es bleibt stehen. Vier Stunden. Es gibt ein Protokoll. {ctx:{\"dq\":-4}}"},
+      {"label":"Fahrten für Heiratsanträge verkaufen","when":{"wesen":"romantisch"},"chance":0.65,"pass":3,"fail":0,"reply":"61 Ja, zwei Nein, ein „Mir ist schlecht“. {ctx:{\"wert\":13}}","replyFail":"Bei Windstärke sieben sagt niemand Ja. {ctx:{\"wert\":2}}"},
+      {"label":"Den Vertrag noch einmal lesen","when":{"wesen":["pedantisch","schlau"]},"check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"reply":"Seite neun: Rückgabe bis Freitag. Heute ist Freitag. {ctx:{\"dq\":8}}","replyFail":"Seite neun: Er verlängert sich automatisch. {ctx:{\"dq\":-2}}"},
+      {"label":"Strom damit erzeugen","when":{"wesen":"chaotisch"},"chance":0.35,"pass":4,"fail":-1,"reply":"Es reicht für die Kaffeemaschine. Und für alle Schlagzeilen. {ctx:{\"wert\":16,\"dq\":4}}","replyFail":"Es reicht für eine Taschenlampe. {ctx:{\"dq\":1}}"}
      ]
     },
     {
@@ -292,7 +384,11 @@
       {"label":"Alles selbst beantworten","check":{"stat":"smarts","min":60},"pass":3,"fail":-2,"ctx":{"dq":10},"ctxFail":{"dq":-6},"reply":"Die Behörde bedankt sich. Das ist seit 1987 nicht mehr passiert.","replyFail":"Sie haben jetzt 124 Fragen."},
       {"label":"Eine Fachkanzlei bezahlen","cost":12000,"score":2,"ctx":{"dq":8},"reply":"Erledigt in zwei Tagen. Die Rechnung kommt auch per Fax."},
       {"label":"Zurückfaxen: „Neue Nummer, wer da?“","chance":0.3,"pass":4,"fail":-4,"ctx":{"dq":6,"wert":8},"ctxFail":{"dq":-12},"reply":"Das Amt lacht. Die Akte ist seitdem verschwunden.","replyFail":"Das Amt lacht nicht."},
-      {"label":"Persönlich hingehen, mit Kuchen und Locher","check":{"stat":"looks","min":50},"pass":3,"fail":0,"reply":"Aus 62 Fragen werden vier. Der Locher bleibt als Freundschaftsgeschenk dort.","ctx":{"dq":9},"replyFail":"„Das ist Bestechung“, sagt man und isst den Kuchen.","ctxFail":{"dq":-5}}
+      {"label":"Persönlich hingehen, mit Kuchen und Locher","check":{"stat":"looks","min":50},"pass":3,"fail":0,"reply":"Aus 62 Fragen werden vier. Der Locher bleibt als Freundschaftsgeschenk dort.","ctx":{"dq":9},"replyFail":"„Das ist Bestechung“, sagt man und isst den Kuchen.","ctxFail":{"dq":-5}},
+      {"label":"Anrufen und fragen, welche davon wirklich zählen","when":{"wesen":["schlau","charmant"]},"score":3,"reply":"„Drei.“ Die Dame heißt Ursula. Ihr duzt euch jetzt. {ctx:{\"dq\":9}}"},
+      {"label":"Um Aufschub bitten: bis gestern in einem Jahr","when":{"wesen":["gerissen","pedantisch"]},"chance":0.5,"pass":3,"fail":-2,"reply":"Genehmigt. Niemand hat nachgerechnet. {ctx:{\"dq\":7}}","replyFail":"Abgelehnt. Per Fax. Elf Mal. {ctx:{\"dq\":-5}}"},
+      {"label":"63 Fragen an die Behörde zurückfaxen","when":{"wesen":["fies","waghalsig"]},"chance":0.35,"pass":4,"fail":-3,"reply":"Sie sind beeindruckt. Jetzt haben SIE eine Frist. {ctx:{\"dq\":6,\"wert\":6}}","replyFail":"Frage 64 kommt persönlich vorbei. {ctx:{\"dq\":-10}}"},
+      {"label":"Erst einmal das eigene Faxgerät suchen","score":2,"reply":"Im Keller, unter einer Decke. Es hat auf euch gewartet. {ctx:{\"dq\":6}}"}
      ]
     },
     {
@@ -303,7 +399,11 @@
       {"label":"Verschenken","chance":0.4,"pass":4,"fail":-3,"ctx":{"wert":45},"ctxFail":{"dq":-13},"reply":"Millionen Leute. Irgendwann zahlen genug davon.","replyFail":"Ihr verliert jetzt an jedem Kunden Geld, aber an sehr vielen."},
       {"label":"Die erste Woche gratis","score":2,"ctx":{"wert":9,"dq":3},"reply":"Vernünftig, langweilig, erfolgreich."},
       {"label":"Preis verdoppeln","chance":0.5,"pass":3,"fail":-2,"ctx":{"wert":20,"dq":5},"ctxFail":{"wert":-14},"reply":"Jetzt halten es alle für Luxus.","replyFail":"Jetzt halten es alle für einen Tippfehler."},
-      {"label":"Es gratis nennen, aber eine Postkarte dafür verlangen","chance":0.55,"pass":3,"fail":0,"reply":"11.000 Postkarten. In 4.000 davon steht, was der Kundschaft fehlt. Unbezahlbar.","ctx":{"wert":12,"dq":8},"replyFail":"Die Postbotin kündigt.","ctxFail":{"wert":5,"dq":-2}}
+      {"label":"Es gratis nennen, aber eine Postkarte dafür verlangen","chance":0.55,"pass":3,"fail":0,"reply":"11.000 Postkarten. In 4.000 davon steht, was der Kundschaft fehlt. Unbezahlbar.","ctx":{"wert":12,"dq":8},"replyFail":"Die Postbotin kündigt.","ctxFail":{"wert":5,"dq":-2}},
+      {"label":"„Und wovon zahlen wir den Strom?“","when":{"wesen":["schlau","pedantisch"]},"score":3,"reply":"{sprecher} schaut lange zur Lampe. Dann kommt der Preis zurück auf die Website. {ctx:{\"dq\":8}}"},
+      {"label":"„Alle zahlen, was sie wollen.“","when":{"wesen":["herz","spirituell"]},"chance":0.5,"pass":4,"fail":-1,"reply":"Die meisten geben mehr. Eine Dame schickt Socken dazu. {ctx:{\"wert\":16,\"dq\":6}}","replyFail":"Die meisten wollen nicht. {ctx:{\"wert\":-5}}"},
+      {"label":"Nur an Leute verschenken, die Bitte sagen","when":{"wesen":"charmant"},"score":3,"reply":"Das höflichste Wachstum aller Zeiten. {ctx:{\"wert\":8,\"dq\":4}}"},
+      {"label":"Gratis, aber {sprecher} singt vor jeder Nutzung","when":{"wesen":["chaotisch","fies"]},"chance":0.5,"pass":4,"fail":-2,"reply":"80 % zahlen, damit es aufhört. {ctx:{\"wert\":18}}","replyFail":"Das Lied wird ein Hit. Das Produkt vergessen alle. {ctx:{\"wert\":-6}}"}
      ]
     },
     {
@@ -314,7 +414,11 @@
       {"label":"Anteile und Statue","chance":0.6,"pass":3,"fail":-3,"ctx":{"wert":34,"anteil":-7},"ctxFail":{"anteil":-7,"wert":-8},"reply":"Ein Post, und die Seite bricht zusammen. Vor Glück.","replyFail":"Am nächsten Tag kommt der Skandal. Die Statue bleibt stehen."},
       {"label":"Nur die Statue anbieten","check":{"stat":"looks","min":60},"pass":4,"fail":-1,"ctx":{"wert":18},"reply":"Eitelkeit schlägt Aktien.","replyFail":"„Aus Marmor?“ „Aus Pappe.“ Aufgelegt."},
       {"label":"Lieber zufriedene Kundschaft werben lassen","score":2,"ctx":{"dq":6},"reply":"Eine Rentnerin erzählt es im Bus. Der Bus ist lang."},
-      {"label":"Dem Star zuerst das Produkt zeigen und den Mund halten","chance":0.5,"pass":4,"fail":-1,"reply":"„Moment, das ist ja wirklich gut.“ Der Star macht es umsonst. Die Statue nimmt {sprecher}.","ctx":{"wert":26,"dq":2},"replyFail":"Der Star setzt sich drauf.","ctxFail":{"dq":-2}}
+      {"label":"Dem Star zuerst das Produkt zeigen und den Mund halten","chance":0.5,"pass":4,"fail":-1,"reply":"„Moment, das ist ja wirklich gut.“ Der Star macht es umsonst. Die Statue nimmt {sprecher}.","ctx":{"wert":26,"dq":2},"replyFail":"Der Star setzt sich drauf.","ctxFail":{"dq":-2}},
+      {"label":"Die Statue kleiner machen. Viel kleiner.","when":{"wesen":"gerissen"},"chance":0.6,"pass":3,"fail":-1,"reply":"Vier Zentimeter. Der Star trägt sie als Kette. {ctx:{\"wert\":20}}","replyFail":"„Ist das ein Zahnstocher?“ {ctx:{\"wert\":-3}}"},
+      {"label":"Lieber den Hund vom Star verpflichten","when":{"wesen":["charmant","herz"]},"chance":0.55,"pass":4,"fail":-1,"reply":"Der Hund hat 18 Millionen Fans. Honorar: Leberwurst. {ctx:{\"wert\":26}}","replyFail":"Er hat ein eigenes Management. Es ist schlimmer als das vom Star. {ctx:{\"dq\":-1}}"},
+      {"label":"„Was genau machen wir denn hier?“","when":{"wesen":["schlau","fies"]},"score":2,"reply":"„Irgendwas mit Booten?“ Ihr spart euch die Statue. {ctx:{\"dq\":5}}"},
+      {"label":"Dann eben {sprecher} berühmt machen","when":{"wesen":["dramatisch","waghalsig"]},"chance":0.45,"pass":3,"fail":-2,"reply":"Ein Video, eine Leiter, ein Missgeschick. Neun Millionen Aufrufe. {ctx:{\"wert\":18}}","replyFail":"Ein Video, eine Leiter, sieben Aufrufe. {ctx:{\"dq\":-5}}"}
      ]
     },
     {
@@ -325,7 +429,11 @@
       {"label":"Raten","check":{"stat":"smarts","min":65},"pass":4,"fail":-2,"ctx":{"dq":8},"ctxFail":{"dq":-7},"reply":"Es war „passwort“. Mit großem P.","replyFail":"Noch ein Versuch, dann löscht sich alles selbst."},
       {"label":"Ein Boot chartern","cost":9000,"score":2,"stats":{"happiness":4},"ctx":{"dq":6},"reply":"Du findest ihn. Er hat das Passwort auf dem Unterarm."},
       {"label":"Neu anfangen, diesmal ordentlich","score":1,"ctx":{"dq":10,"wert":-10},"reply":"Drei Wochen Pause, dann läuft alles besser als vorher."},
-      {"label":"Die Mutter vom Praktikanten anrufen","chance":0.7,"pass":4,"fail":0,"reply":"„Bestimmt der Name vom Hamster.“ Es ist der Name vom Hamster.","ctx":{"dq":7},"replyFail":"Es gab neun Hamster.","ctxFail":{"dq":2}}
+      {"label":"Die Mutter vom Praktikanten anrufen","chance":0.7,"pass":4,"fail":0,"reply":"„Bestimmt der Name vom Hamster.“ Es ist der Name vom Hamster.","ctx":{"dq":7},"replyFail":"Es gab neun Hamster.","ctxFail":{"dq":2}},
+      {"label":"Unter der Tastatur nachsehen","when":{"wesen":["pedantisch","gerissen"]},"chance":0.6,"pass":4,"fail":0,"reply":"Ein gelber Zettel. Natürlich. {ctx:{\"dq\":7}}","replyFail":"Ein gelber Zettel: „Hier nicht.“ {ctx:{\"dq\":2}}"},
+      {"label":"Eine Flaschenpost losschicken","when":{"wesen":["romantisch","chaotisch"]},"chance":0.25,"pass":5,"fail":-2,"reply":"Nach neun Tagen kommt die Antwort. Die Presse ist gerührt. {ctx:{\"dq\":7,\"wert\":10}}","replyFail":"Nach neun Tagen findet sie ein Angler. Er kennt das Passwort auch nicht. {ctx:{\"dq\":-3}}"},
+      {"label":"Auf „Passwort vergessen“ klicken","when":{"wesen":"schlau"},"score":3,"reply":"Stille im Raum. Drei Tage lang hatte niemand daran gedacht. {ctx:{\"dq\":6}}"},
+      {"label":"Warten, bis er wieder da ist","when":{"wesen":["geniesserisch","gluecklich"]},"score":-2,"reply":"Er schickt eine Postkarte aus Tonga. Es ist sehr schön dort. {ctx:{\"dq\":-6}}"}
      ]
     },
     {
@@ -336,7 +444,11 @@
       {"label":"Urlaub verordnen","score":3,"ctx":{"dq":10,"wert":-4},"reply":"Nach zwei Wochen kommt ein anderer Mensch zurück. Mit Sonnenbrand und Ideen."},
       {"label":"Eine gute Matratze schenken","cost":800,"score":1,"ctx":{"dq":4},"reply":"Der Schreibtisch wird aufgestockt. Es gibt jetzt ein Obergeschoss."},
       {"label":"Mitziehen und auch dort schlafen","chance":0.5,"pass":3,"fail":-2,"stats":{"health":-3},"ctx":{"wert":22,"dq":3},"ctxFail":{"dq":-6},"reply":"Um vier Uhr morgens habt ihr die Idee des Jahres.","replyFail":"Um vier Uhr morgens habt ihr Rückenschmerzen."},
-      {"label":"Den Schreibtisch vermieten","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"{sprecher} muss jetzt nach Hause. Nach drei Tagen kommt {sprecher} ausgeschlafen und mit einer guten Idee zurück.","ctx":{"dq":9},"replyFail":"{sprecher} mietet ihn.","ctxFail":{"dq":-1,"wert":2}}
+      {"label":"Den Schreibtisch vermieten","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"{sprecher} muss jetzt nach Hause. Nach drei Tagen kommt {sprecher} ausgeschlafen und mit einer guten Idee zurück.","ctx":{"dq":9},"replyFail":"{sprecher} mietet ihn.","ctxFail":{"dq":-1,"wert":2}},
+      {"label":"Das Licht um 19 Uhr automatisch ausgehen lassen","when":{"wesen":["schlau","fies"]},"score":3,"reply":"Am ersten Abend flucht {sprecher}. Am dritten geht {sprecher} nach Hause. {ctx:{\"dq\":8}}"},
+      {"label":"Eine Gutenachtgeschichte vorlesen","when":{"wesen":["herz","chaotisch"]},"chance":0.6,"pass":3,"fail":0,"reply":"„Es war einmal eine Firma, die lief auch ohne dich.“ {ctx:{\"dq\":7}}","replyFail":"{sprecher} hat Rückfragen. Bis drei Uhr. {ctx:{\"dq\":2}}"},
+      {"label":"Jemanden anrufen, der {sprecher} vermisst","score":3,"reply":"Um 18 Uhr steht jemand mit zwei Jacken in der Tür. {ctx:{\"dq\":9}}"},
+      {"label":"Einen Urlaub als „Geschäftsreise ans Meer“ tarnen","when":{"wesen":["gerissen","charmant"]},"chance":0.65,"pass":4,"fail":-1,"reply":"{sprecher} merkt es am vierten Tag. Und bleibt. {ctx:{\"dq\":10}}","replyFail":"{sprecher} nimmt den Laptop, den Drucker und dich mit. {ctx:{\"dq\":-1}}"}
      ]
     }
    ]
