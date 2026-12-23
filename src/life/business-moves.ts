@@ -33,6 +33,7 @@ import {
   type Rival,
   type Trend,
 } from './business-market';
+import { rollIncident } from './business-events';
 import { MARKET_SD } from './market';
 import { gauss, percent } from './random';
 import type { LifeContent } from './types';
@@ -43,8 +44,8 @@ import { tr } from '../i18n';
  * Was du als Chef entscheidest: Jahresplan (Preis und Menge je Angebot), neue Angebote, Marktforschung, Züge gegen Rivalen
  * und ein Jahresziel.
  *
- * Chef-Zeit: Jede Aktion kostet Zeit, und die ist knapp (4 im Jahr, mit Job nebenher 2, mit Geschäftsführung oder Betriebsleitung
- * mehr). So geht nicht alles auf einmal, egal wie viel Geld in der Kasse liegt.
+ * Trubel statt Aktionslimit: Du darfst jederzeit alles, so oft du willst. Aber jeder Zug bringt Trubel (`strain`), und je mehr
+ * los ist, desto eher gibt es sofort einen Zwischenfall. Über CALM leiden auch Tempo und Qualität. Zum Jahreswechsel legt er sich.
  */
 
 type Result = { state: GameState; success: boolean; text: string };
@@ -66,24 +67,36 @@ function edit(state: GameState, def: BusinessDef) {
 }
 
 // ---------------------------------------------------------------------------
-// Chef-Zeit
+// Trubel
 
-export function chiefTime(state: GameState, b: Business): { total: number; used: number; left: number } {
-  const age = state.character.age;
-  const used = b.time?.age === age ? b.time.used : 0;
-  if (b.ousted || hasFlag(state, 'inHaft')) return { total: 0, used, left: 0 };
+/** So viel Trubel bringt ein Zug. Ein Job nebenher macht es hektischer, gute Führungsleute nehmen dir Hektik ab. */
+export function troubleOf(state: GameState, b: Business, base: number): number {
+  if (base <= 0) return base;
   const has = (r: string) => b.team.some((p) => p.role === r);
-  const total = Math.max(1, 4 - (life(state).job ? 2 : 0) - (life(state).retired ? 1 : 0) + (has('ceo') ? 1 : 0) + (has('betrieb') ? 1 : 0)) + (b.bonusTimeAge === age ? 1 : 0);
-  // Geschenkte Zeit (Ereignisse) steht als negativer Verbrauch im Stand.
-  return used < 0 ? { total: total - used, used: 0, left: total - used } : { total, used, left: Math.max(0, total - used) };
+  return Math.round(base * (has('ceo') ? 0.75 : life(state).job ? 1.4 : 1) * (has('betrieb') ? 0.75 : 1));
 }
 
-export function spendTime(state: GameState, b: Business, n: number) {
-  const age = state.character.age;
-  b.time = { age, used: (b.time?.age === age ? b.time.used : 0) + n };
+/** Chance auf einen Zwischenfall (0 bis 0,7), wenn zum jetzigen Trubel noch `load` dazukommt. */
+export function incidentRisk(b: Business, load = 0): number {
+  return clamp(((b.strain ?? 0) + load - 30) / 100, 0, 0.7);
 }
 
-const NO_TIME = () => tr`Deine Zeit für dieses Jahr ist verplant.`;
+/** Warum du gerade nichts entscheiden kannst. */
+export function leadBlock(state: GameState, b: Business): string | undefined {
+  return b.ousted ? tr`Du führst die Firma nicht mehr.` : hasFlag(state, 'inHaft') ? tr`Aus der Zelle geht das nicht.` : b.prompt ? tr`Erst die offene Frage klären.` : undefined;
+}
+
+/** Wie oft dieser Zug dieses Jahr schon dran war. Jede Wiederholung wirkt nur noch halb so stark. */
+export const timesDone = (state: GameState, key: string) => life(state).actionsThisYear.filter((x) => x === `firma:${key}`).length;
+export const fade = (n: number) => 0.5 ** n;
+export const fadeHint = (n: number) => (n ? tr`Zum ${n + 1}. Mal, wirkt nur noch zu ${percent(fade(n))} %` : null);
+
+/** Einen Zug verbuchen: Trubel steigt, danach kann sofort etwas schiefgehen. */
+export function stir(state: GameState, content: LifeContent, b: Business, key: string, load: number) {
+  life(state).actionsThisYear.push(`firma:${key}`);
+  b.strain = clamp((b.strain ?? 0) + load, 0, 100);
+  if (load > 0) withRng(state, (rng) => rollIncident(state, content, b, incidentRisk(b), rng));
+}
 
 // ---------------------------------------------------------------------------
 // Jahresplan
@@ -180,7 +193,8 @@ export interface CompanyMoveInfo {
   label: string;
   emoji: string;
   hint: string;
-  time: number;
+  /** Trubel, den der Zug bringt (negativ: beruhigt). */
+  load: number;
   cost: number;
   chance?: number;
   /** Verboten oder unfair. */
@@ -189,7 +203,6 @@ export interface CompanyMoveInfo {
   reason?: string;
 }
 
-const done = (state: GameState, key: string) => life(state).actionsThisYear.includes(`firma:${key}`);
 const slotKey = (id: MoveId, target?: string) => (target ? `${id}:${target}` : id);
 
 function devCost(def: BusinessDef, b: Business, k: number) {
@@ -213,39 +226,38 @@ function info(state: GameState, content: LifeContent, id: MoveId, target?: strin
   const base = Math.max(def.startCost * k * 0.08, b.lastRevenue * 0.03);
   const own = ownPower(b);
   const edge = rival ? (own - rival.power) / 100 : 0;
+  const n = timesDone(state, slotKey(id, target));
   const x = ((): Omit<CompanyMoveInfo, 'id' | 'enabled' | 'cost'> & { cost?: number; block?: string | false } => {
     switch (id) {
       case 'entwickeln': {
         const o = offerDef(def, target ?? '');
         const odds = launchOdds(b, o);
-        return { emoji: o.emoji, label: o.name, time: 2, cost: devCost(def, b, k), hint: tr`Volltreffer ${odds.hit} %, Flop ${odds.flop} %`, block: b.lineup!.some((p) => p.id === o.id) ? tr`Hast du schon.` : b.lineup!.length >= maxOffers(b) && tr`Kein Platz im Sortiment.` };
+        return { emoji: o.emoji, label: o.name, load: 20, cost: devCost(def, b, k), hint: tr`Volltreffer ${odds.hit} %, Flop ${odds.flop} %`, block: b.lineup!.some((p) => p.id === o.id) ? tr`Hast du schon.` : b.lineup!.length >= maxOffers(b) && tr`Kein Platz im Sortiment.` };
       }
-      case 'auffrischen': return { emoji: '✨', label: tr`Auffrischen`, time: 1, cost: Math.round(devCost(def, b, k) * 0.45), hint: tr`Wirkt wieder neu`, block: (b.lineup!.find((p) => p.id === target)?.fresh ?? 0) > 80 && tr`Noch ganz frisch.` };
-      case 'streichen': return { emoji: '🗑️', label: tr`Streichen`, time: 0, hint: tr`Macht Platz für Neues`, block: b.lineup!.length < 2 && tr`Ein Angebot muss bleiben.` };
-      case 'forschung': return { emoji: '🔬', label: tr`Marktforschung`, time: 1, cost: Math.round(Math.max(def.startCost * k * 0.04, b.lastRevenue * 0.012)), hint: tr`Die Prognose fürs nächste Jahr wird fast genau`, block: Object.values(m.trends).every((t) => t.err <= 0.05) && tr`Du kennst den Markt schon genau.` };
-      case 'aufraeumen': return { emoji: '🧹', label: tr`Ordnung schaffen`, time: 1, hint: tr`Wachstumsschmerz sinkt, Stimmung steigt`, block: (b.strain ?? 0) < 10 && tr`Läuft doch alles.` };
-      case 'kampfpreise': return { emoji: '🥊', label: tr`Angreifen`, time: 1, cost: Math.round(base * 1.4), chance: percent(clamp(0.5 + edge + b.brand / 500, 0.12, 0.88)), hint: tr`Rabatte und Werbung direkt gegen sie` };
-      case 'abwerben': return { emoji: '🎣', label: tr`Leute abwerben`, time: 1, cost: Math.round(staffWage(def, b, kw) * 0.6 + base * 0.3), chance: percent(clamp(0.35 + (b.plan.wageLevel - 1) * 0.9 + b.morale / 300 + edge / 2, 0.1, 0.9)), hint: tr`Qualität rauf, Rivale schwächer` };
+      case 'auffrischen': return { emoji: '✨', label: tr`Auffrischen`, load: 9, cost: Math.round(devCost(def, b, k) * 0.45), hint: tr`Wirkt wieder neu`, block: (b.lineup!.find((p) => p.id === target)?.fresh ?? 0) > 80 && tr`Noch ganz frisch.` };
+      case 'streichen': return { emoji: '🗑️', label: tr`Streichen`, load: 0, hint: tr`Macht Platz für Neues`, block: b.lineup!.length < 2 && tr`Ein Angebot muss bleiben.` };
+      case 'forschung': return { emoji: '🔬', label: tr`Marktforschung`, load: 7, cost: Math.round(Math.max(def.startCost * k * 0.04, b.lastRevenue * 0.012)), hint: tr`Die Prognose fürs nächste Jahr wird fast genau`, block: Object.values(m.trends).every((t) => t.err <= 0.05) && tr`Du kennst den Markt schon genau.` };
+      case 'aufraeumen': return { emoji: '🧹', label: tr`Ordnung schaffen`, load: -Math.round(30 * fade(n)), cost: Math.round(Math.max(600 * k, (b.staff + b.team.length) * staffWage(def, b, kw) * 0.025)), hint: tr`Trubel sinkt, Stimmung steigt`, block: (b.strain ?? 0) < 10 && tr`Läuft doch alles.` };
+      case 'kampfpreise': return { emoji: '🥊', label: tr`Angreifen`, load: 13, cost: Math.round(base * 1.4), chance: percent(clamp(0.5 + edge + b.brand / 500, 0.12, 0.88)), hint: tr`Rabatte und Werbung direkt gegen sie` };
+      case 'abwerben': return { emoji: '🎣', label: tr`Leute abwerben`, load: 11, cost: Math.round(staffWage(def, b, kw) * 0.6 + base * 0.3), chance: percent(clamp(0.35 + (b.plan.wageLevel - 1) * 0.9 + b.morale / 300 + edge / 2, 0.1, 0.9)), hint: tr`Qualität rauf, Rivale schwächer` };
       case 'uebernehmen': {
         const price = Math.round(Math.max(def.startCost * k * 1.2, b.lastRevenue * def.multiple * 0.55 * Math.exp(((rival?.power ?? 0) - own) / 28)));
-        return { emoji: '🤝', label: tr`Aufkaufen`, time: 2, cost: price, hint: tr`Kundschaft, Leute und Marktanteil gehören dir`, block: (rival?.power ?? 0) > own + 12 ? tr`Zu stark, sie lachen nur.` : b.reach >= def.maxReach - 0.01 && tr`Mehr geht in dieser Branche nicht.` };
+        return { emoji: '🤝', label: tr`Aufkaufen`, load: 35, cost: price, hint: tr`Kundschaft, Leute und Marktanteil gehören dir`, block: (rival?.power ?? 0) > own + 12 ? tr`Zu stark, sie lachen nur.` : b.reach >= def.maxReach - 0.01 && tr`Mehr geht in dieser Branche nicht.` };
       }
-      case 'frieden': return { emoji: '🍷', label: tr`Beim Abendessen vertragen`, time: 1, chance: percent(clamp(0.35 + state.character.stats.smarts / 300 + state.character.stats.looks / 500, 0.2, 0.85)), hint: tr`Beendet den Preiskampf`, block: !rival?.war && tr`Gerade herrscht Ruhe.` };
-      case 'absprache': return { emoji: '🤫', label: tr`Preise absprechen`, time: 1, dirty: true, hint: tr`3 Jahre gute Geschäfte, jedes Jahr 16 % Risiko auf Strafe`, block: m.pact ? tr`Läuft schon.` : !m.rivals.length && tr`Mit wem denn?` };
-      case 'spion': return { emoji: '🕵️', label: tr`Spion einschleusen`, time: 1, dirty: true, cost: Math.round(base * 0.6), chance: 55, hint: tr`Ihre Ideen werden deine Ideen`, block: !m.rivals.length && tr`Keine Rivalen mehr da.` };
-      case 'fake': return { emoji: '🎭', label: tr`Fake-Bewertungen kaufen`, time: 1, dirty: true, cost: Math.round(base * 0.3), chance: 68, hint: tr`Bekanntheit rauf, solange es niemand merkt` };
+      case 'frieden': return { emoji: '🍷', label: tr`Beim Abendessen vertragen`, load: 5, chance: percent(clamp(0.35 + state.character.stats.smarts / 300 + state.character.stats.looks / 500, 0.2, 0.85)), hint: tr`Beendet den Preiskampf`, block: !rival?.war && tr`Gerade herrscht Ruhe.` };
+      case 'absprache': return { emoji: '🤫', label: tr`Preise absprechen`, load: 10, dirty: true, hint: tr`3 Jahre gute Geschäfte, jedes Jahr 16 % Risiko auf Strafe`, block: m.pact ? tr`Läuft schon.` : !m.rivals.length && tr`Mit wem denn?` };
+      case 'spion': return { emoji: '🕵️', label: tr`Spion einschleusen`, load: 13, dirty: true, cost: Math.round(base * 0.6), chance: 55, hint: tr`Ihre Ideen werden deine Ideen`, block: !m.rivals.length && tr`Keine Rivalen mehr da.` };
+      case 'fake': return { emoji: '🎭', label: tr`Fake-Bewertungen kaufen`, load: 8, dirty: true, cost: Math.round(base * 0.3), chance: 68, hint: tr`Bekanntheit rauf, solange es niemand merkt` };
     }
   })();
   const { block, ...rest } = x;
   const cost = rest.cost ?? 0;
-  const t = chiefTime(state, b);
-  const reason = b.ousted ? tr`Du führst die Firma nicht mehr.`
-    : block ? block
-    : id !== 'streichen' && done(state, slotKey(id, target)) ? tr`Dieses Jahr schon gemacht.`
-    : t.left < rest.time ? NO_TIME()
+  const reason = leadBlock(state, b)
+    ?? (block ? block
     : cost > b.cash ? tr`Kasse reicht nicht (${fmt(cost)}).`
-    : undefined;
-  return { ...rest, id, cost, enabled: !reason, reason };
+    : undefined);
+  const again = ['kampfpreise', 'abwerben', 'aufraeumen', 'spion', 'fake'].includes(id) ? fadeHint(n) : null;
+  return { ...rest, hint: again ?? rest.hint, load: troubleOf(state, b, rest.load), id, cost, enabled: !reason, reason };
 }
 
 export const moveInfo = info;
@@ -274,8 +286,7 @@ export function companyMove(state: GameState, content: LifeContent, id: MoveId, 
   const def = businessDef(content, currentBusiness(state)!.id)!;
   const { next, b } = edit(state, def);
   const m = b.market!;
-  life(next).actionsThisYear.push(`firma:${slotKey(id, target)}`);
-  spendTime(next, b, i.time);
+  const f = fade(timesDone(state, slotKey(id, target)));
   b.cash -= i.cost;
   const rival = m.rivals.find((r) => String(r.id) === target);
   const fmt = (v: number) => formatMoney(v, next);
@@ -316,13 +327,12 @@ export function companyMove(state: GameState, content: LifeContent, id: MoveId, 
         }
         return tr`🔬 Die Marktforschung liegt vor. Du siehst jetzt, was nächstes Jahr läuft.`;
       case 'aufraeumen':
-        b.strain = Math.max(0, (b.strain ?? 0) - 35);
-        bump('morale', 5);
+        bump('morale', 5 * f);
         return tr`🧹 Klare Zuständigkeiten, funktionierender Drucker. Das Team atmet auf.`;
       case 'kampfpreise':
         if (win) {
-          rival!.power = clamp(rival!.power - 15, 5, 95);
-          bump('brand', 4);
+          rival!.power = clamp(rival!.power - 15 * f, 5, 95);
+          bump('brand', 4 * f);
           return tr`🥊 Treffer! ${rival!.name} verliert Kundschaft, ein Teil landet bei dir.`;
         }
         rival!.war = !m.pact;
@@ -330,9 +340,9 @@ export function companyMove(state: GameState, content: LifeContent, id: MoveId, 
         return tr`🥊 Der Angriff verpufft, und ${rival!.name} schlägt zurück: Preiskampf!`;
       case 'abwerben':
         if (win) {
-          rival!.power = clamp(rival!.power - 8, 5, 95);
+          rival!.power = clamp(rival!.power - 8 * f, 5, 95);
           b.staff += 1;
-          bump('quality', 6);
+          bump('quality', 6 * f);
           return tr`🎣 Die beste Kraft von ${rival!.name} fängt bei dir an. Und bringt das Rezeptbuch mit.`;
         }
         bump('morale', -4);
@@ -341,7 +351,6 @@ export function companyMove(state: GameState, content: LifeContent, id: MoveId, 
         m.rivals = m.rivals.filter((r) => r !== rival);
         b.reach = def.scalable ? Math.min(def.maxReach, b.reach * 1.25) : Math.min(def.maxReach, Math.round(b.reach) + 1);
         b.staff += Math.max(1, Math.round(b.staff * 0.25));
-        b.strain = Math.min(100, (b.strain ?? 0) + 35);
         b.rivalsBeaten = (b.rivalsBeaten ?? 0) + 1;
         bump('brand', 5);
         setFlag(next, 'rivaleGeschluckt', true);
@@ -361,9 +370,9 @@ export function companyMove(state: GameState, content: LifeContent, id: MoveId, 
       case 'spion': {
         const r = [...m.rivals].sort((x, y) => y.power - x.power)[0];
         if (win) {
-          for (const p of b.lineup!) p.fresh = Math.min(100, p.fresh + 25);
-          bump('quality', 4);
-          r.power = clamp(r.power - 5, 5, 95);
+          for (const p of b.lineup!) p.fresh = Math.min(100, p.fresh + 25 * f);
+          bump('quality', 4 * f);
+          r.power = clamp(r.power - 5 * f, 5, 95);
           return tr`🕵️ Dein Spion bei ${r.name} liefert. Verdächtig ähnliche Ideen, nur besser.`;
         }
         const fine = Math.round(Math.max(def.startCost * localFactors(next).k * 0.1, b.lastRevenue * 0.04));
@@ -374,7 +383,7 @@ export function companyMove(state: GameState, content: LifeContent, id: MoveId, 
       }
       case 'fake':
         if (win) {
-          bump('brand', 9);
+          bump('brand', 9 * f);
           return tr`🎭 Plötzlich 4,9 Sterne. „Hat mein Leben verändert“, schreibt Oma_Gerda_47.`;
         }
         bump('brand', -12);
@@ -383,6 +392,7 @@ export function companyMove(state: GameState, content: LifeContent, id: MoveId, 
   });
   m.share = shareOf(b);
   businessLog(next, b, text);
+  stir(next, content, b, slotKey(id, target), i.load);
   return { state: next, success, text };
 }
 
@@ -478,7 +488,7 @@ export function settleGoal(state: GameState, b: Business, age: number) {
   if (b.report) b.report.goal = { text, ok };
   if (ok) {
     b.goalsMet = (b.goalsMet ?? 0) + 1;
-    b.bonusTimeAge = age;
+    b.strain = Math.max(0, (b.strain ?? 0) - 20);
     b.morale = clamp(b.morale + 7, 0, 100);
     b.brand = clamp(b.brand + 2, 0, 100);
     addStat(state, 'happiness', 3);

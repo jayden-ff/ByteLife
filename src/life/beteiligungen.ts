@@ -1,11 +1,14 @@
 import type { GameState, Rng } from '../core';
+import scenesRaw from '../content/de/gruender.json';
 import startupsRaw from '../content/de/projects-startups.json';
 import { registerWealth, registerYearHook } from './hooks';
-import { payProject, registerProjectKind, spend, type ProjectMomentDef } from './projects';
+import { localNames } from './people';
+import { niceAmount, payProject, registerProjectKind, spend, type ProjectMomentDef } from './projects';
 import { registerLifeCondition } from './rules';
+import { openScene, registerSceneKind, type SceneStart, type SceneState } from './scenes';
 import { seededRng } from './tenants';
 import type { LifeContent } from './types';
-import { addStat, clone, formatMoney, life, log, setFlag } from './util';
+import { addStat, clamp, clone, formatMoney, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 import { localize, tr } from '../i18n';
 
@@ -14,10 +17,11 @@ import { localize, tr } from '../i18n';
  *
  * Modell (gerundet, bitte prüfen):
  * - Jedes Jahr drei Pitches (fester Zufall je Jahr): Branche, Phase, Bewertung vor dem Geld, Ticket von bis.
- *   Gegen eine kleine Gebühr prüfst du das Team (verrät die verborgene Qualität grob).
+ *   Beim Treffen mit den Gründern (Szene) verraten Fragen die verborgene Qualität, Verhandeln senkt die Bewertung.
  * - Anteil = Ticket / (Bewertung + Ticket). Jedes Jahr je Beteiligung: Pleite (Phase × Branchenrisiko ×
  *   (1,4 − Qualität × 0,8)), nächste Runde (Phase × (0,6 + Qualität × 0,8), Bewertung × Stufe, Anteil −20 %),
  *   Verkauf der Firma (Phase × (0,5 + Qualität)) oder Seitwärts (±10 %).
+ * - Jedes Jahr darfst du je Beteiligung in den Beirat (Szene), Geld nachlegen und deinen Anteil verkaufen.
  * - Verkauf: Bewertung × (0,8 bis 2,5) × (0,6 + Qualität × 0,8) × Branchen-Aufschlag. Gewinn nach 25 % Steuer aufs
  *   Konto, der Einsatz kommt steuerfrei zurück. Laufende Beteiligungen zählen mit 80 % der letzten Bewertung zum
  *   Vermögen (schwer verkäuflich).
@@ -25,6 +29,7 @@ import { localize, tr } from '../i18n';
 
 const SU = localize(startupsRaw, ['prefixes', 'suffixes']);
 export const STARTUP_DATA = SU;
+export const FOUNDER_SCENES = (localize(scenesRaw) as unknown as { scenes: unknown[] }).scenes;
 
 export interface Pitch {
   uid: string;
@@ -36,6 +41,8 @@ export interface Pitch {
   quality: number;
   ticketMin: number;
   ticketMax: number;
+  /** Du hast die Gründer dieses Jahr getroffen. */
+  met?: boolean;
 }
 
 export interface StartupHolding {
@@ -52,6 +59,8 @@ export interface StartupHolding {
   status: 'aktiv' | 'exit' | 'pleite';
   payout?: number;
   endAge?: number;
+  /** Alter, in dem du zuletzt im Beirat warst. */
+  board?: number;
 }
 
 export interface StartupData {
@@ -59,6 +68,8 @@ export interface StartupData {
   /** Diesjährige Pitches, in die du schon investiert oder die du geprüft hast. */
   taken: string[];
   checked: string[];
+  /** Ausgehandelter Nachlass auf die Bewertung in Prozent, je Pitch dieses Jahres. */
+  deals?: Record<string, number>;
   exits: number;
   fails: number;
   invested: number;
@@ -85,6 +96,7 @@ export function startupPitches(state: GameState): Pitch[] {
   if (age < SU.minAge) return [];
   const rng = seededRng(`pitch:${age}:${state.seed ?? 0}`);
   const taken = new Set(peekStartups(state)?.taken ?? []);
+  const deals = peekStartups(state)?.deals ?? {};
   const rich = state.character.money;
   const list: Pitch[] = [];
   for (let i = 0; i < 3; i++) {
@@ -101,35 +113,59 @@ export function startupPitches(state: GameState): Pitch[] {
       name,
       sector: sector.id,
       stage,
-      value: Math.round(price(state, rand(rng, st.value)) / 1000) * 1000,
+      value: Math.round((price(state, rand(rng, st.value)) * (1 - (deals[uid] ?? 0) / 100)) / 1000) * 1000,
       quality: Math.round(rng.next() * 100) / 100,
       ticketMin: price(state, st.ticket[0]),
       ticketMax: price(state, st.ticket[1]),
+      ...(uid in deals ? { met: true } : {}),
     });
   }
   return list;
-}
-
-export function pitchCheckCost(state: GameState, p: Pitch): number {
-  return Math.round(Math.max(price(state, 1_500), p.ticketMin * SU.checkCost * 2));
 }
 
 export function pitchQualityHint(q: number): string {
   return q >= 0.7 ? tr`starkes Team, echte Kunden` : q >= 0.4 ? tr`ordentlich, aber nichts Besonderes` : tr`wackeliger Plan, Gründer zerstritten`;
 }
 
-export function checkPitch(state: GameState, uid: string) {
+/** Gründer oder Gründerin, fest je Startup. */
+function founderOf(state: GameState, content: LifeContent, uid: string): string {
+  const rng = seededRng(`gruender:${uid}:${state.seed ?? 0}`);
+  const local = localNames(state);
+  const pool = rng.chance(0.5) ? local?.female ?? content.names.firstNames.female : local?.male ?? content.names.firstNames.male;
+  return rng.pick(pool);
+}
+
+/** Vor dem Einstieg: die Gründer treffen (Szene "gruender"). Fragen verraten die Qualität, Verhandeln drückt die Bewertung. */
+export function meetFounders(state: GameState, content: LifeContent, uid: string): SceneStart {
   const p = startupPitches(state).find((x) => x.uid === uid);
   if (!p) return { state, success: false, text: tr`Der Pitch ist vorbei.` };
-  const cost = pitchCheckCost(state, p);
-  if (state.character.money < cost) return { state, success: false, text: tr`Dafür fehlt das Geld.` };
+  if (p.met) return { state, success: false, text: tr`Ihr habt euch dieses Jahr schon getroffen.` };
   const next = clone(state);
-  spend(next, 'beteiligungen', cost);
-  startups(next).checked.push(uid);
-  const text = tr`🔍 Prüfung von ${p.name}: ${pitchQualityHint(p.quality)}.`;
-  log(next, text);
-  return { state: next, success: true, text };
+  withRng(next, (rng) => openScene(next, content, rng, 'gruender', { uid, firma: p.name, sceneTitle: p.name, speaker: founderOf(state, content, uid), q: Math.round(p.quality * 100) }));
+  return { state: next, success: true, text: tr`🤝 Du triffst die Leute hinter ${p.name}.` };
 }
+
+const ctx = (sc: SceneState, k: string) => Number(sc.ctx[k] ?? 0);
+
+registerSceneKind('gruender', {
+  label: tr`Sympathie`,
+  chance: (_s, _sc, perf) => clamp(perf, 0.02, 0.98),
+  finish: (state, _content, sc, perf) => {
+    const uid = String(sc.ctx.uid);
+    const name = String(sc.ctx.firma);
+    const d = startups(state);
+    if (perf < 0.16) {
+      d.taken.push(uid);
+      return { text: tr`${name} will dein Geld nicht. Sie nehmen lieber das von der Oma.`, emoji: '🚪', good: false };
+    }
+    const cut = clamp(Math.round((perf - 0.5) * 24 + ctx(sc, 'rabatt') * 0.7), -10, 38);
+    (d.deals ??= {})[uid] = cut;
+    if (ctx(sc, 'wissen') > 0) d.checked.push(uid);
+    const know = ctx(sc, 'wissen') > 0 ? tr`Dein Eindruck: ${pitchQualityHint(ctx(sc, 'q') / 100)}.` : tr`Wie gut die Firma wirklich ist, weißt du immer noch nicht.`;
+    const deal = cut > 0 ? tr`Du kannst ${cut} % günstiger einsteigen.` : cut < 0 ? tr`Der Preis ist um ${-cut} % gestiegen.` : tr`Der Preis bleibt, wie er war.`;
+    return { text: `${deal} ${know}`, emoji: cut > 0 ? '🤝' : '😅', good: cut >= 0 };
+  },
+});
 
 export function investInPitch(state: GameState, uid: string, amount: number) {
   const p = startupPitches(state).find((x) => x.uid === uid);
@@ -155,6 +191,105 @@ export function holdingValue(h: StartupHolding): number {
   return h.status === 'aktiv' ? Math.round(h.stake * h.value) : 0;
 }
 
+/** Was der Beteiligung nächstes Jahr passieren kann (0 bis 1). Der Jahreslauf würfelt mit genau diesen Werten. */
+export function holdingOdds(h: StartupHolding, quality = h.quality): { fail: number; exit: number; round: number } {
+  const st = SU.stages[h.stage];
+  return {
+    fail: clamp(st.fail * startupSector(h.sector).risk * (1.4 - quality * 0.8), 0, 0.9),
+    exit: st.exit * (0.5 + quality),
+    round: h.stage < SU.stages.length - 1 ? st.next * (0.6 + quality * 0.8) : 0,
+  };
+}
+
+const find = (state: GameState, uid: unknown) => peekStartups(state)?.holdings.find((h) => h.uid === uid && h.status === 'aktiv');
+
+/** Einmal im Jahr im Beirat mitreden (Szene "beirat"): Deine Antworten ändern Qualität, Wert und Anteil. */
+export function boardMeeting(state: GameState, content: LifeContent, uid: string): SceneStart {
+  const h = find(state, uid);
+  if (!h) return { state, success: false, text: tr`Die Firma gibt es nicht mehr.` };
+  if (h.board === state.character.age) return { state, success: false, text: tr`Der Beirat tagt erst nächstes Jahr wieder.` };
+  const next = clone(state);
+  find(next, uid)!.board = next.character.age;
+  withRng(next, (rng) => openScene(next, content, rng, 'beirat', { uid, firma: h.name, sceneTitle: h.name, speaker: founderOf(state, content, uid), q: Math.round(h.quality * 100) }));
+  return { state: next, success: true, text: tr`🪑 Beirat bei ${h.name}. Alle schauen dich an.` };
+}
+
+const boardQuality = (h: StartupHolding, sc: SceneState, perf: number) => clamp(h.quality + ctx(sc, 'dq') / 100 + (perf - 0.5) * 0.06, 0.05, 0.98);
+
+registerSceneKind('beirat', {
+  label: tr`Übersteht das Jahr`,
+  chance: (state, sc, perf) => {
+    const h = find(state, sc.ctx.uid);
+    return h ? 1 - holdingOdds(h, boardQuality(h, sc, perf)).fail : 0.5;
+  },
+  finish: (state, _content, sc, perf) => {
+    const h = find(state, sc.ctx.uid);
+    if (!h) return { text: tr`Die Firma gibt es nicht mehr.`, emoji: '💀', good: false };
+    const before = holdingOdds(h);
+    const value = h.value;
+    h.quality = Math.round(boardQuality(h, sc, perf) * 100) / 100;
+    h.value = Math.round(h.value * clamp(1 + ctx(sc, 'wert') / 100, 0.6, 1.8));
+    h.stake = clamp(h.stake * (1 + ctx(sc, 'anteil') / 100), 0.0001, 0.9);
+    const after = holdingOdds(h);
+    const pct = (x: number) => Math.round(x * 100);
+    const parts = [tr`Risiko einer Pleite: ${pct(before.fail)} % → ${pct(after.fail)} %.`];
+    if (h.value !== value) parts.push(tr`Die Firma ist jetzt ${formatMoney(h.value, state)} wert.`);
+    if (ctx(sc, 'anteil')) parts.push(tr`Dein Anteil: ${Math.round(h.stake * 1000) / 10} %.`);
+    const good = after.fail <= before.fail && h.value >= value;
+    log(state, tr`🪑 Beirat bei ${h.name}: ${parts.join(' ')}`);
+    return { text: parts.join(' '), emoji: good ? '📈' : '📉', good };
+  },
+});
+
+/** Mehr geben die Gründer niemandem. */
+export const MAX_STAKE = 0.25;
+
+/** Beträge fürs Nachlegen, passend zur Phase, höchstens bis MAX_STAKE. */
+export function topUpSteps(state: GameState, h: StartupHolding): number[] {
+  const [a, b] = SU.stages[h.stage].ticket;
+  const room = (h.value * (MAX_STAKE - h.stake)) / (1 - MAX_STAKE);
+  return [a / 2, a, (a + b) / 3].map((v) => niceAmount(price(state, v))).filter((v) => v <= room);
+}
+
+/** Geld nachlegen: mehr Anteil zum aktuellen Wert, und das Polster senkt das Pleiterisiko. */
+export function topUp(state: GameState, uid: string, amount: number) {
+  const h0 = find(state, uid);
+  const a = Math.round(amount);
+  if (!h0 || a <= 0) return { state, success: false, text: tr`Die Firma gibt es nicht mehr.` };
+  if (!topUpSteps(state, h0).some((v) => v >= a)) return { state, success: false, text: tr`Mehr als ein Viertel geben die Gründer nicht her.` };
+  if (state.character.money < a) return { state, success: false, text: tr`Dafür fehlt das Geld.` };
+  const next = clone(state);
+  const h = find(next, uid)!;
+  spend(next, 'beteiligungen', a);
+  startups(next).invested += a;
+  h.stake = (h.stake * h.value + a) / (h.value + a);
+  h.quality = Math.min(0.98, h.quality + Math.min(0.1, (a / h.value) * 1.2));
+  h.value += a;
+  h.cost += a;
+  const text = tr`💶 Du legst bei ${h.name} ${formatMoney(a, next)} nach und hältst jetzt ${Math.round(h.stake * 1000) / 10} %.`;
+  log(next, text);
+  return { state: next, success: true, text };
+}
+
+/** Was dir dieses Jahr jemand für deinen Anteil zahlen würde (fest je Jahr). Direkt nach dem Einstieg kauft niemand. */
+export function stakeOffer(state: GameState, h: StartupHolding): number {
+  const age = state.character.age;
+  if (h.since >= age) return 0;
+  return Math.round(holdingValue(h) * (0.6 + 0.5 * seededRng(`anteil:${h.uid}:${age}`).next()) * (0.85 + h.quality * 0.3));
+}
+
+export function sellStake(state: GameState, uid: string) {
+  const h0 = find(state, uid);
+  const offer = h0 ? stakeOffer(state, h0) : 0;
+  if (!h0 || !offer) return { state, success: false, text: tr`Gerade kauft niemand deinen Anteil.` };
+  const next = clone(state);
+  const h = find(next, uid)!;
+  exitHolding(next, startups(next), h, offer, next.character.age);
+  const text = tr`🤝 Du verkaufst deinen Anteil an ${h.name} für ${formatMoney(offer, next)}.`;
+  log(next, text);
+  return { state: next, success: true, text };
+}
+
 function exitHolding(state: GameState, d: StartupData, h: StartupHolding, payout: number, age: number) {
   h.status = 'exit';
   h.payout = Math.round(payout);
@@ -176,13 +311,12 @@ function yearStartups(state: GameState, _content: LifeContent, rng: Rng, age: nu
   if (!d) return;
   d.taken = [];
   d.checked = [];
+  delete d.deals;
   for (const h of d.holdings) {
     if (h.status !== 'aktiv' || h.since >= age) continue;
     const st = SU.stages[h.stage];
     const sec = startupSector(h.sector);
-    const fail = st.fail * sec.risk * (1.4 - h.quality * 0.8);
-    const nextRound = h.stage < SU.stages.length - 1 ? st.next * (0.6 + h.quality * 0.8) : 0;
-    const exit = st.exit * (0.5 + h.quality);
+    const { fail, exit, round: nextRound } = holdingOdds(h);
     const r = rng.next();
     if (r < fail) {
       h.status = 'pleite';
@@ -201,6 +335,8 @@ function yearStartups(state: GameState, _content: LifeContent, rng: Rng, age: nu
       h.growth = 1;
       log(state, tr`🚀 ${h.name} schließt eine ${SU.stages[h.stage].name}-Runde ab. Bewertung jetzt ${formatMoney(h.value, state)}.`, age);
     } else h.value = Math.round(h.value * (0.9 + 0.2 * rng.next()));
+    // Ohne neue Impulse wird aus jeder Firma langsam Durchschnitt. Mitreden im Beirat lohnt sich also jedes Jahr.
+    h.quality = Math.round((h.quality + (0.45 - h.quality) * 0.12) * 100) / 100;
   }
   if (d.holdings.length > 40) d.holdings = d.holdings.filter((h) => h.status === 'aktiv' || (h.endAge ?? 0) >= age - 15);
 }

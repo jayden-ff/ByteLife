@@ -18,12 +18,12 @@
 ## Eigene Firma
 Ablauf im Jahr: Plan (Preis und Menge je Angebot) → Personal passt sich an → Nachfrage würfelt → verkauft, Reste oder ausverkauft → Rivalen ziehen.
 - `business.ts` Kernmodell (`simulateYear`), `business-market.ts` Angebote, Trends, Rivalen (rein rechnerisch), `business-moves.ts` alles, was du als Chef entscheidest: `planView`/`setPlan`, `companyMove` (Entwickeln, Marktforschung, Angreifen, Aufkaufen, schmutzige Tricks …), Jahresziele. `business-year.ts` Jahreslauf und Chef-Aktionen, dazu `-team`, `-finance`, `-events`.
-- **Chef-Zeit** (`chiefTime`, 4 im Jahr) begrenzt alle Aktionen, damit Geld allein nicht reicht. **Wachstumsschmerz** (`strain`) steigt mit jedem Ausbau. Neue Aktionen immer mit `time`.
+- **Trubel statt Aktionslimit** (`strain`, 0 bis 100): Alles geht jederzeit und beliebig oft (Jayden mag keine begrenzten Aktionen, also nie wieder ein Kontingent oder „dieses Jahr schon gemacht“). Jeder Zug bringt Trubel (`load`, verrechnet in `troubleOf`), ab 30 droht nach jedem Zug sofort ein Zwischenfall (`incidentRisk`, `stir`), über `CALM` (25) leiden Tempo und Qualität (`chaos`). Zum Jahreswechsel bleibt gut die Hälfte. Wiederholungen im selben Jahr wirken halb so stark (`fade`). Neue Aktionen immer mit `load`: klein 7 bis 13, groß 20, Ausbau über 30.
 - Nächstes Jahr steht im Trend schon fest (`next`), die Oberfläche darf nur `est` und `err` zeigen. Prognosen vorher mit `blurFuture` verwischen.
 - Ohne Plan (`planned` falsch) schätzt das Team mit Fehler (`planSlop`). Bots planen nie, `DEMAND_SCALE` ist darauf geeicht: nach Änderungen `./bl sim firma`.
 - Ausschnitt der Firma nie direkt lesen, sondern `withMarket(state, def, b)`: alte Stände haben noch keinen Markt.
 - Neues Angebot: Eintrag in `business.json` → `offers` (`type`, `price` je Stück, `per` Mehrzahl, `swing` 0,05 ruhig bis 0,48 wild, `minQuality?`). Rivalennamen in `rivals`.
-- `events-business.json` (eigenes Format): Platzhalter `{firma} {betrag} {key} {rivale} {angebot}`. Bedingungen zum Markt: `soldOut`, `leftover`, `hot`, `minRival`, `minStrain`, `minShare`, `minOffers`. Wirkungen: `fresh`, `rival`, `strain`, `price`, `time`, `next` (Fortsetzung im nächsten Jahr, dort `when.chain`).
+- `events-business.json` (eigenes Format): Platzhalter `{firma} {betrag} {key} {rivale} {angebot}`. Bedingungen zum Markt: `soldOut`, `leftover`, `hot`, `minRival`, `minStrain`, `minShare`, `minOffers`. Wirkungen: `fresh`, `rival`, `strain`, `price`, `next` (Fortsetzung im nächsten Jahr, dort `when.chain`). Zwischenfälle haben `when.incident` und Ids mit `zf_`, sie kommen nur nach Zügen.
 - Besonderes für die Lebensbilanz: `highlightsOf` in `business.ts`.
 
 ## Felder

@@ -14,3 +14,9 @@ Zoo (`zoo.ts`), Casino (`spielbank.ts`), Sammlung und Museum (`sammlung.ts`), Be
 - Namenlisten werden nicht übersetzt: `SKIP_FIELDS_BY_FILE` in `src/i18n/extract.ts`.
 - Mitglieder der Bewegung sind weiblich (`femaleName`), Mieter gemischt, also neutral formulieren.
 - `projects.test.ts` spielt jeden Moment einmal durch.
+
+## Beteiligungen an Startups
+- Vor dem Einstieg: `meetFounders` (Szene `gruender`). Harte Fragen verraten die Qualität (`ctx.wissen`) und drücken den Preis (`ctx.rabatt`), kosten aber Sympathie. Unter 16 % Sympathie wollen die Gründer dein Geld nicht.
+- Danach jedes Jahr: `boardMeeting` (Szene `beirat`). Antworten ändern `ctx.dq` (Qualität, senkt das Pleiterisiko), `ctx.wert` und `ctx.anteil` in Prozent. Dazu `topUp` (höchstens bis 25 % Anteil) und `sellStake`.
+- `holdingOdds` rechnet die Chancen für Jahreslauf und Anzeige. Ohne Beirat rutscht die Qualität langsam Richtung Durchschnitt.
+- Neue Fragen: `./bl neu gruender scenes/beirat/steps`. Antworten mit `when.ctx.q` hängen an der Qualität (0 bis 100).

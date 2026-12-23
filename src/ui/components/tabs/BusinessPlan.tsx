@@ -8,6 +8,7 @@ import {
   formatMoney,
   goalOptions,
   goalText,
+  incidentRisk,
   moveInfo,
   moveText,
   MOODS,
@@ -37,9 +38,11 @@ import { CompanyLine } from './BusinessTab';
 
 const num = (v: number) => (v >= 1_000_000 ? tr`${(v / 1_000_000).toLocaleString(numberLocale(), { maximumFractionDigits: 1 })} Mio.` : Math.round(v).toLocaleString(numberLocale()));
 
-/** Chef-Zeit einer Aktion als kleine Punkte. */
-export function TimeCost({ n }: { n: number }) {
-  return n ? <span className="time-dots is-small" aria-label={tr`Kostet ${n} Zeit`}>{Array.from({ length: n }, (_, i) => <span key={i} className="on" />)}</span> : null;
+/** Was ein Zug mit dem Trubel macht. Farbe = Risiko, dass danach sofort etwas schiefgeht. */
+export function Stir({ b, n }: { b: Business; n: number }) {
+  if (!n) return null;
+  const risk = n > 0 ? incidentRisk(b, n) : 0;
+  return <span className={`stir${n < 0 ? ' is-calm' : risk >= 0.3 ? ' is-hot' : risk > 0 ? ' is-warm' : ''}`} aria-label={n > 0 ? tr`${n} Trubel, ${Math.round(risk * 100)} % Zwischenfall` : tr`${-n} weniger Trubel`}>🌪️ {n > 0 ? '+' : '−'}{Math.abs(n)}</span>;
 }
 
 function Mood({ t }: { t: Trend }) {
@@ -212,7 +215,7 @@ function LastYear({ game, b }: { game: Game; b: Business }) {
           </div>
         );
       })}
-      {r.goal && <p className="small">{r.goal.ok ? tr`🎯 Ziel geschafft: ${r.goal.text}. Dafür hast du dieses Jahr mehr Zeit.` : tr`Ziel verfehlt: ${r.goal.text}`}</p>}
+      {r.goal && <p className="small">{r.goal.ok ? tr`🎯 Ziel geschafft: ${r.goal.text}. Dafür ist weniger Trubel.` : tr`Ziel verfehlt: ${r.goal.text}`}</p>}
       {r.moves.length > 0 && <News def={def} b={b} fmt={(v) => formatMoney(v, state)} />}
     </>
   );
@@ -243,7 +246,7 @@ function Goal({ game, b }: { game: Game; b: Business }) {
           return <button key={g.id} type="button" className={on ? 'is-active' : ''} aria-pressed={on} onClick={() => game.apply((s) => setGoal(s, content, g))}><span className="tab-sym" aria-hidden="true">{g.emoji}</span><span>{g.text}</span></button>;
         })}
       </div>
-      <p className="muted small">{cur ? tr`Klappt es, feiert das Team und du bekommst nächstes Jahr mehr Zeit.` : tr`Such dir eins aus. Wer es schafft, bekommt im Jahr darauf mehr Zeit.`}</p>
+      <p className="muted small">{cur ? tr`Klappt es, feiert das Team und der Trubel legt sich.` : tr`Such dir eins aus. Wer es schafft, startet ruhiger ins nächste Jahr.`}</p>
     </>
   );
 }
@@ -251,12 +254,12 @@ function Goal({ game, b }: { game: Game; b: Business }) {
 // ---------------------------------------------------------------------------
 // Angebot
 
-/** Knopf für einen Zug, mit Kosten, Zeit und Chance. */
-function MoveButton({ game, i, target, primary }: { game: Game; i: CompanyMoveInfo; target?: string; primary?: boolean }) {
+/** Knopf für einen Zug, mit Kosten, Chance und Trubel. */
+function MoveButton({ game, b, i, target, primary }: { game: Game; b: Business; i: CompanyMoveInfo; target?: string; primary?: boolean }) {
   const { state, content } = game;
   return (
     <button type="button" className={`btn ${primary ? 'btn-primary' : 'btn-secondary'} btn-small`} disabled={!i.enabled} title={i.reason} onClick={() => game.run((s) => companyMove(s, content, i.id, target))}>
-      {i.id === 'entwickeln' ? tr`Entwickeln` : `${i.emoji} ${i.label}`}{i.cost ? ` · ${formatMoney(i.cost, state)}` : ''}{i.chance !== undefined ? ` · ${i.chance} %` : ''} <TimeCost n={i.time} />
+      {i.id === 'entwickeln' ? tr`Entwickeln` : `${i.emoji} ${i.label}`}{i.cost ? ` · ${formatMoney(i.cost, state)}` : ''}{i.chance !== undefined ? ` · ${i.chance} %` : ''} <Stir b={b} n={i.load} />
     </button>
   );
 }
@@ -290,8 +293,8 @@ export function OfferPane({ game, b, def }: { game: Game; b: Business; def: Busi
                 <>
                   <p className="small">{o.desc}</p>
                   <div className="chip-row">
-                    <MoveButton game={game} i={moveInfo(state, content, 'auffrischen', p.id)} target={p.id} />
-                    <MoveButton game={game} i={moveInfo(state, content, 'streichen', p.id)} target={p.id} />
+                    <MoveButton game={game} b={b} i={moveInfo(state, content, 'auffrischen', p.id)} target={p.id} />
+                    <MoveButton game={game} b={b} i={moveInfo(state, content, 'streichen', p.id)} target={p.id} />
                   </div>
                 </>
               )}
@@ -302,7 +305,7 @@ export function OfferPane({ game, b, def }: { game: Game; b: Business; def: Busi
       <p className="muted small">{tr`Die Füllung zeigt, wie frisch ein Angebot wirkt. Sie sinkt jedes Jahr.`}{at ? tr` Mehr Platz im Sortiment gibt es ab ${at} Leuten.` : ''}</p>
 
       <h4 className="section-title small">{tr`Marktbericht`}</h4>
-      <div className="chip-row"><MoveButton game={game} i={research} /></div>
+      <div className="chip-row"><MoveButton game={game} b={b} i={research} /></div>
       <p className="muted small">{research.reason ?? research.hint}</p>
 
       {more.length > 0 && (
@@ -325,7 +328,7 @@ export function OfferPane({ game, b, def }: { game: Game; b: Business; def: Busi
                     <>
                       <p className="small">{o.desc}</p>
                       <p className="muted small">{info.hint}{o.minQuality && b.quality < o.minQuality ? tr` · braucht Qualität ab ${o.minQuality}` : ''}</p>
-                      <div className="chip-row"><MoveButton game={game} i={info} target={o.id} primary /></div>
+                      <div className="chip-row"><MoveButton game={game} b={b} i={info} target={o.id} primary /></div>
                       {info.reason && <p className="muted small">🔒 {info.reason}</p>}
                     </>
                   )}
@@ -380,7 +383,7 @@ export function RivalPane({ game, b, def }: { game: Game; b: Business; def: Busi
                 <ul className="move-list">
                   {rivalMoves(state, content, r).map((i) => (
                     <li key={i.id}>
-                      <MoveButton game={game} i={i} target={String(r.id)} />
+                      <MoveButton game={game} b={b} i={i} target={String(r.id)} />
                       <span className="muted small">{i.reason ?? i.hint}</span>
                     </li>
                   ))}
@@ -397,7 +400,7 @@ export function RivalPane({ game, b, def }: { game: Game; b: Business; def: Busi
         <ul className="move-list">
           {dirtyMoves(state, content).map((i) => (
             <li key={i.id}>
-              <MoveButton game={game} i={i} />
+              <MoveButton game={game} b={b} i={i} />
               <span className="muted small">{i.reason ?? i.hint}</span>
             </li>
           ))}
