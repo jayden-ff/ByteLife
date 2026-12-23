@@ -117,6 +117,7 @@ function validateState(raw: RawState): GameState | null {
     character: { ...character, stats },
     seenEvents: raw.seenEvents ?? [],
     pendingEvent: raw.pendingEvent ?? null,
+    ...(raw.gezeigt === undefined ? {} : { gezeigt: isNumberRecord(raw.gezeigt) ? raw.gezeigt : {} }),
   } as GameState;
 }
 

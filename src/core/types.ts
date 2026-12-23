@@ -107,7 +107,7 @@ export interface GameEvent {
   subject?: unknown;
   /** Mit choices muss der Spieler wählen. */
   choices?: Choice[];
-  /** Ab dieser Stelle in choices stehen Zusatzantworten (antworten.json), die sich abwechseln dürfen. Setzt src/content/index.ts. */
+  /** Ab dieser Stelle in choices stehen Zusatzantworten (antworten.json). Setzt src/content/index.ts. */
   extraFrom?: number;
   /** Ohne choices: Ereignis ist informativ und wirkt sofort. */
   outcomes?: Outcome[];
@@ -139,6 +139,8 @@ export interface GameState {
   eventAges?: Record<string, number>;
   /** Wie oft ein Ereignis schon kam (Wiederholungsschutz: jedes Mal sinkt sein Gewicht). */
   eventCounts?: Record<string, number>;
+  /** Welche Antworten aus einem Pool schon zu sehen waren, je Pool ein Bitfeld (siehe core/pool.ts). */
+  gezeigt?: Record<string, number>;
   /** Geplante Folgeereignisse. */
   scheduled?: ScheduledEvent[];
   /** Person des zuletzt gezogenen Ereignisses (für Effekte und Platzhalter). */

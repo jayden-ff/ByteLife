@@ -1,6 +1,6 @@
 /* Runde des Spielkerns: neues Leben, altern, Entscheidung treffen, Sterblichkeit. */
 import { applyEffects, clampStat, kill } from './effects';
-import { availableChoiceIndexes, conditionContext, drawEvent, formatText, isEligible, pickOutcome, type EventCatalog } from './events';
+import { conditionContext, drawEvent, formatText, isEligible, pickChoices, pickOutcome, type EventCatalog } from './events';
 import { Rng, randomSeed } from './rng';
 import { STAT_KEYS, type Character, type GameEvent, type GameState, type Outcome, type Stats } from './types';
 import { tr } from '../i18n';
@@ -125,7 +125,7 @@ export function ageUp(state: GameState, catalog: EventCatalog): TurnResult {
       if (event.choices) {
         next.pendingEvent = {
           eventId: event.id,
-          choiceIndexes: availableChoiceIndexes(event, ch, conditionContext(catalog, next)),
+          choiceIndexes: pickChoices(event, next, conditionContext(catalog, next)),
           ...(next.subjectId ? { subjectId: next.subjectId } : {}),
         };
       } else {

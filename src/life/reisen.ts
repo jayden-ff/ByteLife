@@ -1,5 +1,5 @@
 import { withRng, addStat, clone, formatMoney, hasFlag, life, log, clamp } from './util';
-import { availableChoiceIndexes, conditionContext, type EventCatalog, type GameState } from '../core';
+import { pickChoices, conditionContext, type EventCatalog, type GameState } from '../core';
 import { getCountry, WORLD } from '../world';
 import reisenRaw from '../content/de/reisen.json';
 import { tr } from '../i18n';
@@ -70,6 +70,6 @@ export function takeTrip(state: GameState, catalog: EventCatalog, countryId: str
   const known = new Set(next.character.log.map((e) => e.eventId));
   const pool = EVENTS[countryId].filter((id) => !known.has(id));
   const event = pool.length ? catalog.byId.get(withRng(next, (rng) => rng.pick(pool))) : undefined;
-  if (event) next.pendingEvent = { eventId: event.id, choiceIndexes: availableChoiceIndexes(event, next.character, conditionContext(catalog, next)) };
+  if (event) next.pendingEvent = { eventId: event.id, choiceIndexes: pickChoices(event, next, conditionContext(catalog, next)) };
   return next;
 }

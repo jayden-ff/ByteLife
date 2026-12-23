@@ -1,4 +1,4 @@
-import type { GameState, Rng } from '../core';
+import { pickPool, type GameState, type Rng } from '../core';
 import { buyInto, investmentDef, sellFrom, assets } from './assets';
 import { assetOdds, market } from './market';
 import { living } from './people';
@@ -33,6 +33,27 @@ export interface MarketPrompt {
   options: PromptOption[];
   defaultIndex: number;
   data: Record<string, number | string>;
+}
+
+/** Wirkungen, um die es in einem Moment eigentlich geht (verkaufen, annehmen, wechseln …). Je eine Antwort damit bleibt wählbar. */
+const TURNS = ['take', 'takeFunds', 'scene', 'resign', 'switchParty', 'exit', 'sellStake', 'sellToTenant', 'evict', 'upgradeTeam', 'double', 'surrender', 'gainOffer', 'unlockBlackMarket', 'returnPiece', 'sequel', 'streaming', 'treasure', 'next', 'close', 'management', 'endDeal'];
+
+/**
+ * Sichtbare Antworten eines Moments aus seinem Pool: Die Standardantwort und Antworten mit Berater stehen immer da,
+ * der Rest wechselt sich ab. open = gerade mögliche Stellen, das Ergebnis gehört als data.idx in den Prompt.
+ */
+export function pickOptions(state: GameState, key: string, options: readonly object[], open: readonly number[], defaultIndex: number): number[] {
+  return pickPool(state, `m:${key}`, open.map((i) => {
+    const o = options[i] as { adv?: unknown; ok?: object };
+    const fx = o.ok ?? o;
+    return { i, fest: i === defaultIndex || !!o.adv, zweig: TURNS.find((t) => t in fx) };
+  }));
+}
+
+/** Stelle im Pool zu einer sichtbaren Antwort. Ältere Spielstände ohne idx zeigen den Pool noch unverändert. */
+export function poolIndex(p: MarketPrompt, index: number): number {
+  if (p.data.idx === undefined) return index;
+  return String(p.data.idx).split(',').filter(Boolean).map(Number)[index] ?? -1;
 }
 
 interface PromptDef {

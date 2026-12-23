@@ -2,7 +2,7 @@
  * Schnapsidee: Knopf im Thema Ich. Zieht auf Wunsch ein zufälliges verrücktes Ereignis, höchstens dreimal im Jahr.
  * Topf: events-ideen.json (weight 0, kommen nur hier) und noch nicht Erlebtes aus events-verrueckt, events-nacht und die Anfänge der Lebenswege.
  */
-import { availableChoiceIndexes, conditionContext, isEligible, type EventCatalog, type GameEvent, type GameState } from '../core';
+import { availableChoiceIndexes, pickChoices, conditionContext, isEligible, type EventCatalog, type GameEvent, type GameState } from '../core';
 import { tr } from '../i18n';
 import { registerMetric } from '../meta/registry';
 import type { LifeData } from './types';
@@ -61,7 +61,7 @@ export function startIdea(state: GameState, catalog: EventCatalog): { state: Gam
   next.eventCounts = { ...next.eventCounts, [event.id]: (next.eventCounts?.[event.id] ?? 0) + 1 };
   next.pendingEvent = {
     eventId: event.id,
-    choiceIndexes: availableChoiceIndexes(event, next.character, conditionContext(catalog, next)),
+    choiceIndexes: pickChoices(event, next, conditionContext(catalog, next)),
     ...(next.subjectId ? { subjectId: next.subjectId } : {}),
   };
   return { state: next, success: true, text: '' };

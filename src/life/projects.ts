@@ -3,7 +3,7 @@ import { advisorTier, book } from './hooks';
 import { partnerOf } from './people';
 import { percent } from './random';
 import { lifeEffectHandlers } from './rules';
-import type { MarketPrompt } from './prompts';
+import { pickOptions, poolIndex, type MarketPrompt } from './prompts';
 import type { LifeContent } from './types';
 import { clamp, clone, formatMoney, hasFlag, life, log, withRng } from './util';
 import { tr } from '../i18n';
@@ -207,7 +207,7 @@ function fillText(state: GameState, kind: ProjectKind, text: string, data: Recor
 
 function makePrompt(state: GameState, kind: ProjectKind, def: ProjectMomentDef, rng: Rng): MarketPrompt {
   const amount = def.amount ? niceAmount((kind.amount?.(state) ?? 0) * def.amount) : 0;
-  const idx = visibleOptions(state, kind, def);
+  const idx = pickOptions(state, `${kind.id}/${def.id}`, def.options, visibleOptions(state, kind, def), def.defaultIndex);
   const data: Record<string, number | string> = { ...(kind.context?.(state, def, rng) ?? {}), amount, idx: idx.join(',') };
   return {
     kind: `projekt:${kind.id}:${def.id}`,
@@ -262,8 +262,7 @@ function resolve(state: GameState, content: LifeContent, rng: Rng, index: number
   const found = findMoment(p.kind);
   if (!found) return '';
   const { kind, def } = found;
-  const idx = String(p.data.idx ?? '').split(',').filter(Boolean).map(Number);
-  const o = def.options[idx[index] ?? -1];
+  const o = def.options[poolIndex(p, index)];
   if (!o) return '';
   const chance = projectOptionChance(state, o);
   const ok = chance === null ? true : rng.chance(chance);

@@ -18,6 +18,7 @@ import {
   startLife,
   type LifeContent,
 } from '../life';
+import { poolIndex } from '../life/prompts';
 import { playLife, quantile, share } from './simulate';
 
 /*
@@ -50,13 +51,14 @@ export function politicsHook(content: LifeContent, variant: PolBot) {
         const list = prompt.kind.startsWith('issue:') ? polContent(content).issues : polContent(content).scandals;
         const def = list.find((i) => i.id === id);
         if (def) {
-          const score = def.options.map((o) => (o.approval ?? 0) + (o.partyRank ?? 0) * 0.5 - (o.resign ? 20 : 0) + bot.next() * 3);
+          const score = prompt.options.map((_, i) => def.options[poolIndex(prompt, i)]).map((o) => (o.approval ?? 0) + (o.partyRank ?? 0) * 0.5 - (o.resign ? 20 : 0) + bot.next() * 3);
           index = score.indexOf(Math.max(...score));
         }
       } else if (prompt.kind.startsWith('offer:')) {
         const def = polContent(content).offers.find((i) => i.id === prompt.kind.split(':')[1]);
-        const take = def?.options.findIndex((o) => o.take || o.takeFunds) ?? -1;
-        const refuse = def?.options.findIndex((o) => !o.take && !o.takeFunds && !o.fundsShare) ?? 0;
+        const shown = prompt.options.map((_, i) => def!.options[poolIndex(prompt, i)]);
+        const take = shown.findIndex((o) => o.take || o.takeFunds);
+        const refuse = shown.findIndex((o) => !o.take && !o.takeFunds && !o.fundsShare);
         index = variant === 'korrupt' && take >= 0 && bot.chance(0.5) ? take : Math.max(0, refuse);
       } else if (prompt.kind === 'ernennung' || prompt.kind === 'koalition' || prompt.kind === 'ermittlung') index = 0;
       try_(() => answerPoliticsPrompt(s, content, index).state);
