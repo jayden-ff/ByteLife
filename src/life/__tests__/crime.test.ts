@@ -279,8 +279,8 @@ describe('Alte Spielstände', () => {
     expect(life(t).justice?.record.length).toBeGreaterThan(0);
     expect(life(t).justice?.prison).toBeTruthy();
     for (let i = 0; i < 5; i++) {
-      t = lifeAgeUp(t, catalog, content).state;
       if (t.pendingEvent) t = { ...t, pendingEvent: null };
+      t = lifeAgeUp(t, catalog, content).state;
     }
     expect(hasFlag(t, 'inHaft')).toBe(false);
   });
