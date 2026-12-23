@@ -3,7 +3,7 @@ import { formatLocalMoney, localPrice } from '../world';
 import { endJob, RETIREMENT_AGE, startRetirement, workYear, type ActionResult } from './career';
 import { createCharacter, migrateWorld, type CharacterOptions } from './character';
 import { canLeaveEducation, educationOptions, educationYear, leaveEducation, skipEducation, startEducation } from './education';
-import { formatLifeText, initFamily, makeSubjectResolver, yearPeople } from './people';
+import { formatLifeText, initFamily, makeSubjectResolver, yearPeople, type FamilyWealth } from './people';
 import { netWorth } from './assets';
 import { yearGambling } from './casino';
 import { yearJustice } from './justice';
@@ -70,7 +70,10 @@ export function createLifeCatalog(events: unknown, content: LifeContent): EventC
   });
 }
 
-export interface StartOptions extends CharacterOptions {}
+export interface StartOptions extends CharacterOptions {
+  /** Wohlstand der Familie. Ohne Angabe entscheidet der Zufall. */
+  wealth?: FamilyWealth;
+}
 
 /** Neues Leben. Ohne Angaben werden Name, Aussehen und Geburtsort gewürfelt. Familie kommt aus people.ts. */
 export function startLife(content: LifeContent, options: StartOptions = {}): GameState {
@@ -78,7 +81,7 @@ export function startLife(content: LifeContent, options: StartOptions = {}): Gam
   const g = (state.extra.world as { appearance?: { gender?: string } } | undefined)?.appearance?.gender;
   // Aussehen speichert female/male/diverse; Beziehungen kennen f/m. Divers wird gewürfelt.
   const pg = g === 'female' || g === 'f' ? 'f' : g === 'male' || g === 'm' ? 'm' : undefined;
-  withRng(state, (rng) => initFamily(state, content, rng, pg ?? (rng.chance(0.5) ? 'f' : 'm')));
+  withRng(state, (rng) => initFamily(state, content, rng, pg ?? (rng.chance(0.5) ? 'f' : 'm'), options.wealth));
   royalBirth(state, content, options.royal);
   return state;
 }

@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
 import type { Game } from '../../../app/useGame';
 import { heirOptions, summarizeLife } from '../../../life';
-import { lifeWood } from '../../../meta';
+import { dailyOf, dailyResult, lifeWood } from '../../../meta';
 import { tr } from '../../../i18n';
 import { useT } from '../../../i18n/useT';
 import { Sym } from '../../symbols/Sym';
 import { HeirSheet } from '../HeirSheet';
 import { Hills } from '../Hills';
 import { LifeSummaryView } from '../LifeSummaryView';
+import { DailyBoard } from '../daily/DailyBoard';
 import { DynastyCard } from '../DynastyCard';
 import { Disc, ringsOf } from './Disc';
 import { PlayerFace } from './Header';
@@ -21,7 +22,9 @@ export function EndView({ game, line, onTrophies, onSettings }: { game: Game; li
   const { state } = game;
   const { character } = state;
   const rings = useMemo(() => ringsOf(state), [state]);
-  const heirs = heirOptions(state);
+  const day = dailyOf(state);
+  // Solange ein normales Leben wartet, endet das Leben des Tages hier.
+  const heirs = game.waiting ? [] : heirOptions(state);
   const [heirOpen, setHeirOpen] = useState(false);
   const [scrub, setScrub] = useState<number | null>(null);
   const [shared, setShared] = useState<string | null>(null);
@@ -42,13 +45,17 @@ export function EndView({ game, line, onTrophies, onSettings }: { game: Game; li
         <p className="end-year" role="status">{scrub !== null ? `${scrub}: ${entry?.text ?? tr`Ein ruhiges Jahr.`}` : tr`Fahr über die Ringe, um zurückzublicken.`}</p>
         <h1 className="end-name">{name}</h1>
         <p className="end-line">{tr`${character.age} Jahre, ${character.age + 1} Ringe.`} {summarizeLife(state).causeOfDeath}</p>
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={async () => setShared(await shareDisc(rings, name, `${tr`${character.age} Jahre, ${character.age + 1} Ringe.`} ${lifeWood(state, game.content).name}.`))}
-        >
-          {tr`Scheibe als Bild sichern`}
-        </button>
+        {day === null ? (
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={async () => setShared(await shareDisc(rings, name, `${tr`${character.age} Jahre, ${character.age + 1} Ringe.`} ${lifeWood(state, game.content).name}.`))}
+          >
+            {tr`Scheibe als Bild sichern`}
+          </button>
+        ) : (
+          <DailyBoard game={game} nr={day} run={dailyResult(state, game.content, day)} />
+        )}
         {shared && <p className="muted small" role="status">{shared}</p>}
         <DynastyCard state={state} />
         <LifeSummaryView state={state} content={game.content} />
@@ -57,7 +64,7 @@ export function EndView({ game, line, onTrophies, onSettings }: { game: Game; li
         step="ende"
         choices={[
           ...(heirs.length ? [{ key: 'kind', label: tr`Als Kind weiterspielen`, onChoose: () => setHeirOpen(true) }] : []),
-          { key: 'neu', label: t('action.newLife'), onChoose: game.restart },
+          { key: 'neu', label: game.waiting ? tr`Zurück zu ${game.waiting}` : t('action.newLife'), onChoose: game.restart },
         ]}
       />
       {heirOpen && heirs.length > 0 && (

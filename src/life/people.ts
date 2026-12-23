@@ -190,10 +190,11 @@ function randomOccupation(content: LifeContent, rng: Rng): { sector: string; occ
 }
 
 /** Eltern und Geschwister bei Geburt. */
-export function initFamily(state: GameState, content: LifeContent, rng: Rng, gender: Gender) {
+export function initFamily(state: GameState, content: LifeContent, rng: Rng, gender: Gender, wealth?: FamilyWealth) {
   const pd = people(state);
   pd.playerGender = gender;
   pd.wealth = (['arm', 'mittel', 'wohlhabend', 'reich'] as const)[rng.weightedIndex([20, 55, 20, 5])];
+  if (wealth) pd.wealth = wealth;
   const last = state.character.lastName;
   const motherAge = rng.int(21, 40);
   addPerson(state, content, rng, { role: 'mutter', gender: 'f', age: motherAge, origin: 'familie', lastName: last, bond: rng.int(70, 95), ...randomOccupation(content, rng) });
