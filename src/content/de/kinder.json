@@ -168,7 +168,7 @@
       {"label":"Mit dem Glas nach draußen tragen","score":3,"reply":"„Tschüss, Renate“, sagst du. {sprecher} ist gerührt und erleichtert."},
       {"label":"Schreiend auf den Tisch springen","score":0,"reply":"{sprecher} steht schon da. Ihr redet dort oben weiter. Es verbindet."},
       {"label":"Mit dem Formular draufhauen","score":-3,"reply":"Seite 4 muss neu ausgefüllt werden. Seite 4 war die mit der Geduld."},
-      {"label":"Ihr einen Namen geben und sie vorstellen","chance":0.55,"pass":3,"fail":0,"reply":"„Das ist Gerda.“ {sprecher} atmet aus. „Guten Tag, Gerda.“ Gerda verlässt den Raum mit Stil.","replyFail":"Gerda läuft in den Ärmel von {sprecher}."}
+      {"label":"Ihr einen Namen geben und sie vorstellen","chance":0.55,"pass":3,"fail":0,"reply":"„Das ist Gerda.“ {sprecher} atmet aus. „Guten Tag, Gerda.“ Gerda verlässt den Raum mit Stil.","replyFail":"Gerda läuft in den nächsten offenen Ärmel. {sprecher} sitzt sehr, sehr still."}
      ]
     },
     {

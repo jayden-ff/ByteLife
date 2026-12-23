@@ -590,7 +590,7 @@
       {"label":"Freundlich am Empfang nachfragen","score":2,"reply":"„Oh! Man hat Sie vergessen.“ Man entschuldigt sich vielmals."},
       {"label":"Gehen. Deine Zeit ist auch wertvoll.","score":-5,"reply":"Konsequent. Die Stelle ist damit allerdings weg.","end":true},
       {"label":"Sich lautstark beschweren","score":-3,"reply":"{sprecher} kommt genau in dem Moment um die Ecke."},
-      {"label":"Mit den anderen Wartenden ein Turnier starten: Papierflieger","chance":0.5,"pass":3,"fail":-2,"reply":"Der Siegerflieger landet auf dem Tisch von {sprecher}. „Wer war das? Reinkommen.“","replyFail":"Es war der Anmeldebogen einer anderen Person."}
+      {"label":"Mit den anderen Wartenden ein Turnier starten: Papierflieger","chance":0.5,"pass":3,"fail":-2,"reply":"Der Siegerflieger segelt durch die offene Bürotür. {sprecher} schaut heraus: „Wer war das? Reinkommen.“","replyFail":"Es war der Anmeldebogen einer anderen Person."}
      ]
     },
     {
@@ -1005,7 +1005,7 @@
      "choices": [
       {"label":"Mit Humor dazu stehen","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"„Hat funktioniert, oder?“ {sprecher} lacht.","replyFail":"Du wirst rot. Sehr rot."},
       {"label":"Unauffällig abziehen","score":-1,"reply":"Zu spät. Alle haben es gelesen."},
-      {"label":"Einen zweiten schreiben und {sprecher} geben","check":{"stat":"happiness","min":50},"pass":3,"fail":0,"reply":"„Nicht vergessen: Du machst das toll.“ {sprecher} klebt ihn an den Bildschirm.","replyFail":"{sprecher} sucht den Rechtschreibfehler und findet ihn."},
+      {"label":"Einen zweiten schreiben und über den Tisch schieben","check":{"stat":"happiness","min":50},"pass":3,"fail":0,"reply":"„Nicht vergessen: Du machst das toll.“ {sprecher} klebt ihn an den Bildschirm.","replyFail":"{sprecher} sucht den Rechtschreibfehler und findet ihn."},
       {"label":"„Welcher Zettel?“","score":-1,"reply":"Er klebt jetzt am Tisch. Alle lesen ihn."}
      ]
     },
