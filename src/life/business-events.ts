@@ -1,7 +1,6 @@
 import type { GameState, Rng, StatKey } from '../core';
 import { businessDef, businessLog, currentBusiness, localFactors, staffWage, type Business, type BusinessDef, type BusinessPlan } from './business';
 import { offerDef, PRICE_MAX, PRICE_MIN } from './business-market';
-import { spendTime } from './business-moves';
 import { buyerPrompt, saleOffer, sellBusinessFor } from './business-finance';
 import { applyEquity, keyLeaves } from './business-team';
 import type { MarketPrompt } from './prompts';
@@ -46,12 +45,10 @@ export interface BizEffects {
   fresh?: number;
   /** Stärke des stärksten Rivalen. */
   rival?: number;
-  /** Wachstumsschmerz. */
+  /** Trubel. */
   strain?: number;
   /** Alle Preise mal diesen Faktor. */
   price?: number;
-  /** Zusätzliche Chef-Zeit in diesem Jahr. */
-  time?: number;
   flag?: string;
   /** Dieses Ereignis folgt sicher im nächsten Jahr. */
   next?: string;
@@ -98,6 +95,8 @@ export interface BizWhen {
   public?: boolean;
   /** Kommt nur als Folge eines anderen Ereignisses (next). */
   chain?: boolean;
+  /** Zwischenfall: kommt nicht im Jahreslauf, sondern sofort nach einem Zug, wenn viel Trubel herrscht. */
+  incident?: boolean;
   hasRival?: boolean;
   minRival?: number;
   minStrain?: number;
@@ -208,7 +207,7 @@ function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b
   return {
     kind: `biz:${e.id}`,
     emoji: e.emoji,
-    title: e.title,
+    title: fill(e.title),
     text: fill(e.text),
     options: e.options.map((o, i) => {
       const amt = o.amountOverride ? amountOf(state, def, b, o.amountOverride) : amount;
@@ -251,7 +250,6 @@ function applyEffects(state: GameState, content: LifeContent, b: Business, fx: B
   if (fx.rival && rival) rival.power = clamp(rival.power + fx.rival, 5, 95);
   if (fx.strain) b.strain = clamp((b.strain ?? 0) + fx.strain, 0, 100);
   if (fx.price) for (const p of b.lineup ?? []) p.price = Math.round(clamp(p.price * fx.price, PRICE_MIN, PRICE_MAX) * 100) / 100;
-  if (fx.time) spendTime(state, b, -fx.time);
   if (fx.flag) setFlag(state, fx.flag, true);
   if (fx.next) b.queued = fx.next;
   for (const s of ['happiness', 'health', 'smarts'] as const) if (fx[s]) addStat(state, s, fx[s]!);
@@ -322,11 +320,27 @@ export function rollBusinessEvent(state: GameState, content: LifeContent, rng: R
 
   if (!rng.chance(BIZ_EVENT_CHANCE)) return;
   const ages = (nb.promptAges ??= {});
-  const pool = events(content).filter((e) => age - (ages[e.id] ?? -99) >= COOLDOWN && fits(state, def, nb, e.when));
+  const pool = events(content).filter((e) => age - (ages[e.id] ?? -99) >= COOLDOWN && !e.when?.incident && fits(state, def, nb, e.when));
   if (!pool.length) return;
   const e = pool[rng.weightedIndex(pool.map((x) => (x.weight ?? 1) * (x.when?.types || x.when?.sectors ? 1.5 : 1)))];
   ages[e.id] = age;
   nb.prompt = makePrompt(state, content, def, nb, e, rng);
+}
+
+/** Nach einem Zug: Bei viel Trubel geht mit dieser Chance sofort etwas schief und will entschieden werden. */
+export function rollIncident(state: GameState, content: LifeContent, b: Business, risk: number, rng: Rng): boolean {
+  if (b.prompt || !rng.chance(risk)) return false;
+  const def = businessDef(content, b.id);
+  if (!def) return false;
+  const ages = (b.promptAges ??= {});
+  const pool = events(content).filter((e) => e.when?.incident && fits(state, def, b, e.when));
+  const oldest = Math.min(...pool.map((e) => ages[e.id] ?? -99));
+  const fresh = pool.filter((e) => (ages[e.id] ?? -99) <= oldest + 1);
+  if (!fresh.length) return false;
+  const e = rng.pick(fresh);
+  ages[e.id] = state.character.age;
+  b.prompt = makePrompt(state, content, def, b, e, rng);
+  return true;
 }
 
 /** Spieler beantwortet die offene Firmen-Entscheidung. */

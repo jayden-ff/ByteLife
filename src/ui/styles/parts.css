@@ -335,12 +335,15 @@
 
 /* --- Firma --- */
 .firm-kpis { margin: 10px 0 6px; }
-.chief-time { display: flex; align-items: center; gap: 10px; font-size: 15.5px; margin: 4px 0 10px; }
-.time-dots { display: inline-flex; gap: 4px; }
-.time-dots > span { width: 17px; height: 17px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 16%, transparent); transition: background 240ms ease; }
-.time-dots > .on { background: var(--ink); }
-.time-dots.is-small { gap: 2px; margin-left: 3px; vertical-align: 1px; }
-.time-dots.is-small > span { width: 9px; height: 9px; background: currentColor; }
+.bustle { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 46px; margin: 8px calc(-1 * var(--side)) 10px; padding: 0 var(--side); background: var(--row); overflow: hidden; isolation: isolate; font-size: 15.5px; --bustle: color-mix(in oklab, var(--strong) 34%, var(--row)); }
+.bustle.is-warm { --bustle: color-mix(in oklab, var(--strong) 58%, var(--row)); }
+.bustle.is-hot { --bustle: color-mix(in oklab, var(--alarm) 72%, var(--page)); }
+.bustle-fill { position: absolute; inset: 0; z-index: -1; transform-origin: left; background: var(--bustle); transition: transform 520ms var(--out), background 300ms ease; }
+.bustle-mark { position: absolute; bottom: 0; z-index: -1; width: 4px; height: 9px; border-radius: 3px 3px 0 0; background: var(--ink); }
+.bustle-risk { text-align: right; font-size: 14px; }
+.stir { display: inline-block; font-weight: 700; font-size: .9em; white-space: nowrap; opacity: .72; }
+.stir.is-warm, .stir.is-hot { opacity: 1; padding: 1px 7px; border-radius: 9px; color: var(--ink); background: color-mix(in oklab, var(--strong) 40%, var(--page)); }
+.stir.is-hot { background: color-mix(in oklab, var(--alarm) 62%, var(--page)); }
 .person .chip.is-active { background: var(--ink); }
 .firm-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 calc(-1 * var(--side)); background: var(--row); }
 .firm-tabs > button { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 66px; font-weight: 600; font-size: min(14px, 3.6vw); line-height: 1.1; }

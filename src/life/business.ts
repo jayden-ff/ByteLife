@@ -21,7 +21,7 @@ import { tr } from '../i18n';
  * - Der Jahresplan nennt je Angebot Preis und Menge. Mit "Personal automatisch" stellt die Firma dafür zu Jahresbeginn Leute ein
  *   (kostet) oder entlässt sie (Abfindung, Stimmung). Ohne Plan schätzt das Team die Mengen selbst (autoPlan).
  * - Kapazität = Köpfe (Personal + du, wenn du mitarbeitest) · Umsatz je Kopf · Produktivität (0,8 + Stimmung/250 + Schlüsselpersonen
- *   − Wachstumsschmerz). Hergestellt wird höchstens, was das Team schafft. Verkauft wird min(Nachfrage, hergestellt).
+ *   − Trubel). Hergestellt wird höchstens, was das Team schafft. Verkauft wird min(Nachfrage, hergestellt).
  * - Kosten: Wareneinsatz (1 − Marge) für alles Hergestellte, Reste zum Teil verloren (waste), Gehälter, Schlüsselpersonen,
  *   Fixkosten je Standort, Marketing (Anteil vom Umsatz), dein Gehalt, Zinsen. Gewinnsteuer 30 % mit Verlustvortrag.
  * - Danach bewegen sich Qualität, Marke, Stimmung, (bei skalierbaren Firmen) die Reichweite und der Markt samt Rivalen.
@@ -225,12 +225,8 @@ export interface Business {
   market?: CompanyMarket;
   /** Du hast den Plan fürs nächste Geschäftsjahr selbst gemacht. */
   planned?: boolean;
-  /** Wachstumsschmerz 0 bis 100: steigt mit jedem Ausbau, drückt Tempo und Qualität. */
+  /** Trubel 0 bis 100: steigt mit jedem Zug, drückt über CALM Tempo und Qualität und sorgt für Zwischenfälle. */
   strain?: number;
-  /** Verbrauchte Chef-Zeit in diesem Lebensjahr. */
-  time?: { age: number; used: number };
-  /** Zusätzliche Chef-Zeit in diesem Alter (erreichtes Jahresziel). */
-  bonusTimeAge?: number;
   goal?: { id: string; target: number; rival?: string };
   goalsMet?: number;
   report?: YearReport;
@@ -391,9 +387,17 @@ export interface YearResult {
   report: YearReport;
 }
 
+/** Bis hier steckt eine Firma Trubel ohne Folgen weg. */
+export const CALM = 25;
+
+/** Wie stark der Trubel über der ruhigen Zone schadet, 0 bis 1. */
+export function chaos(b: Pick<Business, 'strain'>): number {
+  return clamp(((b.strain ?? 0) - CALM) / (100 - CALM), 0, 1);
+}
+
 export function productivity(b: Pick<Business, 'morale' | 'team' | 'strain'>): number {
   const t = teamBonus(b);
-  return (0.8 + b.morale / 250 + t.betrieb * 0.15 + t.technik * 0.1) * (1 - (b.strain ?? 0) / 450);
+  return (0.8 + b.morale / 250 + t.betrieb * 0.15 + t.technik * 0.1) * (1 - chaos(b) * 0.25);
 }
 
 /** Köpfe neben den Angestellten: du, eine Geschäftsführung und die halbe Kraft jeder Schlüsselperson. */
@@ -556,7 +560,7 @@ export function simulateYear(b: Business, env: YearEnv, rng: Rng): YearResult {
   const soldOut = demand > 0 && madeValue < demand * 0.75;
   const avgPrice = lineup.reduce((s, p) => s + p.price, 0) / lineup.length;
   // Qualität und Bekanntheit bewegen sich auf einen Zielwert zu (30 % pro Jahr), plus Zufall.
-  const qTarget = 48 + (env.smarts - 50) * 0.3 + f.quality * 3 + t.technik * 20 + (b.morale - 50) * 0.2 - (absent ? 20 : 0) - (overload ? 10 : 0) - (b.strain ?? 0) / 8;
+  const qTarget = 48 + (env.smarts - 50) * 0.3 + f.quality * 3 + t.technik * 20 + (b.morale - 50) * 0.2 - (absent ? 20 : 0) - (overload ? 10 : 0) - chaos(b) * 14;
   b.quality = clamp(b.quality + (qTarget - b.quality) * 0.3 + rng.int(-4, 4), 0, 100);
   const bTarget = 20 + b.quality * 0.45 + plan.marketing * 300 * (1 + t.marketing * 0.6) + clamp((1 - avgPrice) * 25, -8, 8) + f.brand * 3 - (overload || soldOut ? 8 : 0);
   b.brand = clamp(b.brand + (bTarget - b.brand) * 0.3 + rng.int(-3, 3), 0, 100);
@@ -940,8 +944,6 @@ export function shiftBusinessAges(b: Business, delta: number) {
   for (const p of b.team ?? []) p.sinceAge += delta;
   if (b.lastRoundAge !== undefined) b.lastRoundAge += delta;
   if (b.listed) b.listed.ipoAge += delta;
-  if (b.time) b.time.age += delta;
-  if (b.bonusTimeAge !== undefined) b.bonusTimeAge += delta;
   if (b.promptAges) for (const key of Object.keys(b.promptAges)) b.promptAges[key] += delta;
 }
 

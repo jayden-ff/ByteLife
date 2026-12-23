@@ -7,8 +7,9 @@ import {
   businessHistory,
   businessOffers,
   candidates,
-  chiefTime,
+  CALM,
   companyMove,
+  incidentRisk,
   moveInfo,
   offersOf,
   newBusiness,
@@ -56,7 +57,7 @@ import { BarChart, ChanceBar, LineChart } from '../charts/LineChart';
 import { tr, numberLocale } from '../../../i18n';
 import { useKept } from '../../kept';
 import { List } from '../List';
-import { OfferPane, PlanPane, RivalPane, TimeCost } from './BusinessPlan';
+import { OfferPane, PlanPane, RivalPane, Stir } from './BusinessPlan';
 
 type Pane = 'plan' | 'angebot' | 'rivalen' | 'chef' | 'team' | 'geld';
 type Chart = 'umsatz' | 'wert' | 'team';
@@ -187,14 +188,29 @@ function History({ game }: { game: Game }) {
 // ---------------------------------------------------------------------------
 // Laufende Firma
 
-function Meter({ label, emoji, value, bad }: { label: string; emoji: string; value: number; bad?: boolean }) {
-  const tone = bad ? (value >= 40 ? 'low' : 'mid') : value >= 65 ? 'good' : value >= 40 ? 'mid' : 'low';
+function Meter({ label, emoji, value }: { label: string; emoji: string; value: number }) {
+  const tone = value >= 65 ? 'good' : value >= 40 ? 'mid' : 'low';
   return (
     <span className={`chance chance-${tone}`}>
       <span className="chance-label">{emoji} {label}</span>
       <span className="chance-track" aria-hidden="true"><span style={{ transform: `scaleX(${value / 100})` }} /></span>
       <strong className="chance-value">{Math.round(value)}</strong>
     </span>
+  );
+}
+
+/** Trubel als Pegel mit Marke: Bis zur Marke ist alles ruhig, danach steigt das Risiko mit jedem Zug. */
+function Bustle({ b }: { b: Business }) {
+  const v = Math.round(b.strain ?? 0);
+  const risk = Math.round(incidentRisk(b, 10) * 100);
+  const mood = v <= CALM ? tr`ruhig` : v < 60 ? tr`viel los` : tr`Chaos`;
+  return (
+    <div className={`bustle${v < 60 && v > CALM ? ' is-warm' : v >= 60 ? ' is-hot' : ''}`} role="img" aria-label={tr`Trubel ${v} von 100, ${mood}`}>
+      <span className="bustle-fill" style={{ transform: `scaleX(${v / 100})` }} />
+      <span className="bustle-mark" style={{ left: `${CALM}%` }} />
+      <span className="bustle-text"><strong>🌪️ {tr`Trubel`}</strong> {mood}</span>
+      <span className="bustle-risk">{risk ? tr`nächster Zug: ${risk} % Zwischenfall` : tr`alles im Griff`}</span>
+    </div>
   );
 }
 
@@ -207,14 +223,13 @@ function RunningBusiness({ game, b: raw }: { game: Game; b: Business }) {
   const years = state.character.age - b.foundedAge;
   const team = b.staff + b.team.length + (b.ousted ? 0 : 1);
   const sideline = !!life(state).job && !b.ousted && !b.team.some((p) => p.role === 'ceo');
-  const time = chiefTime(state, b);
   const m = b.market!;
   // Punkt am Reiter: hier wartet etwas.
   const dots: Partial<Record<Pane, boolean>> = {
     plan: !b.planned && !b.ousted,
     angebot: b.lineup!.some((p) => p.fresh < 45),
     rivalen: m.rivals.some((r) => r.war),
-    chef: (b.strain ?? 0) >= 40,
+    chef: (b.strain ?? 0) >= 45,
     geld: b.cash < 0,
   };
   const tabs: [Pane, string, string][] = [
@@ -239,11 +254,7 @@ function RunningBusiness({ game, b: raw }: { game: Game; b: Business }) {
           <div><dt>{tr`Marktanteil`}</dt><dd>{pct(m.share)}</dd></div>
         </dl>
         {!b.ousted && (
-          <p className="chief-time" aria-label={tr`Deine Zeit: ${time.left} von ${time.total} frei`}>
-            <span>{tr`Deine Zeit`}</span>
-            <span className="time-dots" aria-hidden="true">{Array.from({ length: Math.max(time.total, 1) }, (_, i) => <span key={i} className={i < time.left ? 'on' : ''} />)}</span>
-            <span className="muted">{time.left ? tr`${time.left} frei` : tr`verplant bis zum nächsten Jahr`}</span>
-          </p>
+          <Bustle b={b} />
         )}
         <div className="firm-tabs" role="tablist">
           {tabs.map(([id, emoji, label]) => (
@@ -505,7 +516,6 @@ function MoneyPane({ game, b }: { game: Game; b: Business }) {
 
 function ChiefPane({ game, b, def }: { game: Game; b: Business; def: BusinessDef }) {
   const { state, content } = game;
-  const strain = Math.round(b.strain ?? 0);
   const tidy = moveInfo(state, content, 'aufraeumen');
   const util = Math.round(b.utilization * 100);
   const fit = b.years.length ? fitLabel(b.fit ?? 1, def.scalable) : null;
@@ -514,7 +524,6 @@ function ChiefPane({ game, b, def }: { game: Game; b: Business; def: BusinessDef
       <Meter label={tr`Qualität`} emoji="💎" value={b.quality} />
       <Meter label={tr`Bekanntheit`} emoji="📣" value={b.brand} />
       <Meter label={tr`Stimmung im Team`} emoji="😊" value={b.morale} />
-      {strain >= 10 && <Meter label={tr`Wachstumsschmerz`} emoji="🌀" value={strain} bad />}
       {b.years.length > 0 && (
         <p className="muted small">
           {tr`Auslastung`} {util} %{util > 115 ? tr` · zu viel Arbeit, Kundschaft wartet` : util < 70 ? tr` · zu viele Leute für die Nachfrage` : ''}
@@ -523,21 +532,21 @@ function ChiefPane({ game, b, def }: { game: Game; b: Business; def: BusinessDef
       )}
       <div className="action-grid">
         {businessActions(state, content).map((a) => (
-          <button key={a.id} type="button" className={`btn btn-tile${life(state).actionsThisYear.includes(`firma:${a.id}`) ? ' is-done' : ''}`} disabled={!a.enabled} title={a.reason} onClick={() => game.run((s) => businessAction(s, content, a.id))}>
+          <button key={a.id} type="button" className="btn btn-tile" disabled={!a.enabled} title={a.reason} onClick={() => game.run((s) => businessAction(s, content, a.id))}>
             <span className="tile-emoji" aria-hidden="true">{a.label.split(' ')[0]}</span>
-            <span>{a.label.split(' ').slice(1).join(' ')}{a.chance !== undefined ? ` · ${a.chance} %` : ''} <TimeCost n={a.time} /></span>
+            <span>{a.label.split(' ').slice(1).join(' ')}{a.chance !== undefined ? ` · ${a.chance} %` : ''} <Stir b={b} n={a.load} /></span>
             <span className="muted small">{a.enabled ? a.hint : a.reason ?? a.hint}</span>
           </button>
         ))}
-        {strain >= 10 && (
+        {(b.strain ?? 0) >= 10 && (
           <button type="button" className="btn btn-tile" disabled={!tidy.enabled} onClick={() => game.run((s) => companyMove(s, content, 'aufraeumen'))}>
             <span className="tile-emoji" aria-hidden="true">{tidy.emoji}</span>
-            <span>{tidy.label} <TimeCost n={tidy.time} /></span>
-            <span className="muted small">{tidy.reason ?? tidy.hint}</span>
+            <span>{tidy.label} <Stir b={b} n={tidy.load} /></span>
+            <span className="muted small">{tidy.reason ?? `${tidy.hint} · ${formatMoney(tidy.cost, state)}`}</span>
           </button>
         )}
       </div>
-      <p className="muted small">{tr`Jede Aktion kostet Zeit. Eine Geschäftsführung oder Betriebsleitung verschafft dir mehr davon, ein Job nebenher nimmt sie dir.`}</p>
+      <p className="muted small">{tr`Du darfst alles, so oft du willst. Jeder Zug bringt aber Trubel, und bei viel Trubel geht sofort etwas schief. Er legt sich zum Jahreswechsel. Mit Geschäftsführung oder Betriebsleitung entsteht weniger, mit einem Job nebenher mehr.`}</p>
     </>
   );
 }

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { lifeContent as content } from '../../content';
 import { Rng, type GameState } from '../../core';
 import {
-  acceptPlan, businessDef, businessRecordOf, chiefTime, companyMove, currentBusiness, forceBusinessEvent, answerBusinessPrompt, foundBusiness, goalOptions, life,
-  localFactors, MARKET_MEAN, maxOffers, moveInfo, newOffers, planView, setGoal, setPlan, simulateYear, startLife, withMarket, yearBusiness, type Business,
+  acceptPlan, businessDef, businessAction, businessRecordOf, companyMove, currentBusiness, forceBusinessEvent, answerBusinessPrompt, foundBusiness, goalOptions, life,
+  localFactors, MARKET_MEAN, maxOffers, planView, setGoal, setPlan, simulateYear, startLife, withMarket, yearBusiness, type Business,
 } from '..';
 
 function cafe(money = 400_000): GameState {
@@ -56,19 +56,23 @@ describe('Markt und Planung der Firma', () => {
     }
   });
 
-  it('Chef-Zeit ist knapp und kommt im neuen Jahr zurück', () => {
+  it('kein Aktionslimit: Züge gehen beliebig oft, bringen aber Trubel, Zwischenfälle und weniger Wirkung', () => {
     let s = cafe();
     biz(s).cash = 5_000_000;
-    const total = chiefTime(s, biz(s)).total;
-    expect(total).toBe(4);
-    s = companyMove(s, content, 'entwickeln', newOffers(s, content)[0].offer.id).state;
-    s = companyMove(s, content, 'forschung').state;
-    s = companyMove(s, content, 'fake').state;
-    expect(chiefTime(s, biz(s)).left).toBe(0);
-    expect(moveInfo(s, content, 'spion').enabled).toBe(false);
-    expect(biz(s).lineup).toHaveLength(2);
-    year(s);
-    expect(chiefTime(s, biz(s)).left).toBe(4);
+    let incidents = 0;
+    const gains: number[] = [];
+    for (let i = 0; i < 12; i++) {
+      const before = biz(s).quality;
+      s = businessAction(s, content, 'weiterbildung').state;
+      gains.push(biz(s).quality - before);
+      if (biz(s).prompt) { incidents += 1; expect(biz(s).prompt!.kind).toMatch(/^biz:zf_/); s = answerBusinessPrompt(s, content, 0).state; }
+    }
+    expect(gains[0]).toBeGreaterThan(gains[1]);
+    expect(incidents).toBeGreaterThan(0);
+    const high = biz(s).strain!;
+    expect(high).toBeGreaterThan(25);
+    s = companyMove(s, content, 'aufraeumen').state;
+    expect(biz(s).strain).toBeLessThan(high);
   });
 
   it('Rivalen aufkaufen bringt Reichweite, danach ist der Markt leerer', () => {

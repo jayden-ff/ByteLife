@@ -14,8 +14,10 @@ import {
   buyPiece,
   buyProperty,
   canRaiseRent,
-  checkPitch,
+  answerScene,
+  boardMeeting,
   closeScene,
+  currentScene,
   collectionOffers,
   dissolveMovement,
   evictTenant,
@@ -27,6 +29,7 @@ import {
   forceProjectMoment,
   holdGathering,
   investInPitch,
+  meetFounders,
   life,
   lifeAgeUp,
   luxurySaleQuote,
@@ -60,7 +63,10 @@ import {
   startFilm,
   startKarting,
   startLife,
+  sellStake,
   startupPitches,
+  topUp,
+  topUpSteps,
   tenantApplicants,
   toggleMovementRule,
   yearProjects,
@@ -359,16 +365,25 @@ describe('Lebensprojekte: Abläufe', () => {
     expect(s.character.money).toBe(money - cost);
   });
 
-  it('Beteiligungen: Prüfen kostet, Einstieg zählt zum Vermögen', () => {
-    let s = adult(10, 35, 1_000_000);
+  it('Beteiligungen: Gründer treffen, einsteigen, Beirat, nachlegen, verkaufen', () => {
+    const talk = (x: GameState) => { while (!currentScene(x)!.result) x = answerScene(x, content, 0); return closeScene(x, content); };
+    let s = adult(10, 35, 10_000_000);
     const p = startupPitches(s)[0];
-    const checked = checkPitch(s, p.uid);
-    expect(checked.success).toBe(true);
-    expect(checked.state.character.money).toBeLessThan(1_000_000);
+    s = talk(meetFounders(s, content, p.uid).state);
+    const met = startupPitches(s).find((x) => x.uid === p.uid)!;
+    expect(met.met).toBe(true);
     s = investInPitch(s, p.uid, p.ticketMin).state;
     expect(peekStartups(s)!.holdings.length).toBe(1);
     expect(extraWealth(s)).toBeGreaterThan(0);
     expect(startupPitches(s).some((x) => x.uid === p.uid)).toBe(false);
+    expect(sellStake(s, p.uid).success).toBe(false);
+    s = talk(boardMeeting(s, content, p.uid).state);
+    expect(boardMeeting(s, content, p.uid).success).toBe(false);
+    const h = peekStartups(s)!.holdings[0];
+    const more = topUp(s, p.uid, topUpSteps(s, h)[0]).state;
+    expect(peekStartups(more)!.holdings[0].stake).toBeGreaterThan(h.stake);
+    more.character.age += 1;
+    expect(sellStake(more, p.uid).success).toBe(true);
   });
 
   it('Luxus: kaufen, verkaufen mit Abschlag, Stiftung gehört nicht mehr dir, Reichenliste', () => {

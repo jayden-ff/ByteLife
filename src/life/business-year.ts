@@ -23,13 +23,13 @@ import {
 } from './business';
 import { resolvePendingBusinessPrompt, rollBusinessEvent } from './business-events';
 import { moveText } from './business-market';
-import { chiefTime, settleGoal, spendTime } from './business-moves';
+import { fade, fadeHint, leadBlock, settleGoal, stir, timesDone, troubleOf } from './business-moves';
 import { goBankrupt, pctText } from './business-finance';
 import { yearTeam } from './business-team';
 import { MARKET_MEAN } from './market';
 import { gauss, percent } from './random';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, useYearlySlot, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { tr } from '../i18n';
 
 /*
@@ -130,8 +130,8 @@ export interface BusinessActionInfo {
   id: BusinessAction;
   label: string;
   hint: string;
-  /** Chef-Zeit, die die Aktion kostet. */
-  time: number;
+  /** Trubel, den die Aktion bringt. */
+  load: number;
   cost?: number;
   chance?: number;
   enabled: boolean;
@@ -155,29 +155,28 @@ export function businessActions(state: GameState, content: LifeContent): Busines
   if (!b) return [];
   const def = businessDef(content, b.id)!;
   const { k, kw } = localFactors(state);
-  const done = (id: string) => life(state).actionsThisYear.includes(`firma:${id}`);
+  const again = (id: string) => fadeHint(timesDone(state, id));
   const ad = Math.round(Math.max(def.startCost * k * 0.1, b.lastRevenue * 0.05));
   const grow = expandCost(state, content, b);
   const train = Math.round(Math.max(1000 * k, (b.staff + b.team.length) * staffWage(def, b, kw) * 0.04));
   const atMax = b.reach >= def.maxReach - 0.01;
-  const lead = !b.ousted;
-  const left = chiefTime(state, b).left;
+  const block = leadBlock(state, b);
   const list: BusinessActionInfo[] = [
-    { id: 'einsatz', time: 1, label: tr`💪 Voll reinhängen`, hint: tr`Qualität rauf, kostet Kraft`, enabled: lead && !done('einsatz'), reason: !lead ? tr`Du führst die Firma nicht mehr.` : undefined },
-    { id: 'werbung', time: 1, label: tr`📣 Kampagne`, hint: tr`Kostet ${formatMoney(ad, state)} aus der Kasse`, cost: ad, chance: 65, enabled: lead && !done('werbung') && b.cash >= ad, reason: b.cash < ad ? tr`Kasse reicht nicht.` : undefined },
-    { id: 'weiterbildung', time: 1, label: tr`🎓 Weiterbildung`, hint: tr`Kostet ${formatMoney(train, state)}, Qualität und Stimmung rauf`, cost: train, enabled: lead && !done('weiterbildung') && b.cash >= train && b.staff + b.team.length > 0 },
+    { id: 'einsatz', load: 9, label: tr`💪 Voll reinhängen`, hint: again('einsatz') ?? tr`Qualität rauf, kostet Kraft`, enabled: true },
+    { id: 'werbung', load: 10, label: tr`📣 Kampagne`, hint: again('werbung') ?? tr`Kostet ${formatMoney(ad, state)} aus der Kasse`, cost: ad, chance: 65, enabled: b.cash >= ad, reason: b.cash < ad ? tr`Kasse reicht nicht.` : undefined },
+    { id: 'weiterbildung', load: 7, label: tr`🎓 Weiterbildung`, hint: again('weiterbildung') ?? tr`Kostet ${formatMoney(train, state)}, Qualität und Stimmung rauf`, cost: train, enabled: b.cash >= train && b.staff + b.team.length > 0 },
     {
       id: 'expandieren',
-      time: 2,
+      load: 32,
       label: def.scalable ? tr`🌍 Neuer Markt` : tr`🏗️ Neue ${def.unit ?? tr`Filiale`}`,
       hint: def.scalable ? tr`Kostet ${formatMoney(grow, state)}, Reichweite +40 %` : tr`Kostet ${formatMoney(grow, state)}, dann ${Math.round(b.reach) + 1} Standorte`,
       cost: grow,
       chance: percent(expandChance(b)),
-      enabled: lead && !done('expandieren') && b.cash >= grow && !atMax && b.lastRevenue > 0,
+      enabled: b.cash >= grow && !atMax && b.lastRevenue > 0,
       reason: atMax ? tr`Mehr geht in dieser Branche nicht.` : b.cash < grow ? tr`Kasse reicht nicht.` : b.lastRevenue <= 0 ? tr`Erst ein Jahr Geschäft.` : undefined,
     },
   ];
-  return list.map((a) => (a.enabled && left < a.time ? { ...a, enabled: false, reason: tr`Deine Zeit für dieses Jahr ist verplant.` } : a));
+  return list.map((a) => ({ ...a, load: troubleOf(state, b, a.load), ...(block ? { enabled: false, reason: block } : {}) }));
 }
 
 export function businessAction(state: GameState, content: LifeContent, action: BusinessAction) {
@@ -187,15 +186,14 @@ export function businessAction(state: GameState, content: LifeContent, action: B
   const next = clone(state);
   const b = currentBusiness(next)!;
   const def = businessDef(content, b.id)!;
-  if (!useYearlySlot(next, `firma:${action}`)) return { state, success: false, text: tr`Dieses Jahr schon gemacht.` };
-  spendTime(next, b, info.time);
+  const f = fade(timesDone(state, action));
   let text = '';
   let success = true;
   switch (action) {
     case 'einsatz': {
-      const gain = 4 + Math.round(next.character.stats.smarts / 20);
+      const gain = Math.max(1, Math.round((4 + next.character.stats.smarts / 20) * f));
       b.quality = clamp(b.quality + gain, 0, 100);
-      b.morale = clamp(b.morale + 2, 0, 100);
+      b.morale = clamp(b.morale + 2 * f, 0, 100);
       addStat(next, 'health', -2);
       addStat(next, 'happiness', -1);
       text = tr`${b.emoji} Nächte durchgearbeitet. Qualität +${gain}.`;
@@ -205,17 +203,17 @@ export function businessAction(state: GameState, content: LifeContent, action: B
       b.cash -= info.cost!;
       const hit = withRng(next, (x) => x.chance(0.65));
       const t = teamBonus(b);
-      const gain = Math.round((hit ? 10 : 2) * (1 + t.marketing * 0.5));
+      const gain = Math.round((hit ? 10 : 2) * (1 + t.marketing * 0.5) * f);
       b.brand = clamp(b.brand + gain, 0, 100);
-      if (hit && def.scalable) b.reach = Math.min(def.maxReach, b.reach * 1.1);
+      if (hit && def.scalable) b.reach = Math.min(def.maxReach, b.reach * (1 + 0.1 * f));
       success = hit;
       text = hit ? tr`📣 Die Kampagne zündet! Bekanntheit +${gain}.` : tr`📣 Die Kampagne verpufft. Kaum jemand hat sie bemerkt.`;
       break;
     }
     case 'weiterbildung': {
       b.cash -= info.cost!;
-      b.quality = clamp(b.quality + 3, 0, 100);
-      b.morale = clamp(b.morale + 6, 0, 100);
+      b.quality = clamp(b.quality + 3 * f, 0, 100);
+      b.morale = clamp(b.morale + 6 * f, 0, 100);
       text = tr`🎓 Das Team lernt dazu. Qualität und Stimmung steigen.`;
       break;
     }
@@ -224,8 +222,8 @@ export function businessAction(state: GameState, content: LifeContent, action: B
       const ok = withRng(next, (x) => x.chance(expandChance(b)));
       if (def.scalable) b.reach = Math.min(def.maxReach, b.reach * (ok ? 1.4 : 1.1));
       else b.reach = Math.min(def.maxReach, Math.round(b.reach) + 1);
-      // Wachstumsschmerz: Wer Jahr für Jahr ausbaut, verliert die Ordnung. Und die Rivalen merken es.
-      b.strain = Math.min(100, (b.strain ?? 0) + (ok ? 30 : 45));
+      // Ein missglückter Ausbau bringt extra Trubel. Und die Rivalen merken es immer.
+      if (!ok) b.strain = Math.min(100, (b.strain ?? 0) + 12);
       for (const r of b.market?.rivals ?? []) r.power = clamp(r.power + 3, 5, 95);
       if (!ok) {
         b.quality = clamp(b.quality - 10, 0, 100);
@@ -239,6 +237,7 @@ export function businessAction(state: GameState, content: LifeContent, action: B
     }
   }
   businessLog(next, b, text);
+  stir(next, content, b, action, info.load);
   return { state: next, success, text };
 }
 
