@@ -12,7 +12,7 @@ const DAY = 86_400_000;
 const EPOCH_MONDAY = Date.UTC(1970, 0, 5);
 
 /** Tage seit 1970 nach Ortszeit (Datum ohne Uhrzeit). */
-function localDay(now: Date): number {
+export function localDay(now: Date): number {
   return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY);
 }
 
@@ -42,13 +42,13 @@ export function weekInfo(now: Date = new Date()): WeekInfo {
   return { index, key: `w${index}`, isoWeek, start, daysLeft: mondayDay + 7 - day };
 }
 
-function hash(text: string): number {
+export function hash(text: string): number {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
   return h >>> 0;
 }
 
-function shuffled<T>(items: T[], seed: number): T[] {
+export function shuffled<T>(items: T[], seed: number): T[] {
   const rng = new Rng(seed);
   const out = [...items];
   for (let i = out.length - 1; i > 0; i--) {

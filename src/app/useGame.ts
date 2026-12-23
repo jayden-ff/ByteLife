@@ -23,9 +23,11 @@ import {
   continueAsHeir,
   type Will,
 } from '../life';
-import { syncCollection, trackAchievements, type Collection, type MetaEvent } from '../meta';
+import { dailyOf, dailyResult, dailyStart, decodeDaily, syncCollection, trackAchievements, type Collection, type MetaEvent } from '../meta';
 import { commitImport, importCollection, loadGame, parseSave, saveGame, type SaveResult } from './storage';
+import { tr } from '../i18n';
 import { loadCollection, saveCollection } from './collection-storage';
+import { addFriend, addOwn, clearParked, loadDaily, park, parked, saveDaily, takeSharedCode, type DailyBook } from './daily-storage';
 
 function loadMigrated(): GameState | null {
   const saved = loadGame();
@@ -39,6 +41,9 @@ function loadMigrated(): GameState | null {
     return null;
   }
 }
+
+/** Ergebnis aus einem geteilten Link, mit dem die App geöffnet wurde. */
+const shared = decodeDaily(takeSharedCode() ?? '');
 
 /** Mehr als so viele Erfolge auf einmal werden in einem Hinweis zusammengefasst. */
 const MAX_TOASTS = 3;
@@ -57,8 +62,30 @@ export function useGame() {
   /** Neue Erfolge und Challenges seit dem letzten Blick in die Übersicht. */
   const [unseen, setUnseen] = useState(0);
 
+  // Leben des Tages: Ergebnisse, offenes Blatt (Nummer des Tages) und das normale Leben, das so lange wartet.
+  const [daily, setDaily] = useState<DailyBook>(() => (shared ? addFriend(loadDaily(), shared) : loadDaily()));
+  const [dailyOpen, setDailyOpen] = useState<number | null>(shared?.nr ?? null);
+  const [waiting, setWaiting] = useState<string | null>(() => parked()?.character.firstName ?? null);
+
+  useEffect(() => saveDaily(daily), [daily]);
+
   useEffect(() => {
-    if (state) saveGame(state);
+    // Geteilter Link bei schon offener App.
+    const onHash = () => {
+      const r = decodeDaily(takeSharedCode() ?? '');
+      if (!r) return;
+      setDaily((b) => addFriend(b, r));
+      setDailyOpen(r.nr);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    if (!state) return;
+    saveGame(state);
+    const nr = state.character.alive ? null : dailyOf(state);
+    if (nr !== null) setDaily((b) => addOwn(b, dailyResult(state, lifeContent, nr)));
   }, [state]);
 
   useEffect(() => {
@@ -172,9 +199,38 @@ export function useGame() {
       setNotice(null);
       update((s) => continueAsHeir(s, lifeContent, heirId, will));
     }, [update]),
+    /** Neues Leben. Wartet noch ein normales Leben auf das Ende eines Lebens des Tages, geht es dort weiter. */
     restart: useCallback(() => {
       setNotice(null);
-      setState(null);
+      const back = parked();
+      clearParked();
+      setWaiting(null);
+      setState(back ? refreshNames(migrateState(back), lifeContent) : null);
+    }, []),
+    daily,
+    dailyOpen,
+    openDaily: setDailyOpen,
+    /** Vorname der Figur, die während eines Lebens des Tages wartet. */
+    waiting,
+    /** Leben des Tages starten. Ein laufendes normales Leben wird so lange geparkt. */
+    startDaily: useCallback((nr: number) => {
+      if (state?.character.alive && dailyOf(state) === null) {
+        if (!park(state)) return setNotice(tr`Kein Platz im Speicher, dein Leben läuft normal weiter.`);
+        setWaiting(state.character.firstName);
+      }
+      setNotice(null);
+      setDailyOpen(null);
+      const s = startLifeAt(lifeContent, catalog, dailyStart(nr), 0);
+      s.extra.tag = nr;
+      trackAchievements(s, lifeContent);
+      setState(s);
+    }, [state]),
+    setDailyName: useCallback((name: string) => setDaily((b) => ({ ...b, name })), []),
+    /** Ergebnis aus einem Link oder Code eintragen. Gibt den Namen zurück, null bei Unlesbarem. */
+    addDailyFriend: useCallback((text: string): string | null => {
+      const r = decodeDaily(text);
+      if (r) setDaily((b) => addFriend(b, r));
+      return r?.name ?? null;
     }, []),
     /**
      * Spielstand aus einer Export-Datei übernehmen. Validiert und migriert erst komplett

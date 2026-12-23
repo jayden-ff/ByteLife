@@ -95,7 +95,7 @@
 .creator-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 10px var(--side); }
 .brand { display: inline-flex; align-items: center; gap: 9px; font: 800 22px/1 var(--display); font-stretch: 100%; }
 .creator-tools { display: flex; gap: 8px; }
-.creator-main { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 12px var(--side) 24px; width: 100%; max-width: 640px; margin: 0 auto; }
+.creator-main { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; gap: 18px; padding: 12px var(--side) 24px; width: 100%; max-width: 640px; margin: 0 auto; }
 .creator-row { display: flex; align-items: flex-end; justify-content: space-between; width: 100%; }
 .creator-faces { width: 100%; }
 .creator-row .face { width: 23.5%; height: auto; border-radius: 50%; background: var(--plate); overflow: hidden; animation: pop-in 420ms var(--out) both; }
@@ -121,3 +121,21 @@
 .end .summary { text-align: left; margin-top: 26px; }
 .end .history { text-align: left; margin-top: 22px; }
 @media (min-width: 900px) { .app > .creator, .app > .end { grid-column: 1 / -1; } }
+
+/* Leben des Tages: Füllstand der Zeile = Punkte von 1000, darunter die fünf Teile als Pegel. */
+.day-figure { display: flex; align-items: center; gap: 16px; font: 800 21px/1.25 var(--display); font-stretch: 94%; }
+.day-figure .face { flex: none; width: 76px; height: 76px; border-radius: 50%; background: var(--row-2); overflow: hidden; }
+.day-board { text-align: left; margin-top: 18px; }
+.day-list { margin: 8px calc(-1 * var(--side)); display: grid; gap: 2px; }
+.day-row { background: var(--row); }
+.day-head { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 10px var(--side); text-align: left; }
+.day-head::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--fill) * 100%); background: var(--row-2); }
+.day-head > * { position: relative; }
+.day-head .disc { flex: none; pointer-events: none; }
+.day-score { font: 800 30px/1 var(--display); font-variant-numeric: tabular-nums; }
+.day-parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.day-parts li { position: relative; display: grid; align-content: end; justify-items: center; gap: 1px; height: 92px; padding-bottom: 8px; font-size: 13px; overflow: hidden; }
+.day-parts li::before { content: ''; position: absolute; inset: auto 0 0; height: calc(var(--fill) * 100%); background: var(--row-2); }
+.day-parts li > * { position: relative; }
+.day-parts b { font: 800 19px/1.1 var(--display); }
+.day-note { margin-top: 10px; overflow-wrap: anywhere; }

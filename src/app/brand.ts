@@ -4,3 +4,5 @@ export const APP_NAME = 'NextLife';
 export const APP_SLUG = 'nextlife';
 /** Kontakt für Fragen und Fehler. */
 export const CONTACT_URL = 'https://github.com/jayden-ff/ByteLife/issues';
+/** Adresse des Spiels, für geteilte Links. */
+export const PLAY_URL = 'https://jayden-ff.github.io/ByteLife/';

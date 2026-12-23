@@ -5,6 +5,8 @@ import { randomSeed } from '../../core';
 import { EYE_COLORS, START_AGES, randomCharacterOptions, type CharacterOptions } from '../../life';
 import { WORLD, CITY_SIZE_LABEL, citiesOf, citySize, type Appearance, type Gender, type HairColor, type SkinTone } from '../../world';
 import { tr, decimalSep } from '../../i18n';
+import { dailyNr } from '../../meta';
+import { dailyTeaser } from './daily/teaser';
 import { Face } from '../symbols/Face';
 import { Sym } from '../symbols/Sym';
 import { Hills } from './Hills';
@@ -75,13 +77,15 @@ function Options<T extends string | number>({ label, items, value, onPick, rende
 
 interface Props {
   onCreate: (o: CharacterOptions, startAge: number) => void;
+  /** Leben des Tages öffnen. */
+  onDaily: () => void;
   unseen: number;
   onTrophies: () => void;
   onSettings: () => void;
 }
 
 /** Vor dem Spielstart: ein Satz über das neue Leben. Alles Unterstrichene lässt sich antippen und ändern. */
-export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: Props) {
+export function CharacterCreator({ onCreate, onDaily, unseen, onTrophies, onSettings }: Props) {
   const [draft, setDraft] = useState<Draft>(() => randomCharacterOptions(randomSeed()));
   const [edit, setEdit] = useState<Editing>(null);
   const [rolls, setRolls] = useState(0);
@@ -144,6 +148,7 @@ export function CharacterCreator({ onCreate, unseen, onTrophies, onSettings }: P
 
       <Hills
         choices={[
+          { key: 'tag', label: tr`Leben des Tages`, meta: dailyTeaser(dailyNr()), onChoose: onDaily },
           { key: 'roll', label: tr`Neu würfeln`, onChoose: () => { setRolls((n) => n + 1); reroll(); } },
           { key: 'start', label: ready ? (start === 0 ? tr`Zur Welt kommen` : tr`Mit ${start} einsteigen`) : tr`Erst einen Namen eintragen`, onChoose: () => (ready ? onCreate(royal ? { ...draft, royal } : draft, start) : setEdit('name')) },
         ]}
