@@ -44,6 +44,7 @@ export * from './business-events';
 export * from './business-year';
 export * from './branch';
 export * from './prompts';
+export * from './fenster';
 export * from './history';
 export * from './odds';
 export { normCdf, percent } from './random';

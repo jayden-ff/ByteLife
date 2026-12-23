@@ -1,0 +1,3037 @@
+{
+ "windows": [
+  {
+   "id": "crash", "frei": 1,
+   "options": [
+    {
+     "label": "🙈 Die App löschen und das Passwort vergessen",
+     "reply": "Das Passwort hast du wirklich vergessen. Es war vermutlich „geld123“.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🍲 Jemanden fragen, der schon fünf Crashs erlebt hat",
+     "reply": "„Sitzen bleiben und Suppe essen.“ Es gibt Suppe.",
+     "ok": {
+      "stats": {
+       "happiness": 4,
+       "smarts": 1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🪙 Eine Münze entscheiden lassen",
+     "chance": 0.5,
+     "reply": "Zahl: behalten. Du wirfst sicherheitshalber noch elfmal.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 1
+     },
+     "replyFail": "Kopf: verkaufen. Du hältst dich daran. Leider.",
+     "fail": {
+      "as": 0
+     }
+    },
+    {
+     "label": "🌙 Um drei Uhr nachts im Schlafanzug alles verkaufen",
+     "reply": "Dreimal vertippt, einmal geflucht, dann ist es erledigt.",
+     "ok": {
+      "as": 0
+     }
+    },
+    {
+     "label": "🛒 Einkaufen wie im Schlussverkauf",
+     "reply": "„Alles muss rein!“, rufst du. Jemand klopft an die Wand.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🎻 Traurige Musik anmachen und den Kurven zusehen",
+     "reply": "Nach der dritten Geige fällt alles im Takt. Es ist fast schön.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "📰 Allen erzählen, dass du es kommen gesehen hast",
+     "chance": 0.35,
+     "reply": "Eine Zeitung druckt es. Mit Foto. Du schaust sehr weise.",
+     "ok": {
+      "fame": 1,
+      "stats": {
+       "happiness": 5
+      },
+      "as": 1
+     },
+     "replyFail": "„Und warum hast du dann nichts verkauft?“",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🏃 Laufen gehen, bis die Kurse müde sind",
+     "reply": "Nach elf Kilometern ist dir alles egal. Auch die Kurse.",
+     "ok": {
+      "stats": {
+       "health": 2,
+       "fitness": 2,
+       "happiness": 2
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🔮 Eine Wahrsagerin nach dem Tiefpunkt fragen",
+     "chance": 0.5,
+     "reply": "„Dienstag.“ Am Mittwoch steigt es wirklich. Du sagst es niemandem.",
+     "ok": {
+      "moneyLocal": -40,
+      "stats": {
+       "happiness": 5
+      },
+      "as": 1
+     },
+     "replyFail": "„Ich sehe rote Zahlen.“ Die sehen gerade alle.",
+     "fail": {
+      "moneyLocal": -40,
+      "stats": {
+       "happiness": 1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🧮 Ganz nüchtern auf zwanzig Jahre hochrechnen",
+     "check": {
+      "stat": "smarts",
+      "min": 55
+     },
+     "reply": "Auf der langen Linie ist es nur ein Kratzer. Du atmest wieder.",
+     "ok": {
+      "stats": {
+       "smarts": 1,
+       "happiness": 5
+      },
+      "as": 1
+     },
+     "replyFail": "Du vertust dich um eine Null und bist eine Minute lang reich.",
+     "fail": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hype", "base": "small", "frei": 2,
+   "options": [
+    {
+     "label": "👕 Nur ein T-Shirt mit dem Frosch kaufen",
+     "reply": "Es verliert nie an Wert. Es war ja von Anfang an nichts wert.",
+     "ok": {
+      "moneyLocal": -25,
+      "stats": {
+       "happiness": 3
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🧠 Erst nachlesen, was eine Blockchain ist",
+     "check": {
+      "stat": "smarts",
+      "min": 55
+     },
+     "reply": "Nach vier Stunden verstehst du es. Genau deshalb kaufst du nichts.",
+     "ok": {
+      "stats": {
+       "smarts": 2
+      },
+      "as": 2
+     },
+     "replyFail": "Nach vier Stunden verstehst du nichts. Genau deshalb kaufst du etwas.",
+     "fail": {
+      "as": 1
+     }
+    },
+    {
+     "label": "🕶️ Eine Sonnenbrille aufsetzen und alles riskieren",
+     "reply": "Mit der Brille sieht jede Kurve gut aus.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "🐸 Eine eigene Münze erfinden: die Krötenmünze",
+     "chance": 0.25,
+     "reply": "Elf Leute kaufen sie. Einer davon sogar mit Absicht.",
+     "ok": {
+      "moneyLocal": 900,
+      "stats": {
+       "happiness": 4
+      },
+      "as": 2
+     },
+     "replyFail": "Nur du kaufst sie. Sie fällt trotzdem.",
+     "fail": {
+      "moneyLocal": -60,
+      "stats": {
+       "happiness": 2
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "📵 Den Gruppenchat für immer stummschalten",
+     "reply": "Stille. Zum ersten Mal seit Wochen hörst du einen Vogel.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🎲 Den Einsatz würfeln",
+     "chance": 0.5,
+     "reply": "Eine Zwei. Vernünftiger, als du es je warst.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 1
+     },
+     "replyFail": "Eine Sechs. Der Würfel kennt deinen Kontostand nicht.",
+     "fail": {
+      "as": 0
+     }
+    },
+    {
+     "label": "🚏 Eine alte Dame an der Bushaltestelle um Rat fragen",
+     "reply": "„Ich habe 1974 in Kaugummi investiert.“ Sie wirkt sehr zufrieden.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "⏱️ Genau einen Tag vor allen anderen wieder aussteigen",
+     "check": {
+      "stat": "smarts",
+      "min": 62
+     },
+     "reply": "Rein, raus, {betrag} Gewinn. Es ist dir selbst unheimlich.",
+     "ok": {
+      "pay": -0.6,
+      "stats": {
+       "happiness": 5
+      }
+     },
+     "replyFail": "Alle anderen hatten denselben Plan. Am selben Tag. {betrag} sind weg.",
+     "fail": {
+      "pay": 0.6,
+      "stats": {
+       "happiness": -3
+      }
+     }
+    },
+    {
+     "label": "🤫 Heimlich ein bisschen kaufen und es niemandem sagen",
+     "reply": "Du sagst es noch am selben Abend. Allen.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "📺 Lieber eine Doku über echte Frösche schauen",
+     "reply": "Echte Frösche haben ein deutlich besseres Risikoprofil.",
+     "ok": {
+      "stats": {
+       "smarts": 1,
+       "happiness": 3
+      },
+      "as": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tipp", "base": "amount", "frei": 2,
+   "options": [
+    {
+     "label": "🕵️ Erst einmal selbst nachforschen",
+     "check": {
+      "stat": "smarts",
+      "min": 58
+     },
+     "reply": "Die Firma gibt es. Den Rest hat jemand erfunden.",
+     "ok": {
+      "stats": {
+       "smarts": 1,
+       "happiness": 2
+      },
+      "as": 2
+     },
+     "replyFail": "Nach drei Stunden weißt du alles über eine ganz andere Firma. Du kaufst trotzdem ein bisschen.",
+     "fail": {
+      "as": 1
+     }
+    },
+    {
+     "label": "🤨 „Und warum erzählst du mir das?“",
+     "reply": "Langes Schweigen. Das ist auch eine Antwort.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "💬 Den Tipp weitererzählen, nur teurer",
+     "chance": 0.4,
+     "reply": "Drei Leute zahlen dir ein Abendessen. Gekauft hast du nichts.",
+     "ok": {
+      "moneyLocal": 120,
+      "stats": {
+       "happiness": 3
+      },
+      "as": 2
+     },
+     "replyFail": "Drei Leute wollen ihr Geld zurück. Von dir.",
+     "fail": {
+      "moneyLocal": -250,
+      "stats": {
+       "happiness": -2
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🧦 Kaufen, aber nur vom Geld aus der alten Socke",
+     "reply": "Es riecht nach Socke. Geld stinkt also doch.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🎰 Alles hinein und die Augen zumachen",
+     "reply": "Du zählst bis zehn. Bei sieben schaust du.",
+     "ok": {
+      "as": 0
+     }
+    },
+    {
+     "label": "👮 Die Börsenaufsicht informieren",
+     "chance": 0.5,
+     "reply": "„Danke, daran arbeiten wir schon.“ Ein sehr gutes Gefühl.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 2
+     },
+     "replyFail": "„Und von wem haben Sie das?“ Es wird ein langer Nachmittag.",
+     "fail": {
+      "stats": {
+       "happiness": -2
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "📉 Auf das genaue Gegenteil wetten",
+     "chance": 0.55,
+     "reply": "Der Tipp war so falsch, dass du {betrag} daran verdienst.",
+     "ok": {
+      "pay": -0.35,
+      "stats": {
+       "happiness": 5
+      }
+     },
+     "replyFail": "Ausgerechnet dieses eine Mal hat er gestimmt. {betrag} sind weg.",
+     "fail": {
+      "pay": 0.4,
+      "stats": {
+       "happiness": -3
+      }
+     }
+    },
+    {
+     "label": "📝 Aufschreiben und erst in einem Jahr nachsehen",
+     "reply": "Im Kalender steht jetzt: „Ha! Oder: Mist!“",
+     "ok": {
+      "stats": {
+       "smarts": 1,
+       "happiness": 2
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🧺 Fragen, ob es auch einen Tipp für die Wäsche gibt",
+     "reply": "Kalt waschen, auf links drehen. Es ist der beste Tipp des Jahres.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🐈 Zwei Futternäpfe aufstellen und die Nachbarskatze wählen lassen",
+     "chance": 0.5,
+     "reply": "Sie geht zum rechten Napf. Rechts hieß „Finger weg“.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 2
+     },
+     "replyFail": "Sie geht zum linken Napf. Links hieß „ein bisschen“.",
+     "fail": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "startup_freund", "base": "amount", "frei": 2,
+   "options": [
+    {
+     "label": "🔧 Statt Geld zwei Wochenenden Hilfe anbieten",
+     "check": {
+      "stat": "smarts",
+      "min": 52
+     },
+     "reply": "Dein Vorschlag rettet den ganzen Plan. {name} zahlt dir dafür etwas und kocht auch noch.",
+     "ok": {
+      "moneyLocal": 600,
+      "stats": {
+       "happiness": 4,
+       "health": -1
+      },
+      "as": 2,
+      "still": true
+     },
+     "replyFail": "Du reparierst vor allem den Drucker. {name} ist trotzdem gerührt.",
+     "fail": {
+      "stats": {
+       "happiness": 2,
+       "health": -1
+      },
+      "as": 2,
+      "still": true
+     }
+    },
+    {
+     "label": "📊 Nach dem Geschäftsplan fragen",
+     "chance": 0.5,
+     "reply": "Es gibt wirklich einen. Mit Kuchendiagramm. Das überzeugt dich.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 0
+     },
+     "replyFail": "Der Plan ist eine Serviette. Die Rückseite ist leer.",
+     "fail": {
+      "as": 2
+     }
+    },
+    {
+     "label": "🎁 Etwas Geld schenken, ganz ohne Anteil",
+     "reply": "{betrag}, keine Bedingungen. {name} sagt lange nichts und umarmt dich dann.",
+     "ok": {
+      "pay": 0.3,
+      "bondAll": {
+       "role": "freund",
+       "delta": 6
+      },
+      "stats": {
+       "happiness": 6
+      },
+      "as": 2,
+      "still": true
+     }
+    },
+    {
+     "label": "🖼️ Nur mit deinem Gesicht auf dem Logo",
+     "chance": 0.4,
+     "reply": "{name} findet das großartig. Der Grafiker kündigt.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 0
+     },
+     "replyFail": "{name} findet das nicht großartig.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "📜 Vorher eine Kündigungsfrist für die Freundschaft vereinbaren",
+     "reply": "Ihr einigt euch auf „nie“.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🍻 Erst drei Bier, dann entscheiden",
+     "reply": "Am Morgen liest du auf einem Bierdeckel, dass du zugesagt hast.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "🧪 Das Produkt erst einmal selbst ausprobieren",
+     "chance": 0.5,
+     "reply": "Es funktioniert! Du bist selbst am meisten überrascht.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": 1
+     },
+     "replyFail": "Es fällt auseinander. Du nennst es „charmant“ und sagst ab.",
+     "fail": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🕵️ Fragen, wer sonst noch mitmacht",
+     "reply": "„Bisher du.“ {name} lächelt sehr breit dabei.",
+     "ok": {
+      "as": 2
+     }
+    },
+    {
+     "label": "📣 Kein Geld, aber überall davon erzählen",
+     "reply": "Es melden sich zwölf Leute. Zwei davon meinen es ernst.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "bondAll": {
+       "role": "freund",
+       "delta": 3
+      },
+      "as": 2,
+      "still": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "berater", "base": "amount", "frei": 2,
+   "options": [
+    {
+     "label": "🍬 Alle Bonbons aus der Schale nehmen und gehen",
+     "reply": "Elf Stück. Die Rendite ist sofort da.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "❓ Jede einzelne Gebühr erklären lassen",
+     "check": {
+      "stat": "smarts",
+      "min": 50
+     },
+     "reply": "Bei der vierten bricht seine Stimme.",
+     "ok": {
+      "stats": {
+       "smarts": 1,
+       "happiness": 4
+      },
+      "as": 2
+     },
+     "replyFail": "Nach der vierten nickst du nur noch. Das war ein Fehler.",
+     "fail": {
+      "as": 0
+     }
+    },
+    {
+     "label": "🪞 „Haben Sie den Fonds denn selbst?“",
+     "chance": 0.65,
+     "reply": "Er schaut sehr lange auf seinen Locher.",
+     "ok": {
+      "stats": {
+       "smarts": 1,
+       "happiness": 4
+      },
+      "as": 2
+     },
+     "replyFail": "„Ja. Meine Mutter auch.“ Jetzt tut er dir leid.",
+     "fail": {
+      "as": 0
+     }
+    },
+    {
+     "label": "✒️ Sehr feierlich mit dem eigenen Füller unterschreiben",
+     "reply": "Es fühlt sich an wie ein Staatsvertrag.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "📱 Unter dem Tisch nachsehen, was das Internet sagt",
+     "reply": "Der erste Treffer lautet: „Bitte nicht.“",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "👶 So lange „Warum?“ fragen, bis er aufgibt",
+     "chance": 0.6,
+     "reply": "Beim neunten Mal seid ihr beim Sinn des Lebens. Gekauft wird nichts.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 2
+     },
+     "replyFail": "„Weil.“ Er hat selbst kleine Kinder.",
+     "fail": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🪴 Nur seine Zimmerpflanze loben",
+     "reply": "Ihr redet zehn Minuten über Licht. Er schenkt dir einen Ableger.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "💼 Fragen, ob die Bank noch jemanden sucht",
+     "chance": 0.3,
+     "reply": "Du hältst einen Samstag lang Vorträge über Sparbücher. Bezahlt.",
+     "ok": {
+      "moneyLocal": 400,
+      "stats": {
+       "happiness": 2
+      },
+      "as": 2
+     },
+     "replyFail": "„Wir bauen gerade ab.“ Er schaut dabei auf seinen eigenen Stuhl.",
+     "fail": {
+      "as": 2
+     }
+    },
+    {
+     "label": "🦆 Ihm erklären, dass du nur in Enten investierst",
+     "reply": "Er tippt „Enten“ in seinen Computer. Es gibt dazu nichts. Ihr seid beide enttäuscht.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "kaufangebot_haus", "base": "price",
+   "options": [
+    {
+     "label": "📈 Noch etwas mehr verlangen",
+     "chance": 0.45,
+     "reply": "Ein Räuspern, ein Nicken: {betrag} kommen noch obendrauf.",
+     "ok": {
+      "pay": -0.04,
+      "stats": {
+       "happiness": 4
+      },
+      "as": 0
+     },
+     "replyFail": "„Dann eben nicht.“ Draußen fährt ein Auto weg.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🛋️ Verkaufen, aber nur mitsamt der hässlichen Couch",
+     "reply": "Niemand nimmt sie freiwillig. Jetzt steht sie im Vertrag.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "☕ Fragen, warum es gerade dieses Zuhause sein muss",
+     "chance": 0.5,
+     "reply": "„Hier hat früher meine Oma gewohnt.“ Nach dem zweiten Kaffee sagst du Ja.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 0
+     },
+     "replyFail": "„Ach, nur so.“ Das klingt, als läge ein Schatz unter dem Boden.",
+     "fail": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🌳 Den Baum vor dem Fenster um seine Meinung bitten",
+     "reply": "Er rauscht. Das heißt Nein.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🧹 Ehrlich alle Mängel aufzählen",
+     "chance": 0.55,
+     "reply": "„So viel Ehrlichkeit ist mir das wert.“ Es bleibt beim Preis.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 0
+     },
+     "replyFail": "Nach Mangel 14 ist niemand mehr da.",
+     "fail": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🎨 Alles pink streichen und dann noch einmal fragen",
+     "chance": 0.4,
+     "reply": "„Jetzt erst recht!“ Für die Farbe gibt es noch {betrag} extra.",
+     "ok": {
+      "pay": -0.02,
+      "stats": {
+       "happiness": 5
+      },
+      "as": 0
+     },
+     "replyFail": "Das Angebot ist weg. Das Pink bleibt.",
+     "fail": {
+      "moneyLocal": -900,
+      "stats": {
+       "happiness": 2
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "👻 Beiläufig erwähnen, dass es hier spukt",
+     "chance": 0.35,
+     "reply": "„Perfekt. Ich sammle Geister.“ Dafür gibt es {betrag} mehr.",
+     "ok": {
+      "pay": -0.03,
+      "stats": {
+       "happiness": 5
+      },
+      "as": 0
+     },
+     "replyFail": "„Dann lieber nicht.“ In der Nacht klopft es wirklich.",
+     "fail": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🍾 Verkaufen und sofort eine Runde ausgeben",
+     "reply": "Vor der Tür stoßen neun Fremde auf dich an.",
+     "ok": {
+      "moneyLocal": -120,
+      "stats": {
+       "happiness": 6
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "🧱 Die Hand auf die Wand legen und in dich hineinhören",
+     "reply": "Es brummt. Das ist die Leitung. Du bleibst trotzdem dabei.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "mieter", "base": "rent", "frei": 2,
+   "options": [
+    {
+     "label": "📝 Einen Ratenplan vorschlagen",
+     "chance": 0.6,
+     "reply": "Jeden Monat ein Stück. Am Ende fehlen nur noch {betrag}.",
+     "ok": {
+      "pay": 0.15,
+      "stats": {
+       "happiness": 2
+      }
+     },
+     "replyFail": "Die erste Rate kommt. Es bleibt die einzige. {betrag} sind weg.",
+     "fail": {
+      "pay": 0.85,
+      "stats": {
+       "happiness": -2
+      }
+     }
+    },
+    {
+     "label": "🎨 Sie das Treppenhaus streichen lassen",
+     "chance": 0.6,
+     "reply": "Es war noch nie so schön. Und noch nie so orange.",
+     "ok": {
+      "pay": 0.4,
+      "stats": {
+       "happiness": 4
+      }
+     },
+     "replyFail": "Fertig ist eine Wand. Und eine sehr orange Katze.",
+     "fail": {
+      "pay": 0.9,
+      "stats": {
+       "happiness": 2
+      }
+     }
+    },
+    {
+     "label": "🍲 Mit einem Topf Suppe klingeln und fragen, was los ist",
+     "chance": 0.55,
+     "reply": "Job weg, Scham groß. Ihr findet eine Lösung, mit der alle leben können.",
+     "ok": {
+      "pay": 0.35,
+      "stats": {
+       "happiness": 6
+      }
+     },
+     "replyFail": "Sie nehmen die Suppe. Den Topf siehst du nie wieder.",
+     "fail": {
+      "pay": 1,
+      "moneyLocal": -20,
+      "stats": {
+       "happiness": -1
+      }
+     }
+    },
+    {
+     "label": "🎺 Jeden Morgen um sieben vor dem Fenster Trompete üben",
+     "chance": 0.45,
+     "reply": "Am vierten Tag liegt das Geld im Briefkasten. In Münzen.",
+     "ok": {
+      "pay": 0.2,
+      "stats": {
+       "happiness": 4
+      }
+     },
+     "replyFail": "Die Nachbarn sammeln Geld, damit du aufhörst. Es ist nicht viel.",
+     "fail": {
+      "pay": 0.9,
+      "stats": {
+       "happiness": 1
+      }
+     }
+    },
+    {
+     "label": "📬 Einen Brief schreiben, der sehr nach Anwalt klingt",
+     "check": {
+      "stat": "smarts",
+      "min": 54
+     },
+     "reply": "Drei Fremdwörter, ein Paragraf. Am Freitag ist fast alles da.",
+     "ok": {
+      "pay": 0.15,
+      "stats": {
+       "happiness": 3
+      }
+     },
+     "replyFail": "Auf der Rückseite steht noch deine Einkaufsliste.",
+     "fail": {
+      "pay": 1,
+      "stats": {
+       "happiness": -1
+      }
+     }
+    },
+    {
+     "label": "🏛️ Beim Antrag auf Wohngeld helfen",
+     "chance": 0.65,
+     "reply": "Ein Formular, zwei Kaffee, dann zahlt das Amt. Alle atmen auf.",
+     "ok": {
+      "pay": 0.2,
+      "stats": {
+       "happiness": 5
+      }
+     },
+     "replyFail": "Das Amt prüft. Es prüft noch immer.",
+     "fail": {
+      "pay": 0.9
+     }
+    },
+    {
+     "label": "🎂 Die Schulden erlassen, einfach so",
+     "reply": "Alle weinen. Du auch, aber aus anderen Gründen.",
+     "ok": {
+      "pay": 1,
+      "stats": {
+       "happiness": 5
+      }
+     }
+    },
+    {
+     "label": "🃏 Um die Miete Karten spielen",
+     "chance": 0.5,
+     "reply": "Vier Asse. Es wird wortlos alles bezahlt.",
+     "ok": {
+      "stats": {
+       "happiness": 6
+      }
+     },
+     "replyFail": "Jetzt schuldest du ihnen auch noch etwas.",
+     "fail": {
+      "pay": 1.15,
+      "stats": {
+       "happiness": -1
+      }
+     }
+    },
+    {
+     "label": "🔔 Jeden Abend um sechs freundlich klingeln",
+     "chance": 0.5,
+     "reply": "Am neunten Abend zahlen sie, damit es aufhört.",
+     "ok": {
+      "pay": 0.25,
+      "stats": {
+       "happiness": 2
+      }
+     },
+     "replyFail": "Sie haben die Klingel ausgebaut.",
+     "fail": {
+      "pay": 1,
+      "stats": {
+       "happiness": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sanierung", "base": "cost",
+   "options": [
+    {
+     "label": "🧰 Selbst machen, mit Videos aus dem Internet",
+     "check": {
+      "stat": "smarts",
+      "min": 56
+     },
+     "reply": "Drei Wochenenden, zwei Pflaster, ein kleines Wunder. Es kostet nur {betrag}.",
+     "ok": {
+      "pay": 0.35,
+      "stats": {
+       "happiness": 6,
+       "health": -1
+      }
+     },
+     "replyFail": "Jetzt ist auch die Wand daneben kaputt. Macht {betrag}.",
+     "fail": {
+      "pay": 1.4,
+      "stats": {
+       "happiness": -4,
+       "health": -2
+      }
+     }
+    },
+    {
+     "label": "🪣 Einen Eimer danebenstellen",
+     "reply": "Der Eimer hilft gegen alles. Sagt zumindest der Eimer.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "👷 Den Cousin von einem Bekannten anrufen",
+     "chance": 0.5,
+     "reply": "Er kommt mit Klebeband und einem Lächeln. Es hält. Rechnung: {betrag}.",
+     "ok": {
+      "pay": 0.45,
+      "stats": {
+       "happiness": 3
+      }
+     },
+     "replyFail": "Er kommt mit Klebeband. Das Klebeband bleibt. Rechnung: {betrag}.",
+     "fail": {
+      "pay": 1.2,
+      "stats": {
+       "happiness": -2
+      }
+     }
+    },
+    {
+     "label": "📑 Erst fünf Angebote einholen",
+     "reply": "Nummer vier ist freundlich, pünktlich und {betrag} günstiger. Du misstraust ihm bis zuletzt.",
+     "ok": {
+      "as": 0,
+      "pay": -0.15,
+      "still": true,
+      "stats": {
+       "happiness": 2
+      }
+     }
+    },
+    {
+     "label": "🖼️ Ein großes Bild davorhängen",
+     "reply": "Auf dem Bild ist ein Haus ohne Schaden.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "☀️ Wenn schon, dann richtig: alles neu, mit Solardach",
+     "reply": "Es kostet {betrag} extra. An sonnigen Tagen streichelst du den Zähler.",
+     "ok": {
+      "as": 0,
+      "pay": 0.6,
+      "still": true,
+      "stats": {
+       "happiness": 7
+      }
+     }
+    },
+    {
+     "label": "🏺 Es ab heute „historisch“ nennen",
+     "reply": "Zwei Leute machen Fotos davon. Einer nickt anerkennend.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🧑‍🤝‍🧑 Alle zum Helfen einladen, mit Kuchen",
+     "chance": 0.55,
+     "reply": "Zwanzig Leute, acht Kuchen, ein gerettetes Zuhause. Material: {betrag}.",
+     "ok": {
+      "pay": 0.3,
+      "stats": {
+       "happiness": 7
+      }
+     },
+     "replyFail": "Zwanzig Leute, acht Kuchen, neun Meinungen. Repariert wird nichts.",
+     "fail": {
+      "moneyLocal": -60,
+      "stats": {
+       "happiness": 3
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🤞 Fest daran glauben, dass es noch bis zum Frühling hält",
+     "reply": "Du klopfst auf Holz. Das Holz bröselt.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "steuerpruefung", "base": "due", "book": "steuern", "frei": 2,
+   "options": [
+    {
+     "label": "🍪 Um ein Gespräch bitten und Kekse mitbringen",
+     "chance": 0.55,
+     "reply": "„So ordentlich war hier noch niemand.“ Übrig bleiben {betrag}.",
+     "ok": {
+      "pay": 0.35,
+      "stats": {
+       "happiness": 3
+      }
+     },
+     "replyFail": "Kekse gelten als Bestechung. Du isst sie alle allein und zahlst {betrag}.",
+     "fail": {
+      "pay": 1,
+      "stats": {
+       "happiness": -1
+      }
+     }
+    },
+    {
+     "label": "📦 Vier Schuhkartons voller Belege abgeben",
+     "chance": 0.45,
+     "reply": "Nach Karton zwei ruft jemand an: „Es stimmt alles. Bitte holen Sie das wieder ab.“",
+     "ok": {
+      "stats": {
+       "happiness": 6
+      }
+     },
+     "replyFail": "In Karton drei liegt die Rechnung für einen Whirlpool. Macht {betrag}.",
+     "fail": {
+      "pay": 1.3,
+      "stats": {
+       "happiness": -2
+      }
+     }
+    },
+    {
+     "label": "🗓️ Um Ratenzahlung bitten",
+     "reply": "Zwölf Raten, zusammen {betrag}. Zwölfmal kurz seufzen.",
+     "ok": {
+      "pay": 1.03,
+      "stats": {
+       "happiness": 1
+      }
+     }
+    },
+    {
+     "label": "📖 Das Steuergesetz selbst lesen, von vorn",
+     "check": {
+      "stat": "smarts",
+      "min": 62
+     },
+     "reply": "Auf Seite 412 steht der Satz, der dich rettet. Du zahlst nur {betrag}.",
+     "ok": {
+      "pay": 0.2,
+      "stats": {
+       "smarts": 2,
+       "happiness": 5
+      }
+     },
+     "replyFail": "Auf Seite 412 wachst du wieder auf. Du zahlst {betrag}.",
+     "fail": {
+      "pay": 1,
+      "stats": {
+       "smarts": 1,
+       "happiness": -1
+      }
+     }
+    },
+    {
+     "label": "🙋 Zugeben, dass du von Steuern keine Ahnung hast",
+     "chance": 0.5,
+     "reply": "„Endlich sagt es mal jemand.“ Man hilft dir. Es bleiben {betrag}.",
+     "ok": {
+      "pay": 0.6,
+      "stats": {
+       "happiness": 3
+      }
+     },
+     "replyFail": "„Das steht so auch in Ihrer Erklärung.“ Du zahlst {betrag}.",
+     "fail": {
+      "pay": 1,
+      "stats": {
+       "happiness": -1
+      }
+     }
+    },
+    {
+     "label": "🐠 „Der Goldfisch hat die Belege gefressen.“",
+     "chance": 0.2,
+     "reply": "Die Sachbearbeiterin hatte auch mal so einen. Du zahlst nur {betrag}.",
+     "ok": {
+      "pay": 0.4,
+      "stats": {
+       "happiness": 6
+      }
+     },
+     "replyFail": "Goldfische fressen kein Papier. Das weiß sogar das Finanzamt. {betrag}, bitte.",
+     "fail": {
+      "pay": 1.25,
+      "stats": {
+       "happiness": -1
+      }
+     }
+    },
+    {
+     "label": "✉️ Einspruch einlegen, mit sehr vielen Fußnoten",
+     "check": {
+      "stat": "smarts",
+      "min": 55
+     },
+     "reply": "Fußnote 31 überzeugt sie. Du zahlst {betrag}.",
+     "ok": {
+      "pay": 0.35,
+      "stats": {
+       "smarts": 1,
+       "happiness": 3
+      }
+     },
+     "replyFail": "Die Antwort hat noch mehr Fußnoten. Du zahlst {betrag}.",
+     "fail": {
+      "pay": 1.1,
+      "stats": {
+       "happiness": -2
+      }
+     }
+    },
+    {
+     "label": "🎻 Einen sehr traurigen Brief schreiben",
+     "chance": 0.35,
+     "reply": "Auf dem neuen Bescheid ist ein Tränenfleck. Nicht deiner. Es bleiben {betrag}.",
+     "ok": {
+      "pay": 0.5,
+      "stats": {
+       "happiness": 4
+      }
+     },
+     "replyFail": "Zurück kommt ein Vordruck: „Traurigkeit ist nicht absetzbar.“ Du zahlst {betrag}.",
+     "fail": {
+      "pay": 1,
+      "stats": {
+       "happiness": 1
+      }
+     }
+    },
+    {
+     "label": "🪙 Alles bezahlen, aber in Münzen",
+     "reply": "{betrag} in vier Säcken. Der Mann an der Kasse fragt, warum. „Darum.“",
+     "ok": {
+      "pay": 1,
+      "stats": {
+       "happiness": 5
+      }
+     }
+    },
+    {
+     "label": "🏝️ Das Geld schnell auf einer Insel parken",
+     "chance": 0.4,
+     "reply": "Dort ist es warm. Dem Geld geht es gut. Du zahlst nur {betrag}.",
+     "ok": {
+      "pay": 0.1,
+      "stats": {
+       "happiness": 2
+      }
+     },
+     "replyFail": "Die Insel hat ein Abkommen. Seit gestern. {betrag} und eine Akte.",
+     "fail": {
+      "pay": 1.4,
+      "investigate": {
+       "crime": "steuerbetrug",
+       "evidence": 45
+      },
+      "stats": {
+       "happiness": -4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "klage", "base": "claim", "book": "rechtsstreit", "frei": 2,
+   "options": [
+    {
+     "label": "🍰 Mit Kuchen bei der Gegenseite klingeln",
+     "chance": 0.5,
+     "reply": "Beim zweiten Stück wird die Klage kleiner. Beim dritten ist sie weg.",
+     "ok": {
+      "moneyLocal": -15,
+      "stats": {
+       "happiness": 6
+      }
+     },
+     "replyFail": "Allergie gegen Nüsse. Jetzt sind es zwei Klagen und {betrag}.",
+     "fail": {
+      "pay": 1.2,
+      "stats": {
+       "happiness": -3
+      }
+     }
+    },
+    {
+     "label": "🎤 Dich vor Gericht selbst verteidigen",
+     "check": {
+      "stat": "smarts",
+      "min": 60
+     },
+     "reply": "Du zitierst das Gesetz, den Fahrplan und deine Oma. Klage abgewiesen.",
+     "ok": {
+      "stats": {
+       "smarts": 1,
+       "happiness": 7
+      }
+     },
+     "replyFail": "Du erhebst Einspruch gegen dich selbst. Stattgegeben. {betrag}.",
+     "fail": {
+      "pay": 1,
+      "stats": {
+       "happiness": -3
+      }
+     }
+    },
+    {
+     "label": "🔁 Einfach zurückklagen",
+     "chance": 0.45,
+     "reply": "Beide Klagen heben sich auf. Nur die Anwälte sind traurig.",
+     "ok": {
+      "moneyLocal": -300,
+      "stats": {
+       "happiness": 4
+      }
+     },
+     "replyFail": "Jetzt verlierst du zweimal. Zusammen {betrag}.",
+     "fail": {
+      "pay": 1.35,
+      "stats": {
+       "happiness": -3
+      }
+     }
+    },
+    {
+     "label": "🕊️ Eine Schlichterin suchen",
+     "chance": 0.65,
+     "reply": "Nach zwei Stunden lacht jemand. Nach drei einigt ihr euch auf {betrag}.",
+     "ok": {
+      "pay": 0.25,
+      "stats": {
+       "happiness": 4
+      }
+     },
+     "replyFail": "Sie schlichtet vor allem ihren Terminkalender. Du zahlst {betrag}.",
+     "fail": {
+      "pay": 0.7,
+      "stats": {
+       "happiness": -1
+      }
+     }
+    },
+    {
+     "label": "🙏 Anrufen und in Ruhe darüber reden",
+     "chance": 0.5,
+     "reply": "Mehr wollte die Gegenseite gar nicht. Die Klage ist vom Tisch.",
+     "ok": {
+      "stats": {
+       "happiness": 6
+      }
+     },
+     "replyFail": "„Danke. Die Rechnung gilt trotzdem.“ {betrag}.",
+     "fail": {
+      "pay": 0.8,
+      "stats": {
+       "happiness": -1
+      }
+     }
+    },
+    {
+     "label": "🎬 Im Gerichtssaal sehr überzeugend in Ohnmacht fallen",
+     "check": {
+      "stat": "looks",
+      "min": 52
+     },
+     "reply": "Ein perfekter Sturz. Es wird vertagt, und dann hat niemand mehr Lust.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      }
+     },
+     "replyFail": "Du triffst den Tisch. Der Tisch gewinnt. {betrag}.",
+     "fail": {
+      "pay": 1,
+      "stats": {
+       "health": -3
+      }
+     }
+    },
+    {
+     "label": "⏳ Jede Frist bis zur letzten Minute ausreizen",
+     "chance": 0.4,
+     "reply": "Nach zwei Jahren weiß niemand mehr, worum es ging. Es bleiben {betrag}.",
+     "ok": {
+      "pay": 0.1,
+      "stats": {
+       "happiness": 2
+      }
+     },
+     "replyFail": "Die Zinsen wissen es noch genau. {betrag}.",
+     "fail": {
+      "pay": 1.25,
+      "stats": {
+       "happiness": -2
+      }
+     }
+    },
+    {
+     "label": "🔎 Selbst nach Beweisen suchen",
+     "check": {
+      "stat": "smarts",
+      "min": 52
+     },
+     "reply": "Ein altes Foto, ein Datum, ein sehr stiller Gegner. Erledigt.",
+     "ok": {
+      "stats": {
+       "smarts": 1,
+       "happiness": 6
+      }
+     },
+     "replyFail": "Du findest einen Beweis. Er spricht gegen dich. {betrag}.",
+     "fail": {
+      "pay": 1,
+      "stats": {
+       "happiness": -2
+      }
+     }
+    },
+    {
+     "label": "🎶 Die Klageschrift vertonen und ins Netz stellen",
+     "chance": 0.4,
+     "reply": "Ein Ohrwurm. Der Gegenseite ist es so peinlich, dass sie aufgibt.",
+     "ok": {
+      "fame": 1,
+      "stats": {
+       "happiness": 7
+      }
+     },
+     "replyFail": "Alle singen mit. Auch der Richter, beim Urteil. {betrag}.",
+     "fail": {
+      "pay": 1.1,
+      "fame": 1,
+      "stats": {
+       "happiness": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sport_verletzung", "base": "cost", "book": "sport",
+   "options": [
+    {
+     "label": "🎧 Reha nach Plan, aber zu deiner eigenen Musik",
+     "reply": "Der Physiotherapeut kennt jetzt alle deine Lieblingslieder. Er leidet mehr als du.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "📺 Die Pause als Experte im Fernsehen nutzen",
+     "check": {
+      "stat": "looks",
+      "min": 50
+     },
+     "reply": "Du erklärst Fehler, die du selbst immer machst. Das Publikum liebt es.",
+     "ok": {
+      "fame": 2,
+      "moneyLocal": 2000,
+      "stats": {
+       "happiness": 3
+      },
+      "as": 0
+     },
+     "replyFail": "Du sagst elfmal „gut“. Es ging um eine Niederlage.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "🧊 Jeden Morgen ein Eisbad, mit Schreien",
+     "reply": "Das Eis hilft dir. Das Schreien hilft den Nachbarn beim Aufwachen.",
+     "ok": {
+      "stats": {
+       "health": 2
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "📖 In der Zeit ein Buch schreiben",
+     "reply": "Kapitel 1 heißt „Aua“.",
+     "ok": {
+      "stats": {
+       "smarts": 1,
+       "happiness": 4
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "🧙 Einen Wunderheiler mit Quark aufsuchen",
+     "chance": 0.35,
+     "reply": "Quark, Mondlicht, warme Hände. Die Ärzte staunen ganz leise.",
+     "ok": {
+      "moneyLocal": -300,
+      "stats": {
+       "health": 4,
+       "happiness": 3
+      },
+      "as": 0
+     },
+     "replyFail": "Du riechst wochenlang nach Quark.",
+     "fail": {
+      "moneyLocal": -300,
+      "stats": {
+       "happiness": -1
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "🧸 In die Spezialklinik, mit Kuscheltier",
+     "reply": "Das Kuscheltier bekommt ein eigenes Namensschild.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🦷 Die Zähne zusammenbeißen und morgen wieder trainieren",
+     "reply": "Es knackt. Du sagst, das sei der Boden gewesen.",
+     "ok": {
+      "as": 2
+     }
+    },
+    {
+     "label": "📋 Genau das tun, was die Ärztin sagt. Wirklich genau.",
+     "reply": "Sie ist so überrascht, dass sie anderen Patienten von dir erzählt.",
+     "ok": {
+      "stats": {
+       "health": 2,
+       "happiness": 1
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "🧶 In der Reha stricken lernen",
+     "reply": "Nach drei Monaten hat der halbe Klub Schals. Im August.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sport_vertrag", "base": "gehalt", "book": "sport", "fest": ["angebot0", "angebot1", "angebot2"],
+   "options": [
+    {
+     "label": "🃏 „Da war noch ein anderer Klub am Telefon.“",
+     "chance": 0.45,
+     "reply": "Plötzlich gibt es {betrag} Handgeld.",
+     "ok": {
+      "pay": -0.12,
+      "stats": {
+       "happiness": 4
+      },
+      "as": "angebot0"
+     },
+     "replyFail": "„Welcher denn?“ Du nennst den Namen deines Zahnarztes.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": "angebot0"
+     }
+    },
+    {
+     "label": "🙈 Das oberste Blatt unterschreiben, ohne hinzusehen",
+     "reply": "Dein Berater hält sich die Augen zu. Du auch.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": "angebot0"
+     }
+    },
+    {
+     "label": "👟 Einen Teil vom Gehalt für den Nachwuchs verlangen",
+     "reply": "{betrag} gehen an die Jugend. Sie nennen dich jetzt „Schuhmensch“.",
+     "ok": {
+      "pay": 0.05,
+      "fame": 1,
+      "stats": {
+       "happiness": 6
+      },
+      "as": "angebot0"
+     }
+    },
+    {
+     "label": "🅿️ Nur mit einem Parkplatz im Schatten",
+     "reply": "Es wird der wichtigste Paragraf im ganzen Vertrag.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": "angebot0"
+     }
+    },
+    {
+     "label": "🔍 Jeden Paragrafen selbst lesen",
+     "check": {
+      "stat": "smarts",
+      "min": 56
+     },
+     "reply": "Auf Seite 9 steht eine Prämie, die sie vergessen haben zu streichen: {betrag}.",
+     "ok": {
+      "pay": -0.08,
+      "stats": {
+       "smarts": 1,
+       "happiness": 3
+      },
+      "as": "angebot0"
+     },
+     "replyFail": "Auf Seite 9 schläfst du ein. Der Vertrag hat jetzt einen Abdruck von dir.",
+     "fail": {
+      "as": "angebot0"
+     }
+    },
+    {
+     "label": "🎉 Auf dem Höhepunkt gehen, mit Konfetti",
+     "reply": "Das Konfetti klebt noch wochenlang am Rasen.",
+     "ok": {
+      "fame": 2,
+      "stats": {
+       "happiness": 6
+      },
+      "as": "ende"
+     }
+    },
+    {
+     "label": "🎙️ Im Interview aus Versehen das Karriereende verkünden",
+     "reply": "Eigentlich wolltest du „Urlaub“ sagen. Jetzt klatschen alle.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": "ende"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sport_doping",
+   "options": [
+    {
+     "label": "🧃 Das Mittel heimlich gegen Apfelsaft tauschen",
+     "reply": "Man lobt deine „unglaublichen Werte“. Es ist Apfelsaft.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🔬 Eine Probe ins Labor schicken",
+     "chance": 0.6,
+     "reply": "Ergebnis: Zucker, Wasser, Lebensmittelfarbe. Du lachst drei Tage lang.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 1
+     },
+     "replyFail": "Ergebnis: in 140 Ländern verboten. Das Labor meldet es selbst.",
+     "fail": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "😂 So laut lachen, dass sich alle umdrehen",
+     "reply": "Das Angebot verschwindet schneller als jeder Sprinter.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🏋️ Stattdessen eine Stunde länger trainieren",
+     "reply": "Muskelkater ist die einzige Nebenwirkung.",
+     "ok": {
+      "stats": {
+       "fitness": 2,
+       "health": 1,
+       "happiness": 1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🎥 Alles heimlich mitfilmen",
+     "chance": 0.55,
+     "reply": "Das Video geht um die Welt. Du auch, von Interview zu Interview.",
+     "ok": {
+      "fame": 2,
+      "stats": {
+       "happiness": 3
+      },
+      "as": 2
+     },
+     "replyFail": "Man sieht nur deinen Daumen. Aber man hört alles.",
+     "fail": {
+      "as": 2
+     }
+    },
+    {
+     "label": "⚖️ „Nur eine halbe Dosis.“",
+     "reply": "Halbe Dosis, ganzes schlechtes Gewissen.",
+     "ok": {
+      "stats": {
+       "happiness": -2
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "🥦 Fragen, ob es das auch pflanzlich gibt",
+     "reply": "Es ist Brokkoli. Du bist begeistert.",
+     "ok": {
+      "stats": {
+       "health": 1,
+       "happiness": 3
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "📞 Dein altes Vorbild anrufen",
+     "reply": "„Ich habe es damals genommen. Ich denke jeden Tag daran.“ Mehr musst du nicht wissen.",
+     "ok": {
+      "stats": {
+       "smarts": 1,
+       "happiness": 2
+      },
+      "as": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "recht_frist", "base": "summe", "book": "rechtsstreit", "fest": true,
+   "options": [
+    {
+     "label": "✉️ Einen letzten, sehr höflichen Brief schreiben",
+     "when": {
+      "art": "gegner"
+     },
+     "chance": 0.35,
+     "reply": "{gegner} überweist wirklich {betrag}. Der Brief hängt dort jetzt gerahmt.",
+     "ok": {
+      "pay": -0.3,
+      "stats": {
+       "happiness": 5
+      },
+      "as": "ablegen",
+      "still": true
+     },
+     "replyFail": "Zurück kommt eine Weihnachtskarte ohne Unterschrift.",
+     "fail": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": "ablegen",
+      "still": true
+     }
+    },
+    {
+     "label": "📞 Anrufen und nur atmen",
+     "when": {
+      "art": "gegner"
+     },
+     "chance": 0.25,
+     "reply": "Nach einer Minute sagt jemand: „Na gut.“ Am Freitag sind {betrag} da.",
+     "ok": {
+      "pay": -0.25,
+      "stats": {
+       "happiness": 4
+      },
+      "as": "ablegen",
+      "still": true
+     },
+     "replyFail": "Nach einer Minute atmet jemand zurück.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": "ablegen",
+      "still": true
+     }
+    },
+    {
+     "label": "🔥 Die Akte feierlich verbrennen",
+     "reply": "Es riecht nach Papier und nach Freiheit.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": "ablegen",
+      "still": true
+     }
+    },
+    {
+     "label": "🎭 Ein Theaterstück darüber schreiben",
+     "reply": "Drei Vorstellungen, eine Träne, viel Applaus. Der Fall ist damit für dich erledigt.",
+     "ok": {
+      "moneyLocal": 150,
+      "stats": {
+       "happiness": 5
+      },
+      "as": "ablegen",
+      "still": true
+     }
+    },
+    {
+     "label": "🕊️ Innerlich verzeihen, ganz ohne Brief",
+     "reply": "Es dauert einen Spaziergang lang. Danach ist der Rucksack leichter.",
+     "ok": {
+      "stats": {
+       "happiness": 6
+      },
+      "as": "ablegen",
+      "still": true
+     }
+    },
+    {
+     "label": "🔦 Noch einmal selbst nachforschen",
+     "when": {
+      "art": "unbekannt"
+     },
+     "chance": 0.25,
+     "reply": "Eine alte Spur, ein Anruf, ein sehr nervöser Mensch. Am Freitag liegen {betrag} im Briefkasten.",
+     "ok": {
+      "pay": -0.3,
+      "stats": {
+       "happiness": 4
+      },
+      "as": "ablegen",
+      "still": true
+     },
+     "replyFail": "Du findest drei Büroklammern und inneren Frieden.",
+     "fail": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": "ablegen",
+      "still": true
+     }
+    },
+    {
+     "label": "🖼️ Das Urteil einrahmen und „Falsch!“ darunterschreiben",
+     "when": {
+      "art": "berufung"
+     },
+     "reply": "Besucher fragen danach. Du erzählst es gern. Lange.",
+     "ok": {
+      "moneyLocal": -30,
+      "stats": {
+       "happiness": 5
+      },
+      "as": "ablegen",
+      "still": true
+     }
+    },
+    {
+     "label": "🥂 Auf dich selbst anstoßen und einen Schlussstrich ziehen",
+     "reply": "Der Strich ist etwas schief. Er gilt trotzdem.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": "ablegen",
+      "still": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "recht_angebot", "base": "amount", "book": "rechtsstreit", "frei": 2, "fest": [0],
+   "options": [
+    {
+     "label": "😐 Das Angebot anstarren und nichts sagen",
+     "chance": 0.5,
+     "reply": "Aus lauter Nervosität kommen noch {betrag} dazu.",
+     "ok": {
+      "pay": -0.25,
+      "stats": {
+       "happiness": 3
+      },
+      "as": 0
+     },
+     "replyFail": "Es wird zurückgestarrt. Dann ist das Angebot wieder weg.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🙇 Nur mit einer Entschuldigung annehmen",
+     "chance": 0.6,
+     "reply": "Sie kommt. Sie klingt sogar echt.",
+     "ok": {
+      "stats": {
+       "happiness": 6
+      },
+      "as": 0
+     },
+     "replyFail": "„Es tut uns leid, dass Sie das so sehen.“ Du nimmst das Geld trotzdem.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "💚 Annehmen und alles spenden",
+     "reply": "Ein Tierheim bekommt dafür einen neuen Zaun. Auf dem Schild steht dein Name.",
+     "ok": {
+      "pay": 1,
+      "stats": {
+       "happiness": 8
+      },
+      "fame": 1,
+      "as": 0
+     }
+    },
+    {
+     "label": "🃏 „Meine Beweise sind noch viel besser.“",
+     "chance": 0.4,
+     "reply": "Sind sie nicht. Aber dein Gesicht bringt dir {betrag} extra.",
+     "ok": {
+      "pay": -0.4,
+      "stats": {
+       "happiness": 4
+      },
+      "as": 0
+     },
+     "replyFail": "„Dann zeigen Sie mal.“ Du zeigst auf die Uhr und gehst.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "📣 Ablehnen und eine Rede über Gerechtigkeit halten",
+     "reply": "Sieben Minuten, im Hausflur. Eine Nachbarin klatscht.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "☕ Dich auf neutralem Boden treffen",
+     "chance": 0.55,
+     "reply": "Nach dem dritten Kaffee gibt es {betrag} obendrauf.",
+     "ok": {
+      "pay": -0.15,
+      "stats": {
+       "happiness": 3
+      },
+      "as": 0
+     },
+     "replyFail": "Nach dem dritten Kaffee müssen alle nur noch aufs Klo.",
+     "fail": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🖼️ Den Brief einrahmen",
+     "reply": "Er hängt neben dem Spiegel und beweist, dass du recht hast.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🗓️ Um eine Woche Bedenkzeit bitten",
+     "chance": 0.6,
+     "reply": "Nach sechs Tagen fragt jemand nervös nach und legt {betrag} drauf.",
+     "ok": {
+      "pay": -0.1,
+      "stats": {
+       "happiness": 2
+      },
+      "as": 0
+     },
+     "replyFail": "Nach sechs Tagen gibt es einen neuen Anwalt und kein Angebot mehr.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "recht_gegner", "base": "summe", "book": "rechtsstreit", "frei": 2,
+   "options": [
+    {
+     "label": "🍰 Persönlich hinfahren, mit Kuchen und schlechtem Gewissen",
+     "chance": 0.5,
+     "reply": "Ihr redet drei Stunden. Du bekommst {betrag} erlassen, der Rest ist fair.",
+     "ok": {
+      "as": 0,
+      "pay": -0.6,
+      "still": true,
+      "stats": {
+       "happiness": 5
+      }
+     },
+     "replyFail": "Niemand will den Kuchen. Nur das Geld.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "🔧 Es mit den eigenen Händen wiedergutmachen",
+     "chance": 0.5,
+     "reply": "Zwei Wochenenden Arbeit, dann reicht ihr euch die Hand. {betrag} musst du nicht mehr zahlen.",
+     "ok": {
+      "as": 0,
+      "pay": -0.7,
+      "still": true,
+      "stats": {
+       "happiness": 5,
+       "health": -1
+      }
+     },
+     "replyFail": "Du machst es schlimmer. Das kostet noch einmal {betrag}.",
+     "fail": {
+      "pay": 0.15,
+      "stats": {
+       "happiness": -3
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "😇 „Das war mein böser Zwilling.“",
+     "chance": 0.15,
+     "reply": "Alle haben so viele Fragen zu dem Zwilling, dass niemand mehr an das Geld denkt.",
+     "ok": {
+      "as": 0,
+      "pay": -1,
+      "still": true,
+      "stats": {
+       "happiness": 6
+      }
+     },
+     "replyFail": "„Dann zahlt der Zwilling eben auch.“ {betrag} extra.",
+     "fail": {
+      "pay": 0.2,
+      "stats": {
+       "happiness": 1
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "📅 In 24 Raten zahlen",
+     "reply": "In jeden Betreff schreibst du „Entschuldigung“.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "💌 Einen ehrlichen Brief von Hand schreiben",
+     "chance": 0.5,
+     "reply": "{gegner} liest ihn zweimal. {betrag} weniger, dafür ein Händedruck.",
+     "ok": {
+      "as": 0,
+      "pay": -0.5,
+      "still": true,
+      "stats": {
+       "happiness": 5
+      }
+     },
+     "replyFail": "{gegner} liest ihn zweimal. Beim zweiten Mal dem Anwalt vor.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "🍞 Den Brief ungeöffnet in den Toaster stecken",
+     "reply": "Er wird nur am Rand braun. Man kann alles noch lesen.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 3
+     }
+    },
+    {
+     "label": "👔 Im geliehenen Anzug vor Gericht ziehen",
+     "reply": "Der Anzug sitzt. Beim Rest ist man sich noch nicht sicher.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 2
+     }
+    },
+    {
+     "label": "🍝 Die Hälfte und ein selbst gekochtes Abendessen anbieten",
+     "reply": "Es gibt Nudeln. Das kann helfen oder schaden.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "musterung", "base": "cost",
+   "options": [
+    {
+     "label": "🎒 Schon am Abend packen: ein Buch, drei Unterhosen, kein Plan",
+     "reply": "Das Buch bleibt ungelesen. Die Unterhosen reichen nicht.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": "dienen"
+     }
+    },
+    {
+     "label": "🍽️ Zusagen und sofort nach der Kantine fragen",
+     "reply": "„Donnerstags gibt es Pudding.“ Damit ist alles geklärt.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": "dienen"
+     }
+    },
+    {
+     "label": "🫡 Zu Hause vor dem Kühlschrank salutieren",
+     "reply": "Er brummt. Du deutest es als Befehl.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": "dienen"
+     }
+    },
+    {
+     "label": "✏️ In Reimen antworten",
+     "reply": "„Ich danke sehr, doch bleib ich hier.“ Jemand im Amt hängt es ans Schwarze Brett.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": "nein"
+     }
+    },
+    {
+     "label": "🛶 Aus dem Brief ein Boot falten",
+     "reply": "Es schwimmt vier Minuten.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": "ignorieren"
+     }
+    },
+    {
+     "label": "🪙 Eine Münze entscheiden lassen",
+     "chance": 0.5,
+     "reply": "Kopf. Du suchst schon mal deine festen Schuhe.",
+     "ok": {
+      "as": "dienen"
+     },
+     "replyFail": "Zahl. Du stellst die festen Schuhe wieder in den Schrank.",
+     "fail": {
+      "as": "nein"
+     }
+    },
+    {
+     "label": "💛 Lieber dort helfen, wo jemand auf Hilfe wartet",
+     "reply": "Am ersten Tag gewinnst du im Kartenspiel gegen eine 91-Jährige. Nur am ersten Tag.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": "zivil"
+     }
+    },
+    {
+     "label": "🎓 Erst die Ausbildung, dann der Dienst",
+     "reply": "Das Amt nickt. Das Amt hat Zeit. Es hat immer Zeit.",
+     "ok": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": "zurueck"
+     }
+    },
+    {
+     "label": "🦶 Sehr ausführlich von deinen Plattfüßen erzählen",
+     "chance": 0.4,
+     "reply": "Nach zwanzig Minuten will die Ärztin nur noch Ruhe und ein späteres Datum.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": "zurueck"
+     },
+     "replyFail": "„Dann marschieren Sie eben platt.“",
+     "fail": {
+      "as": "dienen"
+     }
+    },
+    {
+     "label": "💵 Dich freikaufen, in sehr kleinen Scheinen",
+     "reply": "Der Beamte zählt zweimal. Dann noch einmal, aus Prinzip.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": "freikauf"
+     }
+    }
+   ]
+  },
+  {
+   "id": "militaer_werbung",
+   "options": [
+    {
+     "label": "🚗 Mitmachen, vor allem wegen des Führerscheins",
+     "reply": "Der Fahrlehrer trägt Helm. Das hätte dir zu denken geben sollen.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 0
+     }
+    },
+    {
+     "label": "💬 Darunter kommentieren: „Gibt es dort WLAN?“",
+     "chance": 0.5,
+     "reply": "Es antwortet ein General. Mit einem Smiley.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": 1
+     },
+     "replyFail": "Es antworten 400 Leute. Keiner davon ist nett.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🗄️ Das Handy für heute in die Schublade legen",
+     "reply": "Der Tag hat plötzlich dreißig Stunden.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🌲 Erst eine Nacht allein im Wald schlafen",
+     "chance": 0.5,
+     "reply": "Du wachst erholt auf, mit einem Käfer als Freund. Das gibt den Ausschlag.",
+     "ok": {
+      "stats": {
+       "health": 1,
+       "happiness": 2
+      },
+      "as": 0
+     },
+     "replyFail": "Um zwei Uhr früh liegst du wieder in deinem Bett.",
+     "fail": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🏃 Zur Probe durch den Park robben",
+     "reply": "Eine Runde, ein Hundehaufen, eine Einsicht.",
+     "ok": {
+      "stats": {
+       "fitness": 1,
+       "happiness": 1
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "🍿 Einen Actionfilm ansehen und dann entscheiden",
+     "chance": 0.4,
+     "reply": "Nach der dritten Explosion füllst du das Formular aus.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": 0
+     },
+     "replyFail": "Nach der dritten Explosion bist du sehr froh über dein Sofa.",
+     "fail": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": 1
+     }
+    },
+    {
+     "label": "📸 Ein Foto von dir im Tarnanzug machen, das reicht",
+     "reply": "Man sieht dich darauf nicht. Es funktioniert also.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "dienstzeitende",
+   "options": [
+    {
+     "label": "🥾 Bleiben, schon wegen der Stiefel",
+     "reply": "Nach all den Jahren sind sie endlich eingelaufen.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      },
+      "as": "verlaengern"
+     }
+    },
+    {
+     "label": "🧹 Gehen und zum Abschied den Hof kehren",
+     "reply": "Zum ersten Mal freiwillig. Alle salutieren dem Besen.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": "gehen"
+     }
+    },
+    {
+     "label": "🧭 Zu Fuß nach Hause marschieren",
+     "reply": "43 Kilometer, zwei Blasen, ein neues Leben.",
+     "ok": {
+      "stats": {
+       "fitness": 3,
+       "happiness": 4,
+       "health": -1
+      },
+      "as": "gehen"
+     }
+    },
+    {
+     "label": "⭐ Ganz nach oben wollen und es auch laut sagen",
+     "reply": "Du sagst es etwas zu laut. Drei Türen gehen auf.",
+     "ok": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": "beruf"
+     }
+    },
+    {
+     "label": "🍳 Nur bleiben, wenn der Koch auch bleibt",
+     "chance": 0.6,
+     "reply": "Er bleibt. Wegen dir. Ihr redet nie darüber.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": "verlaengern"
+     },
+     "replyFail": "Er geht. Dann gehst du auch.",
+     "fail": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": "gehen"
+     }
+    },
+    {
+     "label": "🛏️ Gehen und erst einmal drei Tage schlafen",
+     "reply": "Um fünf Uhr früh wachst du trotzdem auf. Jeden Tag.",
+     "ok": {
+      "stats": {
+       "health": 3,
+       "happiness": 2
+      },
+      "as": "gehen"
+     }
+    },
+    {
+     "label": "🎤 Vor allen eine Abschiedsrede halten",
+     "chance": 0.6,
+     "reply": "Kurz, ehrlich, ein Witz über die Suppe. Alle stehen auf. Sie standen aber auch schon vorher.",
+     "ok": {
+      "stats": {
+       "happiness": 6
+      },
+      "as": "gehen"
+     },
+     "replyFail": "Du salutierst mit der Kaffeetasse. Sie war voll.",
+     "fail": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": "gehen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ermittlung",
+   "options": [
+    {
+     "label": "Zu allem schweigen",
+     "reply": "Drei Stunden lang. Der Staatsanwalt lernt dabei stricken.",
+     "ok": {
+      "as": "abstreiten"
+     }
+    },
+    {
+     "label": "Den Ermittlern erst einmal Kaffee machen",
+     "reply": "Sie durchsuchen jetzt wenigstens gut gelaunt.",
+     "ok": {
+      "politik": {
+       "approval": 2
+      },
+      "as": "abstreiten"
+     }
+    },
+    {
+     "label": "Von allein alle Akten herausgeben",
+     "chance": 0.45,
+     "reply": "In Ordner 3 steht, was du wirklich getan hast: erstaunlich wenig. Die Sache wird eingestellt.",
+     "ok": {
+      "politik": {
+       "heat": -80,
+       "approval": 2
+      },
+      "stats": {
+       "happiness": 4
+      }
+     },
+     "replyFail": "In Ordner 3 steht, was du wirklich getan hast.",
+     "fail": {
+      "as": "gestehen"
+     }
+    },
+    {
+     "label": "Vor der Haustür alles zugeben, mit Tränen",
+     "reply": "Die Reporter reichen dir Taschentücher. Einer weint mit.",
+     "ok": {
+      "politik": {
+       "approval": 8,
+       "fame": 4
+      },
+      "as": "gestehen"
+     }
+    },
+    {
+     "label": "„Das ist eine Verschwörung!“",
+     "chance": 0.3,
+     "reply": "Es gab wirklich eine. Allerdings eine ganz andere. Darüber vergessen alle dich.",
+     "ok": {
+      "politik": {
+       "heat": -60,
+       "fame": 6
+      },
+      "stats": {
+       "happiness": 3
+      }
+     },
+     "replyFail": "Niemand glaubt dir. Sogar dein Porträt schaut weg.",
+     "fail": {
+      "politik": {
+       "approval": -4
+      },
+      "as": "abstreiten"
+     }
+    },
+    {
+     "label": "Die ganze Nacht Papier schreddern",
+     "chance": 0.35,
+     "reply": "Am Morgen gibt es nur noch Konfetti. Sie ziehen wieder ab.",
+     "ok": {
+      "politik": {
+       "heat": -50
+      },
+      "stats": {
+       "happiness": 1
+      }
+     },
+     "replyFail": "Am Morgen klebt jemand das Konfetti wieder zusammen.",
+     "fail": {
+      "politik": {
+       "approval": -6
+      },
+      "as": "abstreiten"
+     }
+    },
+    {
+     "label": "Bei der Aufklärung helfen, ganz und ehrlich",
+     "reply": "Du nennst Namen, Daten und Konten. Dein eigener Name steht oben.",
+     "ok": {
+      "politik": {
+       "approval": 5
+      },
+      "stats": {
+       "happiness": 4
+      },
+      "as": "gestehen"
+     }
+    },
+    {
+     "label": "Sehr überrascht schauen",
+     "reply": "Du übst seit Tagen vor dem Spiegel. Man merkt es.",
+     "ok": {
+      "politik": {
+       "fame": 3
+      },
+      "as": "abstreiten"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ernennung",
+   "options": [
+    {
+     "label": "Annehmen, bevor der Satz zu Ende ist",
+     "reply": "„Wir wollten eigentlich noch sagen, was …“ Egal.",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": "ja"
+     }
+    },
+    {
+     "label": "Erst zu Hause anrufen",
+     "chance": 0.6,
+     "reply": "„Mach das. Aber bring Milch mit.“",
+     "ok": {
+      "stats": {
+       "happiness": 4
+      },
+      "as": "ja"
+     },
+     "replyFail": "Am Telefon wird es sehr still. Du verstehst.",
+     "fail": {
+      "stats": {
+       "happiness": 2
+      },
+      "as": "nein"
+     }
+    },
+    {
+     "label": "Ablehnen und jemand Besseres vorschlagen",
+     "reply": "Der Vorschlag wird ein großer Erfolg. Man merkt sich, von wem er kam.",
+     "ok": {
+      "politik": {
+       "partyRank": 6,
+       "approval": 2
+      },
+      "stats": {
+       "happiness": 3
+      },
+      "as": "nein"
+     }
+    },
+    {
+     "label": "Dich dreimal bitten lassen",
+     "chance": 0.5,
+     "reply": "Beim dritten Mal klingt es wirklich verzweifelt. Perfekt.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": "ja"
+     },
+     "replyFail": "Es wird nur zweimal gefragt.",
+     "fail": {
+      "stats": {
+       "happiness": -2
+      },
+      "as": "nein"
+     }
+    },
+    {
+     "label": "Erst einmal den Stuhl Probe sitzen",
+     "reply": "Er dreht sich. Das war das letzte Argument.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": "ja"
+     }
+    },
+    {
+     "label": "Nur mit einer Bedingung: mittwochs Kuchen",
+     "reply": "Es wird deine erste Amtshandlung.",
+     "ok": {
+      "politik": {
+       "approval": 2
+      },
+      "stats": {
+       "happiness": 4
+      },
+      "as": "ja"
+     }
+    },
+    {
+     "label": "„Haben Sie sich vielleicht verwählt?“",
+     "chance": 0.65,
+     "reply": "Hat niemand. Sie meinen wirklich dich.",
+     "ok": {
+      "stats": {
+       "happiness": 5
+      },
+      "as": "ja"
+     },
+     "replyFail": "Doch. Um eine Ziffer.",
+     "fail": {
+      "stats": {
+       "happiness": 1
+      },
+      "as": "nein"
+     }
+    }
+   ]
+  },
+  {
+   "id": "koalition", "fest": ["c0", "c1"],
+   "options": [
+    {
+     "label": "Allein regieren und jeden Tag eine Mehrheit suchen",
+     "reply": "Dein Telefon glüht schon am ersten Abend.",
+     "ok": {
+      "politik": {
+       "approval": 2
+      },
+      "as": "minderheit"
+     }
+    },
+    {
+     "label": "Minderheitsregierung, dazu Kuchen für das ganze Haus",
+     "reply": "Der Kuchen bekommt die erste absolute Mehrheit.",
+     "ok": {
+      "politik": {
+       "approval": 3
+      },
+      "stats": {
+       "happiness": 2
+      },
+      "as": "minderheit"
+     }
+    },
+    {
+     "label": "Es ohne feste Partner versuchen und dabei sehr mutig schauen",
+     "reply": "Auf den Fotos sieht man den Mut. In den Knien weniger.",
+     "ok": {
+      "politik": {
+       "fame": 4
+      },
+      "as": "minderheit"
+     }
+    },
+    {
+     "label": "Den anderen den Vortritt lassen",
+     "reply": "Die kürzeste Rede des Abends: „Nach Ihnen.“",
+     "ok": {
+      "politik": {
+       "approval": 4
+      },
+      "stats": {
+       "happiness": 2
+      },
+      "as": "opposition"
+     }
+    },
+    {
+     "label": "In die Opposition und endlich wieder ausschlafen",
+     "reply": "Neun Stunden. Zum ersten Mal seit dem Wahlkampf.",
+     "ok": {
+      "stats": {
+       "health": 3,
+       "happiness": 5
+      },
+      "as": "opposition"
+     }
+    },
+    {
+     "label": "In die Opposition und jeden Tag eine unbequeme Frage stellen",
+     "reply": "Am zwölften Tag fürchten sie deinen Notizblock.",
+     "ok": {
+      "politik": {
+       "fame": 5,
+       "approval": 2
+      },
+      "as": "opposition"
+     }
+    },
+    {
+     "label": "Alle an einen sehr kleinen Tisch setzen",
+     "chance": 0.5,
+     "reply": "Nach drei Stunden Kniekontakt duzen sich alle.",
+     "ok": {
+      "politik": {
+       "approval": 2
+      },
+      "as": "c0"
+     },
+     "replyFail": "Nach drei Stunden Kniekontakt will niemand mehr mit niemandem.",
+     "fail": {
+      "as": "opposition"
+     }
+    }
+   ]
+  },
+  {
+   "id": "wahl",
+   "options": [
+    {
+     "label": "Auf dem Tisch tanzen",
+     "when": {
+      "sieg": 1
+     },
+     "chance": 0.7,
+     "reply": "Der Tisch hält. Das Video hat am Morgen zwei Millionen Klicks.",
+     "ok": {
+      "politik": {
+       "fame": 5,
+       "approval": 2
+      },
+      "stats": {
+       "happiness": 6
+      }
+     },
+     "replyFail": "Der Tisch hält nicht. Das Video hat vier Millionen Klicks.",
+     "fail": {
+      "politik": {
+       "fame": 7
+      },
+      "stats": {
+       "health": -2,
+       "happiness": 3
+      }
+     }
+    },
+    {
+     "label": "Zuerst die Verlierer anrufen",
+     "when": {
+      "sieg": 1
+     },
+     "reply": "Es wird ein gutes Gespräch. Das nächste wird schwieriger.",
+     "ok": {
+      "politik": {
+       "approval": 4
+      },
+      "stats": {
+       "happiness": 3
+      }
+     }
+    },
+    {
+     "label": "Eine Rede ganz ohne Zettel halten",
+     "when": {
+      "sieg": 1
+     },
+     "check": {
+      "stat": "smarts",
+      "min": 50
+     },
+     "reply": "Vier Minuten, kein „Äh“, sehr viel Gänsehaut.",
+     "ok": {
+      "politik": {
+       "approval": 5,
+       "fame": 3
+      },
+      "stats": {
+       "happiness": 4
+      }
+     },
+     "replyFail": "Du dankst unter anderem deinem Toaster. Er hat es verdient.",
+     "fail": {
+      "politik": {
+       "fame": 3
+      },
+      "stats": {
+       "happiness": 3
+      }
+     }
+    },
+    {
+     "label": "Pizza für alle Helfer bestellen",
+     "when": {
+      "sieg": 1
+     },
+     "reply": "Vierzig Stück. Um Mitternacht kennt ihr alle Vornamen.",
+     "ok": {
+      "politik": {
+       "partyRank": 4
+      },
+      "moneyLocal": -400,
+      "stats": {
+       "happiness": 5
+      }
+     }
+    },
+    {
+     "label": "Um 21:40 Uhr einfach ins Bett gehen",
+     "when": {
+      "sieg": 1
+     },
+     "reply": "Die Fernsehteams flüstern extra.",
+     "ok": {
+      "stats": {
+       "health": 2,
+       "happiness": 5
+      }
+     }
+    },
+    {
+     "label": "Vor allen Kameras weinen",
+     "when": {
+      "sieg": 1
+     },
+     "reply": "Halb vor Freude, halb wegen der Schuhe.",
+     "ok": {
+      "politik": {
+       "approval": 3,
+       "fame": 3
+      },
+      "stats": {
+       "happiness": 4
+      }
+     }
+    },
+    {
+     "label": "Ehrlich gratulieren",
+     "when": {
+      "sieg": 0
+     },
+     "reply": "Der Händedruck läuft in allen Nachrichten. Man mag dich plötzlich.",
+     "ok": {
+      "politik": {
+       "approval": 5
+      },
+      "stats": {
+       "happiness": 2
+      }
+     }
+    },
+    {
+     "label": "Eine Neuauszählung fordern",
+     "when": {
+      "sieg": 0
+     },
+     "chance": 0.2,
+     "reply": "Es fehlten wirklich vierzig Stimmen. Es ändert nichts, aber du hattest recht.",
+     "ok": {
+      "politik": {
+       "approval": 2,
+       "fame": 4
+      },
+      "stats": {
+       "happiness": 4
+      }
+     },
+     "replyFail": "Es sind noch sieben weniger.",
+     "fail": {
+      "politik": {
+       "approval": -4
+      },
+      "stats": {
+       "happiness": -3
+      }
+     }
+    },
+    {
+     "label": "Mit dem ganzen Team Eis essen gehen",
+     "when": {
+      "sieg": 0
+     },
+     "reply": "Elf Leute, dreiundzwanzig Kugeln, ein neuer Plan.",
+     "ok": {
+      "politik": {
+       "partyRank": 3
+      },
+      "moneyLocal": -60,
+      "stats": {
+       "happiness": 5
+      }
+     }
+    },
+    {
+     "label": "„Das war erst der Anfang!“ rufen",
+     "when": {
+      "sieg": 0
+     },
+     "chance": 0.5,
+     "reply": "Der Saal glaubt es. Du fast auch.",
+     "ok": {
+      "politik": {
+       "partyRank": 5,
+       "fame": 3
+      },
+      "stats": {
+       "happiness": 4
+      }
+     },
+     "replyFail": "Jemand hat das Mikrofon schon ausgesteckt.",
+     "fail": {
+      "stats": {
+       "happiness": -1
+      }
+     }
+    },
+    {
+     "label": "Allein mit dem Fahrrad durch die Nacht nach Hause",
+     "when": {
+      "sieg": 0
+     },
+     "reply": "An der letzten Ampel winkt dir jemand zu: „Ich habe Sie gewählt.“",
+     "ok": {
+      "stats": {
+       "fitness": 1,
+       "health": 1,
+       "happiness": 5
+      }
+     }
+    },
+    {
+     "label": "Die übrigen Plakate als Tapete verwenden",
+     "when": {
+      "sieg": 0
+     },
+     "reply": "Vierhundertmal dein Gesicht. Man gewöhnt sich daran. Fast.",
+     "ok": {
+      "stats": {
+       "happiness": 3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

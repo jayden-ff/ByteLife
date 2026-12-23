@@ -18,7 +18,7 @@ import {
   startLife,
   type LifeContent,
 } from '../life';
-import { poolIndex } from '../life/prompts';
+import { poolIndex, visibleIndex } from '../life/prompts';
 import { playLife, quantile, share } from './simulate';
 
 /*
@@ -60,7 +60,7 @@ export function politicsHook(content: LifeContent, variant: PolBot) {
         const take = shown.findIndex((o) => o.take || o.takeFunds);
         const refuse = shown.findIndex((o) => !o.take && !o.takeFunds && !o.fundsShare);
         index = variant === 'korrupt' && take >= 0 && bot.chance(0.5) ? take : Math.max(0, refuse);
-      } else if (prompt.kind === 'ernennung' || prompt.kind === 'koalition' || prompt.kind === 'ermittlung') index = 0;
+      } else if (prompt.kind === 'ernennung' || prompt.kind === 'koalition' || prompt.kind === 'ermittlung') index = Math.max(0, visibleIndex(prompt, 0));
       try_(() => answerPoliticsPrompt(s, content, index).state);
       if (life(s).scene) try_(() => scene(s));
     }

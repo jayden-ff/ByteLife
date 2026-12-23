@@ -24,8 +24,11 @@ export interface PoolItem {
   besonders?: boolean;
 }
 
-/** Wählt höchstens n Antworten und merkt sie sich in state.gezeigt (verändert state). */
-export function pickPool(state: GameState, key: string, items: readonly PoolItem[], n = SHOWN): number[] {
+/**
+ * Wählt höchstens n Antworten und merkt sie sich in state.gezeigt (verändert state).
+ * frei = Plätze, die nicht für Zweige verbraucht werden, damit immer Abwechslung bleibt.
+ */
+export function pickPool(state: GameState, key: string, items: readonly PoolItem[], n = SHOWN, frei = 1): number[] {
   if (items.length <= n) return items.map((x) => x.i);
   const seen = state.gezeigt?.[key] ?? 0;
   const salt = mix(key, state.rngState ^ Math.imul(state.seed + state.character.age, 2654435761));
@@ -35,9 +38,9 @@ export function pickPool(state: GameState, key: string, items: readonly PoolItem
 
   const picked = order.filter((x) => x.fest).slice(0, n);
   const take = (x: PoolItem | undefined) => { if (x && picked.length < n && !picked.includes(x)) picked.push(x); };
-  // Jeder Zweig einmal, ein Platz bleibt aber für Abwechslung frei.
+  // Jeder Zweig einmal.
   const branches = [...new Set(order.filter((x) => x.zweig !== undefined).map((x) => x.zweig))].sort((a, b) => mix(a!, salt) - mix(b!, salt));
-  for (const z of branches) if (picked.length < n - 1 && !picked.some((x) => x.zweig === z)) take(order.find((x) => x.zweig === z));
+  for (const z of branches) if (picked.length < n - frei && !picked.some((x) => x.zweig === z)) take(order.find((x) => x.zweig === z));
   const plain = order.filter((x) => !x.neu);
   if (plain.length && plain.length < items.length && !picked.some((x) => !x.neu)) take(plain[0]);
   for (const x of order) take(x);

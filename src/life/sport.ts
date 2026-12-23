@@ -1368,7 +1368,7 @@ registerPrompt({
       text: tr`Dein Vertrag bei ${sp.club ?? ''} endet. Dein Berater legt dir die Angebote hin.`,
       options,
       defaultIndex: 0,
-      data: { ids: offers.map((o) => o.id).join(',') },
+      data: { ids: offers.map((o) => o.id).join(','), names: [...offers.map((_, i) => `angebot${i}`), ...(s.character.age >= 28 ? ['ende'] : [])].join(','), klub: sp.club ?? '', gehalt: Math.max(...offers.map((o) => o.salary)) },
     };
   },
   resolve: (s, _c, _rng, p, i) => {

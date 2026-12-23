@@ -56,6 +56,25 @@ export function poolIndex(p: MarketPrompt, index: number): number {
   return String(p.data.idx).split(',').filter(Boolean).map(Number)[index] ?? -1;
 }
 
+/** Sichtbare Stelle einer Antwort aus dem Pool, -1 wenn sie gerade nicht dasteht (Gegenstück zu poolIndex). */
+export function visibleIndex(p: MarketPrompt, i: number): number {
+  return p.data.idx === undefined ? i : String(p.data.idx).split(',').indexOf(String(i));
+}
+
+/** Zusatzantworten für fest programmierte Fenster. fenster.ts meldet sich an, weil es selbst die Ereignis-Wirkungen braucht (Kreisimport). */
+interface WindowPools {
+  widen: (state: GameState, p: MarketPrompt) => void;
+  settle: (state: GameState, content: LifeContent, rng: Rng, p: MarketPrompt, index: number, original: (index: number) => string) => string;
+}
+let pools: WindowPools | undefined;
+export function registerWindowPools(x: WindowPools) {
+  pools = x;
+}
+/** Frisches Fenster um Antworten aus prompts.json erweitern (verändert p). */
+export const widenWindow: WindowPools['widen'] = (state, p) => pools?.widen(state, p);
+/** Sichtbare Antwort auflösen: ursprüngliche über original, zusätzliche über ihre Wirkungen. */
+export const settleWindow: WindowPools['settle'] = (state, content, rng, p, index, original) => (pools ? pools.settle(state, content, rng, p, index, original) : original(index));
+
 interface PromptDef {
   kind: string;
   /** Mindestabstand in Jahren zwischen zwei gleichen Entscheidungen. */
@@ -306,7 +325,7 @@ const PROMPTS: PromptDef[] = [
         text: tr`Jemand will unbedingt dein ${home.name} kaufen und bietet ${formatMoney(price, s)}. Das sind ${pct} % über dem Schätzwert, ohne Makler.`,
         options: [{ label: tr`🤝 Verkaufen` }, { label: tr`🏡 Behalten` }],
         defaultIndex: 1,
-        data: { uid: home.uid, price },
+        data: { uid: home.uid, price, haus: home.name },
       };
     },
     resolve: (s, _c, _rng, p, i) => {
@@ -342,7 +361,7 @@ const PROMPTS: PromptDef[] = [
           { label: tr`🤷 Abschreiben` },
         ],
         defaultIndex: 2,
-        data: { rent: home.rentIncome, lawyer, lawChance },
+        data: { rent: home.rentIncome, lawyer, lawChance, haus: home.name, ...(hired > 0 ? { rat: 0 } : {}) },
       };
     },
     resolve: (s, _c, rng, p, i) => {
@@ -386,7 +405,7 @@ const PROMPTS: PromptDef[] = [
           { label: tr`⏳ Aufschieben`, chance: 40, hint: tr`Chance, dass es noch lange hält. Sonst wird es doppelt so teuer.` },
         ],
         defaultIndex: 1,
-        data: { uid: home.uid, cost },
+        data: { uid: home.uid, cost, haus: home.name },
       };
     },
     resolve: (s, _c, rng, p, i) => {
@@ -463,6 +482,7 @@ export function yearPrompts(state: GameState, content: LifeContent, rng: Rng, ag
   counts[def.kind] = (counts[def.kind] ?? 0) + 1;
   m.prompt = def.make(state, content, rng);
   for (const fn of adviceFns) fn(state, content, m.prompt);
+  widenWindow(state, m.prompt);
 }
 
 function applyPrompt(state: GameState, content: LifeContent, rng: Rng, index: number): string {
@@ -472,7 +492,7 @@ function applyPrompt(state: GameState, content: LifeContent, rng: Rng, index: nu
   const def = PROMPTS.find((d) => d.kind === p.kind);
   m.prompt = null;
   if (!def || index < 0 || index >= p.options.length) return '';
-  const text = def.resolve(state, content, rng, p, index);
+  const text = settleWindow(state, content, rng, p, index, (i) => def.resolve(state, content, rng, p, i));
   if (text) log(state, text);
   return text;
 }
@@ -484,14 +504,15 @@ export function answerMarketPrompt(state: GameState, content: LifeContent, index
   return { state: next, success: true, text };
 }
 
-/** Für Tests: eine bestimmte Entscheidung erzwingen. */
-export function forcePrompt(state: GameState, content: LifeContent, kind: string): GameState {
+/** Für Tests: eine bestimmte Entscheidung erzwingen. Mit pool auch die Zusatzantworten, sonst nur die festen in fester Reihenfolge. */
+export function forcePrompt(state: GameState, content: LifeContent, kind: string, pool = false): GameState {
   const next = clone(state);
   const def = PROMPTS.find((d) => d.kind === kind);
   if (!def) throw new Error(`Unbekannte Entscheidung "${kind}".`);
   withRng(next, (rng) => {
     market(next).prompt = def.make(next, content, rng);
     for (const fn of adviceFns) fn(next, content, market(next).prompt!);
+    if (pool) widenWindow(next, market(next).prompt!);
   });
   return next;
 }

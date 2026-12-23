@@ -2,9 +2,10 @@ import type { GameState, Rng, StatKey } from '../core';
 import { citySize, getCity, getCountry, world as worldState } from '../world';
 import { sentence } from './crime';
 import { formatLifeText, partnerOf } from './people';
-import { pickOptions, poolIndex, type MarketPrompt, type PromptOption } from './prompts';
+import { pickOptions, poolIndex, settleWindow, widenWindow, type MarketPrompt, type PromptOption } from './prompts';
 import { percent } from './random';
 import { openCase } from './justice';
+import { registerLifeEffect } from './rules';
 import { advisorTier } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, life, setFlag, withRng } from './util';
@@ -202,7 +203,7 @@ function investigationPrompt(state: GameState): MarketPrompt {
     text: tr`Die Staatsanwaltschaft ermittelt wegen Bestechlichkeit. Hausdurchsuchung im Büro, Reporter vor der Tür.`,
     options,
     defaultIndex: 0,
-    data: { deny, lawyer: options.length === 3 ? lawyer : 0 },
+    data: { deny, lawyer: options.length === 3 ? lawyer : 0, ids: options.length === 3 ? 'abstreiten,kanzlei,gestehen' : 'abstreiten,gestehen' },
   };
 }
 
@@ -248,7 +249,7 @@ function appointmentPrompt(state: GameState, content: LifeContent, def: OfficeDe
     const ms = [...polContent(content).ministries];
     const picks: typeof ms = [];
     while (picks.length < 3 && ms.length) picks.push(ms.splice(rng.int(0, ms.length - 1), 1)[0]);
-    const data: Record<string, string | number> = { officeId: def.id };
+    const data: Record<string, string | number> = { officeId: def.id, amt: title, ids: 'm0,m1,m2,nein' };
     picks.forEach((m, i) => (data[`m${i}`] = m.id));
     return {
       kind: 'ernennung',
@@ -267,7 +268,7 @@ function appointmentPrompt(state: GameState, content: LifeContent, def: OfficeDe
     text: tr`Du wirst gefragt, ob du ${title} werden willst.`,
     options: [{ label: tr`Annehmen`, hint: tr`Vollzeit, dein bisheriges Amt endet` }, { label: tr`Ablehnen` }],
     defaultIndex: 1,
-    data: { officeId: def.id },
+    data: { officeId: def.id, amt: title, ids: 'ja,nein' },
   };
 }
 
@@ -309,6 +310,7 @@ function appointmentCandidate(state: GameState, content: LifeContent): OfficeDef
 
 function setPrompt(state: GameState, prompt: MarketPrompt, key: string, age: number) {
   const p = politics(state)!;
+  widenWindow(state, prompt);
   p.prompt = prompt;
   p.promptAges[key] = age;
 }
@@ -436,12 +438,21 @@ function resolve(state: GameState, content: LifeContent, rng: Rng, index: number
   const prompt = p?.prompt;
   if (!p || !prompt) return '';
   p.prompt = null;
-  if (prompt.kind === 'wahl') return '';
-  if (prompt.kind === 'koalition') return resolveCoalition(state, content, rng, prompt, index);
-  if (prompt.kind === 'ermittlung') return resolveInvestigation(state, content, rng, prompt, index);
-  if (prompt.kind === 'ernennung') return resolveAppointment(state, content, prompt, index);
+  const own: Record<string, (i: number) => string> = {
+    wahl: () => '',
+    koalition: (i) => resolveCoalition(state, content, rng, prompt, i),
+    ermittlung: (i) => resolveInvestigation(state, content, rng, prompt, i),
+    ernennung: (i) => resolveAppointment(state, content, prompt, i),
+  };
+  if (own[prompt.kind]) return settleWindow(state, content, rng, prompt, index, own[prompt.kind]);
   return resolveIssue(state, content, rng, prompt, index);
 }
+
+/** Politische Folgen für Zusatzantworten (prompts.json): { "approval": 3, "partyRank": -2, "fame": 4, "heat": 5 }. */
+registerLifeEffect('politik', () => (s, v) => {
+  const p = politics(s);
+  if (p) for (const [k, d] of Object.entries(v as Partial<Record<'approval' | 'partyRank' | 'fame' | 'heat', number>>) as ['approval', number][]) p[k] = clamp(p[k] + d, 0, 100);
+});
 
 export const politicsEvents = { roll, resolve };
 
