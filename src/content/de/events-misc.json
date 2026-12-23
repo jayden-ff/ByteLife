@@ -46,10 +46,10 @@
     {"label":"Beides machen","outcomes":[{"text":"Kochausbildung und Abschluss. Du bist der fleißigste Häftling seit Jahren.","effects":{"stats":{"smarts":4,"happiness":2},"setFlags":["kann_kochen"],"vars":{"fuehrung":1}}}]}
    ]
   },
-  {"id":"haft_besuch","title":"Besuchstag","text":"{name} besucht dich im Gefängnis.","emoji":"🫂","conditions":{"flagsAll":["inHaft"]},"weight":3,"cooldown":1,"subject":{"roles":["mutter","vater","partner","ehepartner","freund","geschwister"],"minBond":40},"outcomes":[{"text":"Eine Stunde hinter Glas. Es gibt dir Kraft.","effects":{"bond":8,"stats":{"happiness":6}}}]},
-  {"id":"haft_niemand","title":"Niemand kommt","text":"Seit Monaten hat dich niemand besucht.","emoji":"🪟","conditions":{"flagsAll":["inHaft"]},"cooldown":2,"outcomes":[{"text":"Die Einsamkeit nagt an dir.","effects":{"stats":{"happiness":-6}}}]},
-  {"id":"haft_fuehrung","title":"Gute Führung","text":"Die Anstaltsleitung lobt dein Verhalten.","emoji":"📋","conditions":{"flagsAll":["inHaft"]},"weight":2,"cooldown":2,"outcomes":[{"text":"Das wird bei der Entlassung berücksichtigt.","effects":{"vars":{"fuehrung":1,"haftBis":-1},"stats":{"happiness":3}}}]},
-  {"id":"haft_entlassung_job","title":"Neustart","text":"Ein Bewährungshelfer vermittelt dir nach der Haft einen Job bei einem Sozialprojekt.","emoji":"🔑","conditions":{"flagsAll":["vorbestraft"],"flagsNone":["inHaft"],"hasJob":false,"minAge":18,"vars":{"haftJahre":{"max":0}}},"once":true,"outcomes":[{"text":"Ein kleiner Schritt zurück ins Leben.","effects":{"stats":{"happiness":6}}}]},
+  {"id":"haft_besuch","title":"Besuchstag","text":"{name} besucht dich im Gefängnis.","emoji":"🫂","conditions":{"flagsAll":["inHaft"]},"weight":3,"cooldown":1,"subject":{"roles":["mutter","vater","partner","ehepartner","freund","geschwister"],"minBond":40},"choices":[{"label":"Die ganze Stunde reden","outcomes":[{"text":"Eine Stunde hinter Glas. Es gibt dir Kraft.","effects":{"bond":8,"stats":{"happiness":6}}}]}]},
+  {"id":"haft_niemand","title":"Niemand kommt","text":"Seit Monaten hat dich niemand besucht.","emoji":"🪟","conditions":{"flagsAll":["inHaft"]},"cooldown":2,"choices":[{"label":"Es aushalten","outcomes":[{"text":"Die Einsamkeit nagt an dir.","effects":{"stats":{"happiness":-6}}}]}]},
+  {"id":"haft_fuehrung","title":"Gute Führung","text":"Die Anstaltsleitung lobt dein Verhalten.","emoji":"📋","conditions":{"flagsAll":["inHaft"]},"weight":2,"cooldown":2,"choices":[{"label":"Dich artig bedanken","outcomes":[{"text":"Das wird bei der Entlassung berücksichtigt.","effects":{"vars":{"fuehrung":1,"haftBis":-1},"stats":{"happiness":3}}}]}]},
+  {"id":"haft_entlassung_job","title":"Neustart","text":"Ein Bewährungshelfer vermittelt dir nach der Haft einen Job bei einem Sozialprojekt.","emoji":"🔑","conditions":{"flagsAll":["vorbestraft"],"flagsNone":["inHaft"],"hasJob":false,"minAge":18,"vars":{"haftJahre":{"max":0}}},"once":true,"choices":[{"label":"Annehmen","outcomes":[{"text":"Ein kleiner Schritt zurück ins Leben.","effects":{"stats":{"happiness":6}}}]}]},
   {
    "id": "gesucht_polizei",
    "title": "Auf der Flucht",
@@ -80,7 +80,7 @@
     {"label":"Die Polizei informieren","outcomes":[{"text":"Die Polizei schnappt die Bande. Du bekommst eine Belohnung.","effects":{"moneyLocal":2000,"stats":{"happiness":4}}},{"text":"{name} findet heraus, wer geredet hat. Du ziehst lieber um.","effects":{"moneyLocal":-2000,"stats":{"happiness":-6}}}]}
    ]
   },
-  {"id":"opfer_einbruch","title":"Einbruch","text":"Als du nach Hause kommst, ist die Tür aufgebrochen.","emoji":"🚪","conditions":{"minAge":20,"flagsNone":["inHaft"]},"weight":0.6,"cooldown":15,"outcomes":[{"text":"Laptop, Schmuck und Bargeld sind weg. Die Versicherung zahlt einen Teil.","effects":{"moneyLocal":-1500,"stats":{"happiness":-8}}}]},
+  {"id":"opfer_einbruch","title":"Einbruch","text":"Als du nach Hause kommst, ist die Tür aufgebrochen.","emoji":"🚪","conditions":{"minAge":20,"flagsNone":["inHaft"]},"weight":0.6,"cooldown":15,"choices":[{"label":"Die Polizei rufen","outcomes":[{"text":"Laptop, Schmuck und Bargeld sind weg. Die Versicherung zahlt einen Teil.","effects":{"moneyLocal":-1500,"stats":{"happiness":-8}}}]}]},
   {
    "id": "opfer_betrug",
    "title": "Enkeltrick",
@@ -103,8 +103,17 @@
    "cooldown": 10,
    "choices": [{"label":"Kennzeichen notieren und Polizei rufen","outcomes":[{"text":"Der Fahrer wird gefasst. Du musst als Zeuge aussagen.","effects":{"vars":{"ruf":1},"stats":{"happiness":3}}}]},{"label":"Dem Radfahrer helfen","outcomes":[{"text":"Du leistest Erste Hilfe, bis der Krankenwagen kommt.","effects":{"stats":{"happiness":5}}}]},{"label":"Weitergehen","outcomes":[{"text":"Die anderen werden schon helfen.","effects":{"stats":{"happiness":-3}}}]}]
   },
-  {"id":"steuerpruefung","title":"Betriebsprüfung","text":"Das Finanzamt kündigt eine Prüfung an.","emoji":"🧾","conditions":{"minAge":25,"flagsAny":["selbststaendig","gruender"],"flagsNone":["inHaft"]},"cooldown":8,"outcomes":[{"chance":3,"text":"Alles in Ordnung."},{"text":"Nachzahlung von {€12000}.","effects":{"moneyLocal":-12000,"stats":{"happiness":-5}}}]},
-  {"id":"steuerpruefung_betrug","title":"Steuerfahndung","text":"Die Steuerfahndung steht vor der Tür. Es geht um deine Steuererklärungen der letzten Jahre.","emoji":"🕵️","conditions":{"minAge":25,"vars":{"kriminell":{"min":1}},"flagsNone":["inHaft"]},"weight":0.5,"cooldown":10,"outcomes":[{"chance":2,"text":"Sie finden nichts."},{"text":"Sie finden eine Menge. Strafe und Nachzahlung.","effects":{"moneyPercent":-30,"setFlags":["vorbestraft"],"stats":{"happiness":-10}}}]},
+  {"id":"steuerpruefung","title":"Betriebsprüfung","text":"Das Finanzamt kündigt eine Prüfung an.","emoji":"🧾","conditions":{"minAge":25,"flagsAny":["selbststaendig","gruender"],"flagsNone":["inHaft"]},"cooldown":8,"choices":[{"label":"Alle Ordner bereitlegen","outcomes":[{"chance":3,"text":"Alles in Ordnung."},{"text":"Nachzahlung von {€12000}.","effects":{"moneyLocal":-12000,"stats":{"happiness":-5}}}]}]},
+  {
+   "id": "steuerpruefung_betrug",
+   "title": "Steuerfahndung",
+   "text": "Die Steuerfahndung steht vor der Tür. Es geht um deine Steuererklärungen der letzten Jahre.",
+   "emoji": "🕵️",
+   "conditions": {"minAge":25,"vars":{"kriminell":{"min":1}},"flagsNone":["inHaft"]},
+   "weight": 0.5,
+   "cooldown": 10,
+   "choices": [{"label":"Die Tür öffnen und nichts sagen","outcomes":[{"chance":2,"text":"Sie finden nichts."},{"text":"Sie finden eine Menge. Strafe und Nachzahlung.","effects":{"moneyPercent":-30,"setFlags":["vorbestraft"],"stats":{"happiness":-10}}}]}]
+  },
   {
    "id": "sucht_absturz",
    "title": "Absturz",
@@ -198,7 +207,7 @@
     {"label":"Auftreten und die Show filmen lassen","outcomes":[{"text":"Das Video hat 200.000 Aufrufe. Ein Label meldet sich.","effects":{"stats":{"happiness":10},"jobOffer":{"jobs":["musik","dj"]}}},{"chance":2,"text":"Das Video sieht niemand. Aber der Abend war toll.","effects":{"stats":{"happiness":5}}}]}
    ]
   },
-  {"id":"talent_schach","title":"Schachturnier","text":"Du meldest dich für die Stadtmeisterschaft im Schach an.","emoji":"♟️","conditions":{"minAge":8,"flagsAll":["talent_schach"]},"weight":2,"cooldown":3,"outcomes":[{"text":"Stadtmeister! Ein Pokal für das Regal.","effects":{"stats":{"happiness":8,"smarts":2}}},{"chance":2,"text":"Platz drei. Nicht schlecht.","effects":{"stats":{"happiness":3}}}]},
+  {"id":"talent_schach","title":"Schachturnier","text":"Du meldest dich für die Stadtmeisterschaft im Schach an.","emoji":"♟️","conditions":{"minAge":8,"flagsAll":["talent_schach"]},"weight":2,"cooldown":3,"choices":[{"label":"Ruhig und sauber spielen","outcomes":[{"text":"Stadtmeister! Ein Pokal für das Regal.","effects":{"stats":{"happiness":8,"smarts":2}}},{"chance":2,"text":"Platz drei. Nicht schlecht.","effects":{"stats":{"happiness":3}}}]}]},
   {
    "id": "talent_sport",
    "title": "Talentsichtung",
@@ -236,12 +245,12 @@
     {"label":"Einen Stream daraus machen","outcomes":[{"text":"Zehn Leute schauen zu. Einer schenkt dir {€5}.","effects":{"stats":{"happiness":4},"moneyLocal":5}}]}
    ]
   },
-  {"id":"lotto_jackpot_traum","title":"Jackpot geknackt?","text":"Im Fernsehen läuft die Ziehung. Vier deiner Zahlen sind drin.","emoji":"🎱","conditions":{"minAge":18,"vars":{"spiel":{"min":1}}},"cooldown":5,"outcomes":[{"text":"Am Ende sind es vier Richtige: {€50} Gewinn.","effects":{"moneyLocal":50,"stats":{"happiness":2}}}]},
-  {"id":"auto_panne","title":"Panne","text":"Dein Auto bleibt auf der Autobahn liegen.","emoji":"🛠️","conditions":{"minAge":18,"flagsAll":["fuehrerschein"]},"weight":0.8,"cooldown":4,"outcomes":[{"chance":2,"text":"Neue Kupplung: {€1400}.","effects":{"moneyLocal":-1400,"stats":{"happiness":-3}}},{"text":"Nur ein Marder hat Kabel angeknabbert.","effects":{"moneyLocal":-180}}]},
-  {"id":"blitzer","title":"Geblitzt","text":"Ein Brief vom Ordnungsamt: 23 km/h zu schnell.","emoji":"📸","conditions":{"minAge":18,"flagsAll":["fuehrerschein"]},"cooldown":3,"outcomes":[{"chance":2,"text":"Bußgeld und ein Punkt in Flensburg.","effects":{"moneyLocal":-150,"vars":{"punkte":1}}},{"text":"Diesmal Fahrverbot für einen Monat.","effects":{"moneyLocal":-400,"vars":{"punkte":2},"stats":{"happiness":-3}}}]},
-  {"id":"fuehrerschein_weg","title":"Führerschein weg","text":"Zu viele Punkte in Flensburg. Dein Führerschein ist weg.","emoji":"🚫","conditions":{"vars":{"punkte":{"min":8}},"flagsAll":["fuehrerschein"]},"once":true,"outcomes":[{"text":"Ab jetzt fährst du Bus. Und musst zur MPU.","effects":{"clearFlags":["fuehrerschein"],"stats":{"happiness":-8}}}]},
-  {"id":"erbschaft_tante","title":"Eine entfernte Tante","text":"Eine Tante, die du kaum kanntest, hat dir etwas vererbt.","emoji":"📜","conditions":{"minAge":25},"weight":0.3,"once":true,"outcomes":[{"chance":3,"text":"Ihr altes Porzellan. Na ja.","effects":{"stats":{"happiness":1}}},{"text":"{€25000} und ein Brief.","effects":{"moneyLocal":25000,"stats":{"happiness":6}}}]},
-  {"id":"immobilie_mieter","title":"Mietnomaden","text":"Die Mieter deiner Ferienwohnung zahlen seit Monaten nicht und reagieren nicht.","emoji":"🏚️","conditions":{"minAge":25,"flagsAll":["vermieter"]},"cooldown":8,"outcomes":[{"text":"Räumungsklage, Anwaltskosten, Renovierung.","effects":{"moneyLocal":-9000,"legalCase":"mietschulden","stats":{"happiness":-6}}}]},
+  {"id":"lotto_jackpot_traum","title":"Jackpot geknackt?","text":"Im Fernsehen läuft die Ziehung. Vier deiner Zahlen sind drin.","emoji":"🎱","conditions":{"minAge":18,"vars":{"spiel":{"min":1}}},"cooldown":5,"choices":[{"label":"Bis zur letzten Kugel zusehen","outcomes":[{"text":"Am Ende sind es vier Richtige: {€50} Gewinn.","effects":{"moneyLocal":50,"stats":{"happiness":2}}}]}]},
+  {"id":"auto_panne","title":"Panne","text":"Dein Auto bleibt auf der Autobahn liegen.","emoji":"🛠️","conditions":{"minAge":18,"flagsAll":["fuehrerschein"]},"weight":0.8,"cooldown":4,"choices":[{"label":"Den Pannendienst rufen","outcomes":[{"chance":2,"text":"Neue Kupplung: {€1400}.","effects":{"moneyLocal":-1400,"stats":{"happiness":-3}}},{"text":"Nur ein Marder hat Kabel angeknabbert.","effects":{"moneyLocal":-180}}]}]},
+  {"id":"blitzer","title":"Geblitzt","text":"Ein Brief vom Ordnungsamt: 23 km/h zu schnell.","emoji":"📸","conditions":{"minAge":18,"flagsAll":["fuehrerschein"]},"cooldown":3,"choices":[{"label":"Bezahlen und ärgern","outcomes":[{"chance":2,"text":"Bußgeld und ein Punkt in Flensburg.","effects":{"moneyLocal":-150,"vars":{"punkte":1}}},{"text":"Diesmal Fahrverbot für einen Monat.","effects":{"moneyLocal":-400,"vars":{"punkte":2},"stats":{"happiness":-3}}}]}]},
+  {"id":"fuehrerschein_weg","title":"Führerschein weg","text":"Zu viele Punkte in Flensburg. Dein Führerschein ist weg.","emoji":"🚫","conditions":{"vars":{"punkte":{"min":8}},"flagsAll":["fuehrerschein"]},"once":true,"choices":[{"label":"Es hinnehmen","outcomes":[{"text":"Ab jetzt fährst du Bus. Und musst zur MPU.","effects":{"clearFlags":["fuehrerschein"],"stats":{"happiness":-8}}}]}]},
+  {"id":"erbschaft_tante","title":"Eine entfernte Tante","text":"Eine Tante, die du kaum kanntest, hat dir etwas vererbt.","emoji":"📜","conditions":{"minAge":25},"weight":0.3,"once":true,"choices":[{"label":"Den Karton öffnen","outcomes":[{"chance":3,"text":"Ihr altes Porzellan. Na ja.","effects":{"stats":{"happiness":1}}},{"text":"{€25000} und ein Brief.","effects":{"moneyLocal":25000,"stats":{"happiness":6}}}]}]},
+  {"id":"immobilie_mieter","title":"Mietnomaden","text":"Die Mieter deiner Ferienwohnung zahlen seit Monaten nicht und reagieren nicht.","emoji":"🏚️","conditions":{"minAge":25,"flagsAll":["vermieter"]},"cooldown":8,"choices":[{"label":"Räumungsklage einreichen","outcomes":[{"text":"Räumungsklage, Anwaltskosten, Renovierung.","effects":{"moneyLocal":-9000,"legalCase":"mietschulden","stats":{"happiness":-6}}}]}]},
   {
    "id": "krypto_hype",
    "title": "Alle reden von Krypto",
@@ -269,7 +278,7 @@
     {"label":"Die Firma für eine Spendenaktion gewinnen","conditions":{"hasJob":true},"outcomes":[{"text":"Deine Firma spendet zehn Paletten. Du bist in der Lokalzeitung.","effects":{"jobPerformance":3,"stats":{"happiness":6}}}]}
    ]
   },
-  {"id":"blutspende","title":"Blutspende","text":"Ein Aufruf: Die Blutkonserven werden knapp.","emoji":"🩸","conditions":{"minAge":18,"stats":{"health":{"min":50}}},"cooldown":3,"outcomes":[{"text":"Pieks, Saft, Keks. Du hast vielleicht ein Leben gerettet.","effects":{"stats":{"happiness":4},"vars":{"karma":1}}}]},
+  {"id":"blutspende","title":"Blutspende","text":"Ein Aufruf: Die Blutkonserven werden knapp.","emoji":"🩸","conditions":{"minAge":18,"stats":{"health":{"min":50}}},"cooldown":3,"choices":[{"label":"Spenden gehen","outcomes":[{"text":"Pieks, Saft, Keks. Du hast vielleicht ein Leben gerettet.","effects":{"stats":{"happiness":4},"vars":{"karma":1}}}]}]},
   {
    "id": "sabbatical",
    "title": "Auszeit",
@@ -284,7 +293,7 @@
     {"label":"Sabbatical in einem Kloster","outcomes":[{"text":"Stille, Garten, Gebete um fünf Uhr. Du kommst tiefenentspannt zurück.","effects":{"moneyLocal":-2000,"stats":{"happiness":8,"health":4}}}]}
    ]
   },
-  {"id":"umzug_land","title":"Raus aufs Land","text":"Die Stadt wird dir zu laut.","emoji":"🌾","conditions":{"minAge":30,"flagsAny":["citysize:metropole","citysize:grossstadt"]},"once":true,"outcomes":[{"text":"Du träumst vom Bauernhof und machst Urlaub im Allgäu.","effects":{"stats":{"happiness":3}}}]},
+  {"id":"umzug_land","title":"Raus aufs Land","text":"Die Stadt wird dir zu laut.","emoji":"🌾","conditions":{"minAge":30,"flagsAny":["citysize:metropole","citysize:grossstadt"]},"once":true,"choices":[{"label":"Erst mal Urlaub auf dem Land machen","outcomes":[{"text":"Du träumst vom Bauernhof und machst Urlaub im Allgäu.","effects":{"stats":{"happiness":3}}}]}]},
   {
    "id": "nachbarschaftsstreit",
    "title": "Die Hecke",
@@ -331,6 +340,6 @@
     {"label":"Zu den Kindern ziehen","conditions":{"children":{"min":1}},"outcomes":[{"text":"Die Enkel lieben es. Die Schwiegerkinder etwas weniger.","effects":{"stats":{"happiness":6},"bondAll":{"role":"kind","delta":5}}}]}
    ]
   },
-  {"id":"hundertjaehrig","title":"Ein Jahrhundert","text":"Der Bürgermeister kommt mit Blumen und einem Fotografen.","emoji":"💯","conditions":{"minAge":100,"maxAge":100},"weight":10,"once":true,"outcomes":[{"text":"Du bist in der Zeitung!","effects":{"stats":{"happiness":10}}}]}
+  {"id":"hundertjaehrig","title":"Ein Jahrhundert","text":"Der Bürgermeister kommt mit Blumen und einem Fotografen.","emoji":"💯","conditions":{"minAge":100,"maxAge":100},"weight":10,"once":true,"choices":[{"label":"Freundlich in die Kamera lächeln","outcomes":[{"text":"Du bist in der Zeitung!","effects":{"stats":{"happiness":10}}}]}]}
  ]
 }

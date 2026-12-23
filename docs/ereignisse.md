@@ -25,7 +25,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Kern: `stats` (Zahl oder `[min, max]`), `setFlags`, `clearFlags`, `death` (Ursache), `followUp: { event, inYears, keepSubject? }`
 - Geld und Job: `moneyLocal`, `moneyPercent`, `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Prozent des Jahresgehalts), `promote`, `fire`, `jobOffer: { sector: "subject"|"current"|<id>, jobs?, levelUp?, salary? }`
 - Eltern: `elternPlus`, `elternStop`, `elternGeld`, `familyWealthStep` (siehe `docs/familie.md`)
-- Menschen: `bond`, `bondAll`, `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `custody`, `testament`, `kidFx`, `adopt`, `pet`, `petBond`, `petGone`
+- Menschen: `bond`, `bondAll` (Zahl für alle Nahestehenden, `{ role, delta }` für eine Rolle), `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `custody`, `testament`, `kidFx`, `adopt`, `pet`, `petBond`, `petGone`
 - Sonst: `vars` (Zähler addieren), `jail` (Jahre), `scene: { kind: "party" }`
 - Samtly: `samtlyFansPct`, `samtlyKnown` (Umfeld weiß Bescheid), `samtlyClose`
 - Ruhm: `fame`, `followersPct`, `image`. Sport: `sport: { form?, skill?, offers?, quit?, ban? }`. Militär: `militaer: { merit?, medal?, mission?, promote?, ptbs? }`
@@ -58,14 +58,20 @@ Gespräch Frage für Frage, Arten siehe `./bl liste scenes`.
 ## Entscheidungen mit echten Beträgen
 Geldfragen (Crash, Steuerprüfung, Klage) rechnen mit Depot und Firma und liegen deshalb im Code: `registerPrompt` in `src/life/prompts.ts`. Höchstens eine pro Jahr, ohne Antwort gilt `defaultIndex`.
 
+Auch diese Fenster haben Pools. Die festen Antworten stehen im Code, die zusätzlichen in `prompts.json` (`src/life/fenster.ts` mischt sie ein und löst sie auf). Eintragen mit `./bl antwort` und `@prompts:<id>`, z. B. `@prompts:crash`. Schlüssel in `{…}`:
+- `as` tut, was eine feste Antwort tut (Nummer oder Name) und zählt als derselbe Zweig. Mit `still` ohne deren Text.
+- `pay` bucht einen Anteil des Betrags (`{betrag}`, Schlüssel `base` am Fenster), negativ gibt es Geld. Dazu alle Wirkungen für Ereignisse.
+- `[when:{"sieg":1}]` hinter der Antwort: nur, wenn das Fenster diese Angabe hat. `politik` ändert Zustimmung und Partei.
+- Am Fenster: `fest` nennt feste Antworten, die immer dastehen. `frei` hält Plätze für Abwechslung frei, ohne die Angabe bleibt jede feste Entscheidung immer möglich. `book` ist der Posten in der Jahresübersicht.
+
 ## 18+ Inhalte (`volljaehrig.ts`, `events-nacht`)
 Frech und anzüglich, nie explizit, nur Text. Alles läuft über `adultOk(state, …personen)`: Figur, Beziehung und jede genannte Person ab 18, Schalter in den Einstellungen an. Neue Bekanntschaften in solchen Inhalten immer mit `minAge: 18`, Kinder kommen darin nicht vor, auch nicht als Pointe.
 
 ## Wege und Wiederspielwert
 - **Wesen** (`wesen.ts`): zwei angeborene Züge je Leben, dazu ein erworbener aus `vars` `wild`, `fies`, `herz` (ab 5). Ausgänge zählen sie mit `vars: { wild: 1 }` hoch. Unter der Antwort steht, welcher Zug sie freischaltet.
-- **Antwort-Pools** (`src/core/pool.ts`): Ereignisse, Szenen und Momente haben große Pools, zu sehen sind immer `SHOWN` = 4. Zuerst kommt, was noch nie zu sehen war (`state.gezeigt`, wird in neue Leben mitgenommen), eine ursprüngliche Antwort ist immer dabei. Neue Fragen gleich mit 8 bis 10 Antworten anlegen, höchstens 30 (`MAX_POOL`). Höchstens die Hälfte der neuen Antworten mit `wesen`, sonst sehen die meisten Leben zu wenig davon. Antworten müssen allein verständlich sein, die Nachbarn wechseln.
+- **Antwort-Pools** (`src/core/pool.ts`): Ereignisse, Szenen und Momente haben große Pools, zu sehen sind immer `SHOWN` = 4. Zuerst kommt, was noch nie zu sehen war (`state.gezeigt`, wird in neue Leben mitgenommen), eine ursprüngliche Antwort ist immer dabei. Jedes Ereignis hat einen Pool, Ereignisse ohne Auswahl gibt es nicht mehr. Neue Fragen gleich mit 8 bis 10 Antworten anlegen, höchstens 30 (`MAX_POOL`). Höchstens die Hälfte der neuen Antworten mit `wesen`, sonst sehen die meisten Leben zu wenig davon. Antworten müssen allein verständlich sein, die Nachbarn wechseln.
 - **Zusätzliche Antworten** (`antworten.json`, Liste `answers`): `{ id: <Ereignis>, choices: [...] }` wird beim Laden hinten an das Ereignis gehängt. So bleibt das Original unverändert. Setzen alle ursprünglichen Ausgänge dasselbe Flag (z. B. `erbe_geklaert`), muss die neue Antwort es auch setzen.
-- **Antworten in Serie** (`./bl antwort < datei`): hängt beide Sprachen auf einmal an Ereignisse, Szenen und Momente an (Firma, Ruhm, Vermieten, Politik, Projekte). Gleiche Beschriftung am selben Ziel ersetzt die alte Antwort.
+- **Antworten in Serie** (`./bl antwort < datei`): hängt beide Sprachen auf einmal an Ereignisse, Szenen und Momente an (Firma, Ruhm, Vermieten, Politik, Projekte). Gleiche Beschriftung am selben Ziel ersetzt die alte Antwort. Hat ein Ereignis noch keine Auswahl, macht `= Antwort || Answer` als erste Zeile aus seinen Ausgängen die erste Antwort. Neue Antworten erben, was alle ursprünglichen Ausgänge gemeinsam an der Geschichte ändern, `{=0 …}` erbt nichts, `{=2 …}` die Folgen der zweiten.
 
 ```
 @event_id                          oder @date/d_rechnung (Szene/Frage), @projects-zoo:zoo_baby (Datei:Moment)

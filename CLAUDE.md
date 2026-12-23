@@ -35,7 +35,7 @@ TEXT
 ```
 - Kurzform: Antwort `["Text", {Zusatz}?, Ausgang, …]`, Ausgang `[Gewicht?, "Text", {Effekte}?]`. `zeig` druckt dieselbe Form: ausgeben, ändern, zurück an `neu` (gleiche Id ersetzt).
 - **Große Pools:** Neue Ereignisse, Szenenfragen und Momente bekommen 8 bis 10 sehr verschiedene Antworten (vernünftig, frech, warm, absurd). Zu sehen sind immer vier davon, zuerst die noch nie gezeigten.
-- Mehr Antworten für Vorhandenes (Ereignisse, Szenen, Firma, Politik, Projekte) in Serie: `./bl antwort`, Kurzform in `docs/ereignisse.md`.
+- Mehr Antworten für Vorhandenes (Ereignisse, Szenen, Firma, Politik, Projekte, Fenster wie Börsencrash oder Klage) in Serie: `./bl antwort`, Kurzform in `docs/ereignisse.md`.
 - Andere Listen mit Pfad: `./bl neu scenes scenes/interview/steps`. Eine neue Datei `events-<thema>` wird angelegt und automatisch geladen.
 - Im Code die Übersetzung direkt anhängen: `` tr`Du zahlst ${x}.`/*You pay {0}.*/ ``. `./bl check` trägt sie ein und entfernt den Kommentar.
 - Fehlt etwas, zeigt `./bl en` nummerierte Texte. Ausfüllen über die Eingabe: `1 English text` je Zeile.

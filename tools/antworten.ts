@@ -52,7 +52,7 @@ function gemeinsam(choices: Obj[]): Obj {
   return Object.fromEntries(Object.entries(alle[0] ?? {}).filter(([k, v]) => alle.every((x) => JSON.stringify(x[k]) === JSON.stringify(v))));
 }
 
-interface Ziel { id: string; art: 'ereignis' | 'szene' | 'moment'; datei: string; liste: Obj[]; vorbild: Obj[] }
+interface Ziel { id: string; art: 'ereignis' | 'szene' | 'moment'; datei: string; liste: Obj[]; vorbild: Obj[]; ohneWahl?: Obj }
 
 /** Politik: Wirkungen stehen direkt an der Antwort statt unter "ok". */
 const flach = (z: Ziel): boolean => z.art === 'moment' && z.datei.endsWith('/politics.json');
@@ -61,10 +61,10 @@ export function antwort() {
   const daten = new Map<string, Obj>();
   const lade = (f: string): Obj => { if (!daten.has(f)) daten.set(f, JSON.parse(lies(f))); return daten.get(f)!; };
   const alle = dateien('src/content/de', /\.json$/);
-  const ereignisse = new Map<string, Obj>();
+  const ereignisse = new Map<string, { datei: string; e: Obj }>();
   const szenen = new Map<string, { datei: string; schritt: Obj }>();
   for (const f of alle) {
-    if (/\/events[^/]*$/.test(f) && !f.endsWith('events-business.json')) for (const e of lade(f).events) ereignisse.set(e.id, e);
+    if (/\/events[^/]*$/.test(f) && !f.endsWith('events-business.json')) for (const e of lade(f).events) ereignisse.set(e.id, { datei: f, e });
     for (const s of lade(f).scenes ?? []) for (const schritt of s.steps) szenen.set(`${s.kind}/${schritt.id}`, { datei: f, schritt });
   }
   const finde = (id: string): Ziel => {
@@ -76,12 +76,13 @@ export function antwort() {
     if (id.includes(':')) {
       const [datei, name] = id.split(':');
       const f = `src/content/de/${datei}.json`;
-      const e = (Object.values(lade(f)).filter(Array.isArray).flat() as Obj[]).find((x) => x?.id === name && x.options);
+      const e = (Object.values(lade(f)).flat() as Obj[]).find((x) => x?.id === name && x.options);
       if (!e) throw new Error(`${id} nicht gefunden oder ohne options`);
       return { id, art: 'moment', datei: f, liste: e.options, vorbild: e.options };
     }
-    const e = ereignisse.get(id);
-    if (!e?.choices) throw new Error(`Ereignis ${id} nicht gefunden oder ohne Auswahl`);
+    const { datei, e } = ereignisse.get(id) ?? {};
+    if (!e) throw new Error(`Ereignis ${id} nicht gefunden`);
+    if (!e.choices) return { id, art: 'ereignis', datei: datei!, liste: [], vorbild: [], ohneWahl: e };
     const extra = lade(EXTRA).answers as Obj[];
     let eintrag = extra.find((x) => x.id === id);
     if (!eintrag) extra.push((eintrag = { id, choices: [] }));
@@ -120,6 +121,18 @@ export function antwort() {
     try {
       if (zeile[0] === '@') { ziel = finde(zeile.slice(1).trim()); aktuell = undefined; return; }
       if (!ziel) throw new Error('Zuerst @id');
+      if (zeile[0] === '=') {
+        // Bisher ohne Auswahl: Die vorhandenen Ausgänge gehören ab jetzt zu dieser Antwort.
+        const e = ziel.ohneWahl;
+        if (!e) throw new Error('„=“ gibt es nur für Ereignisse ohne Auswahl');
+        e.choices = [{ label: deutsch(zeile.slice(1)), outcomes: e.outcomes }];
+        delete e.outcomes;
+        beruehrt.add(ziel.datei);
+        ziel = finde(ziel.id);
+        aktuell = undefined;
+        return;
+      }
+      if (ziel.ohneWahl) throw new Error(`${ziel.id} hat noch keine Auswahl, zuerst „= Antwort || Answer“ für die vorhandenen Ausgänge`);
       if (zeile[0] === '<') {
         if (!aktuell) throw new Error('Fehlausgang ohne Antwort');
         const [text, w] = klammer(zeile.slice(1), '{', '}');
@@ -157,7 +170,8 @@ export function antwort() {
         const k = /^(\d+)?(?:=(\d+))?$/.exec(kopf[1]);
         if (!k) throw new Error(`Kopf „${kopf[1]}“`);
         const von = k[2] ?? erbt;
-        const erbe = von ? geschichte((ziel.vorbild[Number(von) - 1].outcomes as Obj[])[0].effects) : gemeinsam(ziel.vorbild);
+        // =0 erbt gar nichts, =N die Folgen der Antwort N, sonst das, was alle Ausgänge gemeinsam haben.
+        const erbe = von === '0' ? {} : von ? geschichte((ziel.vorbild[Number(von) - 1].outcomes as Obj[])[0].effects) : gemeinsam(ziel.vorbild);
         const effects = { ...erbe, ...e };
         (aktuell.outcomes ??= []).push({ ...(k[1] && k[1] !== '1' ? { chance: Number(k[1]) } : {}), text: reply, ...(Object.keys(effects).length ? { effects } : {}) });
         return;
