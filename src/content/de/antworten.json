@@ -6903,94 +6903,886 @@
     {"label":"{name} zur Seite nehmen und fragen: „Was willst du eigentlich?“","outcomes":[{"text":"„Einen Schlüssel“, sagt {name}. „Und dass er nur zu einer Tür passt.“ Ihr schaut euch an, lange. Dann übernimmst du erst mal das Kochen.","effects":{"setFlags":["weg_hof_leitung"],"stats":{"happiness":12},"bond":17,"vars":{"herz":1}}}]}
    ]
   },
-  {"id":"at_skikurs","choices":[{"label":"Rückwärts anfangen, dann schaut niemand auf die Kurven","outcomes":[{"chance":2,"text":"Es klappt besser als vorwärts. Der Lehrer erfindet eine dritte Gruppe. Du bist sie.","effects":{"stats":{"happiness":8,"fitness":2}}},{"text":"Du triffst die Hütte. Von hinten.","effects":{"stats":{"happiness":1,"health":-3}}}]}]},
-  {"id":"at_ball","choices":[{"label":"Als Ober verkleidet hineingehen","outcomes":[{"chance":2,"text":"Du servierst drei Stunden, bekommst Trinkgeld und tanzt um Mitternacht mit der Garderobiere.","effects":{"stats":{"happiness":10},"moneyLocal":90}},{"text":"Der Oberkellner stellt dich ein. Für den ganzen Fasching.","effects":{"stats":{"happiness":4,"health":-1},"moneyLocal":240}}]}]},
-  {"id":"at_huette","choices":[{"label":"Eine Runde für die ganze Hütte ausgeben","outcomes":[{"chance":2,"text":"Beim dritten Lied kennst du alle Strophen. Der Wirt schenkt dir seinen Hut.","effects":{"stats":{"happiness":10},"moneyLocal":-90}},{"text":"Gerade kommt ein Reisebus an. Zu Fuß.","effects":{"stats":{"happiness":4},"moneyLocal":-340}}]}]},
-  {"id":"at_titel","choices":[{"label":"Nach dem passenden Orden fragen","outcomes":[{"chance":2,"text":"„Den holen Sie bitte auf Zimmer zwölf.“ Dort liegt wirklich einer. Er steht dir.","effects":{"stats":{"happiness":9},"fame":1}},{"text":"Man bittet dich, eine Rede zu halten. Elf Leute setzen sich.","effects":{"stats":{"happiness":5,"smarts":1}}}]}]},
-  {"id":"ch_waschkueche","choices":[{"label":"Selbst einen dritten Waschtag erfinden","outcomes":[{"chance":2,"text":"„Pikettwaschtag“, schreibst du in den Plan. Seit Jahren stand dort nichts Schöneres. Alle sind erleichtert.","effects":{"stats":{"happiness":8,"smarts":1}}},{"text":"Eine außerordentliche Hausversammlung wird einberufen. Mit Protokoll und Mineralwasser.","effects":{"stats":{"happiness":-2}}}]}]},
-  {"id":"ch_abstimmung","choices":[{"label":"Eine eigene Initiative starten: kürzere Büchlein","outcomes":[{"chance":2,"text":"Die Unterschriften kommen in einer Woche zusammen. Das Büchlein dazu hat 112 Seiten.","effects":{"stats":{"happiness":9,"smarts":1},"fame":1}},{"text":"Abgelehnt, mit 51 Prozent. Es war trotzdem ein schönes Gefühl.","effects":{"stats":{"happiness":4}}}]}]},
-  {"id":"ch_schulreise","choices":[{"label":"Für alle ein Bergecho organisieren","outcomes":[{"chance":2,"text":"Du versteckst dich hinter dem Felsen und antwortest. Die Lehrerin hält es für ein Naturwunder.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Der Bauer antwortet auch. Er will seine Kühe schlafen lassen.","effects":{"stats":{"happiness":4}}}]}]},
-  {"id":"ch_ruhetag","choices":[{"label":"Das Regal lautlos mit Klebestreifen anbringen","outcomes":[{"chance":2,"text":"Es hält. Die Nachbarin von unten legt dir wortlos eine Schokolade vor die Tür.","effects":{"stats":{"happiness":8}}},{"text":"Es hält bis 2:14 Uhr.","effects":{"stats":{"happiness":-3},"moneyLocal":-60}}]}]},
-  {"id":"us_jury","choices":[{"label":"Beantragen, den Truthahn als Zeugen zu hören","outcomes":[{"chance":2,"text":"Er wird aufgepumpt und vereidigt. Der Angeklagte gesteht beim Anblick.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Er hat ein Loch. Die Aussage dauert vierzig Sekunden und klingt sehr traurig.","effects":{"stats":{"happiness":5}}}]}]},
-  {"id":"us_hoa","choices":[{"label":"Den Rasen durch Kunstrasen ersetzen und ihn gießen","outcomes":[{"chance":2,"text":"Exakt zweieinhalb Zoll, für immer. Du bekommst die Plakette „Rasen des Jahres“.","effects":{"stats":{"happiness":9},"moneyLocal":-600}},{"text":"Jemand misst nach. Kunstgras muss genehmigt werden, von dir, bei dir, in drei Kopien.","effects":{"stats":{"happiness":-4},"moneyLocal":-800}}]}]},
-  {"id":"us_prom","choices":[{"label":"Mit einem Pappaufsteller hingehen","outcomes":[{"chance":2,"text":"Er tanzt besser als viele andere und beschwert sich nie. Ihr werdet zum Ballpaar gewählt.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Jemand spannt ihn dir aus.","effects":{"stats":{"happiness":3}}}]}]},
-  {"id":"us_thanksgiving","choices":[{"label":"Eine Runde „Wofür seid ihr dankbar?“ mit Stoppuhr leiten","outcomes":[{"chance":2,"text":"Dreißig Sekunden pro Person. Onkel Walt ist dankbar für den Kartoffelbrei, und zum ersten Mal nur dafür.","effects":{"stats":{"happiness":9},"bondAll":3}},{"text":"Er beantragt eine Verlängerung. Sie dauert bis zum Kürbiskuchen.","effects":{"stats":{"happiness":-1}}}]}]},
-  {"id":"gb_results","choices":[{"label":"Dem Reporter ein Interview über Umschläge geben","outcomes":[{"chance":2,"text":"„Das Papier ist fest, die Hoffnung auch.“ Du stehst auf Seite eins, lange bevor du nachschaust. Es ist gut.","effects":{"stats":{"happiness":9},"fame":1,"grades":2}},{"text":"Er fragt nach dem Inhalt. Du hattest ihn vergessen. Es ist Mathe.","effects":{"stats":{"happiness":-1}}}]}]},
-  {"id":"gb_pubquiz","choices":[{"label":"Ein echtes Zebra anrufen","outcomes":[{"chance":2,"text":"Dein Cousin arbeitet im Zoo. Er zählt laut mit, das ganze Pub hört zu. Niemand kennt danach noch die Punktzahl.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Es ist ein Pferd. Es war immer ein Pferd.","effects":{"stats":{"happiness":4}}}]}]},
-  {"id":"gb_schlange","choices":[{"label":"Dich freundlich hinten anstellen, bis alle mitgehen","outcomes":[{"chance":2,"text":"Einer nach dem anderen geht mit. Vorne steht jetzt eine einzelne Person, ganz allein mit ihrer Schuld.","effects":{"stats":{"happiness":10}}},{"text":"Du stehst jetzt ganz hinten. Mehr ist nicht passiert.","effects":{"stats":{"happiness":-2}}}]}]},
-  {"id":"gb_kuchen","choices":[{"label":"Einen Kuchen in Form ihres Kuchens backen","outcomes":[{"chance":2,"text":"Eine Hommage in drei Schichten. Sie weint und gibt dir die Hälfte vom Pokal.","effects":{"stats":{"happiness":10}}},{"text":"Niemand kann sie unterscheiden. Sie gewinnt mit deinem.","effects":{"stats":{"happiness":1}}}]}]},
-  {"id":"fr_philo","choices":[{"label":"Vier Stunden lang immer neue Fragen stellen","outcomes":[{"chance":2,"text":"„Was ist glücklich? Was ist muss? Wer hat das Fenster geöffnet?“ Man zitiert dich im Ministerium.","effects":{"stats":{"happiness":9,"smarts":2},"grades":3}},{"text":"Der Korrektor antwortet ebenfalls mit einer Frage: „Wirklich?“","effects":{"stats":{"happiness":-2},"grades":-2}}]}]},
-  {"id":"fr_greve","choices":[{"label":"Selbst streiken, und zwar gegen den Urlaub","outcomes":[{"chance":2,"text":"Mit Klappstuhl und Trillerpfeife. Drei Nachbarn schließen sich an. Es ist sehr erholsam.","effects":{"stats":{"happiness":9},"moneyLocal":-15,"vars":{"wild":1}}},{"text":"Du verhandelst mit dir selbst. Nach neun Stunden gibst du nach.","effects":{"stats":{"happiness":4}}}]}]},
-  {"id":"fr_galette","choices":[{"label":"Behaupten, es sei nur dein Zahn","outcomes":[{"chance":2,"text":"Alle suchen weiter. Um Mitternacht findet Opa eine zweite Figur, von 1987.","effects":{"stats":{"happiness":8},"bondAll":2}},{"text":"Es IST dein Zahn.","effects":{"stats":{"happiness":-3,"health":-2}}}]}]},
-  {"id":"fr_aout","choices":[{"label":"Selbst den Klempner spielen, für die ganze Straße","outcomes":[{"chance":2,"text":"Du bist der einzige Mensch mit Zange zwischen Seine und September. Man zahlt dir alles.","effects":{"stats":{"happiness":8,"smarts":1},"moneyLocal":420}},{"text":"Aus einem tropfenden Hahn werden vier.","effects":{"stats":{"happiness":-3},"moneyLocal":-180}}]}]},
-  {"id":"it_condominio","choices":[{"label":"Punkt vier beantragen: Scheidung vom Haus","outcomes":[{"chance":2,"text":"Kurze Stille, dann Applaus. Danach geht das Dach in elf Minuten durch.","effects":{"stats":{"happiness":10}}},{"text":"Es wird abgestimmt. Du verlierst das Sorgerecht für den Keller.","effects":{"stats":{"happiness":2}}}]}]},
-  {"id":"it_pranzo","choices":[{"label":"Den Gürtel feierlich ablegen","outcomes":[{"chance":2,"text":"Drei Generationen stehen auf und tun es dir gleich. Nonna nickt. Es kommt der dritte Gang.","effects":{"stats":{"happiness":9,"health":-1},"bondAll":3}},{"text":"„Du bist dünn geworden“, sagt Nonna. Es gibt alles noch einmal.","effects":{"stats":{"happiness":4,"health":-2},"bondAll":2}}]}]},
-  {"id":"it_gita","choices":[{"label":"Die anderen als Reisegruppe ausgeben","outcomes":[{"chance":2,"text":"Mit einem hochgehaltenen Regenschirm führst du euch bis ins Hotel. Unterwegs kommen neun Japaner dazu.","effects":{"stats":{"happiness":11,"smarts":1},"vars":{"wild":1}}},{"text":"Ihr landet in einer echten Führung. Sie dauert drei Stunden. Es ist sehr interessant.","effects":{"stats":{"happiness":5,"smarts":2}}}]}]},
-  {"id":"it_ferragosto","choices":[{"label":"Zwischen den Autos Kaffee verkaufen","outcomes":[{"chance":2,"text":"Aus der Moka auf dem Campingkocher, acht Kilometer lang. Du warst nie am Meer und hattest nie einen besseren Tag.","effects":{"stats":{"happiness":10},"moneyLocal":210}},{"text":"Der Stau löst sich auf. Der Kocher ist noch an.","effects":{"stats":{"happiness":1},"moneyLocal":-60}}]}]},
-  {"id":"es_gordo","choices":[{"label":"Für alle eine Gewinnerrede vorbereiten","outcomes":[{"chance":2,"text":"Ihr gewinnt den Einsatz zurück, und die Rede ist so gut, dass sie trotzdem gehalten wird. Mit Tränen.","effects":{"stats":{"happiness":9},"jobPerformance":2}},{"text":"Die Nachbarfirma gewinnt. Sie leiht sich die Rede.","effects":{"stats":{"happiness":2},"moneyLocal":-20}}]}]},
-  {"id":"es_uvas","choices":[{"label":"Alle zwölf in den Mixer und auf einen Zug","outcomes":[{"chance":2,"text":"Um 0:00:01 bist du fertig und schaust den anderen beim Husten zu. Ein sehr entspanntes Jahr beginnt.","effects":{"stats":{"happiness":9}}},{"text":"Der Mixer ist lauter als die Glocken. Niemand weiß mehr, bei welcher Traube man ist.","effects":{"stats":{"happiness":3}}}]}]},
-  {"id":"es_reyes","choices":[{"label":"Selbst Bonbons zurückwerfen","outcomes":[{"chance":2,"text":"Ein König fängt eins, lacht und wirft dir seine Handschuhe zu. Du trägst sie bis Ostern.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Du triffst das Kamel. Es ist beleidigt, aber es behält das Bonbon.","effects":{"stats":{"happiness":5}}}]}]},
-  {"id":"es_pueblo","choices":[{"label":"Die Kapelle heimlich mit Kaffee versorgen","outcomes":[{"chance":2,"text":"Sie kann noch. Um elf Uhr vormittags kann sie immer noch. Das Dorf ernennt dich zur Legende.","effects":{"stats":{"happiness":11,"health":-2}}},{"text":"Sie spielt jetzt alles doppelt so schnell. Drei Paare fallen in den Brunnen.","effects":{"stats":{"happiness":6}}}]}]},
-  {"id":"nl_koningsdag","choices":[{"label":"Den Teppich selbst verkaufen und stehen bleiben","outcomes":[{"chance":2,"text":"Der Käufer bekommt dich dazu, bis 18 Uhr. Ihr trinkt Limonade und handelt gemeinsam weiter.","effects":{"stats":{"happiness":9},"moneyLocal":45,"vars":{"wild":1}}},{"text":"Es war der Teppich deiner Mutter. Sie kauft ihn zurück. Sie handelt gut.","effects":{"stats":{"happiness":2},"moneyLocal":-20}}]}]},
-  {"id":"nl_fiets","choices":[{"label":"Einen Zettel dranhängen: „Ich vermisse dich auch“","outcomes":[{"chance":2,"text":"Am nächsten Morgen steht es vor deiner Tür, geputzt, mit neuer Klingel.","effects":{"stats":{"happiness":11}}},{"text":"Jemand hat geantwortet: „Es geht ihm gut hier.“","effects":{"stats":{"happiness":2}}}]}]},
-  {"id":"nl_kring","choices":[{"label":"Gegen den Uhrzeigersinn gratulieren","outcomes":[{"chance":2,"text":"Chaos, Kichern, zwei Leute gratulieren sich selbst. Es ist der beste Geburtstag seit der Einführung des Stuhls.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Der Kreis dreht sich mit. Du kommst nie an.","effects":{"stats":{"happiness":2}}}]}]},
-  {"id":"nl_wandern","choices":[{"label":"Eine ganze Zitrone nehmen, ohne Bonbon","outcomes":[{"chance":2,"text":"Dein Gesicht wird zum Maskottchen der Gruppe. Am letzten Abend bekommst du eine Extra-Medaille.","effects":{"stats":{"happiness":9,"fitness":2}}},{"text":"Du singst jetzt einen halben Ton zu sauer.","effects":{"stats":{"happiness":3,"fitness":1}}}]}]},
-  {"id":"pl_wigilia","choices":[{"label":"Rufen: „Wir haben schon auf dich gewartet!“","outcomes":[{"chance":2,"text":"Es ist der Paketbote. Er hat Tränen in den Augen und bleibt bis zum neunten Gericht.","effects":{"stats":{"happiness":12},"bondAll":3,"vars":{"herz":1}}},{"text":"Es ist der Nachbar. Er hat auch auf dich gewartet. Mit einem Akkordeon.","effects":{"stats":{"happiness":6}}}]}]},
-  {"id":"pl_studniowka","choices":[{"label":"Den ersten Fehler absichtlich machen","outcomes":[{"chance":2,"text":"Vierzig Paare folgen dir einmal quer durch die Garderobe. Der Direktor nennt es „traditionell“.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Ihr findet nicht mehr zurück. Der Ball findet jetzt im Flur statt.","effects":{"stats":{"happiness":7}}}]}]},
-  {"id":"pl_pilze","choices":[{"label":"Eine falsche geheime Stelle ausplaudern","outcomes":[{"chance":2,"text":"Alle rennen hin. Du hast den Wald für dich und zwei Körbe voller Steinpilze.","effects":{"stats":{"happiness":10},"vars":{"fies":1}}},{"text":"Dort wächst wirklich alles voll. Tante Halina bedankt sich bis heute.","effects":{"stats":{"happiness":2},"bondAll":2}}]}]},
-  {"id":"pl_imieniny","choices":[{"label":"Den Kollegen eine Namenstags-Lotterie anbieten","outcomes":[{"chance":2,"text":"Wer deinen zweiten Vornamen errät, bringt den Kuchen mit. Um neun steht einer da.","effects":{"stats":{"happiness":9},"jobPerformance":3}},{"text":"Dreiundzwanzig Vorschläge, alle schlimm. Einer bleibt an dir hängen.","effects":{"stats":{"happiness":1},"jobPerformance":1}}]}]},
-  {"id":"tr_bayram","choices":[{"label":"Der Dame im dritten Stock selbst eine Geschichte erzählen","outcomes":[{"chance":2,"text":"Sie hört eine Stunde lang zu, vergisst ihren Tee und gibt dir doppelt. Du kommst jetzt öfter.","effects":{"stats":{"happiness":11},"moneyLocal":20,"vars":{"herz":1}}},{"text":"Sie kennt die Geschichte schon. Von deinem Vater. Sie ist viel besser.","effects":{"stats":{"happiness":6},"moneyLocal":10}}]}]},
-  {"id":"tr_dugun","choices":[{"label":"Selbst ans Mikrofon gehen","outcomes":[{"chance":2,"text":"„Von mir: alles Liebe, und ich spüle ab!“ 500 Gäste jubeln. Du spülst bis vier.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}},{"text":"Du kündigst aus Versehen die Goldkette der Tante an. Ihre eigene.","effects":{"stats":{"happiness":1}}}]}]},
-  {"id":"tr_cay","choices":[{"label":"Den zweiten Tee für den nächsten Kunden bestellen","outcomes":[{"chance":2,"text":"Nach einer Stunde sitzen elf Leute auf Hockern. Niemand hat eine Glühbirne. Es wird dunkel, und es ist schön.","effects":{"stats":{"happiness":11}}},{"text":"Der nächste Kunde ist sein Bruder. Er bringt den Fotoalbum-Karton mit.","effects":{"stats":{"happiness":5}}}]}]},
-  {"id":"tr_katze","choices":[{"label":"Ein Klingelschild für sie anbringen","outcomes":[{"chance":2,"text":"„Alle Namen, 2. Stock“. Sie bekommt Post, einen Stromvertrag und einen Sitz in der Hausverwaltung.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Sie zieht einen Stock höher. Dort ist die Miete günstiger.","effects":{"stats":{"happiness":4}}}]}]},
-  {"id":"ca_schneesturm","choices":[{"label":"Einen Tunnel zum Kaffeestand graben","outcomes":[{"chance":2,"text":"Bis Mittag hat er zwei Abzweigungen, eine Beleuchtung und ein Tempolimit.","effects":{"stats":{"happiness":10,"fitness":2},"vars":{"wild":1}}},{"text":"Du kommst in der Garage deines Nachbarn heraus. Er hat Kaffee.","effects":{"stats":{"happiness":7,"fitness":1}}}]}]},
-  {"id":"ca_elch","choices":[{"label":"Entschuldigung sagen","outcomes":[{"chance":2,"text":"Er nickt. Zwanzig Autos entschuldigen sich ebenfalls. Er geht, sichtlich versöhnt.","effects":{"stats":{"happiness":9}}},{"text":"Er bleibt aus Höflichkeit noch eine Stunde.","effects":{"stats":{"happiness":4}}}]}]},
-  {"id":"ca_hockey","choices":[{"label":"Ein zweites Sofa holen","outcomes":[{"chance":2,"text":"Dein Tor ist jetzt vollständig ausgefüllt. Ihr gewinnt 1:0 und sitzt danach sehr bequem.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Es bricht ein. Im Frühling taucht es wieder auf, mit einer Entenfamilie.","effects":{"stats":{"happiness":5}}}]}]},
-  {"id":"ca_cottage","choices":[{"label":"Einen Müll-Essensplan aushängen","outcomes":[{"chance":2,"text":"„Montag: Fisch.“ Der Bär kommt nur noch montags. Ihr habt eine sehr geregelte Beziehung.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Er hat Anmerkungen. Sie sind im Türrahmen.","effects":{"stats":{"happiness":1},"moneyLocal":-120}}]}]},
-  {"id":"mx_quince","choices":[{"label":"Den Walzer mit einem Cumbia-Finale umbauen","outcomes":[{"chance":2,"text":"Nach acht Takten Walzer kippt es, und selbst der Uropa ist auf der Tanzfläche. Die Cousine schreit vor Glück.","effects":{"stats":{"happiness":11},"bondAll":3}},{"text":"Nur du kippst. In die Torte. Die echte.","effects":{"stats":{"happiness":2}}}]}]},
-  {"id":"mx_muertos","choices":[{"label":"Einen Zettel hinlegen: „War köstlich. Oma“","outcomes":[{"chance":2,"text":"Deine Mutter liest ihn, lacht, weint und kocht das Doppelte. Der Zettel liegt jetzt jedes Jahr dort.","effects":{"stats":{"happiness":11},"bondAll":4,"vars":{"herz":1}}},{"text":"„Oma konnte Mole nicht leiden“, sagt dein Onkel. Alle schauen auf dein Hemd.","effects":{"stats":{"happiness":4}}}]}]},
-  {"id":"mx_tanda","choices":[{"label":"Aus der Nummer zehn ein Fest machen","outcomes":[{"chance":2,"text":"Du kündigst an, dass am Ende alle eingeladen sind. Niemand springt ab. Der Topf ist voll, der Abend lang.","effects":{"stats":{"happiness":11},"moneyLocal":350,"jobPerformance":2}},{"text":"Alle kommen. Auch die aus der Buchhaltung, die nie eingezahlt haben.","effects":{"stats":{"happiness":4},"moneyLocal":-120}}]}]},
-  {"id":"mx_sismo","choices":[{"label":"Die Straße mit Shampoo-Tipps unterhalten","outcomes":[{"chance":2,"text":"Die Nachbarin holt eine Flasche Wasser und spült. Du bist der sauberste Mensch auf dem Sammelplatz.","effects":{"stats":{"happiness":9}}},{"text":"Der Schaum läuft dir in die Augen. Du evakuierst in die falsche Richtung.","effects":{"stats":{"happiness":3}}}]}]},
-  {"id":"br_samba","choices":[{"label":"Die Flügel gegen einen Laubbläser tauschen","outcomes":[{"chance":2,"text":"Konfetti, zwei Kilometer weit. Die Jury erfindet eine Note für „Wetter“.","effects":{"stats":{"happiness":12},"fame":1,"vars":{"wild":1}}},{"text":"Du bläst der Königin den Kopfschmuck in die Loge des Gouverneurs.","effects":{"stats":{"happiness":5}}}]}]},
-  {"id":"br_junina","choices":[{"label":"Als Priester kritische Fragen stellen","outcomes":[{"chance":2,"text":"„Kennt ihr euch überhaupt? Ihr seid in der 2b!“ Der Schulhof liegt vor Lachen am Boden.","effects":{"stats":{"happiness":11,"smarts":1}}},{"text":"Der Bräutigam wird unsicher. Die Hochzeit wird vertagt, der Maiskuchen nicht.","effects":{"stats":{"happiness":7}}}]}]},
-  {"id":"br_amigo","choices":[{"label":"Ihn als Tier beschreiben","outcomes":[{"chance":2,"text":"„Ein Faultier mit Terminkalender.“ Alle rufen seinen Namen. Er am lautesten.","effects":{"stats":{"happiness":10},"jobPerformance":3}},{"text":"Alle rufen den Namen der Chefin über ihm. Sie steht hinten.","effects":{"stats":{"happiness":1},"jobPerformance":-3}}]}]},
-  {"id":"br_varzea","choices":[{"label":"Die Laterne zum Kapitän ernennen","outcomes":[{"chance":2,"text":"Sie steht hinten sicher, verteilt Licht und beschwert sich nie. Ihr gewinnt 4:1.","effects":{"stats":{"happiness":10,"fitness":2}}},{"text":"Sie bekommt die Rote Karte. Ab der 60. Minute spielt ihr im Dunkeln.","effects":{"stats":{"happiness":6,"fitness":1}}}]}]},
-  {"id":"ar_asado","choices":[{"label":"Dem Fleisch leise gut zureden","outcomes":[{"chance":2,"text":"Als er zurückkommt, ist es perfekt. „Was hast du gemacht?“ – „Zugehört.“ Er nickt lange.","effects":{"stats":{"happiness":11}}},{"text":"Er steht schon eine Weile hinter dir.","effects":{"stats":{"happiness":2}}}]}]},
-  {"id":"ar_precios","choices":[{"label":"Selbst einen Etikettierer in die Hand nehmen","outcomes":[{"chance":2,"text":"Du klebst rückwärts, er vorwärts. In der Mitte trefft ihr euch bei den Nudeln, zum Preis von März.","effects":{"stats":{"happiness":9},"moneyLocal":40,"vars":{"fies":1}}},{"text":"Man hält dich für das Personal. Du arbeitest drei Stunden und kennst jetzt alle Preise. Kurz.","effects":{"stats":{"happiness":3,"smarts":1}}}]}]},
-  {"id":"ar_egresados","choices":[{"label":"Das offizielle Reisetagebuch führen","outcomes":[{"chance":2,"text":"Zehn Tage, vierhundert Zitate, drei davon druckbar. In zwanzig Jahren wird es bei Klassentreffen vorgelesen.","effects":{"stats":{"happiness":11,"smarts":1},"moneyLocal":-300}},{"text":"Der letzte Eintrag lautet „Tag 3“.","effects":{"stats":{"happiness":7},"moneyLocal":-300}}]}]},
-  {"id":"ar_mate","choices":[{"label":"Mit „Bitte“ antworten, um es aufzuheben","outcomes":[{"chance":2,"text":"Alle lachen, und du bekommst den Mate direkt aus der Hand des Ältesten. Eine Ehre mit sehr viel Bitterkeit.","effects":{"stats":{"happiness":9}}},{"text":"Man hält es für ein Pfeifen. Der Hund kommt.","effects":{"stats":{"happiness":4}}}]}]},
-  {"id":"jp_letzterzug","choices":[{"label":"Den Bahnhofsvorsteher zum Kartenspielen überreden","outcomes":[{"chance":2,"text":"Er verliert viermal, höflich. Um 5:03 Uhr hält er dir persönlich die Tür auf.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Er gewinnt viermal, höflich. Du musst fegen.","effects":{"stats":{"happiness":4}}}]}]},
-  {"id":"jp_hanami","choices":[{"label":"Die Plane mit Klebeband zu einer Rennstrecke machen","outcomes":[{"chance":2,"text":"Um 18 Uhr fahren acht Abteilungen mit Bento-Deckeln um die Kirschbäume. Der Chef führt.","effects":{"stats":{"happiness":10},"jobPerformance":5}},{"text":"Das Parkamt fährt auch mit. Es gewinnt. Die Plane ist weg.","effects":{"stats":{"happiness":3},"jobPerformance":-1}}]}]},
-  {"id":"jp_sportfest","choices":[{"label":"Unten einen Witz erzählen","outcomes":[{"chance":2,"text":"Die Pyramide bebt, aber sie hält, weil jeder die Pointe hören will. Rekordzeit.","effects":{"stats":{"happiness":9,"fitness":1}}},{"text":"Die Pointe kommt zu früh. Vier Klassenkameraden auch.","effects":{"stats":{"happiness":4,"health":-3}}}]}]},
-  {"id":"jp_muell","choices":[{"label":"Dem Müllsack selbst einen Zettel mitgeben","outcomes":[{"chance":2,"text":"„Er gibt sich Mühe.“ Am nächsten Tag klebt ein Sternchen daran. Das erste seit elf Jahren in dieser Straße.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}},{"text":"Die Antwort ist laminiert und hat Fußnoten.","effects":{"stats":{"happiness":1,"smarts":1}}}]}]},
-  {"id":"kr_suneung","choices":[{"label":"Ihn auf dem Gepäckträger durch den Park fahren","outcomes":[{"chance":2,"text":"Rentner bilden ein Spalier und rufen Vokabeln. Er ist vier Minuten zu früh und sehr wach.","effects":{"stats":{"happiness":12,"fitness":1},"vars":{"herz":2}}},{"text":"Ihr nehmt eine Ente mit. Er schafft es trotzdem. Die Ente darf nicht rein.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]}]},
-  {"id":"kr_chuseok","choices":[{"label":"Einen Reiskuchen in Form deines Gehalts falten","outcomes":[{"chance":2,"text":"Niemand kann ihn deuten, alle loben ihn. {partner} lacht so sehr, dass die Tante mitlacht.","effects":{"stats":{"happiness":10},"bond":6}},{"text":"„Ach, so klein?“, sagt die Tante.","effects":{"stats":{"happiness":-1},"bond":2}}]}]},
-  {"id":"kr_hagwon","choices":[{"label":"Den Stand in Vokabeln umwandeln","outcomes":[{"chance":2,"text":"„Scharf, schärfer, Hilfe.“ Die Verkäuferin fragt dich ab. Du schreibst morgen eine Eins und schwitzt noch immer.","effects":{"stats":{"happiness":9},"grades":4}},{"text":"Du weißt jetzt sieben Wörter für „Durchfall“.","effects":{"stats":{"happiness":2,"health":-2},"grades":1}}]}]},
-  {"id":"kr_lieferung","choices":[{"label":"Die Bäume umnummerieren","outcomes":[{"chance":2,"text":"Mit Kreide, von links nach rechts. Du regelst den gesamten Hähnchenverkehr am Fluss und bekommst Keulen als Dank.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Jemand nummeriert von rechts. Um neun hat jeder das Hähnchen von jemand anderem.","effects":{"stats":{"happiness":6}}}]}]},
-  {"id":"cn_chunyun","choices":[{"label":"Im Speisewagen Teigtaschen falten","outcomes":[{"chance":2,"text":"Sechshundert Stück, dafür ein Sitzplatz am Fenster und eine neue Familie bis Wuhan.","effects":{"stats":{"happiness":11},"moneyLocal":20,"bondAll":2}},{"text":"Du verpasst deinen Halt. Die Köchin will dich nicht gehen lassen.","effects":{"stats":{"happiness":5},"bondAll":1}}]}]},
-  {"id":"cn_hongbao","choices":[{"label":"Tante Li Butter auf den Bildschirm schmieren","outcomes":[{"chance":2,"text":"Zum ersten Mal seit sechs Jahren gewinnt jemand anderes. Sie schaut dich lange an. Dann grinst sie.","effects":{"stats":{"happiness":10},"moneyLocal":35,"vars":{"fies":1}}},{"text":"Sie gewinnt mit der Nase.","effects":{"stats":{"happiness":5}}}]}]},
-  {"id":"cn_platz","choices":[{"label":"Ihnen heimlich ein Schlaflied auf die Box spielen","outcomes":[{"chance":2,"text":"40 Damen wiegen sich, gähnen und gehen um halb acht nach Hause. Am nächsten Tag wollen sie es wieder.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Sie tanzen dazu. Es ist jetzt der Hit des Sommers. Unter deinem Fenster.","effects":{"stats":{"happiness":1}}}]}]},
-  {"id":"cn_schultor","choices":[{"label":"Omas Suppe gegen Hausaufgabenhilfe tauschen","outcomes":[{"chance":2,"text":"Der Klassenbeste nimmt zwei Schalen. Oma nickt: „So funktioniert die Welt, Kind.“","effects":{"stats":{"happiness":9},"grades":4,"bondAll":2}},{"text":"Oma hört zu. Die Hausaufgaben machst du jetzt selbst, unter Aufsicht, mit Suppe.","effects":{"stats":{"happiness":4},"grades":2,"bondAll":2}}]}]},
-  {"id":"in_hochzeit","choices":[{"label":"Dem Pferd den Bräutigam vorstellen","outcomes":[{"chance":2,"text":"Sie schweigen, sie schauen, sie verstehen sich. Er reitet ein, als hätte es den Regen bestellt.","effects":{"stats":{"happiness":11}}},{"text":"Das Pferd entscheidet sich für den Trauzeugen.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]}]},
-  {"id":"in_cricket","choices":[{"label":"Frau Rao ins Team holen","outcomes":[{"chance":2,"text":"Sie war Landesmeisterin, 1974. Ab jetzt schlägt sie, und ihr klingelt bei anderen Leuten.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Sie wirft. Ihr seid nach vier Bällen alle raus.","effects":{"stats":{"happiness":8,"fitness":1}}}]}]},
-  {"id":"in_tante","choices":[{"label":"Den Tanten selbst Fotos zeigen: von Snacks","outcomes":[{"chance":2,"text":"„Dieser hier ist treu, knusprig und immer da.“ Die strengste Tante lacht, bis ihr die Brille rutscht.","effects":{"stats":{"happiness":11},"bondAll":3}},{"text":"Sie kennt die Familie des Samosas. Gute Familie. Sie ruft dort an.","effects":{"stats":{"happiness":6}}}]}]},
-  {"id":"in_diwali","choices":[{"label":"Den Rollerfahrer mitmalen lassen","outcomes":[{"chance":2,"text":"Er malt ein Hinterrad, das euch allen die Sprache verschlägt. Seine Pizza wird kalt, das Muster ist perfekt.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}},{"text":"Er malt gern. Und viel. Auch die Tür. Auch dich.","effects":{"stats":{"happiness":6}}}]}]},
-  {"id":"ae_iftar","choices":[{"label":"Beim Abwasch zum Küchenchef aufsteigen","outcomes":[{"chance":2,"text":"Vierzig Teller, sechs Tanten, eine Rangordnung. Am Ende darfst du den großen Topf anfassen.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}},{"text":"„Gäste spülen nicht.“ Du wirst sanft, aber endgültig zurück ans Dessert gesetzt.","effects":{"stats":{"happiness":8}}}]}]},
-  {"id":"ae_sandsturm","choices":[{"label":"Den Sand als Einrichtung akzeptieren","outcomes":[{"chance":2,"text":"Du stellst eine Liege ins Schlafzimmer und einen Schirm daneben. Der beste Urlaub des Jahres.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"In der Kaffeemaschine lebt jetzt auch eine Düne.","effects":{"stats":{"happiness":1},"moneyLocal":-90}}]}]},
-  {"id":"ae_wueste","choices":[{"label":"Eine Sandburg über das Auto bauen","outcomes":[{"chance":2,"text":"Mit Türmen und Tiefgarage. Eine Reisegruppe bezahlt Eintritt und zieht euch danach heraus.","effects":{"stats":{"happiness":11},"moneyLocal":80,"vars":{"wild":1}}},{"text":"Ihr findet das Auto nicht mehr. Das Kamel auch nicht.","effects":{"stats":{"happiness":3},"moneyLocal":-200}}]}]},
-  {"id":"ae_nationen","choices":[{"label":"Ein Gericht aus allen 19 Ländern gleichzeitig kochen","outcomes":[{"chance":2,"text":"Es ist grün, es dampft, und es ist unglaublich gut. Niemand kann es je wiederholen.","effects":{"stats":{"happiness":11,"smarts":1},"vars":{"wild":1}}},{"text":"Die Mensa bittet um das Rezept, für den Rohrreiniger.","effects":{"stats":{"happiness":5}}}]}]},
-  {"id":"za_loadshedding","choices":[{"label":"Die Dunkelheit als Teil der Präsentation verkaufen","outcomes":[{"chance":2,"text":"„Und genau so sieht es ohne uns aus.“ Klick. Der Kunde unterschreibt im Dunkeln.","effects":{"stats":{"happiness":10},"jobPerformance":6}},{"text":"Der Strom bleibt da. Du sitzt mit Taschenlampe im hellen Zimmer.","effects":{"stats":{"happiness":2},"jobPerformance":-1}}]}]},
-  {"id":"za_braai","choices":[{"label":"Eine eigene, winzige Kohle danebenlegen","outcomes":[{"chance":2,"text":"Eine Kohle, eine Wurst. Alle schauen zu. Sie ist zuerst fertig, und niemand sagt ein Wort.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Es ist jetzt ein Wettbewerb. Er dauert bis Mitternacht, und ihr habt beide verbrannte Finger.","effects":{"stats":{"happiness":5,"health":-1}}}]}]},
-  {"id":"za_pavian","choices":[{"label":"Auf dem Beifahrersitz Platz nehmen","outcomes":[{"chance":2,"text":"Ihr esst schweigend, jeder eine Hälfte, mit Blick aufs Meer. Dann steigt er aus und schließt leise die Tür.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Er stellt den Sitz ein. Er will länger bleiben.","effects":{"stats":{"happiness":3},"moneyLocal":-60}}]}]},
-  {"id":"za_matric","choices":[{"label":"In einer Schubkarre, sehr elegant","outcomes":[{"chance":2,"text":"Mit Samtkissen und Chauffeur. Die Nachbarn stehen auf ihren Stühlen.","effects":{"stats":{"happiness":12,"looks":1},"vars":{"wild":1}}},{"text":"Bergab überholt sie das Cabrio.","effects":{"stats":{"happiness":7,"health":-1}}}]}]},
-  {"id":"ng_hochzeit","choices":[{"label":"Selbst zur Nadel greifen","outcomes":[{"chance":2,"text":"Drei Ärmel, ein Kragen, sehr viel Mut. Die Schneiderin der Braut fragt nach deinem Namen.","effects":{"stats":{"happiness":11,"looks":1}}},{"text":"Du hast dich ans Sofa genäht. Es kommt mit.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]}]},
-  {"id":"ng_generator","choices":[{"label":"Abstimmen, wie es ausgegangen ist","outcomes":[{"chance":2,"text":"2:1, mit großer Mehrheit. Ihr feiert bis zwei. Es stimmt sogar.","effects":{"stats":{"happiness":11}}},{"text":"Es kommt zur Stichwahl. Der Vermieter fordert eine Neuauszählung.","effects":{"stats":{"happiness":6}}}]}]},
-  {"id":"ng_stau","choices":[{"label":"Zwischen den Autos ein Radioquiz veranstalten","outcomes":[{"chance":2,"text":"Alle stellen denselben Sender ein und hupen die Antworten. Der Stau löst sich auf, keiner fährt los.","effects":{"stats":{"happiness":11},"moneyLocal":30,"vars":{"wild":1}}},{"text":"Der Welpe gewinnt. Du musst ihn jetzt loben, vier Stunden lang.","effects":{"stats":{"happiness":7}}}]}]},
-  {"id":"ng_sporttag","choices":[{"label":"Den Staffelstab gegen eine Trommel tauschen","outcomes":[{"chance":2,"text":"Im Takt läuft dein ganzes Haus schneller. Ihr gewinnt um eine Trommelstocklänge.","effects":{"stats":{"happiness":11,"fitness":2}}},{"text":"Alle Häuser laufen schneller. Ihr werdet Vierte, aber mit Rhythmus.","effects":{"stats":{"happiness":6,"fitness":2}}}]}]},
-  {"id":"au_elster","choices":[{"label":"Mit angeklebtem Schnurrbart vorbeifahren","outcomes":[{"chance":2,"text":"Sie sitzt da, legt den Kopf schief und lässt dich durch. Den Schnurrbart hältst du jetzt jeden Frühling bereit.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Sie greift jetzt auch alle Männer mit Schnurrbart an.","effects":{"stats":{"happiness":4,"health":-1}}}]}]},
-  {"id":"au_weihnachten","choices":[{"label":"Den Weihnachtsmann eincremen","outcomes":[{"chance":2,"text":"Er bedankt sich mit der Nummer eins auf der Geschenkeliste und einer Runde auf dem Rettungsboot.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}},{"text":"Ihr bekommt den Bart nicht mehr ab. Er war nicht echt, jetzt schon.","effects":{"stats":{"happiness":7}}}]}]},
-  {"id":"au_spinne","choices":[{"label":"Ihr die Navigation überlassen","outcomes":[{"chance":2,"text":"Sie zeigt mit einem Bein nach links. Du umfährst einen Stau und kommst zehn Minuten früher an.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Sie zeigt mit allen acht Beinen. Du fährst rechts ran und gehst ein Stück.","effects":{"stats":{"happiness":2}}}]}]},
-  {"id":"au_wahlwurst","choices":[{"label":"Die Wurst zur Wahl aufstellen","outcomes":[{"chance":2,"text":"Sie bekommt elf Prozent und das Direktmandat in den Herzen. Die Kandidaten beißen sich auf die Lippen.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Die Zwiebeln stellen einen Gegenkandidaten auf.","effects":{"stats":{"happiness":6}}}]}]},
+  {
+   "id": "at_skikurs",
+   "choices": [
+    {"label":"Rückwärts anfangen, dann schaut niemand auf die Kurven","outcomes":[{"chance":2,"text":"Es klappt besser als vorwärts. Der Lehrer erfindet eine dritte Gruppe. Du bist sie.","effects":{"stats":{"happiness":8,"fitness":2}}},{"text":"Du triffst die Hütte. Von hinten.","effects":{"stats":{"happiness":1,"health":-3}}}]},
+    {"label":"Fragen, wo die Gruppe „Mitte“ ist","outcomes":[{"chance":2,"text":"„Gibt’s net“, sagt der Lehrer. Zwölf Kinder stellen sich trotzdem zu dir. Ab jetzt gibt es sie.","effects":{"stats":{"happiness":9,"fitness":1}}},{"text":"„Die Mitte ist der Zaun.“ Du triffst ihn um zehn.","effects":{"stats":{"happiness":4,"health":-1,"fitness":1}}}]},
+    {"label":"Dem Zauberteppich treu bleiben","conditions":{"wesen":["gluecklich","charmant"]},"outcomes":[{"text":"41 Fahrten. Am Abend kennt der Liftwart deinen Namen, deine Jause und deine Zukunftspläne.","effects":{"stats":{"happiness":9,"fitness":1}}}]},
+    {"label":"Dem Kind helfen, das weint","outcomes":[{"text":"Erst weint ihr beide, dann fahrt ihr beide. Am Freitag wirst du überholt. Du warst nie so stolz.","effects":{"stats":{"happiness":10,"fitness":1},"vars":{"herz":2}}}]},
+    {"label":"Einen Schneemann als Skilehrer bauen","outcomes":[{"chance":2,"text":"Er hat eine bessere Haltung als alle anderen. Der Lehrer setzt ihm seine Mütze auf.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Er fährt los. Niemand kann sagen, wieso.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "at_ball",
+   "choices": [
+    {"label":"Als Ober verkleidet hineingehen","outcomes":[{"chance":2,"text":"Du servierst drei Stunden, bekommst Trinkgeld und tanzt um Mitternacht mit der Garderobiere.","effects":{"stats":{"happiness":10},"moneyLocal":90}},{"text":"Der Oberkellner stellt dich ein. Für den ganzen Fasching.","effects":{"stats":{"happiness":4,"health":-1},"moneyLocal":240}}]},
+    {"label":"Den Linkswalzer einfach rechtsherum tanzen","outcomes":[{"chance":2,"text":"Ihr stoßt mit elf Paaren zusammen. Jedes Mal „Küss die Hand“. Danach kennst du halb Wien.","effects":{"stats":{"happiness":10},"moneyLocal":-120,"fame":1}},{"text":"Ein Hofrat fällt in die Blumen. Er nennt es „den schönsten Moment seit 1971“.","effects":{"stats":{"happiness":8},"moneyLocal":-120,"vars":{"wild":1}}}]},
+    {"label":"Um Mitternacht im Foyer Gulasch essen","outcomes":[{"text":"Geliehen angezogen, barfuß, neben einer Opernsängerin, auch barfuß. DAS ist der eigentliche Ball.","effects":{"stats":{"happiness":12},"moneyLocal":-140}}]},
+    {"label":"Dich als Adel ausgeben: „von und zu Simmering“","conditions":{"wesen":["gerissen","charmant","dramatisch"]},"outcomes":[{"chance":2,"text":"Man reicht dich von Loge zu Loge. Um drei hast du zwei Einladungen zur Jagd und eine zum Zahnarzt.","effects":{"stats":{"happiness":11},"fame":2,"moneyLocal":-90}},{"text":"Neben dir steht der echte Graf Simmering. Er kommt aus Favoriten.","effects":{"stats":{"happiness":6},"moneyLocal":-90}}]},
+    {"label":"Die zweite Karte der alten Nachbarin schenken","outcomes":[{"text":"Sie war 1962 zuletzt dort. Sie führt. Du weinst beim Donauwalzer, sie nicht.","effects":{"stats":{"happiness":13},"moneyLocal":-60,"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "at_huette",
+   "choices": [
+    {"label":"Eine Runde für die ganze Hütte ausgeben","outcomes":[{"chance":2,"text":"Beim dritten Lied kennst du alle Strophen. Der Wirt schenkt dir seinen Hut.","effects":{"stats":{"happiness":10},"moneyLocal":-90}},{"text":"Gerade kommt ein Reisebus an. Zu Fuß.","effects":{"stats":{"happiness":4},"moneyLocal":-340}}]},
+    {"label":"„Griaß di“ üben, bis der Wirt nickt","outcomes":[{"chance":2,"text":"Beim elften Mal nickt er. Du bekommst den Platz in der Sonne. Auf Lebenszeit.","effects":{"stats":{"happiness":10}}},{"text":"Beim elften Mal antwortet eine Kuh.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Den Kaiserschmarrn für vier allein essen","conditions":{"wesen":["geniesserisch","waghalsig"]},"outcomes":[{"text":"Der Wirt stoppt die Zeit. Dein Foto hängt jetzt zwischen zwei Hirschen.","effects":{"stats":{"happiness":11,"health":-1},"moneyLocal":-32}}]},
+    {"label":"Im Gipfelbuch die Einträge der anderen lesen","outcomes":[{"text":"„12. August 1994. Sie hat Ja gesagt.“ Drei Seiten weiter: „Wir sind jetzt zu viert.“ Du bleibst, bis es dunkel ist.","effects":{"stats":{"happiness":9,"fitness":1},"vars":{"herz":1}}}]},
+    {"label":"Die Schuhe gegen die Holzpantoffeln vom Wirt tauschen","outcomes":[{"chance":2,"text":"Du gehst damit bis ins Tal. Die Knie bedanken sich. Er winkt in deinen Schuhen.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}},{"text":"Du gehst damit zehn Meter. Den Rest fährst du mit der Materialseilbahn.","effects":{"stats":{"happiness":9},"moneyLocal":-15}}]}
+   ]
+  },
+  {
+   "id": "at_titel",
+   "choices": [
+    {"label":"Nach dem passenden Orden fragen","outcomes":[{"chance":2,"text":"„Den holen Sie bitte auf Zimmer zwölf.“ Dort liegt wirklich einer. Er steht dir.","effects":{"stats":{"happiness":9},"fame":1}},{"text":"Man bittet dich, eine Rede zu halten. Elf Leute setzen sich.","effects":{"stats":{"happiness":5,"smarts":1}}}]},
+    {"label":"„Bitte, wir sind doch unter uns.“","conditions":{"wesen":["charmant","gerissen","wild"]},"outcomes":[{"chance":2,"text":"Der ganze Gang verbeugt sich ein bisschen. Dein Antrag ist in vier Minuten durch.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Hinter dir räuspert sich jemand, der den Titel wirklich hat. Ihr duzt euch jetzt.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Den Titel an die letzte Person in der Schlange weitergeben","outcomes":[{"text":"Eine alte Frau mit Einkaufsnetz. „Frau Professor“, sagst du. Sie richtet sich auf. Elf Leute lassen sie vor.","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]},
+    {"label":"Fragen, wo man so einen beantragt","outcomes":[{"text":"Zimmer 214, dienstags, in zweifacher Ausfertigung. Nach acht Monaten kommt eine Urkunde. Sie ist auf deinen Briefträger ausgestellt.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Ihn ab morgen auch in der Arbeit verwenden","outcomes":[{"chance":2,"text":"Nach zwei Wochen steht er auf deiner Tür. Nach drei Wochen auf dem Gehaltszettel.","effects":{"salaryPercent":2,"stats":{"happiness":8}}},{"text":"Jetzt geben sich alle welche. Nur der Portier hat wirklich einen.","effects":{"stats":{"happiness":7},"jobPerformance":-1}}]}
+   ]
+  },
+  {
+   "id": "ch_waschkueche",
+   "choices": [
+    {"label":"Selbst einen dritten Waschtag erfinden","outcomes":[{"chance":2,"text":"„Pikettwaschtag“, schreibst du in den Plan. Seit Jahren stand dort nichts Schöneres. Alle sind erleichtert.","effects":{"stats":{"happiness":8,"smarts":1}}},{"text":"Eine außerordentliche Hausversammlung wird einberufen. Mit Protokoll und Mineralwasser.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Danebensitzen, Kaffee trinken und schauen, wer kommt","outcomes":[{"chance":2,"text":"Herr Bünzli, mit hochrotem Kopf. Er dachte, es sei Mittwoch. Seitdem bringt er dir jeden Dienstag Gipfeli.","effects":{"stats":{"happiness":9,"health":1}}},{"text":"Niemand kommt. Drei Tage lang. Der Kaffee ist da unten erstaunlich gut.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Einen Plan für den Plan erstellen","conditions":{"wesen":["pedantisch","schlau"]},"outcomes":[{"text":"Farbig, laminiert, mit Legende. Die Verwaltung führt ihn in vierzig Häusern ein.","effects":{"stats":{"happiness":8,"smarts":1},"moneyLocal":200}}]},
+    {"label":"Die fremde Wäsche heimlich trocknen und bügeln","outcomes":[{"text":"Am nächsten Tag hängt dort: „Wer war das? Danke.“ Das ganze Haus bügelt plötzlich füreinander.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Einfach um drei Uhr nachts waschen","outcomes":[{"chance":2,"text":"Unten sitzen schon vier Leute. Es gibt Rösti. Das ist ein Klub.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Die Maschine schleudert. Das ganze Haus steht im Bademantel im Treppenhaus und nickt enttäuscht.","effects":{"stats":{"happiness":-2},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "ch_abstimmung",
+   "choices": [
+    {"label":"Eine eigene Initiative starten: kürzere Büchlein","outcomes":[{"chance":2,"text":"Die Unterschriften kommen in einer Woche zusammen. Das Büchlein dazu hat 112 Seiten.","effects":{"stats":{"happiness":9,"smarts":1},"fame":1}},{"text":"Abgelehnt, mit 51 Prozent. Es war trotzdem ein schönes Gefühl.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Bei „Rot“ und bei „Gelb“ Ja ankreuzen","outcomes":[{"chance":2,"text":"Tausende tun dasselbe. Die Häuschen sind jetzt orange. Alle sind gleich unzufrieden. Das ist Demokratie.","effects":{"stats":{"happiness":9}}},{"text":"Ungültig. Mit Brief. Mit Merkblatt zum Brief.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Alle 96 Seiten im Wirtshaus vorlesen","conditions":{"wesen":["charmant","pedantisch","dramatisch"]},"outcomes":[{"text":"Um elf weint jemand bei der Vorlage zum Abwasser. Beteiligung im Dorf: 97 Prozent.","effects":{"stats":{"happiness":10},"fame":1}}]},
+    {"label":"Ein Bushäuschen als Muster selbst streichen","outcomes":[{"text":"Himmelblau, mit Wolken. Niemand hat das beschlossen. Niemand will es je wieder ändern.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Die Nachbarin fragen und genau umgekehrt stimmen","outcomes":[{"chance":2,"text":"Sie macht dasselbe mit dir. Eure Stimmen heben sich seit Jahren auf. Danach gibt es immer Kuchen.","effects":{"stats":{"happiness":8}}},{"text":"Ausnahmsweise hat sie recht. Es ärgert dich den ganzen Sonntag.","effects":{"stats":{"happiness":2,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "ch_schulreise",
+   "choices": [
+    {"label":"Für alle ein Bergecho organisieren","outcomes":[{"chance":2,"text":"Du versteckst dich hinter dem Felsen und antwortest. Die Lehrerin hält es für ein Naturwunder.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Der Bauer antwortet auch. Er will seine Kühe schlafen lassen.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Die Cervelat kreuzweise einschneiden, wie ein Profi","outcomes":[{"chance":2,"text":"Sie öffnet sich wie eine Blume. Der Lehrer macht ein Foto. Alle wollen jetzt, dass du ihre auch machst.","effects":{"stats":{"happiness":10}}},{"text":"Sie fällt ins Feuer. Dreizehn Kinder halten eine Schweigeminute.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Einen Stein für zu Hause suchen","outcomes":[{"text":"Er sieht aus wie ein Dachs. Er wiegt vier Kilo. Du trägst ihn den ganzen Weg.","effects":{"stats":{"happiness":9,"fitness":2}}}]},
+    {"label":"Dem Kind ohne Wurst die Hälfte von deiner geben","outcomes":[{"text":"„Meine liegt noch im Bus.“ Ihr kaut schweigend und schaut auf den See. Das war der beste Teil.","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]},
+    {"label":"Mit den Kühen reden, die auf dem Weg stehen","conditions":{"wesen":["charmant","waghalsig","chaotisch"]},"outcomes":[{"chance":2,"text":"Eine tritt zur Seite, dann alle. Der Lehrer fragt, was du gesagt hast. „Bitte“, sagst du.","effects":{"stats":{"happiness":10}}},{"text":"Sie kommen mit. Bis zum Gipfel. Auf dem Klassenfoto sind jetzt 31.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "ch_ruhetag",
+   "choices": [
+    {"label":"Das Regal lautlos mit Klebestreifen anbringen","outcomes":[{"chance":2,"text":"Es hält. Die Nachbarin von unten legt dir wortlos eine Schokolade vor die Tür.","effects":{"stats":{"happiness":8}}},{"text":"Es hält bis 2:14 Uhr.","effects":{"stats":{"happiness":-3},"moneyLocal":-60}}]},
+    {"label":"Einen Nagel mit dem Schuh hineindrücken, ganz leise","outcomes":[{"chance":2,"text":"Es dauert drei Stunden. Es hält. Das Regal ist schief, aber legal.","effects":{"stats":{"happiness":7}}},{"text":"Die Wand ist aus Beton. Der Schuh nicht.","effects":{"stats":{"happiness":1},"moneyLocal":-60}}]},
+    {"label":"Das Bohren als Kunst ankündigen","conditions":{"wesen":["gerissen","dramatisch","charmant"]},"outcomes":[{"text":"„Loch. Vier Sekunden.“ Elf Nachbarn applaudieren. Jemand fragt nach der Tournee.","effects":{"stats":{"happiness":11},"fame":1,"vars":{"wild":1}}}]},
+    {"label":"Vorher im Treppenhaus Kuchen verteilen","outcomes":[{"text":"Dann bohrst du. Niemand hat etwas gehört. Frau Aebi hat im richtigen Moment sehr laut gehustet.","effects":{"stats":{"happiness":10},"moneyLocal":-12,"vars":{"herz":1}}}]},
+    {"label":"Genau beim Glockenläuten bohren","outcomes":[{"chance":2,"text":"Vier Sekunden, vier Schläge. Du fühlst dich wie nach dem perfekten Coup.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Die Glocken hören auf. Du nicht.","effects":{"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "us_jury",
+   "choices": [
+    {"label":"Beantragen, den Truthahn als Zeugen zu hören","outcomes":[{"chance":2,"text":"Er wird aufgepumpt und vereidigt. Der Angeklagte gesteht beim Anblick.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Er hat ein Loch. Die Aussage dauert vierzig Sekunden und klingt sehr traurig.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Den Truthahn im Saal aufblasen lassen","outcomes":[{"chance":2,"text":"Er füllt den ganzen Raum. Der Angeklagte gesteht, nur um wieder Luft zu bekommen.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Er platzt. Die Verhandlung wird wegen Trauer vertagt.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Als einzige Person „nicht schuldig“ sagen","conditions":{"wesen":["herz","hitzig","schlau"]},"outcomes":[{"text":"„Reden wir darüber“, sagst du. Nach neun Stunden sind sich alle zwölf einig. Der Truthahn war nur geliehen.","effects":{"stats":{"happiness":12,"smarts":1},"vars":{"herz":1}}}]},
+    {"label":"Das Taggeld einrahmen","outcomes":[{"text":"{€15}. Das Parken hat {€80} gekostet. Es hängt jetzt im Flur, neben der Verfassung.","effects":{"moneyLocal":-65,"stats":{"happiness":6}}}]},
+    {"label":"Den Richter fragen, ob er so etwas auch mal gestohlen hat","outcomes":[{"chance":2,"text":"Lange Pause. „1979. Einen Gartenzwerg.“ Das Urteil fällt sehr milde aus.","effects":{"stats":{"happiness":10}}},{"text":"„Ruhe im Saal!“ Aber der Hammer zittert dabei.","effects":{"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "us_hoa",
+   "choices": [
+    {"label":"Den Rasen durch Kunstrasen ersetzen und ihn gießen","outcomes":[{"chance":2,"text":"Exakt zweieinhalb Zoll, für immer. Du bekommst die Plakette „Rasen des Jahres“.","effects":{"stats":{"happiness":9},"moneyLocal":-600}},{"text":"Jemand misst nach. Kunstgras muss genehmigt werden, von dir, bei dir, in drei Kopien.","effects":{"stats":{"happiness":-4},"moneyLocal":-800}}]},
+    {"label":"Den Rasen mit dem Lineal mähen","conditions":{"wesen":["pedantisch","fies"]},"outcomes":[{"chance":2,"text":"Jeder Halm hat jetzt dieselbe Höhe und ein Datum. Du wirst zu Vorträgen eingeladen.","effects":{"stats":{"happiness":8},"moneyLocal":150}},{"text":"Der Nachbar kauft ein genaueres Lineal.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Den Briefkasten als Vorsitzende verkleiden","outcomes":[{"text":"Mit Perlenkette. Alle grüßen ihn. Bei der nächsten Wahl bekommt er zwei Stimmen.","effects":{"stats":{"happiness":12},"vars":{"fies":1,"wild":1}}}]},
+    {"label":"Alle Briefe einsammeln, die die Straße je bekommen hat","outcomes":[{"text":"340 Stück. Ihr lest sie beim Grillen vor. Bei „Ihre Wolke stört“ kann niemand mehr. Der Vorstand tritt zurück.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Mit einem Brief antworten, der einen halben Zoll zu hoch ist","outcomes":[{"chance":2,"text":"Er passt nicht in ihren Briefkasten. Sie müssen sich selbst abmahnen.","effects":{"stats":{"happiness":12,"smarts":1}}},{"text":"Sie kaufen einen neuen Briefkasten. Auf deine Kosten.","effects":{"stats":{"happiness":2},"moneyLocal":-90}}]}
+   ]
+  },
+  {
+   "id": "us_prom",
+   "choices": [
+    {"label":"Mit einem Pappaufsteller hingehen","outcomes":[{"chance":2,"text":"Er tanzt besser als viele andere und beschwert sich nie. Ihr werdet zum Ballpaar gewählt.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Jemand spannt ihn dir aus.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Jemanden fragen, den sonst niemand gefragt hat","outcomes":[{"text":"Ein Zettel, kein Ballon. „Wirklich?“ Ihr tanzt so schlecht, dass die Band langsamer spielt.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Auf einem Traktor vorfahren","conditions":{"wesen":["wild","waghalsig","charmant"]},"outcomes":[{"chance":2,"text":"Elf Limousinen stehen dahinter im Stau. Ihr seid der Höhepunkt des Abends, noch vor der Tür.","effects":{"stats":{"happiness":13},"fame":1,"vars":{"wild":1}}},{"text":"Er springt nicht wieder an. Ihr tanzt auf dem Parkplatz, bis alle herauskommen.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Nur wegen des Schokobrunnens hingehen","outcomes":[{"text":"Du stehst drei Stunden daneben. Die halbe Stufe kommt vorbei und erzählt dir alles. ALLES.","effects":{"stats":{"happiness":10,"smarts":1}}}]},
+    {"label":"Den Hausmeister zum Ballkönig wählen lassen","outcomes":[{"chance":2,"text":"412 Stimmen. Er hält eine Rede über Kaugummi. Alle weinen.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}},{"text":"Er lehnt ab, er muss gleich noch wischen. Vierzig Leute helfen ihm.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "us_thanksgiving",
+   "choices": [
+    {"label":"Eine Runde „Wofür seid ihr dankbar?“ mit Stoppuhr leiten","outcomes":[{"chance":2,"text":"Dreißig Sekunden pro Person. Onkel Walt ist dankbar für den Kartoffelbrei, und zum ersten Mal nur dafür.","effects":{"stats":{"happiness":9},"bondAll":3}},{"text":"Er beantragt eine Verlängerung. Sie dauert bis zum Kürbiskuchen.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Onkel Walt aus Versehen im Bad einschließen","conditions":{"wesen":["fies","wild","chaotisch"]},"outcomes":[{"chance":2,"text":"Er redet weiter. Durch die Tür klingt es sogar ganz vernünftig.","effects":{"stats":{"happiness":10},"vars":{"fies":1}}},{"text":"Tante Carol lässt ihn heraus und schließt sich dann selbst ein.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Für jedes politische Wort eine Süßkartoffel verlangen","outcomes":[{"text":"Um sechs sitzt Onkel Walt hinter einem Berg aus Süßkartoffeln. Er schweigt. Er kaut. Frieden.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Den Nachbarn holen, der heute allein ist","outcomes":[{"text":"Er wollte sich eine Dose aufwärmen. Er kann Onkel Walt sogar unter dem Tisch treten. Er darf wiederkommen.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Den Truthahn verstecken und eine Schatzsuche ausrufen","outcomes":[{"chance":2,"text":"22 Leute rennen durch den Garten. Niemand denkt an Politik. Der Hund findet ihn zuerst.","effects":{"stats":{"happiness":12},"moneyLocal":-30,"vars":{"wild":1}}},{"text":"Du hast vergessen, wo. Er taucht im März wieder auf.","effects":{"stats":{"happiness":3},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "gb_results",
+   "choices": [
+    {"label":"Dem Reporter ein Interview über Umschläge geben","outcomes":[{"chance":2,"text":"„Das Papier ist fest, die Hoffnung auch.“ Du stehst auf Seite eins, lange bevor du nachschaust. Es ist gut.","effects":{"stats":{"happiness":9},"fame":1,"grades":2}},{"text":"Er fragt nach dem Inhalt. Du hattest ihn vergessen. Es ist Mathe.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Umschläge tauschen und füreinander öffnen","outcomes":[{"chance":2,"text":"„Deine sind super.“ „Deine sind … auch super.“ Ihr umarmt euch, bis der Reporter verlegen wird.","effects":{"stats":{"happiness":11},"grades":1}},{"text":"Ihr vergesst zurückzutauschen. Beinahe gehst du als jemand anderes aufs College.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Den Reporter überreden, selbst zu springen","conditions":{"wesen":["charmant","gerissen"]},"outcomes":[{"text":"Er hat seine Noten von 1994 nie abgeholt. Das Sekretariat hat sie noch. Er springt sehr hoch.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Ihn mitnehmen und zu Hause erst Tee machen","outcomes":[{"text":"Nach der zweiten Tasse sagt jemand am Tisch: „Egal, was drin ist.“ Dann machst du ihn auf.","effects":{"stats":{"happiness":10},"grades":2}}]},
+    {"label":"Ganz leise „Ja“ sagen, sonst nichts","outcomes":[{"chance":2,"text":"Drei Leute drehen sich um und freuen sich mit. Das Foto davon kommt trotzdem in die Zeitung.","effects":{"stats":{"happiness":11},"grades":3,"fame":1}},{"text":"„Ja … oh.“ Nun ja. Es gibt andere Wege. Einer riecht nach Bacon.","effects":{"stats":{"happiness":2},"grades":-1}}]}
+   ]
+  },
+  {
+   "id": "gb_pubquiz",
+   "choices": [
+    {"label":"Ein echtes Zebra anrufen","outcomes":[{"chance":2,"text":"Dein Cousin arbeitet im Zoo. Er zählt laut mit, das ganze Pub hört zu. Niemand kennt danach noch die Punktzahl.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Es ist ein Pferd. Es war immer ein Pferd.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"„Kommt auf das Zebra an“","conditions":{"wesen":["schlau","charmant"]},"outcomes":[{"chance":2,"text":"Du begründest es sechs Minuten lang. Der Quizmaster legt den Stift weg und schenkt euch den Punkt.","effects":{"stats":{"happiness":11,"smarts":1},"moneyLocal":25}},{"text":"Du begründest es sechs Minuten lang. Die Zeit war nach dreißig Sekunden um.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Einen Punktabzug für das andere Team beantragen","outcomes":[{"text":"Begründung: „Der Teamname.“ Die Jury berät kurz. Stattgegeben.","effects":{"stats":{"happiness":9},"vars":{"fies":1}}}]},
+    {"label":"Eins auf den Bierdeckel malen und zählen","outcomes":[{"chance":2,"text":"Es hat 31. Es hat auch nur drei Beine. Man rahmt es ein. Ihr verliert glücklich.","effects":{"stats":{"happiness":11}}},{"text":"Alle sagen, es sei ein Pferd. Null Streifen, null Punkte.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Dem Team, das nie gewinnt, etwas zuflüstern","outcomes":[{"text":"Vier alte Herren, seit elf Jahren Letzte. Heute weint einer in sein Pint. Du zahlst ihre Runde.","effects":{"stats":{"happiness":12},"moneyLocal":-24,"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "gb_schlange",
+   "choices": [
+    {"label":"Dich freundlich hinten anstellen, bis alle mitgehen","outcomes":[{"chance":2,"text":"Einer nach dem anderen geht mit. Vorne steht jetzt eine einzelne Person, ganz allein mit ihrer Schuld.","effects":{"stats":{"happiness":10}}},{"text":"Du stehst jetzt ganz hinten. Mehr ist nicht passiert.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Dich wieder vor die Person stellen","conditions":{"wesen":["waghalsig","fies","wild"]},"outcomes":[{"chance":2,"text":"Die Person stellt sich wieder vor dich. So tanzt ihr bis zur Kasse. Dort ist Mittagspause.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Dreißig Menschen atmen scharf ein. Das war jetzt auch falsch.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Dich umdrehen und eine neue Schlange eröffnen","outcomes":[{"text":"Nach zwei Minuten stehen alle hinter dir. Niemand weiß, wofür. Es ist eine sehr gute Schlange.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Fragen, ob es ein Notfall ist","outcomes":[{"chance":2,"text":"„Meine Frau bekommt gerade …“ Die ganze Schlange schiebt ihn nach vorn. Drei Wochen später hängt dort ein Babyfoto.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}},{"text":"„Nein.“ Immerhin ehrlich. Das Raunen hört man bis Wales.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Sehr laut an deinem Tee nippen","outcomes":[{"text":"Hierzulande ist das ein Haftbefehl. Die Person geht nach hinten und entschuldigt sich unterwegs bei einem Laternenpfahl.","effects":{"stats":{"happiness":10}}}]}
+   ]
+  },
+  {
+   "id": "gb_kuchen",
+   "choices": [
+    {"label":"Einen Kuchen in Form ihres Kuchens backen","outcomes":[{"chance":2,"text":"Eine Hommage in drei Schichten. Sie weint und gibt dir die Hälfte vom Pokal.","effects":{"stats":{"happiness":10}}},{"text":"Niemand kann sie unterscheiden. Sie gewinnt mit deinem.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Ihr sagen, wie gut er wirklich schmeckt","outcomes":[{"text":"„Alle gratulieren immer“, sagt sie leise. „Das hat noch nie jemand gesagt.“ Sie drückt deine Hand. Sie klebt.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Einen gekauften Kuchen ein bisschen zerknautschen","conditions":{"wesen":["gerissen","fies","waghalsig"]},"outcomes":[{"chance":2,"text":"„So ehrlich!“, sagt die Jury. Zweiter Platz. Im Supermarkt nickt man dir seitdem zu.","effects":{"stats":{"happiness":9},"moneyLocal":40,"vars":{"fies":1}}},{"text":"An der Unterseite klebt das Etikett. Das Dorf redet drei Jahre lang von nichts anderem.","effects":{"stats":{"happiness":-4},"fame":1}}]},
+    {"label":"Die Regeln lesen: Da steht nirgends „Kuchen“","outcomes":[{"chance":2,"text":"Du reichst ein Käsebrot ein. Es gewinnt. Der Pfarrer muss sich setzen.","effects":{"stats":{"happiness":13},"moneyLocal":40,"vars":{"wild":1}}},{"text":"Du reichst ein Käsebrot ein. Man reicht es dir zurück.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Alle Verlierer zu einem Gegenfest einladen","outcomes":[{"text":"19 zweitbeste Kuchen. Um vier kommt auch die Siegerin, mit leeren Händen und einem vorsichtigen Lächeln.","effects":{"stats":{"happiness":12},"moneyLocal":-20,"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "fr_philo",
+   "choices": [
+    {"label":"Vier Stunden lang immer neue Fragen stellen","outcomes":[{"chance":2,"text":"„Was ist glücklich? Was ist muss? Wer hat das Fenster geöffnet?“ Man zitiert dich im Ministerium.","effects":{"stats":{"happiness":9,"smarts":2},"grades":3}},{"text":"Der Korrektor antwortet ebenfalls mit einer Frage: „Wirklich?“","effects":{"stats":{"happiness":-2},"grades":-2}}]},
+    {"label":"Auf die Rückseite schreiben: „Vielleicht?“","outcomes":[{"chance":2,"text":"17 von 20. „Gewagt“, steht daneben. „Aber die Rückseite!“","effects":{"stats":{"happiness":12,"smarts":1},"grades":6}},{"text":"3 von 20. „Zweifel ja. Glück nein.“","effects":{"stats":{"happiness":-2},"grades":-3}}]},
+    {"label":"Erst eine Stunde aus dem Fenster schauen","conditions":{"wesen":["spirituell","romantisch"]},"outcomes":[{"text":"Eine Taube, eine Wolke, ein Gedanke. Dann schreibst du drei Stunden, ohne abzusetzen.","effects":{"stats":{"happiness":10,"smarts":2},"grades":5}}]},
+    {"label":"Mit dem Croissant als Gleichnis arbeiten","outcomes":[{"chance":2,"text":"Schicht um Schicht, außen knusprig, innen Luft. Die Jury hat danach Hunger und sehr gute Laune.","effects":{"stats":{"happiness":10},"grades":4}},{"text":"Man nimmt dir das Anschauungsmaterial weg. Da hast du deinen Zweifel.","effects":{"stats":{"happiness":3},"grades":1}}]},
+    {"label":"Acht Seiten nur über das Wort „muss“ schreiben","outcomes":[{"text":"Zum Glück kommst du nicht mehr. Das ist, findet die Jury, auch eine Antwort.","effects":{"stats":{"happiness":7,"smarts":2},"grades":3}}]}
+   ]
+  },
+  {
+   "id": "fr_greve",
+   "choices": [
+    {"label":"Selbst streiken, und zwar gegen den Urlaub","outcomes":[{"chance":2,"text":"Mit Klappstuhl und Trillerpfeife. Drei Nachbarn schließen sich an. Es ist sehr erholsam.","effects":{"stats":{"happiness":9},"moneyLocal":-15,"vars":{"wild":1}}},{"text":"Du verhandelst mit dir selbst. Nach neun Stunden gibst du nach.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Bei der Demo Merguez verkaufen","conditions":{"wesen":["gerissen","charmant","geniesserisch"]},"outcomes":[{"chance":2,"text":"Alle Gewerkschaften essen bei dir. Zum ersten Mal seit Jahrzehnten sind sie sich einig: mehr Senf.","effects":{"moneyLocal":380,"stats":{"happiness":11}}},{"text":"Deine Aushilfe streikt.","effects":{"moneyLocal":90,"stats":{"happiness":6}}}]},
+    {"label":"Den Bäcker fragen, was ihm fehlt","outcomes":[{"text":"„Schlaf.“ Um vier stehst du mit ihm in der Backstube. Um sechs gibt es Baguette. Heimlich. Unter dem Tresen.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Mit dem Fahrrad ans Meer fahren","outcomes":[{"chance":2,"text":"Sechs Tage, vier Platten, elf Dörfer. In jedem streikt jemand anderes. Du bist braun und sehr politisch.","effects":{"stats":{"happiness":13,"fitness":3},"moneyLocal":-60}},{"text":"Du kommst bis zur Stadtgrenze. Der Schlauch solidarisiert sich.","effects":{"stats":{"happiness":3,"fitness":1}}}]},
+    {"label":"Auf dem leeren Bahnsteig tanzen","outcomes":[{"text":"Der Stationsvorsteher macht Musik an. Über die Lautsprecher. In allen 14 Bahnhöfen der Linie.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "fr_galette",
+   "choices": [
+    {"label":"Behaupten, es sei nur dein Zahn","outcomes":[{"chance":2,"text":"Alle suchen weiter. Um Mitternacht findet Opa eine zweite Figur, von 1987.","effects":{"stats":{"happiness":8},"bondAll":2}},{"text":"Es IST dein Zahn.","effects":{"stats":{"happiness":-3,"health":-2}}}]},
+    {"label":"Die Krone dem Hund aufsetzen","outcomes":[{"chance":2,"text":"Er regiert streng, aber gerecht. Alle Krümel gehören ihm.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Er frisst die Krone. Es lebe die Republik.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Zugunsten der Person abdanken, die noch nie gewonnen hat","outcomes":[{"text":"Großtante Odette. 81 Kuchen, nie eine Figur. Sie trägt die Krone bis Donnerstag. Auch beim Bäcker.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Als Erstes den Abwasch abschaffen","conditions":{"wesen":["charmant","wild","gerissen"]},"outcomes":[{"text":"Das Volk jubelt. Das Geschirr steht bis Mittwoch. Dann kommt es zur Revolution.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Die Figur in den nächsten Kuchen schmuggeln","outcomes":[{"chance":2,"text":"Dort gibt es jetzt zwei Königshäuser. Es kommt zu Verhandlungen, Grenzen und gemeinsamem Nachtisch.","effects":{"stats":{"happiness":10}}},{"text":"Du findest sie selbst. Schon wieder. Dein Zahn auch.","effects":{"stats":{"happiness":4,"health":-1}}}]}
+   ]
+  },
+  {
+   "id": "fr_aout",
+   "choices": [
+    {"label":"Selbst den Klempner spielen, für die ganze Straße","outcomes":[{"chance":2,"text":"Du bist der einzige Mensch mit Zange zwischen Seine und September. Man zahlt dir alles.","effects":{"stats":{"happiness":8,"smarts":1},"moneyLocal":420}},{"text":"Aus einem tropfenden Hahn werden vier.","effects":{"stats":{"happiness":-3},"moneyLocal":-180}}]},
+    {"label":"Statt eines Berichts eine Postkarte schicken","outcomes":[{"chance":2,"text":"„Zahlen gut. Wetter auch.“ Es war der klarste Bericht des Jahres.","effects":{"stats":{"happiness":10},"jobPerformance":4}},{"text":"Die Antwort kommt sofort. Seite eins von neunzehn.","effects":{"stats":{"happiness":1},"jobPerformance":-2}}]},
+    {"label":"Die Pflanzen der ganzen Straße gießen","outcomes":[{"text":"43 Schlüssel, 43 Balkone. Im September kommen alle zurück und bringen dir Käse. Sehr viel Käse.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Mitten auf der leeren Hauptstraße picknicken","conditions":{"wesen":["romantisch","wild","geniesserisch"]},"outcomes":[{"text":"Weiße Tischdecke auf dem Zebrastreifen. Um drei kommt ein Auto. Es fährt einen höflichen Bogen.","effects":{"stats":{"happiness":13},"moneyLocal":-25,"vars":{"wild":1}}}]},
+    {"label":"Dem Tropfen einfach zuhören","outcomes":[{"chance":2,"text":"Bei Tropfen 4.812 schläfst du ein. Du schläfst zum ersten Mal seit Monaten durch.","effects":{"stats":{"happiness":8,"health":2}}},{"text":"Es ist ein Rhythmus. Du machst ein Lied daraus. Es heißt „Août“.","effects":{"stats":{"happiness":9},"fame":1}}]}
+   ]
+  },
+  {
+   "id": "it_condominio",
+   "choices": [
+    {"label":"Punkt vier beantragen: Scheidung vom Haus","outcomes":[{"chance":2,"text":"Kurze Stille, dann Applaus. Danach geht das Dach in elf Minuten durch.","effects":{"stats":{"happiness":10}}},{"text":"Es wird abgestimmt. Du verlierst das Sorgerecht für den Keller.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Das Dach in Abwesenheit verurteilen","conditions":{"wesen":["dramatisch","charmant"]},"outcomes":[{"chance":2,"text":"Einstimmig. Strafe: Reparatur. So einfach war es noch nie.","effects":{"stats":{"happiness":11},"moneyLocal":-400}},{"text":"Es beginnt zu regnen. Das Dach legt Berufung ein.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Die Person umarmen, die weint","outcomes":[{"text":"Es geht gar nicht um das Dach. Es geht um 1987 und eine geliehene Leiter. Um elf liegen sich alle in den Armen.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Punkt 3 vorziehen: „Verschiedenes“","outcomes":[{"chance":2,"text":"61 Wortmeldungen. Um Mitternacht ist der Aufzug vergessen und eine Hochzeit geplant.","effects":{"stats":{"happiness":10}}},{"text":"61 Wortmeldungen. Alle betreffen dich.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Unauffällig das Licht ausschalten","outcomes":[{"text":"Im Dunkeln stimmen plötzlich alle für alles. Im Protokoll steht: „göttliches Zeichen“.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "it_pranzo",
+   "choices": [
+    {"label":"Den Gürtel feierlich ablegen","outcomes":[{"chance":2,"text":"Drei Generationen stehen auf und tun es dir gleich. Nonna nickt. Es kommt der dritte Gang.","effects":{"stats":{"happiness":9,"health":-1},"bondAll":3}},{"text":"„Du bist dünn geworden“, sagt Nonna. Es gibt alles noch einmal.","effects":{"stats":{"happiness":4,"health":-2},"bondAll":2}}]},
+    {"label":"Unter dem Tisch mit dem Hund teilen","outcomes":[{"chance":2,"text":"Er ist auch schon satt. Ihr seht euch an, zwei Gefangene.","effects":{"stats":{"happiness":9}}},{"text":"Nonna schaut unter den Tisch. Nonna schaut IMMER unter den Tisch.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Zwischen den Gängen eine Runde ums Haus rennen","conditions":{"wesen":["waghalsig","wild"]},"outcomes":[{"text":"Sieben Gänge, sieben Runden. Beim Dessert rennen drei Onkel mit. Nonna nennt es „endlich Appetit“.","effects":{"stats":{"happiness":11,"fitness":1}}}]},
+    {"label":"Die Köchin zwingen, sich hinzusetzen","outcomes":[{"text":"Sie hat beim Essen noch nie gesessen. Du bringst ihr einen Teller. „Zu wenig Salz“, sagt sie glücklich.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Den Teller umdrehen: „Leer!“","outcomes":[{"chance":2,"text":"„Che appetito!“ Die nächste Portion kommt auf die Rückseite.","effects":{"stats":{"happiness":7}}},{"text":"Darunter liegt jetzt die ganze Lasagne. Alle atmen hörbar ein.","effects":{"stats":{"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "it_gita",
+   "choices": [
+    {"label":"Die anderen als Reisegruppe ausgeben","outcomes":[{"chance":2,"text":"Mit einem hochgehaltenen Regenschirm führst du euch bis ins Hotel. Unterwegs kommen neun Japaner dazu.","effects":{"stats":{"happiness":11,"smarts":1},"vars":{"wild":1}}},{"text":"Ihr landet in einer echten Führung. Sie dauert drei Stunden. Es ist sehr interessant.","effects":{"stats":{"happiness":5,"smarts":2}}}]},
+    {"label":"Einer Nonna folgen, die kennt den Weg","outcomes":[{"chance":2,"text":"Sie kennt IHREN Weg. Um Mitternacht sitzt ihr zu sechst in ihrer Küche und esst Carbonara. Sie ruft die Lehrerin an.","effects":{"stats":{"happiness":14}}},{"text":"Sie hat sich auch verlaufen. Jetzt seid ihr zu siebt.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Eine Münze werfen und auf das Beste hoffen","conditions":{"wesen":["waghalsig","gluecklich","chaotisch"]},"outcomes":[{"text":"In den Trevi-Brunnen. Alle sechs wünschen sich dasselbe: den Bus. Er biegt um die Ecke.","effects":{"stats":{"happiness":14},"moneyLocal":-1}}]},
+    {"label":"Allen, die Angst haben, die Hand geben","outcomes":[{"text":"Ihr geht als Kette durch Rom. Vor dem Kolosseum sagt niemand mehr etwas. Es leuchtet.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Am Petersplatz auf Hilfe von oben warten","outcomes":[{"chance":2,"text":"Ein Schweizer Gardist kennt die Nummer vom Hotel. Er darf nicht lächeln. Er lächelt.","effects":{"stats":{"happiness":12}}},{"text":"Eine Taube. Nur eine Taube. Sie hilft nicht.","effects":{"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "it_ferragosto",
+   "choices": [
+    {"label":"Zwischen den Autos Kaffee verkaufen","outcomes":[{"chance":2,"text":"Aus der Moka auf dem Campingkocher, acht Kilometer lang. Du warst nie am Meer und hattest nie einen besseren Tag.","effects":{"stats":{"happiness":10},"moneyLocal":210}},{"text":"Der Stau löst sich auf. Der Kocher ist noch an.","effects":{"stats":{"happiness":1},"moneyLocal":-60}}]},
+    {"label":"Das Strandtuch im nächsten Kreisverkehr ausbreiten","conditions":{"wesen":["chaotisch","wild","gluecklich"]},"outcomes":[{"chance":2,"text":"Nach einer Stunde liegen dort vierzig Leute. Jemand verkauft Kokosnuss. Es ist besser als das Meer.","effects":{"stats":{"happiness":14},"vars":{"wild":1}}},{"text":"Nach einer Stunde geht der Rasensprenger an. Auch gut.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Alle Radios im Stau auf denselben Sender bringen","outcomes":[{"text":"Zwei Kilometer Autos, ein einziges Lied. Eine Oma dirigiert aus dem Schiebedach.","effects":{"stats":{"happiness":13}}}]},
+    {"label":"In die leere Stadt zurückfahren","outcomes":[{"chance":2,"text":"Sie gehört heute dir und einer Katze. Ihr teilt euch ein Eis auf der Treppe vor dem Dom.","effects":{"stats":{"happiness":11},"moneyLocal":-4}},{"text":"Alles zu. ALLES. Du isst Ketchup.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Den alten Mann im Auto neben dir zum Essen einladen","outcomes":[{"text":"Er fährt seit neun Jahren allein ans Meer. Dieses Jahr nicht.","effects":{"stats":{"happiness":12},"moneyLocal":-30,"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "es_gordo",
+   "choices": [
+    {"label":"Für alle eine Gewinnerrede vorbereiten","outcomes":[{"chance":2,"text":"Ihr gewinnt den Einsatz zurück, und die Rede ist so gut, dass sie trotzdem gehalten wird. Mit Tränen.","effects":{"stats":{"happiness":9},"jobPerformance":2}},{"text":"Die Nachbarfirma gewinnt. Sie leiht sich die Rede.","effects":{"stats":{"happiness":2},"moneyLocal":-20}}]},
+    {"label":"Das Los in der Kaffeemaschine verstecken","outcomes":[{"chance":2,"text":"Niemand findet es. Auch du nicht. Im Februar taucht es auf. Es hat den Einsatz gewonnen und riecht nach Espresso.","effects":{"stats":{"happiness":6}}},{"text":"Es läuft durch. Alle trinken davon. Ihr seid jetzt für immer verbunden.","effects":{"stats":{"happiness":8},"moneyLocal":-20,"vars":{"wild":1}}}]},
+    {"label":"Die Losnummer singen, wie bei der Ziehung","conditions":{"wesen":["dramatisch","charmant","gluecklich"]},"outcomes":[{"text":"Die ganze Firma singt mit. Ihr gewinnt nichts. Es war trotzdem der beste Vormittag des Jahres.","effects":{"stats":{"happiness":12},"jobPerformance":2,"moneyLocal":-20}}]},
+    {"label":"Die Frau, die abends putzt, mit einsteigen lassen","outcomes":[{"chance":2,"text":"Ihr gewinnt klein, aber ihr gewinnt: {€600} für alle. Sie bringt Churros mit.","effects":{"moneyLocal":600,"stats":{"happiness":14},"vars":{"herz":2}}},{"text":"Ihr gewinnt nichts. Sie bringt trotzdem Churros mit.","effects":{"stats":{"happiness":10},"moneyLocal":-20,"vars":{"herz":2}}}]},
+    {"label":"Oben Bescheid geben, dass morgen vielleicht niemand kommt","outcomes":[{"text":"Oben schaut man auf das eigene Los. „Wir auch nicht“, flüstert jemand.","effects":{"stats":{"happiness":9},"moneyLocal":-20,"jobPerformance":1}}]}
+   ]
+  },
+  {
+   "id": "es_uvas",
+   "choices": [
+    {"label":"Alle zwölf in den Mixer und auf einen Zug","outcomes":[{"chance":2,"text":"Um 0:00:01 bist du fertig und schaust den anderen beim Husten zu. Ein sehr entspanntes Jahr beginnt.","effects":{"stats":{"happiness":9}}},{"text":"Der Mixer ist lauter als die Glocken. Niemand weiß mehr, bei welcher Traube man ist.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Nur eine Traube essen, aber mit Andacht","outcomes":[{"chance":2,"text":"Zwölf Schläge für eine einzige Traube. Sie schmeckt nach einem ganzen Jahr.","effects":{"stats":{"happiness":10}}},{"text":"Es ist die mit drei Kernen. Natürlich.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Die Kerne taufen und einpflanzen","conditions":{"wesen":["chaotisch","herz","spirituell"]},"outcomes":[{"text":"Januar bis Dezember, zwölf Töpfe. Im Mai geht „Mai“ auf.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Der Person neben dir die Hälfte geben","outcomes":[{"text":"Ihre sind heruntergefallen. Sechs und sechs. Um 0:01 Uhr umarmt ihr euch, mit vollen Backen.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Gummibärchen nehmen, die haben keine Kerne","outcomes":[{"chance":2,"text":"Das Jahr wird bunt und klebt ein bisschen.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Die Verwandtschaft nennt es „einen Angriff auf Spanien“.","effects":{"stats":{"happiness":5},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "es_reyes",
+   "choices": [
+    {"label":"Selbst Bonbons zurückwerfen","outcomes":[{"chance":2,"text":"Ein König fängt eins, lacht und wirft dir seine Handschuhe zu. Du trägst sie bis Ostern.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Du triffst das Kamel. Es ist beleidigt, aber es behält das Bonbon.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"„DANKE!“ schreien, so laut wie noch nie","outcomes":[{"chance":2,"text":"Baltasar dreht sich um, wirft dir eine ganze Handvoll zu und zwinkert.","effects":{"stats":{"happiness":13}}},{"text":"Das Kamel dreht sich um. Es niest.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Dem Kamel Möhren mitbringen","conditions":{"wesen":["herz","charmant"]},"outcomes":[{"text":"Drei Stück. Das Kamel verlässt den Umzug und begleitet dich zwei Straßen weit.","effects":{"stats":{"happiness":14},"vars":{"herz":1}}}]},
+    {"label":"Unter dem Schirm stehen und nur zuhören","outcomes":[{"text":"Es prasselt wie Regen, nur in Rot und Gelb. Daran denkst du noch in sehr vielen Jahren.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Fragen, wo die Kamele parken","outcomes":[{"chance":2,"text":"„In zweiter Reihe“, sagt Melchior. Ein Polizist nickt. Das erklärt vieles.","effects":{"stats":{"happiness":11,"smarts":1}}},{"text":"Kaspar lacht so sehr, dass ihm der Bart verrutscht. Darunter ist noch ein Bart.","effects":{"stats":{"happiness":11}}}]}
+   ]
+  },
+  {
+   "id": "es_pueblo",
+   "choices": [
+    {"label":"Die Kapelle heimlich mit Kaffee versorgen","outcomes":[{"chance":2,"text":"Sie kann noch. Um elf Uhr vormittags kann sie immer noch. Das Dorf ernennt dich zur Legende.","effects":{"stats":{"happiness":11,"health":-2}}},{"text":"Sie spielt jetzt alles doppelt so schnell. Drei Paare fallen in den Brunnen.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Beim Umzug den Stier aus Pappe spielen","conditions":{"wesen":["waghalsig","wild","chaotisch"]},"outcomes":[{"chance":2,"text":"Das ganze Dorf rennt vor dir weg. Dann rennst du vor dem ganzen Dorf weg.","effects":{"stats":{"happiness":13,"fitness":1},"vars":{"wild":1}}},{"text":"Du jagst aus Versehen den Bürgermeister in den Brunnen. Er dankt dir, es sind 38 Grad.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]},
+    {"label":"Dich zu den alten Frauen auf die Bank setzen","outcomes":[{"text":"Um drei Uhr früh weißt du alles über jeden. Auch über dich.","effects":{"stats":{"happiness":11,"smarts":1}}}]},
+    {"label":"Der Kapelle ein neues Lied beibringen","outcomes":[{"chance":2,"text":"Nach vier Takten können sie es besser als du. Um sechs singt es das ganze Dorf.","effects":{"stats":{"happiness":13},"fame":1}},{"text":"Es ist ein Werbelied für Waschpulver. Das Dorf liebt es.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Um Mitternacht erst einmal frühstücken","outcomes":[{"text":"„Endlich jemand mit Plan“, sagt der Koch. Du hältst länger durch als die Kapelle.","effects":{"stats":{"happiness":12,"fitness":1}}}]}
+   ]
+  },
+  {
+   "id": "nl_koningsdag",
+   "choices": [
+    {"label":"Den Teppich selbst verkaufen und stehen bleiben","outcomes":[{"chance":2,"text":"Der Käufer bekommt dich dazu, bis 18 Uhr. Ihr trinkt Limonade und handelt gemeinsam weiter.","effects":{"stats":{"happiness":9},"moneyLocal":45,"vars":{"wild":1}}},{"text":"Es war der Teppich deiner Mutter. Sie kauft ihn zurück. Sie handelt gut.","effects":{"stats":{"happiness":2},"moneyLocal":-20}}]},
+    {"label":"Nichts verkaufen, nur verschenken","outcomes":[{"chance":2,"text":"Um zwölf ist der Teppich leer. Um eins liegt mehr darauf als vorher. Alle haben etwas dagelassen.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}},{"text":"„Wo ist der Haken?“, fragen alle. Ab zwei verkaufst du Haken.","effects":{"moneyLocal":40,"stats":{"happiness":9}}}]},
+    {"label":"Dich als König verkleiden und winken","conditions":{"wesen":["charmant","wild","dramatisch"]},"outcomes":[{"text":"Drei Touristen machen einen Knicks. Jemand gibt dir eine Petition. Du unterschreibst.","effects":{"stats":{"happiness":12},"moneyLocal":15,"vars":{"wild":1}}}]},
+    {"label":"Für {€1} jede Frage beantworten","outcomes":[{"chance":2,"text":"„Soll ich ihn heiraten?“ „Mag er Vla?“ „Ja.“ „Dann ja.“ Nächstes Jahr kommen sie zu zweit.","effects":{"moneyLocal":35,"stats":{"happiness":12}}},{"text":"Ein kleiner Junge fragt eine Stunde lang „Warum?“. Du bist danach reich und ratlos.","effects":{"moneyLocal":60,"stats":{"happiness":8}}}]},
+    {"label":"Auf den Teppichen dein altes Lieblingsspielzeug suchen","outcomes":[{"text":"Dritte Straße links. Ein Auto ohne Räder, mit deinen Zahnabdrücken. Du zahlst, ohne zu handeln.","effects":{"stats":{"happiness":12},"moneyLocal":-2}}]}
+   ]
+  },
+  {
+   "id": "nl_fiets",
+   "choices": [
+    {"label":"Einen Zettel dranhängen: „Ich vermisse dich auch“","outcomes":[{"chance":2,"text":"Am nächsten Morgen steht es vor deiner Tür, geputzt, mit neuer Klingel.","effects":{"stats":{"happiness":11}}},{"text":"Jemand hat geantwortet: „Es geht ihm gut hier.“","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Dich danebenstellen und warten","outcomes":[{"chance":2,"text":"Nach zwei Stunden kommt jemand. „Ich dachte, es ist MEINS. Meins wurde auch geklaut.“ Ihr sucht jetzt zusammen.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}},{"text":"Du wartest drei Stunden. Währenddessen wird dein Rucksack gestohlen.","effects":{"stats":{"happiness":-4},"moneyLocal":-60}}]},
+    {"label":"Zwei eigene Schlösser daran hängen","conditions":{"wesen":["fies","gerissen","pedantisch"]},"outcomes":[{"text":"Eins von dir, eins vom Dieb, eins von der Stadt. Das Rad steht noch heute da. Es gehört jetzt der Geschichte.","effects":{"stats":{"happiness":8},"vars":{"fies":1},"moneyLocal":-30}}]},
+    {"label":"Auf Rollschuhe umsteigen","outcomes":[{"chance":2,"text":"Niemand klaut Rollschuhe. Auf dem ganzen Radweg wirst du gegrüßt.","effects":{"stats":{"happiness":10,"fitness":2},"moneyLocal":-40}},{"text":"Die Gracht kommt schneller als gedacht.","effects":{"stats":{"happiness":5,"health":-1},"moneyLocal":-40}}]},
+    {"label":"Eine Suchanzeige schreiben, als Liebesbrief","outcomes":[{"text":"„Du hast gequietscht, aber nur für mich.“ Am nächsten Morgen steht es vor deiner Tür. Mit einer Blume am Lenker.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "nl_kring",
+   "choices": [
+    {"label":"Gegen den Uhrzeigersinn gratulieren","outcomes":[{"chance":2,"text":"Chaos, Kichern, zwei Leute gratulieren sich selbst. Es ist der beste Geburtstag seit der Einführung des Stuhls.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Der Kreis dreht sich mit. Du kommst nie an.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Allen zweimal gratulieren","conditions":{"wesen":["charmant","chaotisch","fies"]},"outcomes":[{"chance":2,"text":"Die Verwirrung ist groß. Jemand gratuliert dir zurück, zum Stuhl.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Nach der zweiten Runde ist der Kuchen weg.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Die stillste Person im Kreis etwas fragen","outcomes":[{"text":"„Ich züchte Leuchtquallen.“ Zwanzig Stühle rücken näher. Es wird der beste Geburtstag der ganzen Straße.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Dein Stück in hauchdünne Scheiben schneiden","outcomes":[{"chance":2,"text":"Vierzehn Scheiben. Die Gastgeberin nickt anerkennend. So macht man das.","effects":{"stats":{"happiness":8}}},{"text":"Man hält es für Kritik.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Kurz nach Hause gehen und mit Bitterballen wiederkommen","outcomes":[{"text":"Stille. Dann steht zum ersten Mal seit 1983 jemand auf. Der Kreis zerbricht. Es ist wunderschön.","effects":{"stats":{"happiness":12},"moneyLocal":-18}}]}
+   ]
+  },
+  {
+   "id": "nl_wandern",
+   "choices": [
+    {"label":"Eine ganze Zitrone nehmen, ohne Bonbon","outcomes":[{"chance":2,"text":"Dein Gesicht wird zum Maskottchen der Gruppe. Am letzten Abend bekommst du eine Extra-Medaille.","effects":{"stats":{"happiness":9,"fitness":2}}},{"text":"Du singst jetzt einen halben Ton zu sauer.","effects":{"stats":{"happiness":3,"fitness":1}}}]},
+    {"label":"Blasen zählen und vergleichen","outcomes":[{"chance":2,"text":"Du hast vier. Das Kind neben dir hat fünf und ist sehr stolz.","effects":{"stats":{"happiness":9,"fitness":2}}},{"text":"Eine davon heißt jetzt Wim.","effects":{"stats":{"happiness":9,"fitness":2}}}]},
+    {"label":"Langsamer gehen, damit niemand allein hinten läuft","outcomes":[{"text":"Ihr kommt als Letzte an. Alle stehen noch da und klatschen. Für euch am lautesten.","effects":{"stats":{"happiness":13,"fitness":2},"vars":{"herz":2}}}]},
+    {"label":"Ein neues Lied mit 40 Strophen erfinden","conditions":{"wesen":["dramatisch","charmant","chaotisch"]},"outcomes":[{"text":"Strophe 12 handelt von der Lehrerin. Strophe 13 ist die Entschuldigung. Am Freitag singt es die halbe Stadt.","effects":{"stats":{"happiness":13,"fitness":2},"fame":1}}]},
+    {"label":"Blumen für die Ziellinie pflücken","outcomes":[{"chance":2,"text":"Am Ziel bekommst du selbst welche. Du schenkst beide Sträuße der Frau mit den Pflastern.","effects":{"stats":{"happiness":11,"fitness":2},"vars":{"herz":1}}},{"text":"Es waren die vom Bürgermeister. Er winkt vom Balkon. Etwas steif.","effects":{"stats":{"happiness":6,"fitness":2}}}]}
+   ]
+  },
+  {
+   "id": "pl_wigilia",
+   "choices": [
+    {"label":"Rufen: „Wir haben schon auf dich gewartet!“","outcomes":[{"chance":2,"text":"Es ist der Paketbote. Er hat Tränen in den Augen und bleibt bis zum neunten Gericht.","effects":{"stats":{"happiness":12},"bondAll":3,"vars":{"herz":1}}},{"text":"Es ist der Nachbar. Er hat auch auf dich gewartet. Mit einem Akkordeon.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Schnell noch einen zweiten Teller hinstellen","outcomes":[{"chance":2,"text":"Es sind wirklich zwei. Ein Paar mit Autopanne. Jemand am Tisch bekreuzigt sich dreimal.","effects":{"stats":{"happiness":14},"vars":{"herz":2}}},{"text":"Es ist der Postbote. Er isst für zwei.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Öffnen und sofort die Oblate teilen","conditions":{"wesen":["herz","spirituell","romantisch"]},"outcomes":[{"text":"Der Mann wollte sich eigentlich über den Lärm beschweren. Jetzt singt er die zweite Stimme.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Den Hund fragen, Tiere können heute sprechen","outcomes":[{"chance":2,"text":"Er sagt nichts. Aber er schaut sehr deutlich auf den Karpfen.","effects":{"stats":{"happiness":11}}},{"text":"„Karpfen“, sagt jemand. Alle schauen sich an. Niemand war es.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Erst das zwölfte Gericht aufessen, Regel ist Regel","outcomes":[{"text":"Als du öffnest, hängt am Türgriff nur noch ein Glas Honig. Ihr ruft den ganzen Flur zusammen, bis ihr wisst, von wem.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "pl_studniowka",
+   "choices": [
+    {"label":"Den ersten Fehler absichtlich machen","outcomes":[{"chance":2,"text":"Vierzig Paare folgen dir einmal quer durch die Garderobe. Der Direktor nennt es „traditionell“.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Ihr findet nicht mehr zurück. Der Ball findet jetzt im Flur statt.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Die Polonaise rückwärts anführen","outcomes":[{"chance":2,"text":"200 Leute folgen dir in die Küche, durch die Küche und zurück. Der Koch tanzt jetzt auch mit.","effects":{"stats":{"happiness":14},"vars":{"wild":1}}},{"text":"Nach vier Schritten bist du ganz hinten. Auch schön.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Der Hand in deiner Hand zuflüstern: „Ich hab auch Angst“","outcomes":[{"text":"Sie hört auf zu zittern. Dann deine. Dann geht die Musik los.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Die Schulleitung zum Tanz auffordern","conditions":{"wesen":["charmant","waghalsig"]},"outcomes":[{"chance":2,"text":"Wer 1984 im ersten Paar war, verlernt das nicht. Der Saal steht auf den Stühlen.","effects":{"stats":{"happiness":13},"grades":2}},{"text":"Dir wird auf den Fuß getreten. Mathe wird danach auffallend milde benotet.","effects":{"stats":{"happiness":10},"grades":3}}]},
+    {"label":"Hundert Kästchen malen und eins ankreuzen","outcomes":[{"text":"Am Ende des Abends hat jeder eins angekreuzt. Ihr habt noch nie so gern gelernt. Ungefähr eine Woche lang.","effects":{"stats":{"happiness":9,"smarts":1},"grades":3}}]}
+   ]
+  },
+  {
+   "id": "pl_pilze",
+   "choices": [
+    {"label":"Eine falsche geheime Stelle ausplaudern","outcomes":[{"chance":2,"text":"Alle rennen hin. Du hast den Wald für dich und zwei Körbe voller Steinpilze.","effects":{"stats":{"happiness":10},"vars":{"fies":1}}},{"text":"Dort wächst wirklich alles voll. Tante Halina bedankt sich bis heute.","effects":{"stats":{"happiness":2},"bondAll":2}}]},
+    {"label":"Den Pilzen etwas vorsingen","outcomes":[{"chance":2,"text":"Unter der dritten Birke stehen vierzig Steinpilze. „Zufall“, sagt die Verwandtschaft. Du singst weiter.","effects":{"stats":{"happiness":13},"moneyLocal":60}},{"text":"Es kommt ein Wildschwein. Es mag den Refrain.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Jeden einzelnen im Bestimmungsbuch nachschlagen","conditions":{"wesen":["pedantisch","schlau"]},"outcomes":[{"text":"Drei Stunden, ein Pilz. Aber was für einer. Tante Halina kauft ihn dir ab.","effects":{"stats":{"happiness":7,"smarts":2},"moneyLocal":15}}]},
+    {"label":"Den schönsten stehen lassen","outcomes":[{"text":"Mitten im Licht. Am nächsten Sonntag steht ein zweiter daneben. Das ist jetzt DEINE geheime Stelle.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Nur spazieren und gar nichts suchen","outcomes":[{"chance":2,"text":"Wer nichts sucht, stolpert über einen vollen Korb. Er gehört Tante Halina.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Du hörst zum ersten Mal, wie still fünf Uhr früh ist.","effects":{"stats":{"happiness":10,"health":1}}}]}
+   ]
+  },
+  {
+   "id": "pl_imieniny",
+   "choices": [
+    {"label":"Den Kollegen eine Namenstags-Lotterie anbieten","outcomes":[{"chance":2,"text":"Wer deinen zweiten Vornamen errät, bringt den Kuchen mit. Um neun steht einer da.","effects":{"stats":{"happiness":9},"jobPerformance":3}},{"text":"Dreiundzwanzig Vorschläge, alle schlimm. Einer bleibt an dir hängen.","effects":{"stats":{"happiness":1},"jobPerformance":1}}]},
+    {"label":"Unauffällig den Kalender umblättern","conditions":{"wesen":["gerissen","fies"]},"outcomes":[{"chance":2,"text":"Jetzt feiert Grażyna. Grażyna hat, wie immer, für alle Fälle Kuchen dabei.","effects":{"stats":{"happiness":9},"vars":{"fies":1}}},{"text":"Auf der nächsten Seite steht dein Name auch. In der Koseform.","effects":{"stats":{"happiness":4},"moneyLocal":-20}}]},
+    {"label":"Statt Kuchen Pierogi für alle bestellen","outcomes":[{"text":"Um elf steht die Buchhaltung in der Küche und singt „Sto lat“. Sogar die aus dem vierten Stock.","effects":{"stats":{"happiness":12},"jobPerformance":3,"moneyLocal":-45}}]},
+    {"label":"Die eine Kekspackung aus der Schublade teilen","outcomes":[{"chance":2,"text":"19 Leute, 14 Kekse. Ihr brecht sie durch. Es wird seltsam feierlich.","effects":{"stats":{"happiness":11},"jobPerformance":2,"vars":{"herz":1}}},{"text":"Sie ist seit Jahren abgelaufen. Man isst trotzdem. Man ist tapfer.","effects":{"stats":{"happiness":7},"jobPerformance":1}}]},
+    {"label":"Herausfinden, wer heute noch Namenstag hat","outcomes":[{"text":"Der Pförtner. In 31 Jahren hat niemand gefragt. Er bekommt das größte Stück.","effects":{"stats":{"happiness":13},"moneyLocal":-25,"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "tr_bayram",
+   "choices": [
+    {"label":"Der Dame im dritten Stock selbst eine Geschichte erzählen","outcomes":[{"chance":2,"text":"Sie hört eine Stunde lang zu, vergisst ihren Tee und gibt dir doppelt. Du kommst jetzt öfter.","effects":{"stats":{"happiness":11},"moneyLocal":20,"vars":{"herz":1}}},{"text":"Sie kennt die Geschichte schon. Von deinem Vater. Sie ist viel besser.","effects":{"stats":{"happiness":6},"moneyLocal":10}}]},
+    {"label":"Der Dame im dritten Stock die Hälfte abgeben","outcomes":[{"text":"„Zu mir bringt sonst niemand etwas.“ Ab jetzt hast du im dritten Stock einen eigenen Stuhl.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Dieselbe Wohnung zweimal besuchen, mit anderer Mütze","conditions":{"wesen":["gerissen","waghalsig","chaotisch"]},"outcomes":[{"chance":2,"text":"„Warst du nicht eben schon …?“ „Nein.“ Der Opa zwinkert und gibt dir das Doppelte.","effects":{"stats":{"happiness":10},"moneyLocal":10,"vars":{"fies":1}}},{"text":"Die Mütze fällt beim Verbeugen herunter. Alle lachen, du auch.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Den Aufzug zur Süßigkeiten-Bahn machen","outcomes":[{"chance":2,"text":"Jedes Stockwerk legt etwas hinein. Im Erdgeschoss geht die Tür auf wie eine Schatztruhe.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Im dritten Stock steigt die Dame ein und erzählt dir eine Geschichte, bis ganz nach unten und wieder hinauf.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Für jedes Bonbon eine Quittung ausstellen","outcomes":[{"text":"Ein Onkel setzt die Bonbons von der Steuer ab. Zum Dank bekommst du {€5} und eine sehr kleine Krawatte.","effects":{"stats":{"happiness":8,"smarts":1},"moneyLocal":5}}]}
+   ]
+  },
+  {
+   "id": "tr_dugun",
+   "choices": [
+    {"label":"Selbst ans Mikrofon gehen","outcomes":[{"chance":2,"text":"„Von mir: alles Liebe, und ich spüle ab!“ 500 Gäste jubeln. Du spülst bis vier.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}},{"text":"Du kündigst aus Versehen die Goldkette der Tante an. Ihre eigene.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"„Eine unbezahlbare Umarmung!“ ansagen lassen","conditions":{"wesen":["charmant","herz"]},"outcomes":[{"chance":2,"text":"Das Mikrofon ruft es durch den Saal. Die nächsten elf in der Schlange umarmen auch.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}},{"text":"„Eine WAS?“ Das Mikrofon ist unerbittlich.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Eine Schokoladenmünze anstecken","outcomes":[{"text":"Um Mitternacht ist sie geschmolzen. Sie ist die einzige, von der das Brautpaar noch nach Jahren erzählt.","effects":{"stats":{"happiness":9},"moneyLocal":-2,"vars":{"wild":1}}}]},
+    {"label":"Für den Kellner sammeln, der seit 14 Stunden läuft","outcomes":[{"text":"Das Mikrofon macht mit: „DREIHUNDERT FÜR MEHMET!“ Er muss sich setzen. Zum ersten Mal heute.","effects":{"stats":{"happiness":13},"moneyLocal":-30,"vars":{"herz":2}}}]},
+    {"label":"Die Schlange einfach als Tanz weiterführen","outcomes":[{"chance":2,"text":"Nach zwei Runden durch den Saal steht niemand mehr für Gold an. Alle tanzen. Auch das Mikrofon.","effects":{"stats":{"happiness":13,"fitness":1},"vars":{"wild":1}}},{"text":"Nach zwei Runden stehst du wieder ganz hinten.","effects":{"stats":{"happiness":6,"fitness":1}}}]}
+   ]
+  },
+  {
+   "id": "tr_cay",
+   "choices": [
+    {"label":"Den zweiten Tee für den nächsten Kunden bestellen","outcomes":[{"chance":2,"text":"Nach einer Stunde sitzen elf Leute auf Hockern. Niemand hat eine Glühbirne. Es wird dunkel, und es ist schön.","effects":{"stats":{"happiness":11}}},{"text":"Der nächste Kunde ist sein Bruder. Er bringt den Fotoalbum-Karton mit.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Elf Gläser trinken und die Glühbirne vergessen","outcomes":[{"text":"Um Mitternacht sitzt du zu Hause im Dunkeln, hellwach und glücklich.","effects":{"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":10}}}]},
+    {"label":"Selbst kurz hinter den Tresen gehen","conditions":{"wesen":["charmant","gerissen"]},"outcomes":[{"chance":2,"text":"Der Besitzer geht „fünf Minuten“ zum Friseur. Du verkaufst drei Lampen, einen Gartenschlauch und einen guten Rat.","effects":{"stats":{"happiness":10},"moneyLocal":35}},{"text":"Er kommt erst am Abend wieder. Du hattest jetzt einen Laden. Kurz.","effects":{"stats":{"happiness":8},"moneyLocal":50,"vars":{"wild":1}}}]},
+    {"label":"Den Tee mit einer Geschichte bezahlen","outcomes":[{"text":"Nach der dritten sitzen sieben Leute auf Hockern. Der Besitzer schließt ab, von innen.","effects":{"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":11}}}]},
+    {"label":"Die Glühbirne gleich im Laden ausprobieren","outcomes":[{"chance":2,"text":"Es wird hell. Dahinter hängt ein Foto: der Besitzer, jung, mit einer Fußballmannschaft. Das dauert jetzt drei Tees.","effects":{"stats":{"happiness":9}}},{"text":"Im ganzen Viertel fliegt die Sicherung. Alle kommen zum Tee.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "tr_katze",
+   "choices": [
+    {"label":"Ein Klingelschild für sie anbringen","outcomes":[{"chance":2,"text":"„Alle Namen, 2. Stock“. Sie bekommt Post, einen Stromvertrag und einen Sitz in der Hausverwaltung.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Sie zieht einen Stock höher. Dort ist die Miete günstiger.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Ihr einen Mietvertrag vorlegen","conditions":{"wesen":["pedantisch","gerissen"]},"outcomes":[{"chance":2,"text":"Sie unterschreibt mit der Pfote. Miete: eine Maus im Monat. Sie zahlt pünktlich. LEIDER.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Sie legt sich auf den Vertrag. Damit gehört er ihr.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Ihr in die Augen sehen und langsam blinzeln","outcomes":[{"text":"Sie blinzelt zurück. In der Sprache der Katzen seid ihr jetzt verheiratet oder so etwas Ähnliches.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Für den Tierarzt zusammenlegen","outcomes":[{"text":"Das ganze Haus sitzt im Wartezimmer. „Und wem gehört sie?“ Vierzehn Leute sagen gleichzeitig: „Mir.“","effects":{"stats":{"happiness":13},"moneyLocal":-20,"vars":{"herz":2}}}]},
+    {"label":"Sie zur Hausverwalterin befördern","outcomes":[{"chance":2,"text":"Sie kontrolliert jeden Abend alle Stockwerke. Seitdem steht kein Müll mehr im Flur.","effects":{"stats":{"happiness":10}}},{"text":"Ihre erste Amtshandlung: Sie schläft auf der Heizung. Also alles wie vorher.","effects":{"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "ca_schneesturm",
+   "choices": [
+    {"label":"Einen Tunnel zum Kaffeestand graben","outcomes":[{"chance":2,"text":"Bis Mittag hat er zwei Abzweigungen, eine Beleuchtung und ein Tempolimit.","effects":{"stats":{"happiness":10,"fitness":2},"vars":{"wild":1}}},{"text":"Du kommst in der Garage deines Nachbarn heraus. Er hat Kaffee.","effects":{"stats":{"happiness":7,"fitness":1}}}]},
+    {"label":"Aus dem Fenster im ersten Stock rutschen","conditions":{"wesen":["waghalsig","wild","chaotisch"]},"outcomes":[{"chance":2,"text":"Bis vor die Tür vom Nachbarn. Ihr rutscht den ganzen Vormittag.","effects":{"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":13,"fitness":1}}},{"text":"Du steckst bis zur Nase im Schnee. Eine Hand winkt. Es ist deine.","effects":{"stats":{"happiness":6,"health":-2}}}]},
+    {"label":"Der Hand einen Handschuh reichen","outcomes":[{"text":"Sie hebt den Daumen. Dann nimmt sie deine, und ihr zieht euch gegenseitig heraus. Dauer: eine Stunde.","effects":{"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":11,"fitness":1}}}]},
+    {"label":"Suppe für die ganze Straße kochen","outcomes":[{"text":"Der Topf fährt auf einem Schlitten von Tür zu Tür. Er kommt leer zurück, mit neun Dankeszetteln.","effects":{"stats":{"happiness":12},"moneyLocal":-15,"vars":{"herz":2}}}]},
+    {"label":"Den Schnee im Internet verkaufen","outcomes":[{"chance":2,"text":"Ein Mann in Florida zahlt {€45}. Bei ihm kommt ein Karton Wasser an. Fünf Sterne.","effects":{"stats":{"happiness":9},"moneyLocal":45,"vars":{"wild":1}}},{"text":"„Nur Abholung“, schreibst du. Niemand kommt. Natürlich kommt niemand.","effects":{"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "ca_elch",
+   "choices": [
+    {"label":"Entschuldigung sagen","outcomes":[{"chance":2,"text":"Er nickt. Zwanzig Autos entschuldigen sich ebenfalls. Er geht, sichtlich versöhnt.","effects":{"stats":{"happiness":9}}},{"text":"Er bleibt aus Höflichkeit noch eine Stunde.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Für alle zwanzig Autos Kaffee holen","outcomes":[{"chance":2,"text":"Am Ende nimmt sich auch der Elch einen Donut. Dann geht er. Man hätte ihn nur fragen müssen.","effects":{"stats":{"happiness":12},"moneyLocal":-40,"vars":{"herz":1}}},{"text":"Als du zurückkommst, sind alle weg. Auch der Elch. Du hast einundzwanzig Kaffee.","effects":{"stats":{"happiness":4},"moneyLocal":-40}}]},
+    {"label":"Ihm das Lied aus dem Radio vorspielen","outcomes":[{"chance":2,"text":"Er nickt im Takt. Dann tanzt er, sehr langsam, in den Wald.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Er setzt sich hin. Er mag es. Ihr habt jetzt ein Konzert zu füllen.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Mit den anderen Fahrern ein Straßenfest beginnen","conditions":{"wesen":["charmant","wild","geniesserisch"]},"outcomes":[{"text":"Klappstühle, Ahornsirup, eine Geige. Als die Straße frei ist, fährt niemand los.","effects":{"stats":{"happiness":13}}}]},
+    {"label":"Den Elch zum Verkehrszeichen erklären","outcomes":[{"text":"Die Polizei trägt ihn in die Karte ein. Er steht jeden Dienstag da.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "ca_hockey",
+   "choices": [
+    {"label":"Ein zweites Sofa holen","outcomes":[{"chance":2,"text":"Dein Tor ist jetzt vollständig ausgefüllt. Ihr gewinnt 1:0 und sitzt danach sehr bequem.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Es bricht ein. Im Frühling taucht es wieder auf, mit einer Entenfamilie.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Den Nachbarn selbst ins Tor stellen","outcomes":[{"chance":2,"text":"Er ist 61 und hält alles. „Ich war mal fast Profi“, sagt er. Jetzt weiß man auch, warum er den Garten flutet.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}},{"text":"Er schläft nach zehn Minuten im Sofakissen ein. Er hält trotzdem zwei.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Den Hund mitspielen lassen","outcomes":[{"text":"Er bringt jeden Puck zurück. Egal, von wem. Spielstand: null zu Hund.","effects":{"stats":{"happiness":12,"fitness":1}}}]},
+    {"label":"Das Kind aufs Eis holen, das nur zuschaut","outcomes":[{"text":"Es hat keine Schlittschuhe. Also ziehen alle ihre aus. Hockey in Socken. Das Beste, was je jemand erfunden hat.","effects":{"stats":{"happiness":13,"fitness":1},"vars":{"herz":2}}}]},
+    {"label":"Eine Nationalhymne für den Garten schreiben","conditions":{"wesen":["dramatisch","charmant","chaotisch"]},"outcomes":[{"text":"Alle stehen stramm, auch der Briefträger. Zweite Strophe: die Sofakissen.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "ca_cottage",
+   "choices": [
+    {"label":"Einen Müll-Essensplan aushängen","outcomes":[{"chance":2,"text":"„Montag: Fisch.“ Der Bär kommt nur noch montags. Ihr habt eine sehr geregelte Beziehung.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Er hat Anmerkungen. Sie sind im Türrahmen.","effects":{"stats":{"happiness":1},"moneyLocal":-120}}]},
+    {"label":"Durch die Tür „Besetzt!“ rufen","outcomes":[{"chance":2,"text":"Etwas Großes entschuldigt sich mit einem Grunzen. Sehr kanadisch.","effects":{"stats":{"happiness":11}}},{"text":"Das Kratzen hört auf. Es klopft. Höflich.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Dem großen Etwas Pfannkuchen hinausstellen","conditions":{"wesen":["herz","waghalsig","geniesserisch"]},"outcomes":[{"text":"Am Morgen sind die Pfannkuchen weg. Auf dem Teller liegt ein Fisch.","effects":{"stats":{"happiness":12},"moneyLocal":-5,"vars":{"wild":1}}}]},
+    {"label":"Alle wecken und Gruselgeschichten erzählen","outcomes":[{"chance":2,"text":"Beim spannendsten Satz fällt die Tonne um. Ihr schreit, bis ihr lacht, und lacht bis vier.","effects":{"stats":{"happiness":13}}},{"text":"Niemand schläft mehr. Auch das Etwas nicht.","effects":{"stats":{"happiness":5,"health":-1}}}]},
+    {"label":"Nackt in den See springen, dort ist das Etwas nicht","outcomes":[{"text":"Vom Wasser aus siehst du es: ein Waschbär. Fünf Kilo. Er sieht dich auch. Er lacht.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "mx_quince",
+   "choices": [
+    {"label":"Den Walzer mit einem Cumbia-Finale umbauen","outcomes":[{"chance":2,"text":"Nach acht Takten Walzer kippt es, und selbst der Uropa ist auf der Tanzfläche. Die Cousine schreit vor Glück.","effects":{"stats":{"happiness":11},"bondAll":3}},{"text":"Nur du kippst. In die Torte. Die echte.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Den Großonkel zum Walzer holen, der seit Jahren nicht tanzt","outcomes":[{"text":"Er lässt den Stock stehen. 200 Gäste halten den Atem an. Die Kapelle spielt extra langsam.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Die Torte bewachen","outcomes":[{"chance":2,"text":"Sechs Stockwerke, vier kleine Verwandte, eine Nacht. Kein Krümel fehlt. Du bekommst das oberste Stück.","effects":{"stats":{"happiness":10}}},{"text":"Ein Stockwerk fehlt. Du hast geblinzelt. Einmal.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Ihr heimlich Turnschuhe bringen","outcomes":[{"text":"Unter dem Kleid sieht sie niemand. Sie tanzt bis fünf und zwinkert dir den ganzen Abend zu.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Beim Walzer absichtlich falsch herum drehen","conditions":{"wesen":["wild","chaotisch","waghalsig"]},"outcomes":[{"chance":2,"text":"Die ganze Ehrengarde folgt dir. Es sieht geplant aus. Nächstes Jahr machen es alle so.","effects":{"stats":{"happiness":12},"fame":1}},{"text":"Du stößt mit einem Schwan aus Eis zusammen. Er verliert den Kopf, du die Fassung.","effects":{"stats":{"happiness":5,"looks":-1}}}]}
+   ]
+  },
+  {
+   "id": "mx_muertos",
+   "choices": [
+    {"label":"Einen Zettel hinlegen: „War köstlich. Oma“","outcomes":[{"chance":2,"text":"Deine Mutter liest ihn, lacht, weint und kocht das Doppelte. Der Zettel liegt jetzt jedes Jahr dort.","effects":{"stats":{"happiness":11},"bondAll":4,"vars":{"herz":1}}},{"text":"„Oma konnte Mole nicht leiden“, sagt dein Onkel. Alle schauen auf dein Hemd.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Der Urgroßmutter auch etwas zu trinken hinstellen","outcomes":[{"text":"Am Morgen fehlt ein Schluck. Niemand sagt etwas. Alle lächeln.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Ein Foto aufstellen, das niemand kennt","outcomes":[{"chance":2,"text":"Eine Tante schaut lange hin. „Das ist Ramón. Er hat immer gesungen.“ Jetzt gehört er wieder dazu.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}},{"text":"Es ist das Foto, das im Rahmen aus dem Laden steckte. Ihr behaltet ihn trotzdem.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Den Weg aus Blüten bis zur Bushaltestelle legen","outcomes":[{"text":"Falls jemand mit dem Bus kommt. Um Mitternacht hält einer. Die Tür geht auf, niemand steigt aus. Alle winken.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Die Krümel untersuchen wie im Krimi","conditions":{"wesen":["schlau","pedantisch","dramatisch"]},"outcomes":[{"chance":2,"text":"Die Spur führt zu Onkel Beto. Er gesteht und kocht zwanzig neue.","effects":{"stats":{"happiness":10,"smarts":1}}},{"text":"Die Spur führt zum Altar zurück. Und endet dort.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "mx_tanda",
+   "choices": [
+    {"label":"Aus der Nummer zehn ein Fest machen","outcomes":[{"chance":2,"text":"Du kündigst an, dass am Ende alle eingeladen sind. Niemand springt ab. Der Topf ist voll, der Abend lang.","effects":{"stats":{"happiness":11},"moneyLocal":350,"jobPerformance":2}},{"text":"Alle kommen. Auch die aus der Buchhaltung, die nie eingezahlt haben.","effects":{"stats":{"happiness":4},"moneyLocal":-120}}]},
+    {"label":"Bei jeder Auszahlung mitfeiern","outcomes":[{"text":"Zehn Wochen, zehn Feste. Als du dran bist, tragen sie dich ins Büro.","effects":{"stats":{"happiness":12},"jobPerformance":2,"moneyLocal":30}}]},
+    {"label":"Die Zehn zur Glückszahl erklären","conditions":{"wesen":["gluecklich","charmant","gerissen"]},"outcomes":[{"chance":2,"text":"Bis Freitag wollen neun Leute mit dir tauschen. Du nimmst die Zwei.","effects":{"stats":{"happiness":10},"moneyLocal":40}},{"text":"Jetzt wollen alle die Zehn. Es wird neu gelost. Du ziehst die Zehn.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Für die Kollegin in Not auf deine Woche verzichten","outcomes":[{"text":"Ihr Kühlschrank war kaputt. Im Frühling steht eine Kiste voller Mole vor deiner Tür.","effects":{"stats":{"happiness":12},"moneyLocal":-80,"vars":{"herz":2},"jobPerformance":1}}]},
+    {"label":"Jede Woche einen Zettel mit in den Topf legen","outcomes":[{"chance":2,"text":"„Du hast heute gut ausgesehen.“ Nach fünf Wochen ist allen das Geld egal. Fast.","effects":{"stats":{"happiness":11},"jobPerformance":2,"vars":{"herz":1}}},{"text":"Auf dem ersten stand: „Ich weiß alles.“ Es war ein Scherz. Drei Kollegen haben trotzdem gestanden.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "mx_sismo",
+   "choices": [
+    {"label":"Die Straße mit Shampoo-Tipps unterhalten","outcomes":[{"chance":2,"text":"Die Nachbarin holt eine Flasche Wasser und spült. Du bist der sauberste Mensch auf dem Sammelplatz.","effects":{"stats":{"happiness":9}}},{"text":"Der Schaum läuft dir in die Augen. Du evakuierst in die falsche Richtung.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Den Hund der Nachbarin mit hinaustragen","outcomes":[{"text":"Er ist danach genauso schaumig wie du. Die Nachbarin küsst euch beide auf die Stirn.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Die Dusche im Regen beenden","outcomes":[{"chance":2,"text":"Es fängt wirklich an zu regnen. Applaus. Die Erde bleibt ruhig.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Es regnet nicht. Don Chucho kommt mit der Gießkanne.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Allen die Hand halten, die zittern","outcomes":[{"text":"Am Ende seid ihr eine Kette um den ganzen Block. Die Sirene schweigt. Niemand lässt los.","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]},
+    {"label":"Das Handtuch als neue Abendmode vorführen","conditions":{"wesen":["charmant","dramatisch","wild"]},"outcomes":[{"chance":2,"text":"Eine Woche später trägt es der halbe Block.","effects":{"stats":{"happiness":10},"fame":1,"vars":{"wild":1}}},{"text":"Ein Windstoß. Kein weiterer Kommentar.","effects":{"stats":{"happiness":4},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "br_samba",
+   "choices": [
+    {"label":"Die Flügel gegen einen Laubbläser tauschen","outcomes":[{"chance":2,"text":"Konfetti, zwei Kilometer weit. Die Jury erfindet eine Note für „Wetter“.","effects":{"stats":{"happiness":12},"fame":1,"vars":{"wild":1}}},{"text":"Du bläst der Königin den Kopfschmuck in die Loge des Gouverneurs.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Die Flügel im Bus anprobieren","conditions":{"wesen":["chaotisch","wild","waghalsig"]},"outcomes":[{"chance":2,"text":"Niemand kann mehr aussteigen. Also fährt der Bus beim Umzug mit. Note: 9,8.","effects":{"stats":{"happiness":13},"fame":1,"vars":{"wild":1}}},{"text":"Der Bus fährt los. Das Fenster ist offen. Du hast Auftrieb.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Nur die Glocke spielen, aber mit Gefühl","outcomes":[{"text":"Ein einziger Ton, achtzig Minuten lang. Am Ende weint der Dirigent.","effects":{"stats":{"happiness":11,"fitness":1}}}]},
+    {"label":"Der Näherin deinen Platz im Umzug schenken","outcomes":[{"text":"Seit 30 Jahren näht sie die Flügel. Heute trägt sie welche. Du rennst nebenher und hältst ihr das Wasser.","effects":{"addPerson":{"role":"freund","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Zur einzigen Probe nur Kuchen mitbringen","outcomes":[{"chance":2,"text":"Du kannst keinen Schritt, aber alle lieben dich. Du darfst nach vorn.","effects":{"stats":{"happiness":11},"moneyLocal":-15}},{"text":"Alle essen, niemand probt. Der Umzug wird sehr gemütlich.","effects":{"stats":{"happiness":9},"moneyLocal":-15}}]}
+   ]
+  },
+  {
+   "id": "br_junina",
+   "choices": [
+    {"label":"Als Priester kritische Fragen stellen","outcomes":[{"chance":2,"text":"„Kennt ihr euch überhaupt? Ihr seid in der 2b!“ Der Schulhof liegt vor Lachen am Boden.","effects":{"stats":{"happiness":11,"smarts":1}}},{"text":"Der Bräutigam wird unsicher. Die Hochzeit wird vertagt, der Maiskuchen nicht.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Statt der Trauung ein Rezept vorlesen","outcomes":[{"chance":2,"text":"„… und dann vierzig Minuten bei mittlerer Hitze.“ Der ganze Schulhof ruft „Amen“.","effects":{"stats":{"happiness":12}}},{"text":"Du liest aus Versehen die Zutaten zweimal vor. Jetzt sind zwei Kuchen getraut.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Dir einen Bart aus Maisfäden ankleben","outcomes":[{"text":"Bei jedem Wort verrutscht er ein Stück. Bei „Segen“ sitzt er auf der Stirn.","effects":{"stats":{"happiness":12},"fame":1}}]},
+    {"label":"Dem Kind helfen, das seinen Text vergessen hat","outcomes":[{"text":"Du flüsterst. Es nickt. Dann sagt es etwas viel Besseres, als im Text stand.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Die Hochzeit in eine Polonaise verwandeln","conditions":{"wesen":["wild","chaotisch","charmant"]},"outcomes":[{"chance":2,"text":"Um das Feuer, um den Kuchenstand, durchs Lehrerzimmer. Die Direktorin führt.","effects":{"stats":{"happiness":13,"fitness":1}}},{"text":"Die Kuh aus Pappe bleibt in der Tür stecken. Der Rest der Schule dahinter auch.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "br_amigo",
+   "choices": [
+    {"label":"Ihn als Tier beschreiben","outcomes":[{"chance":2,"text":"„Ein Faultier mit Terminkalender.“ Alle rufen seinen Namen. Er am lautesten.","effects":{"stats":{"happiness":10},"jobPerformance":3}},{"text":"Alle rufen den Namen der Chefin über ihm. Sie steht hinten.","effects":{"stats":{"happiness":1},"jobPerformance":-3}}]},
+    {"label":"Ihn pantomimisch darstellen","conditions":{"wesen":["dramatisch","waghalsig","wild"]},"outcomes":[{"chance":2,"text":"Seufzen, auf die Uhr schauen, Kaffee verschütten. Nach drei Sekunden rufen alle seinen Namen. Er auch.","effects":{"stats":{"happiness":11},"jobPerformance":-1,"fame":1}},{"text":"Er rät selbst mit. „Ein Kranich?“","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Ihm etwas schenken, das er wirklich braucht: Urlaub","outcomes":[{"text":"Ein Kalender, in dem zwei Wochen fehlen. Er starrt darauf. Im Juli ist er wirklich weg. Alle blühen auf.","effects":{"stats":{"happiness":11},"jobPerformance":3}}]},
+    {"label":"Sagen: „Er bringt jeden Tag selbst gekochten Reis mit“","outcomes":[{"text":"Stille. Das wusste niemand. „Für meine Mutter koche ich auch“, sagt er leise. Ab morgen esst ihr zusammen.","effects":{"stats":{"happiness":11},"jobPerformance":3,"vars":{"herz":2}}}]},
+    {"label":"Eine Tasse schenken: „Zweitbester Chef der Welt“","outcomes":[{"chance":2,"text":"Er sucht bis heute den besten.","effects":{"stats":{"happiness":10},"moneyLocal":-10,"vars":{"fies":1}}},{"text":"„Endlich ehrlich“, sagt er und trinkt nur noch daraus.","effects":{"stats":{"happiness":11},"jobPerformance":2,"moneyLocal":-10}}]}
+   ]
+  },
+  {
+   "id": "br_varzea",
+   "choices": [
+    {"label":"Die Laterne zum Kapitän ernennen","outcomes":[{"chance":2,"text":"Sie steht hinten sicher, verteilt Licht und beschwert sich nie. Ihr gewinnt 4:1.","effects":{"stats":{"happiness":10,"fitness":2}}},{"text":"Sie bekommt die Rote Karte. Ab der 60. Minute spielt ihr im Dunkeln.","effects":{"stats":{"happiness":6,"fitness":1}}}]},
+    {"label":"Den Ball unter dem Trikot ins Tor tragen","conditions":{"wesen":["gerissen","fies","chaotisch"]},"outcomes":[{"chance":2,"text":"Niemand merkt es. Nur die Laterne flackert.","effects":{"stats":{"happiness":10},"vars":{"fies":1}}},{"text":"Er fällt dir beim Jubeln heraus. Abseits, Hand und Bauch. Drei Karten.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Den Ältesten am Rand einwechseln","outcomes":[{"text":"Seu Geraldo, 74, in Sandalen. Ein Pass, vierzig Meter. Danach setzt er sich wieder hin.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Nach dem Spiel die Asche glatt ziehen","outcomes":[{"text":"Am nächsten Sonntag liegen dort Kreidelinien. Niemand sagt, von wem. Alle nennen dich „Chef“.","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]},
+    {"label":"Doppelpass mit der Laterne spielen","outcomes":[{"chance":2,"text":"Sie steht immer richtig. IMMER. 3:2.","effects":{"stats":{"happiness":13,"fitness":1}}},{"text":"Sie spielt zurück. Auf deine Nase.","effects":{"stats":{"happiness":5,"health":-1}}}]}
+   ]
+  },
+  {
+   "id": "ar_asado",
+   "choices": [
+    {"label":"Dem Fleisch leise gut zureden","outcomes":[{"chance":2,"text":"Als er zurückkommt, ist es perfekt. „Was hast du gemacht?“ – „Zugehört.“ Er nickt lange.","effects":{"stats":{"happiness":11}}},{"text":"Er steht schon eine Weile hinter dir.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Mit der Zange in der Hand eine Rede halten","conditions":{"wesen":["dramatisch","charmant","wild"]},"outcomes":[{"chance":2,"text":"„Volk von Argentinien!“ Alle heben das Glas. Das Fleisch wird perfekt, aus reinem Respekt.","effects":{"stats":{"happiness":12}}},{"text":"Beim dritten Satz fliegt eine Wurst in den Pool.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Den Grillmeister suchen gehen","outcomes":[{"text":"Er sitzt in der Küche und isst Salat. Heimlich. Ihr schließt einen Pakt.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Den Hund unauffällig wegschieben","outcomes":[{"chance":2,"text":"Er geht. Mit einer Rippe. Du hast nichts gesehen, er hat nichts gesehen.","effects":{"stats":{"happiness":8}}},{"text":"Er setzt sich neben dich und bewacht den Grill mit. Heute darf er auf die Bank.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Alle zum Applaus anstiften, bevor er zurück ist","outcomes":[{"text":"Er kommt heraus, vierzig Leute klatschen. Er wischt sich die Augen. „Der Rauch“, sagt er.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "ar_precios",
+   "choices": [
+    {"label":"Selbst einen Etikettierer in die Hand nehmen","outcomes":[{"chance":2,"text":"Du klebst rückwärts, er vorwärts. In der Mitte trefft ihr euch bei den Nudeln, zum Preis von März.","effects":{"stats":{"happiness":9},"moneyLocal":40,"vars":{"fies":1}}},{"text":"Man hält dich für das Personal. Du arbeitest drei Stunden und kennst jetzt alle Preise. Kurz.","effects":{"stats":{"happiness":3,"smarts":1}}}]},
+    {"label":"Ihn in ein Gespräch über Fußball verwickeln","conditions":{"wesen":["charmant","gerissen"]},"outcomes":[{"chance":2,"text":"93 Minuten, zwei Elfmeter, ein Trainerwechsel. Das ganze Viertel macht den Wagen voll.","effects":{"stats":{"happiness":11},"moneyLocal":60,"vars":{"herz":1}}},{"text":"Falscher Verein. Er klebt jetzt doppelt so schnell.","effects":{"stats":{"happiness":3},"moneyLocal":-15}}]},
+    {"label":"Einen der alten Preise als Andenken behalten","outcomes":[{"text":"Er hängt am Kühlschrank. Die Leute kommen, um ihn anzusehen.","effects":{"stats":{"happiness":7},"moneyLocal":-20}}]},
+    {"label":"Der alten Dame ihre Sachen holen, bevor er dort ist","outcomes":[{"text":"Nudeln, Milch, ein Flan. „Schneller!“, ruft sie aus dem Wagen. Sie sitzt drin. Sie lenkt.","effects":{"stats":{"happiness":12,"fitness":1},"vars":{"herz":2}}}]},
+    {"label":"Nur kaufen, was er nie beklebt","outcomes":[{"chance":2,"text":"Elf Dosen Palmherzen und eine Fahrradpumpe. Das Abendessen wird philosophisch.","effects":{"stats":{"happiness":8},"moneyLocal":15,"vars":{"wild":1}}},{"text":"Das sind nur der Feuerlöscher und er selbst.","effects":{"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "ar_egresados",
+   "choices": [
+    {"label":"Das offizielle Reisetagebuch führen","outcomes":[{"chance":2,"text":"Zehn Tage, vierhundert Zitate, drei davon druckbar. In zwanzig Jahren wird es bei Klassentreffen vorgelesen.","effects":{"stats":{"happiness":11,"smarts":1},"moneyLocal":-300}},{"text":"Der letzte Eintrag lautet „Tag 3“.","effects":{"stats":{"happiness":7},"moneyLocal":-300}}]},
+    {"label":"Den Lehrer zum Skifahren überreden","outcomes":[{"chance":2,"text":"Er fährt wie ein junger Gott. Es gibt Dinge, die man in der Schule nie erfährt.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}},{"text":"Er fährt wie ein alter Schrank. Ihr zieht ihn gemeinsam aus der Wehe.","effects":{"stats":{"happiness":10,"fitness":1}}}]},
+    {"label":"Jeden Tag eine andere Schokolade bewerten","conditions":{"wesen":["geniesserisch","pedantisch"]},"outcomes":[{"text":"Zehn Tage, 41 Sorten, ein Notizbuch. Der Laden hängt deine Liste ins Fenster.","effects":{"stats":{"happiness":11},"fame":1}}]},
+    {"label":"Die Person dazuholen, die immer allein im Bus sitzt","outcomes":[{"text":"Beim Frühstück seid ihr zu zweit, am dritten Tag zu neunt. Auf dem letzten Foto lacht sie am lautesten.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Eine Nacht wirklich schlafen","outcomes":[{"chance":2,"text":"Am nächsten Tag bist du der einzige Mensch mit offenen Augen.","effects":{"stats":{"happiness":8,"health":2}}},{"text":"Um vier tragen sie dich samt Matratze in die Disco.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "ar_mate",
+   "choices": [
+    {"label":"Mit „Bitte“ antworten, um es aufzuheben","outcomes":[{"chance":2,"text":"Alle lachen, und du bekommst den Mate direkt aus der Hand des Ältesten. Eine Ehre mit sehr viel Bitterkeit.","effects":{"stats":{"happiness":9}}},{"text":"Man hält es für ein Pfeifen. Der Hund kommt.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Zu jedem anderen auch „Danke“ sagen","conditions":{"wesen":["chaotisch","fies","wild"]},"outcomes":[{"chance":2,"text":"Nach zwei Minuten trinkt niemand mehr. Der Mate steht einsam in der Mitte.","effects":{"stats":{"happiness":8},"vars":{"wild":1,"fies":1}}},{"text":"Man reicht dir ein Wörterbuch.","effects":{"stats":{"happiness":5,"smarts":1}}}]},
+    {"label":"Nur noch den Daumen heben","outcomes":[{"text":"Sicher ist sicher. Du bekommst ihn elfmal. Um drei Uhr nachts zählst du die Fliesen.","effects":{"stats":{"happiness":8,"health":-1}}}]},
+    {"label":"Die Neue neben dir warnen, bevor sie „Danke“ sagt","outcomes":[{"text":"Sie schließt den Mund gerade noch rechtzeitig. Dann schiebt sie dir heimlich ihren zu.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Noch einmal ziehen, als wäre nichts","outcomes":[{"chance":2,"text":"Er ist ja noch bei dir. Man nennt das Gewohnheitsrecht.","effects":{"stats":{"happiness":9}}},{"text":"Du rührst mit dem Halm um. Sieben Menschen fassen sich ans Herz. Das war viel schlimmer als „Danke“.","effects":{"stats":{"happiness":1},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "jp_letzterzug",
+   "choices": [
+    {"label":"Den Bahnhofsvorsteher zum Kartenspielen überreden","outcomes":[{"chance":2,"text":"Er verliert viermal, höflich. Um 5:03 Uhr hält er dir persönlich die Tür auf.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Er gewinnt viermal, höflich. Du musst fegen.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Vor dem Getränkeautomaten auf Gesellschaft warten","outcomes":[{"text":"Um eins seid ihr zu dritt, um zwei zu siebt. Der Automat wird zum besten Barkeeper der Stadt.","effects":{"stats":{"happiness":11},"moneyLocal":-12}}]},
+    {"label":"Auf dem Bahnsteig schlafen, sehr ordentlich","conditions":{"wesen":["pedantisch","waghalsig"]},"outcomes":[{"chance":2,"text":"Schuhe daneben, Jacke gefaltet. Um fünf weckt dich der Vorsteher mit einer Verbeugung und Miso-Suppe.","effects":{"stats":{"happiness":9},"jobPerformance":1}},{"text":"Du wachst im Fundbüro auf. Mit Nummer.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}}]},
+    {"label":"Im Nudelladen bis zum Morgen bleiben","outcomes":[{"text":"Fünf Schüsseln. Bei der vierten erzählt dir der Koch, warum er nachts arbeitet. Bei der fünften weint ihr in die Brühe.","effects":{"stats":{"happiness":10},"moneyLocal":-30,"vars":{"herz":1}}}]},
+    {"label":"Ins Büro zurückgehen und morgen vor allen da sein","outcomes":[{"chance":2,"text":"Dein Chef kommt um sieben. Du sitzt schon da. Er verbeugt sich tiefer als sonst.","effects":{"stats":{"happiness":4,"health":-2},"jobPerformance":6}},{"text":"Dort sitzen schon neun andere. Alle haben den Zug verpasst. Niemand sagt etwas.","effects":{"stats":{"happiness":8},"jobPerformance":1}}]}
+   ]
+  },
+  {
+   "id": "jp_hanami",
+   "choices": [
+    {"label":"Die Plane mit Klebeband zu einer Rennstrecke machen","outcomes":[{"chance":2,"text":"Um 18 Uhr fahren acht Abteilungen mit Bento-Deckeln um die Kirschbäume. Der Chef führt.","effects":{"stats":{"happiness":10},"jobPerformance":5}},{"text":"Das Parkamt fährt auch mit. Es gewinnt. Die Plane ist weg.","effects":{"stats":{"happiness":3},"jobPerformance":-1}}]},
+    {"label":"Den Platz wie ein Grundstück einzäunen","conditions":{"wesen":["pedantisch","gerissen"]},"outcomes":[{"chance":2,"text":"Mit Briefkasten. Um elf kommt Post.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Jemand fragt nach der Miete. Du nennst eine Zahl. Er zahlt.","effects":{"stats":{"happiness":9},"moneyLocal":25}}]},
+    {"label":"Dem alten Mann ohne Plane einen Platz anbieten","outcomes":[{"text":"Er kommt seit 52 Jahren zu genau diesem Baum. Früher zu zweit. Abends stößt die ganze Abteilung mit ihm an.","effects":{"stats":{"happiness":13},"jobPerformance":2,"vars":{"herz":2}}}]},
+    {"label":"Jede Stunde ein Gedicht schreiben","outcomes":[{"text":"Das neunte: „Blüte auf der Stirn. / Der Chef bringt keinen Reis mit. / Ich bleibe trotzdem.“ Es hängt jetzt im Aufzug.","effects":{"stats":{"happiness":10},"jobPerformance":2}}]},
+    {"label":"Schon mittags anfangen zu feiern","outcomes":[{"chance":2,"text":"Um sechs kommt die Abteilung. Du hast den Platz verteidigt, achtmal gesungen und vier neue Kollegen aus einer anderen Firma.","effects":{"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":12},"jobPerformance":-1}},{"text":"Um sechs kommt die Abteilung. Du liegst quer. Es passt noch eine Person.","effects":{"stats":{"happiness":8},"jobPerformance":-2}}]}
+   ]
+  },
+  {
+   "id": "jp_sportfest",
+   "choices": [
+    {"label":"Unten einen Witz erzählen","outcomes":[{"chance":2,"text":"Die Pyramide bebt, aber sie hält, weil jeder die Pointe hören will. Rekordzeit.","effects":{"stats":{"happiness":9,"fitness":1}}},{"text":"Die Pointe kommt zu früh. Vier Klassenkameraden auch.","effects":{"stats":{"happiness":4,"health":-3}}}]},
+    {"label":"Laut bis zehn zählen","outcomes":[{"chance":2,"text":"Bei sieben zählt die ganze Tribüne mit. Bei zehn steht ihr noch. Bei vierzehn auch.","effects":{"stats":{"happiness":12,"fitness":2}}},{"text":"Vor Aufregung zählst du rückwärts. Bei null fallt ihr um, pünktlich.","effects":{"stats":{"happiness":9,"fitness":1}}}]},
+    {"label":"Denen oben sagen, dass du sie hast","outcomes":[{"text":"„Ich hab euch.“ Das Zittern hört auf, von unten nach oben.","effects":{"stats":{"happiness":12,"fitness":1},"vars":{"herz":2}}}]},
+    {"label":"An einen Pudding denken","conditions":{"wesen":["geniesserisch","chaotisch","spirituell"]},"outcomes":[{"chance":2,"text":"Ein Pudding wackelt, aber er fällt nicht. Ihr auch nicht.","effects":{"stats":{"happiness":11,"fitness":1},"vars":{"wild":1}}},{"text":"Ein Pudding wackelt. Dann fällt er. Alle landen weich und lachen.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Dir vorher Sand in die Hände reiben","outcomes":[{"text":"Ein alter Trick vom Hausmeister. Er nickt dir von der Tribüne aus zu.","effects":{"stats":{"happiness":10,"fitness":2}}}]}
+   ]
+  },
+  {
+   "id": "jp_muell",
+   "choices": [
+    {"label":"Dem Müllsack selbst einen Zettel mitgeben","outcomes":[{"chance":2,"text":"„Er gibt sich Mühe.“ Am nächsten Tag klebt ein Sternchen daran. Das erste seit elf Jahren in dieser Straße.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}},{"text":"Die Antwort ist laminiert und hat Fußnoten.","effects":{"stats":{"happiness":1,"smarts":1}}}]},
+    {"label":"Eine fünfte Kategorie erfinden","conditions":{"wesen":["pedantisch","schlau","wild"]},"outcomes":[{"chance":2,"text":"„Unklar, aber ehrlich“. Nach einem Monat steht sie im offiziellen Kalender.","effects":{"stats":{"happiness":11,"smarts":1},"vars":{"wild":1}}},{"text":"Es gab schon 43. Jetzt gibt es 44 und einen sehr müden Beamten.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Der neuen Nachbarin den Kalender erklären","outcomes":[{"text":"Sie ist seit Montag hier und den Tränen nah. Ihr malt ihn zusammen ab, mit kleinen Bildern. Jetzt hängt er im ganzen Haus.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Nachweisen, dass der Sack gar nicht deiner ist","outcomes":[{"chance":2,"text":"Er gehört der Nachbarschaftsleiterin. Ihr seht euch an. Ihr sagt beide nichts. Nie.","effects":{"stats":{"happiness":10},"vars":{"fies":1}}},{"text":"Doch, es ist deiner. Deine Einkaufsliste liegt obenauf. „Joghurt, Würde.“","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Um sechs aufstehen und die Müllabfuhr begrüßen","outcomes":[{"text":"Sie spielt eine kleine Melodie. Drei Männer in weißen Handschuhen winken. So fängt ein Tag an.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "kr_suneung",
+   "choices": [
+    {"label":"Ihn auf dem Gepäckträger durch den Park fahren","outcomes":[{"chance":2,"text":"Rentner bilden ein Spalier und rufen Vokabeln. Er ist vier Minuten zu früh und sehr wach.","effects":{"stats":{"happiness":12,"fitness":1},"vars":{"herz":2}}},{"text":"Ihr nehmt eine Ente mit. Er schafft es trotzdem. Die Ente darf nicht rein.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"An der Ampel den ganzen Verkehr anhalten","conditions":{"wesen":["waghalsig","dramatisch","charmant"]},"outcomes":[{"chance":2,"text":"Vierzig Autos hupen nicht, sie blinken ihm Glück. Er kommt zwei Minuten vor Beginn an.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}},{"text":"Ein Polizist kommt. Er schreibt keinen Strafzettel. Er schreibt dem Jungen „Viel Glück“ auf den Stift.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Erst einmal mit ihm durchatmen","outcomes":[{"text":"Einatmen bei Rot, ausatmen bei Grün. Dann rennt ihr. Im Februar kommt eine Karte: „Rot. Grün. Bestanden.“","effects":{"stats":{"happiness":13,"fitness":1},"vars":{"herz":2}}}]},
+    {"label":"Den Kurierroller neben dir chartern","outcomes":[{"chance":2,"text":"Er sitzt zwischen zwei Suppen. Er kommt pünktlich an und riecht nach Kimchi.","effects":{"stats":{"happiness":12},"moneyLocal":-15}},{"text":"Der Kurier schreibt heute selbst die Prüfung. Jetzt fahren beide. Du trägst die Suppe aus.","effects":{"stats":{"happiness":12},"vars":{"wild":1,"herz":1}}}]},
+    {"label":"Ihm sagen, dass du damals auch zu spät warst","outcomes":[{"text":"„Und dann?“ „Dann stand ich irgendwann hier und hatte Zeit für dich.“ Er lacht und rennt los.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "kr_chuseok",
+   "choices": [
+    {"label":"Einen Reiskuchen in Form deines Gehalts falten","outcomes":[{"chance":2,"text":"Niemand kann ihn deuten, alle loben ihn. {partner} lacht so sehr, dass die Tante mitlacht.","effects":{"stats":{"happiness":10},"bond":6}},{"text":"„Ach, so klein?“, sagt die Tante.","effects":{"stats":{"happiness":-1},"bond":2}}]},
+    {"label":"Schon im Stau mit dem Falten anfangen","outcomes":[{"chance":2,"text":"Bei Kilometer 40 hilft das Auto links, bei 90 das rechts. Ihr kommt mit 300 fertigen an.","effects":{"stats":{"happiness":13}}},{"text":"{partner} bremst. Ihr kommt an und seht selbst aus wie Reiskuchen.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Auf die Gehaltsfrage mit einem Lied antworten","conditions":{"wesen":["charmant","dramatisch","wild"]},"outcomes":[{"chance":2,"text":"Vier Strophen, keine einzige Zahl. Die Familie verlangt eine Zugabe.","effects":{"stats":{"happiness":11}}},{"text":"Beim Refrain rutscht dir die Zahl heraus. Sie reimt sich leider sehr gut.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Der Person helfen, die seit fünf in der Küche steht","outcomes":[{"text":"„Setz dich doch zu den Gästen.“ „Nein.“ Nach 200 Reiskuchen gehörst du zur Familie. Es gibt keine Urkunde, nur eine Schürze.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Mit {partner} um die Wette falten","outcomes":[{"text":"146 zu 154. Wer verliert, fährt zurück. Ihr streitet noch auf der Autobahn, wer das war.","effects":{"stats":{"happiness":11}}}]}
+   ]
+  },
+  {
+   "id": "kr_hagwon",
+   "choices": [
+    {"label":"Den Stand in Vokabeln umwandeln","outcomes":[{"chance":2,"text":"„Scharf, schärfer, Hilfe.“ Die Verkäuferin fragt dich ab. Du schreibst morgen eine Eins und schwitzt noch immer.","effects":{"stats":{"happiness":9},"grades":4}},{"text":"Du weißt jetzt sieben Wörter für „Durchfall“.","effects":{"stats":{"happiness":2,"health":-2},"grades":1}}]},
+    {"label":"Der Verkäuferin eine Matheaufgabe zeigen","outcomes":[{"chance":2,"text":"Sie löst sie im Kopf. Sie hat früher an der Uni gelehrt. Ab jetzt lernst du hier.","effects":{"stats":{"happiness":11,"smarts":1},"grades":4}},{"text":"„Acht Stück zu vier, macht?“ Es ist die einzige Aufgabe, die du heute noch schaffst.","effects":{"stats":{"happiness":9},"grades":1}}]},
+    {"label":"Auf dem Heimweg alle Sterne zählen","outcomes":[{"text":"Es sind drei. Es ist eben die Stadt. Aber du hast heute zum ersten Mal nach oben geschaut.","effects":{"stats":{"happiness":10,"health":1}}}]},
+    {"label":"Für die ganze Klasse Reiskuchen mitbringen","outcomes":[{"text":"Dreißig müde Gesichter heben sich gleichzeitig. Sogar der Lehrer nimmt zwei.","effects":{"stats":{"happiness":12},"moneyLocal":-12,"vars":{"herz":2}}}]},
+    {"label":"Mit offenen Augen schlafen","conditions":{"wesen":["gerissen","waghalsig"]},"outcomes":[{"chance":2,"text":"Du träumst die richtige Lösung. Niemand kann sich das erklären.","effects":{"stats":{"happiness":9,"health":1},"grades":2,"vars":{"wild":1}}},{"text":"Du antwortest im Schlaf: „Zweimal scharf, bitte.“","effects":{"stats":{"happiness":6},"grades":-1}}]}
+   ]
+  },
+  {
+   "id": "kr_lieferung",
+   "choices": [
+    {"label":"Die Bäume umnummerieren","outcomes":[{"chance":2,"text":"Mit Kreide, von links nach rechts. Du regelst den gesamten Hähnchenverkehr am Fluss und bekommst Keulen als Dank.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Jemand nummeriert von rechts. Um neun hat jeder das Hähnchen von jemand anderem.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Dich als Baum verkleiden","conditions":{"wesen":["wild","chaotisch","waghalsig"]},"outcomes":[{"chance":2,"text":"„Dritter Baum links“, sagt der Fahrer und hängt dir die Tüte an den Ast.","effects":{"stats":{"happiness":13},"vars":{"wild":1}}},{"text":"Ein Hund kommt vorbei. Mehr muss niemand wissen.","effects":{"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Dem Fahrer ein Stück anbieten","outcomes":[{"text":"Er hat heute sechzig ausgeliefert und noch keins gegessen. Er setzt sich fünf Minuten. Der Fluss glitzert.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Alle Lieferungen nach Soße sortieren","outcomes":[{"chance":2,"text":"Scharf links, Knoblauch rechts, Honig in die Mitte. Es ist die ordentlichste Wiese des Landes.","effects":{"addPerson":{"role":"freund","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":10}}},{"text":"Die Knoblauch-Leute gründen eine eigene Wiese.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Nächstes Mal den Fluss als Adresse angeben","outcomes":[{"text":"Er kommt mit dem Tretboot. Er trägt eine Krawatte. Fünf Sterne.","effects":{"stats":{"happiness":12},"moneyLocal":-18,"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "cn_chunyun",
+   "choices": [
+    {"label":"Im Speisewagen Teigtaschen falten","outcomes":[{"chance":2,"text":"Sechshundert Stück, dafür ein Sitzplatz am Fenster und eine neue Familie bis Wuhan.","effects":{"stats":{"happiness":11},"moneyLocal":20,"bondAll":2}},{"text":"Du verpasst deinen Halt. Die Köchin will dich nicht gehen lassen.","effects":{"stats":{"happiness":5},"bondAll":1}}]},
+    {"label":"Im Gang ein Bett aus Koffern bauen","outcomes":[{"chance":2,"text":"Ihr schlaft in Schichten, zwei Stunden pro Person. Zum Abschied tauscht ihr Nummern und Nüsse.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}},{"text":"Um drei zieht jemand den untersten Koffer heraus. Er muss hier aussteigen.","effects":{"stats":{"happiness":5,"health":-1}}}]},
+    {"label":"Der Frau mit dem Baby den Fensterplatz erkämpfen","outcomes":[{"text":"Elf Leute rücken. Das Baby schläft neunzehn Stunden. Der ganze Wagen flüstert.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Mit dem Schaffner „Wer bin ich?“ spielen","conditions":{"wesen":["charmant","chaotisch"]},"outcomes":[{"text":"Auf seiner Stirn steht seit sechs Stunden „Kaiser“. Er kontrolliert jetzt mit anderer Haltung.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]},
+    {"label":"Absichtlich den langsamsten Zug nehmen","outcomes":[{"chance":2,"text":"31 Stunden, leer, grün. An jedem Bahnhof verkauft jemand etwas Warmes. Ausgeruht bist am Ende nur du.","effects":{"stats":{"happiness":12,"health":2},"moneyLocal":-25}},{"text":"Er kommt pünktlich zum Frühlingsfest an. Zum nächsten.","effects":{"stats":{"happiness":4},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "cn_hongbao",
+   "choices": [
+    {"label":"Tante Li Butter auf den Bildschirm schmieren","outcomes":[{"chance":2,"text":"Zum ersten Mal seit sechs Jahren gewinnt jemand anderes. Sie schaut dich lange an. Dann grinst sie.","effects":{"stats":{"happiness":10},"moneyLocal":35,"vars":{"fies":1}}},{"text":"Sie gewinnt mit der Nase.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Den Klingelton von Tante Li nachmachen","conditions":{"wesen":["gerissen","fies","wild"]},"outcomes":[{"chance":2,"text":"Sie sucht drei Minuten lang ihr Telefon. Du hast freie Bahn.","effects":{"stats":{"happiness":11},"moneyLocal":30,"vars":{"fies":1}}},{"text":"Sie hat ihr Telefon in der Hand. Natürlich hat sie das.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Einen Umschlag mit genau einem Cent verschicken","outcomes":[{"text":"47 Leute kämpfen darum. Tante Li gewinnt. Sie hat ihn eingerahmt.","effects":{"stats":{"happiness":11},"moneyLocal":-1}}]},
+    {"label":"Deiner Großtante zeigen, wie man tippt","outcomes":[{"text":"Sie tippt einmal. Sie gewinnt alles. Sie tippt nie wieder. „Man soll aufhören, wenn es am schönsten ist.“","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Echte Umschläge basteln und an die Türen hängen","outcomes":[{"chance":2,"text":"Im Chat wird es still. Alle stehen im Flur und öffnen Papier.","effects":{"stats":{"happiness":12},"moneyLocal":-20,"vars":{"herz":1}}},{"text":"Tante Li ist auch im Flur schneller.","effects":{"stats":{"happiness":8},"moneyLocal":-20}}]}
+   ]
+  },
+  {
+   "id": "cn_platz",
+   "choices": [
+    {"label":"Ihnen heimlich ein Schlaflied auf die Box spielen","outcomes":[{"chance":2,"text":"40 Damen wiegen sich, gähnen und gehen um halb acht nach Hause. Am nächsten Tag wollen sie es wieder.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Sie tanzen dazu. Es ist jetzt der Hit des Sommers. Unter deinem Fenster.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Ihnen dein Lieblingslied vorschlagen","outcomes":[{"chance":2,"text":"Sie tanzen sechs Minuten ohne Pause. Die Anführerin verlangt mehr davon.","effects":{"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":11}}},{"text":"Sie hören höflich zu. Dann läuft wieder das Lied mit der Trompete.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Dein Fenster als Loge vermieten","conditions":{"wesen":"gerissen"},"outcomes":[{"text":"Drei Rentner, {€5} pro Abend, eigenes Kissen. Sie bewerten jede Drehung.","effects":{"stats":{"happiness":9},"moneyLocal":60}}]},
+    {"label":"Um sieben mit Wasser und Handtüchern unten stehen","outcomes":[{"text":"40 Damen, 40 Becher. Am nächsten Abend ist die Musik leiser. Nur ein bisschen. Für dich.","effects":{"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Ohrstöpsel rein und auf dem Balkon mitmachen","outcomes":[{"chance":2,"text":"Ohne Ton sieht es aus wie ein Gebet. Du machst es jetzt jeden Abend.","effects":{"stats":{"happiness":10,"fitness":1}}},{"text":"Du bist einen Takt hinterher. Vierzig Damen sehen es. Vierzig Damen zeigen dir, wie.","effects":{"stats":{"happiness":9,"fitness":1}}}]}
+   ]
+  },
+  {
+   "id": "cn_schultor",
+   "choices": [
+    {"label":"Omas Suppe gegen Hausaufgabenhilfe tauschen","outcomes":[{"chance":2,"text":"Der Klassenbeste nimmt zwei Schalen. Oma nickt: „So funktioniert die Welt, Kind.“","effects":{"stats":{"happiness":9},"grades":4,"bondAll":2}},{"text":"Oma hört zu. Die Hausaufgaben machst du jetzt selbst, unter Aufsicht, mit Suppe.","effects":{"stats":{"happiness":4},"grades":2,"bondAll":2}}]},
+    {"label":"Oma für die ganze Klasse anmelden","outcomes":[{"chance":2,"text":"Am Montag kommt sie mit einem Handwagen. Die Kantine bestellt auch eine Portion.","effects":{"stats":{"happiness":13},"fame":1}},{"text":"„Dreißig? Gib mir eine Stunde.“ Sie braucht vierzig Minuten.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Sie vor allen fest umarmen","outcomes":[{"text":"Kurz ist es still. Dann fragt jemand: „Hat deine Oma noch einen Platz frei?“","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Am Tor eine Warteliste führen","conditions":{"wesen":["gerissen","pedantisch","charmant"]},"outcomes":[{"text":"Platz 1: der Direktor. Er versucht trotzdem zu drängeln.","effects":{"stats":{"happiness":11,"smarts":1}}}]},
+    {"label":"Sie fragen, ob sie mit in Mathe kommt","outcomes":[{"chance":2,"text":"Sie rechnet mit Bohnen. Der Lehrer schreibt mit.","effects":{"stats":{"happiness":12},"grades":3}},{"text":"Sie schläft in der letzten Reihe ein. Alle sind ganz leise. Es ist die ruhigste Stunde des Jahres.","effects":{"stats":{"happiness":11},"grades":1}}]}
+   ]
+  },
+  {
+   "id": "in_hochzeit",
+   "choices": [
+    {"label":"Dem Pferd den Bräutigam vorstellen","outcomes":[{"chance":2,"text":"Sie schweigen, sie schauen, sie verstehen sich. Er reitet ein, als hätte es den Regen bestellt.","effects":{"stats":{"happiness":11}}},{"text":"Das Pferd entscheidet sich für den Trauzeugen.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Dem Pferd ein eigenes Zelt geben","outcomes":[{"chance":2,"text":"Mit Teppich und Möhren. Nach einer Stunde kommt es freiwillig heraus, frisch gekämmt.","effects":{"stats":{"happiness":11}}},{"text":"Es will nie wieder heraus. Es empfängt jetzt Gäste.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Aus 700 Regenschirmen ein Dach binden","conditions":{"wesen":["chaotisch","charmant","schlau"]},"outcomes":[{"text":"Von oben sieht es aus wie eine riesige Blume. Eine Drohne filmt es. Vier Millionen Aufrufe.","effects":{"stats":{"happiness":13},"fame":3}}]},
+    {"label":"Den Bräutigam tragen","outcomes":[{"chance":2,"text":"Zu acht, auf einem Sofa. Er winkt. Das Pferd läuft daneben und schaut zu ihm hinauf.","effects":{"stats":{"happiness":13,"fitness":1},"vars":{"wild":1}}},{"text":"An der zweiten Pfütze rutscht das Sofa. Der Auftritt ist schneller als geplant.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Die Großmutter im Rollstuhl trocken nach vorn bringen","outcomes":[{"text":"Erste Reihe, drei Schirme, ein Schal. „Auf meiner hat es auch geregnet“, sagt sie. „Sechzig Jahre hat es gehalten.“","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "in_cricket",
+   "choices": [
+    {"label":"Frau Rao ins Team holen","outcomes":[{"chance":2,"text":"Sie war Landesmeisterin, 1974. Ab jetzt schlägt sie, und ihr klingelt bei anderen Leuten.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Sie wirft. Ihr seid nach vier Bällen alle raus.","effects":{"stats":{"happiness":8,"fitness":1}}}]},
+    {"label":"Das Fenster mit deinem Taschengeld bezahlen","outcomes":[{"text":"Sie zählt die Münzen, gibt dir die Hälfte zurück und eine Samosa dazu.","effects":{"stats":{"happiness":8},"moneyLocal":-6,"vars":{"herz":2}}}]},
+    {"label":"Fragen, wie viele Bälle sie schon hat","outcomes":[{"chance":2,"text":"Sie öffnet einen Schrank. 214. Alle mit Datum. Euer erster ist auch dabei.","effects":{"stats":{"happiness":12}}},{"text":"„Keinen“, sagt sie. Hinter ihr rollt einer vorbei.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Ihr einen Fensterladen basteln","conditions":{"wesen":["pedantisch","herz","schlau"]},"outcomes":[{"text":"Aus einem alten Schläger. Er hält. Wer ihn trifft, bekommt ab jetzt vier Punkte.","effects":{"stats":{"happiness":11,"smarts":1},"vars":{"herz":1}}}]},
+    {"label":"Sagen, es war der Wind","outcomes":[{"chance":2,"text":"„Der Wind hat eine gute Rückhand“, sagt sie. Ihr müsst beide lachen.","effects":{"stats":{"happiness":8}}},{"text":"Sie schaut auf den Schläger in deiner Hand. Dann auf die Palme, die sich nicht bewegt.","effects":{"stats":{"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "in_tante",
+   "choices": [
+    {"label":"Den Tanten selbst Fotos zeigen: von Snacks","outcomes":[{"chance":2,"text":"„Dieser hier ist treu, knusprig und immer da.“ Die strengste Tante lacht, bis ihr die Brille rutscht.","effects":{"stats":{"happiness":11},"bondAll":3}},{"text":"Sie kennt die Familie des Samosas. Gute Familie. Sie ruft dort an.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Einen sehr langen Zeitplan vorlegen","conditions":{"wesen":["pedantisch","gerissen","schlau"]},"outcomes":[{"chance":2,"text":"Mit Balkendiagramm bis 2090. Die Tanten sind begeistert. Eine möchte auch so etwas für ihren Sohn.","effects":{"stats":{"happiness":10,"smarts":1}}},{"text":"Sie finden sofort die Lücke im März.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Sie ablenken: „Und wie geht es deinem Knie?“","outcomes":[{"text":"Elf Minuten Knie, zwanzig Minuten Hüfte. Du gehst rückwärts aus dem Kreis.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Die stillste Tante fragen, was SIE mit dreißig wollte","outcomes":[{"text":"„Fliegen“, sagt sie. Alle schweigen. Im Herbst macht sie den Segelflugschein.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Die Fotos nach Frisur bewerten","outcomes":[{"chance":2,"text":"Nummer vier ist ein Kleiderständer. Die Tanten lachen, bis eine Brille fällt.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Nummer zwei steht hinter dir. Gute Frisur.","effects":{"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "in_diwali",
+   "choices": [
+    {"label":"Den Rollerfahrer mitmalen lassen","outcomes":[{"chance":2,"text":"Er malt ein Hinterrad, das euch allen die Sprache verschlägt. Seine Pizza wird kalt, das Muster ist perfekt.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}},{"text":"Er malt gern. Und viel. Auch die Tür. Auch dich.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Zur Strafe den Roller bemalen","conditions":{"wesen":["wild","hitzig","chaotisch"]},"outcomes":[{"chance":2,"text":"Er ist jetzt der schönste Roller der Stadt. Der Fahrer holt sofort den von seinem Bruder.","effects":{"stats":{"happiness":12},"moneyLocal":20,"vars":{"wild":1}}},{"text":"Er bedankt sich und fährt weiter. Durch das Muster der Nachbarn.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Eine winzige Ampel danebenstellen","outcomes":[{"text":"Nächstes Jahr halten dort zwei Ziegen und ein Bus.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Der Nachbarin helfen, deren Muster ganz verwischt ist","outcomes":[{"text":"Ihr verbindet beide zu einem. Es reicht bis zur Ecke. Um Mitternacht ist die ganze Straße ein Teppich.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Dem Fahrer eine Süßigkeit zuwerfen","outcomes":[{"chance":2,"text":"Er fängt sie mit dem Mund und fährt einen perfekten Bogen.","effects":{"stats":{"happiness":12}}},{"text":"Er bremst, um sie aufzuheben. Genau auf dem Pfau.","effects":{"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "ae_iftar",
+   "choices": [
+    {"label":"Beim Abwasch zum Küchenchef aufsteigen","outcomes":[{"chance":2,"text":"Vierzig Teller, sechs Tanten, eine Rangordnung. Am Ende darfst du den großen Topf anfassen.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}},{"text":"„Gäste spülen nicht.“ Du wirst sanft, aber endgültig zurück ans Dessert gesetzt.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Den Kindern am Tisch einen Kartentrick zeigen","outcomes":[{"chance":2,"text":"Die Karte steckt unter einer Dattel. Elf Kinder wollen dich behalten.","effects":{"stats":{"happiness":12}}},{"text":"Du findest die Karte nicht. Ein Kind zieht sie aus deinem Ärmel. Noch besser.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Fragen, was du morgen mitbringen darfst","outcomes":[{"text":"„Dich“, sagt der Großvater. Also kommst du an dreißig Abenden.","effects":{"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Einen Tag lang mitfasten","conditions":{"wesen":["spirituell","pedantisch","waghalsig"]},"outcomes":[{"text":"Beim ersten Schluck Wasser verstehst du, warum alle lächeln.","effects":{"stats":{"happiness":12,"smarts":1}}}]},
+    {"label":"Dreimal „Nein danke“ sagen, dann doch nehmen","outcomes":[{"chance":2,"text":"Genau richtig. Die Gastgeberin nickt. Dein Teller ist jetzt ein Gebirge.","effects":{"stats":{"happiness":10}}},{"text":"Du verzählst dich und sagst es viermal. Kurze Stille. Dann lädt sie trotzdem auf.","effects":{"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "ae_sandsturm",
+   "choices": [
+    {"label":"Den Sand als Einrichtung akzeptieren","outcomes":[{"chance":2,"text":"Du stellst eine Liege ins Schlafzimmer und einen Schirm daneben. Der beste Urlaub des Jahres.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"In der Kaffeemaschine lebt jetzt auch eine Düne.","effects":{"stats":{"happiness":1},"moneyLocal":-90}}]},
+    {"label":"Das Auto absichtlich nie wieder waschen","outcomes":[{"text":"Nach einem Monat wächst etwas auf dem Dach. Ein Falke landet darauf. Es ist jetzt Landschaft.","effects":{"stats":{"happiness":9},"moneyLocal":10,"vars":{"wild":1}}}]},
+    {"label":"Den Straßenarbeitern im Unterstand Tee ausgeben","outcomes":[{"text":"Zwölf Männer, zwölf Länder, eine Kanne. Einer zeigt dir Fotos von seiner Tochter. Ihr sitzt da, bis der Himmel wieder blau ist.","effects":{"stats":{"happiness":12},"moneyLocal":-15,"vars":{"herz":2}}}]},
+    {"label":"Den Sand im Schlafzimmer zum Zen-Garten harken","conditions":{"wesen":["spirituell","pedantisch","gluecklich"]},"outcomes":[{"chance":2,"text":"Mit zwei Steinen und einer Socke. Du hast noch nie so gut geschlafen.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Nachts gehst du ins Bad. Morgens fängst du von vorn an.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Die Nachbarin anrufen, die einen Schlüssel hat","outcomes":[{"chance":2,"text":"Sie hat das Fenster schon zugemacht. Sie macht es jedes Mal zu. Du erfährst es erst heute.","effects":{"stats":{"happiness":11},"moneyLocal":-10,"vars":{"herz":1}}},{"text":"Sie macht zu. Sie räumt auch auf. Du findest nie wieder etwas.","effects":{"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "ae_wueste",
+   "choices": [
+    {"label":"Eine Sandburg über das Auto bauen","outcomes":[{"chance":2,"text":"Mit Türmen und Tiefgarage. Eine Reisegruppe bezahlt Eintritt und zieht euch danach heraus.","effects":{"stats":{"happiness":11},"moneyLocal":80,"vars":{"wild":1}}},{"text":"Ihr findet das Auto nicht mehr. Das Kamel auch nicht.","effects":{"stats":{"happiness":3},"moneyLocal":-200}}]},
+    {"label":"Dem Kamel den Fahrersitz anbieten","conditions":{"wesen":["waghalsig","chaotisch","wild"]},"outcomes":[{"chance":2,"text":"Es zieht lieber. Rückwärts, mit Blick auf dich, ohne eine Miene zu verziehen. Ihr seid frei.","effects":{"stats":{"happiness":13},"vars":{"wild":1}}},{"text":"Es steigt ein. Es steckt jetzt auch fest.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Auf die Düne steigen und auf die Sterne warten","outcomes":[{"text":"Erst einer, dann alle. Du vergisst, dass es das Auto überhaupt gibt.","effects":{"stats":{"happiness":13,"health":1}}}]},
+    {"label":"Erst den anderen festgefahrenen Autos helfen","outcomes":[{"text":"Vier Autos, vier Familien. Dann ziehen alle vier an deinem. Danach gibt es Reis aus einem Topf für zwanzig.","effects":{"stats":{"happiness":13,"fitness":1},"vars":{"herz":2}}}]},
+    {"label":"Den Pannendienst rufen und den Ort beschreiben","outcomes":[{"chance":2,"text":"„Sand. Links auch Sand.“ „Ah“, sagt der Mann, „bei Khalid.“ Zwanzig Minuten später ist er da.","effects":{"stats":{"happiness":9},"moneyLocal":-60}},{"text":"„Sehen Sie ein Kamel?“ „Ja.“ „Das ist die Zentrale.“","effects":{"stats":{"happiness":11},"moneyLocal":-60,"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "ae_nationen",
+   "choices": [
+    {"label":"Ein Gericht aus allen 19 Ländern gleichzeitig kochen","outcomes":[{"chance":2,"text":"Es ist grün, es dampft, und es ist unglaublich gut. Niemand kann es je wiederholen.","effects":{"stats":{"happiness":11,"smarts":1},"vars":{"wild":1}}},{"text":"Die Mensa bittet um das Rezept, für den Rohrreiniger.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Mit dem Kind kochen, das niemanden zum Kochen hat","outcomes":[{"text":"Seine Mutter arbeitet nachts. Ihr kocht zu zweit, nach einem Zettel. Sein Teller ist als erster leer.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Ein Land erfinden und dafür kochen","conditions":{"wesen":["chaotisch","charmant","gerissen"]},"outcomes":[{"chance":2,"text":"„Nudeln nach Art von Flumbia.“ Es ist die längste Schlange. Drei Kinder waren angeblich schon dort.","effects":{"stats":{"happiness":13},"vars":{"wild":1}}},{"text":"Die Geografielehrerin fragt nach der Hauptstadt. „Löffel“, sagst du.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"„Lecker“ in allen Sprachen lernen","outcomes":[{"text":"19 Wörter. Zum ersten Mal hast du mit allen in der Klasse gesprochen.","effects":{"stats":{"happiness":12,"smarts":2}}}]},
+    {"label":"Einen einzigen, sehr langen Tisch fordern","outcomes":[{"chance":2,"text":"Quer über den Schulhof. Niemand sitzt am Rand.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}},{"text":"Er ist so lang, dass die Suppe am Ende kalt ankommt. Niemand stört sich daran.","effects":{"stats":{"happiness":10}}}]}
+   ]
+  },
+  {
+   "id": "za_loadshedding",
+   "choices": [
+    {"label":"Die Dunkelheit als Teil der Präsentation verkaufen","outcomes":[{"chance":2,"text":"„Und genau so sieht es ohne uns aus.“ Klick. Der Kunde unterschreibt im Dunkeln.","effects":{"stats":{"happiness":10},"jobPerformance":6}},{"text":"Der Strom bleibt da. Du sitzt mit Taschenlampe im hellen Zimmer.","effects":{"stats":{"happiness":2},"jobPerformance":-1}}]},
+    {"label":"Ein Foto von dir vor die Kamera kleben","conditions":{"wesen":["gerissen","waghalsig","chaotisch"]},"outcomes":[{"chance":2,"text":"Der Strom ist weg, dein Bild bleibt stehen. Der Kunde sagt: „Endlich jemand, der zuhört.“","effects":{"stats":{"happiness":11},"jobPerformance":4,"vars":{"wild":1}}},{"text":"Das Foto ist vom Strand. Der Kunde hat Fragen.","effects":{"stats":{"happiness":4},"jobPerformance":-2}}]},
+    {"label":"Fragen, ob der Kunde auch Kerzen mag","outcomes":[{"text":"Er sitzt selbst im Dunkeln. Er wohnt drei Straßen weiter. Ihr trefft euch am Zaun.","effects":{"stats":{"happiness":11},"jobPerformance":3,"vars":{"herz":1}}}]},
+    {"label":"Den Strom auf dem Fahrrad selbst erzeugen","outcomes":[{"chance":2,"text":"Du trittst, du redest, du keuchst. „Sie brennen ja für das Thema!“, sagt der Kunde.","effects":{"stats":{"happiness":11,"fitness":1},"jobPerformance":4}},{"text":"Bei jedem Satzzeichen geht das Licht aus.","effects":{"stats":{"happiness":6,"fitness":1},"jobPerformance":-1}}]},
+    {"label":"Das Gespräch auf morgen legen und früh schlafen","outcomes":[{"text":"Neun Stunden, stockdunkel, kein Gerät blinkt. Morgen bist du unschlagbar.","effects":{"stats":{"happiness":8,"health":2},"jobPerformance":1}}]}
+   ]
+  },
+  {
+   "id": "za_braai",
+   "choices": [
+    {"label":"Eine eigene, winzige Kohle danebenlegen","outcomes":[{"chance":2,"text":"Eine Kohle, eine Wurst. Alle schauen zu. Sie ist zuerst fertig, und niemand sagt ein Wort.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Es ist jetzt ein Wettbewerb. Er dauert bis Mitternacht, und ihr habt beide verbrannte Finger.","effects":{"stats":{"happiness":5,"health":-1}}}]},
+    {"label":"Ganz laut „Interessant“ sagen","conditions":{"wesen":["fies","waghalsig"]},"outcomes":[{"chance":2,"text":"Er dreht sich um. Langsam. Dann wartet er noch zehn Minuten. Kein Wort. Respekt.","effects":{"stats":{"happiness":9},"vars":{"fies":1}}},{"text":"Das Wort hängt über dem Feuer wie Rauch. Dein Teller kommt als letzter.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Ihm einfach etwas zu trinken bringen","outcomes":[{"text":"Er rückt zur Seite. Zwanzig Zentimeter. In diesem Land ist das ein Ritterschlag.","effects":{"stats":{"happiness":11},"moneyLocal":-3,"vars":{"herz":1}}}]},
+    {"label":"Den Jungen mitnehmen, der sich nicht zu fragen traut","outcomes":[{"text":"„Darf er mal wenden?“ Lange Pause. Dann reicht der Mann die Zange weiter, zum ersten Mal seit 1996.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Den Wetterbericht vorlesen","outcomes":[{"chance":2,"text":"„Wind aus Nordost, dreht.“ Er rückt den Grill. Ganz von allein.","effects":{"stats":{"happiness":9,"smarts":1}}},{"text":"„Regen ab sechs.“ Es ist fünf vor sechs. Ihr esst zu zwölft in der Garage. Es ist herrlich.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "za_pavian",
+   "choices": [
+    {"label":"Auf dem Beifahrersitz Platz nehmen","outcomes":[{"chance":2,"text":"Ihr esst schweigend, jeder eine Hälfte, mit Blick aufs Meer. Dann steigt er aus und schließt leise die Tür.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Er stellt den Sitz ein. Er will länger bleiben.","effects":{"stats":{"happiness":3},"moneyLocal":-60}}]},
+    {"label":"Seinen Führerschein sehen wollen","conditions":{"wesen":["pedantisch","charmant","waghalsig"]},"outcomes":[{"chance":2,"text":"Er reicht dir eine Papierserviette. Das Foto stimmt ungefähr.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Er hupt.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Ein zweites Sandwich weit weg werfen","outcomes":[{"chance":2,"text":"Er schaut das Sandwich an. Dann dich. Dann das Sandwich. Er geht.","effects":{"stats":{"happiness":9}}},{"text":"Jetzt sitzen zwei Paviane im Auto.","effects":{"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"label":"Den Touristen nebenan warnen: Seine Tür steht offen","outcomes":[{"text":"Er schließt sie in letzter Sekunde. Der Pavian sieht dich an. Er wird sich das merken.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Warten, bis er die Sitzheizung findet","outcomes":[{"text":"Er findet sie. Er schließt die Augen. Es ist der schönste Moment seines Lebens, und du warst dabei.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "za_matric",
+   "choices": [
+    {"label":"In einer Schubkarre, sehr elegant","outcomes":[{"chance":2,"text":"Mit Samtkissen und Chauffeur. Die Nachbarn stehen auf ihren Stühlen.","effects":{"stats":{"happiness":12,"looks":1},"vars":{"wild":1}}},{"text":"Bergab überholt sie das Cabrio.","effects":{"stats":{"happiness":7,"health":-1}}}]},
+    {"label":"Zusammen mit der ganzen Nachbarschaft","outcomes":[{"text":"Erst du, dann die ganze Straße, samt Stühlen. Das Essen im Saal reicht trotzdem.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Auf dem Fahrrad, mit Blaskapelle hinterher","conditions":{"wesen":["wild","charmant","dramatisch"]},"outcomes":[{"chance":2,"text":"Die Kapelle ist schneller als du. Du hast jetzt eine Vorgruppe.","effects":{"stats":{"happiness":13},"fame":1}},{"text":"Direkt vor dem roten Teppich springt die Kette ab. Du schiebst den Rest, mit Tusch.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"In etwas, das du selbst genäht hast","outcomes":[{"chance":2,"text":"Eine Naht ist schief. Alle fragen, von wem das Modell ist.","effects":{"stats":{"happiness":12,"looks":1},"fame":1}},{"text":"Beim Winken geht ein Ärmel ab. Du reißt den anderen auch ab. Jetzt ist es Mode.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Die Person abholen, die allein kommen wollte","outcomes":[{"text":"Die Nachbarn klatschen für euch beide. Doppelt so laut.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "ng_hochzeit",
+   "choices": [
+    {"label":"Selbst zur Nadel greifen","outcomes":[{"chance":2,"text":"Drei Ärmel, ein Kragen, sehr viel Mut. Die Schneiderin der Braut fragt nach deinem Namen.","effects":{"stats":{"happiness":11,"looks":1}}},{"text":"Du hast dich ans Sofa genäht. Es kommt mit.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Dir den Stoff einfach umwickeln","conditions":{"wesen":["charmant","wild","chaotisch"]},"outcomes":[{"chance":2,"text":"„Wer ist DEIN Schneider?“, fragen dreißig Leute. Du gibst seine Nummer weiter. Aus Rache.","effects":{"stats":{"happiness":13,"looks":1},"vars":{"fies":1}}},{"text":"Beim dritten Tanz wickelst du dich aus. Darunter: ein Fußballtrikot. Applaus.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Dem Schneider sagen, die Hochzeit sei schon morgen","outcomes":[{"text":"Er kommt drei Tage später, atemlos und genau richtig.","effects":{"stats":{"happiness":12},"vars":{"fies":1}}}]},
+    {"label":"Geld auf das tanzende Paar regnen lassen","outcomes":[{"chance":2,"text":"Ein Kind sammelt alles in einen Eimer. Es macht das offenbar beruflich.","effects":{"stats":{"happiness":12},"moneyLocal":-40}},{"text":"Nach zwei Scheinen ist dein Geld alle. Du wirfst Reis. Auch schön.","effects":{"stats":{"happiness":9},"moneyLocal":-10}}]},
+    {"label":"Der Köchin einen Teller bringen","outcomes":[{"text":"Sie hat für 600 gekocht und noch nichts gegessen. Sie isst im Stehen und nickt. „Es fehlt nichts.“","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "ng_generator",
+   "choices": [
+    {"label":"Abstimmen, wie es ausgegangen ist","outcomes":[{"chance":2,"text":"2:1, mit großer Mehrheit. Ihr feiert bis zwei. Es stimmt sogar.","effects":{"stats":{"happiness":11}}},{"text":"Es kommt zur Stichwahl. Der Vermieter fordert eine Neuauszählung.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Alle aufs Dach schicken, da ist Empfang","outcomes":[{"chance":2,"text":"Vierzig Leute um ein Telefon mit elf Prozent Akku. Elfmeter. TOR. Die ganze Stadt hört euch.","effects":{"stats":{"happiness":13}}},{"text":"Beim Anlauf geht das Telefon aus. Ihr schaut euch an. Dann jubeln die Nachbarn.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Das Nachbarhaus um eine Verlängerung bitten","outcomes":[{"text":"Erst das Kabel, dann das Spiel. Ihr bekommt beides.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Das Ende mit einer Orange nachspielen","conditions":{"wesen":["dramatisch","chaotisch","wild"]},"outcomes":[{"text":"Im Tor steht der Kühlschrank. Er hält zwei. Wie es wirklich ausging, erfährt das Haus nie. Egal.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]},
+    {"label":"Die alte Dame aus dem zweiten Stock tippen lassen","outcomes":[{"chance":2,"text":"„Zwei zu eins. Kopfball.“ Um Mitternacht kommt der Strom wieder. Zwei zu eins. Kopfball.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"„Mein Mann hätte das gewusst“, sagt sie. Dann erzählt sie von ihm. Niemand denkt mehr an das Spiel.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "ng_stau",
+   "choices": [
+    {"label":"Zwischen den Autos ein Radioquiz veranstalten","outcomes":[{"chance":2,"text":"Alle stellen denselben Sender ein und hupen die Antworten. Der Stau löst sich auf, keiner fährt los.","effects":{"stats":{"happiness":11},"moneyLocal":30,"vars":{"wild":1}}},{"text":"Der Welpe gewinnt. Du musst ihn jetzt loben, vier Stunden lang.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Den Welpen kaufen","conditions":{"pet":false},"outcomes":[{"text":"Er schläft auf deinem Schoß, vier Stunden lang. Du hoffst zum ersten Mal, dass der Stau noch dauert.","effects":{"stats":{"happiness":14},"moneyLocal":-60,"pet":{"kind":"hund"}}}]},
+    {"label":"Auf dem Autodach ein Nickerchen machen","conditions":{"wesen":["waghalsig","gluecklich","wild"]},"outcomes":[{"chance":2,"text":"Ein Händler schiebt dir ein Kissen unter. {€2}. Es sind die besten {€2} deines Lebens.","effects":{"stats":{"happiness":9,"health":1},"moneyLocal":-2}},{"text":"Du wachst auf. Vier Kinder benutzen dich als Tribüne.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Wasser für den ganzen Bus nebenan kaufen","outcomes":[{"text":"Dreißig Hände aus dreißig Fenstern. Dann singt der Bus für dich. Zweistimmig.","effects":{"stats":{"happiness":13},"moneyLocal":-12,"vars":{"herz":2}}}]},
+    {"label":"Den Verkehr von einer Kiste aus regeln","outcomes":[{"chance":2,"text":"Nach zehn Minuten fließt es. Ein Polizist schaut zu und macht sich Notizen.","effects":{"stats":{"happiness":11,"smarts":1},"fame":1}},{"text":"Alle hören auf dich. Leider hattest du links und rechts verwechselt.","effects":{"stats":{"happiness":5},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "ng_sporttag",
+   "choices": [
+    {"label":"Den Staffelstab gegen eine Trommel tauschen","outcomes":[{"chance":2,"text":"Im Takt läuft dein ganzes Haus schneller. Ihr gewinnt um eine Trommelstocklänge.","effects":{"stats":{"happiness":11,"fitness":2}}},{"text":"Alle Häuser laufen schneller. Ihr werdet Vierte, aber mit Rhythmus.","effects":{"stats":{"happiness":6,"fitness":2}}}]},
+    {"label":"Rückwärts laufen","conditions":{"wesen":["chaotisch","waghalsig","wild"]},"outcomes":[{"chance":2,"text":"Die anderen sind so verwirrt, dass sie stehen bleiben. Platz eins.","effects":{"stats":{"happiness":14,"fitness":1},"vars":{"wild":1}}},{"text":"Immerhin siehst du alle, die hinter dir sind. Niemanden.","effects":{"stats":{"happiness":7,"fitness":1}}}]},
+    {"label":"Dem gestürzten Kind aus dem blauen Haus aufhelfen","outcomes":[{"text":"Ihr lauft zusammen ins Ziel, ganz am Schluss. Der Direktor erfindet dafür einen Pokal.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Ein neues Motto ausgeben: „Siebtes Jahr!“","outcomes":[{"text":"Alle brüllen es. Nach der Staffel stimmt es sogar. Ihr feiert lauter als die Sieger.","effects":{"stats":{"happiness":11},"fame":1}}]},
+    {"label":"Am Abend vorher barfuß üben","outcomes":[{"chance":2,"text":"Nur du und der Mond. Am nächsten Tag kennen deine Füße jeden Stein. SIEG.","effects":{"stats":{"happiness":15,"fitness":3}}},{"text":"Ein Dorn. Du läufst trotzdem, leicht seitlich. Platz zwei!","effects":{"stats":{"happiness":10,"fitness":2,"health":-1}}}]}
+   ]
+  },
+  {
+   "id": "au_elster",
+   "choices": [
+    {"label":"Mit angeklebtem Schnurrbart vorbeifahren","outcomes":[{"chance":2,"text":"Sie sitzt da, legt den Kopf schief und lässt dich durch. Den Schnurrbart hältst du jetzt jeden Frühling bereit.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Sie greift jetzt auch alle Männer mit Schnurrbart an.","effects":{"stats":{"happiness":4,"health":-1}}}]},
+    {"label":"Ihr jeden Tag „Guten Morgen“ sagen","outcomes":[{"text":"Am neunten Tag sagt sie es zurück. Fast.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Mit einem Eimer auf dem Kopf gehen","conditions":{"wesen":["chaotisch","waghalsig","wild"]},"outcomes":[{"chance":2,"text":"Sie landet darauf. Ihr geht zusammen zum Bäcker.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Du siehst nichts. Die Laterne greift nicht an. Sie steht nur da.","effects":{"stats":{"happiness":4,"health":-1}}}]},
+    {"label":"Dicht hinter dem Briefträger gehen, den mag sie noch weniger","outcomes":[{"text":"Sie nimmt ihn, du bist vorbei. Er sieht dich an. Morgen geht er hinter dir.","effects":{"stats":{"happiness":7},"vars":{"fies":1}}}]},
+    {"label":"Ein Warnschild für alle anderen aufhängen","outcomes":[{"chance":2,"text":"„Achtung. Sie hat Junge. Sie hat recht.“ Jemand stellt Schirme zum Ausleihen daneben.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}},{"text":"Die Elster zerlegt das Schild. Die Buchstaben, die übrig bleiben, ergeben: „Ha“.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "au_weihnachten",
+   "choices": [
+    {"label":"Den Weihnachtsmann eincremen","outcomes":[{"chance":2,"text":"Er bedankt sich mit der Nummer eins auf der Geschenkeliste und einer Runde auf dem Rettungsboot.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}},{"text":"Ihr bekommt den Bart nicht mehr ab. Er war nicht echt, jetzt schon.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Einen Schneemann aus Sand bauen","outcomes":[{"chance":2,"text":"Mit Sonnenbrille und Zucchini. Die Flut holt ihn um sechs. Alle stehen am Ufer und winken.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Eine Möwe klaut die Nase. Zweimal.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Im Rettungsboot die Kinder in der nächsten Bucht besuchen","outcomes":[{"text":"Drei Buchten, vierzig Kinder, ein Sack. Der Weihnachtsmann lässt dich einmal ans Steuer.","effects":{"stats":{"happiness":14},"vars":{"herz":2}}}]},
+    {"label":"Die Geschenke vor dem offenen Kühlschrank auspacken","conditions":{"wesen":["geniesserisch","chaotisch","gluecklich"]},"outcomes":[{"text":"Nach und nach sitzt die ganze Familie davor. Es ist das gemütlichste Licht der Welt.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Den Braten dem Meer übergeben","outcomes":[{"chance":2,"text":"Kurze Ansprache, eine Kartoffel hinterher. Dann gibt es Eis.","effects":{"stats":{"happiness":11}}},{"text":"Er kommt mit der nächsten Welle zurück. Er ist jetzt gesalzen. Perfekt.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "au_spinne",
+   "choices": [
+    {"label":"Ihr die Navigation überlassen","outcomes":[{"chance":2,"text":"Sie zeigt mit einem Bein nach links. Du umfährst einen Stau und kommst zehn Minuten früher an.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Sie zeigt mit allen acht Beinen. Du fährst rechts ran und gehst ein Stück.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Ihr das Fenster öffnen","outcomes":[{"chance":2,"text":"Sie schaut hinaus. Sie schaut dich an. Sie bleibt.","effects":{"stats":{"happiness":5}}},{"text":"Sie geht. Eine andere kommt herein.","effects":{"stats":{"happiness":3},"vars":{"wild":1}}}]},
+    {"label":"Ab auf die Spur für Fahrgemeinschaften","conditions":{"wesen":["gerissen","wild","gluecklich"]},"outcomes":[{"chance":2,"text":"Der Polizist schaut hinein, zählt zwei und winkt euch durch. Sehr schnell.","effects":{"stats":{"happiness":13},"vars":{"wild":1}}},{"text":"„Sie muss angeschnallt sein“, sagt der Polizist. Er macht es nicht vor.","effects":{"stats":{"happiness":8},"moneyLocal":-50}}]},
+    {"label":"Leise das Radio für sie anmachen","outcomes":[{"text":"Acht Beine, alle im Takt. Ihr habt denselben Geschmack. Das verändert alles.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Beim Nachbarn halten, der sich mit Tieren auskennt","outcomes":[{"text":"Er setzt sie mit beiden Händen in den Garten und wünscht ihr einen schönen Tag. Dir auch.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "au_wahlwurst",
+   "choices": [
+    {"label":"Die Wurst zur Wahl aufstellen","outcomes":[{"chance":2,"text":"Sie bekommt elf Prozent und das Direktmandat in den Herzen. Die Kandidaten beißen sich auf die Lippen.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Die Zwiebeln stellen einen Gegenkandidaten auf.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Die Zwiebeln UNTER die Wurst legen","conditions":{"wesen":["pedantisch","schlau"]},"outcomes":[{"chance":2,"text":"Es entsteht eine Debatte. Sie ist länger und sachlicher als der ganze Wahlkampf.","effects":{"stats":{"happiness":10},"moneyLocal":-2}},{"text":"Die Zwiebel rutscht trotzdem. Auf den Wahlzettel. Sie bekommt eine Stimme.","effects":{"stats":{"happiness":9},"moneyLocal":-2,"vars":{"wild":1}}}]},
+    {"label":"Für die Person hinter dir mitbezahlen","outcomes":[{"text":"Die zahlt für die nächste. Es geht so bis zum Abend. Niemand weiß mehr, wer angefangen hat.","effects":{"stats":{"happiness":12},"moneyLocal":-4,"vars":{"herz":2}}}]},
+    {"label":"Alle Wahllokale der Stadt nach Wurst bewerten","outcomes":[{"chance":2,"text":"14 Schulen, 14 Würste, eine Karte im Internet. Die Wahlbeteiligung steigt um ein Prozent.","effects":{"stats":{"happiness":11,"health":-1},"fame":2,"moneyLocal":-28}},{"text":"Nach der neunten wählst du im Liegen.","effects":{"stats":{"happiness":7,"health":-1},"moneyLocal":-18}}]},
+    {"label":"Den Grill übernehmen, damit die Frau dort wählen kann","outcomes":[{"text":"Sie steht seit sechs Uhr früh da. Sie rennt, sie wählt, sie kommt zurück. „Und?“, fragst du. „Geheim“, sagt sie. „Aber Senf.“","effects":{"addPerson":{"role":"bekannt","origin":"nachbarschaft","ageRange":[-10,15]},"stats":{"happiness":12},"vars":{"herz":1}}}]}
+   ]
+  },
   {
    "id": "klasse_ruf",
    "choices": [
