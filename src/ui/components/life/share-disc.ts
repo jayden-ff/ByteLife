@@ -5,8 +5,8 @@ import { tr } from '../../../i18n';
 import { NIGHT } from '../../theme';
 import { drawDisc, type Ring } from './Disc';
 
-/** Lebensscheibe als Bild (1080 × 1350) teilen oder herunterladen. Gibt die Rückmeldung für die Anzeige zurück. */
-export async function shareDisc(rings: Ring[], name: string, line: string): Promise<string | null> {
+/** Lebensscheibe als Bild (1080 × 1350) teilen oder herunterladen. foot steht ganz unten, text geht beim Teilen mit. Gibt die Rückmeldung für die Anzeige zurück. */
+export async function shareDisc(rings: Ring[], name: string, line: string, foot = APP_NAME, text?: string): Promise<string | null> {
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1350;
@@ -24,10 +24,10 @@ export async function shareDisc(rings: Ring[], name: string, line: string): Prom
   ctx.fillText(name, 540, 1120);
   ctx.font = '500 40px Gabarito, sans-serif';
   ctx.fillText(line, 540, 1190);
-  ctx.fillText(APP_NAME, 540, 1280);
+  ctx.fillText(foot, 540, 1280);
   const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
   if (!blob) return tr`Das Bild ließ sich nicht erstellen.`;
   const file = new File([blob], `${APP_SLUG}-scheibe.png`, { type: 'image/png' });
-  if (!(await shareFile(file))) return null;
+  if (!(await shareFile(file, text))) return null;
   return tr`Bild gespeichert.`;
 }

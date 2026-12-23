@@ -62,13 +62,13 @@ const base64 = (blob: Blob) =>
     reader.readAsDataURL(blob);
   });
 
-/** Datei weitergeben: in der App und auf dem Handy über das Teilen-Menü, sonst als Download. false = abgebrochen. */
-export async function shareFile(file: File): Promise<boolean> {
+/** Datei weitergeben, auf Wunsch mit Text: in der App und auf dem Handy über das Teilen-Menü, sonst als Download. false = abgebrochen. */
+export async function shareFile(file: File, text?: string): Promise<boolean> {
   if (isNative()) {
     const [{ Filesystem, Directory }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')]);
     const { uri } = await Filesystem.writeFile({ path: file.name, data: await base64(file), directory: Directory.Cache });
     try {
-      await Share.share({ files: [uri] });
+      await Share.share({ files: [uri], text });
       return true;
     } catch {
       return false;
@@ -76,7 +76,7 @@ export async function shareFile(file: File): Promise<boolean> {
   }
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file] });
+      await navigator.share({ files: [file], ...(text ? { text } : {}) });
       return true;
     } catch (err) {
       // Abgebrochen ist kein Fehler; alles andere fällt auf den Download zurück.

@@ -1,25 +1,18 @@
 /* Lebensscheibe aus Jahresringen. */
 import { useEffect, useMemo, useRef } from 'react';
 import type { GameState } from '../../../core';
-import { statSeries } from '../../../life';
+import { lifeYears, type DailyRing } from '../../../meta';
 import { ringColor } from '../../theme';
 
 /** Ein Lebensjahr als Ring: Farbe aus Phase und Glück, Breite aus der Zahl der Erlebnisse. */
 export interface Ring { age: number; color: string; weight: number }
 
-export function ringsOf(state: GameState): Ring[] {
-  const { character } = state;
-  const mood = new Map<number, number>();
-  const s = statSeries(state, 'happiness');
-  s.ages.forEach((a, i) => mood.set(a, s.values[i]));
-  const count = new Map<number, number>();
-  for (const e of character.log) count.set(e.age, (count.get(e.age) ?? 0) + 1);
-  let last = 60;
-  return Array.from({ length: character.age + 1 }, (_, age) => {
-    last = age === character.age ? character.stats.happiness : mood.get(age) ?? last;
-    return { age, color: ringColor(age, last), weight: 0.75 + Math.min(5, count.get(age) ?? 0) * 0.22 };
-  });
-}
+const ring = (age: number, mood: number, count: number): Ring => ({ age, color: ringColor(age, mood), weight: 0.75 + count * 0.22 });
+
+export const ringsOf = (state: GameState): Ring[] => lifeYears(state).map((y, age) => ring(age, y.mood, y.count));
+
+/** Ringe aus einem geteilten Ergebnis (Glück in Zehnerstufen). */
+export const ringsFrom = (rings: DailyRing[]): Ring[] => rings.map(([mood, count], age) => ring(age, mood * 10 + 5, count));
 
 /** Die Scheibe wächst mit: als Kind klein, ab der Lebensmitte fast voll. */
 export function discRadius(age: number, inner: number, outer: number): number {

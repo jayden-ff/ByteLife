@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
 import { tr } from '../../../i18n';
+import { dailyNr } from '../../../meta';
 import { useT } from '../../../i18n/useT';
 import { Sym } from '../../symbols/Sym';
 import type { ShapeId } from '../../symbols/shapes';
@@ -28,12 +29,13 @@ export function MenuSheet({ game, onClose, onTrophies, onSettings, onRestart }: 
       <DynastyCard state={game.state} />
       <ul className="menu">
         {entry('trophy', tr`Erfolge und Sammlung`, onTrophies, game.unseen > 0 ? tr`${game.unseen} neu` : undefined)}
+        {entry('rings', tr`Leben des Tages`, () => { onClose(); game.openDaily(dailyNr()); })}
         {entry('gear', tr`Einstellungen und Spielstand`, onSettings)}
         {sure || !character.alive
           ? entry('sprout', character.alive ? tr`Ja, dieses Leben beenden` : t('action.newLife'), onRestart)
           : entry('sprout', t('action.newLife'), () => setSure(true))}
       </ul>
-      {sure && character.alive && <p className="muted small">{t('action.confirmNewLife')}</p>}
+      {sure && character.alive && <p className="muted small">{game.waiting ? tr`Danach geht es mit ${game.waiting} weiter.` : t('action.confirmNewLife')}</p>}
     </Sheet>
   );
 }

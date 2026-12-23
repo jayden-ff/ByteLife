@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { pendingChoices, type StatKey } from '../core';
 import { useGame, type Game } from '../app/useGame';
 import { classRoleForChoice, answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, businessPrompt, choiceOdds, famePrompt, life, marketPrompt, politicsPrompt, projectPrompt, sceneView, traitForChoice } from '../life';
+import { dailyNr } from '../meta';
 import { createTranslator, getLocale, tr } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
 import { agendaAll } from './agenda';
@@ -11,6 +12,7 @@ import { topicOf, usePlaces, type PlaceId } from './places';
 import { AfterSchoolSheet } from './components/AfterSchoolSheet';
 import { AreaPage } from './components/AreaPage';
 import { CharacterCreator } from './components/CharacterCreator';
+import { DailySheet } from './components/daily/DailySheet';
 import { DecisionSheet } from './components/DecisionSheet';
 import { SceneSheet } from './components/SceneSheet';
 import { SettingsSheet } from './components/SettingsSheet';
@@ -44,7 +46,7 @@ export function App() {
     <TranslateContext.Provider value={t}>
       <div className="app">
         {game.creating ? (
-          <CharacterCreator onCreate={game.create} unseen={game.unseen} {...shared} />
+          <CharacterCreator onCreate={game.create} onDaily={() => game.openDaily(dailyNr())} unseen={game.unseen} {...shared} />
         ) : game.state.character.alive ? (
           <LifeView key={game.state.seed} game={game} line={tone.ground} {...shared} />
         ) : (
@@ -52,6 +54,7 @@ export function App() {
         )}
       </div>
       <MetaToasts events={game.metaEvents} onDone={game.dismissMetaEvent} />
+      {game.dailyOpen !== null && <DailySheet game={game} nr={game.dailyOpen} onClose={() => game.openDaily(null)} />}
       {metaOpen && (
         <AchievementsSheet
           state={game.creating ? null : game.state}

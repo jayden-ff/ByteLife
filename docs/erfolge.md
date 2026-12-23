@@ -55,3 +55,9 @@ Geldbeträge in Metriken mit `Eur` sind in Euro umgerechnet (Wechselkurs aus `co
 ## Holzarten
 
 `holz.ts` wählt am Lebensende eine von 18 Holzarten. Jede hat eine `score`-Funktion über die Metriken, die höchste gewinnt, Kiefer (30) ist der Normalfall. Gefundene Arten landen im Sammelalbum. Neue Art: Eintrag in `WOODS`, Form aus `TreePic.tsx`.
+
+## Leben des Tages
+
+`src/meta/tag.ts`: Aus der Nummer des Tages (23.12.2026 = 1, Ortszeit) folgen Seed, Land und Wohlstand der Familie, also auf jedem Gerät dieselbe Figur ab der Geburt. Das laufende Leben trägt die Nummer in `state.extra.tag`. Am Ende gibt es fünf Teile zu je höchstens 200 Punkten (Alter, Geld, Glück, Menschen, Erfolge), Formeln in `dailyResult`. Der erste Durchgang des Tages zählt.
+
+Vergleich ohne Server: `encodeDaily` packt Punkte, Vermögen, Name und Jahresringe in einen Link (`#tag=…`), `decodeDaily` liest Link, Code oder ganzen Text. Ergebnisse und das geparkte normale Leben liegen in `src/app/daily-storage.ts`, die Ansicht in `src/ui/components/daily`. Startet man es aus einem laufenden Leben, wartet dieses und geht danach weiter (`restart` in `useGame.ts`). Ein neues Land in `countries.json` mischt die Reihenfolge der Tage neu.
