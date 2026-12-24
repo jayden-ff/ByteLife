@@ -55,7 +55,7 @@ TEXT
 | Jobs, Hobbys, Sport, Militär, Politik, Ruhm, Schönheits-OPs, Musik | `docs/karriere.md` |
 | Akte (Klagen, Anzeigen), Kriminalität, Haft | `docs/recht.md` |
 | Projekte (Zoo, Casino, Film …) | `docs/projekte.md` |
-| Länder, Abschlüsse, Umzug, Weltlage | `docs/welt.md` |
+| Länder, Abschlüsse, Umzug, Weltlage, Kalender, echte Geschehnisse, Promis | `docs/welt.md` |
 | Erfolge, Challenges, Sammlung | `docs/erfolge.md` |
 | Oberfläche, Symbole, neue Ansichten | `docs/ui.md` |
 | Balance messen, Stellschrauben, Kennzahlen | `docs/balance.md` |

@@ -7,6 +7,7 @@ import { contactBonus, ownCareer, runDismissalHooks } from './hooks';
 import { tr } from '../i18n';
 import { genderTitle } from './gender';
 import { playerGender } from './people';
+import { jahr } from './zeit';
 
 /*
  * Karriere: Bewerbung mit realistischen Voraussetzungen, Karrierestufen, Beförderung, Gehalt, Rente.
@@ -223,6 +224,9 @@ export function canWork(state: GameState): string | null {
   return null;
 }
 
+/** Berufe, die es früher noch nicht gab (Kalenderjahr, siehe zeit.ts). */
+const JOB_AB: Record<string, number> = { software: 1970, gamedev: 1983, esport: 2002, influencer: 2009, streaming: 2010 };
+
 /** Prüft die Voraussetzungen. null heißt: erfüllt. */
 export function jobBlocker(state: GameState, content: LifeContent, job: JobDef): string | null {
   const ch = state.character;
@@ -230,6 +234,7 @@ export function jobBlocker(state: GameState, content: LifeContent, job: JobDef):
   // Profisport und Militär laufen über ihre eigenen Reiter.
   const own = ownCareer(job.id);
   if (own) return own.reason();
+  if (jahr(state) < (JOB_AB[job.id] ?? 0)) return tr`Diesen Beruf gibt es erst ab ${JOB_AB[job.id]}.`;
   if (r.minAge !== undefined && ch.age < r.minAge) return tr`Ab ${r.minAge} Jahren.`;
   if (r.maxAge !== undefined && ch.age > r.maxAge) return tr`Einstieg nur bis ${r.maxAge} Jahre.`;
   if (job.countries && !job.countries.includes(world.countryId(state))) return tr`Gibt es in deinem Land nicht.`;

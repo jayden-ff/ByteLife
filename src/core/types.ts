@@ -84,6 +84,8 @@ export interface Choice {
   id?: string;
   label: string;
   conditions?: Conditions;
+  /** Frühestes Kalenderjahr. Setzt src/content/index.ts aus dem Text. */
+  ab?: number;
   outcomes: Outcome[];
 }
 
@@ -109,6 +111,8 @@ export interface GameEvent {
   choices?: Choice[];
   /** Ab dieser Stelle in choices stehen Zusatzantworten (antworten.json). Setzt src/content/index.ts. */
   extraFrom?: number;
+  /** Frühestes Kalenderjahr. Setzt src/content/index.ts aus dem Text. */
+  ab?: number;
   /** Ohne choices: Ereignis ist informativ und wirkt sofort. */
   outcomes?: Outcome[];
 }

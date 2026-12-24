@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { pendingChoices, type StatKey } from '../core';
 import { useGame, type Game } from '../app/useGame';
-import { classRoleForChoice, answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, businessPrompt, choiceOdds, famePrompt, life, marketPrompt, politicsPrompt, projectPrompt, sceneView, traitForChoice } from '../life';
+import { classRoleForChoice, answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, businessPrompt, choiceOdds, famePrompt, jahr, life, marketPrompt, politicsPrompt, projectPrompt, sceneView, traitForChoice } from '../life';
 import { dailyNr } from '../meta';
 import { createTranslator, getLocale, tr } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
@@ -174,7 +174,7 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
       <div className="life" data-mode={inArea ? 'area' : 'life'} data-buds={buds.some(Boolean) || undefined}>
         <Header state={state} compact={inArea || (blocked && !wide)} unseen={game.unseen} onStat={setStat} onMoney={() => (character.age >= 16 ? openTopic('besitz') : game.run((s) => ({ state: s, text: tr`Um dein eigenes Geld kümmerst du dich ab 16.` })))} onMenu={() => setMenuOpen(true)} />
         <div className="below">
-          {inArea ? page : <Story entries={character.log} rings={rings} agenda={agenda.slice(0, 3)} focus={scrub} onOpen={openTopic} />}
+          {inArea ? page : <Story entries={character.log} rings={rings} agenda={agenda.slice(0, 3)} focus={scrub} onOpen={openTopic} born={jahr(game.state, 0)} />}
           <Dial
             mode={blocked ? 'hidden' : inArea ? 'area' : 'life'}
             age={character.age}

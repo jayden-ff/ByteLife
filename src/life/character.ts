@@ -30,6 +30,8 @@ export interface CharacterOptions {
   appearance?: Partial<Appearance>;
   /** Im Königshaus geboren (krone.ts). Ohne Angabe entscheidet der Zufall. */
   royal?: boolean;
+  /** Geburtsjahr (zeit.ts). Ohne Angabe HEUTE. */
+  jahrgang?: number;
 }
 
 export const HAIR_COLORS: HairColor[] = ['schwarz', 'braun', 'blond', 'rot', 'grau'];
@@ -50,7 +52,7 @@ export function genderedLastName(lastName: string, gender: Gender, countryId: st
 }
 
 /** Zufällige, aber plausible Angaben für den Start (auch Grundlage für den Würfel-Knopf). */
-export function randomCharacterOptions(seed = randomSeed(), partial: CharacterOptions = {}, data: WorldData = WORLD): Required<Omit<CharacterOptions, 'appearance' | 'royal'>> & { appearance: Appearance } {
+export function randomCharacterOptions(seed = randomSeed(), partial: CharacterOptions = {}, data: WorldData = WORLD): Required<Omit<CharacterOptions, 'appearance' | 'royal' | 'jahrgang'>> & { appearance: Appearance } {
   const rng = new Rng((seed ^ 0x9e3779b9) >>> 0);
   const countryId = partial.countryId ?? 'DE';
   const cities = citiesOf(countryId, data);
@@ -89,6 +91,7 @@ export function createCharacter(options: CharacterOptions = {}, data: WorldData 
 
   const state = newLife({ seed, firstName, lastName });
   const lifeData: LifeData = {
+    ...(options.jahrgang === undefined ? {} : { jahrgang: options.jahrgang }),
     city: city.name,
     education: 'none',
     stage: null,

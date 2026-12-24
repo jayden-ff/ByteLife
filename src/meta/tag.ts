@@ -3,7 +3,7 @@
  * Punkte, und das Ergebnis samt Jahresringen steckt in einem kurzen Code, den man als Link verschickt.
  */
 import { Rng, type GameState } from '../core';
-import { statSeries, type FamilyWealth, type StartOptions } from '../life';
+import { randomJahrgang, statSeries, type FamilyWealth, type StartOptions } from '../life';
 import { tr } from '../i18n';
 import { WORLD } from '../world';
 import { metaContext, peekAchievements } from './achievements';
@@ -32,7 +32,7 @@ export function dailyStart(nr: number): StartOptions & { seed: number; countryId
   const cycle = Math.floor(at / ids.length);
   const countryId = shuffled(ids, hash(`tagesland164:${cycle}`))[((at % ids.length) + ids.length) % ids.length];
   const wealth = (['arm', 'mittel', 'wohlhabend', 'reich'] as const)[new Rng(hash(`tagesgeld164:${nr}`)).weightedIndex([50, 20, 12, 18])];
-  return { seed, countryId, wealth, royal: false };
+  return { seed, countryId, wealth, royal: false, jahrgang: randomJahrgang(hash(`tagesjahr:${nr}`)) };
 }
 
 export const WEALTH_LABEL: Record<FamilyWealth, string> = { arm: tr`arm`, mittel: tr`ganz normal`, wohlhabend: tr`wohlhabend`, reich: tr`steinreich` };

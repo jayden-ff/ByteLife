@@ -11,6 +11,8 @@ export const CORE_CONDITION_KEYS = ['minAge', 'maxAge', 'stats', 'money', 'flags
 export interface ConditionContext {
   state: GameState;
   handlers: ConditionHandlers;
+  /** Kalenderjahr, für ab an Ereignissen und Antworten. */
+  year?: number;
 }
 
 export function inRange(value: number, range: Range | undefined): boolean {

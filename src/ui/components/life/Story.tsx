@@ -17,6 +17,8 @@ interface Props {
   /** Alter, zu dem gerade gesprungen wird (Finger auf der Scheibe). */
   focus: number | null;
   onOpen: (topic: TopicId) => void;
+  /** Geburtsjahr, für das Kalenderjahr unter dem Alter. */
+  born: number;
 }
 
 const LEADING_EMOJI = /^((?:\p{Extended_Pictographic}[\uFE0F\u{1F3FB}-\u{1F3FF}]*(?:\u200D(?=\S))?)+)\s+/u;
@@ -44,7 +46,7 @@ const FIRST_YEARS = 10;
  * Lebenslauf als abgerollte Scheibe: links läuft das Farbband der Jahresringe durch, daneben steht, was war.
  * Das aktuelle Jahr ist groß gesetzt, darunter bis zu drei Hinweise auf das, was ansteht.
  */
-export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen }: Props) {
+export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen, born }: Props) {
   const t = useT();
   const box = useRef<HTMLDivElement>(null);
   const age = rings.length ? rings[rings.length - 1].age : 0;
@@ -118,7 +120,7 @@ export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen
           return (
             <li key={a} data-age={a} className={`year${now ? ' is-now' : ''}`}>
               <div className="year-ring" style={{ background: color, color: onRing(color, a) }} aria-label={t('label.ageShort', { age: a })}>
-                <span>{a}</span>
+                <span>{a}<small>{born + a}</small></span>
               </div>
               <div className="year-text">
                 {opens && a > 0 && <p className="year-phase">{phase.name}</p>}
