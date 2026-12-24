@@ -9,7 +9,7 @@ import { runSimulation } from './simulate';
  */
 describe('Balance-Leitplanken', () => {
   it('aktive Spielweise: plausible Lebensdauer, Vermögen und Lebensläufe', () => {
-    // Gemessen mit 320 Leben: 20 % Millionäre. Bei 160 Leben schwankt das um rund 3 Punkte.
+    // Gemessen mit 640 Leben: 22 % Millionäre. Bei 160 Leben schwankt das um rund 3 Punkte.
     const r = runSimulation(160, catalog, lifeContent, 'aktiv', 5000);
     expect(r.lifespan.p50).toBeGreaterThanOrEqual(70);
     expect(r.lifespan.p50).toBeLessThanOrEqual(88);
