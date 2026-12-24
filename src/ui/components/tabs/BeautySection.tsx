@@ -5,6 +5,7 @@ import { BEAUTY_AGE, beautyView, clinicViews, formatMoney, showResult, startOp, 
 import { tr } from '../../../i18n';
 import { ChanceBar } from '../charts/LineChart';
 import { List } from '../List';
+import { NameFace } from '../PersonFace';
 import { Sheet } from '../Sheet';
 
 const TABS: { id: OpGroup; label: string }[] = [
@@ -68,7 +69,7 @@ export function BeautySection({ game }: { game: Game }) {
             {clinicViews(state, op.def.id).map((c) => (
               <li key={c.def.id} className="person">
                 <div className="person-head">
-                  <span className="job-emoji" aria-hidden="true">{c.def.emoji}</span>
+                  <NameFace name={c.doctor} outfit="kittel" mood={Math.round(c.chance * 100)} />
                   <span className="job-info">
                     <span className="job-title">{c.def.name}</span>
                     <span className="muted small">{c.sign} · {c.doctor}</span>

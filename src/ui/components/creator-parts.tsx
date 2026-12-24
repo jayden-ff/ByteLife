@@ -4,6 +4,7 @@ import { EYE_COLORS } from '../../life';
 import { WORLD, CITY_SIZE_LABEL, citiesOf, citySize, type Appearance, type Gender, type HairColor, type SkinTone } from '../../world';
 import { tr, decimalSep } from '../../i18n';
 import { Face } from '../symbols/Face';
+import { Kleiderschrank } from './Kleiderschrank';
 
 const GENDERS: [Gender, string][] = [['female', tr`Weiblich`], ['male', tr`Männlich`], ['diverse', tr`Divers`]];
 const SKIN_TONES: SkinTone[] = [1, 2, 3, 4, 5];
@@ -47,8 +48,8 @@ export function Options<T extends string | number>({ label, items, value, onPick
   );
 }
 
-/** Geschlecht, Hautton, Haare, Augen und Größe. */
-export function LookFields({ value: a, onGender, onChange }: { value: Appearance; onGender: (g: Gender) => void; onChange: (patch: Partial<Appearance>) => void }) {
+/** Geschlecht, Hautton, Haare, Augen, Stil und Größe. seed bestimmt alles, was nicht gewählt ist. */
+export function LookFields({ value: a, seed = 0, onGender, onChange }: { value: Appearance; seed?: number; onGender: (g: Gender) => void; onChange: (patch: Partial<Appearance>) => void }) {
   return (
     <>
       <Options label={tr`Geschlecht`} items={GENDERS.map(([g]) => g)} value={a.gender} onPick={onGender} render={(g) => GENDERS.find(([x]) => x === g)![1]} />
@@ -57,13 +58,17 @@ export function LookFields({ value: a, onGender, onChange }: { value: Appearance
         <div className="chip-row" role="radiogroup" aria-label={tr`Hautton`}>
           {SKIN_TONES.map((s) => (
             <button key={s} type="button" role="radio" aria-checked={a.skinTone === s} aria-label={tr`Hautton ${s}`} className="chip chip-face" onClick={() => onChange({ skinTone: s })}>
-              <Face age={30} gender={a.gender} skin={s} hair={a.hair} eyes={a.eyes} />
+              <Face age={30} gender={a.gender} skin={s} hair={a.hair} eyes={a.eyes} variant={seed} stil={a.stil} />
             </button>
           ))}
         </div>
       </div>
-      <Options label={tr`Haarfarbe`} items={HAIR.map(([h]) => h)} value={a.hair} onPick={(hair) => onChange({ hair })} render={(h) => HAIR.find(([x]) => x === h)![1]} />
+      <Options label={tr`Haarfarbe`} items={HAIR.map(([h]) => h)} value={a.hair} onPick={(hair) => onChange({ hair, ...(a.stil?.haarfarbe ? { stil: { ...a.stil, haarfarbe: undefined } } : {}) })} render={(h) => HAIR.find(([x]) => x === h)![1]} />
       <Options label={tr`Augenfarbe`} items={EYE_COLORS} value={a.eyes} onPick={(eyes) => onChange({ eyes })} render={(e) => EYES[e]} />
+      <div className="field">
+        <span className="field-label">{tr`Stil`}</span>
+        <Kleiderschrank look={a} age={24} n={seed} onChange={(stil) => onChange({ stil })} />
+      </div>
       <label className="field">
         <span className="field-label">{tr`Größe als Erwachsene/r:`} {a.height} cm</span>
         <input type="range" min={145} max={210} value={a.height} onChange={(e) => onChange({ height: Number(e.target.value) })} />

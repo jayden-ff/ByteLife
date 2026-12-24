@@ -71,6 +71,7 @@ export function randomCharacterOptions(seed = randomSeed(), partial: CharacterOp
     hair: partial.appearance?.hair ?? HAIR_COLORS[rng.weightedIndex([30, 40, 22, 8, 0])],
     eyes: partial.appearance?.eyes ?? EYE_COLORS[rng.weightedIndex([45, 30, 12, 13])],
     height: partial.appearance?.height ?? Math.round(mean + (rng.next() + rng.next() + rng.next() - 1.5) * 9),
+    ...(partial.appearance?.stil ? { stil: partial.appearance.stil } : {}),
   };
   return {
     seed: seed >>> 0,
@@ -80,6 +81,12 @@ export function randomCharacterOptions(seed = randomSeed(), partial: CharacterOp
     cityId,
     appearance,
   };
+}
+
+/** Eigener Stil aus dem Kleiderschrank. Reine Anzeige, wirkt auf nichts anderes. */
+export function setStil(state: GameState, stil: Appearance['stil']): GameState {
+  const w = state.extra.world as WorldState;
+  return { ...state, extra: { ...state.extra, world: { ...w, appearance: { ...w.appearance, stil } } } };
 }
 
 /** Neues Leben aus den Angaben der Charaktererstellung. Fehlende Angaben werden gewürfelt. */

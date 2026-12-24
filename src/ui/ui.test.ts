@@ -69,3 +69,17 @@ describe('Oberfläche', () => {
     expect(canPin('menschen')).toBe(false);
   });
 });
+
+describe('Bühne', () => {
+  it('besetzt erwachsene Rollen nie mit Kindern', async () => {
+    const { besetzung } = await import('./buehne/besetzung');
+    const { createCharacter } = await import('../life');
+    const s = createCharacter({ seed: 5 });
+    s.character.age = 30;
+    for (let i = 0; i < 40; i++) {
+      const { andere } = besetzung(s, { id: `test_${i}`, title: 'Besuch', text: 'Vor der Tür steht eine Kommissarin.' }, 'zuhause');
+      expect(andere).toHaveLength(1);
+      expect(andere[0].hoehe).toBeGreaterThanOrEqual(1);
+    }
+  });
+});

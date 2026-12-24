@@ -1,11 +1,12 @@
 /* Kopf der Hauptansicht: Gesicht, Name, Pegel der Werte und Geld. */
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { STAT_KEYS, type GameState, type StatKey, type Stats } from '../../../core';
-import { bodyAge, chaosRule, chaosStatus, fameTier, hasFlag, life, peekFame, worthSeries, faceWork } from '../../../life';
+import { chaosRule, chaosStatus, fameTier, hasFlag, life, peekFame, worthSeries, faceWork } from '../../../life';
 import { tr } from '../../../i18n';
 import { useT } from '../../../i18n/useT';
-import { formatLocalMoney, place, world } from '../../../world';
-import { Face } from '../../symbols/Face';
+import { formatLocalMoney, place } from '../../../world';
+import { Portrait } from '../../symbols/Face';
+import { playerLook } from '../../symbols/person';
 import { Sym } from '../../symbols/Sym';
 import type { ShapeId } from '../../symbols/shapes';
 
@@ -22,8 +23,9 @@ export function statShape(key: StatKey, value: number): ShapeId {
 /** Gesicht der eigenen Figur. */
 export function PlayerFace({ state, className }: { state: GameState; className?: string }) {
   const { character } = state;
-  const look = world(state).appearance;
-  return <Face className={className} age={bodyAge(state, character.age)} alive={character.alive} gender={look?.gender} skin={look?.skinTone} hair={look?.hair} eyes={look?.eyes} mood={character.stats.happiness} work={faceWork(state)} />;
+  const look = useMemo(() => playerLook(state), [state]);
+  const work = useMemo(() => faceWork(state), [state]);
+  return <Portrait className={className} look={look} alive={character.alive} mood={character.stats.happiness} work={work} />;
 }
 
 /** Eine Zeile: was die Figur gerade ist, z. B. „45, Zollbeamter in Berlin“. */

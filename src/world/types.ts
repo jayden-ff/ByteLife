@@ -237,6 +237,8 @@ export interface Appearance {
   eyes: 'braun' | 'blau' | 'grün' | 'grau';
   /** Körpergröße als Erwachsene/r in cm. */
   height: number;
+  /** Selbst gewähltes Aussehen (Frisur, Bart, Brille, Kleidung). Reine Anzeige, Ids aus ui/symbols. Fehlt bei alten Ständen. */
+  stil?: { n?: number; frisur?: string; haarfarbe?: string; bart?: string; brille?: string; hut?: string; outfit?: string; farbe?: string };
 }
 
 export interface QualificationRecord {

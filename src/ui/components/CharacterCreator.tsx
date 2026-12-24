@@ -99,7 +99,7 @@ export function CharacterCreator({ onCreate, onDaily, onDuell, duell, onDuellWei
   const lived = livedRules ?? [];
   const chaos = () => (rule === 'zufall' ? { chaos: { id: randomRule(lived), zufall: true } } : rule ? { chaos: { id: rule } } : {});
   const ready = draft.firstName.trim() && draft.lastName.trim();
-  const portrait = (age: number) => <Face age={age} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={80} />;
+  const portrait = (age: number) => <Face age={age} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={80} variant={draft.seed} stil={a.stil} />;
 
   return (
     <div className="creator">
@@ -160,7 +160,7 @@ export function CharacterCreator({ onCreate, onDaily, onDuell, duell, onDuellWei
       {edit === 'look' && (
         <Sheet title={tr`Aussehen`} onClose={() => setEdit(null)}>
           <div className="look-faces" aria-hidden="true">{portrait(9)}{portrait(30)}{portrait(75)}</div>
-          <LookFields value={a} onGender={changeGender} onChange={look} />
+          <LookFields value={a} seed={draft.seed} onGender={changeGender} onChange={look} />
           <div className="sheet-actions"><button type="button" className="btn btn-primary" onClick={() => setEdit(null)}>{tr`Fertig`}</button></div>
         </Sheet>
       )}

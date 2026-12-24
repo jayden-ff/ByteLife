@@ -3,6 +3,11 @@ import type { Game } from '../../../app/useGame';
 import { advisorOptions, advisorReport, fireAdvisor, formatMoney, hireAdvisor } from '../../../life';
 import { tr } from '../../../i18n';
 import { List } from '../List';
+import { NameFace } from '../PersonFace';
+import type { OutfitId } from '../../symbols/outfits';
+
+/** Kleidung der Berater auf ihrem Bild. */
+const KLEIDUNG: Record<string, OutfitId> = { anwalt: 'robe', steuer: 'krawatte', finanz: 'anzug', makler: 'blazer', coach: 'rolli', pr: 'bluse', arzt: 'kittel' };
 
 /** Berater anheuern: Anwalt, Steuerberater, Finanzberater, Makler, Coach, PR, Privatarzt. */
 export function AdvisorsTab({ game }: { game: Game }) {
@@ -35,7 +40,7 @@ export function AdvisorsTab({ game }: { game: Game }) {
             const expanded = open === def.id;
             return (
               <li key={def.id} className="job advisor">
-                <span className="job-emoji" aria-hidden="true">{def.emoji}</span>
+                {hired ? <NameFace name={hired.person} outfit={KLEIDUNG[def.id]} /> : <span className="job-emoji" aria-hidden="true">{def.emoji}</span>}
                 <div className="job-info">
                   <span className="job-title">{def.name}{hired ? ` · ${hired.person}` : ''}</span>
                   <span className="muted small">

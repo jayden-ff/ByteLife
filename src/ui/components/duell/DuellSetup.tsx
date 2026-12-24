@@ -33,11 +33,13 @@ function letzteRegeln(): Regeln {
   }
 }
 
+/** Der Startwert wird beim Start neu gewürfelt, das Gesicht aus der Vorschau soll bleiben. */
+const mitGesicht = (f: Figur): Figur => ({ ...f, appearance: { ...f.appearance, stil: { ...f.appearance.stil, n: f.appearance.stil?.n ?? f.seed } } });
 const wuerfeln = (ort: { countryId?: string; cityId?: string } = {}): [Figur, Figur] => {
   const a = randomCharacterOptions(randomSeed(), ort);
   let b = randomCharacterOptions(randomSeed(), { countryId: a.countryId, cityId: a.cityId });
   for (let i = 0; i < 8 && b.firstName === a.firstName; i++) b = randomCharacterOptions(randomSeed(), { countryId: a.countryId, cityId: a.cityId });
-  return [a, b];
+  return [mitGesicht(a), mitGesicht(b)];
 };
 
 /** warnung: Es wartet noch ein pausiertes Duell, das dadurch verloren geht. */
@@ -71,7 +73,7 @@ export function DuellSetup({ warnung, onStart, onClose }: { warnung: string | nu
     if (fehlt >= 0) return setEdit(fehlt as 0 | 1);
     onStart({ figuren: figuren.map((f) => ({ ...f, firstName: f.firstName.trim(), lastName: f.lastName.trim(), jahrgang: year })) as DuellStart['figuren'], startAge: regeln.start, takt: regeln.takt, ende: regeln.ende, gleich: regeln.gleich });
   };
-  const gesicht = (a: Appearance, age: number) => <Face age={age} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={80} />;
+  const gesicht = (a: Appearance, age: number) => <Face age={age} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={80} stil={a.stil} />;
   const slot = (was: typeof edit, text: string) => <button type="button" className="slot" onClick={() => setEdit(was)}>{text}</button>;
   const wer = edit === 0 || edit === 1 ? figuren[edit] : null;
 

@@ -152,7 +152,7 @@ export function InselView({ game, d }: { game: Game; d: InselData }) {
 
   const sicht = inselSicht(state);
   if (sicht) {
-    return <DecisionSheet top={<InselPegel d={d} />} title={sicht.title} text={sicht.text} emoji={sicht.emoji} chanceLabel={tr`Chance`} choices={sicht.options.map((o, index) => ({ index, label: o.label, hint: o.hint, ...(o.chance < 1 ? { chance: Math.round(o.chance * 100) } : {}) }))} onChoose={(i) => step((s) => inselSichtAntwort(s, i))} />;
+    return <DecisionSheet state={state} id="insel_sicht" top={<InselPegel d={d} />} title={sicht.title} text={sicht.text} emoji={sicht.emoji} chanceLabel={tr`Chance`} choices={sicht.options.map((o, index) => ({ index, label: o.label, hint: o.hint, ...(o.chance < 1 ? { chance: Math.round(o.chance * 100) } : {}) }))} onChoose={(i) => step((s) => inselSichtAntwort(s, i))} />;
   }
 
   const taten = inselTaten(state);
