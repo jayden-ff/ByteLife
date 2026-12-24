@@ -26,7 +26,11 @@
       {"label":"Einen arbeitslosen Zauberer","when":{"wesen":["dramatisch","chaotisch"]},"chance":0.6,"pass":4,"fail":0,"reply":"Er lässt den Zaun verschwinden. Später auch die Parkuhr.","replyFail":"Er lässt sich selbst verschwinden. Mit deinem Kugelschreiber."},
       {"label":"Alle drei","chance":0.5,"pass":4,"fail":-2,"reply":"Zusammen können sie alles. Einzeln können sie nichts.","replyFail":"Sie kennen sich. Sie mögen sich nicht.","ctxFail":{"laerm":1}},
       {"label":"Die Dame, die sofort nach Pausenzeiten fragt","when":{"wesen":["pedantisch","herz"]},"score":3,"reply":"Sie schreibt einen Schichtplan. Es wird der bestorganisierte Einbruch des Jahres."},
-      {"label":"Einen Bauchredner","chance":0.55,"pass":5,"fail":-1,"reply":"Die Wache verhört zwanzig Minuten lang einen Papierkorb.","replyFail":"Die Puppe redet zu viel.","ctxFail":{"laerm":1}}
+      {"label":"Einen Bauchredner","chance":0.55,"pass":5,"fail":-1,"reply":"Die Wache verhört zwanzig Minuten lang einen Papierkorb.","replyFail":"Die Puppe redet zu viel.","ctxFail":{"laerm":1}},
+      {"label":"Einen Pantomimen","chance":0.6,"pass":4,"fail":-1,"reply":"Er macht wirklich gar kein Geräusch.","replyFail":"Er steht seit zehn Minuten hinter einer Scheibe, die es nicht gibt."},
+      {"label":"Niemanden. Du machst das allein","check":{"stat":"smarts","min":52},"pass":4,"fail":-2,"reply":"Alle sind pünktlich. Alle sind einer Meinung.","replyFail":"Und wer hält die Leiter?","ctxFail":{"laerm":1}},
+      {"label":"Die Zwillinge, die sich als eine Person beworben haben","score":4,"reply":"Zwei zum Preis von einem. Alibi inklusive."},
+      {"label":"Einen Zahnarzt","chance":0.55,"pass":5,"fail":-1,"reply":"Ruhige Hände, eigene Lampe, keine Skrupel.","replyFail":"Er sagt ständig laut: „Bitte weit aufmachen.“","ctxFail":{"laerm":1}}
      ]
     },
     {
@@ -41,7 +45,11 @@
       {"label":"„Super! Dann zahlst du heute die Pizza.“","when":{"wesen":["gerissen","charmant"]},"score":4,"reply":"Er zahlt. Er lässt sich eine Quittung geben."},
       {"label":"Ihm stundenlang von deinen Briefmarken erzählen","when":{"wesen":["pedantisch","fies"]},"chance":0.6,"pass":4,"fail":-1,"reply":"Um drei Uhr nimmt er das Kabel selbst heraus. Er wirkt erleichtert.","replyFail":"Er sammelt auch. Er ruft Kollegen dazu. Ebenfalls Sammler.","ctxFail":{"laerm":1}},
       {"label":"„Ist das ein Hörgerät?“","chance":0.5,"pass":3,"fail":-2,"reply":"„Äh. Ja.“ „WIE BITTE?“ Ihr brüllt euch an, bis er geht.","replyFail":"„Nein“, sagt das Hörgerät.","ctxFail":{"laerm":1}},
-      {"label":"Den Treffpunkt wechseln und ihm nichts sagen","score":3,"reply":"Er steht noch drei Stunden da. Es fängt an zu regnen."}
+      {"label":"Den Treffpunkt wechseln und ihm nichts sagen","score":3,"reply":"Er steht noch drei Stunden da. Es fängt an zu regnen."},
+      {"label":"Behaupten, ihr seid ein Lesekreis","chance":0.6,"pass":5,"fail":0,"reply":"Nächste Woche kommt er wieder. Er hat das Buch wirklich gelesen.","replyFail":"„Welches Buch?“ Vier verschiedene Antworten.","ctxFail":{"laerm":1}},
+      {"label":"Auf das Kabel zeigen: „Da hängt was.“","score":3,"reply":"Er bedankt sich, wird rot und geht."},
+      {"label":"Ihn befördern: Wachdienst am anderen Ende der Stadt","check":{"stat":"smarts","min":48},"pass":5,"fail":-1,"reply":"Dort steht er bis zum Morgen. Sehr zuverlässig.","replyFail":"„Gern. Dann nehme ich die Kollegen mit.“","ctxFail":{"laerm":2}},
+      {"label":"Den ganzen Plan noch einmal vor ihm durchgehen","score":-3,"reply":"Er fragt, wie man „Lüftungsschacht“ schreibt.","ctx":{"laerm":2}}
      ]
     },
     {
@@ -57,7 +65,11 @@
       {"label":"In elf Paketen, per Express","cost":60,"chance":0.5,"pass":5,"fail":-2,"reply":"Zugestellt vor neun Uhr. Nur der Größte kommt erst am Dienstag.","replyFail":"„Empfänger nicht angetroffen.“ Ihr liegt jetzt in der Filiale."},
       {"label":"Mit einer Leiter. Wer eine Leiter trägt, kommt überall rein.","chance":0.7,"pass":4,"fail":0,"reply":"Drei Leute halten euch die Tür auf. Einer trägt sogar mit.","replyFail":"„Endlich! Die Lampe im dritten Stock.“ Ihr wechselt erst einmal die Lampe."},
       {"label":"Als die neuen Praktikanten","chance":0.6,"pass":4,"fail":-2,"reply":"Niemand kennt eure Namen. Niemand fragt. Ihr bekommt sogar einen Schlüssel.","replyFail":"Ihr müsst kopieren. Bis 18 Uhr."},
-      {"label":"Alles nachbauen und zwei Wochen üben","cost":200,"score":5,"reply":"Im Garten, aus Bettlaken. Die Nachbarn halten es für Theater."}
+      {"label":"Alles nachbauen und zwei Wochen üben","cost":200,"score":5,"reply":"Im Garten, aus Bettlaken. Die Nachbarn halten es für Theater."},
+      {"label":"Als Blasorchester","chance":0.5,"pass":5,"fail":-2,"reply":"Niemand hält ein Blasorchester auf. Aus Angst, dass es anfängt.","replyFail":"„Dann spielt doch mal was!“","ctxFail":{"laerm":2}},
+      {"label":"Am Tag vorher hinein und dort übernachten","check":{"stat":"smarts","min":50},"pass":4,"fail":-1,"reply":"Vierzehn Stunden im Putzschrank. Es riecht nach Zitrone und Erfolg.","replyFail":"Jemand schnarcht.","ctxFail":{"laerm":1}},
+      {"label":"Ganz offiziell einen Termin machen","score":4,"reply":"„Mittwoch um drei.“ Dass nachts gemeint war, hat niemand gefragt."},
+      {"label":"Durch die Drehtür, alle auf einmal","score":-2,"reply":"Nach elf Runden seid ihr wieder draußen. Und schwindlig."}
      ]
     },
     {
@@ -72,7 +84,11 @@
       {"label":"Nach Sternzeichen","when":{"wesen":"spirituell"},"chance":0.5,"pass":3,"fail":-1,"reply":"„Waage an Skorpion, kommen.“ Es klingt wenigstens geheimnisvoll.","replyFail":"Alle sind Zwillinge.","ctxFail":{"laerm":1}},
       {"label":"Jeder heißt wie die Person links von ihm","chance":0.3,"pass":5,"fail":-3,"reply":"Es ist so verwirrend, dass nicht einmal die Polizei durchblickt.","replyFail":"Es ist so verwirrend, dass nicht einmal ihr durchblickt.","ctxFail":{"laerm":2}},
       {"label":"Den Namen „Schwarzer Panther“ versteigern","when":{"wesen":["gerissen","fies"]},"score":3,"reply":"Er geht gegen eine Armbanduhr an den Leisesten. Der ist sehr glücklich."},
-      {"label":"Nur Vogelstimmen","chance":0.55,"pass":4,"fail":-2,"reply":"Kuckuck heißt „Luft rein“. Uhu heißt „Polizei“. Es klappt.","replyFail":"Im Park nebenan antwortet ein echter Uhu. Alle rennen.","ctxFail":{"laerm":1}}
+      {"label":"Nur Vogelstimmen","chance":0.55,"pass":4,"fail":-2,"reply":"Kuckuck heißt „Luft rein“. Uhu heißt „Polizei“. Es klappt.","replyFail":"Im Park nebenan antwortet ein echter Uhu. Alle rennen.","ctxFail":{"laerm":1}},
+      {"label":"Alle heißen wie Zimmerpflanzen","chance":0.65,"pass":4,"fail":0,"reply":"„Monstera an Ficus: Luft ist rein.“ Klingt nach Gärtnerei. Perfekt.","replyFail":"Niemand will der Gummibaum sein.","ctxFail":{"laerm":1}},
+      {"label":"Gar keine Namen, nur Blicke","chance":0.5,"pass":4,"fail":-2,"reply":"Ihr versteht euch blind.","replyFail":"Es ist dunkel.","ctxFail":{"laerm":1}},
+      {"label":"Durchnummerieren: Schwarzer Panther 1 bis 4","score":3,"reply":"Ein Kompromiss, mit dem alle unzufrieden sind. Also ein guter."},
+      {"label":"Drei Stunden darüber diskutieren","score":-2,"reply":"Es wird langsam hell.","ctx":{"laerm":1}}
      ]
     },
     {
@@ -88,7 +104,11 @@
       {"label":"„Das frage ich mich auch jeden Tag.“","when":{"wesen":["herz","charmant","spirituell"]},"chance":0.55,"pass":5,"fail":-1,"reply":"Er setzt sich dazu. Ihr redet lange über die Arbeit.","replyFail":"„Ich meinte: HIER.“","ctxFail":{"laerm":1}},
       {"label":"„Räumungsübung. Bitte alle nach draußen.“","when":{"wesen":["gerissen","schlau"]},"check":{"stat":"smarts","min":50},"pass":4,"fail":-2,"reply":"„Ach, DIE ist heute?“ Er geht brav zum Sammelpunkt.","replyFail":"„Die organisiere ICH.“","ctxFail":{"laerm":2}},
       {"label":"Zurückleuchten","chance":0.45,"pass":3,"fail":-2,"reply":"Ihr leuchtet euch eine Weile an. Dann entschuldigt ihr euch beide.","replyFail":"Er holt eine größere Lampe. Und einen größeren Kollegen.","ctxFail":{"laerm":1}},
-      {"label":"Ihm ein belegtes Brot anbieten","chance":0.7,"pass":4,"fail":-1,"reply":"Mit Gurke. Er hat seit Schichtbeginn nichts gegessen. Und nichts gesehen.","replyFail":"Er mag keine Gurke. Und keine Einbrecher.","ctxFail":{"laerm":1}}
+      {"label":"Ihm ein belegtes Brot anbieten","chance":0.7,"pass":4,"fail":-1,"reply":"Mit Gurke. Er hat seit Schichtbeginn nichts gegessen. Und nichts gesehen.","replyFail":"Er mag keine Gurke. Und keine Einbrecher.","ctxFail":{"laerm":1}},
+      {"label":"Ihm ein Formular hinhalten: „Bitte hier unterschreiben“","chance":0.65,"pass":5,"fail":-1,"reply":"Er unterschreibt. Er bekommt sogar einen Durchschlag.","replyFail":"Er liest es erst. Ganz.","ctxFail":{"laerm":1}},
+      {"label":"„Ich suche die Toilette. Seit 2019.“","check":{"stat":"happiness","min":50},"pass":4,"fail":-1,"reply":"Er lacht und zeigt dir den Weg. Er führt am Tresor vorbei.","replyFail":"Er bringt dich hin. Er wartet vor der Tür.","ctxFail":{"laerm":1}},
+      {"label":"„Und was machen SIE hier?“","chance":0.5,"pass":5,"fail":-1,"reply":"Lange Pause. „Das weiß ich auch nicht mehr“, sagt er und geht nach Hause.","replyFail":"„Meine Arbeit“, sagt er. Und macht sie.","ctxFail":{"laerm":2}},
+      {"label":"Ohnmächtig umfallen","score":-2,"reply":"Er ruft einen Krankenwagen. Und dann alle anderen.","ctx":{"laerm":2}}
      ]
     },
     {
@@ -103,7 +123,11 @@
       {"label":"Mehl in die Luft werfen","when":{"wesen":["dramatisch","geniesserisch"]},"chance":0.6,"pass":4,"fail":-2,"reply":"Jetzt sieht man jeden Strahl. Und ihr seht aus wie Bäcker.","replyFail":"Jemand muss niesen.","ctxFail":{"laerm":2}},
       {"label":"Alles mit Taschenspiegeln umlenken","when":{"wesen":["schlau","pedantisch"]},"check":{"stat":"smarts","min":55},"pass":5,"fail":-1,"reply":"Zwölf Spiegel später bewachen die Strahlen sich gegenseitig.","replyFail":"Ein Strahl trifft die Kaffeeküche. Der Kaffee ist jetzt gesichert.","ctxFail":{"laerm":1}},
       {"label":"Limbo","check":{"stat":"fitness","min":50},"pass":4,"fail":-2,"reply":"Wie tief kannst du gehen? Sehr tief.","replyFail":"Nicht so tief.","ctxFail":{"laerm":2}},
-      {"label":"Nachsehen, ob es nur Deko ist","chance":0.35,"pass":5,"fail":-1,"reply":"Eine Lichterkette vom letzten Weihnachten.","replyFail":"Ist es nicht.","ctxFail":{"laerm":1}}
+      {"label":"Nachsehen, ob es nur Deko ist","chance":0.35,"pass":5,"fail":-1,"reply":"Eine Lichterkette vom letzten Weihnachten.","replyFail":"Ist es nicht.","ctxFail":{"laerm":1}},
+      {"label":"Eine Discokugel hineinrollen","chance":0.5,"pass":5,"fail":-2,"reply":"Die Strahlen tanzen. Ihr tanzt einfach mit durch.","replyFail":"Es ist wunderschön. Und sehr, sehr laut.","ctxFail":{"laerm":2}},
+      {"label":"Auf dem Bauch darunter durchrutschen","score":4,"reply":"Ihr hinterlasst den saubersten Flur der Stadt."},
+      {"label":"Warten, bis die Putzkolonne sie ausschaltet","chance":0.65,"pass":4,"fail":-1,"reply":"Um 4:10 Uhr kommt sie. Um 4:11 Uhr kommt ihr.","replyFail":"Heute ist Sonntag.","ctxFail":{"laerm":1}},
+      {"label":"Augen zu und durch","score":-3,"reply":"Man hört es in drei Stadtteilen.","ctx":{"laerm":3}}
      ]
     },
     {
@@ -118,7 +142,11 @@
       {"label":"„SITZ!“","when":{"wesen":["waghalsig","hitzig","dramatisch"]},"chance":0.5,"pass":4,"fail":-2,"reply":"Er sitzt. Dein Komplize auch.","replyFail":"Er sitzt. Auf dir.","statsFail":{"health":-2}},
       {"label":"Ihm von deinem Tag erzählen","when":{"wesen":["herz","spirituell"]},"chance":0.6,"pass":4,"fail":0,"reply":"Er legt den Kopf auf deinen Schuh. Er hatte auch keinen leichten.","replyFail":"Er gähnt. Es ist ein sehr großes Maul."},
       {"label":"Einen Ball werfen. Weit. Sehr weit.","check":{"stat":"fitness","min":45},"pass":4,"fail":-1,"reply":"Er kommt erst nach vier Minuten zurück. Mit dem Ball und einem Freund.","replyFail":"Der Ball landet hinter dir. Dann auch der Hund."},
-      {"label":"Ganz langsam rückwärts gehen","score":1,"reply":"Er folgt euch, immer im gleichen Abstand. Er findet euch interessant."}
+      {"label":"Ganz langsam rückwärts gehen","score":1,"reply":"Er folgt euch, immer im gleichen Abstand. Er findet euch interessant."},
+      {"label":"Ihm den Bauch kraulen","chance":0.6,"pass":4,"fail":-1,"reply":"Achtzig Kilo schmelzen. Danach trägt er euch die Taschen.","replyFail":"Den Bauch hatte er nicht angeboten.","ctxFail":{"laerm":1}},
+      {"label":"Jemanden im Hundekostüm vorschicken","chance":0.4,"pass":5,"fail":-2,"reply":"Es ist Liebe. Ihr habt vierzig Minuten.","replyFail":"Er erkennt es an den Schuhen.","ctxFail":{"laerm":1}},
+      {"label":"Sehr leise „Tierarzt“ sagen","check":{"stat":"smarts","min":45},"pass":4,"fail":-1,"reply":"Er ist weg, bevor du das Wort beendet hast.","replyFail":"Er mag seinen Tierarzt.","ctxFail":{"laerm":1}},
+      {"label":"Auf einen Schrank klettern","score":1,"reply":"Dort sitzt schon eine Katze. Ihr nickt euch zu."}
      ]
     },
     {
@@ -133,7 +161,11 @@
       {"label":"Ihn verkehrt herum Wasser trinken lassen","chance":0.6,"pass":3,"fail":-1,"reply":"Geheilt. Nur das Hemd ist nass.","replyFail":"Jetzt hickst er UND gurgelt.","ctxFail":{"laerm":1}},
       {"label":"Die Tür mit Sprachsteuerung nehmen","when":{"wesen":["gerissen","chaotisch"]},"chance":0.5,"pass":4,"fail":0,"reply":"„Hick.“ „Willkommen, Herr Direktor.“","replyFail":"„Hick.“ „FALSCHE EINGABE.“","ctxFail":{"laerm":1}},
       {"label":"Ihm eine Liebeserklärung machen","when":{"wesen":["charmant","romantisch","dramatisch"]},"check":{"stat":"happiness","min":50},"pass":4,"fail":-1,"reply":"Der Schreck wirkt. Der Schluckauf ist weg. „Meintest du das ernst?“","replyFail":"Er erwidert sie. Mit Schluckauf.","ctxFail":{"laerm":1}},
-      {"label":"Abwarten","score":-1,"reply":"Er hat ihn seit elf Jahren.","ctx":{"laerm":1}}
+      {"label":"Abwarten","score":-1,"reply":"Er hat ihn seit elf Jahren.","ctx":{"laerm":1}},
+      {"label":"Ihm die Nase zuhalten und rückwärts zählen","score":3,"reply":"Bei vier ist er lila. Bei drei ist es vorbei."},
+      {"label":"So tun, als wären es Klopfzeichen","chance":0.5,"pass":4,"fail":-1,"reply":"Von nebenan klopft es zurück: „Alles klar.“","replyFail":"Von nebenan kommt jemand nachsehen.","ctxFail":{"laerm":2}},
+      {"label":"Ihm eine Zitrone geben","chance":0.65,"pass":4,"fail":0,"reply":"Er sagt gar nichts mehr. Er kann nicht.","replyFail":"Jetzt hat er Schluckauf UND schreit.","ctxFail":{"laerm":2}},
+      {"label":"Selbst lachen müssen","score":-2,"reply":"Es steckt an. Vier Einbrecher liegen am Boden und können nicht mehr.","ctx":{"laerm":2},"stats":{"happiness":3}}
      ]
     },
     {
@@ -148,7 +180,11 @@
       {"label":"„Psst! Er kommt!“ flüstern","when":{"wesen":["gerissen","charmant"]},"chance":0.65,"pass":5,"fail":0,"reply":"Dreißig Leute ducken sich. Ihr geht gebückt zwischen ihnen hindurch.","replyFail":"Er kommt wirklich.","ctxFail":{"laerm":1}},
       {"label":"Ein Geburtstagslied anstimmen","chance":0.6,"pass":4,"fail":-1,"reply":"Alle singen mit. Niemand weiß, wer angefangen hat.","replyFail":"Es ist sein Dienstjubiläum.","ctxFail":{"laerm":1}},
       {"label":"Den Werkzeugsack als Geschenk überreichen","chance":0.5,"pass":4,"fail":-2,"reply":"„Erst um Mitternacht aufmachen!“ Bis dahin seid ihr weg.","replyFail":"Er macht ihn sofort auf. Er mag das Brecheisen.","ctxFail":{"laerm":2}},
-      {"label":"Eine halbe Stunde mitfeiern","when":{"wesen":["geniesserisch","gluecklich"]},"score":3,"reply":"Nudelsalat, Polonaise, Gruppenfoto. Moment. Gruppenfoto?","ctx":{"laerm":1}}
+      {"label":"Eine halbe Stunde mitfeiern","when":{"wesen":["geniesserisch","gluecklich"]},"score":3,"reply":"Nudelsalat, Polonaise, Gruppenfoto. Moment. Gruppenfoto?","ctx":{"laerm":1}},
+      {"label":"Die Musik lauter drehen","chance":0.6,"pass":5,"fail":0,"reply":"Jetzt hört niemand mehr, was ihr drei Türen weiter macht.","replyFail":"Es läuft eine Ballade. Alle hören zu. Auch euch.","ctxFail":{"laerm":1}},
+      {"label":"„Viermal Familienpizza?“","chance":0.6,"pass":4,"fail":-1,"reply":"„Stellt sie hin!“ Dass die Kartons leer sind, merkt erst mal niemand.","replyFail":"Alle haben Hunger. Alle schauen nach.","ctxFail":{"laerm":1}},
+      {"label":"Auf der Glückwunschkarte mitunterschreiben","score":3,"reply":"„Bleib heute einfach mal sitzen.“ Er bleibt sitzen."},
+      {"label":"Einen Vortrag über Arbeitsschutz halten","check":{"stat":"smarts","min":50},"pass":4,"fail":-1,"reply":"Nach fünf Minuten sind alle freiwillig gegangen.","replyFail":"Es gibt Fragen. Gute Fragen.","ctxFail":{"laerm":1}}
      ]
     },
     {
@@ -163,7 +199,11 @@
       {"label":"„Ihr seid auch wegen der Klimaanlage hier?“","when":{"wesen":["gerissen","schlau"]},"check":{"stat":"smarts","min":45},"pass":4,"fail":-1,"reply":"„Äh. Genau.“ Zehn Minuten lang repariert ihr alle zusammen die Klimaanlage.","replyFail":"„Nein. Wegen dem Tresor.“ Wenigstens ehrlich.","ctxFail":{"laerm":1}},
       {"label":"Ihnen höflich den Vortritt lassen","when":{"wesen":["herz","pedantisch"]},"chance":0.6,"pass":4,"fail":-1,"reply":"Sie lösen vorne den Alarm aus. Ihr geht hinten vorbei.","replyFail":"Sie bedanken sich und nehmen die Hälfte mit.","ctxFail":{"beute":-1}},
       {"label":"Fragen, woher sie die schönen Handschuhe haben","score":3,"reply":"Ihr tauscht Adressen. Und ein Paar Handschuhe."},
-      {"label":"Zurückkriechen. Rückwärts. Alle.","check":{"stat":"fitness","min":45},"pass":1,"fail":-2,"reply":"Es dauert elf Minuten. Niemand spricht je darüber.","replyFail":"Jemand bleibt stecken. Es ist der Größte.","ctxFail":{"laerm":2}}
+      {"label":"Zurückkriechen. Rückwärts. Alle.","check":{"stat":"fitness","min":45},"pass":1,"fail":-2,"reply":"Es dauert elf Minuten. Niemand spricht je darüber.","replyFail":"Jemand bleibt stecken. Es ist der Größte.","ctxFail":{"laerm":2}},
+      {"label":"Die Pläne tauschen, eurer war verkehrt herum","chance":0.6,"pass":4,"fail":-1,"reply":"Ihre Karte ist viel besser. Sie haben jetzt eure.","replyFail":"Auf ihrer Karte steht „Hallenbad“.","ctxFail":{"laerm":1}},
+      {"label":"„Schachtkontrolle. Ihre Genehmigung, bitte.“","check":{"stat":"smarts","min":48},"pass":5,"fail":-1,"reply":"Sie haben keine. Sie kriechen beschämt zurück.","replyFail":"Einer von ihnen IST die Schachtkontrolle.","ctxFail":{"laerm":1}},
+      {"label":"Schichten absprechen: ihr montags, sie donnerstags","score":3,"reply":"Endlich Ordnung in der Branche."},
+      {"label":"„BUH!“ rufen","score":-2,"reply":"Es hallt durch das ganze Haus. Überall geht Licht an.","ctx":{"laerm":2}}
      ]
     },
     {
@@ -178,7 +218,11 @@
       {"label":"Das Bild bearbeiten: Strand, Cocktail, Delfin","when":{"wesen":["chaotisch","schlau"]},"check":{"stat":"smarts","min":45},"pass":4,"fail":-1,"reply":"Der Delfin bekommt 4.000 Likes. Die Polizei schaut weg.","replyFail":"Der Delfin hat sechs Finger.","ctxFail":{"laerm":1}},
       {"label":"Kommentieren: „Tolle Kulisse! Sieht aus wie bei {firma}!“","when":{"wesen":["fies","waghalsig"]},"chance":0.4,"pass":4,"fail":-3,"reply":"So dumm kann niemand sein, denkt die Polizei. Und scrollt weiter.","replyFail":"Doch. So dumm kann man sein.","ctxFail":{"laerm":2}},
       {"label":"Seine Mutter anrufen","chance":0.6,"pass":4,"fail":0,"reply":"„Lösch das SOFORT, Torben.“ Gelöscht, in drei Sekunden.","replyFail":"Sie findet es schön. Sie teilt es.","ctxFail":{"laerm":1}},
-      {"label":"Ihn wenigstens besser ausleuchten","score":-2,"reply":"Die Fahndung lobt später die hervorragende Bildqualität.","ctx":{"laerm":2}}
+      {"label":"Ihn wenigstens besser ausleuchten","score":-2,"reply":"Die Fahndung lobt später die hervorragende Bildqualität.","ctx":{"laerm":2}},
+      {"label":"Darunter schreiben: „Für einen Film!“","chance":0.6,"pass":4,"fail":-1,"reply":"Um zwei Uhr nachts melden sich 40 Komparsen. Sonst niemand.","replyFail":"Eine echte Filmcrew kommt vorbei. Mit Scheinwerfern.","ctxFail":{"laerm":2}},
+      {"label":"Sein Handy ausschalten. Und seins. Und deins","score":3,"reply":"Elf Sekunden online. Vier Likes. Zwei davon wart ihr."},
+      {"label":"Noch eins posten: „Feierabend! Bin schon zu Hause!“","chance":0.45,"pass":5,"fail":-2,"reply":"Genial. Niemand sucht jemanden, der zu Hause ist.","replyFail":"Im Hintergrund steht der Tresor.","ctxFail":{"laerm":2}},
+      {"label":"Alle seine Follower um Stillschweigen bitten","chance":0.5,"pass":4,"fail":-1,"reply":"Alle acht halten dicht.","replyFail":"„Ich wohne gegenüber! Winkt mal!“","ctxFail":{"laerm":1}}
      ]
     },
     {
@@ -193,7 +237,11 @@
       {"label":"Den Geburtstag vom Chef eingeben","when":{"wesen":["schlau","gerissen"]},"check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"Er steht auf der Tasse im Pausenraum. Klick.","replyFail":"Es ist der seiner Frau. Den vergisst er auch immer.","ctxFail":{"laerm":1}},
       {"label":"Ihm gut zureden","when":{"wesen":["herz","romantisch","charmant"]},"chance":0.35,"pass":6,"fail":-1,"reply":"„Du hast so lange alles für dich behalten.“ Etwas knackt. Etwas öffnet sich.","replyFail":"Er bleibt verschlossen. Solche Leute kennst du."},
       {"label":"Nachsehen, ob er überhaupt abgeschlossen ist","chance":0.4,"pass":6,"fail":0,"reply":"Ist er nicht. Seit Freitag.","replyFail":"Ist er. Einen Versuch war es wert."},
-      {"label":"Den ganzen Tresor mitnehmen","check":{"stat":"fitness","min":65},"pass":5,"fail":-3,"reply":"Zwei Tonnen, vier Leute, ein Einkaufswagen. Fragt nicht.","ctx":{"laerm":2,"beute":1},"replyFail":"Ihr schafft vier Zentimeter. Dann bricht der Boden.","ctxFail":{"laerm":3}}
+      {"label":"Den ganzen Tresor mitnehmen","check":{"stat":"fitness","min":65},"pass":5,"fail":-3,"reply":"Zwei Tonnen, vier Leute, ein Einkaufswagen. Fragt nicht.","ctx":{"laerm":2,"beute":1},"replyFail":"Ihr schafft vier Zentimeter. Dann bricht der Boden.","ctxFail":{"laerm":3}},
+      {"label":"Die Hotline anrufen, die auf dem Tresor steht","chance":0.45,"pass":6,"fail":-1,"reply":"„Zum Öffnen drücken Sie bitte die Zwei.“","replyFail":"„Alle Leitungen sind belegt.“ Sehr laute Musik.","ctxFail":{"laerm":1}},
+      {"label":"Die Tasten mit den meisten Fingerabdrücken drücken","check":{"stat":"smarts","min":56},"pass":6,"fail":-1,"reply":"Eins, vier, sieben. Und Marmelade.","replyFail":"Auf allen Tasten ist Marmelade."},
+      {"label":"Die Bedienungsanleitung suchen","score":4,"reply":"Schublade zwei, gleich neben dem Ersatzschlüssel."},
+      {"label":"Dagegentreten","score":-2,"reply":"Der Tresor sagt nichts. Dein Zeh sagt sehr viel.","ctx":{"laerm":1}}
      ]
     },
     {
@@ -208,7 +256,11 @@
       {"label":"Alles nach Größe sortieren, dann packen","chance":0.6,"pass":4,"fail":-1,"reply":"Wie bei einem Umzug. Nur ohne die Kiste „Verschiedenes“.","ctx":{"beute":1},"replyFail":"Bei „mittelgroß“ hört ihr Schritte.","ctxFail":{"laerm":1}},
       {"label":"Nur das Kleinste nehmen","when":{"wesen":["schlau","gerissen"]},"check":{"stat":"smarts","min":50},"pass":5,"fail":0,"reply":"Ein Umschlag mit einer Briefmarke. Die Briefmarke ist berühmt.","ctx":{"beute":2},"replyFail":"Eine Büroklammer.","ctxFail":{"beute":-1}},
       {"label":"Einen Teil fürs Tierheim einpacken","score":4,"reply":"Am Montag hat das Tierheim ein neues Dach. Niemand weiß, warum.","ctx":{"beute":-1},"stats":{"happiness":4}},
-      {"label":"Kurz im Geld baden","when":{"wesen":["geniesserisch","dramatisch"]},"chance":0.5,"pass":2,"fail":-2,"reply":"Es ist kälter, als man denkt. Und kratziger.","stats":{"happiness":3},"replyFail":"Jemand macht ein Foto. Mit Blitz.","ctxFail":{"laerm":2}}
+      {"label":"Kurz im Geld baden","when":{"wesen":["geniesserisch","dramatisch"]},"chance":0.5,"pass":2,"fail":-2,"reply":"Es ist kälter, als man denkt. Und kratziger.","stats":{"happiness":3},"replyFail":"Jemand macht ein Foto. Mit Blitz.","ctxFail":{"laerm":2}},
+      {"label":"Eine Tasche voll. Nicht mehr, nicht weniger","score":4,"reply":"Es gibt Profis, und es gibt Leute, die zweimal gehen.","ctx":{"beute":1}},
+      {"label":"Einkaufswagen holen","chance":0.5,"pass":4,"fail":-2,"reply":"Drei Stück. Einer fährt sogar geradeaus.","ctx":{"beute":3},"replyFail":"Das linke Vorderrad quietscht zum Himmel.","ctxFail":{"laerm":2}},
+      {"label":"Nur nehmen, was wirklich schön ist","check":{"stat":"looks","min":48},"pass":5,"fail":-1,"reply":"Ein Bild, eine Uhr, ein Ring. Geschmack zahlt sich aus.","ctx":{"beute":2},"replyFail":"Die Vase ist aus dem Baumarkt.","ctxFail":{"beute":-1}},
+      {"label":"Erst einmal alles zählen","score":-1,"reply":"Bei 40.000 verzählt ihr euch. Also von vorn.","ctx":{"laerm":1}}
      ]
     },
     {
@@ -223,7 +275,11 @@
       {"label":"Drei Leihräder und ein Roller","cost":12,"check":{"stat":"fitness","min":50},"pass":4,"fail":-1,"reply":"Durch den Park, über die Brücke. Der Akku reicht auf den Meter genau.","replyFail":"„Bitte geben Sie das Rad in einer Zone zurück.“ Ihr sucht eine Zone.","ctxFail":{"laerm":1}},
       {"label":"Der Polizei den Weg zeigen: „Da lang!“","when":{"wesen":["gerissen","fies"]},"chance":0.55,"pass":5,"fail":-2,"reply":"Sechs Wagen fahren da lang. Da lang ist das Freibad.","replyFail":"„Zeigen Sie es uns. Steigen Sie ein.“","ctxFail":{"laerm":2}},
       {"label":"In den Club gegenüber und tanzen bis zum Morgen","when":{"minAge":18},"score":3,"reply":"Um sechs kennt euch der DJ mit Decknamen.","stats":{"happiness":2}},
-      {"label":"Als Umzugsfirma in aller Ruhe die Säcke tragen","when":{"wesen":["schlau","charmant"]},"chance":0.6,"pass":5,"fail":-1,"reply":"„Können Sie mein Sofa auch?“, fragt eine Nachbarin. Könnt ihr.","replyFail":"Ein Sack reißt. Es klimpert. Lange.","ctxFail":{"laerm":2}}
+      {"label":"Als Umzugsfirma in aller Ruhe die Säcke tragen","when":{"wesen":["schlau","charmant"]},"chance":0.6,"pass":5,"fail":-1,"reply":"„Können Sie mein Sofa auch?“, fragt eine Nachbarin. Könnt ihr.","replyFail":"Ein Sack reißt. Es klimpert. Lange.","ctxFail":{"laerm":2}},
+      {"label":"Dem Abschleppwagen hinterherlaufen und winken","chance":0.5,"pass":4,"fail":-1,"reply":"Der Fahrer hält. Er nimmt euch mit. Er mag eure Masken.","replyFail":"Der Fahrer winkt zurück.","ctxFail":{"laerm":1}},
+      {"label":"Euch in den Stadtlauf einreihen, der gerade vorbeikommt","check":{"stat":"fitness","min":54},"pass":5,"fail":-2,"reply":"Platz 812. Und eine Medaille.","replyFail":"Kilometer zwei. Mit vollen Säcken.","ctxFail":{"laerm":1}},
+      {"label":"Ganz langsam gehen. Nur Schuldige rennen","score":4,"reply":"Drei Streifenwagen rasen vorbei. Einer bedankt sich fürs Platzmachen."},
+      {"label":"Ein Taxi rufen, auf deinen echten Namen","score":-3,"reply":"„Vom Tatort nach Hause“, steht auf der Quittung.","ctx":{"laerm":2}}
      ]
     },
     {
@@ -238,7 +294,11 @@
       {"label":"Vier Taubenkostüme","when":{"wesen":["chaotisch","dramatisch"]},"chance":0.35,"pass":6,"fail":-2,"reply":"„Zentrale? Hier sitzen vier sehr große Tauben.“ „Fahr nach Hause, Becker.“","replyFail":"Echte Tauben kommen. Sie wollen das klären.","ctxFail":{"laerm":1}},
       {"label":"Auslosen, wer fliegt","chance":0.5,"pass":3,"fail":-2,"reply":"Zwei fliegen. Zwei nehmen die Treppe und sagen „Hausmeister“. Klappt auch.","replyFail":"Beim Streit um das kürzeste Hölzchen fliegt der Schirm allein los.","ctxFail":{"laerm":2}},
       {"label":"Aufs Nachbardach springen","check":{"stat":"fitness","min":58},"pass":5,"fail":-3,"reply":"Einer nach dem anderen. Der Letzte mit Anlauf und einem Schrei.","replyFail":"Ein Balkon, ein Grill, eine sehr überraschte Familie.","ctxFail":{"laerm":2}},
-      {"label":"Sitzen bleiben und den Sonnenaufgang ansehen","when":{"wesen":["romantisch","spirituell","geniesserisch"]},"chance":0.4,"pass":4,"fail":-2,"reply":"Um sieben ist unten niemand mehr. Schichtwechsel.","stats":{"happiness":3},"replyFail":"Um sieben kommt die nächste Schicht. Ausgeschlafen.","ctxFail":{"laerm":1}}
+      {"label":"Sitzen bleiben und den Sonnenaufgang ansehen","when":{"wesen":["romantisch","spirituell","geniesserisch"]},"chance":0.4,"pass":4,"fail":-2,"reply":"Um sieben ist unten niemand mehr. Schichtwechsel.","stats":{"happiness":3},"replyFail":"Um sieben kommt die nächste Schicht. Ausgeschlafen.","ctxFail":{"laerm":1}},
+      {"label":"Den Hausmeister nach einer Treppe fragen","chance":0.6,"pass":4,"fail":-1,"reply":"„Hinten links. Aber Füße abtreten!“","replyFail":"„Für wen?“ Er hat ein Funkgerät.","ctxFail":{"laerm":1}},
+      {"label":"Den Gleitschirm als Zelt aufbauen und schlafen","chance":0.45,"pass":5,"fail":-2,"reply":"Gesucht werden Flüchtende. Keine Camper.","replyFail":"Hier ist Zelten verboten.","ctxFail":{"laerm":1}},
+      {"label":"Zweimal fliegen, jemand bringt ihn wieder hoch","check":{"stat":"fitness","min":52},"pass":5,"fail":-2,"reply":"Vier Leute, zwei Flüge, eine sehr müde Person.","replyFail":"Niemand bringt ihn wieder hoch.","ctxFail":{"laerm":2}},
+      {"label":"Hinunterrufen: „Wen sucht ihr denn?“","score":-2,"reply":"Alle Taschenlampen gehen gleichzeitig nach oben.","ctx":{"laerm":2}}
      ]
     }
    ]

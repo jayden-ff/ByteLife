@@ -20,7 +20,11 @@
       {"label":"Alles, was glitzert, gleichzeitig","when":{"wesen":["dramatisch","wild","charmant"]},"score":4,"reply":"Drei Taxis halten von allein. Eins davon ist ein Feuerwehrauto.","ctx":{"funken":1}},
       {"label":"Das Hemd von gestern, auf links","chance":0.5,"pass":3,"fail":-1,"reply":"„Mutig“, sagt jemand mit Brille. „Von welchem Label?“ „Von gestern.“","replyFail":"Es riecht auch nach gestern."},
       {"label":"Etwas mit sehr vielen Reißverschlüssen","check":{"stat":"happiness","min":50},"pass":4,"fail":0,"reply":"Der Abend hat jetzt ein Rätsel. Alle wollen es lösen.","ctx":{"funken":1},"replyFail":"Du kommst selbst nicht mehr heraus. Auch nicht auf der Toilette."},
-      {"label":"Erst mal eine Stunde nackt vor dem Spiegel tanzen","score":3,"reply":"Dann ziehst du irgendetwas an. Egal was, es sitzt."}
+      {"label":"Erst mal eine Stunde nackt vor dem Spiegel tanzen","score":3,"reply":"Dann ziehst du irgendetwas an. Egal was, es sitzt."},
+      {"label":"Den Blazer. Nur den Blazer.","check":{"stat":"looks","min":52},"pass":5,"fail":-1,"reply":"Der Spiegel beschlägt.","ctx":{"funken":1},"replyFail":"Es ist Februar."},
+      {"label":"Augen zu und in den Schrank greifen","chance":0.55,"pass":4,"fail":-1,"reply":"Ein Treffer. Und ein einzelner Handschuh, der überraschend gut dazu passt.","ctx":{"funken":1},"replyFail":"Zwei Schals und ein Kissenbezug."},
+      {"label":"Bequeme Schuhe. Die Nacht wird lang.","score":3,"reply":"Um vier Uhr früh wirst du der einzige Mensch sein, der noch laufen kann."},
+      {"label":"Ein Foto verschicken: „So?“","chance":0.5,"pass":4,"fail":-2,"reply":"„SO.“ In Großbuchstaben. Mit vier Flammen.","ctx":{"funken":1},"replyFail":"Es ging an die Hausverwaltung."}
      ]
     },
     {
@@ -35,7 +39,11 @@
       {"label":"Selbst einen mischen, der zurückleuchtet","when":{"wesen":["waghalsig","chaotisch","wild"]},"chance":0.5,"pass":4,"fail":-1,"reply":"Die ganze Küche ist grün. Alle sehen großartig aus.","ctx":{"kater":1,"funken":1},"replyFail":"Der Rauchmelder hat auch getrunken.","ctxFail":{"kater":1}},
       {"label":"Eine Runde „Ich hab noch nie“ ausrufen","chance":0.6,"pass":4,"fail":1,"reply":"Nach drei Fragen weißt du alles über die Nachbarin, den Türrahmen und die Nacht in Rimini.","ctx":{"funken":1,"kater":1},"replyFail":"Du hast leider schon. Alles. Du trinkst allein.","ctxFail":{"kater":2}},
       {"label":"Fragen, was drin ist","score":1,"reply":"„Liebe.“ „Und sonst?“ „Waldmeister. Sehr alter Waldmeister.“"},
-      {"label":"Die kalten Nudeln vom Mittag essen, als Grundlage","score":3,"reply":"Um vier bist du der letzte Mensch, der noch geradeaus läuft."}
+      {"label":"Die kalten Nudeln vom Mittag essen, als Grundlage","score":3,"reply":"Um vier bist du der letzte Mensch, der noch geradeaus läuft."},
+      {"label":"Mit Schirmchen und Strohhalm servieren lassen","score":3,"reply":"Das Schirmchen schmilzt. Du trinkst nur zur Hälfte aus.","ctx":{"kater":1}},
+      {"label":"Auf dem Küchentisch eine Rede halten","check":{"stat":"happiness","min":48},"pass":4,"fail":-1,"reply":"„Auf uns! Auf heute! Auf den Tisch, der hält!“ Er hält.","ctx":{"funken":1},"replyFail":"Er hält nicht.","statsFail":{"health":-1}},
+      {"label":"Jemandem einen Eiswürfel in den Nacken stecken","chance":0.6,"pass":4,"fail":-1,"reply":"Schrei, Rache, Wasserschlacht. Die Nacht hat offiziell begonnen.","ctx":{"funken":1},"replyFail":"Es war der Nachbar. Er wollte sich über die Musik beschweren."},
+      {"label":"Den Drink taufen und ein Rezept aufschreiben","chance":0.6,"pass":3,"fail":0,"reply":"„Nordlicht mit Reue.“ Alle bestellen einen. Du trinkst Wasser und kassierst Ruhm.","ctx":{"funken":1},"replyFail":"Zutat vier ist Klarspüler. Ihr kippt ihn weg."}
      ]
     },
     {
@@ -50,7 +58,11 @@
       {"label":"Ihm eine Umarmung anbieten","when":{"wesen":["herz","charmant"]},"chance":0.6,"pass":4,"fail":0,"reply":"„Die erste heute.“ Er drückt die Augen zu. Du bist drin, und zwar auf Lebenszeit.","replyFail":"Er umarmt zurück. Zehn Minuten lang. Drinnen ist es jetzt voll."},
       {"label":"Raten: „Stiller Ozean?“","chance":0.4,"pass":5,"fail":0,"reply":"„Kennwort korrekt.“ Er ist genauso überrascht wie du.","ctx":{"funken":1},"replyFail":"„Fast.“ Er lässt dich aus Mitleid hinein."},
       {"label":"Durch den Hintereingang, mit einer Kiste Limetten","check":{"stat":"smarts","min":45},"pass":4,"fail":0,"reply":"Du schneidest zwanzig Minuten lang Limetten. Dann kündigst du, direkt auf die Tanzfläche.","ctx":{"funken":1},"replyFail":"Sie behalten dich bis eins hinter der Bar. Du riechst jetzt nach Urlaub."},
-      {"label":"Einer Gruppe in Tigerkostümen folgen","score":3,"reply":"Das war das Motto. Du bist der Dompteur.","ctx":{"funken":1}}
+      {"label":"Einer Gruppe in Tigerkostümen folgen","score":3,"reply":"Das war das Motto. Du bist der Dompteur.","ctx":{"funken":1}},
+      {"label":"„Ich stehe auf der Liste. Unter ‚Überraschung‘.“","chance":0.5,"pass":5,"fail":-1,"reply":"Er blättert. Da steht es wirklich.","ctx":{"funken":1},"replyFail":"Er hat keine Liste."},
+      {"label":"Die Schlange hinter dir unterhalten","check":{"stat":"happiness","min":50},"pass":5,"fail":0,"reply":"Nach zehn Minuten holt er dich rein, weil draußen die bessere Party ist.","ctx":{"funken":1},"replyFail":"Du jonglierst mit drei Handys. Keins davon ist deins."},
+      {"label":"Ihm tief in die Augen schauen und zwinkern","check":{"stat":"looks","min":54},"pass":5,"fail":-1,"reply":"Er zwinkert zurück. Dann hustet er und hält die Tür auf.","ctx":{"funken":2},"replyFail":"Er fragt, ob dir etwas ins Auge geflogen ist."},
+      {"label":"Umdrehen und gehen. Sehr langsam.","chance":0.45,"pass":5,"fail":-1,"reply":"„Halt!“, ruft er. „DAS war das Motto.“","ctx":{"funken":1},"replyFail":"Er sagt nichts. Du gehst einmal um den Block und versuchst es noch mal."}
      ]
     },
     {
@@ -65,7 +77,11 @@
       {"label":"Den Roboter. Mit ernstem Gesicht.","when":{"wesen":["chaotisch","schlau","pedantisch"]},"chance":0.55,"pass":5,"fail":0,"reply":"{name} sucht den Ausschalter. Sehr gründlich.","ctx":{"funken":2},"replyFail":"Dir geht auf halbem Weg der Strom aus."},
       {"label":"Rücken an Rücken tanzen","score":4,"reply":"Man sieht nichts. Man merkt alles.","ctx":{"funken":2}},
       {"label":"Platz machen und applaudieren","score":2,"reply":"{name} tanzt für dich. Die anderen sind nur zufällig da.","ctx":{"funken":1}},
-      {"label":"Auf die Box steigen","check":{"stat":"fitness","min":50},"pass":5,"fail":-1,"reply":"Der Bass geht durch dich hindurch und kommt bei {name} an.","ctx":{"funken":2},"replyFail":"Die Box ist ein Kühlschrank. Es gibt jetzt Eiswürfel für alle."}
+      {"label":"Auf die Box steigen","check":{"stat":"fitness","min":50},"pass":5,"fail":-1,"reply":"Der Bass geht durch dich hindurch und kommt bei {name} an.","ctx":{"funken":2},"replyFail":"Die Box ist ein Kühlschrank. Es gibt jetzt Eiswürfel für alle."},
+      {"label":"Die Augen schließen und einfach machen","chance":0.6,"pass":5,"fail":0,"reply":"Als du sie öffnest, ist {name} eine Handbreit entfernt.","ctx":{"funken":2},"replyFail":"Als du sie öffnest, stehst du bei den Mänteln.","ctxFail":{"funken":1}},
+      {"label":"Einen Schritt zurück und einen Blick, der zieht","check":{"stat":"looks","min":52},"pass":5,"fail":-1,"reply":"{name} folgt. Ihr tanzt jetzt in der Ecke, in der das Licht kaputt ist.","ctx":{"funken":3},"replyFail":"Hinter dir war die Nebelmaschine.","ctxFail":{"funken":1}},
+      {"label":"Wechselschritt wie im Tanzkurs, laut gezählt","when":{"wesen":["pedantisch","charmant","romantisch"]},"score":5,"reply":"„Eins, zwei, Wiegeschritt.“ Alle machen Platz. Aus Neid.","ctx":{"funken":2}},
+      {"label":"Einen Bauhelm vom Nebenmann ausleihen","chance":0.6,"pass":4,"fail":-1,"reply":"Er steht dir. {name} meldet sich freiwillig als Baustelle.","ctx":{"funken":2},"replyFail":"Der Mann ist nicht verkleidet. Er ist im Dienst.","ctxFail":{"funken":1}}
      ]
     },
     {
@@ -80,7 +96,11 @@
       {"label":"„Ich finde jeden Lichtschalter. Auch im Dunkeln.“","when":{"wesen":["charmant","wild","gerissen"]},"score":4,"reply":"{name} kommt näher. „Auch bei mir?“","ctx":{"funken":2}},
       {"label":"Einen Vogel nachmachen, den es nicht gibt","chance":0.5,"pass":5,"fail":0,"reply":"{name} antwortet. Im selben Dialekt.","ctx":{"funken":2},"replyFail":"Ein Mann an der Bar steht auf und verbeugt sich."},
       {"label":"„Ich habe heute alle Rechnungen pünktlich bezahlt.“","chance":0.6,"pass":4,"fail":-1,"reply":"{name} muss sich festhalten. Zuerst am Tresen, dann an dir.","ctx":{"funken":2},"replyFail":"„Das habe ich wirklich noch nie gehört.“ Es klingt nicht wie ein Lob."},
-      {"label":"„Deine Haare riechen nach Donnerstag.“","chance":0.55,"pass":4,"fail":-1,"reply":"„Guter oder schlechter Donnerstag?“ „Einer mit freiem Freitag.“","ctx":{"funken":1},"replyFail":"{name} riecht daran. Lange."}
+      {"label":"„Deine Haare riechen nach Donnerstag.“","chance":0.55,"pass":4,"fail":-1,"reply":"„Guter oder schlechter Donnerstag?“ „Einer mit freiem Freitag.“","ctx":{"funken":1},"replyFail":"{name} riecht daran. Lange."},
+      {"label":"„Ich habe Zeit.“","chance":0.6,"pass":5,"fail":0,"reply":"Das hat hier noch nie jemand gesagt. {name} rückt näher.","ctx":{"funken":2},"replyFail":"„Ich nicht“, sagt {name} und holt trotzdem zwei Drinks.","ctxFail":{"funken":1}},
+      {"label":"„Mein Bett knarzt in C-Dur.“","score":5,"reply":"„Das will ich hören“, sagt {name}. Und wird rot. Du auch.","ctx":{"funken":3}},
+      {"label":"„Dein Reißverschluss ist offen. Meiner auch.“","chance":0.55,"pass":5,"fail":-1,"reply":"Ihr schaut beide nach unten. Dann beide wieder hoch. Langsam.","ctx":{"funken":3},"replyFail":"Beide sind zu. Geschaut habt ihr trotzdem.","ctxFail":{"funken":1}},
+      {"label":"Das Alphabet rückwärts, gehaucht","when":{"wesen":["schlau","pedantisch","charmant"]},"check":{"stat":"smarts","min":48},"pass":5,"fail":0,"reply":"Bei Q schließt {name} die Augen.","ctx":{"funken":2},"replyFail":"Zwischen M und L hast du dich verlaufen.","ctxFail":{"funken":1}}
      ]
     },
     {
@@ -95,7 +115,11 @@
       {"label":"„Beides. Gleichzeitig.“","when":{"wesen":["waghalsig","wild","hitzig"]},"check":{"stat":"happiness","min":50},"pass":5,"fail":0,"reply":"Du gestehst etwas und ziehst dabei einen Schuh aus. {name} will mehr Schuhe.","ctx":{"funken":2},"replyFail":"Du gestehst den Schuh."},
       {"label":"Den Barkeeper für dich antworten lassen","chance":0.6,"pass":4,"fail":0,"reply":"„Schaut seit neun Uhr zu dir rüber.“ Danke, Dennis.","ctx":{"funken":2},"replyFail":"„Hat die Rechnung vom letzten Mal nicht bezahlt.“ Danke, Dennis."},
       {"label":"„Wahrheit: Ich wollte dich schon am Eingang küssen.“","check":{"stat":"looks","min":45},"pass":5,"fail":0,"reply":"Die Flasche rollt vom Tresen. Niemand hebt sie auf.","ctx":{"funken":3},"replyFail":"„An welchem Eingang?“ Es gab mehrere.","ctxFail":{"funken":1}},
-      {"label":"Die Flasche untersuchen: „Die ist manipuliert“","score":3,"reply":"„Natürlich“, sagt {name}. „Von mir.“","ctx":{"funken":2}}
+      {"label":"Die Flasche untersuchen: „Die ist manipuliert“","score":3,"reply":"„Natürlich“, sagt {name}. „Von mir.“","ctx":{"funken":2}},
+      {"label":"„Pflicht. Aber ich darf sie mir aussuchen.“","check":{"stat":"happiness","min":48},"pass":5,"fail":0,"reply":"Du suchst dir {name} aus. Laut Regelwerk geht das.","ctx":{"funken":3},"replyFail":"„So funktioniert das nicht.“ Ein bisschen funktioniert es dann doch.","ctxFail":{"funken":1}},
+      {"label":"„Wahrheit. Frag etwas Gemeines.“","score":4,"reply":"„Woran denkst du gerade?“ Du sagst es. Der Barkeeper lässt ein Glas fallen.","ctx":{"funken":3}},
+      {"label":"Die leere Flasche gegen eine volle tauschen","chance":0.6,"pass":4,"fail":-1,"reply":"Jetzt will sie niemand mehr drehen. Nur noch teilen.","ctx":{"funken":2,"kater":1},"replyFail":"Sie dreht sich. Sie kippt. Alle sind nass.","ctxFail":{"funken":1}},
+      {"label":"„Pflicht“ sagen und dann kneifen","score":-1,"reply":"{name} schnalzt mit der Zunge. Die Pflicht wäre ein Kuss gewesen."}
      ]
     },
     {
@@ -110,7 +134,11 @@
       {"label":"Die offene Rechnung vom letzten Mal hervorholen","when":{"wesen":["pedantisch","fies","gerissen"]},"score":4,"reply":"„{€41}, mit Zinsen.“ Die alte Flamme erlischt.","ctx":{"funken":1}},
       {"label":"Aufstehen und herzlich umarmen","score":3,"reply":"Frieden. {name} findet das beunruhigend souverän.","ctx":{"funken":1}},
       {"label":"{name} zuflüstern: „Spiel mit, wir sind verlobt“","chance":0.6,"pass":5,"fail":-1,"reply":"{name} erfindet in zehn Sekunden die Hochzeitsreise, den Hund und deinen zweiten Vornamen.","ctx":{"funken":2},"replyFail":"„Sind wir nicht“, sagt {name} laut und trinkt."},
-      {"label":"Ein Foto zu dritt machen lassen","chance":0.5,"pass":4,"fail":-1,"reply":"Es wird ein erstaunlich gutes Bild. Du schneidest es trotzdem zurecht.","ctx":{"funken":1},"replyFail":"Die alte Flamme stellt sich in die Mitte."}
+      {"label":"Ein Foto zu dritt machen lassen","chance":0.5,"pass":4,"fail":-1,"reply":"Es wird ein erstaunlich gutes Bild. Du schneidest es trotzdem zurecht.","ctx":{"funken":1},"replyFail":"Die alte Flamme stellt sich in die Mitte."},
+      {"label":"„Setz dich! Wir vergleichen gerade Narben.“","chance":0.6,"pass":5,"fail":-1,"reply":"Es wird ein sehr ehrlicher Abend. {name} gewinnt mit dem Blinddarm.","ctx":{"funken":2},"replyFail":"Deine alte Flamme zeigt aufs Herz. „Die hier ist von dir.“"},
+      {"label":"So tun, als wäre die Musik zu laut, und nur nicken","score":3,"reply":"Nach vier Minuten Nicken gibt deine alte Flamme auf.","ctx":{"funken":1}},
+      {"label":"Nach deinem Lieblingspulli fragen","chance":0.5,"pass":4,"fail":-1,"reply":"Den bekommst du nie wieder. {name} leiht dir den eigenen. Noch warm.","ctx":{"funken":2},"replyFail":"Deine alte Flamme trägt ihn gerade. Er sitzt dort leider besser."},
+      {"label":"Deine alte Flamme mit dem DJ verkuppeln","chance":0.6,"pass":5,"fail":-1,"reply":"Die beiden verstehen sich. Die Musik wechselt den ganzen Abend nicht mehr.","ctx":{"funken":1},"replyFail":"Der DJ ist auch eine alte Flamme von dir."}
      ]
     },
     {
@@ -125,7 +153,11 @@
       {"label":"Die Regeln umdrehen: Wer verliert, zieht etwas AN","when":{"wesen":["chaotisch","charmant","schlau"]},"chance":0.6,"pass":4,"fail":1,"reply":"Um drei tragen alle vier Pullover und schwitzen verdächtig.","ctx":{"funken":1},"replyFail":"Du gewinnst elf Runden lang. Du frierst."},
       {"label":"Bluffen, mit deiner letzten Socke als Einsatz","check":{"stat":"smarts","min":50},"pass":5,"fail":0,"reply":"Niemand weiß, dass es die letzte war. Alle steigen aus.","ctx":{"funken":2},"replyFail":"Es war deine letzte. Das wissen jetzt alle.","ctxFail":{"funken":1}},
       {"label":"Austeilen und dabei nur {name} anschauen","score":3,"reply":"Die Hälfte der Karten liegt auf dem Boden. Niemand beschwert sich.","ctx":{"funken":2}},
-      {"label":"Die Heizung aufdrehen","score":4,"reply":"Niemand spielt mehr. Es ist einfach nur warm.","ctx":{"funken":2}}
+      {"label":"Die Heizung aufdrehen","score":4,"reply":"Niemand spielt mehr. Es ist einfach nur warm.","ctx":{"funken":2}},
+      {"label":"Fair spielen und jede Runde höflich verlieren","score":4,"reply":"Du faltest alles ordentlich zusammen. Der Stapel wird bewundert. Du auch.","ctx":{"funken":2}},
+      {"label":"Statt Kleidung Geheimnisse setzen","chance":0.6,"pass":5,"fail":0,"reply":"Nach drei Runden sind alle nackter als vorher. Angezogen.","ctx":{"funken":3},"replyFail":"Zu viele Geheimnisse handeln von Steuern.","ctxFail":{"funken":1}},
+      {"label":"Mit einem Schulterblick vom Blatt ablenken","check":{"stat":"looks","min":52},"pass":5,"fail":0,"reply":"Vier Asse. Eins davon war im Ärmel. Der Ärmel ist jetzt weg.","ctx":{"funken":2},"replyFail":"Alle schauen auf deine Schulter. Und dann in deine Karten.","ctxFail":{"funken":1}},
+      {"label":"Verhandeln: Eine Socke zählt doppelt","chance":0.5,"pass":4,"fail":0,"reply":"Das Regelwerk wird diskutiert. Barfuß.","ctx":{"funken":2},"replyFail":"Abgelehnt, sieben zu eins. Die eine Stimme war deine.","ctxFail":{"funken":1}}
      ]
     },
     {
@@ -140,7 +172,11 @@
       {"label":"Den Bademeister spielen, mit Trillerpfeife","when":{"wesen":["pedantisch","dramatisch","charmant"]},"score":4,"reply":"„Springen verboten!“ {name} springt. Du musst retten. Ausführlich.","ctx":{"funken":2}},
       {"label":"Handtücher aus dem dritten Stock besorgen","check":{"stat":"smarts","min":45},"pass":4,"fail":-1,"reply":"Du kommst mit zwölf Handtüchern und dem Nachtportier zurück. Er hatte ohnehin Feierabend.","ctx":{"funken":1},"replyFail":"Zimmer 308 war bewohnt. Zimmer 308 kommt jetzt auch mit."},
       {"label":"Auf der Luftmatratze treiben und Sterne zählen","score":3,"reply":"{name} legt sich dazu. Die Matratze war für eine Person. Ihr sinkt in aller Ruhe.","ctx":{"funken":2}},
-      {"label":"Tauchen, bis jemand fragt, wo du bist","check":{"stat":"health","min":50},"pass":4,"fail":-1,"reply":"Du tauchst direkt vor {name} auf. Mit einer Olive.","ctx":{"funken":2},"replyFail":"Niemand fragt."}
+      {"label":"Tauchen, bis jemand fragt, wo du bist","check":{"stat":"health","min":50},"pass":4,"fail":-1,"reply":"Du tauchst direkt vor {name} auf. Mit einer Olive.","ctx":{"funken":2},"replyFail":"Niemand fragt."},
+      {"label":"Licht aus und zählen: drei, zwei, eins","score":5,"reply":"Elfmal platscht es. Niemand weiß, wer neben wem schwimmt. {name} findet dich trotzdem.","ctx":{"funken":3}},
+      {"label":"Zimmerservice an den Beckenrand bestellen","chance":0.55,"pass":5,"fail":-1,"reply":"„Welches Zimmer?“ „Das nasse.“ Es kommen tatsächlich Pommes.","ctx":{"funken":2},"replyFail":"Es kommt der Hoteldirektor. Er hat auch keine Badesachen.","ctxFail":{"funken":1}},
+      {"label":"Mit {name} unter den kleinen Wasserfall","check":{"stat":"looks","min":48},"pass":5,"fail":0,"reply":"Man versteht dort kein Wort. Ihr kommt sehr gut ohne aus.","ctx":{"funken":3},"replyFail":"Es ist kein Wasserfall. Es ist ein Rohrbruch.","ctxFail":{"funken":1}},
+      {"label":"Eine Viertelstunde lang mit dem Zeh prüfen","score":-1,"reply":"„Nass“, meldest du. Die anderen sind schon wieder trocken."}
      ]
     },
     {
@@ -155,7 +191,11 @@
       {"label":"Mit {name} um die letzte Currywurst ringen","when":{"wesen":["wild","hitzig","waghalsig"]},"check":{"stat":"fitness","min":45},"pass":5,"fail":0,"reply":"Ihr liegt zwischen den Stehtischen. Die Wurst ist kalt. Egal.","ctx":{"funken":2},"replyFail":"{name} sitzt auf dir und isst. Du hattest schon schlimmere Niederlagen.","ctxFail":{"funken":2}},
       {"label":"Nudeln kochen, bei der Person, die am nächsten wohnt","score":3,"reply":"Elf Leute in einer Küche, ein Topf, kein Sieb. Es gibt Suppe.","ctx":{"funken":1}},
       {"label":"Knoblauchsoße. Für beide. Aus Fairness.","score":4,"reply":"Jetzt könnt ihr nur noch einander küssen.","ctx":{"funken":2}},
-      {"label":"Einen Liter Wasser trinken","score":2,"reply":"Dein Ich von morgen schickt Blumen."}
+      {"label":"Einen Liter Wasser trinken","score":2,"reply":"Dein Ich von morgen schickt Blumen."},
+      {"label":"Eine Familienpizza, belegt wie eure Nacht","chance":0.6,"pass":4,"fail":-1,"reply":"Ananas, Chili und etwas, das niemand bestellt hat. Perfekt.","ctx":{"funken":1},"replyFail":"Sie kommt um vier. Ihr seid um drei gegangen."},
+      {"label":"{name} mit Pommes füttern. Sehr langsam.","check":{"stat":"looks","min":48},"pass":5,"fail":0,"reply":"Bei der letzten sind es nur noch zwei Zentimeter.","ctx":{"funken":2},"replyFail":"Mayo im Auge. Immerhin Körperkontakt.","ctxFail":{"funken":1}},
+      {"label":"Picknick an der Tankstelle","when":{"wesen":["romantisch","geniesserisch","gluecklich"]},"score":4,"reply":"Zwischen Zapfsäule drei und vier. Die Kerze müsst ihr leider ausmachen.","ctx":{"funken":2}},
+      {"label":"Noch einen Burger. Und noch einen. Und noch einen.","chance":0.45,"pass":3,"fail":-2,"reply":"Hausrekord. Dein Bild hängt jetzt über der Kasse.","replyFail":"Der dritte war einer zu viel. Das findet auch der Gehweg.","ctxFail":{"kater":1}}
      ]
     },
     {
@@ -170,7 +210,11 @@
       {"label":"„Zu dem da.“ Und auf ein Schloss zeigen","when":{"wesen":["waghalsig","romantisch","wild"]},"chance":0.5,"pass":5,"fail":0,"reply":"Es ist ein Hotel. Der Nachtportier schuldet {name} einen Gefallen.","ctx":{"funken":3},"replyFail":"Es ist das Finanzamt. Die Treppe ist trotzdem gemütlich.","ctxFail":{"funken":1}},
       {"label":"Eine Münze werfen","score":3,"reply":"Sie fällt in den Gully. „Also weder noch“, sagt {name}. Ihr küsst euch, bis der Taxifahrer den Zähler einschaltet.","ctx":{"funken":2}},
       {"label":"„Wer hat das breitere Bett?“","score":4,"reply":"Ihr vergleicht Fotos. Der Taxifahrer stimmt mit ab.","ctx":{"funken":2}},
-      {"label":"Zu Fuß gehen, egal wohin","score":3,"reply":"Die Sonne geht auf. Ihr steht vor einer Bäckerei. Das erste Brot gehört euch.","ctx":{"funken":2}}
+      {"label":"Zu Fuß gehen, egal wohin","score":3,"reply":"Die Sonne geht auf. Ihr steht vor einer Bäckerei. Das erste Brot gehört euch.","ctx":{"funken":2}},
+      {"label":"„Zu dir. Ich will wissen, ob du wirklich so wohnst.“","score":4,"reply":"{name} wohnt genau so. Mit Discokugel im Flur.","ctx":{"funken":2}},
+      {"label":"„Erst zu mir, dann zu dir. Zum Vergleich.“","chance":0.6,"pass":5,"fail":0,"reply":"Der Vergleich dauert bis Sonntagmittag.","ctx":{"funken":3},"replyFail":"Im Taxi schlaft ihr beide ein. Der Vergleich wird verschoben.","ctxFail":{"funken":1}},
+      {"label":"„Egal. Hauptsache, da steht ein Bett. Oder ein Tisch.“","check":{"stat":"happiness","min":50},"pass":5,"fail":0,"reply":"{name} winkt dem Taxi, bevor du fertig gesprochen hast.","ctx":{"funken":3},"replyFail":"„Ich ziehe gerade um. Es steht da ein Karton.“","ctxFail":{"funken":1}},
+      {"label":"Nummer auf den Arm schreiben und allein heimfahren","end":true,"score":2,"reply":"Morgen steht sie spiegelverkehrt auf deinem Kissen.","ctx":{"heim":1}}
      ]
     },
     {
@@ -185,7 +229,11 @@
       {"label":"Dem Notruf sagen: „Lassen Sie sich Zeit“","when":{"wesen":["charmant","gerissen","wild"]},"score":5,"reply":"„Dachte ich mir“, sagt die Stimme. „Ich melde mich in einer Stunde.“","ctx":{"funken":3}},
       {"label":"Höflich fragen, in welchen Stock {name} möchte","score":4,"reply":"„In deinen.“","ctx":{"funken":2}},
       {"label":"Laut das Schild an der Wand vorlesen","chance":0.6,"pass":4,"fail":1,"reply":"„Höchstens zwei Personen.“ „Passt“, sagt {name}.","ctx":{"funken":2},"replyFail":"„Nächste Wartung: gestern.“"},
-      {"label":"Durch die Deckenluke klettern","check":{"stat":"fitness","min":55},"pass":4,"fail":-1,"reply":"Von oben reichst du {name} die Hand. Es sieht aus wie im Kino. Es riecht nach Öl.","ctx":{"funken":2},"replyFail":"Deine obere Hälfte ist jetzt im vierten Stock."}
+      {"label":"Durch die Deckenluke klettern","check":{"stat":"fitness","min":55},"pass":4,"fail":-1,"reply":"Von oben reichst du {name} die Hand. Es sieht aus wie im Kino. Es riecht nach Öl.","ctx":{"funken":2},"replyFail":"Deine obere Hälfte ist jetzt im vierten Stock."},
+      {"label":"„Endlich allein“ sagen, sehr leise","check":{"stat":"looks","min":48},"pass":5,"fail":0,"reply":"{name} antwortet. Aber nicht mit Worten.","ctx":{"funken":3},"replyFail":"Die Gegensprechanlage antwortet: „Nicht ganz.“","ctxFail":{"funken":1}},
+      {"label":"Das zulässige Gewicht auf dem Schild nachrechnen","when":{"wesen":["schlau","pedantisch"]},"score":4,"reply":"„Zu zweit dürfen wir hier alles“, stellst du fest. {name} nickt sehr ernst.","ctx":{"funken":2}},
+      {"label":"Ein Picknick aus euren Jackentaschen machen","score":3,"reply":"Ein Bonbon, ein Kaugummi, eine Erdnuss. Die Erdnuss teilt ihr.","ctx":{"funken":2}},
+      {"label":"Hüpfen, bis sich etwas bewegt","chance":0.5,"pass":4,"fail":-1,"reply":"Etwas bewegt sich. Nicht der Aufzug.","ctx":{"funken":2},"replyFail":"Ihr seid jetzt zwischen dem zweiten und dem dritten Stock.","ctxFail":{"funken":1}}
      ]
     },
     {
@@ -200,7 +248,11 @@
       {"label":"Das Publikum in Stimmlagen einteilen","when":{"wesen":["dramatisch","pedantisch","charmant"]},"score":5,"reply":"Links stöhnt hoch, rechts stöhnt tief. Die Decke schwitzt.","ctx":{"funken":2}},
       {"label":"Das Ganze in breitem Dialekt singen","chance":0.6,"pass":4,"fail":0,"reply":"Es klingt plötzlich nach Hausbau. {name} liegt unter dem Tisch.","ctx":{"funken":1},"replyFail":"Ein Mann an der Bar bekommt Heimweh."},
       {"label":"{name} mit auf die Bühne ziehen","check":{"stat":"happiness","min":50},"pass":5,"fail":0,"reply":"Zwei Mikrofone, ein Atem. Die Panflöte gibt auf.","ctx":{"funken":2},"replyFail":"{name} zieht dich herunter. Auch gut.","ctxFail":{"funken":1}},
-      {"label":"Kurz vor dem Höhepunkt aufhören und trinken","score":3,"reply":"Der ganze Saal bettelt. Du lässt sie zappeln. Das ist Kunst.","ctx":{"funken":1}}
+      {"label":"Kurz vor dem Höhepunkt aufhören und trinken","score":3,"reply":"Der ganze Saal bettelt. Du lässt sie zappeln. Das ist Kunst.","ctx":{"funken":1}},
+      {"label":"Die zweite Stimme ans Publikum vergeben","chance":0.6,"pass":4,"fail":0,"reply":"Eine Dame in Reihe drei übernimmt. Sie singt sonst in der Oper. Stehende Ovationen.","ctx":{"funken":1},"replyFail":"Der Freiwillige kann nur Weihnachtslieder.","ctxFail":{"funken":1}},
+      {"label":"Den Text trocken vorlesen, wie Nachrichten","score":5,"reply":"„Oh. Oh ja. Und nun zum Wetter.“ {name} liegt vor Lachen am Boden.","ctx":{"funken":2}},
+      {"label":"{name} keine Sekunde aus den Augen lassen","check":{"stat":"looks","min":50},"pass":6,"fail":0,"reply":"Nach der zweiten Strophe braucht {name} ein Glas Wasser. Der Verstärker auch.","ctx":{"funken":3},"replyFail":"Du übersiehst die Bühnenkante.","statsFail":{"health":-1},"ctxFail":{"funken":1}},
+      {"label":"Noch mal von vorn, du warst noch nicht so weit","chance":0.55,"pass":5,"fail":-1,"reply":"Beim zweiten Mal werden alle gleichzeitig fertig. Der ganze Saal seufzt.","ctx":{"funken":2},"replyFail":"Das Gerät spult. Und spult. Und spult.","ctxFail":{"funken":1}}
      ]
     },
     {
@@ -215,7 +267,11 @@
       {"label":"Mit einem vollen Glas in der Hand","when":{"wesen":["waghalsig","wild","chaotisch"]},"check":{"stat":"fitness","min":55},"pass":5,"fail":-1,"reply":"Kein Tropfen. {name} trinkt es aus, ohne dass du es loslässt.","ctx":{"funken":2},"replyFail":"Das Glas war voll. Jetzt ist es dein Hemd."},
       {"label":"Die Stange einölen. Und dich.","chance":0.5,"pass":5,"fail":0,"reply":"Du rutschst durch, über die Tanzfläche und bis an die Bar. „Was darf es sein?“","ctx":{"funken":2},"replyFail":"Du rutschst durch. Und durch die Tür."},
       {"label":"{name} die Stange halten lassen und langsam hochkommen","score":4,"reply":"Auf halber Höhe vergesst ihr beide, worum es ging.","ctx":{"funken":2}},
-      {"label":"Alles kommentieren wie beim Skispringen","score":3,"reply":"„Schöne Haltung, etwas viel Rückenlage.“ Alle wollen jetzt Noten.","ctx":{"funken":1}}
+      {"label":"Alles kommentieren wie beim Skispringen","score":3,"reply":"„Schöne Haltung, etwas viel Rückenlage.“ Alle wollen jetzt Noten.","ctx":{"funken":1}},
+      {"label":"Rückwärts, mit Blick auf {name}","check":{"stat":"fitness","min":50},"pass":5,"fail":0,"reply":"Du siehst {name} auf dem Kopf. Auch so sehr schön.","ctx":{"funken":2},"replyFail":"Du bleibst auf halber Höhe stecken. {name} hilft. Mit beiden Händen.","ctxFail":{"funken":2}},
+      {"label":"Zu zweit gleichzeitig, dicht hintereinander","chance":0.5,"pass":5,"fail":0,"reply":"Es klappt. Niemand weiß, wie. Niemand will es auflösen.","ctx":{"funken":3},"replyFail":"Ein Knoten aus vier Beinen. Ihr lasst euch beim Entwirren Zeit.","ctxFail":{"funken":2}},
+      {"label":"Den Leuchtstab als Schwert benutzen","check":{"stat":"happiness","min":45},"pass":4,"fail":0,"reply":"Das Duell endet unentschieden und sehr außer Atem.","ctx":{"funken":2},"replyFail":"Er knickt. Jetzt leuchtest du selbst.","ctxFail":{"funken":1}},
+      {"label":"Den DJ um ein langsames Lied bitten","score":4,"reply":"Limbo in Zeitlupe. Man sieht alles. Zweimal.","ctx":{"funken":2}}
      ]
     },
     {
@@ -231,7 +287,11 @@
       {"label":"„Ich trenne keinen Müll.“","when":{"wesen":["fies","gerissen","wild"]},"score":5,"reply":"{name} hält sich am Geländer fest. „Auch nicht das GLAS?“","ctx":{"funken":3}},
       {"label":"„Deine Windschutzscheibe.“","chance":0.6,"pass":4,"fail":0,"reply":"„Mach sie sauber“, haucht {name}. Ihr geht zum Auto. Es ist kein Umweg.","ctx":{"funken":2},"replyFail":"„Das war der Regen“, sagt {name} gekränkt."},
       {"label":"Erklären, wie man einen Grillrost schrubbt","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"„… und dann noch einmal, von hinten nach vorn.“ {name} braucht frische Luft.","ctx":{"funken":2},"replyFail":"{name} macht sich Notizen. Der Grill ist wirklich schlimm."},
-      {"label":"Rot werden und etwas sehr Nettes sagen","score":3,"reply":"„Das war nicht schmutzig“, sagt {name}. „Das war viel gefährlicher.“","ctx":{"funken":2}}
+      {"label":"Rot werden und etwas sehr Nettes sagen","score":3,"reply":"„Das war nicht schmutzig“, sagt {name}. „Das war viel gefährlicher.“","ctx":{"funken":2}},
+      {"label":"„Mein Suchverlauf.“","score":5,"reply":"„Der ganze?“ {name} rückt so nah, dass ihr euch ein Glas teilt.","ctx":{"funken":3}},
+      {"label":"„Ich behalte im Bett die Socken an.“","chance":0.5,"pass":4,"fail":-1,"reply":"„Skandal“, haucht {name}. „Erzähl mehr.“","ctx":{"funken":2},"replyFail":"{name} braucht einen Moment. Einen langen."},
+      {"label":"„Ich spüle erst, wenn keine Tasse mehr da ist.“","score":4,"reply":"{name} stöhnt auf. Drei Leute drehen sich um.","ctx":{"funken":2}},
+      {"label":"Etwas ganz Harmloses, aber mit sehr tiefer Stimme","check":{"stat":"looks","min":48},"pass":5,"fail":0,"reply":"„Haferflocken.“ {name} muss sich festhalten.","ctx":{"funken":3},"replyFail":"Bei „Magerquark“ bricht dir die Stimme.","ctxFail":{"funken":1}}
      ]
     },
     {
@@ -247,7 +307,11 @@
       {"label":"„Gibt es Finderlohn?“","when":{"wesen":["gerissen","charmant","waghalsig"]},"score":5,"reply":"„Den handeln wir nach dem Fund aus“, sagt {name}.","ctx":{"funken":3}},
       {"label":"Um einen Tipp bitten: warm oder kalt?","check":{"stat":"looks","min":45},"pass":5,"fail":1,"reply":"„Wärmer. Wärmer. HEISS.“ Der Barkeeper stellt euch Wasser hin.","ctx":{"funken":2},"replyFail":"„Kalt.“ Du hast die Hand am Zapfhahn."},
       {"label":"Wetten, dass ein Rechtschreibfehler drin ist","chance":0.6,"pass":5,"fail":0,"reply":"Es sollte „Carpe Diem“ heißen. Es ist ein Karpfen. {name} zeigt ungefähr auf die Stelle.","ctx":{"funken":2},"replyFail":"Es ist ein Strichcode. Du piepst.","ctxFail":{"funken":1}},
-      {"label":"Nicht suchen. Nur lächeln.","score":3,"reply":"Nach zehn Minuten hält {name} es nicht mehr aus und zeigt den Weg.","ctx":{"funken":2}}
+      {"label":"Nicht suchen. Nur lächeln.","score":3,"reply":"Nach zehn Minuten hält {name} es nicht mehr aus und zeigt den Weg.","ctx":{"funken":2}},
+      {"label":"„Dann fange ich oben an.“","check":{"stat":"looks","min":48},"pass":5,"fail":0,"reply":"Du kommst bis zum Schlüsselbein. Dann geht im Club das Licht aus.","ctx":{"funken":3},"replyFail":"„Falsche Richtung“, sagt {name}.","ctxFail":{"funken":2}},
+      {"label":"Eine Lupe verlangen","chance":0.6,"pass":5,"fail":0,"reply":"Der Barkeeper hat wirklich eine. Er verleiht sie öfter.","ctx":{"funken":2},"replyFail":"Du findest nur einen Leberfleck. Er heißt jetzt Uwe.","ctxFail":{"funken":2}},
+      {"label":"„Ich habe eins, das ich selbst nicht finde.“","score":4,"reply":"Ihr vereinbart gegenseitige Hilfe.","ctx":{"funken":3}},
+      {"label":"Eine Bestandsaufnahme vorschlagen, schriftlich","when":{"wesen":["pedantisch","schlau"]},"score":5,"reply":"„Linke Schulter: nichts. Rechte Schulter: Gänsehaut.“ {name} diktiert weiter.","ctx":{"funken":3}}
      ]
     },
     {
@@ -262,7 +326,11 @@
       {"label":"„Setz dich. Uns fehlt noch jemand für Skat.“","when":{"wesen":["gerissen","charmant","schlau"]},"score":4,"reply":"Es wird wirklich Skat gespielt. Es war trotzdem noch nie so heiß.","ctx":{"funken":2}},
       {"label":"Den Mantel und die Person getrennt begrüßen","chance":0.6,"pass":4,"fail":0,"reply":"„Der Leopard heißt Günther.“ Er sitzt ab jetzt zwischen euch.","ctx":{"funken":1},"replyFail":"Der Mantel knurrt. Es ist ein Hund drin."},
       {"label":"{name} mit den Augenbrauen abstimmen lassen","score":4,"reply":"Die linke sagt Ja. Die rechte sagt: Darüber reden wir später.","ctx":{"funken":2}},
-      {"label":"Einen Stuhl weiterrücken und zusehen","chance":0.5,"pass":3,"fail":-1,"reply":"Die beiden reden nur über dich. Laut genug.","ctx":{"funken":1},"replyFail":"Die beiden verstehen sich hervorragend. Du hältst jetzt den Mantel."}
+      {"label":"Einen Stuhl weiterrücken und zusehen","chance":0.5,"pass":3,"fail":-1,"reply":"Die beiden reden nur über dich. Laut genug.","ctx":{"funken":1},"replyFail":"Die beiden verstehen sich hervorragend. Du hältst jetzt den Mantel."},
+      {"label":"„Kommt darauf an, was unter dem Mantel ist.“","chance":0.6,"pass":5,"fail":0,"reply":"Noch ein Leopardenmantel. {name} bestellt drei Drinks.","ctx":{"funken":2},"replyFail":"Ein Hund. Er heißt Günther. Er bekommt ab jetzt die ganze Aufmerksamkeit.","ctxFail":{"funken":1}},
+      {"label":"Über den Mantel hinweg nach der Hand greifen","score":4,"reply":"{name} drückt zurück. Der Mantel versteht, zwinkert und zieht weiter.","ctx":{"funken":3}},
+      {"label":"„Ergänzen. Uns fehlt noch jemand, der fährt.“","when":{"wesen":["gerissen","schlau"]},"score":3,"reply":"Niemand trinkt so charmant Apfelschorle.","ctx":{"funken":2}},
+      {"label":"„Ist das eine Einladung oder eine Umfrage?“","chance":0.6,"pass":5,"fail":0,"reply":"Eine Einladung. Ihr drei redet über alles, was man sonst nie laut sagt.","ctx":{"funken":3},"replyFail":"Eine Umfrage. Zwölf Seiten. Zu Waschmittel.","ctxFail":{"funken":1}}
      ]
     },
     {
@@ -277,7 +345,11 @@
       {"label":"Einen Vortrag über Schweißdrüsen halten","when":{"wesen":["schlau","pedantisch"]},"chance":0.55,"pass":5,"fail":0,"reply":"„Vier Millionen?“, flüstert {name}. „Zähl sie.“","ctx":{"funken":2},"replyFail":"Alle gehen. Jetzt ist wenigstens Platz."},
       {"label":"Ganz oben sitzen. Ganz lange.","check":{"stat":"health","min":50},"pass":4,"fail":-2,"reply":"Am Ende sind nur noch zwei übrig. Du und {name}.","ctx":{"funken":2},"replyFail":"Du wirst hinausgetragen. Auf einem Brett. Mit Petersilie.","statsFail":{"health":-2}},
       {"label":"Draußen unter den Gartenschlauch und wieder rein","score":4,"reply":"{name} hält den Schlauch. {name} genießt das sehr.","ctx":{"funken":2}},
-      {"label":"Ein Feigenblatt aus dem Vorgarten holen","chance":0.6,"pass":4,"fail":0,"reply":"Es ist Ahorn. Es hält. Meistens.","ctx":{"funken":2},"replyFail":"Es ist Brennnessel.","statsFail":{"health":-1}}
+      {"label":"Ein Feigenblatt aus dem Vorgarten holen","chance":0.6,"pass":4,"fail":0,"reply":"Es ist Ahorn. Es hält. Meistens.","ctx":{"funken":2},"replyFail":"Es ist Brennnessel.","statsFail":{"health":-1}},
+      {"label":"Den schmalen Platz direkt neben {name} nehmen","score":5,"reply":"Es gäbe noch elf freie Plätze. Ihr braucht nur einen.","ctx":{"funken":3}},
+      {"label":"Einen Aufguss mit Melisse, fachgerecht","when":{"wesen":["pedantisch","geniesserisch","spirituell"]},"score":4,"reply":"Du wedelst. {name} vergisst zu atmen.","ctx":{"funken":2}},
+      {"label":"Raten, wer hier alles im Dampf sitzt","chance":0.55,"pass":5,"fail":0,"reply":"Drei Stimmen, sieben Knie und {name}, sehr nah.","ctx":{"funken":2},"replyFail":"Die vierte Stimme gehört deinem Steuerberater.","ctxFail":{"funken":1}},
+      {"label":"Im Eisbecken beweisen, wie cool du bist","check":{"stat":"health","min":48},"pass":4,"fail":-1,"reply":"Elf Sekunden lang sehr. Danach wärmt dich {name}. Gründlich.","ctx":{"funken":3},"replyFail":"Man hört den Schrei bis zum Bahnhof.","statsFail":{"health":-1},"ctxFail":{"funken":1}}
      ]
     },
     {
@@ -292,7 +364,11 @@
       {"label":"„Wir proben ein Musical.“","when":{"wesen":["dramatisch","gerissen","charmant"]},"check":{"stat":"happiness","min":50},"pass":5,"fail":0,"reply":"Jetzt müsst ihr eins aufführen. Der Beamte singt den Refrain.","ctx":{"funken":2},"replyFail":"„Titel?“ „Äh. Kegel.“"},
       {"label":"{name} deine Jacke hinaufreichen","score":3,"reply":"„Danke“, sagt der Beamte. „Ehrlich gesagt: Es war eine gute Show.“","ctx":{"funken":1}},
       {"label":"Das Ganze als Kunstwerk anmelden","check":{"stat":"smarts","min":55},"pass":5,"fail":-1,"reply":"„Titel: Vorfahrt.“ Der Beamte tritt einen Schritt zurück und nickt.","ctx":{"funken":1},"replyFail":"Es ist sein Auto."},
-      {"label":"In alle Richtungen „Psst“ machen","score":2,"reply":"Alle werden still. Sogar das Blaulicht. {name} klettert auf Zehenspitzen herunter.","ctx":{"funken":1}}
+      {"label":"In alle Richtungen „Psst“ machen","score":2,"reply":"Alle werden still. Sogar das Blaulicht. {name} klettert auf Zehenspitzen herunter.","ctx":{"funken":1}},
+      {"label":"„WELCHER LÄRM?“","chance":0.45,"pass":4,"fail":-2,"reply":"Die Streife muss lachen. „Genau der.“ Es bleibt bei einer Ermahnung.","ctx":{"funken":1},"replyFail":"Oben gehen noch vier Fenster auf.","ctxFail":{"funken":1}},
+      {"label":"Den Verkehr um das Auto herum regeln","check":{"stat":"happiness","min":48},"pass":5,"fail":0,"reply":"Nach fünf Minuten fließt alles. Die Streife übernimmt deine Handzeichen.","ctx":{"funken":2},"replyFail":"Es gab keinen Verkehr. Jetzt gibt es Stau.","ctxFail":{"funken":1}},
+      {"label":"{name} herunterheben, wie im Ballett","check":{"stat":"fitness","min":48},"pass":5,"fail":-1,"reply":"Applaus aus sechs Fenstern. Und aus dem Streifenwagen.","ctx":{"funken":3},"replyFail":"Ihr liegt beide auf der Motorhaube. Der Kegel rollt davon.","ctxFail":{"funken":2}},
+      {"label":"Auf den Kegel zeigen: „Den kenne ich nicht.“","score":3,"reply":"Der Kegel schweigt. Er wird als Zeuge geführt.","ctx":{"funken":1}}
      ]
     },
     {
@@ -307,7 +383,11 @@
       {"label":"Im Vorbeigehen das Spiel gewinnen","when":{"wesen":["schlau","gerissen"]},"score":5,"reply":"Ein Zug. „Schachmatt.“ Es war Mensch ärgere dich nicht. Es gilt trotzdem.","ctx":{"funken":2}},
       {"label":"Allen die Hand geben, mit vollem Namen","score":3,"reply":"„Wir wetten gerade, wie lange du bleibst.“ Drei haben auf Frühstück gesetzt.","ctx":{"funken":1}},
       {"label":"Fragen, wer morgen Brötchen holt","score":4,"reply":"Alle schauen {name} an. {name} wird rot. Du auch.","ctx":{"funken":2}},
-      {"label":"Zu zweit unter einer Decke als Gespenst vorbeischweben","chance":0.6,"pass":5,"fail":0,"reply":"„Gute Nacht, Gespenst“, sagen alle. Niemand schaut mehr auf.","ctx":{"funken":2},"replyFail":"Das Gespenst stolpert über den Wäscheständer. Das Gespenst hat vier Füße.","ctxFail":{"funken":1}}
+      {"label":"Zu zweit unter einer Decke als Gespenst vorbeischweben","chance":0.6,"pass":5,"fail":0,"reply":"„Gute Nacht, Gespenst“, sagen alle. Niemand schaut mehr auf.","ctx":{"funken":2},"replyFail":"Das Gespenst stolpert über den Wäscheständer. Das Gespenst hat vier Füße.","ctxFail":{"funken":1}},
+      {"label":"„Wir spielen heute etwas anderes.“","chance":0.6,"pass":5,"fail":0,"reply":"Jemand pfeift. Jemand notiert schon mal Punkte.","ctx":{"funken":3},"replyFail":"„Nehmt die Sanduhr mit!“ Drei Minuten. Autsch.","ctxFail":{"funken":1}},
+      {"label":"So tun, als würdest du gerade einziehen","score":4,"reply":"Du bekommst ein Regalfach und den Putzplan. {name} trägt dich gleich für Samstag ein.","ctx":{"funken":2}},
+      {"label":"Im Zimmer vorsorglich die Musik aufdrehen","score":5,"reply":"Die WG dreht den Fernseher auf. Man versteht sich.","ctx":{"funken":3}},
+      {"label":"Nach den Dielen fragen, die nicht knarren","chance":0.55,"pass":5,"fail":0,"reply":"„Links an der Wand entlang.“ Erfahrungswerte einer ganzen WG.","ctx":{"funken":2},"replyFail":"„Es gibt keine.“ Alle lächeln.","ctxFail":{"funken":2}}
      ]
     },
     {
@@ -322,7 +402,11 @@
       {"label":"Dem Schwan die Augen zuhalten","when":{"wesen":["charmant","herz","chaotisch"]},"score":5,"reply":"„Er ist sehr empfindsam“, flüstert {name} und löscht das Licht.","ctx":{"funken":3}},
       {"label":"Dich an den Hals lehnen. An den vom Schwan.","chance":0.6,"pass":4,"fail":0,"reply":"Er klappt aus. Es ist ein Schlafsofa. Ihr habt jetzt viel mehr Platz.","ctx":{"funken":3},"replyFail":"Er bricht ab. {name} hält eine kurze Rede."},
       {"label":"Alle vierzig Fotos der Reihe nach ansehen","score":1,"reply":"Beim dreißigsten schlaft ihr ein. Auf dem einunddreißigsten lächelt er.","ctx":{"funken":1}},
-      {"label":"„Ist der See auch echt?“","score":4,"reply":"Es ist ein Wasserbett. Ihr lernt schwimmen.","ctx":{"funken":3}}
+      {"label":"„Ist der See auch echt?“","score":4,"reply":"Es ist ein Wasserbett. Ihr lernt schwimmen.","ctx":{"funken":3}},
+      {"label":"Höflich „Quak“ sagen","score":5,"reply":"„Schwäne trompeten“, flüstert {name}. Ihr übt das zusammen.","ctx":{"funken":3}},
+      {"label":"Nach einer Schwimmweste fragen","chance":0.6,"pass":5,"fail":0,"reply":"{name} hat eine. Sie hat offenbar schon viel erlebt.","ctx":{"funken":3},"replyFail":"„Wozu denn?“ Dann kippt der Schwan.","ctxFail":{"funken":2}},
+      {"label":"Das Licht ausmachen","score":4,"reply":"Der Schwan leuchtet im Dunkeln. {name} irgendwie auch.","ctx":{"funken":3}},
+      {"label":"Ein Kissen zwischen dich und den Schwan legen","score":2,"reply":"Der Schwan wirkt gekränkt. {name} legt das Kissen wieder weg.","ctx":{"funken":2}}
      ]
     }
    ]
