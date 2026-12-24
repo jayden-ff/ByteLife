@@ -9,7 +9,7 @@ import {
   bewerberDef, eigenesWirkung, eur, gebietOf, gesetzText, imAmt, minister, nachbarDef, neueGaeste, peekStaat, STAAT, STAAT_MIN_AGE, staatAlt, staatChronik, staatHaus, staatNamen, staatOdds, staatsAmt, staatVorschau,
   sturzRisiko, umfrage, UNO_AB, zahl, ALLE_STAATEN, type Nachbar, type StaatData, type StaatEnde,
 } from './staat';
-import { beendeStaat, gruendeAusVersehen, holeZurueck, kraenke, setzeForm, wendeAn } from './staat-aktionen';
+import { beendeStaat, gastFx, gruendeAusVersehen, holeZurueck, kraenke, setzeForm, wendeAn } from './staat-aktionen';
 import type { LifeContent, LifeData } from './types';
 import { addStat, clamp, formatMoney, hasFlag, life, log, setFlag } from './util';
 import { tr } from '../i18n';
@@ -107,7 +107,7 @@ export function yearStaat(state: GameState, _content: LifeContent, rng: Rng, age
     st.haken = st.haken.filter((x) => x !== h);
     if (!rng.chance(d.haken.chance)) continue;
     const nb = rng.pick(st.nb);
-    wendeAn(state, st, d.haken.fx, nb);
+    wendeAn(state, st, gastFx(st, d.haken.fx), nb);
     news.push(`${d.emoji} ${d.haken.text.replace(/\{name\}/g, h.name).replace(/\{nachbar\}/g, nachbarDef(nb.id).name)}`);
   }
   // Bilanz eines eigenen Gesetzes

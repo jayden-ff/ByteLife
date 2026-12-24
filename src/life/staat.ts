@@ -6,7 +6,7 @@ import { livingPets, petViews } from './haustiere';
 import { kroneRank } from './krone';
 import { formatLifeText, isLost, living, partnerOf, people, personAge, playerGender, roleLabel, type Gender, type Person } from './people';
 import { politics } from './politics';
-import type { ProjectMomentDef } from './projects';
+import { niceAmount, type ProjectMomentDef } from './projects';
 import { seededRng } from './tenants';
 import type { LifeData } from './types';
 import { clamp, formatMoney, hash, life } from './util';
@@ -164,7 +164,7 @@ export function staatNamen(state: GameState): string[] {
 }
 
 export const FLAGGEN = ['quer3', 'hoch3', 'quer2', 'kreuz', 'schraeg', 'keil', 'halb', 'ringe', 'wellen', 'schach'];
-export const EMBLEME = ['', 'star', 'crown', 'anchor', 'sun', 'moon', 'fish', 'bird', 'tree', 'heart', 'mountain', 'skull', 'gem', 'cat', 'pizza'];
+export const EMBLEME = ['', 'star', 'crown', 'anchor', 'sun', 'moon', 'fish', 'bird', 'tree', 'heart', 'mountain', 'skull', 'gem', 'cat', 'snail'];
 export const FARBEN = ['b3322c', 'e2752d', 'e3b23c', '4f8a4c', '2a7f86', '2f5fa5', '6a4796', 'c9668a', '7a5236', '1d2129', 'f6f1e3'];
 
 export function zufallsFlagge(rng: Rng): Flagge {
@@ -354,7 +354,7 @@ export function staatVorschau(state: GameState, st: StaatData, laune = 1): Staat
   // Anerkennung
   const freunde = st.nb.filter((n) => n.rel >= 40).length;
   const roh = 0.6 + form.recog + sum('recog') + ownSum('recog') + kraft('aussen') * 0.3 + ruhm / 30 + freunde * 0.5 + Math.log10(Math.max(1, st.pop)) * 0.7 + (st.heimatAnerkannt ? 0.8 : 0) + (hasOffice(state) ? 0.8 : 0) - (st.heimat < -50 ? 0.8 : 0) - (zoff >= 3 ? 1 : 0);
-  const tempo = (1 + st.recog / 60) * (st.mood < 30 ? 0.5 : 1) * 0.6;
+  const tempo = 0.5 * (1 + Math.min(st.recog, 100) / 110) * (1 - st.recog / 230) * (st.mood < 30 ? 0.5 : 1);
   const recogPlus = st.recog >= geb.max ? 0 : Math.round((roh > 0 ? roh * tempo * laune : roh * 0.6) * 10) / 10;
 
   return {
@@ -445,7 +445,7 @@ export function wirkungText(state: GameState, st: StaatData | null, w: Wirkung &
     w.heimat ? (w.heimat > 0 ? tr`freut die alte Heimat` : tr`ärgert die alte Heimat`) : '',
     w.abwehr ? tr`hilft bei Krieg` : '',
     w.glueck ? tr`macht dich glücklich` : '',
-    geld ? tr`${geld > 0 ? '+' : '−'}${formatMoney(eur(state, Math.abs(geld)), state)} im Jahr` : w.jeStaat ? tr`bringt mehr, je mehr Staaten euch kennen` : '',
+    geld ? tr`${geld > 0 ? '+' : '−'}${formatMoney(niceAmount(eur(state, Math.abs(geld))), state)} im Jahr` : w.jeStaat ? tr`bringt mehr, je mehr Staaten euch kennen` : '',
   ].filter(Boolean);
   return teile.join(', ');
 }

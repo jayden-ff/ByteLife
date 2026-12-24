@@ -1,7 +1,7 @@
 import type { GameState, Rng } from '../core';
 import { openScene, registerSceneKind, type SceneStart, type SceneState } from './scenes';
 import { peekLuxury } from './luxus';
-import { openProjectMoment, projects, spend } from './projects';
+import { niceAmount, openProjectMoment, projects, spend } from './projects';
 import {
   ALLE_STAATEN, bewerberDef, eur, gebietOf, gesetzName, gesetzText, gruenderZahl, heimatName, imAmt, kriegsChance, LOEHNE, minister, nachbarDef, nachbarnFuer, neueGaeste, peekStaat,
   STAAT, STAAT_MIN_AGE, staatHaus, staatPlatz, staatsAmt, STEUERN, zahl, zoffName, zufallsFlagge,
@@ -66,7 +66,7 @@ export function gebietOptionen(state: GameState): { gebiet: Gebiet; preis: numbe
   const rang = (id: string) => STAAT.gebiete.findIndex((g) => g.id === id);
   const insel = !!peekLuxury(state)?.items.some((i) => i.id === 'insel');
   return STAAT.gebiete.map((gebiet) => {
-    const preis = eur(state, gebiet.preis);
+    const preis = niceAmount(eur(state, gebiet.preis));
     let reason: string | undefined;
     if (st && gebiet.id === st.land) reason = tr`hier seid ihr`;
     else if (st && rang(gebiet.id) < rang(st.land)) reason = tr`zu klein für euch`;
@@ -340,7 +340,7 @@ export function bauOptionen(state: GameState): BauOption[] {
     .filter((b) => !b.gebiete || b.gebiete.includes(st.land) || st.builds[b.id])
     .map((b) => {
       const n = st.builds[b.id] ?? 0;
-      const preis = eur(state, b.preis * (b.max > 1 ? 1 + n * 0.25 : 1));
+      const preis = niceAmount(eur(state, b.preis * (b.max > 1 ? 1 + n * 0.25 : 1)));
       const z = kannZahlen(state, st, preis);
       const reason = n >= b.max ? tr`steht` : !z.ok ? tr`zu teuer` : undefined;
       return { b, n, preis, selbst: z.selbst, ...(reason ? { reason } : {}) };
@@ -397,6 +397,9 @@ export function wendeAn(state: GameState, st: StaatData, fx: BewerberFx, nb?: Na
   if (fx.rel && nb) nb.rel = clamp(nb.rel + fx.rel, -100, 100);
 }
 
+/** Wer etwas mitbringt oder mitnimmt, richtet sich nach der Größe des Landes. */
+export const gastFx = (st: StaatData, fx: BewerberFx): BewerberFx => (fx.kasse ? { ...fx, kasse: fx.kasse * ({ garten: 0.05, festung: 0.4 }[st.land] ?? 1) } : fx);
+
 export function nimmAuf(state: GameState, uid: number, ja: boolean): StaatRes {
   const st0 = peekStaat(state);
   const gast = st0?.steg.find((x) => x.uid === uid);
@@ -406,7 +409,7 @@ export function nimmAuf(state: GameState, uid: number, ja: boolean): StaatRes {
   return tun(state, (next, st, rng) => {
     st.steg = st.steg.filter((x) => x.uid !== uid);
     if (!ja) return tr`🛶 ${gast.name} fährt weiter. ${rng.pick([tr`Das Boot wird langsam kleiner.`, tr`Zum Abschied gibt es ein Brot.`, tr`Am Horizont winkt noch jemand.`])}`;
-    wendeAn(next, st, { ...d.fx, leute: 1 + Math.max(0, (d.fx.leute ?? 1) - 1) });
+    wendeAn(next, st, { ...gastFx(st, d.fx), leute: Math.max(1, d.fx.leute ?? 1) });
     st.haken.push({ id: gast.id, name: gast.name, ab: next.character.age + rng.int(1, 3) });
     return tr`${d.emoji} ${gast.name} wohnt jetzt in ${st.name}: ${d.beruf[gast.g === 'f' ? 0 : 1]}.`;
   });
@@ -416,7 +419,7 @@ export function nimmAuf(state: GameState, uid: number, ja: boolean): StaatRes {
 // Nachbarn
 
 const nbOf = (st: StaatData, id: string) => st.nb.find((n) => n.id === id);
-export const geschenkPreis = (state: GameState, st: StaatData, id: string) => eur(state, (id === 'heimat' ? 6000 : nachbarDef(id).macht * 2500) * Math.pow(2, st.heuer[`geschenk:${id}`] ?? 0));
+export const geschenkPreis = (state: GameState, st: StaatData, id: string) => niceAmount(eur(state, (id === 'heimat' ? 6000 : nachbarDef(id).macht * 2500) * (st.land === 'garten' ? 0.05 : st.land === 'festung' ? 0.4 : 1) * Math.pow(2, st.heuer[`geschenk:${id}`] ?? 0)));
 
 export type NachbarZug = 'geschenk' | 'sorry' | 'beleidigen' | 'flagge' | 'handel' | 'kapern';
 export interface ZugOption { id: NachbarZug; emoji: string; label: string; hint: string; chance?: number; reason?: string }

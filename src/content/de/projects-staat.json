@@ -107,7 +107,7 @@
   {"id":"aussen","emoji":"🌍","name":"Äußeres","amt":["Außenministerin","Außenminister"],"desc":"Bringt Anerkennung und bessere Laune bei den Nachbarn."},
   {"id":"kasse","emoji":"💰","name":"Kasse und Steuern","amt":["Finanzministerin","Finanzminister"],"desc":"Holt mehr aus Steuern und Geschäften heraus."},
   {"id":"kultur","emoji":"🎺","name":"Hymne und Feste","amt":["Festministerin","Festminister"],"desc":"Hebt die Stimmung. Und die Lautstärke."},
-  {"id":"wehr","emoji":"🛟","name":"Verteidigung","amt":["Verteidigungsministerin","Verteidigungsminister"],"desc":"Zählt morgens und abends die Tretboote."},
+  {"id":"wehr","emoji":"🛡️","name":"Verteidigung","amt":["Verteidigungsministerin","Verteidigungsminister"],"desc":"Zählt morgens und abends die Tretboote."},
   {"id":"fisch","emoji":"🐟","name":"Wetter und Fische","amt":["Fischministerin","Fischminister"],"desc":"Lockt Gäste und neue Leute an. Für das Wetter kann niemand etwas."}
  ],
  "bauten": [
@@ -117,7 +117,7 @@
   {"id":"leuchtturm","emoji":"🔦","name":"Leuchtturm","desc":"Leuchtet auch tagsüber, aus Stolz.","preis":260000,"unterhalt":6000,"tour":0.2,"mood":2,"max":1,"gebiete":["festung","insel"],"x":272,"y":110},
   {"id":"imbiss","emoji":"🍟","name":"Nationalimbiss","desc":"Das Nationalgericht steht auf Platz drei der Karte.","preis":9000,"unterhalt":900,"tour":0.12,"mood":3,"max":1,"x":176,"y":212},
   {"id":"radio","emoji":"📻","name":"Staatssender","desc":"Vier Stunden Musik, dann du.","preis":30000,"unterhalt":5000,"mood":2,"recog":0.3,"max":1,"x":212,"y":98},
-  {"id":"zoll","emoji":"🛃","name":"Zollhäuschen mit Schranke","desc":"Die Schranke steht allein. Alle gehen außen herum und stempeln trotzdem.","preis":4500,"unterhalt":600,"tour":0.08,"recog":0.2,"max":1,"x":132,"y":196},
+  {"id":"zoll","emoji":"🚪","name":"Zollhäuschen mit Schranke","desc":"Die Schranke steht allein. Alle gehen außen herum und stempeln trotzdem.","preis":4500,"unterhalt":600,"tour":0.08,"recog":0.2,"max":1,"x":132,"y":196},
   {"id":"stadion","emoji":"🏟️","name":"Nationalstadion","desc":"Für die Elf, sobald ihr elf seid.","preis":1900000,"unterhalt":60000,"mood":5,"tour":0.15,"max":1,"gebiete":["insel"],"x":226,"y":176},
   {"id":"klinik","emoji":"🏥","name":"Krankenhaus","desc":"Zwei Ärzte, ein Röntgengerät, Fenster zum Meer.","preis":2800000,"unterhalt":240000,"mood":6,"reiz":0.15,"max":1,"gebiete":["insel"],"x":158,"y":124},
   {"id":"palast","emoji":"🏰","name":"Regierungspalast","desc":"Vierzig Zimmer. Geheizt werden drei.","preis":6500000,"unterhalt":180000,"tour":0.3,"recog":0.4,"mood":-2,"glueck":2,"max":1,"gebiete":["insel"],"x":190,"y":140},

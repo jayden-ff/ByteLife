@@ -1,0 +1,119 @@
+/* Eigener Staat: Flagge, Karte, Gesetzbaukasten. Nur die Flaggen bringen eigene Farben mit, alles andere kommt aus der Lebensphase. */
+
+.flagge { display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 3px; overflow: hidden; }
+.flagge-klein { flex: none; width: 48px; height: 32px; position: relative; }
+.wappen .a, .wappen .b { fill: var(--w); }
+.wappen .b { opacity: 0.72; }
+.wappen .c { fill: var(--g); }
+.wappen .s, .wappen .t, .wappen .u { fill: none; stroke: var(--w); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.wappen .u { stroke: var(--g); }
+
+.staat-name { font: 800 clamp(25px, 8vw, 32px)/1.05 var(--display); font-stretch: 92%; overflow-wrap: anywhere; }
+.staat-spruch { font: 600 17px/1.35 var(--body); text-align: center; margin: 12px 0; text-wrap: balance; }
+.staat-kopf { display: flex; align-items: center; gap: 14px; }
+.staat-kopf .flagge { flex: none; width: 78px; }
+.staat-kopf > span { min-width: 0; display: grid; gap: 3px; }
+
+/* --- Gründung --- */
+.staat-gruendung { text-align: center; }
+.staat-gruendung .chip-row { justify-content: center; }
+.flagge-gross { width: auto; margin: 0 calc(-1 * var(--side)) 16px; border-radius: 0 0 50% 50% / 0 0 14% 14%; }
+.chip.is-soft { display: inline-flex; align-items: center; gap: 6px; }
+.flaggenbau { margin-top: 16px; display: grid; gap: 14px; }
+.flaggen-reihe { display: flex; gap: 4px; margin: 0 calc(-1 * var(--side)); padding: 3px var(--side); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.flaggen-reihe::-webkit-scrollbar { display: none; }
+.flaggen-reihe button { flex: none; scroll-snap-align: center; padding: 6px; border-radius: 12px; }
+.flaggen-reihe .flagge { width: 66px; }
+.flaggen-reihe button[aria-checked='true'] { background: var(--ink); }
+.wappen-reihe button { width: 48px; height: 48px; display: grid; place-items: center; font-size: 25px; }
+.wappen-reihe button[aria-checked='true'] { color: var(--ground); --sym-c: var(--ink); }
+.farb-wahl { display: grid; gap: 10px; }
+.farb-plaetze { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.farb-plaetze button { height: 44px; border-radius: 8px; opacity: 0.85; transition: height 200ms var(--out); align-self: end; }
+.farb-plaetze button[aria-checked='true'] { height: 56px; opacity: 1; box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 6px var(--page); }
+.farb-plaetze { min-height: 56px; }
+.farben { display: grid; grid-template-columns: repeat(11, 1fr); gap: 0; border-radius: 8px; overflow: hidden; }
+.farben button { height: 46px; position: relative; }
+.farben button[aria-pressed='true']::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--page); outline: 2px solid var(--ink); }
+.staat-namen { margin-top: 12px; }
+.staat-satz { margin: 12px 0; }
+
+/* --- Karte --- */
+.staat-karte { display: block; width: calc(100% + 2 * var(--side)); margin: 14px calc(-1 * var(--side)) 0; background: color-mix(in oklab, var(--ground) 62%, var(--strong)); color: var(--ink); --sym-c: var(--page); }
+.staat-karte .sym { width: 18px; height: 18px; }
+.staat-karte .wellen { fill: none; stroke: var(--strong); stroke-width: 2.4; stroke-linecap: round; opacity: 0.55; animation: wellen 7s ease-in-out infinite alternate; }
+@keyframes wellen { to { transform: translateX(9px); } }
+.staat-karte.is-garten .wellen { animation: none; }
+.staat-karte .kueste { cursor: pointer; }
+.staat-karte .kueste > path { fill: var(--row); transition: d 500ms var(--out); }
+.staat-karte .kueste.zoff-3 > path:first-child, .staat-karte .kueste.zoff-4 > path:first-child { fill: color-mix(in oklab, var(--alarm) 46%, var(--row)); }
+.staat-karte .kueste > .route { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-dasharray: 1 7; stroke-linecap: round; }
+.staat-karte text { fill: var(--ink); font: 700 12.5px/1 var(--body); }
+.staat-karte .landes-flagge { font-size: 24px; }
+.staat-karte .hoehe { transform-origin: 195px 156px; animation: ring-auf 520ms var(--out) both; }
+@keyframes ring-auf { from { transform: scale(0.3); opacity: 0; } }
+.staat-karte .h0 { fill: var(--page); }
+.staat-karte .h1 { fill: color-mix(in oklab, var(--ground) 45%, var(--page)); }
+.staat-karte .ufer { fill: color-mix(in oklab, var(--strong) 45%, var(--page)); }
+/* Dunkel: Das Meer ist die Nacht, Land leuchtet. */
+[data-scheme='dark'] .staat-karte { background: color-mix(in oklab, var(--ground) 86%, var(--strong)); --sym-c: var(--ground); }
+[data-scheme='dark'] .staat-karte .kueste > path:first-child { fill: color-mix(in oklab, var(--ground) 52%, var(--strong)); }
+[data-scheme='dark'] .staat-karte .kueste.zoff-3 > path:first-child, [data-scheme='dark'] .staat-karte .kueste.zoff-4 > path:first-child { fill: color-mix(in oklab, var(--alarm) 62%, var(--ground)); }
+[data-scheme='dark'] .staat-karte .h0 { fill: color-mix(in oklab, var(--ground) 62%, var(--strong)); }
+[data-scheme='dark'] .staat-karte .h1 { fill: color-mix(in oklab, var(--ground) 50%, var(--strong)); }
+[data-scheme='dark'] .staat-karte .ufer { fill: color-mix(in oklab, var(--ground) 30%, var(--strong)); }
+.staat-karte .beine { fill: color-mix(in oklab, var(--ink) 55%, var(--ground)); }
+.staat-karte .zaun { fill: none; stroke: var(--ink); stroke-width: 7; stroke-dasharray: 3 6; }
+.staat-karte .leute .froh { fill: var(--ink); }
+.staat-karte .leute .sauer { fill: var(--page); stroke: var(--ink); stroke-width: 1.3; }
+.staat-karte .bau circle { fill: var(--ground); stroke: var(--page); stroke-width: 2; }
+.staat-karte .bau text { paint-order: stroke; stroke: var(--page); stroke-width: 4px; }
+.staat-karte .mast > path { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.staat-karte .tuch { transform-origin: 0 0; animation: tuch 2.6s ease-in-out infinite alternate; }
+@keyframes tuch { from { transform: translate(1.5px, -51px) skewY(-2.5deg); } to { transform: translate(1.5px, -51px) skewY(3deg); } }
+
+.staat-werte { margin: 0 calc(-1 * var(--side)); }
+.staat-werte small { font: 600 13px/1 var(--body); color: var(--muted); }
+.staat-news { display: grid; gap: 8px; margin-top: 14px; }
+.staat-news li { padding-left: 14px; position: relative; font-size: 16px; }
+.staat-news li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--strong); }
+.staat-reiter { margin-top: 20px; }
+.staat-reiter > button { padding-left: 10px; padding-right: 10px; }
+
+/* --- Leute und Geld --- */
+.staat-ja { margin-top: 9px; }
+.staat-posten { margin: 12px 0; display: grid; gap: 2px; }
+.staat-posten > div { display: flex; justify-content: space-between; gap: 12px; }
+.staat-posten dd { font-weight: 700; }
+.wirkung { color: var(--ink); font-weight: 600; }
+
+/* --- Gesetz schreiben: der Satz selbst ist die Bedienung --- */
+.gesetz-satz { display: flex; flex-wrap: wrap; gap: 0 9px; font: 700 clamp(21px, 6.4vw, 25px)/1.2 var(--display); font-stretch: 84%; }
+.gesetz-satz button { min-height: 44px; text-align: left; border-bottom: 4px solid var(--row-2); }
+.gesetz-satz button[aria-pressed='true'] { border-color: var(--strong); }
+.gesetz-teile { margin-top: 12px; }
+.gesetz-teile .chip { font-size: 15px; padding: 8px 13px; }
+.gesetz-knoepfe { display: flex; align-items: center; gap: 12px; }
+.gesetz-knoepfe .btn { min-width: 170px; }
+.gesetz-knoepfe .btn-round { width: 48px; height: 48px; }
+.paragraf { flex: none; min-width: 40px; font: 800 20px/1 var(--display); color: var(--muted); }
+
+/* --- Nachbarn --- */
+.nachbar .lage { font: 600 14.5px/1 var(--body); color: var(--muted); margin-left: 5px; }
+.nachbar.zoff-2 .lage, .nachbar.zoff-3 .lage, .nachbar.zoff-4 .lage { color: var(--low); }
+.nachbar .person-head > .sym { position: relative; }
+.nachbar-zuege { display: grid; gap: 2px; margin: 4px calc(-1 * var(--side)) -12px; position: relative; background: var(--row); }
+.nachbar-zuege > p { padding: 8px var(--side) 10px; background: var(--row); }
+.zug { display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 9px var(--side); text-align: left; background: var(--page); }
+.zug:active:not(:disabled) { background: var(--row-2); }
+.zug:disabled { opacity: 0.6; }
+.zug > .sym, .zug-bild { flex: none; width: 30px; font-size: 24px; }
+.zug > .sym { height: 30px; }
+.zug > span:last-child { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.staat-heimat { margin-top: 22px; }
+.staat-ende { display: flex; gap: 22px; }
+@media (max-width: 374px) {
+  .staat-kopf .flagge { width: 62px; }
+  .farben button { height: 40px; }
+  .staat-reiter > button { padding-left: 7px; padding-right: 7px; font-size: 15px; }
+}

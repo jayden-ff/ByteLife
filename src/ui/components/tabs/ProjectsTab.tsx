@@ -11,6 +11,7 @@ import { MovementSection } from '../projects/MovementSection';
 import { FilmSection } from '../projects/FilmSection';
 import { RacingSection } from '../projects/RacingSection';
 import { AgentSection } from '../projects/AgentSection';
+import { StateSection } from '../projects/StateSection';
 import { StartupSection } from '../projects/StartupSection';
 import { LuxurySection } from '../projects/LuxurySection';
 import { Sym } from '../../symbols/Sym';
@@ -27,6 +28,7 @@ const SECTIONS: Record<string, ComponentType<{ game: Game }>> = {
   bewegung: MovementSection,
   beteiligungen: StartupSection,
   luxus: LuxurySection,
+  staat: StateSection,
 };
 
 /** Lebensprojekte: Kacheln für Film, Motorsport, Geheimdienst, Casino, Zoo, Museum, Bewegung. */
