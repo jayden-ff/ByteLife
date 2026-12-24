@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { choose, pendingChoices, Rng, type GameState } from '../../core';
 import { catalog, lifeContent as content } from '../../content';
 import { citiesOf } from '../../world';
-import { amFeuer, drueben, INSEL_ENDEN, INSEL_GEHEIMNISSE, INSEL_SICHT, INSEL_TYPEN, inselHandeln, inselHeim, inselOf, inselOrte, inselSicht, inselSichtAntwort, inselTaten, inselTipp, inselWeiter, life, lifeAgeUp, startLife, strande } from '..';
+import { amFeuer, drueben, finishYear, INSEL_ENDEN, INSEL_GEHEIMNISSE, INSEL_SICHT, INSEL_TYPEN, inselHandeln, inselHeim, inselOf, inselOrte, inselSicht, inselSichtAntwort, inselTaten, inselTipp, inselWeiter, life, lifeAgeUp, startChaos, startLife, strande } from '..';
 
 function gestrandet(seed: number, art: 'flug' | 'schiff' = 'flug'): GameState {
   let s = startLife(content, { seed, countryId: 'DE', cityId: citiesOf('DE')[0].id });
@@ -49,6 +49,7 @@ describe('Gestrandet', () => {
     let zurueck = 0;
     for (let seed = 1; seed <= 60; seed++) {
       const s = spiele(gestrandet(seed, seed % 3 ? 'flug' : 'schiff'), seed, texte);
+      finishYear(s);
       expect(inselOf(s), `Seed ${seed}`).toBeUndefined();
       expect(life(s).inseln).toHaveLength(1);
       if (s.character.alive) zurueck++;
@@ -89,5 +90,20 @@ describe('Gestrandet', () => {
     delete life(alt).insel;
     expect(inselTaten(alt)).toEqual([]);
     expect(inselHandeln(alt, catalog, 'abend')).toBe(alt);
+  });
+
+  it('wen eine Sonderregel vor dem Tod rettet, der bleibt mit neuen Vorräten auf der Insel', () => {
+    let s = gestrandet(5);
+    startChaos(s, 'termin', 'wahl', content);
+    life(s).chaos!.ziel = 80;
+    Object.assign(inselOf(s)!, { wasser: 0, essen: 0 });
+    s.pendingEvent = null;
+    s.character.stats.health = 1;
+    s = inselHandeln(s, catalog, 'abend');
+    expect(s.character.alive).toBe(false);
+    finishYear(s);
+    expect(s.character.alive).toBe(true);
+    expect(inselOf(s)!.wasser).toBeGreaterThanOrEqual(25);
+    expect(lifeAgeUp(s, catalog, content).state.character.age).toBe(31);
   });
 });

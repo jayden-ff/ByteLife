@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "categories": [{"id": "chaos", "emoji": "🌀", "title": "Chaos", "order": 20}],
+ "achievements": [
+  {"id":"chaos_start","category":"chaos","emoji":"🌀","rarity":"bronze","title":"Mit eigener Regel","description":"Mit einer Sonderregel volljährig geworden.","when":{"chaos":true,"age":18}},
+  {"id":"chaos_alt","category":"chaos","emoji":"🌀","rarity":"silber","title":"Entgegen aller Regeln","description":"Mit einer Sonderregel 80 geworden.","when":{"chaos":true,"age":80}},
+  {"id":"chaos_ehrlich","category":"chaos","emoji":"🤥","rarity":"silber","title":"Schonungslos","description":"Als Mensch, der nicht lügen kann, 40 Wahrheiten zu viel gesagt.","when":{"chaos":"ehrlich","chaosN":40}},
+  {"id":"chaos_ehrlich_ehe","category":"chaos","emoji":"💍","rarity":"gold","title":"Ehrlich währt am längsten","description":"Ohne eine einzige Lüge 25 Jahre verheiratet gewesen.","when":{"chaos":"ehrlich","marriageYears":25}},
+  {"id":"chaos_huhn","category":"chaos","emoji":"🐔","rarity":"silber","title":"Unter der Kralle","description":"Ein Huhn hat 25 Entscheidungen für dich getroffen.","when":{"chaos":"huhn","chaosN":25}},
+  {"id":"chaos_huhn_reich","category":"chaos","emoji":"🥚","rarity":"platin","title":"Das goldene Ei","description":"Mit einem Huhn als Berater 1.000.000 € besessen.","when":{"chaos":"huhn","peakMoneyEur":1000000}},
+  {"id":"chaos_jung","category":"chaos","emoji":"⏪","rarity":"gold","title":"Zurück in die Windeln","description":"Rückwärts gealtert und als Baby eingeschlafen.","when":{"chaos":"jung","dead":true,"age":78}},
+  {"id":"chaos_konto","category":"chaos","emoji":"💸","rarity":"gold","title":"Teures Feuerwerk","description":"An Silvester insgesamt 500.000 € verschwinden sehen.","when":{"chaos":"konto","chaosEur":500000}},
+  {"id":"chaos_konto_haus","category":"chaos","emoji":"🏠","rarity":"silber","title":"Null auf dem Konto, Dach über dem Kopf","description":"Trotz leerem Konto ein eigenes Zuhause gekauft.","when":{"chaos":"konto","homes":1}},
+  {"id":"chaos_termin","category":"chaos","emoji":"⏰","rarity":"silber","title":"Noch nicht dran","description":"Vor dem eigenen Todestag fünfmal dem Tod entwischt.","when":{"chaos":"termin","chaosN":5}},
+  {"id":"chaos_orakel","category":"chaos","emoji":"🔮","rarity":"silber","title":"Wusste ich schon","description":"Die Zukunft gesehen und trotzdem 75 geworden.","when":{"chaos":"orakel","age":75}},
+  {"id":"chaos_jobs","category":"chaos","emoji":"💼","rarity":"gold","title":"Beruf: ja","description":"40 verschiedene Berufe in einem Leben.","when":{"chaos":"jobs","jobs":40}},
+  {"id":"chaos_wuerfel","category":"chaos","emoji":"🔀","rarity":"silber","title":"Gut gemischt","description":"60 Jahre lang jedes Jahr die Werte getauscht.","when":{"chaos":"wuerfel","age":60}},
+  {"id":"chaos_doppelt","category":"chaos","emoji":"👯","rarity":"silber","title":"Das erste Mal zählt nicht","description":"Gestorben und einfach noch einmal weitergemacht.","when":{"chaos":"doppelt","chaosN":1},"secret":true},
+  {"id":"chaos_pech","category":"chaos","emoji":"🍀","rarity":"gold","title":"Reich an Pech","description":"Mit Pech insgesamt 400.000 € verdient.","when":{"chaos":"pech","chaosEur":400000}},
+  {"id":"chaos_star","category":"chaos","emoji":"🕶️","rarity":"gold","title":"Besser als das Original","description":"Als Double selbst berühmt geworden: 1.000.000 Follower.","when":{"chaos":"star","followers":1000000}},
+  {"id":"chaos_show","category":"chaos","emoji":"📺","rarity":"gold","title":"Straßenfeger","description":"Eine Quote von 90 erreicht. Die ganze Welt sah zu.","when":{"chaos":"show","chaosQuote":90}}
+ ]
+}

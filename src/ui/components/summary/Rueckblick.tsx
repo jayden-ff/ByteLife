@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import type { GameState } from '../../../core';
 import { allEvents } from '../../../content';
-import { eulogy, lifeChapters, speakerLabel, statSeries, summarizeLife, turningPoints, type Chapter, type LifeContent, type Moment } from '../../../life';
+import { chaosRule, chaosStatus, eulogy, lifeChapters, speakerLabel, statSeries, summarizeLife, turningPoints, type Chapter, type LifeContent, type Moment } from '../../../life';
 import { lifeWood } from '../../../meta';
 import { tr } from '../../../i18n';
 import { useT } from '../../../i18n/useT';
@@ -24,6 +24,8 @@ export function Rueckblick({ state, content }: { state: GameState; content: Life
   const chapters = useMemo(() => lifeChapters(state, PHASES.map((p) => p.from), (id) => RARE.get(id) ?? 0), [state]);
   const turns = useMemo(() => turningPoints(state), [state]);
   const best = highestQualification(state);
+  const rule = chaosRule(state);
+  const status = chaosStatus(state);
   const mood = statSeries(state, 'happiness');
 
   return (
@@ -54,6 +56,7 @@ export function Rueckblick({ state, content }: { state: GameState; content: Life
         <dt>{t('label.education')}</dt><dd>{best ? qualificationName(best.def.id, best.record.countryId) : t('education.none')}</dd>
         <dt>{t('label.finalMoney')}</dt><dd>{formatLocalMoney(state, s.money)}</dd>
         <dt>{t('label.eventsExperienced')}</dt><dd>{s.eventsExperienced}</dd>
+        {rule && <><dt>{tr`Sonderregel`}</dt><dd>{rule.title}{status !== rule.title && <span className="life-info-sub">{status}</span>}</dd></>}
       </dl>
 
       <h3 className="summary-subtitle">{tr`Dein Leben in Kapiteln`}</h3>

@@ -269,6 +269,8 @@ export interface LifeData {
   inseln?: import('./insel').InselRecord[];
   /** Nachhall zwischen den Bereichen: Id und die Lebensjahre, in denen er kam (nachhall.ts). */
   nachhall?: Record<string, number[]>;
+  /** Chaos-Modus: die Sonderregel dieses Lebens (src/life/chaos.ts). */
+  chaos?: import('./chaos').ChaosData;
   /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */
   fame?: import('./fame-state').FameData;
 }

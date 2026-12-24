@@ -679,7 +679,8 @@ export function haveChild(state: GameState, content: LifeContent, rng: Rng, othe
   addStat(state, 'happiness', 15);
   if (other) other.bond = clampStat(other.bond + 8);
   setFlag(state, 'elternteil', true);
-  if (!rng.chance(twinChance)) return tr`Ihr bekommt ein Baby: ${a.firstName}!`;
+  // Im Chaos-Modus „Alles kommt doppelt“ sind es immer Zwillinge.
+  if (!rng.chance(twinChance) && life(state).chaos?.id !== 'doppelt') return tr`Ihr bekommt ein Baby: ${a.firstName}!`;
   const b = baby(rng.chance(0.4) ? a.gender : undefined);
   a.twinId = b.id;
   b.twinId = a.id;

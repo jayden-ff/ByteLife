@@ -6,8 +6,11 @@ interface Props {
   title: string;
   text: string;
   emoji?: string;
-  /** chance: Erfolgschance in Prozent (Füllstand des Hügels), hint: kurze Erklärung darunter. */
-  choices: { index: number; label: string; chance?: number; hint?: string }[];
+  /**
+   * chance: Erfolgschance in Prozent (Füllstand des Hügels), hint: kurze Erklärung darunter.
+   * blocked: gesperrt mit diesem Grund, preview: was dann passiert (beides nur im Chaos-Modus).
+   */
+  choices: { index: number; label: string; chance?: number; hint?: string; blocked?: string; preview?: { text: string; good: boolean } }[];
   /** Bezeichnung für die Chance, z. B. "geht gut". */
   chanceLabel?: string;
   onChoose: (index: number) => void;
@@ -17,8 +20,9 @@ interface Props {
 
 /** Entscheidung: Frage groß in der Mitte, Antworten als Hügel im Daumenbereich. Die Werte bleiben oben sichtbar. */
 export function DecisionSheet({ title, text, emoji, choices, onChoose, chanceLabel = tr`Chance`, top }: Props) {
+  const preview = choices.some((c) => c.preview);
   return (
-    <div className="decide" role="dialog" aria-modal="true" aria-labelledby="decide-text">
+    <div className={`decide${preview ? ' has-preview' : ''}`} role="dialog" aria-modal="true" aria-labelledby="decide-text">
       {top}
       <div className="decide-main">
         <div className="decide-sym" aria-hidden="true">{emoji ?? '❓'}</div>
@@ -30,8 +34,9 @@ export function DecisionSheet({ title, text, emoji, choices, onChoose, chanceLab
         choices={choices.map((c) => ({
           key: c.index,
           label: c.label,
-          fill: c.chance,
-          meta: c.chance !== undefined || c.hint ? (
+          fill: c.preview ? (c.preview.good ? 100 : 0) : c.blocked ? undefined : c.chance,
+          blocked: !!c.blocked,
+          meta: c.blocked ? <span>{c.blocked}</span> : c.preview?.text ? <span>{c.preview.text}</span> : c.chance !== undefined || c.hint ? (
             <>
               {c.chance !== undefined && <span className="hill-chance">{c.chance} % {chanceLabel}</span>}
               {c.hint && <span>{c.hint}</span>}

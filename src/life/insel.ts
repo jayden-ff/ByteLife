@@ -489,16 +489,25 @@ function vorfall(state: GameState, catalog: EventCatalog, d: InselData, rng: Rng
   oeffne(state, catalog, e.id, state.subjectId);
 }
 
-/** Verdurstet, verhungert oder ertrunken: Das Leben endet auf der Insel. */
+/** Verdurstet, verhungert oder ertrunken: Das Leben endet auf der Insel. Festgehalten wird es in inselAbschluss, denn eine Sonderregel kann den Tod noch abwenden. */
 function pruefeTod(state: GameState, d: InselData, protokoll = true): boolean {
   const ch = state.character;
   if (ch.alive && ch.stats.health > 0) return false;
   if (ch.alive) kill(ch, d.wasser <= 0 ? tr`auf einer einsamen Insel verdurstet` : d.essen <= 0 ? tr`auf einer einsamen Insel verhungert` : tr`auf einer einsamen Insel gestorben`);
   if (protokoll) log(state, tr`Du bist gestorben (${ch.causeOfDeath ?? ''}).`);
+  // Wer vom Chaos-Modus gerettet wird, findet angespültes Wasser und Essen.
+  d.wasser = Math.max(25, d.wasser);
+  d.essen = Math.max(25, d.essen);
+  return true;
+}
+
+/** Am Ende jedes Schritts (finishYear): Wer auf der Insel gestorben ist, bekommt den Eintrag dazu. */
+export function inselAbschluss(state: GameState) {
+  const d = inselOf(state);
+  if (!d || state.character.alive) return;
   d.ende = 'tot';
   verbuche(state, d);
   life(state).insel = undefined;
-  return true;
 }
 
 /** Aufenthalt fürs Lebensende, Album und Erfolge festhalten. */

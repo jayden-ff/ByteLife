@@ -49,7 +49,7 @@ TEXT
 ## Vorher lesen, je nach Thema
 | Thema | Datei |
 | --- | --- |
-| Ereignisse, Ketten, Szenen, Bedingungen, Effekte, Platzhalter | `docs/ereignisse.md` |
+| Ereignisse, Ketten, Szenen, Bedingungen, Effekte, Platzhalter, Chaos-Modus | `docs/ereignisse.md` |
 | Geld, Börse, Firma, Wohnen, Autos, Berater | `docs/geld.md` |
 | Menschen, Erbe, Dynastie, Königshaus, Sorgerecht, Haustiere, Reisen, Insel, Lebensziele | `docs/familie.md` |
 | Jobs, Hobbys, Sport, Militär, Politik, Ruhm, Schönheits-OPs, Musik | `docs/karriere.md` |
