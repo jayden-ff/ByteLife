@@ -264,6 +264,8 @@ export interface LifeData {
   bahn?: import('./laufbahn').BahnData;
   /** Königshaus: Reich, Ansehen, Thronfolge, Regierungszeiten (src/life/krone.ts). */
   krone?: import('./krone').KroneData;
+  /** Eigener Staat: laufendes Land, früheres Land und Chronik (src/life/staat.ts). */
+  staat?: import('./staat').StaatHaus;
   /** Gestrandet: laufender Aufenthalt auf der Insel (insel.ts) und alle überlebten. */
   insel?: import('./insel').InselData;
   inseln?: import('./insel').InselRecord[];

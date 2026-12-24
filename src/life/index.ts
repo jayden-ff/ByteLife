@@ -95,5 +95,7 @@ export * from './schnapsidee';
 export * from './wege';
 export * from './krone';
 export * from './nachhall';
+/* Eigener Staat: Die Ansicht importiert direkt aus staat.ts und staat-aktionen.ts, die Namen dort sind zu allgemein für diese Sammelstelle. */
+export { peekStaat, staatStationen, STAAT_SCENES } from './staat-jahr';
 export * from './chaos';
 export { bodyAge } from './hooks';
