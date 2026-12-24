@@ -148,6 +148,13 @@ export function registerClass(api: ClassApi) {
 export const schoolFriend: ClassApi['friend'] = (state, rng) => classApi?.friend(state, rng);
 export const classSubject: ClassApi['subject'] = (state, spec, rng) => classApi?.subject(state, spec, rng);
 
+// Gestrandet (insel.ts): Ereignis-Personen aus der Gruppe auf der Insel.
+let inselSubjectFn: ClassApi['subject'] | undefined;
+export function registerInselSubject(fn: ClassApi['subject']) {
+  inselSubjectFn = fn;
+}
+export const inselSubject: ClassApi['subject'] = (state, spec, rng) => inselSubjectFn?.(state, spec, rng);
+
 type IncomeFn = (state: GameState, rng: Rng, age: number) => number;
 const incomeFns: IncomeFn[] = [];
 /** Weiteres Bruttoeinkommen des Jahres, wird wie Lohn versteuert (z. B. Samtly). */

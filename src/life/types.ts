@@ -264,6 +264,9 @@ export interface LifeData {
   bahn?: import('./laufbahn').BahnData;
   /** Königshaus: Reich, Ansehen, Thronfolge, Regierungszeiten (src/life/krone.ts). */
   krone?: import('./krone').KroneData;
+  /** Gestrandet: laufender Aufenthalt auf der Insel (insel.ts) und alle überlebten. */
+  insel?: import('./insel').InselData;
+  inseln?: import('./insel').InselRecord[];
   /** Nachhall zwischen den Bereichen: Id und die Lebensjahre, in denen er kam (nachhall.ts). */
   nachhall?: Record<string, number[]>;
   /** Chaos-Modus: die Sonderregel dieses Lebens (src/life/chaos.ts). */

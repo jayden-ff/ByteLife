@@ -15,6 +15,7 @@ import { ChaosReveal } from './components/ChaosReveal';
 import { CharacterCreator } from './components/CharacterCreator';
 import { DailySheet } from './components/daily/DailySheet';
 import { DecisionSheet } from './components/DecisionSheet';
+import { InselPegel, InselView } from './components/insel/InselView';
 import { SceneSheet } from './components/SceneSheet';
 import { SettingsSheet } from './components/SettingsSheet';
 import { Dial } from './components/life/Dial';
@@ -105,11 +106,13 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
   const alerts = useMemo(() => new Set(agenda.filter((a) => a.weight >= 50).map((a) => areaOfTopic(a.topic).id)), [agenda]);
 
   const open = pendingChoices(state, game.catalog);
-  const afterSchool = life(state).decision === 'nachDerSchule';
+  // Gestrandet: Die Insel liegt über allem, bis die Figur zurück ist. Vorfälle dort kommen als normale Ereignisse.
+  const insel = life(state).insel;
+  const afterSchool = !insel && life(state).decision === 'nachDerSchule';
   const scene = open ? null : chaosScene(state, content, sceneView(state, content));
-  const prompt = !open && !afterSchool && !scene ? nextPrompt(game) : null;
+  const prompt = !open && !afterSchool && !scene && !insel ? nextPrompt(game) : null;
   const reveal = !!chaosOf(state)?.neu;
-  const blocked = reveal || !!open || afterSchool || !!scene || !!prompt;
+  const blocked = reveal || !!open || afterSchool || !!scene || !!insel || !!prompt;
 
   // Auf breiten Bildschirmen steht rechts immer ein Bereich.
   const shown = place ?? (wide ? 'du' : null);
@@ -202,8 +205,9 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
           />
           <Echo text={blocked ? null : game.notice} onDone={game.clearNotice} />
 
-          {open && !reveal && <DecisionSheet title={isSecondEvent(state) ? tr`Und gleich noch eins: ${open.event.title}` : open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />}
+          {open && !reveal && <DecisionSheet top={insel && <InselPegel d={insel} />} title={isSecondEvent(state) ? tr`Und gleich noch eins: ${open.event.title}` : open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />}
           {scene && !reveal && <SceneSheet view={scene} state={state} onAnswer={game.answerScene} onClose={game.closeScene} />}
+          {!open && !scene && insel && !reveal && <InselView game={game} d={insel} />}
           {!open && afterSchool && !reveal && <AfterSchoolSheet game={game} />}
           {prompt && !reveal && (
             <DecisionSheet

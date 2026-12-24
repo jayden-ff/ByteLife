@@ -1,0 +1,1282 @@
+{
+ "events": [
+  {
+   "id": "insel_absturz",
+   "title": "Die Maschine sackt ab",
+   "text": "Erst ist nur der Tomatensaft an der Decke. Dann alles andere auch. Aus dem Cockpit kommt ein Wort, das kein Fachbegriff ist. Unter euch: sehr viel Meer und ein grüner Punkt. Wonach greifst du?",
+   "emoji": "🛩️",
+   "conditions": {"minAge":18,"maxAge":70,"flagsNone":["inHaft"]},
+   "weight": 0.32,
+   "once": true,
+   "choices": [
+    {"label":"Nach der Schwimmweste","outcomes":[{"text":"Du bläst sie sofort auf, im Sitz, obwohl man das nicht soll. Sie klemmt dich fest. Genau das rettet dich.","effects":{"insel":{"start":"flug","health":-6}}}]},
+    {"label":"Nach der Hand neben dir","outcomes":[{"text":"Es ist die Hand vom Vordersitz. Egal. Ihr lasst euch erst am Strand los.","effects":{"insel":{"start":"flug","health":-9,"alle":9,"frieden":6}}}]},
+    {"label":"Nach dem Verbandskasten","outcomes":[{"text":"Mitten im Sturzflug liest du die Bedienungsanleitung. Als ihr aufschlagt, bist du bei „Schritt 2: Ruhe bewahren“.","effects":{"insel":{"start":"flug","health":-8,"ding":"verband"}}}]},
+    {"label":"Nach dem Getränkewagen, und zwar oben drauf","outcomes":[{"text":"Du surfst damit durch den Notausgang. Zwölf Sekunden lang bist du die coolste Person der Luftfahrt.","effects":{"insel":{"start":"flug","health":-14,"ding":"schnaps","happiness":5}}}]},
+    {"label":"Nach dem Steuerknüppel","outcomes":[{"chance":2,"text":"„Haben Sie einen Flugschein?“ – „Nein.“ – „Ich auch nicht mehr.“ Zusammen zieht ihr die Nase hoch. Es wird eine Landung. Fast.","effects":{"insel":{"start":"flug","health":-4,"alle":7,"essen":10}}},{"text":"Du ziehst. Er drückt. Das Flugzeug entscheidet sich für beides.","effects":{"insel":{"start":"flug","health":-15,"alle":-5}}}]},
+    {"label":"Nach der Signalpistole unter dem Pilotensitz","outcomes":[{"text":"Du hältst sie mit den Zähnen, bis alles still ist. Jemand fragt später, ob du immer bewaffnet reist.","effects":{"insel":{"start":"flug","health":-11,"ding":"leuchtpistole"}}}]},
+    {"label":"Nach den letzten elf Käsebrötchen","outcomes":[{"text":"Du stopfst sie dir ins Hemd. Beim Aufprall wirken sie wie ein Airbag. Am Strand bist du sofort sehr beliebt.","effects":{"insel":{"start":"flug","health":-7,"essen":18,"alle":4}}}]},
+    {"label":"Nach dem Handy: „Ich liebe dich“ an alle Kontakte","outcomes":[{"text":"Zugestellt an 214 Personen, darunter dein Vermieter und zwei Pizzerien. Dann Wasser.","effects":{"insel":{"start":"flug","health":-10,"happiness":4},"bondAll":6}}]},
+    {"label":"Nach gar nichts. Du lehnst dich zurück","outcomes":[{"text":"Du denkst: So ist das also. Dann denkst du: Aua. Dann denkst du: Sand?","effects":{"insel":{"start":"flug","health":-12,"happiness":6}}}]},
+    {"label":"Nach dem Lippenstift. Wenn schon, dann schön","outcomes":[{"text":"Du bist die einzige Person am Strand mit perfektem Mund. Der Klappspiegel ist noch in deiner Hand.","effects":{"insel":{"start":"flug","health":-11,"ding":"spiegel","happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_untergang",
+   "title": "Wasser auf Deck neun",
+   "text": "Eine Kreuzfahrt zum Sonderpreis. Jetzt weißt du, warum. Die Bordband spielt weiter, aber schräg, weil der ganze Saal schräg ist. „Bitte bleiben Sie ruhig“, sagt die Durchsage und schreit dann.",
+   "emoji": "🚢",
+   "conditions": {"minAge":18,"maxAge":70,"flagsNone":["inHaft"]},
+   "weight": 0.24,
+   "once": true,
+   "choices": [
+    {"label":"Geordnet ins Rettungsboot","outcomes":[{"text":"Du hast eine Nummer gezogen. 212. Bei 211 fährt das Boot. Ihr schwimmt hinterher und seid schneller.","effects":{"insel":{"start":"schiff","health":-7,"alle":5}}}]},
+    {"label":"Auf dem Klavier davontreiben","outcomes":[{"text":"Es ist ein Flügel, und er schwimmt. Du spielst das einzige Lied, das du kannst. Die anderen klettern trotzdem dazu.","effects":{"insel":{"start":"schiff","health":-5,"happiness":6,"frieden":5}}}]},
+    {"label":"Zuerst das Buffet retten","outcomes":[{"text":"Vier Hummer, eine Schwarzwälder Torte und ein Schwan aus Eis. Der Schwan schmilzt als Erster.","effects":{"insel":{"start":"schiff","health":-9,"essen":22}}}]},
+    {"label":"Den Kapitän anschreien","outcomes":[{"text":"Er gibt dir recht, schenkt dir seine Mütze und steigt in das letzte Boot. Allein.","effects":{"insel":{"start":"schiff","health":-10,"alle":8}}}]},
+    {"label":"Dich in die Karaokemaschine klammern","outcomes":[{"text":"Wasserdicht bis zwanzig Meter, steht hinten drauf. Du testest es bis neunzehn.","effects":{"insel":{"start":"schiff","health":-12,"ding":"karaoke"}}}]},
+    {"label":"Den Poolboden als Rutsche nehmen","outcomes":[{"text":"Deck neun, Deck sechs, Deck drei, Meer. Unten hebt jemand eine Karte mit einer 9,5 hoch.","effects":{"insel":{"start":"schiff","health":-11,"happiness":8,"fitness":2}}}]},
+    {"label":"Den Leuten von Kabine 14 helfen","outcomes":[{"text":"Alle raus, alle dran, alle nass. Du hängst ganz hinten in der Kette und schluckst das meiste Wasser.","effects":{"insel":{"start":"schiff","health":-15,"alle":14,"frieden":8},"vars":{"herz":2}}}]},
+    {"label":"Die Bordbar ausräumen","outcomes":[{"text":"Zwölf Flaschen in einem Bettlaken. Du nennst es Desinfektionsmittel. Es glaubt dir niemand, aber alle tragen mit.","effects":{"insel":{"start":"schiff","health":-9,"ding":"schnaps","alle":3}}}]},
+    {"label":"Sitzen bleiben. Du hast All-inclusive bezahlt","outcomes":[{"text":"Der Kellner bringt noch einen Drink. Das Wasser bringt dann euch beide weg.","effects":{"insel":{"start":"schiff","health":-13,"happiness":5,"wasser":8}}}]},
+    {"label":"Die große Plane vom Rettungsboot reißen","outcomes":[{"text":"Darunter sitzt schon jemand. Du nimmst trotzdem nur die Plane. Das war im Nachhinein die falsche Hälfte.","effects":{"insel":{"start":"schiff","health":-10,"ding":"plane"}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_chef",
+   "title": "Wer hat hier das Sagen?",
+   "text": "Fünf Leute, sechs Pläne. Am Feuer reden alle gleichzeitig, und niemand hat Holz geholt. Dann schauen alle dich an.",
+   "emoji": "👑",
+   "conditions": {"insel":{"zug":{"min":2,"max":9},"chef":"keiner","leute":{"min":3}}},
+   "weight": 16,
+   "subject": {"insel":"freund"},
+   "choices": [
+    {"label":"„Ich mache das.“","outcomes":[{"chance":3,"text":"Niemand widerspricht. Am nächsten Morgen fragt dich der Erste, wo er aufs Klo darf. Regieren ist Detailarbeit.","effects":{"insel":{"chef":"ich","frieden":10}}},{"text":"Drei Hände gehen hoch. Eine wollte sich nur kratzen. Reicht.","effects":{"insel":{"chef":"ich","frieden":4}}}]},
+    {"label":"{name} vorschlagen","outcomes":[{"text":"{name} wird rot, dann streng. Nach einer Stunde gibt es einen Holzplan. Erschreckend, wie gut das geht.","effects":{"insel":{"chef":"person","frieden":13},"bond":10}}]},
+    {"label":"Geheime Wahl mit Muscheln","outcomes":[{"chance":2,"text":"Fünf Stimmen, sieben Muscheln. Die Wahl wird angefochten, aber du gewinnst trotzdem.","effects":{"insel":{"chef":"ich","frieden":7}}},{"text":"{name} gewinnt mit einer Stimme Vorsprung. Es war deine.","effects":{"insel":{"chef":"person","frieden":9},"bond":6}}]},
+    {"label":"Wir brauchen keinen Chef, wir haben Gefühle","outcomes":[{"text":"Ihr sitzt im Kreis und sagt reihum, was ihr spürt. Alle spüren Hunger.","effects":{"insel":{"frieden":12,"essen":-6}}}]},
+    {"label":"Einen Zweikampf mit Schwimmnudel","outcomes":[{"chance":2,"text":"Du siegst durch K. o. Die Nudel auch. Man nennt dich jetzt „Majestät“, halb im Spaß.","effects":{"insel":{"chef":"ich","health":-3,"happiness":6}}},{"text":"{name} hat früher geboxt. Das hätte man vorher sagen können.","effects":{"insel":{"chef":"person","health":-7,"frieden":5},"bond":4}}]},
+    {"label":"Eine Verfassung schreiben","outcomes":[{"text":"Artikel 1: Die Würde der Kokosnuss ist unantastbar. Die Flut nimmt Artikel 2 bis 40 mit. Artikel 1 bleibt.","effects":{"insel":{"chef":"ich","frieden":8,"happiness":4}}}]},
+    {"label":"Heimlich alle einzeln fragen","outcomes":[{"text":"Jeder sagt dir, wen er nicht will. Danach weißt du alles und leitest eben den Laden.","effects":{"insel":{"chef":"ich","alle":-3,"frieden":3},"stats":{"smarts":2}}}]},
+    {"label":"Eine Kokosnuss zum Chef machen","outcomes":[{"text":"Sie heißt Direktor Haarig. Sie hört zu, sie brüllt nie, sie trifft keine schlechten Entscheidungen. Beste Führungskraft deines Lebens.","effects":{"insel":{"frieden":16,"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_spaltung",
+   "title": "Zwei Feuer",
+   "text": "Es fing mit einer Konservendose an. Jetzt zieht {name} einen Strich in den Sand. „Wer mit mir kommt, steht jetzt auf.“ Es stehen welche auf.",
+   "emoji": "🔥",
+   "conditions": {"insel":{"frieden":{"max":26},"leute":{"min":3},"drueben":{"max":0},"zug":{"min":3}}},
+   "weight": 60,
+   "subject": {"insel":"feind"},
+   "choices": [
+    {"label":"Sie gehen lassen","outcomes":[{"text":"Am Abend brennen zwei Feuer. Eures raucht mehr. Aber es ist endlich still.","effects":{"insel":{"feuer":2}}}]},
+    {"label":"Die Vorräte teilen, ehrlich, Bohne für Bohne","outcomes":[{"text":"Es dauert vier Stunden. Bei der letzten Bohne nickt {name} dir zu. Dann geht {sie} trotzdem.","effects":{"insel":{"feuer":2,"alle":6},"bond":14,"vars":{"herz":1}}}]},
+    {"label":"Dich entschuldigen, vor allen","outcomes":[{"chance":3,"text":"Du sagst drei Sätze, und keiner fängt mit „Aber“ an. Jemand wischt den Strich weg.","effects":{"insel":{"frieden":38,"happiness":2},"bond":16}},{"text":"„Zu spät“, sagt {name}. Die Entschuldigung bleibt im Sand liegen.","effects":{"insel":{"feuer":2},"bond":5}}]},
+    {"label":"Einen zweiten Strich ziehen, größer","outcomes":[{"text":"Es entstehen ein Quadrat, ein Hausgrundriss und am Ende ein Tennisplatz. Alle sind zu müde zum Gehen.","effects":{"insel":{"frieden":27,"happiness":5}}}]},
+    {"label":"Mit der Dose werfen","outcomes":[{"text":"Treffer. Es war die letzte Dose. Und die letzte Brücke.","effects":{"insel":{"feuer":2,"essen":-8,"happiness":3},"bond":-25,"vars":{"fies":1}}}]},
+    {"label":"Selbst aufstehen und mitgehen","outcomes":[{"text":"Jetzt gehen alle auf dieselbe Seite. {name} schaut auf den Strich. „So war das nicht gedacht.“","effects":{"insel":{"frieden":31}}}]},
+    {"label":"Heulen. Ist ohnehin gerade dran","outcomes":[{"text":"Du weinst so gründlich, dass {name} dir den Ärmel reicht. Der Rest der Revolution fällt aus.","effects":{"insel":{"frieden":29,"happiness":4},"bond":12}}]},
+    {"label":"Nachts ihr Feuer auspinkeln","outcomes":[{"text":"Es zischt, es stinkt, es ist der Beginn eines Krieges. Du bereust nur den Geruch.","effects":{"insel":{"feuer":2,"happiness":6,"alle":-6},"bond":-30,"vars":{"fies":2}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_durst",
+   "title": "Die Zunge klebt",
+   "text": "Seit gestern reden alle nur noch das Nötigste. Im Kanister sind drei Schlucke, und fünf Augenpaare zählen mit.",
+   "emoji": "💧",
+   "conditions": {"insel":{"wasser":{"max":14},"leute":{"min":2}}},
+   "weight": 26,
+   "subject": {"insel":true},
+   "choices": [
+    {"label":"{name} den ersten Schluck geben","outcomes":[{"text":"{name} trinkt halb so viel, wie {sie} dürfte. So geht es reihum. Am Ende ist noch etwas übrig.","effects":{"insel":{"frieden":14,"alle":5,"wasser":6},"bond":12,"vars":{"herz":1}}}]},
+    {"label":"Heimlich trinken","outcomes":[{"chance":2,"text":"Es schmeckt nach Metall und Schuld. Aber es schmeckt.","effects":{"insel":{"health":5,"wasser":-6,"happiness":-4},"vars":{"fies":1}}},{"text":"Der Kanister gluckst. Es ist das lauteste Geräusch deines Lebens.","effects":{"insel":{"health":4,"frieden":-20,"alle":-12},"vars":{"fies":1}}}]},
+    {"label":"Einen Regentanz aufführen","outcomes":[{"text":"Nach zwanzig Minuten donnert es. Ihr schaut euch an und tanzt sehr viel ernsthafter weiter.","effects":{"insel":{"wasser":44,"frieden":12,"happiness":8}}},{"chance":2,"text":"Kein Regen. Aber eine Möwe tanzt mit, und zum ersten Mal seit Tagen lacht jemand.","effects":{"insel":{"wasser":-4,"frieden":11,"happiness":4}}}]},
+    {"label":"Tau von den Blättern lecken","outcomes":[{"text":"Ab vier Uhr morgens grast ihr wie Kühe. Es reicht für einen Tag und für eine sehr lange Freundschaft.","effects":{"insel":{"wasser":20,"alle":4,"happiness":2}}}]},
+    {"label":"Eine Grube graben, bis es feucht wird","outcomes":[{"text":"Bei zwei Metern wird der Sand dunkel. Bei drei steht ihr bis zu den Knöcheln in Glück.","effects":{"insel":{"wasser":30,"fitness":2,"health":-3}}}]},
+    {"label":"Meerwasser. Wie schlimm kann es sein?","outcomes":[{"text":"Schlimm. Du führst danach ein langes Gespräch mit einem Krebs. Er rät dir ab.","effects":{"insel":{"health":-10,"wasser":4,"happiness":2}}}]},
+    {"label":"Mit dem Hemd aus der Pfütze pressen","outcomes":[{"text":"Braun, warm, mit Beinchen. Du nennst es Suppe.","effects":{"insel":{"wasser":22,"health":-4}}}]},
+    {"label":"Allen von Wasserhähnen erzählen","outcomes":[{"text":"„Man dreht, und es kommt einfach.“ Zwei weinen. Danach sucht ihr mit neuer Kraft.","effects":{"insel":{"wasser":16,"frieden":5}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_hunger",
+   "title": "Der Schuh sieht gut aus",
+   "text": "Seit zwei Tagen gibt es Muschelwasser. {name} schaut deinen Lederschuh an. Lange. Dann dich.",
+   "emoji": "🥾",
+   "conditions": {"insel":{"essen":{"max":14},"leute":{"min":2}}},
+   "weight": 26,
+   "subject": {"insel":true},
+   "choices": [
+    {"label":"Den Schuh kochen","outcomes":[{"text":"Vier Stunden, etwas Salz, fertig. „Zäh“, sagt {name}, „aber mit Haltung.“ Du gehst ab jetzt halb barfuß.","effects":{"insel":{"essen":18,"frieden":9,"happiness":2},"bond":8}}]},
+    {"label":"Einen Leguan jagen","outcomes":[{"chance":2,"text":"Er war schnell, du warst hungriger. Schmeckt nach Hähnchen, wie angeblich alles.","effects":{"insel":{"essen":36,"fitness":2}}},{"text":"Er sieht dich kommen, wirft seinen Schwanz ab und geht. Ihr teilt euch den Schwanz.","effects":{"insel":{"essen":10,"happiness":-1}}}]},
+    {"label":"{name} beruhigen und {ihr} die letzte Dose geben","outcomes":[{"text":"Es war deine Geheimdose. {name} teilt sie mit allen und verrät nicht, woher sie kommt.","effects":{"insel":{"essen":10,"frieden":10},"bond":18}}]},
+    {"label":"Maden. Augen zu","outcomes":[{"text":"Außen knusprig, innen Pudding. Nach der zehnten nimmst du freiwillig eine elfte.","effects":{"insel":{"essen":30,"happiness":-3,"health":3}}}]},
+    {"label":"Ein Restaurant spielen","outcomes":[{"text":"Du gehst mit einem Blatt herum. „Heute empfehlen wir Luft an Meerblick.“ {name} lässt sie zurückgehen, sie sei kalt.","effects":{"insel":{"frieden":15,"happiness":7}}}]},
+    {"label":"Mit einer Möwe um ihren Fisch kämpfen","outcomes":[{"chance":2,"text":"Du gewinnst nach Punkten. Sie wird das ihren Kindern erzählen.","effects":{"insel":{"essen":24,"health":-3,"happiness":4}}},{"text":"Sie hat Freunde.","effects":{"insel":{"health":-8,"essen":3}}}]},
+    {"label":"Vorschlagen, dass jemand „freiwillig“ verzichtet","outcomes":[{"text":"Alle schauen auf ihre Füße. Es verzichtet niemand. Aber ab heute schlafen alle mit einem Auge offen.","effects":{"insel":{"essen":6,"frieden":-16,"alle":-10},"vars":{"fies":1}}}]},
+    {"label":"Nachts die Krebse zählen und zuschlagen","outcomes":[{"text":"Bei Vollmond kommen sie alle an den Strand. Ihr auch. Es wird ein Fest und ein Massaker.","effects":{"insel":{"essen":34,"health":-4,"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_name",
+   "title": "Das Kind braucht einen Namen",
+   "text": "Niemand sagt mehr „hier“. Alle sagen „drüben am Dings“ oder „da, wo es brennt“. Die Insel braucht einen Namen, und du hast den Stock in der Hand.",
+   "emoji": "🪧",
+   "conditions": {"insel":{"name":false,"zug":{"min":3}}},
+   "weight": 9,
+   "choices": [
+    {"label":"Stellplatz 15","outcomes":[{"text":"Es gibt keine Stellplätze 1 bis 14. Trotzdem fühlen sich alle sofort zu Hause.","effects":{"insel":{"name":0,"frieden":8}}}]},
+    {"label":"Sankt Nirgendwo","outcomes":[{"text":"Ihr ritzt es in die größte Palme. Es sieht aus wie ein Ort, an dem man Kurtaxe zahlt.","effects":{"insel":{"name":1,"happiness":4}}}]},
+    {"label":"Kokosnix","outcomes":[{"text":"Der Name gewinnt, weil gerade alle Hunger haben und lachen müssen. Lachen macht noch hungriger.","effects":{"insel":{"name":2,"frieden":9,"essen":-3}}}]},
+    {"label":"Neu-Bielefeld","outcomes":[{"text":"Damit ist die Sache klar: Diese Insel gibt es nicht. Erklärt auch, warum keiner sie findet.","effects":{"insel":{"name":3,"happiness":6}}}]},
+    {"label":"Klein-Hawaii ohne Bar","outcomes":[{"text":"Jemand baut am selben Abend eine Bar. Der Name ist seitdem falsch, bleibt aber.","effects":{"insel":{"name":4,"frieden":6,"happiness":4}}}]},
+    {"label":"Montag","outcomes":[{"text":"„Weil es sich jeden Tag so anfühlt.“ Alle nicken sehr lange.","effects":{"insel":{"name":5,"alle":4}}}]},
+    {"label":"Gleis 9","outcomes":[{"text":"Man wartet, nichts kommt, und niemand sagt einem etwas. Der Name passt wie angegossen.","effects":{"insel":{"name":6,"frieden":7}}}]},
+    {"label":"Tante Gerda","outcomes":[{"text":"Rund, warm, und irgendwann will man wieder nach Hause.","effects":{"insel":{"name":7,"happiness":5}}}]},
+    {"label":"Handtuch-Atoll","outcomes":[{"text":"Um sechs Uhr früh liegt auf jeder Palme ein Handtuch.","effects":{"insel":{"name":8,"frieden":5,"happiness":3}}}]},
+    {"label":"Die Große Pause","outcomes":[{"text":"Zum ersten Mal klingt es, als hättet ihr euch das ausgesucht.","effects":{"insel":{"name":9,"happiness":7}}}]},
+    {"label":"Platz an der Sonne, leider","outcomes":[{"text":"Der Sonnenbrand gibt euch recht.","effects":{"insel":{"name":10,"happiness":3,"health":-1}}}]},
+    {"label":"Sind wir bald da","outcomes":[{"text":"Es wird jeden Morgen gefragt. Die Antwort ist jetzt geografisch korrekt.","effects":{"insel":{"name":11,"frieden":8}}}]},
+    {"label":"Kein Netz","outcomes":[{"text":"Du hältst den Stock hoch und suchst Empfang. Alte Gewohnheit.","effects":{"insel":{"name":12,"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_sturm",
+   "title": "Der Himmel wird lila",
+   "text": "Erst verstummen die Vögel, dann der Wind, dann alle. Über dem Riff steht eine Wand aus Regen und kommt näher.",
+   "emoji": "🌪️",
+   "conditions": {"insel":{"zug":{"min":4}}},
+   "weight": 7,
+   "choices": [
+    {"label":"Das Lager festzurren","outcomes":[{"chance":2,"text":"Ihr haltet jede Ecke mit der Hand, bis zum Morgen. Das Dach bleibt. Eure Finger auch, so gerade.","effects":{"insel":{"wasser":26,"alle":6,"health":-4}}},{"text":"Gegen vier fliegt das Dach über eure Köpfe hinweg. Es sieht erleichtert aus.","effects":{"insel":{"wasser":26,"lager":-1,"health":-5}}}]},
+    {"label":"Alles aufstellen, was Wasser fängt","outcomes":[{"text":"Schuhe, Töpfe, ein Hut, zwei Schwimmwesten. Am Morgen habt ihr mehr Wasser als Lager.","effects":{"insel":{"wasser":50,"lager":-1}}}]},
+    {"label":"Das Floß an Land ziehen","outcomes":[{"text":"Es ist schwer, es ist dunkel, und jemand flucht in vier Sprachen. Aber es liegt noch da.","effects":{"insel":{"floss":10,"wasser":20,"health":-5,"fitness":2}}}]},
+    {"label":"Alle in eine Kuhle, eng zusammen","outcomes":[{"text":"Sechs Leute, eine Kuhle, eine Plastiktüte. Danach kennt ihr euch.","effects":{"insel":{"frieden":18,"alle":8,"wasser":18,"lager":-1}}}]},
+    {"label":"Den Sturm anbrüllen","outcomes":[{"text":"Du brüllst alles raus: den Flug, die Steuererklärung, 2014. Der Sturm brüllt zurück. Ihr trennt euch als Freunde.","effects":{"insel":{"happiness":12,"wasser":18,"health":-4}}}]},
+    {"label":"Dich an die größte Palme binden","outcomes":[{"text":"Sie biegt sich bis zum Boden und wieder zurück. Die beste Achterbahn deines Lebens, ohne Fotostand.","effects":{"insel":{"health":-7,"happiness":9,"wasser":15}}}]},
+    {"label":"Holz auf dem Gipfel abdecken","outcomes":[{"text":"Du kriechst hoch und legst dich selbst auf den Stapel. Er bleibt trocken. Du nicht.","effects":{"insel":{"signal":18,"health":-6,"wasser":15}}}]},
+    {"label":"Schlafen. Aufregen ändert nichts","outcomes":[{"text":"Du wachst dreißig Meter weiter auf, auf dem Dach, ausgeruht.","effects":{"insel":{"health":5,"lager":-1,"wasser":20,"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_nascher",
+   "title": "Wer frisst nachts die Vorräte?",
+   "text": "Jeden Morgen fehlt etwas. Heute klebt Schokolade an {name}. Es gibt auf dieser Insel genau eine Tafel Schokolade, und die war für den Notfall.",
+   "emoji": "🍫",
+   "conditions": {"insel":{"essen":{"max":70},"zug":{"min":2}}},
+   "weight": 6,
+   "subject": {"insel":"feind"},
+   "choices": [
+    {"label":"Unter vier Augen ansprechen","outcomes":[{"text":"„Ich hatte Angst“, sagt {name}. Mehr nicht. {Sie} bringt am Abend zwei Fische.","effects":{"insel":{"essen":14,"frieden":6},"bond":15,"vars":{"herz":1}}}]},
+    {"label":"Vor allen bloßstellen","outcomes":[{"text":"Es wird sehr still, dann sehr laut. Danach wird nichts mehr geklaut. Aber auch nichts mehr geteilt.","effects":{"insel":{"frieden":-13,"essen":8},"bond":-18}}]},
+    {"label":"Mitessen","outcomes":[{"text":"Ihr trefft euch jetzt jede Nacht um drei. Es ist das beste Lokal der Insel.","effects":{"insel":{"essen":-14,"happiness":8},"bond":17,"vars":{"fies":1}}}]},
+    {"label":"Die Tafel mit Seife füllen","outcomes":[{"text":"Um drei Uhr nachts schäumt jemand aus dem Mund und behauptet, es sei Tollwut.","effects":{"insel":{"happiness":9,"frieden":-4,"essen":5},"bond":-7}}]},
+    {"label":"Einen Wachdienst einführen","outcomes":[{"text":"Der erste Dienst fällt auf {name}. {Sie} bewacht die Vorräte wie ein Drache. Es war nur Langeweile.","effects":{"insel":{"essen":10,"frieden":8},"bond":8}}]},
+    {"label":"Behaupten, du warst es","outcomes":[{"text":"Alle schimpfen mit dir. {name} schaut zu Boden und trägt eine Woche lang dein Wasser.","effects":{"insel":{"frieden":-3,"wasser":10},"bond":24,"vars":{"herz":2}}}]},
+    {"label":"Fingerabdrücke nehmen, mit Ruß","outcomes":[{"text":"Du ermittelst drei Tage. Alle haben schwarze Hände, niemand ist überführt, und es war sehr unterhaltsam.","effects":{"insel":{"frieden":12,"happiness":6,"essen":-5}}}]},
+    {"label":"Den Rest sofort allen aufteilen","outcomes":[{"text":"Ein Quadrat für jeden. Fünf Leute mit geschlossenen Augen. Es ist ein Notfall, findet ihr.","effects":{"insel":{"frieden":15,"happiness":7,"alle":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_fata",
+   "title": "Da hinten steht eine Dönerbude",
+   "text": "Du siehst sie ganz deutlich. Rote Leuchtschrift, drehender Spieß, ein Mann mit Schürze winkt. „Mit allem?“, ruft er übers Wasser.",
+   "emoji": "🥙",
+   "conditions": {"insel":{"zug":{"min":3},"essen":{"max":60}}},
+   "weight": 6,
+   "choices": [
+    {"label":"„Mit allem und scharf!“","outcomes":[{"text":"Du beißt in etwas. Es ist ein Schwamm. Ein sehr gut gewürzter Schwamm.","effects":{"insel":{"happiness":9,"health":-2,"essen":3}}}]},
+    {"label":"Hinschwimmen","outcomes":[{"text":"Die Bude weicht zurück. Dafür schwimmst du mitten in einen Fischschwarm und kommst mit vollem Hemd zurück.","effects":{"insel":{"essen":24,"fitness":2,"health":-4}}}]},
+    {"label":"Den anderen davon erzählen","outcomes":[{"text":"Alle sehen sie jetzt auch. Es bildet sich eine Schlange. Sie ist sehr geordnet.","effects":{"insel":{"frieden":14,"happiness":4}}}]},
+    {"label":"Dich hinlegen, Kopf in den Schatten","outcomes":[{"text":"Nach zwei Stunden ist die Bude weg und dein Sonnenstich auch. Vernünftig. Langweilig. Lebendig.","effects":{"insel":{"health":6,"wasser":-4}}}]},
+    {"label":"Den Mann nach dem Weg fragen","outcomes":[{"text":"Er zeigt nach links. Links ist ein Trampelpfad, den ihr noch nie gesehen habt. Am Ende hängen Mangos.","effects":{"insel":{"essen":26,"happiness":5}}}]},
+    {"label":"Dich über die Wartezeit beschweren","outcomes":[{"text":"„Wir sind hier unterbesetzt“, sagt er. Du verstehst das. Ihr auch.","effects":{"insel":{"happiness":7}}}]},
+    {"label":"Selbst eine Dönerbude aufmachen","outcomes":[{"text":"Fisch am Stock, senkrecht, gedreht. {€0} Umsatz, ausverkauft, sechs zufriedene Kunden.","effects":{"insel":{"essen":-8,"frieden":17,"happiness":6}}}]},
+    {"label":"Weinen. „Ohne Zwiebeln.“","outcomes":[{"text":"Er nickt verständnisvoll und löst sich in Luft auf. Der Geruch bleibt noch einen Tag.","effects":{"insel":{"happiness":3,"alle":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_affe",
+   "title": "Der Affe hat deine Sonnenbrille",
+   "text": "Er sitzt drei Meter über dir, trägt sie besser als du und isst eure Bananen. Hinter ihm sitzen neun weitere und warten auf ihre.",
+   "emoji": "🐒",
+   "conditions": {"insel":{"zug":{"min":2}}},
+   "weight": 6,
+   "choices": [
+    {"label":"Verhandeln: Banane gegen Brille","outcomes":[{"text":"Er nimmt die Banane, prüft sie, gibt dir eine andere Brille. Sie hat deine Stärke.","effects":{"insel":{"essen":-4,"happiness":8}}}]},
+    {"label":"Ihm hinterherklettern","outcomes":[{"chance":2,"text":"Oben findest du sein Lager: Brillen, Dosen, ein Funkkabel. Du nimmst mit, was du tragen kannst.","effects":{"insel":{"funk":1,"essen":12,"health":-3}}},{"text":"Er schaut zu, wie du fällst, und schiebt die Brille auf die Stirn.","effects":{"insel":{"health":-9,"happiness":2}}}]},
+    {"label":"Ihn adoptieren","outcomes":[{"text":"Er heißt jetzt Herr Schröder. Er bringt jeden Morgen eine Frucht und nimmt jeden Abend zwei.","effects":{"insel":{"frieden":10,"happiness":9,"essen":-3}}}]},
+    {"label":"Alles nachmachen, was er macht","outcomes":[{"text":"Du isst Blätter, die er isst, und lässt aus, was er auslässt. So lernt ihr die halbe Insel kennen.","effects":{"insel":{"essen":28,"happiness":3,"health":2}}}]},
+    {"label":"Dein Gebrüll aus dem Fitnessstudio","outcomes":[{"text":"Zehn Affen brüllen zurück. Du kündigst innerlich deine Mitgliedschaft.","effects":{"insel":{"health":-3,"frieden":7,"happiness":4}}}]},
+    {"label":"Mit Steinen vertreiben","outcomes":[{"text":"Affen können besser werfen. Und sie werfen keine Steine.","effects":{"insel":{"happiness":-8,"essen":10,"health":-1},"vars":{"fies":1}}}]},
+    {"label":"Ihn zum Obst-Beauftragten machen","outcomes":[{"text":"Neun Mitarbeiter, keine Pausen, keine Gewerkschaft. Noch nicht.","effects":{"insel":{"essen":24,"frieden":4}}}]},
+    {"label":"Ohne Brille leben","outcomes":[{"text":"Alles ist ein bisschen heller und ein bisschen schöner. Besonders die Gruppe, aus der Entfernung.","effects":{"insel":{"happiness":5,"alle":4}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_post",
+   "title": "Flaschenpost, an dich",
+   "text": "Eine Flasche rollt an den Strand. Darin steckt ein Zettel. Es ist ein Strafzettel, und das Kennzeichen ist deins.",
+   "emoji": "🍾",
+   "conditions": {"insel":{"zug":{"min":3}}},
+   "weight": 6,
+   "choices": [
+    {"label":"Einspruch schreiben und zurückwerfen","outcomes":[{"text":"Elf Tage später kommt eine Flasche: „Bitte teilen Sie uns Ihre aktuelle Anschrift mit.“ Ihr schickt Koordinaten.","effects":{"insel":{"signal":30,"happiness":10}}},{"chance":2,"text":"Die Flasche kommt zurück. „Frist abgelaufen.“","effects":{"insel":{"happiness":3,"frieden":4}}}]},
+    {"label":"SOS auf die Rückseite schreiben","outcomes":[{"text":"Du wirfst sie mit aller Kraft. Sie trifft eine Möwe, prallt ab und schwimmt ordentlich nach Norden.","effects":{"insel":{"signal":14,"happiness":4}}}]},
+    {"label":"Bezahlen. Du bist ein anständiger Mensch","outcomes":[{"text":"Drei Muscheln und eine Krabbe. Du bist überrascht, wie gut sich das anfühlt.","effects":{"insel":{"happiness":6}}}]},
+    {"label":"Damit Feuer machen","outcomes":[{"text":"Es ist das wärmste Schreiben, das du je von einer Behörde bekommen hast.","effects":{"insel":{"frieden":8,"happiness":6}}}]},
+    {"label":"Fragen, wer sie geschickt hat","outcomes":[{"text":"Alle schauen aufs Meer. Dann aufeinander. Es gibt jetzt drei Theorien und zwei Lager, aber ein gutes Gesprächsthema.","effects":{"insel":{"frieden":6,"alle":3}}}]},
+    {"label":"Die Flasche als Wasserflasche nehmen","outcomes":[{"text":"Pfand ist auch drauf. Du merkst es dir für später.","effects":{"insel":{"wasser":16}}}]},
+    {"label":"Den Zettel einrahmen","outcomes":[{"text":"Er hängt an der Palme. Jeden Morgen salutiert jemand davor. Heimat ist, wo man Ärger hat.","effects":{"insel":{"frieden":11,"happiness":5}}}]},
+    {"label":"Brüllen: „Ich stand da nur zwei Minuten!“","outcomes":[{"text":"Das Echo sagt: „Zwei Minuten sind zwei Minuten.“","effects":{"insel":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_koffer",
+   "title": "Fremder Koffer, geöffnet",
+   "text": "Die Flut bringt einen Koffer. Drinnen: Federboa, Lackstiefel in Größe 46, eine Peitsche, ein Schnorchel. Alle schweigen. {name} wird langsam rot.",
+   "emoji": "🧳",
+   "conditions": {"minAge":18,"adult":true,"insel":{"zug":{"min":2,"max":14}}},
+   "weight": 6,
+   "subject": {"insel":true,"minAge":18},
+   "choices": [
+    {"label":"„Das ist meiner“, sagst du","outcomes":[{"text":"{name} atmet hörbar aus. Du trägst jetzt die Stiefel. Sie stehen dir leider gut.","effects":{"insel":{"happiness":5},"bond":20,"vars":{"herz":1}}}]},
+    {"label":"Fragen, wofür der Schnorchel ist","outcomes":[{"text":"„Zum Schnorcheln“, sagt {name} etwas zu schnell. Es fragt niemand weiter.","effects":{"insel":{"frieden":9,"happiness":6},"bond":-3}}]},
+    {"label":"Modenschau am Strand","outcomes":[{"text":"Die Boa gewinnt, getragen von der Person, von der du es am wenigsten erwartet hast.","effects":{"insel":{"frieden":19,"happiness":10,"alle":5}}}]},
+    {"label":"Mit der Peitsche Kokosnüsse holen","outcomes":[{"text":"Beim dritten Versuch knallt es richtig. Zwei Nüsse fallen, drei Leute schauen dich neu an.","effects":{"insel":{"essen":18,"wasser":10,"happiness":4}}}]},
+    {"label":"Die Stiefel als Eimer benutzen","outcomes":[{"text":"Sieben Liter je Stiefel, absolut dicht. Wer immer die gemacht hat, versteht sein Handwerk.","effects":{"insel":{"wasser":30}}}]},
+    {"label":"Alles diskret vergraben","outcomes":[{"text":"In der Nacht gräbt es jemand wieder aus. Du hörst es. Du sagst nichts.","effects":{"insel":{"frieden":7},"bond":9}}]},
+    {"label":"{name} zuzwinkern","outcomes":[{"text":"{name} zwinkert zurück, sehr langsam. Jetzt wirst du rot.","effects":{"insel":{"happiness":9},"bond":14}}]},
+    {"label":"Damit ein Notsignal basteln","outcomes":[{"text":"Lackstiefel und Federboa wehen am Gipfel. Von See aus sieht es aus wie eine Einladung.","effects":{"insel":{"signal":20,"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_geburtstag",
+   "title": "Heute hat {name} Geburtstag",
+   "text": "{name} sagt es ganz nebenbei, beim Muschelnputzen. „Ach, übrigens.“ Dann schaut {sie} sehr lange aufs Meer.",
+   "emoji": "🎂",
+   "conditions": {"insel":{"zug":{"min":3}}},
+   "weight": 6,
+   "subject": {"insel":true},
+   "choices": [
+    {"label":"Einen Kuchen aus Sand und Kokos","outcomes":[{"text":"Oben Kokos, unten Sand. {name} isst tapfer bis zur Grenze und dann noch einen Bissen.","effects":{"insel":{"essen":-5,"frieden":12},"bond":15}}]},
+    {"label":"Eine Überraschungsparty","outcomes":[{"text":"Ihr versteckt euch hinter der einzigen Palme. {name} tut überrascht. Oscarreif.","effects":{"insel":{"frieden":18,"happiness":6,"alle":4,"essen":-6},"bond":10}}]},
+    {"label":"{ihr} einen Tag frei schenken","outcomes":[{"text":"{name} liegt im Schatten, und ihr bringt Dinge. Am Abend sagt {sie}, es sei besser gewesen als letztes Jahr.","effects":{"insel":{"wasser":-4,"frieden":10},"bond":18,"vars":{"herz":1}}}]},
+    {"label":"Etwas aus dem Wrack verpacken","outcomes":[{"text":"Eine Rettungsweste, in ein Bordmagazin gewickelt. „Woher wusstest du das?“, sagt {name} und zieht sie nie wieder aus.","effects":{"insel":{"happiness":5},"bond":16}}]},
+    {"label":"Laut und falsch singen","outcomes":[{"text":"Beim „lieber“ merkt ihr, dass zwei den Namen nicht wissen. Es wird trotzdem ein Kanon.","effects":{"insel":{"frieden":11,"happiness":7},"bond":4}}]},
+    {"label":"Fragen, wie alt","outcomes":[{"text":"„Rate.“ Du rätst. Du hättest nicht raten sollen.","effects":{"insel":{"frieden":-3,"happiness":2},"bond":-12}}]},
+    {"label":"Sagen, dass du auch heute hast","outcomes":[{"text":"Stimmt nicht. Aber ihr teilt euch den Fisch, und {name} ist nicht mehr allein damit.","effects":{"insel":{"happiness":6,"frieden":5},"bond":11}}]},
+    {"label":"Alle Leuchtraketen des Lebens: Feuer mit Funken","outcomes":[{"text":"Ihr werft Harz ins Feuer, bis es kracht. Zwölf Sekunden Silvester. {name} lacht wie ein Kind.","effects":{"insel":{"signal":8,"frieden":13,"happiness":6},"bond":12}}]}
+   ]
+  },
+  {
+   "id": "insel_v_hai",
+   "title": "Eine Flosse im Nichtschwimmerbereich",
+   "text": "{name} steht bis zur Hüfte im Wasser und pfeift. Hinter {ihr} zieht eine Flosse einen sauberen Kreis. {name} pfeift weiter.",
+   "emoji": "🦈",
+   "conditions": {"insel":{"zug":{"min":2}}},
+   "weight": 6,
+   "subject": {"insel":true},
+   "choices": [
+    {"label":"Reinrennen und schreien","outcomes":[{"chance":3,"text":"Du platschst so wild, dass der Hai dich für etwas Größeres hält. Danke, Hai.","effects":{"insel":{"fitness":2,"happiness":5,"alle":4},"bond":22,"vars":{"herz":1}}},{"text":"Er lässt {name} in Ruhe. Er nimmt dich. Nur ein Stück Wade. Du hattest zwei.","effects":{"insel":{"health":-18,"alle":8},"bond":35}}]},
+    {"label":"Ganz ruhig „Komm mal kurz raus“ sagen","outcomes":[{"text":"„Gleich.“ – „Jetzt.“ – „Warum?“ – „Überraschung.“ An Land dreht {name} sich um. Tolle Überraschung.","effects":{"insel":{"happiness":3},"bond":15}}]},
+    {"label":"Dem Hai einen Fisch weit rauswerfen","outcomes":[{"text":"Er nimmt ihn, schaut dich an und kommt ab jetzt jeden Tag um die gleiche Zeit.","effects":{"insel":{"essen":-8,"happiness":5},"bond":9}}]},
+    {"label":"Ihm auf die Nase hauen. Hast du mal gelesen","outcomes":[{"text":"Es funktioniert! Sagt {name}. Der Hai wirkt eher beleidigt.","effects":{"insel":{"health":-6,"happiness":9,"alle":6},"bond":16}}]},
+    {"label":"Wetten annehmen","outcomes":[{"text":"Die Quote steht 3 zu 1 für den Hai. {name} kommt trotzdem raus und hat alles gehört.","effects":{"insel":{"happiness":4,"frieden":-7},"bond":-22,"vars":{"fies":2}}}]},
+    {"label":"Den Hai fangen","outcomes":[{"text":"Mit einem Gürtel, einem Koffer und sehr viel Glück. Es gibt eine Woche lang Hai in elf Variationen.","effects":{"insel":{"essen":55,"frieden":10,"health":-5}}},{"text":"Der Gürtel ist weg. Der Koffer ist weg. Der Hai hat jetzt Gepäck.","effects":{"insel":{"health":-6,"happiness":5}}}]},
+    {"label":"Näher hinschauen","outcomes":[{"text":"Es ist ein Delfin. Er wartet auf Applaus.","effects":{"insel":{"happiness":11,"frieden":6}}}]},
+    {"label":"Weglaufen und später Hilfe holen","outcomes":[{"text":"{name} kommt allein an Land. „Du bist gelaufen“, sagt {sie}. Es ist keine Frage.","effects":{"insel":{"fitness":1,"alle":-5},"bond":-16}}]}
+   ]
+  },
+  {
+   "id": "insel_v_gericht",
+   "title": "Das Inselgericht tagt",
+   "text": "Angeklagt ist {name}. Tatvorwurf: schnarcht, wäscht nie ab und sagt vor jedem Essen „Mahlzeit“. Den Vorsitz hast du, weil dein Stein der höchste ist.",
+   "emoji": "⚖️",
+   "conditions": {"insel":{"zug":{"min":4},"leute":{"min":3}}},
+   "weight": 6,
+   "subject": {"insel":true},
+   "choices": [
+    {"label":"Freispruch aus Mangel an Seife","outcomes":[{"text":"Wer nicht abwaschen kann, muss nicht abwaschen. Das Urteil wird Präzedenzfall und alle Teller bleiben dreckig.","effects":{"insel":{"frieden":6,"health":-1},"bond":15}}]},
+    {"label":"Drei Tage Toilettendienst","outcomes":[{"text":"{name} nimmt das Urteil an und baut die schönste Latrine des Südpazifiks. Mit Leseecke.","effects":{"insel":{"frieden":12,"health":3,"happiness":4},"bond":-5}}]},
+    {"label":"Alle schuldig sprechen, auch dich","outcomes":[{"text":"Lebenslänglich. Auf einer Insel. Es lacht zuerst keiner, dann alle.","effects":{"insel":{"frieden":19,"happiness":8}}}]},
+    {"label":"Die Verteidigung übernehmen","outcomes":[{"text":"Du hältst ein Plädoyer von vierzig Minuten. Am Ende entschuldigt sich der Ankläger bei der Seife.","effects":{"insel":{"frieden":9},"bond":20,"stats":{"smarts":2}}}]},
+    {"label":"Verbannung ans andere Ende des Strands","outcomes":[{"text":"Es sind achtzig Meter. {name} winkt abends herüber. Das Schnarchen hört man trotzdem.","effects":{"insel":{"frieden":-6},"bond":-20,"vars":{"fies":1}}}]},
+    {"label":"Bestechung annehmen: eine Mango","outcomes":[{"text":"Freispruch, mit Saft am Kinn. Die Justiz auf dieser Insel war kurz sehr gut.","effects":{"insel":{"essen":6,"happiness":5,"frieden":-8},"bond":9,"vars":{"fies":1}}}]},
+    {"label":"Vertagen, bis ein Anwalt strandet","outcomes":[{"text":"Ihr schaut tatsächlich alle kurz aufs Meer.","effects":{"insel":{"frieden":7,"happiness":6}}}]},
+    {"label":"Das Schnarchen als Nebelhorn anerkennen","outcomes":[{"text":"{name} schläft ab jetzt auf dem Gipfel. Mit Kopfkissen und Ehrenamt.","effects":{"insel":{"signal":14,"frieden":8},"bond":7}}]}
+   ]
+  },
+  {
+   "id": "insel_v_spuren",
+   "title": "Fußspuren, die niemand gemacht hat",
+   "text": "Sie führen am Lager vorbei, zweimal ums Feuer und zurück in den Wald. Alle haben ihre Füße danebengehalten. Es passt keiner.",
+   "emoji": "👣",
+   "conditions": {"insel":{"zug":{"min":2,"max":12}}},
+   "weight": 7,
+   "choices": [
+    {"label":"Den Spuren folgen","outcomes":[{"text":"Sie enden an einem Baum. Oben im Baum hängt ein Netz mit elf reifen Früchten. Wer auch immer das ist, hat Manieren.","effects":{"insel":{"essen":24,"happiness":4}}}]},
+    {"label":"Nachts Wache halten","outcomes":[{"text":"Um halb vier steht jemand am Feuer und legt ein Stück Holz nach. Du sagst „Danke“. Weg ist er.","effects":{"insel":{"happiness":3,"frieden":6,"health":-1}}}]},
+    {"label":"Etwas zu essen hinstellen","outcomes":[{"text":"Am Morgen ist der Teller leer und abgewaschen. Daneben steht ein Krug Wasser.","effects":{"insel":{"essen":-6,"wasser":30,"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Panik. Alle auf die Palme","outcomes":[{"text":"Ihr sitzt zu sechst auf einem Baum für eine Kokosnuss. Es wird eine sehr ehrliche Nacht.","effects":{"insel":{"alle":7,"health":-3,"frieden":7}}}]},
+    {"label":"Falsche Spuren legen, noch größere","outcomes":[{"text":"Am nächsten Tag sind neue da. Noch größer als deine. Es ist ein Gespräch.","effects":{"insel":{"happiness":11}}}]},
+    {"label":"Alle verdächtigen, die barfuß sind","outcomes":[{"text":"Das sind alle. Die Sitzung dauert bis Mitternacht und klärt nichts, außer wer Hornhaut hat.","effects":{"insel":{"frieden":-9,"happiness":3}}}]},
+    {"label":"Eine Falle bauen","outcomes":[{"chance":2,"text":"Du hast nie zugehört, wenn es um Knoten ging. Du hängst kopfüber in deiner eigenen Falle.","effects":{"insel":{"health":-4,"happiness":4,"frieden":5}}},{"text":"Am Morgen zappelt ein Wildschwein darin und schaut genauso überrascht wie du.","effects":{"insel":{"essen":42}}}]},
+    {"label":"Sie als Straße einzeichnen","outcomes":[{"text":"Du nennst sie Hauptstraße. Am Abend gibt es den ersten Stau.","effects":{"insel":{"frieden":8,"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_nackt",
+   "title": "Die letzte Hose",
+   "text": "Salz, Sonne und Dornen haben gewonnen. Beim Bücken macht es ratsch, bei allen, innerhalb einer Woche. Es gibt noch genau eine Hose. Sie liegt in der Mitte.",
+   "emoji": "👖",
+   "conditions": {"minAge":18,"adult":true,"insel":{"zug":{"min":7}}},
+   "weight": 8,
+   "choices": [
+    {"label":"Hosen sind eine Erfindung der Textilindustrie","outcomes":[{"text":"Nach zwei Tagen schaut keiner mehr hin. Nach drei Tagen redet ihr wieder über das Wetter. Mit neuem Interesse.","effects":{"insel":{"frieden":14,"happiness":9,"alle":4}}}]},
+    {"label":"Mode aus Palmblättern","outcomes":[{"text":"Die Herbstkollektion ist gewagt, knistert und welkt mitten im Gespräch.","effects":{"insel":{"happiness":8,"frieden":8},"stats":{"looks":1}}}]},
+    {"label":"Die Hose im Wechsel tragen, nach Plan","outcomes":[{"text":"Dienstag bist du dran. Du freust dich seit Freitag.","effects":{"insel":{"frieden":10,"happiness":4}}}]},
+    {"label":"Um die Hose Karten spielen","outcomes":[{"text":"Strip-Poker, nur andersherum: Wer gewinnt, zieht sich an. Es wird der spannendste Abend seit dem Absturz.","effects":{"insel":{"frieden":12,"happiness":11}}}]},
+    {"label":"Die Hose als Flagge hissen","outcomes":[{"text":"Weithin sichtbar, windfest, mit Gesäßtaschen. Eine Nation ist geboren.","effects":{"insel":{"signal":22,"happiness":5}}}]},
+    {"label":"Schnell zugreifen und wegrennen","outcomes":[{"text":"Du hast jetzt eine Hose und keine Freunde. Sie passt nicht einmal.","effects":{"insel":{"frieden":-14,"alle":-8,"happiness":2},"vars":{"fies":1}}}]},
+    {"label":"Überall Schlamm drauf","outcomes":[{"text":"Schützt vor Sonne, Mücken und Blicken. Im Regen wird es kurz spannend.","effects":{"insel":{"health":5,"happiness":4,"frieden":5}}}]},
+    {"label":"Fragen, wer da eigentlich ein Tattoo hat","outcomes":[{"text":"Es ist ein Faultier mit Krone, und es hat eine Geschichte. Die Geschichte dauert zwei Abende und hat Applaus verdient.","effects":{"insel":{"frieden":13,"happiness":7,"alle":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_theater",
+   "title": "Kulturabend",
+   "text": "Seit Wochen erzählt ihr euch dieselben sieben Geschichten. {name} klatscht in die Hände: „Heute gibt es Theater.“ Du bekommst die Hauptrolle. Es gibt kein Stück.",
+   "emoji": "🎭",
+   "conditions": {"insel":{"zug":{"min":5}}},
+   "weight": 6,
+   "subject": {"insel":true},
+   "choices": [
+    {"label":"Den Absturz nachspielen, als Komödie","outcomes":[{"text":"Beim Aufprall lachen alle Tränen. Danach schlafen sie zum ersten Mal durch.","effects":{"insel":{"frieden":20,"happiness":9,"alle":5}}}]},
+    {"label":"Einen Baum spielen","outcomes":[{"text":"Vier Stunden, reglos, mit Vogel. Man spricht noch Tage davon.","effects":{"insel":{"frieden":11,"happiness":5}}}]},
+    {"label":"{name} parodieren","outcomes":[{"chance":2,"text":"{name} lacht am lautesten und verlangt eine Zugabe.","effects":{"insel":{"frieden":12,"happiness":7},"bond":9}},{"text":"Du triffst {ihre} Stimme zu genau. Es wird kühl am Feuer.","effects":{"insel":{"frieden":-7},"bond":-14}}]},
+    {"label":"Romeo und Julia, mit Kokosnüssen","outcomes":[{"text":"Beide sterben. Beide werden danach gegessen. Eine zeitlose Geschichte.","effects":{"insel":{"essen":8,"frieden":13,"happiness":6}}}]},
+    {"label":"Die Tagesschau, erfundene Ausgabe","outcomes":[{"text":"„Und nun das Wetter: Wie immer.“ Alle sitzen da wie früher im Wohnzimmer und werden sehr still.","effects":{"insel":{"frieden":14,"happiness":3,"alle":6}}}]},
+    {"label":"Dramatisch sterben, zwanzig Minuten lang","outcomes":[{"text":"Beim dritten Zucken fragt jemand, ob das noch Spiel ist. Kunst!","effects":{"insel":{"happiness":10,"frieden":6}}}]},
+    {"label":"Zauberei: eine Muschel verschwinden lassen","outcomes":[{"text":"Sie verschwindet. Du weißt auch nicht, wohin.","effects":{"insel":{"happiness":7,"frieden":8}}}]},
+    {"label":"Bühnenangst bekommen","outcomes":[{"text":"Du stehst da und sagst nichts. Nach einer Minute klatscht {name}. Man hält es für etwas Modernes.","effects":{"insel":{"frieden":7,"happiness":3},"bond":8}}]}
+   ]
+  },
+  {
+   "id": "insel_v_drucker",
+   "title": "Der Heilige Drucker",
+   "text": "Ein Bürodrucker ist angespült worden. Er blinkt. Ohne Strom. Als du abends zurückkommst, knien drei Leute davor und flüstern „Papierstau“.",
+   "emoji": "🖨️",
+   "conditions": {"insel":{"zug":{"min":6},"leute":{"min":3}}},
+   "weight": 6,
+   "choices": [
+    {"label":"Mitknien. Schadet ja nicht","outcomes":[{"text":"Er druckt. Eine Testseite, vier Farben. Ihr weint alle und wisst nicht, warum.","effects":{"insel":{"frieden":20,"happiness":6,"alle":4}}}]},
+    {"label":"Dich zum Hohepriester erklären","outcomes":[{"text":"Du deutest das Blinken: „Er sagt, ich soll weniger Holz tragen.“ Niemand widerspricht dem Drucker.","effects":{"insel":{"chef":"ich","happiness":9,"frieden":5},"vars":{"fies":1}}}]},
+    {"label":"Den Drucker ausschlachten","outcomes":[{"text":"Drinnen: Kabel, eine Feder, Lötstellen. Das Funkgerät freut sich. Die Gemeinde nicht.","effects":{"insel":{"funk":1,"frieden":-13,"alle":-4}}}]},
+    {"label":"Ihn höflich um Rettung bitten","outcomes":[{"text":"Er druckt: „Bitte wenden Sie sich an Ihren Administrator.“","effects":{"insel":{"happiness":8,"frieden":7}}}]},
+    {"label":"Eine Gegenkirche gründen: die Ukulele","outcomes":[{"text":"Drei gegen drei. Ihr trefft euch zum Religionskrieg und bleibt zum Essen.","effects":{"insel":{"frieden":-4,"happiness":7}}}]},
+    {"label":"Papier nehmen und Tagebuch schreiben","outcomes":[{"text":"Zweihundert Blatt, weiß, trocken. Du schreibst alles auf. Auch das mit der Hose.","effects":{"insel":{"happiness":7},"stats":{"smarts":2}}}]},
+    {"label":"Mit Fackeln ein Ende machen","outcomes":[{"text":"Er brennt drei Farben lang. Danach ist alles wieder normal, also Durst und Sonnenbrand.","effects":{"insel":{"signal":10,"frieden":-6}}}]},
+    {"label":"Predigt halten: „Gehet hin und holet Wasser“","outcomes":[{"text":"Sie gehen hin. Sie holen Wasser. Du hast Religion endlich verstanden.","effects":{"insel":{"wasser":34,"frieden":6}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_waehrung",
+   "title": "Die Muschel fällt",
+   "text": "Bezahlt wird seit Neuestem in Muscheln. {name} hat gestern den ganzen Strand abgesammelt. Heute kostet ein Schluck Wasser vierhundert.",
+   "emoji": "🐚",
+   "conditions": {"insel":{"zug":{"min":5},"leute":{"min":3}}},
+   "weight": 6,
+   "subject": {"insel":true},
+   "choices": [
+    {"label":"Auf Kokosnüsse umstellen","outcomes":[{"text":"Die harte Währung setzt sich durch. Leider wird sie abends gegessen.","effects":{"insel":{"essen":10,"frieden":9}}}]},
+    {"label":"Muscheln verleihen, mit Zinsen","outcomes":[{"text":"Nach einer Woche gehört dir der halbe Strand und der ganze Hass.","effects":{"insel":{"essen":14,"wasser":14,"frieden":-15,"alle":-6},"vars":{"fies":1}}}]},
+    {"label":"Alles gehört ab jetzt allen","outcomes":[{"text":"{name} hält eine Minute lang die Muscheln fest. Dann lässt {sie} los und wirkt zehn Kilo leichter.","effects":{"insel":{"frieden":18,"alle":4},"bond":-4}}]},
+    {"label":"Eine Zentralbank gründen","outcomes":[{"text":"Es ist ein Loch. Du sitzt drin, schaust ernst und änderst nichts. Die Märkte beruhigen sich.","effects":{"insel":{"frieden":13,"happiness":8}}}]},
+    {"label":"{name} die Muscheln nachts klauen","outcomes":[{"text":"Es sind zu viele. Du klapperst wie ein Kronleuchter.","effects":{"insel":{"happiness":6,"frieden":-8},"bond":-15}}]},
+    {"label":"Mit Komplimenten bezahlen","outcomes":[{"text":"„Ein Schluck, bitte. Du hast sehr schöne Ellbogen.“ Der Kurs steigt sofort.","effects":{"insel":{"frieden":14,"wasser":8,"happiness":6,"alle":3}}}]},
+    {"label":"Am Strand steht Muschelgeld auch als Musik","outcomes":[{"text":"Aufgefädelt klingen vierhundert Muscheln wie Regen. Dann regnet es. Zufall. Bestimmt.","effects":{"insel":{"wasser":26,"happiness":6}}}]},
+    {"label":"Eine Steuer einführen","outcomes":[{"text":"Sofort arbeitet niemand mehr. Dafür arbeiten jetzt alle an ihrer Steuererklärung.","effects":{"insel":{"frieden":-6,"happiness":5,"essen":-4}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_ziege",
+   "title": "Renate",
+   "text": "Eine Ziege steht im Lager. Sie trägt ein Halsband mit dem Namen „Renate“ und kaut an eurem Dach. Die eine Hälfte der Gruppe sagt „süß“, die andere sagt „Grill“.",
+   "emoji": "🐐",
+   "conditions": {"insel":{"zug":{"min":3}}},
+   "weight": 7,
+   "choices": [
+    {"label":"Behalten und melken","outcomes":[{"text":"Erst tritt sie, dann seid ihr Freunde. Jeden Morgen gibt es Milch und einen vorwurfsvollen Blick.","effects":{"insel":{"essen":22,"wasser":8,"frieden":7,"happiness":5}}}]},
+    {"label":"Grillen","outcomes":[{"text":"Es ist köstlich. Es ist still. Jemand flüstert: „Sie hatte einen Namen.“","effects":{"insel":{"essen":58,"frieden":-9,"happiness":-3},"vars":{"fies":1}}}]},
+    {"label":"Fragen, wem ein Halsband gehört","outcomes":[{"text":"Renate dreht sich um, geht in den Wald und schaut, ob du mitkommst. Du findest einen Trampelpfad und eine Tränke.","effects":{"insel":{"wasser":36,"happiness":4}}}]},
+    {"label":"Sie zur Bürgermeisterin wählen","outcomes":[{"text":"Sie frisst das Protokoll. Beste Amtshandlung seit Beginn der Aufzeichnungen.","effects":{"insel":{"frieden":17,"happiness":9}}}]},
+    {"label":"Auf ihr reiten","outcomes":[{"text":"Elf Meter. Dann reitet sie auf dir.","effects":{"insel":{"health":-5,"happiness":8,"frieden":6}}}]},
+    {"label":"Ihr das Schild „SOS“ umhängen","outcomes":[{"text":"Sie steht jetzt immer auf dem Gipfel. Von See sieht man eine Ziege in Not. Das rührt mehr Leute als ihr.","effects":{"insel":{"signal":24}}}]},
+    {"label":"Sie verjagen, bevor der Streit losgeht","outcomes":[{"text":"Zu spät. Aber das Dach ist halb gerettet.","effects":{"insel":{"frieden":-4,"happiness":-1}}}]},
+    {"label":"Mit ihr reden","outcomes":[{"text":"Du erzählst Renate alles. Sie hört zu, kaut und rülpst an der richtigen Stelle.","effects":{"insel":{"happiness":13}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_handy",
+   "title": "Ein Prozent Akku",
+   "text": "{name} hatte die ganze Zeit ein zweites Handy. „Für Notfälle.“ Ein Prozent, ein Balken, und nur du weißt es.",
+   "emoji": "📱",
+   "conditions": {"insel":{"zug":{"min":4}}},
+   "weight": 6,
+   "subject": {"insel":true},
+   "choices": [
+    {"label":"Den Notruf wählen","outcomes":[{"text":"„Wo sind Sie?“ – „Auf einer Insel.“ – „Welcher?“ – „Einer warmen.“ Dann ist es schwarz. Aber die Leitung stand 34 Sekunden, und das reicht zum Orten.","effects":{"insel":{"ende":"schiff","happiness":10}}},{"chance":5,"text":"„Alle Leitungen sind derzeit belegt.“ Die Musik ist schön. Dann ist der Akku leer.","effects":{"insel":{"happiness":-5,"frieden":-3}}}]},
+    {"label":"Den Standort verschicken","outcomes":[{"text":"„Zugestellt“, steht da, ganz kurz. An deinen Pizzadienst. Der liefert.","effects":{"insel":{"ende":"schiff","happiness":12}}},{"chance":4,"text":"„Wird gesendet …“ Der Kreis dreht sich. Der Kreis hört auf.","effects":{"insel":{"happiness":-3,"signal":10}}}]},
+    {"label":"Die Taschenlampe an, auf den Gipfel","outcomes":[{"text":"Dreißig Sekunden Licht. Irgendwo da draußen schreibt jemand „komisches Blinken“ in ein Logbuch.","effects":{"insel":{"signal":28}}}]},
+    {"label":"Den anderen sagen, was {name} versteckt hat","outcomes":[{"text":"Es wird sehr laut. Während des Streits geht der Akku leer.","effects":{"insel":{"frieden":-16},"bond":-26}}]},
+    {"label":"Ein Selfie","outcomes":[{"text":"Es ist das beste Foto deines Lebens. Dünn, braun, wilder Blick. Es ist jetzt für immer in einem toten Handy.","effects":{"insel":{"happiness":10}}}]},
+    {"label":"Es {name} zurückgeben und schweigen","outcomes":[{"text":"{name} hört sich die letzte Sprachnachricht von zu Hause an. Dann geht das Licht aus. „Danke“, sagt {sie}.","effects":{"insel":{"happiness":-1},"bond":28,"vars":{"herz":2}}}]},
+    {"label":"Die Einzelteile fürs Funkgerät","outcomes":[{"text":"Kleine Schrauben, große Hoffnung. {name} schaut weg.","effects":{"insel":{"funk":1},"bond":-8}}]},
+    {"label":"Kurz schauen, ob jemand geschrieben hat","outcomes":[{"text":"47 neue Nachrichten, alle aus der Gruppe „Grillen Samstag“. Du kommst nicht.","effects":{"insel":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_krebsrennen",
+   "title": "Das große Krebsrennen",
+   "text": "Langeweile hat eine neue Sportart erfunden. Acht Krebse, eine Ziellinie, und als Einsatz das Abendessen. Dein Krebs schaut in die falsche Richtung.",
+   "emoji": "🦀",
+   "conditions": {"insel":{"zug":{"min":4}}},
+   "weight": 6,
+   "choices": [
+    {"label":"Alles auf deinen","outcomes":[{"text":"Krebse laufen seitwärts. Deiner ist der Einzige, der richtig steht. Du isst heute für sechs.","effects":{"insel":{"essen":26,"happiness":10}}},{"text":"Er schläft ein. Mitten im Rennen. Du verstehst ihn.","effects":{"insel":{"essen":-10,"happiness":4,"frieden":6}}}]},
+    {"label":"Anfeuern, nicht wetten","outcomes":[{"text":"Du kommentierst wie im Radio. Am Ende jubeln alle für Krebs Nummer vier, einen Außenseiter mit nur sieben Beinen.","effects":{"insel":{"frieden":16,"happiness":9}}}]},
+    {"label":"Krebs Nummer vier bestechen","outcomes":[{"text":"Mit einem Stück Mango. Er nimmt es und verliert absichtlich. Profi.","effects":{"insel":{"essen":9,"happiness":6},"vars":{"fies":1}}}]},
+    {"label":"Alle Teilnehmer essen","outcomes":[{"text":"Das Rennen wird abgesagt. Mit Zitronengras.","effects":{"insel":{"essen":30,"frieden":-3}}}]},
+    {"label":"Selbst mitlaufen, seitwärts","outcomes":[{"text":"Platz sieben. Der Krebs auf Platz acht will Revanche.","effects":{"insel":{"fitness":2,"happiness":9,"frieden":9}}}]},
+    {"label":"Eine Liga gründen","outcomes":[{"text":"Mit Tabelle, Transfers und Trainerentlassung. Ihr redet über nichts anderes mehr. Es ist wundervoll.","effects":{"insel":{"frieden":21,"happiness":7,"wasser":-6}}}]},
+    {"label":"Tierschutz anmelden","outcomes":[{"text":"Du lässt alle frei. Ein Krebs bleibt und folgt dir ab jetzt überallhin. Er heißt Anwalt.","effects":{"insel":{"happiness":8,"frieden":-3},"vars":{"herz":1}}}]},
+    {"label":"Am Ziel ein Fischernetz spannen","outcomes":[{"text":"Alle acht, plus zwei Fische, plus {€0} Startgeld. Der Sport ist tot, das Essen lebt noch ein bisschen.","effects":{"insel":{"essen":34,"frieden":-5}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_tagebuch",
+   "title": "Seite 12 handelt von dir",
+   "text": "Unter einem Stein liegt ein Heft. {name} schreibt also Tagebuch. Es ist bei Seite 12 aufgeschlagen, und da steht dein Name. Unterstrichen.",
+   "emoji": "📔",
+   "conditions": {"insel":{"zug":{"min":4}}},
+   "weight": 6,
+   "subject": {"insel":true},
+   "choices": [
+    {"label":"Lesen","outcomes":[{"text":"„Ohne diese Person hätte ich am dritten Tag aufgegeben.“ Du klappst es zu und musst kurz ans Wasser.","effects":{"insel":{"happiness":12},"bond":16}},{"text":"„Kaut mit offenem Mund. Sieht beim Schlafen aus wie ein Wels.“ Mehrere Seiten. Mit Zeichnungen.","effects":{"insel":{"happiness":-5},"bond":-10}}]},
+    {"label":"Zuklappen und zurücklegen","outcomes":[{"text":"Am Abend fragt {name}, ob du gelesen hast. „Nein.“ – „Ich hätte gelesen.“","effects":{"insel":{"frieden":4},"bond":18,"vars":{"herz":1}}}]},
+    {"label":"Einen Kommentar an den Rand schreiben","outcomes":[{"text":"„Stimmt nicht!“ Am nächsten Tag steht darunter: „Doch.“ Ihr schreibt euch so noch wochenlang.","effects":{"insel":{"happiness":7},"bond":15}}]},
+    {"label":"Beim Feuer daraus vorlesen","outcomes":[{"text":"Alle lachen. Bis Seite 14. Auf Seite 14 geht es um alle.","effects":{"insel":{"frieden":-15,"happiness":3},"bond":-30,"vars":{"fies":2}}}]},
+    {"label":"Eine eigene Seite hineinkleben","outcomes":[{"text":"Auf der bist du groß, klug und kochst hervorragend. {name} lässt sie drin.","effects":{"insel":{"happiness":6},"bond":8}}]},
+    {"label":"Damit Feuer machen, versehentlich","outcomes":[{"text":"{name} sagt nichts. Dann fängt {sie} mit Seite 1 noch einmal an. Du bekommst ein eigenes Kapitel.","effects":{"insel":{"frieden":-5},"bond":-24}}]},
+    {"label":"Fragen, ob du mitschreiben darfst","outcomes":[{"text":"Es wird das Logbuch der ganzen Gruppe. Der Eintrag für Dienstag lautet: „Dienstag?“","effects":{"insel":{"frieden":14,"alle":4},"bond":10}}]},
+    {"label":"Nur die Zeichnungen anschauen","outcomes":[{"text":"Du bist als Wels gemalt, aber als sehr würdevoller.","effects":{"insel":{"happiness":5},"bond":4}}]}
+   ]
+  },
+  {
+   "id": "insel_v_putsch",
+   "title": "Man möchte mit dir reden",
+   "text": "Alle sitzen schon, als du kommst. Dein Stein, der höchste, ist besetzt. Von {name}. „Wir haben abgestimmt“, sagt {sie}.",
+   "emoji": "🗡️",
+   "conditions": {"insel":{"zug":{"min":7},"chef":"ich","leute":{"min":2}}},
+   "weight": 14,
+   "subject": {"insel":"feind"},
+   "choices": [
+    {"label":"Freundlich abtreten","outcomes":[{"text":"Du überreichst {ihr} den Stock. Nach zwei Tagen fragt {name}, wie du das ausgehalten hast.","effects":{"insel":{"chef":"person","frieden":15,"happiness":5},"bond":18}}]},
+    {"label":"Eine Rede halten","outcomes":[{"chance":2,"text":"Du redest von Holz, Wasser und Würde. Bei „Würde“ rückt {name} vom Stein.","effects":{"insel":{"frieden":13,"alle":6},"stats":{"smarts":1}}},{"text":"Bei Minute neun schläft der Erste. Bei Minute zwölf bist du abgesetzt.","effects":{"insel":{"chef":"person","frieden":4}}}]},
+    {"label":"Den Stein wegtragen","outcomes":[{"text":"Ohne Stein keine Macht. Du trägst ihn drei Kilometer. Alle warten ab, bis du fertig bist, und sind beeindruckt.","effects":{"insel":{"fitness":3,"health":-3,"happiness":6,"frieden":3}}}]},
+    {"label":"Neuwahlen ausrufen","outcomes":[{"text":"Ergebnis: drei für dich, zwei für Renate, eine ungültig. Es gibt gar keine Renate.","effects":{"insel":{"frieden":10,"happiness":4}}}]},
+    {"label":"{name} zum Vize machen","outcomes":[{"text":"Das wollte {sie} von Anfang an. Ab morgen macht {sie} die ganze Arbeit und du die Ansagen.","effects":{"insel":{"frieden":14},"bond":14}}]},
+    {"label":"Alle Vorräte als Geisel nehmen","outcomes":[{"text":"Du sitzt drei Tage auf einer Palme mit 14 Kokosnüssen. Du bleibst im Amt. Es ist ein einsames Amt.","effects":{"insel":{"frieden":-20,"alle":-14,"health":-3},"vars":{"fies":2}}}]},
+    {"label":"Den Posten abschaffen","outcomes":[{"text":"Ab heute entscheidet, wer zuerst aufsteht. Seitdem schlafen alle bis mittags.","effects":{"insel":{"chef":"keiner","frieden":12,"essen":-6}}}]},
+    {"label":"Fragen, was sie besser machen würden","outcomes":[{"text":"Stille. Dann eine Liste. Sie ist gut. Du nimmst die Liste und behältst den Stein.","effects":{"insel":{"frieden":16,"alle":5,"lager":1}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_regent",
+   "title": "Regel 31",
+   "text": "{anfuehrer} führt die Gruppe jetzt seit Wochen. Regel 1 war „Wir teilen alles“. Regel 31, frisch in den Sand geritzt, lautet: „Gelacht wird ab 18 Uhr.“",
+   "emoji": "📜",
+   "conditions": {"insel":{"zug":{"min":6},"chef":"person"}},
+   "weight": 10,
+   "choices": [
+    {"label":"Um 17:58 Uhr sehr laut lachen","outcomes":[{"text":"Alle halten den Atem an. Dann lacht noch jemand. Um 17:59 Uhr ist Regel 31 Geschichte.","effects":{"insel":{"frieden":14,"happiness":10}}}]},
+    {"label":"Regel 32 vorschlagen: keine Regeln","outcomes":[{"text":"Sie wird angenommen und sofort als Regelverstoß geahndet.","effects":{"insel":{"happiness":8,"frieden":5}}}]},
+    {"label":"Die Flut abwarten","outcomes":[{"text":"Um Mitternacht verschwinden Regel 1 bis 31. Niemand kann sich an sie erinnern. Niemand möchte.","effects":{"insel":{"frieden":12}}}]},
+    {"label":"Selbst übernehmen","outcomes":[{"chance":2,"text":"Du sagst „Danke, ich mache weiter“. Es gibt Applaus. Er ist etwas zu lang für {anfuehrer}.","effects":{"insel":{"chef":"ich","frieden":9}}},{"text":"{anfuehrer} zeigt auf Regel 14: „Putsch nur mit Anmeldung.“","effects":{"insel":{"frieden":-6,"happiness":3}}}]},
+    {"label":"Dich genau daran halten","outcomes":[{"text":"Du wirst Mitarbeiter des Monats. Der Preis ist eine Muschel. Du bist stolz, und das macht dir Angst.","effects":{"insel":{"frieden":7,"essen":8,"happiness":-2}}}]},
+    {"label":"{anfuehrer} fragen, wann {anfuehrer} zuletzt frei hatte","outcomes":[{"text":"Es folgt ein langes Schweigen und dann ein sehr langer Mittagsschlaf. Danach gibt es nur noch Regel 1.","effects":{"insel":{"frieden":20,"alle":4},"vars":{"herz":1}}}]},
+    {"label":"Einen Untergrund gründen","outcomes":[{"text":"Ihr trefft euch nachts und lacht leise. Es ist das Schönste am ganzen Tag.","effects":{"insel":{"alle":7,"happiness":8,"frieden":-4}}}]},
+    {"label":"Die Regeln vertonen","outcomes":[{"text":"Als Schlager funktionieren sie alle. Besonders Regel 9, „Nasse Socken nach hinten“.","effects":{"insel":{"frieden":13,"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_drueben_klau",
+   "title": "Euer Holz riecht jetzt drüben",
+   "text": "In der Nacht hat das andere Lager euer Holz geholt. Zurück blieb ein Zettel: „Danke! Gruß, {name}.“ Mit Smiley.",
+   "emoji": "🪵",
+   "conditions": {"insel":{"drueben":{"min":1}}},
+   "weight": 22,
+   "subject": {"insel":"drueben"},
+   "choices": [
+    {"label":"Hingehen und mitgrillen","outcomes":[{"text":"Es ist euer Holz, also ist es auch euer Fisch. Die Logik überzeugt sogar {name}.","effects":{"insel":{"essen":14,"frieden":10,"feuer":1},"bond":14}}]},
+    {"label":"Zurückklauen, plus einen Topf","outcomes":[{"text":"In der nächsten Nacht holen sie den Topf. Ihr holt den Deckel. Es wird ein Hobby.","effects":{"insel":{"happiness":9,"frieden":5},"bond":-6}}]},
+    {"label":"Friedensverhandlungen auf halber Strecke","outcomes":[{"chance":2,"text":"Zwei Delegationen, ein Handtuch, ein Vertrag. Am Ende tragen alle das Holz gemeinsam zu einem Feuer.","effects":{"insel":{"feuer":1,"frieden":18,"alle":6}}},{"text":"Man einigt sich darauf, sich nicht zu einigen. Aber höflich.","effects":{"insel":{"frieden":4},"bond":6}}]},
+    {"label":"Einen Smiley zurückschicken. Mit Pfeil","outcomes":[{"text":"Er steckt eine Handbreit neben {name}. Danach ist lange kein Holz mehr verschwunden.","effects":{"insel":{"happiness":4,"frieden":-6},"bond":-22,"vars":{"fies":1}}}]},
+    {"label":"Ihnen noch mehr Holz bringen","outcomes":[{"text":"Sie wissen nicht, was sie damit machen sollen. Mit dem Holz schon. Mit der Geste nicht.","effects":{"insel":{"frieden":8,"feuer":1},"bond":26,"vars":{"herz":2}}}]},
+    {"label":"Das Holz mit Pfeffer einreiben","outcomes":[{"text":"Am Abend weint das andere Lager geschlossen. Rauch, sagen sie.","effects":{"insel":{"happiness":10},"bond":-12}}]},
+    {"label":"Eine Mauer bauen","outcomes":[{"text":"Aus Sand. Sie hält bis zur Flut und ein sehr schlechtes Gefühl.","effects":{"insel":{"frieden":-3,"fitness":2,"happiness":-2}}}]},
+    {"label":"Ab jetzt Miete verlangen","outcomes":[{"text":"Sie zahlen. In Muscheln. Es sind deine Muscheln.","effects":{"insel":{"essen":5,"happiness":6},"bond":-4}}]}
+   ]
+  },
+  {
+   "id": "insel_v_drueben_fest",
+   "title": "Drüben wird gelacht",
+   "text": "Vom anderen Feuer weht Musik herüber. Und Bratfischgeruch. Und Gelächter. Bei euch pfeift nur jemand durch die Nase.",
+   "emoji": "🎶",
+   "conditions": {"insel":{"drueben":{"min":1}}},
+   "weight": 16,
+   "subject": {"insel":"drueben"},
+   "choices": [
+    {"label":"Einfach hingehen und dazusetzen","outcomes":[{"text":"Kurz ist es still. Dann rückt {name} ein Stück. Mehr Entschuldigung kommt nicht, mehr braucht es nicht.","effects":{"insel":{"feuer":1,"frieden":20,"alle":6},"bond":12}}]},
+    {"label":"Lauter feiern","outcomes":[{"text":"Ihr trommelt auf allem. Drüben trommeln sie zurück. Um drei Uhr spielt ihr dasselbe Lied.","effects":{"insel":{"happiness":10,"frieden":13,"essen":-5}}}]},
+    {"label":"Neidisch schweigen","outcomes":[{"text":"Das könnt ihr gut. Das ist quasi euer Lied.","effects":{"insel":{"frieden":-7,"alle":3,"happiness":-3}}}]},
+    {"label":"Als Gespenst verkleidet anschleichen","outcomes":[{"text":"Es funktioniert so gut, dass du allein mit dem ganzen Fisch dasitzt.","effects":{"insel":{"essen":26,"happiness":8},"bond":-9}}]},
+    {"label":"Zum Tausch einladen: Wasser gegen Fisch","outcomes":[{"text":"Ihr trefft euch in der Mitte und handelt wie zwei sehr dünne Großmächte.","effects":{"insel":{"essen":20,"wasser":-8,"frieden":7},"bond":10}}]},
+    {"label":"{name} über den Strand zurufen, dass du sie alle vermisst","outcomes":[{"text":"Pause. Dann, sehr leise: „Wir euch auch.“ Dann, lauter: „Bringt Holz mit!“","effects":{"insel":{"feuer":1,"frieden":24,"happiness":6},"bond":18,"vars":{"herz":1}}}]},
+    {"label":"Ihr Lied in Moll summen","outcomes":[{"text":"Nach zehn Minuten weinen beide Lager. Du hast Macht.","effects":{"insel":{"happiness":5,"frieden":6}}}]},
+    {"label":"Schlafen gehen, mit Muscheln in den Ohren","outcomes":[{"text":"Jetzt hörst du das Meer. Tolle Idee.","effects":{"insel":{"health":4,"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_schnaps",
+   "title": "Zwölf Flaschen, ein Abend",
+   "text": "Jemand hat die Flaschen gefunden. Jetzt steht eine leere in der Mitte und dreht sich. Sie zeigt auf dich. „Wahrheit oder Pflicht“, sagt {name} und grinst schon.",
+   "emoji": "🍾",
+   "conditions": {"minAge":18,"adult":true,"insel":{"hat":"schnaps","zug":{"min":2}}},
+   "weight": 18,
+   "subject": {"insel":true,"minAge":18},
+   "choices": [
+    {"label":"Wahrheit: der peinlichste Moment","outcomes":[{"text":"Du erzählst die Geschichte mit dem Betriebsfest und dem Kopierer. Danach vertrauen dir alle. Aus Mitleid.","effects":{"insel":{"frieden":16,"alle":8,"weg":"schnaps"}}}]},
+    {"label":"Pflicht: {name} küssen","outcomes":[{"chance":2,"text":"Es sollten drei Sekunden sein. Bei elf hustet jemand.","effects":{"insel":{"happiness":11,"frieden":6,"weg":"schnaps"},"bond":18}},{"text":"Ihr stoßt mit den Köpfen zusammen. Es ist das Romantischste seit Wochen.","effects":{"insel":{"health":-2,"happiness":6,"frieden":10,"weg":"schnaps"},"bond":7}}]},
+    {"label":"Pflicht: nackt um die Insel","outcomes":[{"text":"Nach vierzig Minuten kommst du von der anderen Seite zurück. Mit Blätterrock, einer Mango und einer Geschichte.","effects":{"insel":{"fitness":3,"happiness":9,"frieden":11,"essen":4,"weg":"schnaps"}}}]},
+    {"label":"Den Schnaps wegschließen","outcomes":[{"text":"„Für Wunden“, sagst du. In der Nacht haben plötzlich alle Wunden.","effects":{"insel":{"health":4,"frieden":-5}}}]},
+    {"label":"Wahrheit: wen du nachts allein lassen würdest","outcomes":[{"text":"Es wird so still, dass man die Ameisen hört. Das war kein guter Moment für Wahrheit.","effects":{"insel":{"frieden":-18,"alle":-9,"weg":"schnaps"}}}]},
+    {"label":"Alles ins Feuer: Stichflamme","outcomes":[{"text":"Man sieht es bis zum Horizont. Deine Augenbrauen sieht man nicht mehr.","effects":{"insel":{"signal":26,"happiness":6,"health":-3,"weg":"schnaps"}}}]},
+    {"label":"Trinken, bis die Insel zwei Inseln ist","outcomes":[{"text":"Auf der zweiten Insel gibt es eine Pizzeria. Der Kater dauert drei Tage.","effects":{"insel":{"happiness":10,"health":-6,"wasser":-12,"frieden":8,"weg":"schnaps"}}}]},
+    {"label":"Die Flasche unauffällig weiterdrehen","outcomes":[{"text":"Sie zeigt jetzt auf {name}. {Sie} wählt Pflicht. Du hattest einen Vorschlag vorbereitet.","effects":{"insel":{"happiness":8,"frieden":9,"weg":"schnaps"},"bond":12}}]}
+   ]
+  },
+  {
+   "id": "insel_v_karaoke",
+   "title": "Die Maschine lebt",
+   "text": "Die Karaokemaschine geht an. Mitten in der Nacht. Von allein. Auf dem Display steht: „Bist du bereit?“",
+   "emoji": "🎤",
+   "conditions": {"insel":{"hat":"karaoke","zug":{"min":2}}},
+   "weight": 18,
+   "choices": [
+    {"label":"Bereit. Powerballade","outcomes":[{"text":"Beim Tonartwechsel fällt eine Kokosnuss. Es war genau der richtige Moment.","effects":{"insel":{"happiness":12,"frieden":12,"essen":3}}}]},
+    {"label":"Alle wecken: Duettpflicht","outcomes":[{"text":"Um vier Uhr morgens singen zwei Leute, die seit Tagen nicht reden, über ewige Liebe. Danach reden sie.","effects":{"insel":{"frieden":23,"alle":6,"happiness":6}}}]},
+    {"label":"Lautsprecher aufs Meer richten","outcomes":[{"text":"Ein ganzer Walzug hält an. Sie bleiben zwei Lieder und wünschen sich nichts.","effects":{"insel":{"signal":16,"happiness":10}}}]},
+    {"label":"Den Akku fürs Funkgerät ausbauen","outcomes":[{"text":"Auf dem Display steht noch kurz: „Schade.“","effects":{"insel":{"funk":1,"weg":"karaoke","happiness":-2}}}]},
+    {"label":"„Nein“ sagen","outcomes":[{"text":"„Doch“, zeigt das Display. Ihr singt bis zum Morgengrauen.","effects":{"insel":{"happiness":8,"frieden":8,"health":-2}}}]},
+    {"label":"Die Punktewertung ernst nehmen","outcomes":[{"text":"62 von 100. Du redest zwei Tage mit niemandem. Der Pfad der Kunst ist steinig.","effects":{"insel":{"happiness":-4,"frieden":-3},"stats":{"smarts":1}}}]},
+    {"label":"Vergraben. Das ist nicht normal","outcomes":[{"text":"Man hört sie noch, ganz leise, von unten. Immer der Refrain.","effects":{"insel":{"weg":"karaoke","frieden":5,"happiness":-3}}}]},
+    {"label":"Ein Lied über die Insel erfinden","outcomes":[{"text":"Es hat nur eine Zeile und elf Strophen. Alle können es bis an ihr Lebensende.","effects":{"insel":{"frieden":17,"happiness":9,"alle":4}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_ukulele",
+   "title": "Drei Saiten, ein Lied",
+   "text": "{name} hat die Ukulele entdeckt. {Sie} kann einen Akkord. Seit gestern Mittag.",
+   "emoji": "🪕",
+   "conditions": {"insel":{"hat":"ukulele","zug":{"min":2}}},
+   "weight": 18,
+   "subject": {"insel":true},
+   "choices": [
+    {"label":"{name} einen zweiten Akkord beibringen","outcomes":[{"text":"Es dauert neun Stunden. Dann ist es Musik. Ihr habt beide feuchte Augen.","effects":{"insel":{"frieden":16,"happiness":6},"bond":18}}]},
+    {"label":"Die Saiten als Angelschnur retten","outcomes":[{"text":"Drei Schnüre, drei Fische, endlich Ruhe. {name} spielt jetzt Luftukulele. Mit demselben Akkord.","effects":{"insel":{"essen":30,"weg":"ukulele"},"bond":-8}}]},
+    {"label":"Dazu tanzen","outcomes":[{"text":"Am Ende tanzen alle, auf einen Akkord, im Kreis. So muss Techno entstanden sein.","effects":{"insel":{"frieden":19,"happiness":10,"fitness":1}}}]},
+    {"label":"Ins Feuer damit","outcomes":[{"text":"Es macht ein letztes Mal „pling“. Niemand schaut {name} in die Augen.","effects":{"insel":{"weg":"ukulele","frieden":-6,"signal":4},"bond":-24,"vars":{"fies":1}}}]},
+    {"label":"Um ein Ständchen am Gipfel bitten","outcomes":[{"text":"Weit weg, mit Aussicht, zwei Stunden täglich. Genial. Und {name} hält dabei Ausschau.","effects":{"insel":{"signal":17,"frieden":10},"bond":8}}]},
+    {"label":"Kritik üben, konstruktiv","outcomes":[{"text":"„Mehr Pausen.“ – „Zwischen den Tönen?“ – „Zwischen den Tagen.“","effects":{"insel":{"happiness":7},"bond":-6}}]},
+    {"label":"Den Text dazu schreiben","outcomes":[{"text":"Es heißt „Sand in allem“ und trifft einen Nerv.","effects":{"insel":{"frieden":14,"happiness":7,"alle":3}}}]},
+    {"label":"Mitsummen, bis du es liebst","outcomes":[{"text":"Tag drei: Es ist dein Lieblingslied. Tag vier: Es ist dein einziges Lied.","effects":{"insel":{"happiness":5,"frieden":6}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_camper",
+   "title": "Hausordnung, Paragraf 1",
+   "text": "{name} hat den Strand vermessen. Es gibt jetzt Parzellen, eine Mittagsruhe und eine Schranke aus Bambus. Du stehst mit einem Fuß auf Parzelle 3. Das ist nicht deine.",
+   "emoji": "⛺",
+   "conditions": {"insel":{"zug":{"min":2}}},
+   "weight": 8,
+   "subject": {"insel":"camper"},
+   "choices": [
+    {"label":"Den Fuß wegnehmen und salutieren","outcomes":[{"text":"{name} notiert „vorbildlich“ und stellt dir einen Windschutz auf. Er hält. Alles von {name} hält.","effects":{"insel":{"lager":1,"frieden":4},"bond":12}}]},
+    {"label":"Beide Füße auf Parzelle 3","outcomes":[{"text":"Es kommt ein Brief. Handgeschrieben, zugestellt nach acht Metern. Mit Rückschein.","effects":{"insel":{"happiness":7,"frieden":-6},"bond":-9}}]},
+    {"label":"Nach Dauerstellplatz fragen","outcomes":[{"text":"{name} schluckt. „Das hat mich noch nie jemand gefragt.“ Du bekommst Meerblick und einen Gartenzwerg aus Lehm.","effects":{"insel":{"happiness":6,"frieden":6},"bond":20}}]},
+    {"label":"In der Mittagsruhe Holz hacken","outcomes":[{"text":"{name} steht mit verschränkten Armen vor dir. Hinter {ihr} steht die Schranke. Sie geht runter.","effects":{"insel":{"signal":12,"frieden":-8},"bond":-13}}]},
+    {"label":"Ein Sommerfest beantragen","outcomes":[{"text":"Genehmigt, bis 22 Uhr. Es gibt Nudelsalat ohne Nudeln und ohne Salat. Es ist trotzdem perfekt.","effects":{"insel":{"frieden":19,"happiness":8,"essen":-5},"bond":8}}]},
+    {"label":"Die Schranke als Floßmast vorschlagen","outcomes":[{"text":"{name} streichelt den Bambus zum Abschied. „Sie war eine gute Schranke.“","effects":{"insel":{"floss":16},"bond":4}}]},
+    {"label":"Die Parzellen an Krabben vermieten","outcomes":[{"text":"Sie halten sich an alles. Ausgerechnet.","effects":{"insel":{"happiness":9,"essen":6}}}]},
+    {"label":"Fragen, wie es {ihr} wirklich geht","outcomes":[{"text":"„Wenn ich aufhöre zu messen, muss ich nachdenken.“ Ihr messt zusammen weiter.","effects":{"insel":{"frieden":8},"bond":24,"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_influencer",
+   "title": "Noch einmal, aber gerettet",
+   "text": "{name} hat einen Plan: Wenn das Schiff kommt, sollen erst alle weinen, dann rennen, dann winken. „Ich zähle runter. Und du bitte ohne Hemd.“",
+   "emoji": "🤳",
+   "conditions": {"insel":{"zug":{"min":2}}},
+   "weight": 8,
+   "subject": {"insel":"influencer"},
+   "choices": [
+    {"label":"Ohne Hemd proben","outcomes":[{"text":"Beim vierten Durchlauf stimmt das Licht. Und ihr könnt jetzt wirklich gut winken.","effects":{"insel":{"signal":18,"happiness":6,"frieden":5},"bond":10}}]},
+    {"label":"„Dein Handy ist leer.“","outcomes":[{"text":"{name} hält es trotzdem hoch. „Das weiß ich.“ Dann sehr leise: „Sag es nicht vor den anderen.“","effects":{"insel":{"happiness":-1},"bond":14,"vars":{"herz":1}}}]},
+    {"label":"Regie übernehmen","outcomes":[{"text":"Du brüllst „Cut!“ und fühlst dich zum ersten Mal seit Wochen gebraucht.","effects":{"insel":{"happiness":9,"frieden":7},"bond":-4}}]},
+    {"label":"Selbst in die Kamera weinen","outcomes":[{"text":"Es fängt gespielt an. Es bleibt nicht gespielt. {name} filmt nicht mehr, {sie} hält deine Hand.","effects":{"insel":{"happiness":5,"frieden":6},"bond":19}}]},
+    {"label":"Fragen, was die Kooperation bringt","outcomes":[{"text":"{name} bietet einen Rabattcode. „INSEL10“. Zehn Prozent auf Sand.","effects":{"insel":{"happiness":7}}}]},
+    {"label":"{name} auf den Gipfel schicken: besseres Licht","outcomes":[{"text":"{Sie} steht dort oben, mit Pailletten, bei jedem Sonnenaufgang. Es gibt keinen auffälligeren Menschen auf diesem Ozean.","effects":{"insel":{"signal":26},"bond":5}}]},
+    {"label":"Die Rettung boykottieren","outcomes":[{"text":"„Ich bleibe sitzen, wenn das Schiff kommt.“ – „Oh, das ist STARK“, flüstert {name}.","effects":{"insel":{"happiness":6},"bond":3}}]},
+    {"label":"Einen Kochkanal vorschlagen","outcomes":[{"text":"„Heute: Alge, drei Arten.“ Null Zuschauer, aber zum ersten Mal kocht {name} für alle.","effects":{"insel":{"essen":17,"frieden":9},"bond":8}}]}
+   ]
+  },
+  {
+   "id": "insel_v_zahnarzt",
+   "title": "Der Backenzahn",
+   "text": "Er pocht seit drei Tagen. {name} schaut hinein, seufzt fachlich und legt Werkzeug bereit: eine Zange, einen Stein, eine Muschel. „Womit fangen wir an?“",
+   "emoji": "🦷",
+   "conditions": {"insel":{"zug":{"min":3}}},
+   "weight": 8,
+   "subject": {"insel":"zahnarzt"},
+   "choices": [
+    {"label":"Mit der Zange","outcomes":[{"text":"Ein Ruck, ein Schrei, ein Vogelschwarm. {name} überreicht dir den Zahn in einer Muschel. „Sehr tapfer.“ Du bekommst einen Aufkleber aus Baumharz.","effects":{"insel":{"health":8,"happiness":-3},"bond":12}}]},
+    {"label":"Mit Betäubung, bitte","outcomes":[{"text":"{name} erzählt dir von den Abrechnungsziffern der Krankenkassen. Nach vier Minuten schläfst du.","effects":{"insel":{"health":9,"happiness":4},"bond":8}}]},
+    {"label":"Gar nicht. Es ist nur ein Zahn","outcomes":[{"text":"In der Nacht hast du Fieber und unterhältst dich mit dem Zahn. Er hat gute Argumente.","effects":{"insel":{"health":-12,"happiness":2}}}]},
+    {"label":"Faden, Tür, zack","outcomes":[{"text":"Es gibt keine Tür. Ihr nehmt eine Kokosnuss und eine Klippe. Zack.","effects":{"insel":{"health":5,"happiness":5,"frieden":6},"bond":6}}]},
+    {"label":"Zuerst nach dem Preis fragen","outcomes":[{"text":"„Hier? Umsonst.“ Pause. „Das habe ich noch nie gesagt.“ {name} muss sich setzen.","effects":{"insel":{"health":7,"happiness":3},"bond":16}}]},
+    {"label":"{name} fragen, wovor {sie} sich fürchtet","outcomes":[{"text":"„Zahnärzte“, sagt {name}. Ihr lacht so sehr, dass der Zahn von selbst rausfällt.","effects":{"insel":{"health":7,"happiness":8},"bond":18}}]},
+    {"label":"Eine Goldkrone, wenn schon","outcomes":[{"text":"{name} biegt sie aus einem Ohrring. Sie blitzt bei jedem Lächeln bis zum Horizont.","effects":{"insel":{"health":4,"signal":12,"happiness":6},"stats":{"looks":1}}}]},
+    {"label":"Vorsorge für alle, Reihe bilden","outcomes":[{"text":"Fünf offene Münder in der Abendsonne. So viel Vertrauen war auf diesem Strand noch nie.","effects":{"insel":{"frieden":14,"health":5,"alle":5},"bond":8}}]}
+   ]
+  },
+  {
+   "id": "insel_v_pilot",
+   "title": "Was wirklich passiert ist",
+   "text": "{name} hat drei Nächte nicht geschlafen. Heute kommt es heraus: „Es war keine Möwe.“ Pause. „Ich wollte nur kurz lüften.“",
+   "emoji": "👩‍✈️",
+   "conditions": {"insel":{"zug":{"min":4}}},
+   "weight": 8,
+   "subject": {"insel":"pilot"},
+   "choices": [
+    {"label":"„Kann jedem passieren.“","outcomes":[{"text":"„Nein“, sagt {name}, „kann es nicht.“ Aber {sie} schläft danach zwölf Stunden.","effects":{"insel":{"frieden":3},"bond":26,"vars":{"herz":2}}}]},
+    {"label":"Es den anderen sagen","outcomes":[{"text":"Die Gruppe berät. Urteil: {name} darf nie wieder ein Fenster aufmachen. Es gibt keine Fenster.","effects":{"insel":{"frieden":-9},"bond":-18}}]},
+    {"label":"Schweigegeld verlangen: das Funkgerät","outcomes":[{"text":"{name} zeigt dir, welche drei Kabel wichtig sind. Dann eins, das {sie} versteckt hatte.","effects":{"insel":{"funk":1},"bond":-9,"vars":{"fies":1}}}]},
+    {"label":"Lachen, bis dir der Bauch wehtut","outcomes":[{"text":"{name} schaut erst entsetzt. Dann lacht {sie} mit. Dann weint ihr. Dann wieder lachen.","effects":{"insel":{"happiness":10,"frieden":7},"bond":15}}]},
+    {"label":"Eine Ausrede erfinden, die besser ist","outcomes":[{"text":"Ihr einigt euch auf einen Meteoriten. {name} übt den Satz bis zum Abend.","effects":{"insel":{"happiness":6},"bond":14}}]},
+    {"label":"Wütend weggehen","outcomes":[{"text":"Du läufst einmal um die Insel. Als du zurückkommst, steht da Essen. {name} steht daneben und sagt nichts.","effects":{"insel":{"fitness":1,"essen":13,"happiness":-2},"bond":3}}]},
+    {"label":"„Und WIE lüftet man ein Flugzeug?“","outcomes":[{"text":"{name} macht es vor. Es dauert zwei Sekunden. Es erklärt alles.","effects":{"insel":{"happiness":8,"frieden":4},"stats":{"smarts":1}}}]},
+    {"label":"{name} die Ansagen machen lassen","outcomes":[{"text":"„Meine Damen und Herren, in Kürze servieren wir Fisch.“ Man merkt, wie sehr {sie} das vermisst.","effects":{"insel":{"frieden":13,"happiness":5},"bond":13}}]}
+   ]
+  },
+  {
+   "id": "insel_v_pfarrer",
+   "title": "Predigt mit Einsatz",
+   "text": "{name} mischt nachts Karten aus getrockneten Blättern. „Nur zur Meditation.“ Vor {ihr} liegt ein Berg Kokosnüsse. Es sind die von allen anderen.",
+   "emoji": "🃏",
+   "conditions": {"insel":{"zug":{"min":3}}},
+   "weight": 8,
+   "subject": {"insel":"pfarrer"},
+   "choices": [
+    {"label":"Einsteigen","outcomes":[{"text":"Du gewinnst mit drei Palmen. {name} schaut nach oben und sagt: „Wir hatten eine Abmachung.“","effects":{"insel":{"essen":24,"happiness":8},"bond":4}},{"text":"Du verlierst Abendessen, Frühstück und einen Schuh. Dafür bekommst du den Segen.","effects":{"insel":{"essen":-10,"happiness":5},"bond":10}}]},
+    {"label":"Beichten. Umgekehrt","outcomes":[{"text":"{name} redet bis zum Sonnenaufgang. Du gibst {ihr} drei Vaterunser und Küchendienst auf.","effects":{"insel":{"frieden":10},"bond":24}}]},
+    {"label":"Um eine Predigt gegen Streit bitten","outcomes":[{"text":"Thema: „Wer ohne Sand in der Hose ist, werfe den ersten Stein.“ Es wirft keiner.","effects":{"insel":{"frieden":23,"happiness":4}}}]},
+    {"label":"Dich taufen lassen","outcomes":[{"text":"Im Meer, mit Welle. Du gehst als du rein und kommst als du raus, nur nasser. Alle klatschen.","effects":{"insel":{"happiness":9,"frieden":9},"bond":10}}]},
+    {"label":"Die Kokosnüsse zurückverteilen","outcomes":[{"text":"{name} segnet jede einzeln. Zwei fehlen. {name} schaut in die Ferne.","effects":{"insel":{"frieden":14,"essen":6},"bond":-5}}]},
+    {"label":"Fragen, wer da oben gerade zuständig ist","outcomes":[{"text":"„Wechselschicht“, sagt {name}. „Bei uns ist es meistens die Vertretung.“","effects":{"insel":{"happiness":9},"bond":7}}]},
+    {"label":"Beim Schummeln erwischen","outcomes":[{"text":"Im Ärmel stecken vier Blätter. „Ein Zeichen“, sagt {name}. „Vier Zeichen“, sagst du.","effects":{"insel":{"essen":14,"happiness":7},"bond":-3}}]},
+    {"label":"Gemeinsam für ein Schiff beten","outcomes":[{"text":"Am nächsten Morgen liegt eines da. Aus Holz, zwanzig Zentimeter, Kinderspielzeug. „Ich hätte genauer sein sollen“, sagt {name}.","effects":{"insel":{"happiness":8,"frieden":8,"signal":6},"bond":9}}]}
+   ]
+  },
+  {
+   "id": "insel_v_hase",
+   "title": "Heute wäre die Hochzeit",
+   "text": "{name} sitzt im Hasenkostüm am Wasser und richtet die Ohren. „Jetzt würde der Kuchen kommen.“ Ein Ohr fällt wieder um.",
+   "emoji": "🐰",
+   "conditions": {"insel":{"zug":{"min":2}}},
+   "weight": 8,
+   "subject": {"insel":"hase"},
+   "choices": [
+    {"label":"Eine Hochzeit in Abwesenheit feiern","outcomes":[{"text":"Eine Palme vertritt die andere Seite. Sie sagt nichts, aber sie schwankt gerührt. {name} trägt den Ring aus Bambus bis heute.","effects":{"insel":{"frieden":20,"happiness":9,"alle":5},"bond":22}}]},
+    {"label":"Dich danebensetzen und schweigen","outcomes":[{"text":"Nach einer Stunde lehnt sich ein Plüschohr an deine Schulter.","effects":{"insel":{"happiness":3},"bond":24,"vars":{"herz":1}}}]},
+    {"label":"Fragen, ob {name} wirklich heiraten will","outcomes":[{"chance":2,"text":"„JA“, sagt der Hase. So klar hat hier noch niemand etwas gewusst.","effects":{"insel":{"happiness":5,"frieden":5},"bond":12}},{"text":"Sehr lange Stille. Der Hase hoppelt weg, buchstäblich.","effects":{"insel":{"happiness":2},"bond":-10}}]},
+    {"label":"Endlich den Reißverschluss knacken","outcomes":[{"text":"Mit Fischöl und zu viert. {name} steigt heraus, blinzelt und sagt: „Es zieht.“","effects":{"insel":{"health":2,"happiness":6,"frieden":6},"bond":16}}]},
+    {"label":"Das Kostüm auf den Gipfel stellen","outcomes":[{"text":"Ein zwei Meter großer Hase überragt die Insel. In drei Seekarten wird er später als „Fels, seltsam“ stehen.","effects":{"insel":{"signal":25},"bond":2}}]},
+    {"label":"Die Torte nachbauen","outcomes":[{"text":"Drei Etagen aus Schlamm, oben zwei Krebse. Einer der Krebse geht vor der Trauung.","effects":{"insel":{"happiness":8,"frieden":10},"bond":13}}]},
+    {"label":"„Ostern ist vorbei.“","outcomes":[{"text":"{name} schaut dich an. Ein Hase kann sehr traurig schauen. Alle anderen schauen dich auch an.","effects":{"insel":{"frieden":-9,"alle":-4},"bond":-22,"vars":{"fies":1}}}]},
+    {"label":"Den Junggesellenabschied zu Ende feiern","outcomes":[{"text":"Offene Punkte auf der Liste: „Schnurrbart malen“ und „in Fremde verlieben“. Eins davon schafft ihr.","effects":{"insel":{"happiness":11,"frieden":12,"wasser":-6},"bond":9}}]}
+   ]
+  },
+  {
+   "id": "insel_v_vertreter",
+   "title": "Haben Sie an die Hinterbliebenen gedacht?",
+   "text": "{name} setzt sich neben dich, klappt eine unsichtbare Mappe auf und lächelt. „Statistisch gesehen fällt hier alle vier Tage eine Kokosnuss. Darf ich ehrlich sein?“",
+   "emoji": "💼",
+   "conditions": {"insel":{"zug":{"min":2}}},
+   "weight": 8,
+   "subject": {"insel":"vertreter"},
+   "choices": [
+    {"label":"Unterschreiben","outcomes":[{"text":"Zwei Fische im Monat. Am nächsten Tag trifft dich eine Kokosnuss. {name} zahlt sofort. Vier Fische.","effects":{"insel":{"health":-4,"essen":18,"happiness":6},"bond":13}}]},
+    {"label":"Das Kleingedruckte lesen","outcomes":[{"text":"Es ist sehr klein. Es ist in Ameisen geschrieben. Es bewegt sich.","effects":{"insel":{"happiness":8},"stats":{"smarts":1}}}]},
+    {"label":"Fragen, ob Abstürze versichert sind","outcomes":[{"text":"{name} klappt die Mappe zu. Dann wieder auf. „Höhere Gewalt.“ – „Es war ein Fenster.“ – „Hohe Gewalt.“","effects":{"insel":{"happiness":7,"frieden":4}}}]},
+    {"label":"{ihr} selbst etwas verkaufen","outcomes":[{"text":"Eine gebrauchte Palme, ein Vorbesitzer, Garage. {name} unterschreibt mit Tränen in den Augen.","effects":{"insel":{"essen":10,"happiness":9},"bond":12}}]},
+    {"label":"Gruppentarif aushandeln","outcomes":[{"text":"Alle gegen alles, für einen Krebs am Tag. Seitdem gehen alle entspannter unter Palmen durch.","effects":{"insel":{"frieden":16,"essen":-4,"alle":3},"bond":7}}]},
+    {"label":"„Ich habe schon was“ sagen","outcomes":[{"text":"{name} lacht trocken. „Das sagen alle.“ {Sie} schaut aufs Meer. „Ich auch. Ich habe gelogen.“","effects":{"insel":{"happiness":2},"bond":15}}]},
+    {"label":"Den Strand auf Gefahren prüfen lassen","outcomes":[{"text":"{name} geht drei Tage lang herum und klebt Blätter an alles. Danach stolpert niemand mehr.","effects":{"insel":{"health":8,"frieden":6},"bond":9}}]},
+    {"label":"Weglaufen. Es gibt nur ein Problem: Insel","outcomes":[{"text":"Nach vierzig Minuten kommst du von hinten wieder bei {name} an. „Schön, dass Sie es sich überlegt haben.“","effects":{"insel":{"fitness":2,"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_koch",
+   "title": "Frag nicht, was drin ist",
+   "text": "{name} rührt seit Mittag in einem Helm. Es riecht fantastisch. „Eintopf“, sagt {sie}. Etwas darin hebt kurz den Deckel.",
+   "emoji": "🍲",
+   "conditions": {"insel":{"zug":{"min":2}}},
+   "weight": 8,
+   "subject": {"insel":"koch"},
+   "choices": [
+    {"label":"Essen und nicht fragen","outcomes":[{"text":"Das Beste, was du je gegessen hast. Du nimmst dreimal nach. Beim dritten Mal findest du einen Knopf.","effects":{"insel":{"essen":30,"happiness":8},"bond":10}}]},
+    {"label":"Fragen","outcomes":[{"text":"{name} sagt es dir. Du nickst sehr lange. Du isst trotzdem. Man wächst an sich.","effects":{"insel":{"essen":26,"happiness":-2},"stats":{"smarts":1}}}]},
+    {"label":"Es freilassen","outcomes":[{"text":"Es krabbelt weg, dreht sich um, nickt. {name} legt den Kochlöffel hin und spricht einen Tag nicht.","effects":{"insel":{"essen":-5,"happiness":5},"bond":-16,"vars":{"herz":1}}}]},
+    {"label":"Mehr Salz verlangen","outcomes":[{"text":"{name} zeigt aufs Meer. Dann auf dich. Dann wieder aufs Meer.","effects":{"insel":{"happiness":6,"essen":14},"bond":-6}}]},
+    {"label":"Kochduell","outcomes":[{"text":"Deine „Krabbe an nichts“ gegen {name}. Die Jury schickt dich zum Abwaschen, aber mit Respekt.","effects":{"insel":{"essen":18,"frieden":13,"happiness":6},"bond":8}}]},
+    {"label":"Das Rezept aufschreiben lassen","outcomes":[{"text":"„Man nehme, was da ist. Man frage nicht.“ Es wird das ehrlichste Kochbuch der Welt.","effects":{"insel":{"essen":20,"frieden":5},"bond":12}}]},
+    {"label":"Einen Tisch decken, richtig, mit Servietten","outcomes":[{"text":"Bananenblätter, eine Kerze aus Harz, Blumen. {name} bindet sich eine Schürze aus Algen um und weint in den Topf.","effects":{"insel":{"essen":22,"frieden":17,"happiness":7},"bond":17}}]},
+    {"label":"Den Helm zurückfordern","outcomes":[{"text":"Es ist der einzige Helm. Es ist aber auch der einzige Topf. Du verlierst die Abstimmung einstimmig.","effects":{"insel":{"essen":16,"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_student",
+   "title": "Abgabe am Freitag",
+   "text": "{name} ritzt seit Tagen eine Hausarbeit in Palmblätter. Thema: „Knappheit“. Jetzt fehlen Quellen. „Kann ich dich zitieren?“",
+   "emoji": "🎓",
+   "conditions": {"insel":{"zug":{"min":3}}},
+   "weight": 8,
+   "subject": {"insel":"student"},
+   "choices": [
+    {"label":"Ein Interview geben","outcomes":[{"text":"Du sagst: „Ich habe Hunger.“ {name} schreibt vier Seiten darüber. Du kommst dir sehr klug vor.","effects":{"insel":{"happiness":7},"bond":13,"stats":{"smarts":1}}}]},
+    {"label":"Eine Verlängerung unterschreiben","outcomes":[{"text":"{name} hat so viele davon, dass ihr damit das Dach deckt.","effects":{"insel":{"lager":1,"happiness":5},"bond":8}}]},
+    {"label":"Fragen, was nach dem Studium kommt","outcomes":[{"text":"Es ist, als hättest du den Sturm gerufen. {name} geht sehr lange spazieren.","effects":{"insel":{"frieden":-4,"happiness":2},"bond":-15}}]},
+    {"label":"WG-Regeln übernehmen: Putzplan","outcomes":[{"text":"Er hängt seit drei Wochen. Niemand hat ihn je befolgt. Aber alle sind ruhiger, weil er hängt.","effects":{"insel":{"frieden":15},"bond":5}}]},
+    {"label":"{name} zeigen lassen, wie man von nichts lebt","outcomes":[{"text":"Nudeln ohne Nudeln, Kaffee aus Rinde, Pfandkrebse. Neunzehn Semester Forschung zahlen sich aus.","effects":{"insel":{"essen":27,"happiness":4},"bond":11}}]},
+    {"label":"Ein Seminar am Strand halten","outcomes":[{"text":"Thema offen, Anwesenheit freiwillig. Es kommen drei Leute und eine Schildkröte. Die Schildkröte bekommt eine Eins.","effects":{"insel":{"frieden":12,"happiness":7},"stats":{"smarts":2}}}]},
+    {"label":"Die Palmblätter als Segel nehmen","outcomes":[{"text":"34 Seiten, mit Fußnoten, winddicht genäht. „Endlich bringt mich das Studium weiter“, sagt {name}.","effects":{"insel":{"floss":17},"bond":3}}]},
+    {"label":"Selbst die Arbeit schreiben","outcomes":[{"text":"In einer Nacht, auf Kokosmilch, wie früher. Du bist immer noch gut im Letzten-Moment-Panik.","effects":{"insel":{"health":-3,"happiness":6},"bond":19}}]}
+   ]
+  },
+  {
+   "id": "insel_v_notar",
+   "title": "Vor mir erschienen heute",
+   "text": "{name} hat einen Stempel aus einer Kartoffelwurzel geschnitzt. „Ihr habt hier seit Wochen keinerlei Rechtssicherheit.“ Es klingt, als hätte {sie} schlecht geschlafen.",
+   "emoji": "🔏",
+   "conditions": {"insel":{"zug":{"min":3}}},
+   "weight": 8,
+   "subject": {"insel":"notar"},
+   "choices": [
+    {"label":"Den Streit ums Feuer beurkunden","outcomes":[{"text":"Vier Seiten Vorlesen. Nach Seite zwei haben sich alle versöhnt, nur damit es aufhört.","effects":{"insel":{"frieden":24},"bond":6}}]},
+    {"label":"Dein Testament machen","outcomes":[{"text":"Du vererbst einen Schuh, eine Muschel und das Wort „Mahlzeit“. Du fühlst dich danach merkwürdig aufgeräumt.","effects":{"insel":{"happiness":8},"bond":10}}]},
+    {"label":"Dir die Insel überschreiben lassen","outcomes":[{"text":"Es ist alles rechtens. Grundsteuer: zwei Kokosnüsse. An wen, ist unklar.","effects":{"insel":{"happiness":10,"frieden":-7},"bond":3}}]},
+    {"label":"Fragen, was der Spaß kostet","outcomes":[{"text":"„Nach Streitwert.“ Ihr rechnet euren Streitwert aus. Er ist enorm.","effects":{"insel":{"happiness":7,"frieden":3}}}]},
+    {"label":"Eine Ehe schließen. Irgendeine","outcomes":[{"text":"Es heiraten: zwei Krebse, eine Boje und eine leere Flasche. {name} weint bei jeder.","effects":{"insel":{"frieden":14,"happiness":9},"bond":13}}]},
+    {"label":"Den Stempel für Kartoffelsuppe nehmen","outcomes":[{"text":"Es schmeckt nach Tinte und Autorität.","effects":{"insel":{"essen":12},"bond":-19}}]},
+    {"label":"Ein Protokoll über die Rettungsversuche","outcomes":[{"text":"Uhrzeit, Kurs, Rauchfarbe. Nach zwei Wochen seht ihr ein Muster: Die Schiffe kommen immer dienstags.","effects":{"insel":{"signal":23},"bond":9,"stats":{"smarts":1}}}]},
+    {"label":"{name} umarmen","outcomes":[{"text":"„Das ist nicht vorgesehen“, sagt {name} und hält sehr lange fest.","effects":{"insel":{"frieden":8,"happiness":4},"bond":24,"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_schlosser",
+   "title": "Der Koffer mit den drei Schlössern",
+   "text": "Aus dem Wrack kommt ein Metallkoffer. Drei Schlösser, ein Warnaufkleber. {name} hört kurz mit dem Ohr dran. Klick, klick, klick. „Gelernt ist gelernt.“",
+   "emoji": "🗝️",
+   "conditions": {"insel":{"zug":{"min":2}}},
+   "weight": 8,
+   "subject": {"insel":"schlosser"},
+   "choices": [
+    {"label":"Aufmachen","outcomes":[{"chance":2,"text":"Drinnen: elf Fertiggerichte und eine Seekarte. Jemand hatte Angst vor Bordverpflegung.","effects":{"insel":{"essen":32,"signal":8},"bond":9}},{"text":"Drinnen: ein weiterer Koffer. Mit vier Schlössern. {name} strahlt.","effects":{"insel":{"happiness":9},"bond":11}}]},
+    {"label":"Fragen, wo man das lernt","outcomes":[{"text":"„Bei der Arbeit.“ Pause. „Nachts.“ Pause. „Bei anderen Leuten.“ Du fragst nichts mehr.","effects":{"insel":{"happiness":6},"bond":12}}]},
+    {"label":"Den Aufkleber beachten","outcomes":[{"text":"Vernünftig. In der Nacht brummt der Koffer. Am Morgen ist er weg. {name} auch, für zwei Stunden.","effects":{"insel":{"gold":1,"frieden":-5},"bond":-6}}]},
+    {"label":"Den Koffer als Schwimmkörper ans Floß","outcomes":[{"text":"{name} schraubt ihn mit elf Schrauben an. Es gab nur acht. Woher die anderen drei kommen, bleibt offen.","effects":{"insel":{"floss":24},"bond":8}}]},
+    {"label":"Eine Tür bauen lassen, nur so","outcomes":[{"text":"Eine richtige Tür mit Schloss, vor dem Lager. Alle klopfen jetzt an. Es verändert alles.","effects":{"insel":{"lager":1,"frieden":13},"bond":14}}]},
+    {"label":"Von der Bewährung wissen wollen","outcomes":[{"text":"{name} erzählt es. Es war ein Zirkus, ein Tresor und ein Tapir. Es klingt fast unschuldig.","effects":{"insel":{"frieden":9,"happiness":8},"bond":17}}]},
+    {"label":"Ihn der Gruppe melden","outcomes":[{"text":"Alle verstecken ihre Sachen. Sie haben keine Sachen.","effects":{"insel":{"frieden":-10},"bond":-20}}]},
+    {"label":"Aus den Schlössern ein Funkteil machen","outcomes":[{"text":"Messing leitet hervorragend, und {name} lötet mit einem heißen Löffel.","effects":{"insel":{"funk":1},"bond":7}}]}
+   ]
+  },
+  {
+   "id": "insel_v_erbe",
+   "title": "Eine Million für deinen Fisch",
+   "text": "{name} hat noch nie „nein“ gehört und noch nie einen Fisch gefangen. „Eine Million. Sobald wir zu Hause sind.“ Du hältst einen Fisch. Einen kleinen.",
+   "emoji": "🔩",
+   "conditions": {"insel":{"zug":{"min":3}}},
+   "weight": 8,
+   "subject": {"insel":"erbe"},
+   "choices": [
+    {"label":"Verkaufen. Schriftlich","outcomes":[{"text":"{name} unterschreibt auf einem Blatt und isst mit geschlossenen Augen. Du hast Hunger und theoretisch eine Million.","effects":{"insel":{"essen":-9,"happiness":9},"bond":9}}]},
+    {"label":"Teilen. Umsonst","outcomes":[{"text":"{name} dreht den halben Fisch hin und her. „Und was willst du dafür?“ – „Nichts.“ {Sie} versteht das Konzept nicht, aber es arbeitet in {ihr}.","effects":{"insel":{"frieden":6},"bond":26,"vars":{"herz":1}}}]},
+    {"label":"{ihr} beibringen, wie man angelt","outcomes":[{"text":"Am vierten Tag schreit {name} so laut, dass alle angerannt kommen. Es ist eine Sardine. Sie wird gerahmt.","effects":{"insel":{"essen":20,"happiness":7},"bond":21}}]},
+    {"label":"Zwei Millionen","outcomes":[{"text":"„Einverstanden.“ Verdammt. Zu billig.","effects":{"insel":{"happiness":6,"essen":-9},"bond":4}}]},
+    {"label":"Den Fisch vor {name} langsam aufessen","outcomes":[{"text":"Es ist das erste Mal, dass Geld dich angesehen hat wie ein hungriger Hund.","effects":{"insel":{"essen":6,"happiness":6,"frieden":-6},"bond":-20,"vars":{"fies":1}}}]},
+    {"label":"Dich adoptieren lassen","outcomes":[{"text":"{name} denkt ernsthaft darüber nach. Dann über die Erbschaftssteuer. Dann sehr lange über gar nichts.","effects":{"insel":{"happiness":9},"bond":10}}]},
+    {"label":"Nach dem Schraubenimperium fragen","outcomes":[{"text":"„Ich habe noch nie eine reingedreht.“ Du gibst {ihr} eine vom Wrack. Das Floß hat danach vierzig, alle schief, alle von {name}.","effects":{"insel":{"floss":15},"bond":18}}]},
+    {"label":"Gegen einen Gefallen: abwaschen","outcomes":[{"text":"{name} hält eine Muschel unters Wasser und staunt. „Und das macht ihr JEDEN Tag?“","effects":{"insel":{"frieden":12,"happiness":5,"essen":-4},"bond":11}}]}
+   ]
+  },
+  {
+   "id": "insel_v_partner",
+   "title": "Ihr zwei und kein WLAN",
+   "text": "{name} liegt neben dir im Sand. Seit dem Absturz habt ihr mehr geredet als in den letzten zwei Jahren. „Sag mal“, sagt {sie}, „hätten wir uns hier auch ineinander verliebt?“",
+   "emoji": "🌅",
+   "conditions": {"insel":{"zug":{"min":3}}},
+   "weight": 14,
+   "subject": {"insel":"partner","minAge":18},
+   "choices": [
+    {"label":"„Sofort.“","outcomes":[{"text":"Es stimmt sogar. Der Sonnenuntergang ist unverschämt gut.","effects":{"insel":{"happiness":14},"bond":20}}]},
+    {"label":"„Du hattest eine Alge im Gesicht.“","outcomes":[{"text":"{name} lacht. „Du auch.“ Ihr küsst euch und schmeckt beide danach.","effects":{"insel":{"happiness":12},"bond":16}}]},
+    {"label":"Mit {ihr} in die Bucht verschwinden","outcomes":[{"text":"Als ihr wiederkommt, habt ihr überall Sand und keine Erklärung. Niemand fragt. Alle wissen.","effects":{"insel":{"happiness":15,"frieden":-2},"bond":17}}]},
+    {"label":"Ehrlich sein: „Ich weiß es nicht.“","outcomes":[{"text":"Lange Pause. „Ich auch nicht“, sagt {name}. Ihr bleibt trotzdem liegen. Näher als vorher.","effects":{"insel":{"happiness":3},"bond":9}}]},
+    {"label":"Noch einmal von vorn anfangen: „Hi, ist hier frei?“","outcomes":[{"text":"„Kommt drauf an“, sagt {name}. Es dauert drei Tage, bis du die Nummer bekommst. Ein Telefon gibt es nicht.","effects":{"insel":{"happiness":13},"bond":23}}]},
+    {"label":"Alte Streitpunkte klären, alphabetisch","outcomes":[{"text":"Ihr kommt bis „F“ wie „Fernbedienung“. Es gibt hier keine Fernbedienung. Es wird trotzdem laut.","effects":{"insel":{"frieden":-9,"happiness":-4},"bond":-12}}]},
+    {"label":"{ihr} eine Hütte mit Meerblick versprechen","outcomes":[{"text":"Du baust sie. Sie ist schief, hat drei Wände und eine Fußmatte. Es ist euer erstes richtiges Haus.","effects":{"insel":{"lager":1,"happiness":8},"bond":18}}]},
+    {"label":"Schlafend stellen","outcomes":[{"text":"{name} weiß genau, wie du klingst, wenn du schläfst.","effects":{"insel":{"happiness":-3},"bond":-11}}]}
+   ]
+  },
+  {
+   "id": "insel_v_ex",
+   "title": "Von allen Inseln der Welt",
+   "text": "{name}. Hier. Mit dir. Siebentausend Inseln im Ozean, und {sie} sitzt auf deiner und isst deine Mango. „Du schnarchst immer noch“, sagt {sie}.",
+   "emoji": "💔",
+   "conditions": {"insel":{"zug":{"min":1}}},
+   "weight": 16,
+   "subject": {"insel":"ex","minAge":18},
+   "choices": [
+    {"label":"Endlich reden","outcomes":[{"text":"Ihr redet die ganze Nacht. Es ging nie um die Spülmaschine. Es ging genau um die Spülmaschine.","effects":{"insel":{"frieden":12,"happiness":6},"bond":24}}]},
+    {"label":"Eine Linie durch den Strand ziehen","outcomes":[{"text":"Links du, rechts {name}. Die Mango wächst genau auf der Grenze.","effects":{"insel":{"frieden":-6,"happiness":2},"bond":-9}}]},
+    {"label":"Alle Geschichten von früher erzählen, allen","outcomes":[{"text":"{name} erzählt daraufhin deine. {Sie} hat die besseren.","effects":{"insel":{"frieden":10,"happiness":-3,"alle":4},"bond":-5}}]},
+    {"label":"Fragen, ob {sie} dich absichtlich findet","outcomes":[{"text":"„Klar. Ich habe extra ein Flugzeug abstürzen lassen.“ Ihr müsst beide lachen. Das hattet ihr vergessen.","effects":{"insel":{"happiness":9},"bond":18}}]},
+    {"label":"Das Schnarchen heute extra laut","outcomes":[{"text":"Es ist kleinlich. Es ist wunderbar.","effects":{"insel":{"happiness":10,"frieden":-4},"bond":-8}}]},
+    {"label":"{ihr} die Mango lassen","outcomes":[{"text":"Am nächsten Tag liegt eine halbe auf deinem Platz. Mit Schale ab. So wie du es magst.","effects":{"insel":{"happiness":5,"frieden":6},"bond":21,"vars":{"herz":1}}}]},
+    {"label":"Allen erzählen, ihr wärt Geschwister","outcomes":[{"text":"Es geht drei Wochen gut. Dann nennt {name} dich beim alten Kosenamen.","effects":{"insel":{"happiness":8,"frieden":3}}}]},
+    {"label":"Sehr weit wegschwimmen","outcomes":[{"text":"Bis zum Riff. Dort sitzt du eine Stunde und denkst nach. Dann ist Flut.","effects":{"insel":{"fitness":3,"health":-3,"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_v_boss",
+   "title": "Montag, neun Uhr, Lagebesprechung",
+   "text": "Auch hier bist du nicht frei: {name} ist deine Vorgesetztenebene und hat einen Stein als Rednerpult gefunden. „Was haben wir gestern geschafft? Du zuerst.“",
+   "emoji": "📊",
+   "conditions": {"insel":{"zug":{"min":2}}},
+   "weight": 18,
+   "subject": {"insel":"chef"},
+   "choices": [
+    {"label":"Kündigen. Fristlos. Mündlich","outcomes":[{"text":"{name} nimmt es an. Am Abend fragt {sie}, ob du morgen trotzdem Holz holst. „Als Freiberufler“, sagst du.","effects":{"insel":{"happiness":14,"frieden":5},"bond":3}}]},
+    {"label":"Präsentation halten, mit Muscheln","outcomes":[{"text":"Das Muscheldiagramm zeigt steil nach oben. Eine Welle nimmt das vierte Quartal.","effects":{"insel":{"happiness":5},"bond":15,"jobPerformance":6}}]},
+    {"label":"Um eine Gehaltserhöhung bitten","outcomes":[{"text":"Du bekommst jetzt zwei Kokosnüsse statt einer. Und mehr Verantwortung. Es ist wie zu Hause.","effects":{"insel":{"essen":9,"wasser":6},"bond":6}}]},
+    {"label":"{name} das Du und eine Angel anbieten","outcomes":[{"text":"Ohne Schuhe ist {name} ein anderer Mensch. Ein ziemlich lustiger.","effects":{"insel":{"essen":14,"frieden":12,"happiness":6},"bond":22}}]},
+    {"label":"Überstunden aufschreiben: 24 pro Tag","outcomes":[{"text":"{name} rechnet nach und wird blass. „Das dürfen wir gar nicht.“ Du bekommst drei Tage frei.","effects":{"insel":{"health":5,"happiness":9},"bond":-4}}]},
+    {"label":"Den Termin verschieben, für immer","outcomes":[{"text":"„Ich stelle was ein“, sagst du. Es gibt keinen Kalender. {name} wartet noch heute auf die Einladung.","effects":{"insel":{"happiness":10,"frieden":6}}}]},
+    {"label":"Feedback geben, ehrlich","outcomes":[{"text":"Seit sieben Jahren wolltest du das sagen. Es dauert vierzig Minuten. {name} schreibt mit. In den Sand.","effects":{"insel":{"happiness":11,"frieden":3},"bond":-10,"stats":{"smarts":1}}}]},
+    {"label":"{name} fragen, was {sie} hier eigentlich kann","outcomes":[{"text":"Lange Pause. „Delegieren“, sagt {name}. Dann, leiser: „Und Knoten. Ich war Pfadfinder.“ Die Knoten sind hervorragend.","effects":{"insel":{"floss":14,"lager":1},"bond":14}}]}
+   ]
+  },
+  {
+   "id": "insel_v_alt",
+   "title": "Weißt du noch?",
+   "text": "{name} stochert im Feuer. Ihr kennt euch schon ewig, aber so lange am Stück wart ihr noch nie zusammen. „Das wollte ich dir schon immer sagen“, fängt {sie} an.",
+   "emoji": "🪵",
+   "conditions": {"insel":{"zug":{"min":2}}},
+   "weight": 13,
+   "subject": {"insel":"leben"},
+   "choices": [
+    {"label":"Zuhören","outcomes":[{"chance":2,"text":"Es ist ein Dankeschön. Es kommt neun Jahre zu spät und genau rechtzeitig.","effects":{"insel":{"happiness":10,"frieden":5},"bond":22}},{"text":"Es geht um eine Lasagne, die du 2011 nicht zurückgebracht hast. Die Form, genauer gesagt.","effects":{"insel":{"happiness":4},"bond":5}}]},
+    {"label":"„Ich zuerst.“","outcomes":[{"text":"Du sagst etwas, das du nur sagen kannst, weil hier niemand weglaufen kann.","effects":{"insel":{"happiness":7},"bond":20,"vars":{"herz":1}}}]},
+    {"label":"Vorsichtshalber weinen","outcomes":[{"text":"„Ich habe noch gar nichts gesagt!“ {name} weint jetzt auch. Es ging um Pilze.","effects":{"insel":{"happiness":5,"frieden":6},"bond":12}}]},
+    {"label":"Fragen, ob es bis zur Rettung warten kann","outcomes":[{"text":"„Es hat 15 Jahre gewartet“, sagt {name}. Dann wartet es eben noch.","effects":{"insel":{"happiness":-2},"bond":-10}}]},
+    {"label":"Gemeinsam das alte Lied singen","outcomes":[{"text":"Ihr könnt nur den Refrain. Den könnt ihr aber sechzehn Mal.","effects":{"insel":{"frieden":14,"happiness":8},"bond":13}}]},
+    {"label":"Einen Pakt schließen: Wer zuerst stirbt, ist doof","outcomes":[{"text":"Handschlag, mit Spucke. Ihr haltet euch beide daran. Aus Trotz.","effects":{"insel":{"health":6,"happiness":7},"bond":15}}]},
+    {"label":"Dem Rest erzählen, wie {name} früher war","outcomes":[{"text":"Es gab eine Phase mit Umhang. {name} verlässt das Feuer. Mit Schwung, als wäre der Umhang noch da.","effects":{"insel":{"frieden":9,"happiness":7},"bond":-13}}]},
+    {"label":"Beichten, dass du schuld an der Reise bist","outcomes":[{"text":"„Ich weiß. Ich habe die Tickets gesehen. Fensterplatz für dich.“ {name} grinst. „Tolles Fenster.“","effects":{"insel":{"happiness":5},"bond":11}}]}
+   ]
+  },
+  {
+   "id": "insel_v_quelle",
+   "title": "Baden bei Mondschein",
+   "text": "Du wolltest nur kurz den Sand loswerden. In der Quelle sitzt schon {name}, bis zu den Schultern im Wasser. „Umdrehen“, sagt {sie}. „Oder reinkommen.“",
+   "emoji": "🌙",
+   "conditions": {"minAge":18,"adult":true,"insel":{"ort":"quelle","zug":{"min":4}}},
+   "weight": 13,
+   "subject": {"insel":"flirt","minAge":18},
+   "choices": [
+    {"label":"Reinkommen","outcomes":[{"text":"Es ist eine sehr kleine Quelle. Das wussten vorher beide.","effects":{"insel":{"happiness":14},"bond":24}}]},
+    {"label":"Umdrehen und weiterreden","outcomes":[{"text":"Zwei Stunden mit dem Rücken zueinander. Es ist das intimste Gespräch deines Lebens.","effects":{"insel":{"happiness":8},"bond":20}}]},
+    {"label":"Mit Anlauf reinspringen","outcomes":[{"text":"Es ist auch eine sehr flache Quelle.","effects":{"insel":{"health":-6,"happiness":7},"bond":10}}]},
+    {"label":"Rückwärts gehen, höflich, gegen eine Palme","outcomes":[{"text":"{name} lacht so laut, dass im Lager Licht angeht. Es gibt kein Licht. Es war das Feuer.","effects":{"insel":{"health":-2,"happiness":6},"bond":12}}]},
+    {"label":"Fragen, ob noch Seife da ist","outcomes":[{"text":"Es gibt keine Seife. Seit Wochen. {name} rückt trotzdem ein Stück. „Such doch mal.“","effects":{"insel":{"happiness":12},"bond":19}}]},
+    {"label":"Von zu Hause erzählen, sehr laut","outcomes":[{"text":"Du redest von Steuern, bis die Stimmung ertrunken ist. Treue ist auch eine Leistung.","effects":{"insel":{"happiness":-2,"frieden":4},"bond":2}}]},
+    {"label":"Die Kleidung von {name} mitnehmen","outcomes":[{"text":"Zwanzig Minuten später steht {name} im Lager, in drei Farnen und sehr viel Würde. Das vergisst {sie} nicht.","effects":{"insel":{"happiness":8,"frieden":5},"bond":-14}}]},
+    {"label":"Bis zum Morgen bleiben","outcomes":[{"text":"Ihr seid beide völlig verschrumpelt und grinst. Am Feuer fragt jemand, ob ihr gut geschlafen habt. „Nein“, sagt ihr gleichzeitig.","effects":{"insel":{"happiness":16,"health":-2},"bond":26}}]}
+   ]
+  },
+  {
+   "id": "insel_v_schlafsack",
+   "title": "Es gibt nur einen Schlafsack",
+   "text": "Der Regen kommt waagerecht, das Dach tropft, und trocken ist genau ein Schlafsack. {name} hält den Reißverschluss offen. „Rein praktisch gedacht.“",
+   "emoji": "🛌",
+   "conditions": {"minAge":18,"adult":true,"insel":{"zug":{"min":5}}},
+   "weight": 11,
+   "subject": {"insel":"flirt","minAge":18,"minBond":45},
+   "choices": [
+    {"label":"Rein praktisch gedacht: ja","outcomes":[{"text":"Ihr liegt sehr still und sehr nah. Irgendwann ist es nicht mehr praktisch.","effects":{"insel":{"happiness":15,"health":4},"bond":24}}]},
+    {"label":"Kopf an Fuß","outcomes":[{"text":"{name} hat kalte Füße. Du hast sie im Ohr. Es ist trotzdem warm.","effects":{"insel":{"health":5,"happiness":6},"bond":9}}]},
+    {"label":"Den Schlafsack aufschneiden: Decke für alle","outcomes":[{"text":"Sechs Leute unter einem Schlafsack. {name} schaut dich an und zuckt mit den Schultern. Vielleicht beim nächsten Regen.","effects":{"insel":{"frieden":18,"alle":7,"health":2}}}]},
+    {"label":"Sagen, du schläfst gern nass","outcomes":[{"text":"Du liegst draußen und hörst {name} im Schlafsack kichern. Du bist der größte Trottel des Pazifiks.","effects":{"insel":{"health":-7,"happiness":-2},"bond":7}}]},
+    {"label":"Zuerst Regeln vereinbaren","outcomes":[{"text":"Regel 1: keine Ellbogen. Regel 2 brecht ihr noch vor Mitternacht. Beide. Freiwillig.","effects":{"insel":{"happiness":14},"bond":21}}]},
+    {"label":"{ihr} den Schlafsack überlassen","outcomes":[{"text":"Am Morgen bist du zugedeckt. {name} sitzt daneben, nass, und sagt nichts.","effects":{"insel":{"happiness":7,"health":1},"bond":26,"vars":{"herz":1}}}]},
+    {"label":"Der Reißverschluss klemmt. Drinnen","outcomes":[{"text":"Man befreit euch gegen Mittag. Ihr hattet beide keine große Eile.","effects":{"insel":{"happiness":13,"frieden":5},"bond":20}}]},
+    {"label":"Gruselgeschichten erzählen, bis es hell wird","outcomes":[{"text":"Bei der dritten Geschichte rutscht {name} näher. Bei der vierten du.","effects":{"insel":{"happiness":10},"bond":17}}]}
+   ]
+  },
+  {
+   "id": "insel_v_bleiben",
+   "title": "Und wenn wir gar nicht wollen?",
+   "text": "{name} schaut aufs Meer, aber nicht mehr wie jemand, der wartet. „Stell dir vor, heute käme ein Schiff“, sagt {sie}. „Wärst du froh? Ehrlich?“",
+   "emoji": "🌴",
+   "conditions": {"insel":{"zug":{"min":11}}},
+   "weight": 14,
+   "subject": {"insel":"freund"},
+   "choices": [
+    {"label":"„Keine Sekunde.“","outcomes":[{"text":"Ihr schweigt zufrieden. Dann baut ihr eine Veranda.","effects":{"insel":{"lager":1,"happiness":9},"bond":16}}]},
+    {"label":"„Ich will eine Dusche. Und Käse.“","outcomes":[{"text":"„Käse“, flüstert {name}. Am nächsten Tag baut {sie} doppelt so schnell am Floß.","effects":{"insel":{"floss":18,"happiness":4},"bond":8}}]},
+    {"label":"Aufzählen, wer zu Hause wartet","outcomes":[{"text":"Die Liste ist kürzer als gedacht und länger als befürchtet.","effects":{"insel":{"signal":14,"happiness":2},"bond":12}}]},
+    {"label":"Ausmachen, dass keiner allein geht","outcomes":[{"text":"Alle spucken in die Hand. Es ist eklig und das Verbindlichste, was du je unterschrieben hast.","effects":{"insel":{"frieden":20,"alle":9}}}]},
+    {"label":"Fragen, was {sie} dort verpasst","outcomes":[{"text":"„Meinen Chef, meine Steuer, meine Knie auf der Treppe.“ {name} schaut auf {ihre} Füße im Sand. „Eben.“","effects":{"insel":{"happiness":8,"frieden":7},"bond":10}}]},
+    {"label":"Lügen: „Klar wäre ich froh.“","outcomes":[{"text":"{name} nickt langsam. Ihr wisst beide Bescheid.","effects":{"insel":{"happiness":-3},"bond":4}}]},
+    {"label":"Eine Schule, ein Rathaus, eine Pizzeria planen","outcomes":[{"text":"Bis Mitternacht steht die Stadt im Sand. Ihr habt sogar einen Bahnhof. Er hat Verspätung.","effects":{"insel":{"frieden":14,"happiness":11}}}]},
+    {"label":"Zeigen, dass da wirklich ein Schiff kommt","outcomes":[{"text":"Es ist eine Wolke. Aber ihr seid beide aufgesprungen. Damit ist die Frage beantwortet.","effects":{"insel":{"signal":9,"happiness":3},"bond":7}}]}
+   ]
+  },
+  {
+   "id": "insel_v_sprache",
+   "title": "Wie heißt das noch mal?",
+   "text": "Du willst das Ding, mit dem man das andere Ding macht. Keinem fällt das Wort ein. Ihr sagt jetzt „Uff“ dazu. Zum Mond auch. Es klappt erstaunlich gut.",
+   "emoji": "🗯️",
+   "conditions": {"insel":{"zug":{"min":9}}},
+   "weight": 9,
+   "choices": [
+    {"label":"Ein Wörterbuch anlegen","outcomes":[{"text":"Es hat drei Einträge: Uff, Uff-Uff und Donnerstag.","effects":{"insel":{"frieden":14,"happiness":9}}}]},
+    {"label":"Jeden Abend laut vorlesen, was da ist","outcomes":[{"text":"Es gibt nur die Sicherheitskarte. Nach zwei Wochen kennt ihr sie auswendig und seid gerührt vom Teil mit der Rutsche.","effects":{"insel":{"frieden":12,"alle":4},"stats":{"smarts":1}}}]},
+    {"label":"Uff","outcomes":[{"text":"Uff.","effects":{"insel":{"happiness":13,"frieden":8}}}]},
+    {"label":"Selbstgespräche führen, mit verteilten Rollen","outcomes":[{"text":"Zu dritt habt ihr mehr Spaß, und einer von euch weiß immer das Wort.","effects":{"insel":{"happiness":8}}}]},
+    {"label":"Kreuzworträtsel im Sand","outcomes":[{"text":"Insel mit fünf Buchstaben. Alle starren lange.","effects":{"insel":{"frieden":13},"stats":{"smarts":2}}}]},
+    {"label":"Mit Gesten weitermachen","outcomes":[{"text":"Es gibt ein Missverständnis zwischen „Fisch“ und „Heirat“. Es klärt sich nach vier Tagen.","effects":{"insel":{"happiness":9,"essen":6}}}]},
+    {"label":"Dir Sorgen machen","outcomes":[{"text":"Du sagst alle deine Passwörter auf. Du kannst noch jedes. Auch das von 2009.","effects":{"insel":{"happiness":1,"signal":8}}}]},
+    {"label":"Dem Mond „Gute Nacht, Uff“ sagen","outcomes":[{"text":"Er sagt nichts. Aber er scheint.","effects":{"insel":{"happiness":10,"frieden":6}}}]}
+   ]
+  },
+  {
+   "id": "insel_g_hotel",
+   "title": "Hinter dem Hügel",
+   "text": "Du schiebst die letzten Blätter zur Seite. Ein Pool. Liegen. Ein Mann mit Tablett fragt: „Mit oder ohne Schirmchen?“ Das Hotel steht seit 1994 hier. Ihr wohnt zwölf Gehminuten entfernt.",
+   "emoji": "🏨",
+   "weight": 0,
+   "choices": [
+    {"label":"Mit Schirmchen","outcomes":[{"text":"Du trinkst drei. Dann fällt dir ein, dass fünf Leute gerade Rinde essen.","effects":{"insel":{"wasser":14,"happiness":14,"health":4}}}]},
+    {"label":"Zurückrennen und es allen sagen","outcomes":[{"text":"Niemand glaubt dir. Dann riechen sie die Sonnencreme. Es wird sehr still und dann sehr laut.","effects":{"insel":{"frieden":18,"alle":8,"happiness":6}}}]},
+    {"label":"Es für dich behalten","outcomes":[{"text":"Du kommst jeden Tag „vom Holzholen“ zurück. Mit nassen Haaren und Minzatem.","effects":{"insel":{"essen":10,"wasser":10,"frieden":-10,"happiness":9},"vars":{"fies":1}}}]},
+    {"label":"Handtuch nehmen, Liege reservieren","outcomes":[{"text":"Reflex. Du liegst da eine Stunde, bis dir einfällt, dass du verschollen bist.","effects":{"insel":{"health":7,"happiness":9}}}]},
+    {"label":"Fragen, ob sie Leute suchen","outcomes":[{"text":"Abwasch, 6 bis 14 Uhr. Du nimmst dir Bedenkzeit. Und einen Käseteller.","effects":{"insel":{"essen":22,"happiness":4}}}]},
+    {"label":"Lachen, bis der Mann den Arzt holt","outcomes":[{"text":"Der Hotelarzt misst deinen Puls und verschreibt dir Pommes.","effects":{"insel":{"health":12,"essen":8,"happiness":10}}}]},
+    {"label":"Eine schlechte Bewertung hinterlassen","outcomes":[{"text":"„Zu nah am Lager. Ein Stern.“ Der Direktor liest es und schickt euch einen Obstkorb.","effects":{"insel":{"essen":20,"happiness":8}}}]},
+    {"label":"Umdrehen. Das ist wieder eine Dönerbude","outcomes":[{"text":"Auf dem Rückweg hast du ein Schirmchen im Haar. Hm.","effects":{"insel":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_g_bunker",
+   "title": "Eine Tür im Berg",
+   "text": "Unter dem Moos: Stahl. Ein Rad, halb verrostet. Ein Schild: „Eintritt verboten. Ausgenommen im Weltuntergang.“ Von innen summt etwas.",
+   "emoji": "🚪",
+   "weight": 0,
+   "choices": [
+    {"label":"Es IST Weltuntergang. Für euch","outcomes":[{"text":"Das Licht geht an. Dreißig Betten, ein Tischkicker, tausend Dosen Bohnen. Der Tischkicker funktioniert.","effects":{"insel":{"essen":28,"happiness":8,"frieden":5}}}]},
+    {"label":"Anklopfen","outcomes":[{"text":"Ein Lautsprecher knackt: „Passwort?“ Du sagst „Passwort“. Klick.","effects":{"insel":{"happiness":9,"essen":16},"stats":{"smarts":1}}}]},
+    {"label":"Alle holen und zusammen reingehen","outcomes":[{"text":"Sechs Leute, eine Taschenlampe, die nicht geht. Hinter der dritten Tür: eine Dusche. Warm.","effects":{"insel":{"frieden":16,"alle":6,"health":5,"happiness":7}}}]},
+    {"label":"Dem Summen folgen","outcomes":[{"text":"Ein Sender, so groß wie ein Schrank, noch warm. Du findest ein Kabel, das ihr gut brauchen könnt.","effects":{"insel":{"funk":1,"happiness":4}}}]},
+    {"label":"Den roten Knopf drücken","outcomes":[{"text":"Irgendwo geht eine Klappe auf. Es ist die Mikrowelle.","effects":{"insel":{"essen":14,"happiness":10}}}]},
+    {"label":"Hier einziehen","outcomes":[{"text":"Es ist trocken, sicher und riecht nach 1961. Du schläfst wie ein Stein unter Steinen.","effects":{"insel":{"lager":1,"health":7}}}]},
+    {"label":"Die alten Akten lesen","outcomes":[{"text":"Projekt „Sonnenbrand“. 400 Seiten geschwärzt, nur das Wort „Ziege“ ist stehen geblieben.","effects":{"insel":{"happiness":7},"stats":{"smarts":3}}}]},
+    {"label":"Tür zu. Moos drüber. Nie passiert","outcomes":[{"text":"Du träumst ab jetzt von Bohnen.","effects":{"insel":{"happiness":-2,"frieden":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_g_einsiedler",
+   "title": "Er war schon da",
+   "text": "Vor einer Hütte aus Schwemmholz sitzt ein Mann mit Bart bis zum Gürtel. Er schaut euch seit Wochen zu. „Ihr seid laut“, sagt er. Dann, nach langem Überlegen: „Ist der Krieg vorbei?“",
+   "emoji": "🧔",
+   "weight": 0,
+   "choices": [
+    {"label":"„Welcher?“","outcomes":[{"text":"Er seufzt so tief, dass drei Vögel auffliegen. Dann stellt er Tee hin.","effects":{"insel":{"wasser":16,"happiness":5}}}]},
+    {"label":"Dich für den Lärm entschuldigen","outcomes":[{"text":"„Der mit der Nase“, sagt er. „Der pfeift.“ Du weißt sofort, wen er meint. Ab jetzt seid ihr Verbündete.","effects":{"insel":{"essen":12,"wasser":12,"happiness":5}}}]},
+    {"label":"Ihm erzählen, was er verpasst hat","outcomes":[{"text":"Du fängst bei den Handys an. Bei den Klingeltönen bittet er dich aufzuhören.","effects":{"insel":{"happiness":9}}}]},
+    {"label":"Fragen, wie man es so lange aushält","outcomes":[{"text":"„Man hört auf zu zählen.“ Er zeigt auf eine Felswand. 12.419 Striche. „Fast.“","effects":{"insel":{"happiness":3,"health":4},"stats":{"smarts":2}}}]},
+    {"label":"Ihn zum Essen einladen","outcomes":[{"text":"Er bringt Salz mit. Und Pfeffer. Und Basilikum. Ihr habt wochenlang wie die Tiere gegessen.","effects":{"insel":{"essen":18,"frieden":15,"alle":4}}}]},
+    {"label":"Den Bart bewundern","outcomes":[{"text":"Er ist geschmeichelt. Im Bart wohnt ein Fink. Der Fink heißt Doris.","effects":{"insel":{"happiness":10}}}]},
+    {"label":"Um Hilfe beim Bauen bitten","outcomes":[{"text":"Er baut in einem Vormittag, wofür ihr zwei Wochen gebraucht hättet. Dann schüttelt er den Kopf und geht.","effects":{"insel":{"lager":1,"floss":10}}}]},
+    {"label":"Schreien","outcomes":[{"text":"Er schreit auch. Ihr schreit euch eine Weile an. Danach ist das Eis gebrochen.","effects":{"insel":{"happiness":8,"frieden":3}}}]}
+   ]
+  },
+  {
+   "id": "insel_g_schmuggler",
+   "title": "Das ist kein Treibgut",
+   "text": "In einer Grotte stapeln sich Kisten, sauber beschriftet: „Bananen“. Du machst eine auf. Es sind keine Bananen. Es sind sehr teure Nicht-Bananen. Und auf dem Boden: frische Reifenspuren von einem Boot.",
+   "emoji": "📦",
+   "weight": 0,
+   "choices": [
+    {"label":"Die Kiste wieder zumachen","outcomes":[{"text":"Du legst sogar den Deckel richtig herum. Irgendwo knackt ein Ast und wirkt zufrieden.","effects":{"insel":{"health":2,"happiness":1}}}]},
+    {"label":"Eine einzige Nicht-Banane mitnehmen","outcomes":[{"text":"Es ist eine Uhr. Sie geht falsch, aber sie glänzt. Du weißt jetzt immer ungefähr, dass es irgendwie spät ist.","effects":{"insel":{"gold":1,"happiness":4},"vars":{"fies":1}}}]},
+    {"label":"Einen Zettel dalassen: „Bitte klingeln“","outcomes":[{"text":"Am nächsten Tag steht darunter: „Es gibt keine Klingel.“ Humor haben sie.","effects":{"insel":{"happiness":9,"signal":12}}}]},
+    {"label":"Den Schnaps sichern","outcomes":[{"text":"Zwei Kisten, echte Etiketten. Du sagst der Gruppe, es sei „Bananensaft“.","effects":{"insel":{"ding":"schnaps","frieden":6,"happiness":5}}}]},
+    {"label":"Als Zollbeamter auftreten","outcomes":[{"text":"Du inspizierst laut die Kisten, falls jemand zuhört. Es hört jemand zu. Er bietet dir aus dem Dunkeln zwölf Prozent an.","effects":{"insel":{"gold":1,"essen":10,"happiness":7}}}]},
+    {"label":"Es den anderen verschweigen","outcomes":[{"text":"„Nur eine Höhle.“ Du sagst es zu schnell.","effects":{"insel":{"frieden":-8,"happiness":2}}}]},
+    {"label":"Alle zusammenrufen, abstimmen","outcomes":[{"text":"Drei für „warten“, zwei für „wegrennen“, einer möchte die Bananen sehen.","effects":{"insel":{"frieden":11,"alle":4}}}]},
+    {"label":"Kisten als Möbel ins Lager tragen","outcomes":[{"text":"Ihr habt jetzt ein Sofa im Wert von zwei Einfamilienhäusern.","effects":{"insel":{"lager":1,"happiness":7,"fitness":1}}}]}
+   ]
+  },
+  {
+   "id": "insel_g_kulisse",
+   "title": "Der Fels ist aus Pappe",
+   "text": "Du lehnst dich an den Berg, und der Berg gibt nach. Dahinter: Kabel, Klappstühle, ein Tisch mit Obst. An der Wand hängen Fotos von euch. Unter deinem steht „Publikumsliebling?“",
+   "emoji": "🎥",
+   "weight": 0,
+   "choices": [
+    {"label":"Das Fragezeichen durchstreichen","outcomes":[{"text":"In dieser Woche fällt auffällig viel Essen vom Himmel, und zwar immer neben dir.","effects":{"insel":{"essen":24,"happiness":9}}}]},
+    {"label":"In die nächste Palme winken","outcomes":[{"text":"Die Palme zoomt.","effects":{"insel":{"happiness":12}}}]},
+    {"label":"Es sofort allen sagen","outcomes":[{"text":"Jemand flucht. Jemand kämmt sich. Jemand sagt: „Ich habe gestern GEWEINT.“","effects":{"insel":{"frieden":14,"alle":7}}}]},
+    {"label":"Ab jetzt eine Rolle spielen","outcomes":[{"text":"Du trägst eine Augenklappe und sprichst in Rätseln. Die Quote muss fantastisch sein.","effects":{"insel":{"happiness":11,"frieden":-4,"essen":8}}}]},
+    {"label":"Das Obst essen, alles","outcomes":[{"text":"Die Banane ist auch aus Pappe. Der Rest nicht.","effects":{"insel":{"essen":20,"happiness":4}}}]},
+    {"label":"Beweise sammeln für den Prozess","outcomes":[{"text":"Ein Drehplan: „Tag 40: Sturm. Tag 44: Tränen. Tag 50: Ziege.“ Du steckst ihn ein.","effects":{"insel":{"happiness":3},"stats":{"smarts":2}}}]},
+    {"label":"Den Berg weiter umkippen","outcomes":[{"text":"Er fällt in Zeitlupe. Dahinter steht noch ein Berg. Der ist echt. Aua.","effects":{"insel":{"health":-3,"happiness":8,"signal":10}}}]},
+    {"label":"So tun, als hättest du nichts gesehen","outcomes":[{"text":"Du bist ein schrecklicher Schauspieler. Sie senden es in Zeitlupe.","effects":{"insel":{"happiness":5,"frieden":4}}}]}
+   ]
+  },
+  {
+   "id": "insel_g_milliardaer",
+   "title": "Privatbesitz",
+   "text": "Ein Zaun, ein Rasen, eine Villa aus Glas. Ein Mann im Bademantel hält eine Harpune und zittert. „Sind Sie von der Presse? Oder von meiner Frau?“",
+   "emoji": "🏰",
+   "weight": 0,
+   "choices": [
+    {"label":"„Von der Insel.“","outcomes":[{"text":"„Das ist MEINE Insel.“ – „Wir haben schon einen Namen.“ Er setzt sich. „Welchen?“","effects":{"insel":{"happiness":8,"essen":8}}}]},
+    {"label":"Ihm die Harpune abnehmen und ihn umarmen","outcomes":[{"text":"Er riecht nach Zitrone und Einsamkeit. Danach gibt es Kuchen.","effects":{"insel":{"essen":18,"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Miete anbieten","outcomes":[{"text":"Er lacht zum ersten Mal seit vier Jahren. „Zwei Kokosnüsse.“ Er meint es ernst. Er ist nicht ohne Grund reich.","effects":{"insel":{"wasser":20,"happiness":7,"essen":-3}}}]},
+    {"label":"Den Rasen betreten","outcomes":[{"text":"Ein Roboter hält dir einen Vortrag über Halmlänge. In elf Sprachen.","effects":{"insel":{"happiness":7}}}]},
+    {"label":"Behaupten, du bist der neue Koch","outcomes":[{"text":"Du servierst Alge auf Blatt. Er gibt dir Trinkgeld und fragt nach der Hauptspeise.","effects":{"insel":{"gold":1,"essen":14,"happiness":6}}}]},
+    {"label":"Nach dem Hubschrauber fragen","outcomes":[{"text":"„Welcher Hubschrauber?“, sagt er. Hinter ihm steht der Hubschrauber.","effects":{"insel":{"happiness":8,"signal":8}}}]},
+    {"label":"Die ganze Gruppe zum Pool holen","outcomes":[{"text":"Vier Stunden lang ist es das beste Leben der Welt. Dann geht der Alarm an. Er heißt Günther und hat Hunde.","effects":{"insel":{"frieden":20,"alle":6,"happiness":9,"health":-2}}}]},
+    {"label":"Sagen, seine Frau lässt grüßen","outcomes":[{"text":"Er wird weiß, geht rein und kommt mit einem Picknickkorb zurück. „Sie haben mich nie gesehen.“","effects":{"insel":{"essen":30,"happiness":7},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "insel_g_nachbarn",
+   "title": "Die Leute von 2009",
+   "text": "Drei Kilometer weiter steht ein Dorf. Gerade Wege, ein Fahnenmast, ein Schwarzes Brett. Eine Frau mit Klemmbrett schaut auf die Uhr. „Absturz 2009, wir grüßen. Sie sind der Lärm aus dem Süden?“",
+   "emoji": "📋",
+   "weight": 0,
+   "choices": [
+    {"label":"Einen Termin machen","outcomes":[{"text":"Donnerstag, 10:15 Uhr. Du weißt nicht, wann Donnerstag ist. Sie wissen es. Sie haben einen Kalender.","effects":{"insel":{"happiness":5,"frieden":5}}}]},
+    {"label":"Fragen, warum sie noch hier sind","outcomes":[{"text":"„Der Beschluss über die Abreise ist seit 2011 im Ausschuss.“ Sie meint es nicht als Witz.","effects":{"insel":{"happiness":9},"stats":{"smarts":1}}}]},
+    {"label":"Ein Freundschaftsspiel vorschlagen","outcomes":[{"text":"Fußball, mit Kokosnuss. Ihr verliert 14:0. Danach gibt es Suppe für alle und einen Pokal für „Teilnahme“.","effects":{"insel":{"essen":18,"frieden":14,"health":-3,"alle":5}}}]},
+    {"label":"Nach der Toilette fragen","outcomes":[{"text":"Sie haben EINE TOILETTE. Du bleibst vierzig Minuten.","effects":{"insel":{"health":6,"happiness":13}}}]},
+    {"label":"Dich über euren Müll beschweren lassen","outcomes":[{"text":"Elf Punkte, mit Skizzen. Du gelobst Besserung und bekommst dafür Kartoffeln.","effects":{"insel":{"essen":24,"happiness":-1}}}]},
+    {"label":"Den Fahnenmast bewundern","outcomes":[{"text":"Man sieht ihn vom Meer aus. „Dafür ist er ja da“, sagt sie. „Aber es ist nie jemand gekommen. Falsche Beflaggung vielleicht.“","effects":{"insel":{"signal":18}}}]},
+    {"label":"Vorschlagen, dass ihr zusammenzieht","outcomes":[{"text":"Es gibt eine Wohnungsbesichtigung. Mit Schufa.","effects":{"insel":{"lager":1,"happiness":6}}}]},
+    {"label":"Nachts die Uhr verstellen","outcomes":[{"text":"Am nächsten Morgen bricht dort drüben alles zusammen. Um 9:04 Uhr.","effects":{"insel":{"happiness":11,"frieden":4},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "insel_g_schatz",
+   "title": "X",
+   "text": "Es ist wirklich ein X. Aus Knochen, auf dem Boden einer Höhle. Daneben sitzt ein Skelett mit Hut und hält eine Schaufel, als wollte es sagen: „Du bist dran.“",
+   "emoji": "🏴‍☠️",
+   "weight": 0,
+   "choices": [
+    {"label":"Graben","outcomes":[{"text":"Nach einem Meter: Holz. Nach zwei: Gold. Nach drei: die Erkenntnis, dass man Gold nicht essen kann.","effects":{"insel":{"gold":2,"essen":-6,"happiness":8}}}]},
+    {"label":"Dem Skelett die Hand schütteln","outcomes":[{"text":"Sie bleibt in deiner. Ihr habt jetzt ein sehr persönliches Verhältnis.","effects":{"insel":{"happiness":8,"gold":1}}}]},
+    {"label":"Den Hut nehmen","outcomes":[{"text":"Er passt. Sofort hast du Lust, jemanden zu enterbeilen.","effects":{"insel":{"happiness":10}}}]},
+    {"label":"Alle holen und gerecht teilen","outcomes":[{"text":"Jeder bekommt gleich viel. Drei Leute nennen das ungerecht.","effects":{"insel":{"gold":1,"frieden":7,"alle":6}}}]},
+    {"label":"Niemandem etwas sagen","outcomes":[{"text":"Du klimperst beim Gehen. „Muscheln“, sagst du.","effects":{"insel":{"gold":2,"frieden":-12,"alle":-4},"vars":{"fies":1}}}]},
+    {"label":"Fragen, woran er gestorben ist","outcomes":[{"text":"Neben ihm liegt ein Zettel: „Gold. Kein Wasser. Idiot.“ Du holst danach zuerst Wasser.","effects":{"insel":{"wasser":26},"stats":{"smarts":2}}}]},
+    {"label":"Den Schatz als Spiegel nutzen","outcomes":[{"text":"Eine polierte Goldplatte auf dem Gipfel. Die teuerste Lichthupe der Welt.","effects":{"insel":{"signal":26,"gold":1}}}]},
+    {"label":"Dich danebensetzen, für ein Foto","outcomes":[{"text":"Es gibt keine Kamera. Du sitzt trotzdem zwei Stunden da. Er ist ein guter Zuhörer.","effects":{"insel":{"happiness":9,"health":2}}}]}
+   ]
+  },
+  {
+   "id": "insel_heim",
+   "title": "Blitzlicht am Flughafen",
+   "text": "Vierzig Kameras, ein roter Teppich, der eigentlich für jemand anderen war, und ein Mikrofon direkt vor deinem Mund. „Wie fühlt es sich an, wieder in der Zivilisation zu sein?“",
+   "emoji": "📸",
+   "weight": 0,
+   "choices": [
+    {"label":"„Laut.“","outcomes":[{"text":"Das Wort steht am nächsten Tag auf jeder Titelseite. Ohne alles andere. Man nennt es „das Interview des Jahres“.","effects":{"image":8,"fame":4,"stats":{"happiness":5}}}]},
+    {"label":"Dich bei der Gruppe bedanken, mit Namen","outcomes":[{"text":"Du zählst alle auf. Bei der Hälfte musst du neu ansetzen. Im Fernsehen weinen sie, vor dem Fernseher auch.","effects":{"image":12,"bondAll":4,"vars":{"herz":1},"stats":{"happiness":6}}}]},
+    {"label":"In die nächste Drehtür laufen, viermal","outcomes":[{"text":"Du hattest vergessen, wie die gehen. Es wird das meistgesehene Video der Woche.","effects":{"fame":7,"followersPct":30,"stats":{"happiness":4}}}]},
+    {"label":"Die Geschichte exklusiv verkaufen","outcomes":[{"text":"Für {€6000} sagst du alles. Für weitere zweihundert sagst du es noch einmal, aber mit Hai.","effects":{"moneyLocal":6200,"image":-4,"fame":4}}]},
+    {"label":"Das Mikrofon essen","outcomes":[{"text":"Reflex. Es war pelzig. „Schmeckt nach nichts“, sagst du live.","effects":{"fame":6,"image":-2,"stats":{"happiness":7}}}]},
+    {"label":"Wortlos nach Hause fahren","outcomes":[{"text":"Du drehst den Wasserhahn auf und schaust zwanzig Minuten zu. Dann weinst du. Dann duschst du neun Stunden.","effects":{"stats":{"happiness":9,"health":5}}}]},
+    {"label":"Allen erzählen, es war Urlaub","outcomes":[{"text":"„Vier Sterne. Einer Abzug wegen des Wracks.“ Ein Reiseveranstalter ruft an. Er meint es ernst.","effects":{"moneyLocal":2500,"fame":3,"stats":{"happiness":6}}}]},
+    {"label":"Fragen, wer Weltmeister ist","outcomes":[{"text":"Man sagt es dir. Du nickst. Du bittest darum, zurückgebracht zu werden.","effects":{"image":6,"stats":{"happiness":5}}}]},
+    {"label":"Die Fluglinie live beschimpfen","outcomes":[{"text":"Du redest vier Minuten ohne Luft. Der Pressesprecher sieht auf seine Schuhe. Sie bieten dir noch auf dem Teppich Geld an.","effects":{"moneyLocal":4000,"image":3,"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "insel_n_klage",
+   "title": "Der Gutschein",
+   "text": "Ein Brief von Air Sonnenschein. „Wir bedauern die Unannehmlichkeiten.“ Beiliegend: ein Gutschein über {€50}. Einlösbar auf derselben Strecke, Fensterplatz gegen Aufpreis.",
+   "emoji": "✉️",
+   "weight": 0,
+   "choices": [
+    {"label":"Verklagen","outcomes":[{"text":"Deine Anwältin liest den Brief zweimal und reibt sich die Hände. Der Fall liegt in deiner Akte.","effects":{"legalCase":"absturz","stats":{"happiness":4}}}]},
+    {"label":"Den Gutschein einrahmen","outcomes":[{"text":"Er hängt im Flur. Besucher lachen. Du lachst mit, seit einer Weile sogar echt.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Den Gutschein einlösen","outcomes":[{"text":"Der Flug dauert vierzig Minuten. Du klatschst bei der Landung. Zum ersten Mal hat jemand jeden Grund dazu.","effects":{"stats":{"happiness":9,"health":-1}}}]},
+    {"label":"Vergleich anbieten: Freiflüge auf Lebenszeit","outcomes":[{"text":"„Wessen Lebenszeit?“, fragt die Rechtsabteilung. Ihr einigt euch auf {€5000}.","effects":{"moneyLocal":5000,"stats":{"happiness":3}}}]},
+    {"label":"Mit einem eigenen Gutschein antworten","outcomes":[{"text":"„Gültig für ein Gespräch mit mir über Ihre Wartung.“ Der Chef löst ihn ein. Er weint viel.","effects":{"moneyLocal":2500,"image":4,"stats":{"happiness":6}}}]},
+    {"label":"Den Gutschein im Internet versteigern","outcomes":[{"text":"Ein Sammler zahlt {€900}. Er sammelt Gutscheine von Dingen, die abgestürzt sind.","effects":{"moneyLocal":900,"stats":{"happiness":5}}}]},
+    {"label":"Die Sache ruhen lassen","outcomes":[{"text":"Du faltest ein Flugzeug daraus. Es fliegt besser als das Original.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Als Testpassagier bewerben","outcomes":[{"text":"Du bist überqualifiziert. Sie nehmen dich für einen Werbespot: „Ich lebe noch!“","effects":{"moneyLocal":3500,"fame":3,"image":-3}}]}
+   ]
+  },
+  {
+   "id": "insel_n_buch",
+   "title": "Ihr Leben als Taschenbuch",
+   "text": "Eine Lektorin hat ausgerechnet, dass Überlebende sich besser verkaufen als Köche. Sie will das Buch zur Insel. „Aber mit mehr Liebe. Und einem Tiger.“",
+   "emoji": "📖",
+   "weight": 0,
+   "choices": [
+    {"label":"Die Wahrheit schreiben","outcomes":[{"text":"400 Seiten, kein Tiger. Es verkauft sich langsam, aber jahrelang. Fremde schreiben dir Briefe, die du aufhebst.","effects":{"moneyLocal":9000,"image":8,"stats":{"happiness":7,"smarts":2}}}]},
+    {"label":"Mit Tiger","outcomes":[{"text":"Platz zwei der Bestsellerliste. Die anderen aus der Gruppe rufen an. „WELCHER TIGER?“","effects":{"moneyLocal":22000,"fame":6,"image":-5}}]},
+    {"label":"Ein Kochbuch daraus machen","outcomes":[{"text":"„Schuh, geschmort“ wird dreimal nachgekocht. Einmal mit Erfolg.","effects":{"moneyLocal":7000,"fame":3,"stats":{"happiness":6}}}]},
+    {"label":"Alle aus der Gruppe mitschreiben lassen","outcomes":[{"text":"Sechs Kapitel, sechs Versionen, in jeder hat jemand anderes das Feuer gemacht. Es ist das beste Buch von allen.","effects":{"moneyLocal":6000,"image":10,"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Einen Ghostwriter nehmen","outcomes":[{"text":"Er war noch nie an einem Strand. Er lässt dich in Kapitel neun sterben.","effects":{"moneyLocal":12000,"stats":{"happiness":2}}}]},
+    {"label":"Ablehnen. Das gehört euch","outcomes":[{"text":"Die Lektorin legt auf. Am Abend klingelt jemand von damals durch. „Danke“, sagt die Stimme nur.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Nur Bilder: ein Kinderbuch","outcomes":[{"text":"„Der Krebs, der Anwalt hieß.“ Tausende Kinder können ohne ihn nicht einschlafen.","effects":{"moneyLocal":11000,"image":7,"stats":{"happiness":8}}}]},
+    {"label":"Es als Podcast erzählen","outcomes":[{"text":"212 Folgen, je drei Stunden. Du bist erst bei Tag vier.","effects":{"moneyLocal":4000,"followersPct":25,"fame":4}}]}
+   ]
+  },
+  {
+   "id": "insel_n_nacht",
+   "title": "Vier Uhr, kein Meer",
+   "text": "Du wachst auf, weil es zu still ist. Kein Rauschen, kein Schnarchen, kein Feuer. Nur der Kühlschrank. Deine Hand sucht Sand.",
+   "emoji": "🌌",
+   "weight": 0,
+   "choices": [
+    {"label":"Auf dem Balkon schlafen","outcomes":[{"text":"Mit Mütze. Die Nachbarn haben sich daran gewöhnt. Eine winkt inzwischen.","effects":{"stats":{"happiness":6,"health":-1}}}]},
+    {"label":"Jemanden von damals anrufen","outcomes":[{"text":"Es klingelt nur einmal. „Auch wach?“ Ihr redet nicht viel. Ihr hört euch beim Atmen zu.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Therapie machen","outcomes":[{"text":"Beim dritten Termin fragt sie, wovor du mehr Angst hattest: davor, dort zu bleiben, oder davor, zurückzukommen. Gute Frage.","effects":{"moneyLocal":-600,"stats":{"happiness":14,"smarts":1}}}]},
+    {"label":"Den Kühlschrank ausräumen und zählen","outcomes":[{"text":"Elf Joghurts, ein Käse, Senf. Du rechnest es in Tage um. Es sind neun. Dann kannst du schlafen.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Meeresrauschen abspielen","outcomes":[{"text":"Es klingt falsch. Es fehlt jemand, der sich beschwert.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Im Wohnzimmer ein Feuer machen","outcomes":[{"text":"Die Feuerwehr ist sehr verständnisvoll. Beim zweiten Mal etwas weniger.","effects":{"moneyLocal":-1500,"stats":{"happiness":5}}}]},
+    {"label":"Einen Sandkasten kaufen","outcomes":[{"text":"Zwei mal zwei Meter, neben dem Bett. Du schläfst durch. Der Staubsauger nicht.","effects":{"moneyLocal":-150,"stats":{"happiness":10}}}]},
+    {"label":"Arbeiten, bis du umfällst","outcomes":[{"text":"Es hilft, solange du nicht aufhörst.","effects":{"jobPerformance":8,"stats":{"happiness":-5,"health":-3}}}]}
+   ]
+  },
+  {
+   "id": "insel_n_treffen",
+   "title": "Klassentreffen, nur mit Rettungsweste",
+   "text": "{name} hat alle eingeladen. Ein Grillplatz im Wald, sechs Klappstühle, einer bleibt leer. „Ohne Dach“, sagt {sie}. „Ich halte Dächer nicht mehr aus.“",
+   "emoji": "🔥",
+   "weight": 0,
+   "subject": {"role":"freund","origin":"insel"},
+   "conditions": {"subjectAlive":true},
+   "choices": [
+    {"label":"Feuer machen, ohne Feuerzeug","outcomes":[{"text":"Es dauert zwei Stunden. Niemand bietet dir ein Feuerzeug an. Alle haben eins dabei.","effects":{"bond":12,"stats":{"happiness":10}}}]},
+    {"label":"Kokosnüsse mitbringen","outcomes":[{"text":"Stille. Dann brüllt {name}: „WEG DAMIT!“ Ihr lacht, bis der Förster kommt.","effects":{"bond":10,"stats":{"happiness":9}}}]},
+    {"label":"Endlich fragen, wer den Käse gegessen hat","outcomes":[{"text":"Fünf Leute zeigen auf fünf andere. {name} zeigt auf sich. „Es war ein sehr kleiner Käse.“","effects":{"bond":14,"stats":{"happiness":7}}}]},
+    {"label":"Vorschlagen, es jedes Jahr zu machen","outcomes":[{"text":"Notiert, gestempelt, beschlossen. Ihr werdet es wirklich jedes Jahr machen. Das gibt es sonst nie.","effects":{"bond":18,"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"{name} etwas gestehen","outcomes":[{"text":"„Ich habe damals das Schiff gesehen. Und nichts gesagt.“ {name} dreht die Wurst um. „Ich auch.“","effects":{"bond":20,"stats":{"happiness":6}}}]},
+    {"label":"Früher gehen","outcomes":[{"text":"Es riecht zu sehr nach damals. {name} bringt dich zum Auto und versteht es.","effects":{"bond":3,"stats":{"happiness":-2}}}]},
+    {"label":"Den leeren Stuhl begrüßen","outcomes":[{"text":"Alle heben die Becher. Der Wind kippt den Stuhl um. „Typisch“, sagt {name}.","effects":{"bond":11,"stats":{"happiness":7}}}]},
+    {"label":"Einen Rettungshubschrauber rufen, als Witz","outcomes":[{"text":"Er kommt. {€1800}. Der Pilot bleibt auf eine Wurst.","effects":{"moneyLocal":-1800,"bond":9,"stats":{"happiness":12}}}]}
+   ]
+  },
+  {
+   "id": "insel_n_wahrheit",
+   "title": "Eine Frau stellt Fragen",
+   "text": "Sie recherchiert für einen Podcast. Sie hat mit allen gesprochen, die zurückgekommen sind. „Ihre Versionen passen zusammen“, sagt sie. „Bis auf eine Nacht.“",
+   "emoji": "🎙️",
+   "weight": 0,
+   "choices": [
+    {"label":"Alles erzählen","outcomes":[{"text":"Es dauert sechs Stunden. Danach ist es nicht leichter, aber es ist nicht mehr nur deins.","effects":{"image":-4,"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"„Welche Nacht?“","outcomes":[{"text":"Sie sagt nichts und lässt das Band laufen. Man hört dich zwölf Sekunden lang schlucken. Es wird der Trailer.","effects":{"fame":5,"image":-9,"stats":{"happiness":-5}}}]},
+    {"label":"Mit der Familie sprechen, nicht mit ihr","outcomes":[{"text":"Du fährst selbst hin. Es gibt Kaffee, sehr dünnen. Am Ende umarmt dich jemand, der allen Grund hätte, es nicht zu tun.","effects":{"stats":{"happiness":9},"vars":{"herz":2}}}]},
+    {"label":"Die Meeresströmung verantwortlich machen","outcomes":[{"text":"Du zeichnest Pfeile. Viele Pfeile. Sie nickt und schreibt nicht mit.","effects":{"image":-3,"stats":{"smarts":1}}}]},
+    {"label":"Den Anwalt anrufen","outcomes":[{"text":"Die Folge erscheint ohne deinen Namen. Alle wissen trotzdem, wer „Person B“ ist.","effects":{"moneyLocal":-1200,"stats":{"happiness":-2}}}]},
+    {"label":"Fragen, was sie getan hätte","outcomes":[{"text":"Sie stellt das Gerät aus. Sie überlegt wirklich. „Ich weiß es nicht“, sagt sie. Der Satz schafft es in die Sendung.","effects":{"image":6,"stats":{"happiness":6}}}]},
+    {"label":"Den Tiger erwähnen","outcomes":[{"text":"Sie blättert zurück. „Welcher Tiger?“ Du hast jetzt noch ein Problem.","effects":{"image":-7,"fame":3,"stats":{"happiness":3}}}]},
+    {"label":"Eine Kerze anzünden und schweigen","outcomes":[{"text":"Sie bleibt noch eine Weile sitzen. Dann packt sie ein und geht leise.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "insel_n_verlassen",
+   "title": "Dein Fenster ist erleuchtet",
+   "text": "{name} sitzt in deiner Küche. Du hast nie einen Schlüssel verteilt. „Schönes Floß war das“, sagt {sie}. „Wir haben dir nachgewinkt. Dann haben wir verstanden.“",
+   "emoji": "🔦",
+   "weight": 0,
+   "subject": {"origin":"insel"},
+   "conditions": {"subjectAlive":true},
+   "choices": [
+    {"label":"Dich entschuldigen, ohne Ausrede","outcomes":[{"text":"{name} hört bis zum Ende zu. „Acht Tage“, sagt {sie}. „Acht Tage haben wir geglaubt, du holst Hilfe.“ Dann nimmt {sie} den Kaffee.","effects":{"bond":22,"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"„Ich HABE Hilfe geholt!“","outcomes":[{"text":"„Nach drei Tagen. Vom Hotel aus.“ {name} legt die Rechnung der Minibar auf den Tisch.","effects":{"bond":-10,"stats":{"happiness":-7}}}]},
+    {"label":"Geld anbieten","outcomes":[{"text":"{name} schaut auf den Umschlag, dann auf dich. {Sie} nimmt ihn. Es macht nichts besser.","effects":{"moneyLocal":-5000,"bond":4,"stats":{"happiness":-3}}}]},
+    {"label":"Fragen, wie {sie} reingekommen ist","outcomes":[{"text":"„Man lernt auf einer Insel so einiges.“ Seitdem hast du ein neues Schloss. Und ein ungutes Gefühl.","effects":{"moneyLocal":-300,"stats":{"happiness":-4}}}]},
+    {"label":"Kochen. Für zwei","outcomes":[{"text":"Es gibt Fisch. Schlechte Wahl. Dann Nudeln. Ihr esst, bis es hell wird, und sagt fast nichts.","effects":{"bond":18,"stats":{"happiness":6}}}]},
+    {"label":"Die Tür zeigen","outcomes":[{"text":"{name} geht. Auf dem Tisch bleibt eine Kokosnuss. Du wirfst sie nie weg und weißt nicht, warum.","effects":{"bond":-20,"stats":{"happiness":-6},"vars":{"fies":1}}}]},
+    {"label":"Erzählen, wie es auf dem Floß war","outcomes":[{"text":"Vier Tage, kein Wasser, und du hast mit dem Paddel geredet. „Gut“, sagt {name}. Es klingt ehrlich.","effects":{"bond":10,"stats":{"happiness":3}}}]},
+    {"label":"Gemeinsam ein Floß bauen, diesmal für alle","outcomes":[{"text":"Ihr fahrt damit über den Baggersee. Es sinkt nach vierzig Metern. Es war trotzdem richtig.","effects":{"bond":28,"stats":{"happiness":11}}}]}
+   ]
+  },
+  {
+   "id": "insel_n_zurueck",
+   "title": "Die Insel steht im Katalog",
+   "text": "Seite 34. „Geheimtipp mit Geschichte.“ Auf dem Foto erkennst du die Palme, die Bucht und, ganz klein, dein Dach. Es steht noch.",
+   "emoji": "🏝️",
+   "weight": 0,
+   "choices": [
+    {"label":"Hinfahren","outcomes":[{"text":"Du sitzt an der alten Feuerstelle. Ein Kind fragt, ob du hier arbeitest. „Früher“, sagst du.","effects":{"moneyLocal":-2500,"stats":{"happiness":18}}}]},
+    {"label":"Den Veranstalter verklagen. Es ist DEIN Dach","outcomes":[{"text":"Man einigt sich. Es heißt jetzt „Originaldach“ und kostet Eintritt. Du bekommst zehn Prozent.","effects":{"moneyLocal":7000,"stats":{"happiness":6}}}]},
+    {"label":"Mit der ganzen Familie buchen","outcomes":[{"text":"Nach einer Stunde fragt jemand nach dem WLAN. Du zeigst aufs Meer. Du bist sehr glücklich.","effects":{"moneyLocal":-6000,"bondAll":10,"stats":{"happiness":14}}}]},
+    {"label":"Als Reiseführer anheuern","outcomes":[{"text":"Eine Saison lang zeigst du Touristen, wo du geweint hast. Trinkgeld ist gut.","effects":{"moneyLocal":5000,"stats":{"happiness":9}}}]},
+    {"label":"Die Seite herausreißen","outcomes":[{"text":"Sie klebt jetzt am Kühlschrank. Genau zwischen Stundenplan und Müllkalender.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Eine Bewertung schreiben","outcomes":[{"text":"„War 200 Tage hier. Service ausbaufähig, Lage unschlagbar.“ 4.000 Leute finden das hilfreich.","effects":{"fame":3,"stats":{"happiness":8}}}]},
+    {"label":"Umblättern","outcomes":[{"text":"Seite 35: Bergwandern. Deine Hände hören auf zu zittern.","effects":{"stats":{"happiness":2,"health":2}}}]},
+    {"label":"Nachts hinrudern, wie früher","outcomes":[{"text":"Die Küstenwache kennt dich noch. „Schon wieder?“","effects":{"moneyLocal":-400,"stats":{"happiness":13,"fitness":2}}}]}
+   ]
+  },
+  {
+   "id": "insel_n_museum",
+   "title": "Bitte nicht berühren",
+   "text": "Das Stadtmuseum zeigt „Leben am Rand“. In Vitrine 4 liegt dein Schuh. Ein Mädchen drückt die Nase ans Glas. „Hat den wirklich jemand gegessen?“",
+   "emoji": "👞",
+   "weight": 0,
+   "choices": [
+    {"label":"„Nur die Hälfte.“","outcomes":[{"text":"Sie schaut den Schuh an, dann dich. Dann bietet sie dir ihr Pausenbrot an.","effects":{"stats":{"happiness":14}}}]},
+    {"label":"Eine Führung geben, ungefragt","outcomes":[{"text":"Nach zehn Minuten stehen vierzig Leute um dich. Das Museum druckt dir ein Namensschild.","effects":{"image":5,"stats":{"happiness":12}}}]},
+    {"label":"Den Schuh anprobieren","outcomes":[{"text":"Der Alarm geht los. Er passt noch.","effects":{"moneyLocal":-250,"stats":{"happiness":15}}}]},
+    {"label":"Das Schild korrigieren","outcomes":[{"text":"Da steht „Tag 200“. Es war Tag 38. Du änderst es mit Kugelschreiber. Geschichte ist Handarbeit.","effects":{"stats":{"happiness":8,"smarts":1}}}]},
+    {"label":"Dich auf die Bank setzen und schauen","outcomes":[{"text":"Eine Stunde lang gehen Leute an deinem Leben vorbei. Die meisten bleiben kurz stehen.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Den Schuh zurückverlangen","outcomes":[{"text":"Du unterschreibst drei Formulare. Er steht jetzt neben der Haustür, links, wie immer.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Den zweiten Schuh stiften","outcomes":[{"text":"Du hattest ihn die ganze Zeit. Der Kurator muss sich setzen.","effects":{"image":6,"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Leise gehen","outcomes":[{"text":"Im Museumsladen gibt es den Schuh aus Marzipan. Du kaufst zwei.","effects":{"moneyLocal":-12,"stats":{"happiness":7}}}]}
+   ]
+  }
+ ]
+}
