@@ -63,7 +63,7 @@ const aus = <T>(n: number, salz: string, list: readonly T[]): T => list[zahl(n, 
 
 function rgb(hex: string): [number, number, number] {
   const v = parseInt(hex.slice(1), 16);
-  return [v >> 16, (v >> 8) & 255, v & 255];
+  return [v >>> 16, (v >>> 8) & 255, v & 255];
 }
 /** Mischt zwei Farben, t = Anteil der zweiten. */
 export function misch(a: string, b: string, t: number): string {

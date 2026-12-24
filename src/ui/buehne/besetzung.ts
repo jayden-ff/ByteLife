@@ -188,7 +188,7 @@ export function besetzung(state: GameState, f: Frage, k: KulisseId, subjectId?: 
       const n = variantOf(key);
       const vorher = text.slice(Math.max(0, m.index - 14), m.index).toLowerCase();
       const g = r.g ?? (/in(?:nen)?$|frau|dame|woman|lady|ess$/i.test(m[0]) || /\b(eine|die|deine|frau|dame|she|her|ms|mrs)\s$/.test(vorher) && !/polizei|feuerwehr|abteilung|klasse|organisation|streife/i.test(m[0]) ? 'f' : !EN && /\b(ein|der|dein|herr|einem|einen|dem|den)\s$/.test(vorher) ? 'm' : n % 2 ? 'f' : 'm');
-      const alter = r.gleich === 'jetzt' ? age : r.gleich ? Math.max(5, Math.min(18, age)) : zwischen(n >> 3, r.alter ?? [27, 58]);
+      const alter = r.gleich === 'jetzt' ? age : r.gleich ? Math.max(5, Math.min(18, age)) : zwischen(n >>> 3, r.alter ?? [27, 58]);
       const an = r.outfit ? { outfit: r.outfit, hut: r.hut } : anlassFuer(k, f, alter, g === 'f', false);
       andere.push({ key, look: fremderLook(key, g, alter, an.outfit, an.hut), mood: miene(r.mood ?? 38 + (n % 45)), hoehe: hoeheVon(alter) });
     }
