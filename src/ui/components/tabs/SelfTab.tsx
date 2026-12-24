@@ -7,6 +7,7 @@ import { QUICK_ACTION_EMOJI } from '../../emoji';
 import { EducationPicker } from '../EducationPicker';
 import { tr } from '../../../i18n';
 import { List } from '../List';
+import { BeautySection } from './BeautySection';
 import { CaseSection } from './CaseSection';
 import { GoalSection, TripButton } from './GoalSection';
 
@@ -160,6 +161,8 @@ export function SelfTab({ game }: { game: Game }) {
           </div>
         </section>
       )}
+
+      <BeautySection game={game} />
 
       {(stage || state.character.age >= 15) && (
         <section className="activity-section">

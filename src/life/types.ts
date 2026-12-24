@@ -247,6 +247,8 @@ export interface LifeData {
   testament?: import('./familie').Testament;
   /** Angestellte Berater: Anwalt, Steuerberater … (src/life/advisors.ts). */
   advisors?: import('./advisors').AdvisorData;
+  /** Schönheits-OPs, Maske und Pfusch (src/life/schoenheit.ts). */
+  schoenheit?: import('./schoenheit').BeautyData;
   /** Erotik-Plattform Samtly, ab 18 (src/life/samtly.ts). */
   samtly?: import('./samtly').SamtlyData;
   /** Königshaus: Reich, Ansehen, Thronfolge, Regierungszeiten (src/life/krone.ts). */

@@ -1,0 +1,391 @@
+{
+ "eingriffe": [
+  {"id":"bleaching","gruppe":"klein","emoji":"🦷","name":"Zähne bleichen","desc":"Eine Stunde Mund auf, drei Jahre Zahnpastalächeln.","preis":400,"plus":2,"maske":0,"schwer":0,"haelt":3,"gut":"Deine Zähne leuchten. Im Kino bittet man dich, den Mund zu schließen.","schief":"Ein Schneidezahn ist jetzt weißer als die anderen. Er wirkt eingebildet.","pfusch":"Das Gel war für Badfliesen. Eis essen ist jetzt eine Mutprobe.","ende":"Kaffee und Rotwein haben gewonnen: Das Bleaching ist wieder weg."},
+  {
+   "id": "botox",
+   "gruppe": "klein",
+   "emoji": "💉",
+   "name": "Botox",
+   "desc": "Die Stirn macht Urlaub. Hält zwei Jahre.",
+   "preis": 450,
+   "plus": 3,
+   "maske": 8,
+   "schwer": 0,
+   "haelt": 2,
+   "minAge": 25,
+   "gut": "Glatt wie ein Tablet. Niemand sieht mehr, ob du wütend bist. Du sagst es jetzt dazu.",
+   "schief": "Eine Augenbraue steht oben und bleibt dort. Du wirkst seitdem bei allem skeptisch.",
+   "pfusch": "Ein Lid hängt. Fremde glauben, du zwinkerst, und zwinkern zurück.",
+   "ende": "Das Botox ist raus. Deine Stirn hat wieder eine Meinung."
+  },
+  {"id":"lippen","gruppe":"klein","emoji":"💋","name":"Lippen aufspritzen","desc":"Mehr Kissen im Gesicht. Hält zwei Jahre.","preis":550,"plus":3,"maske":10,"schwer":0.02,"haelt":2,"gut":"Voll, weich, fotogen. Aus der Tasse trinken musst du neu lernen.","schief":"Die Oberlippe ist früher da als du.","pfusch":"Links Schlauchboot, rechts nicht. Du redest jetzt in Kurven.","ende":"Die Füllung in den Lippen hat sich verabschiedet. Pfeifen klappt wieder."},
+  {"id":"peeling","gruppe":"klein","emoji":"🧪","name":"Säurepeeling","desc":"Die alte Haut geht, eine neue kommt. Hoffentlich.","preis":350,"plus":2,"maske":2,"schwer":0.03,"haelt":3,"gut":"Eine Woche Schlange, danach Pfirsich.","schief":"Rot, sehr rot. Ein Kind im Bus drückt auf deine Nase und macht „Tut“.","pfusch":"Das war die falsche Flasche. Dein Kinn hat jetzt eine Landkarte.","ende":"Vom Peeling ist nichts mehr zu sehen. Deine Poren sind zurück und haben Freunde mitgebracht."},
+  {"id":"laser","gruppe":"klein","emoji":"🍞","name":"Toaster-Tattoo weglasern","desc":"Jene Nacht. Jener Toaster. Zeit für den Abschied.","preis":900,"plus":1,"maske":0,"schwer":0.02,"braucht":"peinlich_tattoo","gut":"Der Toaster ist weg. Beim Lasern roch es nach Frühstück.","schief":"Der Toaster ist weg. Die Scheibe Toast nicht.","pfusch":"Der Laser war zu stark. Statt Toaster hast du jetzt eine Narbe in Form eines größeren Toasters."},
+  {"id":"nase","gruppe":"op","emoji":"👃","name":"Nasen-OP","desc":"Kleiner, gerader oder einfach eine andere.","preis":6500,"plus":6,"maske":6,"schwer":0.08,"gut":"Der Verband kommt ab. Da sitzt eine Nase, als hätte sie dort schon immer wohnen wollen.","schief":"Schön ist sie. Aber sie pfeift beim Einatmen. In C-Dur.","pfusch":"Die Nase zeigt nach Osten, egal wohin du schaust."},
+  {"id":"ohren","gruppe":"op","emoji":"👂","name":"Ohren anlegen","desc":"Weniger Segel, mehr Profil.","preis":2800,"plus":4,"maske":2,"schwer":0.02,"gut":"Die Ohren liegen an. Bei Wind gehst du jetzt geradeaus.","schief":"Eins liegt an, eins winkt noch.","pfusch":"Sie liegen so fest an, dass Brillen abrutschen. Du trägst jetzt ein Gummiband."},
+  {"id":"haare","gruppe":"op","emoji":"💇","name":"Haartransplantation","desc":"Von hinten nach vorn. Haare ziehen um.","preis":4500,"plus":5,"maske":3,"schwer":0.05,"minAge":25,"gut":"Nach acht Monaten weht da etwas. Du stellst dich extra an offene Fenster.","schief":"Die Haare wachsen. In Reihen. Wie auf einem sehr kleinen Acker.","pfusch":"Die Hälfte ist ausgefallen, die andere wächst Richtung Nacken. Von oben sieht es aus wie ein Pfeil."},
+  {"id":"veneers","gruppe":"op","emoji":"😁","name":"Neues Gebiss","desc":"Zwanzig Keramikschalen, ein Lächeln wie eine Küchenzeile.","preis":9000,"plus":6,"maske":7,"schwer":0.04,"gut":"Dein Lächeln betritt den Raum zuerst und hält dir die Tür auf.","schief":"Zwei Nummern zu groß. Du kannst den Mund schließen, aber er will nicht.","pfusch":"Beim ersten Apfel bleibt die Hälfte im Apfel."},
+  {"id":"lider","gruppe":"op","emoji":"👁️","name":"Lidstraffung","desc":"Wach aussehen, ohne wach zu sein.","preis":3200,"plus":4,"maske":5,"schwer":0.05,"minAge":35,"gut":"Du siehst aus wie nach drei Wochen Urlaub. Dein Chef streicht dir deshalb den Urlaub.","schief":"Du siehst jetzt immer leicht überrascht aus. Auch beim Schlafen.","pfusch":"Die Augen gehen nicht mehr ganz zu. Du gewinnst jedes Anstarren und verlierst jede Nacht."},
+  {"id":"kinn","gruppe":"op","emoji":"🗿","name":"Kinn und Kiefer","desc":"Eine Kante, an der man Briefe öffnen kann.","preis":7000,"plus":6,"maske":9,"schwer":0.12,"gut":"Dein Kiefer wirft jetzt einen eigenen Schatten.","schief":"Beim Kauen klickt es. Freunde halten es für einen Kugelschreiber.","pfusch":"Das Implantat ist verrutscht. Du hast jetzt ein Kinn, aber am Hals."},
+  {"id":"fett","gruppe":"op","emoji":"🫧","name":"Fettabsaugung","desc":"Weg damit. Kommt nach acht Jahren gern zurück.","preis":5000,"plus":5,"maske":4,"schwer":0.1,"haelt":8,"gut":"Drei Liter weniger. Der Arzt zeigt dir den Eimer. Du nennst ihn Günter.","schief":"Eine Seite ist flacher. Du liegst jetzt sehr stabil, aber nur links.","pfusch":"Dellen, überall Dellen. Regen bleibt darin stehen.","ende":"Das abgesaugte Fett ist zurück. Es hat dich gefunden."},
+  {"id":"brust","gruppe":"op","emoji":"🎽","name":"Brust-OP","desc":"Größer, kleiner, straffer. Du entscheidest, nicht die Schwerkraft.","preis":6800,"plus":5,"maske":7,"schwer":0.08,"gut":"Alles sitzt, wo du es haben wolltest. Deine Hemden müssen das erst verkraften.","schief":"Links Norden, rechts Nordwesten.","pfusch":"Es ist verrutscht und hart geworden. Beim Umarmen macht es „Klonk“."},
+  {"id":"po","gruppe":"op","emoji":"🍑","name":"Po-Lifting","desc":"Mehr Polster hinten. Sechs Wochen nicht sitzen.","preis":7200,"plus":5,"maske":9,"schwer":0.16,"gut":"Rund, stolz und sechs Wochen später sogar benutzbar.","schief":"Du bist im Sitzen jetzt fünf Zentimeter größer. Einseitig.","pfusch":"Eine Seite ist gewandert. Sie wohnt jetzt am Oberschenkel."},
+  {"id":"facelift","gruppe":"op","emoji":"🎭","name":"Facelift","desc":"Zehn Jahre zurück, für etwa zwölf Jahre.","preis":11000,"plus":9,"maske":14,"schwer":0.12,"haelt":12,"minAge":40,"gut":"Du siehst aus wie dein Passfoto von früher, nur mit besserem Licht.","schief":"Alles ist straff. Beim Lächeln heben sich die Socken.","pfusch":"Sie haben zu fest gezogen. Dein Muttermal vom Hals ist jetzt ein Bart.","ende":"Das Facelift lässt nach. Die Schwerkraft hatte einfach mehr Geduld."},
+  {"id":"sixpack","gruppe":"extrem","emoji":"🧱","name":"Sixpack aus Silikon","desc":"Sechs Muskeln, null Training.","preis":7500,"plus":5,"maske":10,"schwer":0.12,"gut":"Sechs Stück, exakt ausgerichtet. Beim Treppensteigen glaubt dir trotzdem niemand.","schief":"Es sind fünf geworden.","pfusch":"Einer ist nach hinten gerutscht. Du hast jetzt einen Rückenmuskel, der quietscht."},
+  {"id":"elfen","gruppe":"extrem","emoji":"🧝","name":"Elfenohren","desc":"Spitz zulaufend. Nicht rückgängig, höchstens rund.","preis":2500,"plus":3,"maske":12,"schwer":0.06,"setzt":"elfenohren","gut":"Spitz, elegant, tausend Jahre alt. Jemand im Bus verbeugt sich.","schief":"Eher Fledermaus als Elfe. Du hörst seitdem auch Dinge.","pfusch":"Eine Spitze ist abgeknickt. Du siehst aus wie ein Hund, der etwas gehört hat."},
+  {"id":"beine","gruppe":"extrem","emoji":"🦵","name":"Beine verlängern","desc":"Sieben Zentimeter in neun Monaten. Es tut so weh, wie es klingt.","preis":55000,"plus":6,"maske":3,"schwer":0.18,"gesund":9,"gut":"Sieben Zentimeter mehr. Du kommst jetzt an das oberste Regal. Dort war nichts.","schief":"Es sind drei und vier Zentimeter geworden. Du gehst leicht bergab.","pfusch":"Ein Bein hat gestreikt. Die Schrauben melden jetzt jedes Gewitter an."},
+  {"id":"idol","gruppe":"extrem","emoji":"🌟","name":"Umbau zum Doppelgänger","desc":"Einmal alles, nach Foto eines Stars. Welcher, bestimmt der Drucker.","preis":45000,"plus":8,"maske":28,"schwer":0.15,"gesund":4,"setzt":"doppelgaenger","gut":"Im Supermarkt will jemand ein Autogramm. Du unterschreibst einfach.","schief":"Du siehst aus wie der Star, wenn man ihn durch eine Glasbausteinwand betrachtet.","pfusch":"Das Foto lag falsch herum."},
+  {
+   "id": "gesicht",
+   "gruppe": "extrem",
+   "emoji": "🥸",
+   "name": "Komplett neues Gesicht",
+   "desc": "Für Leute mit Gründen. Senkt die Fahndung stark, aber deine Familie erschrickt.",
+   "preis": 38000,
+   "plus": 4,
+   "maske": 24,
+   "schwer": 0.12,
+   "gesund": 5,
+   "nur": ["hinterhof","promi"],
+   "setzt": "neues_gesicht",
+   "gut": "Im Spiegel steht jemand, den die Polizei nicht sucht. Ihr nickt euch zu.",
+   "schief": "Neu ist es schon. Nur sieht es dem alten verdächtig ähnlich.",
+   "pfusch": "Der Arzt hatte nur ein Vorbild dabei: sein eigenes Passfoto. Nicht einmal ein gutes."
+  },
+  {"id":"korrektur","gruppe":"korrektur","emoji":"🩹","name":"Korrektur-OP","desc":"Den Pfusch beheben lassen. Diesmal bitte richtig.","preis":5000,"plus":0,"maske":0,"schwer":0.04,"gut":"Endlich repariert. Du bleibst vor jedem Schaufenster stehen und sagst: „Ah.“","schief":"Besser, aber nicht gut. Der Arzt nennt es „Charakter“.","pfusch":"Jetzt ist es auf der anderen Seite."}
+ ],
+ "kliniken": [
+  {
+   "id": "hinterhof",
+   "stufe": 1,
+   "emoji": "🚪",
+   "name": "Hinterhof",
+   "desc": "Billig, sofort, bar. Keine Fragen, auch keine Antworten.",
+   "faktor": 0.3,
+   "basis": 0.5,
+   "pfusch": 0.6,
+   "ruhe": 0.6,
+   "schilder": ["„Beauty & Reifen“","„Salon Zweites Gesicht“","„Schnipp GmbH, bitte hinten klingeln“","„Kellerstudio Venus“"],
+   "aerzte": ["Dr. Vielleicht","Fast-Arzt Dieter","Frau Doktor Mandy","Onkel Skalpell"],
+   "bewertungen": [{"text":"4,9 Sterne, 3 Bewertungen, alle von derselben Adresse.","mod":-0.08},{"text":"„Gute Arbeit, aber wo ist meine Uhr?“","mod":0.05},{"text":"„Günstig. Meine Katze war auch da und ist zufrieden.“","mod":-0.05},{"text":"„Hat früher Geigen gebaut. Man merkt es.“","mod":0.12},{"text":"Keine Bewertungen. Nur ein Foto von einer Tür.","mod":-0.03}]
+  },
+  {
+   "id": "ausland",
+   "stufe": 2,
+   "emoji": "🏖️",
+   "name": "OP mit Urlaub",
+   "desc": "Flug, Hotel, Eingriff, Frühstück. Nachsorge per Sprachnachricht.",
+   "faktor": 0.55,
+   "basis": 0.7,
+   "pfusch": 0.35,
+   "ruhe": 0.7,
+   "schilder": ["„Klinik Seeblick mit Pool“","„Schnitt & Sonne“","„Hotel Neues Ich“"],
+   "aerzte": ["Dr. Sonnenschein","Professor Palma","Dr. Strandberg"],
+   "bewertungen": [{"text":"„Büfett super. Nase auch, glaube ich.“","mod":0.05},{"text":"„Der Animateur hat assistiert.“","mod":-0.08},{"text":"„Sehr sauber, sehr nett, sehr viele Verbände am Pool.“","mod":0.06},{"text":"„Man hat mich mit Zimmer 12 verwechselt.“","mod":-0.1},{"text":"„Alles gut, nur Koffer weg.“","mod":0}]
+  },
+  {
+   "id": "praxis",
+   "stufe": 3,
+   "emoji": "🏥",
+   "name": "Seriöse Praxis",
+   "desc": "Diplome an der Wand, ehrliche Beratung, normale Preise.",
+   "faktor": 1,
+   "basis": 0.85,
+   "pfusch": 0.25,
+   "ruhe": 0.6,
+   "schilder": ["„Praxis am Park“","„Zentrum für plastische Chirurgie“","„Gemeinschaftspraxis Schön & Gut“"],
+   "aerzte": ["Dr. Winterfeld","Dr. Okonjo","Dr. Lindqvist"],
+   "bewertungen": [{"text":"„Hat mir abgeraten. Bin trotzdem wieder hin.“","mod":0.06},{"text":"„Drei Stunden Wartezeit, danach tadellos.“","mod":0.04},{"text":"„Der Arzt wirkte müde, hat aber viel gelacht.“","mod":-0.07},{"text":"„Solide. Wie mein Auto, nur im Gesicht.“","mod":0.02}]
+  },
+  {
+   "id": "promi",
+   "stufe": 4,
+   "emoji": "💎",
+   "name": "Klinik der Stars",
+   "desc": "Eingang durch die Tiefgarage, Sekt im Wartezimmer, Schweigen im Vertrag.",
+   "faktor": 3,
+   "basis": 0.93,
+   "pfusch": 0.15,
+   "ruhe": 0.93,
+   "schilder": ["„Maison Visage“","„Klinik ohne Namen“","„Institut Ewig Dreißig“"],
+   "aerzte": ["Professor de Luca","Dr. van der Straff","Madame Skalpelle"],
+   "bewertungen": [{"text":"Keine Bewertung. Nur ein Anwaltsschreiben.","mod":0.02},{"text":"„Neben mir saß jemand mit Sonnenbrille und Leibwächter. Wir haben beide geschwiegen.“","mod":0.03},{"text":"„Der Chef operiert nur noch montags. Heute war Dienstag.“","mod":-0.08},{"text":"„Hat meinen Hund gleich mitgemacht.“","mod":0}]
+  }
+ ],
+ "maskeWorte": ["Ganz du","Frisch renoviert","Man ahnt etwas","Glatt wie ein Prospekt","Wachsfigur auf Freigang"],
+ "partner": {
+  "traum": ["{name} läuft an dir vorbei, kommt zurück und stellt sich noch mal vor.","{name} schaut dich an wie am ersten Tag. Damals war das Licht schlechter.","{name} fragt, ob du heute Abend schon vergeben bist. Ihr wohnt zusammen."],
+  "gut": ["{name} sagt: „Du siehst erholt aus.“ Du sagst: „Ich habe viel Wasser getrunken.“","{name} hätte dich auch vorher genommen, sagt es aber mit sehr großen Augen.","{name} merkt drei Tage lang nichts. Dann fällt eine Tasse."],
+  "schief": ["{name} sagt „interessant“. Das Wort hängt noch immer im Flur.","{name} hat sich auf die Zunge gebissen. Buchstäblich, es blutet.","{name} macht das Licht aus und nennt es romantisch."],
+  "pfusch": ["{name} hält deine Hand und schaut dabei sehr fest auf die Hand.","{name} kocht Suppe. Es ist die stille Sorte Suppe.","{name} fährt noch in der Nacht zur Klinik und tritt gegen das Schild. Du hast dich noch nie so geliebt gefühlt."]
+ },
+ "presse": {
+  "traum": ["Am nächsten Tag titelt ein Magazin: „Schlaf oder Skalpell? Wir wollen beides.“","Fotografen haben dich vor der Tiefgarage erwischt. Leider siehst du auf den Bildern fantastisch aus."],
+  "gut": ["Ein Klatschblatt legt zwei Fotos nebeneinander und zieht rote Kreise. Einer davon ist um einen Kellner.","Im Frühstücksfernsehen erklärt ein Experte dein Gesicht. Er benutzt einen Zeigestock."],
+  "schief": ["Die Presse nennt es „mutig“. Drei Zeitungen gleichzeitig.","Ein Paparazzo ruft an und fragt, ob er noch einmal kommen soll, das könne ja nicht stimmen."],
+  "pfusch": ["Dein Gesicht ist auf der Titelseite. Darunter steht „Hier bitte nicht nachmachen“.","Das Netz macht aus deinem Verband ein Tanzvideo. Zwölf Millionen Aufrufe."]
+ },
+ "scenes": [
+  {
+   "id": "klinik",
+   "kind": "klinik",
+   "title": "Beratung in der Klinik",
+   "emoji": "💉",
+   "moods": ["💀","😬","🙂","😌","🤩"],
+   "flow": [["empfang"],["wunsch"],["risiko"],["optag"]],
+   "steps": [
+    {
+     "id": "k_warum",
+     "group": "empfang",
+     "text": "{arzt} schaut dich lange an. „Und warum möchten Sie das?“",
+     "choices": [
+      {"label":"„Für mich. Nur für mich.“","score":4,"reply":"{arzt} nickt und schreibt ein einziges Wort auf. Es ist das richtige.","ctx":{"stil":-1}},
+      {"label":"„Meine Spiegel lügen, ich will Beweise.“","score":1,"reply":"„Alle Spiegel?“ „Auch der im Auto.“"},
+      {"label":"„Ich habe eine Wette verloren.“","chance":0.4,"pass":3,"fail":-2,"reply":"„Ich auch“, sagt {arzt}. „Deshalb bin ich Arzt.“","replyFail":"Der Stift fällt. Du bekommst einen zweiten Fragebogen, den mit den Psychologen drauf."},
+      {"label":"Ein Foto von dir mit 19 auf den Tisch legen","score":3,"reply":"„Den Haarschnitt auch?“ Ihr lacht beide. Du etwas kürzer."},
+      {"label":"„Jemand hat mich gefragt, ob ich müde bin. Vierzigmal.“","score":3,"reply":"„Der Klassiker“, sagt {arzt} und gähnt."},
+      {"label":"„Rache.“","when":{"wesen":["dramatisch","gerissen","wild"]},"score":3,"reply":"„Verstehe. Nehmen wir das gute Skalpell.“","ctx":{"stil":1}},
+      {"label":"Zurückfragen: „Was würden Sie denn ändern?“","chance":0.55,"pass":4,"fail":-1,"reply":"„Ehrlich? Fast nichts.“ Das ist der teuerste Satz, den man hier hören kann.","ctx":{"sicher":1},"replyFail":"{arzt} holt einen Zeigestock und eine zweite Tafel."},
+      {"label":"Weinen, dann lachen, dann nach dem WLAN fragen","score":0,"reply":"Das Passwort ist „neues_ich“. Alles klein."}
+     ]
+    },
+    {
+     "id": "k_wartezimmer",
+     "group": "empfang",
+     "text": "Im Wartezimmer sitzen vier Leute. Alle haben dieselbe Nase.",
+     "choices": [
+      {"label":"Fragen, ob sie verwandt sind","score":1,"reply":"„Seit März“, sagt der Älteste."},
+      {"label":"„Für mich bitte eine andere.“","score":4,"reply":"{arzt} seufzt und schließt eine Schublade voller Nasen.","ctx":{"sicher":1,"stil":-1}},
+      {"label":"Dich dazusetzen und auch so gucken","score":0,"reply":"Man hält dich für ein Vorher-Bild."},
+      {"label":"Alle vier fotografieren und vergleichen","check":{"stat":"smarts","min":50},"pass":4,"fail":-1,"reply":"Nummer drei ist perfekt. „So. Genau so.“","replyFail":"Der Blitz war an. Jetzt schauen dich vier gleiche Nasen vorwurfsvoll an."},
+      {"label":"Nach Mengenrabatt fragen","chance":0.5,"pass":2,"fail":-1,"reply":"„Sie wären Nummer fünf. Ab fünf wird es billiger.“","ctx":{"rabatt":2},"replyFail":"„Wir sind kein Teppichladen.“ Unter dir liegt ein Teppich mit Preisschild."},
+      {"label":"Mit allen vieren Freundschaft schließen","score":2,"reply":"Ihr habt jetzt eine Gruppe. Sie heißt „Die Nasenbande“.","stats":{"happiness":2}},
+      {"label":"Leise rückwärts wieder rausgehen, dann doch rein","score":1,"reply":"Die Tür macht dabei zweimal „Pling“. Alle wissen Bescheid."},
+      {"label":"Laut niesen und schauen, was passiert","when":{"wesen":["chaotisch","waghalsig","wild"]},"score":2,"reply":"Vier Leute halten sich gleichzeitig die Nase fest. Interessant.","ctx":{"sicher":1}}
+     ]
+    },
+    {
+     "id": "k_diplome",
+     "group": "empfang",
+     "text": "An der Wand hängen elf Diplome. Eins ist für Salsa.",
+     "choices": [
+      {"label":"Jedes einzeln lesen","check":{"stat":"smarts","min":45},"pass":5,"fail":0,"reply":"Neun sind echt. Das reicht. Du fragst nach den richtigen Dingen.","ctx":{"sicher":1},"replyFail":"Es ist alles Latein. Eins könnte eine Speisekarte sein."},
+      {"label":"Dir das Salsa-Diplom zeigen lassen","score":3,"reply":"{arzt} hat sehr ruhige Hüften und noch ruhigere Hände."},
+      {"label":"„Wie oft haben Sie das schon gemacht?“","chance":0.65,"pass":4,"fail":-2,"reply":"„Neunhundertmal. Zweimal an mir selbst.“","replyFail":"„Gleich einmal.“"},
+      {"label":"Ein eigenes Diplom danebenhängen","score":2,"reply":"Seepferdchen, 1. Klasse. Es wirkt sofort seriöser hier."},
+      {"label":"Nicken und so tun, als wäre alles normal","score":0,"reply":"Das machen hier alle. Auch {arzt}."},
+      {"label":"Heimlich die Nummer der Ärztekammer wählen","when":{"wesen":["pedantisch","schlau","gerissen"]},"score":4,"reply":"„Alles in Ordnung“, sagt die Kammer. „Bis auf den Tanzstil.“","ctx":{"sicher":2}},
+      {"label":"Fragen, ob das Skalpell auch Salsa kann","chance":0.5,"pass":2,"fail":-1,"reply":"Es wird gelacht. Dann wird kurz überlegt. Dann wird nicht mehr gelacht.","replyFail":"„Damit macht man keine Witze.“ Es ist das erste Mal, dass hier jemand ernst ist."}
+     ]
+    },
+    {
+     "id": "k_promi",
+     "group": "empfang",
+     "when": {"ctx":{"stufe":{"min":4}}},
+     "weight": 3,
+     "text": "Man reicht dir Sekt, einen Bademantel und eine Verschwiegenheitserklärung über 80 Seiten.",
+     "choices": [
+      {"label":"Alle 80 Seiten lesen","score":3,"reply":"Auf Seite 61 gehört dein altes Gesicht der Klinik. Du streichst das.","ctx":{"sicher":1}},
+      {"label":"Mit „Napoleon“ unterschreiben","score":1,"reply":"„Sehr gern, Herr Napoleon. Ihr Vorgänger liegt in Zimmer 4.“"},
+      {"label":"Nur den Bademantel nehmen und nie wieder ausziehen","score":2,"reply":"Er kostet mehr als dein erstes Auto. Er fährt sich auch besser.","stats":{"happiness":2}},
+      {"label":"Fragen, wer sonst so hier ist","chance":0.5,"pass":2,"fail":-2,"reply":"„Niemand.“ Hinter dem Vorhang winkt niemand mit einem Diamantring.","ctx":{"laut":1},"replyFail":"Zwei Männer mit Knopf im Ohr stellen sich neben dich. Sie riechen gut."},
+      {"label":"„Machen Sie mich diskret atemberaubend.“","score":4,"reply":"„Das ist genau unser Paket drei.“","ctx":{"stil":-1}},
+      {"label":"Eine zweite Flasche und einen Pianisten verlangen","when":{"wesen":["dramatisch","charmant","wild"]},"score":3,"reply":"Der Pianist kommt durch dieselbe Tiefgarage.","ctx":{"stil":1}},
+      {"label":"Den Sekt dem Gummibaum geben, nüchtern bleiben","score":4,"reply":"{arzt} hat das gesehen und nickt anerkennend. Der Baum lächelt. Er ist auch operiert.","ctx":{"sicher":1}}
+     ]
+    },
+    {
+     "id": "k_klingel",
+     "group": "empfang",
+     "when": {"ctx":{"stufe":{"max":1}}},
+     "weight": 3,
+     "text": "Hinter der Tür: ein Zahnarztstuhl, ein Radio, ein Wellensittich. {arzt} trocknet sich die Hände an der Gardine.",
+     "choices": [
+      {"label":"„Ist hier alles steril?“","chance":0.45,"pass":4,"fail":-2,"reply":"„Der Vogel nicht. Der Rest schon.“ Du darfst nachsehen. Es stimmt.","ctx":{"sicher":1},"replyFail":"„Was ist steril?“"},
+      {"label":"Eigenes Desinfektionsmittel auf den Tisch stellen","score":4,"reply":"{arzt} riecht daran, trinkt nicht davon. Ein gutes Zeichen.","ctx":{"sicher":2}},
+      {"label":"Dem Wellensittich vertrauen","chance":0.5,"pass":3,"fail":-1,"reply":"Er nickt zweimal. Du legst dich hin.","replyFail":"Er sagt „Lauf“. Du hältst es für „Blau“."},
+      {"label":"Um die Hälfte herunterhandeln","chance":0.55,"pass":0,"fail":-2,"reply":"„Gut. Aber dann ohne Licht.“","ctx":{"rabatt":5},"replyFail":"„Dann machen Sie es doch selbst.“ Du bekommst kurz das Skalpell gereicht."},
+      {"label":"Das Radio lauter drehen, damit du nichts hörst","score":-1,"reply":"Schlager. Es wird dadurch nicht besser."},
+      {"label":"„Kennen wir uns nicht aus dem Gefängnis?“","when":{"wesen":["gerissen","waghalsig","fies"]},"score":3,"reply":"„Zelle neun!“ Jetzt gibt sich {arzt} richtig Mühe.","ctx":{"sicher":1}},
+      {"label":"Die Gardine waschen, solange noch Zeit ist","score":3,"reply":"Du findest darin zwei Knöpfe, ein Pflaster und Respekt.","ctx":{"sicher":1}}
+     ]
+    },
+    {
+     "id": "k_bild",
+     "group": "wunsch",
+     "text": "„Zeigen Sie mir, was Sie sich vorstellen“, sagt {arzt}.",
+     "choices": [
+      {"label":"„Man soll es nicht sehen.“","score":4,"reply":"„Dann merkt es auch keiner.“ „Genau.“ Schweres Schweigen.","ctx":{"stil":-2}},
+      {"label":"„Man soll es vom Mond aus sehen.“","score":-1,"reply":"{arzt} bestellt das große Material.","ctx":{"stil":3,"laut":1}},
+      {"label":"Ein Bild aus einer Zeitschrift hochhalten","chance":0.5,"pass":2,"fail":-2,"reply":"„Machbar. Außer dem Pferd.“","ctx":{"stil":1},"replyFail":"Du hattest die Seite falsch herum. {arzt} betrachtet begeistert die Waschmaschine."},
+      {"label":"Selbst zeichnen","check":{"stat":"smarts","min":55},"pass":4,"fail":-3,"reply":"Eine saubere Skizze mit Maßen. {arzt} rahmt sie ein.","replyFail":"Es ist eine Kartoffel mit Wimpern. „Verstanden“, sagt {arzt}."},
+      {"label":"„Wie ich, nur ausgeschlafen.“","score":4,"reply":"„Das ist der häufigste Wunsch und der beste.“","ctx":{"stil":-1}},
+      {"label":"„Überraschen Sie mich.“","chance":0.35,"pass":5,"fail":-4,"reply":"{arzt} schließt kurz die Augen und sieht etwas Großes.","replyFail":"Das hat hier noch nie jemand gesagt. {arzt} holt die Kiste mit den Resten.","ctxFail":{"stil":2}},
+      {"label":"„Wie die Nachbarin, aber teurer.“","score":1,"reply":"„Von nebenan war auch schon hier.“"},
+      {"label":"Alles mit Lippenstift auf den Spiegel malen","when":{"wesen":["dramatisch","wild","charmant"]},"score":3,"reply":"{arzt} paust es ab. So arbeitet hier sonst niemand.","ctx":{"stil":1}}
+     ]
+    },
+    {
+     "id": "k_computer",
+     "group": "wunsch",
+     "text": "Ein Computer zeigt dein neues Gesicht. Es blinzelt, bevor du blinzelst.",
+     "choices": [
+      {"label":"„Zehn Prozent weniger davon.“","score":5,"reply":"Das Bild atmet auf. Du auch.","ctx":{"stil":-1,"sicher":1}},
+      {"label":"„Regler ganz nach rechts, bitte.“","score":-1,"reply":"Der Lüfter wird laut. Es riecht nach warmem Staub und Ehrgeiz.","ctx":{"stil":3}},
+      {"label":"Dem Bild einen Namen geben","score":2,"reply":"„Chantal-Maximilian.“ Es wirkt zufrieden."},
+      {"label":"Fragen, wessen Gesicht das eigentlich ist","chance":0.6,"pass":3,"fail":-2,"reply":"„Oh. Falsche Datei.“ Gut, dass du gefragt hast.","ctx":{"sicher":1},"replyFail":"„Ihres“, sagt {arzt}. Ihr schweigt beide sehr lange."},
+      {"label":"Mit dem Bild um die Wette starren","check":{"stat":"happiness","min":55},"pass":3,"fail":-1,"reply":"Du gewinnst. Es respektiert dich jetzt.","replyFail":"Es gewinnt. Seitdem gehst du leicht gebückt."},
+      {"label":"Das Bild an deine Familie schicken","score":2,"reply":"Eine Tante antwortet: „Schön! Wer ist das?“","ctx":{"laut":1}},
+      {"label":"„Kann man das auch in echt ausschalten?“","score":1,"reply":"{arzt} notiert die Frage. Sie kommt morgen in einen Vortrag."}
+     ]
+    },
+    {
+     "id": "k_zusatz",
+     "group": "wunsch",
+     "text": "„Wenn wir schon mal dabei sind“, sagt {arzt} und zeigt langsam auf den Rest von dir.",
+     "choices": [
+      {"label":"„Nein. Nur {eingriff}.“","score":5,"reply":"„Schade“, sagt {arzt}, aber mit Respekt.","ctx":{"stil":-1,"sicher":1}},
+      {"label":"„Na gut, aber nur ein bisschen.“","score":-1,"reply":"Aus „ein bisschen“ werden zwei Seiten mit Kreuzchen.","ctx":{"stil":2}},
+      {"label":"Zurückzeigen, auf den Rest von {arzt}","chance":0.5,"pass":3,"fail":-2,"reply":"Ein ehrliches Lachen. Ihr einigt euch auf Unentschieden.","replyFail":"Das war ein wunder Punkt. Man sieht jetzt auch die Naht."},
+      {"label":"„Was kostet der Rest?“","score":1,"reply":"Die Zahl ist so lang, dass sie umgebrochen wird. Dafür gibt es Rabatt auf das Eine.","ctx":{"rabatt":2}},
+      {"label":"Den Rest verteidigen, Körperteil für Körperteil","score":3,"reply":"Dein linkes Knie bekommt Szenenapplaus.","stats":{"happiness":3}},
+      {"label":"Eine Liste mit Nummern verlangen, wie beim Imbiss","chance":0.6,"pass":2,"fail":0,"reply":"„Einmal die 14, ohne Zwiebeln.“ {arzt} lacht so, dass die Hand ruhig wird.","replyFail":"Es gibt so eine Liste. Die 22 ist durchgestrichen. Niemand spricht über die 22."},
+      {"label":"„Machen Sie alles. ALLES.“","when":{"wesen":["wild","waghalsig","dramatisch"]},"score":0,"reply":"{arzt} zieht langsam die zweiten Handschuhe an.","ctx":{"stil":4,"laut":1}}
+     ]
+    },
+    {
+     "id": "k_oft",
+     "group": "wunsch",
+     "when": {"ctx":{"ops":{"min":3}}},
+     "weight": 2,
+     "text": "{arzt} blättert in deiner Akte. Sie hat inzwischen ein Inhaltsverzeichnis. „Sie schon wieder.“",
+     "choices": [
+      {"label":"„Das ist das letzte Mal.“","score":2,"reply":"„Das steht hier schon viermal.“"},
+      {"label":"Fragen, ob du eigentlich noch zu retten bist","score":4,"reply":"„Wenn wir heute wenig machen: ja.“","ctx":{"stil":-2,"sicher":1}},
+      {"label":"Nach der Stempelkarte fragen","score":0,"reply":"Neun Stempel. Der zehnte ist ein Kugelschreiber.","ctx":{"rabatt":3}},
+      {"label":"Das Inhaltsverzeichnis um ein Vorwort bitten","score":2,"reply":"Du schreibst es selbst. Es ist überraschend ehrlich.","stats":{"happiness":2}},
+      {"label":"„Ich sammle.“","chance":0.5,"pass":2,"fail":-1,"reply":"{arzt} sammelt Briefmarken. Ihr versteht euch.","ctx":{"stil":1},"replyFail":"{arzt} drückt einen Knopf unter dem Tisch. Es passiert nichts, aber er wurde gedrückt."},
+      {"label":"Dein Vorher-Bild ansehen und kurz schweigen","score":3,"reply":"Da war jemand ganz Nettes. Ist noch da.","ctx":{"stil":-1},"stats":{"happiness":2}},
+      {"label":"„Diesmal etwas völlig anderes. Rückwärts.“","when":{"wesen":["chaotisch","wild","verpeilt"]},"score":1,"reply":"Man dreht den Stuhl um. Es hilft beim Denken."}
+     ]
+    },
+    {
+     "id": "k_risiken",
+     "group": "risiko",
+     "text": "{arzt} liest die Risiken vor. Bei Seite drei wird die Stimme schneller.",
+     "choices": [
+      {"label":"„Seite drei bitte noch mal, langsam.“","score":5,"reply":"Es ging um Nüsse. Du bist allergisch gegen Nüsse. Gut, dass wir gesprochen haben.","ctx":{"sicher":2}},
+      {"label":"Ungelesen unterschreiben","score":-3,"reply":"Du hast soeben auch einem Zeitschriftenabo zugestimmt."},
+      {"label":"„Wie viele leben noch?“","chance":0.7,"pass":3,"fail":-2,"reply":"„Alle.“ Kurze Pause. „Wirklich alle.“","replyFail":"„Prozentual?“"},
+      {"label":"Mitlesen und Rechtschreibfehler anstreichen","when":{"wesen":["pedantisch","schlau"]},"score":4,"reply":"Aus „Tod“ wird „rot“. Das ändert einiges.","ctx":{"sicher":1}},
+      {"label":"Dir jedes Risiko als Tier vorstellen","score":2,"reply":"Die Nachblutung ist ein Dachs. Mit Dachsen kannst du umgehen.","stats":{"happiness":2}},
+      {"label":"Einen Anwalt anrufen und auf laut stellen","cost":120,"score":3,"reply":"Niemand sagt etwas, was er nicht belegen kann. Es wird das kürzeste Gespräch hier.","ctx":{"sicher":1}},
+      {"label":"Um eine Nacht Bedenkzeit bitten","score":4,"reply":"Du kommst morgen wieder. Mit einer Liste und einem Käsebrot.","ctx":{"sicher":1}},
+      {"label":"Die Ohren zuhalten und summen","score":-2,"reply":"{arzt} summt mit. Medizinisch hilft das niemandem."}
+     ]
+    },
+    {
+     "id": "k_verkauf",
+     "group": "risiko",
+     "text": "„Nur heute: zwei Eingriffe zum Preis von einem.“ Eine Hand liegt schon auf dem Stift.",
+     "choices": [
+      {"label":"„Ich habe nur ein Gesicht.“","score":4,"reply":"„Noch“, sagt {arzt}. Aber der Stift geht zurück in die Tasche.","ctx":{"sicher":1}},
+      {"label":"Annehmen und den zweiten verschenken","score":1,"reply":"Deine Nachbarin bekommt eine Nase zum Geburtstag. Sie wollte Blumen.","ctx":{"rabatt":2}},
+      {"label":"Annehmen und beide nehmen","score":-2,"reply":"Man fängt gleich an zwei Enden an.","ctx":{"stil":2,"rabatt":2}},
+      {"label":"„Dann bitte einen zum halben Preis.“","check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"reply":"{arzt} rechnet, rechnet noch mal und verliert.","ctx":{"rabatt":6},"replyFail":"„So funktioniert Mathematik hier nicht.“"},
+      {"label":"Fragen, warum es heute billiger ist","chance":0.6,"pass":4,"fail":-1,"reply":"„Der Narkosearzt hat Geburtstag.“ Du nimmst morgen.","ctx":{"sicher":2},"replyFail":"„Läuft ab.“ „Was läuft ab?“ Keine Antwort."},
+      {"label":"Aufstehen, zur Tür gehen, sehr langsam","when":{"wesen":["gerissen","charmant","fies"]},"score":2,"reply":"Vor der Klinke sind es minus dreißig Prozent.","ctx":{"rabatt":6}},
+      {"label":"Dem Stift in die Augen schauen","score":1,"reply":"Er blinzelt zuerst."}
+     ]
+    },
+    {
+     "id": "k_narkose",
+     "group": "risiko",
+     "text": "Der Narkosearzt stellt sich vor. „Zählen können Sie, oder?“",
+     "choices": [
+      {"label":"Ehrlich sagen, was du gestern getrunken hast","score":5,"reply":"„Danke. Die meisten sagen Tee.“ Er dreht an einem Rädchen. Ein wichtiges Rädchen.","ctx":{"sicher":2}},
+      {"label":"„Tee.“","score":-3,"reply":"Er schreibt „Tee“ in Anführungszeichen."},
+      {"label":"„Bis unendlich. Zweimal.“","score":2,"reply":"„Mein Patient“, sagt er und meint es liebevoll."},
+      {"label":"Primzahlen vorschlagen","when":{"wesen":["schlau","pedantisch"]},"score":3,"reply":"Du kommst bis 41. Hausrekord.","stats":{"happiness":2}},
+      {"label":"„Bitte nur örtlich, ich will zusehen.“","chance":0.45,"pass":3,"fail":-3,"reply":"Du gibst zwei gute Tipps. {arzt} setzt einen davon um.","replyFail":"Nach vier Sekunden willst du nicht mehr zusehen. Jetzt siehst du die Decke. Dann den Boden."},
+      {"label":"Dein Lieblingslied für die OP bestellen","score":3,"reply":"Sechs Leute in Grün wippen mit. Im Takt schneidet es sich besser."},
+      {"label":"Ihn fragen, ob ER zählen kann","chance":0.5,"pass":3,"fail":-1,"reply":"„Ja.“ Er beweist es. Bei zwölf entschuldigst du dich.","replyFail":"„Eins, zwei, viele.“"}
+     ]
+    },
+    {
+     "id": "k_zettel",
+     "group": "risiko",
+     "when": {"ctx":{"stufe":{"max":1}}},
+     "weight": 3,
+     "text": "Die Aufklärung steht auf einer Serviette: „Wird schon.“ Du sollst unterschreiben.",
+     "choices": [
+      {"label":"„Wird schon“ durch „Wird gut“ ersetzen","score":2,"reply":"{arzt} fühlt sich jetzt unter Druck. Das ist gut.","ctx":{"sicher":1}},
+      {"label":"Die Serviette einstecken, als Beweis","score":3,"reply":"„Wozu?“ „Souvenir.“ Ihr wisst beide Bescheid.","ctx":{"sicher":1}},
+      {"label":"Dir damit den Mund abwischen und unterschreiben","score":-1,"reply":"Rechtlich gilt jetzt ein Fettfleck."},
+      {"label":"Eine zweite Serviette mit eigenen Regeln schreiben","when":{"wesen":["gerissen","schlau","pedantisch"]},"score":4,"reply":"Punkt eins: Hände waschen. {arzt} schluckt und wäscht.","ctx":{"sicher":2}},
+      {"label":"„Haben Sie so was schon mal verloren?“","chance":0.4,"pass":2,"fail":-2,"reply":"„Nur Servietten.“","replyFail":"Das Radio wird leiser. Der Wellensittich dreht sich um."},
+      {"label":"Erst einen Kaffee, dann Vertrauen","score":2,"reply":"Der Kaffee ist gut. Du merkst, dass dir das als Kriterium reicht."},
+      {"label":"Einen Freund mit Baseballschläger vor die Tür stellen","score":3,"reply":"„Er wartet nur.“ Selten hat hier jemand so sauber gearbeitet.","ctx":{"sicher":1}}
+     ]
+    },
+    {
+     "id": "k_nuechtern",
+     "group": "optag",
+     "text": "Der Morgen der OP. „Haben Sie etwas gegessen?“",
+     "choices": [
+      {"label":"„Nein. Und ich bin sehr stolz darauf.“","score":4,"reply":"Man klopft dir auf die Schulter. Dein Magen klopft von innen.","ctx":{"sicher":1}},
+      {"label":"„Nur ein Schnitzel.“","score":-4,"reply":"„Nur?“ „Mit Pommes.“ Es wird um drei Stunden verschoben. Dann wird es eilig."},
+      {"label":"Das Frühstück beichten und einen neuen Termin nehmen","score":3,"reply":"„Vernünftig.“ Du gehst nach Hause und isst den Rest.","ctx":{"sicher":1}},
+      {"label":"„Zählt Zahnpasta?“","chance":0.6,"pass":2,"fail":-1,"reply":"„Wie viel?“ „Normal viel.“ „Dann nicht.“","replyFail":"„Wie viel?“ „Eine Tube.“"},
+      {"label":"Auf die Pflegerin zeigen: „Fragen Sie sie.“","score":0,"reply":"Sie hat gegessen. Das hilft niemandem weiter."},
+      {"label":"Eine Rede über Hunger und Schönheit halten","when":{"wesen":["dramatisch","spirituell","charmant"]},"score":3,"reply":"Jemand mit Mundschutz wischt sich die Augen.","stats":{"happiness":2}},
+      {"label":"Dich am Bettgestell festhalten und lachen","chance":0.5,"pass":2,"fail":-1,"reply":"Das Beruhigungsmittel wirkt. Dabei hast du noch keins bekommen.","replyFail":"Man wartet, bis es vorbei ist. Es dauert."}
+     ]
+    },
+    {
+     "id": "k_stift",
+     "group": "optag",
+     "text": "{arzt} malt Striche auf dich. Es sieht aus wie ein Schnittmuster. Oder wie ein U-Bahn-Plan.",
+     "choices": [
+      {"label":"„Links ist das andere Links.“","score":5,"reply":"Große Stille. Dann ein Lappen. Dann neue Striche.","ctx":{"sicher":2}},
+      {"label":"Eine Haltestelle einzeichnen","score":2,"reply":"„Hauptbahnhof“, auf dem Kinn. {arzt} steigt gedanklich um."},
+      {"label":"„Hier bitte NICHT“ auf alles andere schreiben","when":{"wesen":["pedantisch","schlau","gerissen"]},"score":4,"reply":"Gut lesbar, auch von hinten.","ctx":{"sicher":1}},
+      {"label":"Fragen, ob der Stift wieder abgeht","chance":0.6,"pass":2,"fail":-1,"reply":"„Nach zweimal Duschen.“ Es werden acht.","replyFail":"{arzt} liest zum ersten Mal, was auf dem Stift steht."},
+      {"label":"Stillhalten wie eine Statue","check":{"stat":"fitness","min":45},"pass":4,"fail":-2,"reply":"Eine Praktikantin hängt kurz ihren Mantel an dich. Die Striche werden perfekt.","replyFail":"Es kitzelt. Der Strich geht jetzt bis zum Knie."},
+      {"label":"Ein Foto machen und posten","score":0,"reply":"Dreihundert Leute raten, was es wird. Vorn liegt „Schiff“.","ctx":{"laut":3}},
+      {"label":"Zurückmalen","chance":0.5,"pass":3,"fail":-1,"reply":"{arzt} operiert mit Schnurrbart. Alle sind entspannt.","replyFail":"Der Stift war für Haut. Der Kittel war es nicht."}
+     ]
+    },
+    {
+     "id": "k_letzte",
+     "group": "optag",
+     "text": "Das Licht geht an, alle tragen Masken. „Letzte Worte?“, fragt jemand. „Vor der Narkose, meine ich.“",
+     "choices": [
+      {"label":"„Weniger ist mehr.“","score":4,"reply":"Jemand legt ein Werkzeug zurück. Ein großes.","ctx":{"stil":-2}},
+      {"label":"„Mehr ist mehr.“","score":0,"reply":"Jemand holt ein Werkzeug. Es hat ein Kabel.","ctx":{"stil":2}},
+      {"label":"„Ich habe euch alle lieb.“","score":3,"reply":"Sieben Leute geben sich jetzt deutlich mehr Mühe.","stats":{"happiness":2}},
+      {"label":"„Meine Anwältin wartet draußen.“","chance":0.55,"pass":4,"fail":-2,"reply":"Es wird noch einmal alles durchgezählt. Zum Glück.","ctx":{"sicher":1},"replyFail":"Draußen wartet eine Taxifahrerin. Sie winkt."},
+      {"label":"Einen Witz ohne Pointe erzählen","score":2,"reply":"„Kommt ein Skalpell in die Bar …“ Du schläfst ein. Sie grübeln vier Stunden, hellwach."},
+      {"label":"„Falls ihr eine Uhr findet: meine.“","score":2,"reply":"Sie finden zwei."},
+      {"label":"Der Lampe zuzwinkern","when":{"wesen":["charmant","wild","dramatisch"]},"score":3,"reply":"Sie flackert. Es war etwas zwischen euch."},
+      {"label":"„Moment. Doch lieber nicht so viel.“","score":3,"reply":"„Sagen alle“, sagt {arzt}, und diesmal hört man auf dich.","ctx":{"stil":-1,"sicher":1}}
+     ]
+    },
+    {
+     "id": "k_aufwachen",
+     "group": "optag",
+     "text": "Kurz vor der Narkose hörst du im Flur: „Welches Zimmer war noch mal was?“",
+     "choices": [
+      {"label":"Laut deinen Namen und {eingriff} rufen","score":5,"reply":"„Ach, DAS Zimmer.“ Schritte drehen um. Ein Blinddarm atmet auf.","ctx":{"sicher":2}},
+      {"label":"Aufs Schicksal vertrauen","chance":0.5,"pass":2,"fail":-4,"reply":"Das Schicksal hat heute Frühdienst und einen Zettel.","replyFail":"Das Schicksal ist im falschen Stockwerk."},
+      {"label":"Einen Zettel auf den Bauch kleben","score":4,"reply":"„Bitte wenden.“ Man wendet. Auf der Rückseite steht alles.","ctx":{"sicher":1}},
+      {"label":"Mit dem Bettnachbarn die Zimmer tauschen, nur zum Spaß","when":{"wesen":["chaotisch","fies","wild"]},"chance":0.4,"pass":2,"fail":-4,"reply":"Ihr merkt es rechtzeitig. Ihr werdet Freunde.","replyFail":"Er wacht mit deiner Narkose auf. Du mit seiner Zimmernummer."},
+      {"label":"Durch den Flur singen, bis jemand kommt","check":{"stat":"happiness","min":50},"pass":3,"fail":-1,"reply":"Drei Zimmer singen mit. {arzt} findet dich sofort.","replyFail":"Man schließt die Tür."},
+      {"label":"Dir die Schuhe ausziehen, man lässt niemanden ohne Schuhe liegen","score":1,"reply":"Eine sehr eigene Logik. Sie funktioniert."},
+      {"label":"Die Pflegerin am Ärmel festhalten","score":4,"reply":"„Ich passe auf“, sagt sie. Und das tut sie.","ctx":{"sicher":1}}
+     ]
+    }
+   ]
+  }
+ ]
+}

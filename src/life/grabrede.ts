@@ -197,6 +197,9 @@ export function eulogy(state: GameState, content: LifeContent): Eulogy {
     if (flag('eisdiele_schwur')) say(65, tr`Mit zehn hast du geschworen, eine Eisdiele aufzumachen, und Jahrzehnte später hast du Wort gehalten. Rosinen gab es keine.`);
     if (flag('erpressung_gestellt')) say(61, tr`Einmal wollte dich jemand mit einer alten Aufnahme erpressen. Du hast sie danach auf jeder Feier selbst gezeigt.`);
     if (flag('blubb_zurueck')) say(59, tr`Ganz hinten ist ein Stuhl frei. Du hättest gewollt, dass wir ihn für Herrn Blubb freihalten, samt Gummistiefeln.`);
+    const ops = l.schoenheit?.liste.length ?? 0;
+    if (flag('neues_gesicht')) say(66, tr`Wir haben lange überlegt, welches Foto wir aufstellen. Es stehen jetzt zwei da, und die Polizei hat nach dem linken gefragt.`);
+    else if (ops >= 5) say(62, tr`${ops}-mal warst du in der Schönheitsklinik. Geliebt haben wir dich vor jedem einzelnen Mal, aber du hast ja nie gefragt.`);
     const pet = l.pets?.find((p) => p.alive);
     if (pet) say(55, tr`${pet.name} liegt seit Tagen vor der Haustür und wartet. Wir haben es erklärt, aber es wird nicht akzeptiert.`);
     const trips = l.reisen?.length ?? 0;
