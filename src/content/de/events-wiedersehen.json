@@ -1,0 +1,622 @@
+{
+ "events": [
+  {
+   "id": "wied_sofa",
+   "title": "Zwei Taschen vor der Tür",
+   "emoji": "🛋️",
+   "text": "Es klingelt. Vor der Tür steht {name}, mit zwei Taschen und einer Zimmerpflanze, nach {jahren} Funkstille. „Nur ein paar Nächte. Die Pflanze isst auch nicht viel.“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"lage":["pleite","absturz"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Das Sofa ausziehen","outcomes":[{"chance":2,"text":"Aus ein paar Nächten werden elf Wochen. Danach hat {name} einen Job, eine Wohnung und deinen Bademantel.","effects":{"bond":35,"schicksal":{"gut":2,"lage":"normal"},"stats":{"happiness":5},"vars":{"herz":1}}},{"text":"{name} bleibt vier Monate und sortiert deine Gewürze nach Farbe. Den Zimt findest du nie wieder.","effects":{"bond":26,"schicksal":{"gut":1},"stats":{"happiness":-1}}}]},
+    {"label":"Eine Woche Pension bezahlen","outcomes":[{"text":"{name} nickt lange. „Mit Frühstück?“ Mit Frühstück. Am letzten Tag liegt ein Zettel an deiner Tür: „Merk ich mir.“","effects":{"moneyLocal":-450,"bond":15,"schicksal":{"gut":1}}}]},
+    {"label":"Nur die Pflanze aufnehmen","outcomes":[{"chance":2,"text":"Die Pflanze bekommt das Südfenster. {name} schläft woanders, kommt aber jeden Sonntag zum Gießen. So fängt es wieder an.","effects":{"bond":28,"stats":{"happiness":4},"vars":{"wild":1}}},{"text":"Die Pflanze geht ein. {name} auch, was die Laune betrifft.","effects":{"bond":-5,"schicksal":{"boese":1}}}]},
+    {"label":"Erst eine Hausordnung mit vierzehn Punkten aufsetzen","outcomes":[{"text":"Punkt neun: kein Akkordeon. {name} liest, unterschreibt und packt schweigend das Akkordeon aus der zweiten Tasche.","effects":{"bond":27,"schicksal":{"gut":1},"stats":{"happiness":6}}}]},
+    {"label":"So tun, als wärst du die Putzhilfe","outcomes":[{"text":"„Hier wohnt niemand“, sagst du im eigenen Bademantel. {name} glaubt dir. Das macht es schlimmer.","effects":{"stats":{"happiness":-4},"schicksal":{"boese":1}}},{"text":"{name} drückt dir zehn Euro Trinkgeld in die Hand. Den letzten Zehner.","effects":{"stats":{"happiness":-6},"vars":{"fies":1}}}]},
+    {"label":"Tür zu, Licht aus","outcomes":[{"text":"{name} steht noch zwanzig Minuten da. Du weißt es, weil du auch zwanzig Minuten dastehst.","effects":{"stats":{"happiness":-5},"schicksal":{"boese":2,"weg":"bruch"},"vars":{"fies":1}}}]},
+    {"label":"Alle von früher anrufen, bis jemand ein Zimmer hat","outcomes":[{"text":"Beim neunten Anruf klappt es. Am Ende sitzt ihr zu sechst in der Küche von jemandem, dessen Namen du vergessen hattest.","effects":{"bond":30,"schicksal":{"gut":1,"lage":"normal"},"stats":{"happiness":8}}}]},
+    {"conditions":{"wesen":["wild","waghalsig","chaotisch"]},"label":"Selbst eine Tasche packen und mit losziehen","outcomes":[{"text":"Drei Wochen Nachtbusse, eine Scheune und ein Konzert, für das ihr als Vorband gehalten wurdet. Danach weiß {name} wieder, wo es langgeht.","effects":{"bond":40,"schicksal":{"gut":1,"lage":"normal"},"stats":{"happiness":10,"health":-3},"moneyLocal":-400,"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_kredit",
+   "title": "Nur dieses eine Mal",
+   "emoji": "🙏",
+   "text": "{name} hat dir {jahre} nicht geschrieben. Jetzt schon, gleich elf Nachrichten hintereinander. Kurzfassung: Die Bank sagt Nein, das Leben auch, und du sollst {€4000} leihen.",
+   "conditions": {"minAge":24,"flagsNone":["inHaft"],"schicksal":{"lage":["pleite","krumm","absturz"]}},
+   "weight": 0,
+   "choices": [
+    {"conditions":{"money":{"min":4000}},"label":"Überweisen, ohne Fragen","outcomes":[{"chance":2,"text":"{name} antwortet mit einer Sprachnachricht. Man hört nur Atmen und dann einen Fahrradladen. Das war der Plan.","effects":{"moneyLocal":-4000,"bond":30,"schicksal":{"gut":2,"lage":"normal"},"vars":{"herz":1}}},{"text":"Das Geld ist weg, {name} auch. Der Fahrradladen hat nie geöffnet.","effects":{"moneyLocal":-4000,"stats":{"happiness":-6},"schicksal":{"gut":1}}}]},
+    {"label":"Die Hälfte, und dafür ein ehrliches Gespräch","outcomes":[{"text":"Ihr redet drei Stunden. Das Gespräch hilft mehr als das Geld, das Geld hilft aber auch.","effects":{"moneyLocal":-2000,"bond":32,"schicksal":{"gut":2},"stats":{"happiness":4}}}]},
+    {"label":"Zusammen alles verkaufen, was {name} noch hat","outcomes":[{"text":"Ein Flohmarkt, sieben Stunden, ein Verstärker, zwei Hochzeitskleider. Am Abend zählt ihr {€4300} in eine Keksdose.","effects":{"bond":32,"schicksal":{"gut":2,"lage":"normal"},"stats":{"happiness":7}}}]},
+    {"label":"Elf Nachrichten zurückschreiben, alle mit Nein","outcomes":[{"text":"Nummer sieben ist ein Nein aus Emojis. {name} muss lachen und findet einen Minijob in einer Druckerei.","effects":{"bond":10,"stats":{"happiness":3},"vars":{"wild":1}}}]},
+    {"label":"Fragen, ob {name} sich überhaupt an deinen Geburtstag erinnert","outcomes":[{"text":"Tag, Monat und die Torte mit dem Traktor. {name} wusste alles noch. Du überweist etwas und schämst dich ein bisschen.","effects":{"moneyLocal":-1500,"bond":28,"schicksal":{"gut":1}}},{"text":"„Irgendwas mit März?“ Es ist nicht März. Es war nie März.","effects":{"stats":{"happiness":-3},"bond":-3}}]},
+    {"label":"Ablehnen, freundlich und mit einer Suppe","outcomes":[{"text":"Du bringst einen Topf Linsensuppe vorbei. {name} isst drei Teller und spricht nie wieder von Geld.","effects":{"bond":26,"stats":{"happiness":4},"moneyLocal":-12}}]},
+    {"conditions":{"money":{"min":4000}},"label":"Zinsen wie ein Kredithai verlangen","outcomes":[{"chance":2,"text":"Nach einem Jahr hast du {€5200} und {name} hat eine sehr genaue Erinnerung an dich.","effects":{"moneyLocal":1200,"schicksal":{"boese":2},"vars":{"fies":1}}},{"text":"{name} zahlt die erste Rate in Kleingeld. Die zweite gar nicht.","effects":{"moneyLocal":-3400,"schicksal":{"boese":1},"stats":{"happiness":-3}}}]},
+    {"label":"Blockieren","outcomes":[{"text":"Es wird still. Drei Wochen später liegt ein Umschlag im Kasten: ein altes Foto von euch beiden. Sonst nichts.","effects":{"stats":{"happiness":-4},"schicksal":{"boese":1,"weg":"bruch"}}}]}
+   ]
+  },
+  {
+   "id": "wied_alibi",
+   "title": "Du warst Dienstag bei mir",
+   "emoji": "🤫",
+   "text": "{name} ruft an, mit unterdrückter Nummer und viel Verkehr im Hintergrund. „Lange her! Kurze Frage: Falls jemand fragt, wir haben am Dienstag zusammen Raclette gegessen. Ja?“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"lage":["krumm"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"„Mit Ananas oder ohne?“","outcomes":[{"chance":2,"text":"Ihr stimmt jedes Detail ab. Die Polizei fragt zweimal nach und bekommt am Ende Hunger.","effects":{"bond":30,"schicksal":{"gut":2},"underworld":4,"vars":{"wild":1}}},{"text":"{name} sagt ohne, du sagst mit. An der Ananas zerbricht die ganze Geschichte.","effects":{"investigate":{"crime":"betrug","evidence":25},"schicksal":{"lage":"haft"},"stats":{"happiness":-6}}}]},
+    {"label":"Ablehnen. Du lügst schlecht","outcomes":[{"text":"„Stimmt“, sagt {name}, „du hast ja sogar beim Versteckspielen Bescheid gesagt.“ Ihr legt beide auf und grinst.","effects":{"bond":10,"stats":{"happiness":3}}}]},
+    {"label":"Fragen, was Dienstag wirklich war","outcomes":[{"text":"Es geht um dreihundert Heizdecken und einen Seniorenbus. Du wünschst, du hättest nicht gefragt.","effects":{"stats":{"smarts":1,"happiness":1},"bond":8}}]},
+    {"label":"{€1500} für den Raclette-Abend verlangen","outcomes":[{"chance":2,"text":"Das Geld kommt in einem Raclettekarton. Der Käse ist noch drin.","effects":{"moneyLocal":1500,"underworld":5,"heat":6,"schicksal":{"boese":0.5}}},{"text":"Der Karton kommt. Darin ist nur Käse.","effects":{"stats":{"happiness":2},"underworld":2}}]},
+    {"label":"Selbst zur Polizei gehen","outcomes":[{"text":"Du sagst die Wahrheit. {name} bekommt Besuch, du bekommst einen Kugelschreiber mit Wappen.","effects":{"schicksal":{"boese":3,"lage":"haft","weg":"bruch"},"stats":{"happiness":-3}}}]},
+    {"label":"„Dienstag habe ich ein Alibi, und zwar ein besseres“","outcomes":[{"text":"Kurze Pause. „Was hast DU denn gemacht?“ Du legst auf. {name} respektiert dich jetzt sehr.","effects":{"underworld":3,"bond":14,"stats":{"happiness":5}}}]},
+    {"label":"Den Raclette-Abend einfach nachholen","outcomes":[{"text":"Am nächsten Dienstag steht {name} da, mit Käse und schlechtem Gewissen. Jetzt stimmt es wenigstens fast.","effects":{"bond":32,"stats":{"happiness":6},"moneyLocal":-30}}]},
+    {"label":"{name} zum Aufhören überreden","outcomes":[{"text":"Es dauert eine ganze Nacht. Um fünf Uhr früh wirft {name} zwei Handys in den Fluss. Das dritte ist für Notfälle.","effects":{"bond":30,"schicksal":{"gut":2,"lage":"normal"},"vars":{"herz":1},"stats":{"happiness":5}}},{"text":"„Ein Ding noch“, sagt {name}. Es ist nie eins.","effects":{"bond":5,"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "wied_niere",
+   "title": "Eine ungewöhnliche Bitte",
+   "emoji": "🫘",
+   "text": "{name} lädt dich nach {jahren} zum Kaffee ein, bestellt nichts und sagt: „Ich brauche eine Niere. Du hast zwei. Ich wollte es nicht am Telefon sagen.“",
+   "conditions": {"minAge":22,"maxAge":65,"flagsNone":["inHaft","niere_weg"],"stats":{"health":{"min":45}},"schicksal":{"lage":["krank"]}},
+   "weight": 0,
+   "choices": [
+    {
+     "label": "Ja sagen",
+     "outcomes": [
+      {"chance":3,"text":"Sechs Stunden Operation, zwei Betten nebeneinander. {name} wacht zuerst auf und fragt, ob die Niere Kaffee verträgt.","effects":{"bond":60,"schicksal":{"gut":4,"lage":"normal"},"setFlags":["niere_weg"],"stats":{"health":-8,"happiness":12},"vars":{"herz":2}}},
+      {"text":"Es klappt, aber du brauchst Monate. {name} schiebt dich im Rollstuhl durch den Park und fährt dabei in jeden Busch.","effects":{"bond":55,"schicksal":{"gut":4,"lage":"normal"},"setFlags":["niere_weg"],"stats":{"health":-16,"happiness":8},"vars":{"herz":2}}}
+     ]
+    },
+    {"label":"Dich erst testen lassen","outcomes":[{"text":"Du passt nicht. Aber beim Warten fragt ihr so lange herum, bis der Zeitungsverkäufer passt. Er heißt jetzt Onkel.","effects":{"bond":38,"schicksal":{"gut":2,"lage":"normal"},"stats":{"happiness":7}}}]},
+    {"label":"Nein, aber du begleitest jeden Termin","outcomes":[{"text":"Einundvierzig Termine, einundvierzig Mal Automatenkakao. {name} wird langsam gesund und du abhängig von Kakao.","effects":{"bond":42,"schicksal":{"gut":2},"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Einen Spendenlauf organisieren","outcomes":[{"text":"Achthundert Menschen laufen als Bohnen verkleidet durch die Stadt. Eine Fremde aus Startblock C lässt sich testen und passt.","effects":{"bond":40,"schicksal":{"gut":3,"lage":"normal"},"stats":{"happiness":9,"fitness":3},"moneyLocal":-300}}]},
+    {"label":"„Welche hättest du gern, die linke oder die rechte?“","outcomes":[{"text":"{name} lacht, dass der ganze Laden schaut. „Ich nehme, was du nicht mehr trägst.“ Du gibst {ihr} die linke.","effects":{"bond":58,"schicksal":{"gut":4,"lage":"normal"},"setFlags":["niere_weg"],"stats":{"health":-9,"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Um Bedenkzeit bitten","outcomes":[{"text":"Du denkst drei Wochen nach. Dann schreibt {name}: „Hab eine! Von meiner Cousine. Danke fürs Nachdenken.“ Es klingt ehrlich.","effects":{"bond":15,"schicksal":{"lage":"normal"},"stats":{"happiness":2}}},{"text":"Du denkst zu lange nach.","effects":{"subjectDies":"Nierenversagen","stats":{"happiness":-12}}}]},
+    {"label":"Den Kaffee bezahlen und gehen","outcomes":[{"text":"{name} schaut dir nach. Du hast beide Nieren und an dem Abend das Gefühl, etwas anderes fehlt.","effects":{"schicksal":{"boese":2,"weg":"bruch"},"stats":{"happiness":-8},"moneyLocal":-4}}]},
+    {"conditions":{"wesen":["dramatisch","chaotisch","spirituell"]},"label":"Vorschlagen, dass ihr euch eine teilt","outcomes":[{"text":"Montag bis Mittwoch du, Rest der Woche {name}. Die Ärztin lehnt ab, muss aber den Raum verlassen, um zu lachen. Zwei Monate später gibt es einen Spender.","effects":{"bond":34,"schicksal":{"gut":1,"lage":"normal"},"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "wied_haftbrief",
+   "title": "Post mit Stempel der Anstalt",
+   "emoji": "✉️",
+   "text": "Ein Brief, geöffnet und wieder zugeklebt. {name} sitzt im Gefängnis und schreibt nach {jahren}: „Du bist die einzige Adresse, die ich auswendig weiß. Besuchst du mich? Und bringst du Senf mit? Der hier ist eine Zumutung.“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"lage":["haft"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Hinfahren, mit Senf","outcomes":[{"text":"Der Senf wird konfisziert. Der Beamte nickt anerkennend. {name} weint trotzdem kurz, wegen dir, nicht wegen des Senfs.","effects":{"bond":36,"schicksal":{"gut":2},"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Jeden Monat schreiben","outcomes":[{"text":"Aus zwölf Briefen werden vierzig. {name} hat eine wunderschöne Handschrift und sehr viel Zeit.","effects":{"bond":34,"schicksal":{"gut":2},"stats":{"happiness":4,"smarts":1}}}]},
+    {"conditions":{"money":{"min":3000}},"label":"Eine gute Anwältin bezahlen","outcomes":[{"chance":2,"text":"Sie findet einen Fehler im Protokoll. Drei Monate später steht {name} vor dem Tor, mit einer Plastiktüte und einem Plan.","effects":{"moneyLocal":-3000,"bond":45,"schicksal":{"gut":3,"lage":"normal"},"stats":{"happiness":6}}},{"text":"Die Anwältin ist hervorragend. Die Beweise sind besser.","effects":{"moneyLocal":-3000,"bond":30,"schicksal":{"gut":2}}}]},
+    {"conditions":{"wesen":["wild","waghalsig","dramatisch"]},"label":"Eine Feile in einen Kuchen backen","outcomes":[{"text":"Der Röntgenapparat findet die Feile. Du behauptest, das sei ein Glücksbringer. Alle beißen in den Kuchen und lassen dich gehen.","effects":{"bond":32,"stats":{"happiness":7},"vars":{"wild":1}}},{"text":"Der Kuchen kommt durch. Die Feile auch. {name} benutzt sie für die Fingernägel.","effects":{"bond":35,"heat":5,"stats":{"happiness":5}}}]},
+    {"label":"Den Brief ungelesen zurückschicken","outcomes":[{"text":"Du hast ihn gelesen. Alle wissen, dass du ihn gelesen hast.","effects":{"schicksal":{"boese":1.5},"stats":{"happiness":-4}}}]},
+    {"label":"Eine Palette Senf schicken","outcomes":[{"text":"Vierhundert Tuben. {name} ist jetzt die wichtigste Person in Block C.","effects":{"moneyLocal":-240,"bond":33,"schicksal":{"gut":2},"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Fragen, was {name} angestellt hat","outcomes":[{"text":"Antwort, sechs Seiten: ein Schneeballsystem mit echten Schneebällen. Du liest es zweimal, weil es so gut ist.","effects":{"bond":20,"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"{name} einen Job für danach besorgen","outcomes":[{"text":"Die Bäckerei an der Ecke nimmt {name}. Vier Uhr früh aufstehen ist ja nichts Neues mehr.","effects":{"bond":38,"schicksal":{"gut":3,"lage":"normal"},"stats":{"happiness":6},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_wahlfoto",
+   "title": "Das Foto von damals",
+   "emoji": "🗳️",
+   "text": "{name} kandidiert und ruft nach {jahren} zum ersten Mal an. Sehr freundlich. Zu freundlich. „Du hast nicht zufällig noch dieses Foto? Das mit der Badewanne, der Gans und mir?“",
+   "conditions": {"minAge":24,"flagsNone":["inHaft"],"schicksal":{"lage":["politik"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Das Foto zurückgeben","outcomes":[{"text":"{name} hält es lange in der Hand. „Das war der beste Sommer.“ Das Foto hängt später im Amtszimmer, sehr klein, hinter der Tür.","effects":{"bond":32,"schicksal":{"gut":2},"stats":{"happiness":5}}}]},
+    {"label":"{€5000} verlangen","outcomes":[{"chance":2,"text":"{name} zahlt und lächelt wie auf dem Plakat. Man lächelt so, wenn man sich etwas merkt.","effects":{"moneyLocal":5000,"schicksal":{"boese":2},"vars":{"fies":1}}},{"text":"Das Gespräch wurde aufgezeichnet. Von {name}.","effects":{"investigate":{"crime":"erpressung","evidence":40},"schicksal":{"boese":2},"stats":{"happiness":-6}}}]},
+    {"label":"Um einen Gefallen im Rathaus bitten","outcomes":[{"text":"Dein Antrag liegt plötzlich oben. Ganz oben. Mit einem Schleifchen.","effects":{"moneyLocal":1800,"bond":12,"stats":{"happiness":4}}}]},
+    {"label":"Es der Presse geben","outcomes":[{"text":"Die Gans wird zum Symbol. {name} gewinnt haushoch. Mit der Gans auf dem Balkon.","effects":{"stats":{"happiness":4},"schicksal":{"boese":1},"fame":3}},{"text":"{name} verliert um elf Stimmen. Du bekommst Gänsefedern per Post. Jede Woche eine.","effects":{"schicksal":{"boese":3,"lage":"normal"},"stats":{"happiness":-3},"fame":2,"vars":{"fies":1}}}]},
+    {"label":"Behaupten, du seist die Gans gewesen","outcomes":[{"text":"Lange Stille. „Das erklärt einiges“, sagt {name} und lädt dich zur Wahlparty ein.","effects":{"bond":30,"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Mithelfen: Plakate kleben","outcomes":[{"text":"Zwei Wochen, viertausend Plakate, eins davon auf einem Polizeiauto. {name} gewinnt und nennt deinen Namen in der Rede.","effects":{"bond":38,"schicksal":{"gut":2},"stats":{"happiness":6,"fitness":1}}}]},
+    {"label":"Fragen, ob {name} die eigenen Versprechen glaubt","outcomes":[{"text":"„Die Hälfte“, sagt {name}. „Und die andere glaube ich ab November.“ Ihr redet bis nachts. Fast wie früher.","effects":{"bond":28,"stats":{"smarts":2,"happiness":3}}},{"text":"{name} sagt drei Minuten lang nichts und dabei sehr viele Wörter.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Das Foto rahmen und zur Wahlparty mitbringen","outcomes":[{"text":"Der ganze Saal lacht, {name} zuletzt, aber am lautesten.","effects":{"bond":30,"schicksal":{"gut":1},"stats":{"happiness":9}}}]}
+   ]
+  },
+  {
+   "id": "wied_ex_trauzeuge",
+   "title": "Eine Einladung mit Goldrand",
+   "emoji": "💒",
+   "text": "{name} heiratet {neueliebe} und hat eine Bitte an dich, ausgerechnet dich: „Du sollst die Rede halten. Niemand kennt meine Macken so gut. Und du hast sie überlebt.“",
+   "conditions": {"minAge":24,"flagsNone":["inHaft"],"schicksal":{"rolle":"ex","liebe":true}},
+   "weight": 0,
+   "choices": [
+    {"label":"Eine warme, ehrliche Rede halten","outcomes":[{"text":"Du sagst, was gut war, und lässt weg, was wehtat. {neueliebe} umarmt dich länger als {name}.","effects":{"bond":35,"schicksal":{"gut":2,"liebe":"ehe"},"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Alle Macken aufzählen, mit Diagrammen","outcomes":[{"chance":2,"text":"Bei „Schnarchen nach Wochentag“ liegt der Saal am Boden. {neueliebe} fragt nach der Datei.","effects":{"bond":30,"stats":{"happiness":10,"smarts":1},"schicksal":{"liebe":"ehe"}}},{"text":"Folie elf war zu viel. Folie elf ist immer zu viel.","effects":{"bond":-8,"schicksal":{"boese":1,"liebe":"ehe"},"stats":{"happiness":2}}}]},
+    {"label":"Bei „Wer etwas dagegen hat“ laut husten","outcomes":[{"chance":2,"text":"Es war nur ein Kratzen im Hals. Die Pfarrerin wartet acht Sekunden. Es sind die längsten acht Sekunden aller Zeiten.","effects":{"stats":{"happiness":5},"bond":4,"vars":{"wild":1},"schicksal":{"liebe":"ehe"}}},{"text":"{neueliebe} rennt hinaus. Es war wirklich nur ein Bonbon.","effects":{"schicksal":{"boese":3,"liebe":"weg"},"stats":{"happiness":-5}}}]},
+    {"label":"Absagen und einen Toaster schicken","outcomes":[{"text":"Es kommt eine Dankeskarte. Sie haben jetzt sechs Toaster. Deiner sei der beste.","effects":{"moneyLocal":-60,"bond":8,"stats":{"happiness":2},"schicksal":{"liebe":"ehe"}}}]},
+    {"label":"{name} sagen, dass es noch wehtut","outcomes":[{"text":"{name} nimmt deine Hand. „Bei mir auch, manchmal, dienstags.“ Danach tut es weniger weh.","effects":{"bond":30,"stats":{"happiness":6},"vars":{"herz":1},"schicksal":{"liebe":"ehe"}}}]},
+    {"conditions":{"hasPartner":false},"label":"Die Rede halten und dabei selbst einen Antrag bekommen","outcomes":[{"text":"Eine sehr betrunkene Tante kniet vor dir. Mit einem Zwiebelring. Du sagst: „Ich überlege es mir.“","effects":{"bond":28,"stats":{"happiness":9},"schicksal":{"liebe":"ehe"}}}]},
+    {"label":"Mit der auffälligsten Begleitung der Stadt kommen","outcomes":[{"text":"Ein Feuerwehrmann, eine Opernsängerin und ein Papagei. Du sagst, es sei kompliziert. Niemand schaut mehr auf die Torte.","effects":{"moneyLocal":-250,"stats":{"happiness":8},"bond":6,"vars":{"wild":1},"schicksal":{"liebe":"ehe"}}}]},
+    {"label":"Fragen, ob das ein Witz ist","outcomes":[{"text":"Ist es nicht. {name} legt auf, ruft wieder an und fragt, ob du wenigstens die Musik machst. Du machst die Musik.","effects":{"bond":27,"stats":{"happiness":5},"schicksal":{"liebe":"ehe"}}}]}
+   ]
+  },
+  {
+   "id": "wied_ex_kind",
+   "title": "Rechne mal nach",
+   "emoji": "🧒",
+   "text": "{name} sitzt nach {jahren} auf deiner Treppe. Daneben ein Kind mit deinem Kinn, deinen Ohren und deiner Art, Türen misstrauisch anzuschauen. „Rechne mal nach“, sagt {name}.",
+   "conditions": {"minAge":23,"flagsNone":["inHaft"],"schicksal":{"ueberraschung":true}},
+   "weight": 0,
+   "choices": [
+    {"label":"Rechnen, dich hinsetzen, Kakao kochen","outcomes":[{"text":"Das Kind trinkt drei Tassen und stellt vierzig Fragen. Auf einunddreißig hast du eine Antwort.","effects":{"schicksal":{"kind":true,"gut":1},"bond":30,"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Einen Test verlangen","outcomes":[{"text":"99,98 Prozent. Die übrigen 0,02 Prozent sind die Nase.","effects":{"schicksal":{"kind":true,"boese":0.5},"moneyLocal":-250,"stats":{"happiness":4}}}]},
+    {"label":"Fragen, warum erst jetzt","outcomes":[{"text":"„Weil du damals nicht mal einen Kaktus behalten konntest.“ Das stimmt. Der Kaktus hieß Bernd. Diesmal willst du es besser machen.","effects":{"schicksal":{"kind":true},"bond":25,"stats":{"happiness":6}}}]},
+    {"label":"Dem Kind zuerst die Hand geben, ganz förmlich","outcomes":[{"text":"Das Kind schüttelt sie, ebenso förmlich, und überreicht dir ein gemaltes Bild von dir. Du bist darauf ein Fragezeichen mit Schuhen.","effects":{"schicksal":{"kind":true},"bond":28,"stats":{"happiness":11}}}]},
+    {"conditions":{"money":{"min":6000}},"label":"Rückwirkend Unterhalt anbieten","outcomes":[{"text":"{name} hatte eine Rechnung dabei, zerreißt sie jetzt aber. „Nimm die Hälfte. Und die Ferien.“","effects":{"schicksal":{"kind":true,"gut":2},"moneyLocal":-6000,"bond":32,"stats":{"happiness":7}}}]},
+    {"label":"In Ohnmacht fallen","outcomes":[{"text":"Als du aufwachst, fächelt dir das Kind mit einer Pizzakarte Luft zu. „Ist der immer so?“","effects":{"schicksal":{"kind":true},"bond":26,"stats":{"happiness":8,"health":-1}}}]},
+    {"label":"Nur zahlen, nicht treffen","outcomes":[{"text":"Ein Dauerauftrag, kein Foto. Jedes Jahr im Dezember kommt trotzdem eine selbst gebastelte Karte.","effects":{"moneyLocal":-3000,"schicksal":{"boese":1.5},"stats":{"happiness":-9},"vars":{"fies":1}}}]},
+    {"label":"Aus dem Badezimmerfenster klettern","outcomes":[{"text":"Unten wartet schon das Kind. „Mama hat gesagt, dass du das machst.“","effects":{"schicksal":{"kind":true},"stats":{"happiness":6,"health":-3},"vars":{"wild":1}}},{"text":"Du bist entkommen. Es ist deine eigene Wohnung. Du musst irgendwann zurück.","effects":{"schicksal":{"boese":2,"weg":"bruch"},"stats":{"happiness":-7}}}]}
+   ]
+  },
+  {
+   "id": "wied_teilhaber",
+   "title": "Ein Tisch am Fenster",
+   "emoji": "🥂",
+   "text": "{name} lässt dich nach {jahren} mit einem Fahrer abholen. Am Tisch liegt schon ein Vertrag. „Ich habe lauter kluge Leute. Ich brauche jemanden, der mir sagt, wenn ich Quatsch rede. Du konntest das immer.“",
+   "conditions": {"minAge":24,"maxAge":62,"flagsNone":["inHaft"],"schicksal":{"lage":["reich","karriere"],"boese":{"max":0.5}}},
+   "weight": 0,
+   "choices": [
+    {"conditions":{"retired":false},"label":"Den Job annehmen","outcomes":[{"text":"„Quatsch“, sagst du zu Seite drei. {name} strahlt. „Genau das!“ Das Angebot wird offiziell.","effects":{"jobOffer":{"sector":"subject","levelUp":1,"salary":1.1},"bond":32,"stats":{"happiness":6}}}]},
+    {"label":"Nur beraten, einmal im Monat","outcomes":[{"text":"Ihr esst Fisch, du sagst „Nein“, {name} schreibt mit. Dafür gibt es {€2500} im Jahr.","effects":{"moneyLocal":2500,"bond":32,"stats":{"happiness":5}}}]},
+    {"label":"Den Fahrer nach seiner Meinung fragen","outcomes":[{"text":"Er sagt, die Firma sei ein Kartenhaus mit gutem Kaffee. {name} macht ihn zum Vorstand. Dich lädt {name} dafür nach Lissabon ein.","effects":{"bond":34,"stats":{"happiness":8,"smarts":1}}}]},
+    {"label":"Ablehnen und die Rechnung übernehmen","outcomes":[{"text":"Du schaust auf die Rechnung. Du schaust sehr lange auf die Rechnung. {name} ist beeindruckt.","effects":{"moneyLocal":-380,"bond":36,"schicksal":{"gut":1},"stats":{"happiness":3}}}]},
+    {"label":"Um Startgeld für die eigene Idee bitten","outcomes":[{"text":"{name} hört zu, stellt drei böse Fragen und überweist {€8000}. „Bring mir irgendwann eins davon mit.“","effects":{"moneyLocal":8000,"bond":28,"stats":{"happiness":7}}},{"chance":2,"text":"„Quatsch“, sagt {name}. Diesmal ist es an dir, zu strahlen.","effects":{"bond":26,"stats":{"smarts":1}}}]},
+    {"label":"Fragen, warum {name} sich {jahre} nicht gemeldet hat","outcomes":[{"text":"{name} legt die Gabel hin. „Weil ich dir erst etwas beweisen wollte. Und dann wusste ich nicht mehr, was.“","effects":{"bond":38,"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Die Brotkörbe leer essen und gehen","outcomes":[{"text":"Drei Körbe, vier Sorten Butter. {name} schaut zu und lacht wie mit siebzehn.","effects":{"bond":27,"stats":{"happiness":7},"vars":{"wild":1}}}]},
+    {"conditions":{"wesen":["wild","charmant","waghalsig"]},"label":"Den Vertrag zu einem Flieger falten","outcomes":[{"text":"Er landet im Hummerbecken. Der neue Vertrag ist aus Karton und hat eine Zeile: „Mach, was du willst.“ Mit Bonus.","effects":{"moneyLocal":3500,"bond":35,"stats":{"happiness":9},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_dank",
+   "title": "Du hast das vergessen, ich nicht",
+   "emoji": "💌",
+   "text": "Ein Umschlag ohne Absender, darin ein Scheck über {€9000} und ein Zettel: „Du hast mir geholfen, als keiner ans Telefon ging. Mit Zinsen. {name}“",
+   "conditions": {"minAge":22,"schicksal":{"lage":["reich","karriere","star","normal","politik","fern"],"gut":{"min":1},"nah":true}},
+   "weight": 0,
+   "choices": [
+    {"label":"Einlösen und sofort anrufen","outcomes":[{"text":"{name} geht nach dem ersten Klingeln ran. „Endlich! Ich starre seit Montag auf das Telefon.“","effects":{"moneyLocal":9000,"bond":40,"schicksal":{"gut":-1},"setFlags":["wied_dank"],"stats":{"happiness":9}}}]},
+    {"label":"Zurückschicken, mit einem Kuchen","outcomes":[{"text":"Der Scheck kommt wieder, mit Kuchenflecken. Ihr schickt ihn seitdem hin und her. Er gilt längst nicht mehr.","effects":{"bond":48,"setFlags":["wied_dank"],"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Die Hälfte an jemanden weitergeben, der gerade unten ist","outcomes":[{"text":"Der Mann vom Kiosk sagt nichts, er dreht nur das Schild auf „Geschlossen“ und weint dahinter.","effects":{"moneyLocal":4500,"bond":38,"schicksal":{"gut":-1},"setFlags":["wied_dank"],"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Alles in eine gemeinsame Reise stecken","outcomes":[{"text":"Vierzehn Tage, ein Kleinbus, kein Plan. {name} fährt, du liest falsche Straßennamen vor.","effects":{"bond":52,"schicksal":{"gut":-1},"setFlags":["wied_dank"],"stats":{"happiness":14,"health":2}}}]},
+    {"label":"Nachrechnen: Mit Zinsen wären es {€9040}","outcomes":[{"text":"Am nächsten Tag kommen {€40} in Münzen, einzeln in Geschenkpapier.","effects":{"moneyLocal":9040,"bond":36,"schicksal":{"gut":-1},"setFlags":["wied_dank"],"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Überlegen, wer {name} noch mal war","outcomes":[{"text":"Es fällt dir beim Zähneputzen ein. Du rufst mit Schaum im Mund an. {name} versteht kein Wort und alles.","effects":{"moneyLocal":9000,"bond":30,"schicksal":{"gut":-1},"setFlags":["wied_dank"],"stats":{"happiness":7}}}]},
+    {"label":"Auf eine Falle prüfen lassen","outcomes":[{"chance":2,"text":"Die Bank sagt: echt. Der Anwalt sagt: echt. Du hast nur {€600} für die Prüfung bezahlt.","effects":{"moneyLocal":8400,"bond":24,"schicksal":{"gut":-1},"setFlags":["wied_dank"],"stats":{"happiness":5}}},{"text":"Während du prüfst, läuft die Frist ab. {name} schickt einen neuen und einen Zettel: „Typisch.“","effects":{"moneyLocal":9000,"bond":28,"schicksal":{"gut":-1},"setFlags":["wied_dank"],"stats":{"happiness":6}}}]},
+    {"label":"Den Scheck einrahmen statt einlösen","outcomes":[{"text":"Er hängt im Flur. Jeder Besuch fragt danach, und jedes Mal wird die Geschichte ein bisschen besser.","effects":{"bond":42,"setFlags":["wied_dank"],"stats":{"happiness":10}}}]}
+   ]
+  },
+  {
+   "id": "wied_yacht",
+   "title": "Ein Boot mit eigenem Boot",
+   "emoji": "🛥️",
+   "text": "{name} ist reich geworden und lädt dich nach {jahren} auf die Yacht ein. „Zieh an, was du willst. Alle anderen tragen Weiß.“ Du besitzt nichts in Weiß außer einem Bettlaken.",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"lage":["reich"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Im Bettlaken kommen","outcomes":[{"text":"Eine Modejournalistin nennt es „mutig“. Am Sonntag tragen drei Leute Bettlaken.","effects":{"bond":32,"stats":{"happiness":11,"looks":1},"fame":2,"vars":{"wild":1}}}]},
+    {"label":"Normal hingehen und Spaß haben","outcomes":[{"text":"Sonne, Häppchen, ein Delfin. {name} zieht abends die Schuhe aus und fragt: „Magst du mich eigentlich noch, oder das Boot?“ Beides.","effects":{"bond":34,"stats":{"happiness":9,"health":1}}}]},
+    {"conditions":{"wesen":["waghalsig","wild","chaotisch"]},"label":"Den Kapitän ablösen","outcomes":[{"text":"Vier Minuten bist du der beste Kapitän der Welt.","effects":{"bond":30,"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"In Minute fünf triffst du das kleinere Boot. Es gehörte zum großen.","effects":{"bond":10,"moneyLocal":-2500,"stats":{"happiness":3}}}]},
+    {"label":"Unter den Gästen nach Kontakten fischen","outcomes":[{"text":"Neun Visitenkarten, eine davon essbar. Eine echte Chance ist auch dabei.","effects":{"bond":26,"jobOffer":{"sector":"subject"},"stats":{"happiness":4}}}]},
+    {"label":"Seekrank werden","outcomes":[{"text":"Im Hafen. Das Boot lag noch am Steg. {name} hält dir die Haare und erzählt, dass es {ihr} jedes Mal genauso geht.","effects":{"bond":36,"stats":{"happiness":4,"health":-1}}}]},
+    {"label":"Absagen: zu viel Weiß","outcomes":[{"text":"{name} kommt am nächsten Wochenende zu dir. In Jogginghose. Es ist viel besser so.","effects":{"bond":33,"stats":{"happiness":7}}}]},
+    {"label":"Fragen, woher das Geld kommt","outcomes":[{"text":"{name} erklärt es zwanzig Minuten lang. Am Ende weißt du weniger, aber mit mehr Fremdwörtern.","effects":{"bond":20,"stats":{"smarts":1,"happiness":3}}},{"text":"{name} schaut zum Horizont. Am Horizont ist ein Zollboot.","effects":{"bond":14,"schicksal":{"lage":"haft"},"stats":{"happiness":2}}}]},
+    {"label":"Heimlich zwei silberne Löffel einstecken","outcomes":[{"text":"Beim Abschied steckt {name} dir den Rest des Bestecks zu. „Dann passt es wenigstens zusammen.“","effects":{"moneyLocal":900,"bond":26,"schicksal":{"boese":0.5},"stats":{"happiness":5},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_rolle",
+   "title": "Jemand spielt dich",
+   "emoji": "🎬",
+   "text": "{name} ist berühmt und bekommt einen Film über das eigene Leben. Du kommst drin vor. Gespielt wirst du von einem Hund. „Künstlerische Freiheit“, sagt {name} am Telefon, zum ersten Mal seit {jahren}.",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"lage":["star"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Dich selbst spielen wollen","outcomes":[{"text":"Du bekommst die Rolle. Die Kritik lobt vor allem den Hund, der jetzt deine Mutter spielt.","effects":{"moneyLocal":3000,"fame":6,"bond":30,"stats":{"happiness":9}}},{"text":"Nach dem Vorsprechen sagen alle, der Hund sei mehr du.","effects":{"bond":22,"stats":{"happiness":1}}}]},
+    {"label":"Den Hund kennenlernen","outcomes":[{"text":"Er heißt Sir Wuff, schaut wie du und bekommt mehr Geld als du. Ihr werdet Freunde.","effects":{"bond":30,"stats":{"happiness":10}}}]},
+    {"label":"Geld für deine Geschichte verlangen","outcomes":[{"text":"{€4500} und ein eigener Stuhl mit deinem Namen. Falsch geschrieben, aber dein Stuhl.","effects":{"moneyLocal":4500,"bond":16,"stats":{"happiness":5}}}]},
+    {"label":"Mit einem Anwalt drohen","outcomes":[{"text":"Aus dem Hund wird ein namenloser Passant. Du hast gewonnen und bist jetzt sehr traurig darüber.","effects":{"schicksal":{"boese":1},"stats":{"happiness":-3},"moneyLocal":-400}}]},
+    {"label":"Zur Premiere gehen, mit Leine","outcomes":[{"text":"Du trägst die Leine selbst. Das Foto geht um die Welt. {name} lacht auf jedem davon.","effects":{"fame":8,"bond":34,"stats":{"happiness":12},"vars":{"wild":1}}}]},
+    {"label":"Fragen, wie der Film endet","outcomes":[{"text":"„Der Hund kommt zurück“, sagt {name} leise. „Das ist die Szene, bei der alle weinen.“ Du kommst zurück.","effects":{"bond":44,"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Den Film nie erwähnen, ihn aber elfmal sehen","outcomes":[{"text":"Beim elften Mal sitzt {name} zwei Reihen vor dir, ebenfalls allein, ebenfalls mit Popcorn.","effects":{"bond":31,"moneyLocal":-120,"stats":{"happiness":6}}}]},
+    {"label":"Verlangen, dass dich eine Katze spielt","outcomes":[{"text":"Die Katze kommt nie ans Set, wenn man sie ruft. Alle finden sie unheimlich überzeugend.","effects":{"bond":28,"fame":2,"stats":{"happiness":8},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_ding",
+   "title": "Ein sicheres Ding",
+   "emoji": "🧳",
+   "text": "{name} sitzt nach {jahren} auf einmal neben dir an der Bushaltestelle, mit Sonnenbrille und Aktenkoffer. „Guck nicht rüber. Ich habe da ein Ding. Todsicher. Es geht um Käse, einen Zug und vier Minuten.“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"lage":["krumm"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Mitmachen","outcomes":[{"chance":2,"text":"Vier Minuten, zwei Tonnen Bergkäse. Dein Anteil riecht streng, aber es sind {€12000}.","effects":{"moneyLocal":12000,"underworld":8,"heat":15,"bond":32,"stats":{"happiness":6},"vars":{"wild":1}}},{"text":"Der Zug hatte Verspätung. Die Polizei nicht.","effects":{"investigate":{"crime":"schmuggel","evidence":55},"schicksal":{"lage":"haft"},"stats":{"happiness":-10}}}]},
+    {"label":"Nur den Koffer eine Nacht aufbewahren","outcomes":[{"chance":2,"text":"Am Morgen holt {name} ihn ab und legt {€1200} hin. Der Koffer hat nachts gemuht.","effects":{"moneyLocal":1200,"underworld":4,"heat":5,"bond":27}},{"text":"Du machst ihn auf. Darin liegt ein kleinerer Koffer. Du hörst auf, bevor es komisch wird.","effects":{"stats":{"happiness":3},"bond":22}}]},
+    {"label":"Aufstehen und den Bus nehmen","outcomes":[{"text":"Es ist der falsche Bus. {name} winkt. Du fährst vierzig Minuten in die falsche Richtung, aber ehrlich.","effects":{"stats":{"happiness":1},"bond":4}}]},
+    {"conditions":{"wesen":["gerissen","schlau","pedantisch"]},"label":"Den Plan verbessern","outcomes":[{"text":"Du streichst den Zug, die vier Minuten und den Käse. Übrig bleibt ein völlig legaler Käsehandel. Er läuft bestens.","effects":{"moneyLocal":4000,"bond":36,"schicksal":{"gut":2,"lage":"normal"},"stats":{"smarts":2,"happiness":6}}}]},
+    {"label":"Laut fragen: „WELCHES DING?“","outcomes":[{"text":"Vier Rentner und ein Busfahrer hören jetzt zu. Der Busfahrer hätte Interesse.","effects":{"stats":{"happiness":7},"bond":15,"vars":{"wild":1}}}]},
+    {"label":"Statt des Dings einen Döner vorschlagen","outcomes":[{"text":"Beim zweiten Döner nimmt {name} die Sonnenbrille ab. Darunter ist jemand sehr Müdes.","effects":{"bond":33,"schicksal":{"gut":1,"lage":"normal"},"stats":{"happiness":5},"moneyLocal":-15,"vars":{"herz":1}}}]},
+    {"label":"Den Tipp gegen Belohnung weitergeben","outcomes":[{"text":"{€2000} Belohnung. Du kaufst davon Käse. Er schmeckt nach Verrat und Heublumen.","effects":{"moneyLocal":2000,"schicksal":{"boese":3,"lage":"haft","weg":"bruch"},"underworld":-5,"vars":{"fies":1}}}]},
+    {"label":"Behaupten, das Ding schon letzte Woche gedreht zu haben","outcomes":[{"text":"{name} schaut dich lange an. „Du warst das?“ Seitdem grüßen dich Leute, die du nicht kennst.","effects":{"underworld":6,"bond":26,"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "wied_insel",
+   "title": "Postkarte mit Sand drin",
+   "emoji": "🌴",
+   "text": "{name} ist ausgewandert und schreibt nach {jahren}: „Komm her. Ich habe eine halbe Strandbar übrig. Die andere Hälfte gehört einer Schildkröte.“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"lage":["fern"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Zwei Wochen hinfliegen","outcomes":[{"text":"Du bleibst drei. Die Schildkröte erkennt dich am Gang. {name} auch.","effects":{"moneyLocal":-1400,"bond":36,"stats":{"happiness":12,"health":3}}}]},
+    {"conditions":{"money":{"min":5000}},"label":"In die Bar investieren","outcomes":[{"chance":3,"text":"Nach zwei Jahren kommt ein Umschlag mit {€9500} und einer Muschel.","effects":{"moneyLocal":4500,"bond":32,"stats":{"happiness":7}}},{"chance":2,"text":"Ein Sturm. Die Bar ist jetzt ein Riff. Die Schildkröte ist zufrieden.","effects":{"moneyLocal":-5000,"bond":28,"schicksal":{"gut":1,"lage":"pleite"},"stats":{"happiness":-4}}}]},
+    {"label":"Ein Paket mit Brot schicken","outcomes":[{"text":"Es kommt nach sechs Wochen an und ist grün. {name} isst es trotzdem und schreibt dir ein Gedicht darüber.","effects":{"moneyLocal":-45,"bond":33,"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Einen Drink nach dir benennen lassen","outcomes":[{"text":"Er ist blau, brennt und hat Schirmchen. Laut {name} bestellt ihn niemand zweimal.","effects":{"bond":29,"stats":{"happiness":7}}}]},
+    {"label":"Mit der Schildkröte verhandeln","outcomes":[{"text":"Per Videoanruf. Sie blinzelt einmal. {name} sagt, das sei mehr, als {sie} je bekommen hat.","effects":{"bond":30,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"conditions":{"wesen":["pedantisch","schlau","gerissen"]},"label":"Den Sand analysieren lassen","outcomes":[{"text":"Kein Gold, aber ein Hinweis: Der Strand gehört rechtlich niemandem. Jetzt gehört er euch und der Schildkröte.","effects":{"moneyLocal":2500,"bond":31,"stats":{"smarts":2,"happiness":6}}}]},
+    {"label":"Schreiben: „Hier regnet es auch schön“","outcomes":[{"text":"Zurück kommt ein Foto von einem Liegestuhl. Auf dem Liegestuhl steht dein Name.","effects":{"bond":26,"stats":{"happiness":2}}}]},
+    {"label":"Sofort kündigen und hinziehen, wenigstens im Kopf","outcomes":[{"text":"Du hast den Kündigungsbrief geschrieben, datiert und in die Schublade gelegt. Es geht dir seitdem viel besser.","effects":{"bond":26,"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "wied_seminar",
+   "title": "Atme mit mir",
+   "emoji": "🪷",
+   "text": "{name} hat jetzt ein Zelt, eine Klangschale und dich auf der Gästeliste. „Ein Wochenende. Freundschaftspreis {€600}. Danach bist du nie wieder derselbe Mensch.“ Das letzte Mal gesehen habt ihr euch vor {jahren}.",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"lage":["guru"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Hinfahren und alles mitmachen","outcomes":[{"text":"Am zweiten Tag weinst du an einem Baum und meinst es ernst. Der Baum auch, glaubst du.","effects":{"moneyLocal":-600,"bond":34,"stats":{"happiness":10,"health":2}}},{"text":"Du atmest falsch. Man kann falsch atmen, erfährst du, es kostet extra.","effects":{"moneyLocal":-850,"bond":20,"stats":{"happiness":-2}}}]},
+    {"label":"Fragen, ob {name} selbst daran glaubt","outcomes":[{"text":"{name} schaut sich um und flüstert: „Montags.“ Ihr trinkt hinter dem Zelt ein sehr weltliches Bier.","effects":{"bond":36,"stats":{"happiness":7}}}]},
+    {"label":"Die Klangschale als Müslischüssel benutzen","outcomes":[{"text":"Jeder Löffel ein tiefes C. Drei Teilnehmer erreichen dabei die vierte Stufe.","effects":{"bond":28,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"conditions":{"wesen":["charmant","spirituell","gerissen"]},"label":"Selbst zum Guru werden","outcomes":[{"text":"Sonntagmittag folgen dir elf Leute, einer davon ist {name}. Du gibst alle zurück, behältst aber {€1100}.","effects":{"moneyLocal":1100,"bond":18,"stats":{"happiness":9},"vars":{"fies":1}}}]},
+    {"label":"Ablehnen: Du atmest schon","outcomes":[{"text":"„Das denken alle“, sagt {name} milde. Du achtest drei Tage lang auf deinen Atem und hasst es.","effects":{"stats":{"happiness":-1},"bond":8}}]},
+    {"label":"{name} die Buchhaltung machen","outcomes":[{"text":"Erleuchtung ist steuerpflichtig. {name} umarmt dich, zum ersten Mal ohne Räucherstäbchen.","effects":{"moneyLocal":400,"bond":34,"schicksal":{"gut":2},"stats":{"smarts":2}}}]},
+    {"label":"Vor einer Sekte warnen, laut, im Zelt","outcomes":[{"text":"Vier Leute gehen mit dir. {name} schaut lange auf die leeren Matten und kommt hinterher.","effects":{"bond":25,"schicksal":{"lage":"normal","gut":1},"stats":{"happiness":4}}},{"text":"Alle summen dich an, bis du gehst.","effects":{"schicksal":{"boese":1},"stats":{"happiness":-3}}}]},
+    {"label":"Fragen, wo {name} geblieben ist","outcomes":[{"text":"„{name} sitzt noch auf der Schaukel von damals“, sagt die Gestalt im Umhang. Dann, normal: „Wollen wir hingehen?“ Ihr geht hin.","effects":{"bond":44,"stats":{"happiness":10},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_wald",
+   "title": "Dritter Baum links",
+   "emoji": "🏕️",
+   "text": "Ein Zettel aus Birkenrinde: „Lebe im Wald. Habe Ziegen. Eine heißt wie du. Sie ist die schwierigste. Komm vorbei. {name}“ Ihr habt {jahre} nichts voneinander gehört.",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"lage":["wald"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Hinwandern","outcomes":[{"text":"Zwei Tage zu Fuß. {name} macht Suppe aus Dingen, die du für Deko hieltest. Du schläfst neun Stunden, zum ersten Mal seit Jahren.","effects":{"bond":37,"stats":{"happiness":10,"health":4,"fitness":3}}}]},
+    {"label":"Vor allem die Ziege sehen wollen","outcomes":[{"text":"Sie schaut dich an. Du schaust sie an. Sie frisst deine Fahrkarte. {name} sagt: „Siehst du?“","effects":{"bond":35,"stats":{"happiness":9}}}]},
+    {"label":"Mit Birkenrinde antworten","outcomes":[{"text":"Du brauchst drei Bäume und einen Volkshochschulkurs. Daraus wird ein Briefwechsel über elf Jahre.","effects":{"bond":33,"stats":{"happiness":6}}}]},
+    {"label":"Einen Generator mitbringen","outcomes":[{"text":"{name} schaut ihn an wie einen alten Feind. Abends lauft ihr trotzdem zu dritt um den einzigen Toaster im Wald.","effects":{"moneyLocal":-500,"bond":32,"stats":{"happiness":6}}},{"text":"Die Ziegen fressen das Kabel. Es war kurz sehr hell.","effects":{"moneyLocal":-500,"bond":26,"stats":{"happiness":4}}}]},
+    {"label":"{name} zurück in die Stadt holen","outcomes":[{"text":"{name} kommt mit, für drei Tage. Bleibt für immer. Die Ziegen wohnen jetzt im Schrebergarten.","effects":{"bond":38,"schicksal":{"lage":"normal","gut":1},"stats":{"happiness":6}}},{"text":"{name} zeigt auf den Sternenhimmel und fragt, was du dagegen zu bieten hast. Du hast Glasfaser.","effects":{"bond":27,"stats":{"happiness":3}}}]},
+    {"conditions":{"hasJob":false},"label":"Drei Monate dableiben","outcomes":[{"text":"Du kannst jetzt melken, Feuer machen und schweigen. Im Lebenslauf nennst du es „Sabbatical mit Personalverantwortung“.","effects":{"bond":46,"stats":{"happiness":13,"health":6,"fitness":5}}}]},
+    {"label":"Die Umbenennung der Ziege fordern","outcomes":[{"text":"{name} fragt die Ziege. Die Ziege lehnt ab.","effects":{"bond":27,"stats":{"happiness":7},"vars":{"wild":1}}}]},
+    {"label":"Zettel wegwerfen, du hast Termine","outcomes":[{"text":"Nachts träumst du von einer Ziege, die deinen Kalender frisst. Es war der schönste Traum seit Langem.","effects":{"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "wied_funke",
+   "title": "Gleicher Zug, gleicher Wagen",
+   "emoji": "💘",
+   "text": "{name} sitzt dir gegenüber. {jahre} ist es her. Neue Brille, dasselbe Lachen. „Du hast mein Lieblingsbuch nie zurückgegeben“, sagt {name}. „Ich lese es gerade“, sagst du. Es stimmt sogar.",
+   "conditions": {"minAge":22,"hasPartner":false,"flagsNone":["inHaft"],"schicksal":{"rolle":"ex","liebe":false,"boese":{"max":1.5}}},
+   "weight": 0,
+   "choices": [
+    {"label":"Eine Station zu weit fahren","outcomes":[{"chance":2,"text":"Aus einer Station wird die Endhaltestelle. Dort gibt es nur einen Imbiss. Ihr bleibt, bis er schließt, und dann noch ein paar Jahre.","effects":{"subjectRole":"partner","bond":55,"setFlags":["wied_ex_zurueck"],"stats":{"happiness":14}}},{"text":"Am Ende schüttelt ihr euch die Hand. Es war schön. Es war auch genug.","effects":{"bond":27,"stats":{"happiness":5}}}]},
+    {"label":"Das Buch zurückgeben","outcomes":[{"text":"Auf Seite 112 liegt noch ein Kinoticket von euch. {name} gibt dir das Buch wieder und behält das Ticket.","effects":{"bond":32,"stats":{"happiness":7}}}]},
+    {"label":"Fragen: „Noch mal von vorn?“","outcomes":[{"text":"„Hallo“, sagt {name} und streckt die Hand aus. „Ich bin {name}. Ich hasse Oliven.“ Du weißt das. Du tust überrascht.","effects":{"subjectRole":"partner","bond":60,"setFlags":["wied_ex_zurueck"],"stats":{"happiness":15},"vars":{"herz":1}}},{"text":"{name} lächelt sehr lieb. „Wir haben das schon gut gemacht. Beim Aufhören.“","effects":{"bond":26,"stats":{"happiness":-4}}}]},
+    {"label":"Das Ende vom Buch verraten","outcomes":[{"text":"Der ganze Wagen stöhnt auf. Drei Leute lasen es auch gerade. {name} lacht Tränen.","effects":{"bond":29,"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Dich hinter dem Buch verstecken","outcomes":[{"text":"Vierzig Minuten lang liest du dieselbe Zeile. Sie handelt von Mut.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Dich für früher entschuldigen","outcomes":[{"text":"{name} hört auf zu lachen und dann wieder an, leiser. „Danke. Das hat {jahre} gebraucht und zehn Sekunden.“","effects":{"bond":35,"schicksal":{"boese":-3},"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"conditions":{"wesen":["wild","charmant","dramatisch"]},"label":"Behaupten, du seist dein eigener Zwilling","outcomes":[{"text":"„Dann richte aus“, sagt {name}, „dass ich ihn manchmal vermisse.“ Du richtest es aus. Dir selbst. Im Zugklo.","effects":{"bond":30,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Um eine Nacht ohne Folgen bitten","outcomes":[{"text":"Die Nacht ist großartig. Die Folgen sind: ein Frühstück, ein zweites Frühstück und eine Zahnbürste, die bleibt.","effects":{"subjectRole":"partner","bond":42,"setFlags":["wied_ex_zurueck"],"stats":{"happiness":12}}}]}
+   ]
+  },
+  {
+   "id": "wied_versuchung",
+   "title": "Zwei Drinks, die keiner bestellt hat",
+   "emoji": "🍸",
+   "text": "An der Hotelbar sitzt {name}. {jahre} nicht gesehen, sofort erkannt. Auf deinem Handy steht eine Nachricht von {partner}: „Schlaf gut, mein Herz.“ {name} schiebt dir ein Glas hin.",
+   "conditions": {"minAge":24,"hasPartner":true,"flagsNone":["inHaft"],"schicksal":{"rolle":"ex"}},
+   "weight": 0,
+   "choices": [
+    {"label":"Ein Glas, dann Gute Nacht","outcomes":[{"text":"Ihr redet über alte Zeiten und neue Rücken. Um elf liegst du im Bett und schreibst {partner}, wen du getroffen hast.","effects":{"bond":24,"bondAll":{"role":"partner","delta":4},"stats":{"happiness":5}}}]},
+    {"label":"Bleiben. Viel zu lange","outcomes":[{"text":"Der Morgen hat zwei Kaffeetassen und ein sehr schlechtes Gewissen.","effects":{"setFlags":["affaere"],"bond":30,"stats":{"happiness":4},"vars":{"wild":1}}},{"text":"{partner} erfährt es, bevor du ausgecheckt hast. Die Rezeption ist mit {partner} zur Schule gegangen.","effects":{"bondAll":{"role":"partner","delta":-40},"stats":{"happiness":-10},"bond":20}}]},
+    {"label":"{partner} anrufen und das Telefon in die Mitte legen","outcomes":[{"text":"{partner} und {name} reden vierzig Minuten über deine Socken. Du trinkst beide Gläser.","effects":{"bond":30,"bondAll":{"role":"partner","delta":7},"stats":{"happiness":8}}}]},
+    {"label":"Fragen, was {name} wirklich will","outcomes":[{"text":"„Wissen, ob ich mir alles nur schönerinnere.“ Du sagst: ein bisschen. {name} nickt erleichtert.","effects":{"bond":27,"stats":{"happiness":4,"smarts":1}}}]},
+    {"label":"Das Glas austrinken und in die Topfpflanze flüchten","outcomes":[{"text":"Du sitzt neunzig Minuten hinter Blättern. {name} bestellt dir Nüsse und lässt sie in den Topf fallen.","effects":{"bond":22,"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"{name} mit dem Barkeeper verkuppeln","outcomes":[{"text":"Ein Jahr später bekommst du eine Einladung. Auf der Torte steht eine kleine Topfpflanze.","effects":{"bond":32,"schicksal":{"gut":1},"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Wortlos aufs Zimmer gehen","outcomes":[{"text":"Im Aufzug merkst du, dass du das Glas noch in der Hand hast. Es steht jetzt bei dir zu Hause. {partner} fragt nie danach.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Die Rechnung mit „Schulden von damals“ bezahlen","outcomes":[{"text":"{name} hebt eine Augenbraue. „Dann fehlen noch ein Fahrrad und drei Pullover.“ Ihr geht auseinander wie zwei Leute, die sich mögen.","effects":{"moneyLocal":-70,"bond":25,"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "wied_schulden",
+   "title": "Eine Rechnung, sauber getippt",
+   "emoji": "🧾",
+   "text": "{name} steht nach {jahren} vor dir und hält dir ein Blatt hin. „Geliehenes Geld, plus Zinsen, minus das Fahrradschloss, das du mir geschenkt hast: {schuld}.“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"schuld":{"min":1}}},
+   "weight": 0,
+   "choices": [
+    {"label":"Alles zahlen, sofort","outcomes":[{"text":"{name} zählt nach, steckt das Geld ein und die Rechnung in den Mund. „Beweise vernichten. Essen wir was Richtiges?“","effects":{"schicksal":{"zahlt":1,"gut":0.5},"bond":32,"stats":{"happiness":5}}}]},
+    {"label":"Die Hälfte, mit sehr großen Augen","outcomes":[{"text":"„Diese Augen haben mich schon damals {schuld} gekostet“, sagt {name} und nimmt die Hälfte.","effects":{"schicksal":{"zahlt":0.5},"bond":27,"stats":{"happiness":3}}},{"text":"{name} hat inzwischen Kinder und ist gegen große Augen immun.","effects":{"schicksal":{"zahlt":1},"bond":12}}]},
+    {"label":"In Naturalien zahlen: ein Jahr lang Mittagessen","outcomes":[{"text":"Zweiundfünfzig Mittwoche. Beim dreißigsten hat {name} die Schulden vergessen, beim vierzigsten du den Grund.","effects":{"schicksal":{"zahlt":0.7,"gut":1},"bond":42,"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Eine Gegenrechnung schreiben","outcomes":[{"text":"Posten eins: dreimal beim Umzug geholfen. Posten zwei: ein Geheimnis bewahrt, neun Jahre. {name} liest, nickt und schuldet jetzt dir ein Bier.","effects":{"schicksal":{"zahlt":0},"bond":28,"stats":{"happiness":7,"smarts":1}}},{"text":"{name} hat Belege. Für alles. Auch für das Bier von damals.","effects":{"schicksal":{"zahlt":1},"bond":10}}]},
+    {"label":"Leugnen, jemals Geld bekommen zu haben","outcomes":[{"text":"{name} faltet das Blatt sehr klein zusammen. „Es ging nie ums Geld. Jetzt schon.“","effects":{"schicksal":{"boese":2},"stats":{"happiness":-4},"vars":{"fies":1}}}]},
+    {"conditions":{"wesen":["waghalsig","wild","chaotisch"]},"label":"Um eine Münze spielen: doppelt oder nichts","outcomes":[{"text":"Zahl. Du bist schuldenfrei und lädst {name} trotzdem ein, weil du kein Unmensch bist.","effects":{"schicksal":{"zahlt":0},"bond":26,"moneyLocal":-40,"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Kopf. {name} schaut auf die Münze, dann auf dich. „Die behalte ich auch.“","effects":{"schicksal":{"zahlt":2},"bond":24,"stats":{"happiness":-3},"vars":{"wild":1}}}]},
+    {"conditions":{"money":{"min":3000}},"label":"Mit mehr zurückzahlen, als da steht","outcomes":[{"text":"{name} schaut auf die Zahl und setzt sich auf den Bordstein. „Ich wollte eigentlich nur wissen, wie es dir geht.“","effects":{"schicksal":{"zahlt":1.5,"gut":2},"bond":48,"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Weglaufen","outcomes":[{"text":"Ihr seid beide nicht mehr zwanzig. Nach achtzig Metern haltet ihr an, stützt euch aufeinander und lacht. Zahlen musst du trotzdem.","effects":{"schicksal":{"zahlt":1},"bond":30,"stats":{"happiness":6,"fitness":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_inkasso",
+   "title": "Zwei Männer und ein Obstkorb",
+   "emoji": "🍍",
+   "text": "Vor deiner Tür stehen zwei sehr breite Männer mit einem Obstkorb. „Grüße von {name}. Es geht um {schuld}. Die Ananas ist persönlich gemeint.“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"schuld":{"min":1},"lage":["krumm","haft"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Zahlen und eine Quittung verlangen","outcomes":[{"text":"Der Linke schreibt sie auf eine Bananenschale. Sie wird vor Gericht nie gebraucht, riecht aber lange nach.","effects":{"schicksal":{"zahlt":1},"bond":14,"stats":{"happiness":2}}}]},
+    {"label":"Die beiden zum Kaffee hereinbitten","outcomes":[{"text":"Der Rechte hat Liebeskummer, der Linke backt. Nach zwei Stunden rufen sie {name} an und bitten für dich um Aufschub. Für immer.","effects":{"schicksal":{"zahlt":0},"bond":26,"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Die Ananas zurückschicken, mit Biss","outcomes":[{"text":"{name} versteht die Botschaft, obwohl es keine gibt. Ihr einigt euch auf die Hälfte.","effects":{"schicksal":{"zahlt":0.5},"bond":24,"underworld":4,"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Durch den Garten verschwinden","outcomes":[{"text":"Im Garten steht der Dritte. Er hat Melonen.","effects":{"schicksal":{"zahlt":1},"stats":{"happiness":-3,"health":-2}}},{"text":"Du entkommst über vier Zäune und einen Pool. Die Schulden bleiben, die Männer auch.","effects":{"stats":{"happiness":2,"fitness":2},"schicksal":{"boese":1}}}]},
+    {"label":"Die Polizei rufen","outcomes":[{"text":"Die Männer warten geduldig mit und bieten den Beamten Trauben an. Danach ist es still. Zu still.","effects":{"schicksal":{"boese":2,"lage":"haft"},"stats":{"happiness":-2}}}]},
+    {"conditions":{"money":{"min":4000}},"label":"Ihnen mehr zahlen als {name}","outcomes":[{"text":"Am nächsten Tag stehen sie mit einem Obstkorb vor der Tür von {name}. Die Ananas ist persönlich gemeint.","effects":{"moneyLocal":-2500,"schicksal":{"zahlt":0,"boese":1},"underworld":6,"stats":{"happiness":6},"vars":{"fies":1}}}]},
+    {"label":"Selbst zu {name} gehen und reden","outcomes":[{"text":"{name} sitzt allein in einem Sonnenstudio und isst Joghurt. „Du hättest einfach anrufen können.“ „Du auch.“","effects":{"schicksal":{"zahlt":0.6},"bond":32,"stats":{"happiness":4}}}]},
+    {"label":"Den Obstkorb behalten, die Tür zumachen","outcomes":[{"text":"Sehr gute Birnen. Um drei Uhr nachts ist dein Briefkasten weg. Nur der Briefkasten.","effects":{"schicksal":{"boese":1},"moneyLocal":-90,"stats":{"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "wied_schalter",
+   "title": "Schalter 4",
+   "emoji": "🗂️",
+   "text": "Du brauchst einen Stempel. Nur einen. Hinter dem Schalter sitzt {name}, und {name} hat nichts vergessen, auch nach {jahren} nicht. „Bitte setzen“, sagt {name}. „Das hier kann dauern.“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"boese":{"min":1.5}}},
+   "weight": 0,
+   "choices": [
+    {"label":"Dich entschuldigen, vor der ganzen Schlange","outcomes":[{"text":"Elf Leute hören zu, eine Frau putzt sich die Nase. {name} hebt den Stempel. Er klingt wie Vergebung.","effects":{"schicksal":{"boese":-3},"bond":28,"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Warten, einfach warten","outcomes":[{"text":"Sieben Stunden, zwei Schichtwechsel, ein Butterbrot, das {name} dir irgendwann rüberschiebt.","effects":{"schicksal":{"boese":-1},"bond":18,"stats":{"happiness":-1}}}]},
+    {"label":"An Schalter 5 gehen","outcomes":[{"text":"An Schalter 5 sitzt die beste Freundin von {name}. Sie weiß alles. Sie hat eine Mappe.","effects":{"stats":{"happiness":-4},"moneyLocal":-150}}]},
+    {"conditions":{"wesen":["gerissen","wild","chaotisch"]},"label":"Den Stempel selbst machen, aus einer Kartoffel","outcomes":[{"text":"Der Antrag geht durch. Er riecht leicht nach Suppe.","effects":{"stats":{"happiness":8,"smarts":1},"vars":{"wild":1}}},{"text":"{name} prüft den Stempel mit der Lupe. „Festkochend“, sagt {sie} und greift zum Telefon.","effects":{"moneyLocal":-600,"schicksal":{"boese":1},"stats":{"happiness":-3}}}]},
+    {"label":"Mit einer Beschwerde drohen","outcomes":[{"text":"Das Formular dafür gibt es an Schalter 4.","effects":{"stats":{"happiness":-3},"schicksal":{"boese":0.5}}}]},
+    {"label":"Fragen: „Was hättest du damals gebraucht?“","outcomes":[{"text":"{name} schließt den Schalter. Ihr sitzt auf der Treppe vor dem Amt, und {name} erzählt es dir. Alles.","effects":{"schicksal":{"boese":-3,"gut":1},"bond":36,"stats":{"happiness":6}}}]},
+    {"label":"Umziehen, wegen eines Stempels","outcomes":[{"text":"Nur bis zum Nachbarbezirk. Dort sitzt {name} montags.","effects":{"moneyLocal":-900,"stats":{"happiness":2}}}]},
+    {"label":"Den Spieß umdrehen: {name} soll eine Nummer ziehen","outcomes":[{"text":"Du hast zu Hause jetzt auch einen Schalter. {name} kommt am Dienstag, zieht Nummer 1 und bringt Kuchen mit.","effects":{"schicksal":{"boese":-2},"bond":27,"stats":{"happiness":9},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_chefin",
+   "title": "Die neue Leitung stellt sich vor",
+   "emoji": "🪑",
+   "text": "Montag, neun Uhr, alle stehen im Halbkreis. Die neue Leitung kommt herein: {name}. Ihr habt euch {jahre} nicht gesehen und nicht im Guten getrennt. {name} schaut dich an. Lange. „Wir kennen uns.“",
+   "conditions": {"minAge":22,"hasJob":true,"flagsNone":["inHaft"],"schicksal":{"lage":["karriere"],"boese":{"min":0.5}}},
+   "weight": 0,
+   "choices": [
+    {"label":"Nach der Runde um ein Gespräch bitten","outcomes":[{"text":"„Ich bin nicht nachtragend“, sagt {name} und schaut kurz auf eine Liste. „Du stehst auf Seite eins, aber nur in Bleistift.“","effects":{"schicksal":{"boese":-1.5},"bond":24,"jobPerformance":4}}]},
+    {"label":"So tun, als wärst du jemand anderes","outcomes":[{"text":"Drei Wochen lang heißt du Uwe. Uwe wird Mitarbeiter des Monats.","effects":{"stats":{"happiness":7},"jobPerformance":8,"vars":{"wild":1}}},{"text":"Dein Namensschild war leider vorn.","effects":{"stats":{"happiness":-3},"jobPerformance":-5}}]},
+    {"label":"Einfach sehr gut arbeiten","outcomes":[{"text":"Nach einem halben Jahr liegt ein Zettel auf deinem Platz: „Ich wollte dich rauswerfen. Du machst es mir unmöglich.“","effects":{"jobPerformance":14,"salaryPercent":4,"bond":20,"schicksal":{"boese":-1}}}]},
+    {"label":"Kündigen, bevor {name} es tut","outcomes":[{"text":"Du räumst den Schreibtisch, nimmst die Pflanze und die guten Stifte. {name} hält dir die Tür auf.","effects":{"fire":true,"stats":{"happiness":3},"schicksal":{"boese":-1}}}]},
+    {"label":"Allen erzählen, wie {name} früher war","outcomes":[{"text":"Die Geschichte mit dem Tretboot macht {name} beliebter als jede Betriebsfeier.","effects":{"bond":22,"stats":{"happiness":6}}},{"text":"Es gibt eine Betriebsvereinbarung. Seit heute. Sie hat deinen Namen.","effects":{"jobPerformance":-15,"schicksal":{"boese":1},"stats":{"happiness":-3},"vars":{"fies":1}}}]},
+    {"label":"Einen Stuhl anbieten, der quietscht","outcomes":[{"text":"Jeder Satz der Antrittsrede quietscht. {name} weiß, dass du es warst, und kämpft gegen das Grinsen.","effects":{"bond":20,"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Den alten Streit offen ansprechen","outcomes":[{"text":"Ihr stellt fest, dass ihr euch an zwei völlig verschiedene Streits erinnert. Beide wart ihr im Recht.","effects":{"schicksal":{"boese":-3},"bond":30,"stats":{"happiness":5}}}]},
+    {"conditions":{"wesen":["waghalsig","hitzig","charmant"]},"label":"Die eigene Beförderung verlangen, jetzt erst recht","outcomes":[{"text":"Alle halten die Luft an. {name} unterschreibt. „Den Mut hattest du damals nicht.“","effects":{"promote":true,"bond":22,"stats":{"happiness":9}}},{"text":"„Schön, dass du fragst“, sagt {name} und gibt dir das Archiv. Allein. Im Keller.","effects":{"jobPerformance":-10,"stats":{"happiness":-5}}}]}
+   ]
+  },
+  {
+   "id": "wied_kapitel7",
+   "title": "Kapitel sieben",
+   "emoji": "📕",
+   "text": "{name} hat ein Buch geschrieben, und das ganze Land liest es. Kapitel sieben heißt „Der größte Fehler“ und trägt deine Frisur. Nach {jahren} ruft {name} an: „Ich hoffe, du hast es nicht gelesen.“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"rolle":"ex","lage":["star"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Zur Lesung gehen und dich in die erste Reihe setzen","outcomes":[{"text":"{name} liest Kapitel sechs. Dann acht. Danach kauft ihr zusammen eine Tüte Mandeln und redet über das fehlende.","effects":{"bond":32,"stats":{"happiness":6}}}]},
+    {"label":"Klagen","outcomes":[{"text":"Der Anwalt liest Kapitel sieben, lacht zweimal, entschuldigt sich und nimmt den Fall.","effects":{"legalCase":"verleumdung","schicksal":{"boese":1},"stats":{"happiness":1}}}]},
+    {"conditions":{"wesen":["schlau","dramatisch","charmant"]},"label":"Ein eigenes Buch schreiben: „Kapitel acht“","outcomes":[{"text":"Es verkauft sich viertausendmal. Eine Leserin schreibt, ihr zwei solltet einfach mal reden.","effects":{"moneyLocal":3500,"fame":4,"stats":{"happiness":8,"smarts":1}}}]},
+    {"label":"Um eine Widmung bitten","outcomes":[{"text":"„Für den größten Fehler, den ich gern noch mal machen würde.“ Du liest den Satz ungefähr vierzig Mal.","effects":{"bond":36,"stats":{"happiness":9}}}]},
+    {"label":"Dir sofort eine neue Frisur zulegen","outcomes":[{"text":"Zu spät. Die alte ist jetzt Mode. Man grüßt dich als Nachmacher.","effects":{"moneyLocal":-90,"stats":{"happiness":3,"looks":2}}}]},
+    {"label":"Signierstunden geben, als „Kapitel sieben“","outcomes":[{"text":"Vor der Buchhandlung, mit Klapptisch. Die Schlange ist länger als drinnen.","effects":{"moneyLocal":1200,"fame":5,"stats":{"happiness":9},"bond":12,"vars":{"wild":1}}}]},
+    {"label":"Zugeben, dass Kapitel sieben stimmt","outcomes":[{"text":"Am anderen Ende ist es sehr still. „In der Neuauflage“, sagt {name}, „heißt es nur noch ‚Ein Fehler‘.“","effects":{"bond":38,"schicksal":{"boese":-2},"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"conditions":{"money":{"min":2000}},"label":"Alle Exemplare der Stadt aufkaufen","outcomes":[{"text":"Hundertelf Bücher. Es landet dadurch auf Platz eins.","effects":{"moneyLocal":-1700,"stats":{"happiness":-3},"schicksal":{"gut":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_reue",
+   "title": "Eine sehr lange Sprachnachricht",
+   "emoji": "🕊️",
+   "text": "Elf Minuten, vierzig Sekunden. {name}, zum ersten Mal seit eurem Streit vor {jahren}. Man hört Wind, ein Räuspern und dann: „Ich will das nicht mit ins Grab nehmen. Wir waren beide blöd. Du mehr.“",
+   "conditions": {"minAge":22,"schicksal":{"boese":{"min":0.5}}},
+   "weight": 0,
+   "choices": [
+    {"label":"Zurückrufen, noch bevor die Nachricht zu Ende ist","outcomes":[{"text":"„Ich bin erst bei Minute drei“, sagst du. „Dann hör noch bis fünf“, sagt {name}, „da wird es nett.“","effects":{"schicksal":{"boese":-4},"bond":36,"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Mit zwölf Minuten antworten","outcomes":[{"text":"Man darf so etwas nicht verlieren. {name} schickt dreizehn. Nach einer Woche wisst ihr wieder alles voneinander.","effects":{"schicksal":{"boese":-3},"bond":34,"stats":{"happiness":8}}}]},
+    {"label":"Dich auf „Wir“ und „beide“ einigen","outcomes":[{"text":"Den Satz mit „Du mehr“ verhandelt ihr noch. Er steht jetzt als Fußnote.","effects":{"schicksal":{"boese":-3},"bond":28,"stats":{"happiness":5}}}]},
+    {"label":"Fragen, worum es damals eigentlich ging","outcomes":[{"text":"Lange Pause. „Um einen Campingstuhl?“ Es ging um einen Campingstuhl.","effects":{"schicksal":{"boese":-4},"bond":32,"stats":{"happiness":8}}}]},
+    {"label":"Den Campingstuhl zurückbringen","outcomes":[{"text":"Er hat ein Loch und eine Schwalbe darin genistet. {name} stellt ihn trotzdem ins Wohnzimmer, auf den Ehrenplatz.","effects":{"schicksal":{"boese":-4,"gut":1},"bond":38,"stats":{"happiness":7}}}]},
+    {"label":"Löschen, ohne sie zu hören","outcomes":[{"text":"Du wirst nie wissen, was in Minute neun kam. In Minute neun kam ein Lied.","effects":{"schicksal":{"boese":1,"weg":"bruch"},"stats":{"happiness":-5}}}]},
+    {"label":"Dich nur für den Ton bedanken","outcomes":[{"text":"„Sehr klare Aufnahme.“ {name} antwortet mit einem Foto vom Mikrofon. Es ist ein Anfang.","effects":{"schicksal":{"boese":-1},"bond":20,"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"conditions":{"wesen":["hitzig","dramatisch"]},"label":"Noch einmal richtig streiten, diesmal zu Ende","outcomes":[{"text":"Vier Stunden, zwei Teller, ein Nachbar mit Popcorn. Am Schluss umarmt ihr euch, und der Nachbar klatscht.","effects":{"schicksal":{"boese":-4},"bond":37,"stats":{"happiness":8},"moneyLocal":-30}}]}
+   ]
+  },
+  {
+   "id": "wied_kiste",
+   "title": "Ein Karton mit deinem Namen",
+   "emoji": "📦",
+   "text": "{name} steht nach {jahren} mit einem Karton da. „Beim Aufräumen gefunden. Deine Sachen.“ Oben liegen ein Pullover, eine Zahnbürste, ein Lottoschein und ein Schlüssel, zu dem dir nichts einfällt.",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"rolle":"ex"}},
+   "weight": 0,
+   "choices": [
+    {"label":"Den Lottoschein prüfen","outcomes":[{"text":"Vier Richtige. {€2600}. Die Frist läuft in zwei Stunden ab. Ihr rennt zu zweit.","effects":{"moneyLocal":2600,"bond":28,"stats":{"happiness":10}}},{"chance":2,"text":"Sechs Richtige. Verfallen seit neun Jahren. Ihr starrt lange auf die Wand.","effects":{"bond":27,"stats":{"happiness":-6}}}]},
+    {"label":"Den Schlüssel ausprobieren","outcomes":[{"text":"Er passt zu einem Schließfach am Bahnhof. Darin liegt ein Brief, den du selbst geschrieben und nie abgeschickt hast. {name} liest ihn jetzt.","effects":{"bond":36,"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Den Pullover anziehen","outcomes":[{"text":"Er passt. Fast. {name} sagt „Steht dir“ und schaut kurz weg.","effects":{"bond":28,"stats":{"happiness":5,"looks":1}}}]},
+    {"label":"Auch einen Karton holen: „Deine Sachen“","outcomes":[{"text":"Ihr tauscht wie auf einer Brücke im Nebel. Danach gibt es Kaffee aus der Tasse, die ihr beide behalten wolltet.","effects":{"bond":30,"schicksal":{"boese":-1},"stats":{"happiness":7}}}]},
+    {"label":"Die Zahnbürste benutzen","outcomes":[{"text":"Aus Prinzip. {name} geht rückwärts zur Tür.","effects":{"stats":{"happiness":5,"health":-1},"bond":6,"vars":{"wild":1}}}]},
+    {"label":"Alles ungesehen in den Müll werfen","outcomes":[{"text":"Ein bisschen zu laut. {name} nickt. „Hätte ich auch tun sollen. Vor {jahren}.“","effects":{"stats":{"happiness":-2},"bond":3}}]},
+    {"label":"Den Karton zum gemeinsamen Flohmarkt tragen","outcomes":[{"text":"{€35}, ein Sonnenbrand und die Erkenntnis, dass ihr als Verkaufsteam besser seid als damals als Paar.","effects":{"moneyLocal":35,"bond":31,"stats":{"happiness":7}}}]},
+    {"label":"Fragen, was ganz unten liegt","outcomes":[{"text":"Ein Foto von euch beiden, auf dem ihr beide blinzelt. Es war das schönste.","effects":{"bond":34,"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "wied_kasse",
+   "title": "Hinter dir an der Kasse",
+   "emoji": "🛒",
+   "text": "„Sie haben Ihre Gurke vergessen.“ Du drehst dich um. Es ist {name}, {jahre} älter, mit deiner Gurke in der Hand. Keiner von euch weiß, was man jetzt sagt.",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"jahre":{"min":5}}},
+   "weight": 0,
+   "choices": [
+    {"label":"Einen Kaffee vorschlagen","outcomes":[{"text":"Aus einem Kaffee werden drei. „{lage}“, so fasst {name} die letzten Jahre zusammen. Dann willst du es genauer wissen.","effects":{"bond":33,"stats":{"happiness":6}}}]},
+    {"label":"Die Gurke feierlich teilen","outcomes":[{"text":"Auf dem Parkplatz, mit einem Autoschlüssel als Messer. Es schmeckt nach früher und nach Autoschlüssel.","effects":{"bond":32,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"„Du hast dich gar nicht verändert“ sagen","outcomes":[{"text":"Es stimmt nicht, und ihr wisst es beide. Trotzdem steht {name} danach gerader.","effects":{"bond":27,"stats":{"happiness":4}}}]},
+    {"label":"Den Namen vergessen haben und hoffen","outcomes":[{"text":"„Na DU!“ rufst du. „Na DU“, ruft {name}. Ihr habt ihn beide vergessen. Es wird ein großartiger Nachmittag.","effects":{"bond":28,"stats":{"happiness":7}}},{"text":"„Sag meinen Namen“, sagt {name}. Du sagst „Gurke“.","effects":{"stats":{"happiness":-3},"schicksal":{"boese":0.5}}}]},
+    {"label":"Den ganzen Einkauf vergleichen","outcomes":[{"text":"Gleiche Nudeln, gleicher Käse, gleiche Tabletten gegen Sodbrennen. Ihr seid gleich schnell alt geworden.","effects":{"bond":30,"stats":{"happiness":6}}}]},
+    {"label":"Danke sagen, Gurke nehmen, gehen","outcomes":[{"text":"Zu Hause schneidest du sie in sehr dünne Scheiben und denkst an alles, was du hättest fragen können.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Nach dem fragen, was ihr damals vorhattet","outcomes":[{"text":"Eine Weltreise auf Mofas. Ihr schaut beide auf den Parkplatz. Dort steht ein Mofa. Es gehört jemand anderem. Noch.","effects":{"bond":35,"stats":{"happiness":8}}}]},
+    {"label":"Die Kassiererin entscheiden lassen, ob ihr reden sollt","outcomes":[{"text":"„Kasse zwei macht auf“, sagt sie. „Ihr zwei bleibt hier und redet.“ Ihr gehorcht.","effects":{"bond":32,"stats":{"happiness":8},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_hund",
+   "title": "Bei Fuß!",
+   "emoji": "🐕",
+   "text": "Im Park ruft jemand laut deinen Vornamen. Du drehst dich um. Ein Mops kommt angerannt. Dahinter {name}, {jahre} nicht gesehen und jetzt knallrot im Gesicht.",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{}},
+   "weight": 0,
+   "choices": [
+    {"label":"Kommen, wenn man dich ruft","outcomes":[{"text":"Ihr sitzt jetzt beide vor {name}, du und der Mops. {name} hat nur ein Leckerli. Du bekommst es.","effects":{"bond":32,"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Fragen, warum der Hund so heißt","outcomes":[{"text":"„Er ist stur, schnarcht und ich hab ihn lieb.“ Es ist das Netteste, was seit Jahren jemand über dich gesagt hat.","effects":{"bond":35,"stats":{"happiness":8}}}]},
+    {"label":"Beleidigt sein","outcomes":[{"text":"Der Mops ist auch beleidigt. Ihr schaut beide in dieselbe Richtung. {name} macht ein Foto.","effects":{"bond":18,"stats":{"happiness":3}}}]},
+    {"label":"Den eigenen Goldfisch {name} nennen","outcomes":[{"text":"Du kaufst extra einen. {name} besucht {name} jeden zweiten Sonntag.","effects":{"moneyLocal":-35,"bond":33,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Eine Lizenzgebühr verlangen","outcomes":[{"text":"{€10} im Jahr, zahlbar in Würstchen. Du bekommst sie pünktlich. Der Mops schaut jedes Mal zu.","effects":{"moneyLocal":10,"bond":30,"stats":{"happiness":7}}}]},
+    {"label":"Mit beiden eine Runde drehen","outcomes":[{"text":"Eine Runde um den Teich, dann noch eine. Nach der vierten legt sich der Mops hin, und ihr redet einfach weiter.","effects":{"bond":36,"stats":{"happiness":7,"fitness":1}}}]},
+    {"conditions":{"wesen":["gerissen","fies","chaotisch"]},"label":"Dem Hund heimlich einen neuen Namen beibringen","outcomes":[{"text":"Er hört jetzt auf „Finanzamt“. {name} ruft es seitdem durch den ganzen Park.","effects":{"bond":14,"stats":{"happiness":9},"vars":{"fies":1}}}]},
+    {"label":"So tun, als hättest du nichts gehört","outcomes":[{"text":"„{name}!“, rufst du aus Versehen dann doch. Ein Dackel kommt angelaufen.","effects":{"bond":26,"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "wied_doppel",
+   "title": "Kommt dir bekannt vor",
+   "emoji": "👥",
+   "text": "{name} stellt dir {neueliebe} vor. Gleiche Haare wie du. Gleiche Jacke. Gleiches nervöses Lachen. „Findest du auch, dass wir gut zusammenpassen?“, fragt {name} und merkt wirklich nichts.",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"rolle":"ex","liebe":true}},
+   "weight": 0,
+   "choices": [
+    {"label":"„Sehr gut sogar. Du hattest schon immer Geschmack.“","outcomes":[{"text":"{neueliebe} und du nickt gleichzeitig. Gleich lang. Es ist unheimlich und ein bisschen schön.","effects":{"bond":28,"stats":{"happiness":7}}}]},
+    {"label":"{neueliebe} beiseitenehmen und vor den Montagen warnen","outcomes":[{"text":"Dankbarer Händedruck. Ihr gründet eine Chatgruppe. {name} darf nichts davon wissen.","effects":{"bond":24,"stats":{"happiness":8},"schicksal":{"gut":1}}}]},
+    {"label":"Es laut aussprechen","outcomes":[{"text":"Stille. Dann schaut {name} von dir zu {neueliebe} und wieder zurück. „Oh nein.“ Alle drei müssen lachen.","effects":{"bond":30,"stats":{"happiness":9}}},{"text":"Stille. {neueliebe} zieht die Jacke aus, legt sie hin und geht.","effects":{"schicksal":{"liebe":"weg","boese":2},"stats":{"happiness":-4}}}]},
+    {"conditions":{"wesen":["wild","chaotisch","waghalsig"]},"label":"Für einen Tag die Plätze tauschen","outcomes":[{"text":"{name} merkt es erst abends, am Kreuzworträtsel. {neueliebe} hatte einen tollen Tag in deinem Büro.","effects":{"bond":26,"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Dir sofort eine andere Jacke kaufen","outcomes":[{"text":"Im Laden triffst du {neueliebe}. Gleiche Idee. Gleiche neue Jacke.","effects":{"moneyLocal":-130,"stats":{"happiness":5,"looks":2},"bond":14}}]},
+    {"label":"Fragen, ob {name} glücklich ist","outcomes":[{"text":"„Ja“, sagt {name} ohne Pause. Du wartest auf den Stich. Es kommt keiner.","effects":{"bond":32,"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Einen Ahnentest vorschlagen","outcomes":[{"text":"Ihr seid Cousins dritten Grades. {neueliebe} kommt jetzt zu euren Familienfeiern. {name} notgedrungen auch.","effects":{"moneyLocal":-80,"bond":29,"stats":{"happiness":8}}}]},
+    {"label":"Dich höflich verabschieden und im Auto schreien","outcomes":[{"text":"Neben dir auf dem Parkplatz schreit jemand in einem anderen Auto. Ihr nickt euch zu.","effects":{"stats":{"happiness":3},"bond":10}}]}
+   ]
+  },
+  {
+   "id": "wied_nachlass",
+   "title": "Post vom Notar",
+   "emoji": "🕯️",
+   "text": "{name} ist gestorben, und du erfährst es von einem Notar. „Es gibt einen Karton für Sie. Und eine Anweisung: Erst lachen, dann öffnen.“",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"tot":true}},
+   "weight": 0,
+   "choices": [
+    {"label":"Erst lachen, dann öffnen","outcomes":[{"text":"Das Lachen klingt furchtbar. Im Karton sind alle Briefe, die du je geschrieben hast, und ein Zettel: „Siehst du, geht doch.“","effects":{"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Gleich öffnen","outcomes":[{"text":"Eine Spieluhr, ein Schlüssel und {€3000} in einem Socken. „Für die Reise, die wir nie gemacht haben.“","effects":{"moneyLocal":3000,"stats":{"happiness":3}}}]},
+    {"label":"Die Reise wirklich machen","outcomes":[{"text":"Zwei Fahrkarten, ein leerer Platz am Fenster. Du erzählst dem leeren Platz alles. Der Schaffner locht auch die zweite Karte.","effects":{"moneyLocal":-700,"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Fragen, ob das ein Scherz ist","outcomes":[{"text":"Der Notar schaut in seine Papiere. „Laut Seite drei soll ich an dieser Stelle zwinkern.“ Er kann es nicht gut.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Zur Beerdigung gehen und etwas sagen","outcomes":[{"text":"Du wolltest drei Sätze sagen. Es werden zwanzig Minuten. Hinten klatscht jemand, und keiner findet es unpassend.","effects":{"stats":{"happiness":4},"vars":{"herz":1}}}]},
+    {"label":"Den Karton ungeöffnet in den Schrank stellen","outcomes":[{"text":"Er steht da und wartet. Er ist darin sehr gut. {name} war es auch.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Den Karton gemeinsam mit anderen von früher öffnen","outcomes":[{"text":"Ihr seid sieben. In dem Karton liegen sieben Umschläge. {name} wusste, dass du sie alle holst.","effects":{"stats":{"happiness":10},"bondAll":{"role":"freund","delta":6},"vars":{"herz":1}}}]},
+    {"label":"Den Notar auf einen Schnaps einladen","outcomes":[{"text":"Er hat {name} jahrelang beraten und kennt Geschichten, die du nicht kanntest. Du lernst {name} an diesem Abend noch einmal neu kennen.","effects":{"moneyLocal":-25,"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "wied_besuch",
+   "title": "Besuch für dich",
+   "emoji": "🪟",
+   "text": "Der Beamte ruft deinen Namen. Hinter der Scheibe sitzt {name}, nach {jahren} der erste Besuch, mit dem du nie gerechnet hättest. „Ich hab’s in der Zeitung gelesen“, sagt {name}. „Schlimmes Foto.“",
+   "conditions": {"minAge":18,"flagsAll":["inHaft"],"schicksal":{}},
+   "weight": 0,
+   "choices": [
+    {"label":"Die Hand an die Scheibe legen","outcomes":[{"text":"{name} legt die eigene dagegen und zieht sie sofort wieder weg. „Die klebt.“ Du lachst zum ersten Mal seit Wochen.","effects":{"bond":36,"stats":{"happiness":12}}}]},
+    {"label":"Fragen: „Warum bist du hier?“","outcomes":[{"text":"„Weil du es umgekehrt auch wärst.“ Du bist dir nicht sicher. Du nimmst dir fest vor, dass es stimmt.","effects":{"bond":35,"schicksal":{"boese":-2},"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Um einen Gefallen draußen bitten","outcomes":[{"text":"{name} füttert ab jetzt deine Fische, zahlt deine Post und erzählt allen, du seist auf Montage.","effects":{"bond":32,"schicksal":{"gut":-1},"stats":{"happiness":7}}}]},
+    {"label":"Um eine Feile bitten, sehr leise","outcomes":[{"text":"Eine Woche später kommt sie. Eine Akte. Vierhundert Seiten. {name} hat dich absichtlich falsch verstanden.","effects":{"bond":29,"stats":{"happiness":8,"smarts":1},"vars":{"wild":1}}}]},
+    {"label":"Aufstehen und gehen, aus Scham","outcomes":[{"text":"{name} kommt nächste Woche wieder. Und die Woche darauf. Beim vierten Mal bleibst du sitzen.","effects":{"bond":34,"stats":{"happiness":4}}}]},
+    {"label":"Dich nur über das Foto unterhalten","outcomes":[{"text":"Vierzig Minuten. Licht, Winkel, Frisur. Am Ende habt ihr einen Plan für das nächste.","effects":{"bond":30,"stats":{"happiness":9}}}]},
+    {"label":"Alles erzählen, von Anfang an","outcomes":[{"text":"Es braucht drei Besuche. {name} unterbricht dich nie, nur bei den Pinguinen.","effects":{"bond":38,"stats":{"happiness":8,"health":1}}}]},
+    {"label":"{name} für jemand anderen halten","outcomes":[{"text":"Du nennst {name} dreimal „Frau Direktorin“. {name} genehmigt dir einen zweiten Nachtisch. Es funktioniert.","effects":{"bond":28,"stats":{"happiness":10},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_zimmer214",
+   "title": "Zimmer 214",
+   "emoji": "🛏️",
+   "text": "Drei Tage Krankenhaus, nichts Schlimmes. Aus dem Nachbarbett kommt eine Stimme: „Ich erkenne dein Schnarchen.“ Es ist {name}. {jahre} her, und jetzt trennt euch nur ein Vorhang mit Enten.",
+   "conditions": {"minAge":60,"flagsNone":["inHaft"],"schicksal":{}},
+   "weight": 0,
+   "choices": [
+    {"label":"Den Vorhang aufziehen","outcomes":[{"text":"Ihr seht euch an und vergleicht wortlos die Narben. {name} gewinnt knapp.","effects":{"bond":37,"stats":{"happiness":9,"health":2}}}]},
+    {"label":"Durch den Vorhang weiterreden, die ganze Nacht","outcomes":[{"text":"Mit Vorhang seid ihr beide noch dreißig. Die Nachtschwester setzt sich dazu und sagt kein Wort.","effects":{"bond":42,"stats":{"happiness":11}}}]},
+    {"conditions":{"wesen":["wild","waghalsig","chaotisch"]},"label":"Ein Rollstuhlrennen vorschlagen","outcomes":[{"text":"Flur C, zwei Runden, Hausrekord. Der Chefarzt hatte auf dich gesetzt.","effects":{"bond":40,"stats":{"happiness":14,"health":-1},"vars":{"wild":1}}},{"text":"Ihr bleibt beide eine Woche länger. Es war die beste Woche des Jahres.","effects":{"bond":44,"stats":{"happiness":10,"health":-5}}}]},
+    {"label":"Den Pudding teilen","outcomes":[{"text":"Du bekommst Schokolade, {name} Vanille. Ohne ein Wort tauscht ihr. Das wusstet ihr beide noch.","effects":{"bond":39,"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Um ein anderes Zimmer bitten","outcomes":[{"text":"Zimmer 215. Durch die Wand klopft es. Dreimal kurz. Du klopfst zurück.","effects":{"bond":27,"stats":{"happiness":5}}}]},
+    {"label":"Beweisen, dass {name} schnarcht","outcomes":[{"text":"Du nimmst alles auf. Auf dem Band hört man euch beide, im Kanon.","effects":{"bond":33,"stats":{"happiness":9}}}]},
+    {"label":"Fragen, was {name} anders machen würde","outcomes":[{"text":"„Dich früher anrufen“, sagt {name}. Mehr fällt euch beiden nicht ein. Es ist auch genug.","effects":{"bond":45,"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Zusammen ausbüxen, im Nachthemd","outcomes":[{"text":"Bis zur Eisdiele sind es vierhundert Meter. Ihr braucht eine Stunde. Hinten ist es sehr windig.","effects":{"bond":43,"moneyLocal":-9,"stats":{"happiness":13},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "wied_nachbar",
+   "title": "Neu auf der Klingel",
+   "emoji": "🔔",
+   "text": "Nebenan ist jemand eingezogen. Auf dem Klingelschild steht {voll}. {jahre} habt ihr nichts voneinander gehört. Jetzt hört ihr alles voneinander, die Wand ist dünn.",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"],"schicksal":{"lage":["normal","karriere","pleite","guru","star"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Mit Brot und Salz klingeln","outcomes":[{"text":"{name} öffnet, mit Brot und Salz in der Hand. Ihr hattet beide denselben Gedanken und beide dasselbe Brot.","effects":{"bond":36,"stats":{"happiness":9}}}]},
+    {"label":"Klopfzeichen an die Wand","outcomes":[{"text":"Kurz, kurz, lang. Es heißt nichts. Trotzdem kommt eine Antwort. Nach drei Wochen habt ihr eine Sprache.","effects":{"bond":33,"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Durch den Türspion beobachten","outcomes":[{"text":"Du siehst ein Auge. {name} hatte dieselbe Idee, nur von der anderen Seite.","effects":{"bond":26,"stats":{"happiness":6}}}]},
+    {"label":"Dich über die Musik beschweren","outcomes":[{"text":"Es ist euer altes Lied. Du vergisst mitten im Satz, worüber du dich beschwerst.","effects":{"bond":34,"stats":{"happiness":7}}},{"text":"{name} dreht leiser, sagt aber: „Früher hättest du mitgesungen.“","effects":{"bond":14,"stats":{"happiness":-2}}}]},
+    {"conditions":{"wesen":["waghalsig","wild","hitzig"]},"label":"Die Wand durchbrechen","outcomes":[{"text":"Es war keine tragende Wand. Es war auch nicht deine. Ihr habt jetzt eine sehr große Küche und einen Termin mit der Verwaltung.","effects":{"moneyLocal":-1800,"bond":44,"stats":{"happiness":12},"vars":{"wild":1}}}]},
+    {"label":"Ein Zettel: „Ich bin es. Nur damit du es weißt.“","outcomes":[{"text":"Zurück kommt: „Ich weiß. Deshalb bin ich hergezogen.“","effects":{"bond":38,"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Einen Schlüssel tauschen, für Notfälle","outcomes":[{"text":"Der erste Notfall: Es gab keinen Käse mehr. Der zweite: {name} war traurig. Du hattest zum Glück den Schlüssel.","effects":{"bond":41,"schicksal":{"gut":1},"stats":{"happiness":7}}}]},
+    {"label":"Nur noch auf Socken laufen und hoffen","outcomes":[{"text":"Sechs Monate unentdeckt. Dann niest du. „Gesundheit!“, kommt es durch die Wand. „Hab mich schon gewundert.“","effects":{"bond":24,"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "wied_serviette",
+   "title": "Die Idee auf der Serviette",
+   "emoji": "🧻",
+   "text": "{name} ist reich geworden, und zwar mit dem Klapprad-Regenschirm. Deinem Klapprad-Regenschirm. Du hast ihn vor {jahren} auf eine Serviette gemalt. Im Interview nennt {name} es „eine Eingebung“.",
+   "conditions": {"minAge":24,"flagsNone":["inHaft"],"schicksal":{"lage":["reich"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Anrufen: „Schöne Eingebung.“","outcomes":[{"chance":2,"text":"Lange Stille. „Ich warte seit Jahren auf diesen Anruf“, sagt {name} und klingt erleichtert. Es gibt {€10000} und eine richtige Entschuldigung.","effects":{"moneyLocal":10000,"bond":30,"stats":{"happiness":8}}},{"text":"„Welche Serviette?“ Und aufgelegt.","effects":{"stats":{"happiness":-5},"schicksal":{"boese":0.5}}}]},
+    {"label":"Klagen, mit der Serviette als Beweis","outcomes":[{"text":"Du hast sie noch. Mit Senffleck und Datum. Dein Anwalt küsst sie. Vorsichtig.","effects":{"legalCase":{"kind":"ideenklau","secured":true},"schicksal":{"boese":1},"stats":{"happiness":3}}}]},
+    {"conditions":{"wesen":["schlau","gerissen","chaotisch"]},"label":"Noch eine Serviette vollmalen","outcomes":[{"text":"Der Toaster mit Heimweh. {name} kauft dir die Idee ab, diesmal vorher und mit Vertrag.","effects":{"moneyLocal":6000,"bond":28,"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Den Regenschirm kaufen und eine schlechte Bewertung schreiben","outcomes":[{"text":"„Ein Stern. Das Original war auf Papier besser.“ Sie bekommt vierzigtausend Herzen.","effects":{"moneyLocal":-90,"fame":2,"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Es {name} gönnen","outcomes":[{"text":"Du hättest es nie gebaut, und du weißt es. An deinem Geburtstag kommt ein Schirm mit deinen Initialen. {name} weiß es auch.","effects":{"bond":28,"schicksal":{"gut":1},"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Bei der Vorstellung des neuen Modells aufstehen","outcomes":[{"text":"„Der Griff war meine Idee!“ Kameras. {name} bittet dich auf die Bühne und tut so, als wäre es geplant.","effects":{"fame":5,"moneyLocal":3000,"bond":18,"stats":{"happiness":9}}}]},
+    {"label":"Um eine Stelle in der Firma bitten","outcomes":[{"text":"Abteilung für Eingebungen. Du bekommst einen Schreibtisch und einen Stapel Servietten.","effects":{"jobOffer":{"sector":"subject","levelUp":1},"bond":26,"stats":{"happiness":5}}}]},
+    {"label":"Im Regen stehen bleiben, aus Trotz","outcomes":[{"text":"Vier Leute mit deinem Schirm bieten dir einen Platz darunter an. Er ist wirklich gut.","effects":{"stats":{"happiness":-2,"health":-2}}}]}
+   ]
+  },
+  {
+   "id": "wied_wette",
+   "title": "Die Wette von damals",
+   "emoji": "🎲",
+   "text": "{name} ruft nach {jahren} an, ohne Hallo: „Heute ist der Tag. Die Wette. Wer als Erstes Rückenschmerzen vom Schlafen bekommt.“ Du hast heute Morgen vierzig Minuten gebraucht, um dir Socken anzuziehen.",
+   "conditions": {"minAge":30,"flagsNone":["inHaft"],"schicksal":{"rolle":["freund","bekannt"]}},
+   "weight": 0,
+   "choices": [
+    {"label":"Ehrlich sein und den Einsatz zahlen","outcomes":[{"text":"Der Einsatz: ein Tattoo, Motiv nach Wahl von {name}. Es ist eine Socke. Du liebst sie.","effects":{"bond":38,"moneyLocal":-150,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Behaupten, dir gehe es blendend","outcomes":[{"text":"„Dann beug dich mal vor“, sagt {name} durchs Telefon. Man hört es knacken. Auf beiden Seiten.","effects":{"bond":34,"stats":{"happiness":8}}},{"text":"{name} glaubt dir und zahlt. Du bekommst {€100} und musst jetzt für immer aufrecht gehen.","effects":{"moneyLocal":100,"bond":24,"stats":{"happiness":3},"vars":{"fies":1}}}]},
+    {"label":"Eine neue Wette abschließen","outcomes":[{"text":"Wer als Erstes „Früher war mehr Lametta“ sagt. Ihr legt beide sehr vorsichtig auf.","effects":{"bond":36,"stats":{"happiness":8}}}]},
+    {"label":"Fragen, ob es {name} gut geht","outcomes":[{"text":"„Ich wollte nur eine Ausrede zum Anrufen“, sagt {name}. Ihr redet bis zum nächsten Rückenschmerz.","effects":{"bond":40,"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Die Wette für ungültig erklären","outcomes":[{"text":"{name} hat sie notariell beglaubigen lassen. Mit elf. Der Notar war ein Teddybär, aber er hatte ein Siegel.","effects":{"bond":28,"stats":{"happiness":7}}}]},
+    {"label":"Zusammen zum Rückenkurs gehen","outcomes":[{"text":"Donnerstags, 18 Uhr, zwölf Matten. Ihr seid die Schlechtesten und die Lautesten.","effects":{"bond":42,"moneyLocal":-120,"stats":{"happiness":8,"health":4,"fitness":3}}}]},
+    {"label":"Sagen, dass du nicht mehr wettest","outcomes":[{"text":"„Wetten, doch?“, sagt {name}. Du beißt dir auf die Lippe. Es dauert neun Sekunden.","effects":{"bond":30,"stats":{"happiness":6}}}]},
+    {"label":"Auflegen und sofort dehnen","outcomes":[{"text":"Drei Übungen. Beim Aufstehen klingelt das Telefon wieder. {name} hat es knacken hören, durch die ganze Stadt.","effects":{"bond":26,"stats":{"happiness":5,"fitness":1}}}]}
+   ]
+  }
+ ]
+}

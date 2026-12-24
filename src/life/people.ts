@@ -68,6 +68,8 @@ export interface Person {
   estate?: number;
   /** Aus der eigenen Schulklasse (klasse.ts): Typ, Platz in der Geschichte, weggezogen. */
   schule?: import('./klasse').SchoolTie;
+  /** Freunde, Ex und Bekannte: wie es ihnen ergeht und was zwischen euch offen ist (schicksal.ts). */
+  fate?: import('./schicksal').FateData;
 }
 
 export interface PeopleData {
@@ -86,6 +88,8 @@ export const ROLE_LABEL: Record<Role, string> = {
 
 const FAMILY: Role[] = ['mutter', 'vater', 'geschwister', 'kind', 'grosseltern', 'enkel'];
 const MAX_FRIENDS = 10;
+/** Ab dieser Bindung gehört jemand von früher wieder dazu. */
+export const BACK_BOND = 25;
 
 export function people(state: GameState): PeopleData {
   const l = life(state);
@@ -98,12 +102,48 @@ export function personAge(state: GameState, p: Person): number {
 }
 
 export function personById(state: GameState, id: string | null | undefined): Person | undefined {
-  return id ? people(state).list.find((p) => p.id === id) ?? life(state).klasse?.list.find((p) => p.id === id) : undefined;
+  if (!id) return undefined;
+  const l = life(state);
+  return people(state).list.find((p) => p.id === id) ?? l.klasse?.list.find((p) => p.id === id) ?? l.frueher?.find((p) => p.id === id);
+}
+
+/** Kein Kontakt mehr: Die Person lebt außerhalb des Bekanntenkreises weiter und kann Jahre später wieder auftauchen (schicksal.ts). */
+export const isLost = (state: GameState, p: Person): boolean => !!life(state).frueher?.some((x) => x.id === p.id);
+
+/** Merkt sich, was zwischen euch offen ist: Hilfe, Groll, geliehenes Geld in Euro. */
+export function remember(state: GameState, p: Person, d: { gut?: number; boese?: number; schuld?: number }) {
+  const f = (p.fate ??= {});
+  if (d.gut) f.gut = Math.max(0, (f.gut ?? 0) + d.gut);
+  if (d.boese) f.boese = Math.max(0, (f.boese ?? 0) + d.boese);
+  if (d.schuld) {
+    f.schuld = Math.max(0, (f.schuld ?? 0) + d.schuld);
+    f.schuldSeit ??= state.character.age;
+  }
+}
+
+/** Der Kontakt reißt ab, durch Streit ("bruch") oder einfach so ("verloren"). Nur für vorläufige Personen ist es das Ende. */
+export function loseTouch(state: GameState, p: Person, weg: 'verloren' | 'bruch') {
+  const pd = people(state);
+  const l = life(state);
+  const known = pd.list.includes(p) && !p.temp && p.alive && !FAMILY.includes(p.role);
+  pd.list = pd.list.filter((x) => x.id !== p.id);
+  if (l.klasse) l.klasse.list = l.klasse.list.filter((x) => x.id !== p.id);
+  if (!known) return;
+  if (p.role === 'kollege' || p.role === 'chef') p.role = 'bekannt';
+  p.fate = { ...p.fate, weg, gesehen: state.character.age };
+  (l.frueher ??= []).push(p);
 }
 
 /** Wer nur aus der Klasse bekannt ist, wandert in den eigenen Bekanntenkreis (Freundschaft, Beziehung). */
 export function joinCircle(state: GameState, p: Person) {
-  const k = life(state).klasse;
+  const l = life(state);
+  if (l.frueher?.includes(p)) {
+    l.frueher = l.frueher.filter((x) => x !== p);
+    if (p.fate) delete p.fate.weg;
+    people(state).list.push(p);
+    return;
+  }
+  const k = l.klasse;
   if (!k?.list.includes(p)) return;
   k.list = k.list.filter((x) => x !== p);
   people(state).list.push(p);
@@ -144,6 +184,7 @@ export function takenFirstNames(state: GameState): Set<string> {
   const taken = new Set<string>([state.character.firstName]);
   for (const p of people(state).list) taken.add(p.firstName);
   for (const p of life(state).klasse?.list ?? []) taken.add(p.firstName);
+  for (const p of life(state).frueher ?? []) taken.add(p.firstName);
   return taken;
 }
 
@@ -188,7 +229,7 @@ export function addPerson(state: GameState, content: LifeContent, rng: Rng, opts
 }
 
 /** Zufälliger Beruf. Wer jung ist, steht noch auf den unteren Stufen (keine Kinoleitung mit 18). */
-function randomOccupation(content: LifeContent, rng: Rng, age: number): { sector: string; occupation: string } {
+export function randomOccupation(content: LifeContent, rng: Rng, age: number): { sector: string; occupation: string } {
   const job = rng.pick(content.jobs.filter((j) => !j.talent));
   const top = age < 22 ? 0 : age < 27 ? 1 : 2;
   return { sector: job.sector, occupation: job.levels[Math.min(job.levels.length - 1, rng.int(0, top))].title };
@@ -352,6 +393,7 @@ function yearOffers(state: GameState, content: LifeContent, rng: Rng, age: numbe
 
 export function personDies(state: GameState, p: Person, age: number, cause: string, rng?: Rng) {
   if (!p.alive) return;
+  if (isLost(state, p)) joinCircle(state, p);
   p.alive = false;
   p.diedAge = age;
   const pd = people(state);
@@ -576,7 +618,8 @@ export function registerInteractions(source: InteractionSource) {
 export function interactionsFor(state: GameState, p: Person): Interaction[] {
   const age = state.character.age;
   const pAge = personAge(state, p);
-  if (!p.alive || pAge < 0) return [];
+  // Ohne Kontakt weiß die Figur nicht, dass jemand gestorben ist.
+  if ((!p.alive && !isLost(state, p)) || pAge < 0) return [];
   const only = interactionSources.find((x) => x.only?.(state, p));
   if (only) return only.options(state, p);
   const list: Interaction[] = [{ id: 'zeit', label: tr`Zeit verbringen`, emoji: '☕' }];
@@ -791,14 +834,17 @@ export function interact(state: GameState, content: LifeContent, personId: strin
       case 'helfen': {
         p.bond = clampStat(p.bond + rng.int(10, 15));
         addStat(next, 'happiness', 2);
+        remember(next, p, { gut: 1 });
         const l = life(next);
         l.vars = { ...(l.vars ?? {}), karma: (l.vars?.karma ?? 0) + 1 };
         return { success: true, text: tr`Du hilfst ${n} mit Geld aus. ${n} ist dir sehr dankbar.` };
       }
       case 'leihen': {
         if (rng.chance(clamp((p.bond - 30) / 80, 0.05, 0.8))) {
-          const amount = world.localPrice(next, rng.int(3, 20) * 100);
+          const euro = rng.int(3, 20) * 100;
+          const amount = world.localPrice(next, euro);
           next.character.money += amount;
+          remember(next, p, { schuld: euro });
           p.bond = clampStat(p.bond - 4);
           return { success: true, text: tr`${n} leiht dir ${formatMoney(amount, next)}. „Aber ich will es wiederhaben!“` };
         }
@@ -818,17 +864,19 @@ export function interact(state: GameState, content: LifeContent, personId: strin
       }
       case 'trennen': {
         breakUp(next, p, tr`Du hast dich von ${n} getrennt.`);
+        remember(next, p, { boese: 1 });
         return { success: true, text: tr`Du gehst getrennte Wege mit ${n}.` };
       }
       case 'streit': {
         p.bond = clampStat(p.bond - rng.int(8, 20));
         addStat(next, 'happiness', rng.int(-3, 2));
+        remember(next, p, { boese: 0.5 });
         return { success: true, text: tr`Ihr habt euch heftig gestritten, ${n} und du.` };
       }
       case 'abbrechen': {
-        p.role = 'bekannt';
         p.bond = 0;
-        people(next).list = people(next).list.filter((x) => x.id !== p.id);
+        remember(next, p, { boese: 1 });
+        loseTouch(next, p, 'bruch');
         return { success: true, text: tr`Du hast den Kontakt zu ${n} abgebrochen.` };
       }
       default: {

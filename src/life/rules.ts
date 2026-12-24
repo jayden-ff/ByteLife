@@ -1,7 +1,7 @@
 import { clampStat, inRange, type ConditionHandlers, type EffectHandlers, type GameState, type Range, type Rng } from '../core';
 import { endJob, jobDef, makeJobOffer, promote } from './career';
 import { sceneEffect } from './scenes';
-import { addPerson, breakUp, joinCircle, living, partnerOf, people, personAge, personById, personDies, type Role } from './people';
+import { BACK_BOND, addPerson, breakUp, isLost, joinCircle, living, loseTouch, partnerOf, people, personAge, personById, personDies, type Role } from './people';
 import type { LifeContent, LifeData } from './types';
 import { log, setFlag } from './util';
 import { world } from './world';
@@ -85,7 +85,10 @@ export function lifeConditionHandlers(content: LifeContent): ConditionHandlers {
       return !!p && inRange(p.bond, v as Range);
     },
     /** Lebt die beteiligte Person noch und gibt es noch Kontakt? Für Folgeereignisse mit keepSubject. */
-    subjectAlive: (s, v) => !!personById(s, s.subjectId)?.alive === Boolean(v),
+    subjectAlive: (s, v) => {
+      const p = personById(s, s.subjectId);
+      return (!!p?.alive && !isLost(s, p)) === Boolean(v);
+    },
     /** Familienwohlstand, z. B. ["arm"]. */
     familyWealth: (s, v) => asArr(v).includes(people(s).wealth),
     /** Zähler, z. B. { "sucht": { "min": 3 } }. */
@@ -150,7 +153,10 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
     /** Bindung zur beteiligten Person ändern. */
     bond: (s, v, rng) => {
       const p = subject(s);
-      if (p) p.bond = clampStat(p.bond + num(v, rng));
+      if (!p) return;
+      p.bond = clampStat(p.bond + num(v, rng));
+      // Wer nach Jahren wieder auftaucht und bleibt, gehört wieder zum Bekanntenkreis.
+      if (p.bond >= BACK_BOND && isLost(s, p)) joinCircle(s, p);
     },
     /** Bindung mehrerer Personen ändern: { "role": "kind", "delta": 5 }, oder nur eine Zahl für alle Nahestehenden. */
     bondAll: (s, v, rng) => {
@@ -181,14 +187,12 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       p.temp = false;
       joinCircle(s, p);
     },
-    /** Beteiligte Person verschwindet aus dem Leben (zieht weg, Kontakt bricht ab). */
+    /** Beteiligte Person verschwindet aus dem Leben (zieht weg, Kontakt bricht ab). Freunde und Ex können wieder auftauchen. */
     subjectLeaves: (s) => {
       const p = subject(s);
       if (!p) return;
       if (p.role === 'partner' || p.role === 'ehepartner') breakUp(s, p, tr`${p.firstName} ist weg.`);
-      people(s).list = people(s).list.filter((x) => x.id !== p.id);
-      const k = lifeOf(s)?.klasse;
-      if (k) k.list = k.list.filter((x) => x.id !== p.id);
+      loseTouch(s, p, 'verloren');
     },
     /** Beteiligte Person stirbt. Wert: Ursache. */
     subjectDies: (s, v) => {
