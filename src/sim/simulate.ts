@@ -376,6 +376,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
     if (policy !== 'passiv') s = lawYear(s, content, bot);
 
     if (hook) s = hook(s, bot);
+    // Ein Auslandseinsatz kann mitten im Jahr tödlich enden, dann gibt es keinen Geburtstag mehr.
+    if (!s.character.alive) break;
     if (age >= 18 && !life(s).job && !life(s).stage && !life(s).retired) unemployed++;
 
     s = lifeAgeUp(s, catalog, content).state;
