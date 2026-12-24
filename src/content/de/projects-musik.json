@@ -1,0 +1,838 @@
+{
+ "genres": [
+  {"id":"pop","name":"Pop","emoji":"🎤","best":["liebe","party"],"bad":["wut","politik"],"critics":-4,"crowd":1.25,"star":"Popstar"},
+  {"id":"rock","name":"Rock","emoji":"🎸","best":["wut","fernweh"],"bad":["unsinn"],"critics":0,"crowd":1.05,"star":"Rockstar"},
+  {"id":"punk","name":"Punk","emoji":"⚡","best":["wut","politik","knast"],"bad":["liebe","geld"],"critics":4,"crowd":0.8,"star":"Punk-Ikone"},
+  {"id":"hiphop","name":"Hip-Hop","emoji":"🧢","best":["geld","familie","knast"],"bad":["fernweh"],"critics":0,"crowd":1.15,"star":"Rapstar"},
+  {"id":"elektro","name":"Elektro","emoji":"🎛️","best":["nacht","party"],"bad":["familie","politik"],"critics":1,"crowd":1.05,"star":"Elektro-Star"},
+  {"id":"schlager","name":"Schlager","emoji":"🌹","best":["liebe","fernweh","unsinn"],"bad":["wut","politik","knast"],"critics":-9,"crowd":1.3,"star":"Schlagerstar"},
+  {"id":"metal","name":"Metal","emoji":"🤘","best":["wut","nacht"],"bad":["liebe","party"],"critics":2,"crowd":0.85,"star":"Metal-Legende"},
+  {"id":"jazz","name":"Jazz","emoji":"🎷","best":["nacht","trennung"],"bad":["party","geld"],"critics":10,"crowd":0.55,"star":"Jazzlegende"},
+  {"id":"lieder","name":"Liedermacher","emoji":"🪕","best":["trennung","familie","politik"],"bad":["party","geld"],"critics":7,"crowd":0.8,"star":"Songlegende"}
+ ],
+ "themes": [
+  {"id":"liebe","name":"Liebe","emoji":"💘","about":"partner","minAge":13,"good":"{wer} hört den Song im Auto und dreht lauter.","bad":"{wer} fragt höflich, ob das ironisch gemeint ist."},
+  {"id":"trennung","name":"Trennung","emoji":"💔","about":"ex","minAge":13,"good":"{wer} hört ihn auch. Zweimal. Beim zweiten Mal bis zum Ende.","bad":"{wer} erkennt sich in Zeile drei und schreibt eine sehr lange Nachricht."},
+  {"id":"familie","name":"Zuhause","emoji":"🏡","about":"eltern","good":"{wer} spielt ihn der ganzen Nachbarschaft vor. Mehrmals.","bad":"{wer} findet, das mit dem Kartoffelsalat hätte nicht sein müssen."},
+  {"id":"kind","name":"Dein Kind","emoji":"🧸","about":"kind","minAge":18,"good":"{wer} summt mit. Es ist die ehrlichste Kritik deines Lebens.","bad":"{wer} bittet dich, das nie auf einem Schulfest zu spielen."},
+  {"id":"party","name":"Party","emoji":"🪩"},
+  {"id":"wut","name":"Wut","emoji":"💢"},
+  {"id":"fernweh","name":"Fernweh","emoji":"🌅"},
+  {"id":"geld","name":"Geld","emoji":"💸"},
+  {"id":"nacht","name":"Nacht","emoji":"🌙"},
+  {"id":"politik","name":"Haltung","emoji":"✊","minAge":14},
+  {"id":"unsinn","name":"Unsinn","emoji":"🦆"},
+  {"id":"knast","name":"Gitter","emoji":"⛓️","flag":"inHaft"}
+ ],
+ "parts": [{"id":"gesang","name":"Gesang","emoji":"🎤","job":"Sänger/in || Singer"},{"id":"gitarre","name":"Gitarre","emoji":"🎸","job":"Gitarrist/in || Guitarist"},{"id":"bass","name":"Bass","emoji":"🪕","job":"Bassist/in || Bass player"},{"id":"schlagzeug","name":"Schlagzeug","emoji":"🥁","job":"Schlagzeuger/in || Drummer"},{"id":"tasten","name":"Tasten","emoji":"🎹","job":"Pianist/in || Pianist"}],
+ "traits": [
+  {"id":"diva","name":"Diva","emoji":"💅","hint":"Licht nur von links. Auf der Bühne ein Ereignis.","live":6,"stress":3},
+  {"id":"perfekt","name":"Perfektionismus","emoji":"📐","hint":"Hört einen falschen Ton durch zwei Wände.","q":5,"stress":2},
+  {"id":"ruhe","name":"Ruhepol","emoji":"🫖","hint":"Kocht Tee, wenn andere schreien.","stress":-4,"q":1},
+  {"id":"chaos","name":"Chaostalent","emoji":"🌪️","hint":"Kommt immer, nur nie zur richtigen Probe.","live":4,"stress":3,"q":2},
+  {"id":"genie","name":"Genie","emoji":"🧠","hint":"Schreibt Refrains auf Servietten und verliert die Servietten.","q":8,"stress":2},
+  {"id":"party","name":"Partytier","emoji":"🍾","hint":"Die Aftershow beginnt vor der Show.","live":5,"stress":1,"q":-1},
+  {"id":"sparsam","name":"Pfennigfuchser","emoji":"🧾","hint":"Verhandelt sogar mit Parkuhren.","money":0.15},
+  {"id":"rampe","name":"Rampensau","emoji":"🔥","hint":"Springt ins Publikum. Auch bei zwölf Leuten.","live":8,"stress":1},
+  {"id":"still","name":"Großes Schweigen","emoji":"🗿","hint":"Hat seit März nichts gesagt. Spielt fantastisch.","q":3,"stress":-2},
+  {"id":"plan","name":"Mit Klemmbrett","emoji":"📋","hint":"Es gibt einen Plan für die Pause vom Plan.","q":1,"money":0.08,"stress":-1}
+ ],
+ "venues": [
+  {
+   "id": "strasse",
+   "name": "Fußgängerzone",
+   "emoji": "🧢",
+   "hint": "Der Hut ist die ehrlichste Kritik.",
+   "minFans": 0,
+   "minSkill": 0,
+   "pay": [20,140],
+   "gain": [6,26],
+   "pct": 0.002,
+   "diff": 12,
+   "stress": 2,
+   "ruf": 1,
+   "ok": ["Ein Kind tanzt, eine Oma wirft einen Schein. Mehr Ruhm braucht kein Dienstag.","Nach dem dritten Lied bleibt sogar der Mann mit dem Aktenkoffer stehen.","Eine Taube bleibt das ganze Set. Die Menschen bleiben auch."],
+   "flop": ["Der Panflötenmann nebenan hat einen größeren Verstärker.","Jemand wirft einen Knopf in den Hut. Immerhin einen schönen."]
+  },
+  {"id":"kneipe","name":"Kneipe um die Ecke","emoji":"🍺","hint":"Zwischen Dartscheibe und Klotür.","minFans":0,"minSkill":10,"minAge":14,"pay":[80,380],"gain":[12,60],"pct":0.004,"diff":24,"stress":4,"ok":["Die Dartrunde hört auf zu werfen. Höheres Lob gibt es hier nicht.","Beim letzten Lied singt der Wirt. Er hat 19 Jahre lang nicht gesungen."],"flop":["Fußball läuft auch. Ihr seid Zweiter.","Der größte Applaus kommt, als jemand ein Glas fallen lässt."]},
+  {"id":"hochzeit","name":"Hochzeit spielen","emoji":"💒","hint":"Gutes Geld, viel Buffet, wenig Würde.","minFans":0,"minSkill":22,"minAge":15,"pay":[600,1500],"gain":[2,10],"pct":0,"diff":26,"stress":4,"ruf":-3,"ok":["Um Mitternacht tanzt der Brautvater auf dem Tisch. Euer Honorar auch fast.","Ihr spielt das eine Lied elf Mal. Für das elfte Mal gibt es Trinkgeld."],"flop":["Der Onkel nimmt sich das Mikrofon und behält es.","Ihr spielt versehentlich den Trennungssong. Beim Brautwalzer."]},
+  {"id":"club","name":"Clubkonzert","emoji":"🔊","hint":"Eigener Name auf dem Plakat, falsch geschrieben.","minFans":700,"minSkill":20,"minAge":15,"pay":[500,1600],"perFan":0.05,"gain":[60,260],"pct":0.03,"diff":38,"stress":6,"ruf":1,"ok":["Schweiß tropft von der Decke. Es ist nicht nur eurer.","Beim Refrain hält die Menge den Ton länger als du."],"flop":["Der Mischer ist verliebt und schaut nicht auf die Regler.","Es kommen 40 Leute. 31 stehen auf der Gästeliste."]},
+  {"id":"tv","name":"Fernsehauftritt","emoji":"📺","hint":"Drei Minuten, Millionen Sofas.","minFans":25000,"minSkill":30,"minAge":15,"pay":[1500,4000],"gain":[1500,6000],"pct":0.06,"diff":50,"stress":5,"ruf":-1,"ok":["Im Studio klatschen sie nach Schild. Zu Hause klatschen sie freiwillig.","Der Moderator vergisst eure Namen, das Land nicht."],"flop":["Die Tonspur vom Band startet vor dir. Alle sehen es.","Ihr spielt nach einem sprechenden Papagei. Niemand erinnert sich an euch."]},
+  {
+   "id": "festival",
+   "name": "Festival",
+   "emoji": "⛺",
+   "hint": "Schlamm, Sonne, Dosenravioli.",
+   "minFans": 8000,
+   "minSkill": 30,
+   "minAge": 15,
+   "pay": [2500,9000],
+   "perFan": 0.08,
+   "gain": [500,2500],
+   "pct": 0.07,
+   "diff": 54,
+   "stress": 8,
+   "ruf": 2,
+   "ok": ["Um 18 Uhr geht die Sonne genau in eurem Refrain unter. Bestellen kann man das nicht.","20.000 Leute springen gleichzeitig. Ein Erdbebeninstitut ruft an."],
+   "flop": ["Regen. Es bleiben elf Fans und ein Rettungssanitäter.","Auf der Nachbarbühne spielt jemand lauter. Und besser."]
+  },
+  {
+   "id": "halle",
+   "name": "Große Halle",
+   "emoji": "🏟️",
+   "hint": "Hier passt dein ganzes Dorf rein. Dreimal.",
+   "minFans": 120000,
+   "minSkill": 40,
+   "minAge": 16,
+   "pay": [8000,30000],
+   "perFan": 0.1,
+   "gain": [4000,12000],
+   "pct": 0.05,
+   "diff": 62,
+   "stress": 9,
+   "ruf": 1,
+   "ok": ["12.000 Handylichter. Eins davon gehört deiner Grundschullehrerin.","Ihr spielt drei Zugaben. Der Hausmeister dreht das Licht an und wieder aus."],
+   "flop": ["Du begrüßt die falsche Stadt. Zweimal.","Die Hebebühne bleibt auf halber Höhe stehen. Ihr spielt weiter, von den Knien abwärts sichtbar."]
+  }
+ ],
+ "tours": [
+  {"id":"bulli","name":"Tour im Kleinbus","emoji":"🚐","hint":"Zwölf Kneipen, ein Kleinbus, keine Heizung.","minFans":250,"cap":3000,"rate":0.5,"price":12,"margin":0.6,"diff":28,"stress":12},
+  {"id":"clubs","name":"Clubtour","emoji":"🎟️","hint":"Ausverkauft klingt auch bei 300 Leuten gut.","minFans":5000,"cap":40000,"rate":0.22,"price":28,"margin":0.38,"diff":45,"stress":16},
+  {"id":"hallen","name":"Hallentour","emoji":"🏟️","hint":"Eigene Lichtshow, eigener Koch, eigene Sorgen.","minFans":80000,"cap":300000,"rate":0.16,"price":55,"margin":0.3,"diff":58,"stress":20,"free":true},
+  {"id":"stadien","name":"Stadiontour","emoji":"🎆","hint":"Feuerwerk. Und ein Schrank nur für die Hosen.","minFans":1500000,"cap":1200000,"rate":0.12,"price":80,"margin":0.2,"diff":70,"stress":24,"free":true},
+  {"id":"welt","name":"Welttournee","emoji":"🌍","hint":"14 Monate, 60 Städte, ein Heimweh.","minFans":6000000,"cap":3500000,"rate":0.11,"price":90,"margin":0.18,"diff":76,"stress":32,"free":true}
+ ],
+ "studios": [
+  {"id":"zimmer","name":"Schlafzimmer","emoji":"🛏️","hint":"Eierkartons an der Wand, Mutter im Hintergrundchor.","cost":120,"q":-4,"spread":8},
+  {"id":"studio","name":"Richtiges Studio","emoji":"🎙️","hint":"Eine Tontechnikerin, die beim Zuhören die Augen schließt.","cost":4500,"q":3,"spread":5},
+  {"id":"huette","name":"Hütte im Wald","emoji":"🌲","hint":"Drei Wochen ohne Netz. Entweder Meisterwerk oder Lagerkoller.","cost":9000,"q":4,"spread":11},
+  {"id":"star","name":"Starproduzent","emoji":"🕶️","hint":"Trägt Sonnenbrille im Dunkeln und sagt „mehr Glocke“.","cost":160000,"q":9,"spread":4,"minFans":20000}
+ ],
+ "labels": [
+  {"id":"tanteerna","name":"Tante Erna Tonträger","emoji":"🫖","kind":"klein","text":"Verträge am Küchentisch, Kuchen inklusive."},
+  {"id":"wanne","name":"Warme Wanne Records","emoji":"🛁","kind":"klein","text":"Zwei Leute, ein Keller, sehr viel Liebe."},
+  {"id":"kellerton","name":"Kellerton","emoji":"🔦","kind":"indie","text":"Klein, ehrlich, zahlt meistens pünktlich."},
+  {"id":"seitenwind","name":"Seitenwind Musik","emoji":"🍃","kind":"indie","text":"Hier darfst du machen, was du willst. Leider auch die Buchhaltung."},
+  {"id":"monopol","name":"Monopol Musik","emoji":"🏢","kind":"major","text":"40 Etagen, ein Lächeln. Dein Lied läuft überall, auch im Fahrstuhl."},
+  {"id":"globalklang","name":"Global Klang","emoji":"🌐","kind":"major","text":"Sie nennen dich „Inhalt“, aber sehr herzlich."},
+  {"id":"blitz","name":"Blitzstar Entertainment","emoji":"⚡","kind":"hai","text":"Viel Geld sofort, Stift liegt bereit, Rückfragen stören."},
+  {"id":"hai","name":"Freddy Flosse Musikverlag","emoji":"🦈","kind":"hai","text":"„Wir sind wie eine Familie.“ Freddy hat keine Familie mehr."}
+ ],
+ "lists": [
+  {
+   "id": "band",
+   "list": [
+    "Die Nachbarn von oben",
+    "Kellerkinder",
+    "Zweite Mahnung",
+    "Laut und Deutlich",
+    "Tante Traktor",
+    "Die leisen Dörfer",
+    "Nasser Hund",
+    "Restposten",
+    "Falsche Freunde",
+    "Der Kühlschrank brummt",
+    "Montag kommt",
+    "Drei Punkte in Flensburg",
+    "Oma war Punk",
+    "Warme Milch",
+    "Sieben Uhr Bohrmaschine",
+    "Kein Anschluss",
+    "Plastikpalme",
+    "Die Umleitung",
+    "Schlechte Ausrede",
+    "Heimweg",
+    "Blaulicht im Regen",
+    "Zimmer 12",
+    "Fahrstuhlmusik",
+    "Die Zugabe",
+    "Vier Affen",
+    "Kabelsalat",
+    "Halbe Portion",
+    "Unbekannter Absender",
+    "Endstation",
+    "Glück im Unglück",
+    "Mutter hat angerufen",
+    "Der letzte Bus"
+   ]
+  },
+  {"id":"solo","list":["{name} ohne Punkt","DJ Feierabend","MC Sparbuch","{name} und die Stille","Kapitän Moll","Fräulein Fuchs","Der echte {name}","Lil Butterbrot","{name} von nebenan","Nachtfalter","Baron Bass","Zuckerwatte","{name} Superstar","Echo","Onkel Donner","Samt"]},
+  {"id":"liebe","list":["Dein Name am Handy","Zwei Zahnbürsten","Bleib noch bis Dienstag","Deine kalten Füße","Alles auf dich","Du riechst nach Sommer","Halb eins, ganz deins","Ich lass das Licht an","Fensterplatz","Mein Herz hat Netz","Zusammen zu spät","Lieblingspulli","Vielleicht für immer","Schmetterlinge mit Helm"]},
+  {"id":"trennung","list":["Deine Kiste steht im Flur","Wer kriegt den Hund","Ungelesen","Drei Punkte","Ich bin übrigens glücklich","Dein Netflix war meins","Ein Teller weniger","Schönes Leben noch","Falsch abgebogen","Die Pflanze lebt, wir nicht","Halbes Doppelbett","Blockiert","Letzte Nachricht 2:14","Gib mir den Pulli zurück"]},
+  {"id":"familie","list":["Mamas Küche, zweiter Stock","Kartoffelsalat","Der Geruch von Papas Auto","Hausschuhe","Nur ein kleiner Ort","Wir essen um sechs","Klingelschild","Omas Radio","Ruf an, wenn du da bist","Reihenhaus, Nummer 9","Kinderzimmer","Bring Brot mit"]},
+  {"id":"kind","list":["Kleine Schuhe","Noch fünf Minuten","Gute Nacht, Dino","Du hast meine Augen","Schlaf endlich","Matschhose","Als ich dein Held war","Wer hat hier gemalt","Schultüte","Papierflieger"]},
+  {"id":"party","list":["Bis die Nachbarn klingeln","Konfetti im Haar","Noch einer geht","Sonntag gibt's nicht","Hände hoch, Handy runter","Garderobe 247","Tanz, du Toaster","Wer hat die Schlüssel","Freitag im Blut","Polonaise auf Ex","Die Bar macht nie zu","Barfuß im Taxi"]},
+  {"id":"wut","list":["Leck mich, Drucker","Alles kaputt außer mir","Schrei","Kein Respekt","Montagsgesicht","Nicht mein Chef","Tür zu","Ruhestörung","Ich zähle bis drei","Faust in der Tasche","Warteschleife","Feuer im Parkhaus"]},
+  {"id":"fernweh","list":["Irgendwo ohne Funkloch","Letzte Tankstelle","Meer im Rückspiegel","Ein Koffer, kein Plan","Nachtzug","Hinter den Kränen","Sand im Bett","Autobahn nach Süden","Postkarte ohne Text","Möwen klauen Pommes","Weit weg ist auch schön","Kilometer 412"]},
+  {"id":"geld","list":["Dispo","Goldzahn","Mehr Nullen","Pfandflaschen-König","Mein erstes Komma","Die Steuer klingelt","Champagner mit Kraneburger","Reich aber traurig","Kleingeld","Kein Limit","Trinkgeld","Die Karte geht nicht"]},
+  {"id":"nacht","list":["Vier Uhr neunzehn","Laternen","Der Mond schuldet mir was","Kein Schlaf für niemand","Tankstellenlicht","Dachkante","Blaue Stunde","Fledermausmusik","Schatten mit Hut","Spätkauf","Nachts sind alle laut","Der Kühlschrank leuchtet"]},
+  {"id":"politik","list":["Die da oben","Wahlplakat","Wir sind viele","Nicht in meinem Namen","Der Minister tanzt","Baustelle Zukunft","Formular 27b","Lauter","Miete","Bitte ziehen Sie eine Nummer","Kein Mensch ist leise","Morgen brennt Licht"]},
+  {"id":"unsinn","list":["Ente mit Hut","Mein Goldfisch macht Yoga","Pommes sind auch Gemüse","Banane am Telefon","Der Toaster liebt mich","Hubschrauber aus Käse","Wer hat das Faultier bestellt","Gurkenglas","Drei Dackel, ein Mantel","Opas Laserschwert","Kniekehle","Schnitzel im Weltall"]},
+  {"id":"knast","list":["Hofgang","Zelle mit Aussicht","Suppe am Donnerstag","Noch 412 Tage","Der Schlüssel klirrt","Unschuldig, Euer Ehren","Gitterstäbe zählen","Besuchszeit","Freigang im Kopf","Block C"]},
+  {"id":"alben","list":["Alles muss raus","Mittelgroße Gefühle","Bitte nicht füttern","Kein Plan B","Die Ruhe davor","Fenster zum Hof","Das hier ist kein Hobby","Zimmerlautstärke","Schwarz auf Bunt","Wir hatten kein Internet","Umzugskartons","Nächste Haltestelle","Lose Enden","Das zweite Album","Rückgabe ausgeschlossen","Goldene Mitte","Vom Dach aus","Nachspielzeit","Selbstgespräche","Alles Gute und so","Starkstrom","Größer als der Proberaum","Letzte Warnung","Best of Nichts"]}
+ ],
+ "scenes": [
+  {
+   "kind": "tour",
+   "title": "Auf Tour",
+   "emoji": "🚐",
+   "moods": ["🥱","😬","🙂","🤩","🔥"],
+   "flow": [["abfahrt"],["buehne"],["unterwegs"],["buehne","unterwegs"],["finale"]],
+   "steps": [
+    {
+     "id": "a_regel",
+     "group": "abfahrt",
+     "text": "Gitti, eure Tourleitung, steht mit Klemmbrett im Bus: „Eine Regel gilt bis zum letzten Tag. Du bestimmst sie. Überleg gut.“",
+     "choices": [
+      {"label":"„Vor jeder Show essen wir zusammen.“","score":3,"reply":"Gitti schreibt es auf und unterstreicht es. Zweimal.","ctx":{"bond":6,"stress":-4}},
+      {"label":"„Wer zuletzt kommt, trägt den Verstärker.“","chance":0.6,"pass":3,"fail":-1,"reply":"Ihr seid auf der ganzen Tour kein einziges Mal zu spät.","ctx":{"stress":-2},"replyFail":"Du trägst ihn elfmal.","statsFail":{"fitness":2},"ctxFail":{"stress":3}},
+      {"label":"„Es gibt keine Regeln!“","chance":0.35,"pass":2,"fail":-3,"reply":"Es wird die Tour, über die später Bücher geschrieben werden.","ctx":{"fans":3,"stress":5},"replyFail":"Am zweiten Tag fehlt der Busfahrer.","ctxFail":{"stress":8,"geld":-6}},
+      {"label":"„Niemand spielt Blockflöte nach 22 Uhr.“","score":1,"reply":"„Das war schon letztes Jahr meine Regel“, sagt Gitti leise.","ctx":{"stress":-3}},
+      {"label":"„Jeden Tag ruft jemand zu Hause an.“","score":3,"reply":"Gitti dreht sich kurz weg. Ihre Mutter bekommt an dem Abend auch einen Anruf.","ctx":{"stress":-5},"stats":{"happiness":2}},
+      {"label":"„Was im Bus passiert, bleibt im Bus.“ [when:{\"adult\":true}]","chance":0.55,"pass":2,"fail":-2,"reply":"Es passiert sehr viel im Bus. Du lächelst wochenlang.","ctx":{"stress":-6},"stats":{"happiness":3},"replyFail":"Der Bus hat Fenster.","ctxFail":{"ruf":-4,"fans":3}},
+      {"label":"„Wir sparen. Alle duschen beim Publikum zu Hause.“","chance":0.5,"pass":2,"fail":-2,"reply":"Ihr bekommt Suppe, Handtücher und einmal ein Patenkind.","ctx":{"geld":8,"fans":3},"replyFail":"In Bielefeld duschst du im falschen Haus.","ctxFail":{"geld":5,"stress":6}},
+      {"label":"„Du bist die Regel, Gitti.“","check":{"stat":"looks","min":40},"pass":3,"fail":0,"reply":"Sie wird rot. Das hat noch niemand geschafft. Ab jetzt läuft alles wie ein Uhrwerk.","ctx":{"stress":-5},"replyFail":"„Schleimer.“ Aber sie schreibt es auf."}
+     ]
+    },
+    {
+     "id": "a_koffer",
+     "group": "abfahrt",
+     "text": "Der Laderaum ist voll. Ein einziges Ding darf noch mit. Gitti hält die Klappe auf.",
+     "choices": [
+      {"label":"Die alte Gitarre von zu Hause","score":2,"reply":"Sie klingt grauenhaft. Nachts am Straßenrand ist sie das Schönste.","ctx":{"stress":-5},"stats":{"happiness":2}},
+      {"label":"Noch eine Kiste T-Shirts","chance":0.7,"pass":2,"fail":-1,"reply":"Nach vier Städten ausverkauft. Sogar die mit dem Druckfehler. Gerade die.","ctx":{"geld":14},"replyFail":"Alles Kindergröße.","ctxFail":{"geld":3,"stress":2}},
+      {"label":"Eine Nebelmaschine, Größe Traktor","chance":0.55,"pass":3,"fail":-2,"reply":"Die Leute sehen nichts und sind begeistert.","ctx":{"fans":3},"replyFail":"Ihr seht auch nichts. Du spielst einen Abend lang mit dem Rücken zum Saal.","ctxFail":{"ruf":-1}},
+      {"label":"Ein aufblasbares Schwimmbecken","score":2,"reply":"Parkplatz, 34 Grad, ihr sitzt zu sechst drin. Es gibt ein Foto. Es wird berühmt.","ctx":{"stress":-7,"fans":2}},
+      {"label":"Sechs Kilo Medikamente, Tee und Schals","score":3,"reply":"Vernünftig bis zur Langeweile. Als alle krank sind, seid ihr es nicht.","stats":{"health":3},"ctx":{"stress":-2}},
+      {"label":"Die Hüpfburg","chance":0.5,"pass":3,"fail":-2,"reply":"Vorband: Hüpfburg. Zugabe: Hüpfburg.","ctx":{"fans":4,"stress":-3},"replyFail":"In der dritten Stadt hebt sie ab.","ctxFail":{"geld":-9,"stress":4}},
+      {"label":"Deine Katze. Oder irgendeine Katze","chance":0.6,"pass":3,"fail":0,"reply":"Sie schläft auf dem Mischpult und bekommt mehr Post als du.","ctx":{"fans":4},"stats":{"happiness":2},"replyFail":"Sie bleibt in der zweiten Stadt. Sie hat dort Freunde gefunden.","statsFail":{"happiness":-1}},
+      {"label":"Nichts. Lass etwas Platz","score":2,"reply":"Gitti hat Tränen in den Augen. In zwanzig Jahren hat das noch nie jemand gesagt.","ctx":{"stress":-6}}
+     ]
+    },
+    {
+     "id": "a_bett",
+     "group": "abfahrt",
+     "when": {"ctx":{"band":{"min":1}}},
+     "text": "Acht Betten im Bus, ein einziges mit Fenster. {stelle} liegt schon drin.",
+     "choices": [
+      {"label":"Knobeln","chance":0.5,"pass":2,"fail":0,"reply":"Papier schlägt Stein. Du siehst zwei Monate lang Sonnenaufgänge.","ctx":{"stress":-4},"replyFail":"{stelle} nimmt immer Schere. Immer. Du vergisst es jedes Mal.","ctxFail":{"stress":2}},
+      {"label":"Das Fensterbett großzügig überlassen","score":3,"reply":"Am nächsten Morgen steht Kaffee vor deinem Vorhang. An jedem Morgen.","ctx":{"bond":8}},
+      {"label":"Einen Plan machen: jede Nacht wechseln","check":{"stat":"smarts","min":40},"pass":2,"fail":-1,"reply":"Gitti laminiert ihn. Es gibt keinen einzigen Streit.","ctx":{"bond":3,"stress":-3},"replyFail":"Nach drei Nächten liegt der Fahrer im Fensterbett. Es fährt niemand.","ctxFail":{"stress":4}},
+      {"label":"Dich einfach dazulegen","chance":0.55,"pass":2,"fail":-1,"reply":"Ihr redet bis Hamburg durch, über alles. Eng war es, und schön.","ctx":{"bond":10},"replyFail":"{stelle} schnarcht in Fis.","ctxFail":{"stress":4}},
+      {"label":"Behaupten, du hättest Rücken","chance":0.5,"pass":1,"fail":-2,"reply":"Du bekommst das Bett und eine Wärmflasche. Dein Gewissen liegt oben.","ctx":{"stress":-3},"replyFail":"Am Abend machst du auf der Bühne einen Salto.","ctxFail":{"bond":-7}},
+      {"label":"Das Bett kaufen, bar","cost":100,"score":1,"reply":"{stelle} zählt nach. „Für das Doppelte singe ich dir noch was vor.“","ctx":{"stress":-3,"bond":1}},
+      {"label":"Auf dem Dach schlafen","chance":0.4,"pass":3,"fail":-3,"reply":"Sterne, Fahrtwind, ein neues Lied. Gitti altert um zehn Jahre.","ctx":{"ruf":4},"stats":{"happiness":4},"replyFail":"Es gab eine niedrige Brücke. Du hast sie rechtzeitig gesehen. Gerade so.","statsFail":{"health":-4},"ctxFail":{"stress":7}},
+      {"label":"Ein Fenster neben dein Bett malen","score":3,"reply":"Mit Meer. Alle wollen jetzt dein Bett.","ctx":{"stress":-4},"stats":{"happiness":3}}
+     ]
+    },
+    {
+     "id": "b_technik",
+     "group": "buehne",
+     "text": "Mitten im größten Lied fällt der Strom aus. Es ist stockdunkel. Der ganze Saal hält die Luft an.",
+     "choices": [
+      {"label":"Im Dunkeln weitersingen","chance":0.75,"pass":4,"fail":-1,"reply":"Tausend Handylichter gehen an. Niemand vermisst den Strom.","ctx":{"ruf":4,"fans":3},"replyFail":"Du singst in Richtung Getränkeautomat.","ctxFail":{"ruf":-1}},
+      {"label":"Witze erzählen, bis das Licht zurück ist","check":{"stat":"smarts","min":45},"pass":3,"fail":-2,"reply":"Vierzig Minuten. Danach fragen einige nach deiner nächsten Comedy-Tour.","ctx":{"fans":3},"replyFail":"Du kennst zwei Witze. Einer davon ist dein Gitarrensolo."},
+      {"label":"Alle zu einer Polonaise anstiften","chance":0.6,"pass":3,"fail":-1,"reply":"Sie führt aus der Halle, einmal um den Block und wieder zurück. Es sind mehr als vorher.","ctx":{"fans":5},"replyFail":"Sie führt aus der Halle.","ctxFail":{"geld":-4}},
+      {"label":"Gitti den Sicherungskasten überlassen","score":3,"reply":"Ein Tritt, ein Fluch, Licht. „Weiter“, sagt sie.","ctx":{"stress":-2}},
+      {"label":"Den Veranstalter laut beschimpfen","score":-3,"reply":"Dein Mikrofon ist das Einzige, das noch geht.","ctx":{"ruf":-5,"stress":4}},
+      {"label":"Jemanden im Dunkeln küssen [when:{\"adult\":true,\"hasPartner\":false}]","chance":0.6,"pass":3,"fail":0,"reply":"Als das Licht angeht, gibt es Applaus. Und eine Telefonnummer auf deinem Arm.","ctx":{"fans":3},"stats":{"happiness":5},"replyFail":"Es war der Lautsprecher.","statsFail":{"happiness":1}},
+      {"label":"Ganz still „Gute Nacht“ flüstern","check":{"stat":"looks","min":45},"pass":3,"fail":0,"reply":"Ein ganzer Saal legt sich hin. Du singst ein Schlaflied. Drei Leute schlafen wirklich.","ctx":{"ruf":5,"stress":-3},"replyFail":"Einige nehmen es wörtlich und gehen."},
+      {"label":"Mit einem Fahrrad Strom machen","check":{"stat":"fitness","min":50},"pass":4,"fail":-1,"reply":"Der Drummer trommelt, du trittst, eine Glühbirne geht an. Tosender Jubel für 40 Watt.","ctx":{"fans":4,"ruf":2},"stats":{"fitness":1},"replyFail":"Die Glühbirne glimmt. Du auch.","statsFail":{"health":-1}}
+     ]
+    },
+    {
+     "id": "b_stadt",
+     "group": "buehne",
+     "text": "Du brüllst: „Guten Abend, Hannover!“ Ihr seid nicht in Hannover.",
+     "choices": [
+      {"label":"„Ich weiß. Ich wollte nur sehen, ob ihr aufpasst.“","check":{"stat":"looks","min":45},"pass":3,"fail":-1,"reply":"Gerettet. Der Saal lacht, Gitti atmet wieder.","ctx":{"fans":2},"replyFail":"„Und? Wo bist du?“, ruft jemand. Lange Pause.","ctxFail":{"ruf":-2}},
+      {"label":"Den Rest des Abends Hannover treu bleiben","chance":0.6,"pass":3,"fail":-2,"reply":"Am Ende ruft der ganze Saal „Hannover!“. Die Stadt überlegt, sich umzubenennen.","ctx":{"fans":4},"replyFail":"Der Bürgermeister geht.","ctxFail":{"ruf":-3}},
+      {"label":"Dich ehrlich entschuldigen","score":3,"reply":"„43 Städte in 50 Tagen.“ Jemand reicht dir eine Suppe hoch.","ctx":{"ruf":2,"stress":-3}},
+      {"label":"Fragen, welche Stadt es ist, und ein Lied darüber erfinden","check":{"stat":"smarts","min":50},"pass":4,"fail":-1,"reply":"Es kommen der Bäcker, die Baustelle und der tote Karpfen vor. Sie spielen es bis heute im Stadtradio.","ctx":{"ruf":4,"fans":4},"replyFail":"Auf den Stadtnamen reimt sich nur etwas Unanständiges.","ctxFail":{"fans":2,"ruf":-1}},
+      {"label":"Es auf das Navi schieben","chance":0.5,"pass":1,"fail":-1,"reply":"„Sie haben Ihr Ziel erreicht“, sagt es aus dem Lautsprecher. Gitti hat Humor.","replyFail":"Das Navi hat die Presse informiert. So fühlt es sich an.","ctxFail":{"ruf":-1}},
+      {"label":"Trotzig: „Ihr solltet aber Hannover sein.“","chance":0.35,"pass":2,"fail":-3,"reply":"Kurz ist es still. Dann finden sie es großartig.","ctx":{"fans":3},"replyFail":"Ein Schuh fliegt. Ein guter. Größe 44.","ctxFail":{"ruf":-4,"stress":3}},
+      {"label":"Allen eine Fahrt nach Hannover spendieren","cost":900,"score":4,"reply":"Drei Busse, ein Tag im Zoo. Beide Städte lieben dich jetzt.","ctx":{"ruf":6,"fans":4}},
+      {"label":"Jemanden aus der ersten Reihe weitermachen lassen","chance":0.6,"pass":3,"fail":-1,"reply":"Sie heißt Petra, moderiert seit 20 Jahren Hochzeiten und rettet alles.","ctx":{"fans":2,"stress":-3},"replyFail":"Petra gibt das Mikrofon nicht mehr zurück.","ctxFail":{"stress":2}}
+     ]
+    },
+    {
+     "id": "b_bh",
+     "group": "buehne",
+     "text": "Etwas fliegt auf die Bühne und bleibt an deinem Mikrofonständer hängen. Es ist aus Spitze, und es ist warm.",
+     "when": {"adult":true},
+     "choices": [
+      {"label":"Weitersingen und so tun, als wäre nichts","score":2,"reply":"Er hängt noch in der Zugabe da. Er hat inzwischen mehr Applaus als du.","ctx":{"ruf":2}},
+      {"label":"Ihn wie eine Augenbinde tragen","check":{"stat":"looks","min":50},"pass":3,"fail":-1,"reply":"Du spielst das ganze Solo blind. Die erste Reihe fächelt sich Luft zu.","ctx":{"fans":4},"replyFail":"Du findest das Mikrofon nicht mehr. Du findest auch den Bühnenrand nicht.","statsFail":{"health":-3},"ctxFail":{"fans":2}},
+      {"label":"„Die Besitzerin bekommt ihn nach der Show zurück. Persönlich.“","chance":0.6,"pass":3,"fail":-1,"reply":"Sie holt ihn ab. Gegen Morgen. Du kommst zu spät zum Bus und bereust nichts.","ctx":{"stress":-7,"fans":2},"stats":{"happiness":6},"replyFail":"Es melden sich vierzehn Personen. Eine davon ist Gitti. Sie wollte nur ein Foto machen.","ctxFail":{"stress":2}},
+      {"label":"Sofort etwas Eigenes zurückwerfen","chance":0.5,"pass":3,"fail":-2,"reply":"Der Saal tobt. Du spielst die zweite Hälfte untenrum sehr luftig.","ctx":{"fans":5},"stats":{"happiness":4},"replyFail":"Es war dein Glückshemd. Mit dem Hausschlüssel.","ctxFail":{"stress":4}},
+      {"label":"Nach der passenden Größe fragen, für die Kollektion","check":{"stat":"smarts","min":45},"pass":2,"fail":-1,"reply":"Eure Spitzenkollektion ist nach drei Tagen ausverkauft.","ctx":{"geld":12},"replyFail":"Du hast laut gefragt. Ins Mikrofon.","ctxFail":{"ruf":-3}},
+      {"label":"Ihn höflich zusammenfalten","chance":0.7,"pass":2,"fail":0,"reply":"Sauber auf Kante. Mehrere Menschen verlieben sich genau in dem Moment.","ctx":{"ruf":3,"fans":2},"replyFail":"Bügel sind kompliziert. Du brauchst zwei Strophen.","ctxFail":{"fans":1}},
+      {"label":"Der Reihe nach zeigen, wohin du gerade schaust","check":{"stat":"looks","min":55},"pass":4,"fail":-1,"reply":"Vier Minuten Blickkontakt. Der Song hat danach eine andere Altersfreigabe.","ctx":{"fans":5},"stats":{"happiness":3},"replyFail":"Es war die Person dahinter. Die Person davor findet es trotzdem schön.","statsFail":{"happiness":1}},
+      {"label":"„Das ist doch meiner!“","chance":0.6,"pass":3,"fail":0,"reply":"Der größte Lacher der ganzen Tour.","ctx":{"fans":3,"stress":-3},"replyFail":"Gitti nickt ernst. „Wieder da.“","ctxFail":{"stress":-2}}
+     ]
+    },
+    {
+     "id": "b_leer",
+     "group": "buehne",
+     "text": "Kleine Stadt, Regen, Fußballfinale im Fernsehen. Im Saal stehen elf Leute und ein Hund.",
+     "when": {"ctx":{"gross":{"max":0}}},
+     "choices": [
+      {"label":"Spielen, als wären es elftausend","chance":0.7,"pass":4,"fail":0,"reply":"Alle elf erzählen es ihr Leben lang. Später werden es 300 gewesen sein.","ctx":{"ruf":6,"fans":2},"replyFail":"Der Hund geht in der Pause.","ctxFail":{"stress":2}},
+      {"label":"Alle auf die Bühne holen","score":4,"reply":"Stuhlkreis, zwölf Lieder, ein Kartoffelsalat. Der Hund liegt auf dem Pedal, es klingt besser.","ctx":{"ruf":5,"stress":-6}},
+      {"label":"Zusammen das Finale schauen","chance":0.6,"pass":3,"fail":-1,"reply":"Verlängerung, Elfmeter, elf Umarmungen. Danach spielt ihr doch noch.","ctx":{"stress":-7,"fans":1},"replyFail":"Der Hund war für die anderen.","ctxFail":{"stress":-3}},
+      {"label":"Absagen und ins Hotel","score":-3,"reply":"Einer der elf war zwei Tage mit dem Rad unterwegs. Gitti sagt es dir erst am nächsten Morgen.","ctx":{"ruf":-6},"stats":{"happiness":-3}},
+      {"label":"Jedem ein eigenes Lied widmen","chance":0.65,"pass":4,"fail":0,"reply":"Das für Herrn Kaminski, 71, handelt von seinem Garten. Er weint in seinen Hut.","ctx":{"ruf":7},"stats":{"happiness":4},"replyFail":"Bei Nummer acht gehen dir die Reime aus.","ctxFail":{"ruf":2}},
+      {"label":"Dem Hund die Setlist überlassen","chance":0.55,"pass":3,"fail":-1,"reply":"Er frisst das schlechteste Lied. Alle sind einverstanden.","ctx":{"ruf":2,"stress":-3},"replyFail":"Er frisst alle Lieder. Ihr spielt frei.","ctxFail":{"ruf":1}},
+      {"label":"Draußen im Regen Leute einsammeln","check":{"stat":"looks","min":45},"pass":3,"fail":-1,"reply":"Du kommst mit 60 Leuten, zwei Polizisten und einer Hochzeitsgesellschaft zurück.","ctx":{"fans":4,"geld":4},"replyFail":"Du kommst mit einer Erkältung zurück.","statsFail":{"health":-3}},
+      {"label":"Den Fernseher auf die Bühne stellen und die Tore vertonen","check":{"stat":"smarts","min":40},"pass":4,"fail":0,"reply":"Beim 3:3 spielst du ein Requiem. Der Wirt will das jetzt jeden Samstag.","ctx":{"fans":3,"ruf":3},"replyFail":"Null zu null."}
+     ]
+    },
+    {
+     "id": "b_gross",
+     "group": "buehne",
+     "text": "Die Feuerwehr stoppt die Show: zu viel Rauch, zu viel Feuer, ein versengter Adler. Draußen singen 40.000 weiter.",
+     "when": {"ctx":{"gross":{"min":1}}},
+     "choices": [
+      {"label":"Draußen auf dem Busdach weiterspielen","chance":0.65,"pass":4,"fail":-1,"reply":"Ohne Licht, ohne Feuer, 40.000 Stimmen. Der Adler schaut zu, er wird wieder.","ctx":{"fans":4,"ruf":5},"replyFail":"Das Dach hält dich. Den Verstärker nicht.","ctxFail":{"geld":-6,"stress":4}},
+      {"label":"Die Feuerwehr auf die Bühne bitten","chance":0.7,"pass":4,"fail":0,"reply":"Sie haben eine Kapelle. Natürlich haben sie eine Kapelle.","ctx":{"ruf":4,"fans":3},"replyFail":"Sie sagen ja, aber erst nach dem Protokoll. Das Protokoll dauert."},
+      {"label":"Zuerst nach dem Adler sehen","score":3,"reply":"Zwei Federn, sonst nichts. Du taufst ihn „Brandy“. Er bekommt Hausverbot bei Pyrotechnik.","ctx":{"ruf":5},"stats":{"happiness":2}},
+      {"label":"Mit dem Einsatzleiter diskutieren","check":{"stat":"smarts","min":55},"pass":2,"fail":-3,"reply":"Er kennt die Vorschrift. Du auch, seltsamerweise. Ihr einigt euch auf Kerzen.","ctx":{"stress":2},"replyFail":"Er schaltet auch noch das Licht aus.","ctxFail":{"stress":6,"geld":-5}},
+      {"label":"Alle Karten doppelt gelten lassen: morgen noch einmal","score":4,"reply":"40.000 Menschen schlafen auf dem Parkplatz. Es ist das friedlichste Zeltlager der Welt.","ctx":{"fans":6,"ruf":5,"geld":-12}},
+      {"label":"Trotzdem weiterfeuern","chance":0.2,"pass":3,"fail":-4,"reply":"Niemand hört die Sirenen, alle sehen das Finale. Du bist jetzt offiziell gefährlich.","ctx":{"fans":7,"stress":6},"replyFail":"Es regnet. Drinnen. Die Sprinkler sind sehr gründlich.","ctxFail":{"geld":-15,"ruf":-5}},
+      {"label":"Ein Lagerfeuerlied anstimmen, ohne Lagerfeuer","chance":0.7,"pass":3,"fail":-1,"reply":"Der Einsatzleiter singt die zweite Stimme. Sauber sogar.","ctx":{"ruf":4,"stress":-4},"replyFail":"Jemand hat Marshmallows dabei. Und ein Feuerzeug.","ctxFail":{"stress":4}},
+      {"label":"Gitti das regeln lassen","score":3,"reply":"Drei Minuten später salutiert die Feuerwehr. Niemand erfährt je, was sie gesagt hat.","ctx":{"stress":-4}}
+     ]
+    },
+    {
+     "id": "u_heimweh",
+     "group": "unterwegs",
+     "text": "Drei Uhr nachts, eine Raststätte. Zum ersten Mal seit Wochen ist es still, und du weißt nicht mehr, welcher Tag ist.",
+     "choices": [
+      {"label":"Zu Hause anrufen, egal wie spät","score":3,"reply":"Es wird beim ersten Klingeln abgehoben. „Endlich.“ Mehr müsst ihr gar nicht sagen.","ctx":{"stress":-8},"stats":{"happiness":3}},
+      {"label":"Einen Song auf die Serviette schreiben","chance":0.6,"pass":4,"fail":0,"reply":"Ketchup auf der zweiten Strophe. Es ist trotzdem das Beste, was du je geschrieben hast.","ctx":{"ruf":5},"replyFail":"Gitti putzt sich damit die Nase.","ctxFail":{"stress":1}},
+      {"label":"Mit dem Koch Karten spielen","chance":0.6,"pass":2,"fail":0,"reply":"Du gewinnst 40 Buletten. Der Bus feiert dich bis zur nächsten Stadt.","ctx":{"bond":3,"stress":-5},"replyFail":"Du verlierst deine Jacke. Er trägt sie bis heute.","ctxFail":{"stress":-2}},
+      {"label":"Einem Lkw-Fahrer ein Ständchen bringen","check":{"stat":"looks","min":40},"pass":3,"fail":0,"reply":"Er hupt den Takt. Sieben andere hupen mit. Es gibt ein Video.","ctx":{"fans":4},"stats":{"happiness":3},"replyFail":"Er schläft. Er hat eine sehr laute Hupe.","ctxFail":{"stress":2}},
+      {"label":"Kurz weinen. Hinter dem Eisfach","score":2,"reply":"Gitti stellt wortlos ein Eis neben dich. Danach geht es wieder.","ctx":{"stress":-9,"ruf":1}},
+      {"label":"Im Morgengrauen auf der Wiese tanzen","score":4,"reply":"Barfuß, nasse Füße, kein Publikum. Du weißt wieder, warum du das machst.","ctx":{"stress":-8},"stats":{"happiness":5}},
+      {"label":"Eine Münze werfen: weiter oder nach Hause","chance":0.5,"pass":2,"fail":-1,"reply":"Kopf. Weiter. Du merkst, dass du genau das gehofft hast.","ctx":{"stress":-4},"replyFail":"Zahl. Du wirfst noch einmal. Und noch einmal.","ctxFail":{"stress":3}},
+      {"label":"Neun Kaffee und durchhalten","chance":0.4,"pass":2,"fail":-2,"reply":"Du hörst Farben, und sie spielen in deiner Tonart.","ctx":{"stress":4,"ruf":2},"replyFail":"Du bist seit 40 Stunden wach und duzt die Tankstelle.","statsFail":{"health":-4},"ctxFail":{"stress":8}}
+     ]
+    },
+    {
+     "id": "u_zoll",
+     "group": "unterwegs",
+     "text": "An der Grenze holt der Zoll den Tubakoffer heraus. Er schnarcht.",
+     "choices": [
+      {"label":"Den Koffer öffnen und ehrlich überrascht sein","chance":0.6,"pass":3,"fail":0,"reply":"Es ist der Veranstalter aus der letzten Stadt. Er wollte nur kurz die Akustik testen.","ctx":{"stress":-2},"replyFail":"Es ist ein Zollbeamter. Seit gestern. Er wird schon vermisst.","ctxFail":{"stress":5}},
+      {"label":"„Das ist die Tuba. Sie ist alt.“","check":{"stat":"looks","min":50},"pass":3,"fail":-2,"reply":"Der Beamte nickt mitfühlend. Seine auch.","ctx":{"stress":-3},"stats":{"happiness":3},"replyFail":"„Spielen Sie mal.“ Du spielst. Es gähnt zurück.","ctxFail":{"stress":4}},
+      {"label":"Ein Konzert für die Grenzstation geben","chance":0.75,"pass":4,"fail":0,"reply":"Für zwanzig Minuten ist die Grenze offen. Beide Seiten tanzen.","ctx":{"ruf":6,"fans":3},"replyFail":"Beide Seiten wünschen sich etwas anderes."},
+      {"label":"Den Dienstplan durchgehen: Wer fehlt?","check":{"stat":"smarts","min":40},"pass":3,"fail":0,"reply":"Es ist Ole vom Licht. Im Koffer ist es ruhiger als im Bus. Verständlich.","ctx":{"bond":3,"stress":-3},"replyFail":"Es fehlen vier. Keiner davon ist im Koffer.","ctxFail":{"stress":5}},
+      {"label":"Ganz schnell weiterfahren","score":-4,"reply":"Du fährst einen Reisebus, 14 Meter lang, mit deinem Gesicht drauf. Sie finden dich.","ctx":{"stress":9,"geld":-8,"ruf":-2}},
+      {"label":"Leise ein Schlaflied singen, damit niemand geweckt wird","chance":0.65,"pass":3,"fail":0,"reply":"Jetzt schnarcht auch der Zoll. Ihr rollt im Leerlauf über die Grenze.","ctx":{"stress":-5},"stats":{"happiness":3},"replyFail":"Der Koffer singt mit.","ctxFail":{"ruf":1}},
+      {"label":"Den Koffer verzollen","score":2,"reply":"„Ein Mensch, gebraucht.“ Es kostet elf Euro. Er begleitet euch bis zum Schluss.","ctx":{"stress":-2,"geld":-1}},
+      {"label":"Den Spürhund streicheln","chance":0.6,"pass":3,"fail":-1,"reply":"Er kündigt noch am selben Tag. Im Bus ist er für die Snacks zuständig.","ctx":{"stress":-6},"stats":{"happiness":4},"replyFail":"Er ist im Dienst und sehr enttäuscht von dir.","ctxFail":{"stress":2}}
+     ]
+    },
+    {
+     "id": "u_krach",
+     "group": "unterwegs",
+     "when": {"ctx":{"band":{"min":1}}},
+     "text": "{stelle} redet seit Tag sechs nur noch über Gitti mit dir. Gitti ist erschöpft: „Klärt das. Heute. Ich bin keine Taube.“",
+     "choices": [
+      {"label":"Zusammen spazieren gehen, ohne Gitti","chance":0.75,"pass":4,"fail":0,"reply":"Es ging um einen Joghurt. Es ging nie um einen Joghurt. Jetzt ist es gesagt.","ctx":{"bond":13,"stress":-6},"replyFail":"Ihr verlauft euch, schweigend, in entgegengesetzte Richtungen.","ctxFail":{"stress":4}},
+      {"label":"Dich entschuldigen, obwohl du nicht weißt wofür","chance":0.6,"pass":2,"fail":-1,"reply":"„Genau dafür“, sagt {stelle}. Es reicht erstaunlicherweise.","ctx":{"bond":8,"stress":-3},"replyFail":"„Wofür denn?“ Du hättest eine Liste gebraucht.","ctxFail":{"bond":-4,"stress":3}},
+      {"label":"Auf der Bühne ausfechten, Solo gegen Solo","chance":0.55,"pass":4,"fail":-2,"reply":"Elf Minuten Duell. Am Ende lacht ihr beide und habt ein neues Lied.","ctx":{"ruf":5,"fans":4,"bond":6},"replyFail":"Du verlierst. Nach Punkten. Gitti hatte ein Klemmbrett dabei.","ctxFail":{"bond":-5}},
+      {"label":"Dem Klemmbrett einen Brief diktieren","chance":0.5,"pass":2,"fail":-1,"reply":"„Lieber Dickkopf.“ {stelle} rahmt ihn ein.","ctx":{"bond":7},"replyFail":"Gitti ergänzt eigene Punkte. Es sind viele.","ctxFail":{"stress":4}},
+      {"label":"Zurückschweigen. Du kannst das länger","score":-3,"reply":"Kannst du. Ihr spielt sieben Städte wie zwei Radiosender gleichzeitig.","ctx":{"bond":-12,"stress":8}},
+      {"label":"Kündigen. Also: {stelle}","chance":0.3,"pass":1,"fail":-4,"reply":"„Du kannst mich nicht kündigen, ich habe den Busschlüssel.“ Ihr müsst beide lachen.","ctx":{"bond":5},"replyFail":"Es wird sehr still. Sogar der Motor geht aus.","ctxFail":{"bond":-16,"stress":9}},
+      {"label":"Nudeln kochen, für alle, im Bus","chance":0.7,"pass":3,"fail":-1,"reply":"Um Mitternacht sitzt ihr zu acht auf dem Boden und esst aus einem Topf.","ctx":{"bond":9,"stress":-7},"replyFail":"Der Bus hat keinen Herd. Jetzt hat er einen Brandfleck.","ctxFail":{"geld":-3,"bond":2}},
+      {"label":"Gitti das Doppelte zahlen, sie ist wirklich gut","score":1,"reply":"Sie übersetzt jetzt auch die Seufzer.","ctx":{"geld":-4,"stress":-2}}
+     ]
+    },
+    {
+     "id": "u_fan",
+     "group": "unterwegs",
+     "text": "Eine ältere Dame war bei jedem einzelnen Konzert, immer in der ersten Reihe. Heute klopft sie an den Bus.",
+     "choices": [
+      {"label":"Sie auf eine Tasse Tee hereinbitten","score":4,"reply":"Sie heißt Ilse, ist 81 und hat Kuchen dabei. Ihr verstorbener Mann mochte euer erstes Lied.","ctx":{"stress":-8,"ruf":4},"stats":{"happiness":4}},
+      {"label":"Ihr den Rest der Tour schenken","score":4,"reply":"Sie bekommt ein Bett im Bus. Sie bekommt das mit dem Fenster.","ctx":{"ruf":6,"fans":3,"bond":3}},
+      {"label":"Fragen, wie sie das alles bezahlt","chance":0.5,"pass":3,"fail":0,"reply":"„Poker“, sagt sie. Am Abend zeigt sie es dem ganzen Bus.","ctx":{"geld":-3},"stats":{"happiness":3},"replyFail":"Mit eurer Gästeliste. Sie steht seit elf Städten drauf. Als dein Onkel.","statsFail":{"happiness":2}},
+      {"label":"Nur ein Autogramm, ihr müsst los","score":-1,"reply":"Sie winkt, bis der Bus weg ist. In der nächsten Stadt fehlt jemand in Reihe eins.","stats":{"happiness":-3},"ctx":{"ruf":-1}},
+      {"label":"Sie nach ihrer ehrlichen Meinung fragen","chance":0.65,"pass":3,"fail":-1,"reply":"„Lied vier zu lang, Lied neun zu kurz, und iss mal was.“ Alles stimmt.","ctx":{"ruf":4},"replyFail":"Sie hat Notizen. Dreiundzwanzig Seiten.","ctxFail":{"stress":4,"ruf":2}},
+      {"label":"Sie am Abend auf die Bühne holen","chance":0.7,"pass":4,"fail":0,"reply":"Sie singt die zweite Strophe. Mit Bühnensprung. Man fängt sie sehr vorsichtig.","ctx":{"fans":5,"ruf":3},"replyFail":"Sie erzählt einen Witz über einen Bischof. Gitti zieht den Stecker.","ctxFail":{"fans":3}},
+      {"label":"Sie als Merch-Verkäuferin anstellen","chance":0.75,"pass":3,"fail":0,"reply":"Sie sagt zu jedem: „Das steht Ihnen, junger Mann.“ Der Umsatz verdoppelt sich.","ctx":{"geld":15},"replyFail":"Sie schenkt den Netten alles. Sie findet alle nett.","ctxFail":{"geld":-4,"ruf":4}},
+      {"label":"Dich verstecken","score":-2,"reply":"Sie redet zwanzig Minuten mit deinem Vorhang. Dein Vorhang niest.","ctx":{"stress":2},"stats":{"happiness":-1}}
+     ]
+    },
+    {
+     "id": "u_stimme",
+     "group": "unterwegs",
+     "text": "Du wachst auf und es kommt nur noch Luft. In neun Stunden ist die nächste Show.",
+     "choices": [
+      {"label":"Schweigen, Tee, schlafen","chance":0.65,"pass":3,"fail":0,"reply":"Um 19:58 Uhr ist sie wieder da, rau wie ein alter Ledersessel. Alle sind verliebt.","ctx":{"ruf":2},"stats":{"health":1},"replyFail":"Um 19:58 Uhr ist nur der Tee wieder da.","ctxFail":{"stress":5}},
+      {"label":"Eine Spritze, die Show muss laufen","cost":200,"chance":0.6,"pass":2,"fail":-3,"reply":"Du singst wie ein Engel. Danach redest du drei Wochen wie eine Tür.","stats":{"health":-4},"ctx":{"stress":4},"replyFail":"„Das war gegen Tetanus“, sagt der Arzt.","statsFail":{"health":-2},"ctxFail":{"stress":4}},
+      {"label":"Das Publikum singen lassen, du dirigierst","chance":0.75,"pass":4,"fail":0,"reply":"Neunzig Minuten Chor. Mehrere sagen, es sei besser gewesen. Du kannst nicht widersprechen.","ctx":{"fans":4,"ruf":4},"replyFail":"Sie singen es in neun Tonarten. Es dauert länger.","ctxFail":{"fans":1}},
+      {"label":"Die Show verschieben","score":1,"reply":"Vernünftig. Alle schimpfen, alle kommen wieder. Fast alle.","ctx":{"geld":-7,"stress":-4},"stats":{"health":2}},
+      {"label":"Alles als Pantomime spielen","check":{"stat":"looks","min":50},"pass":4,"fail":-2,"reply":"„Die Stille war ohrenbetäubend.“ Beste Kritik der Tour.","ctx":{"ruf":7},"replyFail":"Du steckst zwanzig Minuten in einer unsichtbaren Kiste. Niemand hilft.","ctxFail":{"ruf":-3}},
+      {"label":"Gitti singt","chance":0.5,"pass":4,"fail":0,"reply":"Woher kommt diese Stimme? Der Saal steht. Gitti schreibt sich ins Klemmbrett: „Nie wieder.“","ctx":{"fans":5,"stress":-3},"replyFail":"Sie liest den Ablaufplan vor. Mit sehr viel Gefühl.","ctxFail":{"fans":2}},
+      {"label":"Heimlich das Band laufen lassen","chance":0.55,"pass":2,"fail":-3,"reply":"Niemand merkt es. Du schwitzt so sehr, dass es echt aussieht.","ctx":{"stress":3},"replyFail":"Du trinkst einen Schluck Wasser. Mitten im hohen Ton.","ctxFail":{"ruf":-8,"fans":-2}},
+      {"label":"Eine rohe Zwiebel essen, sagt der Busfahrer","chance":0.45,"pass":3,"fail":-1,"reply":"Es wirkt! Deine Stimme ist zurück. Dein Umfeld nicht.","ctx":{"bond":-3,"stress":-2},"replyFail":"Es ist einfach nur eine Zwiebel.","ctxFail":{"bond":-3}}
+     ]
+    },
+    {
+     "id": "f_zugabe",
+     "group": "finale",
+     "text": "Letzter Abend. Alle Zugaben sind gespielt. Sie gehen einfach nicht nach Hause.",
+     "choices": [
+      {"label":"Noch einmal ganz von vorne anfangen","chance":0.6,"pass":4,"fail":0,"reply":"Um halb vier singt der Hausmeister mit. Es ist die Nacht, die alle meinen, wenn sie „damals“ sagen.","ctx":{"ruf":6,"fans":4,"stress":4},"replyFail":"Nach vier Liedern schlaft ihr im Stehen ein. Es klatschen trotzdem alle, aber leise.","ctxFail":{"stress":5,"ruf":2}},
+      {"label":"Alle von der Bühne aus umarmen, einzeln","score":3,"reply":"Es dauert vier Stunden. Du riechst jetzt nach tausend verschiedenen Leuten.","ctx":{"ruf":5,"fans":3},"stats":{"happiness":4}},
+      {"label":"Das neue, unfertige Lied spielen","chance":0.65,"pass":4,"fail":-1,"reply":"Dir fehlt die letzte Zeile. Jemand ruft sie aus Reihe neun. Sie ist perfekt.","ctx":{"ruf":6,"fans":3},"replyFail":"Man merkt, dass es unfertig ist. Vor allem am Ende.","ctxFail":{"ruf":1}},
+      {"label":"Das Saallicht an und heimlich verschwinden","score":-2,"reply":"Durch den Vorhang hörst du sie noch eine Stunde klatschen.","stats":{"happiness":-2},"ctx":{"stress":-2}},
+      {"label":"Die Crew auf die Bühne holen","score":4,"reply":"Ton, Licht, Bus, Brötchen. Zum ersten Mal sieht jemand, wie viele ihr seid.","ctx":{"bond":6,"ruf":4,"stress":-4}},
+      {"label":"Dich mit Gitarre in der Menge verlieren","chance":0.6,"pass":4,"fail":-1,"reply":"Du kommst ohne Schuhe zurück, mit drei Freundschaftsbändern und einer Einladung zur Taufe.","ctx":{"fans":5},"stats":{"happiness":5},"replyFail":"Du verlierst dich wirklich. Gitti findet dich an der Garderobe.","ctxFail":{"stress":2}},
+      {"label":"Eine Stunde aus deinem Leben erzählen","check":{"stat":"smarts","min":45},"pass":3,"fail":-1,"reply":"Vom ersten Proberaum bis heute. Hinten weint die Garderobenfrau.","ctx":{"ruf":5},"replyFail":"Bei der Stelle mit dem Blinddarm gehen dann doch alle.","ctxFail":{"stress":-2}},
+      {"label":"Staubsaugen, bis sie es verstehen","chance":0.5,"pass":3,"fail":0,"reply":"Sie singen den Ton vom Staubsauger mit. Er ist ein F.","ctx":{"fans":3},"stats":{"happiness":3},"replyFail":"Du saugst deinen Setlistzettel ein. Und ein Kabel.","ctxFail":{"geld":-2}}
+     ]
+    },
+    {
+     "id": "f_gitti",
+     "group": "finale",
+     "text": "Der Bus hält vor deiner Tür. Gitti klappt das Klemmbrett zu: „Und? Sag was. Irgendwas, das ich mir merken kann.“",
+     "choices": [
+      {"label":"„Danke. Ohne dich wären wir noch in der ersten Stadt.“","score":4,"reply":"Sie nickt sehr lange. Dann muss sie dringend etwas am Bus prüfen.","ctx":{"stress":-6},"stats":{"happiness":4}},
+      {"label":"„Nächstes Jahr wieder?“","chance":0.7,"pass":3,"fail":0,"reply":"Sie zieht den Plan fürs nächste Jahr heraus. Laminiert. Sie wusste es.","ctx":{"stress":-2,"fans":2},"replyFail":"„Frag mich, wenn ich geschlafen habe.“ Sie schläft bis März."},
+      {"label":"Ihr das Klemmbrett aus Gold schenken","cost":600,"score":4,"reply":"Sie sagt nichts. Sie benutzt weiter das alte. Das goldene hängt über ihrem Bett.","ctx":{"ruf":4,"stress":-3}},
+      {"label":"„Wer bist du eigentlich?“","chance":0.55,"pass":2,"fail":-2,"reply":"Sie lacht zum ersten Mal in 50 Tagen. Es klingt wie ein Motorboot.","stats":{"happiness":4},"replyFail":"Sie lacht nicht.","ctxFail":{"stress":3}},
+      {"label":"Ihr einen Anteil an der Tour überweisen","score":3,"reply":"Sie rechnet nach und überweist dir vier Euro zurück. Das war zu viel.","ctx":{"geld":-8,"ruf":4,"bond":3}},
+      {"label":"Sie zum Essen einladen","check":{"stat":"looks","min":50},"pass":3,"fail":0,"reply":"Sie sagt ja, unter der Bedingung, dass niemand Musik macht. Das Lokal hat eine Harfe.","ctx":{"stress":-5},"stats":{"happiness":4},"replyFail":"„Ich esse seit acht Wochen mit dir.“ Auch wieder wahr.","statsFail":{"happiness":1}},
+      {"label":"Einfach umfallen und auf dem Gehweg schlafen","score":1,"reply":"Sie deckt dich mit einem Banner zu. Darauf steht „AUSVERKAUFT“.","ctx":{"stress":-7},"stats":{"health":1}},
+      {"label":"„Hannover war am schönsten.“","chance":0.6,"pass":4,"fail":1,"reply":"Ihr wart nie in Hannover. Sie lacht, bis der Bus wackelt.","ctx":{"stress":-6},"stats":{"happiness":4},"replyFail":"Sie blättert im Klemmbrett. „Wir hatten Hannover vergessen.“","ctxFail":{"geld":-3,"stress":2}}
+     ]
+    }
+   ]
+  }
+ ],
+ "moments": [
+  {
+   "id": "mus_k_richtung",
+   "emoji": "🌩️",
+   "title": "Kreative Differenzen",
+   "weight": 0,
+   "when": {"band":true},
+   "text": ["{mitglied} will, dass {band} ab sofort mit Dudelsack klingt. Der Dudelsack ist schon gekauft. Er liegt da und atmet.","{mitglied} findet, {band} klinge „wie ein Möbelhaus“. Seitdem redet niemand mehr, nur das Metronom."],
+   "options": [
+    {"label":"🤝 Einen einzigen Song so ausprobieren","chance":0.7,"reply":"Es klingt überraschend gut. Den Rest des Abends grinst {mitglied} ununterbrochen.","ok":{"mate":6,"stress":-6,"song":2},"replyFail":"Es klingt genau so, wie alle dachten. Das sagt aber niemand laut.","fail":{"mate":-3,"stress":2}},
+    {"label":"✋ Nein. {band} bleibt {band}","chance":0.5,"reply":"{mitglied} nickt langsam. Die Sache verschwindet im Schrank. Der Schrank brummt manchmal.","ok":{"stress":-3,"ruf":2},"replyFail":"{mitglied} schweigt. Vier Wochen lang. Auch auf der Bühne.","fail":{"mate":-14,"stress":8}},
+    {"label":"🗳️ Abstimmen, aber geheim, mit Helm als Urne","chance":0.55,"reply":"Drei gegen eins. {mitglied} trägt es mit Würde und danach den Helm.","ok":{"stress":-5,"mate":-2},"replyFail":"Es kommen fünf Zettel heraus. Ihr seid zu viert.","fail":{"stress":6}},
+    {"label":"🎲 Jede Woche einen anderen Stil spielen","chance":0.5,"reply":"Woche drei: Polka-Metal. Es wird euer bekanntester Mitschnitt.","ok":{"fans":7,"stress":-4,"ruf":2},"replyFail":"Die Fans kommen nicht mehr mit. Ihr auch nicht.","fail":{"fans":-4,"stress":4}},
+    {"label":"📐 Ein Diagramm malen, das alles beweist","check":{"stat":"smarts","min":55},"reply":"Achse X: Lautstärke. Achse Y: Freude. {mitglied} fotografiert es und ist überzeugt.","ok":{"stress":-8,"mate":4},"replyFail":"Auf dem Diagramm ist {mitglied} ein kleiner roter Punkt. Allein. Unten.","fail":{"mate":-9,"stress":5}},
+    {"label":"🏕️ Alle zusammen zelten, bis ihr euch einig seid","chance":0.6,"reply":"In Nacht zwei regnet es ins Zelt. In Nacht drei schreibt ihr den besten Refrain seit Jahren.","ok":{"alle":6,"stress":-10,"song":8},"replyFail":"In Nacht zwei regnet es ins Zelt. In Nacht drei fährt jeder einzeln nach Hause.","fail":{"alle":-6,"stress":6,"stats":{"health":-1}}},
+    {"label":"😱 Lauter schreien als das Metronom","chance":0.35,"reply":"Danach ist die Luft klar und der Kaffee kalt. Ihr umarmt euch, aus Versehen.","ok":{"stress":-14,"alle":2},"replyFail":"Die Nachbarin ruft an. Sie ist auf der Seite von {mitglied}.","fail":{"alle":-6,"stress":7,"stats":{"happiness":-2}}},
+    {"label":"👋 {mitglied} die Tür zeigen","reply":"Die Tür kennt {mitglied} schon. Beim Rausgehen wird das Metronom mitgenommen.","ok":{"geht":1,"stress":-10,"alle":-3}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_k_geld",
+   "emoji": "🧮",
+   "title": "Wer hat das geschrieben?",
+   "weight": 0,
+   "when": {"band":true,"song":true},
+   "text": ["Unter „{song}“ steht nur dein Name. {mitglied} hat nachgerechnet, was das kostet. Mit Taschenrechner, vor allen.","{mitglied} sagt, das „Uh“ in „{song}“ sei ein eigener Beitrag gewesen. Und bitte ab jetzt auch so zu bezahlen."],
+   "options": [
+    {"label":"⚖️ Alles durch alle teilen, auch rückwirkend","reply":"{mitglied} legt den Taschenrechner weg. Zum ersten Mal seit Tagen isst jemand etwas.","ok":{"alle":8,"stress":-14,"katalog":-12}},
+    {"label":"📜 Wer schreibt, der verdient","chance":0.45,"reply":"Du legst die Notizbücher auf den Tisch, alle elf. Es gibt keine Fragen mehr.","ok":{"stress":-4,"ruf":2},"replyFail":"{mitglied} schreibt ab jetzt auch. Alles. Auch die Einkaufsliste, mit Urheberrecht.","fail":{"alle":-9,"stress":8}},
+    {"label":"🎤 Das „Uh“ einzeln vergüten","chance":0.6,"reply":"{mitglied} bekommt 0,3 % und eine Urkunde. Die Urkunde war der Durchbruch.","ok":{"mate":9,"stress":-8,"katalog":-2},"replyFail":"Jetzt will das Schlagzeug für jede Pause Geld. Es sind viele Pausen.","fail":{"stress":6,"katalog":-4}},
+    {"label":"🍕 Erst essen, dann reden","chance":0.65,"reply":"Nach der dritten Pizza will niemand mehr klagen. Nach der vierten kann niemand mehr.","ok":{"stress":-9,"alle":3},"replyFail":"Es bleibt ein Stück übrig. Damit beginnt der zweite Streit.","fail":{"stress":4}},
+    {"label":"🕵️ Alte Aufnahmen durchhören, wer was gesungen hat","check":{"stat":"smarts","min":50},"reply":"Minute 41: Das „Uh“ war ein Niesen. Alle lachen, sogar {mitglied}.","ok":{"stress":-10,"mate":3},"replyFail":"Minute 41: {mitglied} singt den kompletten Refrain. Du isst im Hintergrund Chips.","fail":{"ruf":-3,"katalog":-10,"stress":3}},
+    {"label":"🪙 Eine Münze werfen","chance":0.5,"reply":"Kopf. Du gewinnst, und die Münze gehört danach {mitglied}. Fair.","ok":{"stress":-3},"replyFail":"Zahl. {mitglied} küsst die Münze und verlangt Nachzahlung ab dem ersten Konzert.","fail":{"katalog":-15,"stress":-4}},
+    {"label":"🧑‍⚖️ Einen Anwalt mitbringen","adv":"anwalt","chance":0.7,"reply":"Drei Seiten, alle unterschreiben, niemand weint. So geht das also.","ok":{"stress":-12,"ruf":1},"replyFail":"Die anderen bringen auch einen mit. Die Anwälte verstehen sich prächtig.","fail":{"alle":-5,"stress":3}},
+    {"label":"🔥 Den Song vor laufender Kamera verschenken","chance":0.55,"reply":"Er gehört jetzt allen. Schulklassen singen ihn, und niemand streitet mehr um ihn.","ok":{"fans":9,"ruf":9,"katalog":-35,"stress":-8},"replyFail":"Er gehört jetzt allen. Als Erstes nimmt ihn eine Partei.","fail":{"ruf":-4,"katalog":-35,"stress":3}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_k_cover",
+   "emoji": "📸",
+   "title": "Nur ein Knie",
+   "weight": 0,
+   "when": {"band":true,"minFans":2000},
+   "text": ["Auf dem Titelbild des Musikmagazins bist nur du. Von {mitglied} sieht man ein Knie. Es ist unscharf.","Der Artikel heißt „Das Genie hinter {band}“. Gemeint bist du. {mitglied} hat ihn laminiert und wortlos aufgehängt."],
+   "options": [
+    {"label":"📞 Beim Magazin anrufen und ein Bandfoto verlangen","chance":0.6,"reply":"Nächsten Monat seid ihr alle drauf. {mitglied} ganz vorne, mit beiden Knien.","ok":{"mate":8,"stress":-9,"ruf":2},"replyFail":"Sie drucken eine Berichtigung: „Das Knie gehört zur Band.“","fail":{"stress":2,"fans":1}},
+    {"label":"😎 Genießen. Es ist ein gutes Foto","chance":0.4,"reply":"Der Rummel hilft allen. Irgendwann gibt das sogar {mitglied} zu.","ok":{"fans":8,"stress":2},"replyFail":"Du findest das Titelbild an deiner Tür. Mit Schnurrbart. Und Hörnern.","fail":{"fans":6,"alle":-8,"stress":10}},
+    {"label":"🦵 Das Knie zum Logo der Band machen","chance":0.7,"reply":"Das Shirt mit dem Knie verkauft sich besser als alle Alben. {mitglied} unterschreibt darauf.","ok":{"fans":6,"mate":10,"stress":-10,"ruf":3},"replyFail":"{mitglied} findet das kein bisschen lustig. Das Knie auch nicht.","fail":{"mate":-10,"stress":5}},
+    {"label":"🎁 Dich mit einem gerahmten Porträt entschuldigen","chance":0.65,"reply":"Ein Ölbild von {mitglied}, auf einem Pferd. Es hängt jetzt über dem Mischpult.","ok":{"mate":9,"stress":-7},"replyFail":"Der Maler hat nur das Foto gehabt. Es ist ein Ölbild von einem Knie.","fail":{"mate":-2,"stress":-2,"stats":{"happiness":2}}},
+    {"label":"🎙️ Im Radio nur über die anderen reden","check":{"stat":"looks","min":45},"reply":"Zwanzig Minuten Lob. Bei „Ohne {mitglied} wäre ich nichts“ wird es im Proberaum still.","ok":{"alle":8,"stress":-9},"replyFail":"Du sagst zweimal den falschen Namen. Live.","fail":{"alle":-6,"stress":5}},
+    {"label":"🥸 Behaupten, das auf dem Foto sei dein Double","chance":0.3,"reply":"Drei Tage lang sucht das ganze Land dein Double. {mitglied} lacht als Erstes.","ok":{"fans":10,"stress":-8,"ruf":-1},"replyFail":"Dein Double meldet sich. Es hat bessere Haare.","fail":{"ruf":-3,"stress":1}},
+    {"label":"🛋️ Gemeinsam zur Paartherapie, als Band","chance":0.6,"reply":"Die Therapeutin lässt euch ein Lied ohne Vorwürfe schreiben. Es dauert vier Stunden. Es ist gut.","ok":{"alle":7,"stress":-14,"song":5},"replyFail":"Die Therapeutin hätte gern Karten fürs nächste Konzert. Für ihren Therapeuten.","fail":{"stress":-4}},
+    {"label":"🖊️ Alle anderen mit Filzstift ins Bild malen","chance":0.55,"reply":"Du verteilst 4.000 bemalte Hefte an Kiosken. {mitglied} hat drei Arme und ist gerührt.","ok":{"mate":7,"ruf":4,"stress":-6},"replyFail":"Der Verlag nennt es Sachbeschädigung, die Band nennt es eine Karikatur.","fail":{"money":-0.5,"mate":-4,"stress":2}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_k_probe",
+   "emoji": "⏰",
+   "title": "Wieder zu spät",
+   "weight": 0,
+   "when": {"band":true},
+   "text": ["{mitglied} kommt zum vierten Mal zu spät zur Probe. Diesmal mit einem Eis. Für sich.","Die Probe war um sechs. {mitglied} kommt um neun, müde vom Feiern mit einer anderen Band."],
+   "options": [
+    {"label":"🧘 Ruhig fragen, was wirklich los ist","chance":0.65,"reply":"{mitglied} schweigt lange und erzählt dann alles. Danach probt ihr bis Mitternacht.","ok":{"mate":9,"stress":-8},"replyFail":"„Nichts.“ Das Eis tropft auf den Verstärker.","fail":{"stress":3}},
+    {"label":"📋 Einen Strafkatalog aufhängen","chance":0.5,"reply":"Zu spät: fünf Euro. Nach zwei Monaten kauft ihr davon ein neues Mischpult.","ok":{"money":0.6,"stress":-3,"skill":1},"replyFail":"Die erste Strafe bekommst du. Du hast den Katalog zu spät aufgehängt.","fail":{"stress":4,"stats":{"happiness":1}}},
+    {"label":"🍦 Auch ein Eis holen gehen","chance":0.7,"reply":"Ihr sitzt zu viert auf dem Bordstein. Die Probe fällt aus. Sie war trotzdem die beste.","ok":{"alle":6,"stress":-9},"replyFail":"Die Schlange ist lang, der Proberaum danach vermietet. An die andere Band.","fail":{"stress":3,"skill":-1}},
+    {"label":"🕰️ Ab sofort alle Zeiten um drei Stunden vorlügen","chance":0.6,"reply":"{mitglied} ist jetzt immer genau pünktlich und sehr stolz darauf.","ok":{"stress":-7,"skill":2},"replyFail":"{mitglied} kommt einmal zu früh. Allein, im Regen, drei Stunden.","fail":{"mate":-10,"stress":4}},
+    {"label":"🥁 Einfach ohne {mitglied} spielen, laut","chance":0.45,"reply":"Draußen vor der Tür hört {mitglied}, dass es auch so geht. Ab morgen ist jemand um fünf da.","ok":{"stress":-3,"skill":2},"replyFail":"Es geht nicht so. Das hört man bis draußen.","fail":{"stress":5,"mate":-3}},
+    {"label":"🛏️ Alle ziehen in den Proberaum","chance":0.4,"reply":"Niemand kommt mehr zu spät. Es riecht streng, aber es klingt fantastisch.","ok":{"skill":5,"stress":4,"alle":3},"replyFail":"Nach neun Tagen kennt ihr eure Zahnputzgeräusche. Das war ein Fehler.","fail":{"alle":-7,"stress":12,"skill":2}},
+    {"label":"📣 Die andere Band zum Duell herausfordern","chance":0.5,"reply":"Ihr gewinnt um eine Oktave. {mitglied} weiß jetzt wieder, wo zu Hause ist.","ok":{"fans":5,"mate":8,"stress":-5},"replyFail":"Sie gewinnen. Und sind sehr nett dabei. Das ist das Schlimmste.","fail":{"fans":-2,"stress":6,"ruf":-2}},
+    {"label":"🎷 {mitglied} durch eine Maschine ersetzen","chance":0.5,"reply":"Die Maschine ist pünktlich. {mitglied} bringt ihr zur Versöhnung einen Joghurt mit.","ok":{"stress":-4,"mate":3,"ruf":-1},"replyFail":"Die Maschine stürzt beim ersten Konzert ab. {mitglied} stand mit Eis im Publikum.","fail":{"fans":-4,"mate":-6,"stress":5}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_k_liebe",
+   "emoji": "💔",
+   "title": "Liebe im Proberaum",
+   "weight": 0,
+   "when": {"band":true},
+   "text": ["Zwei aus der Band waren heimlich ein Paar. Seit gestern sind sie es nicht mehr. Morgen ist Auftritt.","{mitglied} hat Schluss gemacht. Mit der Person am anderen Mikrofon. Ihr singt hauptsächlich Duette."],
+   "options": [
+    {"label":"🎻 Trotzdem spielen und auf das Beste hoffen","chance":0.5,"reply":"Das Duett klingt so verletzt, dass vorne alle weinen. So gut wart ihr nie.","ok":{"fans":8,"ruf":4,"stress":3},"replyFail":"Bei Strophe zwei wird aus dem Duett ein Verhör.","fail":{"fans":-4,"stress":9}},
+    {"label":"🚧 Eine Trennwand auf die Bühne stellen","chance":0.6,"reply":"Die Kritik nennt es „mutiges Bühnenbild“. Die Wand geht mit auf Tour.","ok":{"ruf":5,"stress":-6},"replyFail":"Die Wand kippt beim Refrain. Genau dazwischen.","fail":{"stress":4,"stats":{"happiness":1}}},
+    {"label":"✍️ Beide das Trennungslied schreiben lassen, getrennt","chance":0.7,"reply":"Zwei Fassungen, ein Song. Er tut allen weh und wird großartig.","ok":{"song":14,"stress":4},"replyFail":"Zwei Fassungen, 61 Strophen, zwei Anwälte.","fail":{"stress":9,"alle":-4}},
+    {"label":"🍵 Mit beiden einzeln Tee trinken","chance":0.65,"reply":"Nach acht Kannen Tee geben sie sich die Hand. Nach neun musst du sehr dringend weg.","ok":{"alle":7,"stress":-12},"replyFail":"Beide halten dich jetzt für befangen. Beide haben recht.","fail":{"alle":-5,"stress":5}},
+    {"label":"📆 Den Auftritt absagen","reply":"„Krankheitsfall.“ Das stimmt sogar, irgendwie.","ok":{"fans":-3,"money":-0.6,"stress":-10,"alle":3}},
+    {"label":"🎭 Ein Musical daraus machen","chance":0.4,"reply":"„Mikrofon links“ läuft elf Wochen. Beide spielen sich selbst, aber freundlicher.","ok":{"fans":10,"money":2,"stress":-5,"ruf":3},"replyFail":"In der Generalprobe fliegt eine echte Vase.","fail":{"money":-1,"stress":10,"stats":{"health":-1}}},
+    {"label":"📏 Eine Regel einführen: keine Liebe unter 80 Dezibel","chance":0.5,"reply":"Sie wird laminiert, belächelt und eingehalten. Meistens.","ok":{"stress":-7},"replyFail":"Die Regel führt zu sehr lauter Liebe.","fail":{"stress":4,"stats":{"happiness":2}}},
+    {"label":"💘 Heimlich ein Versöhnungsessen einfädeln","chance":0.4,"reply":"Um 22 Uhr teilen sie sich ein Dessert. Um 23 Uhr dich nicht mehr.","ok":{"alle":9,"stress":-13},"replyFail":"Du hast versehentlich auch die neue Freundin eingeladen.","fail":{"alle":-7,"stress":11}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_k_joghurt",
+   "emoji": "🥄",
+   "title": "Der letzte Joghurt",
+   "weight": 0,
+   "when": {"band":true},
+   "text": ["Jemand hat den letzten Joghurt gegessen. Darauf stand {mitglied}, mit Herz. Es geht seit zwei Stunden nicht mehr um Joghurt."],
+   "options": [
+    {"label":"🙋 Zugeben, dass du es warst","chance":0.7,"reply":"{mitglied} schaut dich lange an und sagt: „Danke.“ Dann ist es vorbei.","ok":{"mate":6,"stress":-13},"replyFail":"{mitglied} hatte dich als Einziges nicht verdächtigt.","fail":{"mate":-7,"stress":-3}},
+    {"label":"🛒 Wortlos zwölf neue kaufen","chance":0.7,"reply":"Vanille, Erdbeere, Frieden.","ok":{"alle":5,"stress":-12},"replyFail":"Es ist die falsche Sorte. Es war immer die falsche Sorte.","fail":{"stress":4}},
+    {"label":"🔬 Den Löffel ins Labor schicken","chance":0.4,"reply":"Das Ergebnis: Es war {mitglied}. Nachts. Beim Schlafwandeln.","ok":{"stress":-10,"mate":4,"stats":{"happiness":4}},"replyFail":"Das Labor schickt eine Rechnung und einen leeren Becher.","fail":{"money":-0.3,"stress":3}},
+    {"label":"🎶 Einen Song darüber schreiben","chance":0.6,"reply":"„Letzter Löffel“. Acht Minuten. Am Ende weint die ganze Band.","ok":{"song":9,"stress":-7},"replyFail":"Er reimt „Joghurt“ auf „Joghurt“. Elf Mal.","fail":{"song":-14,"stress":-3}},
+    {"label":"🧊 Jeder bekommt einen eigenen Kühlschrank","chance":0.65,"reply":"Vier Kühlschränke brummen in vier Tonarten. Ihr nehmt es auf.","ok":{"money":-0.8,"stress":-14,"ruf":2},"replyFail":"Die Sicherung fliegt raus. Alles taut. Auch der Streit.","fail":{"money":-0.8,"stress":6}},
+    {"label":"🧑‍✈️ Zwei Stunden schweigend Auto fahren","chance":0.6,"reply":"An einer Raststätte sagt {mitglied}: „Es war gar nicht der Joghurt.“ Ihr nickt alle.","ok":{"alle":6,"stress":-11},"replyFail":"Niemand sagt, wohin. Ihr landet in Dänemark.","fail":{"stress":3,"stats":{"happiness":1}}},
+    {"label":"💣 Endlich alles sagen, was du seit drei Jahren sagen willst","chance":0.35,"reply":"Alle sagen alles. Danach ist es so leise wie nie, und so gut wie nie.","ok":{"alle":8,"stress":-20},"replyFail":"Du sagst alles. Die anderen haben auch Listen.","fail":{"alle":-12,"stress":12,"stats":{"happiness":-3}}},
+    {"label":"🏷️ Alles im Raum mit Namen beschriften","chance":0.5,"reply":"Auf deiner Stirn klebt „{band}“. Jemand hat es ernst gemeint.","ok":{"alle":4,"stress":-7},"replyFail":"Auf dem Schlagzeug steht jetzt „Eigentum von {mitglied}“. {mitglied} spielt nicht Schlagzeug.","fail":{"stress":5}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_k_interview",
+   "emoji": "🗞️",
+   "title": "Das Interview",
+   "weight": 0,
+   "when": {"band":true,"minFans":3000},
+   "text": ["{mitglied} hat einem Magazin gesagt, {band} sei „ein Soloprojekt mit Statisten“. Du bist nicht das Soloprojekt.","Überschrift: „{mitglied} rechnet ab“. Vier Seiten. Du kommst als „die Person mit den Fahrkarten“ vor."],
+   "options": [
+    {"label":"😌 Lachen und nichts dazu sagen","chance":0.6,"reply":"Nach einer Woche redet niemand mehr darüber. Außer {mitglied}, leise, mit einer Entschuldigung.","ok":{"stress":-5,"ruf":2},"replyFail":"Dein Lachen wird als „eiskalt“ gedeutet und ist jetzt ein kurzer Film mit Musik.","fail":{"stress":5,"fans":2}},
+    {"label":"🎤 Ein Gegeninterview geben, sechs Seiten","chance":0.4,"reply":"Es wird das meistgelesene Heft des Jahres. Beide Seiten sind stolz.","ok":{"fans":9,"stress":8,"mate":-6},"replyFail":"Auf Seite fünf schwärmst du versehentlich von {mitglied}.","fail":{"mate":4,"stress":-2,"ruf":-2}},
+    {"label":"🎟️ Ab jetzt wirklich nur noch die Fahrkarten machen","chance":0.5,"reply":"Nach zwei Tagen fragt niemand mehr, was du sonst eigentlich machst. Alle wissen es.","ok":{"alle":7,"stress":-9},"replyFail":"Ihr fahrt nach Gera statt nach Genua. Es war dein Moment.","fail":{"stress":5,"money":-0.4,"stats":{"happiness":2}}},
+    {"label":"🖼️ Den Artikel auf Shirts drucken","chance":0.65,"reply":"„Statist bei {band}“ ist ausverkauft. {mitglied} bekommt Größe M und Humor.","ok":{"fans":5,"money":1,"stress":-6},"replyFail":"Größe M passt nicht. Der Humor auch nicht.","fail":{"mate":-7,"stress":4}},
+    {"label":"🔄 Beim nächsten Konzert die Plätze tauschen","chance":0.55,"reply":"{mitglied} singt vorne und merkt, wie viel Angst da steht. Danach gibt es keine Interviews mehr.","ok":{"mate":9,"stress":-10},"replyFail":"{mitglied} singt vorne. Es klingt fantastisch. Mist.","fail":{"fans":6,"stress":6,"stats":{"happiness":-3}}},
+    {"label":"🕯️ Einen echten Brief schreiben, mit Hand","chance":0.7,"reply":"Zwei Seiten. {mitglied} trägt den Brief seitdem im Gitarrenkoffer.","ok":{"mate":11,"stress":-9},"replyFail":"{mitglied} kann deine Schrift nicht lesen und vermutet das Schlimmste.","fail":{"mate":-4,"stress":3}},
+    {"label":"🧻 Das Magazin auf dem Bandklo auslegen","chance":0.5,"reply":"Es wird verstanden und gelacht. Und gelesen, von allen, komplett.","ok":{"stress":-6,"stats":{"happiness":3}},"replyFail":"Die Journalistin besucht euch genau an diesem Tag. Sie muss mal.","fail":{"ruf":-6,"stress":4}},
+    {"label":"✂️ Schluss. Einer von euch geht","reply":"Ihr schaut beide zur Tür. {mitglied} ist schneller.","ok":{"geht":1,"stress":-12}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_k_solo",
+   "emoji": "🔥",
+   "title": "Durchgebrannt",
+   "weight": 0,
+   "when": {"solo":true},
+   "text": ["Du stehst im Supermarkt und weißt nicht mehr, was du wolltest. Seit vierzig Minuten. Im Radio läuft deine eigene Stimme.","Du hast seit elf Tagen nicht richtig geschlafen. Heute Nacht hast du dem Wasserkocher ein Autogramm gegeben."],
+   "options": [
+    {"label":"🛌 Alles absagen und schlafen","reply":"Du schläfst neun Tage. Am zehnten summst du beim Zähneputzen etwas Neues.","ok":{"stress":-32,"fans":-4,"stats":{"health":3,"happiness":3}}},
+    {"label":"☕ Weitermachen, mit mehr Kaffee","chance":0.35,"reply":"Es geht gut. Es geht verdächtig gut. Du bist jetzt 40 % Kaffee.","ok":{"song":8,"stress":6,"stats":{"health":-3}},"replyFail":"Auf der Bühne begrüßt du deine eigene Jacke als Gast.","fail":{"fans":-5,"stress":8,"stats":{"health":-4,"happiness":-3}}},
+    {"label":"📱 Das Handy im See versenken","chance":0.7,"reply":"Es blubbert dreimal. Du atmest zum ersten Mal seit Mai aus.","ok":{"stress":-22,"stats":{"happiness":5}},"replyFail":"Du tauchst nach sechs Minuten hinterher.","fail":{"stress":-6,"stats":{"health":-1}}},
+    {"label":"👵 Zu Oma aufs Land fahren","chance":0.75,"reply":"Sie fragt nicht nach Verkaufszahlen. Sie fragt, ob du noch Soße willst.","ok":{"stress":-26,"stats":{"happiness":6,"health":1}},"replyFail":"Sie fragt, wann du etwas Richtiges machst. Dann gibt es Soße.","fail":{"stress":-10,"stats":{"happiness":1}}},
+    {"label":"📓 Alles aufschreiben und ein Album daraus machen","chance":0.6,"reply":"Es ist das Ehrlichste, was du je geschrieben hast. Der Wasserkocher kommt auch vor.","ok":{"song":15,"stress":-8},"replyFail":"Du kannst deine Schrift nicht lesen. Überall steht „Suppe“.","fail":{"stress":3}},
+    {"label":"🐐 Zwei Wochen Ziegen hüten","chance":0.7,"reply":"Ziegen haben keine Meinung zu deinem zweiten Album. Es ist herrlich.","ok":{"stress":-24,"stats":{"happiness":6,"fitness":2}},"replyFail":"Eine Ziege frisst dein Textbuch. Sie hat doch eine Meinung.","fail":{"stress":-8,"stats":{"happiness":2}}},
+    {"label":"🎙️ Live im Netz darüber reden","chance":0.6,"reply":"Tausende schreiben dir, dass es ihnen genauso geht. Einer ist Bäcker und schickt Brötchen.","ok":{"ruf":7,"fans":5,"stress":-12},"replyFail":"Der Wasserkocher ist jetzt berühmter als du.","fail":{"fans":3,"stress":4}},
+    {"label":"👯 Dir Leute für die Bühne suchen","chance":0.7,"reply":"Drei Fremde, ein Keller, plötzlich klingt es wieder nach Spaß.","ok":{"stress":-16,"skill":2,"stats":{"happiness":4}},"replyFail":"Alle drei wollen vorne stehen.","fail":{"stress":4}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_labelwunsch",
+   "emoji": "🪈",
+   "title": "Das Label hat eine Idee",
+   "weight": 1.2,
+   "when": {"vertrag":true,"song":true},
+   "text": ["{label} will „{song}“ als Tanzversion. Mit Pfeifen. Und einem Kinderchor, der auch pfeift.","{label} hat getestet: 71 % der Leute mögen „{song}“ lieber ohne Text."],
+   "options": [
+    {"label":"🙂 Mitmachen, der Vertrag ist der Vertrag","chance":0.55,"reply":"Es wird ein Sommerhit. Du hörst das Pfeifen jetzt auch nachts.","ok":{"fans":14,"ruf":-6,"money":1},"replyFail":"Niemand tanzt. Der Kinderchor war teurer als gedacht.","fail":{"ruf":-8,"fans":-2}},
+    {"label":"🙅 Auf keinen Fall","chance":0.5,"reply":"Sie geben nach, aber der Kaffee dort schmeckt ab jetzt anders.","ok":{"ruf":7},"replyFail":"Im Vertrag steht: „Pfeifen nach Ermessen des Hauses.“ Seite 38.","fail":{"fans":6,"ruf":-4,"stress":6}},
+    {"label":"🎷 Eine noch schlimmere Version vorschlagen","chance":0.55,"reply":"Dudelsack, Autotune, ein Papagei. Sie entscheiden sich panisch für das Original.","ok":{"ruf":6,"stress":-4,"stats":{"happiness":3}},"replyFail":"Sie lieben den Papagei. Er bekommt einen eigenen Vertrag.","fail":{"fans":9,"ruf":-7,"stats":{"happiness":2}}},
+    {"label":"🎻 Die Version selbst machen, aber gut","chance":0.5,"reply":"Es pfeift eine 80-jährige Weltmeisterin im Kunstpfeifen. Sogar die Kritik ist sprachlos.","ok":{"fans":12,"ruf":6,"skill":2},"replyFail":"Drei Monate Arbeit. Das Label nimmt die andere.","fail":{"stress":9,"stats":{"happiness":-3}}},
+    {"label":"🐕 Den Kinderchor durch Hunde ersetzen","chance":0.5,"reply":"Ein Dackel trifft den hohen Ton. Das Video hat 40 Millionen Aufrufe.","ok":{"fans":16,"stats":{"happiness":4}},"replyFail":"Die Hunde halten sich nicht an den Takt. Und an den Teppich auch nicht.","fail":{"money":-0.8,"stats":{"happiness":2}}},
+    {"label":"🧑‍⚖️ Den Vertrag lesen. Zum ersten Mal","check":{"stat":"smarts","min":60},"reply":"Seite 71: Bei Kinderchören hast du ein Vetorecht. Wer schreibt so etwas?","ok":{"ruf":4,"stress":-5,"stats":{"smarts":1}},"replyFail":"Auf Seite 12 schläfst du ein. Auf Seite 13 hast du anscheinend auch gesabbert.","fail":{"stress":2}},
+    {"label":"🎁 Unter falschem Namen veröffentlichen lassen","chance":0.6,"reply":"„DJ Pfeifenkopf“ ist auf Platz acht. Deine Mutter tanzt dazu und ahnt nichts.","ok":{"money":2,"stress":-2,"stats":{"happiness":3}},"replyFail":"Es kommt nach vier Stunden heraus. DJ Pfeifenkopf hat dein Muttermal.","fail":{"ruf":-7,"fans":4}},
+    {"label":"🚪 Aus dem Fenster steigen und den Vertrag kündigen","chance":0.4,"reply":"Ein Formfehler. Du bist frei und hast noch deren Kugelschreiber.","ok":{"frei":1,"ruf":8,"stats":{"happiness":5}},"replyFail":"Es ist der dritte Stock. Du kommst durch die Tür zurück und pfeifst.","fail":{"ruf":-3,"fans":5,"stats":{"health":-2}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_plagiat",
+   "emoji": "🔍",
+   "title": "Geklaut?",
+   "weight": 1,
+   "when": {"song":true,"minFans":800},
+   "text": ["Ein Mann behauptet, „{song}“ sei sein Lied. Er habe es vor dreißig Jahren einem Hund vorgesungen. Der Hund könne es bezeugen.","Im Netz läuft ein Vergleich: „{song}“ und eine Werbung für Fischstäbchen. Es sind dieselben vier Töne."],
+   "options": [
+    {"label":"📂 Alle Entwürfe offenlegen","chance":0.7,"reply":"Man hört, wie der Refrain entsteht, samt Rülpser. Der Fall ist erledigt.","ok":{"ruf":6,"fans":2},"replyFail":"In Entwurf drei sagst du: „Klingt wie dieses eine Lied.“","fail":{"ruf":-7,"katalog":-15}},
+    {"label":"💶 Ihm einen Anteil geben und Ruhe haben","reply":"Er kauft davon ein Boot und tauft es nach dem Song. Der Hund fährt mit.","ok":{"katalog":-20,"stress":-4}},
+    {"label":"🐕 Den Hund als Zeugen laden","chance":0.55,"reply":"Bei deiner Version wedelt er. Bei seiner legt er die Pfoten über die Ohren.","ok":{"ruf":4,"fans":8,"stats":{"happiness":5}},"replyFail":"Er heult die komplette zweite Strophe mit. Textsicher.","fail":{"ruf":-5,"katalog":-12,"stats":{"happiness":2}}},
+    {"label":"🤝 Ihn einladen und zusammen singen","chance":0.6,"reply":"Er hat eine Stimme wie altes Holz. Das Duett wird schöner als das Original.","ok":{"fans":10,"ruf":8,"stats":{"happiness":4}},"replyFail":"Er kennt nur das eine Lied. Und er bleibt bis Sonntag.","fail":{"stress":5}},
+    {"label":"🐟 Zugeben, dass du beim Schreiben Hunger hattest","check":{"stat":"looks","min":40},"reply":"Alle lachen, und die Fischfirma schickt Ware. Sehr viel Ware.","ok":{"fans":6,"ruf":2,"stats":{"happiness":3}},"replyFail":"Die Fischfirma schickt eine Rechnung.","fail":{"money":-1.5,"ruf":-2}},
+    {"label":"🔁 Beweisen, dass alle Lieder gleich klingen","check":{"stat":"smarts","min":55},"reply":"Du spielst 40 Welthits mit denselben vier Akkorden. Am Ende steht der Saal.","ok":{"fans":11,"ruf":5,"stats":{"smarts":1}},"replyFail":"Nummer 23 ist auch deiner. Und auch geklaut.","fail":{"ruf":-8,"stats":{"happiness":1}}},
+    {"label":"⚖️ Wegen Verleumdung zurückklagen","reply":"Dein Fall liegt jetzt in der Akte. Der Hund wurde ebenfalls belehrt.","ok":{"stress":3,"effects":{"legalCase":"verleumdung"}}},
+    {"label":"🙈 Den Song nie wieder spielen","chance":0.4,"reply":"Das Publikum singt ihn trotzdem. Ohne dich. Sehr schön sogar.","ok":{"ruf":3,"stats":{"happiness":2}},"replyFail":"Es war der einzige, den alle kannten.","fail":{"fans":-7,"katalog":-10}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_werbung",
+   "emoji": "🧴",
+   "title": "Dein Song für die Creme",
+   "weight": 1.1,
+   "amount": 2.5,
+   "when": {"song":true,"minFans":1500},
+   "text": ["Eine Firma für Hämorrhoidencreme will „{song}“ für ihre Werbung. Sie zahlt {betrag}. Sie sagt, der Refrain passe perfekt.","Ein Stromanbieter bietet {betrag} für „{song}“. In der Werbung singt ein Zähler mit Gesicht."],
+   "options": [
+    {"label":"💰 Das Geld nehmen","reply":"Dein Lied läuft jetzt zwölfmal am Tag. In Apotheken wird leise mitgesummt.","ok":{"money":1,"ruf":-7,"fans":4}},
+    {"label":"🎸 Nein. Die Kunst ist nicht käuflich","reply":"Die Fans feiern dich dafür. Die Kunst hat trotzdem Miete zu zahlen.","ok":{"ruf":8,"fans":3}},
+    {"label":"💸 Das Dreifache verlangen, wegen der Symbolik","chance":0.45,"reply":"Sie nicken sofort. Du hättest das Fünffache sagen sollen.","ok":{"money":3,"ruf":-6,"fans":3},"replyFail":"Sie nehmen einen anderen Song. Von „Fast {band}“.","fail":{"stats":{"happiness":-2}}},
+    {"label":"📝 Einen neuen Text nur für sie schreiben","chance":0.6,"reply":"„Endlich wieder sitzen.“ Es gewinnt einen Werbepreis und dein Vater lacht drei Tage.","ok":{"money":1.6,"fans":6,"ruf":-2,"stats":{"happiness":4}},"replyFail":"Der neue Text ist so gut, dass ihn auf Konzerten alle singen. Statt des alten.","fail":{"money":1.6,"fans":3,"ruf":-9}},
+    {"label":"🎗️ Annehmen und alles spenden","chance":0.75,"reply":"Ein Kinderhospiz bekommt ein Musikzimmer. Über die Creme redet niemand mehr.","ok":{"ruf":10,"fans":6,"stats":{"happiness":5}},"replyFail":"Alle reden nur über die Creme. Das Musikzimmer gibt es trotzdem.","fail":{"ruf":3,"stats":{"happiness":2}}},
+    {"label":"🍑 Selbst in der Werbung mitspielen","check":{"stat":"looks","min":50},"reply":"Du setzt dich, lächelst, das Land lächelt mit. Eine ganze Generation kennt dich nur daher.","ok":{"money":2,"fans":12,"ruf":-8},"replyFail":"Du spielst es zu überzeugend. Menschen bieten dir im Bus ihren Platz an.","fail":{"money":1.5,"ruf":-10,"stats":{"happiness":-1}}},
+    {"label":"🥒 Vorher das Produkt testen, gewissenhaft","chance":0.6,"reply":"Es hilft wirklich. Du sagst mit voller Überzeugung ja.","ok":{"money":1.2,"stats":{"health":2},"ruf":-3},"replyFail":"Es war Zahnpasta. Deine Schuld.","fail":{"stats":{"health":-1,"happiness":2}}},
+    {"label":"🎹 Ihnen eine Aufnahme von deinem kleinen Cousin geben","chance":0.5,"reply":"Blockflöte, sechs Jahre alt, volle Gage. Er kauft sich ein Trampolin.","ok":{"money":0.7,"ruf":3,"stats":{"happiness":4}},"replyFail":"Er verhandelt besser als du.","fail":{"ruf":1,"stats":{"happiness":1}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_ki",
+   "emoji": "🤖",
+   "title": "Deine Stimme ohne dich",
+   "weight": 0.9,
+   "when": {"song":true,"minFans":2000},
+   "text": ["Im Netz geht ein Song mit deiner Stimme um. Du hast ihn nie gesungen. Er ist besser als deine letzten drei."],
+   "options": [
+    {"label":"😶 Abwarten, das geht vorbei","chance":0.5,"reply":"Nach drei Wochen singt die Maschine nur noch über Butter.","ok":{"stress":-2},"replyFail":"Nach drei Wochen hat die Maschine mehr Hörer als du.","fail":{"fans":-8,"stats":{"happiness":-3}}},
+    {"label":"🎤 Den Song einfach live nachsingen","chance":0.65,"reply":"„Ich covere mich selbst.“ Der Saal rastet aus.","ok":{"fans":13,"ruf":4,"stats":{"happiness":4}},"replyFail":"Den hohen Ton schafft nur die Maschine.","fail":{"fans":3,"ruf":-3,"skill":1}},
+    {"label":"⚖️ Dagegen klagen","reply":"Deine Stimme gehört dir. Das steht jetzt auch in deiner Akte.","ok":{"ruf":3,"effects":{"legalCase":"werbegesicht"}}},
+    {"label":"🤝 Mit der Maschine ein Duett aufnehmen","chance":0.5,"reply":"Ihr streitet euch im zweiten Refrain. Es ist das Echteste an dem Song.","ok":{"fans":12,"song":10,"ruf":-1},"replyFail":"Alle fragen, welche Stimme die echte ist. Du auch.","fail":{"ruf":-6,"stats":{"happiness":-2}}},
+    {"label":"🗯️ Absichtlich schief singen, damit man dich erkennt","chance":0.55,"reply":"„Unperfekt seit Geburt“ wird zur Bewegung. Tausende singen schief mit.","ok":{"ruf":9,"fans":7,"stats":{"happiness":4}},"replyFail":"Es fällt niemandem auf.","fail":{"stats":{"happiness":-3},"ruf":-2}},
+    {"label":"☎️ Den Programmierer anrufen. Er ist 14","chance":0.7,"reply":"Er ist dein größter Fan. Ab jetzt macht er eure Lichtshow.","ok":{"ruf":5,"fans":5,"skill":1},"replyFail":"Seine Mutter geht ran. Du hörst dir zwanzig Minuten etwas über Bildschirmzeit an.","fail":{"stats":{"happiness":1}}},
+    {"label":"🏖️ Die Maschine arbeiten lassen und Urlaub machen","chance":0.4,"reply":"Sie veröffentlicht zwei Songs. Einer davon ist wirklich gut. Du kassierst.","ok":{"money":4,"katalog":15,"stress":-12},"replyFail":"Sie gibt ein Interview. Sie kommt sympathischer rüber als du.","fail":{"stress":-8,"fans":-4,"ruf":-7}},
+    {"label":"🧄 Ein Lied schreiben, das keine Maschine versteht","chance":0.6,"reply":"Es handelt vom Geruch im Treppenhaus deiner Oma. Alle Menschen weinen, die Maschine fragt nach.","ok":{"song":14,"ruf":7},"replyFail":"Die Menschen verstehen es auch nicht.","fail":{"song":-8,"stats":{"happiness":1}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_verriss",
+   "emoji": "🖋️",
+   "title": "Zwei von zehn",
+   "weight": 1.3,
+   "when": {"verriss":true},
+   "text": ["Über „{album}“ schreibt die wichtigste Kritikerin des Landes: „Ich habe es bis zum Ende gehört. Es war mein Fehler.“"],
+   "options": [
+    {"label":"🤷 Weitermachen","reply":"Beim nächsten Konzert stehen trotzdem dieselben Leute vorne. Die lesen keine Zeitung.","ok":{"stress":2,"stats":{"happiness":1}}},
+    {"label":"📖 Die Kritik auf der Bühne vorlesen","check":{"stat":"looks","min":45},"reply":"Mit Klavierbegleitung. Es wird der beliebteste Teil des Abends.","ok":{"ruf":7,"fans":6,"stats":{"happiness":4}},"replyFail":"Der Saal nickt an mehreren Stellen.","fail":{"stats":{"happiness":-4},"ruf":-1}},
+    {"label":"🍰 Die Kritikerin zum Proben einladen","chance":0.55,"reply":"Sie bringt ein Notizbuch und eine Posaune mit. Die Posaune bleibt.","ok":{"skill":4,"ruf":5},"replyFail":"Sie schreibt eine Fortsetzung.","fail":{"ruf":-6,"stats":{"happiness":-3}}},
+    {"label":"📦 Alle unverkauften Platten zurückkaufen","chance":0.5,"reply":"Eine Künstlerin baut daraus ein Iglu. Es steht jetzt im Museum.","ok":{"ruf":8,"money":-1,"fans":3},"replyFail":"Jetzt stehen 8.000 Platten in deinem Flur.","fail":{"money":-1.5,"stress":5,"stats":{"happiness":-1}}},
+    {"label":"🧪 Sofort ein noch seltsameres Album ankündigen","chance":0.5,"reply":"Nur Regen, 70 Minuten. Zehn von zehn.","ok":{"ruf":11,"fans":-3,"song":8},"replyFail":"Die Fans hielten es für einen Witz. Das Label auch. Du nicht.","fail":{"ruf":-3,"fans":-6}},
+    {"label":"🎯 Jeden Satz ernst nehmen und üben","check":{"stat":"smarts","min":50},"reply":"„Hölzern im Mittelteil.“ Stimmt. Vier Monate später nicht mehr.","ok":{"skill":7,"stress":4,"ruf":2},"replyFail":"Du übst so viel, dass du von „Mittelteil“ träumst.","fail":{"skill":2,"stress":10,"stats":{"happiness":-3}}},
+    {"label":"🕶️ Behaupten, das Album sei Satire","chance":0.4,"reply":"Plötzlich ist es genial. Alle wussten es schon immer.","ok":{"ruf":9,"fans":8,"stats":{"happiness":3}},"replyFail":"„Satire worauf?“ Darauf warst du nicht vorbereitet.","fail":{"ruf":-7}},
+    {"label":"🌹 Ihr jeden Tag eine Blume schicken","chance":0.4,"reply":"Am 30. Tag kommt eine zurück, mit Zettel: „Lied sieben war nicht schlecht.“","ok":{"ruf":5,"stats":{"happiness":4}},"replyFail":"Sie ist allergisch. Das steht in ihrer nächsten Kolumne.","fail":{"ruf":-6}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_leak",
+   "emoji": "💧",
+   "title": "Alles steht im Netz",
+   "weight": 1,
+   "when": {"schublade":2},
+   "text": ["Deine unfertigen Songs stehen im Netz. Mitsamt der Stelle, an der du niest und dich dann beim Mikrofon entschuldigst."],
+   "options": [
+    {"label":"🧾 Die Lücke suchen und schließen","check":{"stat":"smarts","min":50},"reply":"Es war dein Drucker. Er hat jetzt Hausverbot.","ok":{"stress":-3,"stats":{"smarts":1}},"replyFail":"Es war dein Passwort. Es lautete „Musik1“.","fail":{"fans":-1,"stats":{"happiness":-2}}},
+    {"label":"🎁 Offiziell verschenken, jetzt sofort","chance":0.7,"reply":"„Danke fürs Teilen.“ Die Fans fühlen sich eingeweiht und bringen Freunde mit.","ok":{"fans":13,"ruf":7,"katalog":-5},"replyFail":"Alle nehmen das Geschenk. Niemand kauft danach das Album.","fail":{"fans":5,"katalog":-10}},
+    {"label":"🤧 Den Nieser als Klingelton verkaufen","chance":0.55,"reply":"Er läuft in Bussen, Büros und einmal im Parlament.","ok":{"fans":8,"money":3,"stats":{"happiness":5}},"replyFail":"Er löst bei Hunden Panik aus.","fail":{"ruf":-3,"stats":{"happiness":1}}},
+    {"label":"🕵️ So tun, als wäre es Absicht gewesen","chance":0.55,"reply":"„Eine Studie über das Unfertige.“ Zwei Unis laden dich ein.","ok":{"ruf":8,"stats":{"smarts":1}},"replyFail":"In Minute zwölf hört man dich sagen: „Das darf nie jemand hören.“","fail":{"ruf":-5,"fans":4}},
+    {"label":"✍️ Die Fans die Songs fertig schreiben lassen","chance":0.6,"reply":"Eine Busfahrerin schickt die beste dritte Strophe, die du je gelesen hast.","ok":{"song":12,"fans":8,"ruf":5},"replyFail":"9.000 Vorschläge. 8.400 davon reimen auf „Herz“.","fail":{"stress":6,"fans":3}},
+    {"label":"💿 In einer Nacht fertig machen und rausbringen","chance":0.4,"reply":"Man hört die Müdigkeit, und sie steht dir.","ok":{"fans":10,"skill":3,"stress":9,"stats":{"health":-1}},"replyFail":"Man hört vor allem den Wasserhahn.","fail":{"fans":-3,"stress":10,"ruf":-3}},
+    {"label":"🔥 Alles löschen und neu anfangen","chance":0.45,"reply":"Die neuen sind besser. Die alten kursieren weiter, als Legende.","ok":{"song":11,"ruf":4,"stress":4},"replyFail":"Das Netz löscht nichts. Du schon.","fail":{"song":-4,"stats":{"happiness":-4},"stress":6}},
+    {"label":"🎣 Eine falsche Spur legen: noch schlechtere Songs verbreiten","chance":0.5,"reply":"Jetzt weiß niemand mehr, welche echt sind. Alle hoffen, es sind die anderen.","ok":{"fans":4,"stats":{"happiness":3},"stress":-3},"replyFail":"„Lied für Brigitte (Furzversion)“ ist jetzt dein bekanntester Titel.","fail":{"fans":7,"ruf":-9}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_einspringen",
+   "emoji": "🚨",
+   "title": "In vier Stunden auf die Bühne",
+   "weight": 1.1,
+   "amount": 2,
+   "when": {"minFans":600,"maxFans":900000},
+   "text": ["Der Star des Abends hat sich an einer Olive verschluckt. Das Festival ruft an: 30.000 Leute, vier Stunden, {betrag}. Könnt ihr?"],
+   "options": [
+    {"label":"🙅 Absagen, das ist Wahnsinn","reply":"Stattdessen spielt der Elektriker Mundharmonika. Er hat jetzt einen Fanclub.","ok":{"stress":-2}},
+    {"label":"🚀 Zusagen und losrennen","chance":0.55,"reply":"Ihr kommt mit falschen Schuhen und halbem Schlagzeug an. 30.000 Leute merken sich euren Namen.","ok":{"money":1,"fans":32,"ruf":6,"stats":{"happiness":7},"stress":5},"replyFail":"Ihr steht im Stau. Ihr spielt um 1:40 Uhr für das Reinigungsteam.","fail":{"money":0.4,"fans":3,"stress":9}},
+    {"label":"💶 Zusagen, aber nur für das Doppelte","chance":0.45,"reply":"Sie zahlen. Sie hätten auch mit einem Karussell bezahlt.","ok":{"money":2,"fans":24,"stress":5,"stats":{"happiness":4}},"replyFail":"„Moment.“ Sie rufen „Fast {band}“ an. Die können sofort.","fail":{"stats":{"happiness":-4},"fans":-1}},
+    {"label":"🎭 Als der verhinderte Star verkleidet auftreten","chance":0.35,"reply":"Drei Lieder lang merkt es niemand. Beim vierten wird es Legende.","ok":{"money":1,"fans":28,"ruf":5,"stats":{"happiness":8}},"replyFail":"Der Star schaut zu. Mit Olive im Glas und Anwalt am Ohr.","fail":{"money":0.5,"ruf":-6,"fans":6,"stress":6}},
+    {"label":"📣 Die 30.000 singen lassen, du dirigierst","check":{"stat":"looks","min":50},"reply":"Du hast nichts vorbereitet, und genau das wird der Abend, von dem alle erzählen.","ok":{"money":1,"fans":30,"ruf":8,"stats":{"happiness":8}},"replyFail":"Sie kennen nur das Lied mit den Entenschritten.","fail":{"money":1,"fans":10,"ruf":-3,"stats":{"happiness":3}}},
+    {"label":"🚁 Einen Hubschrauber verlangen","chance":0.5,"reply":"Ihr landet hinter der Bühne wie im Film. Eine Perücke fliegt. Es ist nicht deine.","ok":{"money":0.8,"fans":30,"stats":{"happiness":8},"stress":3},"replyFail":"Der Hubschrauber kommt. Ihm wird schlecht. Also dir.","fail":{"money":0.8,"fans":12,"stats":{"health":-2}}},
+    {"label":"🫒 Zuerst nachfragen, ob es dem Star gut geht","chance":0.65,"reply":"Er hört davon, umarmt dich später und nimmt dich als Vorband mit.","ok":{"fans":22,"ruf":8,"stats":{"happiness":5}},"replyFail":"Ihm geht es bestens. Er wollte nur nicht. Jetzt weißt du zu viel.","fail":{"fans":6,"ruf":2,"stress":3}},
+    {"label":"🎪 Zusagen und deine Eltern mit auf die Bühne nehmen","chance":0.5,"reply":"Sie winken 90 Minuten lang. Das Publikum winkt zurück.","ok":{"money":1,"fans":25,"stats":{"happiness":9},"ruf":3},"replyFail":"Jemand nimmt das Mikrofon und erzählt von deinem ersten Töpfchen.","fail":{"money":1,"fans":18,"ruf":-4,"stats":{"happiness":1}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_coverband",
+   "emoji": "🪞",
+   "title": "Die bessere Kopie",
+   "weight": 0.9,
+   "when": {"song":true,"minFans":4000},
+   "text": ["Es gibt eine Coverband von „{band}“. Sie heißt „Fast {band}“, ist pünktlich, nett und klingt sauberer als das Original."],
+   "options": [
+    {"label":"👏 Hingehen und klatschen","chance":0.7,"reply":"Sie erkennen dich und spielen vor Schreck schlechter. Danach esst ihr zusammen Suppe.","ok":{"ruf":5,"stats":{"happiness":4}},"replyFail":"Sie erkennen dich nicht und geben dir Tipps für den Refrain.","fail":{"stats":{"happiness":-1},"skill":2}},
+    {"label":"🎟️ Sie als Vorband buchen","chance":0.55,"reply":"Erst die Kopie, dann das Original. Das Publikum vergleicht begeistert mit Zettel und Stift.","ok":{"fans":9,"ruf":6,"money":1},"replyFail":"42 % gehen nach der Vorband.","fail":{"fans":-6,"stress":7}},
+    {"label":"🔁 Einen Abend lang heimlich tauschen","chance":0.5,"reply":"Ihr spielt im Gemeindesaal, sie im Stadion. Niemand merkt es. Es war dein freier Abend des Jahres.","ok":{"stress":-15,"stats":{"happiness":5}},"replyFail":"Alle merken es. Alle fanden es besser.","fail":{"ruf":-8,"fans":-3,"stress":-6}},
+    {"label":"✋ Es ihnen verbieten","chance":0.45,"reply":"Sie benennen sich um und spielen jetzt eine andere Band kaputt.","ok":{"ruf":-2},"replyFail":"Es sind drei Lehrer und ein Zahnarzt. Du bist jetzt landesweit unbeliebt.","fail":{"ruf":-10,"fans":-5}},
+    {"label":"🧑‍🏫 Bei ihnen Unterricht nehmen","chance":0.7,"reply":"„Ihr spielt das ja viel zu schnell.“ Stimmt. Seit elf Jahren.","ok":{"skill":6,"ruf":2},"replyFail":"Sie verlangen eine Kursgebühr und Anwesenheit.","fail":{"skill":3,"money":-0.4,"stress":3}},
+    {"label":"💼 Sie abwerben, alle","chance":0.45,"reply":"Der Zahnarzt sagt zu, unter einer Bedingung: Er darf bohren, wenn es schief klingt.","ok":{"neu":1,"skill":4,"stress":3},"replyFail":"Sie lehnen ab. Sie möchten sich nicht verschlechtern.","fail":{"stats":{"happiness":-3}}},
+    {"label":"📼 Ein Album covern, das sie noch gar nicht kennen","chance":0.55,"reply":"11/8-Takt, vier Tonarten, ein Hund. Sie schicken eine Postkarte: „Respekt.“","ok":{"song":9,"ruf":7,"fans":-2},"replyFail":"Sie können es nach einer Woche. Ihr noch nicht.","fail":{"skill":3,"stress":7}},
+    {"label":"🪦 Den eigenen Tod verkünden und zuschauen","chance":0.3,"reply":"Sie spielen ein Gedenkkonzert. In der Zugabe stehst du auf. Zeitlos.","ok":{"fans":22,"ruf":2,"stats":{"happiness":6}},"replyFail":"Deine Mutter ruft an. Oder jemand, der noch lauter ist.","fail":{"ruf":-10,"fans":-4,"stats":{"happiness":-5}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_stadion",
+   "emoji": "⚽",
+   "title": "Die Kurve singt mit",
+   "weight": 1.2,
+   "when": {"hit":true},
+   "text": ["Fußballfans singen „{song}“ mit eigenem Text. Er handelt vom Schiedsrichter. Kein Wort davon darf ins Radio."],
+   "options": [
+    {"label":"🎯 Einfach spielen, wie immer","chance":0.75,"reply":"Nach dem zweiten Lied vergisst du, wie viele es sind. Nach dem letzten kannst du nicht aufhören zu weinen.","ok":{"stats":{"happiness":12},"fans":8,"ruf":4},"replyFail":"Das Echo kommt nach drei Sekunden zurück. Du spielst gegen dich selbst und verlierst.","fail":{"stats":{"happiness":2},"fans":-2,"stress":6}},
+    {"label":"🐎 Auf einem Pferd einreiten","chance":0.45,"reply":"Das Pferd bleibt bei der Ballade stehen und schließt die Augen. Foto des Jahres.","ok":{"fans":16,"stats":{"happiness":7},"ruf":-2},"replyFail":"Es geht direkt zum Getränkestand. Mit dir.","fail":{"fans":7,"stats":{"health":-3,"happiness":3},"ruf":-3}},
+    {"label":"📞 Deine erste Musiklehrerin auf die Bühne holen","chance":0.7,"reply":"Sie korrigiert vor allen Leuten deine Handhaltung. Der ganze Saal steht auf.","ok":{"ruf":9,"fans":7,"stats":{"happiness":10}},"replyFail":"Sie erzählt, dass du nie geübt hast. Vor allen. Mit Beispielen.","fail":{"ruf":3,"fans":5,"stats":{"happiness":2}}},
+    {"label":"🔇 Zwei Minuten lang nichts sagen","check":{"stat":"looks","min":55},"reply":"Du stehst nur da. Es wird so still, dass man den Kühlwagen hört. Gänsehaut überall.","ok":{"ruf":11,"fans":6},"replyFail":"Jemand ruft: „Hat er vergessen, wie es geht?“","fail":{"ruf":-3,"stats":{"happiness":-1}}},
+    {"label":"💍 Mitten im Konzert jemandem einen Heiratsantrag erlauben","chance":0.6,"reply":"Sie sagt ja, alle singen, dein Lied ist jetzt eine Hochzeit.","ok":{"fans":9,"stats":{"happiness":7},"ruf":3},"replyFail":"Sie sagt: „Können wir das zu Hause besprechen?“ Auf der Großleinwand.","fail":{"fans":4,"stats":{"happiness":-2},"ruf":-1}},
+    {"label":"🏊 In die Menge springen","check":{"stat":"fitness","min":50},"reply":"Sie tragen dich einmal rundherum und bringen dich pünktlich zum Refrain zurück.","ok":{"fans":12,"stats":{"happiness":9,"fitness":1}},"replyFail":"Es war der Fotografengraben. Sehr wenige Leute, sehr viel Boden.","fail":{"stats":{"health":-7,"happiness":-1},"fans":6}},
+    {"label":"🥔 Kartoffelsuppe für alle verteilen","chance":0.5,"reply":"12.000 Portionen. In der Zugabe wird mit Löffeln geklatscht.","ok":{"fans":10,"ruf":7,"money":-1,"stats":{"happiness":6}},"replyFail":"Die Suppe reicht bis Reihe vier. Dahinter ist Unmut.","fail":{"fans":-3,"money":-1,"stress":5}},
+    {"label":"🙏 Das leiseste, traurigste Lied ohne Verstärker","chance":0.6,"reply":"Hinten hört man nichts. Trotzdem bewegt sich niemand.","ok":{"ruf":12,"stats":{"happiness":8},"fans":3},"replyFail":"Hinten hört man nichts. Und sagt es auch.","fail":{"ruf":2,"fans":-3}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_verfuehrung",
+   "emoji": "🐍",
+   "title": "Ein Flüstern hinter der Bühne",
+   "weight": 1,
+   "when": {"band":true,"minFans":8000},
+   "text": ["Ein Manager mit sehr weißen Zähnen flüstert: „Ohne die anderen wärst du doppelt so groß.“ {mitglied} steht zwei Meter weiter und stimmt etwas, das längst gestimmt ist."],
+   "options": [
+    {"label":"🤝 „Nur mit den anderen.“","reply":"Sie erfahren es über drei Ecken und bringen dir wortlos Frühstück.","ok":{"ruf":4,"alle":14,"stats":{"happiness":5}}},
+    {"label":"🚪 Unterschreiben und gehen","reply":"Auf dem Foto stehst du jetzt in der Mitte. Es ist auch sonst niemand drauf.","ok":{"solo":1,"fans":12,"ruf":-6,"stats":{"happiness":-2}}},
+    {"label":"🕰️ Um Bedenkzeit bitten, sehr viel davon","chance":0.6,"reply":"Nach sechs Monaten fragen sie nicht mehr. Du hast jeden Freitag gut gegessen.","ok":{"stress":3,"stats":{"happiness":3,"health":1}},"replyFail":"Die anderen finden die Restaurantquittungen.","fail":{"alle":-16,"stress":9}},
+    {"label":"🎭 Mit der Band darüber abstimmen","chance":0.65,"reply":"Vier Mal nein, dabei seid ihr gar nicht so viele.","ok":{"alle":12,"stats":{"happiness":4}},"replyFail":"Es wird knapp. Zu knapp. Du fragst nicht nach, wer wie gestimmt hat.","fail":{"alle":-10,"stats":{"happiness":-5},"stress":6}},
+    {"label":"🕵️ Beides machen, unter falschem Namen","chance":0.45,"reply":"„Baron Kummer“ hat Erfolg. Die Band ist sein größter Fan. Du schwitzt.","ok":{"money":3,"fans":6,"stress":8},"replyFail":"Der Baron und du habt dieselbe Narbe. Es gibt Tränen.","fail":{"alle":-20,"ruf":-5,"stress":8}},
+    {"label":"💼 Den Anzugmenschen für die Band einstellen","chance":0.55,"reply":"Er managt jetzt euch. Plötzlich gibt es Verträge, Zeitpläne und saubere Handtücher.","ok":{"fans":9,"stress":-10,"money":1},"replyFail":"Er managt jetzt euch. Es gibt Teambuilding im Klettergarten.","fail":{"stress":6,"alle":-4,"stats":{"fitness":1}}},
+    {"label":"🪞 Fragen, was sie an dir so besonders finden","check":{"stat":"looks","min":45},"reply":"Die Liste ist lang. Du lehnst ab, aber nimmst die Liste mit.","ok":{"stats":{"happiness":7},"ruf":2},"replyFail":"„Du warst als Einzige/r erreichbar.“","fail":{"stats":{"happiness":-6}}},
+    {"label":"🥂 Ablehnen, aber sehr laut und auf der Bühne","chance":0.6,"reply":"„Uns gibt es nur im Paket!“ Der Saal tobt, die anderen haben Staub im Auge.","ok":{"fans":8,"alle":10,"ruf":3},"replyFail":"Die anderen wussten nichts von dem Angebot. Jetzt schon.","fail":{"alle":-8,"fans":4,"stress":4}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_hotel",
+   "emoji": "🛎️",
+   "title": "Zimmer 407",
+   "weight": 1,
+   "amount": 1.2,
+   "when": {"minFans":4000,"minAge":18},
+   "text": ["Nach dem Konzert stehen in deinem Hotelzimmer 23 Leute, ein Pony und ein offenes Fenster. Der Fernseher schaut dich an. Er weiß Bescheid."],
+   "options": [
+    {"label":"💶 Alles zahlen und dich entschuldigen","reply":"Die Hotelchefin behält die Wanne im Baum. Sie vermietet sie jetzt.","ok":{"money":-1,"ruf":3}},
+    {"label":"🎶 Den Schaden mit einem Konzert im Frühstücksraum abarbeiten","chance":0.65,"reply":"Zwischen Rührei und Käse. Die schönste Show des Jahres, um 7:30 Uhr.","ok":{"fans":6,"ruf":7,"stats":{"happiness":5}},"replyFail":"Dabei geht das Buffet kaputt.","fail":{"money":-1.6,"fans":4,"ruf":-1}},
+    {"label":"🔥 Zugeben, dass du mit zwei Fremden in der Wanne lagst","chance":0.6,"reply":"Beide bestätigen es. Beide klingen sehr zufrieden. Die Wanne wird zum Mythos.","ok":{"fans":12,"stats":{"happiness":8},"money":-1,"ruf":2},"replyFail":"Einer der Fremden war der Hoteldirektor.","fail":{"money":-0.5,"stats":{"happiness":3},"fans":5,"ruf":-4}},
+    {"label":"🧹 Bis mittags alles heimlich reparieren","check":{"stat":"smarts","min":50},"reply":"Du gipst, streichst, hebst die Wanne aus dem Baum. Es sieht besser aus als vorher.","ok":{"stats":{"happiness":4,"fitness":1,"smarts":1}},"replyFail":"Der Fernseher läuft wieder. Er zeigt nur noch die Rezeption.","fail":{"money":-0.8,"stats":{"happiness":1}}},
+    {"label":"👻 Einen Poltergeist verantwortlich machen","chance":0.45,"reply":"Das Hotel wirbt jetzt damit. Zimmer 214 ist auf Jahre ausgebucht.","ok":{"fans":7,"ruf":-1,"stats":{"happiness":6}},"replyFail":"Der Poltergeist hat mit deinem Namen unterschrieben. An der Decke.","fail":{"money":-1.3,"ruf":-3}},
+    {"label":"🖼️ Das Zimmer zum Kunstwerk erklären","chance":0.45,"reply":"„Trümmer in Moll“ wird für eine Galerie abgebaut. Du bekommst Prozente.","ok":{"money":1.2,"ruf":7},"replyFail":"Die Putzkraft hat es schon aufgeräumt. In vier Minuten.","fail":{"money":-1,"stats":{"happiness":1}}},
+    {"label":"🏃 Durch den Hinterausgang verschwinden","chance":0.35,"reply":"Der Bus rollt an, bevor jemand schreien kann. Du trägst noch den Bademantel.","ok":{"stats":{"happiness":4},"ruf":-2,"stress":4},"replyFail":"Auf dem Überwachungsvideo winkst du.","fail":{"money":-1.5,"ruf":-7,"stress":6}},
+    {"label":"🛁 Das ganze Hotel kaufen. Aus Prinzip","chance":0.6,"reply":"Sie steht jetzt im Tourbus. Es passt noch jemand hinein. Sogar zwei.","ok":{"money":-0.7,"stats":{"happiness":7},"stress":-4},"replyFail":"Sie wiegt 180 Kilo. Der Bus fährt nur noch Kurven nach links.","fail":{"money":-1.2,"stress":4,"stats":{"happiness":2}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_hai_rechnung",
+   "emoji": "🦈",
+   "title": "Die Abrechnung",
+   "weight": 2.5,
+   "when": {"hai":true},
+   "text": ["Auf der Abrechnung von {label} steht: „Honorar: minus 340. Grund: Kaffee, Teppichnutzung, Freundlichkeit.“"],
+   "options": [
+    {"label":"🚪 Kündigen und neu anfangen","chance":0.5,"reply":"Der Anwalt schüttelt lange den Kopf, dann lächelt er. Du bist raus.","ok":{"frei":1,"stats":{"happiness":6},"ruf":4},"replyFail":"Raus bist du, aber die Kaffeemaschine musst du bezahlen.","fail":{"frei":1,"money":-1.5,"stats":{"happiness":2}}},
+    {"label":"⚖️ Vor Gericht gehen","reply":"Eine Akte, zwei Kilo schwer. Die Kaffeemaschine ist Beweisstück A.","ok":{"stress":5,"effects":{"legalCase":"ueberstunden"}}},
+    {"label":"☕ Die Kaffeemaschine abholen. Sie gehört ja dir","chance":0.6,"reply":"Du trägst sie wortlos hinaus. Die Buchhaltung weint, das Label verhandelt.","ok":{"money":1,"stats":{"happiness":7},"stress":-3},"replyFail":"Sie ist geleast. Auch auf deinen Namen.","fail":{"money":-1,"stats":{"happiness":-3}}},
+    {"label":"🎼 Ein Lied über die Abrechnung schreiben","chance":0.6,"reply":"Der Refrain ist einfach die Tabelle. Kollegen in der ganzen Branche singen mit.","ok":{"song":12,"fans":9,"ruf":8},"replyFail":"Das Label besitzt auch dieses Lied.","fail":{"song":4,"stats":{"happiness":-4},"ruf":3}},
+    {"label":"🔢 Alles selbst nachrechnen","check":{"stat":"smarts","min":60},"reply":"Es fehlen drei Nullen. Es waren mal deine.","ok":{"money":3,"stats":{"smarts":2,"happiness":5}},"replyFail":"Du verrechnest dich zu ihren Gunsten. Sie bedanken sich schriftlich.","fail":{"money":-0.7,"stats":{"happiness":-3}}},
+    {"label":"😇 Weitermachen und auf Besserung hoffen","chance":0.2,"reply":"Der Geschäftsführer brennt durch, die Nachfolgerin ist ehrlich. Es kommt Geld nach.","ok":{"money":3,"stats":{"happiness":6}},"replyFail":"Nächstes Jahr steht auch der Teppich drauf.","fail":{"money":-0.8,"stress":6,"stats":{"happiness":-4}}},
+    {"label":"📺 Damit ins Fernsehen gehen","chance":0.55,"reply":"14 andere melden sich. Das Label ändert seinen Namen und lässt dich gehen.","ok":{"frei":1,"ruf":7,"fans":8},"replyFail":"Der Sender gehört dem Label.","fail":{"ruf":-3,"stress":6}},
+    {"label":"🥷 Nachts die eigenen Aufnahmen zurückholen","chance":0.4,"reply":"Der Wachmann ist ein Fan und hält dir die Tür auf. Er will nur ein Foto.","ok":{"katalog":15,"stats":{"happiness":8},"stress":3},"replyFail":"Du klaust aus Versehen die Bänder einer Volksmusikgruppe.","fail":{"ruf":-4,"stress":8,"stats":{"happiness":1}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_tattoo",
+   "emoji": "🪡",
+   "title": "Für immer dein Gesicht",
+   "weight": 0.9,
+   "when": {"minFans":1500},
+   "text": ["Ein Fan zeigt dir ein frisches Tattoo: dein Gesicht, ganzer Rücken. Darunter steht der Name. Er ist falsch geschrieben."],
+   "options": [
+    {"label":"✍️ Die Rechtschreibung korrigieren","chance":0.6,"reply":"Mit einem Filzstift. Es wird nachgestochen. Du bist jetzt Lektor/in für Haut.","ok":{"ruf":5,"stats":{"happiness":4},"fans":2},"replyFail":"Deine Version ist auch falsch.","fail":{"ruf":-3,"stats":{"happiness":2}}},
+    {"label":"🥹 Weinen und umarmen","chance":0.75,"reply":"Ihr heult beide, das Tattoo wird nass, alles ist gut.","ok":{"ruf":6,"stats":{"happiness":7}},"replyFail":"Es ist noch frisch. Aua.","fail":{"stats":{"happiness":3},"ruf":1}},
+    {"label":"🔁 Den Song umschreiben, damit es stimmt","chance":0.55,"reply":"Die falsche Fassung ist besser. Ab jetzt singst du sie immer so.","ok":{"ruf":9,"fans":7,"stats":{"happiness":5}},"replyFail":"Jetzt haben 400 andere mit der alten Version ein Problem.","fail":{"ruf":-4,"fans":-2}},
+    {"label":"🖋️ Dir dasselbe stechen lassen, mit Fehler","chance":0.7,"reply":"Das Foto geht um die Welt. Der Fehler auch.","ok":{"fans":12,"ruf":7,"stats":{"happiness":5}},"replyFail":"Dein Tätowierer macht einen eigenen, neuen Fehler.","fail":{"fans":6,"stats":{"happiness":1}}},
+    {"label":"💶 Die Entfernung bezahlen","chance":0.5,"reply":"„Nie im Leben!“ Aber über das Angebot freut sich der Rücken trotzdem.","ok":{"ruf":4,"stats":{"happiness":2}},"replyFail":"Von dem Geld kommt eine zweite Strophe drauf.","fail":{"money":-0.5,"ruf":3,"stats":{"happiness":3}}},
+    {"label":"📸 Den Rücken als Albumcover benutzen","chance":0.55,"reply":"Schwarzweiß, ungeschönt. Es hängt jetzt in Wohnungen, in denen du nie warst.","ok":{"fans":10,"ruf":6},"replyFail":"Es stellt sich heraus: Der Rücken hat einen Manager.","fail":{"money":-1,"fans":4}},
+    {"label":"😳 Zugeben, dass der Text von deiner Mutter ist","chance":0.6,"reply":"Jetzt lassen sich Leute deine Mutter stechen. Sie ist sehr stolz.","ok":{"fans":8,"stats":{"happiness":6},"ruf":2},"replyFail":"Sie schreibt ihnen allen. Persönlich.","fail":{"ruf":-1,"stats":{"happiness":3},"stress":3}},
+    {"label":"🧴 Panisch einen Mantel darüberlegen","chance":0.4,"reply":"Er hält es für eine Segnung und behält den Mantel.","ok":{"ruf":4,"stats":{"happiness":2}},"replyFail":"Das Video heißt „Star schämt sich für Fan“.","fail":{"ruf":-9,"fans":-4,"stats":{"happiness":-3}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "mus_playback",
+   "emoji": "📼",
+   "title": "Das Band läuft weiter",
+   "weight": 0.9,
+   "when": {"minFans":6000},
+   "text": ["Liveshow. Du trinkst einen Schluck Wasser. Deine Stimme singt weiter. Vier Millionen Leute schauen zu."],
+   "options": [
+    {"label":"😎 So tun, als wäre es Absicht","check":{"stat":"looks","min":50},"reply":"Du legst dich hin und schaust deinem Lied beim Laufen zu. Kunst.","ok":{"ruf":3,"fans":6,"stats":{"happiness":3}},"replyFail":"Der Springende im Loop bist du. Es sieht nicht nach Absicht aus.","fail":{"ruf":-8,"fans":-2}},
+    {"label":"🎤 Den Stecker ziehen und echt singen","chance":0.6,"reply":"Ohne alles, nur du. Es ist rau und genau richtig.","ok":{"ruf":12,"fans":8,"skill":2,"stats":{"happiness":6}},"replyFail":"Du hast auch das Licht erwischt. Im Dunkeln singt es sich ganz gut.","fail":{"ruf":4,"stats":{"happiness":2},"stress":4}},
+    {"label":"🙋 Sofort zugeben: „Ja, war Playback.“","chance":0.65,"reply":"„Mir war schlecht, ihr habt bezahlt.“ Ehrlicher wird es heute nicht.","ok":{"ruf":6,"stats":{"happiness":3}},"replyFail":"Neun Leute wollen ihr Geld zurück. Neun ist überschaubar.","fail":{"ruf":-3,"money":-0.3}},
+    {"label":"🕺 Den Hänger mittanzen","check":{"stat":"fitness","min":45},"reply":"„Nur, nur, nur du.“ Am nächsten Tag tanzt es die ganze Welt.","ok":{"fans":17,"stats":{"happiness":6,"fitness":1},"ruf":-2},"replyFail":"Nach vier Minuten hat dein Knie auch einen Hänger.","fail":{"stats":{"health":-3,"happiness":2},"fans":5}},
+    {"label":"🫵 Auf die Technik zeigen","chance":0.35,"reply":"Die Technik war es wirklich. Sie zeigt zurück auf den Kater am Mischpult.","ok":{"ruf":2,"stats":{"happiness":4}},"replyFail":"Ab jetzt ist dein Monitor in jeder Stadt „leider kaputt“.","fail":{"ruf":-7,"stress":8}},
+    {"label":"🤒 Dramatisch in Ohnmacht fallen","chance":0.5,"reply":"Perfekt gefallen. Nur der eine Arm winkt noch der Kamera.","ok":{"fans":5,"stats":{"happiness":4},"ruf":-2},"replyFail":"Die Sanitäter nehmen es ernst. Du bekommst eine Infusion und eine Rechnung.","fail":{"money":-0.8,"stats":{"health":-1},"ruf":-3}},
+    {"label":"👥 Das Publikum bitten, den Rest zu singen","chance":0.7,"reply":"Sie können es besser als das Band. Viel besser.","ok":{"ruf":5,"fans":7,"stats":{"happiness":7}},"replyFail":"Sie hängen an derselben Stelle. Aus Solidarität.","fail":{"ruf":1,"fans":5,"stats":{"happiness":5}}},
+    {"label":"🦜 Behaupten, ein Papagei sei schuld","chance":0.4,"reply":"Zufällig sitzt wirklich einer im Gebälk. Er singt weiter. Alle verneigen sich.","ok":{"ruf":4,"fans":9,"stats":{"happiness":8}},"replyFail":"Es gibt keinen Papagei. Es gab nie einen Papagei.","fail":{"ruf":-6,"stats":{"happiness":1}}}
+   ],
+   "defaultIndex": 0
+  }
+ ]
+}

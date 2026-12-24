@@ -70,6 +70,7 @@ export * from './spielbank';
 export * from './sammlung';
 export * from './bewegung';
 export * from './film';
+export * from './musik';
 export * from './rennsport';
 export * from './agent';
 export * from './tenants';

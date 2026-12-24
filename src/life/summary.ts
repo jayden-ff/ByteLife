@@ -13,6 +13,7 @@ import { extraWealth } from './hooks';
 import { kroneReigns } from './krone';
 import { EDUCATION_LABEL, life } from './life';
 import { militaryData, rankName } from './military';
+import { musicHistory } from './musik';
 import { personAge, playerGender, type Person } from './people';
 import { sportData } from './sport';
 import type { CareerEntry } from './types';
@@ -87,6 +88,8 @@ export interface CvEntry {
   emoji: string;
   title: string;
   sub?: string;
+  /** Eigener Satz für das Kapitel, sonst „Eröffnet: Titel“. */
+  start?: string;
   from: number;
   to: number;
   steps?: { title: string; from: number; to: number }[];
@@ -162,6 +165,10 @@ export function cvEntries(state: GameState): CvEntry[] {
   project('🎰', x.casino);
   project('🕯️', x.bewegung);
   project('🏺', x.sammlung?.museum);
+  for (const b of musicHistory(state)) {
+    const done = [b.albums === 1 ? tr`1 Album` : b.albums ? tr`${b.albums} Alben` : '', b.best ? tr`bester Platz ${b.best}` : ''].filter(Boolean).join(' · ');
+    out.push({ kind: 'projekt', emoji: b.emoji, title: b.name, sub: done || tr`laut, aber glücklich`, start: tr`Zum ersten Mal auf der Bühne: „${b.name}“`, from: b.from, to: b.to });
+  }
 
   if (l.retired) {
     const from = [...l.career].reverse().find((c) => c.reason === 'rente')?.toAge;
@@ -213,7 +220,7 @@ function landmarks(state: GameState): (Moment & { weight: number })[] {
       if (top) add(top.from, '📈', tr`Aufgestiegen: ${top.title}`, 3);
     } else if (e.kind === 'amt') add(e.from, '🏛️', tr`Im Amt: ${e.title}`, 5);
     else if (e.kind === 'haft') add(e.from, '🔒', tr`Verurteilt zu Haft: ${e.sub ?? ''}`, 5);
-    else if (e.kind === 'projekt') add(e.from, e.emoji, tr`Eröffnet: ${e.title}`, 5);
+    else if (e.kind === 'projekt') add(e.from, e.emoji, e.start ?? tr`Eröffnet: ${e.title}`, 5);
     else if (e.kind === 'ruhestand') add(e.from, '🌅', tr`Der letzte Arbeitstag`, 3);
   }
   for (const f of firmReviews(state)) {

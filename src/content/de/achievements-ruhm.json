@@ -10,6 +10,15 @@
   {"id":"skandalfrei","category":"ruhm","emoji":"😇","rarity":"gold","title":"Skandalfrei","description":"Promi geworden, ein ganzes Leben ohne Skandal.","when":{"hadFlag":"promi","not":{"hadFlag":"skandal"},"dead":true}},
   {"id":"unvergessen","category":"ruhm","emoji":"🌠","rarity":"platin","title":"Unvergessen","description":"Bis zum Lebensende ein Promi geblieben.","when":{"fameNow":60,"dead":true}},
   {"id":"teflon","category":"ruhm","emoji":"🛡️","rarity":"silber","title":"Teflon","description":"Fünf Skandale überstanden.","secret":true,"when":{"fameScandals":5}},
-  {"id":"gekaufte_liebe","category":"ruhm","emoji":"🤖","rarity":"bronze","title":"Gekaufte Liebe","description":"Follower gekauft.","secret":true,"when":{"fameFakeBought":1}}
+  {"id":"gekaufte_liebe","category":"ruhm","emoji":"🤖","rarity":"bronze","title":"Gekaufte Liebe","description":"Follower gekauft.","secret":true,"when":{"fameFakeBought":1}},
+  {"id":"musik_keller","category":"ruhm","emoji":"🎸","rarity":"bronze","title":"Aus dem Keller","description":"Eine eigene Band oder Solokarriere gestartet.","when":{"flag":"musiker"}},
+  {"id":"musik_album","category":"ruhm","emoji":"💿","rarity":"bronze","title":"Fünf Rillen","description":"Das erste Album aufgenommen.","when":{"flag":"album"}},
+  {"id":"musik_eins","category":"ruhm","emoji":"👑","rarity":"gold","title":"Ohrwurm der Nation","description":"Auf Platz 1 der Charts gelandet.","when":{"flag":"nummer_eins"}},
+  {"id":"musik_platin","category":"ruhm","emoji":"📀","rarity":"gold","title":"Hängt im Bad","description":"Eine Platinplatte bekommen.","when":{"flag":"platin_platte"}},
+  {"id":"musik_laute","category":"ruhm","emoji":"🏆","rarity":"gold","title":"Aus Blei","description":"„Die Laute“ gewonnen, den wichtigsten Musikpreis.","when":{"flag":"die_laute"}},
+  {"id":"musik_stadion","category":"ruhm","emoji":"🎆","rarity":"gold","title":"Bis zur letzten Reihe","description":"Durch Stadien oder um die Welt getourt.","when":{"flag":"stadiontour"}},
+  {"id":"musik_comeback","category":"ruhm","emoji":"🔥","rarity":"silber","title":"Alte Shirts, neue Knie","description":"Nach einer Trennung ein Comeback gefeiert.","when":{"flag":"comeback"}},
+  {"id":"musik_diskografie","category":"ruhm","emoji":"🗄️","rarity":"silber","title":"Ein ganzes Regal","description":"Zehn Alben aufgenommen.","when":{"musikAlben":10}},
+  {"id":"musik_weltstar","category":"ruhm","emoji":"🌍","rarity":"platin","title":"Zehn Millionen singen mit","description":"Mit eigener Musik zehn Millionen Fans erreicht.","when":{"musikFans":10000000}}
  ]
 }

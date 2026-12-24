@@ -33,3 +33,13 @@ Bekanntheit 0 bis 100 ist das Maximum aus Followern, Beruf, Politik, Flags und `
 Erfundene Bezahlplattform für Erotik-Creator, Abschnitt im Thema Ruhm. Drehs (drei im Jahr, mit Studio vier) bringen Fans, Güte aus Werten, Routine und Abwechslung. Abos laufen über `registerIncome` und werden wie Gehalt versteuert, 20 % behält die Plattform. Mit Maske weniger Fans, aber eher geheim. Sonderwünsche sind kleine Extra-Aufträge.
 - Neuer Dreh: Eintrag in `shoots` (`skill`, `heat` 1 bis 3, `cost?`, `partner?`, `fans?`, `texts`, `flop`). Neuer Wunsch: `wishes`.
 - Flags: `samtly`, `samtly_bekannt` (Umfeld weiß es), `samtly_star` (ab 5.000 Fans), `ex_samtly`.
+
+## Musik (`src/life/musik.ts`, `projects-musik.json`, `events-musik.json`)
+Band oder Solokarriere ab 13, Zustand `life.musik`, Ansicht `MusicSection.tsx` unter Abenteuer, Projekte. Nebenbei oder als eigener Beruf (`registerOwnCareer`, Id `musik`).
+- **Kein Aktionslimit**, dafür Spannung: Jede Aktion hebt `stress`. Ab 35 kann nach jeder Aktion ein Krach kommen (Momente `mus_k_…` mit Gewicht 0). Freier Abend und Auszeit senken sie. Bandmitglieder sind echte Personen, unter Bindung 15 steigen sie aus.
+- **Songs** haben eine Güte aus Können, Talent, Thema und Besetzung. Themen über Partner, Ex, Eltern oder Kind brauchen die Person und wirken auf sie (`reaction`). Ab fünf freien Songs gibt es ein Album.
+- **Fans**: immer über `addFans`. `audience()` ist die Obergrenze aus Können, Talent und den fünf besten Songs (etwa 500 bis 20 Mio.), dazu bremst es innerhalb eines Jahres. Talent begrenzt auch das Können (`skillCap`). Zum Einstellen der Schwierigkeit zuerst diese beiden ändern.
+- **Tour** ist eine Szene (`tour` in `projects-musik.json`, Liste `scenes`). `ctx`: `stress`, `ruf`, `fans` und `geld` in Prozent, `bond` für die Band. Bedingungen `band` und `gross` (ab Stadion).
+- **Label**: `klein`, `indie`, `major`, `hai`. Der Vorschuss wird mit dem Anteil verrechnet, das Hai-Label nimmt auch von Gagen. Mit Anwalt gibt es eine Warnung.
+- **Ende und Comeback**: `status: 'ende'`, ab zwei Jahren Pause ist ein Comeback möglich, je länger weg, desto mehr Fans kommen zurück.
+- **In Ereignissen**: Bedingung `musik: false` (nie Musik gemacht) oder `{ aktiv, ende, band, solo, minFans, maxFans, minPeak, vertrag, song, hit, album, stress, jahreWeg, beruf }`. Effekt `musik: { start: { genre?, solo?, mit? }, fans, ruf, stress, skill, katalog, alle, mate, song, comeback, solo, aus, frei }`, `fans` und `katalog` in Prozent. Platzhalter `{band}` und `{hit}`.

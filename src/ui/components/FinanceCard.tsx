@@ -20,6 +20,7 @@ export function lineInfo(key: string): { emoji: string; label: string; group: Gr
     museum: ['🏺', tr`Sammlung und Museum`, 'in'],
     bewegung: ['🕯️', tr`Bewegung (Spenden, Kosten)`, 'in'],
     film: ['🎬', tr`Film (Gagen, Budgets)`, 'in'],
+    musik: ['🎸', tr`Musik (Gagen, Platten, Studio)`, 'in'],
     rennsport: ['🏁', tr`Motorsport (Preisgeld, Budget)`, 'in'],
     agentur: ['🕵️', tr`Agentur und Einsätze`, 'in'],
     beteiligungen: ['🦄', tr`Startup-Beteiligungen`, 'umbuchung'],

@@ -17,6 +17,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Kriminalität: `underworld`, `wanted` (0 bis 5), `openCase`, `inOrg`, `record`. Ruhm: `fame {min,max}`
 - Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?, sports?, kind?: "team"|"solo", injured?, national? }`
 - Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?, branch?, rank?, veteran?, study? }`
+- Musik: `musik: false` oder `{ aktiv, minFans, song, ende … }`, Effekt gleichen Namens (siehe `docs/karriere.md`)
 - Weltlage: `weltlage: "ki"` oder `{ id, first: true }`. Familie: `custody`, `pet`, `kid` (siehe `docs/familie.md`)
 - 18+: `adult: true` (Figur, Beziehung und beteiligte Person volljährig, Schalter an). Pflicht dazu: `minAge` ab 18 und bei `subject` ebenfalls `minAge` ab 18, sonst lädt das Spiel nicht. `samtlyFans {min,max}` (laufendes Profil), `coup: true` (schon einen gewagt)
 - Wesen: `wesen: "charmant"` oder Liste, passt bei mindestens einem Zug (Ids in `wesen.json`). Beide Schlüssel gehen auch in `when` von Szenen.

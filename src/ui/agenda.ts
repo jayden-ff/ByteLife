@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { activeIllnesses, canRetire, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, weltlage, willCost, type LifeContent } from '../life';
+import { activeIllnesses, activeMusic, canRetire, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, weltlage, willCost, type LifeContent } from '../life';
 import { tr } from '../i18n';
 import { AREAS, type TopicId } from './areas';
 import type { ShapeId } from './symbols/shapes';
@@ -63,6 +63,13 @@ const SOURCES: Source[] = [
   (s) => {
     const d = samtlyVisible(s) && !hasFlag(s, 'inHaft') ? samtly(s) : undefined;
     return d && (d.shootsLeft || d.wishes.length) ? [{ id: 'samtly', shape: 'star', text: d.wishes.length ? tr`Samtly: Ein Fan hat einen Wunsch` : tr`Samtly: Deine Fans warten`, topic: 'ruhm', weight: 26 }] : [];
+  },
+  // Musik: Plattenvertrag oder ein Streit, der sich ankündigt.
+  (s) => {
+    const m = hasFlag(s, 'inHaft') ? undefined : activeMusic(s);
+    if (!m) return [];
+    if (m.offers.length) return [{ id: 'musik', shape: 'scroll', text: tr`Ein Label will „${m.name}“`, topic: 'projekte', weight: 43 }];
+    return m.stress >= 65 && !m.solo ? [{ id: 'musik', shape: 'bolt', text: tr`Bei „${m.name}“ knistert es`, topic: 'projekte', weight: 34 }] : [];
   },
   // Firma: Preiskampf und leere Kasse sind dringend, sonst erinnert ein Hinweis an den offenen Jahresplan.
   (s) => {
