@@ -47,7 +47,11 @@
     {"label":"🍰 Dir alles anhören und dabei Kuchen essen","chance":0.6,"reply":"Du erfährst drei Namen, zwei Adressen und ein Rezept.","ok":{"standing":6,"cover":3,"effects":{"stats":{"happiness":2}}},"replyFail":"Auf dem Foto der Kollegen sieht das sehr gemütlich aus.","fail":{"cover":-10}},
     {"label":"🔄 Ihm stattdessen einen Job bei euch anbieten","check":{"stat":"smarts","min":58},"reply":"Er fängt am Montag an. Die Kantine hat ihn überzeugt.","ok":{"standing":16,"flag":"loyal"},"replyFail":"Er lacht. Dann merkt er sich dein Gesicht noch besser.","fail":{"standing":-4,"cover":-12}},
     {"label":"🎧 Das Gespräch heimlich aufnehmen","chance":0.6,"reply":"Gestochen scharf. Man hört sogar, wie er den Zucker umrührt.","ok":{"standing":13,"flag":"loyal"},"replyFail":"Es piept. „Ihre Batterie ist leer“, sagt er freundlich.","fail":{"standing":-2,"cover":-14}},
-    {"label":"🚶 Aufstehen und ohne ein Wort gehen","reply":"Du gehst drei Umwege nach Hause. Beim zweiten kaufst du Brot.","ok":{"standing":2,"cover":4}}
+    {"label":"🚶 Aufstehen und ohne ein Wort gehen","reply":"Du gehst drei Umwege nach Hause. Beim zweiten kaufst du Brot.","ok":{"standing":2,"cover":4}},
+    {"label":"🧓 Nach der Betriebsrente fragen","chance":0.55,"reply":"Es gibt keine. Du lehnst empört ab und meldest den Fall, samt Broschüre.","ok":{"standing":9,"cover":2,"flag":"loyal"},"replyFail":"Es gibt eine, und sie ist gut. Du brauchst kurz, um wieder Nein zu sagen.","fail":{"cover":-8}},
+    {"label":"🏊 Ein zweites Treffen vereinbaren, vor dem Hallenbad","chance":0.6,"reply":"Er wartet drei Stunden. Deine Leute fotografieren ihn von allen Seiten.","ok":{"standing":7,"cover":3},"replyFail":"Er wartet dort. Du aus Versehen auch.","fail":{"standing":-2,"cover":-12}},
+    {"label":"🥸 So tun, als hättest du ihn verwechselt","chance":0.5,"reply":"„Sie sind nicht der Klempner?“ Er geht verwirrt. Ganz sicher ist er sich selbst nicht mehr.","ok":{"standing":1,"cover":6},"replyFail":"„Doch“, sagt er. Jetzt hast du zwei Probleme.","fail":{"cover":-10}},
+    {"label":"🍷 Ihn unter den Tisch trinken","check":{"stat":"health","min":55},"reply":"Nach der dritten Flasche beschreibt er seine Zentrale. Mit Zeichnung.","ok":{"standing":11,"flag":"loyal"},"replyFail":"Nach der dritten Flasche beschreibst du deine.","fail":{"standing":-3,"cover":-16,"effects":{"stats":{"health":-2}}}}
    ],
    "defaultIndex": 0,
    "amount": 1
@@ -88,7 +92,11 @@
     {"label":"📝 Den Befehl schriftlich verlangen","chance":0.65,"reply":"Plötzlich war es gar kein Befehl. Nur so eine Idee.","ok":{"standing":2,"effects":{"stats":{"happiness":4}}},"replyFail":"Du bekommst ihn schriftlich. Mit deinem Namen als Absender.","fail":{"standing":-6,"effects":{"stats":{"happiness":-1}}}},
     {"label":"📞 Anonym einen Hinweis geben","chance":0.5,"reply":"Am nächsten Tag ist die Sache vom Tisch. Niemand weiß, warum. Du schon.","ok":{"effects":{"stats":{"happiness":7}}},"replyFail":"Deine Stimme ist im Haus sehr bekannt.","fail":{"standing":-12,"cover":-12,"effects":{"stats":{"happiness":3}}}},
     {"label":"🧑‍🤝‍🧑 Zuerst mit Kollegen darüber reden","chance":0.6,"reply":"Vier andere denken genauso. Zu fünft ist Nein viel leichter.","ok":{"standing":3,"effects":{"stats":{"happiness":4}}},"replyFail":"Einer davon schreibt mit.","fail":{"standing":-5,"effects":{"stats":{"happiness":-1}}}},
-    {"label":"🏖️ Genau diese Woche Urlaub nehmen","chance":0.55,"reply":"Bei deiner Rückkehr hat sich alles erledigt. Das Gewissen war mit am Strand.","ok":{"effects":{"stats":{"happiness":4}}},"replyFail":"Bei deiner Rückkehr liegt es noch da. Mit einer Haftnotiz: „Eilig.“","fail":{"standing":-3,"effects":{"stats":{"happiness":-3}}}}
+    {"label":"🏖️ Genau diese Woche Urlaub nehmen","chance":0.55,"reply":"Bei deiner Rückkehr hat sich alles erledigt. Das Gewissen war mit am Strand.","ok":{"effects":{"stats":{"happiness":4}}},"replyFail":"Bei deiner Rückkehr liegt es noch da. Mit einer Haftnotiz: „Eilig.“","fail":{"standing":-3,"effects":{"stats":{"happiness":-3}}}},
+    {"label":"🔁 Den Auftrag über den Tisch zurückschieben","chance":0.4,"reply":"Lange Pause. Dann zerreißt dein Chef das Blatt selbst.","ok":{"standing":3,"effects":{"stats":{"happiness":5}}},"replyFail":"Er schiebt es zurück. Das geht zwölfmal so.","fail":{"standing":-9,"effects":{"stats":{"happiness":1}}}},
+    {"label":"📚 Im Gesetz nachlesen und die Stelle markieren","check":{"stat":"smarts","min":55},"reply":"Paragraf 4, gelb markiert. Der Auftrag heißt jetzt „Missverständnis“.","ok":{"standing":5,"effects":{"stats":{"happiness":5}}},"replyFail":"Du markierst die falsche Stelle. Sie erlaubt es sogar.","fail":{"standing":-5}},
+    {"label":"🗑️ Die Unterlagen „versehentlich“ schreddern","chance":0.5,"reply":"Schuld ist der Drucker. Er hatte ohnehin keinen guten Ruf.","ok":{"standing":-1,"effects":{"stats":{"happiness":5}}},"replyFail":"Es gab eine Kopie. Und eine Kamera.","fail":{"standing":-11,"cover":-5}},
+    {"label":"📦 Deine eigene Versetzung beantragen","reply":"Neues Büro, kleineres Fenster, sehr guter Schlaf.","ok":{"standing":-6,"cover":3,"effects":{"stats":{"happiness":4}}}}
    ],
    "defaultIndex": 0
   },
@@ -149,7 +157,11 @@
     {"label":"🔄 Deinem eigenen Dienst einen Tausch anbieten: dich gegen ihre Namen","chance":0.5,"reply":"„Wir wissen es seit Monaten. Wir waren nur neugierig, wann Sie kommen.“","ok":{"double":false,"standing":5},"replyFail":"Der Kollege, dem du es erzählst, arbeitet auch für drüben.","fail":{"expose":60}},
     {"label":"🧩 Nur halbe Seiten liefern","chance":0.5,"reply":"Sie puzzeln drei Monate daran. Es ergibt ein Kreuzworträtsel.","ok":{"doublePay":0.8},"replyFail":"Drüben kann man auch halbe Seiten lesen. Und halbe Wahrheiten.","fail":{"expose":50}},
     {"label":"🤒 Dich vier Wochen krankmelden","chance":0.6,"reply":"Auch Führungsoffiziere glauben an Grippe.","ok":{"doublePay":0.2},"replyFail":"Beide Dienste schicken Blumen. Am selben Tag. Dieselben.","fail":{"expose":45}},
-    {"label":"🧱 Den toten Briefkasten zumauern","chance":0.4,"reply":"Keine Zettel, kein Kontakt, kein Nebenverdienst. Herrlich.","ok":{"double":false},"replyFail":"Eine Spaziergängerin findet das seltsam und ruft an.","fail":{"expose":60}}
+    {"label":"🧱 Den toten Briefkasten zumauern","chance":0.4,"reply":"Keine Zettel, kein Kontakt, kein Nebenverdienst. Herrlich.","ok":{"double":false},"replyFail":"Eine Spaziergängerin findet das seltsam und ruft an.","fail":{"expose":60}},
+    {"label":"👯 Beide Dienste an denselben Treffpunkt bestellen","chance":0.4,"reply":"Sie fotografieren sich gegenseitig. Du gehst ungesehen nach Hause.","ok":{"double":false,"standing":8},"replyFail":"Sie kennen sich. Von einer Fortbildung.","fail":{"expose":70}},
+    {"label":"🧠 Eine Gedächtnislücke vorspielen","chance":0.45,"reply":"„Welcher Briefkasten?“ Nach zwei Untersuchungen glauben es beide Seiten.","ok":{"double":false},"replyFail":"Du vergisst, dass du es vergessen hattest.","fail":{"expose":50}},
+    {"label":"🧾 Für jede Akte eine Quittung verlangen","chance":0.5,"reply":"Ordnung muss sein. Sie zahlen sogar den Rückstand.","ok":{"doublePay":1.1},"replyFail":"Die Quittungen liegen jetzt gesammelt in einem Ordner. In ihrem.","fail":{"expose":65}},
+    {"label":"✈️ Dich auf eine lange Dienstreise schicken lassen","chance":0.55,"reply":"Sehr weit weg, sehr schlechte Verbindung. Der Druck lässt nach.","ok":{"doublePay":0.1},"replyFail":"Im Flugzeug sitzt dein Führungsoffizier neben dir.","fail":{"expose":50}}
    ],
    "defaultIndex": 0,
    "amount": 0.5

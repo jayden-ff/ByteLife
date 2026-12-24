@@ -432,7 +432,11 @@
       {"label":"Dem Nebenmann die Schuhe zubinden","score":3,"reply":"Er zittert. Dann nicht mehr. Dann bindet er deine."},
       {"label":"Einen einzigen Satz an die Tafel schreiben","when":{"wesen":["dramatisch","schlau"]},"check":{"stat":"smarts","min":45},"pass":4,"fail":0,"reply":"„Danach gibt es Pizza.“ Mehr Motivation geht nicht.","replyFail":"Es ist ein Rechtschreibfehler drin. Darüber wird jetzt diskutiert."},
       {"label":"Alle zum Summen bringen","when":{"wesen":["spirituell","chaotisch","gluecklich"]},"chance":0.55,"pass":4,"fail":0,"reply":"Erst drei, dann alle, dann auch {sprecher}. Man hört es durch die Wand.","replyFail":"Alle summen etwas anderes."},
-      {"label":"Nachsehen, ob alle das Trikot richtig herum tragen","score":3,"reply":"Alle. Nur {sprecher} nicht."}
+      {"label":"Nachsehen, ob alle das Trikot richtig herum tragen","score":3,"reply":"Alle. Nur {sprecher} nicht."},
+      {"label":"Die Tür öffnen, damit alle das Stadion hören","chance":0.6,"pass":4,"fail":0,"reply":"Das ganze Team atmet gleichzeitig ein.","replyFail":"Man hört nur den Mann mit den Würstchen."},
+      {"label":"Allen kurz die Hand auf die Schulter legen","score":4,"reply":"Niemand sagt etwas. Es war trotzdem die beste Rede."},
+      {"label":"Die Taktiktafel umdrehen: „Heute spielen wir einfach.“","chance":0.5,"pass":5,"fail":-1,"reply":"{sprecher} schluckt. Dann nicken alle.","replyFail":"{sprecher} dreht sie wieder zurück."},
+      {"label":"Eine Rede halten, die länger ist als das Finale","score":-1,"reply":"Bei „Damit komme ich zu Punkt zwei“ geht das Licht aus."}
      ]
     },
     {
@@ -448,7 +452,11 @@
       {"label":"Mitrufen. Deinen Namen.","when":{"wesen":["dramatisch","gluecklich","hitzig"]},"chance":0.6,"pass":4,"fail":0,"reply":"Allein im Raum, sehr laut. Du glaubst dir.","replyFail":"Ein Ordner schaut herein. „Alles in Ordnung?“"},
       {"label":"Ein Nickerchen machen","when":{"wesen":["geniesserisch","waghalsig"]},"chance":0.5,"pass":5,"fail":-1,"reply":"Zwölf Minuten Schlaf. Du wachst auf wie frisch geladen.","replyFail":"Du wachst auf, als dein Name schon zum zweiten Mal aufgerufen wird."},
       {"label":"Einen alten Zettel von dir selbst lesen","score":4,"reply":"Vom ersten Training. „Nicht vergessen: Es macht Spaß.“"},
-      {"label":"Nebenan freundlich an die Wand klopfen","chance":0.5,"pass":4,"fail":0,"reply":"Es klopft zurück. Dreimal. Jetzt seid ihr beide ruhiger.","replyFail":"Das war die Toilette."}
+      {"label":"Nebenan freundlich an die Wand klopfen","chance":0.5,"pass":4,"fail":0,"reply":"Es klopft zurück. Dreimal. Jetzt seid ihr beide ruhiger.","replyFail":"Das war die Toilette."},
+      {"label":"Deinen Herzschlag zählen, bis er langsamer wird","check":{"stat":"health","min":48},"pass":4,"fail":1,"reply":"Bei sechzig stehst du auf. Fertig.","replyFail":"Er wird nicht langsamer. Er hat auch Termine."},
+      {"label":"Einer Fliege den ganzen Plan erklären","chance":0.55,"pass":4,"fail":1,"reply":"Sie hat keine Einwände. Das beruhigt.","replyFail":"Bei Punkt zwei fliegt sie weg."},
+      {"label":"Schuhe binden, aufmachen, noch einmal binden","score":3,"reply":"Beim dritten Mal sitzt alles. Auch der Kopf."},
+      {"label":"Dem Gegner eine Postkarte unter der Tür durchschieben","chance":0.45,"pass":4,"fail":-1,"reply":"„Viel Glück. Du wirst es brauchen.“ Mit Sonnenuntergang.","replyFail":"Sie kommt zurück. Mit korrigierter Rechtschreibung."}
      ]
     },
     {
@@ -463,7 +471,11 @@
       {"label":"Genau zeigen, wo, und ihn machen lassen","score":3,"reply":"Drei Griffe, ein Knacken, ein Nicken. Es geht."},
       {"label":"Länger aufwärmen als alle anderen","check":{"stat":"health","min":45},"pass":3,"fail":-1,"reply":"Nach zwanzig Minuten ist es nur noch ein Gerücht.","replyFail":"Nach zwanzig Minuten zwickt auch der andere."},
       {"label":"Genauso fragend zurückschauen","when":{"wesen":["charmant","chaotisch"]},"chance":0.5,"pass":2,"fail":-1,"reply":"Er lacht, du lachst, der Muskel lässt los.","replyFail":"Keiner von euch weiß es."},
-      {"label":"Nach der Wärmflasche in Schafform fragen","when":{"wesen":["geniesserisch","herz"]},"chance":0.6,"pass":3,"fail":0,"reply":"Das Schaf heißt Erika. Erika hat schon drei Finals gewonnen.","replyFail":"Das Schaf ist kalt."}
+      {"label":"Nach der Wärmflasche in Schafform fragen","when":{"wesen":["geniesserisch","herz"]},"chance":0.6,"pass":3,"fail":0,"reply":"Das Schaf heißt Erika. Erika hat schon drei Finals gewonnen.","replyFail":"Das Schaf ist kalt."},
+      {"label":"Kaltes Wasser, kurz fluchen, weiter","score":3,"reply":"Der Oberschenkel gibt beleidigt nach."},
+      {"label":"Das andere Bein zum Kapitän ernennen","chance":0.5,"pass":4,"fail":-1,"reply":"Es übernimmt sofort Verantwortung.","replyFail":"Jetzt zwickt es dort. Vor Aufregung."},
+      {"label":"Zehn Kniebeugen im Takt der Musik von draußen","check":{"stat":"fitness","min":58},"pass":4,"fail":-1,"reply":"Bei sieben macht es „knack“. Seitdem ist alles gut.","replyFail":"Das Lied ist sehr, sehr schnell."},
+      {"label":"So tun, als wäre nichts","chance":0.4,"pass":3,"fail":-3,"reply":"Der Körper glaubt es auch. Bis morgen.","replyFail":"Der Körper glaubt es nicht."}
      ]
     },
     {
@@ -479,7 +491,11 @@
       {"label":"Den langen Ball über alle hinweg","when":{"wesen":["waghalsig","dramatisch"]},"chance":0.45,"pass":5,"fail":-2,"reply":"Er ist sehr lange in der Luft. Er kommt genau richtig herunter.","replyFail":"Er ist sehr lange in der Luft. Er kommt beim Gegner herunter."},
       {"label":"Zwei Schritte zurück und die Ordnung halten","score":3,"reply":"Sie rennen an, ihr steht. Nach zehn Minuten schnaufen sie."},
       {"label":"Laut etwas rufen, das nichts bedeutet","when":{"wesen":["gerissen","chaotisch"]},"chance":0.5,"pass":4,"fail":-1,"reply":"„GRÜN SIEBEN!“ Der Gegner stellt um. Worauf, weiß er selbst nicht.","replyFail":"Dein eigenes Team stellt um."},
-      {"label":"Jeden gelungenen Pass feiern","check":{"stat":"happiness","min":50},"pass":4,"fail":0,"reply":"Beim fünften Jubel glaubt ihr selbst daran.","replyFail":"Es gibt wenig zu feiern."}
+      {"label":"Jeden gelungenen Pass feiern","check":{"stat":"happiness","min":50},"pass":4,"fail":0,"reply":"Beim fünften Jubel glaubt ihr selbst daran.","replyFail":"Es gibt wenig zu feiern."},
+      {"label":"Den Ball eine ganze Minute lang einfach behalten","chance":0.6,"pass":4,"fail":-1,"reply":"Sechzig Sekunden. Die Gegner werden sichtbar grantig.","replyFail":"Nach acht Sekunden ist er weg."},
+      {"label":"Mit dem Gegenspieler höflich plaudern","chance":0.5,"pass":4,"fail":-1,"reply":"„Kommst du von weit her?“ Er überlegt. Du bist vorbei.","replyFail":"„Ja. Und ich laufe noch weiter.“ Weg ist er."},
+      {"label":"Alle zurückwinken und erst einmal durchatmen lassen","score":3,"reply":"Es passiert nichts. Genau das war der Plan."},
+      {"label":"Den Trick zeigen, den bisher nur dein Balkon kennt","check":{"stat":"looks","min":50},"pass":5,"fail":-2,"reply":"Zwei Gegner laufen ineinander. Das Stadion steht.","replyFail":"Auf dem Balkon war weniger Wind."}
      ]
     },
     {
@@ -495,7 +511,11 @@
       {"label":"Dem Jüngsten im Team den Ball geben","when":{"wesen":["herz","waghalsig"]},"chance":0.5,"pass":5,"fail":-1,"reply":"Er denkt nicht nach. Das ist heute ein Vorteil. Ausgleich!","replyFail":"Er denkt nach."},
       {"label":"Auf einen einzigen Fehler lauern","when":{"wesen":["gerissen","schlau"]},"check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"Er kommt kurz vor Schluss. Du stehst schon da.","replyFail":"Sie machen keinen. Unverschämt."},
       {"label":"Noch einmal alle zusammenholen","score":4,"reply":"Zwanzig Sekunden, ein Kreis, ein Plan."},
-      {"label":"Auf die Uhr schauen. Dann nie wieder.","score":3,"reply":"Ohne Uhr gibt es nur den nächsten Angriff. Und den nächsten."}
+      {"label":"Auf die Uhr schauen. Dann nie wieder.","score":3,"reply":"Ohne Uhr gibt es nur den nächsten Angriff. Und den nächsten."},
+      {"label":"Die Bank bitten, kurz einmal still zu sein","chance":0.5,"pass":4,"fail":-1,"reply":"Es wird still. Zum ersten Mal hört ihr einander.","replyFail":"Jetzt brüllt auch der Zeugwart."},
+      {"label":"Den nächsten Zug absichtlich langsam spielen","score":4,"reply":"Langsam ist auf einmal sehr schnell."},
+      {"label":"Dich dorthin stellen, wo dich niemand erwartet","check":{"stat":"smarts","min":52},"pass":5,"fail":-1,"reply":"Der Ball kommt. Sonst niemand.","replyFail":"Dein Team erwartet dich dort auch nicht."},
+      {"label":"„NOCH ZEHN MINUTEN!“ rufen, obwohl es vier sind","chance":0.5,"pass":5,"fail":-1,"reply":"Plötzlich haben alle Zeit. Und einen freien Kopf.","replyFail":"Alle ruhen sich erst einmal aus."}
      ]
     },
     {
@@ -511,7 +531,11 @@
       {"label":"Mitzählen und es ihm sagen","when":{"wesen":["pedantisch","fies"]},"chance":0.6,"pass":4,"fail":-1,"reply":"„Das war die Vierzehn.“ Bei sechzehn hört er auf.","replyFail":"„Fünfzehn“, sagt er. Er zählt auch."},
       {"label":"Mit dem Ball an ihm vorbei, jedes Mal","check":{"stat":"fitness","min":58},"pass":5,"fail":-2,"reply":"Nach dem dritten Mal tritt er nur noch Luft.","replyFail":"Er tritt jetzt auf beide Füße."},
       {"label":"„Ist alles okay bei dir?“","when":{"wesen":["herz","spirituell"]},"chance":0.5,"pass":5,"fail":0,"reply":"Er bleibt stehen. „Nein“, sagt er leise. Danach spielt er fair.","replyFail":"„Bestens“, sagt er und tritt noch einmal."},
-      {"label":"Ihn die ganze Zeit Kevin nennen","chance":0.55,"pass":4,"fail":-1,"reply":"Bald ruft dein ganzes Team „Kevin“. Er heißt Marko.","replyFail":"Er heißt wirklich Kevin."}
+      {"label":"Ihn die ganze Zeit Kevin nennen","chance":0.55,"pass":4,"fail":-1,"reply":"Bald ruft dein ganzes Team „Kevin“. Er heißt Marko.","replyFail":"Er heißt wirklich Kevin."},
+      {"label":"Seine Schnürsenkel zusammenbinden","chance":0.35,"pass":5,"fail":-3,"reply":"Er fällt wie ein Baum. Der Schiri hat gerade geblinzelt.","replyFail":"Der Schiri hat nicht geblinzelt."},
+      {"label":"Nach jedem Tritt „Danke“ sagen","chance":0.6,"pass":4,"fail":0,"reply":"Beim sechsten Mal sagt er „Bitte“. Danach ist Ruhe.","replyFail":"Er versteht es als Einladung."},
+      {"label":"Auf die andere Seite wechseln","score":3,"reply":"Dort steht jemand, der einfach nur spielen will. Angenehm."},
+      {"label":"Dich theatralisch fallen lassen","chance":0.4,"pass":4,"fail":-2,"reply":"Drei Drehungen, ein Schrei, ein Pfiff für euch.","replyFail":"Die Zeitlupe läuft auf der großen Leinwand. Zweimal."}
      ]
     },
     {
@@ -527,7 +551,11 @@
       {"label":"Gähnen","when":{"wesen":["fies","waghalsig"]},"chance":0.45,"pass":4,"fail":-2,"reply":"Dein Gegner sieht es und wird wütend. Wut macht Fehler.","replyFail":"Jetzt musst du wirklich gähnen. Im falschen Moment."},
       {"label":"Dir das Muster merken","when":{"wesen":["schlau","pedantisch"]},"check":{"stat":"smarts","min":55},"pass":5,"fail":-1,"reply":"Links, links, rechts. Beim vierten Mal bist du schon da.","replyFail":"Es gibt kein Muster. Dein Gegner weiß selbst nicht, was gleich kommt."},
       {"label":"Erst einmal kleine Punkte sammeln","score":3,"reply":"Klein, aber deine. Der Abstand bleibt machbar."},
-      {"label":"Zurückstürmen, noch furioser","chance":0.5,"pass":5,"fail":-3,"reply":"Nach vierzig Sekunden steht das ganze Publikum. Der Kommentator auch.","replyFail":"Nach vierzig Sekunden stehst vor allem du. Und zwar still."}
+      {"label":"Zurückstürmen, noch furioser","chance":0.5,"pass":5,"fail":-3,"reply":"Nach vierzig Sekunden steht das ganze Publikum. Der Kommentator auch.","replyFail":"Nach vierzig Sekunden stehst vor allem du. Und zwar still."},
+      {"label":"Einfach weiteratmen. Nur das","score":3,"reply":"Nach drei Minuten wird die andere Seite langsamer. Du nicht."},
+      {"label":"Den Rhythmus brechen und plötzlich ganz langsam werden","check":{"stat":"smarts","min":52},"pass":5,"fail":-1,"reply":"Dein Gegner stolpert über das eigene Tempo.","replyFail":"Dein Gegner zieht dankend davon."},
+      {"label":"Laut vor dich hin summen","chance":0.5,"pass":4,"fail":-1,"reply":"Nach einer Weile summt dein Gegner mit. Das war ein Fehler.","replyFail":"Beim Refrain geht dir die Luft aus."},
+      {"label":"Auf die Anzeigetafel starren","score":-1,"reply":"Sie ändert sich. Nicht zu deinen Gunsten."}
      ]
     },
     {
@@ -543,7 +571,11 @@
       {"label":"Zurückwinken","when":{"wesen":["gluecklich","chaotisch"]},"chance":0.5,"pass":4,"fail":-1,"reply":"Dein Trainer fasst sich an den Kopf. Du musst lachen. Das Brennen lässt nach.","replyFail":"Es hieß „Tempo“. Nicht „Hallo“."},
       {"label":"Das Brennen mitzählen: eins, zwei, weiter","score":3,"reply":"Bei zwanzig ist es noch da. Aber du hast dich daran gewöhnt."},
       {"label":"An die Person denken, für die du das hier machst","when":{"wesen":["herz","romantisch"]},"check":{"stat":"happiness","min":45},"pass":5,"fail":0,"reply":"Ein Gesicht, ein Grund, ein zweiter Atem.","replyFail":"Dir fallen zu viele ein. Du wirst sentimental."},
-      {"label":"Alles auf diese eine Phase setzen","check":{"stat":"fitness","min":62},"pass":6,"fail":-3,"reply":"Dein Gegner wollte sich gerade ausruhen. Falscher Moment.","replyFail":"Du wolltest dich später ausruhen. Später ist jetzt."}
+      {"label":"Alles auf diese eine Phase setzen","check":{"stat":"fitness","min":62},"pass":6,"fail":-3,"reply":"Dein Gegner wollte sich gerade ausruhen. Falscher Moment.","replyFail":"Du wolltest dich später ausruhen. Später ist jetzt."},
+      {"label":"Deinen Beinen einen Urlaub versprechen","chance":0.55,"pass":5,"fail":0,"reply":"Zwei Wochen, am Meer. Sie machen weiter.","replyFail":"Sie wollen es schriftlich."},
+      {"label":"Nur an den nächsten Schritt denken","score":4,"reply":"Und dann an den nächsten. So macht man das."},
+      {"label":"Ein sehr unhöfliches Zeichen zurückgeben","chance":0.4,"pass":5,"fail":-1,"reply":"Vor lauter Lachen vergisst du das Brennen.","replyFail":"Kamera vier hat es auch gesehen."},
+      {"label":"Den Schmerz begrüßen wie einen alten Bekannten","check":{"stat":"health","min":50},"pass":4,"fail":0,"reply":"„Ach, du wieder.“ Er setzt sich still daneben.","replyFail":"Er hat Freunde mitgebracht."}
      ]
     },
     {
@@ -559,7 +591,11 @@
       {"label":"Nehmen. Ganz locker in die Mitte lupfen.","when":{"wesen":["waghalsig","charmant"]},"chance":0.45,"pass":7,"fail":-5,"reply":"Der Torwart liegt links. Der Ball liegt drin. Das Stadion steht kopf.","replyFail":"Der Torwart bleibt stehen. Er fängt ihn mit einer Hand."},
       {"label":"Nehmen. Warten, bis der Torwart zuckt.","check":{"stat":"smarts","min":55},"pass":6,"fail":-3,"reply":"Er zuckt nach rechts. Du schiebst nach links.","replyFail":"Er zuckt nicht. Du schon."},
       {"label":"Nehmen. Den Ball vorher küssen.","when":{"wesen":["romantisch","dramatisch"]},"check":{"stat":"happiness","min":50},"pass":6,"fail":-4,"reply":"Rechts oben, unhaltbar. Ihr passt gut zusammen.","replyFail":"Jetzt hast du Gras im Mund. Drüber."},
-      {"label":"„Wir schießen zusammen.“","chance":0.4,"pass":6,"fail":-3,"reply":"Du tippst ihn an, der Kapitän rauscht heran, Tor. Das steht so in den Regeln.","replyFail":"Ihr lauft beide an. Ihr tretet beide daneben."}
+      {"label":"„Wir schießen zusammen.“","chance":0.4,"pass":6,"fail":-3,"reply":"Du tippst ihn an, der Kapitän rauscht heran, Tor. Das steht so in den Regeln.","replyFail":"Ihr lauft beide an. Ihr tretet beide daneben."},
+      {"label":"Nehmen. Rechts oben, wo die Spinnweben sind.","check":{"stat":"fitness","min":60},"pass":7,"fail":-4,"reply":"Jetzt sind dort keine mehr.","replyFail":"Der Spinne geht es gut."},
+      {"label":"Nehmen. Mit dem schwachen Fuß.","chance":0.4,"pass":7,"fail":-5,"reply":"Damit hat niemand gerechnet. Auch der Fuß nicht.","replyFail":"Er heißt aus gutem Grund so."},
+      {"label":"Nehmen. Einatmen, ausatmen, schießen.","check":{"stat":"health","min":52},"pass":6,"fail":-3,"reply":"Zwischen Ausatmen und Jubel liegt genau eine Sekunde.","replyFail":"Du schießt beim Einatmen."},
+      {"label":"Dem Kapitän den Ball zurückgeben: „Das ist deiner.“","chance":0.65,"pass":4,"fail":-2,"reply":"Drin. Der Kapitän rennt zuerst zu dir.","replyFail":"Drüber. Der Kapitän schaut lange auf den Rasen."}
      ]
     },
     {
@@ -575,7 +611,11 @@
       {"label":"Dem Torwart durch die Beine","when":{"wesen":["fies","waghalsig"]},"chance":0.5,"pass":7,"fail":-4,"reply":"Er hört es noch. Dann hört er das Stadion.","replyFail":"Er macht die Beine zu. Gemein."},
       {"label":"Hinter ihn zeigen und rufen","when":{"wesen":["chaotisch","gerissen"]},"chance":0.35,"pass":7,"fail":-4,"reply":"Er dreht sich um. Wirklich. Er dreht sich um.","replyFail":"Der Schiedsrichter dreht sich um. Der Torwart nicht."},
       {"label":"Genau das machen, was du tausendmal geübt hast","chance":0.65,"pass":5,"fail":-2,"reply":"Tausendundeins. Drin.","replyFail":"Tausendundeins geht daneben."},
-      {"label":"Hart und hoch unter die Latte","check":{"stat":"fitness","min":62},"pass":7,"fail":-3,"reply":"Das Netz zappelt noch, da liegst du schon unter allen anderen.","replyFail":"Die Latte zittert bis zum Abpfiff."}
+      {"label":"Hart und hoch unter die Latte","check":{"stat":"fitness","min":62},"pass":7,"fail":-3,"reply":"Das Netz zappelt noch, da liegst du schon unter allen anderen.","replyFail":"Die Latte zittert bis zum Abpfiff."},
+      {"label":"Einfach nicht nachdenken","chance":0.55,"pass":6,"fail":-3,"reply":"Drin. Du erfährst es aus dem Lärm.","replyFail":"Im letzten Moment denkst du doch."},
+      {"label":"Dem Torwart tief in die Augen schauen","check":{"stat":"looks","min":52},"pass":7,"fail":-3,"reply":"Er schaut zurück. Der Ball ist längst vorbei.","replyFail":"Er hat sehr schöne Augen. Das war das Problem."},
+      {"label":"Stehen bleiben, bis er ungeduldig wird","chance":0.45,"pass":7,"fail":-4,"reply":"Er stürmt heraus. Du schiebst den Ball vorbei wie einen Kinderwagen.","replyFail":"Die Verteidiger waren auch ungeduldig."},
+      {"label":"Sofort abziehen, mit allem, was da ist","check":{"stat":"fitness","min":56},"pass":6,"fail":-3,"reply":"Der Torwart fliegt. Der Ball war schneller.","replyFail":"Der Ball fliegt. Sehr weit."}
      ]
     },
     {
@@ -591,7 +631,11 @@
       {"label":"Den Stift nehmen und einen Pfeil ergänzen","when":{"wesen":["schlau","waghalsig"]},"check":{"stat":"smarts","min":58},"pass":6,"fail":-3,"reply":"{sprecher} schaut, stutzt, nickt. Der Pfeil holt den Punkt.","replyFail":"Die Hälfte folgt dem Pfeil. Die andere nicht."},
       {"label":"Nicken, obwohl du nichts verstanden hast","when":{"wesen":["chaotisch","charmant"]},"chance":0.45,"pass":6,"fail":-3,"reply":"Du läufst irgendwohin. Genau dort landet der Ball.","replyFail":"Du läufst irgendwohin. Du bist dort allein."},
       {"label":"Genau das spielen, was auf der Tafel steht","chance":0.65,"pass":5,"fail":-2,"reply":"Strich für Strich, Kreis für Kreis, Punkt.","replyFail":"Der Gegner hat die Tafel auch gesehen."},
-      {"label":"„Für alle, die heute nur zuschauen dürfen.“","check":{"stat":"happiness","min":50},"pass":6,"fail":-2,"reply":"Die ganze Bank steht. Ihr holt den Punkt für alle.","replyFail":"Die ganze Bank steht. Der Ball geht daneben."}
+      {"label":"„Für alle, die heute nur zuschauen dürfen.“","check":{"stat":"happiness","min":50},"pass":6,"fail":-2,"reply":"Die ganze Bank steht. Ihr holt den Punkt für alle.","replyFail":"Die ganze Bank steht. Der Ball geht daneben."},
+      {"label":"Zwei Gegner auf dich ziehen und dann abgeben","check":{"stat":"smarts","min":54},"pass":6,"fail":-2,"reply":"Hinter ihnen ist plötzlich alles frei. Punkt.","replyFail":"Es kommen vier."},
+      {"label":"Den Spielzug laut verraten. Den falschen","chance":0.5,"pass":7,"fail":-3,"reply":"Die Gegner laufen nach links. Ihr nicht.","replyFail":"Dein Team läuft auch nach links."},
+      {"label":"Der ruhigsten Person im Team zunicken","chance":0.65,"pass":5,"fail":-1,"reply":"Kein Wort, eine Bewegung, ein Punkt.","replyFail":"Heute ist auch die ruhigste Person nervös."},
+      {"label":"Fragen, was der Pfeil bedeutet","score":-2,"reply":"Die Auszeit ist vorbei, bevor die Antwort kommt."}
      ]
     },
     {
@@ -607,7 +651,11 @@
       {"label":"Genau im Takt des Pulses starten","when":{"wesen":["spirituell","dramatisch"]},"check":{"stat":"health","min":50},"pass":6,"fail":-2,"reply":"Bumm, bumm, jetzt.","replyFail":"Dein Puls hat einen eigenen Takt. Einen sehr schnellen."},
       {"label":"Etwas tun, das du noch nie gemacht hast","when":{"wesen":["waghalsig","chaotisch"]},"chance":0.4,"pass":7,"fail":-4,"reply":"Dein Gegner hat alle deine Videos gesehen. Dieses nicht.","replyFail":"Es gab Gründe, warum du es noch nie gemacht hast."},
       {"label":"Lächeln und ganz normal weitermachen","chance":0.65,"pass":5,"fail":-1,"reply":"Dein Gegner sieht das Lächeln und verkrampft.","replyFail":"Normal reicht heute nicht ganz."},
-      {"label":"Auf den Fehler der anderen Seite warten","check":{"stat":"smarts","min":52},"pass":6,"fail":-3,"reply":"Drei Sekunden. Vier. Da ist er.","replyFail":"Drei Sekunden. Vier. Vorbei."}
+      {"label":"Auf den Fehler der anderen Seite warten","check":{"stat":"smarts","min":52},"pass":6,"fail":-3,"reply":"Drei Sekunden. Vier. Da ist er.","replyFail":"Drei Sekunden. Vier. Vorbei."},
+      {"label":"Einmal laut lachen, dann los","check":{"stat":"happiness","min":52},"pass":6,"fail":-2,"reply":"Die Anspannung fällt ab wie ein nasser Mantel.","replyFail":"Es wird ein Kichern. Es hört nicht auf."},
+      {"label":"Dir vorstellen, es wäre nur Training","chance":0.6,"pass":5,"fail":-2,"reply":"Dann machst du, was du an tausend Dienstagen gemacht hast.","replyFail":"Im Training hättest du jetzt Pause."},
+      {"label":"Auf den Zuruf aus deiner Ecke hören","chance":0.7,"pass":5,"fail":-2,"reply":"Zwei Wörter. Sie genügen.","replyFail":"Es war zu laut. Du hast „Links“ verstanden. Es war „Los“."},
+      {"label":"Eine Pirouette einbauen","check":{"stat":"looks","min":55},"pass":7,"fail":-4,"reply":"Die Leute schreien. Die Anzeigetafel auch.","replyFail":"Dir wird schwindlig. Der Boden ist sehr nah."}
      ]
     }
    ]

@@ -40,7 +40,11 @@
     {"label":"✂️ Helfen, die Kosten zu halbieren","check":{"stat":"smarts","min":55},"reply":"Das Kickerzimmer wird vermietet. Die Firma lebt.","ok":{"growth":1.05},"replyFail":"Gespart wurde am Ende auch am Strom. Für die Server.","fail":{"rescue":0}},
     {"label":"🤝 Nur die Hälfte geben, dafür mehr Anteile","chance":0.5,"reply":"Ein hartes Gespräch, ein fairer Vertrag, ein sehr gutes Jahr.","ok":{"money":-0.5,"rescue":1.2},"replyFail":"Dir gehört jetzt mehr. Von nichts.","fail":{"money":-0.5,"rescue":0}},
     {"label":"🥪 Das ganze Team auf Butterbrote umstellen","chance":0.4,"reply":"Die besten Ideen kommen beim Schmieren.","ok":{"growth":1.1},"replyFail":"Nach drei Wochen sind Brot und Geduld aufgebraucht.","fail":{"rescue":0}},
-    {"label":"🎪 {firma} einen Tag lang auf dem Marktplatz vorstellen","chance":0.45,"reply":"Zwischen Käse und Socken findet ihr 400 neue Kunden.","ok":{"growth":1.12},"replyFail":"Verkauft wird nur der Tisch.","fail":{"rescue":0}}
+    {"label":"🎪 {firma} einen Tag lang auf dem Marktplatz vorstellen","chance":0.45,"reply":"Zwischen Käse und Socken findet ihr 400 neue Kunden.","ok":{"growth":1.12},"replyFail":"Verkauft wird nur der Tisch.","fail":{"rescue":0}},
+    {"label":"🧾 Nur einen Kredit geben, mit festem Datum","chance":0.55,"reply":"Sie zahlen alles zurück. Mit Zinsen und Kuchen.","ok":{"money":0.1,"rescue":1.1},"replyFail":"Den Kuchen bekommst du. Den Rest nicht.","fail":{"money":-0.6,"rescue":0}},
+    {"label":"🥔 Vorschlagen, etwas völlig anderes zu verkaufen","chance":0.35,"reply":"{firma} baut jetzt Kartoffelschäler. Sie sind sensationell.","ok":{"growth":1.4},"replyFail":"Niemand braucht einen Kartoffelschäler mit Passwort.","fail":{"rescue":0}},
+    {"label":"☎️ Selbst eine Woche lang ans Telefon gehen","chance":0.5,"reply":"Am Donnerstag ruft der verlorene Kunde an. Er mag deine Stimme.","ok":{"growth":1.1},"replyFail":"Am Donnerstag ruft nur der Vermieter an.","fail":{"rescue":0}},
+    {"label":"🕯️ Eine Kerze anzünden und hoffen","chance":0.2,"reply":"Am Morgen ist ein neuer Kunde da. Niemand kann es erklären.","ok":{"growth":1.05},"replyFail":"Die Kerze hält länger als {firma}.","fail":{"rescue":0}}
    ],
    "defaultIndex": 1,
    "amount": 0.5
@@ -60,7 +64,11 @@
     {"label":"🗳️ Die Belegschaft abstimmen lassen","chance":0.5,"reply":"Knappe Mehrheit für den Verkauf. Es gibt Sekt und ein paar Tränen.","ok":{"exit":2},"replyFail":"Sie wollen bleiben. Und arbeiten danach wie verwandelt.","fail":{"growth":1.2}},
     {"label":"📜 Nur, wenn alle ihre Stellen behalten","chance":0.6,"reply":"Es kostet dich ein wenig. Der Hausmeister umarmt dich.","ok":{"exit":1.9},"replyFail":"„Das können wir nicht zusagen.“ Immerhin ehrlich.","fail":{"growth":0.95}},
     {"label":"🤐 Beim Termin einfach schweigen","chance":0.5,"reply":"Nach vier Minuten Stille erhöhen sie von allein.","ok":{"exit":2.3},"replyFail":"Nach vier Minuten Stille gehen sie. Auch still.","fail":{"growth":0.9}},
-    {"label":"🎲 Eine Münze werfen, vor allen Augen","chance":0.5,"reply":"Kopf. Verkauft. Die Münze liegt heute in einer Vitrine.","ok":{"exit":2},"replyFail":"Zahl. Alle zurück an die Arbeit. Sie sind seltsam beschwingt.","fail":{"growth":1.1}}
+    {"label":"🎲 Eine Münze werfen, vor allen Augen","chance":0.5,"reply":"Kopf. Verkauft. Die Münze liegt heute in einer Vitrine.","ok":{"exit":2},"replyFail":"Zahl. Alle zurück an die Arbeit. Sie sind seltsam beschwingt.","fail":{"growth":1.1}},
+    {"label":"🍽️ Die Käufer mit dem Team zu Mittag essen lassen","chance":0.5,"reply":"Nach dem Nachtisch wollen sie nicht nur die Firma. Sie wollen auch das Rezept.","ok":{"exit":2.2},"replyFail":"Jemand erzählt vom Serverbrand. In allen Einzelheiten.","fail":{"growth":0.95}},
+    {"label":"🙂 Erst einmal sehr freundlich Nein sagen","chance":0.45,"reply":"„Dann eben nächstes Jahr, für mehr.“ Sie meinen das ernst.","ok":{"growth":1.4},"replyFail":"Sie kaufen den Konkurrenten. Es wird ungemütlich.","fail":{"growth":0.8}},
+    {"label":"🐟 Den Spieß umdrehen und den Konzern kaufen wollen","chance":0.15,"reply":"Sie lachen. Dann nicht mehr. Ihr bekommt ihre beste Abteilung.","ok":{"growth":1.9},"replyFail":"Sie lachen noch, als ihr schon im Aufzug seid.","fail":{"growth":0.85}},
+    {"label":"💶 Verkaufen, aber in Raten","chance":0.6,"reply":"Jedes Vierteljahr klingelt es. Ein schönes Geräusch.","ok":{"exit":2.2},"replyFail":"Nach der dritten Rate heißt der Konzern anders und kennt euch nicht mehr.","fail":{"exit":1.5}}
    ],
    "defaultIndex": 0
   },
@@ -79,7 +87,11 @@
     {"label":"💼 Eine Chefin von außen holen","chance":0.55,"reply":"Sie kommt, hört zu, streicht drei Projekte. Beide sind erleichtert.","ok":{"growth":1.25},"replyFail":"Jetzt streiten sie zu dritt.","fail":{"growth":0.72}},
     {"label":"✂️ Die Firma in zwei Teile trennen","chance":0.4,"reply":"Zwei halbe Firmen, doppelt so viel Ehrgeiz.","ok":{"growth":1.3},"replyFail":"Der eine bekommt die Kunden, der andere die Stühle.","fail":{"growth":0.62}},
     {"label":"🍕 Pizza bestellen und erst danach reden","chance":0.6,"reply":"Beim letzten Stück sagen beide gleichzeitig: „Nimm du.“","ok":{"growth":1.15},"replyFail":"Sie streiten jetzt über Ananas.","fail":{"growth":0.8}},
-    {"label":"📼 Beiden das erste gemeinsame Video zeigen","chance":0.55,"reply":"Zwei Leute in einer Garage, die alles für möglich halten. Es wird still. Dann gut.","ok":{"growth":1.2},"replyFail":"„Schau, da hast du mich auch schon unterbrochen.“","fail":{"growth":0.75}}
+    {"label":"📼 Beiden das erste gemeinsame Video zeigen","chance":0.55,"reply":"Zwei Leute in einer Garage, die alles für möglich halten. Es wird still. Dann gut.","ok":{"growth":1.2},"replyFail":"„Schau, da hast du mich auch schon unterbrochen.“","fail":{"growth":0.75}},
+    {"label":"🐶 Einen Bürohund, den beide ausführen müssen","chance":0.55,"reply":"Beim Gassigehen reden sie wieder. Erst über den Hund, dann über alles.","ok":{"growth":1.18},"replyFail":"Jetzt streiten sie auch noch um den Hund.","fail":{"growth":0.78}},
+    {"label":"🎭 Beide den Standpunkt des anderen vortragen lassen","chance":0.5,"reply":"„Ich bin stur, und ich habe Angst.“ Beide sagen denselben Satz.","ok":{"growth":1.22},"replyFail":"Beide machen es sehr gut. Und sehr gemein.","fail":{"growth":0.72}},
+    {"label":"🪙 Per Münzwurf klären, wer das Sagen hat","chance":0.45,"reply":"Zahl. Beide atmen auf. Es ging nie um den Posten.","ok":{"growth":1.15},"replyFail":"Die Münze fällt in den Gully. Der Streit leider nicht.","fail":{"growth":0.68}},
+    {"label":"📣 Öffentlich sagen, wer recht hat","chance":0.2,"reply":"Der andere gibt es sogar zu. So etwas sieht man selten.","ok":{"growth":1.1},"replyFail":"Endlich haben sie wieder etwas gemeinsam: Wut auf dich.","fail":{"growth":0.6}}
    ],
    "defaultIndex": 1
   },
@@ -98,7 +110,11 @@
     {"label":"🔥 Den Rummel selbst noch anheizen","chance":0.5,"reply":"Ein rätselhafter Satz von dir, drei Schlagzeilen, eine Warteliste.","ok":{"growth":1.3},"replyFail":"Der Rummel kippt am Donnerstag. Um 11 Uhr.","fail":{"growth":0.75}},
     {"label":"🔧 Erst nachsehen, ob das Produkt überhaupt funktioniert","check":{"stat":"smarts","min":52},"reply":"Es funktioniert! Niemand ist überraschter als das Team.","ok":{"growth":1.15},"replyFail":"Es funktioniert. Auf einem einzigen Gerät. In einem einzigen Raum.","fail":{"growth":0.9}},
     {"label":"🧑‍🤝‍🧑 Deinen Anteil lieber der Belegschaft verkaufen","reply":"Weniger Geld, aber sie schicken dir jedes Jahr eine Torte.","ok":{"sellStake":1.2}},
-    {"label":"🤫 Niemandem erzählen, dass du beteiligt bist","reply":"Auf einer Party erklärt dir jemand {firma}. Vier Stunden lang.","ok":{"growth":1.03}}
+    {"label":"🤫 Niemandem erzählen, dass du beteiligt bist","reply":"Auf einer Party erklärt dir jemand {firma}. Vier Stunden lang.","ok":{"growth":1.03}},
+    {"label":"⏳ Eine Woche Bedenkzeit verlangen","chance":0.5,"reply":"Nach sieben Tagen ist alles noch mehr wert. Geduld steht dir.","ok":{"growth":1.2},"replyFail":"Nach sieben Tagen redet die Welt über eine singende Gurke.","fail":{"growth":0.85}},
+    {"label":"🕵️ Herausfinden, was der Käufer weiß","check":{"stat":"smarts","min":55},"reply":"Ein Großauftrag steht bevor. Du behältst alles und schweigst.","ok":{"growth":1.25},"replyFail":"Der Käufer weiß gar nichts. Das beunruhigt dich mehr.","fail":{"growth":0.97}},
+    {"label":"🗼 Nur im Tausch gegen einen Leuchtturm","chance":0.4,"reply":"Beim Weiterverkauf bringt der Leuchtturm sogar noch mehr.","ok":{"sellStake":1.6},"replyFail":"Leuchttürme haben sie leider keine mehr.","fail":{"growth":1}},
+    {"label":"🎉 Eine riesige Party geben, weil es so gut läuft","chance":0.35,"reply":"Das Fernsehen kommt. Der Rummel wird noch größer.","ok":{"growth":1.15},"replyFail":"Das Fernsehen kommt. Es fragt, wer den Schokobrunnen bezahlt.","fail":{"growth":0.8}}
    ],
    "defaultIndex": 1
   }
