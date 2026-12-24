@@ -3,8 +3,9 @@ import type { ReactNode } from 'react';
 import { numberLocale, tr } from '../../../i18n';
 
 /** Balken 0 bis 100 mit Beschriftung (Ruf, Wohl, Hingabe …). */
-export function Meter({ label, value, emoji, hint }: { label: string; value: number; emoji: string; hint?: string }) {
+export function Meter({ label, value, emoji, hint, gesicht }: { label: string; value: number; emoji: string; hint?: string; /** Gesicht der Person, um die es geht. */ gesicht?: ReactNode }) {
   const v = Math.max(0, Math.min(100, Math.round(value)));
+  if (gesicht) return <div className="meter-gesicht">{gesicht}<Meter label={label} value={value} emoji={emoji} hint={hint} /></div>;
   return (
     <span className="job-info">
       <span className="muted small">{emoji} {label} · {v}{hint ? ` · ${hint}` : ''}</span>

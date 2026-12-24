@@ -10,6 +10,7 @@ import { dailyTeaser } from './daily/teaser';
 import { Face } from '../symbols/Face';
 import { Sym } from '../symbols/Sym';
 import { Hills } from './Hills';
+import { Kleiderschrank } from './Kleiderschrank';
 import { Sheet } from './Sheet';
 
 const GENDERS: [Gender, string][] = [['female', tr`Weiblich`], ['male', tr`Männlich`], ['diverse', tr`Divers`]];
@@ -135,7 +136,7 @@ export function CharacterCreator({ onCreate, onDaily, livedRules, unseen, onTrop
   const lived = livedRules ?? [];
   const chaos = () => (rule === 'zufall' ? { chaos: { id: randomRule(lived), zufall: true } } : rule ? { chaos: { id: rule } } : {});
   const ready = draft.firstName.trim() && draft.lastName.trim();
-  const portrait = (age: number) => <Face age={age} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={80} />;
+  const portrait = (age: number) => <Face age={age} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={80} variant={draft.seed} stil={a.stil} />;
 
   return (
     <div className="creator">
@@ -199,13 +200,17 @@ export function CharacterCreator({ onCreate, onDaily, livedRules, unseen, onTrop
             <div className="chip-row" role="radiogroup" aria-label={tr`Hautton`}>
               {SKIN_TONES.map((s) => (
                 <button key={s} type="button" role="radio" aria-checked={a.skinTone === s} aria-label={tr`Hautton ${s}`} className="chip chip-face" onClick={() => look({ skinTone: s })}>
-                  <Face age={30} gender={a.gender} skin={s} hair={a.hair} eyes={a.eyes} />
+                  <Face age={30} gender={a.gender} skin={s} hair={a.hair} eyes={a.eyes} variant={draft.seed} stil={a.stil} />
                 </button>
               ))}
             </div>
           </div>
-          <Options label={tr`Haarfarbe`} items={HAIR.map(([h]) => h)} value={a.hair} onPick={(hair) => look({ hair })} render={(h) => HAIR.find(([x]) => x === h)![1]} />
+          <Options label={tr`Haarfarbe`} items={HAIR.map(([h]) => h)} value={a.hair} onPick={(hair) => look({ hair, ...(a.stil?.haarfarbe ? { stil: { ...a.stil, haarfarbe: undefined } } : {}) })} render={(h) => HAIR.find(([x]) => x === h)![1]} />
           <Options label={tr`Augenfarbe`} items={EYE_COLORS} value={a.eyes} onPick={(eyes) => look({ eyes })} render={(e) => EYES[e]} />
+          <div className="field">
+            <span className="field-label">{tr`Stil`}</span>
+            <Kleiderschrank look={a} age={24} n={draft.seed ?? 0} onChange={(stil) => look({ stil })} />
+          </div>
           <label className="field">
             <span className="field-label">{tr`Größe als Erwachsene/r:`} {a.height} cm</span>
             <input type="range" min={145} max={210} value={a.height} onChange={(e) => look({ height: Number(e.target.value) })} />

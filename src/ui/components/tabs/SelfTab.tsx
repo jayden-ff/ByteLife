@@ -8,6 +8,7 @@ import { EducationPicker } from '../EducationPicker';
 import { tr } from '../../../i18n';
 import { List } from '../List';
 import { BeautySection } from './BeautySection';
+import { SpiegelSection } from './SpiegelSection';
 import { CaseSection } from './CaseSection';
 import { GoalSection, TripButton } from './GoalSection';
 
@@ -162,6 +163,7 @@ export function SelfTab({ game }: { game: Game }) {
         </section>
       )}
 
+      <SpiegelSection game={game} />
       <BeautySection game={game} />
 
       {(stage || state.character.age >= 15) && (

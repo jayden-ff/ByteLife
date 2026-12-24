@@ -63,6 +63,8 @@
 .year-phase { font: 700 15px/1.2 var(--display); font-stretch: 110%; color: var(--muted); }
 .entry { display: grid; grid-template-columns: 24px 1fr; gap: 9px; font-size: 16.5px; line-height: 1.36; }
 .entry-sym { font-size: 17px; text-align: center; }
+.entry-sym .person-face { display: inline-block; width: 28px; height: 28px; margin: -3px -2px -5px; }
+.year.is-now .entry-sym .person-face { width: 32px; height: 32px; }
 .entry-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--strong); vertical-align: middle; }
 .year.is-now .year-ring span { font-size: 27px; padding: 13px 0; }
 .year.is-now .year-text { padding-top: 14px; gap: 11px; }

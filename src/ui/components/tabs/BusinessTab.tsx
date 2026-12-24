@@ -59,6 +59,7 @@ import { BarChart, ChanceBar, LineChart } from '../charts/LineChart';
 import { tr, numberLocale } from '../../../i18n';
 import { useKept } from '../../kept';
 import { List } from '../List';
+import { NameFace } from '../PersonFace';
 import { Abroad, BuildPane, Grind, GrowPane, HoldingBar, InvestorPane, RepCard, SisterCash, WeekCard } from './BusinessGrow';
 import { OfferPane, PlanPane, RivalPane, Stir } from './BusinessPlan';
 
@@ -409,10 +410,10 @@ function TeamPane({ game, b }: { game: Game; b: Business }) {
             return (
               <li key={r.id} className="person">
                 <div className="person-head">
-                  <span className="job-emoji" aria-hidden="true">{r.emoji}</span>
+                  <NameFace name={p.name} outfit={r.id === 'ceo' ? 'anzug' : undefined} mood={p.loyalty} />
                   <span className="job-info">
                     <span className="job-title">{p.name}</span>
-                    <span className="muted small">{r.name} {tr`· Können`} {p.skill} · {fmt(p.salary)}{p.equity ? tr` · hält ${pctText(p.equity)}` : ''}</span>
+                    <span className="muted small">{r.emoji} {r.name} {tr`· Können`} {p.skill} · {fmt(p.salary)}{p.equity ? tr` · hält ${pctText(p.equity)}` : ''}</span>
                     <span className="bond" aria-label={tr`Loyalität ${Math.round(p.loyalty)} von 100`}><span style={{ transform: `scaleX(${p.loyalty / 100})` }} /></span>
                   </span>
                 </div>
@@ -437,6 +438,7 @@ function TeamPane({ game, b }: { game: Game; b: Business }) {
                 <ul className="job-list">
                   {candidates(state, content, r.id).map((c, i) => (
                     <li key={i} className="job">
+                      <NameFace name={c.name} outfit={r.id === 'ceo' ? 'anzug' : undefined} />
                       <div className="job-info">
                         <span className="job-title">{c.name} {tr`· Können`} {c.skill}</span>
                         <span className="muted small">{c.note} · {fmt(c.salary)} {tr`im Jahr`}</span>

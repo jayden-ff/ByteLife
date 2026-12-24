@@ -16,7 +16,7 @@ export function DailySheet({ game, nr, onClose }: { game: Game; nr: number; onCl
   return (
     <Sheet title={nr === dailyNr() ? tr`Leben des Tages` : tr`Leben vom ${dayLabel(nr)}`} onClose={onClose}>
       <div className="day-figure">
-        <Face age={9} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={70} />
+        <Face age={9} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={70} variant={f.seed} />
         <p>{tr`${f.name}, ${f.city}, ${f.country}. Familie: ${f.wealth}.`}</p>
       </div>
       <p className="muted">{tr`Alle starten mit genau dieser Figur, ab der Geburt. Wer holt mehr raus? Dein erster Durchgang zählt.`}</p>

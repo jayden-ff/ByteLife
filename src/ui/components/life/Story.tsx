@@ -1,11 +1,14 @@
 /* Lebenslauf auf der Hauptansicht, darunter die Hinweise aus agenda.ts. */
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { LogEntry } from '../../../core';
+import type { GameState, LogEntry } from '../../../core';
 import { useT } from '../../../i18n/useT';
 import { tr } from '../../../i18n';
 import type { AgendaItem } from '../../agenda';
 import { logEmoji } from '../../emoji';
-import { Sym } from '../../symbols/Sym';
+import { genannt } from '../../buehne/AntwortBild';
+import { MENSCH } from '../../buehne/Buehne';
+import { Sym, shapeFor } from '../../symbols/Sym';
+import { PersonFace } from '../PersonFace';
 import { onRing, phaseOf } from '../../theme';
 import type { TopicId } from '../../areas';
 import type { Ring } from './Disc';
@@ -19,6 +22,20 @@ interface Props {
   onOpen: (topic: TopicId) => void;
   /** Geburtsjahr, für das Kalenderjahr unter dem Alter. */
   born: number;
+  /** Spielstand für die Gesichter. Wechselt nur, wenn sich Menschen oder Alter ändern (gesichterStand), sonst zeichnet der Lebenslauf zu oft neu. */
+  stand: GameState;
+}
+
+/** Vorn am Eintrag: das Gesicht, wenn jemand beim Namen genannt wird (so alt wie damals), sonst Symbol oder Punkt. */
+function EntrySym({ stand, symbol, text, age }: { stand: GameState; symbol: string; text: string; age: number }) {
+  const p = useMemo(() => {
+    if (symbol && !MENSCH.test(shapeFor(symbol) ?? '')) return undefined;
+    const da = genannt(stand, text);
+    if (!da) return undefined;
+    const damals = da.ageOffset - (stand.character.age - age);
+    return { ...da, ageOffset: Math.max(-stand.character.age, damals) };
+  }, [stand, symbol, text, age]);
+  return <span className="entry-sym" aria-hidden="true">{p ? <PersonFace p={p} state={stand} mood={70} /> : symbol || <i className="entry-dot" />}</span>;
 }
 
 const LEADING_EMOJI = /^((?:\p{Extended_Pictographic}[\uFE0F\u{1F3FB}-\u{1F3FF}]*(?:\u200D(?=\S))?)+)\s+/u;
@@ -46,7 +63,7 @@ const FIRST_YEARS = 10;
  * Lebenslauf als abgerollte Scheibe: links läuft das Farbband der Jahresringe durch, daneben steht, was war.
  * Das aktuelle Jahr ist groß gesetzt, darunter bis zu drei Hinweise auf das, was ansteht.
  */
-export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen, born }: Props) {
+export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen, born, stand }: Props) {
   const t = useT();
   const box = useRef<HTMLDivElement>(null);
   const age = rings.length ? rings[rings.length - 1].age : 0;
@@ -128,7 +145,7 @@ export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen
                   const [symbol, text] = entryParts(entry);
                   return (
                     <p key={j} className="entry">
-                      <span className="entry-sym" aria-hidden="true">{symbol || <i className="entry-dot" />}</span>
+                      <EntrySym stand={stand} symbol={symbol} text={text} age={a} />
                       <span>{text}</span>
                     </p>
                   );

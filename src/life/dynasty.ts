@@ -446,7 +446,10 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   const seed = (state.rngState ^ Math.imul(Number(kid.id.replace(/\D/g, '')) + 1, 2654435761)) >>> 0;
   const parentApp = parentWorld.appearance;
   const bot = new Rng(seed ^ 0x51ed27);
+  // Gleiche Zahl wie beim Gesicht des Kindes in der Menschen-Liste (variantOf in ui/symbols/look.ts), damit es wiederzuerkennen ist.
+  const gesicht = [...(kid.id + kid.firstName)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 0);
   const appearance: Partial<Appearance> = {
+    stil: { n: gesicht },
     gender: kid.gender === 'f' ? 'female' : 'male',
     ...(bot.chance(0.5) && parentApp.skinTone ? { skinTone: parentApp.skinTone } : {}),
     ...(bot.chance(0.5) ? { hair: parentApp.hair === 'grau' ? 'braun' : parentApp.hair } : {}),

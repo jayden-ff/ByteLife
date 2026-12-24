@@ -102,6 +102,10 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
   const [scrub, setScrub] = useState<number | null>(null);
 
   const rings = useMemo(() => ringsOf(state), [state]);
+  // Der Lebenslauf zeigt Gesichter und soll nur neu zeichnen, wenn sich daran etwas ändert.
+  const wer = `${state.character.age}|${life(state).people?.list.map((p) => p.id + p.firstName).join() ?? ''}`;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const stand = useMemo(() => state, [wer, state.character.log.length]);
   const agenda = useMemo(() => agendaAll(state, content), [state, content]);
   const alerts = useMemo(() => new Set(agenda.filter((a) => a.weight >= 50).map((a) => areaOfTopic(a.topic).id)), [agenda]);
 
@@ -182,7 +186,7 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
       <div className="life" data-mode={inArea ? 'area' : 'life'} data-buds={buds.some(Boolean) || undefined}>
         <Header state={state} compact={inArea || (blocked && !wide)} unseen={game.unseen} onStat={setStat} onMoney={() => (character.age >= 16 ? openTopic('besitz') : game.run((s) => ({ state: s, text: tr`Um dein eigenes Geld kümmerst du dich ab 16.` })))} onMenu={() => setMenuOpen(true)} />
         <div className="below">
-          {inArea ? page : <Story entries={character.log} rings={rings} agenda={agenda.slice(0, 3)} focus={scrub} onOpen={openTopic} born={jahr(game.state, 0)} />}
+          {inArea ? page : <Story entries={character.log} rings={rings} agenda={agenda.slice(0, 3)} focus={scrub} onOpen={openTopic} born={jahr(game.state, 0)} stand={stand} />}
           <Dial
             mode={blocked ? 'hidden' : inArea ? 'area' : 'life'}
             age={character.age}
@@ -205,12 +209,13 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
           />
           <Echo text={blocked ? null : game.notice} onDone={game.clearNotice} />
 
-          {open && !reveal && <DecisionSheet top={insel && <InselPegel d={insel} />} title={isSecondEvent(state) ? tr`Und gleich noch eins: ${open.event.title}` : open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />}
+          {open && !reveal && <DecisionSheet state={state} id={open.event.id} subjectId={state.pendingEvent?.subjectId ?? state.subjectId} top={insel && <InselPegel d={insel} />} title={isSecondEvent(state) ? tr`Und gleich noch eins: ${open.event.title}` : open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />}
           {scene && !reveal && <SceneSheet view={scene} state={state} onAnswer={game.answerScene} onClose={game.closeScene} />}
           {!open && !scene && insel && !reveal && <InselView game={game} d={insel} />}
           {!open && afterSchool && !reveal && <AfterSchoolSheet game={game} />}
           {prompt && !reveal && (
             <DecisionSheet
+              state={state}
               title={prompt.title}
               text={prompt.text}
               emoji={prompt.emoji}

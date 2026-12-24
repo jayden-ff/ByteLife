@@ -3,6 +3,8 @@ import type { SceneView } from '../../life';
 import { formatMoney } from '../../life';
 import type { GameState } from '../../core';
 import { tr } from '../../i18n';
+import { antwortBildFuer } from '../buehne/AntwortBild';
+import { Gegenueber, hatGesicht } from '../buehne/Gegenueber';
 import { Hills } from './Hills';
 
 interface Props {
@@ -36,7 +38,7 @@ export function SceneSheet({ view, state, onAnswer, onClose }: Props) {
       <div className="scene-main">
         <div className="scene-tank" style={{ '--v': view.chance } as CSSProperties} role="img" aria-label={`${view.chanceLabel} ${pct(view.chance)}`}>
           <span className="scene-level" />
-          <span className="scene-mood"><span key={face}>{face}</span></span>
+          <span className="scene-mood">{!done && hatGesicht(view) ? <span><Gegenueber view={view} state={state} /></span> : <span key={face}>{face}</span>}</span>
           <strong>{pct(view.chance)}</strong>
           {diff !== 0 && <span key={`${view.step}-${diff}`} className={`gauge-delta${diff < 0 ? ' is-down' : ''}`}>{diff > 0 ? `+${diff}` : `−${-diff}`}</span>}
         </div>
@@ -58,6 +60,7 @@ export function SceneSheet({ view, state, onAnswer, onClose }: Props) {
           : view.choices.map((c) => ({
               key: c.index,
               label: c.label,
+              bild: antwortBildFuer(state, c.label),
               fill: c.odds === null || c.blocked ? undefined : Math.round(c.odds * 100),
               blocked: c.blocked,
               meta: c.blocked ? <span>{tr`wäre gelogen`}</span> : c.odds !== null || c.cost ? (

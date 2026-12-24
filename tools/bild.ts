@@ -9,7 +9,7 @@ const HILFE = `./bl bild [Optionen]   → /tmp/bild.png
 --ereignis id    Ereignis als offene Frage zeigen
 --js "s.character.money = 5e5"   Spielstand s ändern (l = s.extra.life, L = src/life, C = src/content, K = src/core)
 --klick "Text"   danach auf ein Element tippen (mehrfach möglich, auch "css=.firm-tabs > :nth-child(3)")
---dunkel  --en  --ganz (ganze Seite)  --nach /tmp/x.png`;
+--geraet "iPhone SE"  --dunkel  --en  --ganz (ganze Seite)  --nach /tmp/x.png`;
 
 const PORT = 5199;
 const URL_ = `http://localhost:${PORT}/`;
@@ -36,7 +36,7 @@ export async function bild(args: string[]) {
   const vite = await server();
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ ...devices['iPhone 13'], defaultBrowserType: undefined, colorScheme: o.dunkel ? 'dark' : 'light' });
+    const page = await browser.newPage({ ...devices[o.geraet ?? 'iPhone 13'], defaultBrowserType: undefined, colorScheme: o.dunkel ? 'dark' : 'light' });
     const fehler: string[] = [];
     page.on('pageerror', (e: Error) => fehler.push(e.message));
     page.on('console', (m: { type(): string; text(): string }) => m.type() === 'error' && fehler.push(m.text()));
@@ -62,8 +62,12 @@ export async function bild(args: string[]) {
       if (p.ereignis) {
         const e = C.allEvents.find((x: { id: string }) => x.id === p.ereignis);
         if (!e?.choices) throw new Error(`Ereignis ${p.ereignis} fehlt oder hat keine Auswahl`);
-        s.pendingEvent = { eventId: e.id, choiceIndexes: e.choices.map((_: unknown, i: number) => i), subjectId: l.people?.[0]?.id };
-        s.subjectId = l.people?.[0]?.id;
+        // Person wie im Spiel: passende Rolle aus dem Leben, sonst irgendwer.
+        const leute = l.people?.list ?? [];
+        const rollen = e.subject ? [e.subject.role ?? e.subject.roles ?? (typeof e.subject === 'string' ? e.subject : 'freund')].flat() : [];
+        const wer = e.subject && (leute.find((x: { role: string; alive: boolean }) => x.alive && rollen.includes(x.role)) ?? leute.find((x: { alive: boolean }) => x.alive));
+        s.pendingEvent = { eventId: e.id, choiceIndexes: e.choices.slice(0, 4).map((_: unknown, i: number) => i), subjectId: wer?.id };
+        s.subjectId = wer?.id ?? null;
       }
       // Erfolge schon verbuchen, damit weder Hinweise noch eine lange Zeile im Lebenslauf das Bild füllen.
       const log = structuredClone(s.character.log);

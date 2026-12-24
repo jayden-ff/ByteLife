@@ -37,6 +37,8 @@
 .person-head { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; min-height: 44px; }
 .job-emoji { flex: none; width: 34px; font-size: 26px; line-height: 1; text-align: center; }
 .person-face { flex: none; width: 50px; height: 50px; border-radius: 50%; background: var(--row-2); overflow: hidden; margin-left: -4px; }
+/* Nebenfiguren stehen in Listen neben Symbolen: gleiche Breite wie .job-emoji, damit die Texte fluchten. */
+.name-face { width: 46px; height: 46px; margin: 0 -6px; }
 .job-info { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; position: relative; }
 .job-info .chance { grid-template-columns: auto minmax(30px, 1fr) auto; }
 .job-info .chance-value { min-width: 0; }

@@ -507,6 +507,10 @@ export interface SceneView {
   emoji: string;
   mood: string;
   speaker: string;
+  /** Gegenüber, wenn es eine Person aus dem eigenen Leben ist. */
+  personId?: string;
+  /** Leistung bisher, 0 bis 1: Stimmung des Gegenübers. */
+  perf: number;
   /** Aktuelle Frage, null wenn die Szene vorbei ist. */
   text: string | null;
   choices: SceneChoiceView[];
@@ -536,6 +540,8 @@ export function sceneView(state: GameState, content: LifeContent): SceneView | n
     emoji: def.emoji,
     mood,
     speaker: String(sc.ctx.speaker ?? ''),
+    ...(typeof sc.ctx.personId === 'string' ? { personId: sc.ctx.personId } : {}),
+    perf,
     text: step ? sceneText(state, sc, step.text) : null,
     choices: open.map((c, index) => {
       const odds = choiceOddsOf(state, c);

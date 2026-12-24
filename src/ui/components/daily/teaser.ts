@@ -8,7 +8,7 @@ import { getCity, getCountry } from '../../../world';
 export function dailyFigure(nr: number) {
   const start = dailyStart(nr);
   const o = randomCharacterOptions(start.seed, start);
-  return { name: `${o.firstName} ${o.lastName}`, city: getCity(o.cityId).name, country: getCountry(o.countryId).name, wealth: WEALTH_LABEL[start.wealth], look: o.appearance };
+  return { name: `${o.firstName} ${o.lastName}`, city: getCity(o.cityId).name, country: getCountry(o.countryId).name, wealth: WEALTH_LABEL[start.wealth], look: o.appearance, seed: o.seed };
 }
 
 /** „Salvador, Brasilien, arm“ */

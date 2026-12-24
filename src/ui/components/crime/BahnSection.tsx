@@ -8,6 +8,7 @@ import { tr } from '../../../i18n';
 import { useKept } from '../../kept';
 import { Sym } from '../../symbols/Sym';
 import { List } from '../List';
+import { NameFace } from '../PersonFace';
 import { Kpis, Meter, Row } from '../projects/common';
 
 const pct = (v: number) => `${Math.round(v * 100)} %`;
@@ -112,8 +113,8 @@ function Around({ game, b, def }: { game: Game; b: BahnData; def: BahnDef }) {
   const legend = b.finale?.includes(def.id);
   return (
     <section className="activity-section">
-      <Meter emoji="🔍" label={copName(b)} value={b.spur} hint={b.cop.freund ? tr`schaut manchmal weg` : b.spur >= 75 ? tr`steht fast vor der Tür` : b.spur >= 40 ? tr`kennt deinen Namen` : tr`tappt im Dunkeln`} />
-      <Meter emoji="🐍" label={rivalName(b)} value={b.streit} hint={b.streit >= 50 ? tr`nimmt dir Kundschaft weg` : tr`beobachtet dich`} />
+      <Meter gesicht={<NameFace name={b.cop.name} gender={b.cop.f ? 'f' : 'm'} outfit="blazer" mood={100 - b.spur} />} emoji="🔍" label={copName(b)} value={b.spur} hint={b.cop.freund ? tr`schaut manchmal weg` : b.spur >= 75 ? tr`steht fast vor der Tür` : b.spur >= 40 ? tr`kennt deinen Namen` : tr`tappt im Dunkeln`} />
+      <Meter gesicht={<NameFace name={rivalName(b)} outfit="leder" mood={60 - b.streit * 0.6} />} emoji="🐍" label={rivalName(b)} value={b.streit} hint={b.streit >= 50 ? tr`nimmt dir Kundschaft weg` : tr`beobachtet dich`} />
       <List className="job-list">
         {spurActions(state).map((o) => (
           <Row key={o.id} emoji={o.emoji} title={o.label} sub={o.reason ?? o.hint}

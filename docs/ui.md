@@ -24,7 +24,7 @@ Leitidee **Jahresringe**: Ein Leben wächst als Scheibe, jedes Jahr ein Ring. Fa
 | Ansicht nur bei Bedarf (z. B. offene Akte) | Abschnitt in einem vorhandenen Thema, der `null` liefert, solange nichts vorliegt. Dazu `registerAgendaSource()` in `agenda.ts`: Der Hinweis führt direkt hin, ab `weight` 50 bekommt der Bereich einen Punkt. |
 | Dialog von unten | `<Sheet title onClose>`. |
 | Lange Liste | `<List>` kürzt ab 8 Einträgen von selbst. |
-| Person | `<PersonFace p state>`, frei gezeichnet über `<Face>`. |
+| Person | `<PersonFace p state>`. Nebenfigur, die nur einen Namen hat (Beraterin, Ermittler): `<NameFace name outfit>`, gleicher Name, gleiches Gesicht. |
 
 ## Symbole
 
@@ -33,6 +33,16 @@ In Daten und Texten weiter Emojis schreiben. Die JSX-Laufzeit (`jsx/`) ersetzt s
 - `npm run symbole` listet Emojis ohne eigenes Symbol. Zuordnen in `symbols/map.ts`.
 - Neues Symbol in `symbols/shapes.ts`: Raster 24 × 24, höchstens drei Töne. Klassen `a` (Tinte), `b` (Phasenfarbe), `c` (hell) für Flächen, `s`, `t`, `u` für Linien in denselben Tönen.
 - Direkt im Code: `<Sym id="lock" />`.
+
+## Gesichter, Kleidung und Kulissen
+
+Alles hier ist reine Anzeige: kein Zufallszug, keine Spiellogik, nichts im Spielstand außer dem selbst gewählten Stil (`appearance.stil`).
+
+- **Aussehen** folgt fest aus einer Zahl (`variantOf`, meist Id und Vorname). `symbols/look.ts` macht daraus Haut, Haare, Kleidung, Brille, Schmuck, `symbols/portrait.ts` zeichnet, rund (nur Kopf und Kragen) oder ganz. `symbols/person.ts` kennt den Spielstand: Familie ähnelt der Figur, Beruf und Anlass bestimmen die Kleidung.
+- **Neue Frisur, Kopfbedeckung, Brille, neues Outfit:** ein Eintrag in `symbols/frisuren.ts` oder `symbols/outfits.ts`. Im Kleiderschrank (`Kleiderschrank.tsx`) steht es dann von selbst, Berufskleidung zusätzlich in `berufsOutfit`.
+- **Bühne über den Antworten** (`ui/buehne`): `besetzung.ts` sucht, wer dabei ist (Person des Ereignisses, Vornamen und Verwandte im Text, sonst Rollen wie Polizistin oder Ärztin), `kulissen.ts` wählt den Ort nach Emoji, Text und Id. Für neue Ereignisse ist nichts zu tun. Passt ein Ort nicht, in `REGELN` ein Wort ergänzen, für eine neue Nebenrolle eine Zeile in `ROLLEN`.
+- **Bild vor einer Antwort:** `antwortbild.ts` ordnet Wörter Symbolen zu, wörtliche Rede bekommt eine Sprechblase. Wird jemand aus dem eigenen Leben beim Vornamen genannt, steht dort das Gesicht. Dasselbe gilt für Einträge im Lebenslauf.
+- **Gespräche:** `Gegenueber.tsx` legt je Szenenart fest, wer gegenübersitzt.
 
 ## Aufbau
 
