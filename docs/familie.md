@@ -1,4 +1,4 @@
-# Menschen, Dynastie, Haustiere, Reisen, Lebensziele, Königshaus
+# Menschen, Dynastie, Haustiere, Reisen, Gestrandet, Lebensziele, Königshaus
 
 ## Menschen (`people.ts`)
 Jede Person hat Rolle, Alter und Bindung 0 bis 100, die ohne Pflege sinkt. Neue Personen nur über `addPerson` (Vorname passend zum Land, nie doppelt). `Person.estate` ist bekanntes Vermögen für das Erbe, `otherParentId` der andere Elternteil.
@@ -53,6 +53,15 @@ Arten (Preis, Kosten im Jahr, Lebenserwartung, Glück), Eigenarten mit Sätzen f
 
 ## Reisen (`reisen.ts`, `reisen.json`)
 `regions` (gleiche Region ist günstig), `events` je Land: Ids der Ereignisse, die auf einer Reise dorthin passen. Sie müssen ohne Schule, Job und eigene Wohnung im Land funktionieren. Eigene Reise-Ereignisse mit `weight: 0` in `events-reisen`. Eine Weltlage kann Reisen sperren (`travelBlock`).
+
+## Gestrandet (`insel.ts`, `insel-heim.ts`, `insel.json`, `events-insel`, `ui/components/insel`)
+Absturz oder Untergang ist selten (`insel_absturz`, `insel_untergang`, zusammen in etwa jedem zwanzigsten Leben). Wer es darauf anlegt, bucht unter Verreisen den Rundflug (`PROPELLER_RISIKO`). Der Zustand liegt in `life.insel`, solange er da ist, zeigt `App.tsx` nur die Insel. Überlebte Aufenthalte stehen in `life.inseln`.
+- **Zug:** eine Tat an einem Ort (`inselTaten`), danach vergehen Tage (`TAGE`, erst 1, später 26), die Gruppe isst, trinkt und hilft (`versorge`). Danach kommt ein Schiff in Sicht (`sicht` in `insel.json`) oder zu 82 % ein Vorfall. Nach 20 Zügen kommt immer ein Frachter.
+- **Werte:** Wasser, Essen, Frieden. Bei 0 sinkt die echte Gesundheit, dann sterben auch andere. Wenig Frieden macht faul, unter 26 zerfällt die Gruppe in zwei Feuer (`insel_v_spaltung`).
+- **Gruppe:** fünf echte Personen, davon ein oder zwei aus dem eigenen Leben, der Rest aus `typen` (jeder kann etwas, `kann`). Bindung = Vertrauen.
+- **Weg nach Hause:** Signal und Sichtung, Funkgerät (3 Teile), Floß ab `FLOSS_AB`, Geheimnis der Insel (`geheimnisse`, je Aufenthalt eines von acht, Ereignis `insel_g_<id>`, Ende mit derselben Id), oder bleiben (`kannBleiben`).
+- **Neuer Vorfall:** `./bl neu events-insel` mit Id `insel_v_…` und Bedingung `insel` (sonst käme er im normalen Leben). Bedingung: `{ zug, wasser, essen, frieden, lager, floss, signal, funk, gold, leute, tote, drueben: {min,max}, ort, hat, art, chef: "ich"|"person"|"keiner", geheim, kann, name: true|false }`. Effekt `insel`: Zahlen für `wasser essen frieden floss signal lager funk gold health happiness fitness alle`, dazu `ding`, `weg`, `chef`, `feuer: 2|1` (trennen, vereinen), `ende`, `start`. Person: `"subject": {"insel": "camper"}` (Typ, `true`, `feind`, `freund`, `flirt`, `leben`, `partner`, `ex`, `chef`, `drueben`). Text: `{tag}`, `{anfuehrer}`, `{insel}` nur mit `name: true`.
+- **Danach:** `heimkehr` rechnet Beziehung, Job, Ruhm und Geld ab, Spätfolgen kommen als `insel_n_…` über Jahre. Bots spielen mit `autoInsel`.
 
 ## Lebensziele (`ziele.ts`)
 Stehen als Code in `GOALS`: Fortschritt und nächster Schritt, höchstens 31 Zeichen.

@@ -1,7 +1,7 @@
 import { clampStat, deathChance, type GameState, type Rng } from '../core';
 import { canWork, jobDef, makeJobOffer, type JobOfferData } from './career';
 import { openScene } from './scenes';
-import { advisorTier, book, classSubject, registerContactBonus, registerHouseholdCost, schoolFriend, textWords, travelBlock } from './hooks';
+import { advisorTier, book, classSubject, inselSubject, registerContactBonus, registerHouseholdCost, schoolFriend, textWords, travelBlock } from './hooks';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
@@ -466,6 +466,8 @@ export interface SubjectSpec {
   gender?: Gender | 'partner';
   /** Jemand aus der eigenen Schulklasse (klasse.ts): "rivale", "schwarm", "lehrer", "schueler" oder ein Typ. Mit "new" als Ersatz. */
   klasse?: string | string[];
+  /** Jemand aus der Gruppe auf der Insel (insel.ts): true, "feind", "freund", "flirt", "leben", "partner", "ex", "chef", "drueben" oder ein Typ. */
+  insel?: string | boolean;
   /** Nur Kinder und Enkel: Zug, Weg, Zwilling … (KidSpec in kinder.ts). */
   kid?: unknown;
 }
@@ -481,6 +483,7 @@ export function makeSubjectResolver(content: LifeContent) {
   return (state: GameState, raw: unknown, rng: Rng): string | null => {
     const spec: SubjectSpec = typeof raw === 'string' ? { role: raw as Role } : (raw as SubjectSpec);
     const age = state.character.age;
+    if (spec.insel) return inselSubject(state, spec, rng) ?? null;
     if (spec.klasse) {
       const found = classSubject(state, spec, rng);
       if (found || !spec.new) return found ?? null;

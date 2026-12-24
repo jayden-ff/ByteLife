@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { formatMoney, GOAL_AGE, goalViews, MAX_GOALS, takeTrip, toggleGoal, tripBlocker, tripOptions, TRAVEL_AGE, type GoalView } from '../../../life';
+import { fliegPropeller, formatMoney, GOAL_AGE, goalViews, MAX_GOALS, PROPELLER_RISIKO, propellerFlug, takeTrip, toggleGoal, tripBlocker, tripOptions, TRAVEL_AGE, type GoalView } from '../../../life';
 import { tr } from '../../../i18n';
 import { List } from '../List';
 import { Sheet } from '../Sheet';
@@ -60,11 +60,23 @@ export function TripButton({ game }: { game: Game }) {
   const [open, setOpen] = useState(false);
   if (state.character.age < TRAVEL_AGE) return null;
   const blocker = tripBlocker(state);
+  const rundflug = propellerFlug(state);
   return (
     <>
       <button type="button" className="btn btn-secondary btn-small" disabled={!!blocker} onClick={() => setOpen(true)}>{tr`✈️ Verreisen`}{blocker ? ` · ${blocker}` : ''}</button>
       {open && (
         <Sheet title={tr`✈️ Wohin geht es?`} onClose={() => setOpen(false)}>
+          <ul className="job-list">
+            <li>
+              <button type="button" className="job job-button" disabled={!!rundflug.reason} onClick={() => { setOpen(false); game.run((s) => fliegPropeller(s, game.catalog)); }}>
+                <span className="job-emoji" aria-hidden="true">🏝️</span>
+                <span className="job-info">
+                  <span className="job-title">{tr`Rundflug mit der Propellermaschine`}</span>
+                  <span className="muted small">{rundflug.reason ? `${rundflug.reason} · ` : ''}{tr`${formatMoney(rundflug.cost, state)} · ${Math.round(PROPELLER_RISIKO * 100)} % Absturz, dann beginnt das Leben auf der Insel`}</span>
+                </span>
+              </button>
+            </li>
+          </ul>
           <List className="job-list">
             {tripOptions(state).map((t) => (
               <li key={t.countryId}>

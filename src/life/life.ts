@@ -21,6 +21,7 @@ import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
 import type { EducationLevel, LifeContent } from './types';
 import { addStat, clone, life, log, withRng } from './util';
 import { autoScene } from './scenes';
+import { autoInsel } from './insel-heim';
 import { yearDynasty } from './dynasty';
 import { yearHome } from './relocation';
 import { housing } from './housing';
@@ -264,6 +265,15 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
   if (state.pendingEvent) throw new Error('Erst die offene Entscheidung treffen.');
   // Eine offene Szene läuft ohne Spieler zu Ende (die UI lässt das nicht zu, Tests und Simulation schon).
   for (let i = 0; i < 3 && life(state).scene; i++) state = autoScene(state, content, 'first');
+
+  // Ein offener Aufenthalt auf der Insel ebenso.
+  if (life(state).insel) {
+    state = autoInsel(state, catalog);
+    if (!state.character.alive) {
+      finishYear(state);
+      return { state, event: null, outcome: null };
+    }
+  }
 
   const next = clone(state);
   withRng(next, (rng) => yearStart(next, content, rng, next.character.age + 1));

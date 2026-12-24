@@ -1,0 +1,45 @@
+/* Gestrandet: Insel als Karte, Füllstände darüber, Hügel mit den Taten darunter. */
+.insel-pegel { flex: none; display: flex; gap: 2px; }
+.insel-tank { position: relative; flex: 1 1 0; min-width: 0; height: 46px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 7px; background: color-mix(in oklab, var(--ground) 86%, var(--strong)); }
+.insel-stand { position: absolute; inset: 0; background: color-mix(in oklab, var(--strong) 58%, var(--ground)); transform: scaleY(var(--v)); transform-origin: bottom; transition: transform 620ms var(--out); }
+.insel-tank.is-low .insel-stand { background: var(--alarm); }
+.insel-tank-text { position: relative; font: 600 14.5px/1.2 var(--display); font-stretch: 78%; white-space: nowrap; }
+.insel-tank-text strong { font-weight: 800; font-stretch: 92%; font-size: 17px; }
+.insel-tank .gauge-delta { top: 6px; }
+.insel-zeile { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 8px var(--side) 2px; }
+.insel-titel { font: 800 21px/1.15 var(--display); font-stretch: 94%; }
+.insel-dinge { flex: none; display: flex; gap: 7px; font-size: 21px; line-height: 1; }
+
+.insel-karte { position: relative; flex: 1 1 290px; min-height: 236px; max-height: 340px; overflow: hidden; }
+.insel-karte > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.insel-ring { fill: color-mix(in oklab, var(--strong) calc(8% + var(--v) * 52%), var(--ground)); stroke: var(--ground); stroke-width: 1.4; }
+.insel-ring.is-new { transform-origin: 50% 50%; animation: insel-welle 900ms var(--out) both; }
+@keyframes insel-welle { from { transform: scale(0.86); } }
+.insel-sand { fill: var(--page); }
+.insel-land { fill: var(--row-2); }
+.insel-berg { fill: color-mix(in oklab, var(--strong) 34%, var(--ground)); }
+.insel-strich { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; }
+
+.insel-ort { position: absolute; z-index: 3; width: 66px; min-height: 62px; transform: translate(-50%, -26px); display: grid; justify-items: center; gap: 1px; }
+.insel-punkt { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--page); font-size: 25px; line-height: 1; transition: transform 260ms var(--out), background-color 200ms ease; }
+.insel-wort { padding: 0 6px; border-radius: 9px; background: color-mix(in oklab, var(--ground) 88%, transparent); font: 700 13px/1.3 var(--display); font-stretch: 80%; white-space: nowrap; }
+.insel-ort.is-on .insel-punkt { box-shadow: 0 0 0 4px var(--ink); }
+.insel-ort.is-on .insel-wort { background: var(--ink); color: var(--ground); }
+.insel-ort:active .insel-punkt { transform: scale(0.94); }
+.insel-kopf { position: absolute; z-index: 2; width: 32px; height: 32px; transform: translate(-50%, -50%); transition: left 700ms var(--out), top 700ms var(--out); pointer-events: none; }
+.insel-kopf .face { display: block; width: 100%; height: 100%; margin: 0; border-radius: 50%; background: var(--plate); overflow: hidden; }
+.insel-kopf.is-ich { width: 36px; height: 36px; }
+.insel-kopf.is-drueben { width: 28px; height: 28px; }
+.insel-glut { position: absolute; z-index: 2; transform: translate(-50%, -50%); font-size: 24px; line-height: 1; pointer-events: none; }
+.insel-text { flex: none; padding: 10px var(--side) 16px; min-height: 74px; line-height: 1.36; text-wrap: pretty; animation: rise 340ms var(--out) both; }
+
+.insel-heim-kopf { padding: 26px var(--side) 8px; text-align: center; }
+.insel-heim-kopf .decide-title { margin: 6px 0 0; }
+.insel-post { margin: 8px 0 26px; }
+.insel-post .job { padding-left: var(--side); padding-right: var(--side); }
+
+@media (max-width: 374px) { .insel-ort { width: 58px; } .insel-wort { font-size: 12px; padding: 0 4px; } .insel-kopf { width: 27px; height: 27px; } .insel-kopf.is-ich { width: 31px; height: 31px; } .insel-tank-text { font-size: 13px; } }
+@media (max-height: 780px) { .insel-karte { min-height: 206px; } .insel-text { padding: 7px var(--side) 12px; min-height: 58px; font-size: 16px; } }
+@media (max-height: 700px) { .insel-tank { height: 38px; padding-bottom: 5px; } .insel-zeile { min-height: 32px; padding-top: 4px; } }
+/* Schmale Handys: Die Karte behält ihre Höhe, damit sich Orte nicht überdecken, der Rest scrollt. */
+@media (max-width: 374px) { .insel-karte { min-height: 262px; } .insel-titel { font-size: 17px; } .insel-dinge { font-size: 18px; } .insel-punkt { width: 36px; height: 36px; font-size: 21px; } .insel-ort { min-height: 54px; } }

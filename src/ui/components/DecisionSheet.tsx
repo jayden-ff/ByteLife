@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { tr } from '../../i18n';
 import { Hills } from './Hills';
 
@@ -10,12 +11,15 @@ interface Props {
   /** Bezeichnung für die Chance, z. B. "geht gut". */
   chanceLabel?: string;
   onChoose: (index: number) => void;
+  /** Leiste ganz oben, z. B. die Vorräte auf der Insel. */
+  top?: ReactNode;
 }
 
 /** Entscheidung: Frage groß in der Mitte, Antworten als Hügel im Daumenbereich. Die Werte bleiben oben sichtbar. */
-export function DecisionSheet({ title, text, emoji, choices, onChoose, chanceLabel = tr`Chance` }: Props) {
+export function DecisionSheet({ title, text, emoji, choices, onChoose, chanceLabel = tr`Chance`, top }: Props) {
   return (
     <div className="decide" role="dialog" aria-modal="true" aria-labelledby="decide-text">
+      {top}
       <div className="decide-main">
         <div className="decide-sym" aria-hidden="true">{emoji ?? '❓'}</div>
         <p className="decide-title">{title}</p>

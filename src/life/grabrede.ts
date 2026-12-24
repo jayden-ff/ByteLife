@@ -199,6 +199,12 @@ export function eulogy(state: GameState, content: LifeContent): Eulogy {
       tr`${def.name}: Da konnte dir niemand etwas vormachen. Versucht haben es viele, meistens nur einmal.`);
     // Kindheit, die später zurückkam (events-spaeter, events-erpressung).
     const flag = (f: string) => ch.flags.includes(f);
+    const insel = l.inseln?.at(-1);
+    if (insel?.ende === 'tot') say(90, tr`Von der Insel kam nur eine Flasche zurück. Darin lag ein Zettel: „Mir geht es gut, das Essen ist schlecht.“`);
+    else if (insel?.ende === 'allein') say(79, tr`Damals auf der Insel bist du nachts allein losgefahren. Einige sind heute trotzdem gekommen. Sie sitzen hinten und sagen nichts.`);
+    else if (insel) say(80,
+      tr`${insel.tage} Tage warst du verschollen. Danach hast du nie wieder über Regen geschimpft und nie wieder eine Kokosnuss gegessen.`,
+      tr`Wir hatten dich schon einmal beerdigt. Nach ${insel.tage} Tagen standest du mit Sand in den Ohren in der Tür. Deshalb habe ich heute dreimal nachgefragt.`);
     if (flag('kr_gestuerzt')) say(82, tr`Man hat dich vom Thron gejagt, und du hast im Exil weiter jeden Morgen aus dem Fenster gewinkt. Die Müllabfuhr winkte zurück.`);
     else if (flag('kr_gekroent')) say(81, tr`Du hast eine Krone getragen und trotzdem jeden Abend gefragt, ob noch Pudding da ist.`);
     else if (flag('kr_adel')) say(67, tr`Vor dir hat man sich verbeugt. Du hast dich jedes Mal umgedreht, um zu sehen, wer da kommt.`);
