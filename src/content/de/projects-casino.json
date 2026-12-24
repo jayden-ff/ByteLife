@@ -70,7 +70,11 @@
     {"label":"🍾 Erst ein Menü mit drei Gängen, dann spielen","chance":0.55,"reply":"Satt und müde setzt er kleiner. Er verliert aber genauso gern.","ok":{"money":0.7,"rep":4},"replyFail":"Satt spielt er noch besser.","fail":{"money":-0.7,"rep":3}},
     {"label":"🃏 Selbst die Karten geben","chance":0.5,"reply":"Deine Hände zittern nur einmal. Da bestellt er gerade Nachtisch.","ok":{"money":1.1,"rep":5,"effects":{"fame":1}},"replyFail":"Er zwinkert dir zu. Dann nimmt er alles mit.","fail":{"money":-1.2,"rep":3,"effects":{"stats":{"happiness":-2}}}},
     {"label":"📞 Noch jemanden mit sehr viel Geld dazurufen","chance":0.5,"reply":"Sie wollen sich gegenseitig beeindrucken. Du verdienst an beiden.","ok":{"money":1.4,"rep":4},"replyFail":"Sie verbünden sich. Gegen dich.","fail":{"money":-1.1,"rep":3}},
-    {"label":"💚 Ihn überreden, für einen guten Zweck zu spielen","chance":0.6,"reply":"Er verliert ein halbes Krankenhaus. Es wird im Frühjahr eröffnet.","ok":{"money":0.2,"rep":8,"effects":{"fame":2}},"replyFail":"„Mein guter Zweck bin ich.“ Er geht zur Konkurrenz.","fail":{"rep":2}}
+    {"label":"💚 Ihn überreden, für einen guten Zweck zu spielen","chance":0.6,"reply":"Er verliert ein halbes Krankenhaus. Es wird im Frühjahr eröffnet.","ok":{"money":0.2,"rep":8,"effects":{"fame":2}},"replyFail":"„Mein guter Zweck bin ich.“ Er geht zur Konkurrenz.","fail":{"rep":2}},
+    {"label":"🎲 Alles in einer einzigen Runde entscheiden","chance":0.53,"reply":"Eine Karte, ein Atemzug, ein sehr stiller Milliardär.","ok":{"money":1.6,"rep":3},"replyFail":"Er gewinnt und schenkt dem Croupier ein Haus.","fail":{"money":-1.9,"rep":4,"effects":{"fame":1}}},
+    {"label":"🥱 Ihn warten lassen, bis er müde ist","chance":0.5,"reply":"Um fünf Uhr früh setzt er auf Zahlen, die es gar nicht gibt.","ok":{"money":0.6},"replyFail":"Um zwei Uhr sitzt er im Casino nebenan. Hellwach.","fail":{"rep":-4}},
+    {"label":"🧦 Ihm Glückssocken schenken","chance":0.55,"reply":"Sie bringen Glück. Dem Haus.","ok":{"money":0.9,"rep":3},"replyFail":"Sie wirken. Er zieht sie nie wieder aus.","fail":{"money":-1,"rep":3}},
+    {"label":"👵 Ihn neben die Damen vom Bingo setzen","chance":0.6,"reply":"Frau Krüger erklärt ihm das Leben. Er kommt jetzt jeden Donnerstag.","ok":{"money":0.4,"rep":6},"replyFail":"Frau Krüger nimmt ihn aus. Dein Anteil: null.","fail":{"money":-0.3,"rep":2}}
    ],
    "defaultIndex": 1,
    "amount": 0.8
@@ -89,7 +93,11 @@
     {"label":"🍹 Ständig neue Getränke und nette Gespräche schicken","chance":0.6,"reply":"Beim Thema Katzen verzählt sich jeder.","ok":{"money":0.1,"rep":1},"replyFail":"Zählen, trinken, plaudern, gewinnen. Alles gleichzeitig.","fail":{"money":-0.5}},
     {"label":"🏆 Einen Wettbewerb im Kartenzählen ausrichten","chance":0.55,"reply":"Ausverkauft. Die Leute zahlen Eintritt, um Leuten beim Zählen zuzusehen.","ok":{"money":0.5,"rep":5,"effects":{"fame":1}},"replyFail":"Jetzt können es vierzig Leute.","fail":{"money":-0.7,"rep":3}},
     {"label":"🗣️ Offen ansprechen und um Fairness bitten","check":{"stat":"looks","min":45},"reply":"„Ertappt.“ Ein Lächeln, ein letztes Glas, ein sauberer Abschied.","ok":{"money":-0.1,"rep":3},"replyFail":"„Zählen ist nicht verboten.“ Stimmt. Leider.","fail":{"money":-0.4}},
-    {"label":"🔢 Neben dem Tisch laut Lottozahlen vorlesen lassen","chance":0.5,"reply":"„Sieben! Neunzehn! Drei!“ Nach zehn Minuten ist Schluss.","ok":{"money":0.15,"rep":2,"effects":{"stats":{"happiness":3}}},"replyFail":"Alle anderen verzählen sich auch. Vor allem die Kasse.","fail":{"money":-0.4,"rep":-3}}
+    {"label":"🔢 Neben dem Tisch laut Lottozahlen vorlesen lassen","chance":0.5,"reply":"„Sieben! Neunzehn! Drei!“ Nach zehn Minuten ist Schluss.","ok":{"money":0.15,"rep":2,"effects":{"stats":{"happiness":3}}},"replyFail":"Alle anderen verzählen sich auch. Vor allem die Kasse.","fail":{"money":-0.4,"rep":-3}},
+    {"label":"🩰 Zur Ablenkung ein Ballett durch den Saal schicken","chance":0.55,"reply":"Schwanensee zwischen den Tischen. Bei Karte 31 ist alles vergessen.","ok":{"money":0.2,"rep":3},"replyFail":"Jetzt werden Karten und Schwäne gezählt. Fehlerfrei.","fail":{"money":-0.5,"rep":2}},
+    {"label":"🖊️ Um ein Autogramm bitten","chance":0.5,"reply":"So hat das hier noch niemand gelöst. Danach wird ehrlich verloren.","ok":{"money":-0.1,"rep":4},"replyFail":"Unterschrieben wird auf dem Auszahlungsbeleg. Er ist sehr lang.","fail":{"money":-0.5}},
+    {"label":"🧮 Einen zweiten Kartenzähler danebensetzen","chance":0.5,"reply":"Sie rechnen um die Wette und vergessen dabei zu setzen.","ok":{"money":0.3},"replyFail":"Jetzt gewinnen zwei.","fail":{"money":-0.9}},
+    {"label":"👀 Gewinnen lassen und zuschauen","reply":"Der ganze Saal schaut zu. Und spielt danach selbst. Schlechter.","ok":{"money":-0.6,"rep":4,"trafficNext":0.04}}
    ],
    "defaultIndex": 0,
    "amount": 0.2
@@ -108,7 +116,11 @@
     {"label":"📝 „Gern. Füllen Sie bitte dieses Formular aus.“","chance":0.65,"reply":"Feld 4: Herkunft des Geldes. Der Stuhl ist plötzlich leer.","ok":{"rep":3},"replyFail":"Alles wird ausgefüllt. Fehlerfrei. Das macht dir mehr Angst.","fail":{"effects":{"underworld":1,"heat":2}}},
     {"label":"📷 In die Kamera winken und um Wiederholung bitten","chance":0.55,"reply":"„War nur ein Scherz.“ Niemand hat gelacht. Es kommt auch niemand wieder.","ok":{"rep":4,"effects":{"underworld":-3}},"replyFail":"Am nächsten Morgen fehlt die Kamera. Nur die Kamera.","fail":{"rep":-2,"effects":{"heat":3}}},
     {"label":"😴 So tun, als wärst du eingeschlafen","chance":0.5,"reply":"Nach zwanzig Minuten wird es still. Jemand hat dich zugedeckt.","ok":{"effects":{"stats":{"happiness":2}}},"replyFail":"Du schläfst wirklich ein. Beim Aufwachen steht da ein Koffer.","fail":{"effects":{"underworld":2,"heat":3}}},
-    {"label":"👵 Sagen, dass so etwas bei euch die Oma entscheidet","chance":0.6,"reply":"Selbst Verbrecher legen sich nicht mit Omas an.","ok":{"rep":2,"effects":{"stats":{"happiness":3}}},"replyFail":"„Kein Problem. Mit ihr sprechen wir seit Jahren.“","fail":{"effects":{"underworld":1}}}
+    {"label":"👵 Sagen, dass so etwas bei euch die Oma entscheidet","chance":0.6,"reply":"Selbst Verbrecher legen sich nicht mit Omas an.","ok":{"rep":2,"effects":{"stats":{"happiness":3}}},"replyFail":"„Kein Problem. Mit ihr sprechen wir seit Jahren.“","fail":{"effects":{"underworld":1}}},
+    {"label":"🎺 Das Blasorchester neben den Tisch setzen","chance":0.55,"reply":"„WAS FÜR GELD?“ Nach dem zweiten Marsch ist die Sache erledigt.","ok":{"rep":2},"replyFail":"Das Orchester macht Pause. Genau beim Wort „Koffer“.","fail":{"effects":{"underworld":1,"heat":3}}},
+    {"label":"💸 Fünfzig Prozent verlangen","chance":0.3,"reply":"„Einverstanden.“ Jetzt wird dir erst recht mulmig.","ok":{"money":2.5,"effects":{"underworld":9,"heat":8}},"replyFail":"„Unverschämt.“ Auch in der Unterwelt gibt es Anstand.","fail":{"rep":-1,"effects":{"underworld":2}}},
+    {"label":"🎧 Zum Schein zusagen und alles aufnehmen","chance":0.6,"reply":"Drei Festnahmen, direkt am Buffet. Du bekommst einen Händedruck, der lange dauert.","ok":{"rep":6,"effects":{"underworld":-6,"fame":2}},"replyFail":"Jemand hat dich durchschaut. An deinem Auto fehlen alle vier Räder.","fail":{"money":-0.8,"effects":{"underworld":-3,"stats":{"happiness":-4}}}},
+    {"label":"🕊️ Fragen, ob das Geld auch glücklich macht","chance":0.4,"reply":"Lange Stille. Dann ein sehr ehrliches Gespräch über Tauben und verpasste Sommer.","ok":{"rep":2,"effects":{"stats":{"happiness":4}}},"replyFail":"„Ja.“ Mehr kommt nicht.","fail":{"effects":{"heat":1}}}
    ],
    "defaultIndex": 2,
    "amount": 0.5
@@ -127,7 +139,11 @@
     {"label":"💸 Einen Teil der Verluste zurückgeben","reply":"Dafür gibt es eine Unterschrift unter die Sperre. Und ein sehr langes Schweigen.","ok":{"money":-0.4,"rep":6,"effects":{"stats":{"happiness":4}}}},
     {"label":"📞 Zusammen bei einer Beratungsstelle anrufen","chance":0.75,"reply":"Eine ruhige Stimme geht ran. Ein Jahr später kommt eine Postkarte.","ok":{"rep":5,"effects":{"stats":{"happiness":5}}},"replyFail":"Heute klappt es noch nicht. Aber die Nummer steckt in der Jacke.","fail":{"rep":3,"effects":{"stats":{"happiness":1}}}},
     {"label":"🚕 Ein Taxi nach Hause bezahlen und Hausverbot geben","reply":"Es fühlt sich hart an. Es ist trotzdem das Richtige.","ok":{"money":-0.05,"rep":3,"effects":{"stats":{"happiness":1}}}},
-    {"label":"🛑 Feste Grenzen für alle Gäste einführen","reply":"Der Umsatz sinkt ein wenig. Dein Schlaf wird viel besser.","ok":{"rep":7,"yieldNext":-0.03,"effects":{"stats":{"happiness":3}}}}
+    {"label":"🛑 Feste Grenzen für alle Gäste einführen","reply":"Der Umsatz sinkt ein wenig. Dein Schlaf wird viel besser.","ok":{"rep":7,"yieldNext":-0.03,"effects":{"stats":{"happiness":3}}}},
+    {"label":"🫂 Die Familie an einen Tisch holen","chance":0.65,"reply":"Es wird laut, dann leise, dann ehrlich. Das ist der Anfang.","ok":{"rep":4,"effects":{"stats":{"happiness":4}}},"replyFail":"Es wird nur laut. Aber jetzt wissen alle Bescheid.","fail":{"rep":2,"effects":{"stats":{"happiness":1}}}},
+    {"label":"🧾 Zusammen einen Plan für die Schulden machen","reply":"Zeile für Zeile. Unten steht ein Datum, an dem alles bezahlt ist.","ok":{"money":-0.1,"rep":4,"effects":{"stats":{"happiness":3}}}},
+    {"label":"🎓 Das ganze Personal schulen lassen","reply":"Nächstes Mal merkt es jemand nach drei Tagen. Nicht nach drei Monaten.","ok":{"money":-0.4,"rep":6}},
+    {"label":"🎲 „Das Glück kommt bestimmt zurück.“","chance":0.1,"reply":"Diesmal kommt es. Du schämst dich trotzdem.","ok":{"rep":-5,"effects":{"stats":{"happiness":-3}}},"replyFail":"Es kommt nicht. Dein Satz steht in der Zeitung.","fail":{"rep":-12,"effects":{"stats":{"happiness":-5}}}}
    ],
    "defaultIndex": 0,
    "amount": 0.2
@@ -146,7 +162,11 @@
     {"label":"🔀 Ab sofort jede Stunde alle Tische tauschen","reply":"Nach drei Tagen weiß niemand mehr, wo sein Komplize sitzt.","ok":{"money":-0.1,"cheatNext":-0.2}},
     {"label":"☕ Unter vier Augen fragen, warum","chance":0.6,"reply":"Eine kranke Mutter, viele Schulden. Ihr macht einen Plan. Alles wird zurückgezahlt.","ok":{"money":0.2,"rep":3,"effects":{"stats":{"happiness":2}}},"replyFail":"„Warum nicht?“ Die Frage ist leider ernst gemeint.","fail":{"money":-0.4}},
     {"label":"🍿 Euch das Kameramaterial zusammen ansehen, mit Popcorn","chance":0.55,"reply":"Bei Minute 12 wird es im Raum sehr warm. Bei Minute 13 liegt das Geld auf dem Tisch.","ok":{"money":0.4,"rep":1,"effects":{"stats":{"happiness":2}}},"replyFail":"„Schöner Film. Wann kommt der Teil mit mir?“","fail":{"money":-0.3,"rep":-1}},
-    {"label":"🥸 Dich selbst verkleidet an Tisch 4 setzen","chance":0.5,"reply":"Dir werden Chips zugeschoben. Dir! Das kürzt vieles ab.","ok":{"money":0.7,"rep":2,"effects":{"stats":{"happiness":3}}},"replyFail":"Du verlierst. Ehrlich, unehrlich, auf jede Art.","fail":{"money":-0.5}}
+    {"label":"🥸 Dich selbst verkleidet an Tisch 4 setzen","chance":0.5,"reply":"Dir werden Chips zugeschoben. Dir! Das kürzt vieles ab.","ok":{"money":0.7,"rep":2,"effects":{"stats":{"happiness":3}}},"replyFail":"Du verlierst. Ehrlich, unehrlich, auf jede Art.","fail":{"money":-0.5}},
+    {"label":"💐 Ihn feierlich zum Mitarbeiter des Monats machen","chance":0.5,"reply":"Blumen, Applaus, Tränen. Er hält es keine Minute aus und gesteht.","ok":{"money":0.3,"rep":2},"replyFail":"Er bedankt sich. Die Prämie nimmt er auch noch.","fail":{"money":-0.5}},
+    {"label":"🪙 Chips verteilen, die im Dunkeln leuchten","check":{"stat":"smarts","min":52},"reply":"Licht aus. Genau eine Jackentasche leuchtet.","ok":{"money":0.5,"cheatNext":-0.2},"replyFail":"Licht aus. Alle Jackentaschen leuchten.","fail":{"money":-0.4}},
+    {"label":"❌ Tisch 4 einfach abschaffen","reply":"Nach Tisch 3 kommt jetzt Tisch 5. Der Croupier sucht noch.","ok":{"money":-0.15,"rep":-1}},
+    {"label":"🎩 Ihn als Zauberkünstler auf die Bühne stellen","chance":0.5,"reply":"Dort darf er schummeln. Das Publikum liebt ihn.","ok":{"money":0.4,"rep":4,"effects":{"fame":1}},"replyFail":"Nach der Vorstellung fehlen elf Uhren.","fail":{"money":-0.4,"rep":-1}}
    ],
    "defaultIndex": 1,
    "amount": 0.3
@@ -165,7 +185,11 @@
     {"label":"🔄 Das Geld heimlich schon am Freitag abholen lassen","chance":0.65,"reply":"Am Samstag steht die Bande vor einem leeren Tresor. Einer weint.","ok":{"money":-0.1,"rep":1},"replyFail":"Die Bande hatte sich auch für Freitag entschieden.","fail":{"money":-1.6,"rep":-4}},
     {"label":"📣 In der Zeitung verkünden, dass ihr Bescheid wisst","chance":0.6,"reply":"Die Bande sagt ab. Per Postkarte.","ok":{"rep":4,"effects":{"fame":1}},"replyFail":"Jetzt wissen drei andere Banden, dass sich ein Besuch lohnt.","fail":{"money":-0.9,"rep":-3}},
     {"label":"🐕 Zwölf Hunde aus dem Tierheim als Wache aufnehmen","chance":0.55,"reply":"Sie bellen bei jedem Schritt. Am Samstag bellt es sehr viel. Dann ist Ruhe.","ok":{"money":-0.2,"rep":5,"effects":{"stats":{"happiness":4}}},"replyFail":"Die Räuber hatten Wurst dabei. Die Hunde sind jetzt auch weg.","fail":{"money":-1.4,"rep":2}},
-    {"label":"💼 Dem Anführer eine Stelle anbieten: Sicherheitschef","chance":0.45,"reply":"Niemand kennt die Schwachstellen besser.","ok":{"rep":1,"cheatNext":-0.4,"effects":{"underworld":3}},"replyFail":"Niemand kennt die Schwachstellen besser. Auch am Samstag.","fail":{"money":-1.8,"rep":-4,"effects":{"underworld":2}}}
+    {"label":"💼 Dem Anführer eine Stelle anbieten: Sicherheitschef","chance":0.45,"reply":"Niemand kennt die Schwachstellen besser.","ok":{"rep":1,"cheatNext":-0.4,"effects":{"underworld":3}},"replyFail":"Niemand kennt die Schwachstellen besser. Auch am Samstag.","fail":{"money":-1.8,"rep":-4,"effects":{"underworld":2}}},
+    {"label":"👗 Alle Wachleute als Gäste verkleiden","chance":0.6,"reply":"Die Bande fragt ausgerechnet Wachmann Ernst nach der Uhrzeit.","ok":{"money":-0.2,"rep":4},"replyFail":"Alle sind verkleidet. Es ist Mottoabend. Niemand findet niemanden.","fail":{"money":-1.5,"rep":-4}},
+    {"label":"🧊 Den Boden vor der Kasse einfrieren","chance":0.5,"reply":"Vier Maskierte, ein Paarlauf, kein Halt. Note 5,8.","ok":{"money":-0.2,"rep":5,"effects":{"fame":2}},"replyFail":"Der Erste, der ausrutscht, bist du.","fail":{"money":-1.2,"rep":-2,"effects":{"stats":{"health":-2}}}},
+    {"label":"📞 Die Bande anrufen und um einen anderen Termin bitten","chance":0.4,"reply":"„Samstag ist bei uns auch schlecht.“ Ihr einigt euch auf nie.","ok":{"rep":2,"effects":{"stats":{"happiness":4}}},"replyFail":"Sie kommen jetzt schon am Freitag.","fail":{"money":-1.3,"rep":-3}},
+    {"label":"💳 Ab sofort kein Bargeld mehr annehmen","reply":"In der Kasse liegt nur noch ein Apfel. Die Bande lässt ihn liegen.","ok":{"money":-0.3,"rep":1}}
    ],
    "defaultIndex": 0,
    "amount": 0.4
@@ -184,7 +208,11 @@
     {"label":"🔎 Zuerst selbst alles prüfen und Mängel melden","check":{"stat":"smarts","min":52},"reply":"„So etwas haben wir noch nie erlebt.“ Der Bericht wird kurz und freundlich.","ok":{"audit":0.4,"rep":4},"replyFail":"Du meldest drei Mängel, die sie nie gefunden hätten.","fail":{"audit":1.2,"rep":1}},
     {"label":"☕ Kaffee, Kekse und ein ruhiger Raum","chance":0.6,"reply":"Nach zwei Stunden fragt jemand, ob hier noch Stellen frei sind.","ok":{"audit":0.8,"rep":1},"replyFail":"Kekse gelten als Zuwendung. Dafür gibt es ein Formular.","fail":{"audit":1.1}},
     {"label":"🔦 Zuerst die unangenehmsten Ecken zeigen","chance":0.7,"reply":"So viel Ehrlichkeit verwirrt sie. Im Bericht steht: „vorbildlich nervös“.","ok":{"audit":0.7,"rep":3},"replyFail":"Sie wollten eigentlich nur kurz die Bücher sehen.","fail":{"audit":1.2,"rep":1}},
-    {"label":"🥸 Dich selbst als Aufsicht ausgeben","chance":0.2,"reply":"„Ach, schon erledigt? Dann schönen Tag noch.“","ok":{"audit":0.3,"effects":{"stats":{"happiness":4}}},"replyFail":"„Interessant. Ich leite die Behörde.“","fail":{"audit":1.9,"rep":-4}}
+    {"label":"🥸 Dich selbst als Aufsicht ausgeben","chance":0.2,"reply":"„Ach, schon erledigt? Dann schönen Tag noch.“","ok":{"audit":0.3,"effects":{"stats":{"happiness":4}}},"replyFail":"„Interessant. Ich leite die Behörde.“","fail":{"audit":1.9,"rep":-4}},
+    {"label":"🌈 Alle Ordner nach Farben sortieren","chance":0.6,"reply":"Ein Regenbogen aus Pappe. Eine Prüferin muss sich kurz setzen.","ok":{"audit":0.7},"replyFail":"Rot waren die Probleme. Das war vielleicht zu viel Ordnung.","fail":{"audit":1.2}},
+    {"label":"🎧 Eine Führung mit Kopfhörern anbieten","chance":0.55,"reply":"„Zu Ihrer Linken sehen Sie einen korrekt eingestellten Automaten.“","ok":{"audit":0.8,"rep":2},"replyFail":"Kanal zwei überträgt aus Versehen das Büro.","fail":{"audit":1.2}},
+    {"label":"📅 Freiwillig um eine Prüfung jedes Jahr bitten","reply":"Das hat noch nie jemand gewollt. Sie müssen sich erst einmal setzen.","ok":{"audit":0.8,"rep":5,"money":-0.1}},
+    {"label":"🏃 Durchs Küchenfenster verschwinden","chance":0.1,"reply":"Sie prüfen ohne dich. Es läuft sogar besser.","ok":{"audit":1},"replyFail":"Auf der anderen Seite wartet der dritte Prüfer.","fail":{"audit":1.8,"rep":-6}}
    ],
    "defaultIndex": 0,
    "amount": 0.4
@@ -204,7 +232,11 @@
     {"label":"🎂 „Überraschung!“ rufen und eine Geburtstagsfeier vorspielen","chance":0.4,"reply":"Alle singen. Einer der Beamten hat heute wirklich Geburtstag.","ok":{"money":-0.1,"rep":2,"effects":{"heat":2}},"replyFail":"„Und für wen ist der Roulettetisch?“","fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":45}}}},
     {"label":"📋 Alles zugeben und nach einer Lizenz fragen","chance":0.5,"reply":"Das Lokal schließt. Die Beamtin gibt dir die Adresse vom richtigen Amt.","ok":{"close":1,"rep":3},"replyFail":"Sie schreiben alles mit. Auch die Stelle mit der Lizenz.","fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":45}}}},
     {"label":"♟️ Behaupten, ihr seid ein Schachverein","check":{"stat":"smarts","min":60},"reply":"Du schlägst den Kommissar in elf Zügen. Er entschuldigt sich für die Störung.","ok":{"money":-0.1,"rep":1,"effects":{"stats":{"happiness":3}}},"replyFail":"Der Kommissar ist Bezirksmeister.","fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":45}}}},
-    {"label":"🚪 Einfach nicht aufmachen","chance":0.35,"reply":"Nach zwei Stunden gehen sie. Alle atmen gleichzeitig aus.","ok":{"money":-0.1,"effects":{"heat":4}},"replyFail":"Sie haben eine sehr eigene Art zu klopfen. Die Tür liegt jetzt im Flur.","fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":50}}}}
+    {"label":"🚪 Einfach nicht aufmachen","chance":0.35,"reply":"Nach zwei Stunden gehen sie. Alle atmen gleichzeitig aus.","ok":{"money":-0.1,"effects":{"heat":4}},"replyFail":"Sie haben eine sehr eigene Art zu klopfen. Die Tür liegt jetzt im Flur.","fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":50}}}},
+    {"label":"🍲 In drei Minuten eine Suppenküche daraus machen","chance":0.4,"reply":"Zwölf Spieler und vier Beamte essen Linsensuppe. Sie wird sehr gelobt.","ok":{"money":-0.3,"rep":3,"effects":{"stats":{"happiness":3}}},"replyFail":"In der Suppe schwimmt ein Chip.","fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":45}}}},
+    {"label":"🎬 „Und … Schnitt! Danke, das war großartig!“","chance":0.4,"reply":"„Ach, ein Film.“ Einer der Beamten möchte mitspielen. Er ist gut.","ok":{"money":-0.2,"rep":2,"effects":{"fame":1}},"replyFail":"„Und wo ist die Kamera?“ An der Uniform. Sie filmt dich.","fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":50}}}},
+    {"label":"🙋 Alle gehen lassen und die Schuld allein tragen","reply":"Deine Gäste vergessen dir das nie. Das Lokal ist trotzdem zu.","ok":{"close":1,"rep":4,"effects":{"investigate":{"crime":"illegales_casino","evidence":35}}}},
+    {"label":"🐈 Licht aus und „Miau“","chance":0.3,"reply":"„Nur eine Katze.“ Unfassbar.","ok":{"money":-0.1,"effects":{"heat":3,"stats":{"happiness":3}}},"replyFail":"Katzen sagen selten „Autsch, mein Fuß“.","fail":{"close":1,"effects":{"investigate":{"crime":"illegales_casino","evidence":50}}}}
    ],
    "defaultIndex": 0,
    "amount": 0.5
@@ -223,7 +255,11 @@
     {"label":"🎤 Selbst das Vorprogramm übernehmen","check":{"stat":"looks","min":50},"reply":"Sieben Minuten, zwei Witze, ein Salto. Niemand hat das kommen sehen.","ok":{"money":0.4,"trafficNext":0.07,"rep":3,"effects":{"fame":1,"stats":{"happiness":4}}},"replyFail":"Der Applaus kommt, als du gehst.","fail":{"money":-0.4,"rep":-1,"effects":{"stats":{"happiness":-3}}}},
     {"label":"🎟️ Nur Stammgäste einladen, kostenlos","reply":"Zweihundert Leute, die nie eingeladen werden. Man merkt es ihnen an.","ok":{"money":-0.6,"rep":6,"trafficNext":0.04}},
     {"label":"🎥 Den Auftritt live ins Netz übertragen","chance":0.55,"reply":"In einem Land, das du auf der Karte suchen musst, bist du jetzt berühmt.","ok":{"money":0.4,"trafficNext":0.12,"effects":{"fame":3}},"replyFail":"Man sieht zwei Stunden lang den Hinterkopf von Reihe eins.","fail":{"money":-0.7}},
-    {"label":"🎰 Um die Gage spielen","chance":0.5,"reply":"Der Star verliert die Gage und tritt trotzdem auf. Mit Wut. Großartig.","ok":{"money":0.9,"rep":3},"replyFail":"Der Star gewinnt. Doppelt. Und tritt dann auch noch gut auf.","fail":{"money":-1.4,"rep":3}}
+    {"label":"🎰 Um die Gage spielen","chance":0.5,"reply":"Der Star verliert die Gage und tritt trotzdem auf. Mit Wut. Großartig.","ok":{"money":0.9,"rep":3},"replyFail":"Der Star gewinnt. Doppelt. Und tritt dann auch noch gut auf.","fail":{"money":-1.4,"rep":3}},
+    {"label":"🐕 Stattdessen den Hund vom Koch auftreten lassen","chance":0.5,"reply":"Er macht Männchen. Sonst nichts. Drei Zugaben.","ok":{"money":0.4,"trafficNext":0.08,"rep":3},"replyFail":"Er frisst das Buffet. Auch das wird beklatscht.","fail":{"money":-0.2}},
+    {"label":"🌅 Den Auftritt aufs Dach verlegen","chance":0.6,"reply":"Beim letzten Lied geht die Sonne unter. So etwas kann man nicht bestellen.","ok":{"money":0.5,"trafficNext":0.09,"effects":{"fame":2}},"replyFail":"Es regnet. Alle bleiben. Das Klavier nicht.","fail":{"money":-0.9,"rep":2}},
+    {"label":"🤐 Zusagen, aber niemandem verraten, wer kommt","chance":0.5,"reply":"Die halbe Stadt rät. Die andere Hälfte kauft Karten.","ok":{"money":0.6,"trafficNext":0.1},"replyFail":"Das Geheimnis war zu gut. Es kommen elf Leute.","fail":{"money":-0.8}},
+    {"label":"🎼 Einen Chor aus Leuten gründen, die heute verloren haben","chance":0.6,"reply":"„Alles auf Rot“, vierstimmig. Im Saal bleibt kein Auge trocken.","ok":{"money":0.2,"trafficNext":0.04,"rep":5},"replyFail":"Den Ton verlieren sie auch.","fail":{"money":-0.1,"rep":1}}
    ],
    "defaultIndex": 2,
    "amount": 0.3
@@ -242,7 +278,11 @@
     {"label":"🔧 Erst auszahlen, dann den Automaten auseinandernehmen","reply":"Darin stecken eine uralte Münze und ein halbes Brötchen.","ok":{"money":-1,"rep":5,"cheatNext":-0.2}},
     {"label":"🤝 Die Hälfte sofort, die Hälfte in Raten","chance":0.6,"reply":"„Dann komme ich jeden Monat vorbei.“ Sie bringt immer Kuchen mit.","ok":{"money":-0.7,"rep":3},"replyFail":"Ihr Anwalt mag keine Raten. Ihr Anwalt mag auch dich nicht.","fail":{"money":-1.1,"rep":-4}},
     {"label":"📸 Die Gewinnerin zum Gesicht des Casinos machen","chance":0.6,"reply":"Ihr Lächeln hängt am Flughafen. Die Leute kommen in Scharen.","ok":{"money":-0.9,"rep":7,"trafficNext":0.14,"effects":{"fame":2}},"replyFail":"Sie erzählt in jedem Interview, dass sie ab jetzt lieber Bingo spielt.","fail":{"money":-1,"rep":2}},
-    {"label":"🔌 Unauffällig den Stecker ziehen","chance":0.15,"reply":"Alles dunkel. „Stromausfall“, murmelst du. Es fühlt sich schlimm an.","ok":{"rep":-3,"effects":{"stats":{"happiness":-3}}},"replyFail":"Zweihundert Leute schauen zu. Siebzig filmen.","fail":{"money":-1.3,"rep":-14,"effects":{"stats":{"happiness":-3}}}}
+    {"label":"🔌 Unauffällig den Stecker ziehen","chance":0.15,"reply":"Alles dunkel. „Stromausfall“, murmelst du. Es fühlt sich schlimm an.","ok":{"rep":-3,"effects":{"stats":{"happiness":-3}}},"replyFail":"Zweihundert Leute schauen zu. Siebzig filmen.","fail":{"money":-1.3,"rep":-14,"effects":{"stats":{"happiness":-3}}}},
+    {"label":"🎡 Noch eine Drehung anbieten: doppelt oder nichts","chance":0.5,"reply":"Drei Zitronen. Sie lacht laut und bekommt trotzdem ein Festessen.","ok":{"money":-0.1,"rep":1,"trafficNext":0.05},"replyFail":"Schon wieder. Dein Technikchef kündigt.","fail":{"money":-2,"rep":6,"trafficNext":0.1,"effects":{"fame":2}}},
+    {"label":"🏦 Auszahlen und ihr beim Anlegen helfen","chance":0.6,"reply":"Als Erstes kauft sie eine Bank. Eine zum Sitzen. Sie steht im Park.","ok":{"money":-1,"rep":5,"effects":{"stats":{"happiness":4}}},"replyFail":"Sie möchte es lieber in Münzen. Alles.","fail":{"money":-1,"rep":3}},
+    {"label":"🤖 Den Automaten selbst entscheiden lassen","chance":0.4,"reply":"Er zeigt „FEHLER“. Alle haben es gesehen. Auch sie nickt langsam.","ok":{"money":-0.1,"rep":1},"replyFail":"Er spielt noch einmal die Fanfare. Das war deutlich.","fail":{"money":-1,"rep":5}},
+    {"label":"🥀 Einen Blumenstrauß statt Geld überreichen","reply":"Sie hält ihn in jede Kamera. Er ist sehr klein.","ok":{"rep":-10}}
    ],
    "defaultIndex": 0,
    "amount": 0.15
@@ -261,7 +301,11 @@
     {"label":"📄 Nach den Versicherungsbedingungen fragen","chance":0.5,"reply":"„Es gibt … Bedingungen?“ Sie kommen wieder, sobald sie welche haben. Also nie.","ok":{"rep":2,"effects":{"stats":{"happiness":3}}},"replyFail":"Sie haben welche. Auswendig.","fail":{"money":-0.7,"effects":{"underworld":2}}},
     {"label":"🍝 Zum Essen einladen und über Familie reden","chance":0.55,"reply":"Nach dem Nachtisch siehst du Fotos von allen Enkeln. Die Prämie sinkt.","ok":{"money":-0.2,"rep":1,"effects":{"underworld":2}},"replyFail":"Die Soße war versalzen. Das kommt auf die Rechnung.","fail":{"money":-1.1,"effects":{"underworld":3}}},
     {"label":"👮 Ein Schild aufhängen: „Stammtisch der Polizei“","chance":0.5,"reply":"Niemand prüft das nach. Außer der Polizei. Sie kommt jetzt donnerstags.","ok":{"rep":3},"replyFail":"„Wie praktisch. Wir auch.“","fail":{"money":-1.1,"rep":-1}},
-    {"label":"🧑‍🤝‍🧑 Alle Betriebe der Straße verbünden","chance":0.6,"reply":"Beim nächsten Besuch stehen dreißig Leute im Raum. Mit Besen. Es bleibt der letzte.","ok":{"rep":6,"effects":{"stats":{"happiness":3}}},"replyFail":"Der Blumenladen arbeitet für die andere Seite.","fail":{"money":-1.2,"rep":1}}
+    {"label":"🧑‍🤝‍🧑 Alle Betriebe der Straße verbünden","chance":0.6,"reply":"Beim nächsten Besuch stehen dreißig Leute im Raum. Mit Besen. Es bleibt der letzte.","ok":{"rep":6,"effects":{"stats":{"happiness":3}}},"replyFail":"Der Blumenladen arbeitet für die andere Seite.","fail":{"money":-1.2,"rep":1}},
+    {"label":"🧘 Ihnen einen Yogakurs anbieten","chance":0.45,"reply":"Der Größere hat Rückenschmerzen. Seitdem kommt er mittwochs. Ohne Rechnung.","ok":{"rep":1,"effects":{"stats":{"happiness":3}}},"replyFail":"Der Kopfstand endet in deiner Vitrine.","fail":{"money":-0.9,"effects":{"underworld":2}}},
+    {"label":"🧾 Eine Rechnung mit Steuernummer verlangen","chance":0.55,"reply":"Sie beraten sich draußen. Man hört das Wort „Finanzamt“. Dann ein Auto.","ok":{"rep":2},"replyFail":"Sie haben eine. Und sogar ein Logo.","fail":{"money":-1,"effects":{"underworld":2}}},
+    {"label":"🏺 Selbst eine Vase umwerfen: „Schon passiert!“","chance":0.5,"reply":"Sie schauen sich an. Damit ist ihr ganzer Vortrag hinfällig.","ok":{"money":-0.05,"effects":{"stats":{"happiness":4}}},"replyFail":"Sie nicken anerkennend. Und werfen den Rest um.","fail":{"money":-1.2,"effects":{"underworld":2}}},
+    {"label":"👵 Die älteste Dame vom Bingo vorschicken","chance":0.6,"reply":"„Weiß deine Mutter, was du hier machst?“ Sie weiß es jetzt.","ok":{"rep":4},"replyFail":"Es sind ihre Enkel. Sie handelt für sie den Preis hoch.","fail":{"money":-1.2,"rep":1}}
    ],
    "defaultIndex": 0,
    "amount": 0.15
