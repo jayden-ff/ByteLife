@@ -19,4 +19,13 @@ Einträge in `countries`, `cities` (mindestens 8), `universities` (mindestens 8)
 Etwa alle zehn Jahre verändert ein großes Ereignis für ein bis drei Jahre das ganze Spiel, nie zwei zugleich. Lesen mit `weltlage(state)`.
 - Felder: `hint`, `end` (Lebenslauf), `short` (Hinweis, höchstens 30 Zeichen), `topic`, `years`, `weight`, `living` (Mehrkosten als Anteil), `cost` (fest, Euro), `jobs` (Faktor je Sektor, `*` für übrige), `salary`, `layoff`, `illness`, `noTravel`, `notIn`.
 - Ereignisse in `events-weltlage` (`lage_*`): je Lage und Land genau ein Startereignis (Gewicht 5000) und mindestens zwei weitere (Gewicht 45).
-- Keine echten Kriege, Politiker oder Krankheiten.
+- `ab`: zufällig erst ab diesem Kalenderjahr. `einmal`: Jahrhundertereignis (Kernfusion, Mars, Krebs heilbar, Signal aus dem All, Sonnensturm, Jahr ohne Sommer, Superintelligenz), Gewicht um 0,03. Etwa jedes fünfte Leben erlebt eines, in einer Familie kommt jedes nur einmal vor.
+- `FEST` und `GASTGEBER` in `weltlage.ts`: Lagen, die es wirklich gab (Ölkrise 1973, Pandemie 2020, KI 2023, Weltturniere im Gastgeberland).
+
+## Kalender und echte Geschehnisse (`zeit.ts`, `events-zeit`, `events-promi`)
+Jedes Leben hat einen Jahrgang (`life.jahrgang`, 1950 bis `HEUTE` = 2026, wählbar beim neuen Leben, sonst gewürfelt), das Spieljahr ist `jahr(state)`. Ohne Angabe (Tests, Bots) beginnt ein Leben 2026. Ein Kind, das weiterspielt, lebt im selben Kalender weiter. Beträge gelten immer in heutiger Kaufkraft.
+- Bedingung `jahr`: Zahl, Liste oder `{ min, max, alle }` (`alle: 4` = jedes vierte Jahr ab `min`). Bedingung `erlebt: "zeit_mond"`: Dieses Ereignis hat die Figur selbst erlebt.
+- **Echte Geschichte** (`zeit_`): nur im echten Jahr. Gewicht 3000 für Jahrhundertmomente (Mondlandung, Mauerfall, 11. September), 60 bis 200 für den Rest, das ergibt 10 bis 30 %. Fakten prüfen. Tragödien sachlich und mitfühlend, keine Witze, keine absurden Antworten.
+- **Zukunft**: erfunden, mit `min` und Gewicht um 0,5 (je Leben 5 bis 10 %). Feste Himmelstermine stimmen: Apophis 2029, Halley 2061, Sonnenfinsternis 2081.
+- **Echte Menschen** (`promi_`, Politik in `zeit_`): Name leicht verändert, sodass man sie erkennt (Tayla Swiftly, IRunSpeed). Sie treten immer harmlos und sympathisch auf: nie 18+, keine Straftaten, keine Vorwürfe, keine erfundenen politischen Aussagen. Keine echten Marken. `jahr` begrenzt, wann es sie gibt. Gewicht 0,8 bis 1: etwa zwei von drei Leben treffen jemanden.
+- **Technik zur rechten Zeit**: `epoche()` liest aus dem deutschen Text, ab wann er möglich ist (Handy 1997, Streaming 2009, KI 2022, genannte Jahreszahlen), und sperrt Ereignisse und Antworten davor. Neue Wörter in `EPOCHEN` ergänzen. Berufe: `JOB_AB` in `career.ts`, soziale Medien ab 2005, Samtly ab 2016.

@@ -12,6 +12,7 @@ export * from './untat';
 export * from './justice';
 export * from './prison';
 export * from './law';
+export * from './zeit';
 export * from './weltlage';
 export * from './reisen';
 export * from './ziele';

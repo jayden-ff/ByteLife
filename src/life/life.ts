@@ -16,6 +16,7 @@ import { hobbyIncome, yearHobbies } from './hobbies';
 import { yearAdvisors } from './advisors';
 import { fameIncome, yearFame } from './fame';
 import { yearWellbeing } from './wellbeing';
+import { HEUTE, jahr } from './zeit';
 import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
 import type { EducationLevel, LifeContent } from './types';
 import { addStat, clone, life, log, withRng } from './util';
@@ -68,6 +69,7 @@ export function createLifeCatalog(events: unknown, content: LifeContent): EventC
     subjectResolver: makeSubjectResolver(content),
     formatText: formatLifeText,
     eventFilter: prisonFilter,
+    year: (state) => jahr(state),
   });
 }
 
@@ -98,6 +100,11 @@ export function migrateState(state: GameState): GameState {
   }
   // Alte Profisportler- und Soldaten-Jobs auf die eigenen Karrieren umstellen.
   if (next.extra.life) next = migrateMusic(migrateMilitary(migrateSport(next)));
+  // Leben aus der Zeit vor dem Kalender: Heute ist HEUTE, der Jahrgang folgt aus dem Alter.
+  if (next.extra.life && life(next).jahrgang === undefined) {
+    if (next === state) next = structuredClone(next);
+    life(next).jahrgang = HEUTE - next.character.age;
+  }
   return next;
 }
 

@@ -14,6 +14,7 @@ import type { LifeData } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { ADULT_AGE, adultOk } from './volljaehrig';
 import { world } from './world';
+import { jahr } from './zeit';
 
 export interface ShootDef {
   id: string; emoji: string; label: string; hint: string; skill: StatKey;
@@ -70,7 +71,7 @@ const STAR_FANS = 5000;
 const peek = (state: GameState) => (state.extra.life as LifeData | undefined)?.samtly;
 /** Laufendes Profil, sonst undefined. */
 export const samtly = (state: GameState) => { const d = peek(state); return d && d.closed === undefined ? d : undefined; };
-export const samtlyVisible = (state: GameState) => adultOk(state);
+export const samtlyVisible = (state: GameState) => adultOk(state) && jahr(state) >= 2016;
 export const studioCost = (state: GameState) => world.localPrice(state, STUDIO_COST);
 const budget = (d: SamtlyData) => (d.studio ? 4 : 3);
 const no = (state: GameState, text: string): Result => ({ state, success: false, text });

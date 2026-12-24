@@ -21,6 +21,7 @@ export interface EventCatalog {
   subjectResolver?: SubjectResolver;
   formatText?: TextFormatter;
   eventFilter?: EventFilter;
+  year?: (state: GameState) => number;
 }
 
 /** Zusätzlicher Filter für die Zufallsziehung (z. B. in Haft nur Haft-Ereignisse). */
@@ -34,6 +35,8 @@ export interface CatalogOptions {
   subjectResolver?: SubjectResolver;
   formatText?: TextFormatter;
   eventFilter?: EventFilter;
+  /** Kalenderjahr des Spiels, damit Ereignisse und Antworten mit ab nicht zu früh kommen. */
+  year?: (state: GameState) => number;
 }
 
 /** Prüft die Ereignisdaten und baut einen Katalog. Wirft bei Fehlern mit allen Meldungen auf einmal. */
@@ -55,11 +58,12 @@ export function createCatalog(data: unknown, options: CatalogOptions = {}): Even
     subjectResolver: options.subjectResolver,
     formatText: options.formatText,
     eventFilter: options.eventFilter,
+    year: options.year,
   };
 }
 
 export function conditionContext(catalog: EventCatalog, state: GameState): ConditionContext {
-  return { state, handlers: catalog.conditionHandlers };
+  return { state, handlers: catalog.conditionHandlers, year: catalog.year?.(state) };
 }
 
 /** Darf das Ereignis für diese Figur gezogen werden? ctx wird für Zusatzbedingungen gebraucht. */
@@ -77,7 +81,12 @@ export function isEligible(event: GameEvent, ch: Character, seen: readonly strin
 
 /** Alle erlaubten Antworten eines Ereignisses. Welche davon zu sehen sind, bestimmt pickChoices. */
 export function availableChoiceIndexes(event: GameEvent, ch: Character, ctx?: ConditionContext): number[] {
-  return (event.choices ?? []).flatMap((c, i) => (checkConditions(c.conditions, ch, ctx) ? [i] : []));
+  const open = (event.choices ?? []).flatMap((c, i) => (checkConditions(c.conditions, ch, ctx) ? [i] : []));
+  const year = ctx?.year;
+  if (year === undefined) return open;
+  // Antworten aus einer späteren Zeit fallen weg, solange genug andere übrig sind.
+  const fitting = open.filter((i) => (event.choices![i].ab ?? 0) <= year);
+  return fitting.length >= Math.min(3, open.length) ? fitting : open;
 }
 
 /** Wirkungen, die eine Geschichte weiterführen. Führen Antworten verschieden weiter, bleibt jeder Weg wählbar. */
@@ -123,7 +132,8 @@ export function pickChoices(event: GameEvent, state: GameState, ctx: ConditionCo
 export function drawEvent(catalog: EventCatalog, ch: Character, seen: readonly string[], rng: Rng, state?: GameState): GameEvent | null {
   const ctx = state ? conditionContext(catalog, state) : undefined;
   const filter = state && catalog.eventFilter;
-  let candidates = catalog.list.filter((e) => (e.weight ?? 1) > 0 && (!filter || filter(state, e)) && isEligible(e, ch, seen, ctx));
+  const year = ctx?.year ?? Infinity;
+  let candidates = catalog.list.filter((e) => (e.weight ?? 1) > 0 && (e.ab ?? 0) <= year && (!filter || filter(state, e)) && isEligible(e, ch, seen, ctx));
   // Ereignisse mit Person: findet sich niemand, wird ohne dieses Ereignis neu gezogen.
   for (let tries = 0; tries < 8; tries++) {
     const idx = rng.weightedIndex(candidates.map((e) => (e.weight ?? 1) * repeatFactor(state, e)));
@@ -273,7 +283,7 @@ export function validateEvents(data: unknown, options: ValidateOptions = {}): st
   data.forEach((ev, i) => {
     const where = isObj(ev) && typeof ev.id === 'string' ? `Ereignis "${ev.id}"` : `Ereignis [${i}]`;
     if (!isObj(ev)) return void errors.push(`${where}: erwartet ein Objekt`);
-    checkKeys(ev, ['id', 'title', 'text', 'emoji', 'conditions', 'weight', 'once', 'cooldown', 'subject', 'choices', 'extraFrom', 'outcomes'], where, errors);
+    checkKeys(ev, ['id', 'title', 'text', 'emoji', 'conditions', 'weight', 'once', 'cooldown', 'subject', 'choices', 'extraFrom', 'outcomes', 'ab'], where, errors);
     if (ev.cooldown !== undefined && (!isNum(ev.cooldown) || ev.cooldown < 0)) errors.push(`${where}.cooldown: erwartet Zahl >= 0`);
     if (ev.subject !== undefined && !options.allowSubject) errors.push(`${where}.subject: kein SubjectResolver registriert`);
     if (ev.emoji !== undefined && (typeof ev.emoji !== 'string' || ev.emoji === '')) errors.push(`${where}.emoji: erwartet ein Emoji`);
@@ -296,7 +306,7 @@ export function validateEvents(data: unknown, options: ValidateOptions = {}): st
         ev.choices.forEach((c, j) => {
           const w = `${where}.choices[${j}]`;
           if (!isObj(c)) return void errors.push(`${w}: erwartet ein Objekt`);
-          checkKeys(c, ['id', 'label', 'conditions', 'outcomes'], w, errors);
+          checkKeys(c, ['id', 'label', 'conditions', 'outcomes', 'ab'], w, errors);
           if (typeof c.label !== 'string') errors.push(`${w}: label fehlt`);
           if (c.id !== undefined) {
             if (typeof c.id !== 'string') errors.push(`${w}.id: kein Text`);

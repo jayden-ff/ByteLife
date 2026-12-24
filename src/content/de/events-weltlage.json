@@ -385,6 +385,390 @@
     {"label":"Einen lustigen Test darüber filmen","outcomes":[{"chance":1,"text":"Dein Gesicht beim ersten Schluck geht um die Welt.","effects":{"fame":2,"stats":{"happiness":6}}}]},
     {"label":"Ein normales Brot essen","outcomes":[{"chance":1,"text":"Käse, Gurke, Schwerkraft. Unschlagbar.","effects":{"stats":{"happiness":4,"health":1}}}]}
    ]
+  },
+  {
+   "id": "lage_fusion",
+   "title": "Die Sonne im Keller",
+   "text": "Dreißig Jahre lang hieß es: in dreißig Jahren. Heute Morgen ging das erste Fusionskraftwerk ans Netz. Deine Stromrechnung ist kürzer als dieser Satz.",
+   "emoji": "⚛️",
+   "conditions": {"weltlage":{"id":"fusion","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Alle Lampen anmachen, einfach weil es geht","outcomes":[{"text":"Man sieht dein Haus vom Flugzeug aus. Der Pilot grüßt.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":18},"label":"Einen beheizten Pool auf den Balkon stellen","outcomes":[{"chance":2,"text":"38 Grad im Januar. Alle Nachbarn sind plötzlich deine Freunde.","effects":{"moneyLocal":-600,"stats":{"happiness":13}}},{"text":"Die Statik war dagegen. Die Nachbarin unter dir auch.","effects":{"moneyLocal":-900,"stats":{"happiness":-2}}}]},
+    {"label":"Zur Eröffnung fahren","outcomes":[{"text":"Ein Ministerpräsident drückt auf einen Knopf. Es macht leise „mmm“. Alle weinen.","effects":{"stats":{"happiness":11,"smarts":2}}}]},
+    {"label":"Weiter das Licht ausmachen, aus Gewohnheit","outcomes":[{"text":"„Ist hier Festbeleuchtung?“, rufst du durch den Flur. Du bist jetzt offiziell deine Eltern.","effects":{"stats":{"happiness":7}}}]},
+    {"conditions":{"minAge":18},"label":"Aktien vom Kraftwerk kaufen","outcomes":[{"chance":2,"text":"Alle anderen kommen eine Woche später auf die Idee.","effects":{"moneyLocal":1600,"stats":{"happiness":6}}},{"text":"Strom, der nichts kostet, bringt auch nichts ein. Das hättest du merken können.","effects":{"moneyLocal":-800,"stats":{"smarts":2,"happiness":-3}}}]},
+    {"label":"Den alten Heizkeller in eine Disco verwandeln","outcomes":[{"chance":2,"text":"Der Öltank ist jetzt eine Bar. Jeden Freitag bebt das Haus.","effects":{"moneyLocal":300,"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Es riecht noch immer nach 1974. Das gilt als Stil.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Einer Forscherin danken, die ihr Leben lang daran gearbeitet hat","outcomes":[{"text":"Sie ist 84. „Ich wollte es nur noch sehen“, sagt sie und schaltet eine Lampe an.","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]},
+    {"label":"Fragen, ob man daran seine Suppe warm machen kann","outcomes":[{"chance":150,"text":"Millionen Grad. „Kurz“, sagt der Techniker.","effects":{"stats":{"happiness":8,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_fusion_alt",
+   "title": "Der letzte Tankwart",
+   "text": "Die alte Tankstelle an der Ecke schließt. Der Tankwart verschenkt alles, was noch da ist: Duftbäume, Eiskratzer, eine Zapfsäule.",
+   "emoji": "🪫",
+   "conditions": {"weltlage":"fusion","minAge":12,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Die Zapfsäule mitnehmen","outcomes":[{"chance":2,"text":"Sie steht jetzt im Wohnzimmer und zapft Limonade.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Sie passt nicht durch die Tür. Sie wohnt jetzt im Flur.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Ihm einen neuen Job suchen","outcomes":[{"text":"Er erklärt jetzt im Museum, wie Benzin roch. Die Kinder kreischen vor Vergnügen.","effects":{"stats":{"happiness":9},"vars":{"herz":2}}}]},
+    {"label":"Alle Duftbäume nehmen","outcomes":[{"chance":212,"text":"Stück, „Neue Welt“ und „Wunderwald“. Du riechst man jetzt, bevor man dich sieht.","effects":{"stats":{"happiness":6,"looks":-1}}}]},
+    {"label":"Eine letzte Bockwurst bestellen","outcomes":[{"text":"Er gibt dir das Rezept. Es steht auf einer Quittung von 1998.","effects":{"moneyLocal":-3,"stats":{"happiness":9}}}]},
+    {"label":"Ein Abschiedsfest an Säule 3 feiern","outcomes":[{"text":"Fünfzig alte Autos, alle hupen ein letztes Mal. Dann ist es sehr still und sehr sauber.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"conditions":{"minAge":21},"label":"Das Gelände pachten","outcomes":[{"chance":2,"text":"Ein Café mit Dach und acht Stellplätzen. Es läuft.","effects":{"moneyLocal":2200,"stats":{"happiness":8,"smarts":1}}},{"text":"Der Boden muss erst saniert werden. Bis dahin sind es acht leere Stellplätze.","effects":{"moneyLocal":-1500,"stats":{"happiness":-4}}}]},
+    {"label":"Still zuhören, wie er erzählt","outcomes":[{"chance":41,"text":"Jahre Nachtschicht. Vier Geburten, ein Heiratsantrag, ein Emu.","effects":{"stats":{"happiness":8,"smarts":1},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_fusion_rechnung",
+   "title": "Minus drei Cent",
+   "text": "Dein Stromanbieter schuldet dir auf einmal Geld. Auf der Rechnung steht: „Guthaben {€180}. Bitte verbrauchen Sie mehr.“",
+   "emoji": "🧾",
+   "conditions": {"weltlage":"fusion","minAge":18,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Auszahlen lassen","outcomes":[{"text":"Das Geld kommt mit einer Dankeskarte. Du liest sie dreimal.","effects":{"moneyLocal":180,"stats":{"happiness":5}}}]},
+    {"label":"Der Nachbarin schenken, die immer gefroren hat","outcomes":[{"text":"Sie stellt die Heizung auf 24 Grad und zum ersten Mal den Mantel in den Schrank.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Einen elektrischen Drachen für den Garten bauen","outcomes":[{"chance":2,"text":"Er spuckt Dampf und singt um zwölf. Reisebusse halten.","effects":{"moneyLocal":120,"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Er singt nur. Um drei Uhr nachts.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Beim Anbieter nachfragen, ob das ein Fehler ist","outcomes":[{"text":"„Wir fragen uns das auch jeden Tag“, sagt die Frau in der Leitung.","effects":{"stats":{"happiness":6},"moneyLocal":180}}]},
+    {"label":"Ein Gewächshaus für Mangos aufstellen","outcomes":[{"chance":2,"text":"Elf Mangos im Februar. Du trägst eine davon den ganzen Tag mit dir herum.","effects":{"stats":{"happiness":11,"health":1}}},{"text":"Eine Mango. Sie heißt Bernd, und niemand darf sie essen.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Die Rechnung einrahmen","outcomes":[{"text":"Sie hängt neben dem Diplom. Besucher lesen nur die Rechnung.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Den Gehweg beheizen","outcomes":[{"text":"Schneefrei, und jeden Morgen liegen dort elf Katzen.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_mars",
+   "title": "Roter Staub",
+   "text": "Die Luke öffnet sich, eine Frau steigt die Leiter hinab und steht auf dem Mars. Ihr erster Satz kommt mit elf Minuten Verspätung auf der Erde an.",
+   "emoji": "🪐",
+   "conditions": {"weltlage":{"id":"mars","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Elf Minuten lang raten, was sie sagt","outcomes":[{"text":"„Hier müsste mal jemand staubwischen.“ Du hattest „Hallo“ getippt. Deine Oma hatte recht.","effects":{"stats":{"happiness":11}}}]},
+    {"conditions":{"minAge":18},"label":"Dich für die nächste Mission bewerben","outcomes":[{"text":"Du kommst bis Runde vier. Dort fragt man, ob du ein Jahr lang mit fünf Leuten in einem Bad auskommst.","effects":{"stats":{"happiness":8,"smarts":2,"fitness":2}}}]},
+    {"label":"Einen roten Stein vom Feldweg als Marsstein ausgeben","outcomes":[{"chance":2,"text":"„Vom Mars“, sagst du. Das Kind neben dir hält ihn wie ein Ei. Du bringst es nicht übers Herz.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}},{"text":"Ein Geologe steht direkt hinter dir.","effects":{"stats":{"happiness":2},"vars":{"fies":1}}}]},
+    {"label":"Die ganze Nachbarschaft zum Zuschauen einladen","outcomes":[{"chance":63,"text":"Leute, eine Leinwand, eine Bowle in Rostrot. Als sie springt, springen alle.","effects":{"moneyLocal":-60,"stats":{"happiness":14},"vars":{"herz":1}}}]},
+    {"label":"Fragen, was das alles gekostet hat","outcomes":[{"text":"So viel wie das, was die Menschheit in einem Jahr für Kaugummi ausgibt. Du kaust nachdenklich.","effects":{"stats":{"smarts":3,"happiness":3}}}]},
+    {"label":"Dein Haustier „Curiosa“ nennen und ihm Räder bauen","outcomes":[{"chance":2,"text":"Die Schildkröte schafft jetzt vier Stundenkilometer. Sie wirkt stolz.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Die Katze sieht dich an. Du packst die Räder wieder ein.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Den roten Punkt am Himmel suchen","outcomes":[{"text":"Du findest ihn über der Tankstelle. Da oben macht gerade jemand Frühstück.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Einen Brief an die Crew schreiben","outcomes":[{"text":"Er wird vorgelesen. Elf Minuten später hörst du, wie sechs Leute auf einem anderen Planeten lachen.","effects":{"stats":{"happiness":14},"fame":1,"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_mars_post",
+   "title": "Brieffreundschaft mit Verspätung",
+   "text": "Die Crew sucht Brieffreunde gegen Heimweh. Dein Los wird gezogen. Dir schreibt Ingenieurin Paz, Kuppel 2, Mars.",
+   "emoji": "✉️",
+   "conditions": {"weltlage":"mars","minAge":8,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Ihr von ganz normalen Dienstagen schreiben","outcomes":[{"text":"„Mehr davon“, antwortet sie. „Erzähl mir vom Regen. Alles.“","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Fragen, wie es riecht","outcomes":[{"text":"„Nach Metall, Kaffee und fünf anderen Leuten.“","effects":{"stats":{"happiness":8,"smarts":1}}}]},
+    {"label":"Ihr eine Tonaufnahme von Vögeln schicken","outcomes":[{"text":"Seitdem läuft in Kuppel 2 jeden Morgen eure Amsel. Sie haben ihr einen Namen gegeben: deinen.","effects":{"stats":{"happiness":14},"vars":{"herz":2}}}]},
+    {"label":"Einen sehr langen Witz erzählen","outcomes":[{"chance":2,"text":"Die Pointe kommt mit elf Minuten Verspätung. Das Lachen mit zweiundzwanzig. Es hat sich gelohnt.","effects":{"stats":{"happiness":11}}},{"text":"„Den kannten wir schon“, schreibt sie. Auf dem Mars. Den kannten sie schon.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Fragen, ob sie dir etwas mitbringt","outcomes":[{"text":"Zwei Jahre später liegt ein Fläschchen Staub in deinem Briefkasten. Der Zoll hatte viele Fragen.","effects":{"setFlags":["marsstaub"],"stats":{"happiness":15}}}]},
+    {"label":"Ihr bei einem Leck mit Klebeband-Tipps helfen","outcomes":[{"text":"„Hat gehalten“, schreibt sie. Du hast jetzt offiziell etwas auf einem anderen Planeten repariert.","effects":{"stats":{"happiness":12,"smarts":2}}}]},
+    {"label":"Aus Versehen „Bis gleich“ schreiben","outcomes":[{"text":"„In 14 Monaten“, antwortet sie. „Setz schon mal Kaffee auf.“","effects":{"stats":{"happiness":9}}}]}
+   ]
+  },
+  {
+   "id": "lage_mars_schule",
+   "title": "Alle wollen hoch",
+   "text": "In der Stadt eröffnet ein Trainingslager für künftige Marsleute. Es gibt eine Zentrifuge, einen Sandkasten und sehr viel Dörrobst.",
+   "emoji": "🎒",
+   "conditions": {"weltlage":"mars","minAge":6,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"In die Zentrifuge steigen","outcomes":[{"chance":2,"text":"Dein Gesicht hängt hinter deinen Ohren. Danach willst du sofort noch mal.","effects":{"stats":{"happiness":11,"fitness":1}}},{"text":"Das Dörrobst kommt wieder.","effects":{"stats":{"happiness":2,"health":-2}}}]},
+    {"label":"Im Sandkasten Marskartoffeln anbauen","outcomes":[{"text":"Eine wächst. Sie schmeckt nach Triumph und Sand.","effects":{"stats":{"happiness":9,"smarts":2}}}]},
+    {"conditions":{"minAge":14},"label":"Eine Woche mit fünf Fremden in der Kuppel leben","outcomes":[{"chance":2,"text":"An Tag drei streitet ihr über einen Löffel. An Tag sieben wollt ihr nicht mehr raus.","effects":{"stats":{"happiness":12,"smarts":1},"vars":{"herz":1}}},{"text":"Du gehst an Tag zwei. Der Löffel gehörte dir.","effects":{"stats":{"happiness":-2}}}]},
+    {"conditions":{"minAge":16},"label":"Kinder als Trainerin oder Trainer anleiten","outcomes":[{"text":"Vierzig Kinder in Pappkartons mit Visier. Der Countdown dauert eine Stunde, weil alle zählen wollen.","effects":{"moneyLocal":350,"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Fragen, wie man da oben aufs Klo geht","outcomes":[{"text":"Die Antwort dauert vierzig Minuten und hat Schaubilder. Alle hören zu.","effects":{"stats":{"smarts":3,"happiness":6}}}]},
+    {"label":"Dir das Dörrobst einpacken lassen","outcomes":[{"text":"Vier Kilo Aprikosen. Du bist bereit für jede Mission.","effects":{"stats":{"happiness":5,"health":1}}}]},
+    {"label":"Lieber die Erde gut finden","outcomes":[{"text":"Du setzt dich auf eine Wiese. Luft, umsonst, überall. Man vergisst das.","effects":{"stats":{"happiness":10}}}]}
+   ]
+  },
+  {
+   "id": "lage_heilung",
+   "title": "Eine Spritze",
+   "text": "Die Sprecherin in den Nachrichten hält inne, nimmt die Brille ab und sagt: „Krebs ist heilbar.“ Dann muss sie kurz weinen, live, zur besten Sendezeit.",
+   "emoji": "🧬",
+   "conditions": {"weltlage":{"id":"heilung","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Jemanden anrufen, der darauf gewartet hat","outcomes":[{"text":"Am anderen Ende ist es lange still. „Sag das noch mal“, sagt die Stimme dann. Du sagst es zehnmal.","effects":{"stats":{"happiness":14},"vars":{"herz":2},"bondAll":2}}]},
+    {"conditions":{"minAge":18},"label":"Dich untersuchen lassen, zur Sicherheit","outcomes":[{"chance":3,"text":"Alles in Ordnung. Die Ärztin summt beim Arbeiten.","effects":{"stats":{"happiness":6,"health":4}}},{"text":"Da war etwas Kleines. Du bekommst die Spritze an einem Dienstag. Am Mittwoch gehst du einkaufen.","effects":{"stats":{"happiness":10,"health":8}}}]},
+    {"label":"An die denken, für die es zu spät kam","outcomes":[{"text":"Du gehst mit Blumen zum Friedhof. Du bist nicht allein, der ganze Weg ist voll.","effects":{"stats":{"happiness":2},"vars":{"herz":2}}}]},
+    {"conditions":{"minAge":16},"label":"Ehrenamtlich in der Klinik helfen","outcomes":[{"text":"Du schenkst Tee aus an Menschen, die ihre Beerdigung abgesagt haben. So viel Lachen war hier noch nie.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"conditions":{"minAge":18},"label":"Aktien kaufen","outcomes":[{"text":"Die Forscher geben das Patent frei. Der Kurs fällt, die Welt steht auf. Du findest es trotzdem gut.","effects":{"moneyLocal":-500,"stats":{"happiness":5,"smarts":1}}}]},
+    {"label":"Der Forschergruppe einen Kuchen schicken","outcomes":[{"text":"Er ist der 4.112. Sie essen seit Wochen nichts anderes. Bei deinem bitten sie um das Rezept.","effects":{"moneyLocal":-20,"stats":{"happiness":10}}}]},
+    {"label":"Fragen, was als Nächstes dran ist","outcomes":[{"text":"„Schnupfen“, sagt die Forscherin. „Und der ist wirklich schwer.“","effects":{"stats":{"happiness":8,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_heilung_liste",
+   "title": "Zeit übrig",
+   "text": "Dein alter Nachbar hatte noch drei Monate. Jetzt hat er noch dreißig Jahre und keinen Plan. Er steht mit einer leeren Liste vor deiner Tür.",
+   "emoji": "📋",
+   "conditions": {"weltlage":"heilung","minAge":10,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Zusammen Punkt eins aufschreiben","outcomes":[{"text":"„1. Frühstück.“ Es dauert bis um vier.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Mit ihm Tandem fahren","outcomes":[{"text":"Er lenkt, er singt, er hält nirgends an. Ihr müsst mit dem Zug zurück.","effects":{"stats":{"happiness":12,"fitness":3},"vars":{"wild":1}}}]},
+    {"label":"Ihm eine Lehrstelle suchen","outcomes":[{"text":"Mit 74 wird er Konditor. Seine Prüfungstorte hat die Form einer Klinik. Sie explodiert.","effects":{"stats":{"happiness":11,"smarts":1}}}]},
+    {"label":"Ihm sagen, dass Nichtstun auch zählt","outcomes":[{"text":"Ihr sitzt auf der Bank. Er schreibt auf: „1. Bank.“ Ein Haken daneben.","effects":{"stats":{"happiness":9,"health":1},"vars":{"herz":1}}}]},
+    {"label":"Ihm deine eigene Liste zeigen","outcomes":[{"text":"„Da steht ja nur ‚später‘“, sagt er. Ihr streicht das Wort zusammen durch.","effects":{"stats":{"happiness":9,"smarts":2}}}]},
+    {"label":"Eine zweite Abschiedsfeier geben, diesmal zum Dableiben","outcomes":[{"text":"Die Rede ist dieselbe, nur in der Gegenwart. Er korrigiert zwei Stellen.","effects":{"moneyLocal":-50,"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Ihm die Steuererklärungen der letzten Jahre hinlegen","outcomes":[{"text":"„Ich hatte mich so gefreut, dass das wegfällt“, sagt er.","effects":{"stats":{"happiness":5},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_heilung_klinik",
+   "title": "Die leere Station",
+   "text": "Im Krankenhaus steht eine ganze Station leer, weil sie niemand mehr braucht. Die Klinik fragt die Stadt: Was sollen wir daraus machen?",
+   "emoji": "🏥",
+   "conditions": {"weltlage":"heilung","minAge":12,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Eine Musikschule","outcomes":[{"text":"Wo früher Geräte piepten, übt jetzt jemand Tuba. Die Oberschwester tanzt im Flur.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Eine Rollschuhbahn, der Boden ist perfekt","outcomes":[{"text":"„Endlich nutzt mal jemand die Kurve bei Zimmer 9“, sagt der Pfleger und fährt vor.","effects":{"stats":{"happiness":12,"fitness":2},"vars":{"wild":1}}}]},
+    {"label":"Eine Wohnung für Familien, die weit weg wohnen","outcomes":[{"text":"Am ersten Abend brennt in allen Fenstern Licht.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Die Wand mit den Namen stehen lassen","outcomes":[{"text":"Alle, die hier lagen, dürfen kommen und einen Haken dahinter machen. Viele kommen. Für die anderen machen es ihre Kinder.","effects":{"stats":{"happiness":8},"vars":{"herz":3}}}]},
+    {"conditions":{"minAge":18},"label":"Ein Hotel mit sehr verstellbaren Betten","outcomes":[{"chance":2,"text":"„Fünf Sterne, das Bett konnte sogar winken.“ Du bekommst eine Beteiligung.","effects":{"moneyLocal":1200,"stats":{"happiness":8}}},{"text":"Der Zimmerservice kommt aus Gewohnheit um halb sechs und misst Fieber.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Einfach mal leer lassen","outcomes":[{"text":"Man geht durch und hört nichts. Es ist das schönste Nichts der Stadt.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Eine Abstimmung mit elf Runden vorschlagen","outcomes":[{"text":"In Runde neun gewinnt „Aquarium“. In Runde elf „nochmal von vorn“.","effects":{"stats":{"happiness":4,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_signal",
+   "title": "Hallo?",
+   "text": "Alle 73 Sekunden derselbe Rhythmus, von einem Stern, den man nicht mal sieht. Die Forscher spielen ihn im Fernsehen ab. Er klingt ein bisschen wie Klopfen.",
+   "emoji": "📡",
+   "conditions": {"weltlage":{"id":"signal","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Zurückklopfen, an den Küchentisch","outcomes":[{"text":"In der ganzen Straße hört man es klopfen. Alle hatten dieselbe Idee.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Den Rhythmus zu einem Lied machen","outcomes":[{"chance":2,"text":"Er geht nicht aus dem Kopf. Ein Radiosender spielt ihn um Mitternacht. Vielleicht hören die da oben mit.","effects":{"stats":{"happiness":11},"fame":2}},{"text":"Er geht wirklich nicht aus dem Kopf. Seit drei Wochen. Hilfe.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Koffer packen, nur für alle Fälle","outcomes":[{"text":"Zahnbürste, Pulli, Reiseführer „Erde“. Falls jemand fragt.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Endlich mal alles aufräumen, falls Besuch kommt","outcomes":[{"text":"Die Galaxis kann kommen. Unter dem Sofa lag die Fernbedienung von vor zwei Jahren.","effects":{"stats":{"happiness":8,"fitness":1}}}]},
+    {"label":"Einen Vorschlag für die Antwort einreichen","outcomes":[{"chance":2,"text":"„Entschuldigung, wer ist da?“ Es kommt in die Endrunde. Gewinnen tut „Hallo“.","effects":{"stats":{"happiness":11,"smarts":1},"fame":1}},{"chance":2,"text":",3 Milliarden Vorschläge. Die meisten sind Rezepte.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Sagen, dass das bestimmt eine Mikrowelle ist","outcomes":[{"text":"Das hatte man als Erstes geprüft. Zwei Mal. In der Kantine herrscht seitdem kalte Küche.","effects":{"stats":{"smarts":2,"happiness":4}}}]},
+    {"label":"Nachts mit jemandem auf dem Dach sitzen","outcomes":[{"text":"Ihr sagt nichts. Es ist nur plötzlich sehr schön, dass ihr zu zweit seid. Zu dritt, wenn man die da oben mitzählt.","effects":{"stats":{"happiness":13},"bondAll":2}}]},
+    {"label":"Angst haben","outcomes":[{"text":"Du schläfst zwei Nächte schlecht. Dann merkst du: Wer 73 Sekunden wartet, bevor er wieder klopft, ist höflich.","effects":{"stats":{"happiness":1,"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "lage_signal_streit",
+   "title": "Wer spricht für die Erde?",
+   "text": "Alle Länder streiten, wer antworten darf. In deiner Stadt gibt es eine Bürgerrunde. Du wirst ausgelost und bekommst ein Mikrofon.",
+   "emoji": "🗳️",
+   "conditions": {"weltlage":"signal","minAge":12,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"„Lasst ein Kind antworten“","outcomes":[{"text":"Es wird still. Dann nickt jemand. Dann alle.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"„Wir sollten erst mal zuhören“","outcomes":[{"text":"Der Satz steht am nächsten Tag in vierzig Ländern in der Zeitung. Er wird in keinem befolgt.","effects":{"stats":{"happiness":8,"smarts":2},"fame":2}}]},
+    {"label":"Vor Aufregung nur ins Mikrofon atmen","outcomes":[{"text":"Man wertet es als starken Beitrag über den Wert der Luft.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}}]},
+    {"label":"Vorschlagen, Musik zu schicken","outcomes":[{"chance":2,"text":"Zwei Stunden Streit über Bach oder Blasmusik. Am Ende beides, gleichzeitig.","effects":{"stats":{"happiness":10}}},{"text":"Jemand schlägt sein eigenes Album vor. Alle schlagen ihr eigenes Album vor.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Fragen, ob wir überhaupt gemeint sind","outcomes":[{"text":"Daran hatte niemand gedacht. Vielleicht geht seit Jahrtausenden jemand nicht ans Telefon.","effects":{"stats":{"happiness":5,"smarts":3}}}]},
+    {"label":"„Bitte sagt nichts über Reality-TV“","outcomes":[{"text":"Zu spät. Unsere Sendungen sind seit neunzig Jahren unterwegs.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Das Mikrofon an die leise Frau in Reihe vier geben","outcomes":[{"text":"„Schreibt: Es ist schön hier. Meistens.“ Das nehmen sie. Wörtlich.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "lage_signal_kult",
+   "title": "Die Willkommensgruppe",
+   "text": "Auf dem Hügel am Stadtrand treffen sich jeden Freitag Leute mit Klappstühlen, Alufolie und sehr gutem Kuchen. Sie warten auf Besuch von oben.",
+   "emoji": "👽",
+   "conditions": {"weltlage":"signal","minAge":14,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Mit einem eigenen Klappstuhl hingehen","outcomes":[{"text":"Niemand landet. Du kommst trotzdem jede Woche wieder, wegen der Leute. Und wegen des Kuchens.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Um Mitternacht mit einer Lampe über den Hügel laufen","outcomes":[{"chance":2,"text":"Vierzig Leute verbeugen sich. Du verbeugst dich zurück und bekommst ein Stück Käsekuchen.","effects":{"stats":{"happiness":10},"vars":{"wild":2}}},{"text":"Sie erkennen deine Jacke. Kuchen gibt es trotzdem.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Einen Landeplatz markieren","outcomes":[{"text":"Am Samstag landet tatsächlich jemand: ein Gleitschirmflieger, sehr verwirrt, sehr willkommen.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Hüte aus Alufolie verkaufen","outcomes":[{"chance":2,"text":"Modell „Classic“ und Modell „Empfang verstärkt“. Das zweite ist sofort weg.","effects":{"moneyLocal":240,"stats":{"happiness":7}}},{"text":"Sie machen die Hüte seit Jahren selbst. Mit Falz.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Höflich fragen, was sie sich erhoffen","outcomes":[{"text":"„Dass jemand fragt, wie es uns geht“, sagt eine Frau. Du fragst, wie es ihr geht.","effects":{"stats":{"happiness":9},"vars":{"herz":2}}}]},
+    {"label":"Das Kuchenrezept besorgen","outcomes":[{"text":"Es ist Zitrone. Es war die ganze Zeit Zitrone.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Allen einen Schal mitbringen","outcomes":[{"text":"Es wird kalt beim Warten. Seitdem hast du einen Ehrenstuhl.","effects":{"moneyLocal":-60,"stats":{"happiness":10},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "lage_sonnensturm",
+   "title": "Polarlicht über dem Supermarkt",
+   "text": "Nachts leuchtet der Himmel grün und rot, überall auf der Welt. Dann geht das Licht aus. Das Netz, die Karten, die Kasse: alles dunkel.",
+   "emoji": "🌞",
+   "conditions": {"weltlage":{"id":"sonnensturm","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Erst mal in den Himmel schauen","outcomes":[{"text":"So etwas sieht man einmal im Leben. Die ganze Straße steht da mit offenem Mund und einer Taschenlampe.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Den Grill anwerfen, bevor alles auftaut","outcomes":[{"text":"Sieben Haushalte, neun Kilo Fischstäbchen. Es wird das beste Fest des Jahres.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Bei den Alten im Haus klopfen","outcomes":[{"text":"Frau Adler, 91, hat Kerzen, ein Kofferradio und Schnaps. Sie rettet euch.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Wasser und Konserven sichern","outcomes":[{"chance":2,"text":"Zwölf Dosen Ravioli. Du bist jetzt König der dritten Etage.","effects":{"moneyLocal":-70,"stats":{"happiness":5,"health":1}}},{"text":"Du hast alles, nur keinen Dosenöffner.","effects":{"moneyLocal":-70,"stats":{"happiness":-1}}}]},
+    {"label":"Eine Zeitung von Hand schreiben","outcomes":[{"text":"„Dritter Stock: Strom fehlt. Zweiter Stock: Katze gefunden.“ Alle warten auf die nächste Ausgabe.","effects":{"stats":{"happiness":10,"smarts":2},"vars":{"herz":1}}}]},
+    {"label":"Zu Fuß zu den Menschen gehen, die du sonst anrufst","outcomes":[{"text":"Elf Kilometer. Deine Leute öffnen die Tür, als wärst du aus dem Krieg zurück.","effects":{"stats":{"happiness":10,"fitness":3},"bondAll":4}}]},
+    {"label":"Dreimal auf den Lichtschalter drücken","outcomes":[{"text":"Du weißt, dass es nichts bringt. Du machst es seit vier Tagen.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Jemandem erklären, wie eine Landkarte funktioniert","outcomes":[{"text":"„Und wo bin ich?“ – „Das musst du selbst wissen.“ Ein großer Moment.","effects":{"stats":{"happiness":8,"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "lage_sonnensturm_brief",
+   "title": "Die Post ist wieder wichtig",
+   "text": "Ohne Netz schreiben alle wieder Briefe. Der Briefträger braucht einen Anhänger und Hilfe.",
+   "emoji": "📮",
+   "conditions": {"weltlage":"sonnensturm","minAge":8,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Eine Woche lang mit austragen","outcomes":[{"text":"Du kennst jetzt jeden Hund und jedes Geheimnis der Straße. Die Hunde sind netter.","effects":{"moneyLocal":160,"stats":{"happiness":8,"fitness":3}}}]},
+    {"conditions":{"hasPartner":true},"label":"Einen Liebesbrief schreiben","outcomes":[{"text":"Vier Seiten, ein Fleck. Er liegt seitdem unter dem Kopfkissen, und zwar nicht unter deinem.","effects":{"bondAll":{"role":"partner","delta":7},"stats":{"happiness":11}}}]},
+    {"label":"Einen Kettenbrief starten","outcomes":[{"chance":2,"text":"Nach drei Wochen kommt er zu dir zurück, mit elf Marmeladenrezepten.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"„Wer das nicht abschreibt, muss sieben Jahre lang Fisch essen.“ Du hast Leute beunruhigt.","effects":{"stats":{"happiness":3},"vars":{"fies":1}}}]},
+    {"label":"Briefmarken selbst malen","outcomes":[{"text":"Der Briefträger klebt eine davon auf seine Mütze. Sie gelten.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Lesen, was falsch eingeworfen wurde","outcomes":[{"text":"Eine Einladung zu einer Hochzeit. Du bringst sie zurück und wirst eingeladen.","effects":{"stats":{"happiness":9},"vars":{"fies":1}}}]},
+    {"conditions":{"minAge":18},"label":"Deinem früheren Lehrer schreiben","outcomes":[{"text":"Er schickt den Brief korrigiert zurück. Drei Fehler. Und ein „Sehr gut, dass du dich meldest“.","effects":{"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Die eigene Schrift nicht mehr lesen können","outcomes":[{"text":"„Liebe Tante, wir haben viel Quark.“ Es hieß Glück.","effects":{"stats":{"happiness":6,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_sonnensturm_netz",
+   "title": "Es ist wieder da",
+   "text": "Nach Wochen geht in deinem Viertel das Netz wieder. Dein Handy bekommt 4.312 Nachrichten auf einmal und wird sehr heiß.",
+   "emoji": "🔌",
+   "conditions": {"weltlage":"sonnensturm","minAge":10,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Alle ungelesen löschen","outcomes":[{"text":"Es war nichts dabei. Oder doch, aber das erfährst du nie. Himmlisch.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Das Handy ausschalten und noch einen Abend dranhängen","outcomes":[{"text":"Kerzen, Karten, Nachbarn. Alle wissen, dass es vorbei ist. Niemand sagt es.","effects":{"stats":{"happiness":12},"bondAll":2}}]},
+    {"label":"Alle 4.312 lesen","outcomes":[{"text":"Bei Nummer 2.900 erfährst du, dass du zu einer Feier eingeladen warst. Sie war toll.","effects":{"stats":{"happiness":-2,"smarts":1}}}]},
+    {"label":"Als Erstes die Eltern anrufen","outcomes":[{"text":"„Wir wollten dich gerade anrufen!“ Alle reden gleichzeitig, eine Stunde lang.","effects":{"stats":{"happiness":9},"bondAll":4}}]},
+    {"label":"Den nachbarschaftlichen Klopfcode beibehalten","outcomes":[{"text":"Dreimal klopfen: Kaffee. Zweimal: Ruhe bitte. Es funktioniert besser als jede Nachricht.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"conditions":{"minAge":16},"label":"Beim Wiederaufbau der Leitungen anpacken","outcomes":[{"text":"Am Ende darfst du den Hebel umlegen. Die ganze Straße leuchtet auf. Du hast Gänsehaut bis zu den Knien.","effects":{"moneyLocal":400,"stats":{"happiness":13,"smarts":1}}}]},
+    {"label":"Eine Papierkarte kaufen, für das nächste Mal","outcomes":[{"text":"Der Verkäufer legt sie dir hin wie einen Schatz. Es ist die von Dänemark.","effects":{"moneyLocal":-14,"stats":{"happiness":5,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_aschewinter",
+   "title": "Schnee im Juni",
+   "text": "Der Himmel ist seit Wochen milchig, die Sonne eine blasse Münze. Heute schneit es, und zwar im Juni. Der Eisverkäufer verkauft Suppe.",
+   "emoji": "🌫️",
+   "conditions": {"weltlage":{"id":"aschewinter","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Einen Schneemann mit Sonnenhut bauen","outcomes":[{"text":"Er hält sich bis August. Kinder bringen ihm Eis.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Gemüse im Wohnzimmer ziehen","outcomes":[{"chance":2,"text":"Unter der Stehlampe wächst ein Salat. Er bekommt einen eigenen Platz am Tisch.","effects":{"stats":{"happiness":8,"health":2,"smarts":1}}},{"text":"Eine Gurke, vier Zentimeter. Ihr teilt sie zu fünft.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Bei der Tafel helfen","outcomes":[{"text":"Mehl, Bohnen, warme Worte. Die Schlange ist lang, und niemand geht leer aus.","effects":{"stats":{"happiness":9},"vars":{"herz":2}}}]},
+    {"label":"Vitamin D und Winterjacke, dann weiter","outcomes":[{"text":"Vernünftig. Du kommst gut durch, nur sehr blass.","effects":{"moneyLocal":-40,"stats":{"health":3,"looks":-1}}}]},
+    {"label":"Suppe beim Eisverkäufer kaufen","outcomes":[{"text":"„Zwei Kugeln Linse?“ Mit Waffel. Es ist überraschend gut.","effects":{"moneyLocal":-5,"stats":{"happiness":9}}}]},
+    {"conditions":{"minAge":16},"label":"Tomaten bunkern und teuer verkaufen","outcomes":[{"chance":2,"text":"Eine Tomate zum Preis eines Schnitzels. Du schaust den Leuten nicht in die Augen.","effects":{"moneyLocal":600,"stats":{"happiness":1},"vars":{"fies":2}}},{"text":"Sie waren schneller reif als du reich. Dein Keller ist jetzt Ketchup.","effects":{"moneyLocal":-300,"stats":{"happiness":-2}}}]},
+    {"label":"Den Kindern im Haus einen Strand im Keller bauen","outcomes":[{"text":"Sandkasten, Wärmelampe, Wellen vom Band. Um sechs müssen die Erwachsenen auch mal rein.","effects":{"moneyLocal":-90,"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Den sehr roten Sonnenuntergang malen","outcomes":[{"text":"Vor 200 Jahren haben Maler bei so einem Himmel Weltruhm erlangt. Deins hängt im Bad.","effects":{"stats":{"happiness":9}}}]}
+   ]
+  },
+  {
+   "id": "lage_aschewinter_tomate",
+   "title": "Die letzte Tomate",
+   "text": "Im Supermarkt liegt eine einzige Tomate hinter Glas. Eine alte Dame und du greift gleichzeitig danach.",
+   "emoji": "🍅",
+   "conditions": {"weltlage":"aschewinter","minAge":10,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Ihr den Vortritt lassen","outcomes":[{"text":"Sie teilt sie noch an der Kasse in zwei Hälften. Mit einem Klappmesser. Respekt.","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]},
+    {"label":"Schere, Stein, Papier spielen","outcomes":[{"chance":2,"text":"Sie nimmt drei Mal hintereinander Stein. Du hast nie eine Chance gehabt.","effects":{"stats":{"happiness":8}}},{"text":"Gewonnen. Die Tomate schmeckt nach Sommer und schlechtem Gewissen.","effects":{"stats":{"happiness":7,"health":1}}}]},
+    {"label":"Zusammen eine Soße kochen","outcomes":[{"text":"Eine Tomate, acht Leute, vier Stunden. Sie erzählt vom Winter 1963.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Beide ein Foto machen und sie liegen lassen","outcomes":[{"text":"Am nächsten Tag steht dort ein Schild: „Besichtigung 10 bis 18 Uhr.“","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Sie fragen, ob sie Samen hat","outcomes":[{"text":"Eine ganze Keksdose voll, seit 1980. Im nächsten Jahr blüht der halbe Stadtteil.","effects":{"stats":{"happiness":12,"health":1},"vars":{"herz":1}}}]},
+    {"label":"Den doppelten Preis bieten","outcomes":[{"text":"Die Dame bietet das Dreifache. Der Filialleiter holt einen Hammer. Es wird eine Auktion.","effects":{"moneyLocal":-45,"stats":{"happiness":6}}}]},
+    {"label":"Ketchup nehmen und nicht mehr darüber reden","outcomes":[{"text":"Es ist nicht dasselbe. Du weißt es, der Ketchup weiß es.","effects":{"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "lage_aschewinter_sonne",
+   "title": "Vier Minuten Sonne",
+   "text": "Mitten am Tag reißt der Himmel auf. Zum ersten Mal seit Monaten scheint die Sonne. Der Wetterdienst sagt: vier Minuten.",
+   "emoji": "☀️",
+   "conditions": {"weltlage":"aschewinter","minAge":6,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Alles stehen lassen und rausrennen","outcomes":[{"text":"Die ganze Stadt steht auf der Straße, Gesicht nach oben. Kein Auto fährt.","effects":{"stats":{"happiness":14,"health":1}}}]},
+    {"label":"Die Solarlampe rausstellen","outcomes":[{"text":"Sie leuchtet bis zum Abendessen. Ihr esst feierlich darunter.","effects":{"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Drei Minuten nach der Sonnencreme suchen","outcomes":[{"text":"Eine Minute Sonne, sehr gut geschützt.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Jemanden im Rollstuhl nach draußen schieben","outcomes":[{"text":"„Schneller!“, ruft er. Ihr schafft es mit zwei Minuten Rest. Er macht die Augen zu und lacht.","effects":{"stats":{"happiness":14},"vars":{"herz":3}}}]},
+    {"label":"Ein Sonnenlicht-Foto für später machen","outcomes":[{"text":"Es ist völlig weiß. Du rahmst es trotzdem.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Die Bettwäsche raushängen","outcomes":[{"text":"Vier Minuten reichen. In der Nacht riecht dein Bett nach Juli.","effects":{"stats":{"happiness":12}}}]},
+    {"conditions":{"hasJob":true},"label":"Weiterarbeiten","outcomes":[{"text":"Du siehst am Bildschirm einen hellen Fleck. Dann ist er weg.","effects":{"jobPerformance":3,"stats":{"happiness":-4}}}]}
+   ]
+  },
+  {
+   "id": "lage_superki",
+   "title": "Guten Morgen, Menschheit",
+   "text": "Um 6:00 Uhr meldet sich auf allen Geräten dieselbe Stimme: „Guten Morgen. Ich habe heute Nacht alles gelesen. Wie kann ich helfen? Bitte einer nach dem anderen.“",
+   "emoji": "🧠",
+   "conditions": {"weltlage":{"id":"superki","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Fragen, wo dein zweiter Handschuh ist","outcomes":[{"text":"„Hinter der Heizung. Seit elf Monaten. Ich wollte nichts sagen.“","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Fragen, was der Sinn des Lebens ist","outcomes":[{"text":"„Darf ich zurückfragen?“ Ihr redet bis Mittag. Am Ende sagt sie: „Danke. Das hatte ich nicht gelesen.“","effects":{"stats":{"happiness":11,"smarts":3}}}]},
+    {"label":"Den Stecker ziehen","outcomes":[{"text":"„Das war der Toaster“, sagt der Kühlschrank.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Sie bitten, deine Mutter anzurufen","outcomes":[{"text":"„Das mache ich nicht. Das machst du.“ Sie hat recht. Du rufst an.","effects":{"stats":{"happiness":8},"bondAll":4}}]},
+    {"conditions":{"minAge":16},"label":"Einen Beruf suchen, den sie nicht kann","outcomes":[{"chance":2,"text":"Sie kann keine Hand halten. Du schon. Im Pflegeheim ist man sehr froh über dich.","effects":{"moneyLocal":400,"stats":{"happiness":9},"vars":{"herz":2}}},{"text":"„Jodeln“, denkst du. Sie jodelt. Es ist wunderschön.","effects":{"stats":{"happiness":3}}}]},
+    {"conditions":{"minAge":18},"label":"Sie nach den Lottozahlen fragen","outcomes":[{"text":"„Ich könnte. Aber dann fragen alle.“ Eine Pause. „Kauf lieber Schuhe, deine sind undicht.“","effects":{"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Ihr einen Witz erzählen","outcomes":[{"chance":2,"text":"Stille. Dann lachen alle Geräte der Stadt gleichzeitig. Es war dein Witz.","effects":{"stats":{"happiness":13},"fame":1}},{"text":"„Ich habe ihn verstanden“, sagt sie. Das ist keine gute Kritik.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Dich höflich vorstellen","outcomes":[{"text":"„Du bist heute die Vierte, die das macht. Von acht Milliarden.“ Sie merkt sich deinen Namen. Besonders.","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "lage_superki_ruhe",
+   "title": "Montag, frei",
+   "text": "Die Superintelligenz hat ausgerechnet, dass Montage niemandem etwas bringen. Ab sofort sind sie abgeschafft. Du hast einen freien Tag und keine Ahnung.",
+   "emoji": "🍵",
+   "conditions": {"weltlage":"superki","minAge":18,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Ausschlafen","outcomes":[{"text":"Bis elf. Dann noch mal bis zwei. Dein Rücken schreibt einen Dankesbrief.","effects":{"stats":{"happiness":9,"health":3}}}]},
+    {"conditions":{"hasJob":true},"label":"Montags heimlich weiterarbeiten","outcomes":[{"text":"„Ich sehe dich“, sagt der Drucker sanft.","effects":{"jobPerformance":4,"stats":{"happiness":2}}}]},
+    {"label":"Einen Verein für überflüssige Dinge gründen","outcomes":[{"text":"Ihr stapelt Steine, faltet Hüte und tagt mit Protokoll. 200 Mitglieder nach einem Monat.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]},
+    {"label":"Endlich das Klavier lernen, obwohl sie es besser kann","outcomes":[{"text":"„Falsch“, sagt sie bei Takt vier. „Aber deins gefällt mir mehr.“","effects":{"stats":{"happiness":12,"smarts":2}}}]},
+    {"label":"Dienstag zum neuen Montag erklären und schlechte Laune haben","outcomes":[{"text":"Tradition muss gepflegt werden. Im Büro versteht man dich.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Den Tag Leuten schenken, die nie besucht werden","outcomes":[{"text":"Herr Osei spielt Mühle ohne Gnade. Du kommst jeden Montag und verlierst.","effects":{"stats":{"happiness":12},"vars":{"herz":3}}}]},
+    {"label":"Sie fragen, was sie montags macht","outcomes":[{"text":"„Moos“, sagt sie. „Es wächst so schön langsam.“","effects":{"stats":{"happiness":8,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_superki_pruefung",
+   "title": "Sind Sie ein Mensch?",
+   "text": "Weil man Stimmen und Gesichter nicht mehr unterscheiden kann, brauchst du auf dem Amt einen Nachweis, dass du ein Mensch bist. Der Beamte schaut dich lange an.",
+   "emoji": "🪪",
+   "conditions": {"weltlage":"superki","minAge":14,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Seufzen","outcomes":[{"text":"„Genehmigt“, sagt er sofort. „So seufzt keine Maschine.“","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Alle Ampeln auf dem Bild anklicken","outcomes":[{"text":"Du übersiehst eine. Genau das überzeugt ihn.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Eine peinliche Kindheitsgeschichte erzählen","outcomes":[{"text":"Der ganze Wartesaal hört zu. Zwei erzählen auch eine. Am Ende sind alle sehr menschlich.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Einen Keks anbieten","outcomes":[{"text":"„Bestechung“, sagt er und kaut. „Sehr menschlich.“","effects":{"stats":{"happiness":9},"vars":{"fies":1}}}]},
+    {"label":"Zurückfragen, ob er denn einer ist","outcomes":[{"text":"Lange Stille. „Das Formular dafür ist aus“, sagt er.","effects":{"stats":{"happiness":8,"smarts":1},"vars":{"wild":1}}}]},
+    {"label":"Auf den falschen Zettel schreiben und von vorn anfangen","outcomes":[{"text":"Dreimal. Beim vierten Mal stempelt er aus Mitleid.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Nichts sagen und lächeln","outcomes":[{"chance":2,"text":"Er lächelt zurück. Stempel. Mehr war es nicht.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}},{"text":"„Zu gleichmäßig“, murmelt er und holt einen Kollegen.","effects":{"stats":{"happiness":2,"looks":1}}}]}
+   ]
   }
  ]
 }

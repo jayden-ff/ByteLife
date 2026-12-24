@@ -2,11 +2,12 @@ import type { GameState, Rng } from '../core';
 import weltlageRaw from '../content/de/weltlage.json';
 import { localize, tr } from '../i18n';
 import { endJob, jobDef } from './career';
-import { ownCareer, registerContactBonus, registerHouseholdCost, registerTravelBlock, registerYearHook, runDismissalHooks } from './hooks';
+import { ownCareer, registerContactBonus, registerHeirHook, registerHouseholdCost, registerTravelBlock, registerYearHook, runDismissalHooks } from './hooks';
 import { registerLifeCondition } from './rules';
 import type { LifeContent, LifeData } from './types';
 import { addStat, hasFlag, life, log } from './util';
 import { world } from './world';
+import { jahr, jahrPasst, type JahrBedingung } from './zeit';
 
 /*
  * Weltlage: Etwa alle zehn Jahre verändert ein großes Ereignis für ein bis drei Jahre das ganze Spiel
@@ -14,7 +15,10 @@ import { world } from './world';
  *
  * Die Wirkungen stehen als Zahlen in content/de/weltlage.json, die Ereignisse dazu in events-weltlage.json
  * (Bedingung weltlage). Das erste Ereignis einer Lage hat ein sehr hohes Gewicht und kommt deshalb gleich im ersten Jahr.
- * Echte Kriege, Politiker und Krankheiten kommen nicht vor.
+ *
+ * Bis HEUTE (zeit.ts) folgen Pandemie, KI, Ölkrise und Weltturniere der echten Geschichte (FEST, GASTGEBER). Danach entscheidet
+ * der Zufall. Jahrhundertereignisse (einmal: true, z. B. Kernfusion oder ein Signal aus dem All) sind sehr selten und kommen in
+ * einer Familie nur einmal vor.
  */
 
 export interface WeltlageDef {
@@ -46,6 +50,10 @@ export interface WeltlageDef {
   illness?: number;
   noTravel?: boolean;
   notIn?: string[];
+  /** Zufällig erst ab diesem Kalenderjahr. */
+  ab?: number;
+  /** Jahrhundertereignis: höchstens einmal, auch über Generationen. */
+  einmal?: boolean;
 }
 
 /** Liegt in life.weltlage. Reines JSON. */
@@ -65,6 +73,16 @@ export const WELTLAGEN = localize(weltlageRaw).weltlagen as unknown as WeltlageD
 const FIRST_AGE = 6;
 const QUIET_YEARS = 3;
 const START_CHANCE = 0.18;
+
+/** Weltlagen, die es wirklich gab: überall (*) oder in einzelnen Ländern. */
+const FEST: Record<number, Record<string, string>> = {
+  1973: { '*': 'energiekrise' }, 1985: { MX: 'katastrophe' }, 1999: { TR: 'katastrophe' }, 2011: { JP: 'katastrophe' }, 2020: { '*': 'pandemie' }, 2023: { TR: 'katastrophe', '*': 'ki' },
+};
+/** Wo die Fußballwelt wirklich zu Gast war oder sein wird. */
+const GASTGEBER: Record<number, string[]> = {
+  1970: ['MX'], 1974: ['DE'], 1978: ['AR'], 1982: ['ES'], 1986: ['MX'], 1990: ['IT'], 1994: ['US'], 1998: ['FR'], 2002: ['JP', 'KR'], 2006: ['DE'], 2010: ['ZA'], 2014: ['BR'], 2026: ['US', 'CA', 'MX'], 2030: ['ES'],
+};
+const feste = (year: number, country: string): string | undefined => FEST[year]?.[country] ?? FEST[year]?.['*'] ?? (GASTGEBER[year]?.includes(country) ? 'turnier' : undefined);
 
 const data = (state: GameState): WeltlageData | undefined => (state.extra.life as LifeData | undefined)?.weltlage;
 
@@ -88,16 +106,23 @@ export function startWeltlage(state: GameState, rng: Rng, id: string, age: numbe
 
 registerYearHook((state, content, rng, age) => {
   const d = data(state);
-  if (d?.id && age > d.until) {
+  const year = jahr(state, age);
+  const country = world.countryId(state);
+  const fest = age >= FIRST_AGE ? feste(year, country) : undefined;
+  if (d?.id && (age > d.until || (fest && fest !== d.id))) {
     const def = WELTLAGEN.find((w) => w.id === d.id);
     d.id = null;
     if (def) log(state, `${def.emoji} ${def.end}`, age);
   }
   const now = weltlage(state);
   if (now) return affect(state, content, rng, age, now);
+  if (fest) {
+    startWeltlage(state, rng, fest, age);
+    return affect(state, content, rng, age, weltlage(state)!);
+  }
   if (age < FIRST_AGE || (d && age - d.until <= QUIET_YEARS) || !rng.chance(START_CHANCE)) return;
-  const country = world.countryId(state);
-  const options = WELTLAGEN.filter((w) => w.id !== d?.seen.at(-1) && !w.notIn?.includes(country));
+  const options = WELTLAGEN.filter((w) => w.id !== d?.seen.at(-1) && !w.notIn?.includes(country) && (w.ab ?? 0) <= year && !(w.einmal && d?.seen.includes(w.id)));
+  if (!options.length) return;
   // Schon Erlebtes kommt seltener noch einmal.
   const idx = rng.weightedIndex(options.map((w) => w.weight * Math.pow(0.3, d?.seen.filter((x) => x === w.id).length ?? 0)));
   if (idx < 0) return;
@@ -146,3 +171,18 @@ registerLifeCondition('weltlage', (state, v) => {
   const w = weltlage(state);
   return w?.id === want.id && (want.first === undefined || (w.since === state.character.age) === want.first);
 });
+
+/** Kalender: Zahl, Liste oder { min, max, alle } (zeit.ts). */
+registerLifeCondition('jahr', (state, v) => jahrPasst(jahr(state), v as JahrBedingung));
+
+/** Das Kind lebt in derselben Zeit weiter: Die laufende Lage bleibt, Jahrhundertereignisse kommen nicht noch einmal. */
+registerHeirHook((old, next) => {
+  life(next).jahrgang = jahr(old) - next.character.age;
+  const d = data(old);
+  if (!d) return;
+  const delta = old.character.age - next.character.age;
+  life(next).weltlage = { id: d.id, since: d.since - delta, until: d.until - delta, seen: d.seen.filter((id) => id === d.id || WELTLAGEN.find((w) => w.id === id)?.einmal) };
+});
+
+/** Dieses Ereignis hat die Figur selbst erlebt (Id). */
+registerLifeCondition('erlebt', (state, v) => state.seenEvents.includes(v as string));

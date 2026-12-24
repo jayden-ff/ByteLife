@@ -237,6 +237,8 @@ export interface LifeData {
   justice?: import('./justice').JusticeData;
   /** Akte: eigene Fälle zum Anzeigen und Einklagen (src/life/law.ts). */
   law?: import('./law').LawData;
+  /** Geburtsjahr nach dem Kalender (zeit.ts). Fehlt es, gilt 2026. */
+  jahrgang?: number;
   /** Laufende und erlebte Weltlagen (weltlage.ts). */
   weltlage?: import('./weltlage').WeltlageData;
   /** Lebensziele (ziele.ts) und bereiste Länder (reisen.ts). */

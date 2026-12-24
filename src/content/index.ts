@@ -1,5 +1,5 @@
 /* Lädt alle Inhalte: lifeContent (Daten der Systeme), allEvents und catalog (Ereignisse). */
-import { ADOPTION_SCENES, CLINIC_SCENES, COUP_SCENES, createLifeCatalog, FOUNDER_SCENES, MILITARY_SCENES, MUSIC_SCENES, NACHT_SCENES, SPORT_SCENES, UNFUG_SCENES, WEDDING_SCENES, type LifeContent } from '../life';
+import { ADOPTION_SCENES, CLINIC_SCENES, COUP_SCENES, createLifeCatalog, epoche, FOUNDER_SCENES, MILITARY_SCENES, MUSIC_SCENES, NACHT_SCENES, SPORT_SCENES, UNFUG_SCENES, WEDDING_SCENES, type LifeContent } from '../life';
 import jobsRaw from './de/jobs.json';
 import namesRaw from './de/names.json';
 import fieldsRaw from './de/fields.json';
@@ -65,12 +65,26 @@ const EVENT_ORDER = ['events', 'job', 'people', 'misc', 'social', 'dynasty', 'cr
 const eventFiles = import.meta.glob<{ events: unknown[] }>(['./de/events*.json', '!./de/events-business.json'], { eager: true, import: 'default' });
 const eventRank = (file: string) => (EVENT_ORDER.indexOf(file.replace(/^.*\/(events-)?|\.json$/g, '')) + 1 || 99);
 
+/** Trägt an Ereignissen und Antworten ein, ab welchem Jahr sie möglich sind. Gelesen wird immer der deutsche Text. */
+type RawChoice = { label: string; outcomes: { text: string }[]; ab?: number };
+type RawEvent = { id: string; title?: string; text?: string; choices?: RawChoice[]; conditions?: { jahr?: unknown } };
+const mitZeit = (deutsch: RawEvent[], events: RawEvent[]): RawEvent[] =>
+  events.map((e, i) => {
+    const d = deutsch[i];
+    const ab = d.conditions?.jahr ? undefined : epoche(`${d.title ?? ''} ${d.text ?? ''}`);
+    const choices = e.choices?.map((c, j) => {
+      const abC = epoche([d.choices![j].label, ...d.choices![j].outcomes.map((o) => o.text)].join(' '));
+      return abC ? { ...c, ab: abC } : c;
+    });
+    return { ...e, ...(ab ? { ab } : {}), ...(choices ? { choices } : {}) };
+  });
+
 const baseEvents = Object.keys(eventFiles)
   .sort((a, b) => eventRank(a) - eventRank(b) || a.localeCompare(b))
-  .flatMap((file) => localize(eventFiles[file]).events) as { id: string; choices?: unknown[] }[];
+  .flatMap((file) => mitZeit(eventFiles[file].events as RawEvent[], localize(eventFiles[file]).events as RawEvent[]));
 
 /** Zusätzliche Antworten (antworten.json) hängen hinten an, damit die Reihenfolge in alten Spielständen stimmt. */
-const extra = new Map((localize(antwortenRaw).answers as { id: string; choices: unknown[] }[]).map((a) => [a.id, a.choices]));
+const extra = new Map(mitZeit(antwortenRaw.answers as unknown as RawEvent[], localize(antwortenRaw).answers as unknown as RawEvent[]).map((a) => [a.id, a.choices!]));
 for (const id of extra.keys()) if (!baseEvents.find((e) => e.id === id)?.choices) throw new Error(`antworten.json: Ereignis "${id}" fehlt oder hat keine Auswahl`);
 
 export const allEvents: unknown[] = baseEvents.map((e) => (extra.has(e.id) ? { ...e, extraFrom: e.choices!.length, choices: [...e.choices!, ...extra.get(e.id)!] } : e));

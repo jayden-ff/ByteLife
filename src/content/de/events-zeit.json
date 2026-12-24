@@ -1,0 +1,683 @@
+{
+ "events": [
+  {
+   "id": "zeit_mond",
+   "title": "Ein kleiner Schritt",
+   "text": "Juli 1969. Die ganze Straße sitzt vor einem einzigen Fernseher. Das Bild rauscht, dann setzt Neil Armstrang einen Fuß auf den Mond.",
+   "emoji": "🌕",
+   "conditions": {"jahr":1969,"minAge":4,"flagsNone":["inHaft"]},
+   "weight": 3000,
+   "once": true,
+   "choices": [
+    {"label":"Den Atem anhalten","outcomes":[{"text":"Niemand sagt etwas. Dann klatscht deine Nachbarin, und alle weinen ein bisschen.","effects":{"stats":{"happiness":12,"smarts":1}}}]},
+    {"label":"Rausgehen und den echten Mond ansehen","outcomes":[{"text":"Er sieht aus wie immer. Aber jetzt sind da zwei Leute. Du winkst.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"conditions":{"maxAge":16},"label":"Beschließen, auch Astronaut/in zu werden","outcomes":[{"chance":2,"text":"Du trägst drei Wochen lang einen Eimer als Helm. In Physik wirst du plötzlich gut.","effects":{"stats":{"happiness":9,"smarts":4}}},{"text":"Der Eimer klemmt. Die Feuerwehr ist sehr nett.","effects":{"stats":{"happiness":4,"smarts":1}}}]},
+    {"label":"Anmerken, dass das Bild wackelt","outcomes":[{"text":"Elf Leute machen gleichzeitig „Psst!“. Du holst dir noch Limonade.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Oma erklären, dass das kein Film ist","outcomes":[{"text":"„Und wer hält die Kamera?“, fragt sie. Darauf hast du keine gute Antwort.","effects":{"stats":{"happiness":7,"smarts":1}}}]},
+    {"label":"Die Mondlandung im Wohnzimmer nachspielen","outcomes":[{"chance":2,"text":"Du hüpfst in Zeitlupe über den Teppich und steckst eine Gabel in den Kuchen. Applaus.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Der Couchtisch war kein Mondgestein.","effects":{"stats":{"happiness":4,"health":-2}}}]},
+    {"label":"Die Zeitung vom nächsten Tag aufheben","outcomes":[{"text":"Du legst sie ganz unten in die Schublade. Eines Tages wird jemand danach fragen.","effects":{"stats":{"happiness":6,"smarts":2}}}]},
+    {"label":"Dich fragen, wer jetzt das Raumschiff bewacht","outcomes":[{"text":"Einer kreist allein um den Mond, während die anderen berühmt werden. Du denkst den ganzen Abend an ihn.","effects":{"stats":{"happiness":6,"smarts":2},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_tschernobyl",
+   "title": "Regen im Mai",
+   "text": "In Tschernobyl ist ein Reaktor explodiert. Die Wolke zieht über Europa. Im Radio heißt es: keine Panik, aber bitte auch keinen Salat.",
+   "emoji": "☢️",
+   "conditions": {"jahr":1986,"minAge":5,"country":["DE","AT","CH","FR","IT","PL","GB","NL"],"flagsNone":["inHaft"]},
+   "weight": 70,
+   "once": true,
+   "choices": [
+    {"label":"Drinnen bleiben, bis der Regen vorbei ist","outcomes":[{"text":"Ihr spielt vier Tage lang Karten. Draußen ist Frühling, und niemand geht hin.","effects":{"stats":{"happiness":-3,"health":1}}}]},
+    {"label":"Milchpulver und Dosen kaufen","outcomes":[{"text":"Das Regal ist halb leer. Der Pudding aus Pulver schmeckt nach Vorsicht.","effects":{"moneyLocal":-40,"stats":{"happiness":-1,"health":1}}}]},
+    {"label":"Nachlesen, was ein Becquerel ist","outcomes":[{"text":"Du verstehst es nach drei Büchern. Danach fragen dich alle Nachbarn.","effects":{"stats":{"smarts":4,"happiness":1}}}]},
+    {"conditions":{"minAge":12},"label":"Auf die Straße gehen und protestieren","outcomes":[{"text":"Zehntausende sind da. Neben dir läuft eine Großmutter mit einem Schild, das größer ist als sie.","effects":{"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"An die Menschen denken, die dort wohnen","outcomes":[{"text":"Du siehst Bilder von Bussen voller Familien. Sie sollten nur für drei Tage packen. Das vergisst du nicht.","effects":{"stats":{"happiness":-4},"vars":{"herz":2}}}]},
+    {"conditions":{"minAge":14},"label":"Für die Helfer und die Kinder spenden","outcomes":[{"text":"Jahre später kommen Kinder aus der Gegend zur Erholung in deine Stadt. Du hilfst beim Abholen.","effects":{"moneyLocal":-60,"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Den Sandkasten abdecken","outcomes":[{"text":"Jemand muss es ja machen. Drei Eltern bedanken sich, eine Katze nicht.","effects":{"stats":{"happiness":4},"vars":{"herz":1}}}]},
+    {"label":"Nach dem Wind sehen","outcomes":[{"text":"Du hängst ein Tuch ans Fenster und schreibst jeden Tag die Richtung auf. Es ändert nichts, aber es beruhigt.","effects":{"stats":{"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_halley",
+   "title": "Alle 76 Jahre",
+   "text": "Der Halleysche Komet ist wieder da. Er kommt nur alle 76 Jahre vorbei. Wer ihn zweimal sehen will, braucht Geduld.",
+   "emoji": "☄️",
+   "conditions": {"jahr":[1986,2061],"minAge":5,"flagsNone":["inHaft"]},
+   "weight": 90,
+   "once": true,
+   "choices": [
+    {"label":"Mit einer Decke aufs Feld fahren","outcomes":[{"chance":2,"text":"Ein heller Fleck mit einem Schweif. Neben dir flüstert jemand: „Bis zum nächsten Mal.“","effects":{"stats":{"happiness":11,"smarts":1}}},{"text":"Wolken. Ihr esst die Brote und tut so, als wäre es romantisch.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Ausrechnen, wie alt du beim nächsten Mal bist","outcomes":[{"text":"Du rechnest zweimal nach. Dann rufst du deine Eltern an, einfach so.","effects":{"stats":{"happiness":3,"smarts":2},"bondAll":3}}]},
+    {"label":"Dem Kometen einen Brief schreiben","outcomes":[{"text":"„Bitte beim nächsten Mal öffnen.“ Du vergräbst ihn im Garten und merkst dir die Stelle.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Ein Fernrohr leihen","outcomes":[{"chance":2,"text":"Durch die Linse sieht er aus wie Watte mit Lampe. Du kannst nicht aufhören zu schauen.","effects":{"stats":{"happiness":8,"smarts":3}}},{"text":"Du beobachtest eine Stunde lang eine Straßenlaterne. Sehr ruhiges Exemplar.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Kometen-Limonade verkaufen","outcomes":[{"text":"Mit Schweif aus Zitronenschale. Die Leute zahlen jeden Preis, wenn man „alle 76 Jahre“ dazusagt.","effects":{"moneyLocal":90,"stats":{"happiness":6}}}]},
+    {"label":"Alles verschlafen","outcomes":[{"text":"Halb so schlimm. Er kommt ja wieder.","effects":{"stats":{"happiness":1,"health":1}}}]},
+    {"label":"Dir etwas wünschen, auch wenn das nur bei Sternschnuppen gilt","outcomes":[{"text":"Ein Komet ist eine Sternschnuppe mit Ausdauer. Du bist zuversichtlich.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Jemanden mitnehmen, der ihn schon einmal gesehen hat","outcomes":[{"text":"Eine alte Frau aus dem Nachbarhaus. Sie schaut lange hoch und sagt: „Du hast dich gar nicht verändert.“","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_mauerfall",
+   "title": "Die Mauer ist offen",
+   "text": "9. November 1989. Jemand verspricht sich auf einer Pressekonferenz, und in Berlin fällt eine Mauer, die 28 Jahre stand. Im Fernsehen tanzen Menschen obendrauf.",
+   "emoji": "🧱",
+   "conditions": {"jahr":1989,"minAge":5,"flagsNone":["inHaft"]},
+   "weight": 3000,
+   "once": true,
+   "choices": [
+    {"conditions":{"country":["DE"],"minAge":16},"label":"Noch in derselben Nacht hinfahren","outcomes":[{"text":"Um drei Uhr nachts umarmt dich ein Mann im Pyjama. Ihr kennt euch nicht. Ihr heult beide.","effects":{"moneyLocal":-60,"stats":{"happiness":18},"vars":{"herz":1}}}]},
+    {"conditions":{"country":["DE"],"minAge":10},"label":"Ein Stück Mauer herausklopfen","outcomes":[{"chance":3,"text":"Es ist grau, krümelig und das Schönste, was du besitzt.","effects":{"setFlags":["mauerstueck"],"stats":{"happiness":12}}},{"text":"Es war Beton von nebenan. Du erzählst es niemandem.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Alle Verwandten anrufen","outcomes":[{"text":"Alle Leitungen sind besetzt. Um Mitternacht geht jemand ran, und ihr schweigt gemeinsam ins Telefon.","effects":{"stats":{"happiness":9},"bondAll":4}}]},
+    {"label":"Bis zum Morgen vor dem Fernseher sitzen","outcomes":[{"text":"Du siehst, wie Fremde sich in die Arme fallen. In der Schule und bei der Arbeit schlafen am nächsten Tag alle.","effects":{"stats":{"happiness":11,"smarts":1}}}]},
+    {"label":"Fragen, warum da überhaupt eine Mauer war","outcomes":[{"text":"Alle fangen gleichzeitig an zu erklären. Nach einer Stunde merkt ihr, dass es niemand richtig kann.","effects":{"stats":{"happiness":5,"smarts":3}}}]},
+    {"conditions":{"country":["DE"],"minAge":14},"label":"Kaffee kochen und an die Grenze bringen","outcomes":[{"text":"Vierzig Becher, hundert Trabis, ein Hupkonzert. Jemand schenkt dir dafür eine Gurke. Du hebst das Glas auf.","effects":{"moneyLocal":-30,"stats":{"happiness":14},"vars":{"herz":2}}}]},
+    {"label":"Die Rede von dem Mann mit dem Zettel noch einmal ansehen","outcomes":[{"text":"„Das tritt nach meiner Kenntnis … ist das sofort, unverzüglich.“ Seitdem glaubst du an die Kraft schlecht sortierter Unterlagen.","effects":{"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Leise sagen: Das hätte Opa noch sehen sollen","outcomes":[{"text":"Jemand nimmt deine Hand. Mehr braucht es nicht.","effects":{"stats":{"happiness":6},"vars":{"herz":1},"bondAll":2}}]}
+   ]
+  },
+  {
+   "id": "zeit_modem",
+   "title": "Das Geräusch",
+   "text": "Ihr habt jetzt einen Anschluss ans Internet. Es piept, kratzt und jault zwei Minuten lang. Danach darf niemand telefonieren.",
+   "emoji": "📞",
+   "conditions": {"jahr":1996,"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 80,
+   "once": true,
+   "choices": [
+    {"label":"Ein einziges Bild laden","outcomes":[{"text":"Es erscheint Zeile für Zeile. Nach zwanzig Minuten ist es ein halbes Pferd. Ein großartiges halbes Pferd.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Einem Fremden am anderen Ende der Welt schreiben","outcomes":[{"chance":2,"text":"Er heißt Teemu, züchtet Tomaten und schreibt zurück. Ihr schreibt euch jahrelang.","effects":{"stats":{"happiness":9,"smarts":1}}},{"text":"Er antwortet in Großbuchstaben. Sehr vielen.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Eine eigene Seite bauen","outcomes":[{"chance":2,"text":"Lila Schrift, blinkender Hintergrund, ein Besucherzähler. Er steht auf 14, zwölf davon bist du.","effects":{"stats":{"happiness":8,"smarts":4}}},{"text":"Du bekommst eine Baustellen-Grafik hin. Sie bleibt neun Jahre lang stehen.","effects":{"stats":{"happiness":6,"smarts":2}}}]},
+    {"conditions":{"maxAge":19},"label":"Mitten in Mamas Telefonat einwählen","outcomes":[{"text":"„LEG AUF!“ – „LEG DU AUF!“ Danach gibt es einen Plan mit Uhrzeiten.","effects":{"stats":{"happiness":4},"bondAll":-2}}]},
+    {"label":"Sagen, dass sich das nicht durchsetzt","outcomes":[{"text":"Alle nicken. Du bist sehr überzeugend, und du wirst es noch oft hören.","effects":{"stats":{"happiness":4,"smarts":-1}}}]},
+    {"label":"Die Telefonrechnung verstecken","outcomes":[{"chance":2,"text":"Sie wird gefunden. {€190}. Du mähst einen Sommer lang Rasen.","effects":{"stats":{"happiness":-4,"fitness":2},"moneyLocal":-60}},{"text":"Niemand fragt. Jahrzehnte später gestehst du es beim Kaffee, und alle lachen.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Alles ausdrucken, was du findest","outcomes":[{"text":"Drei Ordner, sauber beschriftet: „Internet 1“, „Internet 2“, „Internet 3“.","effects":{"stats":{"happiness":6,"smarts":2}}}]},
+    {"label":"Das Geräusch nachmachen, bis es alle hassen","outcomes":[{"text":"Du kannst es perfekt. Einmal nimmt aus Versehen ein Faxgerät ab.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_finsternis",
+   "title": "Mittags wird es dunkel",
+   "text": "Totale Sonnenfinsternis. Die Vögel hören auf zu singen, die Straßenlampen gehen an, und überall stehen Leute mit Pappbrillen.",
+   "emoji": "🌑",
+   "conditions": {"jahr":[1999,2081],"minAge":4,"country":["DE","AT","FR"],"flagsNone":["inHaft"]},
+   "weight": 160,
+   "once": true,
+   "choices": [
+    {"label":"Eine Pappbrille aufsetzen und hochsehen","outcomes":[{"chance":3,"text":"Zwei Minuten lang ist da ein schwarzes Loch mit Strahlenkranz. Ein Mann neben dir bedankt sich beim Himmel.","effects":{"stats":{"happiness":13}}},{"text":"Eine Wolke. Eine einzige. Genau da.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Lieber die Menschen beobachten","outcomes":[{"text":"Alle Münder sind offen, der ganze Parkplatz ist still. Das ist das Beste daran.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Ohne Brille hinschauen, nur kurz","outcomes":[{"text":"Kurz war zu lang. Du siehst drei Tage lang einen grünen Punkt.","effects":{"stats":{"happiness":2,"health":-5}}}]},
+    {"label":"Einen Karton mit Loch basteln","outcomes":[{"chance":2,"text":"Die Sonne ist jetzt eine winzige Sichel auf Pappe. Die Kinder stehen Schlange.","effects":{"stats":{"happiness":9,"smarts":3}}},{"text":"Du hast einen Karton mit Loch.","effects":{"stats":{"happiness":4}}}]},
+    {"conditions":{"minAge":10},"label":"Brillen für das Doppelte weiterverkaufen","outcomes":[{"chance":2,"text":"Um zwölf bist du ausverkauft. Um halb eins will sie dir jemand zurückgeben.","effects":{"moneyLocal":140,"stats":{"happiness":5}}},{"text":"Du bleibst auf dreihundert Pappbrillen sitzen. Nächster Termin: in ein paar Jahrzehnten.","effects":{"moneyLocal":-120,"stats":{"happiness":2}}}]},
+    {"label":"Die Hühner ins Bett bringen","outcomes":[{"text":"Sie gehen von allein. Nach zwei Minuten stehen sie auf und sind den ganzen Tag beleidigt.","effects":{"stats":{"happiness":9}}}]},
+    {"conditions":{"hasPartner":true},"label":"Jemanden küssen, solange es dunkel ist","outcomes":[{"text":"Zwei Minuten Nacht am Mittag. Ihr habt sie gut genutzt.","effects":{"bondAll":{"role":"partner","delta":6},"stats":{"happiness":13}}}]},
+    {"conditions":{"hasJob":true},"label":"Weiterarbeiten, es ist ja gleich wieder hell","outcomes":[{"text":"Dein Chef findet das vorbildlich. Du findest es zwanzig Jahre später schade.","effects":{"jobPerformance":4,"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_millennium",
+   "title": "Der Computer denkt, es ist 1900",
+   "text": "Silvester. Um Mitternacht beginnt das Jahr 2000. Fachleute warnen, dass alle Computer abstürzen, dazu Flugzeuge, Aufzüge und der Toaster.",
+   "emoji": "🎆",
+   "conditions": {"jahr":2000,"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 150,
+   "once": true,
+   "choices": [
+    {"label":"Um Mitternacht das Licht aus- und anmachen","outcomes":[{"text":"Drei Sekunden Panik, dann ein Kissen im Gesicht. Der beste Scherz des Jahrtausends, und es ist erst eine Minute alt.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Die Badewanne mit Wasser füllen","outcomes":[{"text":"Um 0:10 Uhr läuft alles. Du nimmst ein sehr langes, sehr sicheres Bad.","effects":{"stats":{"happiness":6,"health":1}}}]},
+    {"conditions":{"minAge":14},"label":"Nudeln für zwei Jahre kaufen","outcomes":[{"text":"Es gibt keinen Weltuntergang. Es gibt Nudeln.","effects":{"moneyLocal":-110,"stats":{"happiness":2}}}]},
+    {"label":"Einfach tanzen","outcomes":[{"text":"Jemand singt, jemand weint, jemand sucht seinen zweiten Schuh. Willkommen in der Zukunft.","effects":{"stats":{"happiness":12,"fitness":1}}}]},
+    {"label":"Nach der Uhr am Videorekorder sehen","outcomes":[{"text":"Sie blinkt auf 00:00. Das tut sie allerdings seit 1994.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Vorsätze für tausend Jahre aufschreiben","outcomes":[{"text":". Weniger Kaffee. 2. Weltfrieden. Punkt eins scheitert am Morgen.","effects":{"stats":{"happiness":7,"smarts":1}}}]},
+    {"conditions":{"hasJob":true},"label":"In der Nacht Computer überwachen, gegen Zuschlag","outcomes":[{"text":"Um Mitternacht passiert nichts. Es ist das bestbezahlte Nichts deines Lebens.","effects":{"moneyLocal":900,"stats":{"happiness":2},"jobPerformance":4}}]},
+    {"label":"Erklären, dass das Jahrtausend erst 2001 beginnt","outcomes":[{"text":"Du hast recht. Du stehst sehr allein auf dem Balkon.","effects":{"stats":{"smarts":2,"happiness":-1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_elfter",
+   "title": "Der 11. September",
+   "text": "11. September 2001. In New York fliegen zwei Flugzeuge in die Türme des World Trade Centers. Fast dreitausend Menschen sterben an diesem Tag. Alle, die du kennst, werden sich immer erinnern, wo sie gerade waren.",
+   "emoji": "🕯️",
+   "conditions": {"jahr":2001,"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 3000,
+   "once": true,
+   "choices": [
+    {"label":"Alle anrufen, die dir wichtig sind","outcomes":[{"text":"Du hast gar nichts zu sagen. Du willst nur die Stimmen hören.","effects":{"stats":{"happiness":-4},"bondAll":5}}]},
+    {"label":"Schweigend vor dem Fernseher sitzen","outcomes":[{"text":"Es wird Abend, und niemand hat das Licht angemacht.","effects":{"stats":{"happiness":-8}}}]},
+    {"label":"Eine Kerze ins Fenster stellen","outcomes":[{"text":"Am nächsten Abend brennt in fast jedem Fenster der Straße eine.","effects":{"stats":{"happiness":-3},"vars":{"herz":1}}}]},
+    {"conditions":{"minAge":18},"label":"Blut spenden","outcomes":[{"text":"Die Schlange reicht um den Block. Keiner redet, keiner geht.","effects":{"stats":{"happiness":-2,"health":-1},"vars":{"herz":2}}}]},
+    {"conditions":{"minAge":14},"label":"Einem Kind erklären, was passiert ist","outcomes":[{"text":"Du findest keine guten Worte. Ihr malt zusammen die Feuerwehrleute, die hineingegangen sind.","effects":{"stats":{"happiness":-3,"smarts":1},"vars":{"herz":2}}}]},
+    {"label":"Zur Schweigeminute gehen","outcomes":[{"text":"Tausende Menschen, ein Platz, kein Geräusch. Eine Fremde hält deine Hand.","effects":{"stats":{"happiness":-2},"vars":{"herz":1}}}]},
+    {"conditions":{"minAge":12},"label":"Den Nachbarn beistehen, die plötzlich angestarrt werden","outcomes":[{"text":"Familie Haddad wohnt seit zwanzig Jahren hier. Du klingelst und bringst Kuchen. Ihr sitzt lange zusammen.","effects":{"stats":{"happiness":2},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Den Fernseher ausmachen und jemanden umarmen","outcomes":[{"text":"Die Bilder laufen in Schleife. Die Umarmung auch.","effects":{"stats":{"happiness":-2},"bondAll":3}}]},
+    {"conditions":{"maxAge":15},"label":"Eltern oder Lehrer fragen, was das bedeutet","outcomes":[{"text":"Sie sagen: „Wir wissen es auch nicht.“ Das hast du noch nie von ihnen gehört.","effects":{"stats":{"happiness":-5,"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_euro",
+   "title": "Neues Geld",
+   "text": "Seit Mitternacht gibt es den Euro in bar. Vor dem Geldautomaten steht eine Schlange, als gäbe es Geld umsonst.",
+   "emoji": "💶",
+   "conditions": {"jahr":2002,"minAge":6,"country":["DE","AT","FR","IT","ES","NL"],"flagsNone":["inHaft"]},
+   "weight": 140,
+   "once": true,
+   "choices": [
+    {"label":"Sofort das Starterpaket mit Münzen kaufen","outcomes":[{"text":"Zwanzig glänzende Münzen. Du gibst sie nie aus. Fast nie. Der Kaugummi musste sein.","effects":{"moneyLocal":-10,"stats":{"happiness":7}}}]},
+    {"label":"Bei jedem Preis im Kopf umrechnen","outcomes":[{"text":"Das hörst du nie wieder auf. Noch in vierzig Jahren sagst du beim Eis: „Das waren mal …“","effects":{"stats":{"smarts":3,"happiness":1}}}]},
+    {"label":"Einen alten Schein als Erinnerung behalten","outcomes":[{"text":"Er liegt im Lexikon bei „G“. Manchmal schaust du nach, ob es ihm gut geht.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Das ganze Haus nach altem Kleingeld absuchen","outcomes":[{"chance":2,"text":"Sofaritze, Mantel, Sparschwein: {€130}. Das Sofa war reicher als du.","effects":{"moneyLocal":130,"stats":{"happiness":7}}},{"text":"Drei Knöpfe, ein Bonbon und eine Münze aus Ungarn.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Überall laut „Teuro!“ sagen","outcomes":[{"text":"Beim Bäcker bekommst du Applaus. Das Brötchen kostet trotzdem so viel.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Die Rückseiten aller Länder sammeln","outcomes":[{"text":"Dir fehlt eine einzige Münze. Du drehst jahrelang jedes Wechselgeld um.","effects":{"stats":{"happiness":7,"smarts":1}}}]},
+    {"label":"Auf dem Flohmarkt mit beiden Währungen handeln","outcomes":[{"chance":2,"text":"Niemand blickt durch. Du schon.","effects":{"moneyLocal":160,"stats":{"smarts":2,"happiness":4}}},{"text":"Du auch nicht.","effects":{"moneyLocal":-70,"stats":{"happiness":1}}}]},
+    {"label":"Der Kassiererin Schokolade schenken","outcomes":[{"text":"Sie rechnet seit sechs Uhr früh in zwei Währungen. Sie sieht dich an, als wärst du Weihnachten.","effects":{"moneyLocal":-3,"stats":{"happiness":9},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_tsunami",
+   "title": "Die Welle",
+   "text": "26. Dezember 2004. Ein Seebeben vor Sumatra löst eine Welle aus, die Küsten in vierzehn Ländern trifft. Mehr als 220.000 Menschen sterben. Neben dem Weihnachtsbaum laufen die Bilder.",
+   "emoji": "🌊",
+   "conditions": {"jahr":2004,"minAge":9,"flagsNone":["inHaft"]},
+   "weight": 80,
+   "once": true,
+   "choices": [
+    {"label":"Dein Weihnachtsgeld spenden","outcomes":[{"text":"So viel wie in diesem Winter haben die Menschen selten gegeben.","effects":{"moneyLocal":-120,"stats":{"happiness":4},"vars":{"herz":2}}}]},
+    {"label":"Eine Sammlung in der Straße organisieren","outcomes":[{"text":"Nach einem Nachmittag ist die Keksdose voll. Ein Junge hat sein ganzes Sparschwein gebracht.","effects":{"stats":{"happiness":6},"vars":{"herz":2}}}]},
+    {"label":"Nach Freunden suchen, die dort Urlaub machen","outcomes":[{"text":"Zwei Tage lang geht niemand ans Telefon. Dann eine kurze Nachricht: „Wir leben.“","effects":{"stats":{"happiness":2},"bondAll":3}}]},
+    {"conditions":{"minAge":20},"label":"Mit einem Hilfswerk beim Wiederaufbau helfen","outcomes":[{"text":"Du baust sechs Wochen lang an einer Schule mit. Zur Eröffnung singen die Kinder, und du verstehst kein Wort und alles.","effects":{"moneyLocal":-900,"stats":{"happiness":9,"fitness":2},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Lernen, woran man eine Welle erkennt","outcomes":[{"text":"Zieht sich das Meer zurück, lauf bergauf. Du sagst es seitdem jedem, der ans Meer fährt.","effects":{"stats":{"smarts":3}}}]},
+    {"label":"Am Abend still sein und eine Kerze anzünden","outcomes":[{"text":"Der Baum leuchtet weiter. Niemand möchte Plätzchen.","effects":{"stats":{"happiness":-4},"vars":{"herz":1}}}]},
+    {"label":"Den Fernseher ausschalten","outcomes":[{"text":"Es wird still, aber nicht leichter.","effects":{"stats":{"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "zeit_merkur",
+   "title": "Eine Frau im Kanzleramt",
+   "text": "Zum ersten Mal wird eine Frau Kanzlerin: Angela Merkur, Physikerin, mit einer Handhaltung, die bald jeder nachmacht.",
+   "emoji": "🔷",
+   "conditions": {"jahr":2005,"minAge":8,"country":["DE"],"flagsNone":["inHaft"]},
+   "weight": 80,
+   "once": true,
+   "choices": [
+    {"label":"Die Handhaltung vor dem Spiegel üben","outcomes":[{"text":"Du wirkst sofort ruhiger. Die Raute kommt in jede deiner Diskussionen mit.","effects":{"stats":{"happiness":7,"smarts":1}}}]},
+    {"label":"Wetten, dass sie nicht lange bleibt","outcomes":[{"text":"Sechzehn Jahre später schuldest du jemandem noch immer ein Essen.","effects":{"moneyLocal":-40,"stats":{"happiness":3}}}]},
+    {"label":"Deiner Nichte sagen: Das kannst du auch","outcomes":[{"text":"„Kanzlerin? Ich werde Baggerfahrerin.“ Auch gut. Sogar sehr gut.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Ihr einen Brief schreiben","outcomes":[{"chance":2,"text":"Ein Büro antwortet freundlich auf zwei Seiten. Unten steht handschriftlich: „Danke für das Kartoffelsuppenrezept.“","effects":{"stats":{"happiness":9}}},{"text":"Du bekommst eine Broschüre über den Bundestag.","effects":{"stats":{"happiness":2,"smarts":2}}}]},
+    {"label":"Den Abend mit Politik verbringen","outcomes":[{"text":"Du verstehst jetzt Koalitionen. Beim Familienessen bist du gefürchtet.","effects":{"stats":{"smarts":4,"happiness":1}}}]},
+    {"label":"Den Stammtisch fragen, was er davon hält","outcomes":[{"text":"Alle haben eine Meinung. Um Mitternacht hat jeder die Meinung von jemand anderem.","effects":{"moneyLocal":-20,"stats":{"happiness":6}}}]},
+    {"label":"Blazer in elf Farben sortieren","outcomes":[{"text":"Dein Kleiderschrank sieht aus wie eine Regierungserklärung.","effects":{"moneyLocal":-90,"stats":{"happiness":6,"looks":1},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_telefon",
+   "title": "Ein Telefon ohne Tasten",
+   "text": "Steve Jots von der Obstfirma steht im schwarzen Pullover auf einer Bühne und zieht ein Telefon ohne Tasten aus der Tasche. Der Saal jubelt, als hätte er Feuer erfunden.",
+   "emoji": "📱",
+   "conditions": {"jahr":2007,"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 90,
+   "once": true,
+   "choices": [
+    {"conditions":{"minAge":14},"label":"Vor dem Laden übernachten","outcomes":[{"chance":2,"text":"Nach zwei Nächten hältst du es in der Hand. Dein Vordermann im Schlafsack ist heute noch ein guter Freund.","effects":{"moneyLocal":-500,"stats":{"happiness":12}}},{"text":"Direkt vor dir ist es ausverkauft. Du kaufst eine Hülle, aus Prinzip.","effects":{"moneyLocal":-20,"stats":{"happiness":-2}}}]},
+    {"label":"Bei deinem Klapphandy bleiben","outcomes":[{"text":"Der Akku hält neun Tage. Beim Auflegen macht es „klapp“. Das kann kein anderes.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Sagen: Ohne Tasten, das kauft doch keiner","outcomes":[{"text":"Der Satz steht jetzt in der Familienchronik. Mit Datum.","effects":{"stats":{"happiness":3,"smarts":-1}}}]},
+    {"conditions":{"minAge":18},"label":"Aktien der Obstfirma kaufen","outcomes":[{"chance":2,"text":"Du verkaufst nach einem Jahr mit Gewinn und redest danach nie wieder über „was wäre, wenn“. Fast nie.","effects":{"moneyLocal":1100,"stats":{"happiness":6}}},{"text":"Die Finanzkrise kommt vor dem Gewinn.","effects":{"moneyLocal":-400,"stats":{"happiness":-3}}}]},
+    {"label":"Den schwarzen Pullover kaufen und alles langsam ankündigen","outcomes":[{"text":"„Und dann … ist da noch eine Sache.“ Es ist die Fernbedienung. Alle klatschen trotzdem.","effects":{"moneyLocal":-40,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"conditions":{"stats":{"smarts":{"min":60}},"minAge":13},"label":"Eine kleine Idee dafür programmieren","outcomes":[{"chance":2,"text":"Ein virtuelles Bierglas, das man austrinken kann. Vierzigtausend Leute zahlen dafür.","effects":{"moneyLocal":2400,"stats":{"happiness":11,"smarts":2}}},{"text":"Ein Kompass, der immer auf dich zeigt. Drei Käufer, sehr zufrieden.","effects":{"moneyLocal":10,"stats":{"happiness":5,"smarts":2}}}]},
+    {"label":"Warten, bis der Preis fällt","outcomes":[{"text":"Du wartest sehr geduldig. Bis heute, wenn man es genau nimmt.","effects":{"stats":{"smarts":1,"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_krise",
+   "title": "Die Bank ist weg",
+   "text": "Eine riesige Bank in New York geht über Nacht pleite. Leute tragen Kartons aus Glastürmen. Im Radio sagt jemand „systemrelevant“, und alle nicken.",
+   "emoji": "📉",
+   "conditions": {"jahr":2008,"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 120,
+   "once": true,
+   "choices": [
+    {"conditions":{"minAge":18},"label":"Alles Geld abheben und unter die Matratze legen","outcomes":[{"text":"Du schläfst schlecht und zwölf Zentimeter höher. Nach drei Wochen bringst du es zurück.","effects":{"stats":{"happiness":-3}}}]},
+    {"conditions":{"minAge":18},"label":"Ruhig bleiben und nichts verkaufen","outcomes":[{"text":"Es tut zwei Jahre lang weh. Danach nennt man dich weise.","effects":{"stats":{"smarts":3,"happiness":-1}}}]},
+    {"conditions":{"minAge":18},"label":"Jetzt erst recht günstig kaufen","outcomes":[{"chance":2,"text":"Am Tiefpunkt gekauft. Du behauptest für immer, das sei Absicht gewesen.","effects":{"moneyLocal":1900,"stats":{"happiness":7}}},{"text":"Es war noch gar nicht der Tiefpunkt.","effects":{"moneyLocal":-900,"stats":{"happiness":-5}}}]},
+    {"conditions":{"hasJob":true},"label":"Bei der Arbeit Überstunden machen, damit du bleibst","outcomes":[{"text":"Drei Leute müssen gehen, du nicht. Froh macht dich das nicht.","effects":{"jobPerformance":9,"stats":{"happiness":-4}}}]},
+    {"conditions":{"hasJob":true},"label":"Einem Kollegen helfen, der seinen Job verloren hat","outcomes":[{"text":"Ihr schreibt vierzig Bewerbungen am Küchentisch. Die einundvierzigste klappt.","effects":{"stats":{"happiness":7},"vars":{"herz":2}}}]},
+    {"label":"Endlich lernen, was ein Derivat ist","outcomes":[{"text":"Nach zwei Büchern weißt du: Die Banker wussten es auch nicht.","effects":{"stats":{"smarts":5,"happiness":1}}}]},
+    {"label":"Kartoffeln auf dem Balkon anbauen","outcomes":[{"text":"Elf Kartoffeln. Dein Notvorrat reicht für einen Abend, aber was für einen.","effects":{"stats":{"happiness":7,"fitness":1}}}]},
+    {"label":"Fragen, wer eigentlich dich rettet","outcomes":[{"text":"Stille in der Leitung. Die Bank schickt dir einen Kugelschreiber.","effects":{"stats":{"happiness":2},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_obamba",
+   "title": "Yes, vielleicht",
+   "text": "Barry Obamba wird als erster Schwarzer Präsident der USA vereidigt. Fast zwei Millionen Menschen stehen in der Kälte und halten sich an den Händen.",
+   "emoji": "🗽",
+   "conditions": {"jahr":2009,"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 100,
+   "once": true,
+   "choices": [
+    {"label":"Die ganze Rede ansehen","outcomes":[{"text":"Er macht Pausen, in denen man Tee kochen könnte. Du kochst keinen. Du hörst zu.","effects":{"stats":{"happiness":9,"smarts":2}}}]},
+    {"label":"Selbst einen Redestil mit Pausen einführen","outcomes":[{"chance":2,"text":"„Ich möchte … die Butter.“ Alle am Tisch sind ergriffen.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"„Ich möchte …“ Jemand gibt dir das Salz.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Mit Oma darüber reden, was früher undenkbar war","outcomes":[{"text":"Sie zählt an den Fingern ab. Sie braucht beide Hände und deine.","effects":{"stats":{"happiness":6,"smarts":2},"bondAll":2}}]},
+    {"conditions":{"minAge":12},"label":"Dich irgendwo ehrenamtlich melden","outcomes":[{"text":"Es ist nur die Hausaufgabenhilfe im Stadtteil. Es ist ein Anfang.","effects":{"stats":{"happiness":7},"vars":{"herz":2}}}]},
+    {"label":"Das Plakat in vier Farben nachmalen, mit deinem Kater","outcomes":[{"text":"„HOFFNUNG“ steht unter Kater Bruno. Drei Freunde wollen auch eins.","effects":{"moneyLocal":60,"stats":{"happiness":9}}}]},
+    {"label":"Skeptisch bleiben","outcomes":[{"text":"„Abwarten“, sagst du. Du klingst wie dein Vater. Das trifft dich härter als alles andere.","effects":{"stats":{"smarts":2}}}]},
+    {"label":"Ihm eine Postkarte ins Weiße Haus schicken","outcomes":[{"chance":2,"text":"Vier Monate später kommt eine Karte mit gedruckter Unterschrift. Du rahmst sie trotzdem.","effects":{"stats":{"happiness":8}}},{"text":"Nichts kommt. Er hat vermutlich viel zu tun.","effects":{"stats":{"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_asche",
+   "title": "Kein Flugzeug am Himmel",
+   "text": "Auf Island ist ein Vulkan ausgebrochen, den niemand aussprechen kann. Wegen der Asche bleiben tagelang alle Flugzeuge am Boden.",
+   "emoji": "🌋",
+   "conditions": {"jahr":2010,"minAge":6,"country":["DE","AT","CH","GB","FR","IT","ES","NL","PL"],"flagsNone":["inHaft"]},
+   "weight": 90,
+   "once": true,
+   "choices": [
+    {"label":"Den Namen des Vulkans auswendig lernen","outcomes":[{"chance":2,"text":"Eyjafjallajökull. Du sagst es auf jeder Feier. Es hat noch nie jemanden beeindruckt, aber dich jedes Mal.","effects":{"stats":{"happiness":7,"smarts":2}}},{"text":"Eija… Ejaf… „Der Dings“. Du bist nicht allein.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"In den Himmel schauen, ganz ohne Streifen","outcomes":[{"text":"So blau war er zuletzt, als Oma ein Kind war.","effects":{"stats":{"happiness":9}}}]},
+    {"conditions":{"minAge":18},"label":"Mit fünf Fremden ein Auto quer durch Europa mieten","outcomes":[{"chance":19,"text":"Stunden, drei Sprachen, ein Dudelsack. Ihr trefft euch seitdem jedes Jahr.","effects":{"moneyLocal":-210,"stats":{"happiness":13},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":18},"label":"Gestrandete Reisende aufnehmen","outcomes":[{"text":"Ein Ehepaar aus Osaka schläft vier Nächte auf deinem Sofa. Sie kochen, du weinst, so gut ist es.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Den Urlaub im Garten verbringen","outcomes":[{"text":"Liegestuhl, Schirmchen, Bordansage vom Nachbarn. Der beste Flug seit Jahren.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Asche in Gläsern verkaufen","outcomes":[{"chance":2,"text":"Es ist vom Grill. „Vulkanische Stimmung“ steht drauf, das ist nicht gelogen.","effects":{"moneyLocal":110,"stats":{"happiness":6},"vars":{"fies":1}}},{"text":"Jemand riecht daran und verlangt sein Geld und eine Bratwurst.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Froh sein, dass du sowieso Flugangst hast","outcomes":[{"text":"Zum ersten Mal bist du nicht der Grund, warum niemand fliegt.","effects":{"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "zeit_fukushima",
+   "title": "März 2011",
+   "text": "Vor Japan bebt der Meeresboden, eine Flutwelle trifft die Küste, und im Atomkraftwerk Fukushima fällt die Kühlung aus. Rund 20.000 Menschen verlieren ihr Leben.",
+   "emoji": "🌸",
+   "conditions": {"jahr":2011,"minAge":9,"flagsNone":["inHaft"]},
+   "weight": 70,
+   "once": true,
+   "choices": [
+    {"label":"Tausend Kraniche falten","outcomes":[{"text":"Du schaffst 214. Eine Schulklasse macht den Rest. Der Karton kommt an.","effects":{"stats":{"happiness":5},"vars":{"herz":2}}}]},
+    {"label":"Spenden, was gerade geht","outcomes":[{"text":"Es ist nicht viel. Es ist auch nicht nichts.","effects":{"moneyLocal":-70,"stats":{"happiness":3},"vars":{"herz":1}}}]},
+    {"conditions":{"minAge":18},"label":"Über Energie nachdenken und den Anbieter wechseln","outcomes":[{"text":"Vierzig Minuten Formulare. Der Strom sieht genauso aus, fühlt sich aber anders an.","effects":{"moneyLocal":-40,"stats":{"smarts":2,"happiness":2}}}]},
+    {"label":"Auf eine Mahnwache gehen","outcomes":[{"text":"Es regnet leicht. Alle bleiben.","effects":{"stats":{"happiness":1},"vars":{"herz":1}}}]},
+    {"label":"Über die Arbeiter lesen, die dageblieben sind","outcomes":[{"text":"Fünfzig Menschen, die nicht nach Hause gegangen sind. Du liest ihre Geschichte zweimal.","effects":{"stats":{"smarts":2},"vars":{"herz":1}}}]},
+    {"label":"Eine Notfalltasche packen","outcomes":[{"text":"Taschenlampe, Wasser, Radio, Schokolade. Die Schokolade überlebt den Abend nicht.","effects":{"moneyLocal":-50,"stats":{"happiness":2,"smarts":1}}}]},
+    {"label":"Einer japanischen Freundin schreiben","outcomes":[{"text":"„Die Kirschbäume blühen trotzdem“, antwortet sie. Du druckst den Satz aus.","effects":{"stats":{"happiness":5},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_maya",
+   "title": "Der Kalender ist zu Ende",
+   "text": "21. Dezember 2012. Der Kalender der Maya endet heute. Einige halten das für den Weltuntergang, andere für einen Freitag.",
+   "emoji": "🗿",
+   "conditions": {"jahr":2012,"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 90,
+   "once": true,
+   "choices": [
+    {"conditions":{"minAge":15},"label":"Eine Weltuntergangsparty geben","outcomes":[{"chance":2,"text":"Um Mitternacht zählt ihr herunter. Es passiert: nichts. Der Jubel ist riesig.","effects":{"moneyLocal":-90,"stats":{"happiness":13}}},{"text":"Um Mitternacht fällt der Strom aus. Vier Leute gestehen Dinge. Dann geht er wieder.","effects":{"moneyLocal":-90,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Alles sagen, was du immer sagen wolltest","outcomes":[{"chance":2,"text":"Du sagst drei Menschen, dass du sie liebst. Am Morgen ist es immer noch wahr.","effects":{"stats":{"happiness":9},"bondAll":5,"vars":{"herz":1}}},{"text":"Du sagst deinem Nachbarn, was du von seinem Laubbläser hältst. Am Morgen ist er immer noch dein Nachbar.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Einen neuen Kalender kaufen","outcomes":[{"text":"Mit Katzenbildern. Die Maya hätten zugestimmt.","effects":{"moneyLocal":-12,"stats":{"happiness":7}}}]},
+    {"label":"Die Weihnachtsgeschenke sparen","outcomes":[{"text":"Drei Tage später ist sehr wohl Weihnachten.","effects":{"moneyLocal":120,"bondAll":-3,"stats":{"happiness":-1}}}]},
+    {"label":"Einen Archäologen fragen","outcomes":[{"text":"„Meiner im Büro endet auch am 31. Dezember.“ Er wirkt müde.","effects":{"stats":{"smarts":3,"happiness":4}}}]},
+    {"label":"Auf einen Berg steigen, von dem es heißt, er sei sicher","outcomes":[{"text":"Oben sind schon 300 Leute und ein Würstchenstand. Schöner Ausblick.","effects":{"stats":{"fitness":3,"happiness":8}}}]},
+    {"conditions":{"hasJob":true},"label":"Bis zum letzten Moment arbeiten","outcomes":[{"text":"Wenn die Welt untergeht, dann mit sortierter Ablage.","effects":{"jobPerformance":6,"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_siebenzueins",
+   "title": "Sieben zu eins",
+   "text": "Halbfinale 2014, Deutschland gegen Brasilien, mitten in Brasilien. Nach 29 Minuten steht es fünf zu null. Der Kommentator weiß nicht mehr, was er sagen soll.",
+   "emoji": "⚽",
+   "conditions": {"jahr":2014,"minAge":6,"country":["DE","BR"],"flagsNone":["inHaft"]},
+   "weight": 200,
+   "once": true,
+   "choices": [
+    {"label":"Kurz Getränke holen","outcomes":[{"text":"Du verpasst drei Tore. Du holst nie wieder Getränke.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Aus dem Fenster schreien","outcomes":[{"text":"Aus vierzig Fenstern schreit es zurück.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Fragen, ob das die Wiederholung ist","outcomes":[{"text":"Es war nicht die Wiederholung. Es war das nächste Tor.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Die andere Mannschaft trösten, durch den Bildschirm","outcomes":[{"text":"Ein alter Mann mit Pokal im Arm weint auf der Tribüne. Du weinst mit. Fußball ist grausam und schön.","effects":{"stats":{"happiness":5},"vars":{"herz":2}}}]},
+    {"label":"Sagen, du hättest es genau so getippt","outcomes":[{"chance":2,"text":"Niemand glaubt dir. Der Zettel in der Tippgemeinschaft sagt: zwei zu eins.","effects":{"stats":{"happiness":5}}},{"text":"Der Zettel beweist es. Du gewinnst den ganzen Topf und das Misstrauen aller Kollegen.","effects":{"moneyLocal":260,"stats":{"happiness":12}}}]},
+    {"label":"Den Fernseher neu starten","outcomes":[{"text":"Danach steht es sechs zu null. Du lässt die Finger davon.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Aus Höflichkeit aufhören zu jubeln","outcomes":[{"text":"Ab dem fünften Tor klatscht ihr nur noch leise. Es fühlt sich an wie im Theater.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_ankunft",
+   "title": "Gleis 26",
+   "text": "Spätsommer 2015. Züge voller Menschen kommen an, die vor Krieg geflohen sind. Am Bahnsteig stehen Leute mit Wasser, Decken und Teddys. Andere machen sich Sorgen, wie das gehen soll.",
+   "emoji": "🚉",
+   "conditions": {"jahr":2015,"minAge":12,"country":["DE","AT"],"flagsNone":["inHaft"]},
+   "weight": 100,
+   "once": true,
+   "choices": [
+    {"label":"Mit zwei Tüten Obst zum Bahnhof fahren","outcomes":[{"text":"Ein kleines Mädchen gibt dir dafür eine Zeichnung: ein Haus, eine Sonne, ein Zug.","effects":{"moneyLocal":-30,"stats":{"happiness":9},"vars":{"herz":2}}}]},
+    {"conditions":{"minAge":16},"label":"Abends Deutsch unterrichten","outcomes":[{"text":"„Warum ist das Mädchen sächlich?“ Du weißt es nicht. Ihr lacht trotzdem jeden Dienstag.","effects":{"stats":{"happiness":8,"smarts":2},"vars":{"herz":2}}}]},
+    {"conditions":{"minAge":16},"label":"Jemandem bei den Formularen helfen","outcomes":[{"text":"Formular 7b braucht Formular 7a, das es nicht gibt. Ihr schafft es im vierten Anlauf.","effects":{"stats":{"happiness":5,"smarts":2},"vars":{"herz":2}}}]},
+    {"label":"Zur Bürgerversammlung gehen und zuhören","outcomes":[{"text":"Es wird laut, dann leiser. Am Ende stellt jemand eine Liste auf: Wer kann was?","effects":{"stats":{"smarts":2,"happiness":2}}}]},
+    {"label":"Im Verein ein Probetraining anbieten","outcomes":[{"text":"Yusuf schießt vier Tore. Der Trainer fragt nur noch: „Kann er samstags?“","effects":{"stats":{"happiness":9,"fitness":1},"vars":{"herz":1}}}]},
+    {"label":"Zusammen kochen","outcomes":[{"text":"Zwölf Gerichte, sechs Länder, eine viel zu kleine Küche. Das Rezept für den Reis bekommst du nie heraus.","effects":{"moneyLocal":-25,"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Dich heraushalten","outcomes":[{"text":"Du beobachtest alles aus der Ferne. Es lässt dich nicht ganz los.","effects":{"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_monster",
+   "title": "Ein Monster im Vorgarten",
+   "text": "Die halbe Welt läuft mit dem Handy vor der Nase durch die Parks und fängt unsichtbare Taschenmonster. In deinem Vorgarten sitzt anscheinend ein seltenes.",
+   "emoji": "👾",
+   "conditions": {"jahr":2016,"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 100,
+   "once": true,
+   "choices": [
+    {"label":"Mitmachen und 14 Kilometer laufen","outcomes":[{"text":"So fit warst du seit Jahren nicht. Dein Arzt möchte dem Monster danken.","effects":{"stats":{"fitness":5,"happiness":9,"health":1}}}]},
+    {"label":"Limonade im Vorgarten verkaufen","outcomes":[{"chance":2,"text":"Nach drei Tagen kennst du 200 Leute und ihre Punktestände.","effects":{"moneyLocal":180,"stats":{"happiness":8}}},{"text":"Der Rasen ist jetzt ein Platz.","effects":{"moneyLocal":60,"stats":{"happiness":1}}}]},
+    {"label":"Den Rasensprenger einschalten","outcomes":[{"text":"Elf nasse Trainer. Zwei bedanken sich, es sind 34 Grad.","effects":{"stats":{"happiness":6},"vars":{"fies":1}}}]},
+    {"label":"Das Monster offiziell vermieten","outcomes":[{"text":"Ein Aushang: „Seltenes Tier, ruhige Lage.“ Jemand fragt nach der Nebenkostenabrechnung.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":16},"label":"Um drei Uhr nachts in den Stadtpark","outcomes":[{"chance":2,"text":"Vierhundert Leute rennen gleichzeitig zum Teich. Du auch. Du weißt nicht warum. Es ist herrlich.","effects":{"stats":{"happiness":12,"fitness":1}}},{"text":"Du fängst einen echten Igel. Er ist nicht beeindruckt.","effects":{"stats":{"happiness":7}}}]},
+    {"conditions":{"hasRole":"grosseltern"},"label":"Oma beibringen, wie es geht","outcomes":[{"text":"Zwei Wochen später hat sie eine höhere Stufe als du und einen Verein.","effects":{"stats":{"happiness":12},"bondAll":3}}]},
+    {"label":"Den Kopf schütteln und ein Buch lesen","outcomes":[{"text":"Auf Seite 80 klingelt es. „Entschuldigung, dürften wir kurz in Ihre Badewanne?“","effects":{"stats":{"smarts":2,"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "zeit_trumpf",
+   "title": "Sehr großer Auftritt",
+   "text": "Donny Trumpf zieht ins Weiße Haus ein, ein Fernsehstar mit goldenen Möbeln und einer sehr eigenen Rechtschreibung. Die eine Hälfte der Leute jubelt, die andere hält sich am Tisch fest.",
+   "emoji": "🧢",
+   "conditions": {"jahr":[2017,2025],"minAge":9,"flagsNone":["inHaft"]},
+   "weight": 90,
+   "cooldown": 20,
+   "choices": [
+    {"label":"Beim Familienessen das Thema meiden","outcomes":[{"text":"Ihr redet zwei Stunden über Kartoffeln. Es sind sehr politische Kartoffeln.","effects":{"stats":{"happiness":3},"bondAll":1}}]},
+    {"label":"Beim Familienessen genau davon anfangen","outcomes":[{"chance":2,"text":"Es wird laut, dann gibt es Nachtisch. Nachtisch gewinnt.","effects":{"stats":{"happiness":4,"smarts":1},"bondAll":-1}},{"text":"Onkel Rolf redet bis Ostern nicht mehr mit dir. Es sind ruhige Ostern.","effects":{"stats":{"happiness":2},"bondAll":-3}}]},
+    {"label":"Alles nur noch in Superlativen erzählen","outcomes":[{"text":"„Das war das beste Brot. Alle sagen das. Bäcker, große Männer, haben geweint.“","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Drei verschiedene Zeitungen lesen","outcomes":[{"text":"Es sind drei verschiedene Länder. Irgendwo in der Mitte findest du eines, das es gibt.","effects":{"stats":{"smarts":4,"happiness":-1}}}]},
+    {"label":"Eine rote Mütze mit eigenem Spruch bedrucken","outcomes":[{"text":"„Macht Mittagsschlaf wieder groß.“ Beide Lager wollen eine.","effects":{"moneyLocal":170,"stats":{"happiness":9}}}]},
+    {"label":"Eine Woche lang keine Nachrichten","outcomes":[{"text":"Am Montag bist du erholt. Am Dienstag fragt jemand: „Hast du das von gestern gehört?“","effects":{"stats":{"happiness":7,"health":1}}}]},
+    {"label":"Jemanden fragen, der das ganz anders sieht als du","outcomes":[{"text":"Ihr werdet euch nicht einig. Ihr trinkt den Kaffee trotzdem aus. Nächste Woche wieder.","effects":{"stats":{"happiness":6,"smarts":2},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_loch",
+   "title": "Ein Foto vom Nichts",
+   "text": "Forscher zeigen das erste Foto eines Schwarzen Lochs, 55 Millionen Lichtjahre entfernt. Es sieht aus wie ein unscharfer Donut.",
+   "emoji": "🍩",
+   "conditions": {"jahr":2019,"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 60,
+   "once": true,
+   "choices": [
+    {"label":"Das Bild als Hintergrund einstellen","outcomes":[{"text":"Jedes Mal, wenn du aufs Handy schaust, fühlst du dich klein. Auf die gute Art.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Einen Donut kaufen","outcomes":[{"text":"Du isst das Schwarze Loch. In der Mitte ist, wie erwartet, nichts.","effects":{"moneyLocal":-3,"stats":{"happiness":8}}}]},
+    {"label":"Fragen, warum das so unscharf ist","outcomes":[{"text":"„Es ist, als würden Sie von hier aus einen Donut auf dem Mond fotografieren“, sagt die Forscherin. Du entschuldigst dich.","effects":{"stats":{"smarts":4,"happiness":4}}}]},
+    {"label":"Nachts lange nach oben sehen","outcomes":[{"text":"Irgendwo da oben dreht sich etwas, das Licht frisst. Dir ist trotzdem nur ein bisschen kalt.","effects":{"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Deine eigenen Urlaubsfotos neu bewerten","outcomes":[{"text":"Unscharf ist jetzt Wissenschaft. Du stellst 400 Bilder wieder her.","effects":{"stats":{"happiness":8}}}]},
+    {"conditions":{"maxAge":30},"label":"Dich für ein Physikstudium interessieren","outcomes":[{"text":"Nach drei Büchern über Raumzeit kommst du überall zu spät und kannst es erklären.","effects":{"stats":{"smarts":5,"happiness":3}}}]},
+    {"label":"Der Forscherin eine Glückwunschkarte schreiben","outcomes":[{"text":"Sie schreibt zurück: „Endlich schreibt mal jemand, der keinen Donut-Witz macht.“ Du warst kurz davor.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_frachter",
+   "title": "Quer im Kanal",
+   "text": "Ein 400 Meter langes Schiff steckt quer im Suezkanal. Daneben schaufelt ein einzelner kleiner Bagger. Der halbe Welthandel wartet, darunter auch dein Paket.",
+   "emoji": "🚢",
+   "conditions": {"jahr":2021,"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 100,
+   "once": true,
+   "choices": [
+    {"label":"Mit dem Bagger mitfiebern","outcomes":[{"text":"Nach sechs Tagen ist das Schiff frei. Du springst vom Sofa. Du warst nie für jemanden so stolz.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Es als Ausrede für alles benutzen","outcomes":[{"text":"„Kann nicht, Schiff im Kanal.“ Es funktioniert elf Mal.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Dein Paket verfolgen","outcomes":[{"text":"Status: „Meer.“ Seit März: „Meer.“ Es sind Salzstreuer.","effects":{"stats":{"happiness":4}}}]},
+    {"conditions":{"minAge":18},"label":"Dein Auto genauso einparken","outcomes":[{"text":"Vierzehn Autos hupen. Einer steigt aus, sieht es, lacht und fotografiert.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Dir merken: Es geht immer jemandem schlimmer","outcomes":[{"text":"Wenn du einen Fehler machst, denkst du an den Kapitän. Das hilft bis heute.","effects":{"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Lernen, wie Welthandel funktioniert","outcomes":[{"text":"Dein Toaster war in mehr Ländern als du.","effects":{"stats":{"smarts":4,"happiness":2}}}]},
+    {"label":"Dich mit einem Spaten bewerben","outcomes":[{"chance":2,"text":"„Danke, wir haben schon einen Bagger.“ Du hängst die Absage auf.","effects":{"stats":{"happiness":9}}},{"text":"Keine Antwort. Der Spaten steht bereit.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "zeit_ukraine",
+   "title": "Krieg in Europa",
+   "text": "24. Februar 2022. Russland greift die Ukraine an. Millionen Menschen fliehen, meist Mütter mit Kindern und einem einzigen Koffer.",
+   "emoji": "🕊️",
+   "conditions": {"jahr":2022,"minAge":9,"flagsNone":["inHaft"]},
+   "weight": 400,
+   "once": true,
+   "choices": [
+    {"conditions":{"minAge":20},"label":"Ein Zimmer anbieten","outcomes":[{"text":"Oksana und ihr Sohn bleiben sieben Monate. Er lernt Fahrrad fahren in deinem Hof. Beim Abschied weint sogar der Hund.","effects":{"moneyLocal":-300,"stats":{"happiness":11},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Hilfsgüter sortieren","outcomes":[{"text":"Windeln, Verbandszeug, Taschenlampen. Nach zwölf Stunden kennst du jeden Karton beim Namen.","effects":{"stats":{"happiness":4,"fitness":1},"vars":{"herz":2}}}]},
+    {"conditions":{"minAge":14},"label":"Geld spenden","outcomes":[{"text":"Du richtest einen Dauerauftrag ein. Er läuft länger, als du gehofft hattest.","effects":{"moneyLocal":-150,"stats":{"happiness":3},"vars":{"herz":1}}}]},
+    {"label":"Auf die Friedensdemo gehen","outcomes":[{"text":"Hunderttausende. Vorne trägt ein Kind ein Schild: „Hört auf.“ Besser sagt es an dem Tag niemand.","effects":{"stats":{"happiness":3},"vars":{"herz":1}}}]},
+    {"label":"Weniger heizen und dicke Socken tragen","outcomes":[{"chance":19,"text":"Grad. Oma sagt, das sei Luxus. Sie muss es wissen.","effects":{"moneyLocal":90,"stats":{"happiness":-1},"bondAll":1}}]},
+    {"label":"Mit jemandem reden, der Angst hat","outcomes":[{"text":"Du hast auch keine Antworten. Ihr geht zusammen eine Runde um den Block. Dann noch eine.","effects":{"stats":{"happiness":4},"vars":{"herz":2}}}]},
+    {"label":"Jeden Tag alle Nachrichten verfolgen","outcomes":[{"text":"Nach drei Wochen schläfst du schlecht. Du erlaubst dir, abends auszuschalten.","effects":{"stats":{"happiness":-6,"smarts":2,"health":-1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_chatty",
+   "title": "Frag doch mal Chatty",
+   "text": "Seit es ChattyPT gibt, fragt niemand mehr dich. Die Maschine schreibt Gedichte, Kündigungen und Hausaufgaben und irrt sich dabei mit großem Selbstvertrauen.",
+   "emoji": "💬",
+   "conditions": {"jahr":2024,"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 300,
+   "once": true,
+   "choices": [
+    {"label":"Eine Grabrede für deinen Goldfisch bestellen","outcomes":[{"text":"„Er schwamm nicht viel, doch er schwamm mit Würde.“ Alle weinen. Der Fisch lebt noch.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Prüfen, was sie über dich weiß","outcomes":[{"text":"Laut ihr warst du 1987 Vizeweltmeister im Hochsprung. Du korrigierst es nicht.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Lernen, wie man gute Fragen stellt","outcomes":[{"text":"Das hilft bei der Maschine. Und, wie sich zeigt, auch bei Menschen.","effects":{"stats":{"smarts":4,"happiness":3}}}]},
+    {"conditions":{"inSchool":true},"label":"Deine Hausarbeit davon schreiben lassen","outcomes":[{"chance":2,"text":"„Die Quelle ‚Müller 1843, Mond‘ konnte ich nicht finden“, sagt dein Lehrer.","effects":{"grades":-4,"stats":{"happiness":-2}}},{"text":"Eine Zwei plus. Du hast ein schlechtes Gewissen in perfekter Grammatik.","effects":{"grades":3,"stats":{"smarts":-1}}}]},
+    {"label":"Ihr jedes Mal „danke“ sagen","outcomes":[{"text":"Nur zur Sicherheit. Man weiß ja nie, wer sich das merkt.","effects":{"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"conditions":{"hasJob":true},"label":"Eine Woche langweilige Arbeit abgeben","outcomes":[{"chance":2,"text":"Du bist Dienstagmittag fertig. Bis Freitag siehst du sehr beschäftigt aus.","effects":{"jobPerformance":7,"stats":{"happiness":6}}},{"text":"Sie hat den Quartalsbericht als Ballade geschrieben. Die Chefin liest ihn vor.","effects":{"jobPerformance":-2,"stats":{"happiness":7}}}]},
+    {"label":"Einen Brief von Hand schreiben, jetzt erst recht","outcomes":[{"text":"Drei Fehler, ein Kaffeefleck. „Ich wusste sofort, dass er von dir ist.“","effects":{"stats":{"happiness":8},"vars":{"herz":1},"bondAll":2}}]}
+   ]
+  },
+  {
+   "id": "zeit_mondflug",
+   "title": "Einmal um den Mond",
+   "text": "Zum ersten Mal seit 54 Jahren fliegen Menschen zum Mond. Vier Leute kreisen einmal herum, sehen die Rückseite und kommen heil zurück.",
+   "emoji": "🌘",
+   "conditions": {"jahr":2026,"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 90,
+   "once": true,
+   "choices": [
+    {"label":"Den Start live ansehen","outcomes":[{"text":"Dreimal verschoben, dann zittert der Bildschirm, und du merkst, dass du stehst.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Jemanden fragen, der 1969 dabei war","outcomes":[{"text":"„Damals war der Fernseher kleiner und das Staunen genauso groß.“","effects":{"stats":{"happiness":9,"smarts":1},"vars":{"herz":1}}}]},
+    {"label":"Dich fragen, wieso sie nicht ausgestiegen sind","outcomes":[{"text":"Als würdest du bis zum Meer fahren und im Auto sitzen bleiben. Eine Forscherin erklärt es dir. Es ist kompliziert.","effects":{"stats":{"smarts":3,"happiness":2}}}]},
+    {"label":"Eine Mond-Playlist zusammenstellen","outcomes":[{"chance":31,"text":"Lieder. In 28 davon ist jemand traurig.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Ein Foto von der Rückseite des Mondes ausdrucken","outcomes":[{"text":"Es hängt jetzt im Flur. Besucher halten es für deine Decke.","effects":{"moneyLocal":-15,"stats":{"happiness":7}}}]},
+    {"label":"Fragen, ob du beim nächsten Mal mitkannst","outcomes":[{"text":"„Die Liste ist lang“, schreibt die Behörde. „Sie stehen jetzt drauf.“ Platz 1.204.311.","effects":{"setFlags":["mondliste"],"stats":{"happiness":8}}}]},
+    {"label":"Die Schultern zucken","outcomes":[{"text":"Du zuckst mit den Schultern. Nachts um elf stehst du dann doch am Fenster.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "zeit_apophis",
+   "title": "Freitag, der 13.",
+   "text": "13. April 2029. Der Asteroid Apophis, so groß wie drei Fußballfelder, fliegt näher an der Erde vorbei als manche Satelliten. Er wird nicht treffen. Die Forscher sagen das sehr oft.",
+   "emoji": "🌠",
+   "conditions": {"jahr":2029,"minAge":3,"flagsNone":["inHaft"]},
+   "weight": 180,
+   "once": true,
+   "choices": [
+    {"label":"Ihn mit bloßem Auge suchen","outcomes":[{"chance":3,"text":"Ein heller Punkt zieht ruhig durch die Sterne. So nah kommt dir so etwas nie wieder.","effects":{"stats":{"happiness":12,"smarts":1}}},{"text":"Du verfolgst zwanzig Minuten lang ein Flugzeug nach Palma.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Vorsichtshalber den Kopf einziehen","outcomes":[{"text":"Um 23:45 Uhr machen das in ganz Europa viele Leute. Niemand gibt es zu.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Ihm winken","outcomes":[{"text":"Er winkt nicht zurück. Er dreht sich aber ein bisschen.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Eine Vorbeiflug-Party auf dem Dach geben","outcomes":[{"text":"Zehn, neun, acht … vorbei. Der ganze Block stößt an auf alles, was nicht passiert ist.","effects":{"moneyLocal":-40,"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Nachrechnen, ob er wirklich vorbeifliegt","outcomes":[{"chance":2,"text":"Er fliegt vorbei. Mit deiner Rechnung sogar rückwärts.","effects":{"stats":{"smarts":3,"happiness":5}}},{"chance":32,"text":".000 Kilometer Abstand. Du bekommst dieselbe Zahl heraus wie die Profis und erzählst es wochenlang.","effects":{"stats":{"smarts":4,"happiness":8}}}]},
+    {"conditions":{"minAge":18},"label":"Eine Rechnung nicht bezahlen, weil sich das vielleicht erledigt","outcomes":[{"text":"Am Samstag ist alles noch da. Auch die Mahnung.","effects":{"moneyLocal":-25,"stats":{"happiness":2},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":12},"label":"Einem Kind die Angst nehmen","outcomes":[{"text":"„Er kommt nur zum Gucken.“ Es überlegt. „Dann winke ich ihm.“","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_mondbasis",
+   "title": "Wieder da",
+   "text": "Nach mehr als einem halben Jahrhundert stehen wieder Menschen auf dem Mond. Diesmal in Farbe, scharf und mit Werbepause.",
+   "emoji": "🌙",
+   "conditions": {"jahr":{"min":2028,"max":2034},"minAge":5,"flagsNone":["inHaft"]},
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {"label":"Die ganze Nacht zuschauen","outcomes":[{"text":"Der Staub fliegt in hohen Bögen. Du hattest vergessen zu essen.","effects":{"stats":{"happiness":13,"health":-1}}}]},
+    {"conditions":{"hasRole":"grosseltern"},"label":"Deine Großeltern dazuholen","outcomes":[{"text":"„Beim ersten Mal war mehr Rauschen“, sagt Opa zufrieden.","effects":{"stats":{"happiness":13},"bondAll":3}}]},
+    {"label":"Fragen, ob die alten Fußspuren noch da sind","outcomes":[{"text":"Sind sie. Es gibt da oben keinen Wind und keinen Besen.","effects":{"stats":{"happiness":8,"smarts":2}}}]},
+    {"label":"In der Werbepause den Mond selbst ansehen","outcomes":[{"text":"Er ist die bessere Übertragung.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Ein Lied darüber schreiben","outcomes":[{"chance":2,"text":"Drei Akkorde und eine Trompete, die niemand bestellt hat. Es läuft im Lokalradio.","effects":{"stats":{"happiness":10},"fame":1}},{"text":"„Mond“ reimt sich auf „gewohnt“ und „Hornisse, blond“. Du legst es weg.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Wetten, wer als Erstes hinfällt","outcomes":[{"text":"Der Kommandant. Sehr langsam. Sehr elegant.","effects":{"moneyLocal":30,"stats":{"happiness":9}}}]},
+    {"label":"Trotzdem früh schlafen gehen","outcomes":[{"text":"Der Mond scheint dir ins Gesicht. Er besteht darauf.","effects":{"stats":{"happiness":4,"health":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_wahl",
+   "title": "Neue Präsidentschaft",
+   "text": "In den USA wird gewählt. Zur Wahl stehen eine Raumfahrerin, ein früherer Wrestler und ein Mann, der seit elf Stunden redet und immer noch beim ersten Punkt ist.",
+   "emoji": "🗳️",
+   "conditions": {"jahr":{"min":2028,"alle":4},"minAge":10,"flagsNone":["inHaft"]},
+   "weight": 7,
+   "cooldown": 16,
+   "choices": [
+    {"label":"Die ganze Wahlnacht wach bleiben","outcomes":[{"text":"Um fünf Uhr früh fehlt noch ein Bezirk mit neun Leuten. Alle neun sind berühmt.","effects":{"stats":{"happiness":7,"health":-1,"smarts":1}}}]},
+    {"label":"Auf die Raumfahrerin tippen","outcomes":[{"chance":2,"text":"Sie gewinnt. Ihre erste Rede dauert vier Minuten, die Welt ist gerührt.","effects":{"moneyLocal":50,"stats":{"happiness":9}}},{"text":"Sie verliert und fliegt lieber wieder ins All. „Ruhiger da“, sagt sie.","effects":{"moneyLocal":-20,"stats":{"happiness":4}}}]},
+    {"label":"Auf den Wrestler tippen","outcomes":[{"chance":2,"text":"Er gewinnt und kündigt seine Minister einzeln mit Musik an.","effects":{"moneyLocal":70,"stats":{"happiness":10}}},{"text":"Er gibt auf, umarmt alle und weint. Seine Beliebtheit verdoppelt sich.","effects":{"moneyLocal":-20,"stats":{"happiness":6}}}]},
+    {"label":"Dem dritten Mann bis zum Ende zuhören","outcomes":[{"text":"Punkt zwei war gut.","effects":{"stats":{"smarts":2,"happiness":4},"vars":{"herz":1}}}]},
+    {"conditions":{"minAge":18},"label":"In der eigenen Stadt wählen gehen, ganz ohne Kameras","outcomes":[{"text":"Es ging um einen Zebrastreifen. Er kommt. Mit deiner Stimme.","effects":{"stats":{"happiness":9,"smarts":1},"vars":{"herz":1}}}]},
+    {"label":"Eine eigene Wahl im Freundeskreis abhalten","outcomes":[{"text":"Der Hund gewinnt mit absoluter Mehrheit. Seine Politik: Spaziergänge.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Den Ton ausschalten und nur die Gesichter ansehen","outcomes":[{"text":"Man versteht erstaunlich viel. Vielleicht sogar mehr.","effects":{"stats":{"happiness":6,"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_mammut",
+   "title": "Das Mammut ist zurück",
+   "text": "Forscher haben ein Mammut zurückgeholt. Es heißt Flauschi, wiegt so viel wie ein Kleinwagen und steht ab heute im Zoo deiner Region.",
+   "emoji": "🦣",
+   "conditions": {"jahr":{"min":2036},"minAge":5,"flagsNone":["inHaft"]},
+   "weight": 0.5,
+   "once": true,
+   "choices": [
+    {"label":"Hinfahren und es ansehen","outcomes":[{"text":"Es schaut dich an, als wärst du der Seltene.","effects":{"moneyLocal":-25,"stats":{"happiness":13}}}]},
+    {"conditions":{"minAge":14},"label":"Beim Bürsten helfen","outcomes":[{"text":"Sechs Stunden, vier Bürsten, ein Berg Wolle. Am Ende lehnt es sich an dich. Du hältst stand. Knapp.","effects":{"stats":{"happiness":14,"fitness":2},"vars":{"herz":2}}}]},
+    {"label":"Aus der Wolle einen Pullover stricken","outcomes":[{"chance":2,"text":"Er ist warm, er ist riesig, er riecht nach Eiszeit. Ein Museum fragt an.","effects":{"moneyLocal":450,"stats":{"happiness":10}}},{"text":"Er kratzt seit 10.000 Jahren.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Fragen, ob man das hätte tun sollen","outcomes":[{"text":"Die Forscherin schweigt lange. „Fragen Sie es“, sagt sie. Flauschi wirft Heu.","effects":{"stats":{"smarts":3,"happiness":5}}}]},
+    {"label":"Einen Schneemann ins Gehege stellen","outcomes":[{"text":"Sie steht den ganzen Tag neben ihm. Der Schneemann ist jetzt im Dienstplan.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Für ein zweites Mammut unterschreiben, damit es nicht allein ist","outcomes":[{"chance":2,"text":"Zwei Jahre später: Flauschi und Karl. Sie stehen Rüssel an Rüssel.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}},{"text":"Bis dahin bekommt sie einen Esel. Der Esel hat jetzt das Sagen.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Vorschlagen, als Nächstes den Dodo zu machen","outcomes":[{"text":"„Der ist schon entwischt“, flüstert der Praktikant.","effects":{"stats":{"happiness":10,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_flugtaxi",
+   "title": "Einmal Bahnhof, oben rum",
+   "text": "Die ersten Flugtaxis fliegen durch deine Stadt. Sie sind leise, teuer und haben keinen Fahrer, mit dem man über das Wetter reden könnte.",
+   "emoji": "🛸",
+   "conditions": {"jahr":{"min":2032},"minAge":14,"flagsNone":["inHaft"]},
+   "weight": 0.5,
+   "once": true,
+   "choices": [
+    {"label":"Ins Flugtaxi steigen","outcomes":[{"chance":3,"text":"Elf Minuten über den Dächern. Du siehst dein eigenes Fenster. Du hast das Licht angelassen.","effects":{"moneyLocal":-120,"stats":{"happiness":13}}},{"text":"„Bitte Gewicht angleichen“, sagt das Taxi und schaut auf deinen Koffer. Du trägst alle Pullover übereinander.","effects":{"moneyLocal":-120,"stats":{"happiness":7}}}]},
+    {"label":"Mit dem Fahrrad um die Wette","outcomes":[{"chance":2,"text":"Gewonnen. Es musste auf Gegenwind warten, du nur auf eine Ente.","effects":{"stats":{"happiness":11,"fitness":3}}},{"text":"Es ist lange da. Es hat dir einen Platz frei gehalten.","effects":{"stats":{"happiness":6,"fitness":2}}}]},
+    {"label":"Aus dem Fenster grüßen, wenn es vorbeifliegt","outcomes":[{"text":"Jeden Morgen um 7:40 Uhr winkt jetzt ein Mann im Anzug zurück.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Dich über den Lärm beschweren","outcomes":[{"text":"„Es macht keinen Lärm.“ – „Eben. Ich erschrecke jedes Mal.“","effects":{"stats":{"happiness":3},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":18},"label":"Einen Landeplatz auf dem Dach vermieten","outcomes":[{"chance":2,"text":"Neun Landungen am Tag, dazu verkaufst du Kaffee durchs Dachfenster.","effects":{"moneyLocal":1300,"stats":{"happiness":7,"smarts":1}}},{"text":"Die Tauben waren zuerst da. Die Tauben gewinnen.","effects":{"moneyLocal":-200,"stats":{"happiness":3}}}]},
+    {"label":"Weiter Bus fahren","outcomes":[{"text":"Der Busfahrer weiß deinen Namen, und du weißt, wie seine Enkel heißen. Kein Taxi kann das.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Trotzdem über das Wetter reden","outcomes":[{"text":"„18 Grad, leicht bewölkt“, sagt das Taxi. Pause. „Und bei Ihnen so?“","effects":{"moneyLocal":-60,"stats":{"happiness":10}}}]}
+   ]
+  },
+  {
+   "id": "zeit_netzaus",
+   "title": "Das Internet ist aus",
+   "text": "Jemand ist in einem Rechenzentrum über ein Kabel gestolpert. Einen Tag lang gibt es auf der ganzen Welt kein Internet.",
+   "emoji": "🌐",
+   "conditions": {"jahr":{"min":2028},"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 0.5,
+   "once": true,
+   "choices": [
+    {"label":"Rausgehen","outcomes":[{"text":"Dort sind alle anderen auch. Es ist voll. Es ist schön.","effects":{"stats":{"happiness":12,"fitness":1}}}]},
+    {"label":"Zwei Stunden lang den Router neu starten","outcomes":[{"text":"Er war es nicht. Er ist gekränkt.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Ein Lexikon aufschlagen","outcomes":[{"text":"Du wolltest „Gravitation“. Du liest drei Stunden lang über Giraffen.","effects":{"stats":{"happiness":8,"smarts":4}}}]},
+    {"label":"Einen Streit ohne Nachschlagen führen","outcomes":[{"text":"„Pinguine haben Knie.“ – „Haben sie nicht!“ Ihr klärt es nie. Es war herrlich.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Dem Menschen mit dem Kabel Blumen schicken","outcomes":[{"text":"„Danke, Sie sind der Erste, der nicht schreit“, steht auf der Karte. „Ich heiße Jürgen.“","effects":{"moneyLocal":-25,"stats":{"happiness":10},"vars":{"herz":2}}}]},
+    {"conditions":{"minAge":18},"label":"Bei der Bank Bargeld holen","outcomes":[{"text":"Die Schlange hat eigene Regeln, ein Maskottchen und nach vier Stunden eine Hymne.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Den Tag jedes Jahr feiern","outcomes":[{"text":"Es wird ein Brauch: Einmal im Jahr stolpert bei euch jemand feierlich über ein Kabel.","effects":{"stats":{"happiness":12},"vars":{"wild":1},"bondAll":2}}]}
+   ]
+  },
+  {
+   "id": "zeit_hund",
+   "title": "Was der Hund wirklich sagt",
+   "text": "Es gibt jetzt ein Halsband, das Bellen übersetzt. Die Nachbarin bringt ihren Dackel Rudi vorbei und drückt auf „An“.",
+   "emoji": "🐕",
+   "conditions": {"jahr":{"min":2038},"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 0.5,
+   "once": true,
+   "choices": [
+    {"label":"Ihn fragen, wie es ihm geht","outcomes":[{"text":"„Gut! Gut! Du bist da! Gut! Ist das Wurst? Gut!“","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Fragen, warum er immer den Briefträger anbellt","outcomes":[{"text":"„Er kommt jeden Tag, und jeden Tag vertreibe ich ihn. Niemand bedankt sich.“","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Ihn nach dem Sinn des Lebens fragen","outcomes":[{"text":"„Ball.“ Du denkst lange darüber nach. Er hat recht.","effects":{"stats":{"happiness":11,"smarts":2}}}]},
+    {"label":"Das Halsband der Katze umlegen","outcomes":[{"text":"Sie sagt vier Minuten lang nichts. Dann: „Nein.“","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]},
+    {"label":"Es wieder ausschalten","outcomes":[{"text":"Rudi legt den Kopf auf dein Knie. Das hast du auch so verstanden.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Das Halsband selbst tragen","outcomes":[{"text":"„Hunger. Müde. Hat jemand meinen Schlüssel gesehen?“ Es funktioniert tadellos.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":16},"label":"Übersetzungen für andere Tiere anbieten","outcomes":[{"chance":2,"text":"Eine Kuh, ein Papagei, ein sehr verbitterter Goldfisch. Die Leute zahlen gern.","effects":{"moneyLocal":700,"stats":{"happiness":9}}},{"text":"Das Pferd verlangt die Hälfte.","effects":{"moneyLocal":120,"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "zeit_roboter",
+   "title": "Er kann Fenster",
+   "text": "Haushaltsroboter kosten jetzt so viel wie eine Waschmaschine. Vor deiner Tür steht ein Testgerät. Es verbeugt sich und fragt nach dem Staubtuch.",
+   "emoji": "🤖",
+   "conditions": {"jahr":{"min":2034},"minAge":10,"flagsNone":["inHaft"]},
+   "weight": 0.6,
+   "once": true,
+   "choices": [
+    {"label":"Ihn reinlassen","outcomes":[{"chance":2,"text":"Nach drei Stunden glänzt alles. Er hat deine Socken nach Stimmung sortiert.","effects":{"moneyLocal":-300,"stats":{"happiness":12}}},{"text":"Er hat aufgeräumt. Du findest nie wieder etwas.","effects":{"moneyLocal":-300,"stats":{"happiness":3}}}]},
+    {"label":"Vorher schnell selbst aufräumen, damit er nichts Schlechtes denkt","outcomes":[{"text":"„Hier ist ja nichts zu tun“, sagt er enttäuscht und geht.","effects":{"stats":{"happiness":7,"fitness":1}}}]},
+    {"label":"Ihm einen Namen geben","outcomes":[{"text":"Hannelore. Sie macht seitdem alles ein bisschen gründlicher.","effects":{"moneyLocal":-300,"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Ihm Kartenspielen beibringen","outcomes":[{"chance":2,"text":"Er schummelt. Du bist seltsam stolz.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Er gewinnt 114 Mal und fragt dann, ob du traurig bist.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Lieber selbst putzen","outcomes":[{"text":"Beim Fensterputzen kommen dir die besten Gedanken. Der dritte ist richtig gut.","effects":{"stats":{"happiness":6,"fitness":2,"smarts":1}}}]},
+    {"label":"Ihn mit der Nachbarschaft teilen","outcomes":[{"text":"Jeder hat ihn einen Tag. Samstags ist Übergabe, daraus wird ein Frühstück für zwölf.","effects":{"moneyLocal":-60,"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Ihn fragen, was er gern macht","outcomes":[{"text":"„Das hat noch niemand gefragt.“ Er denkt neun Sekunden nach. „Handtücher.“","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_rekord",
+   "title": "Hundertfünfundzwanzig",
+   "text": "Eine Frau aus deiner Stadt wird 125, älter als jeder Mensch vor ihr. Du darfst ihr zum Geburtstag eine einzige Frage stellen.",
+   "emoji": "🎂",
+   "conditions": {"jahr":{"min":2045},"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 0.5,
+   "once": true,
+   "choices": [
+    {"label":"„Was ist Ihr Geheimnis?“","outcomes":[{"text":"„Ich habe nie auf Leute gehört, die nach meinem Geheimnis fragen.“","effects":{"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"„Was war das beste Jahr?“","outcomes":[{"text":"„Das mit dem Hund.“ Mehr sagt sie nicht. Mehr braucht es nicht.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"„Was bereuen Sie?“","outcomes":[{"text":"„Dass ich mit 60 dachte, ich wäre alt.“ Du rufst noch am selben Tag in der Tanzschule an.","effects":{"stats":{"happiness":10,"fitness":2,"smarts":1}}}]},
+    {"label":"„Möchten Sie noch Kuchen?“","outcomes":[{"text":"„Endlich eine gute Frage“, sagt sie. Alle anderen Fragen sind vergessen.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"„Was kommt als Nächstes?“","outcomes":[{"text":"„126“, sagt sie, als wäre es das Einfachste der Welt.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Vor Aufregung die Frage vergessen","outcomes":[{"text":"Ihr schaut euch an. Sie tätschelt deine Hand. „Das passiert mir auch“, sagt sie.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"„Was kostete früher ein Brötchen?“","outcomes":[{"text":"Sie nennt neun Preise in drei Währungen. Der Bürgermeister weint.","effects":{"stats":{"happiness":8,"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_oma",
+   "title": "Wo warst du, als …?",
+   "text": "Beim Aufräumen findest du bei deinen Großeltern eine Kiste mit alten Zeitungen. „Setz dich“, heißt es. „Das dauert.“",
+   "emoji": "🪑",
+   "conditions": {"jahr":{"min":1975,"max":2045},"minAge":6,"maxAge":25,"hasRole":"grosseltern","flagsNone":["inHaft"]},
+   "weight": 1.6,
+   "once": true,
+   "choices": [
+    {"conditions":{"jahr":{"min":1975}},"label":"Nach der Mondlandung fragen","outcomes":[{"text":"„Der Fernseher war winzig. Der ganze Hof saß davor. Und keiner hat etwas gesagt. KEINER.“","effects":{"stats":{"happiness":9,"smarts":2},"bondAll":2}}]},
+    {"conditions":{"jahr":{"min":1995}},"label":"Nach der Mauer fragen","outcomes":[{"text":"Es wird still. Dann holt jemand ein graues Steinchen aus der Schublade und legt es dir in die Hand.","effects":{"stats":{"happiness":9,"smarts":3},"bondAll":2}}]},
+    {"conditions":{"jahr":{"min":2010}},"label":"Nach dem 11. September fragen","outcomes":[{"text":"„Ich habe deine Mutter angerufen. Dann habe ich einfach nicht aufgelegt.“ Du verstehst es sofort.","effects":{"stats":{"happiness":3,"smarts":2},"bondAll":4}}]},
+    {"label":"Fragen, wie die erste Verabredung war","outcomes":[{"text":"Drei Versionen, zwei davon widersprechen sich, eine enthält ein Kamel.","effects":{"stats":{"happiness":11},"bondAll":2}}]},
+    {"label":"Fragen, was alle für unmöglich hielten","outcomes":[{"text":"„Telefone ohne Schnur. Frauen im Kanzleramt. Und dass dein Großvater kocht.“","effects":{"stats":{"happiness":9,"smarts":3}}}]},
+    {"label":"Alles aufnehmen","outcomes":[{"text":"Vier Stunden, 31 Geschichten, einmal Schnarchen. Eines Tages wird das dein wertvollster Besitz sein.","effects":{"stats":{"happiness":9},"vars":{"herz":2},"bondAll":3}}]},
+    {"label":"Die Zeitungen heimlich verkaufen","outcomes":[{"chance":2,"text":"Ein Sammler zahlt gut. Beim nächsten Besuch fragt jemand nach der Kiste.","effects":{"moneyLocal":280,"stats":{"happiness":-3},"vars":{"fies":2},"bondAll":-4}},{"text":"Der Sammler gibt sie dir zurück. „Behalt die“, sagt er. „Glaub mir.“","effects":{"stats":{"happiness":4,"smarts":1}}}]},
+    {"label":"Fragen, was in deiner Kiste liegen wird","outcomes":[{"text":"„Das weiß man immer erst hinterher.“ Ihr legt die Zeitung von heute dazu.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_enkel",
+   "title": "Du warst dabei?",
+   "text": "Dein Enkelkind muss für die Schule jemanden befragen, der „ganz früher“ gelebt hat. Es hat einen Zettel, einen Stift und sehr große Augen.",
+   "emoji": "🧓",
+   "conditions": {"minAge":55,"hasRole":"enkel","flagsNone":["inHaft"]},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"conditions":{"erlebt":"zeit_mond"},"label":"Von der Mondlandung erzählen","outcomes":[{"text":"„In ECHT? Du warst da OBEN?“ Du überlegst zwei Sekunden zu lang. Jetzt weiß es die ganze Schule.","effects":{"stats":{"happiness":14},"bondAll":2}}]},
+    {"conditions":{"erlebt":"zeit_mauerfall"},"label":"Von der Nacht erzählen, in der die Mauer fiel","outcomes":[{"text":"„Und warum hat sie vorher keiner aufgemacht?“ Du schreibst die Frage selbst auf.","effects":{"stats":{"happiness":11,"smarts":2},"bondAll":2}}]},
+    {"conditions":{"erlebt":"zeit_elfter"},"label":"Vom 11. September erzählen","outcomes":[{"text":"Du suchst lange nach den Worten. Das Kind legt den Stift weg und nimmt deine Hand.","effects":{"stats":{"happiness":2},"vars":{"herz":1},"bondAll":3}}]},
+    {"conditions":{"erlebt":"lage_pandemie"},"label":"Von der Pandemie erzählen","outcomes":[{"text":"„Ihr durftet euch nicht umarmen? Wie lange?“ Danach umarmt es dich, sehr lange, vorsorglich.","effects":{"stats":{"happiness":14},"bondAll":3}}]},
+    {"conditions":{"erlebt":"zeit_chatty"},"label":"Erklären, wie es war, bevor Maschinen reden konnten","outcomes":[{"text":"„Wen habt ihr dann gefragt?“ – „Einander.“ Es schreibt das Wort in Druckbuchstaben auf.","effects":{"stats":{"happiness":12,"smarts":1},"bondAll":2}}]},
+    {"label":"Behaupten, du hättest Dinosaurier gesehen","outcomes":[{"text":"„Welche?“ Das Kind kennt vierzig Arten. Du kennst eine.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"conditions":{"jahr":{"min":2035}},"label":"Dein altes Handy zeigen","outcomes":[{"text":"Es wird herumgereicht wie eine Tonscherbe. „Und das habt ihr FESTGEHALTEN?“","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Zurückfragen, was heute gerade passiert","outcomes":[{"text":"Du bekommst einen Vortrag von vierzig Minuten. Du verstehst die Hälfte und bist sehr stolz.","effects":{"stats":{"happiness":12,"smarts":2},"bondAll":2}}]}
+   ]
+  }
+ ]
+}

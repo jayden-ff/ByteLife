@@ -1,0 +1,353 @@
+{
+ "events": [
+  {
+   "id": "promi_speed",
+   "title": "Wer ist schneller?",
+   "text": "In der Fußgängerzone bellt jemand. Es ist IRunSpeed, der lauteste Streamer der Welt, mit Kamera und vierzig rennenden Fans. Er bleibt vor dir stehen: „Rennen! Du und ich! Jetzt!“",
+   "emoji": "🏃",
+   "conditions": {"jahr":{"min":2021,"max":2055},"minAge":10,"maxAge":70,"flagsNone":["inHaft"]},
+   "weight": 0.9,
+   "once": true,
+   "choices": [
+    {"label":"Losrennen, bevor er fertig geredet hat","outcomes":[{"chance":2,"text":"Du gewinnst um eine Nasenlänge. Er schreit, fällt auf die Knie und schenkt dir seinen Schuh. Einen.","effects":{"stats":{"happiness":16,"fitness":2},"fame":3}},{"text":"Er überholt dich nach vier Metern, rückwärts. Drei Millionen Menschen sehen zu.","effects":{"stats":{"happiness":8,"fitness":1},"fame":2}}]},
+    {"label":"Zurückbellen","outcomes":[{"text":"Stille. Dann bellt die ganze Fußgängerzone. Ihr seid jetzt so etwas wie Freunde.","effects":{"stats":{"happiness":15},"vars":{"wild":2},"fame":2}}]},
+    {"label":"„Ich habe Einkäufe“ sagen","outcomes":[{"text":"Er trägt sie dir nach Hause. Schreiend. Die Eier überleben.","effects":{"stats":{"happiness":12},"fame":1}}]},
+    {"conditions":{"minAge":14},"label":"Ihm einen Salto vormachen","outcomes":[{"chance":2,"text":"Er flippt aus, dann flippt er selbst. Der Clip läuft wochenlang.","effects":{"stats":{"happiness":14,"fitness":1},"fame":4}},{"text":"Es ist eine Rolle. Im Blumenbeet. Er macht sie sofort nach, aus Respekt.","effects":{"stats":{"happiness":8,"health":-3},"fame":2}}]},
+    {"label":"Ihm die Stadt zeigen","outcomes":[{"text":"Er umarmt eine Statue, probiert elf Würste und nennt deine Oma „die Beste aller Zeiten“.","effects":{"stats":{"happiness":15},"fame":3,"bondAll":2}}]},
+    {"label":"Ganz ruhig eine Bank anbieten","outcomes":[{"text":"Ihr sitzt. Zwei Minuten sagt er nichts. Der Chat denkt, der Ton ist kaputt.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Mitlaufen und so tun, als gehörst du dazu","outcomes":[{"text":"Nach fünf Straßen hast du eine Weste, ein Funkgerät und Verantwortung.","effects":{"stats":{"happiness":11,"fitness":3},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "promi_biest",
+   "title": "Wer als Letzter loslässt",
+   "text": "Auf dem Parkplatz steht ein goldener Kleinbus. Daneben Mr. Biest mit einem Koffer: „Wer die Hand als Letzter vom Bus nimmt, bekommt {€8000}!“ Es gibt noch einen Platz.",
+   "emoji": "💸",
+   "conditions": {"jahr":{"min":2020,"max":2060},"minAge":16,"maxAge":75,"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {
+     "label": "Hand drauf",
+     "outcomes": [
+      {"text":"Nach 41 Stunden stehst nur noch du da. Du kannst den Arm nicht mehr bewegen, aber du kannst zählen.","effects":{"moneyLocal":8000,"stats":{"happiness":18,"health":-3},"fame":3}},
+      {"chance":7,"text":"Nach neun Stunden kratzt du dich an der Nase. Mit der falschen Hand.","effects":{"stats":{"happiness":5,"fitness":1},"fame":1}},
+      {"chance":4,"text":"Zu zweit seit dreißig Stunden. Ihr teilt euch alles: die Decke, die Kekse, am Ende das Geld.","effects":{"moneyLocal":2500,"stats":{"happiness":14},"vars":{"herz":2},"fame":2}}
+     ]
+    },
+    {"label":"Den anderen Tee und Decken bringen","outcomes":[{"text":"Er sieht es, hält kurz inne und gibt dir auch einen Koffer. Einen kleinen.","effects":{"moneyLocal":1200,"stats":{"happiness":15},"vars":{"herz":2}}}]},
+    {"label":"Fragen, ob man den Bus auch kaufen kann","outcomes":[{"text":"„Das hat noch nie jemand gefragt“, sagt er. Er denkt an ein neues Format.","effects":{"stats":{"happiness":8,"smarts":1}}}]},
+    {"label":"Einem Teilnehmer Witze erzählen, bis er loslässt","outcomes":[{"chance":2,"text":"Er lacht, klatscht und merkt es zu spät. Er lacht trotzdem weiter.","effects":{"stats":{"happiness":9},"vars":{"fies":1}}},{"text":"Er erzählt bessere. Du musst dich an den Bus lehnen. Jetzt bist du dabei.","effects":{"stats":{"happiness":10},"vars":{"wild":1},"moneyLocal":100}}]},
+    {"label":"Vorschlagen, das Geld ans Tierheim zu geben","outcomes":[{"text":"„Beides“, sagt er. Am Ende hat das Tierheim ein neues Dach, und ein Hund heißt wie du.","effects":{"stats":{"happiness":16},"vars":{"herz":3,"karma":1},"fame":1}}]},
+    {"label":"Auf die Hupe drücken","outcomes":[{"text":"Vierzehn Leute zucken zusammen, elf lassen los. Du wirst höflich gebeten, zu gehen.","effects":{"stats":{"happiness":8},"vars":{"wild":2}}}]},
+    {"label":"Weitergehen, du hast einen Termin","outcomes":[{"text":"Im Video sieht man dich im Hintergrund. „Der einzig Vernünftige“, schreibt jemand.","effects":{"stats":{"happiness":4,"smarts":1},"fame":1}}]}
+   ]
+  },
+  {
+   "id": "promi_montana",
+   "title": "Einmal mit alles",
+   "text": "Vor dir in der Schlange am Dönerstand steht MontanaBlau, Streamer, breites Kreuz, breites Grinsen. Er dreht sich um: „Digga, was nimmst du? Ich kann mich nicht entscheiden.“",
+   "emoji": "🥙",
+   "conditions": {"jahr":{"min":2016,"max":2055},"minAge":12,"country":["DE","AT","CH"],"flagsNone":["inHaft"]},
+   "weight": 1,
+   "once": true,
+   "choices": [
+    {"label":"Ihm deine Geheimkombination verraten","outcomes":[{"chance":2,"text":"„ALTER.“ Der Laden heißt am nächsten Tag nach deinem Döner.","effects":{"stats":{"happiness":15},"fame":2,"vars":{"wild":1}}},{"text":"Er kaut lange. „Mutig“, sagt er. Mehr nicht.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Ihn vorlassen, er ist ja schon vorne","outcomes":[{"text":"Er zahlt für die ganze Schlange. 23 Döner. Der Verkäufer weint in die Zwiebeln.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"So tun, als würdest du ihn nicht kennen","outcomes":[{"text":"„Und was machst du so?“ – „Äh. Computer.“ Er wirkt sehr entspannt.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Mit ihm über Fußball diskutieren","outcomes":[{"text":"Nach vierzig Minuten sind beide Döner kalt und beide Trainer entlassen.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Nach einem Foto fragen","outcomes":[{"text":"„Klar.“ Du blinzelst. Er blinzelt. Der Dönermann ist perfekt getroffen.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Fragen, wie man mit Spielen Geld verdient","outcomes":[{"text":"„Zehn Jahre jeden Tag machen, auch wenn keiner zuguckt.“ Das ist die ehrlichste Antwort, die du je bekommen hast.","effects":{"stats":{"happiness":7,"smarts":3}}}]},
+    {"label":"Falafel empfehlen","outcomes":[{"text":"Die Schlange hält den Atem an. Er bestellt Falafel. Es schmeckt ihm. Die Welt ist kurz anders.","effects":{"stats":{"happiness":13,"health":1}}}]}
+   ]
+  },
+  {
+   "id": "promi_knolli",
+   "title": "Der König des Internets",
+   "text": "Am Badesee sitzt ein Mann mit einer Krone und einer Angel. Es ist Knolli, der selbst ernannte König des Internets. Er hat seit neun Stunden nichts gefangen und ist trotzdem bester Laune.",
+   "emoji": "👑",
+   "conditions": {"jahr":{"min":2019,"max":2055},"minAge":12,"country":["DE","AT","CH"],"flagsNone":["inHaft"]},
+   "weight": 0.9,
+   "once": true,
+   "choices": [
+    {"label":"Dich ans Ufer dazusetzen","outcomes":[{"text":"„Pssst“, brüllt er. Alle Fische gehen. Ihr lacht, bis es dunkel wird.","effects":{"stats":{"happiness":15},"vars":{"herz":1}}}]},
+    {"label":"Ihm einen Fisch aus dem Supermarkt an den Haken hängen","outcomes":[{"chance":2,"text":"„GIGANTISCH!“ Er tanzt. Dann sieht er das Etikett. Er tanzt weiter.","effects":{"stats":{"happiness":14},"vars":{"wild":2},"fame":2,"moneyLocal":-9}},{"text":"Es ist ein Fischstäbchen. Er nimmt es als persönliche Botschaft.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Dich zum Ritter schlagen lassen","outcomes":[{"text":"Mit der Angel, sehr feierlich. Du bist jetzt Ritter des Badesees. Es gibt keine Urkunde, aber Zeugen.","effects":{"stats":{"happiness":14},"fame":1}}]},
+    {"label":"Fragen, ob die Krone echt ist","outcomes":[{"text":"„Echt schwer.“ Du darfst sie tragen. Dein Nacken versteht jetzt Könige.","effects":{"stats":{"happiness":11,"smarts":1}}}]},
+    {"label":"Ihm dein Brot abgeben","outcomes":[{"text":"Er weint fast. Er hatte nur Köder dabei. Du bist jetzt „Truchsess des Internets“.","effects":{"stats":{"happiness":12},"vars":{"herz":2},"fame":1}}]},
+    {"label":"Lauter jubeln als er","outcomes":[{"text":"Am anderen Ufer gehen Fensterläden auf. Er verneigt sich. Das kommt selten vor.","effects":{"stats":{"happiness":13},"vars":{"wild":1}}}]},
+    {"label":"Woanders baden","outcomes":[{"text":"Man hört ihn auch dort.","effects":{"stats":{"happiness":6,"fitness":2}}}]}
+   ]
+  },
+  {
+   "id": "promi_papa",
+   "title": "Deine Reaktion auf seine Reaktion",
+   "text": "Papaplatine schaut live lustige Clips. Plötzlich läuft einer von dir: Du ziehst an einer Tür, auf der „Drücken“ steht. Elf Sekunden lang. 60.000 Leute sehen zu.",
+   "emoji": "🍝",
+   "conditions": {"jahr":{"min":2020,"max":2055},"minAge":13,"country":["DE","AT","CH"],"flagsNone":["inHaft"]},
+   "weight": 0.9,
+   "once": true,
+   "choices": [
+    {"label":"In den Chat schreiben: „Das bin ich“","outcomes":[{"chance":2,"text":"„NEIN!“ Er ruft dich live an. Ihr analysiert die Tür zwanzig Minuten lang.","effects":{"stats":{"happiness":16},"fame":4}},{"text":"Vierhundert andere schreiben dasselbe. Du bist jetzt eine Bewegung.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Ein Video drehen: Wie du auf ihn reagierst","outcomes":[{"text":"Er reagiert darauf. Du reagierst darauf. Nach Runde neun wird es Kunst.","effects":{"stats":{"happiness":14},"fame":3,"vars":{"wild":1}}}]},
+    {"label":"Die Tür verklagen","outcomes":[{"text":"Dein Anwalt lacht so sehr, dass er nichts berechnet.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Handy weglegen und rot werden","outcomes":[{"text":"Am nächsten Tag fragt niemand. Nur die Tür kennt die Wahrheit.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"T-Shirts mit „Drücken“ verkaufen","outcomes":[{"chance":2,"text":"Er trägt eins im nächsten Stream. Auf dem Rücken steht „Ziehen“.","effects":{"moneyLocal":900,"stats":{"happiness":13},"fame":2}},{"text":"Du verkaufst vier. Alle an die Tür. Also an den Laden mit der Tür.","effects":{"moneyLocal":20,"stats":{"happiness":7}}}]},
+    {"label":"Zur Tür zurückgehen und es noch mal versuchen","outcomes":[{"text":"Du drückst. Sie geht auf. Drei Leute klatschen. Einer hat gewartet.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Ihm höflich schreiben, dass er sehr gut zuschaut","outcomes":[{"text":"„Danke, das ist mein Beruf“, antwortet er. Es ist wirklich sein Beruf.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "promi_gronkel",
+   "title": "Eine sehr ruhige Stimme",
+   "text": "Im Zug sitzt dir ein Mann mit langem Bart gegenüber und beschreibt leise alles, was er tut: „So, dann machen wir mal die Flasche auf.“ Diese Stimme! Es ist Gronkel, der Urvater der Spielevideos.",
+   "emoji": "🧔",
+   "conditions": {"jahr":{"min":2012,"max":2055},"minAge":9,"country":["DE","AT","CH"],"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {"label":"Zuhören und einschlafen","outcomes":[{"text":"Der beste Schlaf seit Jahren. Er hat dich an deiner Station geweckt. Leise.","effects":{"stats":{"happiness":11,"health":3}}}]},
+    {"label":"Mitkommentieren","outcomes":[{"text":"„Und hier sehen wir einen Schaffner.“ – „Oh, ein seltener.“ Der ganze Wagen hört zu.","effects":{"stats":{"happiness":15},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":18},"label":"Dich für deine Kindheit bedanken","outcomes":[{"text":"Er wird ganz verlegen. „Dann machen wir jetzt mal ein Foto“, sagt er. Leise.","effects":{"stats":{"happiness":14},"vars":{"herz":2}}}]},
+    {"label":"Ihm dein selbst gebautes Klötzchenhaus zeigen","outcomes":[{"text":"Er lobt das Dach. Er hat sieben Fragen zum Keller. Es wird eine sehr lange Fahrt.","effects":{"stats":{"happiness":12,"smarts":1}}}]},
+    {"label":"Fragen, ob er die Haltestellen ansagen kann","outcomes":[{"chance":2,"text":"Der Schaffner erlaubt es. „So, Kassel. Na, schauen wir mal, wer da alles rein möchte.“","effects":{"stats":{"happiness":16}}},{"text":"„Das wäre ja Schwarzansagen“, sagt er und zwinkert.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Ihm von deinem Tag erzählen","outcomes":[{"text":"Er fasst ihn zusammen. Es klingt wie ein Abenteuer. War es auch, eigentlich.","effects":{"stats":{"happiness":13,"smarts":1}}}]},
+    {"label":"Aus Respekt leise sein","outcomes":[{"text":"Ihr nickt euch beim Aussteigen zu. Das zählt.","effects":{"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "promi_swiftly",
+   "title": "Ein Armband zu viel",
+   "text": "Draußen vor dem Stadion werden Armbänder getauscht. Eine Frau mit Mütze und Sonnenbrille tauscht mit dir. Auf ihrem Band steht „T.S.“. Es ist Tayla Swiftly, die größte Sängerin der Welt, zwanzig Minuten vor dem Auftritt.",
+   "emoji": "🎤",
+   "conditions": {"jahr":{"min":2012,"max":2050},"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 0.9,
+   "once": true,
+   "choices": [
+    {"label":"Nichts verraten und zwinkern","outcomes":[{"text":"Sie zwinkert zurück. In der Pause widmet sie ein Lied „der Person, die geschwiegen hat“. 70.000 Leute rätseln.","effects":{"stats":{"happiness":18},"vars":{"herz":1}}}]},
+    {"label":"In Ohnmacht fallen","outcomes":[{"text":"Du wachst backstage auf, mit Zuckerwatte und einem Kühlakku in Herzform.","effects":{"stats":{"happiness":14,"health":-1}}}]},
+    {"label":"Fragen, ob dein Liebeskummer ein Lied werden kann","outcomes":[{"chance":2,"text":"Zwei Jahre später: Titel vier, Zeile drei. Das bist du. Dein Ex weiß es auch.","effects":{"stats":{"happiness":17},"fame":2}},{"text":"„Ich habe selbst noch elf Alben Vorrat“, sagt sie freundlich.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Ihr das Band zurückgeben, es ist bestimmt wichtig","outcomes":[{"text":"Sie macht dir beide um. „Jetzt musst du wiederkommen.“","effects":{"stats":{"happiness":15},"vars":{"herz":2}}}]},
+    {"label":"Laut ihren Namen rufen","outcomes":[{"text":"Es dauert 0,8 Sekunden. Dann rennen 4.000 Leute. Auch du. Weg.","effects":{"stats":{"happiness":4,"fitness":2},"vars":{"fies":1}}}]},
+    {"label":"Ihr von deiner Katze erzählen","outcomes":[{"text":"Ihr zeigt euch Katzenfotos, bis jemand mit Kopfhörern panisch angerannt kommt.","effects":{"stats":{"happiness":16}}}]},
+    {"label":"Fragen, ob es noch Karten gibt","outcomes":[{"text":"Zwei Minuten später stehst du in der ersten Reihe und weinst bei allem, sogar beim Umbau.","effects":{"stats":{"happiness":18}}}]}
+   ]
+  },
+  {
+   "id": "promi_rolando",
+   "title": "Elfmeter am Flughafen",
+   "text": "Der Flug hat vier Stunden Verspätung. Neben dir warten Christiano Rolando und Leo Massi. Sie reden nicht miteinander. Zwischen ihnen liegt ein Ball.",
+   "emoji": "⚽",
+   "conditions": {"jahr":{"min":2008,"max":2045},"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {"label":"Den Ball ins Spiel bringen","outcomes":[{"text":"Zwei Koffer sind das Tor, du stehst drin. Du hältst einen. EINEN. Du erzählst es bis ans Lebensende.","effects":{"stats":{"happiness":20,"fitness":2},"fame":2}}]},
+    {"label":"Fragen, wer der Bessere ist","outcomes":[{"text":"Beide zeigen auf sich. Dann zeigen beide auf ein kleines Mädchen, das den Ball seit zehn Minuten hochhält.","effects":{"stats":{"happiness":15},"vars":{"herz":1}}}]},
+    {"label":"Ein Kartenspiel vorschlagen","outcomes":[{"text":"Leo Massi gewinnt still. Christiano Rolando verlangt eine Verlängerung.","effects":{"stats":{"happiness":15}}}]},
+    {"label":"Den berühmten Sprungjubel üben","outcomes":[{"chance":2,"text":"„Mehr Hüfte“, sagt er ernst und korrigiert deine Arme. Halb Gate 14 springt mit.","effects":{"stats":{"happiness":16,"fitness":1},"vars":{"wild":1}}},{"text":"Du landest auf einem Rollkoffer. Er rollt.","effects":{"stats":{"happiness":9,"health":-2},"vars":{"wild":1}}}]},
+    {"label":"Beiden ein Brötchen anbieten","outcomes":[{"text":"Der eine isst nur Hähnchen mit Reis. Der andere isst beide.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Ein Foto mit beiden, du in der Mitte","outcomes":[{"text":"Es wird das meistgeteilte Bild der Familie. Alle fragen, wer die zwei Männer neben dir sind, sagst du.","effects":{"stats":{"happiness":16},"fame":1}}]},
+    {"label":"Dich hinter der Zeitung verstecken","outcomes":[{"text":"Der Ball landet dreimal in der Zeitung. Beim dritten Mal spielst du zurück.","effects":{"stats":{"happiness":11}}}]}
+   ]
+  },
+  {
+   "id": "promi_kiano",
+   "title": "Der netteste Mann im Bus",
+   "text": "Der Bus ist voll. Ein Mann mit Bart und Motorradjacke steht auf und bietet dir seinen Platz an. Es ist Kiano Reefs. Natürlich ist er es.",
+   "emoji": "🏍️",
+   "conditions": {"jahr":{"min":2000,"max":2048},"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 0.9,
+   "once": true,
+   "choices": [
+    {"label":"Den Platz annehmen","outcomes":[{"text":"„Schönen Tag noch“, sagt er. Es wird ein schöner Tag. Du kannst es nicht erklären.","effects":{"stats":{"happiness":15}}}]},
+    {"label":"Den Platz an die Frau mit den Tüten weitergeben","outcomes":[{"text":"Er nickt dir zu. Es ist die höchste Auszeichnung, die es gibt.","effects":{"stats":{"happiness":17},"vars":{"herz":2}}}]},
+    {"label":"Einfach zusammen stehen","outcomes":[{"text":"Der Sitz bleibt leer. Drei Haltestellen lang herrscht vollkommene Harmonie.","effects":{"stats":{"happiness":13},"vars":{"wild":1}}}]},
+    {"label":"Fragen, warum er Bus fährt","outcomes":[{"text":"„Man lernt Leute kennen.“ Er fragt nach deinem Namen und merkt ihn sich.","effects":{"stats":{"happiness":15}}}]},
+    {"label":"Fragen, ob das alles hier echt ist","outcomes":[{"text":"Er schaut lange aus dem Fenster. „Der Bus schon“, sagt er.","effects":{"stats":{"happiness":12,"smarts":2}}}]},
+    {"label":"Ihm dein halbes Brot geben","outcomes":[{"text":"Ihr sitzt auf einer Bank und esst schweigend. Es wird ein berühmtes Foto. Man sieht dein Ohr.","effects":{"stats":{"happiness":16},"vars":{"herz":1},"fame":1}}]},
+    {"label":"Ihn in Ruhe lassen","outcomes":[{"text":"Beim Aussteigen sagt er „Danke“. Er meint genau das.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "promi_rauch",
+   "title": "Die letzte Frage",
+   "text": "Du sitzt bei „Wer wird steinreich?“ auf dem heißen Stuhl. Günter Rauch zieht eine Augenbraue hoch: „{€4000} haben Sie sicher. Wie viele Beine hat ein Hummer?“",
+   "emoji": "❓",
+   "conditions": {"jahr":{"min":2000,"max":2050},"minAge":18,"country":["DE","AT","CH"],"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {"label":"„Zehn“","outcomes":[{"text":"„Sind Sie sicher?“ Sieben Minuten Werbung. „Richtig!“ Konfetti in deinem Kragen.","effects":{"moneyLocal":7500,"stats":{"happiness":18,"smarts":2},"fame":2}}]},
+    {"label":"„Acht“","outcomes":[{"text":"„Das wären Spinnen“, sagt er sanft. Du fährst mit einem Kugelschreiber nach Hause. Und einem Trostpreis.","effects":{"moneyLocal":500,"stats":{"happiness":-3,"smarts":1},"fame":1}}]},
+    {"label":"Aufhören und das Geld nehmen","outcomes":[{"text":"„Vernünftig“, sagt er und klingt ein bisschen enttäuscht.","effects":{"moneyLocal":4000,"stats":{"happiness":9},"fame":1}}]},
+    {"label":"Den Telefonjoker anrufen: deine Mutter","outcomes":[{"chance":2,"text":"„Zehn. Und hast du gegessen?“ Das Studio tobt. Richtig ist es auch.","effects":{"moneyLocal":7500,"stats":{"happiness":20},"bondAll":3,"fame":3}},{"text":"Sie nutzt die dreißig Sekunden, um von Tante Inges Knie zu erzählen.","effects":{"moneyLocal":500,"stats":{"happiness":8},"fame":2}}]},
+    {"label":"Zurückfragen, ob mit oder ohne Scheren","outcomes":[{"text":"Er blättert. Er flüstert mit der Redaktion. „Kluge Frage“, sagt er. „Mit.“ Du weißt es jetzt.","effects":{"moneyLocal":7500,"stats":{"happiness":15,"smarts":3},"fame":2}}]},
+    {"label":"Das Publikum fragen","outcomes":[{"chance":34,"text":"Prozent sagen „Kommt auf die Soße an“. Du nimmst das Geld.","effects":{"moneyLocal":4000,"stats":{"happiness":11},"fame":1}}]},
+    {"label":"Ihm die Augenbraue nachmachen","outcomes":[{"text":"Ihr zieht beide. Niemand gibt nach. Die Sendung wird überzogen.","effects":{"moneyLocal":4000,"stats":{"happiness":14},"vars":{"wild":2},"fame":2}}]}
+   ]
+  },
+  {
+   "id": "promi_bohle",
+   "title": "Das Urteil",
+   "text": "Eine Freundin hat dich heimlich bei einer Castingshow angemeldet. Vorne sitzt Dieter Bohle im rosa Poloshirt und sagt: „So, dann leg mal los. Aber nicht so, dass mein Hund heult.“",
+   "emoji": "🎶",
+   "conditions": {"jahr":{"min":2002,"max":2045},"minAge":14,"maxAge":60,"country":["DE","AT","CH"],"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {"label":"Singen, so gut du kannst","outcomes":[{"chance":2,"text":"Stille. „Mein Hund hat nicht geheult“, sagt er. Von ihm ist das ein Heiratsantrag.","effects":{"stats":{"happiness":16},"fame":3}},{"text":"„Weißt du, wie das klang? Wie ein Staubsauger, der heim will.“ Der Spruch läuft drei Wochen lang im Fernsehen.","effects":{"stats":{"happiness":-2},"fame":3}}]},
+    {"label":"Den Hund nachmachen","outcomes":[{"text":"Er lacht so sehr, dass er unter den Tisch rutscht. Du kommst weiter. Als Hund.","effects":{"stats":{"happiness":15},"vars":{"wild":2},"fame":3}}]},
+    {"label":"Ihn selbst singen lassen","outcomes":[{"text":"Er steht auf. Es ist 1986. Alle können den Text.","effects":{"stats":{"happiness":14},"fame":1}}]},
+    {"label":"Ihm einen besseren Spruch schreiben","outcomes":[{"chance":2,"text":"„Du klingst wie eine Tür, die studiert hat.“ Er schreibt es auf. Du bekommst Geld dafür.","effects":{"moneyLocal":600,"stats":{"happiness":12,"smarts":1}}},{"text":"„Zu nett“, sagt er.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Ein Gedicht über deine Freundin vortragen, die dich angemeldet hat","outcomes":[{"text":"Vier Strophen Rache, sehr gut gereimt. Sie weint vor Lachen in Reihe eins.","effects":{"stats":{"happiness":13},"vars":{"fies":1},"fame":1}}]},
+    {"label":"Dich umdrehen und gehen, sehr elegant","outcomes":[{"text":"„Der beste Abgang der Staffel“, sagt er. Es wird der Vorspann.","effects":{"stats":{"happiness":10},"fame":2}}]},
+    {"label":"Fragen, wo das Poloshirt her ist","outcomes":[{"text":"Zwanzig Minuten über Kragen. Du hast noch nie jemanden so glücklich gesehen.","effects":{"stats":{"happiness":11,"looks":1}}}]}
+   ]
+  },
+  {
+   "id": "promi_rammsee",
+   "title": "Wo ist die Soße?",
+   "text": "Gordon Rammsee hat eine Autopanne, genau vor deiner Tür. Er hat Hunger. Er steht jetzt in deiner Küche und sieht in deinen Topf.",
+   "emoji": "🍳",
+   "conditions": {"jahr":{"min":2005,"max":2048},"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {"label":"Ihm deine Nudeln servieren","outcomes":[{"chance":2,"text":"Er kaut. Er schließt die Augen. „Wer hat dir das beigebracht?“ – „Niemand.“ – „Das merkt man. Weiter so.“","effects":{"stats":{"happiness":15,"smarts":1}}},{"text":"„DIE NUDEL IST SO ROH, SIE SPRICHT NOCH ITALIENISCH!“ Die Nachbarn klatschen.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Zurückschreien","outcomes":[{"text":"Ihr schreit euch elf Minuten lang über Butter an. Danach ist er entspannt wie nie.","effects":{"stats":{"happiness":15},"vars":{"wild":2}}}]},
+    {"label":"Ihn kochen lassen","outcomes":[{"text":"Aus einem Ei, drei Radieschen und dem Rest im Glas wird das beste Essen deines Lebens.","effects":{"stats":{"happiness":17,"health":1}}}]},
+    {"label":"Fertigpizza","outcomes":[{"text":"Er sieht den Karton lange an. „Backofen vorgeheizt?“ – „Nein.“ Er muss sich setzen.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Ein Kind den Nachtisch machen lassen","outcomes":[{"text":"Gummibärchen auf Joghurt. „Wunderschön angerichtet, Chef“, flüstert er. Zu Kindern ist er immer so.","effects":{"stats":{"happiness":16},"vars":{"herz":1}}}]},
+    {"label":"Lieber beim Auto helfen","outcomes":[{"text":"Es war nur der Tank. „DER TANK IST SO LEER, …“ Du kennst den Rest.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Nach einem Autogramm auf der Pfanne fragen","outcomes":[{"text":"Er unterschreibt und schrubbt sie vorher. Zweimal.","effects":{"stats":{"happiness":12}}}]}
+   ]
+  },
+  {
+   "id": "promi_mosk",
+   "title": "Ein Beitrag um drei Uhr nachts",
+   "text": "Elan Mosk, Raketenbauer und Milliardär, hat um drei Uhr nachts dein Foto von einer Kartoffel geteilt. Dazu ein einziges Wort: „Interessant.“",
+   "emoji": "🚀",
+   "conditions": {"jahr":{"min":2015,"max":2050},"minAge":15,"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {"label":"Antworten: „Welcher Teil?“","outcomes":[{"chance":2,"text":"„Die Form.“ Mehr kommt nie. Fachleute diskutieren wochenlang.","effects":{"stats":{"happiness":13},"fame":3}},{"text":"Keine Antwort. Aber 9.000 andere Leute erklären dir die Kartoffel.","effects":{"stats":{"happiness":6},"fame":2}}]},
+    {"label":"Die Kartoffel verkaufen","outcomes":[{"chance":2,"text":"Ein Sammler zahlt {€2600}. Er sagt, sie habe „Potenzial“.","effects":{"moneyLocal":2600,"stats":{"happiness":14},"fame":1}},{"text":"Bis das Paket ankommt, treibt sie. Der Käufer findet das visionär.","effects":{"moneyLocal":400,"stats":{"happiness":11}}}]},
+    {"label":"Vorschlagen, sie ins All zu schicken","outcomes":[{"text":"Er macht es. Sie kreist jetzt um die Erde. Alle 92 Minuten winkst du.","effects":{"stats":{"happiness":18},"fame":3,"vars":{"wild":1}}}]},
+    {"label":"Die Kartoffel essen","outcomes":[{"text":"Mit Quark. Der wertvollste Quark deines Lebens.","effects":{"stats":{"happiness":9,"health":1},"vars":{"wild":1}}}]},
+    {"label":"Alle Benachrichtigungen ausschalten","outcomes":[{"text":"Am Morgen ist alles vorbei. Die Kartoffel hat mehr Fans als du.","effects":{"stats":{"happiness":6},"fame":1}}]},
+    {"label":"Ihm raten, schlafen zu gehen","outcomes":[{"text":"„Guter Punkt“, schreibt er. Um 3:04 Uhr teilt er eine Karotte.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Ein Konto für die Kartoffel anlegen","outcomes":[{"text":"Sie hat Humor, Haltung und keine Meinung zu Zinsen. Sie wird sehr beliebt.","effects":{"stats":{"happiness":12,"smarts":1},"fame":3}}]}
+   ]
+  },
+  {
+   "id": "promi_merkur",
+   "title": "Kasse drei",
+   "text": "Im Supermarkt legt eine Frau im Blazer vor dir ihre Sachen aufs Band: Kohlrabi, Weißwein, Backpapier, alles nach Größe sortiert. Es ist Angela Merkur. Ihr fehlen vier Cent.",
+   "emoji": "🛒",
+   "conditions": {"jahr":{"min":2006,"max":2040},"minAge":10,"country":["DE"],"flagsNone":["inHaft"]},
+   "weight": 0.9,
+   "once": true,
+   "choices": [
+    {"label":"Die vier Cent dazulegen","outcomes":[{"text":"„Das bekommen Sie zurück“, sagt sie. Drei Wochen später liegt ein Umschlag im Briefkasten. Vier Cent, mit Quittung.","effects":{"stats":{"happiness":16},"vars":{"herz":1}}}]},
+    {"label":"Sagen: „Sie schaffen das“","outcomes":[{"text":"Eine lange Pause. Dann, ganz kurz, ein Mundwinkel.","effects":{"stats":{"happiness":15},"vars":{"wild":1}}}]},
+    {"label":"Nach dem Rezept für die Kartoffelsuppe fragen","outcomes":[{"text":"„Stampfen, nicht pürieren. Dann bleiben Stückchen.“ Du hast nie wieder püriert.","effects":{"stats":{"happiness":12,"smarts":2}}}]},
+    {"label":"Ihr den Vortritt am Pfandautomaten lassen","outcomes":[{"text":"Sie hat genau eine Flasche. Sie wartet auf den Bon. Ordnung muss sein.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Unauffällig deinen Einkauf sortieren","outcomes":[{"text":"Sie schaut auf dein Band und nickt. Du nimmst die Nerven zusammen und zahlst passend.","effects":{"stats":{"happiness":13,"smarts":1}}}]},
+    {"label":"Den Trennstab reichen","outcomes":[{"text":"Sie legt ihn genau in die Mitte. Es ist die gerechteste Teilung, die du je gesehen hast.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Höflich nach einem Selfie fragen","outcomes":[{"text":"Ihre Hände finden von allein zueinander. Deine auch. Die Kassiererin macht mit.","effects":{"stats":{"happiness":14},"fame":1}}]}
+   ]
+  },
+  {
+   "id": "promi_obamba",
+   "title": "Zwei Kugeln, bitte",
+   "text": "Im Eiscafé werden plötzlich alle still. Barry Obamba steht an der Theke, die Ärmel hochgekrempelt, und kann sich nicht zwischen Pistazie und Zitrone entscheiden. Er sieht dich an: „Was meinen … Sie?“",
+   "emoji": "🍦",
+   "conditions": {"jahr":{"min":2009,"max":2045},"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {"label":"„Pistazie“","outcomes":[{"text":"Er probiert. Eine Pause, in der man Eis nachfüllen könnte. „Ja“, sagt er. Der Laden jubelt.","effects":{"stats":{"happiness":15}}}]},
+    {"label":"„Beides, wir schaffen das“","outcomes":[{"text":"„Den Satz kenne ich irgendwoher“, sagt er und lacht dieses Lachen.","effects":{"stats":{"happiness":16},"vars":{"wild":1}}}]},
+    {"label":"Ihm dein Schlumpfeis zum Probieren anbieten","outcomes":[{"text":"Seine Zunge ist blau. Um 18 Uhr ist sie das in den Nachrichten noch immer.","effects":{"stats":{"happiness":16},"fame":1,"vars":{"wild":1}}}]},
+    {"label":"Einen Leibwächter fragen, was er möchte","outcomes":[{"text":"Er schaut nach links, nach rechts, flüstert in den Ärmel: „Erdbeere.“ Es ist sein bester Tag seit Jahren.","effects":{"stats":{"happiness":16},"vars":{"herz":2},"moneyLocal":-3}}]},
+    {"label":"Ihn zu einem Korbwurf herausfordern","outcomes":[{"chance":2,"text":"Mit zusammengeknüllter Serviette. Du triffst, er trifft, der Kellner trifft.","effects":{"stats":{"happiness":15,"fitness":1}}},{"text":"Er trifft, ohne hinzusehen. Du triffst die Milchschaumdüse.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Fragen, was er am meisten vermisst","outcomes":[{"text":"„Dass jemand den Mund hält, wenn ich eine Pause mache.“ Du sagst nichts. Er strahlt.","effects":{"stats":{"happiness":14,"smarts":1}}}]},
+    {"label":"Ganz normal dein Eis essen","outcomes":[{"text":"„Schön ruhig hier“, sagt er im Gehen zu dir. Mehr Lob geht nicht.","effects":{"stats":{"happiness":11}}}]}
+   ]
+  },
+  {
+   "id": "promi_blitz",
+   "title": "Den Bus verpasst",
+   "text": "Der letzte Bus fährt los. Du rennst. Neben dir rennt noch jemand, sehr entspannt, sehr groß: Usain Blitz, der schnellste Mann der Welt. Er hat ihn auch verpasst.",
+   "emoji": "⚡",
+   "conditions": {"jahr":{"min":2009,"max":2042},"minAge":9,"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {"label":"„Halten Sie ihn auf!“","outcomes":[{"text":"Er ist nach drei Sekunden vorne, lehnt sich an die Tür und plaudert mit dem Fahrer, bis du da bist.","effects":{"stats":{"happiness":15}}}]},
+    {"label":"Mit ihm um die Wette rennen","outcomes":[{"text":"Du siehst ihn kurz. Dann siehst du einen Punkt. Dann holt er dich ab und läuft noch mal mit dir.","effects":{"stats":{"happiness":14,"fitness":3}}}]},
+    {"label":"Zusammen zu Fuß gehen","outcomes":[{"text":"Er geht sehr langsam. „Endlich hetzt mich mal keiner“, sagt er.","effects":{"stats":{"happiness":14},"vars":{"herz":2}}}]},
+    {"label":"Die berühmte Pose machen","outcomes":[{"text":"Ihr zielt beide in den Himmel. Eine Laterne geht aus. Zufall. Vermutlich.","effects":{"stats":{"happiness":14},"vars":{"wild":1}}}]},
+    {"label":"Fragen, ob er dich trägt","outcomes":[{"chance":2,"text":"41 km/h, Fahrtwind, Freudenschreie. Ihr überholt den Bus.","effects":{"stats":{"happiness":20},"vars":{"wild":2}}},{"text":"„Ich habe Rücken“, sagt er. Ihr nehmt ein Taxi.","effects":{"stats":{"happiness":9},"moneyLocal":-15}}]},
+    {"label":"Ihm deine Chicken Nuggets anbieten","outcomes":[{"text":"Er sieht dich an, als hättest du ihm eine Medaille umgehängt.","effects":{"stats":{"happiness":15},"vars":{"herz":1}}}]},
+    {"label":"Stehen bleiben und zuschauen","outcomes":[{"text":"So sieht das also aus, wenn es jemand richtig macht.","effects":{"stats":{"happiness":10}}}]}
+   ]
+  },
+  {
+   "id": "promi_dackel",
+   "title": "Zwei Hunde, ein Name",
+   "text": "Im Park rufst du deinen Leihhund: „Snoop!“ Es kommen ein Dackel und ein sehr großer, sehr gelassener Rapper mit Zöpfen: Snoop Dackel. Beide schauen dich fragend an.",
+   "emoji": "🐾",
+   "conditions": {"jahr":{"min":2000,"max":2045},"minAge":12,"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {"label":"Beiden ein Leckerli geben","outcomes":[{"text":"„Danke, Nachbar“, sagt der eine. Der andere wedelt. Du weißt nicht mehr genau, wer.","effects":{"stats":{"happiness":17},"vars":{"wild":1}}}]},
+    {"label":"Dich entschuldigen","outcomes":[{"text":"„Kein Stress.“ So entspannt hat noch nie jemand etwas gesagt. Dein Blutdruck sinkt für Monate.","effects":{"stats":{"happiness":11,"health":4}}}]},
+    {"label":"Einen Reim auf „Dackel“ suchen","outcomes":[{"chance":2,"text":"„Fackel, Gewackel, Debakel.“ Er nickt im Takt. Du stehst jetzt auf einem Album, ganz hinten, leise.","effects":{"stats":{"happiness":16},"fame":3}},{"text":"„Wackel … dackel?“ Der Hund geht.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Mit ihm backen, er hat gerade Zeit","outcomes":[{"text":"Zimtschnecken, drei Bleche. Er hört beim Kneten Volksmusik. Darüber reden wir nicht.","effects":{"stats":{"happiness":16,"health":-1}}}]},
+    {"label":"Den Hund das Autogramm holen lassen","outcomes":[{"text":"Er bringt dir einen Stock. Darauf steht: „Für den Kollegen.“","effects":{"stats":{"happiness":14}}}]},
+    {"label":"Eine Runde zusammen gehen","outcomes":[{"text":"Zwei Stunden für einen Kilometer. Es war genau das richtige Tempo.","effects":{"stats":{"happiness":15,"fitness":1}}}]},
+    {"label":"Den Hund umbenennen","outcomes":[{"text":"Er heißt jetzt Günter. Er hört nicht darauf. Er hat auch auf Snoop nie gehört.","effects":{"stats":{"happiness":9}}}]}
+   ]
+  },
+  {
+   "id": "promi_senat",
+   "title": "Tag 27 im Stream",
+   "text": "Du lieferst eine Pizza ab. Die Tür geht auf, und dahinter läuft seit 27 Tagen ohne Pause ein Stream: Kai Senat im Schlafanzug, 400.000 Zuschauer, ein echtes Lama. „Komm rein!“",
+   "emoji": "📺",
+   "conditions": {"jahr":{"min":2022,"max":2055},"minAge":14,"flagsNone":["inHaft"]},
+   "weight": 0.8,
+   "once": true,
+   "choices": [
+    {"label":"Reingehen und einfach mitessen","outcomes":[{"text":"Du bleibst drei Tage. Der Chat hat dir einen Titel verliehen: „Pizza-Onkel“. Egal, wer du bist.","effects":{"stats":{"happiness":16},"fame":5}}]},
+    {"label":"Das Lama streicheln","outcomes":[{"text":"Es mag dich. Es mochte bisher niemanden. 400.000 Leute werden sehr still.","effects":{"stats":{"happiness":16},"vars":{"herz":1},"fame":2}}]},
+    {"label":"Auf Trinkgeld warten","outcomes":[{"chance":2,"text":"Der Chat sammelt. Nach vier Minuten sind es {€1500}.","effects":{"moneyLocal":1500,"stats":{"happiness":15},"fame":1}},{"text":"Du bekommst einen Applaus und ein halbes Stück Pizza.","effects":{"stats":{"happiness":9},"fame":1}}]},
+    {"label":"Ihn fragen, wann er zuletzt geschlafen hat","outcomes":[{"text":"„Tag 19?“ Du machst das Licht aus. 400.000 Menschen flüstern „Gute Nacht“.","effects":{"stats":{"happiness":16},"vars":{"herz":2},"fame":2}}]},
+    {"label":"In die Kamera grüßen","outcomes":[{"text":"„Hallo Mama.“ Deine Mutter kennt den Stream. Sie ist seit Tag 3 dabei.","effects":{"stats":{"happiness":15},"bondAll":2,"fame":1}}]},
+    {"label":"Die Wohnung aufräumen","outcomes":[{"text":"Zwei Stunden, elf Säcke. Es ist der meistgesehene Teil der Woche.","effects":{"stats":{"happiness":12,"fitness":1},"fame":2}}]},
+    {"label":"Pizza abstellen und fliehen","outcomes":[{"text":"Der Clip heißt „Der Klügste“ und läuft in Dauerschleife.","effects":{"stats":{"happiness":8},"fame":1}}]}
+   ]
+  },
+  {
+   "id": "promi_hologramm",
+   "title": "Tournee ohne Körper",
+   "text": "Tayla Swiftly geht wieder auf Tournee, als Hologramm. In der Schlange stehen Großmütter, die sich noch an das erste Mal erinnern, und Kinder, die alle Texte können.",
+   "emoji": "✨",
+   "conditions": {"jahr":{"min":2060},"minAge":10,"flagsNone":["inHaft"]},
+   "weight": 1.2,
+   "once": true,
+   "choices": [
+    {"label":"Hingehen und mitsingen","outcomes":[{"text":"Neben dir hält eine alte Frau ihr Armband hoch, die Perlen sind ganz blass. Ihr singt beide falsch und sehr laut.","effects":{"moneyLocal":-80,"stats":{"happiness":16},"vars":{"herz":1}}}]},
+    {"label":"Fragen, ob das noch ein Konzert ist","outcomes":[{"text":"„Hörst du die Leute?“, fragt der Ordner. Du hörst sie. Du hörst auf zu fragen.","effects":{"stats":{"happiness":9,"smarts":2}}}]},
+    {"label":"Durch das Hologramm laufen","outcomes":[{"text":"Es kitzelt. Für zwei Sekunden bist du ein Weltstar. Dann bist du beim Sicherheitsdienst.","effects":{"stats":{"happiness":12},"vars":{"wild":2},"fame":1}}]},
+    {"conditions":{"minAge":16},"label":"Selbst ein Hologramm von dir machen lassen","outcomes":[{"chance":2,"text":"Es steht jetzt im Flur und winkt dem Paketboten.","effects":{"moneyLocal":-200,"stats":{"happiness":11}}},{"text":"Es sieht besser aus als du. Die Familie lädt es zum Essen ein.","effects":{"moneyLocal":-200,"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Einer Großmutter deinen Platz geben","outcomes":[{"text":"Sie erzählt dir dafür, wie es damals wirklich war. Mit Regen. Es war mit Regen besser.","effects":{"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Alte Musik zu Hause hören","outcomes":[{"text":"Auf einer Scheibe, die sich dreht. Sie knackt. Du auch, inzwischen.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Armbänder vor der Halle verkaufen","outcomes":[{"chance":2,"text":"Ausverkauft, bevor das erste Lied vorbei ist.","effects":{"moneyLocal":420,"stats":{"happiness":8}}},{"text":"Die Kinder machen längst bessere. Du kaufst drei.","effects":{"moneyLocal":-15,"stats":{"happiness":9}}}]}
+   ]
+  }
+ ]
+}

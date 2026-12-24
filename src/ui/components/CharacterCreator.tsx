@@ -2,7 +2,7 @@
 import { APP_NAME } from '../../app/brand';
 import { useMemo, useState, type ReactNode } from 'react';
 import { randomSeed } from '../../core';
-import { EYE_COLORS, START_AGES, randomCharacterOptions, type CharacterOptions } from '../../life';
+import { ERSTER_JAHRGANG, EYE_COLORS, HEUTE, START_AGES, randomCharacterOptions, randomJahrgang, zeitmarken, type CharacterOptions } from '../../life';
 import { WORLD, CITY_SIZE_LABEL, citiesOf, citySize, type Appearance, type Gender, type HairColor, type SkinTone } from '../../world';
 import { tr, decimalSep } from '../../i18n';
 import { dailyNr } from '../../meta';
@@ -41,7 +41,7 @@ const COUNTRY_GROUPS = (() => {
 })();
 
 type Draft = ReturnType<typeof randomCharacterOptions>;
-type Editing = 'name' | 'look' | 'place' | 'start' | null;
+type Editing = 'name' | 'look' | 'place' | 'start' | 'year' | null;
 
 const STARTS: Record<number, [title: string, hint: string]> = {
   0: [tr`Ab der Geburt`, tr`Alles selbst erleben, vom ersten Wort an.`],
@@ -91,6 +91,7 @@ export function CharacterCreator({ onCreate, onDaily, unseen, onTrophies, onSett
   const [rolls, setRolls] = useState(0);
   const [start, setStart] = useState(savedStart);
   const [royal, setRoyal] = useState(false);
+  const [year, setYear] = useState(() => randomJahrgang(randomSeed()));
   const cities = useMemo(() => citiesOf(draft.countryId), [draft.countryId]);
   const city = cities.find((c) => c.id === draft.cityId) ?? cities[0];
   const country = WORLD.countries.find((c) => c.id === draft.countryId)!;
@@ -133,7 +134,9 @@ export function CharacterCreator({ onCreate, onDaily, unseen, onTrophies, onSett
         <p className="creator-text">
           {tr`Ich heiße`}{' '}
           <span className="slot-end"><button type="button" className="slot" onClick={() => setEdit('name')}>{ready ? `${draft.firstName} ${draft.lastName}` : tr`…`}</button>,</span>{' '}
-          {tr`komme in`}{' '}
+          {tr`komme`}{' '}
+          <button type="button" className="slot" onClick={() => setEdit('year')}>{year}</button>{' '}
+          {tr`in`}{' '}
           <button type="button" className="slot" onClick={() => setEdit('place')}>{city.name}, {country.name}</button>{' '}
           {tr`zur Welt und werde mal`}{' '}
           <button type="button" className="slot" onClick={() => setEdit('look')}>{(a.height / 100).toFixed(2).replace('.', decimalSep())} m</button>{' '}
@@ -149,8 +152,8 @@ export function CharacterCreator({ onCreate, onDaily, unseen, onTrophies, onSett
       <Hills
         choices={[
           { key: 'tag', label: tr`Leben des Tages`, meta: dailyTeaser(dailyNr()), onChoose: onDaily },
-          { key: 'roll', label: tr`Neu würfeln`, onChoose: () => { setRolls((n) => n + 1); reroll(); } },
-          { key: 'start', label: ready ? (start === 0 ? tr`Zur Welt kommen` : tr`Mit ${start} einsteigen`) : tr`Erst einen Namen eintragen`, onChoose: () => (ready ? onCreate(royal ? { ...draft, royal } : draft, start) : setEdit('name')) },
+          { key: 'roll', label: tr`Neu würfeln`, onChoose: () => { setRolls((n) => n + 1); setYear(randomJahrgang(randomSeed())); reroll(); } },
+          { key: 'start', label: ready ? (start === 0 ? tr`Zur Welt kommen` : tr`Mit ${start} einsteigen`) : tr`Erst einen Namen eintragen`, onChoose: () => (ready ? onCreate({ ...draft, jahrgang: year, ...(royal ? { royal } : {}) }, start) : setEdit('name')) },
         ]}
       />
 
@@ -186,6 +189,23 @@ export function CharacterCreator({ onCreate, onDaily, unseen, onTrophies, onSett
             <input type="range" min={145} max={210} value={a.height} onChange={(e) => look({ height: Number(e.target.value) })} />
           </label>
           <div className="sheet-actions"><button type="button" className="btn btn-primary" onClick={() => setEdit(null)}>{tr`Fertig`}</button></div>
+        </Sheet>
+      )}
+
+      {edit === 'year' && (
+        <Sheet title={tr`Geburtsjahr`} onClose={() => setEdit(null)}>
+          <label className="field">
+            <span className="year-pick">{year}</span>
+            <input type="range" min={ERSTER_JAHRGANG} max={HEUTE} value={year} aria-label={tr`Geburtsjahr`} onChange={(e) => setYear(Number(e.target.value))} />
+          </label>
+          <ul className="year-marks" aria-label={tr`Das erlebst du`}>
+            {zeitmarken(year).map((m) => <li key={m.jahr}><strong>{m.jahr}</strong><span>{m.text}</span><span className="muted">{tr`mit ${m.age}`}</span></li>)}
+          </ul>
+          <p className="muted small">{tr`Was wirklich geschah, kommt in seinem Jahr. Die Zukunft ist offen. Geldbeträge gelten immer in heutiger Kaufkraft.`}</p>
+          <div className="sheet-actions">
+            <button type="button" className="btn btn-secondary" onClick={() => setYear(randomJahrgang(randomSeed()))}>{tr`Würfeln`}</button>
+            <button type="button" className="btn btn-primary" onClick={() => setEdit(null)}>{tr`Fertig`}</button>
+          </div>
         </Sheet>
       )}
 

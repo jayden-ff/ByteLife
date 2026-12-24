@@ -9,6 +9,7 @@ import { registerSceneExtras, type SceneChoiceDef } from './scenes';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
+import { jahr } from './zeit';
 import { openMoment, resolvePendingFamePrompt, rollFameMoment } from './fame-moments';
 import {
   accountFollowers,
@@ -110,6 +111,7 @@ export interface PlatformView {
 function blockReason(state: GameState): string | undefined {
   if (state.character.age < ACCOUNT_MIN_AGE) return tr`Accounts gibt es ab ${ACCOUNT_MIN_AGE}.`;
   if (hasFlag(state, 'inHaft')) return tr`In Haft gibt es kein Handy.`;
+  if (jahr(state) < 2005) return tr`Es ist ${jahr(state)}. Soziale Medien hat noch niemand erfunden.`;
   return undefined;
 }
 
