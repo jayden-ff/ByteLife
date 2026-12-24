@@ -1,7 +1,7 @@
 import type { GameState, Rng } from '../core';
 import justiceDataRaw from '../content/world/justice.json';
 import type { LifeContent } from './types';
-import { addStat, clamp, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, formatMoney, hasFlag, jahre, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 import { breakUp, partnerOf } from './people';
 import { endJob } from './career';
@@ -541,8 +541,8 @@ export function sentenceHint(state: GameState, severity: number): string {
   const lo = severity <= 2 ? 0 : Math.max(1, Math.round((severity === 3 ? 1 : 3) * rule.sentenceMult));
   const hi = Math.min(rule.maxYears, Math.round((severity <= 2 ? 2 : severity === 3 ? 4 : 4 + severity) * rule.sentenceMult));
   if (severity <= 1) return tr`Verwarnung oder Geldstrafe`;
-  if (lo === 0) return tr`Geldstrafe bis ${hi} Jahre`;
-  return tr`${lo} bis ${hi} Jahre Haft`;
+  if (lo === 0) return tr`Geldstrafe bis ${jahre(hi)}`;
+  return lo >= hi ? tr`${jahre(hi)} Haft` : tr`${lo} bis ${hi} Jahre Haft`;
 }
 
 /**

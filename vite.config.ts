@@ -1,6 +1,6 @@
 /// <reference types="vitest/config" />
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -32,6 +32,7 @@ function serviceWorkerPrecache(): Plugin {
       );
     },
     closeBundle() {
+      if (!existsSync(resolve(outDir, 'index.html'))) return; // Build abgebrochen, die eigentliche Meldung soll sichtbar bleiben
       const swPath = resolve(outDir, 'sw.js');
       const list = [...files].sort();
       const html = readFileSync(resolve(outDir, 'index.html'));
@@ -44,11 +45,37 @@ function serviceWorkerPrecache(): Plugin {
   };
 }
 
+/**
+ * Die Startdatei darf Inhalte und Spielsysteme nicht direkt laden: Sonst werden ihre Texte übersetzt, bevor das
+ * englische Wörterbuch da ist, und bleiben deutsch. Außerdem bliebe der Bildschirm beim Start länger leer.
+ */
+function leanEntry(): Plugin {
+  return {
+    name: 'lean-entry',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      const seen = new Set<string>();
+      const visit = (file: string) => {
+        const chunk = bundle[file];
+        if (seen.has(file) || chunk?.type !== 'chunk') return;
+        seen.add(file);
+        chunk.imports.forEach(visit);
+      };
+      for (const c of Object.values(bundle)) if (c.type === 'chunk' && c.isEntry) visit(c.fileName);
+      const heavy = [...seen].filter((f) => {
+        const c = bundle[f];
+        return c.type === 'chunk' && c.moduleIds.some((id) => /src[\\/](content|life|meta|world)[\\/]/.test(id));
+      });
+      if (heavy.length) this.error(`Die Startdatei lädt Spielinhalte direkt: ${heavy.join(', ')}. Gruppen in codeSplitting prüfen.`);
+    },
+  };
+}
+
 export default defineConfig({
   // Relative Pfade: funktioniert auf jedem Hosting-Unterpfad (GitHub Pages: /<Repo-Name>/) und später in einer Capacitor-Hülle.
   base: './',
   // Eigene JSX-Laufzeit: ersetzt Emojis in Texten durch die Symbole aus src/ui/symbols.
-  plugins: [react({ jsxImportSource: '#ui' }), serviceWorkerPrecache()],
+  plugins: [react({ jsxImportSource: '#ui' }), leanEntry(), serviceWorkerPrecache()],
   server: { host: true },
   preview: { host: true },
   build: {
@@ -60,6 +87,8 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            // Sprache und Startcode für sich, sonst landen sie in der Datei der Spielsysteme (siehe leanEntry).
+            { name: 'start', test: /src[\\/](i18n[\\/](index\.ts|text\.ts|locales[\\/])|app[\\/](native|brand)\.ts)/, priority: 10 },
             // Inhalte getrennt cachen: Code-Updates laden keine Spieltexte neu und umgekehrt.
             { name: 'content-de', test: /src[\\/]content[\\/]de[\\/]/ },
             { name: 'content-world', test: /src[\\/]content[\\/]world[\\/]/ },

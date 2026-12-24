@@ -39,7 +39,7 @@ export function AssetsTab({ game }: { game: Game }) {
 
       {adult && <CarSection game={game} />}
 
-      {adult && <p className="muted small">{tr`Aktien, ETFs, Krypto und eigene Firma findest du unter 📈 Anlegen. Wohnungen, Häuser, Renovierungen und Umzüge unter 🏡 Wohnen.`}</p>}
+      {adult && <p className="muted small">{tr`Aktien, ETFs und Krypto findest du unter „Anlegen“, deine Firma unter „Arbeit“. Wohnungen, Häuser, Renovierungen und Umzüge liegen unter „Zuhause“.`}</p>}
       {!adult && <p className="muted small">{tr`Autos, Wohnungen und Geldanlagen gibt es ab 18.`}</p>}
     </>
   );

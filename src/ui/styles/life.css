@@ -9,7 +9,8 @@
 .who-face { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--plate); overflow: hidden; }
 .who-text { min-width: 0; display: grid; }
 .who-name { font: 800 23px/1.15 var(--display); font-stretch: 92%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.who-line { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 16px; }
+/* Lange Berufe bekommen eine zweite Zeile, statt mitten im Ort zu enden. */
+.who-line { color: var(--muted); font-size: 16px; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 
 /* Pegel: Füllstand = Wert, das Symbol schwimmt obenauf. */
 .gauges { display: flex; height: 112px; }
@@ -135,4 +136,13 @@
   .side { height: 100dvh; min-width: 0; position: relative; }
   .side .area { padding-bottom: 40px; }
   .side .area > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+}
+
+/* Schmale Handys: Kopf und Bogen rücken enger zusammen. */
+@media (max-width: 374px) {
+  .who-name { font-size: 20px; font-stretch: 84%; }
+  .who-line { font-size: 14.5px; }
+  .is-compact .gauge-float { left: 4px; font-size: 14px; }
+  .is-compact .gauge-value { left: 21px; font-size: 14px; font-stretch: 76%; }
+  .dial[data-mode='area'] .dial-label { font-size: 10.5px; letter-spacing: -0.04em; }
 }

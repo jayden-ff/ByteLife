@@ -102,7 +102,7 @@ export function eulogy(state: GameState, content: LifeContent): Eulogy {
       const big = firm.peakStaff >= 50 ? 12 : 0;
       if (firm.outcome === 'laufend') say(78 + big,
         tr`${firm.name} läuft weiter. Am Empfang brennt eine Kerze, und niemand traut sich auf deinen Stuhl.`,
-        tr`${firm.name} war dein Leben. Bis zu ${firm.peakStaff} Leute standen auf der Gehaltsliste, und du kanntest erstaunlich viele Geburtstage.`);
+        firm.peakStaff < 1 ? tr`${firm.name} war dein Leben. Chefetage, Belegschaft und Betriebsfeier, alles in einer Person.` : firm.peakStaff === 1 ? tr`${firm.name} war dein Leben. Eine einzige Person stand auf der Gehaltsliste, und ihren Geburtstag hast du nie vergessen.` : tr`${firm.name} war dein Leben. Bis zu ${firm.peakStaff} Leute standen auf der Gehaltsliste, und du kanntest erstaunlich viele Geburtstage.`);
       else if (firm.outcome === 'verkauft') say(76 + big,
         tr`${firm.name} hast du aufgebaut und dann verkauft. Danach warst du wochenlang unausstehlich, weil dich keiner mehr anrief.`,
         firm.payout ? tr`${firm.name}: aufgebaut, verkauft, ${fmt(firm.payout)} kassiert. Und trotzdem hast du bis zuletzt Servietten aus Cafés mitgenommen.` : tr`${firm.name}: aufgebaut und verkauft. Am Schild bist du trotzdem jahrelang langsamer vorbeigefahren.`);

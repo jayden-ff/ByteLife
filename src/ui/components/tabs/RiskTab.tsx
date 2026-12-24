@@ -39,7 +39,7 @@ export function RiskTab({ game }: { game: Game }) {
               </button>
             ))}
           </div>
-          {hasFlag(state, 'spielsucht') && <p className="muted small">{tr`⚠️ Du bist spielsüchtig. Eine Therapie im Reiter „Du“ kann helfen.`}</p>}
+          {hasFlag(state, 'spielsucht') && <p className="muted small">{tr`⚠️ Du bist spielsüchtig. Eine Therapie im Bereich „Ich“ kann helfen.`}</p>}
         </section>
       )}
 

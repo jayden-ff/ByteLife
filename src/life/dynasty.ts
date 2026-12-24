@@ -327,7 +327,7 @@ function catchUp(s: GameState, content: LifeContent, target: number, plan: Famil
     s.character.age = age;
     life(s).actionsThisYear = [];
     if (plan.marriedAt === age) {
-      const sp = withRng(s, (rng) => addPerson(s, content, rng, { role: plan.partner && !plan.partner.married ? 'partner' : 'ehepartner', gender: plan.partner?.gender ?? (playerGender(s) === 'f' ? 'm' : 'f'), ageRange: [age - 3, age + 4], origin: 'dating', bond: rng.int(55, 85) }));
+      const sp = withRng(s, (rng) => addPerson(s, content, rng, { role: plan.partner && !plan.partner.married ? 'partner' : 'ehepartner', gender: plan.partner?.gender ?? (playerGender(s) === 'f' ? 'm' : 'f'), ageRange: age < 18 ? [age - 3, age + 4] : [Math.max(18, age - 3), age + 4], origin: 'dating', bond: rng.int(55, 85) }));
       if (plan.partner) sp.firstName = plan.partner.firstName;
       spouseId = sp.id;
       setFlag(s, 'inBeziehung', true);
@@ -501,7 +501,7 @@ export function continueAsHeir(state: GameState, content: LifeContent, heirId: s
   }
   const pd: PeopleData = { list, nextId: n, wealth: wealthClass(state, netWorth(state)), playerGender: kid.gender };
   life(s).people = pd;
-  const parentLine = list.filter((p) => p.role === 'mutter' || p.role === 'vater').map((p) => `${p.firstName} ${p.lastName}`).join(' und ');
+  const parentLine = list.filter((p) => p.role === 'mutter' || p.role === 'vater').map((p) => `${p.firstName} ${p.lastName}`).join(tr` und `);
   log(s, tr`Deine Eltern: ${parentLine}.`, 0);
 
   // 4. Kindheit und Bildung im Zeitraffer

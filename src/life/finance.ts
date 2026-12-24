@@ -49,7 +49,7 @@ export interface LifestyleDef {
 }
 export const LIFESTYLES: LifestyleDef[] = [
   { id: 'sparsam', emoji: '🪙', share: 0.7, retiredShare: 0.8, richBonus: 0.06, extra: 0, happiness: -6, looks: -1, health: -1, bond: -2 },
-  { id: 'normal', emoji: '🙂', share: 0.82, retiredShare: 0.9, richBonus: 0.1, extra: 0, happiness: 0, looks: 0, health: 0, bond: 0 },
+  { id: 'normal', emoji: '🙂', share: 0.84, retiredShare: 0.9, richBonus: 0.1, extra: 0, happiness: 0, looks: 0, health: 0, bond: 0 },
   { id: 'gehoben', emoji: '✨', share: 0.88, retiredShare: 0.93, richBonus: 0.06, extra: 0.05, happiness: 2, looks: 1, health: 1, bond: 1 },
   { id: 'luxus', emoji: '💎', share: 0.95, retiredShare: 0.98, richBonus: 0.03, extra: 0.12, happiness: 4, looks: 2, health: 1, bond: 2 },
 ];
@@ -103,7 +103,7 @@ export const SAVINGS_INTEREST = 0.015;
 export const DEBT_INTEREST = 0.09;
 export const WELFARE_LIMIT = 15_000;
 /** Lebensstil normal (siehe LIFESTYLES). */
-export const LIFESTYLE_SHARE = 0.82;
+export const LIFESTYLE_SHARE = 0.84;
 /** Im Ruhestand wird die Rente ganz ausgegeben, dazu Reisen, Hilfe im Haushalt usw. */
 export const RETIREMENT_EXTRA = 0.25;
 /** Eigenanteil für Pflege pro Jahr (deutsche Euro, Pflegeheim etwa 2.500 € im Monat). */

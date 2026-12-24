@@ -1,6 +1,6 @@
 import { pickPool, SHOWN, type GameState, type Rng, type StatKey } from '../core';
 import { employerChance, endJob, hire, jobDef, jobOffers, pickEmployer, screeningChance, STAT_LABEL } from './career';
-import { addPerson, formatLifeText, partnerOf, people, playerGender, type Gender } from './people';
+import { addPerson, datingAges, formatLifeText, partnerOf, people, playerGender, type Gender } from './people';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
@@ -360,7 +360,7 @@ const KINDS: Record<string, KindDef> = {
       if (ctxNum(sc, 'flirt') > 0 && !partnerOf(state) && state.character.age >= 16 && rng.chance(clamp(0.15 + perf * 0.4, 0, 0.7))) {
         const age = state.character.age;
         const gender = people(state).partnerGender ?? (playerGender(state) === 'f' ? 'm' : 'f');
-        const p = addPerson(state, content, rng, { role: 'partner', gender, ageRange: [Math.max(16, age - 4), age + 4], origin: 'party', bond: rng.int(45, 65) });
+        const p = addPerson(state, content, rng, { role: 'partner', gender, ageRange: datingAges(age, 4), origin: 'party', bond: rng.int(45, 65), work: true });
         setFlag(state, 'inBeziehung', true);
         parts.push(tr`Aus dem Flirt mit ${p.firstName} wird mehr. Ihr seid zusammen!`);
       }
@@ -468,16 +468,16 @@ function stepOf(content: LifeContent, sc: SceneState): SceneStepDef | undefined 
 
 function sceneText(state: GameState, sc: SceneState, text: string): string {
   const t = text
-    .replace(/\{sprecher\}/g, String(sc.ctx.speaker ?? 'Jemand'))
-    .replace(/\{stelle\}/g, String(sc.ctx.title ?? 'die Stelle'))
-    .replace(/\{firma\}/g, String(sc.ctx.employer ?? sc.ctx.firma ?? life(state).job?.employer ?? 'die Firma'))
-    .replace(/\{tat\}/g, String(sc.ctx.crime ?? 'die Tat'))
-    .replace(/\{gericht\}/g, String(sc.ctx.court ?? 'Gericht'))
-    .replace(/\{gegner\}/g, String(sc.ctx.opponent ?? 'die Gegenseite'))
+    .replace(/\{sprecher\}/g, String(sc.ctx.speaker ?? tr`Jemand`))
+    .replace(/\{stelle\}/g, String(sc.ctx.title ?? tr`die Stelle`))
+    .replace(/\{firma\}/g, String(sc.ctx.employer ?? sc.ctx.firma ?? life(state).job?.employer ?? tr`die Firma`))
+    .replace(/\{tat\}/g, String(sc.ctx.crime ?? tr`die Tat`))
+    .replace(/\{gericht\}/g, String(sc.ctx.court ?? tr`Gericht`))
+    .replace(/\{gegner\}/g, String(sc.ctx.opponent ?? tr`die Gegenseite`))
     .replace(/\{streitwert\}/g, String(sc.ctx.claimText ?? ''))
-    .replace(/\{anstalt\}/g, String(sc.ctx.prison ?? 'Haftanstalt'))
-    .replace(/\{investor\}/g, String(sc.ctx.investor ?? 'die Investoren'))
-    .replace(/\{runde\}/g, String(sc.ctx.roundName ?? 'die Runde'))
+    .replace(/\{anstalt\}/g, String(sc.ctx.prison ?? tr`Haftanstalt`))
+    .replace(/\{investor\}/g, String(sc.ctx.investor ?? tr`die Investoren`))
+    .replace(/\{runde\}/g, String(sc.ctx.roundName ?? tr`die Runde`))
     .replace(/\{beruf\}/g, String(sc.ctx.occupation ?? sc.ctx.title ?? ''));
   return formatLifeText(typeof sc.ctx.personId === 'string' ? { ...state, subjectId: sc.ctx.personId } : state, t);
 }
@@ -651,14 +651,13 @@ export function sceneEffect(content: LifeContent) {
 function newDatePerson(state: GameState, content: LifeContent, rng: Rng) {
   const age = state.character.age;
   const gender = people(state).partnerGender ?? (playerGender(state) === 'f' ? 'm' : 'f');
-  const job = age >= 20 ? rng.pick(content.jobs.filter((j) => !j.talent)) : undefined;
   return addPerson(state, content, rng, {
     role: 'bekannt',
     gender,
-    ageRange: [Math.max(16, age - 5), age + 5],
+    ageRange: datingAges(age, 5),
     origin: 'dating',
     temp: true,
-    ...(job ? { sector: job.sector, occupation: job.levels[Math.min(job.levels.length - 1, rng.int(0, 2))].title } : {}),
+    work: true,
   });
 }
 
@@ -741,7 +740,7 @@ export function licenseOption(state: GameState): { eligible: boolean; reason?: s
   // Eltern zahlen mit (elternhilfe.ts): costFactor < 1.
   const cost = Math.round(world.localPrice(state, LICENSE_COST) * costFactor(state, 'fuehrerschein'));
   if (hasFlag(state, 'fuehrerschein')) return { eligible: false, reason: tr`Hast du schon.`, cost };
-  if (ch.age < 17) return { eligible: false, reason: 'Ab 17.', cost };
+  if (ch.age < 17) return { eligible: false, reason: tr`Ab 17.`, cost };
   if (hasFlag(state, 'inHaft')) return { eligible: false, reason: tr`Nicht aus der Haft.`, cost };
   if (life(state).actionsThisYear.includes('fuehrerschein')) return { eligible: false, reason: tr`Dieses Jahr schon versucht.`, cost };
   if (ch.money < cost) return { eligible: false, reason: tr`Kostet ${formatMoney(cost, state)}.`, cost };
@@ -760,7 +759,7 @@ export function startLicense(state: GameState, content: LifeContent): SceneStart
 }
 
 export function partyOption(state: GameState): { eligible: boolean; reason?: string } {
-  if (state.character.age < 14) return { eligible: false, reason: 'Ab 14.' };
+  if (state.character.age < 14) return { eligible: false, reason: tr`Ab 14.` };
   if (hasFlag(state, 'inHaft')) return { eligible: false, reason: tr`Nicht aus der Haft.` };
   if (life(state).actionsThisYear.includes('party')) return { eligible: false, reason: tr`Dieses Jahr schon gefeiert.` };
   return { eligible: true };

@@ -5,11 +5,12 @@
 .area-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px var(--side) 4px; }
 .area-pin { margin-left: auto; }
 .area-pin[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
-.area-title { font: 800 34px/1.05 var(--display); font-stretch: 100%; }
+.area-title { min-width: 0; font: 800 clamp(26px, 8.8vw, 34px)/1.05 var(--display); font-stretch: 100%; }
 .area-note { display: block; font: 600 16px/1.3 var(--body); color: var(--low); }
-.topics { position: sticky; top: 0; z-index: 3; display: flex; gap: 22px; padding: 6px var(--side) 0; background: var(--page); }
-.topics button { position: relative; min-height: 46px; font-weight: 600; font-size: 18px; color: var(--muted); }
-.topics button::after { content: ''; position: absolute; left: -4px; right: -4px; bottom: 3px; height: 9px; border-bottom: 4px solid var(--strong); border-radius: 0 0 50% 50% / 0 0 100% 100%; transform: scaleX(0); transition: transform 240ms var(--out); }
+.topics { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; padding: 6px var(--side) 0; background: var(--page); }
+/* Kurze Namen wie „Job“ bleiben breit genug zum Treffen. */
+.topics button { position: relative; min-width: 46px; min-height: 46px; padding: 0 8px; margin-left: -8px; margin-right: 8px; font-weight: 600; font-size: 18px; color: var(--muted); }
+.topics button::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 3px; height: 9px; border-bottom: 4px solid var(--strong); border-radius: 0 0 50% 50% / 0 0 100% 100%; transform: scaleX(0); transition: transform 240ms var(--out); }
 .topics .is-active { color: var(--ink); font-weight: 700; }
 .topics .is-active::after { transform: none; }
 .area-body { padding: 0 var(--side); animation: rise 240ms var(--out) both; }

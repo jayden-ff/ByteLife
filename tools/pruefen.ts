@@ -23,7 +23,7 @@ function ernte(): number {
     for (const t of codeTexte(src)) {
       const k = /^\/\*\s*([\s\S]*?)\s*\*\//.exec(src.slice(t.ende));
       if (!k) continue;
-      paare.set(t.key, (t.key.startsWith(' ') ? ' ' : '') + k[1]); // führendes Leerzeichen gehört zum Text
+      paare.set(t.key, (t.key.startsWith(' ') ? ' ' : '') + k[1] + (t.key.endsWith(' ') ? ' ' : '')); // Leerzeichen am Rand gehören zum Text
       neuerText += src.slice(ab, t.ende);
       ab = t.ende + k[0].length;
     }

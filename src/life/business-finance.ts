@@ -21,7 +21,7 @@ import { widenWindow, type MarketPrompt } from './prompts';
 import { openScene } from './scenes';
 import { percent } from './random';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, life, log, setFlag, useYearlySlot, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, jahre, life, log, setFlag, useYearlySlot, withRng } from './util';
 import { world } from './world';
 import { tr, numberLocale } from '../i18n';
 
@@ -217,7 +217,7 @@ export function roundOffers(state: GameState, content: LifeContent): RoundOffer[
       if (b.ousted) reason = tr`Du führst die Firma nicht mehr.`;
       else if (done) reason = tr`Dieses Jahr schon gepitcht.`;
       else if (r.after && !b.rounds.includes(r.after)) reason = tr`Erst nach der Runde ${rounds(content).find((x) => x.id === r.after)?.name ?? r.after}.`;
-      else if (r.minYears && yearsOf(state, b) < r.minYears) reason = tr`Firma muss mindestens ${r.minYears} Jahre alt sein.`;
+      else if (r.minYears && yearsOf(state, b) < r.minYears) reason = tr`Firma muss mindestens ${jahre(r.minYears)} alt sein.`;
       else if (r.maxValuation && pre > r.maxValuation * k) reason = tr`Dafür ist die Firma schon zu groß.`;
       else if (r.minQuality && b.quality < r.minQuality) reason = tr`Qualität mindestens ${r.minQuality}.`;
       else if (r.minRevenue && rev < r.minRevenue * k) reason = tr`Umsatz mindestens ${formatMoney(r.minRevenue * k, state)}.`;

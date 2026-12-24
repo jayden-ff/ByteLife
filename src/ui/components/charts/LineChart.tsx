@@ -83,7 +83,7 @@ export function LineChart({ ages, values, format, height = 140, tone = 'accent',
             {hover !== null && <span className="chart-cross" style={{ left: `${pctX(hover)}%` }} />}
             <span className="chart-dot" style={{ left: `${pctX(shown)}%`, top: `${pctY(values[shown])}%` }} />
             <span className={`chart-tip${pctX(shown) > 60 ? ' is-left' : ''}`} style={{ left: `${pctX(shown)}%`, top: `${pctY(values[shown])}%` }}>
-              <strong>{format(values[shown])}</strong> {xLabel ? xLabel(ages[shown], 'tip') : `mit ${ages[shown]}`}
+              <strong>{format(values[shown])}</strong> {xLabel ? xLabel(ages[shown], 'tip') : tr`mit ${ages[shown]}`}
             </span>
           </>
         )}

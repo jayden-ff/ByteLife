@@ -10,7 +10,7 @@
    "cooldown": 4,
    "subject": {"role":"freund","minBond":50,"minAge":20},
    "choices": [
-    {"label":"Ja, unbedingt!","outcomes":[{"text":"{name} legt ein gutes Wort ein. Das Angebot liegt im Reiter Karriere.","effects":{"jobOffer":{"sector":"subject"},"bond":3}}]},
+    {"label":"Ja, unbedingt!","outcomes":[{"text":"{name} legt ein gutes Wort ein. Das Angebot liegt unter Arbeit bei „Job“.","effects":{"jobOffer":{"sector":"subject"},"bond":3}}]},
     {"label":"Erst mal Details hören","outcomes":[{"chance":2,"text":"Klingt gut. {name} schickt dir das Angebot.","effects":{"jobOffer":{"sector":"subject"}}},{"text":"Die Stelle ist leider schon weg.","effects":{"stats":{"happiness":-1}}}]},
     {"label":"„Nur wenn du dann mein Chef wirst.“","outcomes":[{"text":"{name} lacht und empfiehlt dich trotzdem.","effects":{"jobOffer":{"sector":"subject"},"bond":5}}]},
     {"label":"Nein danke, mir geht es gut, wo ich bin","outcomes":[{"text":"„Sag Bescheid, wenn sich das ändert.“","effects":{"bond":2}}]}
@@ -159,7 +159,7 @@
    "cooldown": 5,
    "subject": {"role":"kollege","minBond":40},
    "choices": [
-    {"label":"Bewerben","outcomes":[{"text":"Das Angebot liegt im Reiter Karriere.","effects":{"jobOffer":{"sector":"current","salary":1.1}}}]},
+    {"label":"Bewerben","outcomes":[{"text":"Das Angebot liegt unter Arbeit bei „Job“.","effects":{"jobOffer":{"sector":"current","salary":1.1}}}]},
     {"label":"Beim Chef ganz beiläufig erwähnen","outcomes":[{"text":"Der Chef wird nervös. Gehaltserhöhung!","effects":{"salaryPercent":5}},{"text":"Der Chef ist beleidigt.","effects":{"jobPerformance":-4}}]},
     {"label":"{name} fragen, warum {s:sie|er} nicht selbst geht","outcomes":[{"text":"{name} geht tatsächlich. Ihr bleibt in Kontakt.","effects":{"bond":4}}]},
     {"label":"Ignorieren","outcomes":[{"text":"Du bleibst, wo du bist."}]}
@@ -173,7 +173,7 @@
    "conditions": {"hasJob":true,"minAge":24,"maxAge":62,"performance":{"min":60}},
    "cooldown": 4,
    "choices": [
-    {"label":"Interessiert zuhören","outcomes":[{"text":"Ein Angebot eine Stufe höher. Es liegt im Reiter Karriere.","effects":{"jobOffer":{"sector":"current","levelUp":1,"salary":1.1}}}]},
+    {"label":"Interessiert zuhören","outcomes":[{"text":"Ein Angebot eine Stufe höher. Es liegt unter Arbeit bei „Job“.","effects":{"jobOffer":{"sector":"current","levelUp":1,"salary":1.1}}}]},
     {"label":"Mit dem Angebot beim Chef mehr Gehalt holen","outcomes":[{"text":"Der Chef legt 8 % drauf, damit du bleibst.","effects":{"salaryPercent":8,"stats":{"happiness":3}}},{"text":"„Dann gehen Sie doch.“ Uff.","effects":{"jobPerformance":-6,"stats":{"happiness":-3}}}]},
     {"label":"„Woher haben Sie meine Nummer?“","outcomes":[{"text":"Er legt auf. Mysteriös."}]}
    ]
@@ -186,7 +186,7 @@
    "conditions": {"minAge":17,"maxAge":35,"retired":false},
    "once": true,
    "subject": {"roles":["mutter","vater"],"minBond":50},
-   "choices": [{"label":"Annehmen","outcomes":[{"text":"Das Angebot liegt im Reiter Karriere.","effects":{"jobOffer":{"sector":"subject"},"bond":5}}]},{"label":"Annehmen, aber Regeln: kein Job-Gerede beim Sonntagsessen","outcomes":[{"text":"{Rolle} lacht und willigt ein.","effects":{"jobOffer":{"sector":"subject"},"bond":6}}]},{"label":"Lieber auf eigenen Beinen stehen","outcomes":[{"text":"{Rolle} ist stolz auf dich.","effects":{"bond":4,"stats":{"happiness":2}}}]}]
+   "choices": [{"label":"Annehmen","outcomes":[{"text":"Das Angebot liegt unter Arbeit bei „Job“.","effects":{"jobOffer":{"sector":"subject"},"bond":5}}]},{"label":"Annehmen, aber Regeln: kein Job-Gerede beim Sonntagsessen","outcomes":[{"text":"{Rolle} lacht und willigt ein.","effects":{"jobOffer":{"sector":"subject"},"bond":6}}]},{"label":"Lieber auf eigenen Beinen stehen","outcomes":[{"text":"{Rolle} ist stolz auf dich.","effects":{"bond":4,"stats":{"happiness":2}}}]}]
   },
   {
    "id": "ko_betriebsfeier",

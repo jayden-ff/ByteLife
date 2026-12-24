@@ -27,4 +27,13 @@ describe('Übersetzungsabdeckung', () => {
     });
     expect(broken.slice(0, 20)).toEqual([]);
   });
+
+  it('behält Leerzeichen am Rand bei („A und B“)', () => {
+    const edge = (s: string) => `${/^\s/.test(s)}/${/\s$/.test(s)}`;
+    const broken = keys.filter((k) => {
+      const en = EN_TEXTS.get(k);
+      return en && edge(en) !== edge(k);
+    });
+    expect(broken.slice(0, 20)).toEqual([]);
+  });
 });

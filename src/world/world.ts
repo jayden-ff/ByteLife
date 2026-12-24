@@ -20,8 +20,12 @@ export function hasWorld(state: GameState): boolean {
   return !!state.extra.world;
 }
 
+/** Nachschlagen per Id, je Liste einmal aufgebaut (Orte werden in Simulationen tausendfach gelesen). */
+const indexes = new WeakMap<object, Map<string, unknown>>();
 function byId<T extends { id: string }>(list: T[], id: string, what: string): T {
-  const item = list.find((x) => x.id === id);
+  let index = indexes.get(list) as Map<string, T> | undefined;
+  if (!index || index.size !== list.length) indexes.set(list, (index = new Map(list.map((x) => [x.id, x]))));
+  const item = index.get(id);
   if (!item) throw new Error(`Unbekannte ${what} "${id}".`);
   return item;
 }

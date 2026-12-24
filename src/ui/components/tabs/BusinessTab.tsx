@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Game } from '../../../app/useGame';
 import {
   businessActions,
@@ -50,6 +50,7 @@ import {
   withdrawCash,
   type Business,
   type BusinessDef,
+  type BusinessOffer,
   type BusinessPlan,
   type RoleId,
 } from '../../../life';
@@ -77,7 +78,7 @@ export function BusinessTab({ game }: { game: Game }) {
 function Founding({ game }: { game: Game }) {
   const { state, content } = game;
   const [open, setOpen] = useState<string | null>(null);
-  const [name, setName] = useState('');
+  const [name, setName] = useState<string | null>(null);
   const [salt, setSalt] = useState(0);
   const [starter, setStarter] = useState<string | null>(null);
   const offers = useMemo(() => businessOffers(state, content), [state, content]);
@@ -93,16 +94,16 @@ function Founding({ game }: { game: Game }) {
         <List className="job-list">
           {sorted.map((o) => {
             const isOpen = open === o.def.id;
-            const shownName = name || suggestName(state, content, o.def.id, salt);
+            const shownName = name ?? suggestName(state, content, o.def.id, salt);
             return (
               <li key={o.def.id} className={`person invest${isOpen ? ' is-open' : ''}`}>
-                <button type="button" className="person-head" aria-expanded={isOpen} onClick={() => { setOpen(isOpen ? null : o.def.id); setName(''); setStarter(null); }}>
+                <button type="button" className="person-head" aria-expanded={isOpen} onClick={() => { setOpen(isOpen ? null : o.def.id); setName(null); setStarter(null); }}>
                   <span className="job-emoji" aria-hidden="true">{o.def.emoji}</span>
                   <span className="job-info">
                     <span className="job-title">{o.def.name}</span>
-                    <span className="muted small">{o.eligible ? tr`ab ${fmt(o.cost)} · ${o.def.scalable ? tr`kann stark wachsen` : 'lokal'}${o.def.vc ? tr` · Risikokapital möglich` : ''}` : `🔒 ${o.reason}`}</span>
+                    <span className="muted small">{o.eligible ? tr`ab ${fmt(o.cost)} · ${o.def.scalable ? tr`kann stark wachsen` : tr`lokal`}${o.def.vc ? tr` · Risikokapital möglich` : ''}` : `🔒 ${o.reason}`}</span>
                   </span>
-                  {o.eligible && <span className="invest-chance" title={tr`Chance, nach 5 Jahren noch da zu sein`}>{o.survival} %</span>}
+                  {o.eligible && <LateChance offer={o} />}
                 </button>
                 {isOpen && (
                   <div className="invest-body">
@@ -113,7 +114,7 @@ function Founding({ game }: { game: Game }) {
                         <label className="small muted" htmlFor={`name-${o.def.id}`}>{tr`Name der Firma`}</label>
                         <div className="chip-row">
                           <input id={`name-${o.def.id}`} className="input" value={shownName} maxLength={32} onChange={(e) => setName(e.target.value)} />
-                          <button type="button" className="btn btn-ghost btn-small" onClick={() => { setName(''); setSalt(salt + 1); }} aria-label={tr`Anderer Name`}>🎲</button>
+                          <button type="button" className="btn btn-ghost btn-small" onClick={() => { setName(null); setSalt(salt + 1); }} aria-label={tr`Anderer Name`}>🎲</button>
                         </div>
                         <Starter game={game} def={o.def} value={starter} onPick={setStarter} />
                         <p className="muted small">{tr`Wie viel Kapital?`}</p>
@@ -141,6 +142,16 @@ function Founding({ game }: { game: Game }) {
       {history.length > 0 && <History game={game} />}
     </>
   );
+}
+
+/** Die Chance spielt fünf Jahre oft durch. Sie kommt Zeile für Zeile nach, damit die Seite sofort da ist. */
+function LateChance({ offer }: { offer: BusinessOffer }) {
+  const [chance, setChance] = useState<number>();
+  useEffect(() => {
+    const id = window.setTimeout(() => setChance(offer.survival));
+    return () => window.clearTimeout(id);
+  }, [offer]);
+  return <span className="invest-chance" title={tr`Chance, nach 5 Jahren noch da zu sein`}>{chance === undefined ? '…' : `${chance} %`}</span>;
 }
 
 /** Womit es losgeht: fünf mögliche Angebote mit der Marktlage fürs erste Jahr. */
@@ -246,7 +257,7 @@ function RunningBusiness({ game, b: raw }: { game: Game; b: Business }) {
       <section className="activity-section company">
         <h3 className="section-title">{b.emoji} {b.name}</h3>
         <p className="muted small">
-          {def.name}{b.listed ? tr` · 🔔 an der Börse` : ''} · {years ? tr`${years} J.` : tr`neu`} · {team} {tr`Leute`}{def.scalable ? '' : ` · ${Math.round(b.reach)} ${def.unit ?? tr`Standort`}${b.reach >= 2 ? 'e' : ''}`}{b.ousted ? tr` · du führst nicht mehr` : sideline ? tr` · nebenher` : ''}
+          {def.name}{b.listed ? tr` · 🔔 an der Börse` : ''} · {years ? tr`${years} J.` : tr`neu`} · {team === 1 ? tr`1 Person` : tr`${team} Leute`}{def.scalable ? '' : ` · ${Math.round(b.reach)} ${def.unit ?? tr`Standort`}${b.reach >= 2 ? 'e' : ''}`}{b.ousted ? tr` · du führst nicht mehr` : sideline ? tr` · nebenher` : ''}
         </p>
         <dl className="kpi-grid firm-kpis">
           <div><dt>{tr`Kasse`}</dt><dd className={b.cash >= 0 ? '' : 'down'}>{fmt(b.cash)}</dd></div>
@@ -412,7 +423,7 @@ function MoneyCharts({ game, b }: { game: Game; b: Business }) {
           </div>
           {chart === 'umsatz' && <BarChart labels={b.years.map((y) => y[0])} values={b.years.map((y) => y[2])} format={(v) => (v >= 0 ? tr`Gewinn ${fmt(v)}` : tr`Verlust ${fmt(-v)}`)} label={tr`Gewinn je Jahr`} />}
           {chart === 'wert' && <LineChart ages={b.years.map((y) => y[0])} values={b.years.map((y) => y[3])} format={fmt} height={110} tone="good" label={tr`Firmenwert`} />}
-          {chart === 'team' && <LineChart ages={b.years.map((y) => y[0])} values={b.years.map((y) => y[4])} format={(v) => tr`${Math.round(v)} Leute`} height={110} tone="accent" label={tr`Personal`} />}
+          {chart === 'team' && <LineChart ages={b.years.map((y) => y[0])} values={b.years.map((y) => y[4])} format={(v) => (Math.round(v) === 1 ? tr`1 Person` : tr`${Math.round(v)} Leute`)} height={110} tone="accent" label={tr`Personal`} />}
         </>
       )}
     </>

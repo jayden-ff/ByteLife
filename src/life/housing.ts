@@ -329,7 +329,7 @@ export function rentalOffers(state: GameState): RentalOffer[] {
     const rent = payableRent(state, def.id);
     const current = !hd.homeUid && hd.rental === def.id;
     let reason: string | undefined;
-    if (state.character.age < 18) reason = 'Ab 18.';
+    if (state.character.age < 18) reason = tr`Ab 18.`;
     else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
     else if (def.id === 'eltern' && !parentsNearby(state)) reason = tr`Deine Eltern wohnen nicht hier.`;
     else if (def.id === 'wg' && size > 1) reason = partner ? tr`Nicht mit Familie.` : tr`Nicht mit Kindern.`;
@@ -503,7 +503,7 @@ export function propertyOffers(state: GameState, content: LifeContent, lageId = 
     const running = upkeep + propertyTax(state, { value: price }) + insuranceCost({ value: price });
     const fees = Math.round(price * HOUSING.purchaseCosts);
     let reason: string | undefined;
-    if (ch.age < 18) reason = 'Ab 18.';
+    if (ch.age < 18) reason = tr`Ab 18.`;
     else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
     const financing = HOUSING.financing.map((f): FinancingOffer => {
       const down = Math.round(price * f.down);
@@ -758,7 +758,7 @@ export function renovationQuote(state: GameState, uid: string, renoId: string, c
   const isHouse = HOUSING.houses.includes(h.id);
   const last = h.renovations?.[def.id];
   let reason: string | undefined;
-  if (state.character.age < 18) reason = 'Ab 18.';
+  if (state.character.age < 18) reason = tr`Ab 18.`;
   else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
   else if (def.houseOnly && !isHouse) reason = tr`Nur bei Häusern.`;
   else if (contractor.id === 'selbst' && !def.self) reason = tr`Das darf nur ein Fachbetrieb.`;
@@ -990,7 +990,7 @@ export function yearHousing(state: GameState, _content: LifeContent, rng: Rng, a
     if (h) applyDamage(state, h, HOUSING.damages.find((d) => d.id === 'pfusch')!);
   }
   // Mit 18: Auszug in die erste eigene Wohnung (bleibt die Standardmiete wie bisher).
-  if (age === 18) log(state, tr`🏠 Du bist 18. Unter 🏡 Wohnen kannst du eine Wohnung wählen, bei den Eltern bleiben oder umziehen.`, age);
+  if (age === 18) log(state, tr`🏠 Du bist 18. Unter „Zuhause“ kannst du eine Wohnung wählen, bei den Eltern bleiben oder umziehen.`, age);
   if (age >= 18 && !hasFlag(state, 'inHaft') && !hd.homeUid && hd.auto !== false && hd.rental !== 'eltern') {
     const fit = fittingRental(state);
     if (fit !== hd.rental) {

@@ -9,7 +9,7 @@ import { registerPrompt, type MarketPrompt, type PromptOption } from './prompts'
 import { registerLifeCondition, registerLifeEffect } from './rules';
 import { currentScene, openScene, registerSceneKind, type SceneKind, type SceneStart } from './scenes';
 import type { CurrentJob, LifeContent, LifeData } from './types';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, hasFlag, jahre, life, log, monate, setFlag, withRng } from './util';
 import { world } from './world';
 import { localize, tr } from '../i18n';
 
@@ -382,7 +382,7 @@ export function applyMilitary(state: GameState, content: LifeContent, trackId: T
       speaker: rankSpeaker(content, rng, tr`Hauptfeldwebel`),
     });
   });
-  const text = tr`🎖️ Einladung zum Auswahlverfahren bei ${force}.`;
+  const text = tr`🎖️ ${force}: Einladung zum Auswahlverfahren.`;
   log(next, text);
   return { state: next, success: !!currentScene(next), text };
 }
@@ -453,8 +453,8 @@ function enlist(state: GameState, track: Track, branch: string, rng: Rng): strin
   startJob(state, ml, false);
   const rank = rankName(state, ml);
   return ml.study
-    ? tr`🎖️ Angenommen! Du beginnst als ${rank} bei ${force} und studierst ${fieldName(ml.study.field)} an der Universität der Streitkräfte. Dienstzeit: ${t.years} Jahre.`
-    : tr`🎖️ Angenommen! Du dienst jetzt als ${rank} bei ${force}. Dienstzeit: ${t.years} Jahre.`;
+    ? tr`🎖️ Angenommen! Du beginnst als ${rank} (${force}) und studierst ${fieldName(ml.study.field)} an der Universität der Streitkräfte. Dienstzeit: ${jahre(t.years)}.`
+    : tr`🎖️ Angenommen! Du dienst jetzt als ${rank} (${force}). Dienstzeit: ${jahre(t.years)}.`;
 }
 
 function fieldName(id: string): string {
@@ -472,7 +472,7 @@ function startShort(state: GameState, months: number, name: string, pause = true
   ml.shortName = name;
   setMilitary(state, ml);
   startJob(state, ml, pause);
-  return tr`🪖 ${name}: ${months} Monate bei ${militaryCountry(state).force}. Grundausbildung ab Montag.`;
+  return tr`🪖 ${name} (${militaryCountry(state).force}): ${monate(months)}. Grundausbildung ab Montag.`;
 }
 
 export function startShortService(state: GameState): { state: GameState; success: boolean; text: string } {
@@ -637,7 +637,7 @@ export function volunteerMission(state: GameState, content: LifeContent): SceneS
       wound: 0,
       gefecht: 0,
     });
-    return tr`${m.emoji} Marschbefehl: ${m.name} (${m.months} Monate).`;
+    return tr`${m.emoji} Marschbefehl: ${m.name} (${monate(m.months)}).`;
   });
   log(next, text);
   return { state: next, success: !!currentScene(next), text };
@@ -1114,7 +1114,7 @@ function startCivil(state: GameState, rng: Rng): string {
   l.job = { id: 'zivildienst', title, salary, maxSalary: salary, performance: 60, sinceAge: state.character.age, level: 0, levelSinceAge: state.character.age, employer: where, steps: [{ title, fromAge: state.character.age, salary }] };
   setFlag(state, 'hasJob', true);
   setWehrpflicht(state, 'zivildienst');
-  return tr`🤝 ${civil.name}: ${civil.months} Monate bei ${where}.`;
+  return tr`🤝 ${civil.name}: ${monate(civil.months)}, ${where}.`;
 }
 
 /** Wehrpflicht-Ablauf, der ohne Entscheidung läuft (Registrierung, Los, Musterung untauglich), Reserve, Haft. */
@@ -1195,10 +1195,10 @@ registerPrompt({
       return {
         kind: 'musterung',
         emoji: '📨',
-        title: tr`Post von der ${c.force}`,
+        title: tr`Post vom Militär`,
         text: tr`Ein Fragebogen zum Wehrdienst. Ausfüllen ist für Männer Pflicht, dienen ist freiwillig.`,
         options: [
-          { label: tr`🪖 ${short.name} (${short.months} Monate)`, hint: tr`Rund ${sold} im Monat. Ein laufender Job ruht und wartet auf dich.` },
+          { label: tr`🪖 ${short.name} (${monate(short.months)})`, hint: tr`Rund ${sold} im Monat. Ein laufender Job ruht und wartet auf dich.` },
           { label: tr`🙅 Kein Interesse ankreuzen`, hint: tr`Fragebogen ausgefüllt, fertig.` },
           { label: tr`🗑️ Ignorieren`, hint: tr`Wer nicht antwortet, bekommt ein Bußgeld.` },
         ],
@@ -1206,10 +1206,10 @@ registerPrompt({
         data: { months: short.months, name: short.name, ids: 'dienen,nein,ignorieren', truppe: c.force },
       };
     }
-    const options: PromptOption[] = [{ label: tr`🪖 Wehrdienst leisten (${c.months} Monate)`, hint: tr`Rund ${sold} im Monat. Ein laufender Job ruht und wartet auf dich.` }];
+    const options: PromptOption[] = [{ label: tr`🪖 Wehrdienst leisten (${monate(c.months ?? 1)})`, hint: tr`Rund ${sold} im Monat. Ein laufender Job ruht und wartet auf dich.` }];
     const ids = ['dienen'];
     if (c.civil) {
-      options.push({ label: tr`🤝 ${c.civil.name} (${c.civil.months} Monate)`, hint: tr`Im Pflegeheim, Rettungsdienst oder in der Kinderklinik helfen.` });
+      options.push({ label: tr`🤝 ${c.civil.name} (${monate(c.civil.months)})`, hint: tr`Im Pflegeheim, Rettungsdienst oder in der Kinderklinik helfen.` });
       ids.push('zivil');
     }
     if (c.buyout) {
@@ -1225,7 +1225,7 @@ registerPrompt({
       kind: 'musterung',
       emoji: '🪖',
       title: tr`Musterung: tauglich`,
-      text: tr`Die ${c.force} hat dich gemustert. Wie leistest du deine Wehrpflicht?`,
+      text: tr`Du bist gemustert (${c.force}). Wie leistest du deine Wehrpflicht?`,
       options,
       defaultIndex: 0,
       data: { ids: ids.join(','), cost: c.buyout ? world.localPrice(s, c.buyout) : 0, truppe: c.force },
@@ -1284,9 +1284,9 @@ registerPrompt({
       kind: 'militaer_werbung',
       emoji: '🎖️',
       title: tr`${short.name}?`,
-      text: tr`Auf dem Handy taucht Werbung der ${c.force} auf: ${short.months} Monate, Sold, Führerschein inklusive.`,
+      text: tr`Auf dem Handy taucht Werbung auf (${c.force}): ${monate(short.months)}, Sold, Führerschein inklusive.`,
       options: [
-        { label: tr`🪖 Mitmachen`, hint: tr`${short.months} Monate Dienst. Ein laufender Job endet.` },
+        { label: tr`🪖 Mitmachen`, hint: tr`Dauer: ${monate(short.months)}. Ein laufender Job endet.` },
         { label: tr`👋 Weiterscrollen`, hint: tr`Nichts passiert.` },
       ],
       defaultIndex: 1,

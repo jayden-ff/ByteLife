@@ -8,7 +8,7 @@ import { percent } from './random';
 import type { LifeContent } from './types';
 import { registerLifeEffect } from './rules';
 import { addStat, clamp, clone, formatMoney, setFlag, withRng } from './util';
-import { tr } from '../i18n';
+import { oneDot, tr } from '../i18n';
 
 /*
  * Firmen-Ereignisse: höchstens eines pro Jahr (Chance 65 %), passend zu Branche, Größe und Lage der Firma.
@@ -203,7 +203,7 @@ function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b
   const amount = amountOf(state, def, b, e.amount);
   const key = b.team.length ? rng.pick(b.team) : undefined;
   const names = marketNames(def, b);
-  const fill = (t: string, amt = amount) => fillMarket(t, names).replace(/\{firma\}/g, b.name).replace(/\{betrag\}/g, formatMoney(amt, state)).replace(/\{key\}/g, key?.name ?? 'Jemand');
+  const fill = (t: string, amt = amount) => oneDot(fillMarket(t, names).replace(/\{firma\}/g, b.name).replace(/\{betrag\}/g, formatMoney(amt, state)).replace(/\{key\}/g, key?.name ?? tr`Jemand`));
   const amounts: number[] = [];
   const idx = pickOptions(state, `biz/${e.id}`, e.options, e.options.map((_, i) => i), e.defaultIndex);
   return {
@@ -293,7 +293,7 @@ function resolve(state: GameState, content: LifeContent, rng: Rng, index: number
   const key = b.team.find((x) => x.id === p.data.key)?.name ?? tr`Die Person`;
   const names = { rivale: String(p.data.rivale ?? ''), angebot: String(p.data.angebot ?? '') };
   const reply = fillMarket(ok ? o.reply : o.replyFail ?? o.reply, names).replace(/\{betrag\}/g, formatMoney(amount, state)).replace(/\{key\}/g, key).replace(/\{firma\}/g, b.name);
-  return `${e.emoji} ${reply}`;
+  return `${e.emoji} ${oneDot(reply)}`;
 }
 
 /** Im Jahreslauf: offene Entscheidung vom Vorjahr mit Standard auflösen. */

@@ -17,14 +17,14 @@ describe('Sport- und Militärkarriere (Bots)', () => {
   }, 60_000);
 
   it('Militärbots: dienen, steigen auf, Einsätze und Orden, selten gefallen', () => {
-    const lives = Array.from({ length: 24 }, (_, i) => playCareer(700 + i, catalog, lifeContent, 'militaer'));
+    const lives = Array.from({ length: 48 }, (_, i) => playCareer(700 + i, catalog, lifeContent, 'militaer'));
     const r = careerReport(lives);
     expect(r.served).toBeGreaterThan(0.5);
     expect(r.medals).toBeGreaterThan(0);
     expect(r.generals).toBeLessThan(0.3);
     expect(r.killedInAction).toBeLessThan(0.15);
     expect(r.millionaires).toBeLessThan(0.4);
-  }, 60_000);
+  }, 120_000);
 });
 
 describe.runIf(process.env.KSIM)('Bericht', () => {

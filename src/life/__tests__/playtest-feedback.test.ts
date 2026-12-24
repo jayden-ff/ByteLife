@@ -51,7 +51,8 @@ describe('Wiederholungen', () => {
     for (let seed = 1; seed <= 12; seed++) {
       const { state } = playLife(seed, catalog, lifeContent, 'aktiv');
       const counts: Record<string, number> = {};
-      for (const e of state.character.log) if (e.eventId) counts[e.eventId] = (counts[e.eventId] ?? 0) + 1;
+      // Gewicht 0 kommt nie zufällig, sondern je Anlass: vier Kinder, vier Hochzeiten.
+      for (const e of state.character.log) if (e.eventId && catalog.byId.get(e.eventId)?.weight !== 0) counts[e.eventId] = (counts[e.eventId] ?? 0) + 1;
       expect(Math.max(0, ...Object.values(counts))).toBeLessThanOrEqual(3);
       const prompts = (state.extra.life as { market?: { promptCounts?: Record<string, number> } }).market?.promptCounts ?? {};
       for (const [kind, n] of Object.entries(prompts)) if (kind !== 'crash') expect(n, kind).toBeLessThanOrEqual(3);
