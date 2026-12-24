@@ -150,7 +150,7 @@ const fensterblick = (k: Kontext, x: number, y: number, w: number, h: number): T
   return t;
 };
 const lichterkette = (x: number, y: number, w: number): Teil[] => [0, 1].map((j) => bild(`kette${j}`, w, 14, (j ? '' : L(`M0 1Q${w / 4} 14 ${w / 2} 3T${w} 1`, '#5a6b5a', 1)) + viele([0.06, 0.16, 0.27, 0.38, 0.5, 0.62, 0.73, 0.84, 0.94], (f, i) => (i % 2 === j ? C(w * f, 3 + Math.abs(Math.sin(f * Math.PI * 2)) * 6, 2.3, ['#ff5d5d', '#ffd75e', '#6fd08c', '#6fb7ff'][i % 4]) : '')), x, y, { tut: 'blink', s: 1.8, ab: j * -0.9 }));
-const christbaum = (x: number): Teil => bild('christbaum', 46, 70, R(19, 60, 8, 10, '#7d4a3a') + P('M23 4l12 20h-6l10 18h-7l11 19H3l11-19H7l10-18h-6z', '#3f7a50') + viele([[17, 26], [28, 34], [15, 42], [30, 50], [20, 55], [35, 57], [24, 20]], ([a, b], i) => C(a, b, 2.4, ['#ffd75e', '#ff5d5d', '#6fb7ff'][i % 3])) + P('M23 0l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z', '#ffd75e'), x);
+const christbaum = (x: number): Teil => bild('christbaum', 46, 70, R(19, 60, 8, 10, '#7d4a3a') + P('M23 4l12 20h-6l10 18h-7l11 19H3l11-19H7l10-18h-6z', '#4f9f66') + viele([[17, 26], [28, 34], [15, 42], [30, 50], [20, 55], [35, 57], [24, 20]], ([a, b], i) => C(a, b, 2.4, ['#ffd75e', '#ff5d5d', '#6fb7ff'][i % 3])) + P('M23 0l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z', '#ffd75e'), x);
 const autoVon = (k: Kontext) => life(k.state).assets?.cars.at(-1);
 const hash = (s: string) => variantOf(s);
 const vorbei = (id: string, d: Ding, s: number, ab: number, y = 1, vorn = false): Teil => ding(id, d, 0, y, { tut: 'fahr', s, ab, vorn });
@@ -304,7 +304,7 @@ function konto(k: Kontext): Szene {
     if (wert > 250000) teile.push(ding('barren', goldbarren, 54, 2, { mal: 0.9 }));
   } else {
     teile.push(ding('tresor', tresor, 56, 4), ding('tresor2', tresor, 340, 4, { mal: 0.9 }), ding('berg', goldberg, 200, 0, { mal: wert > 1e7 ? 1.2 : 1, vorn: true }), ...(wert > 1e7 ? [ding('barren', goldbarren, 108, 2, { mal: 0.8, vorn: true })] : []));
-    x = 200; y = wert > 1e7 ? 40 : 30;
+    x = 200; y = wert > 1e7 ? 54 : 44;
     if (wert > 1e8) teile.push(muenzregen());
   }
   if (plus && wert < 1e8) teile.push(...[0, 1, 2].map((i) => bild(`fallt${i}`, 13, 13, C(6.5, 6.5, 6.5, '#dca521') + C(6.5, 6.5, 4.6, '#f2c230'), 226 + i * 40, 60, { tut: 'steig', s: 5, ab: -i * 1.7 })));
