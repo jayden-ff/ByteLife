@@ -173,6 +173,7 @@
 .duell-stand .face { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--row-2); overflow: hidden; }
 .duell-punkte { flex: none; display: flex; gap: 4px; font: 800 26px/1 var(--display); font-stretch: 88%; font-variant-numeric: tabular-nums; }
 .duell-einblick { margin-bottom: 8px; line-height: 1.5; }
+.duell-wert { white-space: nowrap; margin-right: 10px; }
 .dial-core.is-pass { background: var(--strong); color: var(--ink); }
 .dial-core.is-pass .sym .t { stroke: var(--ground); }
 .dial-core.is-pass .sym { width: 34px; height: 34px; }
@@ -194,6 +195,7 @@
 .duell-teile b:last-child { text-align: right; }
 .duell-teile b.is-vorn { font-size: 25px; opacity: 1; }
 .duell-chronik { text-align: left; }
+@media (min-width: 900px) { .duell-teile { margin-inline: auto; } }
 @media (prefers-reduced-motion: reduce) { .duell-wer .face, .duell-neues li { animation: none; } }
 
 

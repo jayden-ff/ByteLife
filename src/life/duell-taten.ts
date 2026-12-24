@@ -6,7 +6,7 @@
 import { applyEffects, pickPool, SHOWN, type Effects, type GameState, type Rng, type StatKey } from '../core';
 import raw from '../content/de/duell.json';
 import { localize, tr } from '../i18n';
-import { registerMetric } from '../meta/registry';
+import { registerCheck, registerMetric } from '../meta/registry';
 import { duell, euro, gegner, kurs, merke, mitspieler, MITSPIELER, naeher, peekDuell, punkte, registerZustellung, sag, setBand, spiegeln, zahle, type DuellData, type Frage, type Platz, type Post, type Steckbrief } from './duell';
 import { kidOf } from './kinder';
 import { addPerson, childChance, haveChild, people, registerInteractions } from './people';
@@ -694,6 +694,12 @@ export function spuken(state: GameState, content: LifeContent, index: number): G
 /** Der Mitspieler hat eigene Knöpfe (DuellSection), die üblichen Aktionen gelten für ihn nicht. */
 registerInteractions({ only: (_state, p) => !!p.spieler, options: () => [], run: () => ({ success: false, text: '' }) });
 
+/** true = läuft gerade, sonst wie es zwischen den beiden steht. */
+registerCheck('duell', (c, was: true | 'ehe' | 'ex' | 'freunde' | 'feinde' | 'kind') => {
+  const d = peekDuell(c.state);
+  if (!d) return false;
+  return was === true ? true : was === 'freunde' ? d.naehe >= 70 : was === 'feinde' ? d.naehe <= -60 : was === 'kind' ? d.kinder > 0 : d.band === was;
+});
 registerMetric('duellSiege', (c) => { const d = peekDuell(c.state); return d ? d.siege[d.ich] : 0; });
 registerMetric('duellStreiche', (c) => { const d = peekDuell(c.state); return d ? d.chronik.filter((x) => x.geheim && x.von === d.ich).length : 0; });
 registerMetric('duellPunkte', (c) => { const d = peekDuell(c.state); return d ? d.punkte[d.ich] : 0; });

@@ -60,7 +60,8 @@ export function DuellSection({ game }: { game: Game }) {
       </div>
       {d.einblick && (
         <p className="duell-einblick small">
-          {tr`🔭 Ausgekundschaftet:`} {STAT_KEYS.map((k) => `${STAT_ICON[k]} ${b.stats[k]}`).join('  ')} · {tr`Konto ${euro(state, b.geld)}, Vermögen ${euro(state, b.vermoegen)}`}
+          {tr`🔭 Ausgekundschaftet:`} {tr`Konto ${euro(state, b.geld)}, Vermögen ${euro(state, b.vermoegen)}`}<br />
+          {STAT_KEYS.map((k) => <span key={k} className="duell-wert">{`${STAT_ICON[k]} ${b.stats[k]}`}</span>)}
         </p>
       )}
       {ich > 0 && <p className="small">{tr`🧾 Du schuldest ${n} ${euro(state, ich)}, 4 % Zinsen im Jahr.`}</p>}

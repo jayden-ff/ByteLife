@@ -21,7 +21,7 @@ export function DuellSchirm({ game, line }: { game: Game; line: string }) {
   const zu = (to: typeof d.schirm) => game.apply((s) => schirm(s, to));
 
   if (d.schirm === 'neues') {
-    const anfang = d.start.startAge === state.character.age && d.chronik.length === 0;
+    const anfang = d.start.startAge === state.character.age;
     const offen = d.fragen.length;
     return (
       <div className="creator">
@@ -38,7 +38,7 @@ export function DuellSchirm({ game, line }: { game: Game; line: string }) {
   const geist = d.schirm === 'geist';
   if (geist && bereit) {
     return (
-      <div className="creator duell-nacht">
+      <div className="creator">
         <main className="creator-main">
           <div className="duell-wer"><DuellGesicht b={b} /></div>
           <p className="decide-title">{tr`Geisterstunde`}</p>
@@ -56,7 +56,7 @@ export function DuellSchirm({ game, line }: { game: Game; line: string }) {
     : erster ? (d.takt === 1 ? tr`Danach wechselt ihr euch jedes Jahr ab. Wer nicht dran ist, guckt weg.` : tr`Danach wechselt ihr euch alle ${d.takt} Jahre ab. Wer nicht dran ist, guckt weg.`)
     : tr`${von.firstName}, ab jetzt nicht mehr gucken.`;
   return (
-    <div className={`creator${geist ? ' duell-nacht' : ''}`}>
+    <div className="creator">
       <main className="creator-main">
         <div className="duell-wer"><DuellGesicht b={von} className="face duell-weg" /><DuellGesicht b={an} /></div>
         {!erster && !geist && <p className="decide-title">{verhaeltnis(d).emoji} {verhaeltnis(d).name}, {d.punkte[0]} : {d.punkte[1]}</p>}
