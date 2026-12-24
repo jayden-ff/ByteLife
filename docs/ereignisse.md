@@ -63,6 +63,7 @@ Auch diese Fenster haben Pools. Die festen Antworten stehen im Code, die zusätz
 - `pay` bucht einen Anteil des Betrags (`{betrag}`, Schlüssel `base` am Fenster), negativ gibt es Geld. Dazu alle Wirkungen für Ereignisse.
 - `[when:{"sieg":1}]` hinter der Antwort: nur, wenn das Fenster diese Angabe hat. `politik` ändert Zustimmung und Partei.
 - Am Fenster: `fest` nennt feste Antworten, die immer dastehen. `frei` hält Plätze für Abwechslung frei, ohne die Angabe bleibt jede feste Entscheidung immer möglich. `book` ist der Posten in der Jahresübersicht.
+- Einstiegstexte abwechseln, ohne den Seed-Zufall zu verschieben: ``anders(s, 'crash', [tr`…`, tr`…`])`` in `prompts.ts` nimmt bei jedem Mal den nächsten.
 
 ## 18+ Inhalte (`volljaehrig.ts`, `events-nacht`)
 Frech und anzüglich, nie explizit, nur Text. Alles läuft über `adultOk(state, …personen)`: Figur, Beziehung und jede genannte Person ab 18, Schalter in den Einstellungen an. Neue Bekanntschaften in solchen Inhalten immer mit `minAge: 18`, Kinder kommen darin nicht vor, auch nicht als Pointe.
