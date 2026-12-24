@@ -31,6 +31,7 @@ import {
 } from '../../../life';
 import { tr } from '../../../i18n';
 import { List } from '../List';
+import { BahnSection } from './BahnSection';
 
 const pct = (v: number) => `${Math.round(v * 100)} %`;
 const tone = (good: number) => (good >= 0.66 ? 'is-good' : good >= 0.4 ? 'is-mid' : 'is-bad');
@@ -53,6 +54,7 @@ export function CrimeSection({ game }: { game: Game }) {
     <>
       <WantedCard game={game} />
       {status.cases.length > 0 && <CasesCard game={game} />}
+      <BahnSection game={game} />
       {age >= 16 && <UnderworldCard game={game} />}
       {age >= 18 && status.rep >= 5 && <CoupCard game={game} />}
 

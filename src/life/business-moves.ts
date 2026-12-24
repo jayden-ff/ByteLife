@@ -148,7 +148,7 @@ export function runMove(state: GameState, content: LifeContent, m: FirmMove, act
     if (b.market) b.market.share = shareOf(b);
     stir(next, content, b, key, m.load);
   }
-  return { state: next, success: win, text };
+  return { state: next, success: win, text: text.replace(/\{firma\}/g, b.name) };
 }
 
 // ---------------------------------------------------------------------------

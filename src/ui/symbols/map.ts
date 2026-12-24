@@ -206,7 +206,7 @@ const TABLE: Partial<Record<ShapeId, string>> = {
   glass: '🍸 🍹 🥂 🍷 🍾 🥃 🍻 🍺',
   mug: '🍵 ☕ 🫖 🥤 🧃 🧋 🧉 🫘 🥛',
   butter: '🧈',
-  plate: '🧂 🧅 🧄 🥞 🥟 🥫 🥚 🥄 🥩 🍽 🍴 🍝 🍕 🍔 🌭 🍜 🍳 🥘 🍲 🍣 🌮 🍖 🍗 🥙 🍮 🍟',
+  plate: '🧂 🌯 🧅 🧄 🥞 🥟 🥫 🥚 🥄 🥩 🍽 🍴 🍝 🍕 🍔 🌭 🍜 🍳 🥘 🍲 🍣 🌮 🍖 🍗 🥙 🍮 🍟',
   peach: '🍑',
   lips: '💋',
   heel: '👠',

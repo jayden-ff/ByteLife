@@ -4,7 +4,7 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { GameState } from '../core';
-import { currentBusiness, isPro, life, militaryData, peekFame, projectTiles, samtly } from '../life';
+import { activeBahn, currentBusiness, isPro, life, militaryData, peekFame, projectTiles, samtly } from '../life';
 import { tr } from '../i18n';
 import { AREAS, areaOfTopic, type AreaId, type TopicId } from './areas';
 import { keepFor } from './kept';
@@ -66,6 +66,7 @@ function running(state: GameState): PlaceId[] {
   for (const t of projectTiles(state)) if (t.active && !t.jump) list.push(`projekte:${t.id}`);
   if (politics?.office || politics?.campaign) list.push('politik');
   if (militaryData(state)?.status === 'aktiv') list.push('militaer');
+  if (activeBahn(state)) list.push('risiko');
   if (isPro(state)) list.push('sport');
   if (samtly(state) || (fame && (fame.deals.length || fame.management))) list.push('ruhm');
   return list;

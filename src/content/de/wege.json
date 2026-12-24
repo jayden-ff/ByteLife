@@ -102,6 +102,16 @@
   {"id":"weg_beirat_erbe","emoji":"🗝️","title":"Der Ordner war dicker"},
   {"id":"weg_beirat_laternen","emoji":"🕯️","title":"Vierhundert Laternen"},
   {"id":"weg_beirat_brav","emoji":"🥗","title":"Ein ordentlicher Förderverein"},
-  {"id":"weg_beirat_flucht","emoji":"🛫","title":"Zuckerwatte im Handgepäck"}
+  {"id":"weg_beirat_flucht","emoji":"🛫","title":"Zuckerwatte im Handgepäck"},
+  {"id":"weg_seite_hacker","emoji":"🛡️","title":"Die Mauer kennt dich"},
+  {"id":"weg_seite_dealer","emoji":"🫂","title":"Der Stammkunde lebt"},
+  {"id":"weg_seite_dieb","emoji":"🖼️","title":"Nachts im Museum, mit Vertrag"},
+  {"id":"weg_seite_betrug","emoji":"🎬","title":"Unter echtem Namen"},
+  {"id":"weg_seite_schmuggel","emoji":"🛃","title":"Zwei Klappstühle an der Grenze"},
+  {"id":"weg_seite_autos","emoji":"🔧","title":"Diesmal mit Schlüssel"},
+  {"id":"weg_seite_faelscher","emoji":"🎨","title":"Das erste eigene Bild"},
+  {"id":"weg_seite_waesche","emoji":"🧾","title":"Auf den Cent genau"},
+  {"id":"weg_seite_raub","emoji":"🏧","title":"Durch die Vordertür"},
+  {"id":"weg_seite_schatten","emoji":"🕊️","title":"Der Zettel, der nie da war"}
  ]
 }

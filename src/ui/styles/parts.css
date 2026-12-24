@@ -127,6 +127,18 @@
 .crime-odds dt { font-size: 14.5px; color: var(--muted); }
 .crime-odds dd { font-weight: 700; }
 .crime-go { width: 100%; }
+.thread { display: block; width: 100%; margin: 6px 0 2px; overflow: visible; }
+.thread polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.thread-line { stroke: var(--alarm); stroke-width: 3; }
+.thread-rest { stroke: color-mix(in oklab, var(--ink) 30%, var(--page)); stroke-width: 2; stroke-dasharray: 1 7; }
+.thread .is-done circle { fill: var(--alarm); }
+.thread .is-now circle { fill: var(--strong); transition: r 320ms var(--out); }
+.thread .is-now .thread-dot { fill: var(--page); }
+.thread .is-open circle { fill: var(--row-2); stroke: color-mix(in oklab, var(--ink) 30%, var(--page)); stroke-width: 1.5; }
+.thread-lens { transition: transform 700ms var(--out); }
+.thread-lens circle { fill: color-mix(in oklab, var(--page) 55%, transparent); stroke: var(--ink); stroke-width: 3; }
+.thread-lens path { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.thread-rank { font: 800 24px/1.15 var(--display); margin: 0 0 8px; }
 
 /* --- Akte: Zeile füllt sich mit den Beweisen, jede Möglichkeit mit ihrer Chance --- */
 .case-head { position: relative; }

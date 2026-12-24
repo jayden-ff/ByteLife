@@ -14,6 +14,7 @@ import { extraWealth } from './hooks';
 import { kroneReigns } from './krone';
 import { EDUCATION_LABEL, life } from './life';
 import { militaryData, rankName } from './military';
+import { bahnHistory } from './laufbahn';
 import { musicHistory } from './musik';
 import { personAge, playerGender, type Person } from './people';
 import { fateToday, lostPeople } from './schicksal';
@@ -157,6 +158,8 @@ export function cvEntries(state: GameState): CvEntry[] {
     const sentence = !r.years ? '' : r.years === 1 ? tr`1 Jahr Strafe` : tr`${r.years} Jahre Strafe`;
     out.push({ kind: 'haft', emoji: '🔒', title: tr`Haft`, sub: [r.title, sentence].filter(Boolean).join(' · '), from: r.age, to: free });
   }
+
+  for (const h of bahnHistory(state)) out.push({ kind: 'projekt', emoji: h.emoji, title: h.title, sub: h.sub, start: tr`Zum ersten Mal auf der falschen Seite: ${h.title}`, from: h.from, to: h.to });
 
   // Projekte mit Namen und Gründungsjahr, soweit sie bis zuletzt liefen.
   const x = l as unknown as Record<string, { name?: string; since?: number; museum?: { name: string; since: number } | null } | undefined>;
