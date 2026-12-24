@@ -32,6 +32,7 @@ import {
   meetFounders,
   life,
   lifeAgeUp,
+  living,
   luxurySaleQuote,
   missionOptions,
   MUSIC,
@@ -75,6 +76,7 @@ import {
   yearProjects,
   type ProjectKind,
 } from '..';
+import { gruendeStaat } from '../staat-aktionen';
 import { withRng } from '../util';
 import { extraWealth } from '../hooks';
 
@@ -114,6 +116,7 @@ function everything(seed = 7): GameState {
   s = buyLuxury(s, 'motoryacht').state;
   s = buyLuxury(s, 'insel').state;
   s = foundFoundation(s, 'bildung', 20_000_000).state;
+  s = gruendeStaat(s, { name: 'Testland', land: 'festung', form: 'republik', flag: { m: 'quer3', c: ['b3322c', 'e3b23c', '1d2129'], e: 'star' }, motto: 's1' }).state;
   s = buyProperty(s, content, 'wohnung_klein', { financing: 'bar', moveIn: false }).state;
   const home = L(s).assets.homes.at(-1);
   s = setLetting(s, home.uid, 'markt').state;
@@ -154,6 +157,7 @@ function satisfy(base: GameState, kind: string, when: Data = {}): GameState {
   if (kind === 'rennsport') s = racer();
   if (kind === 'agent') s = spy();
   if (kind === 'musik') s = musician(!!when.solo);
+  const st = L(s).staat?.jetzt;
   const zoo = L(s).zoo, cas = L(s).casino, col = L(s).sammlung, mov = L(s).bewegung, film = L(s).film;
   for (const [key, v] of Object.entries(when)) {
     switch (`${kind}:${key}`) {
@@ -207,6 +211,22 @@ function satisfy(base: GameState, kind: string, when: Data = {}): GameState {
         for (const h of L(s).startups.holdings) { h.since = s.character.age - 2; h.stage = Math.max(h.stage, 1); }
         break;
       case 'luxus:minItems': break;
+      case 'staat:nb': {
+        const w = v as { minRel?: number; maxRel?: number; minZoff?: number };
+        for (const n of st.nb) { n.rel = w.minRel ?? w.maxRel ?? 0; n.zoff = w.minZoff ?? 0; }
+        break;
+      }
+      case 'staat:minJahre': st.since = s.character.age - Number(v); break;
+      case 'staat:maxHeimat': st.heimat = Number(v); break;
+      case 'staat:minRecog': case 'staat:maxRecog': st.recog = Number(v); break;
+      case 'staat:minPop': st.pop = Math.max(st.pop, Number(v)); break;
+      case 'staat:minister': case 'staat:minister2': {
+        const leute = living(s).filter((p) => p.firstName);
+        st.cabinet = { aussen: leute[0].id, kasse: leute[1].id };
+        break;
+      }
+      case 'staat:eigenes': st.own = [{ w: 'moewen', t: 'gruss', f: 'geld', nr: 1 }]; break;
+      case 'staat:amt': L(s).politics = { ...(L(s).politics ?? {}), history: [], office: { id: 'praesident' } }; break;
       case 'luxus:listed': s.character.money = 90_000_000_000; break;
       case 'vermieter:maxQuality': for (const h of L(s).assets.homes) if (h.tenant) h.tenant.quality = Number(v); break;
       case 'vermieter:minQuality': for (const h of L(s).assets.homes) if (h.tenant) h.tenant.quality = Number(v) + 5; break;
@@ -226,7 +246,7 @@ describe('Lebensprojekte: Momente', () => {
 
   it('alle Arten sind angemeldet und im Reiter sichtbar', () => {
     const ids = kinds.map((k) => k.id).sort();
-    expect(ids).toEqual(['agent', 'beteiligungen', 'bewegung', 'casino', 'film', 'luxus', 'musik', 'rennsport', 'sammlung', 'vermieter', 'zoo']);
+    expect(ids).toEqual(['agent', 'beteiligungen', 'bewegung', 'casino', 'film', 'luxus', 'musik', 'rennsport', 'sammlung', 'staat', 'vermieter', 'zoo']);
     const tiles = projectTiles(base);
     expect(tiles.length).toBe(kinds.length);
     expect(tiles.filter((t) => t.status).length).toBeGreaterThanOrEqual(7);

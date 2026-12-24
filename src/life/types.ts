@@ -264,6 +264,8 @@ export interface LifeData {
   bahn?: import('./laufbahn').BahnData;
   /** Königshaus: Reich, Ansehen, Thronfolge, Regierungszeiten (src/life/krone.ts). */
   krone?: import('./krone').KroneData;
+  /** Eigener Staat: laufendes Land, früheres Land und Chronik (src/life/staat.ts). */
+  staat?: import('./staat').StaatHaus;
   /** Nachhall zwischen den Bereichen: Id und die Lebensjahre, in denen er kam (nachhall.ts). */
   nachhall?: Record<string, number[]>;
   /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */

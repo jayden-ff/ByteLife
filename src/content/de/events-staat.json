@@ -1,0 +1,179 @@
+{
+ "events": [
+  {
+   "id": "staat_bauamt",
+   "title": "Drei Zentimeter zu hoch",
+   "text": "Das Bauamt hat den Zaun an deinem Kleingarten gemessen: drei Zentimeter zu hoch. Abriss bis Freitag oder {€800} Strafe. Der Beamte steht noch da, einen Fuß auf deiner Seite.",
+   "emoji": "📏",
+   "conditions": {"minAge":24,"maxAge":72,"staat":false,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Den Garten für unabhängig erklären","outcomes":[{"text":"„Ab hier brauchen Sie ein Visum.“ Er zieht den Fuß zurück. Du hast jetzt einen Staat.","effects":{"staat":{"gruenden":true},"stats":{"happiness":8}}}]},
+    {"label":"Drei Zentimeter absägen","outcomes":[{"text":"Der Zaun ist schief, das Amt zufrieden.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Die Strafe zahlen","outcomes":[{"text":"Der Zaun bleibt. Es ist jetzt dein teuerster Zaun.","effects":{"moneyLocal":-800}}]},
+    {"label":"Den Boden drei Zentimeter aufschütten","outcomes":[{"chance":2,"text":"Er misst noch einmal. Er misst sehr lange. Er geht.","effects":{"stats":{"happiness":6,"smarts":1},"moneyLocal":-60}},{"text":"Jetzt ist der Garten zu hoch.","effects":{"moneyLocal":-900,"stats":{"happiness":-3}}}]},
+    {"label":"Mit eigenem Zollstock nachmessen","outcomes":[{"text":"Deiner sagt zwei Zentimeter. Ihr einigt euch auf {€300}.","effects":{"moneyLocal":-300}},{"text":"Deiner sagt vier.","effects":{"moneyLocal":-800,"stats":{"happiness":-3}}}]},
+    {"label":"Dem Beamten eine Gurke anbieten","outcomes":[{"chance":2,"text":"Er kaut, schaut in den Himmel und findet, der Zaun habe etwas Schönes.","effects":{"stats":{"happiness":5}}},{"text":"Bestechungsversuch mit Gemüse, notiert er.","effects":{"moneyLocal":-1000}}]},
+    {"label":"Den Zaun zum Kunstwerk erklären","outcomes":[{"text":"Das Kulturamt kommt am Montag. Es ist strenger als das Bauamt.","effects":{"stats":{"happiness":2},"moneyLocal":-400}}]},
+    {"conditions":{"wesen":["schlau","pedantisch","fies"]},"label":"Fragen, warum er noch einen Fuß bei dir hat","outcomes":[{"text":"Hausfriedensbruch, drei Zentimeter tief. Ihr streicht beides.","effects":{"stats":{"happiness":7,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "staat_partner",
+   "title": "Und was bin ich?",
+   "text": "{partner} steht vor eurer Landkarte und fragt: „Du bist der Staat. Und was bin eigentlich ich?“",
+   "emoji": "💬",
+   "conditions": {"minAge":18,"staat":true,"hasPartner":true},
+   "weight": 5,
+   "cooldown": 14,
+   "subject": {"roles":["partner","ehepartner"]},
+   "choices": [
+    {"label":"„Mein Lieblingsnachbar.“","outcomes":[{"chance":2,"text":"Darüber lacht ihr den ganzen Abend.","effects":{"bond":10,"stats":{"happiness":5}}},{"text":"„Dann ziehe ich eben eine Grenze.“ Sie verläuft durch das Bett.","effects":{"bond":-8}}]},
+    {"label":"„Mitinhaber/in. Hälfte, hälfte.“","outcomes":[{"text":"{partner} streicht als Erstes dein Porträt aus dem Flur.","effects":{"bond":14,"staat":{"mood":4}}}]},
+    {"label":"Eine Insel nach {partner} benennen","outcomes":[{"chance":2,"text":"Sie ist klein, aber bei Ebbe wirklich da.","effects":{"bond":15,"stats":{"happiness":6}}},{"text":"Bei Flut ist sie weg. Das wird als Botschaft verstanden.","effects":{"bond":-6}}]},
+    {"label":"„Opposition.“","outcomes":[{"text":"{partner} nimmt das Amt an und füllt es aus. Täglich.","effects":{"bond":5,"staat":{"mood":3,"recog":1}}}]},
+    {"label":"Einen Orden verleihen, sofort, aus Alufolie","outcomes":[{"text":"Er wird bis heute zu Hochzeiten getragen.","effects":{"bond":12,"stats":{"happiness":4}}}]},
+    {"label":"„Staatsgeheimnis.“","outcomes":[{"text":"{partner} findet das drei Minuten lang aufregend.","effects":{"bond":3}},{"text":"{partner} hat jetzt auch welche.","effects":{"bond":-9,"stats":{"happiness":-4}}}]},
+    {"label":"Zugeben, dass du nie darüber nachgedacht hast","outcomes":[{"text":"Es wird ein langes, ehrliches Gespräch. Danach gibt es ein Ministerium weniger und einen freien Sonntag.","effects":{"bond":9,"staat":{"recog":-1},"stats":{"happiness":4}}}]},
+    {"conditions":{"wesen":["romantisch","dramatisch","charmant"]},"label":"Die Nationalhymne umdichten, auf {partner}","outcomes":[{"text":"Das ganze Land singt jetzt über eure erste Verabredung. Mit Strophe über den Regenschirm.","effects":{"bond":18,"staat":{"mood":5},"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "staat_nebenjob",
+   "title": "Nebentätigkeit: Staatsoberhaupt",
+   "text": "Die Personalabteilung von {firma} hat dein Bild in der Zeitung gesehen, mit Schärpe. Nebentätigkeiten muss man anmelden. Im Formular ist das Feld „Art der Tätigkeit“ zwei Zentimeter lang.",
+   "emoji": "📋",
+   "conditions": {"minAge":18,"staat":true,"hasJob":true},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"„Gartenarbeit“ hineinschreiben","outcomes":[{"text":"Genehmigt, bis zu acht Stunden in der Woche.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Die Wahrheit, in sehr kleiner Schrift","outcomes":[{"chance":2,"text":"Der Betriebsrat fragt, ob ihr noch Leute sucht.","effects":{"jobPerformance":4,"staat":{"pop":2}}},{"text":"Sie legen eine Lupe dazu und einen Termin.","effects":{"jobPerformance":-8}}]},
+    {"label":"Die Firma zum Staatsbesuch einladen","outcomes":[{"text":"Es wird der beste Betriebsausflug seit Jahren. Deine Chefin trägt jetzt einen Orden im Büro.","effects":{"jobPerformance":10,"staat":{"kasse":4000,"mood":2}}}]},
+    {"label":"Diplomatische Immunität beantragen, für die Kantine","outcomes":[{"text":"Abgelehnt. Seitdem bekommst du trotzdem die größere Portion.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"{firma} mit Sanktionen drohen","outcomes":[{"text":"Sie prüfen das. Es betrifft drei Kugelschreiber.","effects":{"jobPerformance":-5,"staat":{"mood":5}}},{"text":"Jemand oben findet es großartig. Du bekommst ein eigenes Projekt.","effects":{"jobPerformance":9}}]},
+    {"label":"Gehaltserhöhung verlangen, von Land zu Firma","outcomes":[{"text":"„Von Firma zu Land: nein.“","effects":{"jobPerformance":-3}},{"text":"Sie sind so überrumpelt, dass sie zustimmen.","effects":{"salaryPercent":3}}]},
+    {"label":"Kündigen. Du hast ja ein Land","outcomes":[{"text":"Zum Abschied gibt es Kuchen und eine Weltkarte, auf der jemand dein Land eingekreist hat.","effects":{"fire":true,"stats":{"happiness":7},"staat":{"mood":4}}}]},
+    {"conditions":{"wesen":["schlau","pedantisch"]},"label":"Das Formular ins Amtliche deines Landes übersetzen lassen","outcomes":[{"text":"Sie warten bis heute auf die Übersetzung. Zuständig wärst du.","effects":{"stats":{"happiness":5,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "staat_eltern",
+   "title": "Anruf aus dem Ausland",
+   "text": "{name} ruft an. „Kommst du Weihnachten nach Hause, oder brauchen wir jetzt einen Reisepass?“ Im Hintergrund läuft die Waschmaschine.",
+   "emoji": "☎️",
+   "conditions": {"minAge":18,"staat":true},
+   "weight": 5,
+   "cooldown": 12,
+   "subject": {"roles":["mutter","vater"]},
+   "choices": [
+    {"label":"Sofort kommen, ohne Schärpe","outcomes":[{"text":"Du bekommst drei Mal nachgelegt und keine einzige Frage zur Außenpolitik.","effects":{"bond":14,"stats":{"happiness":8}}}]},
+    {"label":"Einen Staatsbesuch ansetzen, mit Kapelle","outcomes":[{"chance":2,"text":"{name} schreitet die Ehrengarde ab und richtet jedem den Kragen.","effects":{"bond":15,"staat":{"mood":6}}},{"text":"Die Kapelle spielt, {name} winkt ab: „Macht mal leiser, der Bub schläft.“ Es gibt keinen Bub.","effects":{"bond":7}}]},
+    {"label":"Einen Ehrenpass schicken","outcomes":[{"text":"{name} zeigt ihn seitdem an jeder Supermarktkasse.","effects":{"bond":11,"staat":{"recog":1}}}]},
+    {"label":"„Ihr könntet auch herziehen.“","outcomes":[{"text":"Eine lange Pause. „Gibt es bei euch einen Trockner?“","effects":{"bond":10,"staat":{"pop":2}}},{"text":"„Und wer gießt dann die Blumen?“","effects":{"bond":3}}]},
+    {"label":"Ein Ministerium für die Wäsche anbieten","outcomes":[{"text":"{name} lehnt ab und schickt trotzdem jede Woche Anweisungen.","effects":{"bond":8,"stats":{"happiness":3}}}]},
+    {"label":"Sagen, dass du an Weihnachten regieren musst","outcomes":[{"text":"„Dann regier schön.“ Der Satz hält sich bis März.","effects":{"bond":-12,"stats":{"happiness":-5}}}]},
+    {"label":"Weihnachten auf Juli verlegen, per Gesetz","outcomes":[{"text":"Alle kommen, mit Badehose und Gans.","effects":{"bond":12,"staat":{"mood":5,"unruhe":5}}}]},
+    {"label":"Fragen, ob {name} stolz ist","outcomes":[{"text":"Die Waschmaschine wird ausgeschaltet. „Seit du laufen kannst.“","effects":{"bond":16,"stats":{"happiness":10}}}]}
+   ]
+  },
+  {
+   "id": "staat_grenze",
+   "title": "Der Pass, den niemand kennt",
+   "text": "Am Flughafen legst du aus Versehen den Pass von {staat} hin. Die Beamtin blättert, hält ihn gegen das Licht und ruft einen zweiten Kollegen. Dann einen dritten.",
+   "emoji": "🛂",
+   "conditions": {"minAge":18,"staat":{"minStaaten":1},"flagsNone":["inHaft"]},
+   "weight": 5,
+   "cooldown": 10,
+   "choices": [
+    {"label":"Sehr aufrecht stehen und warten","outcomes":[{"chance":2,"text":"Stempel. Der erste in eurer Geschichte. Du lässt ihn dir noch zweimal zeigen.","effects":{"staat":{"recog":2,"mood":4},"stats":{"happiness":8}}},{"text":"Vier Stunden später stehst du immer noch aufrecht.","effects":{"stats":{"happiness":-6,"fitness":1}}}]},
+    {"label":"Schnell den richtigen Pass hinlegen","outcomes":[{"text":"„Und der hier?“ „Ein Notizbuch.“ Du fühlst dich wie ein Verräter.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Den dreien Kaffee holen und alles erklären","outcomes":[{"text":"Nach vierzig Minuten kennt der ganze Schalter deine Hymne.","effects":{"staat":{"recog":1,"pop":1},"stats":{"happiness":5}}}]},
+    {"label":"Nach dem Namen fragen und mitschreiben","outcomes":[{"text":"Plötzlich geht alles sehr schnell und sehr höflich.","effects":{"stats":{"happiness":4}}},{"text":"Sie schreiben auch mit.","effects":{"moneyLocal":-250,"stats":{"happiness":-4}}}]},
+    {"label":"„Sie wollten doch sicher gerade Ihren Chef anrufen.“","outcomes":[{"text":"Der Chef hat den Pass schon mal gesehen. In einem Film über dich. Er will ein Autogramm.","effects":{"staat":{"recog":1},"fame":3}},{"text":"Der Chef hat Feierabend und schlechte Laune.","effects":{"stats":{"happiness":-5}}}]},
+    {"label":"Umdrehen und mit dem Tretboot reisen","outcomes":[{"text":"Du kommst elf Tage zu spät an, aber als freier Mensch.","effects":{"stats":{"fitness":4,"happiness":5}}}]},
+    {"label":"Die Beamtin nach ihrem Traumberuf fragen","outcomes":[{"text":"„Leuchtturmwärterin“, sagt sie leise. Ihr hättet da etwas frei.","effects":{"staat":{"pop":1,"mood":3},"stats":{"happiness":6}}}]},
+    {"conditions":{"wesen":["waghalsig","dramatisch","wild"]},"label":"Selbst einen Stempel zücken und ihren Tresen stempeln","outcomes":[{"text":"Damit gehört der Tresen jetzt streng genommen euch.","effects":{"staat":{"mood":7,"recog":1},"moneyLocal":-300,"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "staat_kind",
+   "title": "Was machen deine Eltern?",
+   "text": "In der Klasse von {name} ging es um Berufe. {name} hat gesagt: „Mir gehört später ein Land.“ Jetzt möchte die Schule mit dir sprechen.",
+   "emoji": "🏫",
+   "conditions": {"minAge":24,"staat":true},
+   "weight": 7,
+   "cooldown": 9,
+   "subject": {"role":"kind","minAge":6,"maxAge":16},
+   "choices": [
+    {"label":"Hingehen und bestätigen","outcomes":[{"text":"Die Lehrerin sagt „Aha“, und zwar vier Mal, jedes Mal höher.","effects":{"bond":8,"stats":{"happiness":4}}}]},
+    {"label":"Die ganze Klasse einladen","outcomes":[{"text":"Achtundzwanzig Kinder regieren einen Tag. Es gibt jetzt ein Gesetz über Pudding.","effects":{"bond":15,"staat":{"mood":7,"unruhe":4},"stats":{"happiness":6}}}]},
+    {"label":"{name} erklären, dass man ein Land nicht besitzt","outcomes":[{"chance":2,"text":"„Wer denn dann?“ Du brauchst bis zum Abend für die Antwort.","effects":{"bond":9,"stats":{"smarts":2}}},{"text":"„Doch. Du hast es doch gekauft.“","effects":{"bond":3}}]},
+    {"label":"{name} die Schärpe leihen","outcomes":[{"text":"In der Pause wird sie zum Tor, zum Seil und zum Streitgrund.","effects":{"bond":11}}]},
+    {"label":"Einen Botschafter in die Schule schicken","outcomes":[{"text":"Er bleibt bis zum Zeugnis und bekommt eine Drei in Sport.","effects":{"bond":6,"staat":{"recog":1}}}]},
+    {"label":"Der Schule Handelsbeziehungen anbieten","outcomes":[{"text":"Ihr tauscht Muscheln gegen Bastelpapier. Beide Seiten sind sehr zufrieden.","effects":{"bond":7,"staat":{"mood":3}}}]},
+    {"label":"{name} bitten, das für sich zu behalten","outcomes":[{"text":"{name} hält sich daran, sieht dich beim Abendessen aber anders an.","effects":{"bond":-9}}]},
+    {"label":"Fragen, was {name} als Erstes ändern würde","outcomes":[{"text":"„Dass du öfter da bist.“ Das Gesetz tritt sofort in Kraft.","effects":{"bond":18,"stats":{"happiness":7},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "staat_ex",
+   "title": "Asylantrag",
+   "text": "Am Steg steht {name}, mit einer Tasche und dieser einen Jacke von damals. „Ich weiß, wie das aussieht. Aber dein Land ist das einzige, in dem mich niemand kennt.“",
+   "emoji": "🧳",
+   "conditions": {"minAge":20,"staat":true},
+   "weight": 6,
+   "cooldown": 20,
+   "subject": {"role":"ex","minAge":18},
+   "choices": [
+    {"label":"Aufnehmen, ganz sachlich, mit Formular","outcomes":[{"text":"Bei „Grund der Einreise“ steht nur: „Fragen Sie nicht.“","effects":{"bond":14,"staat":{"pop":1},"stats":{"happiness":2}}}]},
+    {"label":"Ablehnen, höflich","outcomes":[{"text":"{name} nickt und fährt weiter. Du siehst dem Boot lange nach.","effects":{"bond":-8,"stats":{"happiness":-3}}}]},
+    {"label":"Drei Tage Probe, auf dem Sofa","outcomes":[{"chance":2,"text":"Am dritten Tag ist abgewaschen, und niemand hat von früher angefangen.","effects":{"bond":16,"staat":{"pop":1}}},{"text":"Am zweiten Tag fängt jemand von früher an.","effects":{"bond":-6,"stats":{"happiness":-5}}}]},
+    {"label":"{name} zum Botschafter machen, sehr weit weg","outcomes":[{"text":"Es ist die beste Lösung für alle, besonders für das Klima.","effects":{"bond":7,"staat":{"recog":2}}}]},
+    {"label":"Das Volk entscheiden lassen","outcomes":[{"text":"Vorher musst du allen erzählen, was damals war. Alles. Sie stimmen für {name}.","effects":{"bond":10,"staat":{"pop":1,"mood":5},"stats":{"happiness":-3}}}]},
+    {"label":"Die Jacke zurückverlangen","outcomes":[{"text":"Es war deine. Sie passt noch. {name} friert ein bisschen.","effects":{"bond":-4,"stats":{"happiness":5}}}]},
+    {"label":"Eine Mauer. Eine kleine","outcomes":[{"text":"Ihr sitzt am Ende beide darauf und redet bis zum Morgen.","effects":{"bond":13,"stats":{"happiness":4},"moneyLocal":-400}}]},
+    {"label":"„Einreise nur mit Entschuldigung.“","outcomes":[{"chance":2,"text":"Sie ist elf Seiten lang und beginnt mit dem Urlaub damals.","effects":{"bond":17,"staat":{"pop":1},"stats":{"happiness":7}}},{"text":"„Du zuerst.“","effects":{"bond":-5,"stats":{"happiness":-2}}}]}
+   ]
+  },
+  {
+   "id": "staat_ware",
+   "title": "Ein Hafen ohne Fragen",
+   "text": "Ein alter Kontakt schlägt vor, euren Steg zu benutzen. Nachts. Für Kisten. „Ein Land ohne Zoll, davon träumt unsere ganze Branche.“",
+   "emoji": "📦",
+   "conditions": {"minAge":18,"staat":true,"taten":{"min":1}},
+   "weight": 7,
+   "cooldown": 10,
+   "choices": [
+    {"label":"Zustimmen und nicht hinsehen","outcomes":[{"chance":2,"text":"Die Kasse wächst, die Kisten summen.","effects":{"staat":{"kasse":60000,"recog":-1},"underworld":6}},{"text":"Eine Kiste platzt. Es sind Flamingos. Sie bleiben.","effects":{"staat":{"mood":8,"recog":1}}}]},
+    {"label":"Ablehnen","outcomes":[{"text":"„Schade. Dann eben beim Nachbarn.“","effects":{"underworld":-4,"stats":{"happiness":2}}}]},
+    {"label":"Zusagen, aber mit Zoll und Quittung","outcomes":[{"text":"Sie zahlen tatsächlich. Es sind die saubersten Schmuggler der Welt.","effects":{"staat":{"kasse":35000,"mood":2}}},{"text":"„Quittung?“ Sie drehen das Boot um.","effects":{"underworld":-2}}]},
+    {"label":"Alles der alten Heimat melden","outcomes":[{"text":"Zum ersten Mal schreibt sie „mit freundlichen Grüßen“.","effects":{"staat":{"heimat":20,"recog":2},"underworld":-12}}]},
+    {"label":"Selbst einsteigen","outcomes":[{"text":"Du lernst Knoten, Nebel und Schweigen.","effects":{"moneyLocal":45000,"underworld":10,"heat":6,"staat":{"recog":-2}}},{"text":"Die Küstenwache kennt den Nebel besser.","effects":{"heat":14,"staat":{"recog":-4,"mood":-5}}}]},
+    {"label":"Den Steg abbauen, jede Nacht","outcomes":[{"text":"Es ist mühsam, aber die Leute sind jetzt unglaublich fit.","effects":{"stats":{"fitness":3},"staat":{"mood":-2}}}]},
+    {"label":"Die Kisten von der Ziege prüfen lassen","outcomes":[{"text":"Sie frisst zwei davon und schläft drei Tage. Das Geschäft ist geplatzt.","effects":{"staat":{"mood":4},"stats":{"happiness":3}}}]},
+    {"conditions":{"wesen":["schlau","fies","charmant"]},"label":"Einen noch schlechteren Hafen empfehlen","outcomes":[{"text":"Drei Monate später bedankt sich niemand, aber es fragt auch niemand mehr.","effects":{"stats":{"happiness":4,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "staat_rueckruf",
+   "title": "Sie wollen dich zurück",
+   "text": "Ein Boot legt an, darin drei Leute aus {altstaat}. Seit du weg bist, läuft es schlecht: Die Soße ist alle, die Hymne hat jetzt ein Schlagzeug, und die Ziege ist zurückgetreten.",
+   "emoji": "🛶",
+   "conditions": {"minAge":20,"staatEx":true,"flagsNone":["inHaft"]},
+   "weight": 12,
+   "once": true,
+   "choices": [
+    {"label":"Einsteigen, sofort","outcomes":[{"text":"Am Steg stehen alle. Jemand hat den Schlüssel poliert.","effects":{"staat":{"zurueck":true},"stats":{"happiness":14}}}]},
+    {"label":"Dich eine Stunde lang bitten lassen, dann einsteigen","outcomes":[{"text":"Nach zehn Minuten wird es peinlich, nach vierzig rührend.","effects":{"staat":{"zurueck":true,"mood":-4},"stats":{"happiness":12}}}]},
+    {"label":"Ablehnen, aber das Soßenrezept mitgeben","outcomes":[{"text":"Sie nennen den Imbiss jetzt nach dir.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"„Welches Land?“","outcomes":[{"text":"Sie fahren wieder. Einer winkt noch lange.","effects":{"stats":{"happiness":-6}}}]},
+    {"label":"Nur die Ziege aufnehmen","outcomes":[{"text":"Sie schaut sich bei dir um wie eine Käuferin.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Bedingungen stellen: kein Schlagzeug","outcomes":[{"text":"Sie unterschreiben noch im Boot.","effects":{"staat":{"zurueck":true,"mood":3},"stats":{"happiness":13}}},{"text":"Der Schlagzeuger sitzt mit im Boot. Er weint. Sie fahren ohne dich.","effects":{"stats":{"happiness":-4}}}]},
+    {"label":"Fragen, ob es Pommes gibt","outcomes":[{"text":"Es gibt Pommes. Damit ist alles gesagt.","effects":{"staat":{"zurueck":true},"stats":{"happiness":12}}}]},
+    {"label":"Sagen, dass sie es ohne dich schaffen","outcomes":[{"text":"Sie schauen sich an. Zum ersten Mal glauben sie es selbst.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]}
+   ]
+  }
+ ]
+}

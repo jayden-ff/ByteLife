@@ -20,6 +20,7 @@ import { tr } from '../i18n';
  *   Wertproben: 50 % + (Wert − min) / 50, begrenzt auf 8 % bis 92 % (wie in Szenen und Ruhm-Momenten).
  *   Antworten mit adv erscheinen nur mit angestelltem Berater; jede Stufe über 1 bringt 10 Prozentpunkte.
  *   Unbeantwortet gilt beim nächsten Altern defaultIndex.
+ *   Projekte können einen Moment fällig stellen (due: Wahl, Krieg) und Chancen selbst rechnen (odds).
  * - Gewinne auszahlen: Überschüsse eines Projekts gehen nach 25 % Steuer aufs Konto (wie Ausschüttungen der Firma),
  *   Verluste zahlt man aus dem Ersparten.
  */
@@ -38,6 +39,8 @@ export interface ProjectOption {
   chance?: number;
   /** Wertprobe. */
   check?: { stat: 'smarts' | 'looks' | 'fitness' | 'health' | 'happiness'; min: number };
+  /** Chance rechnet das Projekt aus (ProjectKind.odds), z. B. { "wahl": 0.1 }. */
+  odds?: Record<string, number>;
   /** Nur mit angestelltem Berater dieser Art (advisors.json). */
   adv?: string;
   /** Nur, wenn die Bedingung passt (gleiche Schlüssel wie when). */
@@ -85,6 +88,12 @@ export interface ProjectKind {
   fill?: (state: GameState, text: string, data: Record<string, number | string>) => string;
   /** Kontext beim Erzeugen eines Moments (z. B. welches Tier). */
   context?: (state: GameState, def: ProjectMomentDef, rng: Rng) => Record<string, number | string>;
+  /** Chance einer Antwort mit odds, abhängig von der Lage des Projekts. */
+  odds?: (state: GameState, odds: Record<string, number>) => number;
+  /** Fälliger Moment (z. B. Wahl, Krieg). Kommt beim Jahreswechsel sicher und vor den gewürfelten. */
+  due?: (state: GameState) => string | undefined;
+  /** Aufschlag auf die Jahreschance, wenn das Projekt läuft. */
+  boost?: number;
   moments: ProjectMomentDef[];
 }
 
@@ -164,7 +173,8 @@ export function niceAmount(v: number): number {
 
 const STAT_NAME: Record<string, string> = { smarts: tr`Intelligenz`, looks: tr`Aussehen`, happiness: tr`Glück`, fitness: tr`Fitness`, health: tr`Gesundheit` };
 
-export function projectOptionChance(state: GameState, o: ProjectOption): number | null {
+export function projectOptionChance(state: GameState, o: ProjectOption, kind?: ProjectKind): number | null {
+  if (o.odds) return clamp(kind?.odds?.(state, o.odds) ?? 0.5, 0.03, 0.95);
   const adv = o.adv ? Math.max(0, advisorTier(state, o.adv) - 1) * 0.1 : 0;
   if (o.check) return clamp(0.5 + (state.character.stats[o.check.stat] - o.check.min) / 50 + adv, 0.08, 0.92);
   if (o.chance !== undefined) return clamp(o.chance + adv, 0.02, 0.95);
@@ -216,7 +226,7 @@ function makePrompt(state: GameState, kind: ProjectKind, def: ProjectMomentDef, 
     text: fillText(state, kind, rng.pick(def.text), data),
     options: idx.map((i) => {
       const o = def.options[i];
-      const p = projectOptionChance(state, o);
+      const p = projectOptionChance(state, o, kind);
       const by = o.check ? STAT_NAME[o.check.stat] : undefined;
       return {
         label: fillText(state, kind, o.label, data),
@@ -264,7 +274,7 @@ function resolve(state: GameState, content: LifeContent, rng: Rng, index: number
   const { kind, def } = found;
   const o = def.options[poolIndex(p, index)];
   if (!o) return '';
-  const chance = projectOptionChance(state, o);
+  const chance = projectOptionChance(state, o, kind);
   const ok = chance === null ? true : rng.chance(chance);
   const amount = Number(p.data.amount) || 0;
   const extra = applyProjectFx(state, content, kind, ok ? o.ok : (o.fail ?? o.ok), rng, amount, p.data);
@@ -303,7 +313,12 @@ export function yearProjects(state: GameState, content: LifeContent, rng: Rng, a
   if (!state.character.alive || hasFlag(state, 'inHaft')) return;
   const active = KINDS.filter((k) => k.active(state));
   if (!active.length) return;
-  if (!rng.chance(Math.min(0.6, 0.3 + 0.12 * (active.length - 1)))) return;
+  for (const kind of active) {
+    const id = kind.due?.(state);
+    if (id && openProjectMoment(state, rng, kind.id, id)) return;
+  }
+  const boost = Math.max(0, ...active.map((k) => k.boost ?? 0));
+  if (!rng.chance(Math.min(0.6 + boost / 2, 0.3 + boost + 0.12 * (active.length - 1)))) return;
   const p = projects(state);
   const pool: { kind: ProjectKind; def: ProjectMomentDef; w: number }[] = [];
   for (const kind of active) {
