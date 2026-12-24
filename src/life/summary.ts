@@ -19,6 +19,7 @@ import { musicHistory } from './musik';
 import { personAge, playerGender, type Person } from './people';
 import { fateToday, lostPeople } from './schicksal';
 import { sportData } from './sport';
+import { staatEndeWort, staatStationen } from './staat';
 import type { CareerEntry } from './types';
 
 /* Erfolge eines Lebens liegen im Meta-Modul (src/meta, state.extra.achievements). */
@@ -151,6 +152,8 @@ export function cvEntries(state: GameState): CvEntry[] {
 
   for (const r of kroneReigns(state)) out.push({ kind: 'amt', emoji: '👑', title: r.title, sub: r.end === 'gestuerzt' ? tr`${r.place} · gestürzt` : r.place, from: r.from, to: r.to });
 
+  for (const r of staatStationen(state)) out.push({ kind: 'amt', emoji: '🏳️', title: r.amt, sub: r.ende ? `${r.name} · ${staatEndeWort(r.ende)}` : r.name, start: tr`Ein eigenes Land gegründet: ${r.name}`, from: r.from, to: r.to });
+
   for (const r of l.justice?.record ?? []) {
     if (r.outcome !== 'haft' && !(r.outcome === 'jugendstrafe' && r.years)) continue;
     // Wer früher wieder eine Stelle antritt, war früher draußen.
@@ -223,7 +226,7 @@ function landmarks(state: GameState): (Moment & { weight: number })[] {
       add(e.from, '💼', jobs++ ? tr`Neue Stelle: ${e.steps?.[0].title ?? e.title}` : tr`Erste Stelle: ${e.steps?.[0].title ?? e.title}`, jobs === 1 ? 4 : 3);
       const top = e.steps?.[e.steps.length - 1];
       if (top) add(top.from, '📈', tr`Aufgestiegen: ${top.title}`, 3);
-    } else if (e.kind === 'amt') add(e.from, '🏛️', tr`Im Amt: ${e.title}`, 5);
+    } else if (e.kind === 'amt') add(e.from, e.start ? e.emoji : '🏛️', e.start ?? tr`Im Amt: ${e.title}`, e.start ? 7 : 5);
     else if (e.kind === 'haft') add(e.from, '🔒', tr`Verurteilt zu Haft: ${e.sub ?? ''}`, 5);
     else if (e.kind === 'projekt') add(e.from, e.emoji, e.start ?? tr`Eröffnet: ${e.title}`, 5);
     else if (e.kind === 'ruhestand') add(e.from, '🌅', tr`Der letzte Arbeitstag`, 3);

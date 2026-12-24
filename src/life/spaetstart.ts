@@ -2,11 +2,12 @@
  * Späterer Start: Ein neues Leben kann mit 6, 10, 14 oder 18 beginnen. Die Jahre davor laufen im Zeitraffer mit echten
  * Ereignissen und zufälligen Antworten. So sind Freunde, Noten und Hobbys schon da, und alte Geschichten holen die Figur später ein.
  */
-import { choose, pendingChoices, Rng, type EventCatalog, type GameState } from '../core';
+import { pendingChoices, Rng, type EventCatalog, type GameState } from '../core';
 import { tr } from '../i18n';
+import { blockedChoices } from './chaos';
 import { autoAfterSchool } from './dynasty';
 import { hobbyOptions, practiceHobby, startHobby } from './hobbies';
-import { afterSchoolOptions, decideAfterSchool, doQuickAction, finishYear, lifeAgeUp, quickActions, startLife, type StartOptions } from './life';
+import { afterSchoolOptions, decideAfterSchool, doQuickAction, lifeAgeUp, lifeChoose, quickActions, startLife, type StartOptions } from './life';
 import { interact, interactionsFor, living } from './people';
 import { autoScene } from './scenes';
 import type { LifeContent } from './types';
@@ -44,10 +45,10 @@ function childhood(start: GameState, catalog: EventCatalog, content: LifeContent
     s = lifeAgeUp(s, catalog, content).state;
     // Die Frage des Einstiegsjahres bleibt offen: Damit beginnt das Spiel.
     if (s.character.age >= target) break;
-    const open = pendingChoices(s, catalog);
-    if (open) {
-      s = choose(s, catalog, bot.pick(open.choices).index).state;
-      finishYear(s);
+    // Mit einer Sonderregel können zwei Fragen im Jahr kommen oder Antworten gesperrt sein.
+    for (let open = pendingChoices(s, catalog); open; open = pendingChoices(s, catalog)) {
+      const locked = blockedChoices(s, catalog);
+      s = lifeChoose(s, catalog, bot.pick(open.choices.filter((c) => !locked.includes(c.index))).index).state;
     }
     if (life(s).scene) s = autoScene(s, content, 'random', (n) => bot.int(0, n - 1));
   }

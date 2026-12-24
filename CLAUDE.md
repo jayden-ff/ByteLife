@@ -49,12 +49,12 @@ TEXT
 ## Vorher lesen, je nach Thema
 | Thema | Datei |
 | --- | --- |
-| Ereignisse, Ketten, Szenen, Bedingungen, Effekte, Platzhalter | `docs/ereignisse.md` |
+| Ereignisse, Ketten, Szenen, Bedingungen, Effekte, Platzhalter, Chaos-Modus | `docs/ereignisse.md` |
 | Geld, Börse, Firma, Wohnen, Autos, Berater | `docs/geld.md` |
 | Menschen, Erbe, Dynastie, Königshaus, Sorgerecht, Haustiere, Reisen, Lebensziele | `docs/familie.md` |
 | Jobs, Hobbys, Sport, Militär, Politik, Ruhm, Schönheits-OPs, Musik | `docs/karriere.md` |
 | Akte (Klagen, Anzeigen), Kriminalität, Haft | `docs/recht.md` |
-| Projekte (Zoo, Casino, Film …) | `docs/projekte.md` |
+| Projekte (Zoo, Casino, Film, eigener Staat …) | `docs/projekte.md` |
 | Länder, Abschlüsse, Umzug, Weltlage, Kalender, echte Geschehnisse, Promis | `docs/welt.md` |
 | Erfolge, Challenges, Sammlung | `docs/erfolge.md` |
 | Oberfläche, Symbole, neue Ansichten | `docs/ui.md` |

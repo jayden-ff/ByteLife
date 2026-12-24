@@ -43,7 +43,9 @@
 .staat-karte .sym { width: 18px; height: 18px; }
 .staat-karte .wellen { fill: none; stroke: var(--strong); stroke-width: 2.4; stroke-linecap: round; opacity: 0.55; animation: wellen 7s ease-in-out infinite alternate; }
 @keyframes wellen { to { transform: translateX(9px); } }
-.staat-karte.is-garten .wellen { animation: none; }
+.staat-karte.is-garten { background: color-mix(in oklab, var(--good) 34%, var(--ground)); }
+.staat-karte.is-garten .wellen { animation: none; stroke: var(--good); }
+.staat-karte.is-garten .kueste > path:first-child { fill: color-mix(in oklab, var(--good) 14%, var(--page)); }
 .staat-karte .kueste { cursor: pointer; }
 .staat-karte .kueste > path { fill: var(--row); transition: d 500ms var(--out); }
 .staat-karte .kueste.zoff-3 > path:first-child, .staat-karte .kueste.zoff-4 > path:first-child { fill: color-mix(in oklab, var(--alarm) 46%, var(--row)); }
@@ -57,6 +59,7 @@
 .staat-karte .ufer { fill: color-mix(in oklab, var(--strong) 45%, var(--page)); }
 /* Dunkel: Das Meer ist die Nacht, Land leuchtet. */
 [data-scheme='dark'] .staat-karte { background: color-mix(in oklab, var(--ground) 86%, var(--strong)); --sym-c: var(--ground); }
+[data-scheme='dark'] .staat-karte.is-garten { background: color-mix(in oklab, var(--good) 16%, var(--ground)); }
 [data-scheme='dark'] .staat-karte .kueste > path:first-child { fill: color-mix(in oklab, var(--ground) 52%, var(--strong)); }
 [data-scheme='dark'] .staat-karte .kueste.zoff-3 > path:first-child, [data-scheme='dark'] .staat-karte .kueste.zoff-4 > path:first-child { fill: color-mix(in oklab, var(--alarm) 62%, var(--ground)); }
 [data-scheme='dark'] .staat-karte .h0 { fill: color-mix(in oklab, var(--ground) 62%, var(--strong)); }

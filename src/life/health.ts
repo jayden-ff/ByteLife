@@ -4,7 +4,7 @@ import { people } from './people';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
-import { costFactor } from './hooks';
+import { bodyAge, costFactor } from './hooks';
 import { tr } from '../i18n';
 
 /*
@@ -111,7 +111,9 @@ export function yearHealth(state: GameState, content: LifeContent, rng: Rng, age
   const l = life(state);
   const list = illnesses(state);
 
-  const gap = healthBaseline(age) - ch.stats.health;
+  // Wer rückwärts altert, hat als Kind einen alten Körper, für Krankheiten aber höchstens einen von 70.
+  const body = Math.min(bodyAge(state, age), Math.max(age, 70));
+  const gap = healthBaseline(body) - ch.stats.health;
   if (gap > 0) addStat(state, 'health', Math.round(gap * 0.15));
 
   for (const ill of [...list]) {
@@ -128,11 +130,11 @@ export function yearHealth(state: GameState, content: LifeContent, rng: Rng, age
 
   for (const def of content.diseases) {
     if (list.some((i) => i.id === def.id)) continue;
-    if (!rng.chance(diseaseChance(state, content, def, age))) continue;
+    if (!rng.chance(diseaseChance(state, content, def, body))) continue;
     illnesses(state).push({ id: def.id, sinceAge: age, treated: false });
     applyDamage(state, def, 1, true);
     log(state, tr`${def.emoji} Diagnose: ${def.name}.`, age);
-    const fatal = def.duration ? (def.fatal ?? 0) * (age >= (def.fatalAge ?? 0) ? 1 : 0.1) : 0;
+    const fatal = def.duration ? (def.fatal ?? 0) * (body >= (def.fatalAge ?? 0) ? 1 : 0.1) : 0;
     if (fatal > 0 && rng.chance(fatal)) return void kill(ch, def.name);
   }
 

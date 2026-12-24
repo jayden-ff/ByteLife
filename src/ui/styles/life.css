@@ -12,6 +12,8 @@
 /* Lange Berufe bekommen eine zweite Zeile, statt mitten im Ort zu enden. */
 .who-line { color: var(--muted); font-size: 16px; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 
+.who-rule { -webkit-line-clamp: 1; }
+
 /* Pegel: Füllstand = Wert, das Symbol schwimmt obenauf. */
 .gauges { display: flex; height: 112px; }
 .gauge { --h: 88px; position: relative; flex: 1 1 0; min-width: 0; height: 100%; text-align: center; }

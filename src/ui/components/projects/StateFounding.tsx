@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
 import { Rng } from '../../../core';
 import { formatMoney } from '../../../life';
-import { EMBLEME, FARBEN, FLAGGEN, STAAT, STAAT_MIN_AGE, staatAlt, staatChronik, staatNamen, staatsAmt, zahl, zufallsFlagge, type Flagge as FlaggeData } from '../../../life/staat';
+import { EMBLEME, FARBEN, FLAGGEN, STAAT, STAAT_MIN_AGE, staatAlt, staatChronik, staatEndeWort, staatNamen, staatsAmt, zahl, zufallsFlagge, type Flagge as FlaggeData } from '../../../life/staat';
 import { gebietOptionen, gruendeStaat } from '../../../life/staat-aktionen';
 import { seededRng } from '../../../life/tenants';
 import { tr } from '../../../i18n';
@@ -43,7 +43,6 @@ export function FlaggenBau({ f, onChange }: { f: FlaggeData; onChange: (f: Flagg
   );
 }
 
-const ENDE = { gestuerzt: tr`gestürzt`, abgedankt: tr`zurückgetreten`, abgewaehlt: tr`abgewählt`, aufgeloest: tr`aufgelöst`, verwaist: tr`verwaist` };
 
 /** Einen Staat gründen: Alles ist schon vorgeschlagen, wer mag, ändert es. */
 export function StateFounding({ game }: { game: Game }) {
@@ -67,7 +66,7 @@ export function StateFounding({ game }: { game: Game }) {
       <section className="activity-section staat-gruendung">
         <Flagge f={flag} className="flagge-gross" label={tr`Deine Flagge`} />
         <h3 className="staat-name">{name.trim() || '…'}</h3>
-        <p className="staat-spruch">„{STAAT.sprueche.find((s) => s.id === motto)?.text}“</p>
+        <p className="staat-spruch">{tr`„${STAAT.sprueche.find((s) => s.id === motto)?.text ?? ''}“`}</p>
         <div className="chip-row">
           <button type="button" className="chip is-soft" onClick={() => setFlag(zufallsFlagge(new Rng(Math.floor(Math.random() * 1e9))))}><Sym id="die" /> {tr`Flagge`}</button>
           <button type="button" className="chip is-soft" onClick={() => setMotto(STAAT.sprueche[(STAAT.sprueche.findIndex((s) => s.id === motto) + 1 + Math.floor(Math.random() * (STAAT.sprueche.length - 1))) % STAAT.sprueche.length].id)}><Sym id="die" /> {tr`Wahlspruch`}</button>
@@ -118,7 +117,7 @@ export function StateFounding({ game }: { game: Game }) {
                 <Flagge f={a.flag} className="flagge-klein" />
                 <span className="job-info">
                   <span className="job-title">{a.name}</span>
-                  <span className="muted small">{tr`Mit ${a.from} bis ${a.to}, ${zahl(a.pop)} Leute, ${ENDE[a.ende]}.`}{alt?.name === a.name && i === 0 ? ` ${tr`Läuft ohne dich weiter.`}` : ''}</span>
+                  <span className="muted small">{tr`Mit ${a.from} bis ${a.to}, ${zahl(a.pop)} Leute, ${staatEndeWort(a.ende)}.`}{alt?.name === a.name && i === 0 ? ` ${tr`Läuft ohne dich weiter.`}` : ''}</span>
                 </span>
               </li>
             ))}

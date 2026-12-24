@@ -129,6 +129,14 @@ export function tr(strings: TemplateStringsArray | string, ...values: unknown[])
   return template.replace(/\{(\d+)\}(\.(?!\.))?/g, (m, n: string, dot = '') => (Number(n) < values.length ? joinText(String(values[Number(n)]), dot) : m));
 }
 
+let sources: Map<string, string> | undefined;
+/** Deutsche Quelle eines angezeigten Inhaltstextes. Für Regeln, die am Wortlaut hängen und in beiden Sprachen gleich greifen sollen. */
+export function german(text: string): string {
+  if (current === 'de') return text;
+  sources ??= new Map([...EN_TEXTS].map(([de, en]) => [en, de]));
+  return sources.get(text) ?? text;
+}
+
 /** Übersetzt alle Texte einer Inhaltsdatei in die aktuelle Sprache (Deutsch: unverändert). keepFields: Eigennamen. */
 export function localize<T>(data: T, keepFields: string[] = []): T {
   if (current === 'de') return data;

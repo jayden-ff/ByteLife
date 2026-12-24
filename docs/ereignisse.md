@@ -18,6 +18,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?, sports?, kind?: "team"|"solo", injured?, national? }`
 - Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?, branch?, rank?, veteran?, study? }`
 - Musik: `musik: false` oder `{ aktiv, minFans, song, ende … }`, Effekt gleichen Namens (siehe `docs/karriere.md`)
+- Eigener Staat: `staat: true/false` oder `{ minStaaten, minPop, form }`, `staatEx: true` (ein früheres Land läuft ohne dich). Effekt `staat: { gruenden, zurueck, mood, recog, kasse, unruhe, heimat, pop }`, Platzhalter `{staat}` und `{altstaat}` (siehe `docs/projekte.md`)
 - Weltlage: `weltlage: "ki"` oder `{ id, first: true }`. Kalender: `jahr`, `erlebt` (siehe `docs/welt.md`). Familie: `custody`, `pet`, `kid`, `schicksal` (siehe `docs/familie.md`)
 - 18+: `adult: true` (Figur, Beziehung und beteiligte Person volljährig, Schalter an). Pflicht dazu: `minAge` ab 18 und bei `subject` ebenfalls `minAge` ab 18, sonst lädt das Spiel nicht. `samtlyFans {min,max}` (laufendes Profil), `coup: true` (schon einen gewagt), `bahn` (kriminelle Laufbahn: `true`, `false` oder `{ id, stufe, spur, streit, jobs, ex, legende, freund }`)
 - Schönheits-OPs: `schoen: { ops?, maske?, pfusch?, bekannt?, frisch?, hat?: [ids], note?: ["traum","gut","schief","pfusch"], klinik?: [ids] }`. `frisch` (höchstens ein Jahr her), `hat`, `note` und `klinik` müssen auf denselben Eingriff passen (siehe `docs/karriere.md`)
@@ -106,3 +107,23 @@ Dazu gehören die Bedingungen `taten {min,max}` (begangene Straftaten, auch unen
 
 ## Später einsteigen (`spaetstart.ts`)
 `startLifeAt` spielt die Jahre bis 6, 10, 14 oder 18 mit `lifeAgeUp` und zufälligen Antworten durch. Alle Systeme mit Jahreslauf sind dadurch automatisch dabei. Die Frage des Einstiegsjahres bleibt offen. Neue Startalter: `START_AGES` und `STARTS` in `CharacterCreator.tsx`.
+
+## Chaos-Modus (`chaos.ts`, `chaos.json`, `events-chaos.json`)
+Freiwillig beim Anlegen: ein ganzes Leben mit einer von zwölf Sonderregeln (`regeln` in `chaos.json`). Stand der Regel in `life.chaos` (`chaosOf`), ohne Regel bleibt alles wie immer, auch der Seed-Zufall. Erben bekommen eine neue Regel, das Leben des Tages nie eine.
+
+| Regel | Was sie tut |
+| --- | --- |
+| `ehrlich` | Sperrt gelogene Antworten (`isLie` erkennt sie am deutschen Text, in Ereignissen und Szenen). Eine Antwort bleibt immer frei. |
+| `huhn` | Bei jeder dritten Entscheidung zählt eine andere Antwort. |
+| `jung` | Der Körper altert rückwärts (`bodyAge` in `hooks.ts`: Gesundheit, Krankheiten, Gesicht). |
+| `konto` | Silvester ist das Konto leer, Angelegtes bleibt. |
+| `termin` | Fester Todestag, vorher rettet `chaosGuard` jedes Mal. |
+| `orakel` | `previewChoice` zeigt unter jeder Antwort das genaue Ergebnis, Glück höchstens 69. |
+| `jobs`, `wuerfel`, `star` | Jährlich neuer Beruf, vertauschte Werte, geliehener Ruhm. |
+| `doppelt` | Zweites Ereignis im Jahr, Zwillinge, das erste Sterben zählt nicht. |
+| `pech` | Schlechte Ausgänge bringen Geld, gute kosten bis zu einem Zehntel des Kontos. |
+| `show` | Quote steigt mit `vars.wild` und `vars.fies`, unter 20 greifen die Autoren ein (`wendung`). |
+
+- Antworten laufen über `lifeChoose` und `chaosAnswer`, nie direkt über `choose`, sonst greift die Regel nicht.
+- Eigene Ereignisse heißen `chaos_<regel>_…`, Gewicht 0, einmalig. `planEvent` plant sie alle fünf Jahre oder später ein, ein neues braucht nur den Eintrag. Platzhalter `{huhn}`, `{star}`, `{todestag}`, `{ziel}`, `{koerper}`, `{alter}`.
+- Neue Regel: Eintrag in `regeln`, Id in `ChaosId`, Jahreswirkung in `YEAR`, Kurzzeile in `chaosStatus`, drei Ereignisse, ein Erfolg in `achievements-chaos.json`. Auswahl, Vorstellung und Sammelalbum kommen von selbst.

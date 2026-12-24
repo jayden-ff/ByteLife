@@ -1,0 +1,688 @@
+{
+ "events": [
+  {
+   "id": "chaos_ehrlich_hamster",
+   "title": "Der freie Hamster",
+   "text": "Der Schulhamster ist weg. Die Direktorin geht durch die Klasse und fragt jeden einzeln. Gleich bist du dran, und du warst es.",
+   "emoji": "🐹",
+   "conditions": {"minAge":6,"flagsNone":["inHaft"],"maxAge":14},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"„Ich war es. Er wollte raus.“","outcomes":[{"text":"Sie fragt, woher du das weißt. Du sagst: „Er hat es mir angesehen.“ Der Käfig bleibt leer, für immer.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Behaupten, der Hamster sei von allein gegangen","outcomes":[{"text":"Er hatte angeblich einen Termin.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Die Wahrheit singen, damit sie besser klingt","outcomes":[{"chance":2,"text":"Drei Strophen, ein Refrain, eine Eins in Musik und Nachsitzen.","effects":{"stats":{"happiness":6,"smarts":1},"vars":{"wild":1}}},{"text":"Nachsitzen ohne Eins.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"„Fragen Sie mich bitte etwas anderes.“","outcomes":[{"text":"Sie fragt, ob ihr Pulli schön ist. Das war schlimmer.","effects":{"stats":{"happiness":-4}}}]},
+    {"label":"Alles aufschreiben, mit Uhrzeiten und Lageplan","outcomes":[{"text":"Das Protokoll hängt heute im Lehrerzimmer. Es gilt als bester Aufsatz seit Jahren.","effects":{"stats":{"smarts":5,"happiness":2}}}]},
+    {"label":"Auch verraten, wer dir geholfen hat","outcomes":[{"text":"Vier Kinder reden bis Ostern nicht mehr mit dir.","effects":{"stats":{"happiness":-7},"vars":{"fies":1}}}]},
+    {"label":"Den Mund mit Klebeband zukleben","outcomes":[{"text":"Sie zieht es ab. Du gestehst schneller als das Klebeband.","effects":{"stats":{"happiness":-2,"looks":-1},"vars":{"wild":1}}}]},
+    {"label":"Den Hamster zurückholen und dich entschuldigen","outcomes":[{"text":"Er lebt jetzt in der Turnhalle und ist schneller als alle. Du hast ihn drei Wochen lang gejagt.","effects":{"stats":{"fitness":6,"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "chaos_ehrlich_toast",
+   "title": "Ein paar Worte",
+   "text": "Hochzeit deiner Cousine. Jemand drückt dir ein Mikrofon in die Hand: „Sag doch auch etwas Nettes!“ Hundertzwanzig Leute lächeln. Du magst den Bräutigam nicht.",
+   "emoji": "🥂",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"„Das Buffet ist hervorragend.“","outcomes":[{"text":"Mehr sagst du nicht. Es ist die beliebteste Rede des Abends.","effects":{"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"So tun, als hättest du ihn gern","outcomes":[{"text":"Du nennst ihn „mein Lieblingsmensch“. Er umarmt dich zu lange.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Sagen, was du denkst, nur freundlich betont","outcomes":[{"chance":2,"text":"„Er schmatzt und ist geizig!“, rufst du strahlend. Alle klatschen. Er auch.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Beim zweiten Satz hören sie zu.","effects":{"stats":{"happiness":-8}}}]},
+    {"label":"Das Mikrofon dem Bräutigam geben","outcomes":[{"text":"Er weint und dankt seiner Mutter vierzehn Minuten lang. Plötzlich magst du ihn ein bisschen.","effects":{"stats":{"happiness":4},"vars":{"herz":1}}}]},
+    {"label":"Nur über die Braut reden, da stimmt jedes Wort","outcomes":[{"text":"Deine Cousine hebt die Aufnahme auf. An schlechten Tagen hört sie sie.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Laut vorlesen, was die Feier gekostet hat","outcomes":[{"text":"Der Brautvater hört die Zahl zum ersten Mal.","effects":{"stats":{"happiness":2},"vars":{"fies":1}}}]},
+    {"label":"Eine Minute lang ehrlich schweigen","outcomes":[{"text":"Man hält es für eine Schweigeminute. Niemand weiß, für wen.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Fragen, ob jemand Einwände hat, denn du hättest welche","outcomes":[{"text":"Die Braut hatte auch welche. Sie fährt mit dem Taxi weg und schickt dir seitdem jedes Jahr Pralinen.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_ehrlich_detektor",
+   "title": "Sechzig Minuten Wahrheit",
+   "text": "Ein Fernsehsender zahlt {€10000} für jeden, der eine Stunde am Lügendetektor schafft. Noch niemand hat es geschafft. Die Redaktion weiß nichts von deiner Regel.",
+   "emoji": "🎛️",
+   "conditions": {"minAge":25,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Hinsetzen und einfach antworten","outcomes":[{"text":"Nach 60 Minuten hat das Gerät kein einziges Mal gepiept. Man tauscht es aus. Dann tauscht man die Redaktion aus.","effects":{"moneyLocal":10000,"stats":{"happiness":8}}}]},
+    {"label":"Das Doppelte verlangen und sagen, warum","outcomes":[{"text":"„Weil ich nicht lügen kann.“ Alle lachen und unterschreiben.","effects":{"moneyLocal":20000,"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"Alle lachen und unterschreiben nicht.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Behaupten, du hättest Erfahrung mit dem Gerät","outcomes":[{"text":"Du stellst dich als Professor vor.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Den Moderator an das Gerät setzen","outcomes":[{"text":"Er heißt anders, ist nicht blond und hat Angst vor Applaus. Die Folge gewinnt einen Preis.","effects":{"moneyLocal":3000,"stats":{"happiness":10},"vars":{"fies":1}}}]},
+    {"label":"Nur Fragen über Kartoffeln erlauben","outcomes":[{"text":"Du hast sehr starke Meinungen zu Kartoffeln. Das Publikum weint bei Minute 40.","effects":{"moneyLocal":10000,"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Absagen, weil Oma zusieht","outcomes":[{"text":"Oma hatte schon Kuchen gebacken. Du beantwortest ihr alles beim Kaffee, umsonst.","effects":{"stats":{"happiness":4},"vars":{"herz":1}}}]},
+    {"label":"Das Geld dem spenden, der die beste Frage stellt","outcomes":[{"text":"Ein Kind fragt: „Bist du gern du?“ Du brauchst lange. Die Antwort ist Ja.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Währenddessen dem Sender erzählen, was du über den Sender denkst","outcomes":[{"text":"Du schaffst 58 Minuten, dann fällt der Strom aus. Angeblich zufällig.","effects":{"stats":{"happiness":6},"moneyLocal":500}}]}
+   ]
+  },
+  {
+   "id": "chaos_huhn_ei",
+   "title": "Das Ei mit der Nummer",
+   "text": "{huhn} hat ein Ei gelegt. Darauf steht, sauber lesbar, eine Telefonnummer. {huhn} sieht dich an, dann das Telefon.",
+   "emoji": "🥚",
+   "conditions": {"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Anrufen","outcomes":[{"chance":2,"text":"Es meldet sich ein Mann, der seit elf Jahren auf diesen Anruf wartet. Er überweist {€500} und legt weinend auf.","effects":{"moneyLocal":500,"stats":{"happiness":5}}},{"text":"Besetzt. Seit elf Jahren.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Ein Omelett machen","outcomes":[{"text":"Es schmeckt nach Vorwahl. {huhn} spricht eine Woche nicht mit dir.","effects":{"stats":{"happiness":2,"health":1},"vars":{"fies":1}}}]},
+    {"label":"Das Ei ausbrüten, notfalls selbst","outcomes":[{"chance":21,"text":"Tage auf dem Sofa. Heraus kommt ein Küken, das dich für seine Mutter hält und die Mailbox abhört.","effects":{"stats":{"happiness":9,"fitness":-3},"vars":{"herz":1}}}]},
+    {"label":"{huhn} selbst telefonieren lassen","outcomes":[{"text":"Sie gackert vierzig Minuten. Am nächsten Tag wird Mais geliefert, zwei Paletten.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}}]},
+    {"label":"Die Nummer googeln","outcomes":[{"text":"Sie gehört einer Hühnerfarm. {huhn} hat dort Familie.","effects":{"stats":{"smarts":2,"happiness":3}}}]},
+    {"label":"Das Ei versteigern","outcomes":[{"chance":2,"text":"Ein Sammler zahlt {€1200} und stellt keine Fragen, was auch eine Antwort ist.","effects":{"moneyLocal":1200,"stats":{"happiness":3}}},{"text":"Der Bote niest.","effects":{"stats":{"happiness":-5}}}]},
+    {"label":"Auf das nächste Ei warten","outcomes":[{"text":"Darauf steht: „Warum rufst du nicht an?“","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Mit einem Stift zurückschreiben","outcomes":[{"text":"Ihr führt jetzt Briefwechsel. Dein Kühlschrank ist das Archiv.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_huhn_fuchs",
+   "title": "Besuch für {huhn}",
+   "text": "Vor der Tür sitzt ein Fuchs mit gekämmtem Schwanz. Er möchte bitte mit {huhn} sprechen. Allein, sagt sein Blick.",
+   "emoji": "🦊",
+   "conditions": {"minAge":14,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"{huhn} entscheiden lassen","outcomes":[{"text":"Sie geht hinaus. Nach einer Stunde kommt sie zurück und hat seine Uhr.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Dabei bleiben, Arme verschränkt","outcomes":[{"text":"Es geht um einen alten Streit und eine Entschuldigung. Du verschränkst die Arme trotzdem weiter.","effects":{"stats":{"happiness":5,"smarts":1}}}]},
+    {"label":"Den Fuchs hereinbitten und Kaffee kochen","outcomes":[{"chance":2,"text":"Er trinkt ihn schwarz. Ihr spielt jetzt donnerstags zu dritt Karten. {huhn} gewinnt.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}},{"text":"Er trinkt ihn schwarz und nimmt den Käse mit.","effects":{"stats":{"happiness":-2},"moneyLocal":-15}}]},
+    {"label":"Dich mit einem Huhnkostüm dazwischenstellen","outcomes":[{"text":"Der Fuchs ist höflich genug, nichts zu sagen.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Den Fuchs vertreiben","outcomes":[{"text":"Er geht. {huhn} steht drei Abende am Fenster.","effects":{"stats":{"happiness":-4,"fitness":1}}}]},
+    {"label":"Einen Vertrag aufsetzen lassen","outcomes":[{"text":"Vier Seiten, zwei Pfotenabdrücke. Es ist der einzige Vertrag deines Lebens, an den sich alle halten.","effects":{"stats":{"smarts":4,"happiness":3},"moneyLocal":-80}}]},
+    {"label":"Durchs Schlüsselloch lauschen","outcomes":[{"text":"Du verstehst kein Wort, aber es ging um dich.","effects":{"stats":{"happiness":-1,"smarts":1}}}]},
+    {"label":"Dem Fuchs {huhn}s Kalender zeigen","outcomes":[{"text":"Vor März ist nichts frei. Er trägt sich ein.","effects":{"stats":{"happiness":5},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_huhn_rathaus",
+   "title": "Zweihundertzwölf Stimmen",
+   "text": "Bei der Wahl im Rathaus haben 212 Leute {huhn} auf den Zettel geschrieben. Das reicht. Morgen ist Vereidigung.",
+   "emoji": "🗳️",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Die Kette kürzer machen lassen","outcomes":[{"text":"{huhn} regiert vier Jahre. Es gibt mehr Mais, weniger Sitzungen, und die Schulden sind weg.","effects":{"stats":{"happiness":10},"moneyLocal":2000}}]},
+    {"label":"Als ihre Beratung mitgehen","outcomes":[{"text":"Du übersetzt. Einmal übersetzt du falsch, seitdem gibt es einen Kreisverkehr.","effects":{"moneyLocal":6000,"stats":{"happiness":5}}}]},
+    {"label":"Im Namen des Huhns ablehnen","outcomes":[{"text":"Der Zweite ist ein Gockel aus dem Nachbarort. {huhn} schämt sich für alle.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Eine Rede für sie schreiben","outcomes":[{"text":"„Gack.“ Zwölf Minuten Applaus.","effects":{"stats":{"happiness":8,"smarts":2},"vars":{"wild":1}}}]},
+    {"label":"Eine Nachzählung verlangen","outcomes":[{"text":"Jetzt sind es 230.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Nur einen Stall im Sitzungssaal fordern","outcomes":[{"text":"Bewilligt, einstimmig, mit Fußbodenheizung.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Das Amt verkaufen","outcomes":[{"text":"Ein Bauunternehmer zahlt {€15000}. {huhn} hat alles gesehen und pickt es ins Protokoll.","effects":{"moneyLocal":15000,"stats":{"happiness":-6},"vars":{"fies":1}}},{"text":"Der Käufer war vom Prüfungsamt.","effects":{"moneyLocal":-4000,"stats":{"happiness":-9},"vars":{"fies":1}}}]},
+    {"label":"Gemeinsam regieren, Schreibtisch an Schreibtisch","outcomes":[{"text":"Bei jeder dritten Vorlage pickt sie dazwischen. Es ist die beste Verwaltung seit Menschengedenken.","effects":{"stats":{"happiness":9},"vars":{"herz":1},"moneyLocal":3000}}]}
+   ]
+  },
+  {
+   "id": "chaos_jung_elternabend",
+   "title": "Ein Wort der Erfahrung",
+   "text": "Elternabend. Du wolltest nur deinen Turnbeutel holen. Mit deinen Falten hält man dich für jemandes Großvater und bittet dich nach vorn.",
+   "emoji": "🧓",
+   "conditions": {"minAge":6,"flagsNone":["inHaft"],"maxAge":11},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"„Mehr Pausen“, sagst du","outcomes":[{"text":"Alle nicken schwer. Ab Montag gibt es mehr Pausen. Die anderen Kinder tragen dich auf Schultern, vorsichtig.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Erzählen, wie es früher war, also letzte Woche","outcomes":[{"text":"„Früher gab es dienstags Pudding.“ Drei Väter wischen sich die Augen.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}}]},
+    {"label":"Sagen, dass du in die Klasse gehst","outcomes":[{"chance":2,"text":"Man bringt dir einen Stuhl, ein Wasser und eine Decke.","effects":{"stats":{"happiness":3}}},{"text":"Eine Mutter glaubt dir und entschuldigt sich als Einzige. Ihr seid seitdem befreundet.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Die Hausaufgaben abschaffen lassen","outcomes":[{"text":"Einstimmig, mit Applaus. Es hält neun Tage.","effects":{"stats":{"happiness":9,"smarts":-1}}}]},
+    {"label":"Den Klassenlehrer loben, bis er rot wird","outcomes":[{"text":"Er hängt sich das Protokoll gerahmt ins Wohnzimmer. Deine Noten werden rätselhaft gut.","effects":{"stats":{"smarts":3,"happiness":4},"grades":8}}]},
+    {"label":"Mitten im Satz einschlafen","outcomes":[{"text":"Niemand wundert sich. Jemand deckt dich zu.","effects":{"stats":{"health":3,"happiness":4}}}]},
+    {"label":"Mit Bonbons um dich werfen","outcomes":[{"text":"Du hattest wirklich welche in der Tasche. Großväter auch. Der Abend kippt ins Schöne.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Den Turnbeutel nehmen und weggehen","outcomes":[{"text":"„Ein Mann weniger Worte“, flüstert jemand.","effects":{"stats":{"happiness":2,"fitness":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_jung_treffen",
+   "title": "Der Altersunterschied",
+   "text": "Erstes Treffen. Ihr seid gleich alt. Der Kellner fragt, ob du für dein Kind mitbestellst.",
+   "emoji": "🌹",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"],"maxAge":36},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Den Ausweis auf den Tisch legen","outcomes":[{"text":"Er liest ihn, liest ihn noch mal, holt den Koch. Der Koch gibt euch den Nachtisch aus.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"„Ich werde jedes Jahr schöner. Wartet ab.“","outcomes":[{"chance":2,"text":"Deine Verabredung rechnet nach und bestellt noch eine Flasche.","effects":{"stats":{"happiness":9}}},{"text":"Deine Verabredung rechnet nach und geht.","effects":{"stats":{"happiness":-6}}}]},
+    {"label":"Den Seniorenteller nehmen, er ist billiger","outcomes":[{"text":"Mit Rabatt und weichen Möhren. Kein schlechter Abend.","effects":{"moneyLocal":20,"stats":{"happiness":4,"health":1}}}]},
+    {"label":"Ehrlich erklären, was mit dir los ist","outcomes":[{"text":"„Dann bist du ja später mal jünger als ich“, sagt deine Verabredung und freut sich.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Mit dem Kellner über Knie reden","outcomes":[{"text":"Ihr tauscht Salben. Deine Verabredung geht mit dem Koch nach Hause.","effects":{"stats":{"happiness":2,"health":2}}}]},
+    {"label":"Einen Tanz auf dem Tisch hinlegen","outcomes":[{"text":"Der Rücken macht bis zur Hälfte mit. Der Applaus bis zum Schluss.","effects":{"stats":{"fitness":3,"health":-3,"happiness":7},"vars":{"wild":1}}}]},
+    {"label":"In zehn Jahren wiederkommen","outcomes":[{"text":"Ihr schreibt den Termin auf einen Bierdeckel. Der Bierdeckel hängt bis heute.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Dem Kellner die Rechnung geben, wortwörtlich","outcomes":[{"text":"Du zählst auf, was er heute alles falsch gemacht hat. Mit dieser Stimme klingt es nach Weisheit.","effects":{"stats":{"happiness":3},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_jung_tuersteher",
+   "title": "Ausweis, bitte",
+   "text": "Du bist {alter} und willst tanzen gehen. Der Türsteher sieht dich an und sagt: „Komm wieder, wenn du groß bist.“",
+   "emoji": "🪩",
+   "conditions": {"minAge":62,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Den Rentenausweis zeigen","outcomes":[{"chance":2,"text":"Er ruft den Chef, der Chef ruft seine Mutter. Sie kennt dich aus der Schule. Du kommst rein.","effects":{"stats":{"happiness":10}}},{"text":"„Den hast du von deinem Opa.“","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Von früher erzählen, bis er aufgibt","outcomes":[{"text":"Nach vierzig Minuten macht er die Tür auf. Nicht für dich, er will weg. Du gehst trotzdem rein.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Deine Kinder anrufen, sie sollen dich abholen","outcomes":[{"text":"Deine Familie unterschreibt als erziehungsberechtigt. Ihr lacht bis nach Hause.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Vor der Tür tanzen","outcomes":[{"text":"Nach einer Stunde ist die Schlange auch am Tanzen. Drinnen ist es leer.","effects":{"stats":{"fitness":6,"happiness":9}}}]},
+    {"label":"Weinen, die Hormone sind zurück","outcomes":[{"text":"Der Türsteher gibt dir ein Taschentuch und eine Limo. Du bist verliebt, etwa zwanzig Minuten.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Nach Hause gehen und Türen knallen","outcomes":[{"text":"Du knallst alle Türen, die du abbezahlt hast. Es tut sehr gut.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Einen Jugendclub mit Rentnern gründen","outcomes":[{"text":"Einlass ab 60, Musik zu laut, Schluss um neun. Es gibt eine Warteliste.","effects":{"stats":{"happiness":11},"moneyLocal":800,"vars":{"herz":1}}}]},
+    {"label":"Dem Türsteher Taschengeld anbieten","outcomes":[{"text":"Er nimmt {€50} und sagt: „Aber um zehn bist du zu Hause.“","effects":{"moneyLocal":-50,"stats":{"happiness":6},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_konto_countdown",
+   "title": "Noch fünfzig Minuten",
+   "text": "31. Dezember, 23:10 Uhr. Auf deinem Konto liegt noch Geld, um Mitternacht ist es weg. Die Geschäfte haben offen, sie kennen dich.",
+   "emoji": "🎆",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Eine lebensgroße Statue von dir bestellen","outcomes":[{"text":"Sie kommt im März. Die Nase ist falsch, aber der Blick stimmt.","effects":{"moneyPercent":-100,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Der ganzen Straße die Rechnungen bezahlen","outcomes":[{"text":"Um 23:58 Uhr ist das Konto leer und die Straße still. Dann klatscht jemand am Fenster.","effects":{"moneyPercent":-100,"stats":{"happiness":14},"vars":{"herz":1}}}]},
+    {"label":"Vierhundert Brote kaufen","outcomes":[{"text":"Du isst bis Ostern Brot. Die Enten im Park nennen dich beim Vornamen.","effects":{"moneyPercent":-60,"stats":{"happiness":5,"health":-1}}}]},
+    {"label":"Alles abheben und festhalten","outcomes":[{"text":"Um null Uhr hast du warme Hände und sonst nichts.","effects":{"moneyPercent":-100,"stats":{"happiness":-6}}}]},
+    {"label":"Eine Reise buchen, Abflug 23:55 Uhr","outcomes":[{"chance":2,"text":"Du siehst das Feuerwerk von oben, in Pantoffeln.","effects":{"moneyPercent":-80,"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Der Flug hat zehn Minuten Verspätung. Das Ticket verfällt um Mitternacht.","effects":{"moneyPercent":-80,"stats":{"happiness":-7}}}]},
+    {"label":"Einen Kurs bezahlen, Wissen bleibt","outcomes":[{"text":"Du kannst jetzt schweißen, Latein und Reifen wechseln.","effects":{"moneyPercent":-70,"stats":{"smarts":8,"happiness":3}}}]},
+    {"label":"Nichts tun und Raclette essen","outcomes":[{"text":"Das Geld geht, der Käse bleibt. Ein guter Abend.","effects":{"stats":{"happiness":8,"health":-1}}}]},
+    {"label":"Der Bank eine Neujahrskarte schreiben","outcomes":[{"text":"Sie schreibt zurück und schickt dir einen Kugelschreiber. Es ist der erste Gewinn, den du je mit ihr gemacht hast.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "chaos_konto_forschung",
+   "title": "Der Fall im dritten Stock",
+   "text": "Die Bank hat eine Abteilung nur für dich. Elf Leute, ein Aquarium. Sie wissen nicht, wohin das Geld geht, und möchten in diesem Jahr dabei sein.",
+   "emoji": "🏦",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Alle zu Silvester einladen","outcomes":[{"text":"Um Mitternacht starren elf Leute auf einen Bildschirm. Null. Sie jubeln, warum auch immer. Einer bringt Bowle mit, jedes Jahr.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Dafür ein Honorar verlangen","outcomes":[{"text":"{€3000}, bar, im Januar. Ihr denkt beide mit.","effects":{"moneyLocal":3000,"stats":{"happiness":6,"smarts":2}}}]},
+    {"label":"Auf die Fische im Aquarium zeigen","outcomes":[{"text":"Einer der Fische sieht sofort weg. Die Bank ermittelt bis heute.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}},{"text":"„Die haben wir schon überprüft.“","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Erklären, dass es einfach so ist","outcomes":[{"text":"Sie schreiben „einfach so“ in den Abschlussbericht. Er hat 340 Seiten.","effects":{"stats":{"smarts":2,"happiness":2}}}]},
+    {"label":"Das Geld einen Tag vorher auf ihr Konto schieben","outcomes":[{"text":"Jetzt haben sie auch null. Die Abteilung wächst auf vierzig Leute.","effects":{"stats":{"happiness":6},"vars":{"fies":1}}}]},
+    {"label":"Um einen Kredit bitten","outcomes":[{"chance":2,"text":"„Mit welcher Sicherheit?“ Ihr lacht alle sehr lange.","effects":{"stats":{"happiness":4}}},{"text":"Sie geben ihn dir. Aus wissenschaftlicher Neugier, und zurück müssen nur die Ergebnisse.","effects":{"moneyLocal":7000,"stats":{"happiness":8}}}]},
+    {"label":"Dich in der Abteilung bewerben","outcomes":[{"text":"Niemand kennt den Fall besser. Du bekommst einen Ausweis und den Platz am Aquarium, für einen Winter.","effects":{"moneyLocal":4000,"stats":{"happiness":5}}}]},
+    {"label":"Die Tür leise wieder schließen","outcomes":[{"text":"Sie winken. Sie haben auch deinen Schuhgrößenverlauf.","effects":{"stats":{"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "chaos_konto_gruppe",
+   "title": "Die Anonymen Nullen",
+   "text": "Es gibt noch andere wie dich. Sie treffen sich jeden 2. Januar im Hinterzimmer einer Bäckerei, neun Stühle, eine Thermoskanne. „Hallo, ich bin Ute, ich habe null.“",
+   "emoji": "🪑",
+   "conditions": {"minAge":28,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"„Hallo, ich habe auch null.“","outcomes":[{"text":"Alle klatschen. Du hast seit Jahren nicht so gut geschlafen.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Fragen, was die anderen dagegen tun","outcomes":[{"text":"Ute besitzt 41 Traktoren. Sie verkauft dir einen Tipp: kaufen, was man essen oder fahren kann.","effects":{"stats":{"smarts":6,"happiness":3}}}]},
+    {"label":"Eine gemeinsame Kasse vorschlagen","outcomes":[{"text":"Ihr merkt beide den Fehler, aber erst im nächsten Januar.","effects":{"stats":{"happiness":4},"moneyLocal":-200}}]},
+    {"label":"Einen Traktor kaufen","outcomes":[{"text":"Er passt nicht in die Garage. Er passt in dein Leben.","effects":{"moneyLocal":-4000,"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Den Bäcker fragen, ob er auch dazugehört","outcomes":[{"text":"Nein, er ist nur arm. Du gibst ihm deinen Stuhl.","effects":{"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Eine Klage gegen Silvester organisieren","outcomes":[{"text":"Das Gericht setzt den Termin auf den 31. Dezember.","effects":{"stats":{"happiness":3},"moneyLocal":-300}}]},
+    {"label":"Allen erzählen, bei dir seien es nur Kleinbeträge gewesen","outcomes":[{"text":"Ute rechnet mit. Ute rechnet immer mit.","effects":{"stats":{"happiness":-4}}}]},
+    {"label":"Eine Band gründen: Die Leeren Konten","outcomes":[{"text":"Ihr spielt jedes Jahr am 30. Dezember, und die Gage geht am selben Abend drauf.","effects":{"moneyLocal":600,"stats":{"happiness":9},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_termin_feiertag",
+   "title": "Ein rotes Datum",
+   "text": "Ein Kalenderverlag ruft an. Man würde den {todestag} gern rot drucken, mit deinem Namen. Als kleinen Feiertag.",
+   "emoji": "📆",
+   "conditions": {"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Ja, aber mit Schulfrei","outcomes":[{"text":"Millionen Kinder werden dir ein kleines bisschen dankbar sein. Man sagt dir nicht, ob das komisch ist.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Geld dafür verlangen","outcomes":[{"text":"{€2000} und dreißig Kalender. Du verschenkst sie. Die Freude ist verhalten.","effects":{"moneyLocal":2000,"stats":{"happiness":4}}}]},
+    {"label":"Ein anderes Datum vorschlagen","outcomes":[{"text":"„Das haben schon viele versucht“, sagt die Stimme.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Um ein schönes Bild bitten","outcomes":[{"text":"Sie nehmen einen Seehund. Du bist zufrieden mit dem Seehund.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Ablehnen, das ist privat","outcomes":[{"text":"Sie drucken es klein. Du siehst es trotzdem in jeder Arztpraxis.","effects":{"stats":{"happiness":-4}}}]},
+    {"label":"Wissen wollen, wer sonst noch rot ist","outcomes":[{"text":"Lange Pause. „Weihnachten“, sagt die Stimme.","effects":{"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Gleich die Feier mitplanen","outcomes":[{"text":"Hüpfburg, Kartoffelsalat, keine Reden. Du hast ab jetzt einen Ordner dafür.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Den Tag mit Bleistift eintragen lassen","outcomes":[{"text":"Man versteht dich sofort und druckt nichts.","effects":{"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "chaos_termin_stunt",
+   "title": "Unkaputtbar",
+   "text": "Ein Stuntteam hat gehört, dass du bis zum {todestag} nicht sterben kannst. Es gibt da eine Schlucht, ein Motorrad und eine Versicherung, die nicht mehr mitmacht.",
+   "emoji": "🏍️",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Springen","outcomes":[{"chance":2,"text":"Drüben. Du hast zwei Rippen weniger ganz und {€12000} mehr.","effects":{"moneyLocal":12000,"stats":{"happiness":9,"health":-9},"vars":{"wild":1}}},{"text":"Nicht ganz drüben. Du lebst natürlich. Alles andere ist kaputt.","effects":{"moneyLocal":12000,"stats":{"happiness":-4,"health":-22}}}]},
+    {"label":"Fragen, ob „nicht sterben“ auch „nicht wehtun“ heißt","outcomes":[{"text":"Betretenes Schweigen. Du bleibst im Bett.","effects":{"stats":{"smarts":3,"happiness":2}}}]},
+    {"label":"Nur den Helm zeigen und den Vorschuss nehmen","outcomes":[{"text":"{€1500} für ein Foto. Der Helm steht dir.","effects":{"moneyLocal":1500,"stats":{"happiness":5,"looks":1}}}]},
+    {"label":"Mit einem Dreirad springen","outcomes":[{"text":"Es ist langsamer, aber viel schöner. Das Video sieht die ganze Welt.","effects":{"moneyLocal":6000,"stats":{"happiness":13,"health":-12},"vars":{"wild":1}}},{"chance":2,"text":"Es ist vor allem langsamer.","effects":{"stats":{"health":-14,"happiness":3},"vars":{"wild":1}}}]},
+    {"label":"Das Team überreden, auch nicht zu springen","outcomes":[{"text":"Ihr grillt an der Schlucht. Einer weint, weil er eigentlich Florist werden wollte.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Stattdessen Haie anbieten","outcomes":[{"text":"Die Haie wissen Bescheid und schwimmen gelangweilt vorbei.","effects":{"moneyLocal":3000,"stats":{"happiness":6}}}]},
+    {"label":"Lebenslang als Testperson für Matratzen anheuern","outcomes":[{"text":"Kein Risiko, viel Schlaf, {€900}.","effects":{"moneyLocal":900,"stats":{"health":4,"happiness":4}}}]},
+    {"label":"Die Schlucht zu Fuß umrunden","outcomes":[{"text":"Vier Stunden, schöne Aussicht. Am Ende stehst du auch drüben.","effects":{"stats":{"fitness":5,"health":2,"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "chaos_termin_besuch",
+   "title": "Er ist zu früh",
+   "text": "Es klingelt. Der Tod steht vor der Tür, in Regenjacke, mit einem Käsekuchen. „Ich bin viel zu früh, ich weiß. Ich war in der Gegend.“",
+   "emoji": "☕",
+   "conditions": {"minAge":24,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Hereinbitten und Kaffee kochen","outcomes":[{"text":"Er nimmt drei Stück Zucker und fragt nach deinem Leben. Er hört richtig zu.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Durch die Tür rufen, du seist nicht da","outcomes":[{"text":"„Gut“, sagt er. „Dann notiere ich das.“ Er meint es freundlich.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Um zehn Jahre würfeln","outcomes":[{"text":"Er verliert absichtlich, aber der Kalender macht nicht mit. Ihr spielt weiter, um Kekse.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Ihm den Haushalt zeigen, da ist auch viel gestorben","outcomes":[{"text":"Er rettet deine Zimmerpflanze. Es fällt ihm schwer, aber er schafft es.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Fragen, ob es wehtut","outcomes":[{"text":"„Weniger als Steuern“, sagt er. Du schläfst seitdem besser.","effects":{"stats":{"happiness":7,"health":3}}}]},
+    {"label":"Ihn zum Arzt schicken, er ist sehr blass","outcomes":[{"text":"Er geht wirklich hin. Eisenmangel. Er schickt dir eine Karte.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Seine Sense ausleihen, der Rasen ist lang","outcomes":[{"text":"Sauberer Schnitt. Da wächst jetzt nichts mehr, aber der Schnitt ist sauber.","effects":{"stats":{"fitness":3,"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Ihm die Adresse vom Nachbarn geben","outcomes":[{"text":"„Der steht erst im Mai drin“, sagt er und sieht dich lange an.","effects":{"stats":{"happiness":-6},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_orakel_lotto",
+   "title": "Sechs Zahlen",
+   "text": "Du kennst die Lottozahlen. Leider weiß die Lottogesellschaft, dass du sie kennst. Vor der Annahmestelle steht ein Mann mit Hut.",
+   "emoji": "🎱",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Fünf Richtige tippen, das fällt nicht auf","outcomes":[{"chance":2,"text":"Der Mann mit Hut nickt anerkennend. {€9000}.","effects":{"moneyLocal":9000,"stats":{"happiness":8,"smarts":1}}},{"text":"Der Mann mit Hut hat auch fünf Richtige. Ihr teilt.","effects":{"moneyLocal":4500,"stats":{"happiness":5}}}]},
+    {"label":"Alle sechs tippen und rennen","outcomes":[{"text":"Du rennst schneller als er. Er trägt Lederschuhe.","effects":{"moneyLocal":45000,"stats":{"happiness":10},"vars":{"wild":1}}},{"chance":3,"text":"Er rennt schneller als du. Der Schein wird aus Gründen ungültig.","effects":{"stats":{"happiness":-9,"fitness":3}}}]},
+    {"label":"Die Zahlen dem ganzen Ort verraten","outcomes":[{"text":"4.212 Gewinner, jeder bekommt {€11}. Es gibt ein Straßenfest.","effects":{"moneyLocal":11,"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Dem Mann seine Zukunft erzählen","outcomes":[{"text":"Er nimmt den Hut ab, kündigt und eröffnet eine Eisdiele. Sie läuft gut, das wusstest du ja.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Absichtlich null Richtige tippen","outcomes":[{"text":"Auch das ist verdächtig. Du wirst drei Wochen beschattet und fühlst dich weniger allein.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Die Zahlen der nächsten Woche verkaufen","outcomes":[{"text":"{€6000}, bar, an einen Mann ohne Hut.","effects":{"moneyLocal":6000,"stats":{"happiness":2},"vars":{"fies":1}}},{"text":"Er hatte den Hut nur in der Tasche.","effects":{"moneyLocal":-2500,"stats":{"happiness":-8},"vars":{"fies":1}}}]},
+    {"label":"Um eine Stelle bei der Lottogesellschaft bitten","outcomes":[{"text":"Du ziehst jetzt die Kugeln. Du bist nie überrascht und wirkst sehr professionell.","effects":{"moneyLocal":3500,"stats":{"happiness":4}}}]},
+    {"label":"Nach Hause gehen, Geld ist nicht alles","outcomes":[{"text":"Der Mann mit Hut winkt dir nach. Er sieht enttäuscht aus.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "chaos_orakel_kino",
+   "title": "Filmabend",
+   "text": "Filmabend mit Freunden, ein Krimi. Seit dem Vorspann weißt du, wer es war, wer stirbt und wer in Minute 70 Popcorn verschüttet.",
+   "emoji": "🍿",
+   "conditions": {"minAge":10,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Schweigen und leiden","outcomes":[{"text":"Alle erschrecken. Du sagst einmal „Oh“, zwei Sekunden zu früh.","effects":{"stats":{"happiness":-3},"vars":{"herz":1}}}]},
+    {"label":"„Der Gärtner.“","outcomes":[{"text":"Stille. Dann fliegen Kissen.","effects":{"stats":{"happiness":3},"vars":{"fies":1}}}]},
+    {"label":"Das Popcorn bei Minute 69 in Sicherheit bringen","outcomes":[{"text":"Man hält dich für einen Helden. Nur für diesen Abend, aber es reicht.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Auf alles wetten","outcomes":[{"chance":2,"text":"Du gewinnst {€40} und eine Woche Abwasch.","effects":{"moneyLocal":40,"stats":{"happiness":6}}},{"text":"Niemand wettet mehr mit dir. Das wusstest du auch.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Einen anderen Film vorschlagen, mit offenem Ende","outcomes":[{"text":"Es ist der erste Film seit Jahren, bei dem du auch keine Ahnung hast. Du weinst vor Glück.","effects":{"stats":{"happiness":11}}}]},
+    {"label":"Alle Rollen laut mitsprechen","outcomes":[{"text":"Nach zehn Minuten macht jemand den Ton aus. Deine Fassung ist besser.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Dem Mörder im Film Tipps geben","outcomes":[{"text":"Er hört nicht. Er hört nie.","effects":{"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"label":"Schlafen, du kennst ihn ja","outcomes":[{"text":"Du träumst einen Film, den du noch nicht kennst.","effects":{"stats":{"health":2,"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "chaos_orakel_schlange",
+   "title": "Sechzig Leute im Treppenhaus",
+   "text": "Es hat sich herumgesprochen. Im Treppenhaus stehen sechzig Leute und wollen wissen, wie es ausgeht. Mit allem.",
+   "emoji": "🧿",
+   "conditions": {"minAge":22,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Jedem ehrlich eine Sache sagen","outcomes":[{"text":"Um drei Uhr nachts geht der Letzte. Alle haben geweint, die meisten aus gutem Grund.","effects":{"stats":{"happiness":6,"smarts":2},"vars":{"herz":1}}}]},
+    {"label":"Eintritt nehmen","outcomes":[{"text":"{€2400}. Du bist pünktlich fertig, das war dir klar.","effects":{"moneyLocal":2400,"stats":{"happiness":4}}}]},
+    {"label":"Allen sagen, es werde schön","outcomes":[{"text":"Bei 58 stimmt es, sobald sie es glauben.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Behaupten, du seist nur der Hausmeister","outcomes":[{"text":"Sie zeigen dir den tropfenden Hahn im zweiten Stock. Du reparierst ihn.","effects":{"stats":{"smarts":1,"happiness":3}}}]},
+    {"label":"Nur Fragen zum Wetter beantworten","outcomes":[{"text":"Die Bauern küssen dir die Hand.","effects":{"moneyLocal":700,"stats":{"happiness":6}}}]},
+    {"label":"Einem Bösewicht seinen Plan ausreden","outcomes":[{"text":"Du weißt, was er vorhat. Er weiß jetzt, dass du es weißt. Er macht stattdessen einen Töpferkurs.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Rufen: „Achtung, die Treppe!“","outcomes":[{"text":"Niemand fällt. Niemand erfährt je, dass jemand gefallen wäre.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Über den Balkon verschwinden","outcomes":[{"text":"Unten stehen auch sechzig. Du wusstest es und bist trotzdem gesprungen.","effects":{"stats":{"fitness":2,"health":-4,"happiness":5},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_jobs_notfall",
+   "title": "„Ist hier ein Arzt?“",
+   "text": "Im Zug wird jemand ohnmächtig. „Ist hier ein Arzt?“ Du warst schon so vieles. Alle sehen dich an, weil du am ehrlichsten erschrocken bist.",
+   "emoji": "📟",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"],"maxAge":66,"hasJob":true},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Aufstehen und tun, was du noch weißt","outcomes":[{"chance":2,"text":"Beine hoch, Fenster auf, ruhige Stimme. Woher du das kannst, weißt du nicht mehr. Aus welchem Beruf auch immer: danke.","effects":{"stats":{"happiness":12,"smarts":2},"vars":{"herz":1}}},{"text":"Das war der Griff für Klaviere. Es hilft trotzdem.","effects":{"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Erklären, dass du dieses Jahr {job} bist","outcomes":[{"text":"„Auch gut“, sagt jemand und macht Platz. Du hältst eine Hand, bis Hilfe kommt.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Laut fragen, ob ein Pilot an Bord ist","outcomes":[{"text":"In einem Zug. Der Ohnmächtige lacht und wacht davon auf.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Die Schaffnerin rufen","outcomes":[{"text":"Sie war letztes Jahr Notärztin. Es gibt noch mehr von euch.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Alle Reisenden nach ihrem Beruf sortieren","outcomes":[{"text":"In vier Minuten hast du zwei Pflegekräfte, einen Tierarzt und einen Chor.","effects":{"stats":{"smarts":4,"happiness":6}}}]},
+    {"label":"Dich hinter einer Zeitung verstecken","outcomes":[{"text":"Die Zeitung hat ein Loch. Man sieht dein Auge.","effects":{"stats":{"happiness":-7}}}]},
+    {"label":"Dein Butterbrot abgeben","outcomes":[{"text":"Es war nur der Kreislauf. Es war ein sehr gutes Butterbrot.","effects":{"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Behaupten, du hättest das schon tausendmal gemacht","outcomes":[{"text":"Deine Stimme klingt so sicher, dass sich zwei andere auch hinlegen.","effects":{"stats":{"happiness":2},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_jobs_feier",
+   "title": "Alle auf einmal",
+   "text": "Weihnachtsfeier. Alle Firmen, in denen du je gearbeitet hast, haben dich eingeladen. Zum selben Abend. In dieselbe Halle, weil es anders nicht mehr geht.",
+   "emoji": "🎉",
+   "conditions": {"minAge":30,"flagsNone":["inHaft"],"maxAge":66},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Alle begrüßen, einzeln, mit Handschlag","outcomes":[{"text":"Um vier Uhr morgens bist du durch. Du kennst jeden Namen, du verwechselst nur, wer du warst.","effects":{"stats":{"happiness":11,"fitness":1},"vars":{"herz":1}}}]},
+    {"label":"Eine Rede halten, die für alle passt","outcomes":[{"text":"„Es war ein tolles Jahr mit euch.“ Stimmt ja, für jeden genau eins.","effects":{"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Alte Schlüssel zurückgeben","outcomes":[{"text":"Es ist ein Eimer. Ein Tresor ist auch dabei, den hatte niemand vermisst.","effects":{"moneyLocal":1800,"stats":{"happiness":3}}}]},
+    {"label":"Die Leute miteinander verkuppeln","outcomes":[{"text":"Die Floristin nimmt den Sprengmeister. Drei Firmen fusionieren.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Von jeder Firma ein Geschenk annehmen","outcomes":[{"text":"Du besitzt jetzt 31 Tassen mit deinem Namen, sieben davon falsch geschrieben.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Offene Überstunden abrechnen","outcomes":[{"chance":2,"text":"Es summiert sich auf {€7000}. Die Stimmung kippt, das Konto nicht.","effects":{"moneyLocal":7000,"stats":{"happiness":-2},"vars":{"fies":1}}},{"text":"Sie rechnen gegen: der Bagger vom 2. Februar.","effects":{"moneyLocal":-1500,"stats":{"happiness":-5}}}]},
+    {"label":"Nur am Buffet stehen","outcomes":[{"text":"Der Koch bist du. Also warst du. Er hat noch dein Rezept.","effects":{"stats":{"happiness":6,"health":-1}}}]},
+    {"label":"Absagen und einen ruhigen Abend machen","outcomes":[{"text":"Um neun klingelt es. Sie sind alle da.","effects":{"stats":{"happiness":4},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_jobs_akte",
+   "title": "Ihre Akte",
+   "text": "Das Arbeitsamt hat dich vorgeladen. Deine Akte kommt auf einer Palette. Die Sachbearbeiterin legt den Stift hin und sagt: „Erzählen Sie einfach.“",
+   "emoji": "🗄️",
+   "conditions": {"minAge":24,"flagsNone":["inHaft"],"maxAge":66},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Einfach erzählen","outcomes":[{"text":"Sie macht Popcorn. Am Ende fragt sie, ob das ansteckend ist.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Um eine Stelle bitten, die zwei Jahre hält","outcomes":[{"text":"Sie druckt sie dir aus. Am 1. Januar ist das Blatt leer.","effects":{"stats":{"happiness":-5}}}]},
+    {"label":"Ihren Schreibtisch ordnen, das warst du auch schon","outcomes":[{"text":"Nach zwei Stunden findet das Amt seine Kaffeekasse von 1998 wieder.","effects":{"moneyLocal":300,"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Die Palette selbst mit dem Stapler wegfahren","outcomes":[{"text":"Der Schein ist von vorletztem Jahr. Du parkst rückwärts ein. Applaus.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Beantragen, als eigener Berufsstand zu gelten","outcomes":[{"text":"Bewilligt. Es gibt jetzt eine Kammer. Du bist die Kammer.","effects":{"moneyLocal":2500,"stats":{"happiness":10}}},{"text":"Abgelehnt, mangels Kollegen.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Einen Lebenslauf vorlegen","outcomes":[{"text":"Er ist länger als dein Leben. Sie prüft das nach.","effects":{"stats":{"smarts":3,"happiness":3}}}]},
+    {"label":"Fragen, ob sie tauschen will","outcomes":[{"text":"Sie überlegt sehr lange. Dann schenkt sie dir ihren Locher.","effects":{"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Alle Formulare falsch herum ausfüllen","outcomes":[{"text":"Die Akte wird nach Island geschickt. Das gibt dir ein ruhiges Jahr.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_wuerfel_ausweis",
+   "title": "Das sind nicht Sie",
+   "text": "Am Schalter hält jemand dein Passbild neben dein Gesicht. „Das sind nicht Sie.“ Das Bild ist von letztem Jahr. Letztes Jahr sahst du anders aus.",
+   "emoji": "🪪",
+   "conditions": {"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Um ein Jahr Geduld bitten","outcomes":[{"text":"Im nächsten Januar passt das Bild wieder. Sie hat extra auf dich gewartet.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Ein neues Bild machen, mit neutralem Blick","outcomes":[{"text":"Der Automat hat Mitleid und druckt vier verschiedene Menschen.","effects":{"moneyLocal":-15,"stats":{"happiness":3}}}]},
+    {"label":"Dich mit Fragen beweisen, die nur du weißt","outcomes":[{"text":"Dieses Jahr weißt du sie leider auch nicht.","effects":{"stats":{"happiness":-4,"smarts":1}}}]},
+    {"label":"Den Ausweis auf „ungefähr“ ausstellen lassen","outcomes":[{"text":"„Größe: ja. Aussehen: mal so, mal so.“ An jeder Grenze wird gelacht.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Ihr zeigen, wie viele Liegestütze du gerade schaffst","outcomes":[{"chance":2,"text":"Einundachtzig. Sie stempelt.","effects":{"stats":{"fitness":3,"happiness":6}}},{"text":"Eine halbe. Sie stempelt aus Mitgefühl.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Sagen, das Bild zeige deinen schönen Zwilling","outcomes":[{"text":"Sie möchte den Zwilling kennenlernen. Er meldet sich im Januar.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Einen Kuchen für die ganze Behörde backen","outcomes":[{"text":"Seitdem bist du dort in jeder Gestalt bekannt.","effects":{"stats":{"happiness":7},"moneyLocal":-20,"vars":{"herz":1}}}]},
+    {"label":"Eine Tüte über den Kopf ziehen","outcomes":[{"text":"„So, jetzt noch einmal.“ Es stimmt erschreckend gut überein.","effects":{"stats":{"happiness":6,"looks":-1},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_wuerfel_kopf",
+   "title": "Klug bis Dezember",
+   "text": "Eine Forscherin hat dich beobachtet: In klugen Jahren löst du ihre Aufgaben, in anderen isst du sie. Sie möchte wissen, ob du dir selbst einen Brief schreiben kannst.",
+   "emoji": "🧠",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Einen Brief mit allen guten Ideen schreiben","outcomes":[{"text":"Du findest ihn im nächsten Jahr und verstehst wenigstens die Zeichnungen.","effects":{"stats":{"smarts":8,"happiness":3}}}]},
+    {"label":"Nur einen Satz schreiben: „Iss was.“","outcomes":[{"text":"Es ist der beste Rat, den du je bekommen hast.","effects":{"stats":{"health":5,"happiness":6}}}]},
+    {"label":"Dir die PIN aufschreiben","outcomes":[{"chance":2,"text":"In drei von fünf Jahren rettet dir das den Einkauf.","effects":{"stats":{"happiness":4,"smarts":1}}},{"text":"Du hältst sie für ein Datum und feierst es.","effects":{"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Der Forscherin einen Kuss geben und gehen","outcomes":[{"text":"Sie notiert: „Schönes Jahr.“","effects":{"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Alle fünf Werte in ein Bild malen","outcomes":[{"text":"Es hängt jetzt in einem Museum, jedes Jahr anders herum.","effects":{"moneyLocal":2200,"stats":{"happiness":8,"looks":2}}}]},
+    {"label":"Fragen, was sie von dir hält","outcomes":[{"text":"„Kommt aufs Jahr an“, sagt sie. Ihr lacht beide, nur unterschiedlich schnell.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Die Aufgaben essen","outcomes":[{"text":"Holzig im Abgang. Sie schreibt sechs Seiten.","effects":{"stats":{"health":-2,"happiness":4},"vars":{"wild":1}}}]},
+    {"label":"Ihre Doktorarbeit für sie zu Ende denken","outcomes":[{"text":"Du brauchst vierzig Minuten. Sie dankt dir auf Seite eins und sich auf den übrigen.","effects":{"stats":{"smarts":6,"happiness":3},"moneyLocal":1000}}]}
+   ]
+  },
+  {
+   "id": "chaos_wuerfel_haendler",
+   "title": "Der Stand am Ende",
+   "text": "Ganz hinten auf dem Flohmarkt steht ein Mann mit fünf Gläsern. „Glück, Verstand, Schönheit, Gesundheit, Kraft“, sagt er. „Ich tausche. Ich bin der, der bei dir jedes Jahr mischt.“",
+   "emoji": "⚖️",
+   "conditions": {"minAge":14,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Kraft gegen Verstand tauschen","outcomes":[{"text":"Er schraubt zwei Deckel auf. Du trägst die Einkäufe jetzt in zwei Gängen, planst sie aber besser.","effects":{"stats":{"smarts":14,"fitness":-14}}}]},
+    {"label":"Verstand gegen Glück tauschen","outcomes":[{"text":"Du weißt nicht mehr genau, warum du lachst. Es stört dich nicht.","effects":{"stats":{"happiness":16,"smarts":-12}}}]},
+    {"label":"Schönheit gegen Gesundheit tauschen","outcomes":[{"text":"Der Spiegel sagt „na ja“, das Blutbild sagt „oh!“.","effects":{"stats":{"health":14,"looks":-12}}}]},
+    {"label":"Fragen, wer ihm das erlaubt hat","outcomes":[{"text":"Er sieht zum ersten Mal unsicher aus. Er schenkt dir von jedem Glas einen Löffel.","effects":{"stats":{"happiness":3,"smarts":3,"looks":3,"health":3,"fitness":3}}}]},
+    {"label":"Alle fünf Gläser umwerfen","outcomes":[{"text":"Es riecht nach Sommer und Mathe. Du hast von allem etwas abbekommen.","effects":{"stats":{"happiness":8,"smarts":5,"looks":5},"vars":{"wild":1}}},{"text":"Du hast vor allem Scherben abbekommen.","effects":{"stats":{"health":-7,"happiness":-4},"vars":{"wild":1}}}]},
+    {"label":"Ihm beim Mischen helfen","outcomes":[{"text":"Er zeigt dir den Trick. Es gibt keinen Trick.","effects":{"stats":{"smarts":4,"happiness":6}}}]},
+    {"label":"Ein sechstes Glas mitbringen, leer","outcomes":[{"text":"„Und was ist da drin?“ „Ruhe.“ Er nimmt es sofort, für einen sehr guten Preis.","effects":{"moneyLocal":1500,"stats":{"happiness":7}}}]},
+    {"label":"Ihm eine Bratwurst ausgeben","outcomes":[{"text":"Niemand hat ihm je eine Bratwurst ausgegeben. Er mischt dich seitdem mit warmen Händen.","effects":{"stats":{"happiness":10},"moneyLocal":-5,"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_doppelt_du",
+   "title": "Es klingelt, und es bist du",
+   "text": "Vor der Tür stehst du. Gleiche Jacke, gleicher Fleck. „Hallo“, sagt ihr beide. „Ich wohne hier“, sagt ihr beide.",
+   "emoji": "🪞",
+   "conditions": {"minAge":12,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Hereinlassen und Tee kochen","outcomes":[{"text":"Ihr greift gleichzeitig zur gleichen Tasse. Es ist das angenehmste Gespräch seit Jahren.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Die Hausarbeit teilen","outcomes":[{"text":"Zwei halbe Wochen, zwei freie halbe Wochen. Nur der Müll bleibt stehen. Den hättet ihr beide stehen lassen.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Schere, Stein, Papier darum, wer echt ist","outcomes":[{"text":"Vierhundert Mal unentschieden. Ihr einigt euch auf „beide“.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}}]},
+    {"label":"Dir endlich einmal die Meinung sagen","outcomes":[{"text":"Es war fällig. Danach umarmt ihr euch, etwas ungelenk.","effects":{"stats":{"happiness":4,"smarts":3}}}]},
+    {"label":"Die Tür zumachen","outcomes":[{"text":"Du hättest auch zugemacht. Das versteht ihr beide.","effects":{"stats":{"happiness":-4},"vars":{"fies":1}}}]},
+    {"label":"Das andere Du zur Arbeit schicken","outcomes":[{"chance":2,"text":"Man lobt dich. Du bist ein bisschen eifersüchtig.","effects":{"moneyLocal":900,"stats":{"happiness":5}}},{"text":"Das andere Du hat dich auch geschickt. Ihr trefft euch dort.","effects":{"stats":{"happiness":3},"vars":{"wild":1}}}]},
+    {"label":"Ein Foto von euch machen","outcomes":[{"text":"Eine von euch blinzelt. Ihr werdet nie klären, wer.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Fragen, wie es in einem Jahr aussieht","outcomes":[{"text":"„Woher soll ich das wissen?“, sagst du. Stimmt auch wieder.","effects":{"stats":{"happiness":3,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_doppelt_sofa",
+   "title": "Lieferung",
+   "text": "Du hast ein Sofa bestellt. Es kommen zwei. Du reklamierst. Jetzt sind es vier, und der Fahrer schwitzt.",
+   "emoji": "🛋️",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Noch einmal reklamieren","outcomes":[{"text":"Acht. Du hättest es wissen können. Der Fahrer wusste es.","effects":{"stats":{"happiness":-3},"vars":{"wild":1}}}]},
+    {"label":"Ein Café eröffnen","outcomes":[{"text":"Vier Sofas, zwei Kaffeemaschinen, du hattest eine bestellt. Es läuft.","effects":{"moneyLocal":7000,"stats":{"happiness":8}}}]},
+    {"label":"Alle vier übereinanderstapeln","outcomes":[{"text":"Du sitzt jetzt oben und kannst das Meer sehen, oder die Tankstelle.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Drei verschenken","outcomes":[{"text":"In der Straße sitzt niemand mehr auf Kisten. Du bekommst dreimal Kuchen, also sechsmal.","effects":{"stats":{"happiness":10,"health":-1},"vars":{"herz":1}}}]},
+    {"label":"Statt des Sofas Geld bestellen","outcomes":[{"text":"Geliefert, doppelt. Die Quittung auch.","effects":{"moneyLocal":2000,"stats":{"happiness":6}}},{"text":"Geliefert wird eine Rechnung. Dann noch eine.","effects":{"moneyLocal":-600,"stats":{"happiness":-5}}}]},
+    {"label":"Den Fahrer hereinbitten, er sieht müde aus","outcomes":[{"text":"Er schläft auf Sofa drei ein. Sein Bruder auf Sofa vier. Du wusstest nichts von einem Bruder.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Eine Festung bauen","outcomes":[{"text":"Mit Zugbrücke. Du bist erwachsen und darfst das.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]},
+    {"label":"Alle annehmen und als Reihenhaus vermieten","outcomes":[{"text":"Vier Übernachtungsgäste, vier Schlüssel, ein Bad. {€1600} und viele Geräusche.","effects":{"moneyLocal":1600,"stats":{"happiness":-2},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_doppelt_treffen",
+   "title": "Das Doppeltreffen",
+   "text": "Einladung zum Welttreffen der Doppelten: 800 Leute, 400 Gesichter, ein Buffet. Auf deinem Namensschild steht dein Name zweimal.",
+   "emoji": "👯",
+   "conditions": {"minAge":28,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Hingehen und dich zweimal vorstellen","outcomes":[{"text":"Beim zweiten Mal mag man dich lieber.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Beim Buffet zweimal anstehen","outcomes":[{"text":"Alle tun das. Die Schlange ist ein Kreis.","effects":{"stats":{"happiness":5,"health":-2}}}]},
+    {"label":"Den Wettbewerb „Ähnlichstes Paar“ allein gewinnen","outcomes":[{"text":"Du trittst links und rechts an. Der Pokal hat zwei Henkel.","effects":{"moneyLocal":1000,"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Die Rede halten, dann noch einmal","outcomes":[{"text":"Standing Ovations. Danach setzen sich alle und stehen wieder auf.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Den einzigen Einzelnen suchen und dich zu ihm setzen","outcomes":[{"text":"Die Garderobenfrau. Sie redet den ganzen Abend nur einmal, aber es sitzt.","effects":{"stats":{"happiness":8,"smarts":2},"vars":{"herz":1}}}]},
+    {"label":"Heimlich Namensschilder vertauschen","outcomes":[{"chance":2,"text":"Niemand merkt es. Nicht einmal die Betroffenen.","effects":{"stats":{"happiness":6},"vars":{"fies":1}}},{"text":"Alle merken es, und zwar doppelt.","effects":{"stats":{"happiness":-6},"vars":{"fies":1}}}]},
+    {"label":"Zu Hause bleiben","outcomes":[{"text":"Am nächsten Tag kommt die Einladung noch einmal.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Einen Fanclub für Dinge gründen, die es nur einmal gibt","outcomes":[{"text":"Der Mond wird Ehrenmitglied. Im nächsten Jahr gibt es einen zweiten Fanclub.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_pech_leiter",
+   "title": "Freitag, der 13.",
+   "text": "Vor dir: eine Leiter, eine schwarze Katze, ein sehr großer Spiegel, und alles an einem Freitag. Andere würden die Straßenseite wechseln.",
+   "emoji": "🪜",
+   "conditions": {"minAge":9,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Unter der Leiter durch, langsam","outcomes":[{"text":"Ein Eimer Farbe. Himmelblau. Du siehst aus wie gutes Wetter.","effects":{"stats":{"happiness":-9,"looks":-4}}}]},
+    {"label":"Den Spiegel umarmen","outcomes":[{"text":"Sieben Jahre Pech, auf einen Schlag. Du reibst dir die Hände, vorsichtig.","effects":{"stats":{"happiness":-12,"health":-6},"vars":{"wild":1}}}]},
+    {"label":"Die Katze streicheln","outcomes":[{"text":"Sie schnurrt. Alles ist gut. Das hattest du nicht gewollt.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Alles gleichzeitig","outcomes":[{"chance":2,"text":"Man hört es drei Straßen weiter. Die Katze sitzt danach auf dem Kopf und wirkt zufrieden.","effects":{"stats":{"happiness":-18,"health":-11,"looks":-5},"vars":{"wild":1}}},{"text":"Nichts passiert. Gar nichts. Du bist entsetzt.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Die Straßenseite wechseln","outcomes":[{"text":"Auf der anderen Seite steht noch eine Leiter.","effects":{"stats":{"happiness":-6,"health":-2}}}]},
+    {"label":"Oma anrufen und nach Tipps fragen","outcomes":[{"text":"„Salz verschütten, Kind. Und zieh dir was an.“","effects":{"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Leute gegen Eintritt zuschauen lassen","outcomes":[{"chance":200,"text":"Zuschauer, eine Leiter, ein sehr lauter Moment.","effects":{"moneyLocal":400,"stats":{"happiness":-7,"health":-5},"vars":{"wild":1}}}]},
+    {"label":"Der Malerin die Leiter festhalten","outcomes":[{"text":"Sie kommt sicher herunter und lädt dich zum Eis ein. Ein teurer Nachmittag.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_pech_detektiv",
+   "title": "Der Mann im Gebüsch",
+   "text": "Seit Wochen folgt dir ein Detektiv. Die Versicherung glaubt nicht, dass ein Mensch so viel Pech haben kann. Gerade ist er in deinen Gartenteich gefallen.",
+   "emoji": "🕵️",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Ihm ein Handtuch bringen","outcomes":[{"text":"Es ist das Handtuch mit dem Reißnagel. Ihr sitzt danach lange zusammen und schweigt.","effects":{"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Ihm vorführen, wie so ein Tag läuft","outcomes":[{"text":"Toaster, Treppe, Taube. Um elf Uhr unterschreibt er alles.","effects":{"stats":{"happiness":-9,"health":-7},"moneyLocal":1000}}]},
+    {"label":"Ihn als Zeugen anstellen","outcomes":[{"chance":2,"text":"Er schreibt mit, du fällst. Ihr seid ein gutes Team.","effects":{"stats":{"happiness":-5,"health":-4},"moneyLocal":2500}},{"text":"Er kündigt nach zwei Tagen, das Pech färbt ab.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Die Versicherung verklagen","outcomes":[{"text":"Der Richter rutscht auf deiner Akte aus. Vertagt.","effects":{"stats":{"happiness":-7},"moneyLocal":-600}}]},
+    {"label":"Im Gebüsch Platz machen und mitwarten","outcomes":[{"text":"Ihr wartet auf dich. Du kommst nicht. Er wird misstrauisch.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}}]},
+    {"label":"Ihm sagen, dass du lieber Glück hättest","outcomes":[{"text":"Er klappt das Notizbuch zu. „Das sagen sie alle nicht“, sagt er leise.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Den Teich vertiefen","outcomes":[{"text":"Morgen fällst du selbst hinein. Das ist der Plan.","effects":{"stats":{"health":-6,"happiness":-6},"vars":{"wild":1}}}]},
+    {"label":"Ihm deine Glückssocken schenken","outcomes":[{"text":"Er findet am selben Tag eine neue Stelle und die große Liebe. Du findest den Reißnagel.","effects":{"stats":{"happiness":-4,"health":-2},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_pech_club",
+   "title": "Der Club der Pechvögel",
+   "text": "Ein sehr alter Club möchte dich als Ehrenmitglied. Der Kronleuchter ist schon zweimal heruntergekommen, heute hängt er wieder. Dein Platz ist genau darunter.",
+   "emoji": "🎩",
+   "conditions": {"minAge":30,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Hinsetzen","outcomes":[{"chance":3,"text":"Er kommt beim Nachtisch. Der Applaus ist warm.","effects":{"stats":{"happiness":-6,"health":-12}}},{"text":"Er hält. Betretene Gesichter. Man fragt sich, ob du der Richtige bist.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Den Platz höflich weiterreichen","outcomes":[{"text":"Der Präsident nimmt ihn. Es war seine Lampe und sein Wunsch.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Eine Rede über Bananenschalen halten","outcomes":[{"text":"Du kommst nicht bis zum Rednerpult. Alle verstehen, was du meinst.","effects":{"stats":{"happiness":-8,"health":-5},"vars":{"wild":1}}}]},
+    {"label":"Alle zu einer Lotterie überreden","outcomes":[{"text":"Niemand gewinnt. Ihr teilt den Verlust und lacht, bis die Fenster beschlagen.","effects":{"moneyLocal":-200,"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Den Clubraum erben wollen","outcomes":[{"text":"Er gehört dir. Das Dach auch, also das Loch.","effects":{"moneyLocal":-6000,"stats":{"happiness":-4}}}]},
+    {"label":"Einen Glückspilz einschleusen","outcomes":[{"text":"Der Kronleuchter wird zur Decke repariert, das Essen schmeckt, es ist furchtbar.","effects":{"stats":{"happiness":10},"vars":{"fies":1}}}]},
+    {"label":"Den Wein aussuchen","outcomes":[{"text":"Kork. Neunmal. Ein Rekord, der ins Clubbuch kommt.","effects":{"stats":{"happiness":-5},"moneyLocal":-100}}]},
+    {"label":"Ehrlich sagen, dass du dich hier zu Hause fühlst","outcomes":[{"text":"Jemand legt dir die Hand auf die Schulter. Sie ist eingegipst.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_star_aufzug",
+   "title": "Zu zweit im Aufzug",
+   "text": "Der Aufzug bleibt stecken. Neben dir steht {star}. Ihr seht euch an, dann in den Spiegel, dann wieder euch. „Ach“, sagt ihr.",
+   "emoji": "🛗",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Kleidung tauschen, sofort","outcomes":[{"chance":2,"text":"Du fährst als {star} nach oben und unterschreibst elf Verträge. Zehn waren gut.","effects":{"moneyLocal":8000,"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Der Bodyguard bringt dich nach Hause. In das falsche Haus, es hat einen Pool.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]},
+    {"label":"Fragen, wie das so ist","outcomes":[{"text":"„Laut“, sagt {star}. „Und bei dir?“ „Auch laut. Wegen dir.“ Ihr müsst beide lachen.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Eine Rechnung für erlittene Eier vorlegen","outcomes":[{"text":"{star} zahlt {€3500} und zeigt dir den eigenen Mantel. Auch Ei.","effects":{"moneyLocal":3500,"stats":{"happiness":5}}}]},
+    {"label":"Um ein Autogramm bitten","outcomes":[{"text":"Die Unterschrift sieht deiner sehr ähnlich. {star} übt offenbar auch.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Behaupten, du seist das Original","outcomes":[{"text":"{star} schweigt lange und fragt dann nach dem Geburtsdatum.","effects":{"stats":{"happiness":2},"vars":{"fies":1}}}]},
+    {"label":"Gemeinsam durch die Decke klettern","outcomes":[{"text":"Du kannst es, {star} hat immer ein Double. Heute bist du das auch.","effects":{"stats":{"fitness":4,"happiness":7},"vars":{"wild":1}}}]},
+    {"label":"Einen Arbeitsvertrag als Double aushandeln","outcomes":[{"text":"Du stehst jetzt offiziell auf roten Teppichen herum. {€9000} für ein Jahr Lächeln.","effects":{"moneyLocal":9000,"stats":{"happiness":4,"looks":2}}}]},
+    {"label":"Auf den Notknopf drücken und schweigen","outcomes":[{"text":"Der Techniker öffnet, sieht euch beide und macht wieder zu.","effects":{"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "chaos_star_buehne",
+   "title": "Zwanzigtausend warten",
+   "text": "{star} hat die Stimme verloren. In zwei Stunden beginnt das Konzert. Der Manager steht vor deiner Tür, blass, und hält dir eine Glitzerjacke hin.",
+   "emoji": "🎤",
+   "conditions": {"minAge":16,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Anziehen und singen","outcomes":[{"text":"Es ist furchtbar. Es ist so furchtbar, dass es als neue Platte erscheint.","effects":{"moneyLocal":12000,"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Nach dem ersten Refrain singt das Publikum lieber selbst.","effects":{"moneyLocal":5000,"stats":{"happiness":3}}}]},
+    {"label":"Nur winken und Playback laufen lassen","outcomes":[{"text":"Neunzig Minuten Winken. Dein Arm bekommt eine eigene Fanseite.","effects":{"moneyLocal":8000,"stats":{"fitness":2,"happiness":5}}}]},
+    {"label":"Statt zu singen eine Geschichte erzählen","outcomes":[{"text":"Von dem Ei und der Hotelflur-Ohrfeige. Zwanzigtausend Leute lachen mit dir, nicht mit {star}.","effects":{"moneyLocal":5000,"stats":{"happiness":16},"vars":{"herz":1}}}]},
+    {"label":"Das Zehnfache verlangen","outcomes":[{"text":"Der Manager weint und zahlt. Er weint auch danach noch.","effects":{"moneyLocal":20000,"stats":{"happiness":2},"vars":{"fies":1}}}]},
+    {"label":"Die Jacke behalten und absagen","outcomes":[{"text":"Sie passt perfekt. Natürlich passt sie perfekt.","effects":{"stats":{"looks":6,"happiness":3}}}]},
+    {"label":"{star} heiße Milch mit Honig bringen","outcomes":[{"text":"Um 21:40 Uhr kommt ein Ton. Dann noch einer. Das erste Lied ist für dich.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Das Publikum abstimmen lassen, wer auftritt","outcomes":[{"text":"Es gewinnt der Mann mit den Brezeln. Er ist fantastisch.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Dem Manager erklären, dass du nicht {star} bist","outcomes":[{"text":"„Das sagt {star} auch immer“, sagt er und zieht dir die Jacke an.","effects":{"moneyLocal":3000,"stats":{"happiness":-3}}}]}
+   ]
+  },
+  {
+   "id": "chaos_star_nachruf",
+   "title": "Du bist gestorben, sagt das Radio",
+   "text": "Das Radio meldet, {star} sei gestorben. Du hörst es im Supermarkt, mit einem Netz Zitronen in der Hand. Um dich herum wird es sehr still.",
+   "emoji": "📰",
+   "conditions": {"minAge":45,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Freundlich nicken und Zitronen bezahlen","outcomes":[{"text":"Die Kassiererin nimmt kein Geld von Toten.","effects":{"stats":{"happiness":6},"moneyLocal":5}}]},
+    {"label":"„Buh“, ganz leise","outcomes":[{"text":"Der Laden ist in neun Sekunden leer. Du räumst noch die Einkaufswagen zusammen.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Eine Schweigeminute halten","outcomes":[{"text":"Alle schweigen mit und sehen dabei dich an. Es ist die seltsamste Minute deines Lebens.","effects":{"stats":{"happiness":4},"vars":{"herz":1}}}]},
+    {"label":"Die Familie anrufen, die echte","outcomes":[{"text":"„Dürfen wir Sie manchmal ansehen?“, fragt die Mutter. Du fährst jeden Sommer hin.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Ein Comeback ankündigen","outcomes":[{"text":"Es ist das erfolgreichste Comeback aller Zeiten, medizinisch gesehen.","effects":{"moneyLocal":25000,"stats":{"happiness":6},"vars":{"fies":1}}},{"text":"Der Anwalt von {star} lebt noch.","effects":{"moneyLocal":-5000,"stats":{"happiness":-7},"vars":{"fies":1}}}]},
+    {"label":"Auf die eigene Beerdigung gehen","outcomes":[{"text":"Schöne Musik, vierzehn Ohnmachten. Man bittet dich, hinten zu sitzen.","effects":{"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Endlich eine neue Frisur","outcomes":[{"text":"Zum ersten Mal sieht dich jemand an und fragt: „Und wer sind Sie?“ Du antwortest sehr gern.","effects":{"stats":{"happiness":15,"looks":2}}}]},
+    {"label":"Autogramme noch einmal teurer verkaufen","outcomes":[{"text":"Sie sind jetzt „spät“. {€4000} in einer Woche, und nachts schläfst du schlecht.","effects":{"moneyLocal":4000,"stats":{"happiness":-5},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "chaos_show_kamera",
+   "title": "Im Toaster",
+   "text": "Im Toaster steckt eine Kamera. Darunter eine zweite, für den Toast. Du siehst hinein, und irgendwo halten Millionen den Atem an.",
+   "emoji": "🎥",
+   "conditions": {"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Hineinwinken","outcomes":[{"text":"Deine Oma ruft an: „Ich habe dich gesehen, Schatz!“ Alle Omas rufen an.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Einen Toast machen","outcomes":[{"text":"Es ist die meistgesehene Scheibe der Welt. Sie wird ein bisschen dunkel vor Aufregung.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Den Toaster in den Kühlschrank stellen","outcomes":[{"text":"Die Einschaltquote beim Käse steigt.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Eine Socke darüberziehen","outcomes":[{"text":"Drei Tage Sendepause. Du schläfst wie ein Stein.","effects":{"stats":{"health":3,"happiness":4}}}]},
+    {"label":"In die Kamera Werbung sprechen","outcomes":[{"text":"Für Senf. Du hast dir den Senf ausgedacht. Jetzt gibt es ihn.","effects":{"moneyLocal":700,"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Fragen, wer da zusieht","outcomes":[{"text":"Der Toaster springt hoch. Auf dem Toast steht: „Alle.“","effects":{"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"label":"Der Kamera ein Gutenachtlied singen","outcomes":[{"text":"In elf Ländern schlafen die Kinder ein. Und ein Bademeister.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Alle anderen Kameras suchen","outcomes":[{"text":"214. Eine davon sucht dich gerade auch.","effects":{"stats":{"smarts":3,"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "chaos_show_nachbar",
+   "title": "Die andere Serie",
+   "text": "Dein Nachbar bekommt eine eigene Serie. Er gießt darin Blumen. Er hat doppelt so viele Zuschauer wie du.",
+   "emoji": "🏡",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Eine Fehde anfangen, für beide gut","outcomes":[{"text":"Ihr werft euch jeden Montag um acht Gartenzwerge zu. Danach trinkt ihr zusammen Bier.","effects":{"stats":{"happiness":9},"moneyLocal":2000,"vars":{"wild":1}}}]},
+    {"label":"Seine Blumen gießen, wenn er schläft","outcomes":[{"text":"Ein Gastauftritt. Kritiker nennen ihn „leise und sehr nass“.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Seine Blumen gegen Plastik tauschen","outcomes":[{"text":"Er gießt drei Folgen lang weiter. Du verfolgst das mit Popcorn.","effects":{"stats":{"happiness":5},"vars":{"fies":1}}}]},
+    {"label":"Nackt durch sein Bild laufen","outcomes":[{"chance":2,"text":"Man sieht vor allem die Hortensien. Trotzdem ein Rekord.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}},{"text":"Es war die Weihnachtsfolge.","effects":{"stats":{"happiness":-6},"moneyLocal":-500,"vars":{"wild":1}}}]},
+    {"label":"Selbst Blumen gießen","outcomes":[{"text":"Es ist wirklich entspannend. Der Sender ist verzweifelt.","effects":{"stats":{"happiness":8,"health":2}}}]},
+    {"label":"Ihm zum Start gratulieren","outcomes":[{"text":"Er weint in die Gießkanne. Niemand hatte ihm gratuliert.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Eine Doppelfolge mit Explosion vorschlagen","outcomes":[{"text":"Der Kompost war nicht eingeweiht. Er macht trotzdem mit.","effects":{"stats":{"happiness":8,"health":-4},"moneyLocal":3000,"vars":{"wild":1}}}]},
+    {"label":"Den Fernseher ausschalten","outcomes":[{"text":"Auf einmal ist es sehr ruhig. Man hört, wie irgendwo jemand gießt.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  },
+  {
+   "id": "chaos_show_finale",
+   "title": "Staffelfinale",
+   "text": "Der Sender möchte ein Staffelfinale mit offenem Ende. Du hängst dafür an einer Klippe. „Nur ganz kurz“, sagt die Regie, „bis Herbst.“",
+   "emoji": "🎬",
+   "conditions": {"minAge":32,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "once": true,
+   "choices": [
+    {"label":"Hängen","outcomes":[{"chance":2,"text":"Im Herbst ziehen sie dich hoch. Die Arme sind länger, das Konto auch.","effects":{"moneyLocal":18000,"stats":{"happiness":3,"fitness":6,"health":-5},"vars":{"wild":1}}},{"text":"Die Serie pausiert bis Winter. Du auch.","effects":{"moneyLocal":18000,"stats":{"happiness":-8,"health":-10}}}]},
+    {"label":"Ein Double hängen lassen","outcomes":[{"text":"Es winkt. Du winkst zurück, mit Kakao.","effects":{"moneyLocal":6000,"stats":{"happiness":5}}}]},
+    {"label":"Ein glückliches Ende verlangen","outcomes":[{"text":"Alle sitzen an einem langen Tisch und essen Suppe. Die Quote bricht ein, die Leute schreiben Briefe: Danke.","effects":{"stats":{"happiness":15},"vars":{"herz":1}}}]},
+    {"label":"Die Autoren an die Klippe hängen","outcomes":[{"text":"Sie haben plötzlich sehr viele Ideen.","effects":{"stats":{"happiness":10},"vars":{"fies":1}}}]},
+    {"label":"Heiraten, die Torte ist schon bestellt","outcomes":[{"text":"Du heiratest die Klippe. Sie sagt nichts, das gilt.","effects":{"stats":{"happiness":9},"moneyLocal":5000,"vars":{"wild":1}}}]},
+    {"label":"Der Klippe den Text geben","outcomes":[{"text":"Sie bekommt den Fernsehpreis. Du freust dich für sie, fast ganz.","effects":{"stats":{"happiness":6,"smarts":2}}}]},
+    {"label":"Zu Fuß nach Hause gehen, mitten in der Aufnahme","outcomes":[{"text":"Die Kamera folgt dir vierzig Kilometer. Es ist die schönste Folge von allen.","effects":{"stats":{"happiness":11,"fitness":4},"vars":{"herz":1}}}]},
+    {"label":"Nach mehr Klippen fragen","outcomes":[{"text":"Sie bauen dir drei. Eine davon ist aus Schaumstoff, du findest nur nicht heraus, welche.","effects":{"stats":{"happiness":6},"moneyLocal":4000,"vars":{"wild":1}}}]}
+   ]
+  }
+ ]
+}

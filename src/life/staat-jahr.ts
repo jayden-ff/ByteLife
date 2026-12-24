@@ -6,12 +6,12 @@ import { payProject, registerProjectKind, spend, type ProjectMomentDef } from '.
 import { gauss } from './random';
 import { registerLifeCondition, registerLifeEffect } from './rules';
 import {
-  bewerberDef, eigenesWirkung, eur, gebietOf, gesetzText, imAmt, minister, nachbarDef, neueGaeste, peekStaat, STAAT, STAAT_MIN_AGE, staatAlt, staatChronik, staatHaus, staatNamen, staatOdds, staatsAmt, staatVorschau,
+  bewerberDef, eigenesWirkung, eur, gebietOf, gesetzText, imAmt, minister, nachbarDef, neueGaeste, peekStaat, STAAT, STAAT_MIN_AGE, staatAlt, staatChronik, staatHaus, staatNamen, staatOdds, staatsAmt, staatStationen, staatVorschau,
   sturzRisiko, umfrage, UNO_AB, zahl, ALLE_STAATEN, type Nachbar, type StaatData, type StaatEnde,
 } from './staat';
 import { beendeStaat, gastFx, gruendeAusVersehen, holeZurueck, kraenke, setzeForm, wendeAn } from './staat-aktionen';
 import type { LifeContent, LifeData } from './types';
-import { addStat, clamp, formatMoney, hasFlag, life, log, setFlag } from './util';
+import { addStat, clamp, formatMoney, hasFlag, log, setFlag } from './util';
 import { tr } from '../i18n';
 
 /*
@@ -434,12 +434,5 @@ registerMetric('staatParagrafen', (c) => (peekStaat(c.state)?.nr ?? 1) - 1);
 registerMetric('staatSiege', (c) => peekStaat(c.state)?.siege ?? 0);
 registerMetric('staatKabinett', (c) => Object.keys(peekStaat(c.state)?.cabinet ?? {}).length);
 
-/** Für Lebenslauf und Grabrede: alle Länder dieses Lebens, das laufende zuletzt. */
-export function staatStationen(state: GameState): { name: string; amt: string; from: number; to: number; ende?: StaatEnde; pop: number; recog: number }[] {
-  const st = peekStaat(state);
-  const out: ReturnType<typeof staatStationen> = staatChronik(state).map((a) => ({ name: a.name, amt: staatsAmt(state, a), from: a.from, to: a.to, ende: a.ende, pop: a.pop, recog: a.recog }));
-  if (st) out.push({ name: st.name, amt: staatsAmt(state, st), from: st.since, to: life(state) ? state.character.age : 0, pop: st.pop, recog: Math.floor(st.recog) });
-  return out;
-}
-export { peekStaat };
+export { peekStaat, staatStationen };
 export { STAAT_SCENES } from './staat';

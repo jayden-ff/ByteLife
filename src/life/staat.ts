@@ -2,6 +2,7 @@ import type { GameState, Rng } from '../core';
 import { WORLD } from '../world';
 import raw from '../content/de/projects-staat.json';
 import { fameScore } from './hooks';
+import { peekLuxury } from './luxus';
 import { livingPets, petViews } from './haustiere';
 import { kroneRank } from './krone';
 import { formatLifeText, isLost, living, partnerOf, people, personAge, playerGender, roleLabel, type Gender, type Person } from './people';
@@ -222,7 +223,7 @@ export function gesetzText(state: GameState, g: Pick<EigenesGesetz, 'w' | 't' | 
   const wer = by(STAAT.wer, g.w).text;
   const tat = by(STAAT.tat, g.t).text;
   const folge = formatLifeText(state, by(STAAT.folge, g.f).text);
-  return tr`${wer}, die ${tat}, ${folge}.`/*{0} who {1} {2}.*/;
+  return tr`${wer}, die ${tat}, ${folge}.`;
 }
 
 export interface GesetzWirkung { mood: number; tour: number; recog: number; rel: number; geld: number; faelle: number }
@@ -450,3 +451,17 @@ export function wirkungText(state: GameState, st: StaatData | null, w: Wirkung &
   return teile.join(', ');
 }
 export const gesetzName = (state: GameState, g: Gesetz) => formatLifeText(state, g.name);
+
+/** Für Lebenslauf und Grabrede: alle Länder dieses Lebens, das laufende zuletzt. */
+export function staatStationen(state: GameState): { name: string; amt: string; from: number; to: number; ende?: StaatEnde; pop: number; recog: number }[] {
+  const st = peekStaat(state);
+  const out: ReturnType<typeof staatStationen> = staatChronik(state).map((a) => ({ name: a.name, amt: staatsAmt(state, a), from: a.from, to: a.to, ende: a.ende, pop: a.pop, recog: a.recog }));
+  if (st) out.push({ name: st.name, amt: staatsAmt(state, st), from: st.since, to: state.character.age, pop: st.pop, recog: Math.floor(st.recog) });
+  return out;
+}
+
+/** Wie ein Staat endete, in einem Wort. */
+export const staatEndeWort = (e: StaatEnde) => ({ gestuerzt: tr`gestürzt`, abgedankt: tr`zurückgetreten`, abgewaehlt: tr`abgewählt`, aufgeloest: tr`aufgelöst`, verwaist: tr`verwaist` })[e];
+/** Für den Hinweis im Alltag: Privatinsel vorhanden, aber noch kein Land daraus gemacht. */
+export const staatBereit = (state: GameState) =>
+  state.character.age >= STAAT_MIN_AGE && !peekStaat(state) && !staatChronik(state).length && !!peekLuxury(state)?.items.some((i) => i.id === 'insel');

@@ -26,8 +26,8 @@ type Tab = 'volk' | 'gesetze' | 'nachbarn' | 'ausbau';
 const TABS: { id: Tab; label: string }[] = [{ id: 'volk', label: tr`Leute` }, { id: 'gesetze', label: tr`Gesetze` }, { id: 'nachbarn', label: tr`Nachbarn` }, { id: 'ausbau', label: tr`Ausbau` }];
 const STEUER_NAME: Record<string, string> = { nix: tr`Keine`, wenig: '10 %', normal: '25 %', viel: '45 %' };
 const LOHN_NAME: Record<string, string> = { nix: tr`Nichts`, beamt: tr`Bescheiden`, fuerst: tr`Fürstlich`, alles: tr`Fast alles` };
-const TEIL: Record<string, string> = { form: tr`Staatsform`, gesetze: tr`Gesetze`, bauten: tr`Bauten`, kultur: tr`Feste`, steuern: tr`Steuern`, lohn: tr`dein Gehalt`, dschungel: tr`Paragrafendschungel`, eng: tr`zu eng`, streit: tr`Streit mit Nachbarn`, unruhe: tr`Unruhe` };
-const POSTEN: Record<string, string> = { steuern: tr`Steuern`, gaeste: tr`Gäste`, gesetze: tr`Geschäfte per Gesetz`, handel: tr`Handel`, strom: tr`Strom`, beute: tr`Strandgut`, verwaltung: tr`Verwaltung`, bauten: tr`Bauten und Gebiet`, zusagen: tr`Versprochenes` };
+const TEIL: Record<string, string> = { form: tr`Staatsform`, gesetze: tr`Gesetze`, bauten: tr`Bauten`, kultur: tr`Hymne und Feste`, steuern: tr`Steuern`, lohn: tr`dein Gehalt`, dschungel: tr`Paragrafendschungel`, eng: tr`zu eng`, streit: tr`Streit mit Nachbarn`, unruhe: tr`Unruhe` };
+const POSTEN: Record<string, string> = { steuern: tr`Steuern`, gaeste: tr`Gäste und Eintritt`, gesetze: tr`Geschäfte per Gesetz`, handel: tr`Handel`, strom: tr`Strom`, beute: tr`Strandgut`, verwaltung: tr`Verwaltung`, bauten: tr`Bauten und Gebiet`, zusagen: tr`Versprochenes` };
 const plusMinus = (v: number) => `${v < 0 ? '−' : '+'}${zahl(Math.abs(v))}`;
 
 /** Eigener Staat: Karte mit Lage auf einen Blick, darunter vier Reiter. */
@@ -59,14 +59,14 @@ function Regieren({ game, st }: { game: Game; st: StaatData }) {
           </span>
         </header>
         <StateMap state={state} st={st} onPick={() => setTab('nachbarn')} />
-        <p className="staat-spruch">„{spruch(st.motto)}“</p>
+        <p className="staat-spruch">{tr`„${spruch(st.motto)}“`}</p>
         <div className="person staat-werte">
           <Meter emoji="🙂" label={tr`Stimmung`} value={st.mood} hint={Math.abs(v.moodZiel - st.mood) < 3 ? undefined : v.moodZiel > st.mood ? tr`steigt Richtung ${v.moodZiel}` : tr`fällt Richtung ${v.moodZiel}`} />
           {st.unruhe > 0 && <Meter emoji="📢" label={tr`Unruhe`} value={st.unruhe} hint={st.unruhe >= 30 ? tr`Vor deiner Tür wird gemurmelt` : undefined} />}
           <Kpis
             items={[
               { label: tr`Leute`, value: <>{zahl(st.pop)}<small> / {zahl(v.platz)}</small></> },
-              { label: tr`Anerkannt`, value: <>{Math.floor(st.recog)}<small> / {ALLE_STAATEN}</small></> },
+              { label: tr`Anerkannt`, value: <>{Math.floor(st.recog)}<small> / {v.recogMax}</small></> },
               { label: tr`Staatskasse`, value: formatMoney(st.kasse, state) },
               { label: tr`Zuzug`, value: plusMinus(diff), tone: diff >= 0 ? 'up' : 'down' },
               { label: tr`Übrig im Jahr`, value: formatMoney(v.saldo, state), tone: v.saldo >= 0 ? 'up' : 'down' },
@@ -198,7 +198,7 @@ function Gesetze({ game, st }: { game: Game; st: StaatData }) {
       <section className="activity-section">
         <h3 className="section-title">{tr`Paragraf ${st.nr}`}</h3>
         <p className="gesetz-satz" aria-label={text}>
-          {(['w', 't', 'f'] as const).map((k) => <button key={k} type="button" aria-pressed={teil === k} onClick={() => setTeil(k)}>{k === 't' ? tr`die ${klar(worte[k])}`/*who {0}*/ : klar(worte[k])}</button>)}
+          {(['w', 't', 'f'] as const).map((k) => <button key={k} type="button" aria-pressed={teil === k} onClick={() => setTeil(k)}>{k === 't' ? tr`die ${klar(worte[k])}` : klar(worte[k])}</button>)}
         </p>
         <div className="chip-row gesetz-teile">
           {listen[teil].map((x) => <button key={x.id} type="button" className="chip" role="radio" aria-checked={satz[teil] === x.id} onClick={() => { setSatz({ ...satz, [teil]: x.id }); }}>{klar(x.text)}</button>)}
