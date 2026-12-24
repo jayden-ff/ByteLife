@@ -31,7 +31,11 @@
     {"label":"💶 Ja, aber mit der angebotenen Kaution","reply":"Ordentlich unterschrieben. Unten rechts ist ein Pfotenabdruck.","ok":{"tenantQuality":3,"conditionRisk":0.15}},
     {"label":"🐌 Fragen, ob auch etwas Leiseres ginge: Schnecken","chance":0.5,"reply":"{mieter} überlegt ernsthaft. Es werden zwei Schnecken. Sie heißen Blitz und Donner.","ok":{"tenantQuality":5,"effects":{"stats":{"happiness":3}}},"replyFail":"{mieter} findet das nicht witzig.","fail":{"tenantQuality":-4}},
     {"label":"🤝 Nur, wenn die Nachbarn einverstanden sind","chance":0.65,"reply":"Alle unterschreiben. Zwei wollen jetzt auch eins.","ok":{"tenantQuality":5},"replyFail":"Drei sind dafür. Der Vierte hat eine Allergie und sehr viel Zeit.","fail":{"tenantQuality":-3}},
-    {"label":"🚪 Ja, wenn du es jeden Sonntag besuchen darfst","chance":0.6,"reply":"Es wartet schon um zehn an der Tür. Auf dich.","ok":{"tenantQuality":5,"conditionRisk":0.2,"effects":{"stats":{"happiness":5}}},"replyFail":"{mieter} ist sonntags seitdem auffällig oft nicht da.","fail":{"tenantQuality":-5}}
+    {"label":"🚪 Ja, wenn du es jeden Sonntag besuchen darfst","chance":0.6,"reply":"Es wartet schon um zehn an der Tür. Auf dich.","ok":{"tenantQuality":5,"conditionRisk":0.2,"effects":{"stats":{"happiness":5}}},"replyFail":"{mieter} ist sonntags seitdem auffällig oft nicht da.","fail":{"tenantQuality":-5}},
+    {"label":"🎁 Ja, und zum Einzug gibt es ein Körbchen von dir","reply":"Geschlafen wird trotzdem im Karton.","ok":{"tenantQuality":8,"conditionRisk":0.2,"effects":{"stats":{"happiness":3}}}},
+    {"label":"🧾 Das Tier mit in den Mietvertrag aufnehmen","chance":0.6,"reply":"Unter „Beruf“ steht: Haustier. Unterschrieben wird mit der Pfote.","ok":{"tenantQuality":6,"effects":{"stats":{"happiness":3}}},"replyFail":"Paragraf 3 wurde aufgegessen.","fail":{"tenantQuality":2,"conditionRisk":0.3}},
+    {"label":"🛋️ Nur, wenn dein altes Sofa als Kratzbaum mit einzieht","reply":"Endlich bist du es los. Und endlich mag es jemand.","ok":{"tenantQuality":5,"conditionRisk":0.15}},
+    {"label":"🤧 Behaupten, du hättest eine Allergie, auch aus der Ferne","chance":0.3,"reply":"{mieter} wünscht dir gute Besserung und lässt es.","ok":{"tenantQuality":-2},"replyFail":"Auf deinem Profilbild hältst du einen Hund im Arm.","fail":{"tenantQuality":-7}}
    ],
    "defaultIndex": 0
   },
@@ -91,7 +95,11 @@
     {"label":"🎈 Verlangen, dass die Nachbarn eingeladen werden","chance":0.6,"reply":"Der strengste Nachbar geht als Letzter. Barfuß.","ok":{"tenantQuality":9},"replyFail":"Jetzt beschweren sich auch die Nachbarn der Nachbarn.","fail":{"tenantQuality":-4,"leaveRisk":0.1}},
     {"label":"📜 Zwei Regeln an die Tür hängen","chance":0.65,"reply":"Regel 1: Um Mitternacht ist Schluss. Regel 2: siehe Regel 1.","ok":{"tenantQuality":8},"replyFail":"Die Regeln sind jetzt ein Trinkspiel.","fail":{"tenantQuality":-3}},
     {"label":"🧱 Den Boden dämmen lassen","reply":"Unten hört man jetzt nur noch den Bass. Und den mag Frau Peters heimlich.","ok":{"tenantQuality":6,"condition":3}},
-    {"label":"🚪 Laut mit der Kündigung drohen","chance":0.45,"reply":"Es wird still. Sehr still. Etwas zu still.","ok":{"tenantQuality":4,"leaveRisk":0.15},"replyFail":"Am nächsten Wochenende heißt die Party „Kündigungsfeier“.","fail":{"tenantQuality":-8,"leaveRisk":0.35}}
+    {"label":"🚪 Laut mit der Kündigung drohen","chance":0.45,"reply":"Es wird still. Sehr still. Etwas zu still.","ok":{"tenantQuality":4,"leaveRisk":0.15},"replyFail":"Am nächsten Wochenende heißt die Party „Kündigungsfeier“.","fail":{"tenantQuality":-8,"leaveRisk":0.35}},
+    {"label":"🍲 Um sechs Uhr früh Katersuppe vorbeibringen","chance":0.6,"reply":"Elf sehr kleine Augenpaare schauen dich dankbar an. Ab jetzt wird leiser gefeiert.","ok":{"tenantQuality":9,"effects":{"stats":{"happiness":3}}},"replyFail":"Sie halten dich für den Lieferdienst. Es gibt Trinkgeld.","fail":{"tenantQuality":3}},
+    {"label":"📅 Einen festen Partytag im Monat vereinbaren","reply":"Der erste Samstag gehört den Bässen. An den anderen schläft die Welt.","ok":{"tenantQuality":7}},
+    {"label":"🎶 Zurückspielen: sonntags um sieben, Blockflöte","chance":0.5,"reply":"Nach dem zweiten Sonntag liegt ein Friedensvertrag im Briefkasten.","ok":{"tenantQuality":5,"effects":{"stats":{"happiness":4}}},"replyFail":"Die Nachbarn beschweren sich jetzt über dich.","fail":{"tenantQuality":-4}},
+    {"label":"👮 Dich als Polizei verkleiden","chance":0.2,"reply":"Alle gehen. Jemand fragt, ob du auch für Junggesellenabschiede zu buchen bist.","ok":{"tenantQuality":3,"effects":{"stats":{"happiness":3}}},"replyFail":"Die echte Polizei ist auch da. Sie hat Fragen zum Kostüm.","fail":{"tenantQuality":-9,"leaveRisk":0.2,"effects":{"stats":{"happiness":-2}}}}
    ],
    "defaultIndex": 1
   },
@@ -130,7 +138,11 @@
     {"label":"✍️ Nachträglich erlauben, ab jetzt nur noch mit Anfrage","reply":"Es wird unterschrieben. Eine Woche später kommt die erste Anfrage. Es geht um einen Türstopper.","ok":{"tenantQuality":4,"condition":1}},
     {"label":"📸 Die Wohnung bei einem Magazin anmelden","chance":0.45,"reply":"Seite 40: „Mut zum Umbau“. Ihr seid beide auf dem Foto.","ok":{"condition":5,"tenantQuality":8,"effects":{"stats":{"happiness":3}}},"replyFail":"Der Fotograf lehnt sich an die falsche Stelle.","fail":{"condition":-6}},
     {"label":"🤝 Euch die Kosten für die Rückkehr zum Original teilen","reply":"Beim Streichen redet ihr zum ersten Mal länger. Es wird fast schade darum.","ok":{"condition":3,"tenantQuality":3}},
-    {"label":"🤬 Vor Ort laut werden","chance":0.3,"reply":"{mieter} entschuldigt sich. Du dich auch. Der Rest wird repariert.","ok":{"condition":3,"tenantQuality":-2},"replyFail":"Es hallt jetzt auch besser.","fail":{"tenantQuality":-12,"leaveRisk":0.35,"effects":{"stats":{"happiness":-2}}}}
+    {"label":"🤬 Vor Ort laut werden","chance":0.3,"reply":"{mieter} entschuldigt sich. Du dich auch. Der Rest wird repariert.","ok":{"condition":3,"tenantQuality":-2},"replyFail":"Es hallt jetzt auch besser.","fail":{"tenantQuality":-12,"leaveRisk":0.35,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"🖌️ Mit anpacken und es zusammen fertig machen","chance":0.6,"reply":"Am Sonntag steht ihr beide voller Farbe da. Es sieht wirklich gut aus.","ok":{"condition":6,"tenantQuality":7,"effects":{"stats":{"happiness":2}}},"replyFail":"Jetzt gibt es zwei Baustellen. Eine davon ist deine.","fail":{"condition":-4,"tenantQuality":4}},
+    {"label":"📋 Eine genaue Abnahme mit Protokoll machen","reply":"Vierzehn Punkte. Dreizehn sind in Ordnung. Nummer vierzehn ist der Lichtschalter auf dem Boden.","ok":{"condition":2,"tenantQuality":1}},
+    {"label":"💡 Fragen, was das bei dir zu Hause kosten würde","chance":0.55,"reply":"Ein Wochenende, zwei Pizzen, ein neues Wohnzimmer. Für dich.","ok":{"condition":3,"tenantQuality":8,"effects":{"stats":{"happiness":3}}},"replyFail":"Bei dir zu Hause ist jetzt auch eine Wand weniger. Es war eine wichtige.","fail":{"tenantQuality":5,"effects":{"stats":{"happiness":-3}}}},
+    {"label":"🙈 So tun, als wäre dir nichts aufgefallen","chance":0.45,"reply":"{mieter} ist erleichtert und bringt heimlich auch den Rest in Ordnung.","ok":{"condition":2,"tenantQuality":3},"replyFail":"Kurz darauf fällt dir doch etwas auf. Auf den Fuß.","fail":{"condition":-8,"effects":{"stats":{"health":-2}}}}
    ],
    "defaultIndex": 1
   },
@@ -149,7 +161,11 @@
     {"label":"🍎 Den alten Kachelofen wieder in Gang bringen","chance":0.5,"reply":"Knistern, Wärme, Bratäpfel. {mieter} will nie wieder etwas anderes.","ok":{"money":-0.25,"condition":3,"tenantQuality":8},"replyFail":"Im Schornstein wohnt jemand. Es ist eine Eule.","fail":{"money":-0.6,"condition":-4,"tenantQuality":-5}},
     {"label":"🏨 Bis zur Reparatur ein Hotel bezahlen","reply":"{mieter} schickt ein Foto vom Frühstücksbuffet. Mit Daumen hoch.","ok":{"money":-0.5,"tenantQuality":9}},
     {"label":"💸 Einen Monat Miete erlassen","reply":"Die Mietminderung ist vom Tisch, bevor sie auf dem Tisch lag.","ok":{"money":-0.2,"rentLoss":0.1,"tenantQuality":7}},
-    {"label":"🕺 Tanzen gegen die Kälte vorschlagen","chance":0.2,"reply":"{mieter} probiert es aus. Es hilft. Zwei Tage lang.","ok":{"money":-0.2,"tenantQuality":5,"effects":{"stats":{"happiness":3}}},"replyFail":"Die Antwort kommt vom Anwalt. In warmen Worten.","fail":{"rentLoss":0.25,"tenantQuality":-9}}
+    {"label":"🕺 Tanzen gegen die Kälte vorschlagen","chance":0.2,"reply":"{mieter} probiert es aus. Es hilft. Zwei Tage lang.","ok":{"money":-0.2,"tenantQuality":5,"effects":{"stats":{"happiness":3}}},"replyFail":"Die Antwort kommt vom Anwalt. In warmen Worten.","fail":{"rentLoss":0.25,"tenantQuality":-9}},
+    {"label":"🧑‍🔧 Selbst mit dem Werkzeugkasten vorbeikommen","check":{"stat":"smarts","min":55},"reply":"Ein Ventil, eine Drehung, ein Gluckern. {mieter} klatscht.","ok":{"money":-0.1,"condition":3,"tenantQuality":8},"replyFail":"Jetzt kommt auch warmes Wasser. Aus der Decke.","fail":{"money":-0.6,"tenantQuality":1}},
+    {"label":"☀️ Gleich Solardach und Wärmepumpe einbauen","reply":"Teuer, leise und warm. Nach der Heizung fragt hier nie wieder jemand.","ok":{"money":-1.5,"condition":13,"tenantQuality":7}},
+    {"label":"🐑 Lammfelle und eine Wärmflasche schicken","chance":0.6,"reply":"Am Freitag läuft alles wieder. Die Felle bleiben trotzdem.","ok":{"money":-0.3,"tenantQuality":5},"replyFail":"Die Felle sind schön. Die Mietminderung kommt trotzdem.","fail":{"money":-0.3,"rentLoss":0.15}},
+    {"label":"🌡️ Nachmessen und sagen: „Das reicht doch“","chance":0.25,"reply":"Es sind wirklich 18 Grad. Am Fenster, in der Sonne.","ok":{"tenantQuality":-3},"replyFail":"Es sind neun Grad. Das Foto vom Thermometer liegt schon beim Mieterverein.","fail":{"rentLoss":0.25,"tenantQuality":-9,"leaveRisk":0.2}}
    ],
    "defaultIndex": 1,
    "amount": 0.5
@@ -169,7 +185,11 @@
     {"label":"🔔 Zum Dank endlich die Klingel reparieren","reply":"Sie klingelt wieder. {mieter} klingelt einfach so, dreimal, bei sich selbst.","ok":{"tenantQuality":6,"condition":2,"effects":{"stats":{"happiness":2}}}},
     {"label":"🖼️ Die Post einrahmen und aufhängen","reply":"An schlechten Tagen liest du sie noch einmal.","ok":{"tenantQuality":2,"effects":{"stats":{"happiness":5}}}},
     {"label":"📜 Versprechen, dass die Miete bleibt, wie sie ist","reply":"{mieter} fragt dreimal nach, ob das ein Scherz ist. Es ist keiner.","ok":{"tenantQuality":9,"effects":{"stats":{"happiness":3}}}},
-    {"label":"🤔 Überlegen, ob die Miete vielleicht zu niedrig ist","chance":0.4,"reply":"Du überlegst kurz. Dann schämst du dich kurz. Dann ist es gut.","ok":{"effects":{"stats":{"happiness":1}}},"replyFail":"Der Gedanke steht dir im Gesicht. {mieter} liest gut.","fail":{"tenantQuality":-4,"effects":{"stats":{"happiness":-2}}}}
+    {"label":"🤔 Überlegen, ob die Miete vielleicht zu niedrig ist","chance":0.4,"reply":"Du überlegst kurz. Dann schämst du dich kurz. Dann ist es gut.","ok":{"effects":{"stats":{"happiness":1}}},"replyFail":"Der Gedanke steht dir im Gesicht. {mieter} liest gut.","fail":{"tenantQuality":-4,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"🌳 Einen Baum in den Hof pflanzen","reply":"Er ist einen Meter hoch. Um den Schatten wird trotzdem schon gestritten.","ok":{"condition":2,"tenantQuality":5,"effects":{"stats":{"happiness":4}}}},
+    {"label":"🔧 Fragen, ob in der Wohnung irgendetwas fehlt","reply":"Nur ein Haken im Flur. Du bringst fünf mit.","ok":{"condition":3,"tenantQuality":6}},
+    {"label":"🎸 Beim nächsten Hoffest Musik machen","chance":0.6,"reply":"Drei Akkorde, vierzig Leute, ein sehr langer Abend.","ok":{"tenantQuality":6,"effects":{"stats":{"happiness":5}}},"replyFail":"Dir reißt eine Saite. Alle singen einfach weiter.","fail":{"tenantQuality":2,"effects":{"stats":{"happiness":2}}}},
+    {"label":"📣 Überall davon erzählen","chance":0.5,"reply":"Jetzt will dein halber Bekanntenkreis bei dir einziehen.","ok":{"tenantQuality":2,"effects":{"stats":{"happiness":3}}},"replyFail":"Jemand fragt, ob du dir das ausgedacht hast.","fail":{"effects":{"stats":{"happiness":1}}}}
    ],
    "defaultIndex": 0
   }

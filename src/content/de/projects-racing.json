@@ -30,7 +30,11 @@
     {"label":"🗣️ Über Funk in Ruhe darüber diskutieren","check":{"stat":"smarts","min":52},"reply":"Drei Sätze, zwei Zahlen, eine neue Ansage: Bleib vorn.","ok":{"result":1,"standing":3,"fame":1},"replyFail":"In Kurve 9 sollte man nicht diskutieren.","fail":{"result":-2,"standing":-4}},
     {"label":"👋 Vorbeilassen, aber sehr auffällig","reply":"Du blinkst sogar. In der Zeitlupe sieht man dich winken.","ok":{"result":-1,"standing":1,"fame":3}},
     {"label":"👯 Nebeneinander über die Ziellinie fahren","chance":0.4,"reply":"Das Foto hängt heute groß in der Werkshalle.","ok":{"result":1,"standing":4,"fame":5},"replyFail":"Auf dem Foto sieht man, wie ihr euch berührt. Sehr teuer berührt.","fail":{"result":-2,"standing":-9}},
-    {"label":"🧮 Fragen, wie es in der Tabelle genau steht","chance":0.55,"reply":"Stille im Funk. Dann: „Moment. Oh. Bleib vorn.“","ok":{"result":1,"standing":2},"replyFail":"Er kämpft wirklich um den Titel. Du kämpfst um den Nachtisch.","fail":{"result":-1,"standing":3}}
+    {"label":"🧮 Fragen, wie es in der Tabelle genau steht","chance":0.55,"reply":"Stille im Funk. Dann: „Moment. Oh. Bleib vorn.“","ok":{"result":1,"standing":2},"replyFail":"Er kämpft wirklich um den Titel. Du kämpfst um den Nachtisch.","fail":{"result":-1,"standing":3}},
+    {"label":"🎲 Schere, Stein, Papier über Funk","chance":0.5,"reply":"„Schere.“ „Papier.“ „Mist.“ Du bleibst vorn.","ok":{"result":1,"standing":2,"fame":3},"replyFail":"„Stein.“ Du lässt ihn vorbei. Regeln sind Regeln.","fail":{"result":-1,"standing":2,"fame":2}},
+    {"label":"🌫️ In der letzten Kurve „aus Versehen“ zu weit hinausfahren","chance":0.6,"reply":"Sieht aus wie ein Fehler. Das Team weiß es besser und bedankt sich lange.","ok":{"result":-1,"standing":7},"replyFail":"Es sieht nicht nur so aus.","fail":{"result":-3,"standing":4}},
+    {"label":"⏱️ Erst in der allerletzten Sekunde nachgeben","chance":0.5,"reply":"Vier Millimeter. Die Tribüne schreit. Das Team auch, vor Glück.","ok":{"result":-1,"standing":5,"fame":4},"replyFail":"Zu spät. Du hast aus Versehen gewonnen.","fail":{"result":1,"standing":-7,"fame":2}},
+    {"label":"🎵 Laut singen, bis der Funk aufgibt","chance":0.35,"reply":"Irgendwann singt dein Ingenieur mit. Die Ansage ist vergessen.","ok":{"result":1,"fame":4},"replyFail":"Sie haben auch Schilder. Große.","fail":{"result":-1,"standing":-7,"fame":1}}
    ],
    "defaultIndex": 0
   },
@@ -49,7 +53,11 @@
     {"label":"👀 Immer genau das Gegenteil vom Führenden machen","chance":0.5,"reply":"Er biegt ab, du bleibst. Drei Runden später führst du.","ok":{"result":3,"fame":2},"replyFail":"Er führt nicht ohne Grund.","fail":{"result":-2}},
     {"label":"🛞 Vorn Regenreifen, hinten Slicks","chance":0.15,"reply":"Das steht in keinem Lehrbuch. Ab heute schon.","ok":{"result":5,"fame":5},"replyFail":"Das steht in jedem Lehrbuch. Unter „Niemals“.","fail":{"result":-4,"fame":2,"injury":0.1}},
     {"label":"🐢 Auf Nummer sicher gehen und Punkte mitnehmen","reply":"Vor dir drehen sich fünf Autos. Du fährst höflich daran vorbei.","ok":{"result":1,"standing":2}},
-    {"label":"🧘 Die Augen kurz zumachen und auf den Regen hören","chance":0.4,"reply":"Er wird leiser. Du bist als Erster drin. Alle schauen dir nach.","ok":{"result":4,"fame":3},"replyFail":"Augen auf! AUGEN AUF!","fail":{"result":-2}}
+    {"label":"🧘 Die Augen kurz zumachen und auf den Regen hören","chance":0.4,"reply":"Er wird leiser. Du bist als Erster drin. Alle schauen dir nach.","ok":{"result":4,"fame":3},"replyFail":"Augen auf! AUGEN AUF!","fail":{"result":-2}},
+    {"label":"🐟 Die Linie suchen, die sonst niemand fährt","check":{"stat":"smarts","min":54},"reply":"Ganz außen klebt der Asphalt. Das steht jetzt in deinem Notizbuch.","ok":{"result":3,"skill":1},"replyFail":"Es gibt einen Grund, warum sie niemand fährt.","fail":{"result":-1}},
+    {"label":"🌊 Die Pfützen absichtlich mitnehmen","chance":0.5,"reply":"Kühlt die Reifen, duscht die Verfolger. Ein Genuss.","ok":{"result":2,"fame":3},"replyFail":"Die dritte Pfütze war ein Teich.","fail":{"result":-2,"injury":0.1}},
+    {"label":"♨️ Die Reifen erst einmal in Ruhe vorwärmen lassen","chance":0.45,"reply":"Drei Runden verloren, acht Plätze gewonnen.","ok":{"result":3},"replyFail":"Drei Runden verloren. Das war es schon.","fail":{"result":-2}},
+    {"label":"🧽 Aussteigen und die Strecke trocken wischen","chance":0.05,"reply":"Genau in dem Moment hört es auf zu regnen. Die Leute halten dich für ein Wunder.","ok":{"result":1,"fame":9},"replyFail":"Du schaffst elf Meter. Die Fans lieben dich. Die Rennleitung nicht.","fail":{"result":-4,"fame":4}}
    ],
    "defaultIndex": 1
   },
@@ -68,7 +76,11 @@
     {"label":"👥 Das ganze Team mit vor die Kamera holen","chance":0.65,"reply":"Der Chefmechaniker stiehlt dir die Show. Alle sind stolz auf ihn.","ok":{"money":1,"standing":6,"fame":2},"replyFail":"Der Chefmechaniker kann nicht lächeln. Er versucht es. Es bleibt drin.","fail":{"money":0.8,"standing":-1}},
     {"label":"💚 Nur, wenn ein Teil an ein Kinderkrankenhaus geht","reply":"Zur Übergabe fährst du im Rennwagen vor. Die Schwestern stoppen die Zeit.","ok":{"money":0.6,"fame":3,"effects":{"stats":{"happiness":4}}}},
     {"label":"🤐 Zusagen, aber im Spot kein Wort sagen","chance":0.5,"reply":"„So lässig war noch niemand neben einer Dose.“","ok":{"money":1,"fame":4},"replyFail":"Man hält dich für einen Aufsteller.","fail":{"money":0.7,"fame":-1}},
-    {"label":"🐕 Den Werkstatthund vor die Kamera schicken","chance":0.55,"reply":"Der Hund hat jetzt einen eigenen Vertrag. Du hast mehr Zeit zum Fahren.","ok":{"money":1,"fame":2,"skill":1},"replyFail":"Der Hund frisst das Produkt. Und das Mikrofon.","fail":{"money":0.4}}
+    {"label":"🐕 Den Werkstatthund vor die Kamera schicken","chance":0.55,"reply":"Der Hund hat jetzt einen eigenen Vertrag. Du hast mehr Zeit zum Fahren.","ok":{"money":1,"fame":2,"skill":1},"replyFail":"Der Hund frisst das Produkt. Und das Mikrofon.","fail":{"money":0.4}},
+    {"label":"📜 Den Vertrag wirklich ganz lesen","check":{"stat":"smarts","min":50},"reply":"Auf Seite 19 hättest du dein Auto verschenkt. Das streichst du. Es gibt sogar mehr Geld.","ok":{"money":1.2},"replyFail":"Auf Seite 19 schläfst du ein. Du unterschreibst auf Seite 40.","fail":{"money":0.9,"skill":-1}},
+    {"label":"🥛 Nur für ein Getränk werben, das du wirklich magst","chance":0.5,"reply":"Es ist jetzt Kakao. Die Verkäufe verdreifachen sich.","ok":{"money":0.9,"fame":2,"effects":{"stats":{"happiness":2}}},"replyFail":"Sie haben kein Getränk, das jemand mag.","fail":{"money":0.2}},
+    {"label":"🥸 Jemanden schicken, der dir ähnlich sieht","chance":0.4,"reply":"Niemand merkt es. Das Lächeln ist sogar besser.","ok":{"money":1,"skill":1},"replyFail":"Dein Doppelgänger fragt am Set, wo beim Auto vorn ist.","fail":{"money":0.3,"standing":-2,"fame":-2}},
+    {"label":"🎤 Das Lied zur Werbung selbst singen","check":{"stat":"looks","min":50},"reply":"Drei Wochen lang pfeift es jeder. Sogar die Konkurrenz.","ok":{"money":1.2,"fame":5},"replyFail":"Drei Wochen lang pfeift es jeder. Um dich zu ärgern.","fail":{"money":0.7,"fame":-2}}
    ],
    "defaultIndex": 0,
    "amount": 0.15
@@ -88,7 +100,11 @@
     {"label":"📼 Die Szene zehnmal ansehen und daraus lernen","reply":"Beim zehnten Mal siehst du es: drei Meter zu spät. Nie wieder.","ok":{"skill":2,"effects":{"stats":{"happiness":-1}}}},
     {"label":"🔙 Beim nächsten Rennen freiwillig von hinten starten","chance":0.55,"reply":"Vom letzten auf den vierten Platz. Aus den Buhrufen wird Applaus.","ok":{"result":-1,"standing":3,"fame":5},"replyFail":"Vom letzten auf den vorletzten Platz.","fail":{"result":-3,"fame":2}},
     {"label":"🍰 Kuchen in beide Garagen bringen","chance":0.6,"reply":"Einer schmollt noch. Aber er kaut.","ok":{"standing":4,"fame":2},"replyFail":"Die eine Garage isst ihn. Die andere lässt ihn untersuchen.","fail":{"standing":0,"fame":2}},
-    {"label":"🎥 „Das war Absicht, für die Zuschauer.“","chance":0.15,"reply":"Es ist so dreist, dass die Rennleitung lacht. Kurz.","ok":{"standing":-2,"fame":5},"replyFail":"Die Rennleitung lacht nicht.","fail":{"result":-2,"standing":-10,"fame":3}}
+    {"label":"🎥 „Das war Absicht, für die Zuschauer.“","chance":0.15,"reply":"Es ist so dreist, dass die Rennleitung lacht. Kurz.","ok":{"standing":-2,"fame":5},"replyFail":"Die Rennleitung lacht nicht.","fail":{"result":-2,"standing":-10,"fame":3}},
+    {"label":"🧹 Den Reifenstapel mit eigenen Händen neu aufbauen","reply":"212 Reifen. Beim achtzigsten hilft ein Streckenposten. Beim hundertsten der Rivale.","ok":{"standing":3,"fame":2,"effects":{"stats":{"happiness":1}}}},
+    {"label":"👂 Dich zwei Stunden lang anschreien lassen","chance":0.65,"reply":"Danach ist alles gesagt. Ihr trinkt Wasser aus demselben Kanister.","ok":{"standing":5,"skill":1},"replyFail":"Es werden drei.","fail":{"standing":1,"effects":{"stats":{"happiness":-3}}}},
+    {"label":"🎞️ Vor allen Leuten eine Zeitlupe verlangen","chance":0.4,"reply":"Man sieht eine Taube. Eine Taube! Alle entschuldigen sich bei dir.","ok":{"standing":2,"fame":3},"replyFail":"Jetzt sieht man es sehr genau. Aus vier Winkeln.","fail":{"standing":-4,"fame":1}},
+    {"label":"🪧 Aufs Heck kleben: „Ich übe noch“","chance":0.55,"reply":"Die Fans wollen alle so einen. Den ersten kauft der Rivale.","ok":{"standing":1,"fame":5,"effects":{"stats":{"happiness":3}}},"replyFail":"Der Teamchef findet es nicht lustig. Er bezahlt schließlich fürs Können.","fail":{"standing":-4,"fame":2}}
    ],
    "defaultIndex": 0
   },
@@ -107,7 +123,11 @@
     {"label":"📅 Erst die Saison zu Ende fahren","chance":0.65,"reply":"„So jemanden wollen wir“, sagen beide Seiten.","ok":{"standing":7,"fame":1},"replyFail":"Am Saisonende ist der Platz vergeben. An jemanden mit Zahnspange.","fail":{"standing":2}},
     {"label":"🔦 Dir nachts heimlich deren Auto ansehen","chance":0.5,"reply":"Der Flügel! Natürlich, der Flügel!","ok":{"skill":2,"standing":3},"replyFail":"Du steckst im Cockpit fest. Drei Mechaniker helfen dir heraus. Deren Mechaniker.","fail":{"standing":-7,"fame":3}},
     {"label":"🔧 Nur wechseln, wenn dein Mechaniker mitdarf","chance":0.55,"reply":"Er packt in vier Minuten. Neuer Rekord.","ok":{"upgradeTeam":true,"standing":12,"effects":{"stats":{"happiness":3}}},"replyFail":"„Nur Sie.“ „Dann nicht.“ Er erfährt es trotzdem und poliert dein Auto drei Tage lang.","fail":{"standing":4,"effects":{"stats":{"happiness":3}}}},
-    {"label":"📰 Die Presse „zufällig“ davon erfahren lassen","chance":0.45,"reply":"Plötzlich bieten vier Teams. Deins auch.","ok":{"standing":4,"fame":5},"replyFail":"Als Quelle nennt die Zeitung: dich.","fail":{"standing":-10,"fame":3}}
+    {"label":"📰 Die Presse „zufällig“ davon erfahren lassen","chance":0.45,"reply":"Plötzlich bieten vier Teams. Deins auch.","ok":{"standing":4,"fame":5},"replyFail":"Als Quelle nennt die Zeitung: dich.","fail":{"standing":-10,"fame":3}},
+    {"label":"🏎️ Erst einmal um eine Probefahrt bitten","chance":0.5,"reply":"Nach drei Kurven ist klar: Dieses Auto und du, das ist etwas Ernstes.","ok":{"upgradeTeam":true,"standing":9},"replyFail":"Der Sitz passt nicht. Das Gerücht leider schon.","fail":{"skill":1,"standing":-4}},
+    {"label":"🔢 Nur eine Zahl auf eine Serviette schreiben","chance":0.45,"reply":"Sie wird gefaltet, eingesteckt, und jemand nickt.","ok":{"upgradeTeam":true,"standing":8,"fame":1},"replyFail":"Jemand putzt sich damit die Nase.","fail":{"standing":-2}},
+    {"label":"⏳ Drei Wochen lang einfach nicht antworten","chance":0.5,"reply":"Das Angebot wird jede Woche besser. Du bleibst trotzdem. Dein Team weint vor Glück.","ok":{"standing":7,"fame":2},"replyFail":"In Woche zwei unterschreibt jemand anders.","fail":{"standing":1}},
+    {"label":"👥 Vorschlagen, dass sie gleich dein ganzes Team kaufen","chance":0.25,"reply":"Sie tun es wirklich. Am Montag tragen alle neue Jacken.","ok":{"upgradeTeam":true,"standing":14,"fame":3},"replyFail":"Sie halten es für einen Witz. Dein Team leider nicht.","fail":{"standing":-3,"fame":1}}
    ],
    "defaultIndex": 1
   },
@@ -126,7 +146,11 @@
     {"label":"📊 Nur die Daten auswerten, jeden Morgen eine Stunde","check":{"stat":"smarts","min":55},"reply":"In Kurve 6 liegen seit Jahren zwei Zehntel herum. Jetzt gehören sie dir.","ok":{"skill":2},"replyFail":"Nach drei Wochen siehst du überall Kurven. Auch im Käse.","fail":{"effects":{"stats":{"happiness":-1}}}},
     {"label":"🌗 Nur jede zweite Nacht","reply":"Ein Kompromiss zwischen Rundenzeit und Augenringen.","ok":{"money":-0.5,"skill":1}},
     {"label":"💃 Tanzunterricht nehmen, für die Reflexe","chance":0.5,"reply":"Rhythmus ist alles. Auch in der Schikane.","ok":{"skill":2,"fame":2,"effects":{"stats":{"happiness":4}}},"replyFail":"Du trittst neun Leuten auf die Füße. Immerhin sehr schnell.","fail":{"effects":{"stats":{"happiness":3,"health":-1}}}},
-    {"label":"🧘 Atmen und Konzentration trainieren","chance":0.6,"reply":"Beim Start hat jeder Puls 180. Du hast 64.","ok":{"skill":1,"effects":{"stats":{"health":2,"happiness":2}}},"replyFail":"Du schläfst jedes Mal ein. Ausgeruht bist du jedenfalls.","fail":{"effects":{"stats":{"health":2}}}}
+    {"label":"🧘 Atmen und Konzentration trainieren","chance":0.6,"reply":"Beim Start hat jeder Puls 180. Du hast 64.","ok":{"skill":1,"effects":{"stats":{"health":2,"happiness":2}}},"replyFail":"Du schläfst jedes Mal ein. Ausgeruht bist du jedenfalls.","fail":{"effects":{"stats":{"health":2}}}},
+    {"label":"👴 Einen alten Weltmeister um Rat bitten","chance":0.65,"reply":"„Langsam rein, schnell raus.“ Dafür bist du sechs Stunden gefahren. Es lohnt sich.","ok":{"skill":3,"effects":{"stats":{"happiness":2}}},"replyFail":"Er erzählt vor allem von 1974. 1974 war gut.","fail":{"skill":1}},
+    {"label":"🚌 Im Simulator lieber einen Linienbus fahren","chance":0.55,"reply":"Pünktlich an jeder Haltestelle. Danach fühlt sich jedes Rennauto federleicht an.","ok":{"skill":1,"effects":{"stats":{"happiness":4}}},"replyFail":"Du kennst jetzt den Fahrplan der Linie 12. Auswendig.","fail":{"effects":{"stats":{"happiness":2}}}},
+    {"label":"🍕 Das ganze Team zum Wettfahren einladen","chance":0.6,"reply":"Die Köchin fährt Bestzeit. Alle lernen von ihr.","ok":{"skill":1,"standing":4,"effects":{"stats":{"happiness":3}}},"replyFail":"Um vier Uhr früh klebt Käse am Lenkrad.","fail":{"standing":2,"effects":{"stats":{"happiness":2}}}},
+    {"label":"🙈 Eine Nacht lang mit verbundenen Augen fahren","chance":0.4,"reply":"Jetzt hörst du, wann du bremsen musst.","ok":{"skill":3},"replyFail":"Du hörst vor allem den Aufprall. Zum Glück nur virtuell.","fail":{"effects":{"stats":{"happiness":1}}}}
    ],
    "defaultIndex": 1,
    "amount": 0.1
@@ -167,7 +191,11 @@
     {"label":"🎨 Den Helm von Kindern aus der Stadt bemalen lassen","chance":0.65,"reply":"Ein Blitz, eine Sonne, dein Name mit Herz. Du fährst wie im Flug.","ok":{"result":1,"fame":4,"effects":{"stats":{"happiness":4}}},"replyFail":"Vorne drauf ist ein Pferd. Oder ein Toaster. Du trägst ihn mit Stolz.","fail":{"fame":3,"effects":{"stats":{"happiness":3}}}},
     {"label":"🚶 Zu Fuß zur Strecke gehen, durch die alten Straßen","reply":"An jeder Ecke steht jemand mit einem Kaffee für dich. Es sind elf Kaffees.","ok":{"result":1,"effects":{"stats":{"happiness":4}}}},
     {"label":"📣 Den Sieg schon vorher versprechen","chance":0.3,"reply":"Du hältst dein Wort. Die Stadt schläft drei Tage nicht.","ok":{"result":4,"fame":7,"effects":{"stats":{"happiness":6}}},"replyFail":"Fünfter. Der Bäcker hat das Siegerbrot schon gebacken.","fail":{"result":-1,"fame":2,"effects":{"stats":{"happiness":-6}}}},
-    {"label":"🧦 Die alten Glückssocken tragen","chance":0.5,"reply":"Sie haben drei Löcher und noch nie verloren.","ok":{"result":2,"effects":{"stats":{"happiness":3}}},"replyFail":"Sie passen nicht mehr. Du fährst mit eingeschlafenen Füßen.","fail":{"result":-1,"effects":{"stats":{"happiness":1}}}}
+    {"label":"🧦 Die alten Glückssocken tragen","chance":0.5,"reply":"Sie haben drei Löcher und noch nie verloren.","ok":{"result":2,"effects":{"stats":{"happiness":3}}},"replyFail":"Sie passen nicht mehr. Du fährst mit eingeschlafenen Füßen.","fail":{"result":-1,"effects":{"stats":{"happiness":1}}}},
+    {"label":"🥐 Morgens beim alten Bäcker frühstücken","reply":"„Geht aufs Haus.“ Für immer, sagt er.","ok":{"result":1,"fame":1,"effects":{"stats":{"happiness":3}}}},
+    {"label":"📵 Das Handy bis Sonntagabend ausschalten","chance":0.6,"reply":"Die Ruhe fährt mit. Am Abend sind es 812 Nachrichten.","ok":{"result":2},"replyFail":"Der Start wurde vorverlegt. Du erfährst es vom Bäcker.","fail":{"result":0,"effects":{"stats":{"happiness":-1}}}},
+    {"label":"🎺 Die Blaskapelle vom Ort an die Zielgerade stellen","chance":0.55,"reply":"Jede Runde ein Tusch. Du fährst im Takt.","ok":{"result":1,"fame":4,"effects":{"stats":{"happiness":4}}},"replyFail":"Sie spielt den Trauermarsch. Aus Versehen. Zwölfmal.","fail":{"result":-1,"fame":2}},
+    {"label":"🛣️ Eine Abkürzung nehmen, die nur du kennst","chance":0.1,"reply":"Hinter der Scheune vorbei. Es gibt keine Regel dagegen. Noch nicht.","ok":{"result":4,"fame":6},"replyFail":"Disqualifiziert. Aber alle bestätigen, dass der Weg schöner ist.","fail":{"result":-4,"standing":-5,"fame":3}}
    ],
    "defaultIndex": 1
   }

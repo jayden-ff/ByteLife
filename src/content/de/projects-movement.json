@@ -83,7 +83,11 @@
     {"label":"👥 Sie mit jedem allein sprechen lassen","chance":0.65,"reply":"Das Schlimmste, was sie hört, betrifft den Haferbrei.","ok":{"image":8,"suspicion":-8},"replyFail":"Es wird sehr viel geredet. Sehr offen. Du liest es in der Zeitung.","fail":{"image":-6,"suspicion":6}},
     {"label":"🎊 Sie genau an einem Festtag einladen","chance":0.5,"reply":"Laternen, Tanz, Pflaumenkuchen. Der Bericht riecht fast danach.","ok":{"image":6,"suspicion":-2},"replyFail":"„Und wie ist es an normalen Tagen?“","fail":{"image":-4,"suspicion":5}},
     {"label":"🔄 Dafür eine Woche in ihrer Redaktion mitarbeiten","chance":0.55,"reply":"Am Ende hat jede Seite etwas über Kaffee und Glauben gelernt.","ok":{"image":7,"suspicion":-5,"effects":{"stats":{"happiness":2}}},"replyFail":"Das Kantinenessen dort erklärt vieles.","fail":{"image":-1,"suspicion":1}},
-    {"label":"📜 Ihr eine Liste verbotener Fragen geben","chance":0.15,"reply":"Sie hält sich daran. Es wird der langweiligste Bericht der Welt.","ok":{"suspicion":1},"replyFail":"Die Liste ist jetzt die Titelseite.","fail":{"image":-9,"suspicion":10}}
+    {"label":"📜 Ihr eine Liste verbotener Fragen geben","chance":0.15,"reply":"Sie hält sich daran. Es wird der langweiligste Bericht der Welt.","ok":{"suspicion":1},"replyFail":"Die Liste ist jetzt die Titelseite.","fail":{"image":-9,"suspicion":10}},
+    {"label":"📷 Den Mitgliedern Kameras geben und sie selbst filmen lassen","chance":0.6,"reply":"Acht Stunden Kartoffelschälen und ein Sonnenaufgang. Das halbe Land schaut zu.","ok":{"image":8,"suspicion":-6},"replyFail":"Auf Band drei sieht man den Keller. Er ist harmlos. Er sieht nur nicht so aus.","fail":{"image":-4,"suspicion":4}},
+    {"label":"🎤 Sie beim Singen die zweite Stimme übernehmen lassen","chance":0.55,"reply":"Im Artikel steht: „Schief, aber ehrlich.“ Das meint euch. Oder sie.","ok":{"image":7,"suspicion":-4},"replyFail":"Sie trifft jeden Ton. Und jeden wunden Punkt.","fail":{"image":-3,"suspicion":3}},
+    {"label":"❓ Zuerst ihr eine Frage stellen","chance":0.55,"reply":"„Woran glauben Sie eigentlich?“ Sie legt den Stift weg. Ihr redet bis Mitternacht.","ok":{"image":6,"suspicion":-4},"replyFail":"Sie antwortet knapp. Dann ist wieder sie dran.","fail":{"image":-2,"suspicion":4}},
+    {"label":"🥁 Ihr das Zimmer neben den Trommeln geben","chance":0.3,"reply":"Am dritten Tag trommelt sie mit.","ok":{"image":3,"effects":{"stats":{"happiness":3}}},"replyFail":"Der Artikel beginnt mit den Worten „Vier Uhr früh“.","fail":{"image":-6,"suspicion":5}}
    ],
    "defaultIndex": 2
   },
@@ -102,7 +106,11 @@
     {"label":"🗳️ Eine offene Wahl abhalten","chance":0.55,"reply":"Du gewinnst knapp. {mitglied} gratuliert als Erste. Es ist ernst gemeint.","ok":{"devotion":10,"image":4,"suspicion":-3},"replyFail":"Du gewinnst knapp. Erstaunlich stark: die Topfpflanze auf Platz drei.","fail":{"members":-0.2,"devotion":-3,"image":2}},
     {"label":"👯 Die Leitung mit {mitglied} teilen","chance":0.6,"reply":"Sie kann alles, was du nicht kannst. Das ist unangenehm viel.","ok":{"devotion":7,"image":3},"replyFail":"Ab jetzt gibt es zwei Wahrheiten. Montags und dienstags.","fail":{"devotion":-5,"members":-0.1}},
     {"label":"🤫 Drei Tage lang gemeinsam schweigen","chance":0.55,"reply":"Am dritten Tag weiß niemand mehr, worum es ging. Nur, dass alle Hunger haben.","ok":{"devotion":8,"effects":{"stats":{"happiness":2}}},"replyFail":"Man kann auch sehr laut schweigen.","fail":{"devotion":-3,"members":-0.1}},
-    {"label":"🏺 Eine uralte Prophezeiung „finden“","chance":0.4,"reply":"Sie nennt deinen Vornamen. Was für ein Zufall.","ok":{"devotion":12,"suspicion":4},"replyFail":"Die Tinte ist noch nass.","fail":{"devotion":-9,"members":-0.2,"image":-5}}
+    {"label":"🏺 Eine uralte Prophezeiung „finden“","chance":0.4,"reply":"Sie nennt deinen Vornamen. Was für ein Zufall.","ok":{"devotion":12,"suspicion":4},"replyFail":"Die Tinte ist noch nass.","fail":{"devotion":-9,"members":-0.2,"image":-5}},
+    {"label":"✍️ Zusammen aufschreiben, worin ihr euch einig seid","reply":"Es werden elf Punkte. Uneinig seid ihr nur, wer den zwölften schreibt.","ok":{"devotion":5,"image":2}},
+    {"label":"🍲 Ein Kochduell: ihr Lager gegen deins","chance":0.55,"reply":"Beide Suppen sind versalzen. Das verbindet.","ok":{"devotion":8,"image":2},"replyFail":"Ihre Suppe ist viel besser. Das merken alle.","fail":{"members":-0.2,"devotion":-3}},
+    {"label":"🎒 Dich einen Monat lang ganz heraushalten","chance":0.5,"reply":"Es läuft auch ohne dich. Das ist eigentlich ein Kompliment.","ok":{"devotion":9,"suspicion":-2},"replyFail":"Es läuft auch ohne dich. Sehr gut sogar. Zu gut.","fail":{"members":-0.25,"devotion":-4}},
+    {"label":"💪 Es im Armdrücken entscheiden","check":{"stat":"fitness","min":52},"reply":"Ihr zittert vier Minuten lang. Dann lacht sie und lässt los.","ok":{"devotion":7,"members":-0.05},"replyFail":"Nach zwei Sekunden liegt dein Arm auf dem Tisch. Die Machtfrage auch.","fail":{"devotion":-5,"members":-0.2}}
    ],
    "defaultIndex": 0
   },
@@ -142,7 +150,11 @@
     {"label":"📞 Zuerst mit der Familie sprechen","chance":0.65,"reply":"Sie sind überrascht. Dann erleichtert. Dann bringen sie Stühle mit.","ok":{"treasury":0.6,"image":6,"suspicion":-4},"replyFail":"Es gibt Streit. Aber einen ehrlichen. Das Geld bleibt, wo es ist.","fail":{"image":2,"suspicion":-1}},
     {"label":"⏳ Ein Jahr Bedenkzeit vereinbaren","reply":"Nach einem Jahr ist es etwas weniger Geld und sehr viel mehr Vertrauen.","ok":{"treasury":0.2,"devotion":1,"image":4,"suspicion":-4}},
     {"label":"🏥 Alles an ein Krankenhaus weitergeben","reply":"Dort steht jetzt ein neues Gerät. Auf dem Schild steht: „Von uns allen.“","ok":{"devotion":3,"image":10,"suspicion":-6,"fame":2}},
-    {"label":"🗿 Davon ein Denkmal für dich errichten","chance":0.3,"reply":"Es ist riesig. Manche legen wirklich Blumen hin.","ok":{"treasury":0.2,"devotion":6,"suspicion":6},"replyFail":"Die Nase sieht aus wie ein Wasserhahn. Alle fotografieren die Nase.","fail":{"treasury":0.1,"devotion":-4,"image":-10,"suspicion":12}}
+    {"label":"🗿 Davon ein Denkmal für dich errichten","chance":0.3,"reply":"Es ist riesig. Manche legen wirklich Blumen hin.","ok":{"treasury":0.2,"devotion":6,"suspicion":6},"replyFail":"Die Nase sieht aus wie ein Wasserhahn. Alle fotografieren die Nase.","fail":{"treasury":0.1,"devotion":-4,"image":-10,"suspicion":12}},
+    {"label":"📝 Annehmen, aber nur mit Notarin und ganzer Familie","reply":"Alle sitzen am selben Tisch, alle unterschreiben. Danach gibt es Streuselkuchen.","ok":{"treasury":0.7,"image":4,"suspicion":-4}},
+    {"label":"🎓 Davon Stipendien vergeben, auch an Fremde","reply":"Die erste Studentin schreibt euch aus der Bibliothek. Sie wird Ärztin.","ok":{"treasury":0.1,"devotion":2,"image":9,"suspicion":-5}},
+    {"label":"👂 Erst fragen: Warum gerade uns?","chance":0.6,"reply":"„Weil hier jemand gefragt hat, wie es mir geht.“ Danach ist das Geld fast egal.","ok":{"treasury":0.6,"devotion":6,"image":2},"replyFail":"Die Antwort heißt Einsamkeit. Ihr nehmt kein Geld. Aber sonntags ist jetzt immer ein Stuhl frei.","fail":{"image":2,"suspicion":-2}},
+    {"label":"🛥️ Davon ein Boot für die Leitung kaufen. Also für dich.","chance":0.2,"reply":"Es heißt „Bescheidenheit“. Noch hat niemand gefragt.","ok":{"money":0.4,"suspicion":8,"devotion":-4},"replyFail":"Es heißt „Bescheidenheit“. Das Foto ist auf jeder Titelseite.","fail":{"money":0.2,"suspicion":15,"image":-10,"devotion":-7}}
    ],
    "defaultIndex": 1,
    "amount": 1.5
@@ -162,7 +174,11 @@
     {"label":"🚗 Selbst zu einem Familienbesuch fahren","chance":0.65,"reply":"Es gibt Kartoffelsalat. Am Ende lachen alle über dasselbe alte Foto.","ok":{"image":6,"suspicion":-6},"replyFail":"Es bleibt still am Tisch. Aber sie sitzen wieder zusammen.","fail":{"image":2,"suspicion":-3,"devotion":-2}},
     {"label":"🏡 Die Familie eine Woche mitleben lassen","chance":0.55,"reply":"Der Vater repariert das Dach. Er fragt, wann das nächste Treffen ist.","ok":{"image":7,"suspicion":-6,"devotion":2},"replyFail":"Am zweiten Tag zählen sie eure Regeln. Laut.","fail":{"image":-2,"suspicion":2,"devotion":-2}},
     {"label":"📚 Beim Neustart von Studium oder Arbeit helfen","reply":"Beides geht nebeneinander. Es hatte nur nie jemand gesagt.","ok":{"devotion":1,"image":4,"suspicion":-4}},
-    {"label":"🙈 Behaupten, hier sei gerade niemand","chance":0.25,"reply":"Sie gehen. Du siehst ihnen länger nach, als du wolltest.","ok":{"suspicion":4,"effects":{"stats":{"happiness":-3}}},"replyFail":"Hinter dir winkt jemand.","fail":{"image":-8,"suspicion":10}}
+    {"label":"🙈 Behaupten, hier sei gerade niemand","chance":0.25,"reply":"Sie gehen. Du siehst ihnen länger nach, als du wolltest.","ok":{"suspicion":4,"effects":{"stats":{"happiness":-3}}},"replyFail":"Hinter dir winkt jemand.","fail":{"image":-8,"suspicion":10}},
+    {"label":"✉️ Einen langen, ehrlichen Brief von Hand schreiben","chance":0.65,"reply":"Zwei Wochen später kommt eine Antwort. Sie beginnt mit „Danke“.","ok":{"image":4,"suspicion":-4},"replyFail":"Es kommt keine Antwort. Aber auch kein Anwalt.","fail":{"image":1,"suspicion":-1}},
+    {"label":"🚆 Eine Fahrkarte nach Hause schenken, hin und zurück","reply":"Eingelöst werden beide Hälften. Genau so war es gemeint.","ok":{"devotion":2,"image":4,"suspicion":-5}},
+    {"label":"🧀 Einen Elternabend für alle Familien einführen","chance":0.65,"reply":"Es gibt Käsewürfel und unbequeme Fragen. Beides tut euch gut.","ok":{"image":7,"suspicion":-6},"replyFail":"Die Eltern gründen eine Gruppe. Sie ist besser organisiert als ihr.","fail":{"image":-1,"suspicion":2}},
+    {"label":"📎 „Das hier ist nur ein sehr langes Praktikum.“","chance":0.2,"reply":"„Ach so. Und wird das bezahlt?“ Du wechselst das Thema.","ok":{"suspicion":2},"replyFail":"Sie bitten um ein Arbeitszeugnis.","fail":{"image":-5,"suspicion":7}}
    ],
    "defaultIndex": 1
   },
@@ -181,7 +197,11 @@
     {"label":"☕ Ein ruhiges Zimmer, Kaffee und jede Antwort","chance":0.65,"reply":"Am dritten Tag bringt die Prüferin selbst Kuchen mit.","ok":{"suspicion":-7,"image":1},"replyFail":"Bei „Sonstiges: Trommeln“ gibt es Rückfragen.","fail":{"money":-0.3,"suspicion":2}},
     {"label":"💶 Dein eigenes Gehalt kürzen, bevor jemand fragt","reply":"Es tut weh. Es wirkt. In dieser Reihenfolge.","ok":{"money":-0.4,"devotion":2,"image":3,"suspicion":-6}},
     {"label":"🧾 Eine Buchhalterin aus der Nachbarschaft um Hilfe bitten","chance":0.7,"reply":"Sie braucht zwei Nächte, sechs Textmarker und keine einzige Ausrede.","ok":{"suspicion":-6,"image":2},"replyFail":"Sie geht nach einer Stunde. „Ich habe nichts gesehen.“","fail":{"money":-0.3,"suspicion":4}},
-    {"label":"🧘 Erklären, dass Quittungen eine Illusion sind","chance":0.15,"reply":"Lange Stille. „Das sage ich meinem Chef auch immer.“","ok":{"devotion":2,"suspicion":-2},"replyFail":"Die Nachzahlung ist keine Illusion.","fail":{"money":-0.5,"suspicion":8}}
+    {"label":"🧘 Erklären, dass Quittungen eine Illusion sind","chance":0.15,"reply":"Lange Stille. „Das sage ich meinem Chef auch immer.“","ok":{"devotion":2,"suspicion":-2},"replyFail":"Die Nachzahlung ist keine Illusion.","fail":{"money":-0.5,"suspicion":8}},
+    {"label":"🖌️ Alle Zahlen als Wandbild malen","chance":0.5,"reply":"Einnahmen in Gelb, Ausgaben in Blau. Davor bleibt man gern lange stehen.","ok":{"devotion":3,"image":3,"suspicion":-6},"replyFail":"„Und wo ist die Steuernummer?“ Hinter dem Regenbogen.","fail":{"money":-0.3,"suspicion":4}},
+    {"label":"📚 Um Nachhilfe in Buchhaltung bitten","reply":"Zwei Stunden, vier Formulare. Endlich versteht es bei euch jemand.","ok":{"money":-0.1,"suspicion":-7}},
+    {"label":"🙌 Alle Mitglieder gleichzeitig antworten lassen","chance":0.3,"reply":"Sechzig Stimmen, eine Summe. Sie stimmt sogar.","ok":{"devotion":3,"suspicion":-3},"replyFail":"Sechzig Stimmen, sechzig Summen.","fail":{"money":-0.3,"suspicion":6}},
+    {"label":"🌿 Das Büro vorher gründlich ausräuchern","chance":0.35,"reply":"Die Prüfung dauert nur zwanzig Minuten. Wegen der Augen.","ok":{"suspicion":-2},"replyFail":"Der Rauchmelder geht los. Jetzt hat auch die Feuerwehr Fragen.","fail":{"money":-0.4,"suspicion":5}}
    ],
    "defaultIndex": 0,
    "amount": 0.3
@@ -201,7 +221,11 @@
     {"label":"🍲 Eine Küche für alle Helfer aufmachen","chance":0.7,"reply":"900 Teller am Tag. Die Feuerwehr fragt nach dem Rezept.","ok":{"devotion":4,"image":9,"treasury":-0.2,"effects":{"stats":{"happiness":3}}},"replyFail":"Der Strom fällt aus. Es gibt kalte Bohnen. Alle essen sie.","fail":{"devotion":3,"image":3,"treasury":-0.2}},
     {"label":"🛏️ Eure Räume als Notunterkunft öffnen","reply":"Vierzig Fremde schlafen zwischen euren Kissen. Am Morgen kennt ihr alle Namen.","ok":{"devotion":3,"image":11,"suspicion":-5,"treasury":-0.3}},
     {"label":"🙏 Gemeinsam gegen das Wetter beten","chance":0.3,"reply":"Um 14:06 Uhr hört es auf. Alle schauen dich an. Du schaust den Himmel an.","ok":{"devotion":9,"image":1},"replyFail":"Draußen schleppen andere die Säcke. Man sieht euch durchs Fenster.","fail":{"devotion":-3,"image":-5}},
-    {"label":"📹 Erst anfangen, wenn die Kameras da sind","chance":0.35,"reply":"Die Bilder sind stark. Du weißt, um wie viel Uhr sie entstanden sind.","ok":{"image":6,"growthNext":0.1,"devotion":-2},"replyFail":"Eine Kamera war schon da. Seit heute früh.","fail":{"image":-11,"devotion":-5,"suspicion":3}}
+    {"label":"📹 Erst anfangen, wenn die Kameras da sind","chance":0.35,"reply":"Die Bilder sind stark. Du weißt, um wie viel Uhr sie entstanden sind.","ok":{"image":6,"growthNext":0.1,"devotion":-2},"replyFail":"Eine Kamera war schon da. Seit heute früh.","fail":{"image":-11,"devotion":-5,"suspicion":3}},
+    {"label":"🧸 Auf die Kinder der Helfer aufpassen","reply":"Dreißig Kinder, zwei Gitarren, ein sehr geduldiger Hund.","ok":{"devotion":4,"image":9,"treasury":-0.1,"suspicion":-3}},
+    {"label":"🚜 Pumpen und Gerät verleihen, ohne euren Namen darauf","chance":0.65,"reply":"Niemand erfährt, von wem sie sind. Dann doch. Dann wird es sehr still am Tisch.","ok":{"devotion":5,"image":6,"suspicion":-4},"replyFail":"Die Pumpen kommen nie zurück. Irgendwo laufen sie noch. Das zählt.","fail":{"image":3,"treasury":-0.3}},
+    {"label":"🧹 Bleiben, wenn alle anderen schon weg sind","chance":0.7,"reply":"Drei Wochen später schippt sonst niemand mehr. Ihr schon.","ok":{"devotion":6,"image":9,"suspicion":-2},"replyFail":"Es ist weniger zu tun als gedacht. Ihr streicht noch schnell das Vereinsheim.","fail":{"devotion":-1,"image":4}},
+    {"label":"🦆 Ein Entenrennen für den Wiederaufbau veranstalten","chance":0.5,"reply":"2.000 Gummienten, ein Fluss, ein neues Dach für den Kindergarten.","ok":{"image":8,"treasury":0.2,"effects":{"stats":{"happiness":4}}},"replyFail":"Die Enten schwimmen bis ins Meer. Es gibt Post von der Küstenwache.","fail":{"image":-2,"treasury":-0.1}}
    ],
    "defaultIndex": 0,
    "amount": 0.2
@@ -264,7 +288,11 @@
     {"label":"🍝 Ein Abend ganz ohne Programm, nur Essen","chance":0.65,"reply":"Niemand redet über den Sinn. Alle bleiben bis Mitternacht.","ok":{"devotion":8,"effects":{"stats":{"happiness":3}}},"replyFail":"Es gibt Reis. Und Zweifel.","fail":{"devotion":-2}},
     {"label":"✂️ Die Hälfte aller Regeln streichen","chance":0.55,"reply":"Niemand kannte Regel 34. Alle feiern ihr Ende.","ok":{"devotion":9,"image":5,"suspicion":-3},"replyFail":"Es wird gestritten, welche Hälfte.","fail":{"devotion":-4,"members":-0.06}},
     {"label":"👋 Laut sagen, dass jeder jederzeit gehen darf","chance":0.65,"reply":"Zwei gehen. Der Rest atmet auf und bleibt, jetzt richtig.","ok":{"devotion":8,"image":5,"suspicion":-5},"replyFail":"Es gehen mehr als zwei. Aber alle geben dir die Hand.","fail":{"members":-0.15,"image":4,"suspicion":-4}},
-    {"label":"🤸 Einen neuen Gruß einführen","chance":0.35,"reply":"Er ist albern. Beim Üben lachen alle zum ersten Mal seit Monaten.","ok":{"devotion":7,"image":-1},"replyFail":"Er dauert elf Sekunden und endet im Kopfstand.","fail":{"devotion":-5,"members":-0.05}}
+    {"label":"🤸 Einen neuen Gruß einführen","chance":0.35,"reply":"Er ist albern. Beim Üben lachen alle zum ersten Mal seit Monaten.","ok":{"devotion":7,"image":-1},"replyFail":"Er dauert elf Sekunden und endet im Kopfstand.","fail":{"devotion":-5,"members":-0.05}},
+    {"label":"📜 Den allerersten Zettel der Gruppe vorlesen","chance":0.6,"reply":"„Donnerstags Suppe, niemand allein.“ Stille. Dann setzt jemand Wasser auf.","ok":{"devotion":10,"image":2},"replyFail":"Darauf steht nur „Milch, Eier, Brot“.","fail":{"devotion":-3}},
+    {"label":"🪑 Einen Stuhl in die Mitte stellen: Wer will, redet","chance":0.65,"reply":"Nach vierzig Minuten steht der Erste auf. Dann will niemand mehr aufhören.","ok":{"devotion":9,"suspicion":-2},"replyFail":"Der Stuhl bleibt leer. Er ist sehr überzeugend darin.","fail":{"devotion":-3,"members":-0.04}},
+    {"label":"🌍 Euch eine Aufgabe außerhalb suchen","reply":"Ab jetzt lest ihr mittwochs im Altersheim vor. Zwölf Leute warten schon um drei.","ok":{"devotion":6,"image":6,"suspicion":-2}},
+    {"label":"🚫 Zweifel ab sofort verbieten","chance":0.15,"reply":"Alle nicken. Es fühlt sich falsch an. Für alle.","ok":{"devotion":4,"suspicion":4},"replyFail":"„Das bezweifle ich“, sagt {mitglied} und nimmt die Jacke.","fail":{"devotion":-9,"members":-0.2,"suspicion":6}}
    ],
    "defaultIndex": 1,
    "amount": 0.25
@@ -284,7 +312,11 @@
     {"label":"🔨 Zusammen ein neues, genehmigtes Haus bauen","chance":0.6,"reply":"Es ist schief, bunt und hat einen Stempel. Alle ziehen ein.","ok":{"treasury":-0.6,"devotion":7,"image":3,"suspicion":-3},"replyFail":"Der Stempel ist da. Das Dach nicht.","fail":{"treasury":-0.9,"devotion":-2}},
     {"label":"🤝 Dem Amt alles zeigen und fragen, was fehlt","chance":0.7,"reply":"Zwei Rauchmelder und ein Geländer. Mehr war es nicht.","ok":{"treasury":-0.2,"image":2,"suspicion":-4},"replyFail":"Die Liste ist so lang wie das Gelände.","fail":{"treasury":-0.7,"suspicion":2}},
     {"label":"🔕 Ab 22 Uhr Ruhe und persönlich bei allen klingeln","reply":"Herr Vogt von gegenüber kommt jetzt manchmal selbst zum Trommeln. Bis 22 Uhr.","ok":{"image":4,"suspicion":-2,"devotion":-1}},
-    {"label":"🏕️ Behaupten, es sei ein sehr langes Zeltlager","chance":0.25,"reply":"„Seit vier Jahren?“ „Die Kinder wollten nicht weg.“ Es geht durch.","ok":{"suspicion":1,"effects":{"stats":{"happiness":2}}},"replyFail":"„Und die Badewanne mit Wasseranschluss?“","fail":{"treasury":-0.7,"image":-3,"suspicion":6}}
+    {"label":"🏕️ Behaupten, es sei ein sehr langes Zeltlager","chance":0.25,"reply":"„Seit vier Jahren?“ „Die Kinder wollten nicht weg.“ Es geht durch.","ok":{"suspicion":1,"effects":{"stats":{"happiness":2}}},"replyFail":"„Und die Badewanne mit Wasseranschluss?“","fail":{"treasury":-0.7,"image":-3,"suspicion":6}},
+    {"label":"🌻 Auf dem Gelände einen Garten für alle anlegen","reply":"Die Nachbarn jäten mit. Wer jätet, beschwert sich nicht.","ok":{"devotion":2,"image":7,"treasury":-0.2,"suspicion":-2}},
+    {"label":"🏠 Für die Hälfte Wohnungen in der Nähe suchen","chance":0.6,"reply":"Herr Vogt vermietet euch sein Dachgeschoss. Er ist weniger allein als vorher.","ok":{"image":5,"treasury":-0.3,"suspicion":-4},"replyFail":"Es gibt genau eine freie Wohnung. Sie ist im Kirchturm.","fail":{"devotion":-4,"treasury":-0.5}},
+    {"label":"📖 Zusammen die Bauordnung auswendig lernen","check":{"stat":"smarts","min":50},"reply":"Paragraf 34, im Chor. Der Beamte bekommt Gänsehaut.","ok":{"devotion":3,"suspicion":-4},"replyFail":"Ihr habt die vom Nachbarland gelernt.","fail":{"treasury":-0.4,"suspicion":3}},
+    {"label":"🚧 Ein Schild aufstellen: „Fertig in Kürze“","chance":0.35,"reply":"Es steht seit Monaten da. Niemand wundert sich. So sind Baustellen.","ok":{"effects":{"stats":{"happiness":2}}},"replyFail":"Jemand möchte die Baustelle sehen.","fail":{"treasury":-0.6,"suspicion":5}}
    ],
    "defaultIndex": 0,
    "amount": 0.3
@@ -304,7 +336,11 @@
     {"label":"💶 Umstrittene Spenden zurückzahlen","reply":"Manche schicken das Geld wieder zurück. Mit einem Herz drauf.","ok":{"money":-0.6,"suspicion":-12,"image":4,"fraudCase":15}},
     {"label":"🔬 Selbst eine unabhängige Prüfung bestellen","chance":0.6,"reply":"„Chaotisch, aber sauber.“ Du lässt es einrahmen.","ok":{"money":-0.3,"suspicion":-16,"image":5},"replyFail":"Die Prüfer sind sehr unabhängig. Sie finden sehr viel.","fail":{"money":-0.3,"suspicion":-6,"fraudCase":55}},
     {"label":"🎤 Eine Pressekonferenz geben","check":{"stat":"looks","min":55},"reply":"Ruhig, ehrlich, ohne Roben. Das hatte niemand erwartet.","ok":{"suspicion":-8,"image":4,"fraudCase":15},"replyFail":"„Dazu sage ich nichts.“ Elfmal.","fail":{"image":-7,"fraudCase":60}},
-    {"label":"🧳 Eine sehr spontane „Pilgerreise“ antreten","chance":0.3,"reply":"Zwei Wochen Berge. Danach haben sie andere Fälle.","ok":{"suspicion":-3,"devotion":-3,"effects":{"stats":{"happiness":2}}},"replyFail":"Am Flughafen wartet schon jemand. Mit deinem Namen auf einem Schild.","fail":{"devotion":-6,"image":-12,"fraudCase":75}}
+    {"label":"🧳 Eine sehr spontane „Pilgerreise“ antreten","chance":0.3,"reply":"Zwei Wochen Berge. Danach haben sie andere Fälle.","ok":{"suspicion":-3,"devotion":-3,"effects":{"stats":{"happiness":2}}},"replyFail":"Am Flughafen wartet schon jemand. Mit deinem Namen auf einem Schild.","fail":{"devotion":-6,"image":-12,"fraudCase":75}},
+    {"label":"📅 Jeden Monat einen offenen Kassenabend einführen","reply":"Am ersten Abend kommen vier Leute und ein Ermittler. Am zweiten bringt er Brezeln mit.","ok":{"suspicion":-13,"image":4,"fraudCase":20}},
+    {"label":"💻 Jede einzelne Buchung ins Netz stellen","chance":0.6,"reply":"Auch die 340 Packungen Tee. Die Leute finden es sympathisch.","ok":{"suspicion":-15,"image":5,"fraudCase":15},"replyFail":"Zeile 212 heißt nur „Dings“. Zeile 212 ist groß.","fail":{"suspicion":-4,"image":-4,"fraudCase":55}},
+    {"label":"🫂 Zuerst den früheren Mitgliedern zuhören","chance":0.6,"reply":"Sie wollten kein Urteil. Sie wollten eine Entschuldigung. Sie bekommen sie.","ok":{"suspicion":-12,"image":5,"fraudCase":20},"replyFail":"Dafür ist es etwas spät. Du hättest vor Jahren fragen sollen.","fail":{"suspicion":-3,"fraudCase":50}},
+    {"label":"👑 Im goldenen Umhang zur Vernehmung kommen","chance":0.15,"reply":"Alle müssen so lachen, dass die Vernehmung vertagt wird.","ok":{"suspicion":-2,"image":-2,"fame":2},"replyFail":"„Und wovon haben Sie den bezahlt?“","fail":{"suspicion":6,"image":-9,"fraudCase":70}}
    ],
    "defaultIndex": 1,
    "amount": 0.25
