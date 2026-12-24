@@ -4,6 +4,7 @@ import type { Game } from '../../../app/useGame';
 import { BACK_BOND, fateView, adoptionView, startAdoption, kidView, STAT_ICON, adultOk, nightBlocker, nightCost, startNight, startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, currentStage, parentView, yearlyStudyCost, type Person, type Role, formatMoney } from '../../../life';
 import { STAT_KEYS } from '../../../core';
 import { tr } from '../../../i18n';
+import { DuellSection } from '../duell/DuellSection';
 import { PersonFace } from '../PersonFace';
 import { List } from '../List';
 import { Sheet } from '../Sheet';
@@ -20,7 +21,7 @@ export function PeopleTab({ game }: { game: Game }) {
   const [open, setOpen] = useState<string | null>(null);
   const pd = people(state);
   const list = pd.list
-    .filter((p) => p.alive && !p.temp && personAge(state, p) >= 0 && !(p.role === 'ex' && p.bond < BACK_BOND))
+    .filter((p) => p.alive && !p.temp && !p.spieler && personAge(state, p) >= 0 && !(p.role === 'ex' && p.bond < BACK_BOND))
     .sort((a, b) => ORDER.indexOf(a.role) - ORDER.indexOf(b.role) || b.bond - a.bond);
   const lost = pd.list.filter((p) => !p.alive);
   const age = state.character.age;
@@ -28,6 +29,7 @@ export function PeopleTab({ game }: { game: Game }) {
 
   return (
     <>
+      <DuellSection game={game} />
       <CrownSection game={game} />
       {age >= 16 && (!partnerOf(state) || nights) && (
         <section className="activity-section">

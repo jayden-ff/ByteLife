@@ -70,6 +70,10 @@ export interface Person {
   schule?: import('./klasse').SchoolTie;
   /** Freunde, Ex und Bekannte: wie es ihnen ergeht und was zwischen euch offen ist (schicksal.ts). */
   fate?: import('./schicksal').FateData;
+  /** Duell zu zweit (duell.ts): Diese Person ist der andere Mensch am Handy. Nur duell.ts ändert sie, kein Zufall. */
+  spieler?: true;
+  /** Duell zu zweit: gemeinsames Kind (oder dessen Kind), in beiden Leben unter demselben Schlüssel. */
+  duell?: string;
 }
 
 export interface PeopleData {
@@ -123,6 +127,7 @@ export function remember(state: GameState, p: Person, d: { gut?: number; boese?:
 
 /** Der Kontakt reißt ab, durch Streit ("bruch") oder einfach so ("verloren"). Nur für vorläufige Personen ist es das Ende. */
 export function loseTouch(state: GameState, p: Person, weg: 'verloren' | 'bruch') {
+  if (p.spieler) return;
   const pd = people(state);
   const l = life(state);
   const known = pd.list.includes(p) && !p.temp && p.alive && !FAMILY.includes(p.role);
@@ -283,7 +288,7 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
   }
 
   for (const p of pd.list) {
-    if (!p.alive) continue;
+    if (!p.alive || p.spieler) continue;
     const pAge = age + p.ageOffset;
     if (pAge < 0) continue;
     if (pAge === 0 && p.role === 'geschwister') log(state, tr`Du hast ein Geschwisterchen bekommen: ${p.firstName}.`, age);
@@ -293,7 +298,7 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
   }
 
   const partner = partnerOf(state);
-  if (partner && partner.bond < 15 && rng.chance(0.4)) {
+  if (partner && !partner.spieler && partner.bond < 15 && rng.chance(0.4)) {
     breakUp(state, partner, tr`${partner.firstName} hat sich von dir getrennt.`);
   }
 
@@ -432,7 +437,7 @@ export function breakUp(state: GameState, p: Person, text: string) {
   addStat(state, 'happiness', wasMarried ? -15 : -8);
   setFlag(state, 'verheiratet', false);
   setFlag(state, 'inBeziehung', false);
-  if (wasMarried) {
+  if (wasMarried && !p.spieler) {
     // Zugewinnausgleich und Anwalt: grob ein Drittel des Guthabens.
     // Ein eigener Anwalt unter Vertrag (advisors.ts) verhandelt besser und kostet nichts extra.
     const lawyer = advisorTier(state, 'anwalt');
@@ -443,7 +448,10 @@ export function breakUp(state: GameState, p: Person, text: string) {
     log(state, lawyer > 0 ? tr`${text} Dein Anwalt verhandelt hart. Die Scheidung kostet dich ${formatMoney(loss, state)}.` : tr`${text} Die Scheidung kostet dich ${formatMoney(loss + fee, state)}.`);
   } else {
     log(state, text);
+    if (wasMarried) setFlag(state, 'geschieden', true);
   }
+  // Im Duell teilen sich beide Spieler Vermögen und Kinder in duell.ts.
+  if (p.spieler) return;
   // Minderjährige gemeinsame Kinder: Im nächsten Jahr geht es ums Sorgerecht (familie.ts, events-familie.json).
   const kids = living(state, 'kind').filter((k) => k.otherParentId === p.id && personAge(state, k) >= 0 && personAge(state, k) < 17);
   if (kids.length) (state.scheduled ??= []).push({ eventId: 'sorge_start', atAge: state.character.age + 1, subjectId: p.id });
@@ -509,7 +517,7 @@ export function makeSubjectResolver(content: LifeContent) {
     const wantPartner = roles.includes('partner');
     const list = living(state).filter((p) => {
       const pAge = age + p.ageOffset;
-      if (pAge < 0) return false;
+      if (pAge < 0 || p.spieler) return false;
       const roleOk = roles.length === 0 || roles.includes(p.role) || (wantPartner && p.role === 'ehepartner');
       return roleOk && (spec.minBond === undefined || p.bond >= spec.minBond) && (spec.maxBond === undefined || p.bond <= spec.maxBond) &&
         (spec.minAge === undefined || pAge >= spec.minAge) && (spec.maxAge === undefined || pAge <= spec.maxAge) && (spec.kid === undefined || kidMatcher(state, p, spec.kid));
@@ -902,7 +910,7 @@ registerHouseholdCost((state, age) => {
   if (!l?.people) return 0;
   const kids = l.people.list.filter((p) => p.role === 'kind' && p.alive && age + p.ageOffset >= 0 && age + p.ageOffset < 18);
   // Leben die Kinder beim anderen Elternteil, ist es Unterhalt; abwechselnd teilt man sich die Kosten.
-  return kids.reduce((sum, k) => sum + world.localPrice(state, k.custody === 'ex' ? 3800 : k.custody === 'beide' ? 3000 : 4200), 0);
+  return kids.reduce((sum, k) => sum + world.localPrice(state, k.duell ? 2600 : k.custody === 'ex' ? 3800 : k.custody === 'beide' ? 3000 : 4200), 0);
 }, 'kinder');
 
 registerContactBonus((state, sector) => {

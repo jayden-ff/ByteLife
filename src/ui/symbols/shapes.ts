@@ -269,6 +269,7 @@ export const SHAPES = {
   menu: '<path class="s" d="M4 7.5h16M4 16.5h16"/>',
   next: '<path class="s" d="M9 5l7 7-7 7"/>',
   back: '<path class="s" d="M15 5l-7 7 7 7"/>',
+  doll: '<path class="b" d="M8.500 11h7l2 9.500a2 2 0 0 1-2 1.500h-7a2 2 0 0 1-2-1.500z"/><circle class="a" cx="12" cy="7" r="5.500"/><path class="u" d="M9 6l2 2M11 6l-2 2M13 6l2 2M15 6l-2 2"/><path class="s" d="M16 14l5-4"/>',
   rings: '<circle class="a" cx="12" cy="12" r="11"/><circle class="b" cx="12" cy="12" r="8"/><circle class="a" cx="12" cy="12" r="5"/><circle class="b" cx="12" cy="12" r="2.2"/>',
 } as const;
 

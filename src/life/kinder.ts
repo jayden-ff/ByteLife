@@ -37,6 +37,9 @@ export interface KidData {
   wants?: number;
   /** Schon erzählte Sätze (Zug und Altersstufe). */
   told?: string[];
+  /** Gemeinsames Kind im Duell: letztes erlebtes Lebensjahr und die Sätze dazu, für den anderen Elternteil. */
+  bis?: number;
+  zeilen?: { a: number; text: string }[];
 }
 
 const traitOf = (id: string) => KID_TRAITS.find((t) => t.id === id);
@@ -159,25 +162,40 @@ function yearPath(state: GameState, rng: Rng, p: Person, k: KidData, age: number
   }
 }
 
+/** Ein Jahr im Leben eines Kindes oder Enkels. */
+function kidYear(state: GameState, content: LifeContent, rng: Rng, p: Person, k: KidData, age: number) {
+  const a = age + p.ageOffset;
+  if (a >= 18) {
+    yearPath(state, rng, p, k, age);
+    yearLove(state, content, rng, p, k, age);
+    return;
+  }
+  for (const key of ['smarts', 'fitness', 'looks'] as const) k.stats[key] = clampStat(k.stats[key] + rng.int(-1, 2));
+  k.stats.happiness = clampStat(k.stats.happiness + rng.int(-3, 3) + (p.bond >= 70 ? 1 : p.bond < 35 ? -3 : 0));
+  // Ab und zu ein Satz, der zum Charakter passt.
+  const stage = a < 1 ? -1 : a < 6 ? 0 : a < 13 ? 1 : 2;
+  const open = stage < 0 ? [] : kidTraits(state, p).filter((t) => !k.told?.includes(`${t.id}${stage}`));
+  if (open.length && rng.chance(p.role === 'kind' ? 0.3 : 0.12)) {
+    const t = rng.pick(open);
+    (k.told ??= []).push(`${t.id}${stage}`);
+    log(state, `${t.emoji} ${say(state, p, t.lines[stage])}`, age);
+  }
+}
+
 registerYearHook((state, content, rng, age) => {
   for (const p of people(state).list.filter((x) => isKid(x) && x.alive && !x.temp && age + x.ageOffset >= 0)) {
     const a = age + p.ageOffset;
     const k = ensureKid(state, p);
-    if (a < 18) {
-      for (const key of ['smarts', 'fitness', 'looks'] as const) k.stats[key] = clampStat(k.stats[key] + rng.int(-1, 2));
-      k.stats.happiness = clampStat(k.stats.happiness + rng.int(-3, 3) + (p.bond >= 70 ? 1 : p.bond < 35 ? -3 : 0));
-      // Ab und zu ein Satz, der zum Charakter passt.
-      const stage = a < 1 ? -1 : a < 6 ? 0 : a < 13 ? 1 : 2;
-      const open = stage < 0 ? [] : kidTraits(state, p).filter((t) => !k.told?.includes(`${t.id}${stage}`));
-      if (open.length && rng.chance(p.role === 'kind' ? 0.3 : 0.12)) {
-        const t = rng.pick(open);
-        (k.told ??= []).push(`${t.id}${stage}`);
-        log(state, `${t.emoji} ${say(state, p, t.lines[stage])}`, age);
-      }
+    // Gemeinsames Kind im Duell: Wer zuerst dran ist, erlebt das Jahr, der andere Elternteil bekommt dieselben Sätze.
+    if (p.duell && (k.bis ?? -1) >= a) {
+      for (const z of k.zeilen ?? []) if (z.a === a) log(state, z.text, age);
       continue;
     }
-    yearPath(state, rng, p, k, age);
-    yearLove(state, content, rng, p, k, age);
+    const from = state.character.log.length;
+    kidYear(state, content, rng, p, k, age);
+    if (!p.duell) continue;
+    k.bis = a;
+    k.zeilen = [...(k.zeilen ?? []), ...state.character.log.slice(from).map((e) => ({ a, text: e.text }))].slice(-12);
   }
 });
 

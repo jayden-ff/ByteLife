@@ -405,7 +405,8 @@ export function applyMove(state: GameState, _content: LifeContent, cityId: strin
   }
   // Menschen
   const p = partnerOf(state);
-  if (p && opts.partnerStays) {
+  if (p?.spieler) lines.push(tr`💌 ${p.firstName} lebt das eigene Leben weiter. Ab jetzt ist es eine Fernbeziehung.`);
+  else if (p && opts.partnerStays) {
     if (p.role === 'ehepartner') {
       p.bond = Math.max(0, p.bond - 30);
       lines.push(tr`💔 ${p.firstName} bleibt zurück. Eure Ehe wird zur Fernbeziehung.`);

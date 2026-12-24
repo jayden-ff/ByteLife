@@ -149,6 +149,56 @@
 .end .history { text-align: left; margin-top: 22px; }
 @media (min-width: 900px) { .app > .creator, .app > .end { grid-column: 1 / -1; } }
 
+/* --- Duell zu zweit (components/duell) --- */
+.decide-before { padding: 0 0 12px; margin-bottom: 4px; font-size: 16px; color: var(--muted); text-wrap: pretty; animation: rise 300ms var(--out) both; }
+.duell-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.duell-paar button { display: grid; justify-items: center; gap: 8px; min-width: 0; }
+.duell-paar .face { width: min(38vw, 170px); height: auto; border-radius: 50%; background: var(--plate); overflow: hidden; animation: pop-in 420ms var(--out) both; }
+.duell-paar button + button .face { animation-delay: 90ms; }
+.duell-paar strong { font: 800 clamp(21px, 6vw, 30px)/1.1 var(--display); font-stretch: 92%; text-decoration: underline; text-decoration-color: var(--strong); text-decoration-thickness: 5px; text-underline-offset: 5px; overflow-wrap: anywhere; }
+.creator-text.duell-satz { font-size: clamp(20px, 5.9vw, 31px); }
+.duell-kopf { font: 800 clamp(33px, 10vw, 54px)/1.04 var(--display); font-stretch: 92%; text-wrap: balance; }
+/* Wer dran ist, steht groß vorn, der andere verschwindet dahinter. */
+.duell-wer { position: relative; display: flex; align-items: flex-end; height: min(48vw, 216px); margin-bottom: 8px; }
+.duell-wer .face { width: auto; height: 100%; border-radius: 50%; background: var(--plate); overflow: hidden; animation: duell-vor 520ms var(--out) both; }
+.duell-wer .duell-weg { position: absolute; right: 0; top: 0; height: 52%; opacity: 0.45; animation: duell-weg 520ms var(--out) both; }
+@keyframes duell-vor { from { transform: translateX(46vw) scale(0.5); opacity: 0.4; } }
+@keyframes duell-weg { from { transform: translateX(-46vw) scale(1.8); opacity: 1; } }
+.duell-neues { display: grid; gap: 2px; margin: 4px calc(-1 * var(--side)) 0; text-align: left; }
+.duell-neues li { padding: 13px var(--side); background: var(--row); font-size: 17.5px; line-height: 1.36; text-wrap: pretty; animation: rise 380ms var(--out) both; }
+.duell-neues li:nth-child(2) { animation-delay: 70ms; }
+.duell-neues li:nth-child(3) { animation-delay: 140ms; }
+.duell-neues li:nth-child(n + 4) { animation-delay: 210ms; }
+.duell-stand { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.duell-stand .face { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--row-2); overflow: hidden; }
+.duell-punkte { flex: none; display: flex; gap: 4px; font: 800 26px/1 var(--display); font-stretch: 88%; font-variant-numeric: tabular-nums; }
+.duell-einblick { margin-bottom: 8px; line-height: 1.5; }
+.duell-wert { white-space: nowrap; margin-right: 10px; }
+.dial-core.is-pass { background: var(--strong); color: var(--ink); }
+.dial-core.is-pass .sym .t { stroke: var(--ground); }
+.dial-core.is-pass .sym { width: 34px; height: 34px; }
+.dial-core.is-pass span { max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duell-scheiben { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px auto 16px; }
+.duell-scheiben figure { margin: 0; min-width: 0; display: grid; justify-items: center; gap: 8px; opacity: 0.72; }
+.duell-scheiben figure.is-sieger { opacity: 1; }
+
+.duell-scheiben figcaption { display: grid; justify-items: center; gap: 2px; font-weight: 700; }
+.duell-scheiben figcaption strong { font: 800 40px/1 var(--display); font-variant-numeric: tabular-nums; }
+/* Sechs Teile: Die Füllung wächst von beiden Seiten zur Mitte. */
+.duell-teile { display: grid; gap: 2px; margin: 0 calc(-1 * var(--side)) 8px; }
+.duell-teile li { position: relative; display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; min-height: 50px; padding: 0 var(--side); background: var(--row); }
+.duell-teile li::before, .duell-teile li::after { content: ''; position: absolute; top: 0; bottom: 0; background: color-mix(in oklab, var(--strong) 46%, var(--ground)); }
+.duell-teile li::before { left: 0; width: calc(var(--a) * 50%); }
+.duell-teile li::after { right: 0; width: calc(var(--b) * 50%); }
+.duell-teile li > * { position: relative; z-index: 1; }
+.duell-teile b { font: 800 19px/1 var(--display); font-variant-numeric: tabular-nums; text-align: left; opacity: 0.75; }
+.duell-teile b:last-child { text-align: right; }
+.duell-teile b.is-vorn { font-size: 25px; opacity: 1; }
+.duell-chronik { text-align: left; }
+@media (min-width: 900px) { .duell-teile { margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .duell-wer .face, .duell-neues li { animation: none; } }
+
+
 /* Leben des Tages: Füllstand der Zeile = Punkte von 1000, darunter die fünf Teile als Pegel. */
 .day-figure { display: flex; align-items: center; gap: 16px; font: 800 21px/1.25 var(--display); font-stretch: 94%; }
 .day-figure .face { flex: none; width: 76px; height: 76px; border-radius: 50%; background: var(--row-2); overflow: hidden; }
