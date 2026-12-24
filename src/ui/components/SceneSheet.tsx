@@ -47,7 +47,7 @@ export function SceneSheet({ view, state, onAnswer, onClose }: Props) {
               <p>{last.roll && <strong className={last.roll.ok ? 'up' : 'down'}>{last.roll.ok ? tr`Geklappt.` : tr`Danebengegangen.`} </strong>}{last.reply}</p>
             </div>
           )}
-          {!last && <p className="muted small">{view.chanceLabel}{view.speaker && view.kind !== 'beirat' ? `, ${view.speaker}` : ''}</p>}
+          {!last && <p className="muted small">{view.chanceLabel}{view.speaker && !['beirat', 'auftrag', 'coup'].includes(view.kind) ? `, ${view.speaker}` : ''}</p>}
           <h2 id="scene-title" key={view.step} className="decide-text is-long">{done ? view.result!.text : view.text}</h2>
         </div>
       </div>
