@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { pendingChoices, type StatKey } from '../core';
 import { useGame, type Game } from '../app/useGame';
-import { classRoleForChoice, answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, businessPrompt, choiceOdds, famePrompt, jahr, life, marketPrompt, politicsPrompt, projectPrompt, sceneView, traitForChoice } from '../life';
+import { classRoleForChoice, answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, blockedChoices, businessPrompt, chaosOf, chaosScene, chaosSeen, choiceOdds, famePrompt, isSecondEvent, jahr, life, marketPrompt, politicsPrompt, previewChoice, projectPrompt, sceneView, traitForChoice } from '../life';
 import { dailyNr } from '../meta';
 import { createTranslator, getLocale, tr } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
@@ -11,6 +11,7 @@ import { keep } from './kept';
 import { topicOf, usePlaces, type PlaceId } from './places';
 import { AfterSchoolSheet } from './components/AfterSchoolSheet';
 import { AreaPage } from './components/AreaPage';
+import { ChaosReveal } from './components/ChaosReveal';
 import { CharacterCreator } from './components/CharacterCreator';
 import { DailySheet } from './components/daily/DailySheet';
 import { DecisionSheet } from './components/DecisionSheet';
@@ -46,7 +47,7 @@ export function App() {
     <TranslateContext.Provider value={t}>
       <div className="app">
         {game.creating ? (
-          <CharacterCreator onCreate={game.create} onDaily={() => game.openDaily(dailyNr())} unseen={game.unseen} {...shared} />
+          <CharacterCreator onCreate={game.create} onDaily={() => game.openDaily(dailyNr())} livedRules={game.collection.albums.chaos} unseen={game.unseen} {...shared} />
         ) : game.state.character.alive ? (
           <LifeView key={game.state.seed} game={game} line={tone.ground} {...shared} />
         ) : (
@@ -105,9 +106,10 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
 
   const open = pendingChoices(state, game.catalog);
   const afterSchool = life(state).decision === 'nachDerSchule';
-  const scene = open ? null : sceneView(state, content);
+  const scene = open ? null : chaosScene(state, content, sceneView(state, content));
   const prompt = !open && !afterSchool && !scene ? nextPrompt(game) : null;
-  const blocked = !!open || afterSchool || !!scene || !!prompt;
+  const reveal = !!chaosOf(state)?.neu;
+  const blocked = reveal || !!open || afterSchool || !!scene || !!prompt;
 
   // Auf breiten Bildschirmen steht rechts immer ein Bereich.
   const shown = place ?? (wide ? 'du' : null);
@@ -158,7 +160,10 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
   }, [scrub, character.log]);
 
   // Chancen je Antwort aus den Gewichten der Ausgänge (nur wo wirklich Zufall drin ist).
+  const lies = open ? blockedChoices(state, game.catalog) : [];
   const eventChoices = open?.choices.map((c) => {
+    if (lies.includes(c.index)) return { ...c, blocked: tr`wäre gelogen` };
+    if (chaosOf(state)?.id === 'orakel') return { ...c, preview: previewChoice(state, game.catalog, c.index) };
     const def = game.catalog.byId.get(open.event.id)?.choices?.[c.index];
     const odds = choiceOdds(open.event.choices?.[c.index]?.outcomes ?? []);
     const trait = traitForChoice(state, def?.conditions) ?? classRoleForChoice(def?.conditions);
@@ -197,10 +202,10 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
           />
           <Echo text={blocked ? null : game.notice} onDone={game.clearNotice} />
 
-          {open && <DecisionSheet title={open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />}
-          {scene && <SceneSheet view={scene} state={state} onAnswer={game.answerScene} onClose={game.closeScene} />}
-          {!open && afterSchool && <AfterSchoolSheet game={game} />}
-          {prompt && (
+          {open && !reveal && <DecisionSheet title={isSecondEvent(state) ? tr`Und gleich noch eins: ${open.event.title}` : open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />}
+          {scene && !reveal && <SceneSheet view={scene} state={state} onAnswer={game.answerScene} onClose={game.closeScene} />}
+          {!open && afterSchool && !reveal && <AfterSchoolSheet game={game} />}
+          {prompt && !reveal && (
             <DecisionSheet
               title={prompt.title}
               text={prompt.text}
@@ -210,6 +215,7 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
               onChoose={prompt.answer}
             />
           )}
+          {reveal && <ChaosReveal state={state} onDone={() => game.apply(chaosSeen)} />}
         </div>
       </div>
       {wide && <div className="side" inert={blocked}>{page}</div>}

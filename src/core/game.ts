@@ -93,6 +93,19 @@ function takeScheduled(state: GameState, catalog: EventCatalog, rng: Rng): GameE
   return event;
 }
 
+/** Merkt ein Ereignis als erlebt und stellt seine Frage, falls es eine hat. Verändert state direkt. */
+export function openEvent(state: GameState, catalog: EventCatalog, event: GameEvent): void {
+  if (!state.seenEvents.includes(event.id)) state.seenEvents.push(event.id);
+  state.eventAges = { ...state.eventAges, [event.id]: state.character.age };
+  state.eventCounts = { ...state.eventCounts, [event.id]: (state.eventCounts?.[event.id] ?? 0) + 1 };
+  if (!event.choices) return;
+  state.pendingEvent = {
+    eventId: event.id,
+    choiceIndexes: pickChoices(event, state, conditionContext(catalog, state)),
+    ...(state.subjectId ? { subjectId: state.subjectId } : {}),
+  };
+}
+
 /**
  * Ein Jahr vergeht: Figur altert, Werte verändern sich natürlich, Tod wird geprüft,
  * dann wird höchstens ein Ereignis gezogen. Hat es Auswahlmöglichkeiten, wartet der
@@ -111,7 +124,10 @@ export function ageUp(state: GameState, catalog: EventCatalog): TurnResult {
 
   if (ch.stats.health <= 0) kill(ch, tr`gesundheitliche Gründe`);
   else if (ch.age >= MAX_AGE) kill(ch, tr`Altersschwäche`);
-  else if (rng.chance(deathChance(ch.age, ch.stats.health))) kill(ch, tr`natürliche Ursachen`);
+  else {
+    const chance = deathChance(ch.age, ch.stats.health);
+    if (rng.chance(catalog.mortality?.(next, chance) ?? chance)) kill(ch, tr`natürliche Ursachen`);
+  }
 
   let event: GameEvent | null = null;
   let outcome: Outcome | null = null;
@@ -119,16 +135,8 @@ export function ageUp(state: GameState, catalog: EventCatalog): TurnResult {
   if (ch.alive) {
     event = takeScheduled(next, catalog, rng) ?? drawEvent(catalog, ch, next.seenEvents, rng, next);
     if (event) {
-      if (!next.seenEvents.includes(event.id)) next.seenEvents.push(event.id);
-      next.eventAges = { ...next.eventAges, [event.id]: ch.age };
-      next.eventCounts = { ...next.eventCounts, [event.id]: (next.eventCounts?.[event.id] ?? 0) + 1 };
-      if (event.choices) {
-        next.pendingEvent = {
-          eventId: event.id,
-          choiceIndexes: pickChoices(event, next, conditionContext(catalog, next)),
-          ...(next.subjectId ? { subjectId: next.subjectId } : {}),
-        };
-      } else {
+      openEvent(next, catalog, event);
+      if (!event.choices) {
         outcome = pickOutcome(event.outcomes ?? [], rng);
         applyEffects(next, outcome?.effects, rng, catalog.effectHandlers);
         logOutcome(next, catalog, event, outcome);
