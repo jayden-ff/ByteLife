@@ -138,7 +138,7 @@ const PROMPTS: PromptDef[] = [
           tr`Alle Kurven zeigen nach unten. Im Fernsehen lockert jemand live seine Krawatte.`,
           tr`Die Börsen-App begrüßt dich heute mit „Bitte setzen“.`,
           tr`In der Kaffeeküche ist es ganz still. Alle schauen auf ihr Handy, und alle Handys sind rot.`,
-        ])} ${tr`Dein Depot ist ${formatMoney(value, s)} wert${invested > 0 ? `, ${diff >= 0 ? 'noch ' + diff + tr` % im Plus` : Math.abs(diff) + tr` % unter dem, was du eingezahlt hast`}` : ''}. Was tust du?`}`,
+        ])} ${tr`Dein Depot ist ${formatMoney(value, s)} wert${invested > 0 ? `, ${diff >= 0 ? tr`noch ${diff} % im Plus` : Math.abs(diff) + tr` % unter dem, was du eingezahlt hast`}` : ''}. Was tust du?`}`,
         options: [
           { label: tr`😱 Alles verkaufen`, hint: tr`Sichert den Rest. Verluste sind dann endgültig.` },
           { label: tr`🧘 Durchhalten`, hint: tr`Nach einem Crash folgt zu 70 % eine Erholung, oft in 2 bis 5 Jahren.` },

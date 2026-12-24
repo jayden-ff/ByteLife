@@ -6,6 +6,7 @@ Leitidee **Jahresringe**: Ein Leben wächst als Scheibe, jedes Jahr ein Ring. Fa
 
 - **Füllstand = Wert.** Pegel, Chance und Bindung füllen ihre Fläche. Keine zusätzlichen Balken daneben.
 - **Flächen laufen über die volle Breite** (`.job-list`, Hügel) oder wachsen aus einem Rand (Hauptknopf rechts, Aktionen links). Keine schwebenden Karten, keine Schatten, keine Verläufe.
+- **Schmale Handys:** Alles muss auch bei 320 px passen (`@media (max-width: 374px)` am Ende von `life.css` und `parts.css`).
 - **Hauptaktion im Daumenbereich**, Tippflächen mindestens 44 px, Eingaben mindestens 16 px Schrift.
 - **Farben nur über Variablen**: `--ground`, `--strong`, `--ink`, daraus `--page`, `--row`, `--row-2`, `--muted`, dazu `--good`, `--mid`, `--low`, `--alarm`. Damit stimmen Dunkelmodus und alle Phasen von selbst.
 - **Ruhe**: Die Hauptansicht zeigt nur Pegel, Lebenslauf, höchstens drei Hinweise und die Scheibe. Neues bekommt keinen eigenen Reiter, sondern einen Platz in einem der sechs Bereiche und bei Bedarf einen Hinweis.
@@ -36,6 +37,10 @@ In Daten und Texten weiter Emojis schreiben. Die JSX-Laufzeit (`jsx/`) ersetzt s
 ## Aufbau
 
 `App.tsx` Hülle und offene Fragen, `components/life` Hauptansicht (Kopf, Lebenslauf, Scheibe, Lebensende), `components/tabs` und Geschwister die Themen, `styles/` getrennt nach Grundlagen, Hauptansicht, Entscheidungen, Bereichen und Einzelteilen.
+
+Die Startdatei lädt erst die Sprache und dann das Spiel. Deshalb darf sie nichts aus `src/content`, `life`, `meta` oder `world` direkt einbinden, sonst bleiben im Englischen Texte deutsch. `leanEntry` in `vite.config.ts` bricht den Build ab, wenn das passiert.
+
+Teures (Simulationen, Chancen) nie beim Öffnen einer Ansicht für alle Zeilen rechnen, sondern erst, wenn es gezeigt wird (Vorbild `LateChance` in `BusinessTab.tsx`).
 
 ## Lebensende
 

@@ -8,6 +8,7 @@ import {
   militaryActions,
   militaryEntries,
   militaryView,
+  monate,
   shortService,
   startShortService,
   type MilitaryView,
@@ -176,7 +177,7 @@ function Join({ game }: { game: Game }) {
           <div className="job">
             <span className="job-emoji" aria-hidden="true">🪖</span>
             <span className="job-info">
-              <span className="job-title">{tr`${short.months} Monate reinschnuppern`}</span>
+              <span className="job-title">{tr`${monate(short.months)} reinschnuppern`}</span>
               <span className="muted small">{short.reason ?? tr`Grundausbildung, Sold, Führerschein-Chance. Danach kannst du verlängern oder gehen.`}</span>
             </span>
             <button type="button" className="btn btn-secondary btn-small" disabled={!!short.reason} onClick={() => game.run(startShortService)}>{tr`Los`}</button>

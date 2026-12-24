@@ -68,7 +68,7 @@
 .market-card { padding: 14px var(--side); background: var(--row); display: grid; gap: 8px; }
 .outlook { display: flex; flex-wrap: wrap; gap: 6px; }
 .outlook-item { padding: 6px 12px; border-radius: 18px; background: var(--page); font-size: 15px; }
-.invest-chance { flex: none; font: 800 17px/1 var(--display); font-stretch: 88%; }
+.invest-chance { flex: none; min-width: 3em; text-align: right; font: 800 17px/1 var(--display); font-stretch: 88%; }
 .invest-body { display: grid; gap: 9px; padding-top: 4px; animation: rise 220ms var(--out) both; }
 .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 14px; margin: 8px 0; }
 .kpi-grid dt { font-size: 14px; color: var(--muted); }
@@ -399,3 +399,15 @@
 
 .licenses { margin-top: 14px; max-height: 50vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.45; user-select: text; }
 a.btn { display: inline-flex; align-items: center; justify-content: center; color: inherit; text-decoration: none; }
+
+@media (max-width: 374px) {
+  .job-info .scene-badge { white-space: normal; }
+  .day-parts li { font-size: 10.5px; }
+  .kpi-grid { gap: 12px 8px; }
+  .kpi-grid dd { font-size: 15px; font-stretch: 64%; }
+  .bustle { gap: 6px; font-size: 14px; }
+  .bustle-text { white-space: nowrap; }
+  .bustle-risk { font-size: 12.5px; }
+  .cash-list li { gap: 8px; }
+  .flow-label { overflow-wrap: anywhere; hyphens: auto; }
+}

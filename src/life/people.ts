@@ -6,7 +6,7 @@ import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
 import { heirTax } from './inheritance';
-import { getLocale, tr } from '../i18n';
+import { getLocale, oneDot, tr } from '../i18n';
 import { genderTitle } from './gender';
 import { WORLD } from '../world';
 
@@ -132,6 +132,8 @@ interface NewPerson {
   sector?: string;
   occupation?: string;
   temp?: boolean;
+  /** Ab 18 einen zufälligen Beruf geben, der zum Alter passt. */
+  work?: boolean;
 }
 
 /**
@@ -165,6 +167,7 @@ export function addPerson(state: GameState, content: LifeContent, rng: Rng, opts
   const local = localNames(state);
   const pool = freeFirstNames(state, gender === 'f' ? local?.female ?? content.names.firstNames.female : local?.male ?? content.names.firstNames.male);
   const age = opts.age ?? (opts.ageRange ? rng.int(opts.ageRange[0], opts.ageRange[1]) : state.character.age);
+  if (opts.work && !opts.occupation && age >= 18) opts = { ...opts, ...randomOccupation(content, rng, age) };
   const p: Person = {
     id: `p${pd.nextId++}`,
     firstName: rng.pick(pool),
@@ -184,9 +187,16 @@ export function addPerson(state: GameState, content: LifeContent, rng: Rng, opts
   return p;
 }
 
-function randomOccupation(content: LifeContent, rng: Rng): { sector: string; occupation: string } {
+/** Zufälliger Beruf. Wer jung ist, steht noch auf den unteren Stufen (keine Kinoleitung mit 18). */
+function randomOccupation(content: LifeContent, rng: Rng, age: number): { sector: string; occupation: string } {
   const job = rng.pick(content.jobs.filter((j) => !j.talent));
-  return { sector: job.sector, occupation: job.levels[Math.min(job.levels.length - 1, rng.int(0, 2))].title };
+  const top = age < 22 ? 0 : age < 27 ? 1 : 2;
+  return { sector: job.sector, occupation: job.levels[Math.min(job.levels.length - 1, rng.int(0, top))].title };
+}
+
+/** Alter neuer Flirts und Dates: unter 18 nur Gleichaltrige unter 18, ab 18 nur Erwachsene. */
+export function datingAges(age: number, spread: number): [number, number] {
+  return age < 18 ? [Math.min(16, age), 17] : [Math.max(18, age - spread), age + spread];
 }
 
 /** Eltern und Geschwister bei Geburt. */
@@ -197,9 +207,9 @@ export function initFamily(state: GameState, content: LifeContent, rng: Rng, gen
   if (wealth) pd.wealth = wealth;
   const last = state.character.lastName;
   const motherAge = rng.int(21, 40);
-  addPerson(state, content, rng, { role: 'mutter', gender: 'f', age: motherAge, origin: 'familie', lastName: last, bond: rng.int(70, 95), ...randomOccupation(content, rng) });
+  addPerson(state, content, rng, { role: 'mutter', gender: 'f', age: motherAge, origin: 'familie', lastName: last, bond: rng.int(70, 95), work: true });
   if (rng.chance(0.9)) {
-    addPerson(state, content, rng, { role: 'vater', gender: 'm', age: motherAge + rng.int(-3, 6), origin: 'familie', lastName: last, bond: rng.int(60, 95), ...randomOccupation(content, rng) });
+    addPerson(state, content, rng, { role: 'vater', gender: 'm', age: motherAge + rng.int(-3, 6), origin: 'familie', lastName: last, bond: rng.int(60, 95), work: true });
   }
   const siblings = rng.weightedIndex([30, 40, 20, 10]);
   for (let i = 0; i < siblings; i++) {
@@ -285,7 +295,7 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
       log(state, role === 'chef' ? tr`Neue Führungskraft im Job: ${p.firstName} ${p.lastName}.` : tr`Neu im Team: ${p.firstName}.`, age);
     } else if (age >= 12 && state.character.flags.some((f) => f.startsWith('hobby_')) && rng.chance(0.2)) {
       const hobby = rng.pick(state.character.flags.filter((f) => f.startsWith('hobby_')));
-      const f = addPerson(state, content, rng, { role: 'freund', ageRange: [Math.max(10, age - 8), age + 8], origin: `hobby:${hobby.slice(6)}`, bond: rng.int(40, 65), ...(age >= 18 ? randomOccupation(content, rng) : {}) });
+      const f = addPerson(state, content, rng, { role: 'freund', ageRange: [Math.max(10, age - 8), age + 8], origin: `hobby:${hobby.slice(6)}`, bond: rng.int(40, 65), work: true });
       log(state, tr`Beim Hobby lernst du ${f.firstName} kennen.`, age);
     }
   }
@@ -315,7 +325,7 @@ function yearOffers(state: GameState, content: LifeContent, rng: Rng, age: numbe
   const say = (offer: JobOfferData | null, text: (o: JobOfferData) => string) => {
     if (!offer) return false;
     const plus = job ? tr` Das wären ${Math.round((offer.salary / job.salary - 1) * 100)} % mehr.` : '';
-    log(state, tr`${text(offer)}${plus} Das Angebot liegt im Reiter Karriere.`, age);
+    log(state, tr`${text(offer)}${plus} Das Angebot liegt unter Arbeit bei „Job“.`, age);
     return true;
   };
   const where = (o: JobOfferData) => (o.employer ? tr`${o.title} bei ${o.employer} für ${formatMoney(o.salary, state)}` : tr`${o.title} für ${formatMoney(o.salary, state)}`);
@@ -348,7 +358,11 @@ export function personDies(state: GameState, p: Person, age: number, cause: stri
   const hit = Math.round(p.bond / 6) + (['mutter', 'vater', 'ehepartner', 'kind'].includes(p.role) ? 8 : 0);
   addStat(state, 'happiness', -hit);
   log(state, tr`${p.firstName} (${ROLE_LABEL[p.role]}) ist gestorben (${cause}).`, age);
-  if (p.role === 'ehepartner' || p.role === 'partner') setFlag(state, 'verwitwet', true);
+  if (p.role === 'ehepartner' || p.role === 'partner') {
+    setFlag(state, 'verwitwet', true);
+    setFlag(state, 'verheiratet', false);
+    setFlag(state, 'inBeziehung', false);
+  }
   if ((p.role === 'mutter' || p.role === 'vater') && living(state, 'mutter', 'vater').length === 0) {
     const [min, max] = WEALTH_ESTATE[pd.wealth];
     const heirs = 1 + living(state, 'geschwister').filter((s) => age + s.ageOffset >= 0).length;
@@ -442,7 +456,7 @@ export function makeSubjectResolver(content: LifeContent) {
         origin,
         gender,
         temp: true,
-        ...(spec.origin === 'job' && job ? { sector: job.sector, occupation: job.levels[0].title } : age >= 18 ? randomOccupation(content, rng) : {}),
+        ...(spec.origin === 'job' && job ? { sector: job.sector, occupation: job.levels[0].title } : { work: true }),
       });
       return p.id;
     }
@@ -499,7 +513,7 @@ export function roleLabel(p: Pick<Person, 'role' | 'gender'>): string {
  * {€5000} ist ein Betrag in deutschen Euro, umgerechnet und formatiert in der Währung vor Ort.
  */
 export function formatLifeText(state: GameState, text: string): string {
-  if (!text.includes('{')) return text;
+  if (!text.includes('{')) return oneDot(text);
   const p = personById(state, state.subjectId);
   const l = life(state);
   const f = p?.gender !== 'm';
@@ -524,11 +538,11 @@ export function formatLifeText(state: GameState, text: string): string {
     ...textWords(state),
   };
   const pg = playerGender(state) === 'f';
-  return text
+  return oneDot(text
     .replace(/\{g:([^|}]*)\|([^}]*)\}/g, (_m, a: string, b: string) => (pg ? a : b))
     .replace(/\{s:([^|}]*)\|([^}]*)\}/g, (_m, a: string, b: string) => (f ? a : b))
     .replace(/\{€(\d+)\}/g, (_m, eur: string) => formatMoney(world.localPrice(state, Number(eur)), state))
-    .replace(/\{(\w+)\}/g, (m, key: string) => map[key] ?? m);
+    .replace(/\{(\w+)\}/g, (m, key: string) => map[key] ?? m));
 }
 
 // ---------------------------------------------------------------------------
@@ -747,7 +761,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
           const offer = makeJobOffer(next, content, rng, { sector: p.sector, from: `${p.firstName} ${p.lastName}`, beat: !!life(next).job });
           if (offer) {
             p.bond = clampStat(p.bond + 2);
-            return { success: true, text: tr`${n} legt ein gutes Wort für dich ein: Angebot als ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Schau in den Reiter Karriere.` };
+            return { success: true, text: tr`${n} legt ein gutes Wort für dich ein: Angebot als ${offer.title}${offer.employer ? ` bei ${offer.employer}` : ''}. Es liegt unter Arbeit bei „Job“.` };
           }
         }
         return { success: false, text: tr`${n} hört sich um, aber gerade ist nichts frei.` };
@@ -796,7 +810,7 @@ export function interact(state: GameState, content: LifeContent, personId: strin
         if (rng.chance(clamp(p.bond / 110, 0.2, 0.85))) {
           const age = next.character.age;
           const gender = people(next).partnerGender ?? (playerGender(next) === 'f' ? 'm' : 'f');
-          const date = addPerson(next, content, rng, { role: 'bekannt', gender, ageRange: [Math.max(16, age - 5), age + 5], origin: 'verkuppelt', temp: true, ...(age >= 20 ? randomOccupation(content, rng) : {}) });
+          const date = addPerson(next, content, rng, { role: 'bekannt', gender, ageRange: datingAges(age, 5), origin: 'verkuppelt', temp: true, work: true });
           openScene(next, content, rng, 'date', { personId: date.id, bonus: 0.05 });
           return { success: true, text: tr`${n} kennt da jemanden: ${date.firstName}. Ein Date ist ausgemacht!` };
         }

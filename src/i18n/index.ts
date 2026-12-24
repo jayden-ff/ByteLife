@@ -99,6 +99,13 @@ export function loadEnglish(): Promise<void> {
   return englishLoaded;
 }
 
+/** Hängt Text an, ohne Punkt hinter Punkt: „Hofmann & Co.“ am Satzende bekommt keinen zweiten. */
+export const joinText = (left: string, right: string): string =>
+  left + (left.endsWith('.') && right.startsWith('.') && !right.startsWith('..') ? right.slice(1) : right);
+
+/** Dasselbe für fertige Texte, in die schon Namen eingesetzt sind. */
+export const oneDot = (text: string): string => text.replace(/([^.])\.\.(?!\.)/g, '$1.');
+
 /**
  * Übersetzt einen deutschen Text (Tagged Template oder String). Werte werden als {0}, {1} … in den Schlüssel
  * eingesetzt, die Übersetzung darf sie umstellen. Ohne Übersetzung bleibt der deutsche Text.
@@ -108,7 +115,7 @@ export function tr(strings: TemplateStringsArray | string, ...values: unknown[])
   if (current === 'de' || strings.length === 1) {
     if (strings.length === 1) return current === 'de' ? strings[0] : (EN_TEXTS.get(strings[0]) ?? strings[0]);
     let out = strings[0];
-    for (let i = 1; i < strings.length; i++) out += String(values[i - 1]) + strings[i];
+    for (let i = 1; i < strings.length; i++) out = joinText(out + String(values[i - 1]), strings[i]);
     return out;
   }
   let key = strings[0];
@@ -116,10 +123,10 @@ export function tr(strings: TemplateStringsArray | string, ...values: unknown[])
   const template = EN_TEXTS.get(key);
   if (template === undefined) {
     let out = strings[0];
-    for (let i = 1; i < strings.length; i++) out += String(values[i - 1]) + strings[i];
+    for (let i = 1; i < strings.length; i++) out = joinText(out + String(values[i - 1]), strings[i]);
     return out;
   }
-  return template.replace(/\{(\d+)\}/g, (m, n: string) => (Number(n) < values.length ? String(values[Number(n)]) : m));
+  return template.replace(/\{(\d+)\}(\.(?!\.))?/g, (m, n: string, dot = '') => (Number(n) < values.length ? joinText(String(values[Number(n)]), dot) : m));
 }
 
 /** Übersetzt alle Texte einer Inhaltsdatei in die aktuelle Sprache (Deutsch: unverändert). keepFields: Eigennamen. */

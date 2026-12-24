@@ -94,7 +94,7 @@ function PlanPanel({ game, crime, eligible, onDone }: { game: Game; crime: Crime
   const odds = crimeOdds(state, content, crime.id, plan);
   const crewOk = canUseCrew(state);
   const toggle = (k: 'scout' | 'gear' | 'crew') => setPlan((p) => ({ ...p, [k]: !p[k] }));
-  const loot = odds.loot[1] > 0 ? (odds.loot[0] === odds.loot[1] ? formatMoney(odds.loot[0], state) : `${formatMoney(odds.loot[0], state)} bis ${formatMoney(odds.loot[1], state)}`) : 'keine';
+  const loot = odds.loot[1] > 0 ? (odds.loot[0] === odds.loot[1] ? formatMoney(odds.loot[0], state) : tr`${formatMoney(odds.loot[0], state)} bis ${formatMoney(odds.loot[1], state)}`) : tr`keine`;
 
   return (
     <div className="crime-plan">
@@ -180,7 +180,7 @@ function WantedCard({ game }: { game: Game }) {
       <h3 className="section-title">{tr`🚨 Fahndung`}</h3>
       <div className="row">
         <span>{gesucht ? tr`Du wirst gesucht` : tr`Fahndungsstufe`}</span>
-        <strong className="wanted" aria-label={`${s.stars} von ${WANTED_STARS}`}>
+        <strong className="wanted" aria-label={tr`${s.stars} von ${WANTED_STARS}`}>
           {Array.from({ length: WANTED_STARS }, (_, i) => (
             <span key={i} className={i < s.stars ? 'is-on' : ''}>🚨</span>
           ))}

@@ -1,4 +1,4 @@
-import { numberLocale } from '../i18n';
+import { numberLocale, tr } from '../i18n';
 import { clampStat, Rng, type GameState, type StatKey } from '../core';
 import { formatLocalMoney, hasWorld } from '../world';
 import type { LifeData } from './types';
@@ -47,6 +47,10 @@ export function formatMoney(value: number, state?: GameState): string {
   if (state && hasWorld(state)) return formatLocalMoney(state, Math.round(value));
   return `${Math.round(value).toLocaleString(numberLocale())} €`;
 }
+
+/** Dauer mit richtiger Einzahl: „1 Jahr“, „3 Jahre“. */
+export const jahre = (n: number): string => (n === 1 ? tr`1 Jahr` : tr`${n} Jahre`);
+export const monate = (n: number): string => (n === 1 ? tr`1 Monat` : tr`${n} Monate`);
 
 /** Aktion einmal pro Lebensjahr: true, wenn sie noch frei war (und markiert sie). */
 export function useYearlySlot(state: GameState, key: string): boolean {

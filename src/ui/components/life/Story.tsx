@@ -1,5 +1,5 @@
 /* Lebenslauf auf der Hauptansicht, darunter die Hinweise aus agenda.ts. */
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { LogEntry } from '../../../core';
 import { useT } from '../../../i18n/useT';
 import { tr } from '../../../i18n';
@@ -21,13 +21,24 @@ interface Props {
 
 const LEADING_EMOJI = /^((?:\p{Extended_Pictographic}[\uFE0F\u{1F3FB}-\u{1F3FF}]*(?:\u200D(?=\S))?)+)\s+/u;
 
+const parts = new Map<string, [string, string]>();
+
 /** Symbol und Text eines Eintrags. Steht vorn im Text schon ein Emoji, wird es zum Symbol der Zeile. */
 export function entryParts(entry: LogEntry): [string, string] {
-  const lead = LEADING_EMOJI.exec(entry.text);
-  if (lead) return [lead[1], entry.text.slice(lead[0].length)];
-  const emoji = logEmoji(entry);
-  return [emoji === '•' ? '' : emoji, entry.text];
+  const key = `${entry.eventId ?? ''}|${entry.text}`;
+  let p = parts.get(key);
+  if (!p) {
+    const lead = LEADING_EMOJI.exec(entry.text);
+    const emoji = lead ? '' : logEmoji(entry);
+    p = lead ? [lead[1], entry.text.slice(lead[0].length)] : [emoji === '•' ? '' : emoji, entry.text];
+    if (parts.size > 4000) parts.clear();
+    parts.set(key, p);
+  }
+  return p;
 }
+
+/** So viele Jahre stehen sofort da. Die älteren kommen gleich danach, sonst hakt der Rückweg in langen Leben. */
+const FIRST_YEARS = 10;
 
 /**
  * Lebenslauf als abgerollte Scheibe: links läuft das Farbband der Jahresringe durch, daneben steht, was war.
@@ -44,15 +55,37 @@ export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen
     return [...m.entries()];
   }, [entries, age]);
 
+  const [all, setAll] = useState(years.length <= FIRST_YEARS);
+  const below = useRef<number | null>(null);
+  useEffect(() => {
+    if (all) return;
+    const id = window.setTimeout(() => {
+      const el = box.current;
+      if (el) below.current = el.scrollHeight - el.scrollTop;
+      setAll(true);
+    }, 80);
+    return () => window.clearTimeout(id);
+  }, [all]);
+  // Die älteren Jahre kommen oben dazu, das Sichtbare bleibt stehen.
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (el && below.current !== null) el.scrollTop = el.scrollHeight - below.current;
+    below.current = null;
+  }, [all]);
+  const from = all ? 0 : years.length - FIRST_YEARS;
+
   const count = entries.length;
   const [away, setAway] = useState(false);
 
+  const settled = useRef(false);
   const toNow = useCallback(() => {
     const el = box.current;
     if (!el) return;
     // Anfang des aktuellen Jahres zeigen, damit bei viel Text nichts nach oben wegläuft.
     const now = el.querySelector<HTMLElement>('.year.is-now');
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Beim Öffnen gleich dort stehen, danach weich rollen.
+    const smooth = settled.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    settled.current = true;
     const room = el.clientHeight - parseFloat(getComputedStyle(el).paddingBottom || '0');
     const top = now && now.offsetHeight > room ? now.offsetTop - 8 : el.scrollHeight - el.clientHeight;
     el.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
@@ -77,6 +110,7 @@ export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen
     <div className="story" ref={box} tabIndex={0} role="region" aria-label={t('label.lifeLog')} onScroll={onScroll}>
       <ol className="years">
         {years.map(([a, list], i) => {
+          if (i < from) return null;
           const color = rings[a]?.color ?? rings[rings.length - 1]?.color;
           const now = a === age;
           const phase = phaseOf(a);

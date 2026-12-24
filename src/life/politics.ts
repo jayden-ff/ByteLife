@@ -1130,7 +1130,7 @@ export function endOffice(state: GameState, content: LifeContent, reason: string
   p.office = null;
   // Die Regierung bleibt bei der Partei, bis neu gewählt wird.
   if (p.gov?.head === 'player') p.gov = { ...p.gov, head: p.party ?? p.gov.parties[0] ?? 'keine' };
-  if (!quiet && reason !== 'Rücktritt') plog(state, tr`Deine Zeit als ${o.title} endet (${reason}).`);
+  if (!quiet && reason !== tr`Rücktritt`) plog(state, tr`Deine Zeit als ${o.title} endet (${reason}).`);
 }
 
 export function ministryName(content: LifeContent, id: string): string {
@@ -1301,7 +1301,7 @@ function coalitionPrompt(state: GameState, content: LifeContent, def: OfficeDef,
     data[`c${i}`] = c.join(',');
     data[`p${i}`] = chance;
     data[`d${i}`] = dist;
-    const names = c.map((id) => `${partyDef(content, id)?.emoji ?? ''} ${partyDef(content, id)?.name ?? id}`).join(' und ');
+    const names = c.map((id) => `${partyDef(content, id)?.emoji ?? ''} ${partyDef(content, id)?.name ?? id}`).join(tr` und `);
     return { label: tr`Koalition mit ${names}`, hint: dist > 0.45 ? tr`Schwierige Partner, viele Zugeständnisse` : tr`Passt inhaltlich gut`, chance: percent(chance) };
   });
   options.push({ label: tr`Minderheitsregierung wagen`, hint: tr`Sofort im Amt, aber jedes Jahr kann sie stürzen` });
@@ -1331,7 +1331,7 @@ export function resolveCoalition(state: GameState, content: LifeContent, rng: Rn
     const partners = String(prompt.data[`c${index}`]).split(',');
     const chance = Number(prompt.data[`p${index}`]);
     const dist = Number(prompt.data[`d${index}`]);
-    const names = partners.map((id) => partyDef(content, id)?.name ?? id).join(' und ');
+    const names = partners.map((id) => partyDef(content, id)?.name ?? id).join(tr` und `);
     if (rng.chance(chance)) {
       takeOffice(state, content, def, { reelected: prompt.data.reelection === 1 });
       p.partyRank = clamp(p.partyRank - Math.round(dist * 8), 0, 100);

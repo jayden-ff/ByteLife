@@ -167,7 +167,7 @@ export function invest(state: GameState, content: LifeContent, id: string, amoun
   if (!def) throw new Error(`Unbekannte Anlage "${id}".`);
   amount = Math.round(amount);
   if (amount <= 0 || state.character.money < amount) return { state, success: false, text: tr`So viel Geld hast du nicht.` };
-  if (state.character.age < 18) return { state, success: false, text: 'Ab 18.' };
+  if (state.character.age < 18) return { state, success: false, text: tr`Ab 18.` };
   const next = clone(state);
   const fee = buyInto(next, def, amount);
   const text = tr`${def.emoji} ${formatMoney(amount, next)} angelegt in ${def.name}${fee > 0 ? tr` (Gebühr ${formatMoney(fee, next)})` : ''}.`;

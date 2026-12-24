@@ -424,7 +424,7 @@ export function applyMove(state: GameState, _content: LifeContent, cityId: strin
     x.bond = Math.max(0, x.bond - loss);
   }
   const kids = people(state).list.filter((x) => x.alive && x.role === 'kind' && personAge(state, x) < 18 && personAge(state, x) >= 6).length;
-  if (kids && abroad) lines.push(tr`🎒 ${kids === 1 ? tr`Dein Kind wechselt` : tr`Deine Kinder wechseln`} auf eine Schule in ${toCountry.name} und ${kids === 1 ? 'muss' : 'müssen'} sich erst eingewöhnen.`);
+  if (kids && abroad) lines.push(tr`🎒 ${kids === 1 ? tr`Dein Kind wechselt` : tr`Deine Kinder wechseln`} auf eine Schule in ${toCountry.name} und ${kids === 1 ? tr`muss` : tr`müssen`} sich erst eingewöhnen.`);
 
   hd.rental = opts.rental ?? rentalForHousehold(householdSize(state));
   hd.auto = !opts.rental;
@@ -503,7 +503,7 @@ export function languageCourseCost(state: GameState): number {
 /** Sprachkurs für die Landessprache (oder eine Sprache nach Wahl), einmal im Jahr. */
 export function takeLanguageCourse(state: GameState, lang = languageOf(world.countryId(state))) {
   const cost = languageCourseCost(state);
-  if (state.character.age < 12) return { state, success: false, text: 'Ab 12.' };
+  if (state.character.age < 12) return { state, success: false, text: tr`Ab 12.` };
   if (life(state).actionsThisYear.includes('sprachkurs')) return { state, success: false, text: tr`Dieses Jahr schon gemacht.` };
   if (state.character.money < cost) return { state, success: false, text: tr`Dafür reicht dein Geld nicht.` };
   const now = languageLevel(state, lang);

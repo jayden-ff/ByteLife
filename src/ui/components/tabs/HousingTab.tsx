@@ -252,8 +252,8 @@ function RenovationList({ game, home: h }: { game: Game; home: OwnedHome }) {
   return (
     <List className="job-list">
       {RENOVATIONS.map((r) => {
+        if (r.houseOnly && !HOUSING.houses.includes(h.id)) return null;
         const base = renovationQuote(state, h.uid, r.id, 'normal');
-        if (base.reason === 'Nur bei Häusern.') return null;
         const openR = pick === r.id;
         const q = openR ? renovationQuote(state, h.uid, r.id, who) : base;
         return (

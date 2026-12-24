@@ -70,9 +70,10 @@ export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, a
   settleGoal(state, cur, age);
   const c = coverCash(def, cur, k, Math.max(0, state.character.money));
   if (c.fromOwner > 0) {
-    state.character.money -= c.fromOwner;
-    book(state, 'firmaNachschuss', -c.fromOwner);
-    cur.invested += c.fromOwner;
+    const paid = Math.round(c.fromOwner);
+    state.character.money -= paid;
+    book(state, 'firmaNachschuss', -paid);
+    cur.invested += paid;
     businessLog(state, cur, tr`🏦 Die Kasse von {firma} war leer. Du schießt ${formatMoney(c.fromOwner, state)} aus deinem Ersparten nach.`, age);
   }
   if (c.borrowed > 0) businessLog(state, cur, tr`🏦 {firma} nutzt den Kreditrahmen: ${formatMoney(c.borrowed, state)}.`, age);
@@ -328,7 +329,7 @@ export function inheritBusiness(heir: GameState, content: LifeContent, estate: B
   setFlag(next, 'firmaGeerbt', true);
   const def = businessDef(content, b.id);
   if (def) migrateBusiness(next, def, b);
-  const text = tr`🏢 Du übernimmst ${b.name} (${pctText(b.ownership)}).${left.length ? tr` ${left.join(' und ')} ${left.length > 1 ? 'gehen' : 'geht'} beim Führungswechsel.` : ''}`;
+  const text = tr`🏢 Du übernimmst ${b.name} (${pctText(b.ownership)}).${left.length ? tr` ${left.join(tr` und `)} ${left.length > 1 ? tr`gehen` : tr`geht`} beim Führungswechsel.` : ''}`;
   log(next, text);
   return { state: next, success: true, text };
 }

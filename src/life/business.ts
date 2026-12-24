@@ -7,7 +7,7 @@ import type { LifeContent } from './types';
 import { clamp, formatMoney, hasFlag, life, log } from './util';
 import { jobDef } from './career';
 import { meetsQualification, world } from './world';
-import { tr } from '../i18n';
+import { oneDot, tr } from '../i18n';
 
 /*
  * Eigene Firma: Kern-Modell. Daten: content/de/business.json (Firmenarten, Runden, Rollen), Beträge in deutschen Euro.
@@ -868,6 +868,17 @@ export function capitalOptions(state: GameState, def: BusinessDef): CapitalOptio
   ];
 }
 
+/** Chancen je Spielstand. Sie werden erst gerechnet, wenn eine Ansicht sie zeigt: Alle auf einmal dauern spürbar lange. */
+const chances = new WeakMap<GameState, Map<string, number>>();
+function offerChance(state: GameState, def: BusinessDef, o: Pick<CapitalOption, 'own' | 'loan'>, content: LifeContent): number {
+  let known = chances.get(state);
+  if (!known) chances.set(state, (known = new Map()));
+  const key = `${def.id}:${o.own}:${o.loan}`;
+  let c = known.get(key);
+  if (c === undefined) known.set(key, (c = survivalChance(state, def, 5, 120, o.own, o.loan, content)));
+  return c;
+}
+
 export function businessOffers(state: GameState, content: LifeContent): BusinessOffer[] {
   const ch = state.character;
   const own = currentBusiness(state);
@@ -875,7 +886,7 @@ export function businessOffers(state: GameState, content: LifeContent): Business
   return businessTypes(content).map((def) => {
     const cost = Math.round(def.startCost * k);
     let reason: string | undefined;
-    if (ch.age < 18) reason = 'Ab 18.';
+    if (ch.age < 18) reason = tr`Ab 18.`;
     else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
     else if (own) reason = tr`Du hast schon eine Firma.`;
     else if (def.minSmarts && ch.stats.smarts < def.minSmarts) reason = tr`Braucht mehr Köpfchen (Intelligenz ${def.minSmarts}).`;
@@ -883,11 +894,14 @@ export function businessOffers(state: GameState, content: LifeContent): Business
     else if (def.flagsAll && !def.flagsAll.every((f) => ch.flags.includes(f))) reason = def.flagsAll.includes('fuehrerschein') ? tr`Braucht einen Führerschein.` : tr`Voraussetzung fehlt.`;
     const raw = capitalOptions(state, def).map((o) => ({ ...o, affordable: ch.money >= o.own, survival: 0 }));
     if (!reason && !raw.some((o) => o.affordable)) reason = tr`Du brauchst ${formatMoney(cost, state)} Startkapital (oder ein Drittel davon für einen Gründerkredit).`;
-    // Chancen nur für das, was man auch wählen kann (spart Rechenzeit).
-    const options = raw.map((o) => (reason || !o.affordable ? o : { ...o, survival: survivalChance(state, def, 5, 120, o.own, o.loan, content) }));
-    const first = options.find((o) => o.affordable && o.survival > 0) ?? options[0];
-    const survival = first.survival || survivalChance(state, def, 5, 120, first.own, first.loan, content);
-    return { def, cost, eligible: !reason, reason, survival, options };
+    const options = raw.map((o) => ({ ...o, get survival() { return reason || !o.affordable ? 0 : offerChance(state, def, o, content); } }));
+    return {
+      def, cost, eligible: !reason, reason, options,
+      get survival() {
+        const first = options.find((o) => o.affordable && o.survival > 0) ?? options[0];
+        return first.survival || offerChance(state, def, first, content);
+      },
+    };
   });
 }
 
@@ -988,7 +1002,7 @@ export function endBusiness(state: GameState, outcome: BusinessRecord['outcome']
 }
 
 export function businessLog(state: GameState, b: Business, text: string, age?: number) {
-  log(state, text.replace(/\{firma\}/g, b.name), age);
+  log(state, oneDot(text.replace(/\{firma\}/g, b.name)), age);
 }
 
 export function marketReturn(state: GameState): number {

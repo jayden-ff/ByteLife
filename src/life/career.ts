@@ -1,7 +1,7 @@
 import { clampStat, type GameState, type Rng, type StatKey } from '../core';
 import type { CareerEntry, Employer, JobDef, LifeContent, SideJobDef } from './types';
 import { recordPenalty } from './justice';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, hasFlag, jahre, life, log, setFlag, withRng } from './util';
 import { gradeScore, matchingQualifications, meetsQualification, TARGET_PRESTIGE, world } from './world';
 import { contactBonus, ownCareer, runDismissalHooks } from './hooks';
 import { tr } from '../i18n';
@@ -251,7 +251,7 @@ const QUAL_LABEL: Record<string, string> = {
 
 export function qualificationLabel(content: LifeContent, job: JobDef): string {
   const r = job.requires;
-  const quals = r.qualificationsAny ? [...new Set(r.qualificationsAny.map((q) => QUAL_LABEL[q] ?? q))].slice(0, 3).join(' oder ') : tr`einen Abschluss`;
+  const quals = r.qualificationsAny ? [...new Set(r.qualificationsAny.map((q) => QUAL_LABEL[q] ?? q))].slice(0, 3).join(tr` oder `) : tr`einen Abschluss`;
   if (!r.fields) return quals;
   const names = r.fields.slice(0, 3).map((f) => content.fields.study[f] ?? content.fields.apprenticeship[f] ?? f);
   return `${quals} in ${names.join(', ')}${r.fields.length > 3 ? ' o. ä.' : ''}`;
@@ -564,7 +564,7 @@ export function promotionReady(state: GameState, content: LifeContent): { ok: bo
   const next = job.levels[(l.job.level ?? 0) + 1];
   if (!next) return { ok: false, reason: tr`Du bist schon ganz oben.` };
   const years = state.character.age - (l.job.levelSinceAge ?? l.job.sinceAge);
-  if (years < (next.years ?? 3)) return { ok: false, reason: tr`Noch ${(next.years ?? 3) - years} Jahr(e) Erfahrung nötig.` };
+  if (years < (next.years ?? 3)) return { ok: false, reason: tr`Noch ${jahre((next.years ?? 3) - years)} Erfahrung nötig.` };
   if (next.requires && !meetsQualification(state, next.requires)) return { ok: false, reason: tr`Dafür fehlt ein Abschluss.` };
   if (l.job.performance < (next.minPerformance ?? 55)) return { ok: false, reason: tr`Deine Leistung reicht noch nicht.` };
   return { ok: true };

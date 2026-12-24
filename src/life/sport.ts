@@ -9,7 +9,7 @@ import { gauss, percent } from './random';
 import { registerLifeCondition, registerLifeEffect } from './rules';
 import { currentScene, openScene, registerSceneKind, type SceneKind, type SceneStart, type SceneState } from './scenes';
 import type { CurrentJob, LifeContent, LifeData } from './types';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, hasFlag, jahre, life, log, setFlag, withRng } from './util';
 import { world } from './world';
 import { localize, tr } from '../i18n';
 
@@ -504,7 +504,7 @@ function finishTryout(state: GameState, sc: SceneState, perf: number, rng: Rng) 
     const sp = sportData(state)!;
     const offer = makeOffer(state, def, sp, rng, 1, 'profi', club);
     sp.offers = [offer, ...sp.offers.filter((o) => o.kind !== 'profi')].slice(0, 4);
-    const text = tr`Angenommen! ${club} bietet dir einen Profivertrag an. Du findest ihn im Reiter Sport.`;
+    const text = tr`Angenommen! ${club} bietet dir einen Profivertrag an. Du findest ihn unter Arbeit bei „Sport“.`;
     log(state, text);
     return { text, emoji: '✍️', good: true };
   }
@@ -626,10 +626,10 @@ function signOffer(state: GameState, sp: SportData, o: SportOffer): string {
   addStat(state, 'happiness', o.kind === 'verlaengerung' ? 3 : 8);
   const where = def.kind === 'team' ? tr` bei ${sp.club} (${tiers[o.tier].name})` : tr` (${tiers[o.tier].name})`;
   const text = o.kind === 'verlaengerung'
-    ? tr`✍️ Vertrag verlängert${where}: ${o.years} Jahre, ${formatMoney(o.salary, state)} im Jahr.`
+    ? tr`✍️ Vertrag verlängert${where}: ${jahre(o.years)}, ${formatMoney(o.salary, state)} im Jahr.`
     : o.kind === 'profi' && !before
-      ? tr`✍️ Dein erster Profivertrag${where}: ${o.years} Jahre, ${formatMoney(o.salary, state)} im Jahr.`
-      : tr`🔁 Wechsel perfekt${where}: ${o.years} Jahre, ${formatMoney(o.salary, state)} im Jahr.`;
+      ? tr`✍️ Dein erster Profivertrag${where}: ${jahre(o.years)}, ${formatMoney(o.salary, state)} im Jahr.`
+      : tr`🔁 Wechsel perfekt${where}: ${jahre(o.years)}, ${formatMoney(o.salary, state)} im Jahr.`;
   log(state, text);
   return text;
 }
@@ -718,7 +718,7 @@ export function sportAction(state: GameState, _content: LifeContent, id: string)
         if (job) job.performance = clamp(job.performance - 3, 0, 100);
         const offers = scoutOffers(next, def, sp!, rng, 3, Math.max(1, sp!.tier - 1), 'wechsel');
         sp!.offers = [...offers, ...sp!.offers.filter((o) => o.kind !== 'wechsel')].slice(0, 4);
-        return offers.length ? tr`🔁 Dein Berater hört sich um: ${offers.length} Verein(e) melden Interesse. Die Angebote stehen im Reiter Sport.` : tr`🔁 Dein Berater hört sich um, aber gerade will dich niemand.`;
+        return offers.length ? tr`🔁 Dein Berater hört sich um. Interessierte Vereine: ${offers.length}. Die Angebote stehen im Reiter Sport.` : tr`🔁 Dein Berater hört sich um, aber gerade will dich niemand.`;
       }
       case 'internat': {
         // Die Eltern zahlen (oder ein Stipendium), nicht das eigene Konto.
@@ -1154,7 +1154,7 @@ function proYear(state: GameState, content: LifeContent, rng: Rng, age: number):
       }
       sp.offers = offers.slice(0, 4);
       sp.contractDue = true;
-      log(state, tr`📝 Dein Vertrag läuft aus. ${offers.length} Angebot(e) liegen auf dem Tisch.`, age);
+      log(state, tr`📝 Dein Vertrag läuft aus. Angebote auf dem Tisch: ${offers.length}.`, age);
     } else if (res.rating >= 66 && rng.chance(0.4)) {
       const offers = scoutOffers(state, def, sp, rng, 2, sp.tier + 1, 'wechsel');
       if (offers.length) {
@@ -1250,7 +1250,7 @@ function sportYear(state: GameState, _content: LifeContent, rng: Rng, age: numbe
     const offers = scoutOffers(state, def, sp, rng, 3, 1, 'profi');
     if (offers.length) {
       sp.offers = offers;
-      log(state, tr`📬 Profivertrag! ${offers.length} Angebot(e) für dich. Du findest sie im Reiter Sport.`, age);
+      log(state, tr`📬 Profivertrag! Angebote für dich: ${offers.length}. Du findest sie im Reiter Sport.`, age);
     } else sp.offers = sp.offers.filter((o) => o.untilAge >= age);
   } else sp.offers = sp.offers.filter((o) => o.untilAge >= age);
   if (sp.stage === 'jugend' && age >= 20 && !sp.offers.length) {
@@ -1358,7 +1358,7 @@ registerPrompt({
     const offers = sp.offers.slice(0, 3);
     const options: PromptOption[] = offers.map((o) => ({
       label: o.kind === 'verlaengerung' ? tr`✍️ Verlängern bei ${o.club ?? ''}` : tr`🔁 Wechsel zu ${o.club ?? ''}`,
-      hint: tr`${tiers[o.tier].emoji} ${tiers[o.tier].name} · ${formatMoney(o.salary, s)} im Jahr · ${o.years} Jahre`,
+      hint: tr`${tiers[o.tier].emoji} ${tiers[o.tier].name} · ${formatMoney(o.salary, s)} im Jahr · ${jahre(o.years)}`,
     }));
     if (s.character.age >= 28) options.push({ label: tr`🏁 Karriere beenden`, hint: tr`Ein guter Moment, um aufzuhören?` });
     return {

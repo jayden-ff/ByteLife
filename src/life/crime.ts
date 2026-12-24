@@ -119,7 +119,7 @@ export function crimeOptions(state: GameState, content: LifeContent) {
       let reason: string | undefined;
       const orgDiscount = inOrg && orgDef(content, inOrg.id)?.crimes.includes(c.id) ? 15 : 0;
       if (hasFlag(state, 'inHaft')) reason = tr`Nicht aus der Haft.`;
-      else if (ch.age < c.minAge) reason = `Ab ${c.minAge}.`;
+      else if (ch.age < c.minAge) reason = tr`Ab ${c.minAge}.`;
       else if (c.needsJob && !l.job) reason = tr`Nur mit Job.`;
       else if (c.sectors && !(l.job && c.sectors.includes(jobDef(content, l.job.id)?.sector ?? ''))) reason = tr`Nur mit Job in Finanzen, Beratung oder Recht.`;
       else if (c.needsBusiness && !currentBusiness(state)) reason = tr`Nur mit eigener Firma.`;
@@ -304,7 +304,7 @@ export function flightOption(state: GameState): { eligible: boolean; reason?: st
   let reason: string | undefined;
   if (hasFlag(state, 'inHaft')) reason = tr`Nicht aus der Haft.`;
   else if (!(j?.cases.length) && !hasFlag(state, 'gesucht')) reason = tr`Niemand sucht dich.`;
-  else if (state.character.age < 18) reason = 'Ab 18.';
+  else if (state.character.age < 18) reason = tr`Ab 18.`;
   else if (l.actionsThisYear.includes('justiz:absetzen')) reason = tr`Dieses Jahr schon.`;
   else if (state.character.money < cost) reason = tr`Kostet ${formatMoney(cost, state)}.`;
   return { eligible: !reason, reason, cost, chance };
@@ -393,7 +393,7 @@ export function orgOptions(state: GameState, content: LifeContent) {
   return (content.crimeData?.organizations ?? []).map((o) => {
     let reason: string | undefined;
     if (hasFlag(state, 'inHaft')) reason = tr`Nicht aus der Haft.`;
-    else if (state.character.age < 16) reason = 'Ab 16.';
+    else if (state.character.age < 16) reason = tr`Ab 16.`;
     else if (j?.org) reason = j.org.id === o.id ? tr`Du bist schon dabei.` : tr`Du gehörst schon zu einer anderen Gruppe.`;
     else if (hasFlag(state, 'verraeter')) reason = tr`Niemand vertraut einem Verräter.`;
     else if (rep < min) reason = tr`Braucht Ruf ${min} in der Unterwelt.`;

@@ -9,6 +9,7 @@ import {
   goalOptions,
   goalText,
   incidentRisk,
+  jahre,
   moveInfo,
   moveText,
   MOODS,
@@ -103,8 +104,8 @@ export function PlanPane({ game, b }: { game: Game; b: Business }) {
         />
       ))}
       <p className="small">
-        {tr`Dafür braucht ihr ${plan.staffNeeded} Leute, ihr seid ${b.staff}.`}{' '}
-        <span className="muted">{b.plan.autoStaff ? (diff > 0 ? tr`${diff} kommen zu Jahresbeginn dazu.` : diff < 0 ? tr`${-diff} müssen gehen.` : '') : tr`Einstellen musst du selbst (Team).`}{plan.staffNeeded > plan.staffNext ? tr` Das reicht nicht ganz, ein Teil bleibt liegen.` : ''}</span>
+        {plan.staffNeeded === 1 ? tr`Dafür braucht ihr eine Person, ihr seid ${b.staff}.` : tr`Dafür braucht ihr ${plan.staffNeeded} Leute, ihr seid ${b.staff}.`}{' '}
+        <span className="muted">{b.plan.autoStaff ? (diff === 1 ? tr`Zu Jahresbeginn kommt eine Person dazu.` : diff > 0 ? tr`${diff} kommen zu Jahresbeginn dazu.` : diff === -1 ? tr`Eine Person muss gehen.` : diff < 0 ? tr`${-diff} müssen gehen.` : '') : tr`Einstellen musst du selbst (Team).`}{plan.staffNeeded > plan.staffNext ? tr` Das reicht nicht ganz, ein Teil bleibt liegen.` : ''}</span>
       </p>
       {!b.ousted && (
         <div className="chip-row">
@@ -163,7 +164,7 @@ function DemandHill({ line: l, game, disabled, onDraft, onCommit }: { line: Plan
           <path className="demand-hill" d={path} />
           <path className="demand-fill" d={path} style={{ clipPath: `inset(0 ${(1 - cut) * 100}% 0 0)` } as CSSProperties} />
         </svg>
-        {lastX !== null && <span className={`demand-last${lastX < cut ? ' is-left' : ''}`} style={{ left: `${lastX * 100}%` }}><i>{tr`letztes Jahr`}</i></span>}
+        {lastX !== null && <span className={`demand-last${lastX < cut || lastX > 0.72 ? ' is-left' : ''}`} style={{ left: `${lastX * 100}%` }}><i>{tr`letztes Jahr`}</i></span>}
         <span className={`demand-flag${cut > 0.62 ? ' is-left' : ''}`} style={{ left: `${cut * 100}%` }}>{num(l.units)} {o.per}</span>
       </div>
       <input
@@ -362,7 +363,7 @@ export function RivalPane({ game, b, def }: { game: Game; b: Business; def: Busi
         {rivals.map((r, i) => <span key={r.id} className={i % 2 ? 'cap-team' : 'cap-inv'} style={{ flexGrow: w(r.power) / sum }}>{r.name}</span>)}
       </div>
       {b.report && b.report.moves.length > 0 && <News def={def} b={b} fmt={(v) => formatMoney(v, state)} />}
-      {m.pact && <p className="small">{tr`🤫 Eure Preisabsprache läuft noch ${m.pact} Jahre. Hoffentlich plaudert niemand.`}</p>}
+      {m.pact && <p className="small">{tr`🤫 Eure Preisabsprache läuft noch ${jahre(m.pact)}. Hoffentlich plaudert niemand.`}</p>}
       <List className="job-list">
         {rivals.map((r) => {
           const style = STYLES[r.style];

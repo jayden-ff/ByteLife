@@ -132,16 +132,16 @@ export function CharacterCreator({ onCreate, onDaily, unseen, onTrophies, onSett
         </button>
         <p className="creator-text">
           {tr`Ich heiße`}{' '}
-          <button type="button" className="slot" onClick={() => setEdit('name')}>{ready ? `${draft.firstName} ${draft.lastName}` : tr`…`}</button>,{' '}
+          <span className="slot-end"><button type="button" className="slot" onClick={() => setEdit('name')}>{ready ? `${draft.firstName} ${draft.lastName}` : tr`…`}</button>,</span>{' '}
           {tr`komme in`}{' '}
           <button type="button" className="slot" onClick={() => setEdit('place')}>{city.name}, {country.name}</button>{' '}
           {tr`zur Welt und werde mal`}{' '}
           <button type="button" className="slot" onClick={() => setEdit('look')}>{(a.height / 100).toFixed(2).replace('.', decimalSep())} m</button>{' '}
           {tr`groß.`}{' '}
           {tr`Ich spiele`}{' '}
-          <button type="button" className="slot" onClick={() => setEdit('start')}>{start === 0 ? tr`ab der Geburt` : tr`ab ${start}`}</button>.{' '}
+          <span className="slot-end"><button type="button" className="slot" onClick={() => setEdit('start')}>{start === 0 ? tr`ab der Geburt` : tr`ab ${start}`}</button>.</span>{' '}
           {tr`Meine Familie ist`}{' '}
-          <button type="button" className="slot" aria-pressed={royal} onClick={() => setRoyal(!royal)}>{royal ? tr`ein Königshaus` : tr`ganz normal`}</button>.
+          <span className="slot-end"><button type="button" className="slot" aria-pressed={royal} onClick={() => setRoyal(!royal)}>{royal ? tr`ein Königshaus` : tr`ganz normal`}</button>.</span>
         </p>
         <p className="muted">{tr`Tippe an, was du ändern willst.`}</p>
       </main>

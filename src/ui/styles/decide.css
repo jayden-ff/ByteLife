@@ -104,8 +104,12 @@
 .creator-row .face:nth-child(3) { width: 29%; animation-delay: 100ms; }
 .creator-row .face:nth-child(4) { width: 25%; animation-delay: 150ms; }
 @keyframes pop-in { from { transform: scale(0.6); opacity: 0; } }
-.creator-text { font: 800 clamp(27px, 8.2vw, 36px)/1.24 var(--display); font-stretch: 92%; text-wrap: pretty; }
-.slot { font: inherit; font-stretch: inherit; display: inline; text-align: left; color: inherit; text-decoration: underline; text-decoration-color: var(--strong); text-decoration-thickness: 5px; text-underline-offset: 5px; text-decoration-skip-ink: none; }
+.creator-text { font: 800 clamp(23px, 7.4vw, 36px)/1.24 var(--display); font-stretch: 92%; text-wrap: pretty; }
+.slot { font: inherit; font-stretch: inherit; display: inline; text-align: left; color: inherit; text-decoration: underline; text-decoration-color: var(--strong); text-decoration-thickness: 5px; text-underline-offset: 5px; text-decoration-skip-ink: none; position: relative; }
+.slot::after { content: ''; position: absolute; inset: -6px 0; }
+/* Komma und Punkt bleiben am Wort davor. */
+.slot-end { white-space: nowrap; }
+.slot-end > .slot { white-space: normal; }
 .look-faces { display: flex; justify-content: center; gap: 12px; margin-bottom: 8px; }
 .look-faces .face { width: 84px; height: 84px; border-radius: 50%; background: var(--row-2); overflow: hidden; }
 
@@ -134,8 +138,20 @@
 .day-head .disc { flex: none; pointer-events: none; }
 .day-score { font: 800 30px/1 var(--display); font-variant-numeric: tabular-nums; }
 .day-parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
-.day-parts li { position: relative; display: grid; align-content: end; justify-items: center; gap: 1px; height: 92px; padding-bottom: 8px; font-size: 13px; overflow: hidden; }
+.day-parts li { position: relative; display: grid; align-content: end; justify-items: center; gap: 1px; height: 92px; padding-bottom: 8px; font-size: 12px; letter-spacing: -0.02em; overflow: hidden; }
 .day-parts li::before { content: ''; position: absolute; inset: auto 0 0; height: calc(var(--fill) * 100%); background: var(--row-2); }
 .day-parts li > * { position: relative; }
 .day-parts b { font: 800 19px/1.1 var(--display); }
 .day-note { margin-top: 10px; overflow-wrap: anywhere; }
+/* Sehr niedrige Bildschirme: Frage und vier Antworten sollen möglichst ohne Scrollen passen. */
+@media (max-height: 600px) {
+  .decide-main { padding: 8px 20px 10px; }
+  .decide-sym { font-size: 32px; margin-bottom: 4px; }
+  .decide-title { font-size: 15px; margin-bottom: 2px; }
+  .decide-text { font-size: 18.5px; }
+  .decide-text.is-long { font-size: 16.5px; line-height: 1.24; }
+  .hill, .hills:has(> .hill:nth-child(4)) > .hill { min-height: 62px; padding: 9px 20px 28px; }
+  .hill-label { font-size: 16px; line-height: 1.16; }
+  .hill-meta { font-size: 13.5px; margin-top: 1px; }
+  .hill:last-child, .hills:has(> .hill:nth-child(4)) > .hill:last-child { padding-bottom: calc(10px + var(--safe-bottom)); min-height: 50px; }
+}
