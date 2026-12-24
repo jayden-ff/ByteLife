@@ -1,0 +1,15 @@
+{
+ "achievements": [
+  {"id":"bahn_erster","category":"krimi","emoji":"🧵","rarity":"bronze","title":"Roter Faden","description":"Den ersten Auftrag einer kriminellen Laufbahn angenommen.","when":{"bahnAuftraege":1}},
+  {"id":"bahn_profi","category":"krimi","emoji":"🎯","rarity":"silber","title":"Berufung gefunden","description":"25 Aufträge ausgeführt.","when":{"bahnAuftraege":25}},
+  {"id":"bahn_dauer","category":"krimi","emoji":"🕰️","rarity":"gold","title":"Treue Seele","description":"60 Aufträge in einem Leben ausgeführt.","when":{"bahnAuftraege":60}},
+  {"id":"bahn_mitte","category":"krimi","emoji":"📌","rarity":"silber","title":"Auf halber Wand","description":"In einer Laufbahn den vierten Rang erreicht.","when":{"bahnStufe":3}},
+  {"id":"bahn_spitze","category":"krimi","emoji":"👑","rarity":"gold","title":"Ganz oben an der Pinnwand","description":"In einer Laufbahn den höchsten Rang erreicht.","when":{"bahnStufe":5}},
+  {"id":"bahn_legende","category":"krimi","emoji":"🌟","rarity":"platin","title":"Letzter Auftrag","description":"Den großen letzten Auftrag geschafft und als Legende aufgehört.","when":{"bahnLegenden":1}},
+  {"id":"bahn_wechsel","category":"krimi","emoji":"🔀","rarity":"gold","title":"Umschulung","description":"Drei verschiedene kriminelle Laufbahnen in einem Leben.","when":{"bahnWege":3}},
+  {"id":"bahn_root","category":"krimi","emoji":"💻","rarity":"gold","title":"Root","description":"An die Spitze der Hacker gekommen.","when":{"hadFlag":"bahn_hacker_spitze"}},
+  {"id":"bahn_kartell","category":"krimi","emoji":"💊","rarity":"gold","title":"Die ganze Ecke","description":"An die Spitze des Drogenhandels gekommen.","when":{"hadFlag":"bahn_dealer_spitze"}},
+  {"id":"bahn_phantom","category":"krimi","emoji":"💎","rarity":"gold","title":"Nie da gewesen","description":"An die Spitze der Meisterdiebe gekommen.","when":{"hadFlag":"bahn_dieb_spitze"}},
+  {"id":"bahn_seite","category":"krimi","emoji":"🕊️","rarity":"silber","title":"Seitenwechsel","description":"Eine Laufbahn für etwas Besseres aufgegeben.","when":{"any":[{"hadFlag":"weg_seite_hacker"},{"hadFlag":"weg_seite_dealer"},{"hadFlag":"weg_seite_dieb"},{"hadFlag":"weg_seite_betrug"},{"hadFlag":"weg_seite_schmuggel"},{"hadFlag":"weg_seite_autos"},{"hadFlag":"weg_seite_faelscher"},{"hadFlag":"weg_seite_waesche"},{"hadFlag":"weg_seite_raub"},{"hadFlag":"weg_seite_schatten"}]}}
+ ]
+}

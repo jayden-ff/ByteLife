@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { activeIllnesses, activeMusic, canRetire, crossroads, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, siteView, weltlage, willCost, type LifeContent } from '../life';
+import { activeBahn, activeIllnesses, activeMusic, canRetire, copName, crossroads, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, siteView, weltlage, willCost, type LifeContent } from '../life';
 import { tr } from '../i18n';
 import { AREAS, type TopicId } from './areas';
 import type { ShapeId } from './symbols/shapes';
@@ -70,6 +70,13 @@ const SOURCES: Source[] = [
     if (!m) return [];
     if (m.offers.length) return [{ id: 'musik', shape: 'scroll', text: tr`Ein Label will „${m.name}“`, topic: 'projekte', weight: 43 }];
     return m.stress >= 65 && !m.solo ? [{ id: 'musik', shape: 'bolt', text: tr`Bei „${m.name}“ knistert es`, topic: 'projekte', weight: 34 }] : [];
+  },
+  // Kriminelle Laufbahn: der Ermittler ist nah, oder es liegen Aufträge aus.
+  (s) => {
+    const a = hasFlag(s, 'inHaft') ? null : activeBahn(s);
+    if (!a) return [];
+    if (a.b.spur >= 75) return [{ id: 'bahn', shape: 'warn', text: tr`${copName(a.b)} ist dir auf den Fersen`, topic: 'risiko', weight: 51 }];
+    return a.b.done || a.b.ruhe ? [] : [{ id: 'bahn', shape: 'key', text: tr`Neue Aufträge für dich`, topic: 'risiko', weight: 38 }];
   },
   // Firma: Preiskampf und leere Kasse sind dringend, sonst erinnert ein Hinweis an den offenen Jahresplan.
   (s, content) => {

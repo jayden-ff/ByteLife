@@ -260,6 +260,8 @@ export interface LifeData {
   samtly?: import('./samtly').SamtlyData;
   /** Musikkarriere: Band oder solo, Songs, Alben, Label (src/life/musik.ts). */
   musik?: import('./musik').MusikData;
+  /** Kriminelle Laufbahn: Rang, Aufträge, Ausbau, Ermittler (src/life/laufbahn.ts). */
+  bahn?: import('./laufbahn').BahnData;
   /** Königshaus: Reich, Ansehen, Thronfolge, Regierungszeiten (src/life/krone.ts). */
   krone?: import('./krone').KroneData;
   /** Nachhall zwischen den Bereichen: Id und die Lebensjahre, in denen er kam (nachhall.ts). */

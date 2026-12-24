@@ -8,6 +8,7 @@ export * from './rules';
 export * from './health';
 export * from './crime';
 export * from './coup';
+export * from './laufbahn';
 export * from './untat';
 export * from './justice';
 export * from './prison';

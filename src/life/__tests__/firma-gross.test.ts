@@ -38,7 +38,7 @@ import {
 } from '../index';
 
 function rich(money = 2e8): GameState {
-  const s = startLife(content, { seed: 11, countryId: 'DE', firstName: 'Mika', lastName: 'Test' });
+  const s = startLife(content, { seed: 12, countryId: 'DE', firstName: 'Mika', lastName: 'Test' });
   s.character.age = 35;
   s.character.money = money;
   s.character.stats.smarts = 80;

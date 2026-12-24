@@ -1,5 +1,10 @@
 import type { Rng, GameState } from '../core';
 import {
+  activeBahn,
+  ausbauOptions,
+  bahnOffers,
+  bahnOptions,
+  buyAusbau,
   caseActions,
   chooseFaction,
   commitCrime,
@@ -8,6 +13,7 @@ import {
   currentScene,
   doCaseAction,
   doPrisonAction,
+  doSpur,
   hasFlag,
   hireLawyer,
   joinOrg,
@@ -16,6 +22,9 @@ import {
   orgOptions,
   paroleOption,
   prisonActions,
+  runOffer,
+  spurActions,
+  startBahn,
   startEscape,
   startParole,
   type LifeContent,
@@ -24,7 +33,7 @@ import {
 /*
  * Spielweise "kriminell" für die Balance-Simulation: ab 14 jedes Jahr eine Tat, meist die mit der besten
  * erwarteten Beute, mit Planung, wenn bezahlbar. Tritt Organisationen bei, taucht bei hoher Beweislage unter,
- * nimmt sich einen Anwalt und nutzt in Haft alle Möglichkeiten.
+ * nimmt sich einen Anwalt und nutzt in Haft alle Möglichkeiten. Bei geradem Seed läuft stattdessen eine kriminelle Laufbahn.
  */
 export function crimeYear(s: GameState, content: LifeContent, bot: Rng, scene: (st: GameState) => GameState): GameState {
   const run = (fn: () => GameState) => {
@@ -63,6 +72,26 @@ export function crimeYear(s: GameState, content: LifeContent, bot: Rng, scene: (
   if (age >= 18 && !life(s).justice?.org && bot.chance(0.4)) {
     const org = orgOptions(s, content).find((o) => o.eligible);
     if (org) run(() => joinOrg(s, content, org.org.id).state);
+  }
+
+  // Jedes zweite Leben macht eine Laufbahn daraus: Aufträge, Ausbau, und die Fährte im Blick.
+  if (s.seed % 2 === 0) {
+    if (!activeBahn(s) && bot.chance(0.6)) {
+      const o = bahnOptions(s).filter((x) => x.eligible);
+      if (o.length) run(() => startBahn(s, content, bot.pick(o).def.id).state);
+    }
+    if (activeBahn(s)) {
+      for (const x of ausbauOptions(s)) if (!x.owned && !x.reason && x.cost < s.character.money * 0.4) run(() => buyAusbau(s, x.def.id).state);
+      const spur = activeBahn(s)?.b.spur ?? 0;
+      const calm = spurActions(s).find((x) => !x.reason && x.id === (spur >= 80 ? 'ruhe' : 'spur'));
+      if (spur >= 55 && calm) run(() => doSpur(s, content, calm.id).state);
+      for (let n = 0; n < 3; n++) {
+        const best = bahnOffers(s, content).filter((v) => v.chance > 0.4).sort((x, y) => y.chance * y.loot[1] - x.chance * x.loot[1])[0];
+        if (!best || hasFlag(s, 'inHaft') || (n > 0 && bot.chance(0.4))) break;
+        run(() => runOffer(s, content, best.job.id).state);
+      }
+      return s;
+    }
   }
 
   if (age < 14 || bot.chance(0.15)) return s;

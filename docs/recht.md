@@ -20,3 +20,9 @@ Unrecht, das der Figur passiert, liegt als Fall in der Akte, bis sie handelt ode
 - Balance: Kriminelle wurden anfangs Multimillionäre. Dagegen wirken Einziehung bei Urteil, Schwarzgeld-Verbrauch 45 % im Jahr und Haftkosten. Bericht: `./bl sim krimi`.
 - Großer Coup (`coup.ts`, `coup.json`, ab 18): Einbruch als Szene in sieben Schritten. Ziel mit `minRep`, `base`, `loot`. Kontext `laerm` bringt Ermittler, `beute` hebt den Anteil. Zählt als Tat des Jahres (`tat`). Flag `coup_geschafft`.
 - Fiese Taten gegen Personen (`untat.ts`): Gerücht, Diebstahl, Sabotage, Prügelei, Erpressung, tödliche „Unfälle“. Stehen an der Person hinter „Hinterhältig“, nie gegen eigene Kinder, Gewalt und Erpressung nur unter Erwachsenen. Flag `moerder`.
+- Kriminelle Laufbahnen (`laufbahn.ts`, Inhalte `laufbahn.json`, Ereignisse `events-laufbahn`): zehn Wege (Hacker, Drogen, Diebe, Betrug, Schmuggel, Autos, Fälschen, Geldwäsche, Raub, Schattenwelt) mit je sechs Rängen. Zustand `life.bahn`, Ansicht `BahnSection.tsx` im Thema Risiko.
+  - Jedes Jahr drei Aufträge. Es gibt keine feste Grenze, aber jeder weitere Auftrag im Jahr ist schwerer und riskanter (`done`). `BAHN_XP` sind die Schwellen der Ränge, ab 92 Können wartet auf dem höchsten Rang das große Finale.
+  - Ein Auftrag ist die Szene `auftrag`. Fragen gelten für alle oder über `when.ctx.bahn` (Zahl `n` der Laufbahn). Kontext `laerm` bringt Ermittler, `beute` hebt den Anteil, `bonus` hebt die Chance in Punkten.
+  - `spur` (0 bis 100) ist die Fährte des Ermittlers. Ab 90 droht am Jahresende eine Razzia. `streit` ist der Ärger mit dem Rivalen, ab 50 sinkt das Nebeneinkommen.
+  - Neue Laufbahn: Eintrag in `bahnen` mit freier Nummer `n`, dazu `lauf_start_<id>` und `lauf_seite_<id>` (Ende `weg_seite_<id>` in `wege.json`).
+  - Immer als Spielszene erzählen, nie als Anleitung: keine Rezepte, Mengen oder nachmachbaren Schritte.

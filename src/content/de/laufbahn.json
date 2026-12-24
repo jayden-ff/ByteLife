@@ -1,0 +1,1104 @@
+{
+ "bahnen": [
+  {
+   "id": "hacker",
+   "n": 1,
+   "emoji": "💻",
+   "stat": "smarts",
+   "minAge": 14,
+   "crime": "hacking",
+   "income": 60000,
+   "name": "Hacker",
+   "desc": "Kapuze, Tastatur, kaltes Licht. Du kommst überall rein, nur nicht in die Sonne.",
+   "start": "Du bestellst dir einen Kapuzenpulli und nennst dich ab heute anders. Der Router nickt dir zu.",
+   "stufen": ["Skript-Kiddie","Nachteule","Graue Kapuze","Schattenadmin","Netzgespenst","Nullpunkt"],
+   "jobs": [
+    {"id":"h_noten","stufe":0,"emoji":"🏫","name":"Das Notensystem der Schule","desc":"Jemand zahlt für eine Drei in Chemie.","loot":[150,900],"p":0.62,"sev":2,"win":"Aus einer Fünf wird eine Drei. Der Hausmeister hat jetzt versehentlich Abitur."},
+    {"id":"h_ex","stufe":0,"emoji":"📱","name":"Das vergessene Passwort","desc":"Eine Dame will an alte Urlaubsfotos. Angeblich ihre eigenen.","loot":[150,900],"p":0.62,"sev":2,"win":"Das Passwort war „Passwort“. Du verlangst trotzdem den vollen Preis."},
+    {"id":"h_kuehl","stufe":1,"emoji":"🧊","name":"Der Supermarkt taut","desc":"Ein Konkurrent möchte, dass die Tiefkühltruhen kurz Urlaub machen.","loot":[600,3000],"p":0.55,"sev":2,"win":"Dreihundert Kunden bekommen geschenktes Eis. Du bist kurz ein Held."},
+    {"id":"h_werbetafel","stufe":1,"emoji":"📺","name":"Die große Werbetafel","desc":"Statt Zahnpasta soll dort etwas anderes laufen. Der Auftraggeber kichert.","loot":[600,3000],"p":0.55,"sev":2,"win":"Die Innenstadt sieht vier Stunden lang ein Hamstervideo. Die Zahnpasta verkauft sich besser."},
+    {"id":"h_casino","stufe":2,"emoji":"🎰","name":"Das Online-Casino","desc":"Es betrügt seine Kunden. Du betrügst jetzt das Casino.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Jeder Automat zeigt drei Kirschen. Der Betreiber zeigt drei Anwälte."},
+    {"id":"h_fitness","stufe":2,"emoji":"🏋️","name":"Die Kündigungsfrist","desc":"Zehntausend Leute kommen nicht aus ihrem Fitnessvertrag. Sie haben zusammengelegt.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Zehntausend Kündigungen, alle fristgerecht seit 2009. Das Volk weint vor Glück."},
+    {"id":"h_konzern","stufe":3,"emoji":"🏢","name":"Kundendaten eines Konzerns","desc":"Ein Vermittler zahlt gut und stellt keine Fragen. Das macht dir Sorgen.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Der Konzern merkt es nach neun Monaten. Er entschuldigt sich mit einem Gutschein."},
+    {"id":"h_wetter","stufe":3,"emoji":"🛰️","name":"Der Wettersatellit","desc":"Ein Festivalveranstalter braucht Sonne. Zumindest in der Vorhersage.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Sechzigtausend kommen ohne Regenjacke. Es schüttet. Du bist längst bezahlt."},
+    {"id":"h_bank","stufe":4,"emoji":"🏦","name":"Rundungsfehler einer Bank","desc":"Centbeträge, die niemand vermisst. Sehr, sehr viele davon.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Dein Konto wächst im Schlaf. Du schläfst trotzdem schlecht."},
+    {"id":"h_reederei","stufe":4,"emoji":"🚢","name":"Lösegeld von der Reederei","desc":"Zweihundert Schiffe wissen plötzlich nicht mehr, wohin sie fahren.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Sie zahlen nach vier Stunden. Ein Frachter bleibt freiwillig in der Karibik."},
+    {"id":"h_ministerium","stufe":5,"emoji":"🏛️","name":"Ein Ministerium, ganz leise","desc":"Der Auftraggeber hat einen Akzent und eine eigene Insel.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Das wichtigste Geheimnis des Landes: Niemand kann den Drucker bedienen. Es wird trotzdem bezahlt."},
+    {"id":"h_boerse","stufe":5,"emoji":"💱","name":"Drei Sekunden Börse","desc":"Du brauchst nur drei Sekunden Vorsprung. Und Nerven.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Drei Sekunden reichen. Ein Mann im Anzug schreit einen Bildschirm an."}
+   ],
+   "finale": {"id":"h_finale","stufe":5,"emoji":"🌍","name":"Einmal das ganze Internet","desc":"Fünf Minuten lang gehört dir jeder Bildschirm der Welt. Niemand hat das je geschafft.","loot":[250000,700000],"p":0.36,"sev":5,"win":"Fünf Minuten lang steht überall nur ein Satz: „Geht mal raus.“ Acht Milliarden Menschen schauen kurz aus dem Fenster."},
+   "ausbau": [
+    {"id":"h_stuhl","emoji":"🪑","name":"Ein sehr teurer Stuhl","desc":"Dein Rücken dankt es dir, deine Arbeit auch.","stufe":0,"cost":900,"upkeep":0,"chance":0.03},
+    {"id":"h_keller","emoji":"🖥️","name":"Serverraum im Keller","desc":"Heizt das ganze Haus. Die Nachbarn sind dankbar.","stufe":1,"cost":5000,"upkeep":900,"chance":0.05},
+    {"id":"h_maske","emoji":"🎭","name":"Sieben falsche Identitäten","desc":"Eine davon hat inzwischen mehr Freunde als du.","stufe":2,"cost":14000,"upkeep":2000,"ruhe":0.25},
+    {"id":"h_abo","emoji":"🔁","name":"Schutz im Abo","desc":"Firmen zahlen monatlich dafür, dass du sie in Ruhe lässt.","stufe":3,"cost":40000,"upkeep":5000,"income":0.6},
+    {"id":"h_team","emoji":"👥","name":"Drei Genies ohne Schlaf","desc":"Sie kosten vor allem Energydrinks.","stufe":4,"cost":90000,"upkeep":18000,"chance":0.06,"loot":0.25}
+   ],
+   "pech": ["Ein Pop-up fragt: „Sind Sie ein Roboter?“ Du klickst die falschen Ampeln an. Alles gesperrt.","Deine Mutter hat den Router ausgesteckt, um zu saugen.","Du warst drin. Dann kam ein Pflicht-Update."]
+  },
+  {
+   "id": "dealer",
+   "n": 2,
+   "emoji": "💊",
+   "stat": "smarts",
+   "minAge": 16,
+   "crime": "drogen",
+   "income": 110000,
+   "gefahr": 0.25,
+   "name": "Drogenhandel",
+   "desc": "Viel Bargeld, wenig Schlaf und Kunden, die nie pünktlich sind.",
+   "start": "Jemand drückt dir einen Rucksack in die Hand und sagt: „Nicht reinschauen.“ Du schaust rein.",
+   "stufen": ["Straßenecke","Stammlieferant","Viertelgröße","Großhändler","Kartellpartner","Schneekönig"],
+   "jobs": [
+    {"id":"d_park","stufe":0,"emoji":"🌳","name":"Die Bank im Park","desc":"Drei Kunden, ein Hund, der alles riecht.","loot":[150,900],"p":0.62,"sev":2,"win":"Der Hund mag dich. Die Kunden auch. In dieser Reihenfolge."},
+    {"id":"d_party","stufe":0,"emoji":"🎉","name":"Ausverkauf auf der Hausparty","desc":"Der Gastgeber nennt dich „die Überraschung“.","loot":[150,900],"p":0.62,"sev":2,"win":"Um drei Uhr nachts umarmen vierzig Leute dieselbe Zimmerpflanze."},
+    {"id":"d_festival","stufe":1,"emoji":"🎪","name":"Drei Tage Festival","desc":"Matsch, Bass und Kundschaft ohne Uhr.","loot":[600,3000],"p":0.55,"sev":2,"win":"Du verkaufst alles und verlierst einen Schuh. Ein guter Schnitt."},
+    {"id":"d_pizza","stufe":1,"emoji":"🍕","name":"Pizza Spezial","desc":"Eine Pizzeria sucht jemanden für die „Nummer 47“.","loot":[600,3000],"p":0.55,"sev":2,"win":"Ein Tourist bestellt wirklich nur Pizza. Es gibt keine."},
+    {"id":"d_revier","stufe":2,"emoji":"🏙️","name":"Zwei neue Straßen","desc":"Sie gehören schon jemandem. Noch.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Nach einem sehr stillen Kaffee gehören die Straßen dir."},
+    {"id":"d_agentur","stufe":2,"emoji":"💼","name":"Die Werbeagentur","desc":"Vierzig Kreative, eine Deadline, ein Lieferant: du.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Sie schreiben in einer Nacht zwölf Kampagnen. Alle für dasselbe Joghurt."},
+    {"id":"d_ladung","stufe":3,"emoji":"🚚","name":"Eine Ladung Ananas","desc":"In den meisten Kisten ist wirklich Ananas.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Du verdienst ein Vermögen und isst sechs Wochen lang Ananas."},
+    {"id":"d_skiort","stufe":3,"emoji":"⛷️","name":"Die Saison im Skiort","desc":"Die Gäste reden viel, schlafen nie und zahlen jeden Preis.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Ein Immobilienmakler erklärt dir sechs Stunden lang seine App. Dafür zahlt er doppelt."},
+    {"id":"d_landebahn","stufe":4,"emoji":"🛬","name":"Die Landebahn im Maisfeld","desc":"Ein Bauer, ein Traktor, ein Flugzeug ohne Licht.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Die Landung klappt. Am nächsten Morgen hält das Dorf es für Außerirdische."},
+    {"id":"d_gipfel","stufe":4,"emoji":"🤝","name":"Gipfeltreffen der Lieferanten","desc":"Fünf Clans, ein Konferenzhotel, ein sehr nervöses Buffet.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Alle unterschreiben. Der Wellnessbereich hat Wunder gewirkt."},
+    {"id":"d_uboot","stufe":5,"emoji":"🚢","name":"Das eigene U-Boot","desc":"Es wurde aus drei Badewannen gebaut und schwimmt fast immer.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Es taucht auf, genau vor der Küstenwache. Sie macht gerade Mittagspause."},
+    {"id":"d_insel","stufe":5,"emoji":"🏝️","name":"Eine Insel als Lager","desc":"Der Vorbesitzer hat auch die Affen dagelassen.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Das Geschäft läuft. Die Affen auch, den ganzen Tag, sehr schnell."}
+   ],
+   "finale": {"id":"d_finale","stufe":5,"emoji":"❄️","name":"Der große Schnee","desc":"Eine Lieferung, größer als alle davor zusammen. Danach nie wieder.","loot":[250000,700000],"p":0.36,"sev":5,"win":"Alles kommt an. Du zählst drei Tage lang Geld und merkst, dass dir niemand mehr nahesteht, der mitzählt."},
+   "ausbau": [
+    {"id":"d_handy","emoji":"📱","name":"Das zweite Handy","desc":"Es klingelt nur nachts.","stufe":0,"cost":400,"upkeep":100,"ruhe":0.1},
+    {"id":"d_laeufer","emoji":"🏃","name":"Zwei Läufer","desc":"Einer ist schnell, einer ist treu.","stufe":1,"cost":3500,"upkeep":1500,"income":0.3},
+    {"id":"d_imbiss","emoji":"🌯","name":"Ein Imbiss als Tarnung","desc":"Leider ist das Essen gut. Jetzt gibt es Schlangen.","stufe":2,"cost":18000,"upkeep":3000,"ruhe":0.25,"income":0.15},
+    {"id":"d_waechter","emoji":"🐕","name":"Leibwache mit Hund","desc":"Der Hund ist der Klügere.","stufe":3,"cost":30000,"upkeep":9000,"chance":0.06},
+    {"id":"d_hafen","emoji":"⚓","name":"Freunde am Hafen","desc":"Kisten verschwinden, bevor sie ankommen.","stufe":4,"cost":110000,"upkeep":22000,"loot":0.3,"income":0.3}
+   ],
+   "pech": ["Der Kunde trägt weiße Turnschuhe, eine Sonnenbrille und ein Funkgerät. Ganz schlechtes Zeichen.","Ein anderer hat denselben Platz, dieselbe Idee und mehr Cousins.","Dein Lieferant hat Traubenzucker geschickt. Die Kunden sind wütend, aber sehr wach."]
+  },
+  {
+   "id": "dieb",
+   "n": 3,
+   "emoji": "💎",
+   "stat": "fitness",
+   "minAge": 14,
+   "crime": "einbruch",
+   "income": 28000,
+   "gefahr": 0.15,
+   "name": "Meisterdieb",
+   "desc": "Leise Sohlen, flinke Finger. Vom Apfel auf dem Markt bis zu den Kronjuwelen.",
+   "start": "Du übst drei Wochen lang, deiner Tante die Brille von der Nase zu nehmen. Sie sucht sie noch.",
+   "stufen": ["Langfinger","Fassadenkraxler","Nachtschatten","Tresorflüstern","Phantom","Der leere Rahmen"],
+   "jobs": [
+    {"id":"k_markt","stufe":0,"emoji":"🍎","name":"Der Wochenmarkt","desc":"Viele Taschen, wenige Augen.","loot":[150,900],"p":0.62,"sev":1,"win":"Drei Geldbörsen und eine Gurke. Die Gurke war ein Reflex."},
+    {"id":"k_freibad","stufe":0,"emoji":"🏊","name":"Die Spinde im Freibad","desc":"Alle liegen auf der Wiese und denken an Pommes.","loot":[150,900],"p":0.62,"sev":1,"win":"Reiche Beute. Außerdem riechst du bis Oktober nach Chlor."},
+    {"id":"k_villa","stufe":1,"emoji":"🏡","name":"Villa mit Urlaubsfotos","desc":"Die Besitzer posten gerade live vom Strand.","loot":[600,3000],"p":0.55,"sev":2,"win":"Du gießt noch schnell die Blumen. Man ist ja kein Unmensch."},
+    {"id":"k_oper","stufe":1,"emoji":"🎻","name":"Garderobe der Oper","desc":"Vier Stunden Wagner. Mehr Zeit bekommst du nie.","loot":[600,3000],"p":0.55,"sev":2,"win":"Elf Pelze, neun Uhren. Der Tenor stirbt immer noch, als du gehst."},
+    {"id":"k_hotel","stufe":2,"emoji":"🏨","name":"Etage sieben, Grandhotel","desc":"Eine Erbin, ein Collier, ein sehr kleiner Balkon.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Die Erbin wacht auf, sieht dich und sagt: „Endlich nimmt es jemand.“"},
+    {"id":"k_schloss","stufe":2,"emoji":"🏰","name":"Das Silber auf dem Schloss","desc":"Der Graf ist pleite, das Besteck nicht.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Du kommst mit sechzig Löffeln heraus. Der Graf isst jetzt mit den Händen, wie seine Ahnen."},
+    {"id":"k_museum","stufe":3,"emoji":"🖼️","name":"Das kleine Museum","desc":"Ein Wärter, ein Meisterwerk, eine Kaffeemaschine.","loot":[5000,18000],"p":0.45,"sev":3,"win":"An der Wand hängt jetzt dein Bild vom Kindergarten. Drei Kritiker sind begeistert."},
+    {"id":"k_zug","stufe":3,"emoji":"🚂","name":"Der Nachtzug der Juweliere","desc":"Sie fahren zur Messe. Du fährst auch.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Du steigst eine Station früher aus. Mit sehr klimpernden Taschen."},
+    {"id":"k_auktion","stufe":4,"emoji":"🎨","name":"Das Auktionshaus","desc":"Heute Abend geht ein Diamant unter den Hammer. Oder unter deine Jacke.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Zum Ersten, zum Zweiten, zum Verschwunden."},
+    {"id":"k_yacht","stufe":4,"emoji":"⛵","name":"Die Yacht des Ölprinzen","desc":"Achtzig Meter lang, drei Pools, ein Safe hinter dem Aquarium.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Der Hai im Aquarium hat nur zugeschaut. Ihr versteht euch."},
+    {"id":"k_tresor","stufe":5,"emoji":"🗝️","name":"Der Tresor unter dem See","desc":"Unknackbar, sagen die, die ihn gebaut haben.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Er war nicht abgeschlossen. Du erzählst es niemandem."},
+    {"id":"k_kron","stufe":5,"emoji":"👑","name":"Die Krone auf Reisen","desc":"Vier Tage Staatsbesuch, eine Vitrine, sechshundert Wachen.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Der König trägt beim Bankett eine aus Pappe. Es fällt nur dir auf."}
+   ],
+   "finale": {"id":"k_finale","stufe":5,"emoji":"🌙","name":"Das berühmteste Bild der Welt","desc":"Alle kennen es. Niemand hat es je von hinten gesehen.","loot":[250000,700000],"p":0.36,"sev":5,"win":"Es hängt jetzt in deinem Bad. Auf der Rückseite steht ein Einkaufszettel von 1503."},
+   "ausbau": [
+    {"id":"k_schuhe","emoji":"👟","name":"Socken mit Gummisohle","desc":"Hässlich, aber lautlos.","stufe":0,"cost":200,"upkeep":0,"chance":0.03},
+    {"id":"k_hehler","emoji":"🧳","name":"Eine diskrete Pfandleihe","desc":"Sie fragt nur: „In bar oder in Kaffeemaschinen?“","stufe":1,"cost":4000,"upkeep":600,"loot":0.15},
+    {"id":"k_garten","emoji":"🏋️","name":"Eine Übungsfassade im Garten","desc":"Offiziell ein Kletterturm für Kinder. Die Kinder sind besser als du.","stufe":2,"cost":12000,"upkeep":800,"chance":0.06},
+    {"id":"k_alibi","emoji":"🎭","name":"Ein Doppelgänger fürs Alibi","desc":"Er sitzt für dich im Restaurant und bestellt immer Fisch.","stufe":3,"cost":35000,"upkeep":8000,"ruhe":0.3},
+    {"id":"k_galerie","emoji":"🖼️","name":"Eine Galerie mit Hintertür","desc":"Vorne moderne Kunst, hinten sehr alte.","stufe":4,"cost":100000,"upkeep":12000,"loot":0.25,"income":0.8}
+   ],
+   "pech": ["Du steckst im Katzenklappenrahmen fest. Die Katze ruft gefühlt die Polizei.","Der Alarm spielt „Für Elise“. Du bleibst kurz stehen, das war der Fehler.","Im Tresor liegt ein Zettel: „War schon da.“ Unterschrift: dein Rivale."]
+  },
+  {
+   "id": "betrug",
+   "n": 4,
+   "emoji": "🎭",
+   "stat": "looks",
+   "minAge": 16,
+   "crime": "heiratsschwindel",
+   "income": 42000,
+   "name": "Hochstapelei",
+   "desc": "Ein gutes Lächeln, ein falscher Titel und die Gabe, nie zu blinzeln.",
+   "start": "Du stellst dich im Spiegel als Graf vor. Der Spiegel glaubt dir.",
+   "stufen": ["Kleines Licht","Schönes Gesicht","Falscher Adel","Doktor von irgendwas","Tausend Namen","Die perfekte Lüge"],
+   "jobs": [
+    {"id":"b_tickets","stufe":0,"emoji":"🎟️","name":"Karten für ein Konzert, das es nicht gibt","desc":"Die Band ist seit zwölf Jahren getrennt. Das macht sie nur exklusiver.","loot":[150,900],"p":0.62,"sev":2,"win":"Alle kommen. Aus Verlegenheit singt jemand. Es wird ein schöner Abend."},
+    {"id":"b_hund","stufe":0,"emoji":"🐕","name":"Der adelige Hund","desc":"Ein Straßenhund, ein Stammbaum, ein Käufer mit Lupe.","loot":[150,900],"p":0.62,"sev":2,"win":"„Baron Fritz von Wurst“ wechselt den Besitzer und lebt fortan auf Samt."},
+    {"id":"b_herz","stufe":1,"emoji":"💍","name":"Drei Verlobungen im Frühling","desc":"Alle heißen dich „Schatz“. Das macht es einfacher.","loot":[600,3000],"p":0.55,"sev":2,"win":"Du bekommst drei Ringe und eine sehr nette Schwiegermutter. Die vermisst du."},
+    {"id":"b_wohnung","stufe":1,"emoji":"🏠","name":"Dieselbe Wohnung, vierzigmal","desc":"Vierzig Leute zahlen Kaution. Es ist nicht einmal deine Wohnung.","loot":[600,3000],"p":0.55,"sev":2,"win":"Am Einzugstag lernen sich vierzig Menschen kennen. Zwei heiraten."},
+    {"id":"b_gala","stufe":2,"emoji":"🥂","name":"Die Spendengala","desc":"Du sammelst für bedrohte Tiere, die du dir gestern ausgedacht hast.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Die „Zwergqualle“ rührt den ganzen Saal. Eine Dame will eine adoptieren."},
+    {"id":"b_arzt","stufe":2,"emoji":"🩺","name":"Drei Wochen Chefarzt","desc":"Du hast vier Staffeln einer Serie gesehen. Es muss reichen.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Du verschreibst allen Spaziergänge. Die Genesungsrate steigt um vierzig Prozent."},
+    {"id":"b_insel","stufe":3,"emoji":"🏝️","name":"Die Insel, die bei Flut verschwindet","desc":"Du verkaufst sie bei Ebbe.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Der Käufer ist begeistert. Er hat noch sechs Stunden."},
+    {"id":"b_startup","stufe":3,"emoji":"🚀","name":"Ein Start-up aus heißer Luft","desc":"Die Folien haben Farbverläufe. Mehr Produkt gibt es nicht.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Die Investoren zahlen, noch bevor du den Namen sagst. Er lautet „Luft“."},
+    {"id":"b_erbe","stufe":4,"emoji":"🏰","name":"Der verschollene Erbe","desc":"Eine Dynastie sucht seit 1998 ihren Enkel. Du übst das Muttermal.","loot":[11000,38000],"p":0.41,"sev":3,"win":"Die Großmutter weiß es sofort. „Egal“, flüstert sie, „die anderen sind schlimmer.“"},
+    {"id":"b_film","stufe":4,"emoji":"🎬","name":"Ein Film, der nie gedreht wird","desc":"Alle wollen mitspielen. Alle zahlen dafür.","loot":[11000,38000],"p":0.41,"sev":3,"win":"Er wird trotzdem für zwei Preise nominiert."},
+    {"id":"b_turm","stufe":5,"emoji":"🗼","name":"Ein Wahrzeichen im Angebot","desc":"Ein Schrotthändler hat Interesse. Und schon ein Maßband dabei.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Er zahlt bar. Am Montag kommt er mit einem Schneidbrenner und einem Lieferschein."},
+    {"id":"b_staat","stufe":5,"emoji":"🏳️","name":"Botschafter eines erfundenen Landes","desc":"Du brauchst eine Flagge, eine Hymne und sehr viel Selbstvertrauen.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Zwei echte Länder erkennen dich an. Eines schickt ein Fußballteam."}
+   ],
+   "finale": {"id":"b_finale","stufe":5,"emoji":"🏦","name":"Eine ganze Bank, komplett erfunden","desc":"Schalter, Kugelschreiber an Ketten, höfliche Schauspieler. Nur das Geld ist echt.","loot":[250000,700000],"p":0.36,"sev":5,"win":"Du wirst zur kundenfreundlichsten Bank des Jahres gewählt. Dann schließt du für immer."},
+   "ausbau": [
+    {"id":"b_anzug","emoji":"👔","name":"Ein Anzug, der lügt","desc":"Sitzt perfekt und gehört noch dem Verleih.","stufe":0,"cost":700,"upkeep":100,"chance":0.03},
+    {"id":"b_titel","emoji":"📜","name":"Urkunden für jede Gelegenheit","desc":"Du bist jetzt Kapitän, Notar und staatlich geprüfte Hebamme.","stufe":1,"cost":4000,"upkeep":500,"chance":0.05},
+    {"id":"b_buero","emoji":"🏢","name":"Büro mit leeren Aktenordnern","desc":"Die Empfangsdame weiß bis heute nicht, was ihr macht.","stufe":2,"cost":15000,"upkeep":4000,"income":0.4,"ruhe":0.1},
+    {"id":"b_paesse","emoji":"🛂","name":"Zwölf Pässe","desc":"Auf einem davon hast du einen Bart.","stufe":3,"cost":32000,"upkeep":4000,"ruhe":0.3},
+    {"id":"b_ensemble","emoji":"🎬","name":"Ein ganzes Schauspielensemble","desc":"Endlich feste Arbeit, sagen sie und weinen auf Kommando.","stufe":4,"cost":95000,"upkeep":20000,"chance":0.05,"loot":0.3}
+   ],
+   "pech": ["Der echte Graf steht neben dir am Buffet.","Du nennst dich im selben Gespräch Viktor und Leopold.","Das Opfer ist ebenfalls vom Fach. Am Ende fehlt dir die Uhr."]
+  },
+  {
+   "id": "schmuggel",
+   "n": 5,
+   "emoji": "📦",
+   "stat": "smarts",
+   "minAge": 18,
+   "crime": "schmuggel",
+   "income": 90000,
+   "gefahr": 0.12,
+   "name": "Schmuggel",
+   "desc": "Doppelte Böden, dunkle Buchten. Die Grenze ist für dich nur ein Vorschlag.",
+   "start": "Du kaufst einen Lieferwagen mit sehr viel Platz unter dem Boden. Der Verkäufer zwinkert.",
+   "stufen": ["Kofferraum","Grenzgänger","Nachtfracht","Hafenschatten","Kapitän ohne Flagge","Herrschaft der Meere"],
+   "jobs": [
+    {"id":"s_kaese","stufe":0,"emoji":"🧀","name":"Verbotener Käse","desc":"Er ist in elf Ländern illegal. Man riecht, warum.","loot":[150,900],"p":0.62,"sev":2,"win":"Der Zoll winkt dich durch, mit zugehaltener Nase."},
+    {"id":"s_kippen","stufe":0,"emoji":"🚬","name":"Hundert Stangen im Kinderwagen","desc":"Das Baby ist eine Puppe. Bitte nicht wecken.","loot":[150,900],"p":0.62,"sev":2,"win":"„Ganz der Vater“, sagt der Zöllner."},
+    {"id":"s_papagei","stufe":1,"emoji":"🦜","name":"Ein Papagei, der zu viel weiß","desc":"Er kennt die Namen aller Vorbesitzer. Und ihre PINs.","loot":[600,3000],"p":0.55,"sev":2,"win":"An der Grenze schweigt er. Danach verlangt er einen Anteil."},
+    {"id":"s_schampus","stufe":1,"emoji":"🍾","name":"Champagner für eine Trockenzone","desc":"Etikett: „Apfelschorle, prickelnd“.","loot":[600,3000],"p":0.55,"sev":2,"win":"Im ganzen Ort wird plötzlich sehr fröhlich Apfelschorle getrunken."},
+    {"id":"s_boot","stufe":2,"emoji":"🚤","name":"Schnellboot ohne Licht","desc":"Zwölf Seemeilen, kein Mond und ein Kapitän mit Seekrankheit.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Ihr kommt an. Der Kapitän küsst den Strand, der Strand schmeckt nach Diesel."},
+    {"id":"s_sarg","stufe":2,"emoji":"⚰️","name":"Der schwere Sarg","desc":"Onkel Heinrich reist zum dritten Mal in diesem Monat.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Der Zöllner kondoliert. Zum dritten Mal."},
+    {"id":"s_antike","stufe":3,"emoji":"🏺","name":"Antiken im Müslikarton","desc":"Zweitausend Jahre alt, jetzt mit Rosinen.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Der Sammler zahlt sofort. Du behältst die Rosinen."},
+    {"id":"s_tunnel","stufe":3,"emoji":"🚇","name":"Der Tunnel unter der Grenze","desc":"Gebaut von einem pensionierten U-Bahn-Fahrer, mit Ansagen.","loot":[5000,18000],"p":0.45,"sev":3,"win":"„Nächster Halt: Ausland.“ Alles pünktlich."},
+    {"id":"s_heli","stufe":4,"emoji":"🚁","name":"Übergabe über dem Meer","desc":"Zwei Hubschrauber, ein Seil, starker Wind.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Der Koffer wechselt den Besitzer. Dein Hut auch."},
+    {"id":"s_zirkus","stufe":4,"emoji":"🐘","name":"Mit dem Wanderzirkus über sechs Grenzen","desc":"Niemand durchsucht einen Elefanten.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Alles kommt an. Der Elefant bekommt Trinkgeld."},
+    {"id":"s_kreuzfahrt","stufe":5,"emoji":"🛳️","name":"Kreuzfahrt mit doppeltem Boden","desc":"Dreitausend Rentner, ein Shuffleboard, neun geheime Decks.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Die Rentner haben alles gewusst. Sie wollten mehr Buffet."},
+    {"id":"s_eisberg","stufe":5,"emoji":"🧊","name":"Fracht im Eisberg","desc":"Er treibt genau auf Kurs. Angeblich natürlich.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Drei Forscher vermessen ihn und wundern sich über den Heckmotor."}
+   ],
+   "finale": {"id":"s_finale","stufe":5,"emoji":"🌊","name":"Ein ganzer Hafen für eine Nacht","desc":"Sechs Stunden lang arbeiten alle Kräne nur für dich.","loot":[250000,700000],"p":0.36,"sev":5,"win":"Am Morgen ist der Hafen leer, gefegt und ein bisschen traurig."},
+   "ausbau": [
+    {"id":"s_boden","emoji":"🧳","name":"Koffer mit doppeltem Boden","desc":"Er hat auch einen dritten. Den findest selbst du nicht mehr.","stufe":0,"cost":500,"upkeep":0,"ruhe":0.1},
+    {"id":"s_wagen","emoji":"🚐","name":"Ein Lieferwagen vom Blumenladen","desc":"Riecht gut und fällt niemandem auf.","stufe":1,"cost":9000,"upkeep":1200,"chance":0.05},
+    {"id":"s_boot2","emoji":"🛥️","name":"Ein eigenes Schnellboot","desc":"Es heißt „Steuererklärung“, damit niemand an Bord will.","stufe":2,"cost":26000,"upkeep":4000,"loot":0.15,"income":0.2},
+    {"id":"s_zoll","emoji":"🛂","name":"Eine Freundin beim Zoll","desc":"Ihr schreibt euch Weihnachtskarten mit sehr genauen Uhrzeiten.","stufe":3,"cost":45000,"upkeep":12000,"ruhe":0.35},
+    {"id":"s_reederei","emoji":"🚢","name":"Eine Briefkastenreederei","desc":"Vier Schiffe, null Büros, ein Papagei als Prokurist.","stufe":4,"cost":130000,"upkeep":25000,"income":0.6,"loot":0.15}
+   ],
+   "pech": ["Der Zollhund setzt sich vor deinen Wagen und lächelt.","Die Ladung ist über Bord. Unten feiern jetzt die Fische.","Du hast am falschen Strand angelegt. Dort ist gerade Polizeisportfest."]
+  },
+  {
+   "id": "autos",
+   "n": 6,
+   "emoji": "🏎️",
+   "stat": "fitness",
+   "minAge": 18,
+   "crime": "autodiebstahl",
+   "income": 70000,
+   "gefahr": 0.2,
+   "name": "Autoschieberei",
+   "desc": "Heute vor der Oper, morgen auf einem anderen Kontinent.",
+   "start": "Du steigst in ein fremdes Auto, stellst den Sitz ein und fühlst dich sofort zu Hause.",
+   "stufen": ["Radkappe","Kurzschluss","Nachtgarage","Boxengasse","Schlüsselmeister","Vollgas"],
+   "jobs": [
+    {"id":"a_felgen","stufe":0,"emoji":"🛞","name":"Vier Felgen vor dem Bäcker","desc":"Der Fahrer kauft Croissants. Du hast drei Minuten.","loot":[150,900],"p":0.62,"sev":2,"win":"Das Auto steht jetzt auf vier Broten. Stilvoll."},
+    {"id":"a_roller","stufe":0,"emoji":"🛵","name":"Der Roller vom Lieferdienst","desc":"Die Pizza ist noch warm.","loot":[150,900],"p":0.62,"sev":2,"win":"Du lieferst die Pizza noch schnell aus. Fünf Sterne."},
+    {"id":"a_suv","stufe":1,"emoji":"🚙","name":"Der Geländewagen, der nie Gelände sah","desc":"Er parkt auf zwei Plätzen. Das macht es leichter.","loot":[600,3000],"p":0.55,"sev":2,"win":"Die Nachbarschaft applaudiert vom Balkon."},
+    {"id":"a_streife","stufe":1,"emoji":"🚓","name":"Ein Streifenwagen, nur geliehen","desc":"Ein Filmteam braucht ihn. Sagt es.","loot":[600,3000],"p":0.55,"sev":2,"win":"Unterwegs regelst du zwei Nachbarschaftsstreits. Du bist erstaunlich gut darin."},
+    {"id":"a_rennen","stufe":2,"emoji":"🏁","name":"Startgeld für ein Rennen ohne Regeln","desc":"Einmal durch den Hafen, Sieger nimmt alle Autos.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Du gewinnst fünf Autos und ein Autogrammheft."},
+    {"id":"a_star","stufe":2,"emoji":"🎤","name":"Der rosa Sportwagen des Schlagerstars","desc":"Er hat drei Fans auf dem Rücksitz.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Die Fans wollten sowieso nach Italien."},
+    {"id":"a_container","stufe":3,"emoji":"🚢","name":"Zwölf Limousinen im Container","desc":"Auf dem Papier sind es Waschmaschinen.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Ein Kunde beschwert sich, dass seine nicht schleudert."},
+    {"id":"a_werk","stufe":3,"emoji":"🏭","name":"Direkt vom Band","desc":"Das Modell kommt erst nächstes Jahr heraus.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Du fährst als Erste Person der Welt damit. Durch eine Waschanlage."},
+    {"id":"a_scheich","stufe":4,"emoji":"👑","name":"Die Sammlung des Scheichs","desc":"Zweihundert Wagen, zweihundert Wächter, ein Tiger.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Du nimmst vier. Der Tiger nimmt den Beifahrersitz."},
+    {"id":"a_formel","stufe":4,"emoji":"🏎️","name":"Der Rennwagen aus dem Museum","desc":"Er sprang seit 1956 nicht mehr an. Bis heute.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Die Besucher halten es für die Vorführung und klatschen."},
+    {"id":"a_autozug","stufe":5,"emoji":"🚅","name":"Ein ganzer Autozug","desc":"Hundertzwanzig Neuwagen, ein Lokführer mit Schulden.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Er kommt mit nur vier Minuten Verspätung in einem anderen Land an."},
+    {"id":"a_konvoi","stufe":5,"emoji":"🏛️","name":"Die Limousine des Präsidenten","desc":"Gepanzert, bewacht und mit sehr gutem Radio.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Der Präsident fährt jetzt Bus. Seine Umfragewerte steigen."}
+   ],
+   "finale": {"id":"a_finale","stufe":5,"emoji":"🏆","name":"Alle Autos einer Automesse","desc":"Eine Nacht, eine Halle, dreihundert Schlüssel.","loot":[250000,700000],"p":0.36,"sev":5,"win":"Am Morgen stehen in der Halle nur noch die Hostessen und ein Fahrrad."},
+   "ausbau": [
+    {"id":"a_werkzeug","emoji":"🔧","name":"Ein sehr seltsamer Werkzeugkasten","desc":"Darin liegen drei Schraubenzieher und ein Glücksschlumpf.","stufe":0,"cost":600,"upkeep":0,"chance":0.03},
+    {"id":"a_garage","emoji":"🏚️","name":"Garage mit Blick auf nichts","desc":"Niemand hört dich lackieren.","stufe":1,"cost":7000,"upkeep":1500,"ruhe":0.15},
+    {"id":"a_lack","emoji":"🎨","name":"Lackierstraße","desc":"Aus Rot wird Blau, aus Blau wird Ärger.","stufe":2,"cost":18000,"upkeep":3000,"loot":0.15,"ruhe":0.1},
+    {"id":"a_haendler","emoji":"🤝","name":"Ein Gebrauchtwagenhändler mit Herz","desc":"„Nur eine alte Dame gefahren“, sagt er. Bei jedem Panzer.","stufe":3,"cost":38000,"upkeep":6000,"income":0.5},
+    {"id":"a_faehre","emoji":"⛴️","name":"Anteile an einer Autofähre","desc":"Sie fährt immer etwas tiefer im Wasser als erlaubt.","stufe":4,"cost":115000,"upkeep":18000,"loot":0.25,"income":0.35}
+   ],
+   "pech": ["Der Wagen gehört einer Fahrschule. Du bremst. Das Auto bremst mit.","Auf dem Rücksitz schläft die Schwiegermutter des Besitzers. Jetzt nicht mehr.","Elektroauto, drei Prozent Akku. Die Flucht endet an der Ladesäule."]
+  },
+  {
+   "id": "faelscher",
+   "n": 7,
+   "emoji": "🖋️",
+   "stat": "smarts",
+   "minAge": 16,
+   "crime": "falschgeld",
+   "income": 52000,
+   "name": "Fälscherwerkstatt",
+   "desc": "Scheine, Pässe, alte Meister. Dein Original ist die Kopie.",
+   "start": "Du unterschreibst drei Stunden lang mit fremden Namen. Einer steht dir richtig gut.",
+   "stufen": ["Entschuldigungszettel","Unterschriftentalent","Druckerschwärze","Alte Schule","Zweites Original","Echter als echt"],
+   "jobs": [
+    {"id":"f_attest","stufe":0,"emoji":"📝","name":"Atteste für die ganze Klasse","desc":"Achtundzwanzig Schüler haben am selben Tag Mumps.","loot":[150,900],"p":0.62,"sev":2,"win":"Die Schule schließt vorsorglich. Du bist eine Legende auf dem Pausenhof."},
+    {"id":"f_fahrkarte","stufe":0,"emoji":"🚌","name":"Jahreskarten für den Bus","desc":"Das Hologramm ist aus Bonbonpapier.","loot":[150,900],"p":0.62,"sev":2,"win":"Der Kontrolleur sagt: „Schöner als unsere.“"},
+    {"id":"f_diplom","stufe":1,"emoji":"🎓","name":"Ein Diplom in Astrophysik","desc":"Der Kunde verkauft eigentlich Matratzen.","loot":[600,3000],"p":0.55,"sev":2,"win":"Er verkauft jetzt „kosmische Matratzen“. Es läuft hervorragend."},
+    {"id":"f_taschen","stufe":1,"emoji":"🏷️","name":"Zweihundert Designertaschen","desc":"Der Markenname hat einen Buchstaben zu viel. Fast keiner zählt nach.","loot":[600,3000],"p":0.55,"sev":2,"win":"Die Marke mit dem Extrabuchstaben ist jetzt angesagter als das Original."},
+    {"id":"f_scheine","stufe":2,"emoji":"💶","name":"Eine Kiste kleiner Scheine","desc":"Große fallen auf. Kleine fallen durch.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Auf den Scheinen lächelt der Mann ein bisschen. Es fühlt sich richtig an."},
+    {"id":"f_paesse","stufe":2,"emoji":"🛂","name":"Pässe für eine Zirkusfamilie","desc":"Elf Personen, sieben Berufe, ein Bär.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Der Bär heißt jetzt Herbert und darf wählen."},
+    {"id":"f_tagebuch","stufe":3,"emoji":"📜","name":"Das verlorene Tagebuch","desc":"Ein Verlag zahlt Unsummen für Gedanken, die du dir ausdenkst.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Historiker streiten jahrelang über den Eintrag: „Heute wieder Suppe.“"},
+    {"id":"f_wein","stufe":3,"emoji":"🍷","name":"Ein Jahrgang, den es nie gab","desc":"Traubensaft, Staub und ein sehr altes Etikett.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Ein Kenner schmeckt „Leder, Kirsche und den Untergang des Adels“."},
+    {"id":"f_meister","stufe":4,"emoji":"🖼️","name":"Ein neuer alter Meister","desc":"Er ist seit dreihundert Jahren tot und gerade sehr produktiv.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Es hängt nun neben einem echten. Der Echte wirkt etwas bemüht."},
+    {"id":"f_aktien","stufe":4,"emoji":"📈","name":"Aktien einer Firma von 1890","desc":"Sie baute Luftschiffe. Oder wird sie gebaut haben.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Drei Banken streiten um die Mehrheit an deiner Fantasie."},
+    {"id":"f_vertrag","stufe":5,"emoji":"🏛️","name":"Ein Staatsvertrag von 1743","desc":"Er schenkt einem kleinen Land ein größeres Stück Küste.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Das kleine Land hat jetzt einen Strand. Dein Auftraggeber hat ein Hotel dort."},
+    {"id":"f_saurier","stufe":5,"emoji":"🦴","name":"Ein Dinosaurier aus Gips","desc":"Er ist völlig neu. In jeder Hinsicht.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Die Fachwelt benennt ihn nach dir, unter falschem Namen."}
+   ],
+   "finale": {"id":"f_finale","stufe":5,"emoji":"💵","name":"Der perfekte Schein","desc":"Besser als das Original. Die Zentralbank würde ihn bevorzugen.","loot":[250000,700000],"p":0.36,"sev":5,"win":"Die Zentralbank erklärt aus Versehen die eigenen Scheine zu Fälschungen."},
+   "ausbau": [
+    {"id":"f_lupe","emoji":"🔎","name":"Eine Lupe, die alles sieht","desc":"Auch die Falten. Leider.","stufe":0,"cost":350,"upkeep":0,"chance":0.03},
+    {"id":"f_keller","emoji":"🖨️","name":"Eine Druckerei im Keller","desc":"Offiziell druckst du Hochzeitskarten. Du bist ausgebucht bis Mai.","stufe":1,"cost":8000,"upkeep":1200,"loot":0.15,"income":0.15},
+    {"id":"f_papier","emoji":"📃","name":"Ein Lager mit altem Papier","desc":"Riecht nach Bibliothek und Vorstrafe.","stufe":2,"cost":14000,"upkeep":1500,"chance":0.06},
+    {"id":"f_gutachter","emoji":"🧐","name":"Ein Gutachter mit Spielschulden","desc":"Er hält alles für echt, sogar seine Freunde.","stufe":3,"cost":36000,"upkeep":7000,"ruhe":0.3},
+    {"id":"f_atelier","emoji":"🎨","name":"Sechs begabte Kunststudenten","desc":"Sie malen lieber für dich als Taxi zu fahren.","stufe":4,"cost":85000,"upkeep":20000,"loot":0.25,"income":0.5}
+   ],
+   "pech": ["Auf dem Schein steht „Zwanizg“. Du hast viertausend davon.","Der Farbkasten war ausgelaufen. Der alte Meister hat jetzt eine blaue Phase.","Der Käufer hat das Original zu Hause. Über dem Sofa."]
+  },
+  {
+   "id": "waesche",
+   "n": 8,
+   "emoji": "🧺",
+   "stat": "smarts",
+   "minAge": 21,
+   "crime": "geldwaesche",
+   "income": 120000,
+   "name": "Geldwäsche",
+   "desc": "Aus schmutzig wird sauber. Mit Buchhaltung, Briefkästen und sehr vielen Quittungen.",
+   "start": "Ein höflicher Herr stellt einen Koffer auf deinen Tisch und fragt nach dem Schonwaschgang.",
+   "stufen": ["Weichspüler","Quittungsblock","Briefkastenfirma","Stille Teilhabe","Inselbankier","Strahlend weiß"],
+   "jobs": [
+    {"id":"w_automat","stufe":0,"emoji":"🪙","name":"Der Kaugummiautomat","desc":"Er verdient laut Buchhaltung elftausend im Monat.","loot":[150,900],"p":0.62,"sev":2,"win":"Das Finanzamt gratuliert zum erfolgreichsten Kaugummi des Landes."},
+    {"id":"w_quittung","stufe":0,"emoji":"🧾","name":"Zweihundert Quittungen bis morgen","desc":"Du brauchst vier Kugelschreiber und eine schlechte Handschrift.","loot":[150,900],"p":0.62,"sev":2,"win":"Ein Friseur hat jetzt angeblich auch nachts geöffnet."},
+    {"id":"w_nagel","stufe":1,"emoji":"💅","name":"Nagelstudio ohne Kundschaft","desc":"Der Umsatz ist fantastisch. Der Lack ist eingetrocknet.","loot":[600,3000],"p":0.55,"sev":2,"win":"Eine echte Kundin kommt herein. Alle erschrecken sich."},
+    {"id":"w_bowling","stufe":1,"emoji":"🎳","name":"Die ewig volle Bowlingbahn","desc":"Sechzig Bahnen, null Kugeln.","loot":[600,3000],"p":0.55,"sev":2,"win":"Laut Büchern wurde die ganze Nacht gebowlt. Von niemandem. Sehr gut sogar."},
+    {"id":"w_kunst","stufe":2,"emoji":"🖼️","name":"Moderne Kunst, sehr teuer","desc":"Ein gelber Strich wechselt viermal den Besitzer.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Beim fünften Mal kauft ihn ein echtes Museum. Mit echtem Geld."},
+    {"id":"w_bau","stufe":2,"emoji":"🏗️","name":"Ein Hochhaus, das nicht fertig werden darf","desc":"Solange gebaut wird, wird gewaschen.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Seit acht Jahren steht der Kran. Es gibt inzwischen Postkarten davon."},
+    {"id":"w_insel","stufe":3,"emoji":"🏝️","name":"Vierhundert Firmen, ein Briefkasten","desc":"Der Postbote hat Rückenschmerzen und einen Verdacht.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Der Postbote ist jetzt Geschäftsführer von sechs Firmen."},
+    {"id":"w_verein","stufe":3,"emoji":"⚽","name":"Ein Fußballverein in der vierten Liga","desc":"Der Zeugwart verdient laut Vertrag zwei Millionen.","loot":[5000,18000],"p":0.45,"sev":3,"win":"Ihr steigt versehentlich auf. Alle sind entsetzt."},
+    {"id":"w_casino","stufe":4,"emoji":"🎰","name":"Ein Casino, in dem alle gewinnen","desc":"Vor allem die mit den Koffern.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Ein echter Spieler verliert. Der Saal weiß nicht, wie man damit umgeht."},
+    {"id":"w_film","stufe":4,"emoji":"🎬","name":"Ein Actionfilm für hundert Millionen","desc":"Gedreht wird in deiner Garage.","loot":[11000,38000],"p":0.41,"sev":4,"win":"Der Film ist ein Flop. Genau wie geplant. Die Kritik lobt die Garage."},
+    {"id":"w_bank","stufe":5,"emoji":"🏦","name":"Eine Bank kaufen, von innen","desc":"Der Vorstand glaubt, es sei eine Fusion.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Du sitzt jetzt im Ethikrat. Deine Reden sind sehr beliebt."},
+    {"id":"w_land","stufe":5,"emoji":"🏳️","name":"Staatsanleihen eines sehr kleinen Landes","desc":"Es besteht aus einem Felsen und einer Notenpresse.","loot":[24000,80000],"p":0.38,"sev":4,"win":"Der Felsen hat jetzt die höchste Bonität der Welt."}
+   ],
+   "finale": {"id":"w_finale","stufe":5,"emoji":"🫧","name":"Der große Waschgang","desc":"Das Geld aller Familien, in einer Nacht, durch eine einzige Steuererklärung.","loot":[250000,700000],"p":0.36,"sev":5,"win":"Du bekommst sogar eine Rückerstattung."},
+   "ausbau": [
+    {"id":"w_rechner","emoji":"🧮","name":"Eine doppelte Buchhaltung","desc":"Eine fürs Amt, eine für die Wahrheit.","stufe":0,"cost":600,"upkeep":100,"chance":0.03},
+    {"id":"w_salon","emoji":"🧼","name":"Drei Waschsalons","desc":"Der Witz war zu gut, um ihn nicht zu machen.","stufe":1,"cost":10000,"upkeep":2000,"income":0.3},
+    {"id":"w_kasse","emoji":"📒","name":"Ein Buchhalter, der nichts vergisst","desc":"Leider auch deinen Geburtstag nicht. Es gibt immer Eierlikör.","stufe":2,"cost":16000,"upkeep":6000,"chance":0.06},
+    {"id":"w_kanzlei","emoji":"⚖️","name":"Eine Kanzlei mit sehr dicken Türen","desc":"Schon die Klingel kostet Geld.","stufe":3,"cost":48000,"upkeep":12000,"ruhe":0.35},
+    {"id":"w_insel2","emoji":"🏝️","name":"Eine Bank mit Palme","desc":"Die Palme ist die einzige Angestellte.","stufe":4,"cost":140000,"upkeep":22000,"loot":0.3,"income":0.4}
+   ],
+   "pech": ["Du hast die Koffer verwechselt. In deinem sind Badehosen.","Eine Praktikantin beim Finanzamt rechnet nach. Einfach so. Aus Freude.","Das Geld ging wirklich in die Waschmaschine. Es ist jetzt rosa."]
+  },
+  {
+   "id": "raub",
+   "n": 9,
+   "emoji": "🏦",
+   "stat": "fitness",
+   "minAge": 18,
+   "crime": "bankraub",
+   "income": 9000,
+   "gefahr": 0.32,
+   "name": "Raubüberfälle",
+   "desc": "Laut, schnell, gefährlich. Zwei Minuten Arbeit, zwanzig Jahre Risiko.",
+   "start": "Du probierst Masken an. Der Clown steht dir, macht dich aber auch traurig.",
+   "stufen": ["Strumpfmaske","Tankstellenschreck","Fluchtwagen","Schalterstürmer","Staatsfeind","Letzte Kugel"],
+   "jobs": [
+    {"id":"r_kiosk","stufe":0,"emoji":"🏪","name":"Der Kiosk an der Ecke","desc":"Der Besitzer schaut Fußball und merkt nichts.","loot":[150,900],"p":0.62,"sev":3,"win":"Er sagt nur: „Pssst, Elfmeter.“ Du wartest. Dann nimmst du die Kasse."},
+    {"id":"r_tanke","stufe":0,"emoji":"⛽","name":"Die Tankstelle um drei Uhr nachts","desc":"Ein müder Student, eine Kasse, eine Kamera aus Pappe.","loot":[150,900],"p":0.62,"sev":3,"win":"Er fragt nach deiner Treuekarte. Du gibst sie ihm fast."},
+    {"id":"r_wettbuero","stufe":1,"emoji":"💈","name":"Das Wettbüro","desc":"Alle haben gerade verloren. Die Stimmung ist gereizt.","loot":[600,3000],"p":0.55,"sev":4,"win":"Jemand wettet sogar darauf, dass du entkommst. Er gewinnt."},
+    {"id":"r_laster","stufe":1,"emoji":"🚚","name":"Ein Laster voller Fernseher","desc":"Der Fahrer macht seine Pause. Vorschrift ist Vorschrift.","loot":[600,3000],"p":0.55,"sev":4,"win":"Er sieht euch zu und macht weiter Pause. Vorschrift ist Vorschrift."},
+    {"id":"r_filiale","stufe":2,"emoji":"🏦","name":"Die Dorfbank","desc":"Eine Angestellte, die alle beim Vornamen kennt. Auch dich.","loot":[2000,8000],"p":0.5,"sev":4,"win":"„Grüß deine Mutter“, sagt sie und packt noch Kugelschreiber dazu."},
+    {"id":"r_juwelier","stufe":2,"emoji":"💎","name":"Der Juwelier zur Mittagszeit","desc":"Neunzig Sekunden, ein Hammer, sehr viel Glas.","loot":[2000,8000],"p":0.5,"sev":4,"win":"Du triffst drei Vitrinen und einen Heiratsantrag. Sie sagt Ja."},
+    {"id":"r_transporter","stufe":3,"emoji":"🚛","name":"Der Geldtransporter","desc":"Er fährt jeden Dienstag dieselbe Strecke. Heute ist Dienstag.","loot":[5000,18000],"p":0.45,"sev":5,"win":"Es regnet Scheine auf die Autobahn. Du behältst genug, der Rest macht Stau."},
+    {"id":"r_poker","stufe":3,"emoji":"🎰","name":"Die Pokerrunde der Paten","desc":"Nur wer den Verstand verloren hat, überfällt diese Leute.","loot":[5000,18000],"p":0.45,"sev":5,"win":"Sie sind so überrascht, dass sie applaudieren. Dann rennst du sehr schnell."},
+    {"id":"r_postzug","stufe":4,"emoji":"🚂","name":"Der Postzug","desc":"Wie in den alten Filmen, nur mit Verspätung.","loot":[11000,38000],"p":0.41,"sev":5,"win":"Er bleibt von selbst stehen. Signalstörung. Du bedankst dich beim Schaffner."},
+    {"id":"r_stadion","stufe":4,"emoji":"🏟️","name":"Die Kasse des Pokalfinales","desc":"Achtzigtausend Zeugen, alle schauen woanders hin.","loot":[11000,38000],"p":0.41,"sev":5,"win":"In der neunzigsten Minute fällt das Tor. In der einundneunzigsten bist du weg."},
+    {"id":"r_flughafen","stufe":5,"emoji":"🛩️","name":"Gold auf dem Rollfeld","desc":"Vierzig Kisten, elf Minuten, ein Flugzeug mit laufenden Turbinen.","loot":[24000,80000],"p":0.38,"sev":5,"win":"Dein Gabelstapler wird später im Museum stehen."},
+    {"id":"r_reserve","stufe":5,"emoji":"🏛️","name":"Die Zentralbank","desc":"Wände aus Stahl, Luft aus Vorschriften.","loot":[24000,80000],"p":0.38,"sev":5,"win":"Die Zentralbank gibt den Verlust in einer Fußnote bekannt. Du rahmst sie ein."}
+   ],
+   "finale": {"id":"r_finale","stufe":5,"emoji":"🎇","name":"Der Überfall zu Silvester","desc":"Mitternacht, überall Raketen. Niemand hört eine Explosion mehr oder weniger.","loot":[250000,700000],"p":0.36,"sev":5,"win":"Das ganze Land zählt rückwärts. Du zählst vorwärts, und zwar Bündel."},
+   "ausbau": [
+    {"id":"r_maske","emoji":"🎭","name":"Eine Maske, die nicht kratzt","desc":"Endlich kannst du dich konzentrieren.","stufe":0,"cost":150,"upkeep":0,"chance":0.03},
+    {"id":"r_karre","emoji":"🚗","name":"Ein unauffälliger Kombi","desc":"Beige. Mit Kindersitz. Niemand sieht je hin.","stufe":1,"cost":6000,"upkeep":900,"ruhe":0.15},
+    {"id":"r_fahrer","emoji":"🏎️","name":"Eine Fahrerin mit Rallye-Erfahrung","desc":"Sie spricht nur in Kurven.","stufe":2,"cost":15000,"upkeep":5000,"chance":0.06},
+    {"id":"r_scheune","emoji":"🏚️","name":"Eine Scheune voller Vorräte","desc":"Platz für sechs Leute, vierhundert Dosen Ravioli.","stufe":3,"cost":28000,"upkeep":3000,"ruhe":0.25},
+    {"id":"r_bande","emoji":"👥","name":"Eine Bande, die sich aufeinander verlässt","desc":"Ihr habt sogar einen Gruppenchat. Er heißt „Kegelverein“.","stufe":4,"cost":80000,"upkeep":18000,"chance":0.05,"loot":0.35}
+   ],
+   "pech": ["Die Bank hat seit März nur noch Onlineschalter. Es gibt dort jetzt Bubble-Tea.","Der Fluchtwagen steht im Halteverbot. Beziehungsweise stand.","Eine Oma mit Handtasche entscheidet, dass es ihr jetzt reicht."]
+  },
+  {
+   "id": "schatten",
+   "n": 10,
+   "emoji": "🗡️",
+   "stat": "fitness",
+   "minAge": 21,
+   "crime": "erpressung",
+   "income": 38000,
+   "gefahr": 0.32,
+   "fies": true,
+   "name": "Fürs Grobe",
+   "desc": "Erst treibst du Schulden ein, dann verschwinden Leute. Der dunkelste Weg von allen.",
+   "start": "Du stehst in einer Tür und sagst nichts. Der Raum wird trotzdem ruhiger. Man bietet dir Arbeit an.",
+   "stufen": ["Türrahmen","Schuldenbote","Harte Hand","Letzte Mahnung","Leiser Schritt","Der Schatten"],
+   "jobs": [
+    {"id":"x_tuer","stufe":0,"emoji":"🚪","name":"Einfach nur dastehen","desc":"Ein Wirt möchte, dass ein Gast das Rechnen lernt.","loot":[150,900],"p":0.62,"sev":2,"win":"Der Gast zahlt, gibt Trinkgeld und spült sogar ab."},
+    {"id":"x_anruf","stufe":0,"emoji":"📞","name":"Drei Anrufe ohne ein Wort","desc":"Du atmest nur. Darin bist du erstaunlich gut.","loot":[150,900],"p":0.62,"sev":2,"win":"Beim dritten Anruf überweist er. Mit Verwendungszweck: „Bitte aufhören“."},
+    {"id":"x_schulden","stufe":1,"emoji":"💸","name":"Alte Schulden, neue Zinsen","desc":"Er behauptet, er sei pleite. Er steht dabei im Pool.","loot":[600,3000],"p":0.55,"sev":2,"win":"Du setzt dich an den Beckenrand und wartest. Nach zwei Stunden ist er sehr schrumpelig und sehr zahlungswillig."},
+    {"id":"x_leihwagen","stufe":1,"emoji":"🚗","name":"Das Lieblingsauto als Pfand","desc":"Der Schuldner liebt es mehr als seine Kinder.","loot":[600,3000],"p":0.55,"sev":2,"win":"Er zahlt sofort. Seine Kinder schauen nachdenklich."},
+    {"id":"x_warnung","stufe":2,"emoji":"🥊","name":"Eine Warnung mit Nachdruck","desc":"Jemand redet zu viel. Er soll danach weniger reden.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Er sagt jetzt nur noch Guten Tag. Du schläfst in dieser Nacht nicht."},
+    {"id":"x_lokal","stufe":2,"emoji":"🔥","name":"Ein Lokal, das zu gut lief","desc":"Niemand soll verletzt werden. Das steht extra im Auftrag.","loot":[2000,8000],"p":0.5,"sev":3,"win":"Am Morgen ist da nur noch Asche und ein sehr stiller Koch."},
+    {"id":"x_zeuge","stufe":3,"emoji":"🌫️","name":"Der Zeuge muss umziehen","desc":"Weit weg. Er weiß es nur noch nicht.","loot":[5000,18000],"p":0.45,"sev":4,"win":"Er lebt jetzt als Schafhirte. Er schreibt, es gehe ihm besser."},
+    {"id":"x_koffer","stufe":3,"emoji":"🧳","name":"Ein Koffer, den man nicht öffnet","desc":"Du sollst ihn nur in den See bringen.","loot":[5000,18000],"p":0.45,"sev":4,"win":"Er sinkt langsam. Du stellst keine Fragen, auch dir nicht."},
+    {"id":"x_auftrag","stufe":4,"emoji":"🌑","name":"Ein Name auf einem Zettel","desc":"Mehr steht da nicht. Du weißt, was es heißt.","loot":[11000,38000],"p":0.41,"sev":5,"win":"Es ist schnell vorbei. Der Zettel brennt länger, als du dachtest."},
+    {"id":"x_konzert","stufe":4,"emoji":"🎻","name":"Loge vier, zweiter Akt","desc":"Beim Paukenschlag schaut niemand zur Seite.","loot":[11000,38000],"p":0.41,"sev":5,"win":"Nach dem Applaus bleibt ein Platz besetzt. Du bist längst an der Garderobe."},
+    {"id":"x_berg","stufe":5,"emoji":"🏔️","name":"Das Haus auf dem Berg","desc":"Zwölf Leibwächter und ein Mann, der seit Jahren mit dir rechnet.","loot":[24000,80000],"p":0.38,"sev":5,"win":"„Endlich“, sagt er und bietet dir Tee an. Den Rest erzählst du niemandem."},
+    {"id":"x_kollege","stufe":5,"emoji":"🕴️","name":"Ein Name, den du kennst","desc":"Er hat dir einmal das Handwerk beigebracht.","loot":[24000,80000],"p":0.38,"sev":5,"win":"Er hat die Tür offen gelassen. Du gehst als jemand anderes nach Hause."}
+   ],
+   "finale": {"id":"x_finale","stufe":5,"emoji":"🥀","name":"Der letzte Name","desc":"Er steht auf jeder Liste ganz oben. Danach gibt es keine Liste mehr.","loot":[250000,700000],"p":0.36,"sev":5,"win":"Der Boss aller Bosse ist weg. Auf dem Tisch liegt eine Rose und deine Kündigung."},
+   "ausbau": [
+    {"id":"x_mantel","emoji":"🧥","name":"Ein langer schwarzer Mantel","desc":"Macht die halbe Arbeit allein.","stufe":0,"cost":400,"upkeep":0,"chance":0.03},
+    {"id":"x_studio","emoji":"🥊","name":"Schlüssel zum Boxkeller","desc":"Du trainierst, wenn alle schlafen.","stufe":1,"cost":5000,"upkeep":800,"chance":0.05},
+    {"id":"x_blumen","emoji":"💐","name":"Ein Blumenladen als Tarnung","desc":"Deine Trauerkränze sind preisgekrönt.","stufe":2,"cost":14000,"upkeep":2500,"ruhe":0.25,"income":0.2},
+    {"id":"x_vermittlung","emoji":"📇","name":"Eine Vermittlerin mit Benimm","desc":"Sie nimmt zwanzig Prozent und jeden Zweifel.","stufe":3,"cost":36000,"upkeep":8000,"loot":0.25},
+    {"id":"x_leben","emoji":"🏡","name":"Ein zweites, langweiliges Leben","desc":"Vorort, Hecke, Grillabend. Dort bist du ein ganz anderer Mensch.","stufe":4,"cost":90000,"upkeep":15000,"ruhe":0.35}
+   ],
+   "pech": ["Du stehst vor der falschen Tür. Ein Kindergeburtstag hält dich für den Zauberer.","Er hat dich erwartet. Und seine drei Brüder.","Im entscheidenden Moment klingelt dein Handy. Es ist deine Mutter."]
+  }
+ ],
+ "rivalen": [{"id":"r1","name":"Rocco Sardelle"},{"id":"r2","name":"Lady Marzipan"},{"id":"r3","name":"Onkel Beton"},{"id":"r4","name":"Vera Vakuum"},{"id":"r5","name":"Tante Dynamit"},{"id":"r6","name":"Doktor Nebel"},{"id":"r7","name":"Miss Moneta"},{"id":"r8","name":"Zwiebel-Toni"},{"id":"r9","name":"Babyface Ludmilla"},{"id":"r10","name":"Prinz Eisen"},{"id":"r11","name":"Schwester Samt"},{"id":"r12","name":"Kalle Kaltschnauze"}],
+ "scenes": [
+  {
+   "kind": "auftrag",
+   "title": "Der Auftrag",
+   "emoji": "🗝️",
+   "moods": ["🚨","😰","😬","😏","😎"],
+   "flow": [["vor"],["mitte"]],
+   "steps": [
+    {
+     "id": "vor1",
+     "group": "vor",
+     "text": "Der Auftrag: {firma}. Eine Nacht hast du zum Vorbereiten.",
+     "weight": 0.45,
+     "choices": [
+      {"label":"Einen Plan zeichnen, mit Pfeilen","check":{"stat":"smarts","min":45},"pass":4,"fail":0,"reply":"Es wird ein guter Plan. Du hängst ihn kurz an den Kühlschrank.","replyFail":"Die Pfeile zeigen alle auf dich."},
+      {"label":"Acht Stunden schlafen. Profis schlafen","score":3,"reply":"Du wachst ausgeruht auf. Verdächtig ausgeruht."},
+      {"label":"Alles aus alten Filmen ableiten","chance":0.5,"pass":4,"fail":-1,"reply":"Es funktioniert exakt wie im Film. Sogar die Musik kommt von irgendwo.","replyFail":"Im Film stirbt der Kumpel. Du hast keinen dabei. Das macht es nicht besser."},
+      {"label":"Jemanden fragen, der dort arbeitet","check":{"stat":"looks","min":45},"pass":4,"fail":-1,"reply":"Zwei Kaffee später kennst du jeden Dienstplan und jede Affäre.","replyFail":"Du fragst den Chef.","ctxFail":{"laerm":1}},
+      {"label":"Gar nichts. Spontan bist du am besten","chance":0.45,"pass":5,"fail":-2,"reply":"Dein Kopf ist leer. Heute ist das ein Vorteil.","replyFail":"Dein Kopf ist leer. Heute ist das kein Vorteil."},
+      {"label":"Ein Alibi backen, wörtlich","score":3,"reply":"Drei Nachbarn schwören, du hättest die ganze Nacht Kuchen verteilt.","ctx":{"laerm":-1}},
+      {"label":"Die Karten legen","when":{"wesen":["spirituell","dramatisch"]},"chance":0.6,"pass":4,"fail":-1,"reply":"Du ziehst „Der Narr“. Du nimmst es als Kompliment und es stimmt.","replyFail":"Du ziehst dreimal den Turm. Es ist nicht einmal ein Turm im Spiel."},
+      {"label":"Doppelt so viel mitnehmen wollen","score":1,"reply":"Du packst den größeren Sack ein. Gier hat Henkel.","ctx":{"beute":2,"laerm":1}},
+      {"label":"Eine Checkliste mit vierzig Punkten","when":{"wesen":["pedantisch","schlau"]},"score":4,"reply":"Punkt 31: „Checkliste nicht liegen lassen.“ Du hakst ihn ab."}
+     ]
+    },
+    {
+     "id": "vor2",
+     "group": "vor",
+     "text": "{rivale} hat von der Sache gehört und will mitmachen. Halbe-halbe.",
+     "weight": 0.45,
+     "choices": [
+      {"label":"Einverstanden, aber nur mit Handschlag","chance":0.6,"pass":4,"fail":-1,"reply":"Zu zweit geht alles schneller. Sogar das Streiten.","ctx":{"beute":-2},"replyFail":"Beim Handschlag fehlt danach deine Uhr."},
+      {"label":"Nein. Und die Tür zumachen","score":2,"reply":"Von draußen hörst du noch eine Weile Beschimpfungen, sehr kreative."},
+      {"label":"Eine falsche Uhrzeit verraten","check":{"stat":"smarts","min":50},"pass":4,"fail":-2,"reply":"Um drei Uhr steht dort ein ganzes Team im Regen. Du bist um eins fertig.","replyFail":"Du hast aus Versehen die richtige gesagt.","ctxFail":{"laerm":1}},
+      {"label":"Eine Wette daraus machen: Wer zuerst da ist","check":{"stat":"fitness","min":50},"pass":5,"fail":-2,"reply":"Du gewinnst um eine Laternenlänge.","replyFail":"Ihr kommt gleichzeitig an und klingelt beide.","ctxFail":{"laerm":2}},
+      {"label":"„Du bekommst alles. Ich mache es für die Kunst.“","chance":0.5,"pass":3,"fail":0,"reply":"Das verwirrt so sehr, dass du allein gelassen wirst.","replyFail":"Man nimmt dich beim Wort.","ctxFail":{"beute":-3}},
+      {"label":"Tee anbieten und über früher reden","when":{"wesen":["herz","charmant"]},"score":4,"reply":"Am Ende weint jemand. Der Weg ist frei."},
+      {"label":"Drohend eine Karotte essen","when":{"wesen":["wild","chaotisch","fies"]},"chance":0.6,"pass":5,"fail":-1,"reply":"Knack. Knack. Ihr wart euch noch nie so einig, dass jemand gehen sollte.","replyFail":"Du verschluckst dich. Es wird dir auf den Rücken geklopft, etwas zu fest."},
+      {"label":"Zusagen und dann einfach nicht aufwachen","score":-1,"reply":"Du verschläfst wirklich. Der Auftrag beginnt mit Zahnpasta am Kinn."}
+     ]
+    },
+    {
+     "id": "mitte1",
+     "group": "mitte",
+     "text": "Mitten in der Arbeit klingelt dein Handy. Auf dem Display steht: „Mama“.",
+     "weight": 0.45,
+     "choices": [
+      {"label":"Drangehen und flüstern","chance":0.55,"pass":4,"fail":-2,"reply":"„Warum flüsterst du?“ „Bibliothek.“ Sie ist stolz auf dich.","replyFail":"„ICH HÖRE DICH NICHT!“, sagt sie. Alle anderen schon.","ctxFail":{"laerm":2}},
+      {"label":"Wegdrücken","score":1,"reply":"Sie ruft wieder an. Sie ruft immer wieder an."},
+      {"label":"Lautlos stellen und ein schlechtes Gewissen haben","score":3,"reply":"Stille. Nur dein Gewissen vibriert.","stats":{"happiness":-1}},
+      {"label":"Das Handy in einen Blumentopf eingraben","chance":0.6,"pass":3,"fail":-1,"reply":"Der Topf klingelt leise weiter. Niemand verdächtigt eine Palme.","replyFail":"Es liegt jetzt dort. Für immer. Mit deinem Namen drin.","ctxFail":{"laerm":2}},
+      {"label":"Sie um Rat fragen","chance":0.6,"pass":5,"fail":-1,"reply":"Sie sagt: „Nimm eine Jacke mit und geh hinten raus.“ Beides war richtig.","replyFail":"Sie sagt: „Komm sofort nach Hause.“ Fast tust du es."},
+      {"label":"Behaupten, du seist der Anrufbeantworter","chance":0.55,"pass":4,"fail":-1,"reply":"Sie spricht dir vier Minuten lang ein Rezept auf. Es klingt gut.","replyFail":"„Der Anrufbeantworter hustet?“","ctxFail":{"laerm":1}},
+      {"label":"Dem nächsten Wachmann das Telefon geben","when":{"wesen":["charmant","chaotisch","gerissen"]},"chance":0.6,"pass":6,"fail":-2,"reply":"Er redet zwanzig Minuten mit ihr. Du hast die Zeit deines Lebens.","replyFail":"Er kennt sie. Aus dem Chor.","ctxFail":{"laerm":2}},
+      {"label":"Den Klingelton mitsingen, als gehöre es so","chance":0.5,"pass":4,"fail":-2,"reply":"Jemand wirft dir Kleingeld zu.","replyFail":"Du singst sehr laut. Du singst sehr falsch.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "mitte2",
+     "group": "mitte",
+     "text": "{kommissar} sitzt gegenüber im Café, isst ein Stück Torte und schaut genau in deine Richtung.",
+     "weight": 0.45,
+     "choices": [
+      {"label":"Ganz normal weitergehen","chance":0.6,"pass":3,"fail":-1,"reply":"Du gehst so normal, dass es fast auffällt. Fast.","replyFail":"Niemand geht so normal.","ctxFail":{"laerm":1}},
+      {"label":"Freundlich winken","check":{"stat":"looks","min":50},"pass":4,"fail":-1,"reply":"Die Gabel winkt zurück. Dann kommt die Rechnung, und du bist weg.","replyFail":"Das Winken wird notiert. Mit Uhrzeit.","ctxFail":{"laerm":1}},
+      {"label":"Noch ein Stück Torte an den Tisch schicken","cost":20,"chance":0.7,"pass":4,"fail":0,"reply":"Schwarzwälder Kirsch. Die nächste halbe Stunde gehört dir.","replyFail":"Laktoseintoleranz. Jetzt ist es persönlich."},
+      {"label":"Abbrechen und morgen weitermachen","score":1,"reply":"Morgen ist auch ein Tag. Er hat allerdings weniger Beute.","ctx":{"beute":-1,"laerm":-2}},
+      {"label":"Sich als Schaufensterpuppe ausgeben","chance":0.5,"pass":5,"fail":-2,"reply":"Zwei Kunden fragen nach deinem Mantel. Einer kauft ihn.","replyFail":"Du niest.","ctxFail":{"laerm":2}},
+      {"label":"Den Feueralarm im Café auslösen","score":2,"reply":"Alle rennen hinaus. Nur die Torte bleibt sitzen.","ctx":{"laerm":1}},
+      {"label":"Hingehen und nach dem Weg fragen","when":{"wesen":["waghalsig","gerissen","charmant"]},"chance":0.6,"pass":6,"fail":-3,"reply":"Du bekommst eine Wegbeschreibung, die dich genau hinter das Ziel führt. Mit Skizze.","replyFail":"„Den Weg aufs Revier? Gern. Wir gehen zusammen.“ Du rennst.","ctxFail":{"laerm":3}},
+      {"label":"Beschleunigen. Jetzt oder nie","check":{"stat":"fitness","min":52},"pass":4,"fail":-1,"reply":"Du bist fertig, bevor die Kirsche gegessen ist.","replyFail":"Du stolperst über dein eigenes Tempo.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "mitte3",
+     "group": "mitte",
+     "text": "Ein kleines Kind steht plötzlich vor dir und fragt sehr laut: „Was machst du da?“",
+     "weight": 0.45,
+     "choices": [
+      {"label":"„Ich arbeite hier.“","chance":0.6,"pass":3,"fail":-1,"reply":"„Mein Papa auch“, sagt das Kind. „Der heult immer.“","replyFail":"„Stimmt gar nicht!“","ctxFail":{"laerm":1}},
+      {"label":"Ein Eis kaufen","cost":5,"score":4,"reply":"Drei Kugeln Schweigen. Der beste Deal des Tages."},
+      {"label":"Die Wahrheit sagen, pädagogisch verpackt","chance":0.5,"pass":4,"fail":-2,"reply":"Das Kind nickt lange. „Dann musst du aber leiser sein.“","replyFail":"Es wiederholt alles wörtlich vor der ganzen Kitagruppe.","ctxFail":{"laerm":2}},
+      {"label":"„Ich bin der Osterhase.“","chance":0.5,"pass":4,"fail":-1,"reply":"Du musst danach leider noch zwei Eier verstecken. Die Ohren waren überzeugend.","replyFail":"„Es ist November.“","ctxFail":{"laerm":1}},
+      {"label":"Zurückfragen: „Und was machst DU da?“","score":3,"reply":"Das Kind denkt nach. Es wird ein langes, gutes Gespräch über Dinosaurier."},
+      {"label":"Verstecken spielen vorschlagen. Es zählt","chance":0.7,"pass":5,"fail":-1,"reply":"Es zählt bis tausend. Es kann schon bis tausend zählen. Ein Glück.","replyFail":"Es kann nur bis drei zählen.","ctxFail":{"laerm":1}},
+      {"label":"Einen Lutscher teilen und Freunde werden","when":{"wesen":["herz","gluecklich"]},"score":5,"reply":"Beim Hinausgehen winkt es und ruft: „Tschüss, Klaus!“ Ein perfekter falscher Name.","ctx":{"laerm":-1}},
+      {"label":"Einfach wegrennen","score":-2,"reply":"Das Kind rennt mit. Es findet das toll.","ctx":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "hk1",
+     "group": "vor",
+     "text": "Drei Uhr nachts. Du brauchst einen Weg hinein.",
+     "when": {"ctx":{"bahn":{"min":1,"max":1}}},
+     "choices": [
+      {"label":"Den Praktikanten anrufen und „die IT“ sein","check":{"stat":"looks","min":45},"pass":5,"fail":-1,"reply":"Er ist so froh, dass endlich mal jemand anruft.","replyFail":"Der Praktikant ist die IT.","ctxFail":{"laerm":1}},
+      {"label":"Geduldig warten, bis jemand einen Fehler macht","score":3,"reply":"Es dauert elf Minuten. Es ist immer jemand aus dem Vertrieb."},
+      {"label":"Es mit „Sommer2026“ versuchen","chance":0.5,"pass":5,"fail":-1,"reply":"Du schämst dich ein bisschen für alle Beteiligten.","replyFail":"Es war „Sommer2027“. Sie sind weiter, als du dachtest."},
+      {"label":"Als Pizzabote ins Gebäude","chance":0.6,"pass":4,"fail":-2,"reply":"Man führt dich persönlich in den Serverraum. Dort haben sie Hunger.","replyFail":"Sie essen die Pizza und schicken dich weg."},
+      {"label":"Drei Bildschirme mehr anschließen","score":1,"reply":"Es hilft nicht. Es sieht nur so aus, und das hilft."},
+      {"label":"Einen ganzen Schwarm Rechner von der Leine lassen","score":2,"reply":"Sehr schnell drin. Sehr laut drin.","ctx":{"beute":1,"laerm":2}},
+      {"label":"Den alten Admin besuchen, dem man nie gedankt hat","when":{"wesen":["herz","charmant"]},"score":5,"reply":"Er weint, macht Tee und erklärt dir alles. Mit Zeichnungen."},
+      {"label":"Den eigenen Lieblingstrick, den nur du verstehst","when":{"wesen":["schlau","gerissen","pedantisch"]},"check":{"stat":"smarts","min":55},"pass":5,"fail":0,"reply":"Eine Zeile. Du rahmst sie dir später ein.","replyFail":"Du verstehst ihn auch nicht mehr."}
+     ]
+    },
+    {
+     "id": "hk2",
+     "group": "vor",
+     "text": "In einem Forum bietet „MondKalb77“ Hilfe an. Der Preis ist verdächtig niedrig.",
+     "when": {"ctx":{"bahn":{"min":1,"max":1}}},
+     "choices": [
+      {"label":"Annehmen. Niemand heißt aus Bosheit MondKalb","chance":0.6,"pass":4,"fail":-2,"reply":"MondKalb ist zwölf, brillant und muss um neun ins Bett.","replyFail":"MondKalb ist vierundfünfzig und beim Landeskriminalamt.","ctxFail":{"laerm":2}},
+      {"label":"Eine Fangfrage stellen","check":{"stat":"smarts","min":48},"pass":4,"fail":0,"reply":"Die Antwort ist falsch, aber menschlich falsch. Ihr werdet ein Team.","replyFail":"Du fällst selbst auf deine Frage herein."},
+      {"label":"Ablehnen und allein bleiben, wie immer","score":2,"reply":"Der Lüfter rauscht. Er versteht dich.","stats":{"happiness":-1}},
+      {"label":"MondKalb hacken, nur zur Sicherheit","chance":0.5,"pass":4,"fail":-1,"reply":"Du findest achttausend Katzenbilder. Du vertraust ihm jetzt völlig.","replyFail":"MondKalb war schneller. Dein Hintergrundbild ist jetzt ein Mondkalb.","ctxFail":{"laerm":1}},
+      {"label":"Doppelt zahlen und um Stillschweigen bitten","cost":400,"score":4,"reply":"MondKalb schreibt: „Welches Stillschweigen?“ Perfekt.","ctx":{"laerm":-1}},
+      {"label":"Per Videoanruf in die Augen schauen","chance":0.5,"pass":3,"fail":-1,"reply":"Ihr habt beide vergessen, die Kamera abzukleben. Es entsteht Vertrauen.","replyFail":"Dein Gesicht ist jetzt in einem Archiv.","ctxFail":{"laerm":2}},
+      {"label":"Das ganze Forum anheuern","when":{"wesen":["waghalsig","chaotisch","wild"]},"chance":0.5,"pass":5,"fail":-2,"reply":"Zweihundert Leute tippen gleichzeitig. Irgendwo fällt ein Kraftwerk kurz aus.","ctx":{"beute":2,"laerm":1},"replyFail":"Zweihundert Leute diskutieren sechs Stunden über die richtige Programmiersprache."},
+      {"label":"Nach dem schönsten Virus fragen, rein beruflich","score":1,"reply":"Es malt kleine Herzen auf den Bildschirm und löscht dann alles. Ihr seufzt beide."}
+     ]
+    },
+    {
+     "id": "hk3",
+     "group": "mitte",
+     "text": "Du bist drin. Da öffnet sich ein Chatfenster: „Hallo. Ich sehe dich.“",
+     "when": {"ctx":{"bahn":{"min":1,"max":1}}},
+     "choices": [
+      {"label":"„Nein, tust du nicht.“","chance":0.5,"pass":4,"fail":-1,"reply":"„Ach so. Entschuldigung.“ Das Fenster schließt sich.","replyFail":"„Du trägst einen Bademantel mit Enten.“","ctxFail":{"laerm":2}},
+      {"label":"Den Stecker ziehen","score":0,"reply":"Dunkel. Still. Auch der Kühlschrank ist aus.","ctx":{"laerm":-2,"beute":-1}},
+      {"label":"Fragen, wie der Tag war","check":{"stat":"looks","min":42},"pass":5,"fail":0,"reply":"Es ist Holger, Nachtschicht, seit elf Jahren allein. Er macht extra Pause für dich.","replyFail":"„Bis eben gut.“","ctxFail":{"laerm":1}},
+      {"label":"Ihm die Hälfte anbieten","chance":0.65,"pass":4,"fail":-2,"reply":"Er nimmt ein Drittel und eine Freundschaftsanfrage.","ctx":{"beute":-1},"replyFail":"Er schreibt mit. Er ist der Chef.","ctxFail":{"laerm":2}},
+      {"label":"Schneller tippen","check":{"stat":"smarts","min":52},"pass":4,"fail":-1,"reply":"Deine Finger verschwimmen. Das Fenster kommt nicht mehr mit.","replyFail":"Du tippst sehr schnell das Falsche.","ctxFail":{"laerm":1}},
+      {"label":"Ein Pop-up zurückschicken: „Sie haben gewonnen!“","chance":0.55,"pass":5,"fail":-1,"reply":"Er klickt drauf. Sie klicken immer drauf.","replyFail":"Er schickt dir auch eins. Du klickst drauf.","ctxFail":{"laerm":1}},
+      {"label":"Zurückschreiben: „Und ich sehe DICH.“","when":{"wesen":["dramatisch","fies","gerissen"]},"chance":0.7,"pass":5,"fail":-1,"reply":"Stille. Dann klebt am anderen Ende jemand sehr hastig eine Kamera ab.","replyFail":"„Was habe ich denn an?“ Du rätst Jeans.","ctxFail":{"laerm":1}},
+      {"label":"Alles mitnehmen und hinter dir aufräumen","score":1,"reply":"Du nimmst mehr, als du tragen kannst. Digital geht das.","ctx":{"beute":2,"laerm":1}}
+     ]
+    },
+    {
+     "id": "hk4",
+     "group": "mitte",
+     "text": "Fast geschafft: 98 Prozent. Und genau jetzt springt deine Katze auf die Tastatur.",
+     "when": {"ctx":{"bahn":{"min":1,"max":1}}},
+     "choices": [
+      {"label":"Die Katze sanft herunterheben","score":3,"reply":"Sie schnurrt. Der Balken auch."},
+      {"label":"Einfach auf Enter lassen","chance":0.5,"pass":6,"fail":-2,"reply":"Die Katze hat gerade eine Lücke gefunden, die kein Mensch kennt.","replyFail":"Die Katze hat gerade „jjjjjjjjj“ an den Vorstand geschickt.","ctxFail":{"laerm":2}},
+      {"label":"Mit einer Dose Thunfisch bestechen","score":4,"reply":"Sie kennt ihren Wert. Du respektierst das."},
+      {"label":"Sie anschreien","score":-2,"reply":"Sie schaut dich an und legt langsam die Pfote auf die Löschtaste."},
+      {"label":"Den Laserpointer einsetzen","chance":0.65,"pass":4,"fail":-1,"reply":"Sie jagt den Punkt in die Küche. 99. 100.","replyFail":"Der Punkt landet auf dem Netzschalter."},
+      {"label":"Du hast gar keine Katze","chance":0.5,"pass":3,"fail":-1,"reply":"Du behältst sie. Sie heißt jetzt Backup.","stats":{"happiness":3},"replyFail":"Sie trägt ein Halsband mit Kamera.","ctxFail":{"laerm":3}},
+      {"label":"Mit ihr zusammen tippen","when":{"wesen":["romantisch","herz","chaotisch"]},"score":5,"reply":"Vier Hände, vier Pfoten, ein Ziel. Ihr wart nie besser."},
+      {"label":"Ein neues Leben ohne Technik beginnen","score":-1,"reply":"Es dauert vierzig Sekunden. Dann schaust du doch nach."}
+     ]
+    },
+    {
+     "id": "dl1",
+     "group": "vor",
+     "text": "Die Ware liegt vor dir auf dem Küchentisch. Wohin damit bis morgen?",
+     "when": {"ctx":{"bahn":{"min":2,"max":2}}},
+     "choices": [
+      {"label":"In die Spieluhr der Großmutter","chance":0.6,"pass":4,"fail":-1,"reply":"Sie spielt jetzt etwas schneller.","replyFail":"Die Großmutter will heute Musik hören.","ctxFail":{"laerm":1}},
+      {"label":"Unter das Bett, wie alle","score":1,"reply":"Da liegt schon etwas. Vom Vormieter. Ihr schaut euch nur kurz an, das Paket und du."},
+      {"label":"Im Aquarium, hinter dem Schloss","chance":0.6,"pass":4,"fail":-1,"reply":"Der Goldfisch bewacht es mit glasigem Blick.","replyFail":"Die Verpackung war nicht dicht. Der Goldfisch schwimmt jetzt sehr zügig."},
+      {"label":"Gar nicht lagern, sofort los","check":{"stat":"fitness","min":48},"pass":4,"fail":-1,"reply":"Du bist weg, bevor der Tisch abgewischt ist.","replyFail":"Du läufst los und vergisst die Ware."},
+      {"label":"Bei der Nachbarin, „Katzenstreu“","chance":0.55,"pass":4,"fail":-2,"reply":"Sie fragt nicht. Sie hat auch keine Katze. Sie nimmt zwanzig Euro.","replyFail":"Sie hat eine Katze.","ctxFail":{"laerm":2}},
+      {"label":"In fünf Verstecken, mit Karte","when":{"wesen":["pedantisch","gerissen","schlau"]},"score":4,"reply":"Vier davon findest du morgen wieder. Das ist ein guter Schnitt.","ctx":{"laerm":-1}},
+      {"label":"Selbst probieren, wegen der Qualität","score":-3,"reply":"Es ist sehr gut. Es ist auch schon Donnerstag.","stats":{"happiness":2,"health":-4},"ctx":{"laerm":1}},
+      {"label":"Die Hälfte strecken","when":{"wesen":["fies","gerissen"]},"score":0,"reply":"Doppelte Menge, halbe Freundschaft.","ctx":{"beute":2,"laerm":1}}
+     ]
+    },
+    {
+     "id": "dl2",
+     "group": "vor",
+     "text": "Ein neuer Großkunde. Er trägt einen Anzug und sagt nie das Wort, um das es geht.",
+     "when": {"ctx":{"bahn":{"min":2,"max":2}}},
+     "choices": [
+      {"label":"Auch nie das Wort sagen","check":{"stat":"smarts","min":48},"pass":4,"fail":-1,"reply":"Ihr redet eine Stunde lang über „Blumenerde“. Am Ende kauft er acht Säcke.","replyFail":"Er wollte wirklich Blumenerde.","ctxFail":{"laerm":1}},
+      {"label":"Nach seinem Ausweis fragen","chance":0.5,"pass":4,"fail":0,"reply":"Er lacht. Dann zeigt er ihn. Er heißt wirklich so.","replyFail":"Es ist ein Dienstausweis. Du rennst.","ctxFail":{"laerm":2}},
+      {"label":"Den doppelten Preis nennen","chance":0.6,"pass":3,"fail":-1,"reply":"Er zahlt, ohne zu blinzeln. Du hättest das Dreifache sagen sollen.","ctx":{"beute":2},"replyFail":"Er steht auf und knöpft das Jackett zu. Ganz langsam."},
+      {"label":"Treffen nur in der Sauna, wegen der Kabel","score":4,"reply":"Niemand versteckt etwas. Alle sind sehr ehrlich und sehr rot.","ctx":{"laerm":-1}},
+      {"label":"Ihn dem Hund vorstellen","chance":0.65,"pass":4,"fail":-1,"reply":"Der Hund legt den Kopf auf seinen Schuh. Alles gut.","replyFail":"Der Hund gibt Pfötchen. Der Hund kennt ihn aus der Hundeschule der Polizei.","ctxFail":{"laerm":2}},
+      {"label":"Ablehnen, zu glatt","score":2,"reply":"Du nimmst lieber die üblichen Verrückten.","ctx":{"beute":-1,"laerm":-1}},
+      {"label":"Ihm zuhören. Er will eigentlich reden","when":{"wesen":["herz","charmant"]},"score":5,"reply":"Er kauft trotzdem. Und schickt an Weihnachten eine Karte."},
+      {"label":"Eine Kostprobe in seinen Kaffee","when":{"wesen":["fies","wild"]},"chance":0.5,"pass":4,"fail":-3,"reply":"Er unterschreibt alles. Auch die Speisekarte.","replyFail":"Er hat die Tassen vertauscht.","statsFail":{"health":-5},"ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "dl3",
+     "group": "mitte",
+     "text": "Übergabe im Parkhaus. Der andere hat drei Leute mitgebracht. Abgemacht war keiner.",
+     "when": {"ctx":{"bahn":{"min":2,"max":2}}},
+     "choices": [
+      {"label":"Auf dein imaginäres Team zeigen","chance":0.55,"pass":5,"fail":-2,"reply":"„Ebene zwei, vier Mann.“ Sie schauen hoch. Eine Taube schaut zurück, sehr professionell.","replyFail":"„Welche Ebene zwei?“ Es gibt nur eine."},
+      {"label":"Umdrehen und gehen","score":1,"reply":"Hinter dir ruft einer: „Komm, war doch nur mein Cousin!“","ctx":{"beute":-1}},
+      {"label":"Ruhig bleiben, langsam zählen","check":{"stat":"happiness","min":48},"pass":4,"fail":-1,"reply":"Bei „neunzig“ schwitzen sie mehr als du.","replyFail":"Du verzählst dich. Dreimal."},
+      {"label":"Allen Kaugummi anbieten","score":4,"reply":"Kauen verbindet. Niemand schießt mit Pfefferminz im Mund."},
+      {"label":"Zuerst zuschlagen","check":{"stat":"fitness","min":58},"pass":5,"fail":-4,"reply":"Es dauert zwölf Sekunden. Danach ist der Preis verhandelbar.","ctx":{"beute":2},"replyFail":"Es dauert zwölf Sekunden. Du liegst nach zwei.","statsFail":{"health":-10}},
+      {"label":"Das Auto ein bisschen anrollen lassen","chance":0.6,"pass":3,"fail":-1,"reply":"Sie springen zur Seite. Der Koffer nicht. Danke für den Koffer.","ctx":{"beute":1},"replyFail":"Du rollst gegen die Säule. Airbag.","ctxFail":{"laerm":1}},
+      {"label":"Laut nach einem Parkticket suchen","when":{"wesen":["chaotisch","dramatisch","schlau"]},"score":5,"reply":"Alle suchen mit. Ihr findet drei Tickets und irgendwie Frieden."},
+      {"label":"Das Codewort sagen: „Polizei!“","chance":0.5,"pass":4,"fail":-2,"reply":"Alle rennen. Nur das Geld bleibt stehen.","ctx":{"beute":1},"replyFail":"Echte Polizei, zwei Reihen weiter, schaut auf.","ctxFail":{"laerm":3}}
+     ]
+    },
+    {
+     "id": "dl4",
+     "group": "mitte",
+     "text": "Ein Stammkunde sieht schlecht aus. Richtig schlecht. Er will mehr als sonst.",
+     "when": {"ctx":{"bahn":{"min":2,"max":2}}},
+     "choices": [
+      {"label":"Nichts verkaufen, einen Arzt rufen","score":3,"reply":"Er hasst dich eine Woche lang. Dann bekommst du eine Nachricht: „Danke.“","stats":{"happiness":3},"ctx":{"beute":-1}},
+      {"label":"Verkaufen. Geschäft ist Geschäft","score":2,"reply":"Er zählt dir Münzen in die Hand. Du siehst ihn danach nie wieder.","stats":{"happiness":-6},"ctx":{"beute":1}},
+      {"label":"Ihm eine Suppe kaufen und zuhören","cost":12,"score":3,"reply":"Er war mal Lehrer. Er korrigiert deine Rechtschreibung auf der Serviette.","stats":{"happiness":2}},
+      {"label":"Weniger geben und lügen","check":{"stat":"smarts","min":45},"pass":3,"fail":-1,"reply":"Er merkt es nicht. Du merkst es.","stats":{"happiness":-1},"replyFail":"Er merkt es sofort und wird laut.","ctxFail":{"laerm":1}},
+      {"label":"Seine Schwester anrufen","when":{"wesen":["herz","romantisch"]},"score":4,"reply":"Sie holt ihn ab. Sie sagt nichts zu dir. Das sagt genug.","stats":{"happiness":3}},
+      {"label":"Wegschauen und jemand anderen schicken","score":1,"reply":"Dein Läufer fragt später, warum du das nicht selbst gemacht hast.","stats":{"happiness":-3}},
+      {"label":"Ihn anstellen, als Buchhalter","chance":0.45,"pass":5,"fail":-2,"reply":"Er ist brillant, wenn er schläft. Er schläft jetzt wieder.","replyFail":"Die Kasse stimmt danach nicht mehr. Er auch nicht.","ctxFail":{"beute":-2}},
+      {"label":"Ihn vor den anderen rauswerfen","when":{"wesen":["fies","hitzig"]},"score":1,"reply":"Alle haben jetzt Respekt. Oder Angst. Es klingt gleich.","stats":{"happiness":-4}}
+     ]
+    },
+    {
+     "id": "db1",
+     "group": "vor",
+     "text": "Du beobachtest das Ziel seit drei Nächten. Was fällt dir auf?",
+     "when": {"ctx":{"bahn":{"min":3,"max":3}}},
+     "choices": [
+      {"label":"Der Wachmann geht immer um halb zwei rauchen","score":4,"reply":"Sieben Minuten. Er raucht gründlich."},
+      {"label":"Das Badfenster ist gekippt","check":{"stat":"fitness","min":50},"pass":5,"fail":-1,"reply":"Du passt genau durch. Seit heute isst du weniger Brot.","replyFail":"Du passt genau halb durch.","ctxFail":{"laerm":1}},
+      {"label":"Es gibt noch jemanden, der beobachtet","chance":0.5,"pass":4,"fail":-1,"reply":"Ihr nickt euch zu und losst. Du gewinnst.","replyFail":"Es ist die Polizei. Sie hat bessere Sandwiches.","ctxFail":{"laerm":2}},
+      {"label":"Die Alarmanlage ist nur ein Aufkleber","chance":0.6,"pass":5,"fail":-3,"reply":"Ein sehr überzeugender Aufkleber. Kompliment an die Druckerei.","replyFail":"Es ist ein Aufkleber über einer Alarmanlage.","ctxFail":{"laerm":2}},
+      {"label":"Nichts. Du bist eingeschlafen","score":-1,"reply":"Ein Igel hat dich zugedeckt, so gut er konnte."},
+      {"label":"Alle Bewohner tragen dieselben Hausschuhe","check":{"stat":"smarts","min":48},"pass":4,"fail":0,"reply":"Du kaufst auch ein Paar. Man grüßt dich im Flur.","replyFail":"Falsche Größe. Du klackst.","ctxFail":{"laerm":1}},
+      {"label":"Der Hund ist einsam","when":{"wesen":["herz","charmant","romantisch"]},"score":5,"reply":"Du bringst ihm einen Knochen und deine Sorgen. Er bewacht jetzt dich."},
+      {"label":"Das alles ist unter deinem Niveau","when":{"wesen":["dramatisch","waghalsig"]},"chance":0.55,"pass":4,"fail":-2,"reply":"Du gehst durch die Vordertür. Man hält sie dir auf.","replyFail":"Drehtür. Vier Runden.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "db2",
+     "group": "vor",
+     "text": "Womit gehst du heute Nacht los?",
+     "when": {"ctx":{"bahn":{"min":3,"max":3}}},
+     "choices": [
+      {"label":"Seil, Handschuhe, Taschenlampe","score":3,"reply":"Klassisch. Deine Großmutter wäre stolz und entsetzt."},
+      {"label":"Nur mit einer Büroklammer","check":{"stat":"smarts","min":52},"pass":5,"fail":-2,"reply":"Drei Türen, eine Büroklammer, null Angeberei. Na gut, ein bisschen.","replyFail":"Sie ist jetzt gerade. Die Tür ist immer noch zu."},
+      {"label":"Mit einem riesigen leeren Koffer","score":1,"reply":"Optimismus auf Rollen. Die Rollen quietschen.","ctx":{"beute":2,"laerm":1}},
+      {"label":"Mit einem Blumenstrauß, falls dich jemand sieht","score":4,"reply":"„Ach, für mich?“, fragt eine Dame im Treppenhaus. Ja. Ab jetzt schon."},
+      {"label":"Mit einem Trampolin","when":{"wesen":["chaotisch","wild","waghalsig"]},"chance":0.5,"pass":6,"fail":-2,"reply":"Erster Stock. Zweiter Stock. Kurz den Mond.","replyFail":"Es war ein Vordach dazwischen.","statsFail":{"health":-5},"ctxFail":{"laerm":1}},
+      {"label":"Mit warmem Tee in der Thermoskanne","score":3,"reply":"Du bist der einzige entspannte Dieb der Stadt.","stats":{"happiness":1}},
+      {"label":"Mit Parfüm, damit man sich erinnert","when":{"wesen":["romantisch","dramatisch","charmant"]},"score":1,"reply":"Die Zeitung nennt dich „den Duft“. Die Spurensicherung auch.","stats":{"happiness":3},"ctx":{"laerm":2}},
+      {"label":"In Socken","check":{"stat":"fitness","min":45},"pass":4,"fail":0,"reply":"Kein Laut. Nur kalte Zehen.","ctx":{"laerm":-1},"replyFail":"Parkett. Frisch gebohnert. Du kommst schneller an als geplant."}
+     ]
+    },
+    {
+     "id": "db3",
+     "group": "mitte",
+     "text": "Im Dunkeln stehst du plötzlich vor einer alten Dame im Nachthemd. Sie hält eine Taschenlampe.",
+     "when": {"ctx":{"bahn":{"min":3,"max":3}}},
+     "choices": [
+      {"label":"„Sie träumen.“","chance":0.6,"pass":5,"fail":-1,"reply":"„Schon wieder so einer“, murmelt sie und geht ins Bett.","replyFail":"„In meinen Träumen sehen sie besser aus.“","ctxFail":{"laerm":1}},
+      {"label":"Höflich grüßen und nach Mäusen suchen","check":{"stat":"looks","min":45},"pass":4,"fail":-1,"reply":"Sie zeigt dir, wo die Mäuse sind. Und den Schmuck, falls die Mäuse dran waren.","ctx":{"beute":1},"replyFail":"Sie hat keine Mäuse. Sie hat eine Tröte.","ctxFail":{"laerm":2}},
+      {"label":"Mit ihr einen Kakao trinken","score":4,"reply":"Sie redet bis vier. Dann sagt sie: „Nehmen Sie die Vase. Die ist von meiner Schwester.“","stats":{"happiness":3},"ctx":{"beute":1}},
+      {"label":"Durchs Fenster, sofort","check":{"stat":"fitness","min":52},"pass":3,"fail":-1,"reply":"Du landest in den Rosen. Mit Haltung.","ctx":{"beute":-1},"replyFail":"Du landest in den Rosen. Ohne Haltung.","statsFail":{"health":-4},"ctxFail":{"beute":-1}},
+      {"label":"Dich als ihr Enkel ausgeben","chance":0.55,"pass":5,"fail":-2,"reply":"Sie steckt dir fünfzig Euro zu und fragt nach der Schule.","replyFail":"Der echte Enkel kommt aus dem Bad.","ctxFail":{"laerm":2}},
+      {"label":"Stehen bleiben. Vielleicht sieht sie schlecht","chance":0.5,"pass":4,"fail":-1,"reply":"Sie hängt ihren Morgenmantel an dir auf.","replyFail":"Sie sieht hervorragend.","ctxFail":{"laerm":1}},
+      {"label":"Ihr einen Job anbieten","when":{"wesen":["gerissen","charmant","chaotisch"]},"chance":0.6,"pass":6,"fail":0,"reply":"„Ich dachte schon, es fragt nie jemand.“ Sie kennt alle Tresore der Straße.","ctx":{"beute":2},"replyFail":"„Nur mit Rentenversicherung.“"},
+      {"label":"Die Taschenlampe tauschen: Deine ist besser","score":2,"reply":"Sie freut sich aufrichtig. Du findest den Ausgang nun nicht mehr."}
+     ]
+    },
+    {
+     "id": "db4",
+     "group": "mitte",
+     "text": "Die Beute liegt vor dir. Daneben liegt etwas, das viel mehr wert ist und viel mehr wiegt.",
+     "when": {"ctx":{"bahn":{"min":3,"max":3}}},
+     "choices": [
+      {"label":"Beides","check":{"stat":"fitness","min":58},"pass":3,"fail":-3,"reply":"Dein Rücken schreibt schon den Beschwerdebrief. Aber beides ist draußen.","ctx":{"beute":3},"replyFail":"Du schaffst es bis zur Tür. Die Tür schafft es nicht.","ctxFail":{"laerm":2}},
+      {"label":"Beim Plan bleiben","score":4,"reply":"Disziplin ist langweilig und unbezahlbar."},
+      {"label":"Tauschen: das Schwere nehmen","check":{"stat":"fitness","min":50},"pass":3,"fail":-1,"reply":"Du rollst es. Es rollt gut. Es rollt sehr gut.","ctx":{"beute":2},"replyFail":"Es rollt ohne dich weiter.","ctxFail":{"beute":-1,"laerm":1}},
+      {"label":"Ein Foto machen und wiederkommen","score":2,"reply":"Das Foto wird sehr schön. Du machst es kurz zum Hintergrundbild."},
+      {"label":"Den Aufzug rufen","chance":0.5,"pass":4,"fail":-2,"reply":"Er kommt. Es läuft Bossa nova.","ctx":{"beute":2},"replyFail":"Er kommt. Es steht schon jemand drin.","ctxFail":{"laerm":2}},
+      {"label":"Etwas Schönes, Wertloses mitnehmen","when":{"wesen":["romantisch","herz","spirituell"]},"score":3,"reply":"Ein kleiner Porzellanfrosch. Du weißt, dass es richtig war.","stats":{"happiness":4},"ctx":{"beute":-1}},
+      {"label":"Einen Zettel dalassen: „Tolle Wohnung!“","score":2,"reply":"Fünf Sterne. Du unterschreibst zum Glück nicht.","stats":{"happiness":2},"ctx":{"laerm":1}},
+      {"label":"Alles zurücklegen, weil es zu einfach war","when":{"wesen":["dramatisch","waghalsig"]},"chance":0.4,"pass":5,"fail":-3,"reply":"Du gehst, kommst zurück und nimmst es richtig. Mit Rolle.","ctx":{"beute":1},"replyFail":"Beim Zurückkommen ist abgeschlossen."}
+     ]
+    },
+    {
+     "id": "bt1",
+     "group": "vor",
+     "text": "Du brauchst einen Namen für heute. Etwas, das nach altem Geld klingt.",
+     "when": {"ctx":{"bahn":{"min":4,"max":4}}},
+     "choices": [
+      {"label":"Leopold von Hohenzwirn","score":3,"reply":"Schon beim Aussprechen wächst dir ein Monokel."},
+      {"label":"Einfach „Der Prinz“","check":{"stat":"looks","min":52},"pass":5,"fail":-1,"reply":"Niemand fragt, wovon. Ein Kellner verbeugt sich.","replyFail":"„Der Musiker?“ Du musst singen."},
+      {"label":"Deinen echten Namen. Den erwartet niemand","chance":0.5,"pass":4,"fail":-2,"reply":"Alle halten ihn für den schlechtesten Decknamen der Welt.","replyFail":"Jemand aus der Grundschule steht am Empfang.","ctxFail":{"laerm":2}},
+      {"label":"Einen, den das Opfer schon kennt","check":{"stat":"smarts","min":52},"pass":5,"fail":-2,"reply":"„Ach, Sie sind das!“ Ja. Genau. Du bist das.","replyFail":"Er kennt ihn. Aus dem Gefängnis.","ctxFail":{"laerm":1}},
+      {"label":"Einen Doppelnamen mit dreifachem Bindestrich","chance":0.6,"pass":3,"fail":0,"reply":"Man bittet dich nie, ihn zu buchstabieren. Man bittet dich herein.","replyFail":"Du vergisst selbst die Mitte."},
+      {"label":"Den Namen auf dem Joghurt im Kühlschrank","when":{"wesen":["chaotisch","gluecklich"]},"chance":0.6,"pass":4,"fail":-1,"reply":"„Graf Bifidus“ kommt überraschend gut an.","replyFail":"Jemand frühstückt denselben."},
+      {"label":"Schweigen und bedeutungsvoll schauen","check":{"stat":"happiness","min":48},"pass":4,"fail":0,"reply":"Man nennt dich ab jetzt „Exzellenz“. Du hast nichts gesagt.","replyFail":"Man holt einen Arzt."},
+      {"label":"Einen, der eine traurige Geschichte hat","when":{"wesen":["romantisch","dramatisch","gerissen"]},"score":5,"reply":"„Der letzte seiner Linie“, flüsterst du. Drei Leute halten deine Hand.","ctx":{"beute":1}}
+     ]
+    },
+    {
+     "id": "bt2",
+     "group": "vor",
+     "text": "Das Opfer heißt Kunibert, ist steinreich und sammelt Kuckucksuhren.",
+     "when": {"ctx":{"bahn":{"min":4,"max":4}}},
+     "choices": [
+      {"label":"Alles über Kuckucksuhren lernen","check":{"stat":"smarts","min":46},"pass":4,"fail":0,"reply":"Nach zwei Nächten findest du sie wirklich interessant. Das ist das Gefährliche.","replyFail":"Du sagst „Piepmatz“. Er zuckt."},
+      {"label":"Dich als Kuckucksuhr-Papst ausgeben","chance":0.55,"pass":5,"fail":-2,"reply":"Er küsst deinen Ring. Es ist ein Kaugummiautomatenring.","replyFail":"Er ist der Kuckucksuhr-Papst.","ctxFail":{"laerm":1}},
+      {"label":"Ihm eine Uhr schenken, in der sein Name steht","cost":120,"score":4,"reply":"Er weint. Um zwölf Uhr weint er zwölfmal."},
+      {"label":"Seine Einsamkeit erkennen","when":{"wesen":["herz","charmant","fies"]},"score":5,"reply":"Ihr telefoniert jeden Abend. Es wird schwerer als gedacht.","stats":{"happiness":-1},"ctx":{"beute":1}},
+      {"label":"Ganz schnell, ganz viel, dann weg","chance":0.5,"pass":3,"fail":-2,"reply":"Er unterschreibt beim zweiten Kuckuck.","ctx":{"beute":2},"replyFail":"Er liest das Kleingedruckte. Laut. Mit Fragen.","ctxFail":{"laerm":1}},
+      {"label":"Ihn vor Betrügern warnen","check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"Er vertraut jetzt nur noch dir.","replyFail":"„Komisch, genau das hat der letzte auch gesagt.“","ctxFail":{"laerm":1}},
+      {"label":"Seine Haushälterin auf deine Seite ziehen","chance":0.6,"pass":4,"fail":-1,"reply":"Sie wartet seit dreißig Jahren auf jemanden wie dich.","replyFail":"Sie ist die eigentliche Chefin. Und hellwach.","ctxFail":{"laerm":1}},
+      {"label":"In einem Kuckuckskostüm erscheinen","when":{"wesen":["wild","chaotisch"]},"chance":0.5,"pass":6,"fail":-2,"reply":"Kunibert steht auf. „Endlich.“","replyFail":"Es ist eine Beerdigung."}
+     ]
+    },
+    {
+     "id": "bt3",
+     "group": "mitte",
+     "text": "Alles läuft. Dann sagt jemand: „Moment. Wir kennen uns doch.“",
+     "when": {"ctx":{"bahn":{"min":4,"max":4}}},
+     "choices": [
+      {"label":"„Natürlich! Monaco!“","check":{"stat":"looks","min":48},"pass":5,"fail":-1,"reply":"„Monaco!“, ruft er. Er war nie in Monaco. Du auch nicht. Es war herrlich.","replyFail":"„Nein. Bielefeld.“","ctxFail":{"laerm":1}},
+      {"label":"„Mein Zwilling. Er ist der Böse.“","chance":0.55,"pass":4,"fail":-1,"reply":"Man bedauert dich und bestellt dir ein Getränk.","replyFail":"Er war mit deinem Zwilling verheiratet.","ctxFail":{"laerm":1}},
+      {"label":"Herzlich umarmen und dabei denken","score":3,"reply":"Eine Umarmung sind sechs Sekunden Bedenkzeit. Du brauchst fünf."},
+      {"label":"Sofort auf die Toilette","score":1,"reply":"Das Fenster dort ist klein, aber motivierend.","ctx":{"beute":-1,"laerm":-1}},
+      {"label":"Beleidigt sein. Sehr beleidigt","when":{"wesen":["dramatisch","hitzig"]},"chance":0.65,"pass":5,"fail":-1,"reply":"Er entschuldigt sich eine halbe Stunde lang und investiert.","ctx":{"beute":1},"replyFail":"Er ist noch beleidigter. Er hat mehr Übung."},
+      {"label":"Alles zugeben, lachend","chance":0.45,"pass":5,"fail":-3,"reply":"„Köstlich!“, ruft der Saal. „Ein echter Betrüger!“ Man klatscht.","stats":{"happiness":3},"replyFail":"Nur einer lacht nicht. Er wählt.","ctxFail":{"laerm":3}},
+      {"label":"Ihn in den Plan einweihen und beteiligen","score":3,"reply":"Er wollte schon immer mal. Er ist Steuerberater.","ctx":{"beute":-2}},
+      {"label":"Einen Ohnmachtsanfall bekommen","chance":0.6,"pass":4,"fail":-1,"reply":"Du wachst mit einem nassen Tuch und einem Blankoscheck auf.","replyFail":"Unter den Gästen sind elf Ärzte.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "bt4",
+     "group": "mitte",
+     "text": "Kurz vor dem Ziel sagt das Opfer: „Sie sind der erste ehrliche Mensch, den ich je getroffen habe.“",
+     "when": {"ctx":{"bahn":{"min":4,"max":4}}},
+     "choices": [
+      {"label":"Lächeln und das Geld nehmen","score":4,"reply":"Dein Lächeln hält. Es hält noch im Taxi. Zu Hause nicht mehr.","stats":{"happiness":-4}},
+      {"label":"Nur die Hälfte nehmen","score":3,"reply":"Du redest dir ein, das sei Moral. Es fühlt sich fast so an.","stats":{"happiness":1},"ctx":{"beute":-2}},
+      {"label":"Ihm die Wahrheit sagen","when":{"wesen":["herz","romantisch"]},"chance":0.5,"pass":4,"fail":-2,"reply":"Er lacht, bis er weint. „Dann nehmen Sie es. Sie haben es sich verdient.“","stats":{"happiness":5},"replyFail":"Er weint nur.","statsFail":{"happiness":-6},"ctxFail":{"laerm":1}},
+      {"label":"„Und Sie der erste, der es merkt.“","check":{"stat":"looks","min":50},"pass":5,"fail":0,"reply":"Er schenkt dir zusätzlich seine Uhr. Mit Kuckuck.","ctx":{"beute":1},"replyFail":"Er wird rot. Dann misstrauisch."},
+      {"label":"Schnell gehen, bevor du nachdenkst","score":3,"reply":"Du denkst erst an der dritten Ampel nach.","stats":{"happiness":-2}},
+      {"label":"Ihn verkuppeln, als Ausgleich","chance":0.6,"pass":4,"fail":0,"reply":"Ein Jahr später bekommst du eine Hochzeitseinladung, unter falschem Namen.","stats":{"happiness":4},"replyFail":"Er verliebt sich in dich.","ctxFail":{"laerm":1}},
+      {"label":"Mehr verlangen. Er würde alles geben","when":{"wesen":["fies","gerissen"]},"score":2,"reply":"Er gibt alles. Alles ist sehr viel.","stats":{"happiness":-6},"ctx":{"beute":3}},
+      {"label":"Fragen, ob er das schriftlich hätte","score":3,"reply":"Du rahmst den Satz. Er hängt neben zwölf falschen Diplomen.","stats":{"happiness":2}}
+     ]
+    },
+    {
+     "id": "sm1",
+     "group": "vor",
+     "text": "Die Kisten müssen heute Nacht rüber. Wo versteckst du die Ware?",
+     "when": {"ctx":{"bahn":{"min":5,"max":5}}},
+     "choices": [
+      {"label":"Unter einer Ladung Fisch","score":4,"reply":"Niemand schaut nach. Niemand kommt näher als drei Meter."},
+      {"label":"In vierzig Teddybären","chance":0.6,"pass":4,"fail":-1,"reply":"Einer brummt etwas tiefer als die anderen.","replyFail":"Ein Zöllner sammelt Teddybären.","ctxFail":{"laerm":1}},
+      {"label":"Ganz offen, mit einem großen Schild „WARE“","chance":0.45,"pass":6,"fail":-3,"reply":"„Endlich mal einer, der ordentlich beschriftet.“ Stempel.","replyFail":"Sie fragen: „Welche Ware?“ Du hast darauf keine Antwort vorbereitet.","ctxFail":{"laerm":2}},
+      {"label":"Im doppelten Boden","score":3,"reply":"Solide. Fast schon spießig."},
+      {"label":"In den Reifen","check":{"stat":"smarts","min":48},"pass":4,"fail":-1,"reply":"Du rollst buchstäblich auf Gewinn.","replyFail":"Es klappert bei jeder Umdrehung.","ctxFail":{"laerm":1}},
+      {"label":"In einem Hochzeitskleid, mit Schleppe","when":{"wesen":["romantisch","dramatisch","chaotisch"]},"score":5,"reply":"Die Zöllner werfen Reis. Du wirfst den Strauß."},
+      {"label":"Gar nicht: ein zweites Fahrzeug als Köder","chance":0.6,"pass":5,"fail":-1,"reply":"Der Köder wird zwei Stunden zerlegt. Es war dein altes Auto. Es lohnt sich trotzdem.","replyFail":"Sie winken den Köder durch.","ctxFail":{"laerm":1}},
+      {"label":"Einfach mehr einpacken. Platz ist noch","score":0,"reply":"Die Stoßdämpfer seufzen.","ctx":{"beute":2,"laerm":1}}
+     ]
+    },
+    {
+     "id": "sm2",
+     "group": "vor",
+     "text": "Dein Fahrer heißt Pepe. Pepe hat gestern geheiratet und heute noch nicht geschlafen.",
+     "when": {"ctx":{"bahn":{"min":5,"max":5}}},
+     "choices": [
+      {"label":"Pepe schlafen lassen, selbst fahren","score":4,"reply":"Pepe schnarcht die Nationalhymnen aller Länder, die ihr durchquert."},
+      {"label":"Sechs Espresso für Pepe","chance":0.5,"pass":4,"fail":-2,"reply":"Ihr kommt eine Stunde vor der Abfahrt an.","replyFail":"Pepe fährt sehr gut. In die falsche Richtung."},
+      {"label":"Die Braut fahren lassen","score":5,"reply":"Sie hat früher Lastwagen gefahren. Und Pepe auch, meistens nach Hause."},
+      {"label":"Den ganzen Hochzeitszug als Tarnung nehmen","when":{"wesen":["charmant","wild","gerissen"]},"chance":0.7,"pass":6,"fail":-1,"reply":"Achtzig Autos hupen über die Grenze. Zoll und Braut tanzen.","stats":{"happiness":3},"replyFail":"Der Schwiegervater ist Zöllner.","ctxFail":{"laerm":2}},
+      {"label":"Verschieben","score":1,"reply":"Der Kunde ist nicht begeistert. Er schickt trotzdem eine Kaffeemaschine zur Hochzeit.","ctx":{"beute":-1,"laerm":-1}},
+      {"label":"Pepe eine Rede halten lassen, damit er wach bleibt","score":2,"reply":"Vier Stunden über die Liebe. Du bist jetzt auch verheiratet, gefühlt."},
+      {"label":"Pepe wecken mit kaltem Wasser","when":{"wesen":["fies","hitzig"]},"chance":0.5,"pass":3,"fail":-2,"reply":"Er ist wach. Er redet nicht mehr mit dir. Auch gut.","replyFail":"Er war gerade am Steuer.","statsFail":{"health":-4},"ctxFail":{"laerm":1}},
+      {"label":"Mit der Bahn fahren","chance":0.5,"pass":4,"fail":-1,"reply":"Mit zwanzig Koffern und einem Gruppenticket. Der Schaffner hilft tragen.","replyFail":"Der Anschluss ist weg. Die Koffer nicht.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "sm3",
+     "group": "mitte",
+     "text": "An der Grenze. Der Zöllner klopft an die Scheibe und schaut dich lange an.",
+     "when": {"ctx":{"bahn":{"min":5,"max":5}}},
+     "choices": [
+      {"label":"Freundlich lächeln und die Papiere reichen","check":{"stat":"looks","min":45},"pass":4,"fail":-1,"reply":"Er stempelt, ohne hinzusehen. Dein Lächeln tut bis zum Abend weh.","replyFail":"Dein Lächeln ist zu groß.","ctxFail":{"laerm":1}},
+      {"label":"Selbst eine Frage stellen: „Wo gibt es hier gute Suppe?“","score":5,"reply":"Er steigt fast ein, um es dir zu zeigen."},
+      {"label":"Weinen","chance":0.55,"pass":5,"fail":-1,"reply":"Er weint mit. Er hatte auch eine Woche.","replyFail":"Er reicht dir ein Taschentuch und eine Durchsuchungsanordnung.","ctxFail":{"laerm":2}},
+      {"label":"Gas geben","check":{"stat":"fitness","min":55},"pass":3,"fail":-4,"reply":"Der Schlagbaum ist jetzt zwei Schlagbäume.","ctx":{"laerm":2},"replyFail":"Rückwärtsgang.","ctxFail":{"laerm":3}},
+      {"label":"Einen Schein im Pass vergessen","cost":150,"chance":0.65,"pass":4,"fail":-2,"reply":"„Sie haben da etwas verloren.“ Er behält es sicherheitshalber.","replyFail":"Er hält ihn gegen das Licht. Dann dich.","ctxFail":{"laerm":2}},
+      {"label":"„Ich habe ganz viele Drogen dabei!“, lachen","when":{"wesen":["waghalsig","wild","chaotisch"]},"chance":0.5,"pass":6,"fail":-4,"reply":"Er lacht, bis er sich hinsetzen muss. „Weiterfahren, Sie Vogel.“","replyFail":"Er lacht nicht. Zöllner lachen darüber nie.","ctxFail":{"laerm":3}},
+      {"label":"Seinen Hund loben","chance":0.6,"pass":4,"fail":-1,"reply":"Der Hund wedelt so, dass er nichts mehr riecht.","replyFail":"Der Hund ist im Dienst.","ctxFail":{"laerm":2}},
+      {"label":"Schnarchen. Pepe redet","score":2,"reply":"Pepe zeigt vierhundert Hochzeitsfotos. Nach dem neunzigsten dürft ihr fahren."}
+     ]
+    },
+    {
+     "id": "sm4",
+     "group": "mitte",
+     "text": "Auf hoher See. Vor euch blinkt etwas. Es ist entweder ein Leuchtturm oder die Küstenwache.",
+     "when": {"ctx":{"bahn":{"min":5,"max":5}}},
+     "choices": [
+      {"label":"Licht aus, treiben lassen","score":4,"reply":"Es gleitet vorbei. Es war beides."},
+      {"label":"Volle Kraft voraus","chance":0.5,"pass":4,"fail":-2,"reply":"Leuchtturm. Ihr umrundet ihn mit Stil.","replyFail":"Küstenwache. Ihr umrundet sie mit weniger Stil.","ctxFail":{"laerm":2}},
+      {"label":"Netze auswerfen und Fischer spielen","chance":0.65,"pass":4,"fail":-1,"reply":"Ihr fangt sogar etwas. Es gibt Dorsch.","replyFail":"Ihr fangt die Küstenwache.","ctxFail":{"laerm":2}},
+      {"label":"Zurückblinken","chance":0.5,"pass":5,"fail":-1,"reply":"Man blinkt: „Gute Nacht.“ Man meint es so.","replyFail":"Du hast versehentlich „Hilfe“ geblinkt.","ctxFail":{"laerm":2}},
+      {"label":"Die halbe Ladung über Bord","score":2,"reply":"Es tut weh. Aber leichter seid ihr wirklich schneller.","ctx":{"beute":-3,"laerm":-2}},
+      {"label":"Shantys singen","when":{"wesen":["gluecklich","romantisch","geniesserisch"]},"chance":0.65,"pass":5,"fail":0,"reply":"Vom anderen Schiff kommt die zweite Stimme.","stats":{"happiness":3},"replyFail":"Von eurem Schiff geht der Steuermann über Bord. Freiwillig."},
+      {"label":"Durch die Felsen, da folgt keiner","check":{"stat":"fitness","min":54},"pass":5,"fail":-3,"reply":"Eine Handbreit Platz links. Rechts eine halbe.","replyFail":"Der Felsen war näher als die Karte.","statsFail":{"health":-6},"ctxFail":{"beute":-2}},
+      {"label":"Eine Piratenflagge hissen","when":{"wesen":["dramatisch","waghalsig","wild"]},"score":1,"reply":"Sie sind so überrascht, dass sie erst einmal Fotos machen.","stats":{"happiness":3},"ctx":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "au1",
+     "group": "vor",
+     "text": "Der Wagen steht im Hof. Rot, tief, sehr laut. Wie kommst du an den Schlüssel?",
+     "when": {"ctx":{"bahn":{"min":6,"max":6}}},
+     "choices": [
+      {"label":"Als Parkdienst","check":{"stat":"looks","min":46},"pass":5,"fail":-1,"reply":"Er drückt dir den Schlüssel in die Hand und zehn Euro dazu.","replyFail":"Es gibt hier schon einen Parkdienst. Er ist groß."},
+      {"label":"Gar nicht. Man braucht nur gute Nerven","check":{"stat":"smarts","min":50},"pass":4,"fail":-1,"reply":"Der Motor hustet, dann schnurrt er. Du auch.","replyFail":"Du hast gerade die Sitzheizung gestohlen.","ctxFail":{"laerm":1}},
+      {"label":"Mit einem Abschleppwagen","score":4,"reply":"Niemand hält einen Abschleppwagen auf. Alle fluchen nur."},
+      {"label":"Den Besitzer zum Armdrücken herausfordern","when":{"wesen":["waghalsig","hitzig","wild"]},"check":{"stat":"fitness","min":56},"pass":6,"fail":-2,"reply":"Er ist ein guter Verlierer. Er zeigt dir noch den Trick mit der Kupplung.","replyFail":"Er ist kein Verlierer.","statsFail":{"health":-3}},
+      {"label":"Warten, bis er betrunken ist","chance":0.6,"pass":3,"fail":-1,"reply":"Um elf schenkt er dir das Auto. Um zwölf auch seine Frau. Du nimmst nur das Auto.","replyFail":"Du wartest mit. Du trinkst mit.","statsFail":{"happiness":2}},
+      {"label":"Den Wachhund mitnehmen, dann das Auto","chance":0.6,"pass":4,"fail":-1,"reply":"Er sitzt vorne und will die Musik aussuchen.","stats":{"happiness":2},"replyFail":"Er ist nicht verhandlungsbereit.","statsFail":{"health":-5}},
+      {"label":"Mit einer Probefahrt","chance":0.55,"pass":4,"fail":-1,"reply":"„Nur einmal um den Block.“ Der Block ist jetzt sehr groß.","replyFail":"Der Verkäufer fährt mit. Er redet über Leasing.","ctxFail":{"laerm":1}},
+      {"label":"Gleich zwei. Dann lohnt sich der Weg","score":0,"reply":"Mit dem linken Fuß im einen, mit dem rechten im anderen. Fast.","ctx":{"beute":2,"laerm":1}}
+     ]
+    },
+    {
+     "id": "au2",
+     "group": "vor",
+     "text": "Deine Werkstatt hat drei Farben übrig. Der Wagen muss anders aussehen, und zwar bis morgen.",
+     "when": {"ctx":{"bahn":{"min":6,"max":6}}},
+     "choices": [
+      {"label":"Grau. Niemand sieht Grau","score":4,"reply":"Du findest ihn selbst zwanzig Minuten lang nicht."},
+      {"label":"Gelb mit Taxischild","chance":0.6,"pass":4,"fail":-1,"reply":"Du nimmst unterwegs drei Fahrgäste mit. Mit Trinkgeld.","replyFail":"Du musst wirklich zum Flughafen.","ctxFail":{"laerm":1}},
+      {"label":"Rosa, mit Wimpern","when":{"wesen":["wild","chaotisch","dramatisch"]},"chance":0.5,"pass":5,"fail":-2,"reply":"Alle schauen hin. Niemand schaut den Fahrer an.","replyFail":"Alle filmen.","ctxFail":{"laerm":2}},
+      {"label":"Gar nicht lackieren, nur dreckig machen","score":3,"reply":"Jemand schreibt „Wasch mich“ auf die Haube. Die perfekte Tarnung."},
+      {"label":"Einen Künstler ranlassen","cost":300,"chance":0.6,"pass":5,"fail":-1,"reply":"Es ist jetzt Kunst. Kunst darf niemand anfassen.","ctx":{"beute":1},"replyFail":"Er malt das Kennzeichen besonders schön.","ctxFail":{"laerm":1}},
+      {"label":"Zweifarbig, vorne ein anderes Auto als hinten","when":{"wesen":["schlau","gerissen"]},"check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"Zwei Zeugen beschreiben zwei verschiedene Wagen.","ctx":{"laerm":-1},"replyFail":"An der Ampel streiten sich die Hälften."},
+      {"label":"Als Krankenwagen","chance":0.5,"pass":4,"fail":-3,"reply":"Grüne Welle durch die ganze Stadt.","replyFail":"Jemand legt sich auf die Trage.","ctxFail":{"laerm":2}},
+      {"label":"So lassen. Selbstbewusstsein ist die beste Farbe","check":{"stat":"happiness","min":52},"pass":4,"fail":-2,"reply":"Du fährst mit offenem Fenster und winkst. Man winkt zurück.","replyFail":"Der Besitzer winkt auch.","ctxFail":{"laerm":2}}
+     ]
+    },
+    {
+     "id": "au3",
+     "group": "mitte",
+     "text": "Blaulicht im Rückspiegel.",
+     "when": {"ctx":{"bahn":{"min":6,"max":6}}},
+     "choices": [
+      {"label":"Rechts ranfahren und höflich sein","check":{"stat":"looks","min":48},"pass":5,"fail":-2,"reply":"„Ihr Rücklicht ist kaputt.“ Mehr nicht. Du liebst Rücklichter.","replyFail":"„Schönes Auto. Meins sah genauso aus.“","ctxFail":{"laerm":3}},
+      {"label":"Gas","check":{"stat":"fitness","min":52},"pass":4,"fail":-3,"reply":"Drei Kreisverkehre, ein Feldweg, eine sehr überraschte Kuh. Du bist weg.","ctx":{"laerm":1},"replyFail":"Du hast vergessen zu tanken.","ctxFail":{"laerm":3}},
+      {"label":"In eine Waschanlage flüchten","chance":0.65,"pass":5,"fail":-1,"reply":"Schaum, Bürsten, Heißwachs. Als du herauskommst, bist du ein anderer Mensch.","replyFail":"Sie warten am Ausgang. Mit einem Lappen.","ctxFail":{"laerm":2}},
+      {"label":"Einem Umzug anschließen","chance":0.55,"pass":5,"fail":-1,"reply":"Du bist jetzt Wagen vierzehn. Kinder bekommen Bonbons.","stats":{"happiness":2},"replyFail":"Es ist eine Polizeiparade.","ctxFail":{"laerm":3}},
+      {"label":"Aussteigen und weglaufen","score":1,"reply":"Das Auto rollt noch ein Stück ohne dich. Es wirkt enttäuscht.","ctx":{"beute":-3,"laerm":-1}},
+      {"label":"In den Möbelwagen fahren, der zufällig offen ist","chance":0.5,"pass":6,"fail":-2,"reply":"Zufällig ist es sogar deiner.","replyFail":"Er ist voll. Mit Möbeln.","statsFail":{"health":-4},"ctxFail":{"laerm":1}},
+      {"label":"Das eigene Blaulicht aufs Dach stellen","when":{"wesen":["gerissen","waghalsig","schlau"]},"chance":0.6,"pass":6,"fail":-2,"reply":"Sie überholen dich, salutieren und biegen ab.","replyFail":"Sie funken dich an. Du kennst keine Codes außer „Pizza“.","ctxFail":{"laerm":2}},
+      {"label":"Blinker setzen, hoffen","chance":0.5,"pass":3,"fail":-1,"reply":"Sie überholen. Sie hatten nur Hunger.","replyFail":"Sie blinken auch.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "au4",
+     "group": "mitte",
+     "text": "Bei der Übergabe geht der Kofferraum auf. Darin sitzt ein Mann und liest Zeitung.",
+     "when": {"ctx":{"bahn":{"min":6,"max":6}}},
+     "choices": [
+      {"label":"„Gehört zum Auto.“","chance":0.6,"pass":5,"fail":0,"reply":"Der Käufer nickt. „Extra?“ „Serie.“","replyFail":"Der Mann möchte Mitspracherecht."},
+      {"label":"Kofferraum wieder zu","score":2,"reply":"Man hört ihn umblättern. Alle tun so, als wäre es der Motor."},
+      {"label":"Ihn fragen, was er da macht","score":3,"reply":"Er wohnt dort. Seit dem Verkauf der Wohnung. Er mag die Ruhe.","stats":{"happiness":1}},
+      {"label":"Den Preis verdoppeln","chance":0.5,"pass":4,"fail":-1,"reply":"„Mit Personal“, sagst du. Der Käufer ist beeindruckt.","ctx":{"beute":2},"replyFail":"Der Mann verlangt die Hälfte davon.","ctxFail":{"beute":-1}},
+      {"label":"Alle zusammen frühstücken gehen","when":{"wesen":["herz","geniesserisch","charmant"]},"score":5,"reply":"Bei Rührei wird jede Übergabe menschlich.","stats":{"happiness":3}},
+      {"label":"Wegrennen. Er könnte Polizist sein","score":0,"reply":"Er war Zahnarzt. Du erfährst es nie.","ctx":{"beute":-2,"laerm":-2}},
+      {"label":"Ihn als Fahrer einstellen","chance":0.6,"pass":5,"fail":-1,"reply":"Er kennt jedes Schlagloch. Von unten.","replyFail":"Er will den Kofferraum behalten.","ctxFail":{"beute":-1}},
+      {"label":"Einen Zaubertrick daraus machen","when":{"wesen":["dramatisch","chaotisch","gerissen"]},"chance":0.65,"pass":5,"fail":-1,"reply":"„Und jetzt: verschwunden!“ Klappe zu, Klappe auf, weg. Du weißt bis heute nicht, wie.","replyFail":"Klappe zu, Klappe auf. Jetzt sind es zwei."}
+     ]
+    },
+    {
+     "id": "fa1",
+     "group": "vor",
+     "text": "Auf dem Arbeitstisch liegt das Original. Du hast eine Nacht, es besser zu machen.",
+     "when": {"ctx":{"bahn":{"min":7,"max":7}}},
+     "choices": [
+      {"label":"Strich für Strich, ohne Pause","check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"Um sechs Uhr weißt du selbst nicht mehr, welches deins ist.","replyFail":"Um vier hast du aus Versehen am Original weitergearbeitet."},
+      {"label":"Alles in Tee baden","score":3,"reply":"Es sieht zweihundert Jahre älter aus und riecht nach Earl Grey."},
+      {"label":"Kleine Fehler einbauen, wie im Original","score":4,"reply":"Perfektion ist verdächtig. Schlamperei überzeugt."},
+      {"label":"Eine Praktikantin die Drecksarbeit machen lassen","chance":0.55,"pass":4,"fail":-1,"reply":"Sie ist besser als du. Du sagst es ihr nicht.","replyFail":"Sie unterschreibt mit ihrem eigenen Namen. Und einem Herz.","ctxFail":{"laerm":2}},
+      {"label":"Eine Kopie der Kopie","score":-1,"reply":"Es sieht aus wie eine Erinnerung an das Original.","ctx":{"beute":1}},
+      {"label":"Deine eigene Handschrift verstecken, irgendwo","when":{"wesen":["dramatisch","waghalsig"]},"score":2,"reply":"Ein winziger Igel in der Ecke. Künstler müssen signieren.","stats":{"happiness":3},"ctx":{"laerm":1}},
+      {"label":"Die Nacht durchtanzen und um fünf anfangen","when":{"wesen":["wild","chaotisch","geniesserisch"]},"chance":0.4,"pass":6,"fail":-3,"reply":"Zwanzig Minuten. Ein Wurf. Meisterwerk.","replyFail":"Zwanzig Minuten. Ein Fleck. Rotwein."},
+      {"label":"Einfach das Original verkaufen und die Kopie zurückhängen","when":{"wesen":["gerissen","fies"]},"chance":0.5,"pass":5,"fail":-3,"reply":"So einfach. Warum macht das niemand?","ctx":{"beute":2},"replyFail":"Deshalb macht das niemand.","ctxFail":{"laerm":3}}
+     ]
+    },
+    {
+     "id": "fa2",
+     "group": "vor",
+     "text": "Dir fehlt eine einzige Zutat: Papier von 1780. Der Antiquar um die Ecke hat welches.",
+     "when": {"ctx":{"bahn":{"min":7,"max":7}}},
+     "choices": [
+      {"label":"Ein Buch kaufen und die leeren Seiten nehmen","cost":200,"score":4,"reply":"Das Buch heißt „Von der Ehrlichkeit“. Es hatte sehr viele leere Seiten."},
+      {"label":"Den Antiquar ablenken","check":{"stat":"looks","min":46},"pass":4,"fail":-1,"reply":"Du fragst nach seiner Lebensgeschichte. Sie dauert so lange wie das Papier alt ist.","replyFail":"Er lässt dich nicht aus den Augen. Eines davon ist aus Glas."},
+      {"label":"Modernes Papier nehmen und hoffen","chance":0.4,"pass":4,"fail":-3,"reply":"Der Käufer hält das Wasserzeichen einer Druckerkette für ein Wappen.","replyFail":"Unten rechts steht „recycelbar“.","ctxFail":{"laerm":1}},
+      {"label":"Ihm alles erzählen","chance":0.5,"pass":6,"fail":-3,"reply":"Er zieht einen Vorhang zur Seite. Er macht das seit vierzig Jahren.","replyFail":"Er zieht einen Vorhang zur Seite. Dahinter sitzt {kommissar}.","ctxFail":{"laerm":3}},
+      {"label":"Selbst Papier schöpfen","check":{"stat":"smarts","min":52},"pass":5,"fail":-1,"reply":"Aus alten Hemden. Es fühlt sich an wie 1780 und riecht nach Sport.","replyFail":"Du hast jetzt sehr teuren Matsch."},
+      {"label":"Einen Einbrecher beauftragen","chance":0.6,"pass":4,"fail":-2,"reply":"Er bringt Papier, eine Vase und Kuchen mit. Du fragst nicht.","replyFail":"Er bringt Zeitungspapier.","ctxFail":{"laerm":1}},
+      {"label":"In seinem Laden aushelfen, drei Wochen lang","when":{"wesen":["herz","pedantisch","romantisch"]},"score":5,"reply":"Er schenkt es dir zum Abschied. Du kommst sonntags immer noch zum Tee.","stats":{"happiness":3}},
+      {"label":"Ein anderes Jahr nehmen, für das du Papier hast","score":3,"reply":"Dann eben 1994. Die Kunst muss flexibel sein.","ctx":{"beute":-1}}
+     ]
+    },
+    {
+     "id": "fa3",
+     "group": "mitte",
+     "text": "Der Käufer hat einen Gutachter mitgebracht. Er trägt weiße Handschuhe und summt.",
+     "when": {"ctx":{"bahn":{"min":7,"max":7}}},
+     "choices": [
+      {"label":"Ruhig daneben stehen","check":{"stat":"happiness","min":48},"pass":4,"fail":-1,"reply":"Er summt höher. Das ist gut. Glaubst du. Es ist gut.","replyFail":"Er hört auf zu summen.","ctxFail":{"laerm":1}},
+      {"label":"Ihm widersprechen, bevor er etwas sagt","when":{"wesen":["schlau","hitzig","pedantisch"]},"chance":0.6,"pass":5,"fail":-1,"reply":"Er gibt nach drei Minuten auf und bescheinigt alles.","replyFail":"Er bringt Literatur mit."},
+      {"label":"Das Licht dimmen, „wegen der Farben“","score":3,"reply":"Im Halbdunkel ist alles ein bisschen echter. Auch du."},
+      {"label":"Mitsummen","chance":0.65,"pass":5,"fail":0,"reply":"Ihr findet eine zweite Stimme und einen fairen Preis.","stats":{"happiness":1},"replyFail":"Es war ein Trauermarsch."},
+      {"label":"Auf den Fehler hinweisen, stolz","check":{"stat":"smarts","min":50},"pass":5,"fail":-2,"reply":"„Genau dieser Fehler beweist die Echtheit!“ Er notiert es für sein Buch.","replyFail":"„Welcher Fehler?“ Jetzt sieht er ihn.","ctxFail":{"laerm":1}},
+      {"label":"Kaffee „aus Versehen“ verschütten","chance":0.5,"pass":3,"fail":-2,"reply":"Er weint um das Stück. Der Käufer zahlt trotzdem. Aus Mitleid.","ctx":{"beute":-1},"replyFail":"Der Kaffee perlt ab. Auf Papier von 1780.","ctxFail":{"laerm":2}},
+      {"label":"Ihm einen Umschlag hinlegen","cost":500,"score":4,"reply":"Er öffnet ihn mit Handschuhen. Auch das ist Fachwissen."},
+      {"label":"Behaupten, der Gutachter sei falsch","when":{"wesen":["gerissen","fies","waghalsig"]},"chance":0.5,"pass":7,"fail":-3,"reply":"Er ist es. Er rennt. Du bist genauso überrascht wie alle.","replyFail":"Er zeigt vier Doktortitel. Echte. Du erkennst so etwas.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "fa4",
+     "group": "mitte",
+     "text": "In der Zeitung steht: Das echte Stück ist gerade aufgetaucht. Auf einem Dachboden.",
+     "when": {"ctx":{"bahn":{"min":7,"max":7}}},
+     "choices": [
+      {"label":"Schneller verkaufen als die Zeitung gelesen wird","chance":0.6,"pass":4,"fail":-1,"reply":"Der Käufer liest nur den Sportteil.","replyFail":"Der Käufer hat ein Abo.","ctxFail":{"laerm":1}},
+      {"label":"Behaupten, es gab immer zwei","check":{"stat":"smarts","min":50},"pass":5,"fail":-1,"reply":"„Zwillingswerke.“ Drei Professoren nicken. Einer schreibt ein Buch.","ctx":{"beute":1},"replyFail":"„Und das zweite wurde mit Filzstift gemacht?“","ctxFail":{"laerm":1}},
+      {"label":"Den Dachbodenfund als Fälschung anzeigen","when":{"wesen":["fies","gerissen"]},"chance":0.55,"pass":6,"fail":-2,"reply":"Deins hängt jetzt im Museum. Das echte im Keller. Du schläfst gut. Meistens.","replyFail":"Man vergleicht beide. Sorgfältig.","ctxFail":{"laerm":3}},
+      {"label":"Auf den Dachboden gehen und tauschen","check":{"stat":"fitness","min":50},"pass":5,"fail":-2,"reply":"Staub, Spinnen, ein Tausch. Jetzt stimmt alles wieder.","ctx":{"beute":2},"replyFail":"Auf dem Dachboden steht schon ein Kamerateam.","ctxFail":{"laerm":2}},
+      {"label":"Es dem Käufer sagen und Rabatt geben","score":2,"reply":"Er kauft es trotzdem. „Deins lächelt netter.“","stats":{"happiness":2},"ctx":{"beute":-2}},
+      {"label":"Feiern. Das zweite war auch von dir","chance":0.5,"pass":6,"fail":0,"reply":"Stimmt. Dachboden, 2009, erste Versuche. Du warst schon damals gut.","stats":{"happiness":4},"replyFail":"Nein. War es nicht."},
+      {"label":"Alles verbrennen","score":0,"reply":"Es brennt sehr schön. In Farben, die 1780 noch niemand kannte.","ctx":{"beute":-3,"laerm":-3}},
+      {"label":"Die Zeitung kaufen. Alle Exemplare","cost":900,"chance":0.6,"pass":4,"fail":0,"reply":"Du hast jetzt vierzig Jahre lang Papier zum Fensterputzen.","replyFail":"Es gibt auch eine App."}
+     ]
+    },
+    {
+     "id": "wa1",
+     "group": "vor",
+     "text": "Drei Koffer Bargeld stehen im Flur. Bis Montag müssen sie eine Vergangenheit haben.",
+     "when": {"ctx":{"bahn":{"min":8,"max":8}}},
+     "choices": [
+      {"label":"Eine Imbissbude mit Rekordumsatz","score":4,"reply":"Laut Kasse hat ein Kunde viertausend Würste gegessen. Er lebt noch."},
+      {"label":"Eine Erbschaft von Tante Hedwig","check":{"stat":"smarts","min":48},"pass":4,"fail":-1,"reply":"Du hast Tante Hedwig nie getroffen. Niemand hat das.","replyFail":"Tante Hedwig ruft an.","ctxFail":{"laerm":1}},
+      {"label":"Glück im Spiel, sehr viel Glück","chance":0.5,"pass":4,"fail":-1,"reply":"Du gewinnst laut Quittung neunzigmal in Folge. Das Casino gratuliert schriftlich.","replyFail":"Der Statistiker vom Amt hat Freude an seinem Beruf.","ctxFail":{"laerm":2}},
+      {"label":"Alles in kleinen Schritten, neunzig Einzahlungen","score":1,"reply":"Die Dame am Schalter fragt nach dem achtzigsten Mal, ob du einsam bist.","ctx":{"laerm":1}},
+      {"label":"Eine Kunstausstellung mit unsichtbaren Werken","when":{"wesen":["dramatisch","gerissen","chaotisch"]},"chance":0.6,"pass":6,"fail":-1,"reply":"Alles verkauft. Die Kritik lobt die „mutige Leere“.","replyFail":"Jemand sitzt auf einem Werk. Er wird verklagt."},
+      {"label":"Eine Stiftung für traurige Pferde","chance":0.6,"pass":4,"fail":0,"reply":"Die Pferde schauen wirklich traurig. Es kommen sogar echte Spenden.","replyFail":"Eine Pferdekennerin fragt nach den Pferden.","ctxFail":{"laerm":1}},
+      {"label":"Einen Teil behalten, wer zählt schon nach","when":{"wesen":["fies","waghalsig"]},"score":0,"reply":"Alle zählen nach. Aber erst später.","ctx":{"beute":2,"laerm":1}},
+      {"label":"Pedantisch richtig buchen, nur das Falsche","when":{"wesen":["pedantisch","schlau"]},"score":5,"reply":"Deine Buchhaltung ist so schön, dass eine Prüferin sie einrahmen möchte.","ctx":{"laerm":-1}}
+     ]
+    },
+    {
+     "id": "wa2",
+     "group": "vor",
+     "text": "Deine Firma braucht einen Geschäftsführer, der nichts weiß und alles unterschreibt.",
+     "when": {"ctx":{"bahn":{"min":8,"max":8}}},
+     "choices": [
+      {"label":"Den Mann vom Kiosk","score":4,"reply":"Er unterschreibt mit derselben Hand, mit der er Brötchen belegt."},
+      {"label":"Einen Schauspieler ohne Engagement","chance":0.6,"pass":4,"fail":-1,"reply":"Er spielt den Chef so gut, dass alle Angst vor ihm haben. Du auch.","replyFail":"Er improvisiert vor dem Finanzamt.","ctxFail":{"laerm":2}},
+      {"label":"Einen Verstorbenen","chance":0.5,"pass":4,"fail":-2,"reply":"Er ist sehr verschwiegen.","replyFail":"Er wird zum Unternehmer des Jahres gewählt und soll eine Rede halten.","ctxFail":{"laerm":2}},
+      {"label":"Dich selbst, mit Schnurrbart","check":{"stat":"looks","min":45},"pass":3,"fail":-1,"reply":"Der Schnurrbart hat inzwischen eine eigene E-Mail-Adresse.","replyFail":"Der Schnurrbart fällt in die Suppe der Prüferin.","ctxFail":{"laerm":1}},
+      {"label":"Einen Neffen, der „irgendwas mit Wirtschaft“ macht","chance":0.5,"pass":4,"fail":-2,"reply":"Er macht wirklich etwas mit Wirtschaft. Er macht es sogar gut.","replyFail":"Er schlägt vor, ehrlich zu werden."},
+      {"label":"{rivale}","chance":0.45,"pass":6,"fail":-3,"reply":"Wer unterschreibt, haftet. Das hat ihr niemand gesagt.","replyFail":"Jetzt gehört jemand anderem die Firma. Ganz legal.","ctxFail":{"beute":-3}},
+      {"label":"Einen Hund. Pfotenabdruck genügt","when":{"wesen":["chaotisch","wild","gluecklich"]},"chance":0.55,"pass":6,"fail":-1,"reply":"Der Hund steigt in den Aufsichtsrat auf.","stats":{"happiness":3},"replyFail":"Der Hund hat Bedenken."},
+      {"label":"Niemanden. Der Posten bleibt „in Besprechung“","score":3,"reply":"Er ist seit vier Jahren in Besprechung. Man bewundert seinen Fleiß."}
+     ]
+    },
+    {
+     "id": "wa3",
+     "group": "mitte",
+     "text": "Eine Steuerprüferin steht in der Tür. Sie hat Keks und Taschenrechner dabei.",
+     "when": {"ctx":{"bahn":{"min":8,"max":8}}},
+     "choices": [
+      {"label":"Alle Ordner bringen. Wirklich alle","score":4,"reply":"Vierhundert Ordner. Nach dem dreißigsten sind es nur noch Kochrezepte. Sie nimmt zwei mit."},
+      {"label":"Kaffee kochen, sehr langsam","chance":0.6,"pass":3,"fail":-1,"reply":"Nach drei Stunden ist er fertig und sie hat Feierabend.","replyFail":"Sie hat Tee dabei."},
+      {"label":"Über ihren Beruf staunen","check":{"stat":"looks","min":46},"pass":5,"fail":0,"reply":"Noch nie hat jemand gefragt. Sie erzählt bis zum Abend von Abschreibungen.","replyFail":"Du fragst etwas zu gezielt.","ctxFail":{"laerm":1}},
+      {"label":"Mit ihr um die Wette rechnen","when":{"wesen":["schlau","pedantisch","waghalsig"]},"check":{"stat":"smarts","min":56},"pass":6,"fail":-1,"reply":"Unentschieden. Gegenseitiger Respekt. Stempel.","replyFail":"Sie gewinnt in vier Sekunden und findet nebenbei etwas.","ctxFail":{"laerm":2}},
+      {"label":"Den Strom abstellen","score":0,"reply":"Sie hat eine Stirnlampe. Natürlich hat sie eine Stirnlampe.","ctx":{"laerm":1}},
+      {"label":"Einen Umschlag zwischen die Kekse legen","cost":2000,"chance":0.45,"pass":5,"fail":-4,"reply":"Sie isst erst den Keks. Dann nickt sie.","replyFail":"„Diesen Umschlag muss ich leider versteuern.“","ctxFail":{"laerm":3}},
+      {"label":"Ihr einen Job anbieten","when":{"wesen":["charmant","gerissen"]},"chance":0.55,"pass":7,"fail":-2,"reply":"Sie kündigt noch am selben Tag. Deine Bücher waren nie so sicher.","ctx":{"beute":1},"replyFail":"„Ich liebe meinen Beruf“, sagt sie. Sie meint es ernst.","ctxFail":{"laerm":1}},
+      {"label":"Ihr einen kleinen echten Fehler zeigen","score":4,"reply":"Sie findet ihn, freut sich und geht. Jeder braucht Erfolgserlebnisse.","ctx":{"beute":-1,"laerm":-1}}
+     ]
+    },
+    {
+     "id": "wa4",
+     "group": "mitte",
+     "text": "Der Kunde ruft an. Er möchte sein Geld früher zurück. Heute. Sein Hund knurrt im Hintergrund.",
+     "when": {"ctx":{"bahn":{"min":8,"max":8}}},
+     "choices": [
+      {"label":"„Es ist noch im Trockner.“","chance":0.55,"pass":5,"fail":-1,"reply":"Stille. Dann lacht er. Dann lacht der Hund.","replyFail":"Er mag keine Witze. Der Hund auch nicht.","statsFail":{"health":-3}},
+      {"label":"Aus eigener Tasche vorstrecken","cost":3000,"score":4,"reply":"Teuer. Aber gesund."},
+      {"label":"Ihm in Ruhe die Bankenlaufzeiten erklären","check":{"stat":"smarts","min":48},"pass":4,"fail":-1,"reply":"Er schläft am Telefon ein. Der Hund auch.","replyFail":"„Ich bin keine Bank. Du auch nicht.“"},
+      {"label":"Das Geld eines anderen Kunden nehmen","when":{"wesen":["fies","waghalsig"]},"chance":0.5,"pass":4,"fail":-3,"reply":"Loch zu, Loch auf. Bis Dienstag geht das gut.","replyFail":"Der andere Kunde ist sein Bruder.","statsFail":{"health":-5},"ctxFail":{"laerm":1}},
+      {"label":"Mit dem Hund sprechen","when":{"wesen":["herz","spirituell","chaotisch"]},"chance":0.6,"pass":6,"fail":0,"reply":"Ihr einigt euch auf Freitag.","stats":{"happiness":2},"replyFail":"Der Hund besteht auf heute."},
+      {"label":"Einen Zinssatz fürs Warten anbieten","score":3,"reply":"Er sagt: „Ihr nehmt also Geld fürs Geld?“ Er wirkt fast bewundernd.","ctx":{"beute":-1}},
+      {"label":"Auflegen, umziehen, neuer Name","score":-2,"reply":"Der Hund findet dich. Der Hund findet jeden.","ctx":{"beute":1,"laerm":1}},
+      {"label":"Ihn zum Essen einladen und reden","check":{"stat":"looks","min":46},"pass":4,"fail":0,"reply":"Beim Dessert gibt er dir noch einen vierten Koffer.","ctx":{"beute":1},"replyFail":"Er bestellt das Teuerste. Der Hund auch.","ctxFail":{"beute":-1}}
+     ]
+    },
+    {
+     "id": "ra1",
+     "group": "vor",
+     "text": "Heute gilt es. Welche Maske setzt du auf?",
+     "when": {"ctx":{"bahn":{"min":9,"max":9}}},
+     "choices": [
+      {"label":"Den traurigen Clown","chance":0.6,"pass":4,"fail":0,"reply":"Alle geben dir das Geld und fragen, ob du reden möchtest.","replyFail":"Ein Kind lacht dich aus. Es trifft dich mehr, als es sollte.","statsFail":{"happiness":-2}},
+      {"label":"Eine schlichte schwarze","score":4,"reply":"Klassisch. Zeitlos. Niemand weiß danach etwas."},
+      {"label":"Das Gesicht des Filialleiters","chance":0.5,"pass":6,"fail":-2,"reply":"„Guten Morgen, Chef“, sagen alle und öffnen den Tresor.","replyFail":"Der Filialleiter findet es unhöflich.","ctxFail":{"laerm":1}},
+      {"label":"Keine. Du lächelst","when":{"wesen":["charmant","waghalsig","dramatisch"]},"check":{"stat":"looks","min":58},"pass":5,"fail":-3,"reply":"Alle erinnern sich an das Lächeln. Niemand an das Gesicht.","stats":{"happiness":2},"replyFail":"Alle erinnern sich an alles.","ctxFail":{"laerm":3}},
+      {"label":"Einen Fahrradhelm und eine Taucherbrille","score":2,"reply":"Sicherheit geht vor. Die Zeugen sprechen von „einem Insekt“."},
+      {"label":"Eine Melone. Mit Löchern","when":{"wesen":["chaotisch","wild"]},"chance":0.5,"pass":5,"fail":-2,"reply":"Du siehst nichts. Sie sehen auch nichts Vergleichbares.","stats":{"happiness":3},"replyFail":"Sie ist nicht ganz ausgehöhlt.","ctxFail":{"laerm":1}},
+      {"label":"Alle dieselbe, auch die Geiseln","when":{"wesen":["gerissen","schlau"]},"score":5,"reply":"Die Polizei nimmt vierzig Leute fest. Keiner davon bist du.","ctx":{"laerm":-2}},
+      {"label":"Omas Kopftuch","chance":0.65,"pass":4,"fail":-1,"reply":"Man bietet dir einen Stuhl an und die Kasse gleich mit.","replyFail":"Oma steht in der Schlange.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "ra2",
+     "group": "vor",
+     "text": "Der Fluchtweg. Zwei Minuten nach dem Alarm ist die Straße voll.",
+     "when": {"ctx":{"bahn":{"min":9,"max":9}}},
+     "choices": [
+      {"label":"Zu Fuß, durch den Park","check":{"stat":"fitness","min":52},"pass":4,"fail":-1,"reply":"Du joggst. Alle joggen. Niemand schaut in den Rucksack eines Joggers.","replyFail":"Seitenstechen."},
+      {"label":"Mit der Straßenbahn, mit Fahrschein","chance":0.65,"pass":5,"fail":-1,"reply":"Der Kontrolleur nickt. Sechs Streifenwagen überholen euch.","replyFail":"Schienenersatzverkehr.","ctxFail":{"laerm":1}},
+      {"label":"Mit einem Boot auf dem Kanal","chance":0.6,"pass":4,"fail":-1,"reply":"Enten geben euch Geleitschutz.","replyFail":"Schleuse. Zwanzig Minuten.","ctxFail":{"laerm":2}},
+      {"label":"Gar nicht weg: Kaffee gegenüber","when":{"wesen":["waghalsig","geniesserisch","gerissen"]},"chance":0.6,"pass":6,"fail":-3,"reply":"Du schaust zu, wie sie dich suchen. Der Kuchen ist ausgezeichnet.","stats":{"happiness":2},"replyFail":"Du zahlst mit einem markierten Schein.","ctxFail":{"laerm":3}},
+      {"label":"Schnelles Auto, laute Musik","score":2,"reply":"Die Musik ist gut. Alle hören, wohin ihr fahrt.","ctx":{"laerm":1}},
+      {"label":"Drei Wagen, drei Richtungen","score":4,"reply":"Zwei davon fahren wirklich nur Pizza aus.","ctx":{"beute":-1}},
+      {"label":"Mit einem Heißluftballon","when":{"wesen":["wild","chaotisch","romantisch"]},"chance":0.45,"pass":7,"fail":-3,"reply":"Langsam, lautlos, wunderschön. Unten zeigen alle nach oben und klatschen.","stats":{"happiness":4},"replyFail":"Windstille.","ctxFail":{"laerm":3}},
+      {"label":"Die Straße vorher sperren lassen, offiziell","check":{"stat":"smarts","min":50},"pass":5,"fail":0,"reply":"„Bauarbeiten bis Freitag.“ Die Streifenwagen stehen im Stau.","replyFail":"Du stehst auch im Stau.","ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "ra3",
+     "group": "mitte",
+     "text": "„Das ist ein Überfall!“, rufst du. Niemand reagiert. Alle schauen auf ihre Handys.",
+     "when": {"ctx":{"bahn":{"min":9,"max":9}}},
+     "choices": [
+      {"label":"Lauter rufen","score":2,"reply":"„Wir haben es gehört“, sagt eine Frau. „Ziehen Sie eine Nummer.“","ctx":{"laerm":1}},
+      {"label":"Eine Nummer ziehen","chance":0.6,"pass":5,"fail":-1,"reply":"Nummer 48. Es geht erstaunlich schnell. Mit Quittung.","replyFail":"Nummer 312.","ctxFail":{"laerm":1}},
+      {"label":"Das WLAN abschalten","score":5,"reply":"Sofort habt ihr alle eine sehr intensive Begegnung."},
+      {"label":"Einen Warnschuss in die Decke","score":1,"reply":"Jetzt schauen alle. Von oben schaut auch jemand, durch das Loch.","ctx":{"laerm":3,"beute":1}},
+      {"label":"Es einfach selbst nehmen","check":{"stat":"fitness","min":48},"pass":4,"fail":-1,"reply":"Du springst über den Tresen. Die Kassiererin hält dir das Türchen auf.","replyFail":"Der Tresen ist höher als im Fernsehen.","statsFail":{"health":-3}},
+      {"label":"Eine Gruppenmail schreiben","when":{"wesen":["pedantisch","schlau","chaotisch"]},"chance":0.6,"pass":6,"fail":-1,"reply":"Betreff: „Überfall, jetzt“. Alle erscheinen pünktlich.","replyFail":"Jemand klickt auf „Allen antworten“.","ctxFail":{"laerm":2}},
+      {"label":"Höflich an der Kasse fragen","check":{"stat":"looks","min":48},"pass":4,"fail":0,"reply":"„Endlich mal jemand mit Manieren.“ Sie packt es dir ein.","replyFail":"„Haben Sie ein Konto bei uns?“"},
+      {"label":"Gekränkt gehen","when":{"wesen":["dramatisch","herz","hitzig"]},"chance":0.4,"pass":6,"fail":-3,"reply":"„Warten Sie!“, ruft der Filialleiter und läuft dir mit dem Geld hinterher.","stats":{"happiness":3},"replyFail":"Niemand ruft „Warten Sie“.","ctxFail":{"beute":-3}}
+     ]
+    },
+    {
+     "id": "ra4",
+     "group": "mitte",
+     "text": "Eine der Geiseln hebt die Hand. Sie hat Vorschläge.",
+     "when": {"ctx":{"bahn":{"min":9,"max":9}}},
+     "choices": [
+      {"label":"Zuhören. Vielleicht hat sie recht","score":5,"reply":"Sie ist Unternehmensberaterin. Ihr spart vier Minuten und zwei Leute."},
+      {"label":"„Hinsetzen!“","score":3,"reply":"Sie setzt sich. Sie macht sich Notizen für später.","ctx":{"laerm":1}},
+      {"label":"Sie zur Teamleiterin machen","when":{"wesen":["chaotisch","charmant","gerissen"]},"chance":0.6,"pass":6,"fail":-1,"reply":"Sie organisiert das Einpacken. Es gibt jetzt eine Kette.","ctx":{"beute":2},"replyFail":"Sie führt erst einmal eine Vorstellungsrunde ein.","ctxFail":{"laerm":1}},
+      {"label":"Alle nach Hause schicken","when":{"wesen":["herz","spirituell"]},"score":4,"reply":"Sie gehen leise. Einer sagt sogar Danke. Du fühlst dich seltsam.","stats":{"happiness":2},"ctx":{"laerm":-1}},
+      {"label":"Sie fragen, wo der Notausgang ist","chance":0.65,"pass":4,"fail":0,"reply":"Dritte Tür links, sagt sie, und er klemmt. Beides stimmt.","replyFail":"Sie zeigt auf die Tür zur Wache.","ctxFail":{"laerm":2}},
+      {"label":"Das Ganze abkürzen und rennen","score":1,"reply":"Mit halber Tasche und ganzer Haut.","ctx":{"beute":-2,"laerm":-1}},
+      {"label":"Eine Umfrage machen","chance":0.5,"pass":4,"fail":-1,"reply":"Neun Stimmen für „schnell“, zwei für „freundlich“. Du schaffst beides.","replyFail":"Es kommt zur Stichwahl.","ctxFail":{"laerm":2}},
+      {"label":"Härte zeigen","when":{"wesen":["fies","hitzig"]},"score":2,"reply":"Danach ist es still. Zu still. Diese Stille nimmst du mit nach Hause.","stats":{"happiness":-4},"ctx":{"beute":1,"laerm":1}}
+     ]
+    },
+    {
+     "id": "sx1",
+     "group": "vor",
+     "text": "Ein Umschlag, darin eine Adresse. Wie bereitest du dich vor?",
+     "when": {"ctx":{"bahn":{"min":10,"max":10}}},
+     "choices": [
+      {"label":"Gar nichts denken, nur laufen gehen","score":4,"reply":"Zehn Kilometer. Dein Kopf ist leer. Das ist der Beruf."},
+      {"label":"Drei Tage nur beobachten","check":{"stat":"smarts","min":48},"pass":5,"fail":0,"reply":"Du weißt jetzt, wann das Licht ausgeht. Und dass er schlecht singt.","replyFail":"Er hat dich auch beobachtet.","ctxFail":{"laerm":1}},
+      {"label":"Den Auftraggeber fragen, warum","score":-1,"reply":"Man fragt nicht. Jetzt weißt du auch, warum man nicht fragt.","ctx":{"laerm":1}},
+      {"label":"In eine Kirche setzen","when":{"wesen":["spirituell","herz","dramatisch"]},"chance":0.6,"pass":4,"fail":-1,"reply":"Eine Kerze brennt. Du zündest noch eine an, für jemanden, der es noch nicht weiß.","stats":{"happiness":1},"replyFail":"Der Pfarrer setzt sich neben dich. Er sagt nichts. Das ist schlimmer.","statsFail":{"happiness":-3}},
+      {"label":"Noch einmal gut essen","cost":60,"score":3,"reply":"Der Kellner fragt, ob es etwas zu feiern gibt. Du gibst viel Trinkgeld.","stats":{"happiness":1}},
+      {"label":"Mit der Puppe im Keller üben","check":{"stat":"fitness","min":50},"pass":4,"fail":-1,"reply":"Sie heißt Kevin. Kevin hat es nicht leicht.","replyFail":"Kevin gewinnt."},
+      {"label":"Den Umschlag verbrennen und doch hingehen","score":3,"reply":"Keine Spuren. Nur du weißt noch die Hausnummer.","ctx":{"laerm":-1}},
+      {"label":"Die doppelte Summe verlangen","when":{"wesen":["fies","gerissen","waghalsig"]},"chance":0.6,"pass":3,"fail":-2,"reply":"Die Leitung schweigt. Dann: „In Ordnung.“","ctx":{"beute":3},"replyFail":"Am nächsten Morgen liegt ein zweiter Umschlag da. Mit deiner Adresse.","statsFail":{"health":-4},"ctxFail":{"laerm":1}}
+     ]
+    },
+    {
+     "id": "sx2",
+     "group": "vor",
+     "text": "Dein Auftraggeber schickt dir einen Neuen mit. Er ist jung, nervös und trägt Turnschuhe, die leuchten.",
+     "when": {"ctx":{"bahn":{"min":10,"max":10}}},
+     "choices": [
+      {"label":"Ihn die Schuhe ausziehen lassen","score":4,"reply":"Er läuft auf Socken. Er hat Socken mit Bananen."},
+      {"label":"Ihn im Auto warten lassen","score":3,"reply":"Er hupt nur zweimal. Aus Versehen."},
+      {"label":"Ihm alles beibringen","chance":0.55,"pass":5,"fail":-1,"reply":"Er lernt schnell. Zu schnell vielleicht.","replyFail":"Er schreibt mit. Auf Papier. Mit Überschrift.","ctxFail":{"laerm":2}},
+      {"label":"Ihn nach Hause schicken, für immer","when":{"wesen":["herz","romantisch"]},"score":3,"reply":"„Lern Bäcker“, sagst du. Jahre später bekommst du ein Brot.","stats":{"happiness":5}},
+      {"label":"Ihn vorgehen lassen","when":{"wesen":["fies"]},"chance":0.5,"pass":4,"fail":-2,"reply":"Er leuchtet. Alle schauen auf ihn. Niemand auf dich.","stats":{"happiness":-2},"replyFail":"Er kommt sofort zurückgerannt. Mit allen anderen.","ctxFail":{"laerm":2}},
+      {"label":"Allein gehen, ihm aber die Hälfte geben","score":4,"reply":"Er sagt dem Boss, du seist der Beste. Er weint dabei.","ctx":{"beute":-1}},
+      {"label":"Die Schuhe tauschen","when":{"wesen":["chaotisch","wild"]},"chance":0.5,"pass":5,"fail":-2,"reply":"Du blinkst durch die Nacht wie ein sehr entschlossener Weihnachtsbaum. Es verwirrt alle.","stats":{"happiness":3},"replyFail":"Größe 39.","statsFail":{"health":-2}},
+      {"label":"Ihn fragen, ob er das wirklich will","check":{"stat":"happiness","min":45},"pass":4,"fail":0,"reply":"Er denkt lange nach. „Nein“, sagt er. „Du?“","stats":{"happiness":-1},"replyFail":"„Klar!“, sagt er. Seine Hände sagen etwas anderes."}
+     ]
+    },
+    {
+     "id": "sx3",
+     "group": "mitte",
+     "text": "Er sitzt am Küchentisch und hat zwei Tassen hingestellt. „Ich habe Sie erwartet.“",
+     "when": {"ctx":{"bahn":{"min":10,"max":10}}},
+     "choices": [
+      {"label":"Dich setzen","score":4,"reply":"Der Tee ist gut. Er erzählt von seiner Tochter. Du tust trotzdem, wofür du da bist.","stats":{"happiness":-4}},
+      {"label":"Nicht setzen, nicht reden","check":{"stat":"fitness","min":50},"pass":4,"fail":-1,"reply":"Es dauert keine Minute. Die zweite Tasse bleibt voll.","stats":{"happiness":-3},"replyFail":"Unter dem Tisch hat er auch etwas hingestellt.","statsFail":{"health":-8}},
+      {"label":"Sein Angebot anhören","chance":0.6,"pass":4,"fail":-2,"reply":"Er zahlt das Doppelte, wenn er verschwinden darf. Offiziell gibt es ihn nicht mehr.","stats":{"happiness":3},"ctx":{"beute":2},"replyFail":"Er redet nur, bis seine Leute da sind.","statsFail":{"health":-5},"ctxFail":{"laerm":2}},
+      {"label":"Ihm einen Zug und einen neuen Namen geben","when":{"wesen":["herz","romantisch","spirituell"]},"chance":0.6,"pass":4,"fail":-2,"reply":"Dem Auftraggeber zeigst du seinen Hut. Es reicht.","stats":{"happiness":6},"replyFail":"Er schreibt eine Postkarte. Mit Absender.","statsFail":{"happiness":3},"ctxFail":{"laerm":2}},
+      {"label":"Den Tee tauschen","check":{"stat":"smarts","min":48},"pass":5,"fail":0,"reply":"Er lächelt müde. „Den Versuch war es wert.“","replyFail":"Du hast sie zweimal getauscht.","statsFail":{"health":-7}},
+      {"label":"Fragen, woher er es wusste","score":2,"reply":"„Man weiß es immer“, sagt er. Du schaust jetzt öfter aus dem Fenster.","stats":{"happiness":-2}},
+      {"label":"Ihn schachmatt setzen. Auf dem Tisch steht ein Brett","when":{"wesen":["schlau","dramatisch","pedantisch"]},"check":{"stat":"smarts","min":55},"pass":6,"fail":-1,"reply":"Zwölf Züge. Er legt seinen König um und steht auf.","replyFail":"Er gewinnt. Er war nicht nervös genug."},
+      {"label":"Umdrehen und gehen","score":-3,"reply":"An der Tür hörst du ihn ausatmen. Dein Auftraggeber atmet auch. Lauter.","stats":{"happiness":3},"ctx":{"beute":-3}}
+     ]
+    },
+    {
+     "id": "sx4",
+     "group": "mitte",
+     "text": "Es ist getan, und auf der Treppe steht eine Zeugin mit Einkaufstüten.",
+     "when": {"ctx":{"bahn":{"min":10,"max":10}}},
+     "choices": [
+      {"label":"Ihr die Tüten hochtragen","score":5,"reply":"„So nette junge Leute gibt es kaum noch“, sagt sie später aus."},
+      {"label":"Grüßen und weitergehen","check":{"stat":"happiness","min":46},"pass":4,"fail":-1,"reply":"„Tag.“ „Tag.“ Sie denkt an ihre Tiefkühlerbsen.","replyFail":"Deine Stimme ist zwei Töne zu hoch.","ctxFail":{"laerm":2}},
+      {"label":"Ihr drohen","when":{"wesen":["fies","hitzig"]},"score":1,"reply":"Sie sagt nie etwas. Sie zieht um. Du denkst manchmal an die Erbsen auf der Treppe.","stats":{"happiness":-5}},
+      {"label":"Über das Dach","check":{"stat":"fitness","min":54},"pass":5,"fail":-1,"reply":"Mond, Schornsteine, eine Katze, die nichts gesehen haben will.","replyFail":"Der dritte Schornstein war keiner.","statsFail":{"health":-7}},
+      {"label":"Nach der Hausnummer fragen, die es nicht gibt","check":{"stat":"smarts","min":46},"pass":4,"fail":0,"reply":"Sie überlegt so angestrengt, dass sie dein Gesicht vergisst.","replyFail":"Es gibt sie doch. Sie bringt dich hin.","ctxFail":{"laerm":1}},
+      {"label":"Erstarren","score":-2,"reply":"Ihr steht beide da. Eine Orange rollt die Treppe hinunter. Lange.","ctx":{"laerm":1}},
+      {"label":"Ihr alles gestehen","when":{"wesen":["dramatisch","spirituell","herz"]},"chance":0.4,"pass":5,"fail":-4,"reply":"Sie hört zu, nickt und sagt: „Der war auch zu mir immer unfreundlich.“","stats":{"happiness":4},"replyFail":"Sie hört zu, nickt und ruft an.","ctxFail":{"laerm":3}},
+      {"label":"Dich als Klempner vorstellen","chance":0.6,"pass":4,"fail":-1,"reply":"Du reparierst ihren Wasserhahn. Er tropfte seit 2003.","replyFail":"Sie ist Klempnerin.","ctxFail":{"laerm":1}}
+     ]
+    }
+   ]
+  }
+ ]
+}
