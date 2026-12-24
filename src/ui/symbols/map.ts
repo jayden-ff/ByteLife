@@ -189,7 +189,7 @@ const TABLE: Partial<Record<ShapeId, string>> = {
   turtle: '🐢',
   spider: '🕷',
   corn: '🌽',
-  paw: '🐞 🐜 🐋 🦖 🦙 🐾 🦓 🦒 🐐 🐑 🐿 🐀 🐁 🦔 🦥 🦦 🦘 🐪 🐄 🐮',
+  paw: '🐞 🐜 🐝 🐋 🦖 🦙 🐾 🦓 🦒 🐐 🐑 🐿 🐀 🐁 🦔 🦥 🦦 🦘 🐪 🐄 🐮',
   bird: '🐦 🕊 🦅 🦉 🦜 🐧 🐔 🐓 🦆 🦢 🦩 🦚 🦃',
   horse: '🫏 🐎 🐴 🦄 🏇 🫎',
   fish: '🐚 🐟 🐠 🐡 🎣 🐬 🐳 🐙 🦈 🦭 🦐 🦪 🦞 🍤',
