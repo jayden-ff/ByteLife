@@ -18,6 +18,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?, sports?, kind?: "team"|"solo", injured?, national? }`
 - Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?, branch?, rank?, veteran?, study? }`
 - Musik: `musik: false` oder `{ aktiv, minFans, song, ende … }`, Effekt gleichen Namens (siehe `docs/karriere.md`)
+- Eigener Staat: `staat: true/false` oder `{ minStaaten, minPop, form }`, `staatEx: true` (ein früheres Land läuft ohne dich). Effekt `staat: { gruenden, zurueck, mood, recog, kasse, unruhe, heimat, pop }`, Platzhalter `{staat}` und `{altstaat}` (siehe `docs/projekte.md`)
 - Weltlage: `weltlage: "ki"` oder `{ id, first: true }`. Kalender: `jahr`, `erlebt` (siehe `docs/welt.md`). Familie: `custody`, `pet`, `kid`, `schicksal` (siehe `docs/familie.md`)
 - 18+: `adult: true` (Figur, Beziehung und beteiligte Person volljährig, Schalter an). Pflicht dazu: `minAge` ab 18 und bei `subject` ebenfalls `minAge` ab 18, sonst lädt das Spiel nicht. `samtlyFans {min,max}` (laufendes Profil), `coup: true` (schon einen gewagt), `bahn` (kriminelle Laufbahn: `true`, `false` oder `{ id, stufe, spur, streit, jobs, ex, legende, freund }`)
 - Schönheits-OPs: `schoen: { ops?, maske?, pfusch?, bekannt?, frisch?, hat?: [ids], note?: ["traum","gut","schief","pfusch"], klinik?: [ids] }`. `frisch` (höchstens ein Jahr her), `hat`, `note` und `klinik` müssen auf denselben Eingriff passen (siehe `docs/karriere.md`)

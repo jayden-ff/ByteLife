@@ -16,6 +16,7 @@ import { justice, wantedLevel } from './justice';
 import { migrateState } from './life';
 import { breakUp, formatLifeText, living, partnerOf, people, personDies, playerGender, type FamilyWealth, type Gender, type Person } from './people';
 import { startLifeAt } from './spaetstart';
+import { peekStaat } from './staat';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
@@ -53,6 +54,9 @@ export interface Steckbrief {
   stats: Stats;
   ruhm: number;
   affaere: boolean;
+  /** Name des eigenen Landes und Zahl der überlebten Inselaufenthalte. */
+  staat?: string;
+  inseln?: number;
 }
 
 /** Unterwegs zum anderen: wirkt bei der Übergabe oder wartet dort auf eine Antwort. */
@@ -199,6 +203,8 @@ export function steckbriefVon(state: GameState): Steckbrief {
     stats: { ...ch.stats },
     ruhm: peekFame(state)?.fame ?? 0,
     affaere: hasFlag(state, 'affaere'),
+    staat: peekStaat(state)?.name,
+    inseln: l.inseln?.length ?? 0,
   };
 }
 
@@ -298,6 +304,9 @@ function neuigkeiten(d: DuellData, alt: Steckbrief, b: Steckbrief, rng: Rng, gem
   if (!b.alive) return [tr`🕯️ ${n} ist mit ${b.age} Jahren gestorben. Ab jetzt bist du allein dran.`];
   if (b.haft && !alt.haft) out.push(tr`🔒 ${n} sitzt jetzt im Gefängnis.`);
   if (!b.haft && alt.haft) out.push(tr`🔓 ${n} ist wieder auf freiem Fuß.`);
+  if (b.staat && !alt.staat) out.push(tr`🏴 ${n} hat ein eigenes Land gegründet: ${b.staat}. Such schon mal deinen Pass.`);
+  if (!b.staat && alt.staat) out.push(tr`🏚️ Das Land ${alt.staat} gibt es nicht mehr. ${n} spricht von einem Rücktritt aus Zeitgründen.`);
+  if ((b.inseln ?? 0) > (alt.inseln ?? 0)) out.push(tr`🏝️ ${n} war auf einer Insel gestrandet und trinkt jetzt nie wieder Kokoswasser.`);
   if (b.stadtId !== alt.stadtId) out.push(tr`📦 ${n} ist umgezogen und wohnt jetzt in ${b.stadt}.`);
   if (b.partner !== alt.partner) {
     if (alt.partner) out.push(tr`💔 Zwischen ${n} und ${alt.partner} ist es aus.`);

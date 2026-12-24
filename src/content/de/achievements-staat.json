@@ -1,0 +1,18 @@
+{
+ "events": [
+  {"id":"staat_gegruendet","category":"projekte","emoji":"🚩","rarity":"silber","title":"Land in Sicht","description":"Ein eigenes Land gegründet.","when":{"flag":"staat"}},
+  {"id":"staat_erstes_ja","category":"projekte","emoji":"🤝","rarity":"silber","title":"Man grüßt zurück","description":"Der erste Staat erkennt dein Land an.","when":{"flag":"staat_erkannt"}},
+  {"id":"staat_letzte_reihe","category":"projekte","emoji":"🌐","rarity":"platin","title":"Letzte Reihe, Fensterplatz","description":"Mit dem eigenen Land in die UNO aufgenommen.","when":{"flag":"staat_uno"}},
+  {"id":"staat_alle_193","category":"projekte","emoji":"🌍","rarity":"platin","title":"Einstimmig","description":"Alle 193 Staaten erkennen dein Land an.","when":{"staatStaaten":193}},
+  {"id":"staat_heimat_nickt","category":"projekte","emoji":"📜","rarity":"gold","title":"Mit Brief und Siegel","description":"Deine alte Heimat erkennt dein Land an.","when":{"flag":"staat_heimat"}},
+  {"id":"staat_volkszaehlung","category":"projekte","emoji":"👥","rarity":"gold","title":"Volkszählung","description":"500 Menschen leben in deinem Land.","when":{"staatVolk":500}},
+  {"id":"staat_paragrafenreiter","category":"projekte","emoji":"⚖️","rarity":"silber","title":"Paragrafenreiter","description":"Acht eigene Gesetze geschrieben.","when":{"staatParagrafen":8}},
+  {"id":"staat_vier_pfoten","category":"projekte","emoji":"🐾","rarity":"gold","title":"Minister auf vier Pfoten","description":"Ein Haustier ins Kabinett berufen.","when":{"flag":"staat_tierminister"}},
+  {"id":"staat_mast","category":"projekte","emoji":"🌙","rarity":"gold","title":"Nachts am Mast","description":"Einem Nachbarland die Flagge geklaut.","when":{"flag":"staat_flaggendieb"}},
+  {"id":"staat_seeschlacht","category":"projekte","emoji":"⚓","rarity":"gold","title":"Seeschlacht","description":"Einen Krieg gegen ein Nachbarland gewonnen.","when":{"flag":"staat_sieg"}},
+  {"id":"staat_vierzig","category":"projekte","emoji":"🎂","rarity":"platin","title":"Nationalfeiertag","description":"Dein Land 40 Jahre lang geführt.","when":{"staatJahre":40}},
+  {"id":"staat_hintertuer","category":"projekte","emoji":"🚪","rarity":"gold","secret":true,"title":"Durch die Hintertür","description":"Vom eigenen Volk gestürzt worden.","when":{"flag":"staat_gestuerzt"}},
+  {"id":"staat_balkon","category":"projekte","emoji":"👑","rarity":"platin","secret":true,"title":"Zurück auf den Balkon","description":"Nach dem Sturz wieder an die Macht gekommen.","when":{"flag":"staat_comeback"}},
+  {"id":"staat_eigenbedarf","category":"projekte","emoji":"🧤","rarity":"silber","secret":true,"title":"Eigenbedarf","description":"Nachts in die Staatskasse gegriffen.","when":{"flag":"staat_griff"}}
+ ]
+}

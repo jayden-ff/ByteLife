@@ -7,6 +7,7 @@ import { HOBBY_LEVELS } from './hobbies';
 import { life } from './life';
 import { musicHistory } from './musik';
 import { personAge, type Person } from './people';
+import { staatStationen } from './staat';
 import { cvEntries, eulogist, firmReviews } from './summary';
 import type { LifeContent } from './types';
 import { formatMoney } from './util';
@@ -208,6 +209,15 @@ export function eulogy(state: GameState, content: LifeContent): Eulogy {
     if (flag('kr_gestuerzt')) say(82, tr`Man hat dich vom Thron gejagt, und du hast im Exil weiter jeden Morgen aus dem Fenster gewinkt. Die Müllabfuhr winkte zurück.`);
     else if (flag('kr_gekroent')) say(81, tr`Du hast eine Krone getragen und trotzdem jeden Abend gefragt, ob noch Pudding da ist.`);
     else if (flag('kr_adel')) say(67, tr`Vor dir hat man sich verbeugt. Du hast dich jedes Mal umgedreht, um zu sehen, wer da kommt.`);
+    const staat = staatStationen(state).sort((a, b) => b.to - b.from - (a.to - a.from))[0];
+    if (staat?.ende === 'gestuerzt') say(83,
+      tr`Dein eigenes Volk hat dich aus ${staat.name} gejagt. Du hast danach noch jedes Jahr die Nationalhymne gesungen, und zwar allein, im Treppenhaus.`,
+      tr`${staat.name} hat dich gestürzt und drei Wochen später gefragt, wo der Schlüssel zum Fähranleger liegt.`);
+    else if (staat && staat.pop >= 100) say(84,
+      tr`Andere hinterlassen ein Haus. Du hinterlässt ${staat.name}, ein ganzes Land mit Flagge, und keiner von uns weiß, wie man das bei der Post abmeldet.`,
+      tr`In ${staat.name} hängt heute deine Flagge auf halber Höhe. Höher kam sie ohnehin selten, der Mast klemmt.`);
+    else if (staat) say(76,
+      tr`Du hattest ein eigenes Land. ${staat.name} war kleiner als dieser Saal, aber beim Einreisen musste ich jedes Mal den Pass zeigen.`);
     if (flag('eisdiele_schwur')) say(65, tr`Mit zehn hast du geschworen, eine Eisdiele aufzumachen, und Jahrzehnte später hast du Wort gehalten. Rosinen gab es keine.`);
     if (flag('erpressung_gestellt')) say(61, tr`Einmal wollte dich jemand mit einer alten Aufnahme erpressen. Du hast sie danach auf jeder Feier selbst gezeigt.`);
     if (flag('blubb_zurueck')) say(59, tr`Ganz hinten ist ein Stuhl frei. Du hättest gewollt, dass wir ihn für Herrn Blubb freihalten, samt Gummistiefeln.`);
