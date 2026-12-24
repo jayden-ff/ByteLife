@@ -97,6 +97,11 @@
   {"id":"weg_million_a","emoji":"🅰️","title":"Knopf A"},
   {"id":"weg_million_b","emoji":"🍟","title":"Pommes für die ganze Stadt"},
   {"id":"weg_million_ab","emoji":"➗","title":"Geteilt durch drei"},
-  {"id":"weg_million_erbe","emoji":"💼","title":"Die gelangweilte Person im Café"}
+  {"id":"weg_million_erbe","emoji":"💼","title":"Die gelangweilte Person im Café"},
+  {"id":"weg_beirat_vorsitz","emoji":"🎹","title":"Vorsitz auf Lebenszeit"},
+  {"id":"weg_beirat_erbe","emoji":"🗝️","title":"Der Ordner war dicker"},
+  {"id":"weg_beirat_laternen","emoji":"🕯️","title":"Vierhundert Laternen"},
+  {"id":"weg_beirat_brav","emoji":"🥗","title":"Ein ordentlicher Förderverein"},
+  {"id":"weg_beirat_flucht","emoji":"🛫","title":"Zuckerwatte im Handgepäck"}
  ]
 }

@@ -251,6 +251,8 @@ export interface LifeData {
   samtly?: import('./samtly').SamtlyData;
   /** Königshaus: Reich, Ansehen, Thronfolge, Regierungszeiten (src/life/krone.ts). */
   krone?: import('./krone').KroneData;
+  /** Nachhall zwischen den Bereichen: Id und die Lebensjahre, in denen er kam (nachhall.ts). */
+  nachhall?: Record<string, number[]>;
   /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */
   fame?: import('./fame-state').FameData;
 }

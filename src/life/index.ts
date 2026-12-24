@@ -81,3 +81,4 @@ export * from './wesen';
 export * from './schnapsidee';
 export * from './wege';
 export * from './krone';
+export * from './nachhall';

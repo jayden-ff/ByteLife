@@ -495,6 +495,95 @@
     {"label":"Den Gründer jagen","outcomes":[{"text":"Du findest die Kasse, die Ziege und ihn, in dieser Reihenfolge nach Sympathie.","effects":{"moneyLocal":2600,"vars":{"wild":1},"setFlags":["weg_hof_ziege"],"stats":{"happiness":9,"fitness":3}}}]},
     {"label":"Den Hof in ein Wellnessresort verwandeln","outcomes":[{"text":"Manager zahlen jetzt {€330} am Tag, um Möhren zu ziehen und sich berühren zu lassen. Vom Moment.","effects":{"moneyLocal":14000,"vars":{"fies":2},"setFlags":["weg_hof_resort"],"stats":{"happiness":6}}}]}
    ]
+  },
+  {
+   "id": "pfad_beirat_1",
+   "title": "Elternabend, Raum 204",
+   "text": "Punkt eins: Klassenkasse. Punkt zwei: Läuse. Punkt drei: {name} schließt die Tür ab und rollt einen Bauplan aus. „Der Tresor von {firma}. Du arbeitest doch da.“ Der ganze Elternbeirat schaut dich an.",
+   "emoji": "🏫",
+   "conditions": {"minAge":26,"hasJob":true,"youngestChild":{"min":6,"max":15},"flagsNone":["inHaft"]},
+   "choices": [
+    {"label":"„Wofür ist das Geld?“","outcomes":[{"text":"„Klassenfahrt. Neue Fenster. Ein Klavier.“ Seit neun Jahren bezahlt der Beirat alles, was die Stadt nicht bezahlt. Du setzt dich wieder hin.","effects":{"subjectRole":"bekannt","bond":20,"stats":{"happiness":4},"underworld":3,"followUp":{"event":"pfad_beirat_2","inYears":1,"keepSubject":true}}}]},
+    {
+     "label": "Sofort zusagen, unter einer Bedingung: kein Kuchendienst mehr",
+     "outcomes": [
+      {"chance":2,"text":"Es ist das beste Geschäft deines Lebens. {name} streicht dich feierlich von der Kuchenliste.","effects":{"subjectRole":"bekannt","bond":15,"stats":{"happiness":8},"underworld":4,"vars":{"wild":1},"followUp":{"event":"pfad_beirat_2","inYears":1,"keepSubject":true}}},
+      {"text":"„Dann lieber kein Tresor“, sagt jemand. Ihr einigt euch auf Muffins.","effects":{"subjectRole":"bekannt","bond":10,"stats":{"happiness":5},"underworld":3,"followUp":{"event":"pfad_beirat_2","inYears":1,"keepSubject":true}}}
+     ]
+    },
+    {"conditions":{"stats":{"smarts":{"min":50}}},"label":"Den Bauplan verbessern","outcomes":[{"text":"„Der Tresor steht links. Und das hier ist eine Topfpflanze.“ Drei Mütter schreiben mit. Du bist aufgenommen.","effects":{"subjectRole":"bekannt","bond":18,"stats":{"happiness":6,"smarts":1},"underworld":5,"followUp":{"event":"pfad_beirat_2","inYears":1,"keepSubject":true}}}]},
+    {"label":"„Ich bin nur wegen der Läuse hier.“","outcomes":[{"text":"{name} schließt die Tür wieder auf. „Schade. Punkt vier: Laternenumzug.“ Du bekommst die Laternen. Alle vierhundert.","effects":{"stats":{"happiness":-2},"vars":{"herz":1},"bond":-5}}]},
+    {"label":"Verlangen, dass vorher abgestimmt wird","outcomes":[{"text":"23 dafür, eine Enthaltung, ein Vater schläft. Es steht im Protokoll, mit Uhrzeit. Das Protokoll wird anschließend gegessen.","effects":{"subjectRole":"bekannt","bond":12,"stats":{"happiness":7},"underworld":3,"followUp":{"event":"pfad_beirat_2","inYears":1,"keepSubject":true}}}]},
+    {
+     "label": "Aufstehen: „Ich hole die Polizei.“",
+     "outcomes": [{"chance":2,"text":"Eine Mutter in der dritten Reihe hebt die Hand. „Bin schon da.“ Sie ist Hauptkommissarin und plant den Fluchtweg.","effects":{"subjectRole":"bekannt","stats":{"happiness":7},"underworld":2,"bond":8,"followUp":{"event":"pfad_beirat_2","inYears":1,"keepSubject":true}}},{"text":"Es kommt niemand. Aber dein Kind wird nie wieder zu einem Geburtstag eingeladen.","effects":{"stats":{"happiness":-7},"vars":{"herz":1},"bond":-20,"bondAll":{"role":"kind","delta":-6}}}]
+    },
+    {"label":"Eine Gegenfrage stellen: Wieso nicht die Bank?","outcomes":[{"text":"„Hatten wir letztes Jahr.“ Jetzt verstehst du auch die Turnhalle.","effects":{"subjectRole":"bekannt","bond":14,"stats":{"happiness":9},"underworld":4,"followUp":{"event":"pfad_beirat_2","inYears":1,"keepSubject":true}}}]},
+    {"conditions":{"wesen":["pedantisch","gerissen","charmant"]},"label":"Dich zur Wahl als Kassenwart stellen","outcomes":[{"text":"Einstimmig gewählt. Die Klassenkasse enthält {€380000} und elf Büroklammern. Beides muss stimmen.","effects":{"subjectRole":"bekannt","bond":20,"stats":{"happiness":6},"underworld":6,"followUp":{"event":"pfad_beirat_2","inYears":1,"keepSubject":true}}}]}
+   ],
+   "weight": 7,
+   "once": true,
+   "subject": {"new":"bekannt","minAge":30,"ageRange":[-6,12]}
+  },
+  {
+   "id": "pfad_beirat_2",
+   "title": "Das Schulfest",
+   "text": "Samstag, 15 Uhr. Die Hüpfburg ist zu laut, damit niemand die Bohrmaschine hört. {name} drückt dir ein Funkgerät in die Zuckerwatte. „Der Tresor ist offen. Aber dein Kind ist weg. Und deine Chefin ist hier und will Lose kaufen.“",
+   "emoji": "🤡",
+   "conditions": {"minAge":26,"subjectAlive":true,"flagsNone":["inHaft"]},
+   "choices": [
+    {
+     "label": "Erst das Kind",
+     "outcomes": [
+      {"chance":2,"text":"Dein Kind sitzt im Fluchtwagen und hupt. Es wollte nur wissen, was der Knopf macht. Ihr fahrt zusammen Runde um Runde um den Sportplatz, mit dem Geld.","effects":{"stats":{"happiness":9},"bondAll":{"role":"kind","delta":10},"underworld":4,"followUp":{"event":"pfad_beirat_3","inYears":[1,2],"keepSubject":true}}},
+      {"text":"Dein Kind steht im Tresor von {firma} und sagt: „Hier ist es schön ruhig.“","effects":{"stats":{"happiness":5},"bondAll":{"role":"kind","delta":7},"underworld":4,"heat":8,"followUp":{"event":"pfad_beirat_3","inYears":[1,2],"keepSubject":true}}}
+     ]
+    },
+    {
+     "label": "Der Chefin alle Lose verkaufen",
+     "outcomes": [
+      {"chance":2,"text":"Sie gewinnt den Hauptpreis: einen leeren Geldkoffer. Sie freut sich sehr. Er kommt ihr bekannt vor.","effects":{"jobPerformance":6,"stats":{"happiness":10},"underworld":4,"vars":{"wild":1},"followUp":{"event":"pfad_beirat_3","inYears":[1,2],"keepSubject":true}}},
+      {"text":"Sie gewinnt ein Meerschweinchen und geht damit ins Büro, um es allen zu zeigen. Jetzt.","effects":{"stats":{"happiness":-5},"heat":12,"jobPerformance":-4,"followUp":{"event":"pfad_beirat_3","inYears":[1,2],"keepSubject":true}}}
+     ]
+    },
+    {"label":"Die Hüpfburg lauter stellen","outcomes":[{"text":"Sie fliegt. Mit neun Vätern. Alle schauen nach oben, niemand schaut auf den Lieferwagen.","effects":{"stats":{"happiness":13},"underworld":5,"vars":{"wild":2},"followUp":{"event":"pfad_beirat_3","inYears":[1,2],"keepSubject":true}}}]},
+    {"label":"Alles abbrechen, jetzt sofort","outcomes":[{"text":"Stille im Funkgerät. Dann: „Verstanden.“ Das Geld wandert zurück, Schein für Schein. Den Tresor findet man am Montag blitzblank geputzt.","effects":{"stats":{"happiness":6},"vars":{"herz":2},"setFlags":["weg_beirat_brav"],"bond":8}}]},
+    {
+     "conditions": {"wesen":["fies","waghalsig","gerissen","wild"]},
+     "label": "Mit dem ganzen Geld und deiner Familie verschwinden",
+     "outcomes": [{"chance":2,"text":"Ihr sitzt im Flugzeug, mit Zuckerwatte. Irgendwo unter euch sucht der Elternbeirat eine neue Protokollführung.","effects":{"fire":true,"moneyLocal":9600,"stats":{"happiness":9},"vars":{"fies":3},"bond":-60,"setFlags":["weg_beirat_flucht"],"bondAll":-4}},{"text":"Am Flughafen wartet der Laternenumzug. Alle vierhundert. Sehr still.","effects":{"stats":{"happiness":-9},"vars":{"fies":2},"bond":-40,"heat":15,"moneyLocal":-3000,"setFlags":["weg_beirat_laternen"]}}]
+    },
+    {"conditions":{"wesen":["dramatisch","charmant","chaotisch","romantisch"]},"label":"Zur Bühne gehen und ein Lied ansagen","outcomes":[{"text":"Du singst sechs Strophen. Dir fällt keine siebte ein. {name} hebt hinten den Daumen. Es war nur knapp Kunst.","effects":{"stats":{"happiness":12},"underworld":4,"fame":1,"followUp":{"event":"pfad_beirat_3","inYears":[1,2],"keepSubject":true}}}]},
+    {
+     "label": "Der Chefin die Wahrheit sagen",
+     "outcomes": [{"chance":2,"text":"Sie schaut zur Schule. Zu den kaputten Fenstern. „Ich war hier Schülerin.“ Dann hält sie die Leiter.","effects":{"jobPerformance":10,"stats":{"happiness":13},"vars":{"herz":2},"followUp":{"event":"pfad_beirat_3","inYears":[1,2],"keepSubject":true}}},{"text":"Sie lacht. Dann hört sie die Bohrmaschine. Dann lacht sie nicht mehr.","effects":{"fire":true,"stats":{"happiness":-8},"investigate":{"crime":"einbruch","evidence":45},"setFlags":["weg_beirat_laternen"]}}]
+    },
+    {"label":"Zuckerwatte ins Funkgerät drücken und so tun, als wäre Rauschen","outcomes":[{"text":"Ohne dich läuft alles perfekt. Das kränkt dich ein bisschen.","effects":{"stats":{"happiness":4},"underworld":2,"vars":{"wild":1},"followUp":{"event":"pfad_beirat_3","inYears":[1,2],"keepSubject":true}}}]}
+   ],
+   "weight": 0,
+   "once": true
+  },
+  {
+   "id": "pfad_beirat_3",
+   "title": "Punkt fünf: Neuwahlen",
+   "text": "Die Schule hat neue Fenster, ein Klavier und plötzlich eine Kommission im Haus. {name} legt dir den Schlüssel zu Raum 204 hin. „Einer muss den Vorsitz übernehmen. Oder den Kopf hinhalten. Such dir was aus.“",
+   "emoji": "🎹",
+   "conditions": {"minAge":26,"subjectAlive":true,"flagsNone":["inHaft"]},
+   "choices": [
+    {"label":"Den Vorsitz übernehmen","outcomes":[{"text":"Du leitest jetzt die am besten organisierte Bande des Landes, mit Kuchendienstplan. Dein Kind ist längst aus der Schule. Du nicht.","effects":{"underworld":15,"stats":{"happiness":9},"setFlags":["weg_beirat_vorsitz"],"moneyLocal":2400,"vars":{"wild":1}}}]},
+    {
+     "label": "Den Kopf hinhalten, für alle",
+     "outcomes": [{"chance":2,"text":"Vor Gericht sitzen vierhundert Kinder mit Laternen. Der Richter gibt dir Sozialstunden. In der Schule.","effects":{"stats":{"happiness":10},"vars":{"herz":3},"bond":30,"bondAll":6,"setFlags":["weg_beirat_laternen"]}},{"text":"Du sagst kein Wort. Jeden Sonntag kommt jemand anderes aus dem Beirat zu Besuch, mit Kartoffelsalat.","effects":{"jail":1,"vars":{"herz":3},"bond":40,"stats":{"happiness":-4},"setFlags":["weg_beirat_laternen"]}}]
+    },
+    {"label":"Der Kommission einen Elternabend geben","outcomes":[{"chance":2,"text":"Punkt eins bis neunzehn. Nach vier Stunden unterschreiben sie alles, nur um zu gehen.","effects":{"stats":{"happiness":13,"smarts":1},"setFlags":["weg_beirat_brav"],"bond":15}},{"text":"Einer von ihnen hat selbst Kinder. Er will Punkt drei hören.","effects":{"stats":{"happiness":7},"underworld":5,"setFlags":["weg_beirat_vorsitz"]}}]},
+    {"label":"Aus dem Beirat einen ordentlichen Förderverein machen","outcomes":[{"text":"Mit Satzung, Quittungen und erschreckend wenig Geld. Dann spielt jemand Klavier, und alle spenden doch.","effects":{"stats":{"happiness":11},"vars":{"herz":3},"underworld":-6,"setFlags":["weg_beirat_brav"],"bond":12}}]},
+    {"label":"Den Schlüssel deinem Kind geben","outcomes":[{"text":"„Endlich“, sagt es und klappt einen Ordner auf. Er ist beschriftet. Er ist dreimal so dick wie deiner.","effects":{"stats":{"happiness":9},"underworld":6,"bondAll":{"role":"kind","delta":8},"setFlags":["weg_beirat_erbe"],"vars":{"wild":1}}}]},
+    {"label":"Das Klavier zurückgeben","outcomes":[{"text":"Ihr tragt es nachts zu acht zurück. Vor dem Laden setzt sich {name} hin und spielt. Es war nie ums Geld gegangen.","effects":{"stats":{"happiness":12,"fitness":1},"vars":{"herz":2},"bond":25,"setFlags":["weg_beirat_brav"]}}]},
+    {"conditions":{"wesen":["fies","gerissen","hitzig"]},"label":"{name} verraten","outcomes":[{"text":"Du bekommst Straffreiheit und für den Rest deines Lebens den Laternendienst.","effects":{"stats":{"happiness":-6},"vars":{"fies":3},"bond":-60,"moneyLocal":2500,"underworld":-15,"setFlags":["verraeter","weg_beirat_laternen"]}}]},
+    {"label":"Gegen {name} kandidieren, mit Plakaten","outcomes":[{"chance":2,"text":"„Mehr Kuchen. Weniger Fingerabdrücke.“ Du gewinnst mit 51 Prozent. {name} gratuliert mit nur einem Auge.","effects":{"stats":{"happiness":11},"underworld":10,"bond":-10,"setFlags":["weg_beirat_vorsitz"]}},{"text":"Dein Kind gewinnt. Es stand gar nicht auf der Liste.","effects":{"stats":{"happiness":12},"bondAll":{"role":"kind","delta":7},"setFlags":["weg_beirat_erbe"]}}]}
+   ],
+   "weight": 0,
+   "once": true
   }
  ]
 }

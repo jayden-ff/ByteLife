@@ -86,6 +86,14 @@ Antwort || Answer [cost:50]        Zusatzfelder in eckigen Klammern
 - **Schnapsidee** (`schnapsidee.ts`): Kachel im Thema Ich, dreimal im Jahr. Zieht aus `events-ideen` (`idee_…`, `weight: 0`, kommt nur dort) und aus noch nicht erlebten `irre_`, `krimi_`, `unfug_`, `nacht_` und `pfad_` Ereignissen mit Gewicht.
 - **Lebenswege** (`events-wege`, auch `nacht_film`, `nacht_minister`, `pfad_tot`, `pfad_mars`, `pfad_million`): Geschichten über mehrere Jahre. Jedes Ende setzt genau ein Flag `weg_…` und braucht einen Eintrag in `wege.json` (Sammelalbum). `wege.test.ts` prüft beides.
 
+## Bereiche verbinden (`events-quer`, `nachhall.ts`)
+Job, Privatleben, Kriminelles, Ruhm, Politik und Haft sollen Folgen füreinander haben. Dafür gibt es drei Bausteine:
+- **Querereignisse** (`quer_`): Jedes berührt mindestens zwei Bereiche, in der Bedingung und in den Folgen (z. B. `hasJob` und `inOrg`, Wirkung auf `jobPerformance` und `bondAll`). Gewicht 4 bis 6 für allgemeine Lagen, 9 bis 12, wenn die Bedingung selten passt. Der Bot erlebt im Schnitt vier bis fünf je Leben.
+- **Gefallen**: Das Flag `gefallen_gut` (jemand aus der Unterwelt schuldet dir etwas) oder `gefallen_offen` (du schuldest etwas) kann jedes Ereignis setzen. `quer_gefallen_gut` und `quer_gefallen_offen` lösen es ein und wirken dann in einem anderen Bereich.
+- **Nachhall** (`src/life/nachhall.ts`): kleine Wirkung ohne Frage, höchstens eine im Jahr, mit einer 🔗-Zeile im Lebenslauf (Trennung drückt die Leistung im Job, Fahndung stört die Beziehung). Neuer Nachhall: Eintrag in `ECHOES` mit zwei Zeilen. Eigener Zufall, der Seed-Zufall verschiebt sich nicht.
+
+Dazu gehören die Bedingungen `taten {min,max}` (begangene Straftaten, auch unentdeckte), `eigeneFirma`, `hobby` (true oder Ids) und `amt` (politisches Amt).
+
 ## Kindheit, die zurückkommt
 - `events-kleinkind` (`klein_`, 1 bis 6 Jahre) und `events-jugend` (`jung_`, 6 bis 17) planen mit `followUp` und langen Fristen (`inYears: [12, 26]`) Ereignisse im Erwachsenenleben. Diese stehen in `events-spaeter` (`spaet_`, `weight: 0`, `minAge` ab 18). Frist und Mindestalter müssen zusammenpassen, sonst verfällt die Folge.
 - Braucht die Folge eine Person von früher: `keepSubject` (Freunde) oder am Folgeereignis `subject: { new: "bekannt", origin: "schule" }`. Der Kern sucht sie erst, wenn das Ereignis kommt.
