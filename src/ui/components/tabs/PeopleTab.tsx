@@ -1,13 +1,14 @@
 /* Thema Menschen: Beziehungen, Aktionen mit Personen, Haustiere. */
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { adoptionView, startAdoption, kidView, STAT_ICON, adultOk, nightBlocker, nightCost, startNight, startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, currentStage, parentView, yearlyStudyCost, type Person, type Role, formatMoney } from '../../../life';
+import { BACK_BOND, fateView, adoptionView, startAdoption, kidView, STAT_ICON, adultOk, nightBlocker, nightCost, startNight, startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, currentStage, parentView, yearlyStudyCost, type Person, type Role, formatMoney } from '../../../life';
 import { STAT_KEYS } from '../../../core';
 import { tr } from '../../../i18n';
 import { PersonFace } from '../PersonFace';
 import { List } from '../List';
 import { Sheet } from '../Sheet';
 import { CrownSection } from './CrownSection';
+import { FrueherSection } from './FrueherSection';
 import { KlasseSection } from './KlasseSection';
 
 const ORDER: Role[] = ['ehepartner', 'partner', 'kind', 'enkel', 'mutter', 'vater', 'grosseltern', 'geschwister', 'freund', 'chef', 'kollege', 'ex', 'bekannt'];
@@ -19,7 +20,7 @@ export function PeopleTab({ game }: { game: Game }) {
   const [open, setOpen] = useState<string | null>(null);
   const pd = people(state);
   const list = pd.list
-    .filter((p) => p.alive && !p.temp && personAge(state, p) >= 0)
+    .filter((p) => p.alive && !p.temp && personAge(state, p) >= 0 && !(p.role === 'ex' && p.bond < BACK_BOND))
     .sort((a, b) => ORDER.indexOf(a.role) - ORDER.indexOf(b.role) || b.bond - a.bond);
   const lost = pd.list.filter((p) => !p.alive);
   const age = state.character.age;
@@ -53,6 +54,7 @@ export function PeopleTab({ game }: { game: Game }) {
         {list.length === 0 && <p className="muted small">{tr`Noch niemand. Das ändert sich.`}</p>}
         {lost.length > 0 && <p className="muted small" style={{ marginTop: 10 }}>{tr`🕯️ In Erinnerung:`} {lost.map((p) => p.firstName).join(', ')}</p>}
       </section>
+      <FrueherSection game={game} />
       <KlasseSection game={game} />
       <AdoptionSection game={game} />
       <ParentSection game={game} />
@@ -137,6 +139,7 @@ function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onTo
   const raise = group === 'raise';
   const acts = all.filter((a) => !!a.dark === dark && !!a.raise === raise);
   const kid = kidView(state, p);
+  const fate = open ? fateView(state, p) : null;
   const pAge = personAge(state, p);
   const used = life(state).actionsThisYear.includes(`p:${p.id}`);
   return (
@@ -155,6 +158,13 @@ function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onTo
           <span style={{ display: 'block' }}>{STAT_KEYS.map((k) => `${STAT_ICON[k]} ${kid.stats[k]}`).join('  ')}</span>
           {kid.path && <span style={{ display: 'block' }}>{kid.path.emoji} {kid.path.name} · {tr`Stufe ${kid.level + 1} von 4`}</span>}
           {kid.family && <span style={{ display: 'block' }}>{kid.family}</span>}
+        </p>
+      )}
+      {fate && (
+        <p className="muted small">
+          <span style={{ display: 'block' }}>{fate.emoji} {fate.lage}{fate.liebe ? ` · ${fate.liebe}` : ''}</span>
+          {fate.schuld > 0 && <span style={{ display: 'block' }}>{tr`🧾 Du schuldest noch ${formatMoney(fate.schuld, state)}`}</span>}
+          {fate.news.slice(0, 2).map((x) => <span key={x.text} style={{ display: 'block' }}>{tr`Mit ${x.age}:`} {x.text}</span>)}
         </p>
       )}
       {open && (

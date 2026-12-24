@@ -18,16 +18,18 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?, sports?, kind?: "team"|"solo", injured?, national? }`
 - Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?, branch?, rank?, veteran?, study? }`
 - Musik: `musik: false` oder `{ aktiv, minFans, song, ende … }`, Effekt gleichen Namens (siehe `docs/karriere.md`)
-- Weltlage: `weltlage: "ki"` oder `{ id, first: true }`. Familie: `custody`, `pet`, `kid` (siehe `docs/familie.md`)
+- Weltlage: `weltlage: "ki"` oder `{ id, first: true }`. Familie: `custody`, `pet`, `kid`, `schicksal` (siehe `docs/familie.md`)
 - 18+: `adult: true` (Figur, Beziehung und beteiligte Person volljährig, Schalter an). Pflicht dazu: `minAge` ab 18 und bei `subject` ebenfalls `minAge` ab 18, sonst lädt das Spiel nicht. `samtlyFans {min,max}` (laufendes Profil), `coup: true` (schon einen gewagt)
+- Schönheits-OPs: `schoen: { ops?, maske?, pfusch?, bekannt?, frisch?, hat?: [ids], note?: ["traum","gut","schief","pfusch"], klinik?: [ids] }`. `frisch` (höchstens ein Jahr her), `hat`, `note` und `klinik` müssen auf denselben Eingriff passen (siehe `docs/karriere.md`)
 - Wesen: `wesen: "charmant"` oder Liste, passt bei mindestens einem Zug (Ids in `wesen.json`). Beide Schlüssel gehen auch in `when` von Szenen.
 
 ## Effekte
 - Kern: `stats` (Zahl oder `[min, max]`), `setFlags`, `clearFlags`, `death` (Ursache), `followUp: { event, inYears, keepSubject? }`
 - Geld und Job: `moneyLocal`, `moneyPercent`, `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Prozent des Jahresgehalts), `promote`, `fire`, `jobOffer: { sector: "subject"|"current"|<id>, jobs?, levelUp?, salary? }`
 - Eltern: `elternPlus`, `elternStop`, `elternGeld`, `familyWealthStep` (siehe `docs/familie.md`)
-- Menschen: `bond`, `bondAll` (Zahl für alle Nahestehenden, `{ role, delta }` für eine Rolle), `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `custody`, `testament`, `kidFx`, `adopt`, `pet`, `petBond`, `petGone`
+- Menschen: `bond`, `bondAll` (Zahl für alle Nahestehenden, `{ role, delta }` für eine Rolle), `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `custody`, `testament`, `kidFx`, `schicksal`, `adopt`, `pet`, `petBond`, `petGone`
 - Sonst: `vars` (Zähler addieren), `jail` (Jahre), `scene: { kind: "party" }`
+- Schönheits-OPs: `schoen: { maske?, pfusch?: "weg", bekannt? }`, Eingriff geschenkt: `scene: { kind: "klinik", eingriff?, klinik? }`
 - Samtly: `samtlyFansPct`, `samtlyKnown` (Umfeld weiß Bescheid), `samtlyClose`
 - Ruhm: `fame`, `followersPct`, `image`. Sport: `sport: { form?, skill?, offers?, quit?, ban? }`. Militär: `militaer: { merit?, medal?, mission?, promote?, ptbs? }`
 - Kriminalität: `underworld`, `heat`, `evidence`, `investigate: { crime, evidence? }`, `arrest`, `closeCases`, `joinOrg`, `leaveOrg`
@@ -86,6 +88,14 @@ Antwort || Answer [cost:50]        Zusatzfelder in eckigen Klammern
   In Szenen und Momenten steht vorn die Probe, `<` ist das Scheitern: `>.6 Text` (Chance), `>smarts50 Text` (Wert), `>q45 Text` (Qualität der Firma); in Szenen mit Punkten: `>.6:3/-1 Text`. Momente nutzen die Schlüssel ihrer Datei: `{cash:-0.3 brand:4 effects:{"stats":{"happiness":3}}}`.
 - **Schnapsidee** (`schnapsidee.ts`): Kachel im Thema Ich, dreimal im Jahr. Zieht aus `events-ideen` (`idee_…`, `weight: 0`, kommt nur dort) und aus noch nicht erlebten `irre_`, `krimi_`, `unfug_`, `nacht_` und `pfad_` Ereignissen mit Gewicht.
 - **Lebenswege** (`events-wege`, auch `nacht_film`, `nacht_minister`, `pfad_tot`, `pfad_mars`, `pfad_million`): Geschichten über mehrere Jahre. Jedes Ende setzt genau ein Flag `weg_…` und braucht einen Eintrag in `wege.json` (Sammelalbum). `wege.test.ts` prüft beides.
+
+## Bereiche verbinden (`events-quer`, `nachhall.ts`)
+Job, Privatleben, Kriminelles, Ruhm, Politik und Haft sollen Folgen füreinander haben. Dafür gibt es drei Bausteine:
+- **Querereignisse** (`quer_`): Jedes berührt mindestens zwei Bereiche, in der Bedingung und in den Folgen (z. B. `hasJob` und `inOrg`, Wirkung auf `jobPerformance` und `bondAll`). Gewicht 4 bis 6 für allgemeine Lagen, 9 bis 12, wenn die Bedingung selten passt. Der Bot erlebt im Schnitt vier bis fünf je Leben.
+- **Gefallen**: Das Flag `gefallen_gut` (jemand aus der Unterwelt schuldet dir etwas) oder `gefallen_offen` (du schuldest etwas) kann jedes Ereignis setzen. `quer_gefallen_gut` und `quer_gefallen_offen` lösen es ein und wirken dann in einem anderen Bereich.
+- **Nachhall** (`src/life/nachhall.ts`): kleine Wirkung ohne Frage, höchstens eine im Jahr, mit einer 🔗-Zeile im Lebenslauf (Trennung drückt die Leistung im Job, Fahndung stört die Beziehung). Neuer Nachhall: Eintrag in `ECHOES` mit zwei Zeilen. Eigener Zufall, der Seed-Zufall verschiebt sich nicht.
+
+Dazu gehören die Bedingungen `taten {min,max}` (begangene Straftaten, auch unentdeckte), `eigeneFirma`, `hobby` (true oder Ids) und `amt` (politisches Amt).
 
 ## Kindheit, die zurückkommt
 - `events-kleinkind` (`klein_`, 1 bis 6 Jahre) und `events-jugend` (`jung_`, 6 bis 17) planen mit `followUp` und langen Fristen (`inYears: [12, 26]`) Ereignisse im Erwachsenenleben. Diese stehen in `events-spaeter` (`spaet_`, `weight: 0`, `minAge` ab 18). Frist und Mindestalter müssen zusammenpassen, sonst verfällt die Folge.

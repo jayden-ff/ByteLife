@@ -5,7 +5,7 @@
  */
 import type { GameState, Rng } from '../core';
 import { arrest, justice, openCase } from './justice';
-import { breakUp, people, personAge, personDies, registerInteractions, type Interaction, type Person } from './people';
+import { breakUp, people, personAge, personDies, registerInteractions, remember, type Interaction, type Person } from './people';
 import type { LifeContent } from './types';
 import { addStat, clamp, hasFlag, life, setFlag, formatMoney } from './util';
 import { world } from './world';
@@ -79,6 +79,7 @@ function consequences(state: GameState, content: LifeContent, rng: Rng, d: Deed,
 function rupture(state: GameState, p: Person) {
   if (p.role === 'partner' || p.role === 'ehepartner') breakUp(state, p, tr`${p.firstName} hat genug und ist weg.`);
   p.bond = 0;
+  remember(state, p, { boese: 2 });
 }
 
 registerInteractions({
@@ -121,6 +122,7 @@ registerInteractions({
         const loot = world.localPrice(state, rng.int(4, 60) * 25);
         state.character.money += loot;
         p.bond = clamp(p.bond - 4, 0, 100);
+        remember(state, p, { boese: 1 });
         return { success: true, text: tr`Du erleichterst ${n} um ${formatMoney(loot, state)}. „Komisch, ich hatte doch …“` + consequences(state, content, rng, d, true, loot) };
       }
       case 'sabotage': {

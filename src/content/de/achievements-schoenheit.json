@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "achievements": [
+  {"id":"schoen_eins","category":"nacht","emoji":"💉","rarity":"silber","title":"Frisch gestrichen","description":"Den ersten Schönheitseingriff machen lassen.","when":{"schoenOps":1}},
+  {"id":"schoen_zehn","category":"nacht","emoji":"🎭","rarity":"gold","title":"Generalüberholt","description":"Zehn Eingriffe in einem Leben.","when":{"schoenOps":10}},
+  {"id":"schoen_repariert","category":"nacht","emoji":"🩹","rarity":"gold","title":"Zweiter Versuch","description":"Eine verpfuschte OP erfolgreich korrigieren lassen.","when":{"schoenKorrigiert":1}},
+  {"id":"schoen_maske","category":"nacht","emoji":"🕯️","rarity":"gold","title":"Bitte nicht berühren","description":"So viel machen lassen, dass man dich für eine Wachsfigur hält.","when":{"schoenMaske":80}},
+  {"id":"schoen_untergetaucht","category":"nacht","emoji":"🥸","rarity":"platin","title":"Kennen wir uns?","description":"Mit einem komplett neuen Gesicht untergetaucht.","when":{"flag":"neues_gesicht"}},
+  {"id":"schoen_elf","category":"nacht","emoji":"🧝","rarity":"gold","title":"Hoheit aus Gang drei","description":"Dir Elfenohren machen lassen.","when":{"flag":"elfenohren"}}
+ ]
+}

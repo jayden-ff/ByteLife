@@ -209,6 +209,9 @@ export interface LifeData {
   people?: import('./people').PeopleData;
   /** Feste Schulklasse, auch nach der Schule (src/life/klasse.ts). */
   klasse?: import('./klasse').SchoolClass;
+  /** Menschen von früher ohne Kontakt und das Alter beim letzten Wiedersehen (src/life/schicksal.ts). */
+  frueher?: import('./people').Person[];
+  wiedersehen?: number;
   /** Zähler für Ereignisse, z. B. ruf, sucht, karma. */
   vars?: Record<string, number>;
   illnesses?: import('./health').Illness[];
@@ -247,12 +250,16 @@ export interface LifeData {
   testament?: import('./familie').Testament;
   /** Angestellte Berater: Anwalt, Steuerberater … (src/life/advisors.ts). */
   advisors?: import('./advisors').AdvisorData;
+  /** Schönheits-OPs, Maske und Pfusch (src/life/schoenheit.ts). */
+  schoenheit?: import('./schoenheit').BeautyData;
   /** Erotik-Plattform Samtly, ab 18 (src/life/samtly.ts). */
   samtly?: import('./samtly').SamtlyData;
   /** Musikkarriere: Band oder solo, Songs, Alben, Label (src/life/musik.ts). */
   musik?: import('./musik').MusikData;
   /** Königshaus: Reich, Ansehen, Thronfolge, Regierungszeiten (src/life/krone.ts). */
   krone?: import('./krone').KroneData;
+  /** Nachhall zwischen den Bereichen: Id und die Lebensjahre, in denen er kam (nachhall.ts). */
+  nachhall?: Record<string, number[]>;
   /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */
   fame?: import('./fame-state').FameData;
 }

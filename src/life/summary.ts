@@ -15,6 +15,7 @@ import { EDUCATION_LABEL, life } from './life';
 import { militaryData, rankName } from './military';
 import { musicHistory } from './musik';
 import { personAge, playerGender, type Person } from './people';
+import { fateToday, lostPeople } from './schicksal';
 import { sportData } from './sport';
 import type { CareerEntry } from './types';
 
@@ -231,7 +232,7 @@ function landmarks(state: GameState): (Moment & { weight: number })[] {
   }
   for (const p of life(state).people?.list ?? []) {
     if (p.temp) continue;
-    if (p.role === 'kind') add(p.sinceAge, '👶', p.origin === 'adoption' ? tr`${p.firstName} wird Teil der Familie` : tr`${p.firstName} kommt zur Welt`, 6);
+    if (p.role === 'kind') add(p.sinceAge, '👶', p.origin === 'adoption' || p.sinceAge + p.ageOffset > 0 ? tr`${p.firstName} wird Teil der Familie` : tr`${p.firstName} kommt zur Welt`, 6);
     if (p.role === 'enkel') add(p.sinceAge, '🍼', tr`Enkelkind ${p.firstName}`, 4);
     if (p.marriedAge !== undefined) add(p.marriedAge, '💍', tr`Hochzeit mit ${p.firstName}`, 6);
     if (p.splitAge !== undefined) add(p.splitAge, '💔', p.marriedAge !== undefined ? tr`Scheidung von ${p.firstName}` : tr`Trennung von ${p.firstName}`, 4);
@@ -307,7 +308,7 @@ export function turningPoints(state: GameState): { best?: { age: number; delta: 
 // Menschen
 
 export interface PersonStory { p: Person; line: string }
-export interface PeopleGroups { love: PersonStory[]; kids: PersonStory[]; family: PersonStory[]; friends: PersonStory[]; lost: number }
+export interface PeopleGroups { love: PersonStory[]; kids: PersonStory[]; family: PersonStory[]; friends: PersonStory[]; lost: number; frueher: PersonStory[] }
 
 export function peopleGroups(state: GameState): PeopleGroups {
   const age = state.character.age;
@@ -318,6 +319,7 @@ export function peopleGroups(state: GameState): PeopleGroups {
     .sort((a, b) => a.sinceAge - b.sinceAge)
     .map((p) => {
       const until = p.splitAge ?? (p.alive ? undefined : p.diedAge);
+      if (p.role === 'ex' && p.alive && p.fate?.lage) return { p, line: [until !== undefined ? tr`zusammen von ${p.sinceAge} bis ${until}` : tr`kennengelernt mit ${p.sinceAge}`, fateToday(state, p)].join(' · ') };
       const parts = [until !== undefined ? tr`zusammen von ${p.sinceAge} bis ${until}` : p.role === 'ex' ? tr`kennengelernt mit ${p.sinceAge}` : tr`zusammen seit ${p.sinceAge}`];
       if (p.marriedAge !== undefined) parts.push(tr`Hochzeit mit ${p.marriedAge}`);
       else if (p.role === 'ehepartner') parts.push(tr`verheiratet`);
@@ -330,13 +332,16 @@ export function peopleGroups(state: GameState): PeopleGroups {
   const kids = list
     .filter((p) => p.role === 'kind' && personAge(state, p) >= 0)
     .sort((a, b) => a.sinceAge - b.sinceAge)
-    .map((p) => ({ p, line: `${p.origin === 'adoption' ? tr`adoptiert, als du ${p.sinceAge} warst` : tr`geboren, als du ${p.sinceAge} warst`}${p.alive ? tr`, heute ${personAge(state, p)}` : end(p)}${p.occupation ? ` · ${p.occupation}` : ''}` }));
+    .map((p) => ({ p, line: `${p.origin === 'adoption' ? tr`adoptiert, als du ${p.sinceAge} warst` : tr`geboren, als du ${-p.ageOffset} warst`}${p.alive ? tr`, heute ${personAge(state, p)}` : end(p)}${p.occupation ? ` · ${p.occupation}` : ''}` }));
   const roleName = { mutter: tr`Mutter`, vater: tr`Vater`, grosseltern: tr`Großeltern` } as Record<string, string>;
   const family = list
     .filter((p) => ['mutter', 'vater', 'geschwister', 'grosseltern', 'enkel'].includes(p.role) && personAge(state, p) >= 0)
     .sort((a, b) => ['mutter', 'vater', 'geschwister', 'grosseltern', 'enkel'].indexOf(a.role) - ['mutter', 'vater', 'geschwister', 'grosseltern', 'enkel'].indexOf(b.role))
     .map((p) => ({ p, line: `${roleName[p.role] ?? (p.role === 'enkel' ? (p.gender === 'f' ? tr`Enkelin` : tr`Enkel`) : p.gender === 'f' ? tr`Schwester` : tr`Bruder`)}${p.alive ? tr`, ${personAge(state, p)} Jahre` : end(p)}` }));
   const known = list.filter((p) => p.role === 'freund' || p.role === 'bekannt');
+  // Wer verloren ging: was wirklich aus ihnen wurde. Bewegte Leben und alte Bekannte zuerst.
+  const gone = lostPeople(state).filter((p) => personAge(state, p) >= 18)
+    .sort((a, b) => Number(!!b.fate?.lage && b.fate.lage !== 'normal') - Number(!!a.fate?.lage && a.fate.lage !== 'normal') || a.sinceAge - b.sinceAge);
   const close = known.filter((p) => p.bond >= 25).sort((a, b) => b.bond - a.bond);
   return {
     love, kids, family,
@@ -344,7 +349,8 @@ export function peopleGroups(state: GameState): PeopleGroups {
       const years = (p.alive ? age : (p.diedAge ?? age)) - p.sinceAge;
       return { p, line: `${years <= 1 ? tr`noch ganz frisch befreundet` : tr`Freundschaft über ${years} Jahre`}${end(p)}` };
     }),
-    lost: known.length - close.length,
+    lost: known.length - close.length + Math.max(0, gone.length - 6),
+    frueher: gone.slice(0, 6).map((p) => ({ p, line: `${tr`zuletzt gehört mit ${p.fate?.gesehen ?? p.sinceAge}`} · ${p.alive ? fateToday(state, p) : tr`gestorben. Du hast es nie erfahren.`}` })),
   };
 }
 
@@ -382,7 +388,7 @@ export function funeral(state: GameState): Funeral {
   const ex = list.filter((p) => p.role === 'ex');
   if (ex.length >= 3) notes.push(tr`Die Ex-Beziehungen kamen in einer Fahrgemeinschaft.`);
   else if (ex.length) notes.push(tr`${ex[0].firstName} schickte nur einen Kranz. Der Name darauf war falsch geschrieben.`);
-  const lost = list.filter((p) => p.role === 'freund' && p.bond < 10).length;
+  const lost = list.filter((p) => p.role === 'freund' && p.bond < 10).length + lostPeople(state).filter((p) => p.role === 'freund' && p.alive).length;
   if (lost >= 2) notes.push(tr`${lost} alte Freunde lasen erst Wochen später davon.`);
   if (guests === 0) notes.unshift(tr`Der Mann vom Friedhof ist fünf Minuten länger geblieben, als er musste.`);
   return { guests, notes: notes.slice(0, 4) };

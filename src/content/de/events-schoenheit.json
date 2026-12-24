@@ -1,0 +1,427 @@
+{
+ "events": [
+  {
+   "id": "schoen_spiegel",
+   "title": "Vierzig Minuten Selbstansicht",
+   "text": "Videokonferenz. Du hast nicht zugehört, du hast dich angeschaut. Vierzig Minuten lang. Von schräg unten.",
+   "emoji": "🪞",
+   "conditions": {"minAge":25,"maxAge":68,"flagsNone":["inHaft","op_gemacht"]},
+   "weight": 1,
+   "once": true,
+   "choices": [
+    {"label":"Die Kamera zukleben","outcomes":[{"text":"Problem gelöst. Für 4 Cent Klebeband.","effects":{"stats":{"happiness":4}}}]},
+    {"conditions":{"money":{"min":7000}},"label":"Einen Termin für die Nase machen","outcomes":[{"text":"Du bezahlst, bevor du es dir anders überlegst.","effects":{"moneyLocal":-6500,"scene":{"kind":"klinik","eingriff":"nase","klinik":"praxis"}}}]},
+    {"label":"Den Laptop auf einen Bücherstapel stellen","outcomes":[{"text":"Von oben bist du zehn Jahre jünger. Es sind die ungelesenen Bücher, sie halten endlich etwas.","effects":{"stats":{"looks":2,"happiness":3}}}]},
+    {"label":"Deinem Spiegelbild das Du anbieten","outcomes":[{"text":"Ihr habt euch lange gesiezt. Es wird ein guter Abend.","effects":{"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Alle anderen Gesichter vergleichen und eine Rangliste machen","outcomes":[{"chance":2,"text":"Platz drei. Das reicht.","effects":{"stats":{"happiness":4},"vars":{"fies":1}}},{"text":"Du hast deinen Bildschirm geteilt.","effects":{"stats":{"happiness":-5},"jobPerformance":-6}}]},
+    {"label":"Eine Kartoffel als Filter einschalten und nie wieder ausschalten","outcomes":[{"text":"Dein Chef hält die Kartoffel für sehr kompetent.","effects":{"stats":{"happiness":5},"jobPerformance":4,"vars":{"wild":1}}}]},
+    {"label":"Früh schlafen gehen, vier Wochen lang","outcomes":[{"text":"Es klappt. Es ist empörend, dass es klappt.","effects":{"stats":{"looks":3,"health":3}}}]},
+    {"label":"Allen erzählen, das sei der Winkel","outcomes":[{"text":"„Welcher Winkel?“, fragt jemand. Seitdem denkst du über Winkel nach.","effects":{"stats":{"happiness":-2,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_gutschein",
+   "title": "Hauptgewinn: Gesicht",
+   "text": "Tombola beim Straßenfest. Los Nummer 114. Du gewinnst eine Schönheits-OP „mit Pool“. Platz zwei bekommt einen Schinken.",
+   "emoji": "🎟️",
+   "conditions": {"minAge":22,"maxAge":75,"flagsNone":["inHaft"]},
+   "weight": 1,
+   "once": true,
+   "choices": [
+    {"label":"Koffer packen","outcomes":[{"text":"Badehose, Zahnbürste, Mut.","effects":{"scene":{"kind":"klinik","klinik":"ausland"},"stats":{"happiness":3}}}]},
+    {"label":"Gegen den Schinken tauschen","outcomes":[{"text":"Der beste Tausch deines Lebens. Er reicht bis Ostern.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Den Gutschein versteigern","outcomes":[{"text":"Ein Mann mit Hut zahlt sofort. Du siehst ihn nie wieder. Vielleicht doch, du würdest ihn nicht erkennen.","effects":{"moneyLocal":1200}}]},
+    {"label":"Fragen, ob das eine Beleidigung ist","outcomes":[{"text":"„Nein“, sagt die Losverkäuferin und schaut zu lange.","effects":{"stats":{"happiness":-4}}}]},
+    {"label":"Dem Bürgermeister schenken, vor allen Leuten","outcomes":[{"chance":2,"text":"Riesenapplaus. Er lacht mit. Er löst ihn ein.","effects":{"stats":{"happiness":8},"vars":{"fies":1}}},{"text":"Er lacht nicht. Dein Carport ist jetzt ein Schwarzbau.","effects":{"moneyLocal":-900,"stats":{"happiness":2},"vars":{"fies":1}}}]},
+    {"label":"Nur den Pool nutzen","outcomes":[{"text":"Eine Woche Sonne zwischen lauter Verbänden. Alle halten dich für das Nachher-Bild.","effects":{"stats":{"happiness":8,"looks":1}}}]},
+    {"label":"Den Schinken operieren lassen","outcomes":[{"text":"Er sieht zehn Jahre jünger aus. Niemand traut sich, ihn anzuschneiden.","effects":{"stats":{"happiness":7},"vars":{"wild":1}}}]},
+    {"label":"Das Los essen","outcomes":[{"text":"Es war das falsche Los.","effects":{"stats":{"happiness":3,"health":-1},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_handy",
+   "title": "Gesicht nicht erkannt",
+   "text": "Dein Handy kennt dich nicht mehr. „Bitte holen Sie den Besitzer.“",
+   "emoji": "📱",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"schoen":{"frisch":true}},
+   "weight": 5,
+   "cooldown": 8,
+   "choices": [
+    {"label":"Das alte Gesicht nachmachen","outcomes":[{"chance":2,"text":"Du ziehst alles nach unten. Klick. Offen. Ihr schaut euch beide traurig an.","effects":{"stats":{"happiness":1}}},{"text":"Krampf in der Wange. Das Handy ruft den Notdienst. Wenigstens etwas, das es noch kann.","effects":{"stats":{"health":-1,"happiness":2}}}]},
+    {"label":"Ein altes Foto davorhalten","outcomes":[{"text":"Es klappt sofort. Dein Handy mag dein altes Ich lieber.","effects":{"stats":{"happiness":-3,"smarts":1}}}]},
+    {"label":"Den Besitzer holen","outcomes":[{"text":"Du gehst aus dem Zimmer und kommst als du wieder rein. Es fällt darauf rein.","effects":{"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Code eingeben","outcomes":[{"text":"1234. So viel zum Thema neues Leben.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Dem Handy auch ein neues Gesicht kaufen","outcomes":[{"text":"Neue Hülle, neue Folie. Jetzt erkennst du es nicht mehr. Ihr seid quitt.","effects":{"moneyLocal":-60,"stats":{"happiness":5}}}]},
+    {"label":"Den Kundendienst anrufen","outcomes":[{"text":"„Haben Sie es mal mit Aus- und Einschalten versucht?“ „Das Gesicht?“ „Ja.“","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Es als Kompliment nehmen","outcomes":[{"text":"Drei Milliarden Transistoren und keiner kommt drauf. Du strahlst.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Die Familie testen, ob die dich erkennt","outcomes":[{"text":"Der Hund ja, der Rest nach Rückfrage.","effects":{"stats":{"happiness":3},"bondAll":1}}]},
+    {"label":"Ein Smartphone aus Rache nicht mehr aufladen","outcomes":[{"text":"Bei zwei Prozent erkennt es dich plötzlich.","effects":{"stats":{"happiness":5},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_pass",
+   "title": "Das sind nicht Sie",
+   "text": "Passkontrolle. Der Beamte schaut auf das Foto, auf dich, auf das Foto. Dann holt er einen zweiten Beamten. Dann eine Lupe.",
+   "emoji": "🛂",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"schoen":{"frisch":true,"hat":["nase","kinn","facelift","idol","gesicht","lider","veneers"]}},
+   "weight": 5,
+   "cooldown": 15,
+   "choices": [
+    {"label":"Die Rechnung der Klinik vorzeigen","outcomes":[{"text":"„So viel?“, sagt der Beamte. Er lässt dich durch und nimmt sich die Nummer mit.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"„Danke.“","outcomes":[{"text":"Er hat nichts Nettes gesagt. Trotzdem wird er rot. Du bist durch.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Dein altes Gesicht vormachen","outcomes":[{"chance":2,"text":"Du hängst alles, was noch hängen kann. „Ah. Ja.“","effects":{"stats":{"happiness":2}}},{"text":"Eine Schulklasse klatscht. Du verpasst den Flug.","effects":{"moneyLocal":-240,"stats":{"happiness":3}}}]},
+    {"label":"Behaupten, der Pass sei der Pfusch","outcomes":[{"text":"Drei Beamte, zwei Stunden, ein neuer Pass. Auf dem Bild schaust du schuldig.","effects":{"moneyLocal":-90,"stats":{"happiness":-2}}}]},
+    {"label":"Den Beamten bitten, dich zu beschreiben","outcomes":[{"text":"„Glatt“, sagt er. „Sehr glatt.“ Er stempelt dich fast auf die Stirn.","effects":{"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"label":"Deine Mutter anrufen, sie soll dich bestätigen","outcomes":[{"text":"„Nein, das ist nicht mein Kind“, sagt sie. „Meins hätte sich gemeldet.“","effects":{"stats":{"happiness":2},"bondAll":{"role":"mutter","delta":4}}}]},
+    {"label":"Tränen fließen lassen","outcomes":[{"text":"Nur aus einem Auge. Das andere ist noch taub. Es wirkt noch trauriger.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Umdrehen und zu Hause Urlaub machen","outcomes":[{"text":"Balkon, Planschbecken, Dosenananas. Der Zoll kontrolliert nicht.","effects":{"stats":{"happiness":5},"moneyLocal":-120}}]}
+   ]
+  },
+  {
+   "id": "schoen_partner",
+   "title": "Fällt dir was auf?",
+   "text": "{name} sitzt dir beim Abendessen gegenüber und kaut sehr lange. „Du siehst … anders aus. Neue Lampe?“",
+   "emoji": "🍝",
+   "conditions": {"minAge":18,"hasPartner":true,"flagsNone":["inHaft"],"schoen":{"frisch":true}},
+   "subject": {"roles":["partner","ehepartner"]},
+   "weight": 6,
+   "cooldown": 7,
+   "choices": [
+    {"label":"Die Wahrheit sagen, mit Quittung","outcomes":[{"chance":2,"text":"{name} liest die Zahl, setzt sich hin und sagt: „Du warst vorher schon zu schön für mich.“","effects":{"bond":8,"stats":{"happiness":5}}},{"text":"{name} liest die Zahl. „Das war die neue Küche.“","effects":{"bond":-7}}]},
+    {"label":"„Ja. Neue Lampe.“","outcomes":[{"text":"{name} lobt die Lampe. Wochenlang. Vor Gästen.","effects":{"bond":1,"stats":{"happiness":3}}}]},
+    {"label":"„Ich trinke jetzt mehr Wasser.“","outcomes":[{"chance":2,"text":"{name} trinkt jetzt auch mehr Wasser. Drei Liter am Tag. Es passiert nichts.","effects":{"bond":-1,"vars":{"fies":1}}},{"text":"{name} hat den Kontoauszug gesehen. „Teures Wasser.“","effects":{"bond":-9}}]},
+    {"label":"Ein Rätsel daraus machen, drei Versuche","outcomes":[{"text":"„Haare? Brille? Ehrlichkeit?“ Beim dritten Mal wird es still. Dann lacht ihr.","effects":{"bond":4,"stats":{"happiness":3}}}]},
+    {"label":"Zurückfragen: „Und was ist bei DIR neu?“","outcomes":[{"text":"{name} wird rot. Es gibt jetzt zwei Themen am Tisch.","effects":{"bond":2,"stats":{"happiness":2}}}]},
+    {"label":"Die Lampe ausmachen","outcomes":[{"text":"Im Dunkeln seid ihr beide sehr schön. Die Nudeln findet niemand mehr.","effects":{"bond":6,"stats":{"happiness":5}}}]},
+    {"label":"{name} einen Gutschein für dieselbe Klinik schenken","outcomes":[{"text":"Es ist der stillste Geburtstag aller Zeiten.","effects":{"bond":-12,"moneyLocal":-500,"vars":{"fies":1}}}]},
+    {"label":"Fragen, ob {name} das alte Gesicht vermisst","outcomes":[{"text":"„Nein“, sagt {name}. „Es saß ja dieselbe Person dahinter.“ Du musst kurz raus.","effects":{"bond":7,"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Weiterkauen und Blickkontakt halten","outcomes":[{"text":"Elf Minuten. Niemand gewinnt.","effects":{"bond":1,"stats":{"happiness":2},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_mutter",
+   "title": "Das hatte Opa auch",
+   "text": "{name} schaut dich an und legt die Gabel hin. „Das war die Nase von Opa Willi. Drei Kriege hat die überstanden.“",
+   "emoji": "👵",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"schoen":{"frisch":true,"hat":["nase","ohren","kinn","idol","gesicht"]}},
+   "subject": {"role":"mutter"},
+   "weight": 6,
+   "cooldown": 20,
+   "choices": [
+    {"label":"„Ich habe sie aufgehoben.“","outcomes":[{"text":"„Wo?“ „Im Herzen.“ {name} schlägt dich mit der Serviette. Liebevoll.","effects":{"bond":5,"stats":{"happiness":4}}}]},
+    {"label":"Dich entschuldigen, bei Opas Foto","outcomes":[{"text":"Das Foto hängt danach etwas schiefer. Oder gerader. {name} ist gerührt.","effects":{"bond":7,"vars":{"herz":1}}}]},
+    {"label":"„Opa hätte auch eine neue gewollt.“","outcomes":[{"chance":2,"text":"Lange Stille. „Ja“, sagt {name}. „Hätte er.“","effects":{"bond":6,"stats":{"happiness":3}}},{"text":"„Raus aus meiner Küche.“ Du bekommst trotzdem Kuchen mit.","effects":{"bond":-6}}]},
+    {"label":"Fragen, wer die alte Nase jetzt hat","outcomes":[{"text":"Alle schauen zu Onkel Bernd.","effects":{"bond":2,"stats":{"happiness":4}}}]},
+    {"label":"Dich kurz kleiner machen und auf den Schoß setzen","outcomes":[{"text":"Der Stuhl hält nicht. Die Bindung schon.","effects":{"bond":8,"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"„Mein Gesicht, meine Entscheidung.“","outcomes":[{"text":"{name} nickt langsam. „Stur wie Opa. Das haben sie also drin gelassen.“","effects":{"bond":3,"stats":{"happiness":5}}}]},
+    {"label":"Behaupten, es sei beim Sport passiert","outcomes":[{"text":"„Bei welchem Sport?“ „Schach.“","effects":{"bond":-1,"stats":{"happiness":3}}}]},
+    {"label":"Eine Kopie der alten Nase aus Knete machen","outcomes":[{"text":"Sie steht jetzt im Regal, neben den Pokalen. {name} staubt sie sonntags ab.","effects":{"bond":9,"stats":{"happiness":4},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_kind",
+   "title": "Du bist nicht echt",
+   "text": "{name} steht im Schlafanzug vor dir, schaut lange und sagt: „Wann kommt {g:Mama|Papa} wieder?“",
+   "emoji": "🧸",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"],"schoen":{"frisch":true}},
+   "subject": {"role":"kind","minAge":3,"maxAge":11},
+   "weight": 6,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Das Geheimlied singen, das nur ihr kennt","outcomes":[{"text":"Zweite Strophe, falscher Text, richtiger Mensch. {name} rennt los.","effects":{"bond":10,"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"„Bald. Ich bin nur die Vertretung.“","outcomes":[{"text":"{name} bestellt bei der Vertretung sofort Pommes zum Frühstück. Und bekommt sie.","effects":{"bond":5,"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Alles ehrlich erklären, mit Stofftier als Modell","outcomes":[{"chance":2,"text":"Der Hase hat jetzt einen Verband. {name} hat verstanden und operiert weiter.","effects":{"bond":6,"stats":{"happiness":4}}},{"text":"{name} hat verstanden: Man kann Gesichter tauschen. Die Kita ruft an.","effects":{"bond":3,"stats":{"happiness":1}}}]},
+    {"label":"Fragen beantworten wie bei einer Prüfung","outcomes":[{"text":"Lieblingsdino, Lieblingspudding, Name des unsichtbaren Freunds. Bestanden.","effects":{"bond":7,"stats":{"happiness":5}}}]},
+    {"label":"Heimlich ins Bad gehen und kurz weinen","outcomes":[{"text":"Ein kleiner Zettel kommt unter der Tür durch. Darauf bist du. Mit altem Gesicht und Krone.","effects":{"bond":5,"stats":{"happiness":2}}}]},
+    {"label":"Dich verkleiden, als du selbst","outcomes":[{"text":"Alter Pulli, alte Brille, altes Seufzen. „Da bist du ja!“","effects":{"bond":8,"stats":{"happiness":5}}}]},
+    {"label":"„Ich bin ein Superheld, das ist geheim.“","outcomes":[{"text":"Am nächsten Tag weiß es die ganze Kita. Du musst ein Auto anheben.","effects":{"bond":7,"stats":{"happiness":4,"fitness":1}}}]},
+    {"label":"Zur Oma fahren, die soll es bestätigen","outcomes":[{"text":"Oma schaut. Oma sagt: „Hm.“ Das hilft gar nicht.","effects":{"bond":-2,"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_buero",
+   "title": "Die Bürowette",
+   "text": "Am Kopierer liegt eine Liste. „Was hat {g:sie|er} machen lassen?“ 5 € Einsatz. Botox führt vor „neue Matratze“.",
+   "emoji": "📋",
+   "conditions": {"minAge":18,"hasJob":true,"flagsNone":["inHaft"],"schoen":{"frisch":true}},
+   "weight": 5,
+   "cooldown": 10,
+   "choices": [
+    {"label":"Mitwetten","outcomes":[{"text":"Du tippst richtig. Es gibt eine Untersuchung.","effects":{"moneyLocal":85,"stats":{"happiness":6}}}]},
+    {"label":"Auf „Matratze“ setzen und sie zur Arbeit mitbringen","outcomes":[{"text":"Du gewinnst die Wette und schläfst in der Mittagspause wie nie zuvor.","effects":{"moneyLocal":85,"stats":{"happiness":7,"health":1},"vars":{"wild":1}}}]},
+    {"label":"Alles in der Kantine offenlegen","outcomes":[{"chance":2,"text":"Vier Leute fragen nach der Nummer der Klinik. Einer davon ist der Chef.","effects":{"jobPerformance":5,"stats":{"happiness":4},"schoen":{"bekannt":true}}},{"text":"Der Koch hört zu und salzt zweimal.","effects":{"stats":{"happiness":1},"schoen":{"bekannt":true}}}]},
+    {"label":"Die Liste zum Betriebsrat tragen","outcomes":[{"text":"Der Betriebsrat hatte „Haare“ getippt.","effects":{"stats":{"happiness":-2},"jobPerformance":-1}}]},
+    {"label":"Eine eigene Liste über alle anderen aufhängen","outcomes":[{"text":"Um elf kündigt jemand. Um zwölf umarmt dich jemand.","effects":{"stats":{"happiness":5},"jobPerformance":-5,"vars":{"fies":1}}}]},
+    {"label":"Jeden Tag ein anderes Pflaster tragen","outcomes":[{"text":"Der Topf steht bei 340. Niemand arbeitet mehr.","effects":{"moneyLocal":170,"stats":{"happiness":6},"jobPerformance":-2,"vars":{"wild":1}}}]},
+    {"label":"Drüberstehen","outcomes":[{"text":"Du stehst drüber. Mit unbewegter Miene. Das ist inzwischen leicht.","effects":{"stats":{"happiness":2},"jobPerformance":2}}]},
+    {"label":"Den Einsatz an ein Tierheim spenden lassen","outcomes":[{"text":"Der Hund, den sie davon retten, heißt jetzt Botox.","effects":{"stats":{"happiness":7},"jobPerformance":3,"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_nasenzwilling",
+   "title": "Serienmodell",
+   "text": "In der Bahn sitzt dir jemand gegenüber. Mit deiner Nase. Nicht ähnlich. Deiner.",
+   "emoji": "👃",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"schoen":{"hat":["nase"]}},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"label":"„Klinik Zimmer vier?“","outcomes":[{"text":"„Zimmer sechs.“ Ihr trefft euch jetzt einmal im Jahr. Letztes Mal wart ihr neun.","effects":{"stats":{"happiness":7},"addPerson":{"role":"freund","ageRange":[-6,12]}}}]},
+    {"label":"Höflich nicken, von Nase zu Nase","outcomes":[{"text":"Ein stilles Einverständnis zwischen zwei Rechnungen.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Die Klinik verklagen, du wolltest ein Unikat","outcomes":[{"text":"„Modell 7b“, steht in den Akten. Dein Fall ist nicht schlecht.","effects":{"legalCase":{"kind":"schoenheitspfusch","claim":4000}}}]},
+    {"label":"Niesen und schauen, ob beide niesen","outcomes":[{"text":"Beide. Gleichzeitig. Der ganze Wagen steigt aus.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Behaupten, deine sei das Original","outcomes":[{"chance":2,"text":"„Meine ist von 2011.“ Du hast eine Kopie.","effects":{"stats":{"happiness":-3}}},{"text":"Du zeigst die Narbe. Respektvolles Schweigen im ganzen Abteil.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Den Platz wechseln","outcomes":[{"text":"Dort sitzt noch eine.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Die Nasen gemeinsam fotografieren lassen","outcomes":[{"text":"Das Bild hängt jetzt in der Klinik. Als Mengenbeispiel.","effects":{"stats":{"happiness":4},"followersPct":3}}]},
+    {"label":"Nach der Vorbesitzerin fragen","outcomes":[{"text":"„Vor uns?“ Lange Pause. Ihr steigt beide an derselben Station aus und redet nie wieder darüber.","effects":{"stats":{"happiness":1,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_beerdigung",
+   "title": "Unbewegt",
+   "text": "Beerdigung. Alle weinen. Du auch, innerlich. Außen sieht man davon seit der Spritze nichts. Die Witwe schaut dich an.",
+   "emoji": "⚰️",
+   "conditions": {"minAge":25,"flagsNone":["inHaft"],"schoen":{"hat":["botox","facelift"]}},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Laut „SCHNIEF“ sagen","outcomes":[{"text":"Es hallt. Jemand reicht dir ein Taschentuch, zur Sicherheit am ausgestreckten Arm.","effects":{"stats":{"happiness":2},"vars":{"wild":1}}}]},
+    {"label":"Ein Schild malen: „Ich bin sehr traurig“","outcomes":[{"text":"Die Witwe liest es und umarmt dich so fest, dass sich doch etwas bewegt.","effects":{"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Wasser ins Gesicht spritzen","outcomes":[{"text":"Weihwasser. Niemand sagt etwas. Der Pfarrer notiert sich dein Kennzeichen.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Mit den Ohren trauern","outcomes":[{"chance":2,"text":"Sie hängen. Das geht noch. Alle verstehen es.","effects":{"stats":{"happiness":4}}},{"text":"Sie zucken. Ein Kind lacht. Dann lachen alle. Der Tote hätte es gemocht.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Die Sonnenbrille aufsetzen","outcomes":[{"text":"Jetzt glauben alle, du seist vom Geheimdienst.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Der Witwe die Hand geben und die Wahrheit sagen","outcomes":[{"text":"„Botox“, sagst du. „Ich auch“, sagt sie, ohne jede Regung.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Eine Rede halten, sie soll es richten","outcomes":[{"text":"Großartige Worte, Gesicht wie ein Navi. Man bucht dich für zwei weitere Beerdigungen.","effects":{"moneyLocal":300,"stats":{"happiness":3}}}]},
+    {"label":"Dich dazulegen, da fällt es nicht auf","outcomes":[{"text":"Ein Mitarbeiter hätte fast den falschen Deckel zugemacht.","effects":{"stats":{"happiness":4,"health":-1},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_paparazzi",
+   "title": "Rote Kreise",
+   "text": "Ein Magazin bringt vier Seiten über dich: „WAS IST DA PASSIERT?“ Mit Pfeilen. Einer zeigt auf dein Ohrläppchen.",
+   "emoji": "📰",
+   "conditions": {"minAge":18,"fame":{"min":18},"flagsNone":["inHaft"],"schoen":{"frisch":true}},
+   "weight": 9,
+   "cooldown": 7,
+   "choices": [
+    {"label":"Alles zugeben, mit Preisliste","outcomes":[{"text":"„Endlich mal ehrlich“, schreiben Tausende. Die Klinik ist bis Oktober ausgebucht.","effects":{"image":9,"followersPct":10,"stats":{"happiness":4},"schoen":{"bekannt":true}}}]},
+    {"label":"„Alles Yoga.“","outcomes":[{"chance":2,"text":"Niemand glaubt es. Deine Yogalehrerin am wenigsten. Sie gibt Interviews.","effects":{"image":-8,"followersPct":5}},{"text":"Yoga ist jetzt ausgebucht. Du hast etwas angerichtet.","effects":{"image":1,"followersPct":8}}]},
+    {"label":"Selbst Pfeile einzeichnen, lustigere","outcomes":[{"text":"„Hier: Frühstück.“ Dein Bild schlägt das Magazin um Längen.","effects":{"image":7,"followersPct":15,"stats":{"happiness":7}}}]},
+    {"label":"Klagen","outcomes":[{"text":"Dein Anwalt nennt es einen „Eingriff“. Ihr lacht beide. Dann nicht mehr.","effects":{"legalCase":"verleumdung","image":-2}}]},
+    {"label":"Die Redaktion anrufen: „Der linke Pfeil ist falsch.“","outcomes":[{"text":"Nächste Woche gibt es eine Berichtigung. Über zwei Seiten.","effects":{"fame":3,"image":-2,"followersPct":6,"vars":{"wild":1}}}]},
+    {"label":"Den Fotografen zur Nachuntersuchung einladen","outcomes":[{"text":"Er kommt. Er lässt sich die Augen machen.","effects":{"image":4,"followersPct":6,"stats":{"happiness":5}}}]},
+    {"label":"Zwei Monate nur mit Sturmhaube rausgehen","outcomes":[{"text":"Drei Banken haben dich schon hereingebeten. Und wieder hinaus.","effects":{"image":-3,"fame":2,"stats":{"happiness":-2},"vars":{"wild":1}}}]},
+    {"label":"Behaupten, das sei deine Zwillingsperson","outcomes":[{"text":"Der Zwilling bekommt eine eigene Sendung angeboten.","effects":{"moneyLocal":6000,"image":-3,"followersPct":12}}]},
+    {"label":"Über echte Unsicherheit reden, ohne Witz","outcomes":[{"text":"Es wird sehr still im Netz. Dann sehr freundlich. Das gibt es also noch.","effects":{"image":14,"followersPct":7,"stats":{"happiness":6},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_werbegesicht",
+   "title": "Ihr Gesicht, unser Plakat",
+   "text": "Die Klinik ruft an. Du seist „so gut gelungen“, dass man dich plakatieren möchte. Sechs mal drei Meter, an der Autobahn.",
+   "emoji": "🪧",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"schoen":{"frisch":true,"note":["traum","gut"],"klinik":["praxis","ausland","promi"]}},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"label":"Zusagen und kassieren","outcomes":[{"text":"Dein Lächeln ist jetzt so groß wie ein Reihenhaus. Es gibt mehr Auffahrunfälle.","effects":{"moneyLocal":8000,"fame":2,"schoen":{"bekannt":true},"stats":{"happiness":3}}}]},
+    {"label":"Mehr Geld und das Doppelkinn der Konkurrenz daneben verlangen","outcomes":[{"chance":2,"text":"Sie zahlen. Die Konkurrenz auch, an ihren Anwalt.","effects":{"moneyLocal":13000,"fame":2,"schoen":{"bekannt":true},"vars":{"fies":1}}},{"text":"Sie nehmen Kandidat zwei. Er grüßt dich jetzt täglich von der Autobahn.","effects":{"stats":{"happiness":-4}}}]},
+    {"label":"Ablehnen, du bist nicht „gelungen“, du bist du","outcomes":[{"text":"Stille in der Leitung. Dann: „Schöner Satz. Dürfen wir den plakatieren?“","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Nur von hinten","outcomes":[{"text":"Es wird ihr erfolgreichstes Plakat.","effects":{"moneyLocal":5000,"stats":{"happiness":5}}}]},
+    {"label":"Unter der Bedingung, dass deine Ex-Partner daran vorbeifahren müssen","outcomes":[{"text":"Sie finden den perfekten Standort. Man hat Adressen verglichen.","effects":{"moneyLocal":7000,"stats":{"happiness":9},"schoen":{"bekannt":true},"vars":{"fies":1}}}]},
+    {"label":"Dem Plakat nachts einen Schnurrbart malen","outcomes":[{"text":"Du hast zugesagt, kassiert und sabotiert. Der Schnurrbart steht dir.","effects":{"moneyLocal":8000,"stats":{"happiness":8},"vars":{"wild":1},"schoen":{"bekannt":true}}}]},
+    {"label":"Fragen, ob sie auch das Vorher-Bild zeigen","outcomes":[{"text":"„Natürlich.“ Du legst auf. Es dauert drei Tage, bis du wieder ans Telefon gehst.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Eine lebenslange Rabattkarte statt Geld","outcomes":[{"text":"Sie geben dir auch gleich einen Termin.","effects":{"scene":{"kind":"klinik","klinik":"praxis"},"schoen":{"bekannt":true}}}]}
+   ]
+  },
+  {
+   "id": "schoen_razzia",
+   "title": "Razzia im Hinterhof",
+   "text": "In den Nachrichten: Polizei räumt eine Hinterhofklinik. Man sieht einen Zahnarztstuhl, einen Wellensittich und eine Patientenliste. Zeile neun kennst du.",
+   "emoji": "🚔",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"schoen":{"klinik":["hinterhof"]}},
+   "weight": 6,
+   "once": true,
+   "choices": [
+    {"label":"Aussagen, mit allen Details","outcomes":[{"text":"Vier Stunden. Die Kommissarin bekommt Appetit auf nichts mehr. {arzt} bekommt drei Jahre.","effects":{"stats":{"happiness":4},"underworld":-5,"vars":{"herz":1}}}]},
+    {"label":"Schweigen wie frisch gespritzt","outcomes":[{"text":"„Sie wirken unbewegt“, sagt die Kommissarin. „Danke“, sagst du. In gewissen Kreisen spricht sich das herum.","effects":{"underworld":6,"stats":{"happiness":1}}}]},
+    {"label":"Den Wellensittich adoptieren","outcomes":[{"text":"Er hat alles gesehen. Er sagt nur ein Wort: „Tupfer.“","effects":{"stats":{"happiness":9},"pet":"papagei","vars":{"herz":1}}}]},
+    {"label":"Die Quittung verlangen, du willst das Geld zurück","outcomes":[{"chance":2,"text":"Eine Serviette mit Fettfleck. Das Gericht staunt und zahlt.","effects":{"moneyLocal":1800,"stats":{"happiness":5}}},{"text":"Eine Serviette mit Fettfleck. Das Gericht staunt nur.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Zeile neun für jemand anderen halten","outcomes":[{"text":"„Dieselbe Adresse, derselbe Name.“ „Häufiger Name.“","effects":{"heat":4,"stats":{"happiness":1}}}]},
+    {"label":"Den Zahnarztstuhl ersteigern","outcomes":[{"text":"Er steht jetzt im Wohnzimmer. Man sitzt gut. Man wird nur nervös.","effects":{"moneyLocal":-250,"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Eine Selbsthilfegruppe für Zeile eins bis vierzig gründen","outcomes":[{"text":"Vierzig Leute, sechsunddreißig Nasen. Die Kekse sind weich, aus Rücksicht.","effects":{"stats":{"happiness":8},"vars":{"herz":1},"addPerson":{"role":"freund","ageRange":[-6,12]}}}]},
+    {"label":"Dem Arzt im Gefängnis schreiben, die Naht hält super","outcomes":[{"text":"Er antwortet mit einem Gutschein. Gültig in acht Jahren.","effects":{"stats":{"happiness":5},"underworld":3,"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_erpresser",
+   "title": "Vorher-Bilder",
+   "text": "Ein Umschlag ohne Absender. Darin: du, vor dem Eingriff, im Papierhemd, schlechtes Licht. „{€2500}, sonst sieht das jeder. Gruß, {arzt}.“",
+   "emoji": "✉️",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"schoen":{"klinik":["hinterhof","ausland"]}},
+   "weight": 4,
+   "once": true,
+   "choices": [
+    {"label":"Zahlen","outcomes":[{"text":"Die Bilder kommen zurück. Mit einem Dankeschön und einem Kugelschreiber der Klinik.","effects":{"moneyLocal":-2500,"stats":{"happiness":-4}}}]},
+    {"label":"Die Bilder selbst veröffentlichen, größer","outcomes":[{"text":"„Papierhemd steht dir“, schreibt jemand. Die Erpressung ist damit wertlos, das Hemd wird Mode.","effects":{"followersPct":9,"image":6,"stats":{"happiness":8},"schoen":{"bekannt":true}}}]},
+    {"label":"Zur Polizei gehen","outcomes":[{"text":"Der Absender hat seine Praxisadresse auf die Rückseite gestempelt. Die Ermittlungen dauern neun Minuten.","effects":{"stats":{"happiness":6},"legalCase":{"kind":"erpressung","secured":true}}}]},
+    {"label":"Mit eigenen Bildern antworten: {arzt} beim Salsa","outcomes":[{"chance":2,"text":"Waffenstillstand. Die Hüften waren wirklich schlimm.","effects":{"stats":{"happiness":7},"vars":{"fies":1}}},{"text":"„Schönes Bild, danke“, kommt zurück. Es hängt jetzt in der Praxis.","effects":{"moneyLocal":-2500,"stats":{"happiness":2}}}]},
+    {"label":"Bessere Bilder verlangen","outcomes":[{"text":"„Für das Geld will ich Tageslicht.“ Es gibt einen neuen Termin. Und danach nie wieder Post.","effects":{"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Den Umschlag an deine Familie weiterleiten","outcomes":[{"text":"Sie hängen das Bild auf. Es hat ihnen gefehlt.","effects":{"bondAll":4,"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"conditions":{"underworld":{"min":10}},"label":"Zwei Bekannte mit breiten Schultern hinschicken","outcomes":[{"text":"Sie kommen mit den Bildern zurück. Und mit glatteren Stirnen.","effects":{"stats":{"happiness":5},"underworld":3,"heat":5}}]},
+    {"label":"Ignorieren","outcomes":[{"chance":2,"text":"Nichts passiert. Er hatte die falschen Bilder verschickt, an alle vierzig Leute.","effects":{"stats":{"happiness":3}}},{"text":"Sie hängen am nächsten Tag an jeder Laterne. Unter „Katze entlaufen“.","effects":{"stats":{"happiness":-6,"looks":-1},"image":-3}}]}
+   ]
+  },
+  {
+   "id": "schoen_entzuendung",
+   "title": "Die Narbe glüht",
+   "text": "39,8 Fieber. Die Stelle aus dem Hinterhof ist rot, heiß und hat einen eigenen Puls.",
+   "emoji": "🌡️",
+   "conditions": {"minAge":18},
+   "weight": 0,
+   "choices": [
+    {"label":"In die Notaufnahme, sofort","outcomes":[{"text":"Vier Tage Tropf. Aus der Narbe kommt ein Stück Gardine. Du lebst.","effects":{"moneyLocal":-900,"stats":{"health":-3,"happiness":2}}}]},
+    {"label":"Dr. Internet fragen","outcomes":[{"chance":3,"text":"„Entweder Erkältung oder Königin eines Bienenvolks.“ Du gehst doch ins Krankenhaus, gerade noch.","effects":{"moneyLocal":-1500,"stats":{"health":-10}}},{"text":"Seite elf hätte geholfen. Du bist auf Seite zwei eingeschlafen.","effects":{"death":"Blutvergiftung nach einer Hinterhof-OP"}}]},
+    {"label":"Zurück in den Hinterhof, Garantie einfordern","outcomes":[{"chance":3,"text":"„Garantie gilt nur bei Regen.“ Es regnet. Du bekommst eine Salbe, die tatsächlich hilft.","effects":{"stats":{"health":-7,"happiness":2}}},{"text":"Die Salbe war für Fahrradketten. Drei Wochen Krankenhaus.","effects":{"moneyLocal":-2200,"stats":{"health":-18}}}]},
+    {"label":"Schnaps drauf, Schnaps rein","outcomes":[{"chance":3,"text":"Es zischt an beiden Enden. Danach ist Ruhe.","effects":{"stats":{"health":-12,"happiness":1},"vars":{"wild":1}}},{"text":"Du wachst nicht wieder auf. Die Flasche war aber wirklich gut.","effects":{"death":"Blutvergiftung nach einer Hinterhof-OP"}}]},
+    {"label":"Den Hausarzt anrufen und lügen","outcomes":[{"text":"„Beim Kochen passiert.“ „In der Nase?“ Er schickt trotzdem den Krankenwagen.","effects":{"moneyLocal":-900,"stats":{"health":-5}}}]},
+    {"label":"Alles fotografieren, für die Akte","outcomes":[{"text":"Erst die Bilder, dann der Notarzt. Beides hilft: dir und dem Verfahren.","effects":{"moneyLocal":-900,"stats":{"health":-6},"legalCase":{"kind":"hinterhofpfusch","secured":true}}}]},
+    {"label":"Abwarten und Tee trinken","outcomes":[{"chance":4,"text":"Kamille. Nach neun Tagen gibt die Wunde auf, nicht du. Es war knapp.","effects":{"stats":{"health":-16}}},{"text":"Es war sehr guter Tee. Es war auch der letzte.","effects":{"death":"Blutvergiftung nach einer Hinterhof-OP"}}]}
+   ]
+  },
+  {
+   "id": "schoen_sucht",
+   "title": "Nur noch die Ohrläppchen",
+   "text": "Drei Uhr nachts. Du stehst mit einem Lineal vor dem Spiegel. Du suchst etwas, das man noch machen könnte. Du findest immer etwas.",
+   "emoji": "📏",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"],"schoen":{"ops":{"min":5}}},
+   "weight": 8,
+   "cooldown": 9,
+   "choices": [
+    {"label":"Das Lineal weglegen und jemanden anrufen","outcomes":[{"text":"Ihr redet bis fünf. Über alles, nur nicht über Ohrläppchen. Am Morgen ist der Spiegel nur ein Spiegel.","effects":{"stats":{"happiness":9},"bondAll":2,"schoen":{"maske":-4},"vars":{"herz":1}}}]},
+    {"label":"Eine Therapie anfangen","outcomes":[{"text":"Nach zehn Stunden sagt ihr zum ersten Mal das Wort „genug“. Es hat zwei Silben und klingt gut.","effects":{"moneyLocal":-700,"stats":{"happiness":12},"schoen":{"maske":-6}}}]},
+    {"conditions":{"money":{"min":6000}},"label":"Den nächsten Termin buchen","outcomes":[{"text":"{arzt} hat schon das Licht angemacht.","effects":{"moneyLocal":-5000,"scene":{"kind":"klinik","klinik":"praxis"}}}]},
+    {"label":"Den Spiegel nachmessen","outcomes":[{"text":"Er ist schief. Du warst die ganze Zeit gerade.","effects":{"stats":{"happiness":8,"smarts":1}}}]},
+    {"label":"Den Spiegel abhängen und ein Bild von einem Pferd aufhängen","outcomes":[{"text":"Du putzt dir jetzt neben dem Pferd die Zähne. Es urteilt nicht.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Alle Füllungen auflösen, zurück zur Natur","outcomes":[{"text":"Es dauert ein halbes Jahr. Dann schaut dich jemand an, den du von früher kennst.","effects":{"moneyLocal":-1500,"schoen":{"maske":-25},"stats":{"happiness":6,"looks":-2}}}]},
+    {"label":"Mit dem Lineal lieber ein Regal bauen","outcomes":[{"text":"Es ist schief. Du lässt es so. Das ist der Durchbruch.","effects":{"stats":{"happiness":7},"schoen":{"maske":-2}}}]},
+    {"label":"Das Lineal operieren lassen","outcomes":[{"text":"Es misst jetzt 28 Zentimeter und ist sehr zufrieden mit sich.","effects":{"stats":{"happiness":5},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "schoen_pfeifnase",
+   "title": "C-Dur",
+   "text": "Deine Nase pfeift seit der OP. Im Konzert, in der ganz leisen Stelle, dreht sich das Orchester um.",
+   "emoji": "🎶",
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"schoen":{"hat":["nase"],"note":["schief"]}},
+   "weight": 9,
+   "once": true,
+   "choices": [
+    {"label":"Weiterpfeifen, mit Haltung","outcomes":[{"text":"Der Dirigent nickt dir den Einsatz zu. Du stehst jetzt im Programmheft, unter „Holzbläser“.","effects":{"moneyLocal":600,"fame":1,"stats":{"happiness":9}}}]},
+    {"label":"Durch den Mund atmen","outcomes":[{"text":"Jetzt schnaufst du. Auch das hat Takt.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Den Saal verlassen, pfeifend","outcomes":[{"text":"Bei jeder Stufe ein Ton. Das Treppenhaus applaudiert.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Die Nase stimmen lassen","outcomes":[{"text":"Ein Klavierstimmer dreht zweimal. Jetzt ist es ein sauberes A.","effects":{"moneyLocal":-120,"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Behaupten, es sei der Mann neben dir","outcomes":[{"text":"Er hat auch eine neue Nase. Seine pfeift tiefer. Ihr seid ein Duett.","effects":{"stats":{"happiness":7},"vars":{"fies":1}}}]},
+    {"label":"Die Klinik verklagen","outcomes":[{"text":"Beweisstück A ist eine Tonaufnahme. Der Richter wippt mit.","effects":{"legalCase":{"kind":"schoenheitspfusch","secured":true}}}]},
+    {"label":"Hunde rufen","outcomes":[{"text":"Elf Stück. Einer spielt Bratsche.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Ein Pflaster drüberkleben","outcomes":[{"text":"Jetzt pfeifen die Ohren.","effects":{"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "schoen_elfen",
+   "title": "Der Rat der Elfen",
+   "text": "Drei Leute in Umhängen knien vor dir im Supermarkt. Sie haben deine Ohren gesehen. „Ihr seid früh dran, Hoheit.“",
+   "emoji": "🧝",
+   "conditions": {"minAge":18,"flagsAll":["elfenohren"],"flagsNone":["inHaft"]},
+   "weight": 9,
+   "once": true,
+   "choices": [
+    {"label":"„Erhebt euch und nehmt einen Einkaufswagen.“","outcomes":[{"text":"Sie schieben ihn bis nach Hause. Du regierst jetzt donnerstags.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Fragen, was das Amt so zahlt","outcomes":[{"text":"Beeren, Umhang und eine Aufwandspauschale.","effects":{"moneyLocal":900,"stats":{"happiness":5}}}]},
+    {"label":"Die Ohren unter der Mütze verstecken","outcomes":[{"text":"„Bescheiden ist sie auch noch, die Hoheit“, flüstert es.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Die Wahrheit sagen: 2.500 €, örtliche Betäubung","outcomes":[{"text":"Der Älteste nickt. „So steht es geschrieben.“ Er zeigt dir die Stelle. Es steht wirklich da.","effects":{"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Den Kassierer zum Ritter schlagen","outcomes":[{"text":"Mit einer Lauchstange. Er kündigt noch am selben Tag und wird glücklich.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Eine Prophezeiung verlangen","outcomes":[{"text":"„Kasse drei wird öffnen.“ Kasse drei öffnet.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Den Thron an die Frau mit den echten spitzen Ohren abgeben","outcomes":[{"text":"Sie arbeitet an der Käsetheke. Sie hat immer gewusst, dass dieser Tag kommt.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Weglaufen, die Ohren pfeifen im Wind","outcomes":[{"text":"Sie folgen dem Geräusch. Es ist sehr weit zu hören.","effects":{"stats":{"happiness":4,"fitness":2}}}]}
+   ]
+  },
+  {
+   "id": "schoen_doppelgaenger",
+   "title": "Verwechslung mit Vertrag",
+   "text": "Eine schwarze Limousine hält. „Da sind Sie ja! In zehn Minuten singen Sie das Stadion auf.“ Sie halten dich für den Star.",
+   "emoji": "🎤",
+   "conditions": {"minAge":18,"flagsAll":["doppelgaenger"],"flagsNone":["inHaft"]},
+   "weight": 9,
+   "once": true,
+   "choices": [
+    {"label":"Einsteigen und singen","outcomes":[{"text":"60.000 Leute weinen. Vor Glück, glaubst du. Der Star ruft an und fragt, ob du dienstags kannst.","effects":{"moneyLocal":9000,"fame":6,"followersPct":15,"stats":{"happiness":12}}},{"text":"Du singst. Es gibt eine Schweigeminute.","effects":{"fame":4,"image":-5,"followersPct":10,"stats":{"happiness":2}}}]},
+    {"label":"Playback verlangen","outcomes":[{"text":"Niemand merkt etwas. Es war vorher auch schon Playback.","effects":{"moneyLocal":7000,"fame":3,"stats":{"happiness":7}}}]},
+    {"label":"Dich nur ans Büfett bringen lassen","outcomes":[{"text":"Garnelen, Käse, ein Bett. Um Mitternacht klopft das Original. Ihr teilt euch den Rest.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Dem Star die Absage deines Lebens mitgeben: „Ich höre auf.“","outcomes":[{"text":"Eilmeldung in vierzig Ländern. Der Star dankt dir später. Er hatte sich nie getraut.","effects":{"fame":4,"image":-2,"stats":{"happiness":8},"vars":{"fies":1}}}]},
+    {"label":"Die Wahrheit sagen","outcomes":[{"text":"„Sehr witzig“, sagt der Fahrer und schließt die Tür. Von außen.","effects":{"fame":2,"stats":{"happiness":3}}}]},
+    {"label":"Autogramme verkaufen, solange der Motor läuft","outcomes":[{"text":"Du schreibst den Namen falsch. Die mit Fehler sind jetzt mehr wert.","effects":{"moneyLocal":2600,"stats":{"happiness":5}}}]},
+    {"label":"Den Fahrer fragen, wie der Star so ist","outcomes":[{"text":"Er redet zwei Stunden. Niemand hatte ihn je gefragt. Das Stadion wartet gern.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Mit der Limousine nach Hause fahren","outcomes":[{"text":"Die Nachbarn grüßen dich jetzt mit Verbeugung.","effects":{"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "schoen_fahndung",
+   "title": "Haben Sie diese Person gesehen?",
+   "text": "Ein Polizist hält dir ein Fahndungsfoto hin. Es ist dein altes Gesicht. „Schauen Sie ganz in Ruhe.“",
+   "emoji": "🥸",
+   "conditions": {"minAge":18,"flagsAll":["neues_gesicht"],"flagsNone":["inHaft"]},
+   "weight": 10,
+   "once": true,
+   "choices": [
+    {"label":"„Nie gesehen. Gut aussehend, oder?“","outcomes":[{"text":"„Geschmackssache“, sagt der Polizist. Das trifft dich mehr als gedacht.","effects":{"heat":-8,"stats":{"happiness":2}}}]},
+    {"label":"Eine falsche Richtung zeigen","outcomes":[{"text":"Zwölf Streifenwagen fahren zum Streichelzoo.","effects":{"heat":-12,"stats":{"happiness":6},"vars":{"fies":1}}}]},
+    {"label":"Eine Belohnung aushandeln, für einen Tipp über dich","outcomes":[{"chance":2,"text":"Du verrätst, wo du früher gewohnt hast. Es stimmt sogar.","effects":{"moneyLocal":3000,"heat":-3,"stats":{"happiness":8},"vars":{"wild":1}}},{"text":"„Woher wissen Sie, welche Schuhgröße {g:sie|er} hat?“","effects":{"heat":15,"stats":{"happiness":-5}}}]},
+    {"label":"Um das Foto bitten, als Andenken","outcomes":[{"text":"Er gibt es dir. Es war dein letztes gutes Bild von früher. Du behältst es im Portemonnaie.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Dich stellen, du bist das Weglaufen leid","outcomes":[{"text":"„Netter Versuch“, sagt er. „Der hier ist viel älter.“ Du darfst gehen.","effects":{"heat":-10,"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Weinen: „Das war mein bester Freund.“","outcomes":[{"text":"Er nimmt dich in den Arm. An seinem Gürtel klimpern Handschellen.","effects":{"heat":-6,"stats":{"happiness":4}}}]},
+    {"label":"Dem Foto einen Bart malen, „so sieht das jetzt aus“","outcomes":[{"text":"Drei bärtige Männer verbringen eine sehr unangenehme Nacht.","effects":{"heat":-15,"stats":{"happiness":5},"vars":{"fies":1}}}]},
+    {"label":"Fragen, was die Person verbrochen hat","outcomes":[{"text":"Er liest vor. Es dauert. „Klingt nach einem vollen Leben“, sagst du.","effects":{"stats":{"happiness":6},"underworld":2}}]}
+   ]
+  },
+  {
+   "id": "schoen_wachsfigur",
+   "title": "Zimmertemperatur",
+   "text": "Du stehst im Wachsfigurenkabinett und liest ein Schild. Hinter dir fragt ein Kind: „Und wer ist das?“ Jemand macht ein Foto mit dir. Arm um die Schulter.",
+   "emoji": "🕯️",
+   "conditions": {"minAge":25,"flagsNone":["inHaft"],"schoen":{"maske":{"min":50}}},
+   "weight": 9,
+   "once": true,
+   "choices": [
+    {"label":"Stillhalten, du willst niemanden enttäuschen","outcomes":[{"text":"Vier Stunden. Man staubt dich ab. Es ist das Schönste seit Wochen.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Ganz langsam zwinkern","outcomes":[{"text":"Schreie bis in die Tiefgarage. Das Museum verdoppelt die Eintrittspreise und fragt, ob du freitags kannst.","effects":{"moneyLocal":2400,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Fragen, wen du darstellst","outcomes":[{"text":"„Napoleon?“ „Mond?“ „Tante Inge?“ Du gehst mit mehr Fragen, als du kamst.","effects":{"stats":{"happiness":-3,"smarts":1}}}]},
+    {"label":"Einen eigenen Sockel verlangen","outcomes":[{"text":"Du bekommst einen. Zwischen einem Kaiser und einem Fußballer. Der Kaiser riecht komisch.","effects":{"fame":3,"stats":{"happiness":7}}}]},
+    {"label":"An die Heizung stellen und abwarten","outcomes":[{"text":"Du schmilzt nicht. Das beruhigt dich mehr, als es sollte.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Den Termin nächste Woche absagen","outcomes":[{"text":"Und den danach. Die Stirn knittert ein bisschen. Es fühlt sich an wie Heimkommen.","effects":{"stats":{"happiness":9},"schoen":{"maske":-15},"vars":{"herz":1}}}]},
+    {"conditions":{"fame":{"min":45}},"label":"Dich neben die Figur von dir selbst stellen","outcomes":[{"text":"Man nimmt dich mit ins Lager. Die Figur gibt abends ein Interview. Sie ist gut.","effects":{"image":5,"followersPct":10,"stats":{"happiness":5}}}]},
+    {"label":"Selbst ein Foto mit dem Kind machen","outcomes":[{"text":"Das Kind lacht als Einziges. Es hatte dich die ganze Zeit durchschaut.","effects":{"stats":{"happiness":7}}}]}
+   ]
+  },
+  {
+   "id": "schoen_date",
+   "title": "Vier Jahre alte Fotos",
+   "text": "Blind Date. {name} hält dein Profilbild neben dich, erst links, dann rechts. „Bist du das Kind von der Person hier?“",
+   "emoji": "🥂",
+   "conditions": {"minAge":21,"hasPartner":false,"flagsNone":["inHaft"],"schoen":{"frisch":true,"note":["traum","gut"]}},
+   "subject": {"new":"bekannt","ageRange":[-6,8],"gender":"partner","minAge":20},
+   "weight": 5,
+   "cooldown": 8,
+   "choices": [
+    {"label":"„Ja. Mein Elternteil lässt grüßen.“","outcomes":[{"text":"{name} schreibt dem alten Bild noch am selben Abend. Du antwortest als beide.","effects":{"bond":6,"subjectRole":"bekannt","stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Die ganze Geschichte erzählen, von Rechnung bis Pflaster","outcomes":[{"chance":2,"text":"{name} hört zu, lacht und zeigt dir eine Narbe am Knie. Ihr redet, bis die Stühle hochgestellt werden.","effects":{"bond":25,"subjectRole":"partner","stats":{"happiness":10}}},{"text":"{name} schaut den Rest des Abends auf deine Ohren. Die sind echt.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Behaupten, das Foto sei gealtert","outcomes":[{"text":"„Fotos altern nicht.“ „Meins schon.“ Es wird philosophisch, dann Nachtisch.","effects":{"bond":10,"subjectRole":"freund","stats":{"happiness":5}}}]},
+    {"label":"Zurückfragen, ob {name} auch in echt so gerade sitzt","outcomes":[{"text":"Es ist ein Korsett. Ihr atmet beide zum ersten Mal an diesem Abend aus.","effects":{"bond":15,"subjectRole":"freund","stats":{"happiness":6}}}]},
+    {"label":"Den Ausweis zeigen","outcomes":[{"text":"Darauf ist das alte Gesicht. Das hilft überhaupt nicht.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"„Das Gesicht ist neu, der Humor ist von früher.“","outcomes":[{"chance":3,"text":"{name} verschluckt sich vor Lachen. Du rettest {ihr} das Leben. Ein guter Anfang.","effects":{"bond":28,"subjectRole":"partner","stats":{"happiness":11}}},{"text":"„Das merkt man“, sagt {name}.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Durchs Toilettenfenster verschwinden","outcomes":[{"text":"Es ist kleiner als gedacht. {name} zieht von außen. Ihr seid jetzt per Du mit der Feuerwehr.","effects":{"bond":12,"subjectRole":"freund","stats":{"happiness":4,"health":-1},"vars":{"wild":1}}}]},
+    {"label":"Die Kellnerin entscheiden lassen, welches Bild gewinnt","outcomes":[{"text":"„Das alte hat mehr Trinkgeld gegeben“, sagt sie. Alle nicken.","effects":{"moneyLocal":-30,"bond":5,"subjectRole":"bekannt","stats":{"happiness":3}}}]}
+   ]
+  }
+ ]
+}

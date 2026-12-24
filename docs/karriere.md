@@ -34,6 +34,15 @@ Erfundene Bezahlplattform für Erotik-Creator, Abschnitt im Thema Ruhm. Drehs (d
 - Neuer Dreh: Eintrag in `shoots` (`skill`, `heat` 1 bis 3, `cost?`, `partner?`, `fans?`, `texts`, `flop`). Neuer Wunsch: `wishes`.
 - Flags: `samtly`, `samtly_bekannt` (Umfeld weiß es), `samtly_star` (ab 5.000 Fans), `ex_samtly`.
 
+## Schönheits-OPs (`schoenheit.ts`, `schoenheit.json`, `events-schoenheit.json`, ab 18)
+Zustand `life.schoenheit`, Ansicht `BeautySection.tsx` im Thema Ich. Kleine Eingriffe wirken sofort, Operationen laufen als Szene `klinik` (Gruppen empfang, wunsch, risiko, optag). Pro Jahr je einmal.
+- **Klinik** (`hinterhof`, `ausland`, `praxis`, `promi`): `faktor` Preis, `basis` Chance, `pfusch` Anteil unter den Fehlschlägen, `ruhe` Verschwiegenheit gegenüber der Presse. Schild, Arzt und Bewertung stehen je Leben fest. `mod` der Bewertung verschiebt die echte Chance, die Anzeige verrät es nicht.
+- **Szene:** Punkte heben die Chance, dazu `ctx` `sicher` (Sorgfalt), `stil` (minus natürlich, plus auffällig), `laut` (Presse), `rabatt` (je 5 % zurück). Fragen nur für eine Klinik: `when.ctx.stufe` 1 bis 4.
+- **Ergebnis:** `traum`, `gut`, `schief`, `pfusch`. Pfusch legt einen Fall an (`schoenheitspfusch`, im Hinterhof `hinterhofpfusch` und ein Jahr später `schoen_entzuendung`) und schaltet die Korrektur frei.
+- **Maske** 0 bis 100: Jeder Eingriff macht künstlicher, der nächste bringt weniger, ab 80 schadet er. Eingriffe mit `haelt` lassen nach und nehmen ihren Anteil wieder mit.
+- **Neuer Eingriff:** Eintrag in `eingriffe` mit `gut`, `schief`, `pfusch` und bei `haelt` auch `ende`. `nur` begrenzt die Kliniken, `setzt` vergibt ein Flag (`elfenohren`, `doppelgaenger`, `neues_gesicht`). Ein neues Gesicht senkt Fahndungsdruck und Beweise.
+- Spuren im gezeichneten Gesicht: `faceWork` und `Face.tsx`.
+
 ## Musik (`src/life/musik.ts`, `projects-musik.json`, `events-musik.json`)
 Band oder Solokarriere ab 13, Zustand `life.musik`, Ansicht `MusicSection.tsx` unter Abenteuer, Projekte. Nebenbei oder als eigener Beruf (`registerOwnCareer`, Id `musik`).
 - **Kein Aktionslimit**, dafür Spannung: Jede Aktion hebt `stress`. Ab 35 kann nach jeder Aktion ein Krach kommen (Momente `mus_k_…` mit Gewicht 0). Freier Abend und Auszeit senken sie. Bandmitglieder sind echte Personen, unter Bindung 15 steigen sie aus.

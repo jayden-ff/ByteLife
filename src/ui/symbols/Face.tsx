@@ -16,11 +16,13 @@ interface Props {
   alive?: boolean;
   /** Beliebige Zahl für kleine Unterschiede (Brille, Bart, Frisur). */
   variant?: number;
+  /** Spuren aus der Schönheitsklinik (schoenheit.ts). */
+  work?: { lippen: boolean; brauen: boolean; elfen: boolean; pflaster: boolean };
   className?: string;
 }
 
 /** Selbst gezeichnetes Gesicht: altert mit der Figur, zeigt Haut, Haare, Augen und Stimmung. */
-export function Face({ age, gender = 'diverse', skin = 0, hair = 'braun', eyes = 'braun', mood = 60, alive = true, variant = 0, className }: Props) {
+export function Face({ age, gender = 'diverse', skin = 0, hair = 'braun', eyes = 'braun', mood = 60, alive = true, variant = 0, work, className }: Props) {
   const s = SKIN[skin] ?? SKIN[0];
   const h = age >= 64 || hair === 'grau' ? HAIR.grau : HAIR[hair as keyof typeof HAIR] ?? HAIR.braun;
   const line = skin === 5 || skin === 4 ? '#2a130a' : '#3a1d14';
@@ -41,6 +43,7 @@ export function Face({ age, gender = 'diverse', skin = 0, hair = 'braun', eyes =
       {/* Schultern und Kopf */}
       <path d={baby || child ? 'M11 48a13 11 0 0 1 26 0z' : 'M5 48a19 13 0 0 1 38 0z'} fill="var(--strong)" />
       <rect x="20" y="30" width="8" height="9" rx="4" fill={s} />
+      {work?.elfen && <path d="M12.500 26.500C8 25 6 20 4.500 13.500c4 2 7.500 4 9 8zM35.500 26.500C40 25 42 20 43.500 13.500c-4 2-7.500 4-9 8z" fill={s} />}
       <circle cx="11.4" cy="24" r="3" fill={s} /><circle cx="36.6" cy="24" r="3" fill={s} />
       <ellipse cx="24" cy="23" rx={baby || child ? 13.4 : 12.4} ry={baby || child ? 13 : 13.8} fill={s} />
       {/* Haare vorn */}
@@ -62,6 +65,9 @@ export function Face({ age, gender = 'diverse', skin = 0, hair = 'braun', eyes =
       {(old || variant % 5 === 4) && age >= 30 && <path d="M15 24a4 4 0 1 0 8 0 4 4 0 1 0-8 0M25 24a4 4 0 1 0 8 0 4 4 0 1 0-8 0M23 23.500h2" fill="none" stroke={line} strokeWidth="1.300" />}
       {m && age >= 28 && variant % 3 === 2 && <path d="M13 26c1 8 5 12 11 12s10-4 11-12c-3 3-6 4-11 4s-8-1-11-4z" fill={h} />}
       {m && old && variant % 3 !== 2 && <path d="M17.500 30.500c2-2.500 5-2.500 6.500-1 1.500-1.500 4.500-1.500 6.500 1-2.500 1-5 1-6.500 0-1.500 1-4 1-6.500 0z" fill={h} />}
+      {work?.brauen && !lids && mood >= 35 && <path d="M15.500 19.500c1.500-2.200 4.500-2.600 6-1M32.500 19.500c-1.500-2.200-4.500-2.600-6-1" fill="none" stroke={line} strokeWidth="1.500" strokeLinecap="round" />}
+      {work?.lippen && <path d="M17.500 31c1.500-3.200 4.500-3.600 6.500-2 2-1.600 5-1.200 6.500 2-1.500 4.200-11.500 4.200-13 0z" fill="#c8405a" />}
+      {work?.pflaster && <path d="M20 26.500l8 3.400" stroke="#f3e3c8" strokeWidth="3.600" strokeLinecap="round" />}
       {/* Mund */}
       {baby ? (
         <><circle cx="24" cy="31" r="3.600" fill="#fff" /><circle cx="24" cy="31" r="1.500" fill="var(--strong)" /></>

@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "achievements": [
+  {"id":"wied_erstes","category":"menschen","emoji":"🕰️","rarity":"bronze","title":"Lange nicht gesehen","description":"Jemand von früher taucht wieder auf.","when":{"wiedersehen":1}},
+  {"id":"wied_viele","category":"menschen","emoji":"🚪","rarity":"silber","title":"Tag der offenen Tür","description":"Acht Wiedersehen in einem Leben.","when":{"wiedersehen":8}},
+  {"id":"wied_alte_schuld","category":"kurios","emoji":"🧾","rarity":"gold","title":"Mit Zinsen und Karte","description":"Geliehenes Geld nach mindestens acht Jahren zurückgezahlt.","when":{"flag":"alte_schuld"}},
+  {"id":"wied_dank","category":"menschen","emoji":"💌","rarity":"silber","title":"Du hast das vergessen","description":"Hilfe von früher kommt mit Zinsen zurück.","when":{"flag":"wied_dank"}},
+  {"id":"wied_ex_zurueck","category":"menschen","emoji":"💘","rarity":"silber","title":"Zweite Auflage","description":"Nach Jahren wieder mit einer oder einem Ex zusammen.","when":{"flag":"wied_ex_zurueck"}},
+  {"id":"wied_kind","category":"menschen","emoji":"🧒","rarity":"gold","secret":true,"title":"Rechne mal nach","description":"Von einem Kind erfahren, das es längst gab.","when":{"flag":"spaetes_kind"}}
+ ]
+}
