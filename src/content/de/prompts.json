@@ -466,6 +466,35 @@
     {"label":"Allein mit dem Fahrrad durch die Nacht nach Hause","when":{"sieg":0},"reply":"An der letzten Ampel winkt dir jemand zu: „Ich habe Sie gewählt.“","ok":{"stats":{"fitness":1,"health":1,"happiness":5}}},
     {"label":"Die übrigen Plakate als Tapete verwenden","when":{"sieg":0},"reply":"Vierhundertmal dein Gesicht. Man gewöhnt sich daran. Fast.","ok":{"stats":{"happiness":3}}}
    ]
+  },
+  {
+   "id": "kaufangebot",
+   "base": "mine",
+   "options": [
+    {"label":"📈 „Da geht noch was“ sagen und dann schweigen","chance":0.45,"reply":"Nach elf Minuten Stille liegen {betrag} mehr auf dem Tisch.","ok":{"as":0,"pay":-0.1,"stats":{"happiness":5}},"replyFail":"Nach elf Minuten Stille geht das Licht aus. Das Angebot auch.","fail":{"as":1,"stats":{"happiness":-1}}},
+    {"label":"🧮 Deine eigene Rechnung an die Wand werfen","check":{"stat":"smarts","min":55},"reply":"Folie sieben tut richtig weh. Danach gibt es {betrag} mehr.","ok":{"as":0,"pay":-0.12,"stats":{"happiness":4}},"replyFail":"Auf Folie sieben fehlt eine Null. Deine.","fail":{"as":1,"stats":{"happiness":-2}}},
+    {"label":"👥 Das Team abstimmen lassen","when":{"team":1},"chance":0.5,"reply":"Alle Hände gehen hoch: Ihr bleibt zusammen.","ok":{"as":1,"firma":{"morale":10},"stats":{"happiness":5}},"replyFail":"Alle wollen verkaufen. Es gibt da schon ein paar Reisepläne.","fail":{"as":0,"stats":{"happiness":2}}},
+    {"label":"🏷️ Verkaufen, aber der Name muss bleiben","reply":"Es steht jetzt im Vertrag, fett gedruckt und zweimal unterstrichen.","ok":{"as":0,"stats":{"happiness":6}}},
+    {"label":"🔥 Das Angebot feierlich zerreißen","reply":"Es war nur eine Kopie. Das Gefühl war echt.","ok":{"as":1,"firma":{"morale":6},"stats":{"happiness":6}}},
+    {"label":"🕵️ Herausfinden, wer wirklich dahintersteckt","check":{"stat":"smarts","min":52},"reply":"Hinter der Briefkastenfirma steckt noch eine, und dahinter jemand mit sehr viel Geld. Das kostet {betrag} mehr.","ok":{"as":0,"pay":-0.08,"stats":{"happiness":4}},"replyFail":"Hinter der Briefkastenfirma steckt ein Briefkasten. Du lässt es lieber.","fail":{"as":1,"stats":{"happiness":1}}},
+    {"label":"🧤 Erst einmal einen Tag lang bei euch mitarbeiten lassen","chance":0.55,"reply":"Um vier Uhr sind die Hände schmutzig und der Respekt ist groß. Ihr werdet euch einig.","ok":{"as":0,"stats":{"happiness":5}},"replyFail":"Um zehn ist Pause. Danach ist niemand mehr da.","fail":{"as":1,"stats":{"happiness":2}}},
+    {"label":"🎲 Würfeln: Nur bei einer Sechs wird verkauft","chance":0.17,"reply":"Sechs. Du unterschreibst mit zitternder Hand.","ok":{"as":0,"vars":{"wild":1},"stats":{"happiness":3}},"replyFail":"Drei. Du merkst, wie froh du bist.","fail":{"as":1,"stats":{"happiness":5}}},
+    {"label":"☕ Verkaufen und am Montag als Praktikum zurückkommen","reply":"Du kochst Kaffee. So gut war er hier noch nie.","ok":{"as":0,"vars":{"wild":1},"stats":{"happiness":7}}},
+    {"label":"🫶 Verkaufen, aber alle behalten ihren Job","when":{"team":1},"reply":"Das steht jetzt auf Seite eins. Dafür verzichtest du auf {betrag}. Im Flur wird gejubelt.","ok":{"as":0,"pay":0.04,"vars":{"herz":1},"stats":{"happiness":8}}},
+    {"label":"🦜 Jeden Satz einfach wiederholen","chance":0.45,"reply":"„Das ist unser letztes Angebot.“ „Das ist unser letztes Angebot.“ Nach einer Stunde sind es {betrag} mehr.","ok":{"as":0,"pay":-0.07,"stats":{"happiness":7}},"replyFail":"„Wollen Sie uns veräppeln?“ „Wollen Sie uns veräppeln?“ Eine Tür fällt zu.","fail":{"as":1,"stats":{"happiness":4}}},
+    {"label":"🌊 Eine Woche ans Meer fahren und dort entscheiden","chance":0.5,"reply":"Am dritten Tag denkst du gar nicht mehr an die Firma. Das ist wohl die Antwort.","ok":{"as":0,"moneyLocal":-600,"stats":{"happiness":6}},"replyFail":"Am dritten Tag rufst du an und fragst, wie es läuft. Das ist wohl die Antwort.","fail":{"as":1,"moneyLocal":-600,"stats":{"happiness":5}}},
+    {"label":"📰 Das Angebot heimlich an die Presse geben","chance":0.45,"reply":"Zwei Tage später bieten noch andere mit. Am Ende sind es {betrag} mehr.","ok":{"as":0,"pay":-0.15,"vars":{"fies":1},"stats":{"happiness":5}},"replyFail":"„Vertraulich“ stand auf jeder Seite. Jetzt will niemand mehr kaufen. Aber alle kennen euch.","fail":{"as":1,"firma":{"brand":4},"stats":{"happiness":-2}}},
+    {"label":"🛒 Jemanden fragen, der seit dem ersten Tag bei dir kauft","reply":"„Und wo kaufe ich dann ein?“ Mehr musst du nicht wissen.","ok":{"as":1,"firma":{"brand":2,"morale":3},"stats":{"happiness":6}}},
+    {"label":"💌 Mit einem Liebesbrief an deine Firma absagen","reply":"Er wird in der Chefetage herumgereicht. Jemand soll geweint haben.","ok":{"as":1,"firma":{"brand":3},"stats":{"happiness":7}}},
+    {"label":"🔄 Den Spieß umdrehen und selbst ein Angebot machen","chance":0.2,"reply":"Erst wird gelacht. Dann gerechnet. Dann bekommst du {betrag}, damit du damit aufhörst.","ok":{"as":1,"pay":-0.04,"stats":{"happiness":8}},"replyFail":"Es wird gelacht. Sehr lange. Irgendwann lachst du mit.","fail":{"as":1,"stats":{"happiness":3}}},
+    {"label":"✍️ Sofort unterschreiben und erst danach lesen","chance":0.6,"reply":"Alles in Ordnung. Du hattest mehr Glück als Verstand.","ok":{"as":0,"vars":{"wild":1},"stats":{"happiness":4}},"replyFail":"Auf Seite 40 steht, dass du den Umzug bezahlst. Das macht {betrag}.","fail":{"as":0,"pay":0.08,"stats":{"happiness":-2}}},
+    {"label":"📦 Ablehnen, aber nach einem Großauftrag fragen","chance":0.5,"reply":"Statt der Firma gibt es Ware. Viel Ware. Für dich bleiben {betrag}.","ok":{"as":1,"pay":-0.03,"firma":{"brand":2},"stats":{"happiness":5}},"replyFail":"„Wir wollten den Laden, nicht das, was drin ist.“","fail":{"as":1,"stats":{"happiness":1}}},
+    {"label":"🪑 Verkaufen, aber deinen Stuhl mitnehmen","reply":"Er passt nicht ins Auto. Du schiebst ihn vier Kilometer nach Hause und winkst dabei.","ok":{"as":0,"stats":{"happiness":6,"fitness":1}}},
+    {"label":"🐢 „Fragt in zehn Jahren noch mal“","reply":"Im Kalender steht es schon. Auf beiden Seiten.","ok":{"as":1,"stats":{"happiness":4}}},
+    {"label":"🙊 Deine eigene Firma furchtbar schlechtreden","chance":0.35,"reply":"„So ehrlich war noch nie jemand zu uns.“ Es gibt {betrag} mehr.","ok":{"as":0,"pay":-0.05,"stats":{"happiness":6}},"replyFail":"Du bist sehr überzeugend. Leider hat das ganze Haus mitgehört.","fail":{"as":1,"firma":{"morale":-4},"stats":{"happiness":-3}}},
+    {"label":"🎁 Sie zum halben Preis der Belegschaft überlassen","when":{"team":1},"reply":"Du verzichtest auf {betrag}. Ab morgen gehört sie denen, die sie mit aufgebaut haben.","ok":{"as":0,"pay":0.5,"vars":{"herz":2},"stats":{"happiness":12}}},
+    {"label":"🌙 Eine Nacht darüber schlafen","chance":0.5,"reply":"Am Morgen liegt ein besseres Angebot im Postfach: {betrag} mehr.","ok":{"as":0,"pay":-0.05,"stats":{"happiness":5}},"replyFail":"Am Morgen ist das Postfach leer, und du bist erleichtert.","fail":{"as":1,"stats":{"happiness":3}}}
+   ]
   }
  ]
 }

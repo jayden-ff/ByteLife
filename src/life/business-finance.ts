@@ -17,6 +17,7 @@ import {
   type BusinessDef,
   type RoundDef,
 } from './business';
+import { widenWindow, type MarketPrompt } from './prompts';
 import { openScene } from './scenes';
 import { percent } from './random';
 import type { LifeContent } from './types';
@@ -387,17 +388,20 @@ export function findBuyer(state: GameState, content: LifeContent) {
   return { state: next, success: true, text };
 }
 
-export function buyerPrompt(state: GameState, b: Business, price: number, who: string) {
+/** Kaufangebot für die ganze Firma, mit Zusatzantworten aus prompts.json. Merkt sich in state, was schon zu sehen war. */
+export function buyerPrompt(state: GameState, b: Business, price: number, who: string): MarketPrompt {
   const mine = Math.round(price * b.ownership);
-  return {
+  const p: MarketPrompt = {
     kind: 'kaufangebot',
     emoji: '🤝',
     title: tr`Kaufangebot`,
     text: tr`${who} will ${b.name} kaufen und bietet ${formatMoney(price, state)} für die ganze Firma${b.ownership < 1 ? tr`. Dein Anteil davon: ${formatMoney(mine, state)}` : ''}. Der aktuelle Firmenwert liegt bei ${formatMoney(b.valuation, state)}.`,
     options: [{ label: tr`🤝 Verkaufen` }, { label: tr`🙅 Ablehnen und weitermachen` }],
     defaultIndex: 1,
-    data: { price },
+    data: { price, mine, team: b.staff > 0 ? 1 : 0 },
   };
+  widenWindow(state, p);
+  return p;
 }
 
 export function closeQuote(state: GameState, content: LifeContent): { payout: number; personalDebt: number } {

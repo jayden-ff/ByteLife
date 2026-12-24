@@ -1386,7 +1386,11 @@
       {"label":"„Den nehmen Sie bitte als Referenz.“","chance":0.6,"pass":3,"fail":-2,"reply":"Er hält beide Daumen hoch und läuft gegen die Tür.","replyFail":"„Ach, DER“, sagt {sprecher} und seufzt."},
       {"label":"Den alten Geheimgruß machen","when":{"wesen":["charmant","chaotisch"]},"check":{"stat":"happiness","min":45},"pass":3,"fail":-1,"reply":"Er kann ihn noch. {sprecher} will ihn auch lernen.","replyFail":"Du hast den Teil mit dem Ellenbogen vergessen. Er ist enttäuscht."},
       {"label":"Mit den Lippen „Bis später“ formen","score":2,"reply":"Er versteht „Bier, Peter“ und nickt begeistert."},
-      {"label":"Dich ducken","score":-2,"reply":"Die Wand ist aus Glas. Er duckt sich mit."}
+      {"label":"Dich ducken","score":-2,"reply":"Die Wand ist aus Glas. Er duckt sich mit."},
+      {"label":"Ihn an die Scheibe winken und euch vorstellen","when":{"wesen":["charmant","herz"]},"chance":0.65,"pass":3,"fail":-1,"reply":"Er haucht „Hallo“ an die Scheibe. {sprecher} schreibt „Hallo“ zurück. Das Eis ist gebrochen.","replyFail":"Er haucht etwas anderes an die Scheibe. Von innen liest es sich noch schlimmer."},
+      {"label":"„Von ihm habe ich in Mathe abgeschrieben.“","chance":0.5,"pass":3,"fail":-1,"reply":"„Dann können Sie ja gar nichts dafür“, sagt {sprecher} und streicht eine Note durch.","replyFail":"„Er macht bei uns die Buchhaltung“, sagt {sprecher} langsam. „Das erklärt einiges.“"},
+      {"label":"Kurz erzählen, was du an ihm immer mochtest","score":3,"reply":"„Wer so über andere redet, passt hierher.“ {sprecher} macht einen Haken."},
+      {"label":"Fragen, ob er hier glücklich ist","chance":0.55,"pass":3,"fail":0,"reply":"„Fragen Sie ihn in der Mittagspause. Sie sind eingeladen.“","replyFail":"{sprecher} schaut lange durch die Scheibe. „Das wüsste ich auch gern.“"}
      ]
     },
     {
