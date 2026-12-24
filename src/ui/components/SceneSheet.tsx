@@ -58,8 +58,9 @@ export function SceneSheet({ view, state, onAnswer, onClose }: Props) {
           : view.choices.map((c) => ({
               key: c.index,
               label: c.label,
-              fill: c.odds === null ? undefined : Math.round(c.odds * 100),
-              meta: c.odds !== null || c.cost ? (
+              fill: c.odds === null || c.blocked ? undefined : Math.round(c.odds * 100),
+              blocked: c.blocked,
+              meta: c.blocked ? <span>{tr`wäre gelogen`}</span> : c.odds !== null || c.cost ? (
                 <>
                   {c.odds !== null && <span className="hill-chance" title={c.oddsLabel}>{c.oddsIcon} {pct(c.odds)}</span>}
                   {c.cost ? <span>{tr`kostet ${formatMoney(c.cost, state)}`}</span> : null}

@@ -22,6 +22,7 @@ export interface EventCatalog {
   formatText?: TextFormatter;
   eventFilter?: EventFilter;
   year?: (state: GameState) => number;
+  mortality?: (state: GameState, chance: number) => number;
 }
 
 /** Zusätzlicher Filter für die Zufallsziehung (z. B. in Haft nur Haft-Ereignisse). */
@@ -37,6 +38,8 @@ export interface CatalogOptions {
   eventFilter?: EventFilter;
   /** Kalenderjahr des Spiels, damit Ereignisse und Antworten mit ab nicht zu früh kommen. */
   year?: (state: GameState) => number;
+  /** Verändert die Chance auf einen natürlichen Tod, z. B. durch eine Sonderregel. */
+  mortality?: (state: GameState, chance: number) => number;
 }
 
 /** Prüft die Ereignisdaten und baut einen Katalog. Wirft bei Fehlern mit allen Meldungen auf einmal. */
@@ -59,6 +62,7 @@ export function createCatalog(data: unknown, options: CatalogOptions = {}): Even
     formatText: options.formatText,
     eventFilter: options.eventFilter,
     year: options.year,
+    mortality: options.mortality,
   };
 }
 

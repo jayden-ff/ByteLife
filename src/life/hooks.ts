@@ -265,3 +265,13 @@ export function registerTextWords(fn: WordsFn) {
 export function textWords(state: GameState): Record<string, string> {
   return Object.assign({}, ...wordFns.map((fn) => fn(state)));
 }
+
+// Alter des Körpers, wenn es vom Lebensalter abweicht (rückwärts altern im Chaos-Modus). Zählt für Krankheiten und das Gesicht.
+type BodyAgeFn = (state: GameState, age: number) => number;
+let bodyAgeFn: BodyAgeFn | undefined;
+export function registerBodyAge(fn: BodyAgeFn) {
+  bodyAgeFn = fn;
+}
+export function bodyAge(state: GameState, age = state.character.age): number {
+  return bodyAgeFn?.(state, age) ?? age;
+}

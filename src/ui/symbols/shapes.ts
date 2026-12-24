@@ -9,6 +9,14 @@ const face = (inner: string) => `<circle class="b" cx="12" cy="12" r="10"/>${inn
 const eyes = '<circle class="a" cx="8.4" cy="10" r="1.5"/><circle class="a" cx="15.6" cy="10" r="1.5"/>';
 
 export const SHAPES = {
+  // --- Chaos-Modus ---
+  hen: '<path class="b" d="M2.5 9.5c2.4 1 3.6 2.6 5.5 2.8 2.2.2 3.4-1.4 4.2-3.8C13 5.8 14.6 4 17 4a3.6 3.6 0 0 1 3.6 3.6c0 5.6-2.4 12.4-9.4 12.4C5 20 2.6 15 2.5 9.5z"/><path class="a" d="M14.4 4.4a1.6 1.6 0 0 1 2-2.2 1.6 1.6 0 0 1 2.7.3 1.5 1.5 0 0 1 1.1 2.3c-1.6-1.2-3.8-1.6-5.8-.4zM20.4 6.6L23.6 8l-3.2 1.4z"/><circle class="a" cx="17.6" cy="7.4" r="1.2"/><path class="s" d="M6.8 14.4c1.8 1.6 4.4 1.4 6-.4M9.4 20v2.6M13 19.8v2.8"/>',
+  nose: '<circle class="b" cx="9.5" cy="12" r="9"/><circle class="a" cx="6.6" cy="9.6" r="1.4"/><circle class="a" cx="12.4" cy="9.6" r="1.4"/><path class="a" d="M10 11.2h11.4a1.6 1.6 0 0 1 0 3.2H10a1.6 1.6 0 0 1 0-3.2z"/><path class="s" d="M6.2 17.4c1.4.9 3.6.9 5 0"/>',
+  orb: '<path class="a" d="M5 18.2h14l1.8 4.3H3.2z"/><circle class="b" cx="12" cy="10.4" r="8.9"/><path class="u" d="M6.6 9.2a5.6 5.6 0 0 1 3.6-3.7"/><path class="a" d="M12.6 8.2l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1z"/>',
+  rewind: '<path class="b" d="M12.4 4.6v14.8L2 12z"/><path class="a" d="M22 4.6v14.8L11.6 12z"/>',
+  clover: '<path class="s" d="M12 12c.4 4 1.6 7 4 9.6"/><circle class="b" cx="8" cy="7.2" r="4.4"/><circle class="b" cx="16" cy="7.2" r="4.4"/><circle class="b" cx="8" cy="14" r="4.4"/><circle class="b" cx="16" cy="14" r="4.4"/><circle class="a" cx="12" cy="10.6" r="2"/>',
+  twins: '<circle class="b" cx="6.6" cy="7" r="4"/><path class="b" d="M.6 21a6 6.6 0 0 1 12 0z"/><circle class="a" cx="17.4" cy="7" r="4"/><path class="a" d="M11.4 21a6 6.6 0 0 1 12 0z"/>',
+  tangle: '<path class="t" d="M4 19C1 8 21 4 20 12c-1 7-15 5-13-2 1.6-5.4 9-7 13-5"/><path class="s" d="M4 5c8-3 17 5 13 11-3.6 5-11 2-9-3"/><circle class="a" cx="20.4" cy="5" r="1.8"/><circle class="a" cx="4" cy="19.2" r="1.8"/>',
   // --- Menschen ---
   person: '<path class="a" d="M3 22a9 9 0 0 1 18 0z"/><circle class="b" cx="12" cy="7" r="5"/>',
   people: '<path class="b" d="M10 21a7 7 0 0 1 13 0z"/><circle class="b" cx="16.7" cy="10" r="3.6"/><path class="a" d="M1 21a7.5 7.5 0 0 1 15 0z"/><circle class="a" cx="8.5" cy="8" r="4.4"/>',

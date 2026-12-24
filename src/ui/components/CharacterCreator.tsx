@@ -2,7 +2,7 @@
 import { APP_NAME } from '../../app/brand';
 import { useMemo, useState } from 'react';
 import { randomSeed } from '../../core';
-import { ERSTER_JAHRGANG, HEUTE, START_AGES, randomCharacterOptions, randomJahrgang, zeitmarken, type CharacterOptions } from '../../life';
+import { CHAOS_RULES, ERSTER_JAHRGANG, HEUTE, START_AGES, randomCharacterOptions, randomJahrgang, randomRule, zeitmarken, type CharacterOptions } from '../../life';
 import { WORLD, citiesOf, type Appearance, type Gender } from '../../world';
 import { tr, decimalSep } from '../../i18n';
 import { dailyNr } from '../../meta';
@@ -14,7 +14,7 @@ import { Hills } from './Hills';
 import { Sheet } from './Sheet';
 
 type Draft = ReturnType<typeof randomCharacterOptions>;
-type Editing = 'name' | 'look' | 'place' | 'start' | 'year' | null;
+type Editing = 'name' | 'look' | 'place' | 'start' | 'year' | 'rule' | null;
 
 const STARTS: Record<number, [title: string, hint: string]> = {
   0: [tr`Ab der Geburt`, tr`Alles selbst erleben, vom ersten Wort an.`],
@@ -34,6 +34,16 @@ function savedStart(): number {
   }
 }
 
+/** Chaos-Modus: '' ohne Regel, 'zufall' Überraschung, sonst die Id. Nur die Überraschung gilt auch fürs nächste Leben. */
+const RULE_KEY = 'bytelife.chaos';
+function savedRule(): string {
+  try {
+    return localStorage.getItem(RULE_KEY) === 'zufall' ? 'zufall' : '';
+  } catch {
+    return '';
+  }
+}
+
 interface Props {
   onCreate: (o: CharacterOptions, startAge: number) => void;
   /** Leben des Tages öffnen. */
@@ -43,17 +53,20 @@ interface Props {
   /** Namen im pausierten Duell. */
   duell: [string, string] | null;
   onDuellWeiter: () => void;
+  /** Sonderregeln, die schon in einem Leben dran waren. */
+  livedRules?: string[];
   unseen: number;
   onTrophies: () => void;
   onSettings: () => void;
 }
 
 /** Vor dem Spielstart: ein Satz über das neue Leben. Alles Unterstrichene lässt sich antippen und ändern. */
-export function CharacterCreator({ onCreate, onDaily, onDuell, duell, onDuellWeiter, unseen, onTrophies, onSettings }: Props) {
+export function CharacterCreator({ onCreate, onDaily, onDuell, duell, onDuellWeiter, livedRules, unseen, onTrophies, onSettings }: Props) {
   const [draft, setDraft] = useState<Draft>(() => randomCharacterOptions(randomSeed()));
   const [edit, setEdit] = useState<Editing>(null);
   const [rolls, setRolls] = useState(0);
   const [start, setStart] = useState(savedStart);
+  const [rule, setRule] = useState(savedRule);
   const [royal, setRoyal] = useState(false);
   const [year, setYear] = useState(() => randomJahrgang(randomSeed()));
   const cities = useMemo(() => citiesOf(draft.countryId), [draft.countryId]);
@@ -78,6 +91,13 @@ export function CharacterCreator({ onCreate, onDaily, onDuell, duell, onDuellWei
     setEdit(null);
     try { localStorage.setItem(START_KEY, String(age)); } catch { /* ohne Speicher gilt es nur für dieses Leben */ }
   };
+  const pickRule = (id: string) => {
+    setRule(id);
+    setEdit(null);
+    try { localStorage.setItem(RULE_KEY, id === 'zufall' ? id : ''); } catch { /* ohne Speicher gilt es nur für dieses Leben */ }
+  };
+  const lived = livedRules ?? [];
+  const chaos = () => (rule === 'zufall' ? { chaos: { id: randomRule(lived), zufall: true } } : rule ? { chaos: { id: rule } } : {});
   const ready = draft.firstName.trim() && draft.lastName.trim();
   const portrait = (age: number) => <Face age={age} gender={a.gender} skin={a.skinTone} hair={a.hair} eyes={a.eyes} mood={80} />;
 
@@ -93,7 +113,7 @@ export function CharacterCreator({ onCreate, onDaily, onDuell, duell, onDuellWei
 
       <main className="creator-main">
         <button type="button" className="creator-faces" onClick={() => setEdit('look')} aria-label={tr`Aussehen ändern`}>
-          <span key={rolls} className="creator-row">{portrait(1)}{portrait(9)}{portrait(30)}{portrait(75)}</span>
+          <span key={`${rolls}${rule === 'jung'}`} className={`creator-row${rule === 'jung' ? ' is-backwards' : ''}`}>{portrait(1)}{portrait(9)}{portrait(30)}{portrait(75)}</span>
         </button>
         <p className="creator-text">
           {tr`Ich heiße`}{' '}
@@ -108,7 +128,9 @@ export function CharacterCreator({ onCreate, onDaily, onDuell, duell, onDuellWei
           {tr`Ich spiele`}{' '}
           <span className="slot-end"><button type="button" className="slot" onClick={() => setEdit('start')}>{start === 0 ? tr`ab der Geburt` : tr`ab ${start}`}</button>.</span>{' '}
           {tr`Meine Familie ist`}{' '}
-          <span className="slot-end"><button type="button" className="slot" aria-pressed={royal} onClick={() => setRoyal(!royal)}>{royal ? tr`ein Königshaus` : tr`ganz normal`}</button>.</span>
+          <span className="slot-end"><button type="button" className="slot" aria-pressed={royal} onClick={() => setRoyal(!royal)}>{royal ? tr`ein Königshaus` : tr`ganz normal`}</button>.</span>{' '}
+          {tr`Meine Sonderregel:`}{' '}
+          <button type="button" className="slot" onClick={() => setEdit('rule')}>{rule === 'zufall' ? tr`eine Überraschung` : rule ? CHAOS_RULES.find((r) => r.id === rule)!.title : tr`keine`}</button>
         </p>
         <p className="muted">{tr`Tippe an, was du ändern willst.`}</p>
       </main>
@@ -120,7 +142,7 @@ export function CharacterCreator({ onCreate, onDaily, onDuell, duell, onDuellWei
             ? { key: 'duell', label: tr`Duell fortsetzen`, meta: tr`${duell[0]} und ${duell[1]} warten`, onChoose: onDuellWeiter }
             : { key: 'duell', label: tr`Duell zu zweit`, meta: tr`Abwechselnd an einem Handy`, onChoose: onDuell },
           { key: 'roll', label: tr`Neu würfeln`, onChoose: () => { setRolls((n) => n + 1); setYear(randomJahrgang(randomSeed())); reroll(); } },
-          { key: 'start', label: ready ? (start === 0 ? tr`Zur Welt kommen` : tr`Mit ${start} einsteigen`) : tr`Erst einen Namen eintragen`, onChoose: () => (ready ? onCreate({ ...draft, jahrgang: year, ...(royal ? { royal } : {}) }, start) : setEdit('name')) },
+          { key: 'start', label: ready ? (start === 0 ? tr`Zur Welt kommen` : tr`Mit ${start} einsteigen`) : tr`Erst einen Namen eintragen`, onChoose: () => (ready ? onCreate({ ...draft, jahrgang: year, ...(royal ? { royal } : {}), ...chaos() }, start) : setEdit('name')) },
         ]}
       />
 
@@ -170,6 +192,31 @@ export function CharacterCreator({ onCreate, onDaily, onDuell, duell, onDuellWei
                   <span className="job-emoji" aria-hidden="true">{portrait(Math.max(1, age))}</span>
                   <span className="job-info"><span className="job-title">{STARTS[age][0]}</span><span className="muted small">{STARTS[age][1]}</span></span>
                   {age === start && <Sym id="check" />}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Sheet>
+      )}
+
+      {edit === 'rule' && (
+        <Sheet title={tr`Chaos-Modus`} onClose={() => setEdit(null)}>
+          <p className="muted small">{tr`Ein ganzes Leben mit einer verrückten Regel. Abschalten geht nicht.`}</p>
+          <ul className="job-list">
+            {[
+              { id: '', emoji: '🙂', title: tr`Keine Sonderregel`, desc: tr`Ein Leben wie alle anderen. Verrückt genug.` },
+              { id: 'zufall', emoji: '🌀', title: tr`Überraschung`, desc: tr`Du erfährst es bei der Geburt. Am liebsten etwas, das du noch nicht hattest.` },
+              ...CHAOS_RULES,
+            ].map((r) => (
+              <li key={r.id}>
+                <button type="button" className="job job-button" aria-pressed={r.id === rule} onClick={() => pickRule(r.id)}>
+                  <span className="job-emoji" aria-hidden="true">{r.emoji}</span>
+                  <span className="job-info">
+                    <span className="job-title">{r.title}</span>
+                    <span className="muted small">{r.desc}</span>
+                    {lived.includes(r.id) && <span className="small rule-lived">{tr`Schon überlebt`}</span>}
+                  </span>
+                  {r.id === rule && <Sym id="check" />}
                 </button>
               </li>
             ))}

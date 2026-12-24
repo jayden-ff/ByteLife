@@ -29,6 +29,7 @@ import { extraIncome, runYearHooks } from './hooks';
 import { checkAdultEvents } from './volljaehrig';
 import { yearProjects } from './projects';
 import { royalBirth } from './krone';
+import { chaosChoose, chaosGuard, chaosMortality, chaosNewYear, chaosYear, startChaos } from './chaos';
 import { migrateMusic } from './musik';
 import { migrateSport } from './sport';
 import { migrateMilitary } from './military';
@@ -70,6 +71,7 @@ export function createLifeCatalog(events: unknown, content: LifeContent): EventC
     formatText: formatLifeText,
     eventFilter: prisonFilter,
     year: (state) => jahr(state),
+    mortality: chaosMortality,
   });
 }
 
@@ -86,6 +88,7 @@ export function startLife(content: LifeContent, options: StartOptions = {}): Gam
   const pg = g === 'female' || g === 'f' ? 'f' : g === 'male' || g === 'm' ? 'm' : undefined;
   withRng(state, (rng) => initFamily(state, content, rng, pg ?? (rng.chance(0.5) ? 'f' : 'm'), options.wealth));
   royalBirth(state, content, options.royal);
+  if (options.chaos) startChaos(state, options.chaos.id, options.chaos.zufall ? 'zufall' : 'wahl', content);
   return state;
 }
 
@@ -266,6 +269,7 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
   for (let i = 0; i < 3 && life(state).scene; i++) state = autoScene(state, content, 'first');
 
   const next = clone(state);
+  chaosNewYear(next, catalog, content);
   withRng(next, (rng) => yearStart(next, content, rng, next.character.age + 1));
   if (!next.character.alive) {
     // Im Jahreslauf gestorben (z. B. an einer Krankheit): Das neue Lebensjahr wird noch erreicht.
@@ -275,8 +279,16 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
     return { state: next, event: null, outcome: null };
   }
   const result = ageUp(next, catalog);
+  chaosYear(result.state, catalog);
   finishYear(result.state);
   return result;
+}
+
+/** Antwort auf die offene Frage. text: Hinweis, falls eine Sonderregel (chaos.ts) eingegriffen hat. */
+export function lifeChoose(state: GameState, catalog: EventCatalog, index: number): { state: GameState; text: string | null } {
+  const r = chaosChoose(state, catalog, index);
+  if (r.state !== state) finishYear(r.state);
+  return r;
 }
 
 /** Konto rutscht ins Minus: einmal deutlich im Lebenslauf sagen, warum das teuer ist und was hilft. */
@@ -294,6 +306,7 @@ function warnDebt(state: GameState) {
 
 /** Nach jedem Schritt aufrufen, der die Figur sterben lassen kann. Verändert state direkt. */
 export function finishYear(state: GameState) {
+  chaosGuard(state);
   const l = life(state);
   l.peakMoney = Math.max(l.peakMoney, netWorth(state));
   closeLedger(state);

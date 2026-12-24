@@ -1,7 +1,7 @@
 /* Kopf der Hauptansicht: Gesicht, Name, Pegel der Werte und Geld. */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { STAT_KEYS, type GameState, type StatKey, type Stats } from '../../../core';
-import { fameTier, hasFlag, life, peekFame, worthSeries, faceWork } from '../../../life';
+import { bodyAge, chaosRule, chaosStatus, fameTier, hasFlag, life, peekFame, worthSeries, faceWork } from '../../../life';
 import { tr } from '../../../i18n';
 import { useT } from '../../../i18n/useT';
 import { formatLocalMoney, place, world } from '../../../world';
@@ -23,7 +23,7 @@ export function statShape(key: StatKey, value: number): ShapeId {
 export function PlayerFace({ state, className }: { state: GameState; className?: string }) {
   const { character } = state;
   const look = world(state).appearance;
-  return <Face className={className} age={character.age} alive={character.alive} gender={look?.gender} skin={look?.skinTone} hair={look?.hair} eyes={look?.eyes} mood={character.stats.happiness} work={faceWork(state)} />;
+  return <Face className={className} age={bodyAge(state, character.age)} alive={character.alive} gender={look?.gender} skin={look?.skinTone} hair={look?.hair} eyes={look?.eyes} mood={character.stats.happiness} work={faceWork(state)} />;
 }
 
 /** Eine Zeile: was die Figur gerade ist, z. B. „45, Zollbeamter in Berlin“. */
@@ -50,6 +50,7 @@ export function Header({ state, compact, unseen, onStat, onMoney, onMenu }: Prop
   const t = useT();
   const { character } = state;
   const fame = peekFame(state)?.fame ?? 0;
+  const rule = chaosRule(state);
   const tier = fame >= 25 ? fameTier(state, fame) : null;
   return (
     <header className={`head${compact ? ' is-compact' : ''}`}>
@@ -60,6 +61,7 @@ export function Header({ state, compact, unseen, onStat, onMoney, onMenu }: Prop
             <span className="who-text">
               <strong className="who-name">{character.firstName} {character.lastName}</strong>
               <span className="who-line">{statusLine(state, t('label.dead', { age: character.age }))}{tier ? `, ${tier.name}` : ''}</span>
+              {rule && <span className="who-line who-rule">{rule.emoji} {chaosStatus(state)}</span>}
             </span>
           </button>
           <button type="button" className="btn-round" onClick={onMenu} aria-label={unseen > 0 ? tr`Menü, ${unseen} neue Erfolge` : tr`Menü`}>

@@ -1,6 +1,6 @@
 /* Verbindet Spielkern, Systeme und Oberfläche: hält den Zustand, speichert und bietet alle Aktionen an. */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { choose, randomSeed, type GameState } from '../core';
+import { randomSeed, type GameState } from '../core';
 import { catalog, lifeContent } from '../content';
 import {
   applyToUniversity,
@@ -8,14 +8,14 @@ import {
   refreshNames,
   startEducation,
   type CharacterOptions,
-  answerScene,
   closeScene,
   startApplication,
   decideAfterSchool,
   doQuickAction,
   dropOut,
-  finishYear,
   lifeAgeUp,
+  lifeChoose,
+  chaosAnswer,
   quitJob,
   retire,
   startLifeAt,
@@ -241,9 +241,9 @@ export function useGame() {
     choose: useCallback(
       (index: number) =>
         update((s) => {
-          const next = choose(s, catalog, index).state;
-          finishYear(next);
-          return next;
+          const r = lifeChoose(s, catalog, index);
+          if (r.text) setNotice(r.text);
+          return r.state;
         }),
       [update],
     ),
@@ -264,7 +264,7 @@ export function useGame() {
     /** Bewerbung mit Vorstellungsgespräch (Szene). */
     applyForJob: useCallback((jobId: string) => withNotice((s) => startApplication(s, lifeContent, jobId)), [withNotice]),
     /** Antwort in einer laufenden Szene. */
-    answerScene: useCallback((index: number) => update((s) => answerScene(s, lifeContent, index)), [update]),
+    answerScene: useCallback((index: number) => update((s) => chaosAnswer(s, lifeContent, index)), [update]),
     closeScene: useCallback(() => {
       // Die Meldung vom Start der Szene („Klage eingereicht“) ist nach ihrem Ende überholt.
       setNotice(null);

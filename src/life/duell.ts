@@ -469,7 +469,7 @@ export function weitergeben(state: GameState, content: LifeContent): GameState {
     if (fremd) d.fragen.push(zustellung!.frage(next, fremd));
   });
   // Den Tod selbst trägt personDies in den Lebenslauf ein.
-  if (!erster) for (const zeile of neues) if (!zeile.startsWith('🕯️')) log(next, zeile);
+  for (const zeile of neues.slice(erster ? 3 : 0)) if (!zeile.startsWith('🕯️')) log(next, zeile);
 
   next.gezeigt = s.gezeigt;
   d.andere = JSON.stringify({ ...s, gezeigt: undefined });

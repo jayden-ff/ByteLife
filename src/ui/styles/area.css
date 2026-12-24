@@ -119,5 +119,6 @@ input[type='range']::-moz-range-thumb { width: 34px; height: 34px; border: 0; bo
 .life-info > div { display: grid; grid-template-columns: 118px 1fr; gap: 10px; padding: 11px var(--side); background: var(--row); }
 .life-info dt { display: flex; gap: 9px; color: var(--muted); }
 .life-info dd { font-weight: 700; }
+.rule-lived { font-weight: 700; }
 .life-info-sub { display: block; font-weight: 400; font-size: 15px; color: var(--muted); }
 .info-emoji { font-size: 18px; }

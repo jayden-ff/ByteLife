@@ -8,6 +8,8 @@ export interface HillChoice {
   meta?: ReactNode;
   /** Chance 0 bis 100: so weit ist der Hügel gefüllt. */
   fill?: number;
+  /** Gesperrt: durchgestrichen und nicht wählbar. */
+  blocked?: boolean;
   onChoose: () => void;
 }
 
@@ -24,7 +26,7 @@ export function Hills({ choices, step }: { choices: HillChoice[]; step?: string 
   useEffect(() => { list.current = choices; });
   useEffect(() => { since.current = performance.now(); }, [step]);
   const pick = (c?: HillChoice) => {
-    if (c && performance.now() - since.current > GUARD_MS) c.onChoose();
+    if (c && !c.blocked && performance.now() - since.current > GUARD_MS) c.onChoose();
   };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -41,12 +43,13 @@ export function Hills({ choices, step }: { choices: HillChoice[]; step?: string 
         <button
           key={`${step ?? ''}-${c.key}`}
           type="button"
-          className="hill"
+          className={`hill${c.blocked ? ' is-blocked' : ''}`}
+          disabled={c.blocked}
           style={{ '--i': i, '--depth': n > 1 ? i / (n - 1) : 1, '--fill': c.fill === undefined ? 0 : c.fill / 100 } as CSSProperties}
           onClick={() => pick(c)}
         >
           {c.fill !== undefined && <span className="hill-fill" aria-hidden="true" />}
-          <span className="hill-label">{c.label}</span>
+          {c.blocked ? <s className="hill-label">{c.label}</s> : <span className="hill-label">{c.label}</span>}
           {c.meta && <span className="hill-meta">{c.meta}</span>}
         </button>
       ))}

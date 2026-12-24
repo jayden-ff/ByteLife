@@ -95,3 +95,5 @@ export * from './krone';
 export * from './nachhall';
 export * from './duell';
 export * from './duell-taten';
+export * from './chaos';
+export { bodyAge } from './hooks';
