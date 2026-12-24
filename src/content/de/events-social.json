@@ -55,7 +55,7 @@
    "once": true,
    "subject": {"role":"freund","minAge":13},
    "choices": [
-    {"label":"Mitspielen, egal welches Instrument","outcomes":[{"chance":2,"text":"Ihr probt im Keller. Es klingt furchtbar und macht riesig Spaß.","effects":{"stats":{"happiness":8},"setFlags":["hobby_musik"],"bond":8}},{"text":"Nach drei Proben löst sich die Band wegen kreativer Differenzen auf.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Mitspielen, egal welches Instrument","outcomes":[{"chance":2,"text":"Ihr probt im Keller. Es klingt furchtbar und macht riesig Spaß.","effects":{"stats":{"happiness":8},"setFlags":["hobby_musik"],"bond":8,"musik":{"start":{"mit":true}}}},{"text":"Nach drei Proben löst sich die Band wegen kreativer Differenzen auf.","effects":{"stats":{"happiness":2}}}]},
     {"label":"Die Band managen","outcomes":[{"text":"Du buchst den ersten Auftritt im Jugendzentrum. 40 Leute kommen!","effects":{"stats":{"happiness":6,"smarts":1},"bond":6}}]},
     {"label":"Singen, obwohl du nicht singen kannst","outcomes":[{"text":"Dein Gesang ist so schief, dass er Kult wird.","effects":{"stats":{"happiness":8},"bond":6}},{"text":"Die Nachbarn rufen die Polizei.","effects":{"stats":{"happiness":-1}}}]},
     {"label":"Lieber Fan sein","outcomes":[{"text":"Du bist bei jedem Auftritt in der ersten Reihe.","effects":{"bond":4,"stats":{"happiness":2}}}]}

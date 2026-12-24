@@ -5,6 +5,7 @@ import { netWorth } from './assets';
 import { peekFame } from './fame-state';
 import { HOBBY_LEVELS } from './hobbies';
 import { life } from './life';
+import { musicHistory } from './musik';
 import { personAge, type Person } from './people';
 import { cvEntries, eulogist, firmReviews } from './summary';
 import type { LifeContent } from './types';
@@ -127,6 +128,13 @@ export function eulogy(state: GameState, content: LifeContent): Eulogy {
     } else if (jobs.length >= 4) say(58, tr`Du hattest ${jobs.length} Stellen und in keiner davon einen eigenen Kaffeebecher. Dafür warst du nie lange genug da.`);
     else if (!jobs.length && !firm && age >= 35) say(66, tr`Gearbeitet hast du nie. Du hast es immer Zeitreichtum genannt.`);
     if (jobs.length >= 6) say(52, tr`${jobs.length} Stellen in einem Leben. Dein Lebenslauf liest sich wie ein Branchenbuch.`);
+    const bands = musicHistory(state);
+    const act = [...bands].sort((a, b) => (a.best ?? 999) - (b.best ?? 999) || b.albums - a.albums)[0];
+    if (act?.best === 1) say(79, tr`Mit „${act.name}“ warst du ganz oben. Ich höre dich bis heute im Supermarkt, meistens bei den Konserven.`);
+    else if (act?.albums) say(68,
+      tr`Bei „${act.name}“ warst du am lautesten du selbst. Die Nachbarn haben uns Blumen geschickt. Und Ohrstöpsel zurückgegeben.`,
+      tr`Von „${act.name}“ gibt es Platten, die mein Hund mitsingt. Heute singt er leiser.`);
+    else if (act) say(40, tr`Weltberühmt wurde „${act.name}“ nie. In unserem Keller schon.`);
     const jail = cv.find((e) => e.kind === 'haft');
     const years = Math.round(l.vars?.haftGesamt ?? 0);
     if (jail && years >= 1) say(80, years === 1 ? tr`Ein Jahr warst du hinter Gittern. Die Suppe, hast du gesagt, war besser als in der Reha.` : tr`${years} Jahre warst du hinter Gittern. Die Suppe, hast du gesagt, war besser als in der Reha.`);

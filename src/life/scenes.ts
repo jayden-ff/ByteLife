@@ -23,7 +23,7 @@ import { tr } from '../i18n';
  *   dem bisherigen Sofortergebnis, damit die Balance gleich bleibt. Gute Antworten heben sie deutlich.
  */
 
-export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch' | 'verhoer' | 'anhoerung' | 'debate' | 'presse' | 'klage' | 'coup' | 'nacht' | 'unfug' | 'hochzeit' | 'adoption' | 'gruender' | 'beirat' | 'klinik';
+export type SceneKind = 'interview' | 'date' | 'raise' | 'court' | 'license' | 'party' | 'escape' | 'pitch' | 'verhoer' | 'anhoerung' | 'debate' | 'presse' | 'klage' | 'coup' | 'nacht' | 'unfug' | 'hochzeit' | 'adoption' | 'gruender' | 'beirat' | 'klinik' | 'tour';
 
 type Range = { min?: number; max?: number };
 

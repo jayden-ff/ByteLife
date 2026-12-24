@@ -254,6 +254,8 @@ export interface LifeData {
   schoenheit?: import('./schoenheit').BeautyData;
   /** Erotik-Plattform Samtly, ab 18 (src/life/samtly.ts). */
   samtly?: import('./samtly').SamtlyData;
+  /** Musikkarriere: Band oder solo, Songs, Alben, Label (src/life/musik.ts). */
+  musik?: import('./musik').MusikData;
   /** Königshaus: Reich, Ansehen, Thronfolge, Regierungszeiten (src/life/krone.ts). */
   krone?: import('./krone').KroneData;
   /** Nachhall zwischen den Bereichen: Id und die Lebensjahre, in denen er kam (nachhall.ts). */

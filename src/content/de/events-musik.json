@@ -1,0 +1,238 @@
+{
+ "events": [
+  {
+   "id": "mus_flohmarkt",
+   "title": "Die Gitarre für {€25}",
+   "text": "Flohmarkt. Zwischen zwei Fondue-Sets lehnt eine Gitarre mit vier Saiten. Der Verkäufer sagt: „Die sucht sich ihre Leute selbst.“",
+   "emoji": "🎸",
+   "conditions": {"minAge":13,"maxAge":34,"musik":false,"flagsNone":["inHaft"]},
+   "once": true,
+   "weight": 3,
+   "choices": [
+    {"label":"Kaufen und sofort eine Band gründen","outcomes":[{"text":"Zwei Leute vom Nachbarstand sind dabei. Einer hat ein Fondue-Set mitgebracht.","effects":{"stats":{"happiness":6},"moneyLocal":-25,"musik":{"start":{"genre":"rock"}}}}]},
+    {"label":"Kaufen und allein im Zimmer üben","outcomes":[{"text":"Vier Saiten reichen für ein ganzes Leben. Oder wenigstens für ein Lied.","effects":{"stats":{"happiness":4},"moneyLocal":-25,"musik":{"start":{"genre":"folk","solo":true}}}}]},
+    {"label":"Lieber das Fondue-Set","outcomes":[{"text":"Du trommelst den ganzen Abend darauf herum. Es klingt gar nicht schlecht.","effects":{"stats":{"happiness":4},"moneyLocal":-15}}]},
+    {"label":"Auf {€10} herunterhandeln","outcomes":[{"chance":2,"text":"„Für zehn gibt es drei Saiten.“ Er zwickt eine ab. Gekauft.","effects":{"stats":{"happiness":4},"moneyLocal":-10,"musik":{"start":{"genre":"punk"}}}},{"text":"Die Gitarre dreht sich weg. Du hättest schwören können, sie dreht sich weg.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Fragen, wem sie gehört hat","outcomes":[{"text":"„Meiner Frau.“ Er schenkt sie dir, wenn du versprichst, sie zu spielen. Du hältst es.","effects":{"stats":{"happiness":7},"vars":{"herz":1},"musik":{"start":{"genre":"folk"}}}}]},
+    {"label":"Mitten auf dem Flohmarkt losspielen","outcomes":[{"chance":2,"text":"Du kannst nichts. Aber laut. Jemand wirft {€5} und eine Tasse hinein.","effects":{"stats":{"happiness":7},"moneyLocal":5,"musik":{"start":{"genre":"punk","solo":true}}}},{"text":"Der Verkäufer bezahlt dich dafür, dass du aufhörst.","effects":{"stats":{"happiness":2},"moneyLocal":10}}]},
+    {"label":"Zu Hause ein Instrument aus Müll bauen","outcomes":[{"text":"Regenrohr, Backblech, Staubsauger. Das ist kein Instrument, das ist eine Bewegung.","effects":{"stats":{"happiness":6,"smarts":1},"musik":{"start":{"genre":"elektro","solo":true}}}}]},
+    {"label":"Weitergehen und nie wieder daran denken","outcomes":[{"text":"Du denkst jeden Dienstag daran.","effects":{"stats":{"happiness":-1}}}]}
+   ]
+  },
+  {
+   "id": "mus_ex_song",
+   "title": "Das Lied handelt von mir",
+   "text": "{name} steht vor deiner Tür. Mit Kopfhörern. „Ich habe es gehört. Alle haben es gehört. Meine Zahnärztin hat es gesummt.“",
+   "emoji": "🎧",
+   "conditions": {"subjectAlive":true,"flagsNone":["inHaft"]},
+   "weight": 0,
+   "choices": [
+    {"label":"„Welche Zeile stimmt denn nicht?“","outcomes":[{"chance":2,"text":"Lange Stille. „Die mit dem Toaster.“ Ihr müsst beide lachen.","effects":{"stats":{"happiness":5},"bond":14,"musik":{"ruf":2}}},{"text":"„Alle.“ Es gibt eine Liste. Sie ist gut formuliert.","effects":{"bond":-8,"musik":{"stress":4}}}]},
+    {"label":"Die Hälfte der Einnahmen anbieten","outcomes":[{"text":"{name} nimmt sie und kauft einen Toaster. Einen sehr teuren.","effects":{"bond":16,"moneyPercent":-4,"vars":{"herz":1}}}]},
+    {"label":"Behaupten, es gehe um jemand anderen","outcomes":[{"text":"„Mit meinem Vornamen im Refrain?“ Du wechselst das Thema. Schlecht.","effects":{"stats":{"happiness":-2},"bond":-10}}]},
+    {"label":"Zusammen ein Duett aufnehmen, die andere Sicht","outcomes":[{"chance":2,"text":"Strophe zwei gehört jetzt {name}. Du kommst darin gar nicht gut weg. Es wird riesig.","effects":{"stats":{"happiness":4},"bond":15,"musik":{"fans":14,"ruf":8}}},{"text":"{name} singt besser als du. Das Video zeigt dein Gesicht dabei.","effects":{"stats":{"happiness":-1},"bond":10,"musik":{"fans":8}}}]},
+    {"label":"Tür zu, noch ein Lied schreiben","outcomes":[{"text":"„Vor der Tür mit Kopfhörern“ wird noch besser. Du bist ein schlechter Mensch mit gutem Ohr.","effects":{"bond":-18,"vars":{"fies":1},"musik":{"song":14}}}]},
+    {"label":"Ehrlich sagen, dass es dir leidtut","outcomes":[{"text":"Ihr sitzt bis drei auf der Treppe. Es ist kein Neuanfang. Aber ein gutes Ende.","effects":{"stats":{"happiness":7},"bond":22,"vars":{"herz":1}}}]},
+    {"label":"Anbieten, den Namen im Lied zu ändern","outcomes":[{"chance":2,"text":"Ab jetzt handelt es von „Günther“. Es berührt niemanden mehr, aber alle lachen.","effects":{"stats":{"happiness":3},"bond":12,"musik":{"ruf":-3}}},{"text":"{name} ist beleidigt: „Austauschbar bin ich also auch noch.“","effects":{"bond":-5}}]},
+    {"conditions":{"minAge":18},"label":"Fragen, ob {name} auf ein Glas hereinkommt","outcomes":[{"chance":2,"text":"Aus einem Glas wird Frühstück. Das nächste Album wird kompliziert.","effects":{"stats":{"happiness":8},"bond":18,"vars":{"wild":1},"musik":{"song":8}}},{"text":"„Damit das auch noch vertont wird? Nein danke.“","effects":{"stats":{"happiness":-2},"bond":-3}}]}
+   ]
+  },
+  {
+   "id": "mus_comeback",
+   "title": "Vier Millionen Aufrufe",
+   "text": "Jemand hat ein altes Konzertvideo von „{band}“ ins Netz gestellt. Deine Frisur darin ist ein Verbrechen. Alle wollen euch zurück.",
+   "emoji": "📼",
+   "conditions": {"musik":{"ende":true,"jahreWeg":4,"minPeak":500},"flagsNone":["inHaft"]},
+   "weight": 5,
+   "cooldown": 10,
+   "choices": [
+    {"label":"Alle anrufen. Heute noch","outcomes":[{"text":"„Ich dachte, du rufst nie an.“ Nächste Woche wird geprobt.","effects":{"stats":{"happiness":9},"musik":{"comeback":1}}}]},
+    {"label":"Ein einziges Konzert, dann ist Schluss","outcomes":[{"text":"Es war ausverkauft. Es war laut. Und danach wollte niemand nach Hause.","effects":{"stats":{"happiness":10},"moneyLocal":4000,"musik":{"comeback":1}}}]},
+    {"label":"Die Frisur zurückholen, die Musik nicht","outcomes":[{"text":"Ganze Schulklassen tragen sie jetzt. Du auch. Du wirst sie bereuen, wieder.","effects":{"stats":{"looks":-3,"happiness":6}}}]},
+    {"label":"Es genießen und nichts tun","outcomes":[{"text":"Du liest abends Kommentare vor. Manche Dinge sind fertig, und das ist schön.","effects":{"stats":{"happiness":6},"musik":{"katalog":20}}}]},
+    {"label":"Die Rechte prüfen lassen","outcomes":[{"chance":2,"text":"Vier Millionen Aufrufe sind auch vier Millionen kleine Münzen.","effects":{"moneyLocal":6500,"musik":{"katalog":15}}},{"text":"Die Rechte gehören dem Mann mit der Kamera. Er wohnt noch bei seiner Mutter.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Dem Internet beweisen, dass du es noch kannst","outcomes":[{"chance":2,"text":"Ein Take, Küche, Unterhemd. Du kannst es noch.","effects":{"stats":{"happiness":8},"musik":{"comeback":1,"katalog":10}}},{"text":"Du kannst es noch. Dein Rücken nicht.","effects":{"stats":{"health":-4,"happiness":3},"musik":{"katalog":5}}}]},
+    {"label":"Das Video löschen lassen","outcomes":[{"text":"Es taucht 600-mal neu auf. Jetzt mit Zeitlupe bei der Frisur.","effects":{"stats":{"happiness":-3},"musik":{"katalog":12}}}]},
+    {"label":"Eine Trennungsrede nachholen, die nie gehalten wurde","outcomes":[{"text":"Drei Minuten, ganz leise. Alte Fans schreiben dir seitenlange Briefe.","effects":{"stats":{"happiness":7},"vars":{"herz":1},"musik":{"ruf":8}}}]}
+   ]
+  },
+  {
+   "id": "mus_politiker",
+   "title": "Dein Lied im Wahlkampf",
+   "text": "Ein Kandidat läuft zu „{hit}“ auf die Bühne. Er tanzt dazu. Er hat offensichtlich nie auf den Text gehört.",
+   "emoji": "🗳️",
+   "conditions": {"musik":{"aktiv":true,"minFans":15000,"song":true},"minAge":16},
+   "weight": 2,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Öffentlich verbieten","outcomes":[{"chance":2,"text":"Er steigt auf Marschmusik um und verliert zwei Punkte.","effects":{"musik":{"ruf":7,"fans":3}}},{"text":"Jetzt spielt er es extra laut. Und singt mit.","effects":{"stats":{"happiness":-2},"musik":{"ruf":3,"stress":5}}}]},
+    {"label":"Geld dafür verlangen, viel","outcomes":[{"text":"Er zahlt aus der Parteikasse. Das gibt noch Ärger, aber nicht für dich.","effects":{"moneyLocal":9000,"musik":{"ruf":-5}}}]},
+    {"label":"Eine neue Strophe über ihn schreiben","outcomes":[{"chance":2,"text":"Beim nächsten Auftritt singt der ganze Marktplatz deine Fassung. Er tanzt weiter.","effects":{"stats":{"happiness":6},"musik":{"fans":12,"ruf":9}}},{"text":"Er findet sie großartig und druckt sie auf Kugelschreiber.","effects":{"stats":{"happiness":1},"musik":{"fans":5}}}]},
+    {"label":"Hingehen und live mitspielen, aber falsch","outcomes":[{"text":"Er kommt aus dem Takt, fällt über das Pult und wird dafür gewählt.","effects":{"stats":{"happiness":5},"vars":{"wild":1},"musik":{"fans":8}}}]},
+    {"label":"Ihn auf einen Kaffee treffen und den Text erklären","outcomes":[{"chance":2,"text":"Er wird rot, dann nachdenklich. Er ändert Punkt sieben im Programm.","effects":{"stats":{"smarts":2},"vars":{"herz":1},"musik":{"ruf":6}}},{"text":"„Text? Da ist Text drin?“","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Selbst kandidieren. Mit dem Lied","outcomes":[{"text":"Du bekommst 3.100 Stimmen, ohne auf dem Zettel zu stehen.","effects":{"stats":{"happiness":6},"vars":{"wild":1},"musik":{"fans":7}}}]},
+    {"label":"Seiner Gegnerin den besseren Song schenken","outcomes":[{"chance":2,"text":"Sie gewinnt. Beim Siegestanz tritt sie dir auf den Fuß.","effects":{"musik":{"song":6,"fans":6,"ruf":2}}},{"text":"Beide Songs laufen gleichzeitig. Die Stadt klingt wie ein Autoscooter.","effects":{"musik":{"fans":4,"ruf":-2}}}]},
+    {"label":"Einfach nichts dazu sagen","outcomes":[{"text":"Schweigen ist auch eine Antwort. Deine Fans hören sie.","effects":{"musik":{"ruf":-6}}}]}
+   ]
+  },
+  {
+   "id": "mus_pate",
+   "title": "Ein Privatkonzert",
+   "text": "Ein Mann im weißen Anzug möchte, dass du auf dem Geburtstag seiner Mutter spielst. „{€15000}, bar. Sie wird 90. Ein Nein würde sie traurig machen. Und mich.“",
+   "emoji": "🎂",
+   "conditions": {"musik":{"aktiv":true,"minFans":4000},"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Spielen und nichts sehen","outcomes":[{"chance":3,"text":"Du siehst wirklich nichts, vor lauter Torte. Die Mutter tanzt bis zwei.","effects":{"stats":{"happiness":4},"moneyLocal":15000,"underworld":3}},{"text":"Ein Foto taucht auf. Du, die Torte und vier gesuchte Männer.","effects":{"moneyLocal":15000,"heat":12,"musik":{"ruf":-8,"fans":5}}}]},
+    {"label":"Absagen, höflich, mit Blumen","outcomes":[{"chance":2,"text":"„Anstand“, sagt der Anzug. „Selten.“ Du atmest erst im Auto wieder.","effects":{"stats":{"happiness":2},"musik":{"stress":4}}},{"text":"Am nächsten Morgen liegt eine Geige in deinem Bett. Nur die Geige.","effects":{"stats":{"happiness":-5},"musik":{"stress":12}}}]},
+    {"label":"Umsonst spielen, für die Mutter","outcomes":[{"text":"Sie heißt Rosalia und kennt alle Texte. Er weint offen. Ab jetzt parkt dir niemand mehr die Einfahrt zu.","effects":{"stats":{"happiness":7},"underworld":6,"vars":{"herz":1},"musik":{"ruf":2}}}]},
+    {"label":"Das Doppelte verlangen","outcomes":[{"chance":2,"text":"Er lacht sehr lange. Alle im Raum lachen mit. Dann zahlt er.","effects":{"moneyLocal":30000,"underworld":3,"musik":{"stress":5}}},{"text":"Er lacht nicht.","effects":{"stats":{"health":-6},"moneyLocal":15000,"musik":{"stress":8}}}]},
+    {"label":"Der Polizei einen Tipp geben und trotzdem spielen","outcomes":[{"chance":2,"text":"In der Zugabe stürmen 30 Kellner den Saal. Keiner davon ist Kellner.","effects":{"heat":-15,"musik":{"ruf":8,"fans":9,"stress":9}}},{"text":"Die Mutter hat euch belauscht. Sie zwinkert. Sie sagt nichts. Sie wird nie etwas sagen.","effects":{"moneyLocal":15000,"musik":{"stress":10}}}]},
+    {"label":"Fragen, ob er in dein Album investieren will","outcomes":[{"text":"Die Platte verkauft sich plötzlich sehr gut. In drei Waschsalons.","effects":{"moneyLocal":22000,"underworld":8,"heat":8,"vars":{"fies":1},"musik":{"katalog":15}}}]},
+    {"label":"Die Mutter auf die Bühne holen","outcomes":[{"chance":3,"text":"Sie singt ein Lied aus ihrem Dorf. 80 harte Männer halten sich an den Händen.","effects":{"stats":{"happiness":8},"moneyLocal":15000,"underworld":4,"musik":{"skill":2}}},{"text":"Sie erzählt, wie er mit fünf ins Taufbecken fiel. Man schaut dich an, als wärst du es gewesen.","effects":{"stats":{"happiness":3},"moneyLocal":15000,"musik":{"stress":7}}}]},
+    {"label":"Versehentlich sein Lied für jemand anderen spielen","outcomes":[{"text":"„Alles Gute, Renate!“ Es ist sehr still. Renate gibt es. Sie sitzt neben seiner Frau.","effects":{"stats":{"happiness":2},"moneyLocal":5000,"musik":{"stress":14}}}]}
+   ]
+  },
+  {
+   "id": "mus_kind",
+   "title": "Peinliche Eltern",
+   "text": "{name} knallt die Tür: „Meine Klasse hat dein Musikvideo gesehen. Alle. Auch der Hausmeister.“",
+   "emoji": "🚪",
+   "conditions": {"musik":{"aktiv":true,"song":true},"minAge":25},
+   "subject": {"role":"kind","minAge":8,"maxAge":17},
+   "weight": 3,
+   "cooldown": 8,
+   "choices": [
+    {"label":"„Soll ich mal in deiner Schule spielen?“","outcomes":[{"text":"„NEIN.“ Zwei Jahre später fragt {name}, ob das Angebot noch gilt.","effects":{"stats":{"happiness":3},"bond":4}}]},
+    {"label":"Trotzdem in der Schule spielen","outcomes":[{"chance":2,"text":"{name} versteckt sich hinter dem Klavier. Und kommt beim dritten Lied heraus. Und trommelt.","effects":{"stats":{"happiness":7},"bond":12,"musik":{"fans":3}}},{"text":"{name} wohnt jetzt für drei Wochen bei der Oma eines Freundes.","effects":{"stats":{"happiness":-4},"bond":-12}}]},
+    {"label":"Dich ernsthaft entschuldigen","outcomes":[{"text":"„Schon gut. Der Hausmeister fand es super.“","effects":{"stats":{"happiness":3},"bond":8}}]},
+    {"label":"{name} im nächsten Video Regie führen lassen","outcomes":[{"chance":3,"text":"Du kommst darin vier Sekunden lang vor, von hinten. Es ist das beste Video, das du hast.","effects":{"bond":15,"musik":{"fans":9,"ruf":4}}},{"text":"Es besteht aus Pferden. Nur aus Pferden.","effects":{"stats":{"happiness":3},"bond":12,"musik":{"fans":2}}}]},
+    {"label":"„Warte, bis ich zum Abschlussball komme.“","outcomes":[{"text":"Drohungen wirken. Das Zimmer war nie so aufgeräumt.","effects":{"stats":{"happiness":5},"bond":-3,"vars":{"fies":1}}}]},
+    {"label":"Ein Lied über {name} schreiben","outcomes":[{"chance":2,"text":"„Tür zu, Welt aus“ läuft bald in vielen Kinderzimmern. Eines davon kennst du.","effects":{"stats":{"happiness":5},"bond":9,"musik":{"song":12}}},{"text":"Es enthält die Geschichte mit dem Schwimmunterricht. Das war ein Fehler.","effects":{"bond":-14,"musik":{"song":6}}}]},
+    {"label":"Zeigen, was du mit 14 getragen hast","outcomes":[{"text":"{name} lacht so, dass die Nachbarn klingeln. Ihr seid quitt.","effects":{"stats":{"happiness":5},"bond":11}}]},
+    {"label":"Dem Hausmeister Konzertkarten schicken","outcomes":[{"text":"Er steht mit Plakat in der ersten Reihe. {name} hat in der Schule jetzt nie wieder nasse Kreide.","effects":{"stats":{"happiness":4},"bond":6,"musik":{"fans":1}}}]}
+   ]
+  },
+  {
+   "id": "mus_ohr",
+   "title": "Das Pfeifen",
+   "text": "Seit dem letzten Konzert pfeift dein linkes Ohr. Es ist ein sauberes A. Es hört nicht auf.",
+   "emoji": "👂",
+   "conditions": {"musik":{"aktiv":true},"flagsAny":["auf_tour","hobby_musik","musiker"],"minAge":18},
+   "weight": 2,
+   "cooldown": 10,
+   "choices": [
+    {"label":"Zur Ohrenärztin, noch heute","outcomes":[{"text":"„Zwei Wochen Stille, dann Stöpsel. Für immer.“ Es wird besser, Ton für Ton.","effects":{"stats":{"health":3},"moneyLocal":-120,"musik":{"stress":-6,"fans":-2}}}]},
+    {"label":"Alle Lieder in A umschreiben","outcomes":[{"chance":2,"text":"Jetzt pfeift es wenigstens richtig. Dein Ohr ist offiziell Bandmitglied.","effects":{"stats":{"happiness":3},"musik":{"skill":4,"ruf":3}}},{"text":"Es wechselt nach As.","effects":{"stats":{"happiness":-3},"musik":{"stress":4}}}]},
+    {"label":"Noch lauter spielen, bis man es nicht mehr hört","outcomes":[{"text":"Das hat noch nie funktioniert. Auch diesmal nicht.","effects":{"stats":{"health":-7},"musik":{"fans":4,"stress":5}}}]},
+    {"label":"Ein ganz leises Album planen","outcomes":[{"text":"Man hört die Dielen, deinen Atem, einen Bus. Manche sagen, es sei dein erstes richtiges.","effects":{"stats":{"health":1},"musik":{"song":12,"ruf":7,"stress":-5}}}]},
+    {"label":"Nachts mit dem Ton reden","outcomes":[{"text":"Er antwortet nicht, aber er hört zu. Ihr kommt miteinander aus.","effects":{"stats":{"happiness":2},"musik":{"stress":-3}}}]},
+    {"label":"Ohrkerzen, Zwiebeln, Klangschalen, alles","outcomes":[{"chance":2,"text":"Nichts davon hilft, aber du riechst interessant und hast gut geschlafen.","effects":{"stats":{"happiness":2},"moneyLocal":-180,"musik":{"stress":-6}}},{"text":"Die Zwiebel musste ein Arzt entfernen.","effects":{"stats":{"health":-2,"happiness":1},"moneyLocal":-90}}]},
+    {"label":"Den Ton als Song verkaufen","outcomes":[{"chance":2,"text":"„A (Links)“ läuft in Galerien. Hunde meiden sie.","effects":{"musik":{"ruf":6,"fans":2,"katalog":5}}},{"text":"Vier Minuten Pfeifen. Eine Streaming-Plattform hält es für einen Fehler und sperrt dich kurz.","effects":{"stats":{"happiness":1},"musik":{"fans":-3}}}]},
+    {"label":"Gehörschutz für alle Fans verteilen","outcomes":[{"text":"Neongelb, mit Bandnamen. Es ist euer meistgetragenes Merch.","effects":{"moneyLocal":-300,"vars":{"herz":1},"musik":{"ruf":7,"fans":4}}}]}
+   ]
+  },
+  {
+   "id": "mus_nachtgast",
+   "title": "Zimmer 306",
+   "text": "Nach dem Konzert klopft es an deiner Hotelzimmertür. {name} hält zwei Gläser hoch: „Ich habe hinten gestanden. Du hast den ganzen Abend zu mir geschaut.“",
+   "emoji": "🥂",
+   "conditions": {"musik":{"aktiv":true,"minFans":1000},"minAge":20,"adult":true,"flagsNone":["inHaft"]},
+   "subject": {"new":"bekannt","minAge":21,"ageRange":[-6,8]},
+   "weight": 3,
+   "cooldown": 7,
+   "choices": [
+    {"conditions":{"hasPartner":false},"label":"Hereinbitten, Schild an die Tür","outcomes":[{"chance":3,"text":"Das Schild hängt dort bis Mittag. Das Zimmermädchen lässt Croissants da und klatscht leise.","effects":{"stats":{"happiness":10},"bond":20,"subjectRole":"freund","vars":{"wild":1}}},{"text":"Mitten im schönsten Moment singt {name} dein Lied. Beide Strophen.","effects":{"stats":{"happiness":3},"bond":6}}]},
+    {
+     "conditions": {"hasPartner":true},
+     "label": "Schwach werden, obwohl zu Hause jemand wartet",
+     "outcomes": [{"chance":2,"text":"Eine großartige Nacht. Der Morgen danach ist sehr hell.","effects":{"stats":{"happiness":6},"setFlags":["affaere"],"bondAll":{"role":"partner","delta":-10},"musik":{"stress":8}}},{"text":"Jemand hat das Klopfen gefilmt. {partner} schickt dir den Clip. Ohne Kommentar.","effects":{"stats":{"happiness":-6},"bondAll":{"role":"partner","delta":-30},"musik":{"fans":3,"stress":12}}}]
+    },
+    {"label":"„Ich habe keine Brille auf. Ich sehe hinten gar nichts.“","outcomes":[{"text":"{name} lacht, setzt sich auf den Flur, und ihr trinkt dort. Eine sehr schöne Stunde, ganz angezogen.","effects":{"stats":{"happiness":6},"bond":16,"subjectRole":"freund"}}]},
+    {"label":"Das Glas nehmen und die Tür schließen","outcomes":[{"text":"Guter Sekt. Durch die Tür hörst du: „Okay, das war stark.“","effects":{"stats":{"happiness":3},"musik":{"fans":1}}}]},
+    {"label":"{name} die Suite zeigen: es ist ein Bus","outcomes":[{"chance":2,"text":"Acht Betten, sieben davon besetzt. Ihr nehmt das achte. Niemand schläft.","effects":{"stats":{"happiness":8},"bond":14,"vars":{"wild":1},"musik":{"ruf":-1,"alle":-4}}},{"text":"„Ihr habt da Socken an der Lampe.“ {name} geht. Zu Recht.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Gemeinsam auf dem Hoteldach frühstücken","outcomes":[{"text":"Ihr klaut ein Buffet. Die Sonne geht auf. Mehr passiert nicht, und mehr muss auch nicht.","effects":{"stats":{"happiness":9},"bond":20,"subjectRole":"freund","musik":{"song":6}}}]},
+    {"label":"Eine Massage gegen den Bühnenrücken annehmen","outcomes":[{"chance":2,"text":"{name} macht das beruflich. Danach bist du flüssig. Danach passiert noch einiges, aber langsam.","effects":{"stats":{"health":3,"happiness":7},"bond":12,"musik":{"stress":-14}}},{"text":"Es knackt. Es war nicht der Rücken, es war das Bett.","effects":{"stats":{"happiness":5,"health":-1},"moneyLocal":-250}}]},
+    {"label":"{name} direkt als Lichttechnik einstellen","outcomes":[{"text":"Ab jetzt schaut {name} den ganzen Abend zu dir. Beruflich.","effects":{"bond":14,"subjectRole":"freund","musik":{"stress":-2,"skill":1}}}]}
+   ]
+  },
+  {
+   "id": "mus_partner",
+   "title": "Der Bus oder ich",
+   "text": "{partner} hat den Tourplan an den Kühlschrank gehängt und jeden freien Abend rot markiert. Es sind zwei.",
+   "emoji": "📅",
+   "conditions": {"musik":{"aktiv":true,"minFans":2500},"hasPartner":true,"minAge":18},
+   "subject": {"role":"partner"},
+   "weight": 3,
+   "cooldown": 6,
+   "choices": [
+    {"label":"Zehn Konzerte streichen","outcomes":[{"text":"Zehnmal Abendessen, zehnmal nichts Besonderes. Es sind die besten Abende des Jahres.","effects":{"stats":{"happiness":6},"bond":18,"musik":{"fans":-6,"stress":-10}}}]},
+    {"label":"„Komm doch mit.“","outcomes":[{"chance":2,"text":"{partner} verkauft T-Shirts, lernt fluchen und gewinnt im Bus beim Kartenspielen.","effects":{"stats":{"happiness":7},"bond":14,"musik":{"fans":2}}},{"text":"Nach vier Tagen im Bus kennt ihr euch zu gut.","effects":{"bond":-8,"musik":{"stress":6}}}]},
+    {"label":"Ein Lied schreiben, statt zu reden","outcomes":[{"chance":2,"text":"Es heißt „Zwei rote Tage“. {partner} hört es zuerst. Allein. Zweimal.","effects":{"bond":9,"musik":{"song":12}}},{"text":"„Ich wollte keine Strophe. Ich wollte dich zum Essen.“","effects":{"bond":-9,"musik":{"song":6}}}]},
+    {"label":"Die beiden roten Tage verteidigen wie ein Löwe","outcomes":[{"text":"Kein Telefon, kein Label, keine Hose. Zwei Tage, die für zwanzig zählen.","effects":{"stats":{"happiness":8},"bond":12,"musik":{"stress":-6}}}]},
+    {"label":"„So ist das eben in dem Job.“","outcomes":[{"text":"{partner} nickt und kauft ein Fahrrad. Allein. Für lange Strecken.","effects":{"stats":{"happiness":-3},"bond":-16}}]},
+    {"label":"Die Tour ins eigene Wohnzimmer verlegen","outcomes":[{"chance":2,"text":"120 Leute, eine Toilette. {partner} verkauft Suppe und macht Gewinn.","effects":{"stats":{"happiness":6},"bond":8,"moneyLocal":800,"musik":{"fans":4}}},{"text":"Jemand hat ins Aquarium gegriffen. Ihr hattet kein Aquarium.","effects":{"bond":-6,"moneyLocal":-600,"musik":{"ruf":3}}}]},
+    {"label":"Jeden Abend vor der Show anrufen, live auf der Bühne","outcomes":[{"chance":2,"text":"30 Städte singen {partner} gute Nacht. Es wird das Schönste am ganzen Abend.","effects":{"bond":13,"musik":{"fans":6,"ruf":4}}},{"text":"In Stadt neun geht niemand ran. Das ganze Publikum hört die Mailbox.","effects":{"stats":{"happiness":-4},"bond":-5,"musik":{"fans":3}}}]},
+    {"label":"Einen Pappaufsteller von dir in die Küche stellen","outcomes":[{"text":"„Der hört wenigstens zu“, sagt {partner}. Es ist als Witz gemeint. Größtenteils.","effects":{"stats":{"happiness":3},"bond":2}}]}
+   ]
+  },
+  {
+   "id": "mus_krank",
+   "title": "Krankgeschrieben",
+   "text": "Du hast dich mit Magen-Darm krankgemeldet. Um 20:15 Uhr sieht dein Chef dich live im Fernsehen. Du springst gerade von einem Verstärker.",
+   "emoji": "📺",
+   "conditions": {"musik":{"aktiv":true,"beruf":false,"minFans":2000},"hasJob":true,"minAge":18},
+   "weight": 3,
+   "cooldown": 8,
+   "choices": [
+    {"label":"Alles zugeben und Freikarten mitbringen","outcomes":[{"chance":2,"text":"Die ganze Abteilung kommt. Dein Chef tanzt wie ein Klappstuhl. Freitags hast du jetzt frei.","effects":{"stats":{"happiness":6},"jobPerformance":4,"musik":{"fans":2}}},{"text":"„Ich nehme die Karten. Und Ihre Abmahnung nehmen Sie.“","effects":{"jobPerformance":-12}}]},
+    {"label":"„Das war mein Zwilling.“","outcomes":[{"text":"Er möchte den Zwilling einstellen. Ab Montag arbeitest du doppelt.","effects":{"stats":{"happiness":2},"moneyLocal":900,"musik":{"stress":8}}}]},
+    {"label":"„Bewegung hilft gegen Magen-Darm.“","outcomes":[{"chance":2,"text":"Mit ärztlichem Attest von eurem Schlagzeuger. Er fragt nicht weiter.","effects":{"stats":{"happiness":4},"jobPerformance":-2}},{"text":"Er lässt es prüfen. Es gibt keinen Dr. Trommel.","effects":{"jobPerformance":-15,"musik":{"stress":5}}}]},
+    {"label":"Auf der Stelle kündigen, mit Gitarrensolo","outcomes":[{"text":"Elf Minuten im Großraumbüro. Die Buchhaltung hält Feuerzeuge hoch.","effects":{"stats":{"happiness":11},"fire":true,"vars":{"wild":1},"musik":{"ruf":6,"fans":5}}}]},
+    {"label":"Dich für die Firmenfeier anbieten","outcomes":[{"text":"Er strahlt. Du spielst zwischen Kartoffelsalat und Jahresrückblick. Der Rest ist vergessen.","effects":{"jobPerformance":6,"moneyLocal":400,"musik":{"ruf":-3}}}]},
+    {"label":"Richtig krank werden, zur Sicherheit","outcomes":[{"text":"Rohes Hähnchen war keine gute Idee, aber überzeugend.","effects":{"stats":{"health":-8,"happiness":-3},"jobPerformance":2}}]},
+    {"label":"Ihm einen Platz in der Band anbieten","outcomes":[{"chance":2,"text":"Er spielt Triangel. Er spielt sie seit 30 Jahren heimlich. Er ist unfassbar gut.","effects":{"stats":{"happiness":7},"jobPerformance":8,"musik":{"skill":2}}},{"text":"Er sagt zu, unter einer Bedingung: Er leitet die Proben. Mit Folien.","effects":{"jobPerformance":6,"musik":{"stress":9}}}]},
+    {"label":"Den Fernseher in der Kantine sabotieren","outcomes":[{"text":"Zu spät. Der Clip hängt ausgedruckt am Kühlschrank, Bild für Bild.","effects":{"stats":{"happiness":2},"jobPerformance":-6}}]}
+   ]
+  },
+  {
+   "id": "mus_abschied",
+   "title": "Ein letztes Lied",
+   "text": "Ein Brief: „Mein Vater ist gestorben. Er hat ‚{hit}‘ jeden Morgen beim Rasieren gesungen, immer falsch. Würden Sie es für ihn spielen?“",
+   "emoji": "✉️",
+   "conditions": {"musik":{"aktiv":true,"minFans":1500,"song":true},"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "once": true,
+   "choices": [
+    {"label":"Hinfahren und spielen","outcomes":[{"text":"23 Leute, Nieselregen, eine alte Gitarre. Du hast nie besser gespielt, und niemand hat es gefilmt.","effects":{"stats":{"happiness":7},"vars":{"herz":1},"musik":{"ruf":4,"stress":-8}}}]},
+    {"label":"Es so falsch singen, wie er es gesungen hat","outcomes":[{"chance":3,"text":"Die Tochter lacht zum ersten Mal seit Wochen. Dann singen alle falsch.","effects":{"stats":{"happiness":9},"vars":{"herz":1},"musik":{"ruf":5}}},{"text":"Nur der Pfarrer kannte die Geschichte nicht. Er schaut sehr streng.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Eine Aufnahme nur für die Familie machen","outcomes":[{"text":"Am Ende hört man leise einen Rasierer. Sie haben ihn dir geschickt.","effects":{"stats":{"happiness":6},"vars":{"herz":1},"musik":{"song":6}}}]},
+    {"label":"Freundlich absagen, zu viele Termine","outcomes":[{"text":"Sie schreiben zurück, dass sie das verstehen. Das macht es schlimmer.","effects":{"stats":{"happiness":-5},"musik":{"ruf":-1}}}]},
+    {"label":"Die ganze Band mitbringen, samt Bläsern","outcomes":[{"chance":2,"text":"Ein Trauerzug wie in New Orleans. Der Friedhofsgärtner tanzt.","effects":{"stats":{"happiness":8},"musik":{"alle":6,"fans":3}}},{"text":"Die Tuba bleibt im Tor stecken. Er hätte es geliebt, sagt die Tochter.","effects":{"stats":{"happiness":6},"musik":{"alle":4}}}]},
+    {"label":"Fragen, was er sonst noch gesungen hat","outcomes":[{"text":"Eine Liste mit 40 Liedern. Du lernst sie alle. Drei Stunden, niemand friert.","effects":{"stats":{"happiness":7},"vars":{"herz":1},"musik":{"skill":4,"stress":3}}}]},
+    {"label":"Der Tochter das Mikrofon geben","outcomes":[{"chance":2,"text":"Sie hat seine Stimme. Genauso schief. Du musst dich kurz umdrehen.","effects":{"stats":{"happiness":8},"musik":{"ruf":3}}},{"text":"Sie bringt kein Wort heraus. Du spielst einfach die Melodie. Das reicht.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Einen Rasierer als Instrument mitbringen","outcomes":[{"text":"Es brummt genau im richtigen Ton. Die Witwe hält sich an deinem Arm fest und kichert.","effects":{"stats":{"happiness":7},"vars":{"wild":1},"musik":{"ruf":2}}}]}
+   ]
+  },
+  {
+   "id": "mus_supermarkt",
+   "title": "Gang vier",
+   "text": "Im Supermarkt läuft „{hit}“, gespielt auf der Panflöte. Neben dir singt jemand mit und sagt: „Kennen Sie das? Furchtbar, oder?“",
+   "emoji": "🛒",
+   "conditions": {"musik":{"song":true,"minPeak":800},"minAge":14,"flagsNone":["inHaft"]},
+   "weight": 2,
+   "cooldown": 9,
+   "choices": [
+    {"label":"„Ganz furchtbar.“","outcomes":[{"text":"Ihr lästert zwanzig Minuten über dich. Du hast einige gute Punkte.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Dich zu erkennen geben","outcomes":[{"chance":2,"text":"Du musst auf einer Melone unterschreiben. Sie liegt bis heute im Gefrierfach.","effects":{"stats":{"happiness":6},"musik":{"fans":2}}},{"text":"„Nee. Die Stimme ist doch viel jünger.“","effects":{"stats":{"happiness":-4}}}]},
+    {"label":"Über die Durchsage live weitersingen","outcomes":[{"chance":2,"text":"„Zweite Kasse bitte“ ist jetzt Teil des Refrains. Der Markt feiert.","effects":{"stats":{"happiness":8},"vars":{"wild":1},"musik":{"fans":5}}},{"text":"Du hast den Feueralarm erwischt. Die Panflöte spielt weiter.","effects":{"stats":{"happiness":3},"musik":{"ruf":1}}}]},
+    {"label":"Nach der Panflöte fragen: Wer spielt das so gut?","outcomes":[{"text":"Ein Herr aus Peru, 77. Ihr telefoniert seitdem jeden Sonntag.","effects":{"stats":{"happiness":6},"vars":{"herz":1},"musik":{"skill":3}}}]},
+    {"label":"An der Kasse Rabatt verlangen","outcomes":[{"chance":2,"text":"Du bekommst drei Prozent und den Blick von der Kassiererin.","effects":{"stats":{"happiness":2},"moneyLocal":3}},{"text":"„Und ich bin die Königin von Spanien.“ Du zahlst voll.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Die Hitliste im Kühlregal: nur noch kaufen, was zum Takt passt","outcomes":[{"text":"41 Dosen Mais, ein Besen. Es war ein sehr rhythmischer Einkauf.","effects":{"stats":{"happiness":4},"moneyLocal":-45}}]},
+    {"label":"Ausrechnen, was dir das bringt","outcomes":[{"text":"0,04 Cent pro Gang. Du gehst Gang vier noch einmal ab.","effects":{"stats":{"happiness":2,"smarts":1},"musik":{"katalog":3}}}]},
+    {"label":"Mittanzen","outcomes":[{"chance":2,"text":"Der ganze Gang macht mit, sogar das Personal vom Käse.","effects":{"stats":{"happiness":8,"fitness":1}}},{"text":"Du räumst dabei eine Pyramide aus Tomatendosen ab. Im Takt immerhin.","effects":{"stats":{"happiness":5},"moneyLocal":-60}}]}
+   ]
+  }
+ ]
+}

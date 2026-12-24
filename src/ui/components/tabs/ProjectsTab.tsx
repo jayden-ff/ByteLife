@@ -6,6 +6,7 @@ import { tr } from '../../../i18n';
 import { ZooSection } from '../projects/ZooSection';
 import { CasinoSection } from '../projects/CasinoSection';
 import { CollectionSection } from '../projects/CollectionSection';
+import { MusicSection } from '../projects/MusicSection';
 import { MovementSection } from '../projects/MovementSection';
 import { FilmSection } from '../projects/FilmSection';
 import { RacingSection } from '../projects/RacingSection';
@@ -17,6 +18,7 @@ import { Sym } from '../../symbols/Sym';
 /** Abschnitte je Projekt. Projekte ohne Eintrag hier springen in einen anderen Reiter (jump). */
 const SECTIONS: Record<string, ComponentType<{ game: Game }>> = {
   film: FilmSection,
+  musik: MusicSection,
   rennsport: RacingSection,
   agent: AgentSection,
   zoo: ZooSection,

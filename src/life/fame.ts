@@ -2,6 +2,7 @@ import type { GameState, Rng } from '../core';
 import type { ActionResult } from './career';
 import { advisorTier, book, registerContactBonus, registerHouseholdCost } from './hooks';
 import { hobbyLevel } from './hobbies';
+import { musicSkill } from './musik';
 import { living, partnerOf } from './people';
 import { gauss, percent } from './random';
 import { registerSceneExtras, type SceneChoiceDef } from './scenes';
@@ -159,10 +160,8 @@ export function closeAccount(state: GameState, platformId: string): ActionResult
 // ---------------------------------------------------------------------------
 // Posten
 
-function bestHobbySkill(state: GameState, id?: string): number {
-  const hs = life(state).hobbies ?? [];
-  const list = id ? hs.filter((h) => h.id === id) : hs;
-  return Math.max(0, ...list.map((h) => h.skill));
+function bestHobbySkill(state: GameState): number {
+  return Math.max(0, ...(life(state).hobbies ?? []).map((h) => h.skill));
 }
 
 /** Erfahrung, Hobby Social Media und Creator-Beruf als Bonus auf die Qualität. */
@@ -185,13 +184,13 @@ export function postQuality(state: GameState, f: FameData | undefined, plat: Pla
   const total = Object.values(w).reduce((a, b) => a + b, 0) || 1;
   let base = Object.entries(w).reduce((s, [k, v]) => s + v * st[k as keyof typeof st], 0) / total;
   if (post.needs === 'hobby') base = 0.5 * base + 0.5 * bestHobbySkill(state);
-  if (post.needs === 'musik') base = 0.6 * base + 0.4 * Math.max(bestHobbySkill(state, 'musik'), musicJobSkill(state));
+  if (post.needs === 'musik') base = 0.6 * base + 0.4 * Math.max(musicSkill(state), musicJobSkill(state));
   return clamp(base * 0.85 + creatorBonus(state, f), 0, 100);
 }
 
 function musicJobSkill(state: GameState): number {
   const j = life(state).job;
-  return j && ['musik', 'dj'].includes(j.id) ? 40 + (j.level ?? 0) * 18 : 0;
+  return j?.id === 'dj' ? 40 + (j.level ?? 0) * 18 : 0;
 }
 
 function viralChance(state: GameState, plat: PlatformDef, post: PostDef, q: number): number {
@@ -223,7 +222,7 @@ function needMet(state: GameState, post: PostDef, account: Account | undefined):
     case 'famousJob':
       return jobFame(state) >= 15 ? undefined : tr`Nur mit einem bekannten Beruf (Bühne, Film, Sport …).`;
     case 'musik':
-      return bestHobbySkill(state, 'musik') > 0 || musicJobSkill(state) > 0 ? undefined : tr`Nur mit Musik als Hobby oder Beruf.`;
+      return musicSkill(state) > 0 || musicJobSkill(state) > 0 ? undefined : tr`Nur mit Musik als Hobby oder Beruf.`;
     default:
       return undefined;
   }

@@ -5,6 +5,7 @@ import { jobDef } from './career';
 import { fameScore, ownCareer, registerYearHook } from './hooks';
 import { livingPets } from './haustiere';
 import { wantedLevel } from './justice';
+import { activeMusic } from './musik';
 import { living, partnerOf, people, personAge, type Person, type Role } from './people';
 import { politics } from './politics';
 import { registerLifeCondition } from './rules';
@@ -54,9 +55,26 @@ const pick = ({ s, rng }: Ctx, min: number, max: number, ...roles: Role[]) => {
   const list = living(s, ...roles).filter((p) => personAge(s, p) >= min && personAge(s, p) <= max);
   return list.length ? rng.pick(list) : undefined;
 };
+const hitNow = (c: Ctx) => !!activeMusic(c.s)?.songs.some((x) => (x.out ?? -9) >= c.age - 1 && (x.pos ?? 999) <= 10);
 const parent = (c: Ctx) => pick(c, 0, 200, 'mutter', 'vater');
 
 const ECHOES: Echo[] = [
+  // Musik → Arbeit, Zuhause, Unterwelt
+  { id: 'hit_job', weight: 4, who: (c) => works(c) && hitNow(c),
+    run: (c) => { perf(c, 6); for (const k of living(c.s, 'kollege', 'chef')) bond(k, 6); return [
+      tr`Dein Song läuft in der Kantine. Die Buchhaltung kennt die zweite Strophe, und im Job verzeiht man dir gerade fast alles.`,
+      tr`In der Telefonschleife deiner Firma läuft jetzt dein Song. Manche Kunden legen nicht mehr auf.`,
+    ]; } },
+  { id: 'band_partner', weight: 3, who: (c) => ((activeMusic(c.s)?.stress ?? 0) >= 45 ? partnerOf(c.s) : undefined),
+    run: (_c, p) => { bond(p, -6); return [
+      tr`${p.firstName} kennt den Streit in deiner Band inzwischen auswendig, mit verteilten Rollen. Zu Hause wird es stiller.`,
+      tr`Du hast ${p.firstName} beim Frühstück mit dem Namen deines Schlagzeugers angesprochen. Zweimal.`,
+    ]; } },
+  { id: 'fans_polizei', weight: 3, who: (c) => (activeMusic(c.s)?.fans ?? 0) >= 5000 && wantedLevel(c.s) >= 1,
+    run: (c) => { const m = activeMusic(c.s)!; m.fans = Math.round(m.fans * 1.05); addStat(c.s, 'happiness', -3); return [
+      tr`Zwei Leute in der ersten Reihe klatschen nie und tragen Funkgeräte. Die Fans halten die Fahndung nach dir für Werbung.`,
+      tr`Dein Fahndungsfoto wird als Poster verkauft. Es hat besseres Licht als dein Albumcover.`,
+    ]; } },
   // Privatleben → Arbeit
   { id: 'trennung_job', weight: 5, who: (c) => works(c) && people(c.s).list.find((p) => p.alive && (p.splitAge ?? -9) >= c.age - 1),
     run: (c, p) => { perf(c, -8); return [

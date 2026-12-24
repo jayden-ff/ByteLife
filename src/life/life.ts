@@ -28,6 +28,7 @@ import { extraIncome, runYearHooks } from './hooks';
 import { checkAdultEvents } from './volljaehrig';
 import { yearProjects } from './projects';
 import { royalBirth } from './krone';
+import { migrateMusic } from './musik';
 import { migrateSport } from './sport';
 import { migrateMilitary } from './military';
 import { tr } from '../i18n';
@@ -96,7 +97,7 @@ export function migrateState(state: GameState): GameState {
     next = copy;
   }
   // Alte Profisportler- und Soldaten-Jobs auf die eigenen Karrieren umstellen.
-  if (next.extra.life) next = migrateMilitary(migrateSport(next));
+  if (next.extra.life) next = migrateMusic(migrateMilitary(migrateSport(next)));
   return next;
 }
 

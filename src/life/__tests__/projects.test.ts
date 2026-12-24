@@ -34,6 +34,7 @@ import {
   lifeAgeUp,
   luxurySaleQuote,
   missionOptions,
+  MUSIC,
   netWorth,
   openCasino,
   openMuseum,
@@ -44,6 +45,7 @@ import {
   peekFilm,
   peekLuxury,
   peekMovement,
+  peekMusic,
   peekRacing,
   peekStartups,
   peekZoo,
@@ -63,6 +65,7 @@ import {
   startFilm,
   startKarting,
   startLife,
+  startMusic,
   sellStake,
   startupPitches,
   topUp,
@@ -135,11 +138,22 @@ function spy(seed = 5): GameState {
   return s;
 }
 
+/** Eine Band mit Song, Album, Vertrag und Fans. */
+function musician(solo = false): GameState {
+  const s = startMusic(adult(5, 30, 1_000_000), content, { genre: 'rock', part: 'gesang', name: 'Testkapelle', solo }).state;
+  const m = peekMusic(s)!;
+  m.songs = [1, 2, 3, 5, 6].map((id) => ({ id, title: `Lied ${id}`, theme: 'party', q: 70, age: 30, ...(id < 3 ? { out: 30, pos: 5 } : {}) }));
+  m.albums = [{ id: 4, title: 'Platte', band: m.name, age: 30, critics: 30, sales: 9000, tracks: [70, 70] }];
+  Object.assign(m, { fans: 5_000_000, peak: 5_000_000, best: 5, stress: 60, deal: { label: MUSIC.labels.find((l) => l.kind === 'hai')!.id, share: 0.1, push: 100, albums: 2, open: 1000, since: 30 } });
+  return s;
+}
+
 /** Bringt den Stand so hin, dass die Bedingungen eines Moments erfüllt sind (nur für diesen Test). */
 function satisfy(base: GameState, kind: string, when: Data = {}): GameState {
   let s = structuredClone(base);
   if (kind === 'rennsport') s = racer();
   if (kind === 'agent') s = spy();
+  if (kind === 'musik') s = musician(!!when.solo);
   const zoo = L(s).zoo, cas = L(s).casino, col = L(s).sammlung, mov = L(s).bewegung, film = L(s).film;
   for (const [key, v] of Object.entries(when)) {
     switch (`${kind}:${key}`) {
@@ -167,6 +181,9 @@ function satisfy(base: GameState, kind: string, when: Data = {}): GameState {
       case 'bewegung:minPlace': mov.place = Number(v); break;
       case 'bewegung:minDues': mov.dues = 'zehnt'; break;
       case 'bewegung:rule': mov.rules.push(v); break;
+      case 'musik:maxFans': peekMusic(s)!.fans = Math.min(peekMusic(s)!.fans, Number(v)); break;
+      case 'musik:vertrag': if (!v) peekMusic(s)!.deal = null; break;
+      case 'musik:hai': if (!v) peekMusic(s)!.deal!.label = MUSIC.labels.find((l) => l.kind !== 'hai')!.id; break;
       case 'film:cast': film.current.cast = v; break;
       case 'film:minBudget': film.current.budget = Math.max(film.current.budget, Number(v)); break;
       case 'film:lastFlop': case 'film:lastHit': {
@@ -209,7 +226,7 @@ describe('Lebensprojekte: Momente', () => {
 
   it('alle Arten sind angemeldet und im Reiter sichtbar', () => {
     const ids = kinds.map((k) => k.id).sort();
-    expect(ids).toEqual(['agent', 'beteiligungen', 'bewegung', 'casino', 'film', 'luxus', 'rennsport', 'sammlung', 'vermieter', 'zoo']);
+    expect(ids).toEqual(['agent', 'beteiligungen', 'bewegung', 'casino', 'film', 'luxus', 'musik', 'rennsport', 'sammlung', 'vermieter', 'zoo']);
     const tiles = projectTiles(base);
     expect(tiles.length).toBe(kinds.length);
     expect(tiles.filter((t) => t.status).length).toBeGreaterThanOrEqual(7);
