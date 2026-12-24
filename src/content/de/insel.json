@@ -1,0 +1,207 @@
+{
+ "namen": [
+  {"id":"stellplatz","name":"Stellplatz 15"},
+  {"id":"nirgendwo","name":"Sankt Nirgendwo"},
+  {"id":"kokosnix","name":"Kokosnix"},
+  {"id":"bielefeld","name":"Neu-Bielefeld"},
+  {"id":"sieben","name":"Klein-Hawaii ohne Bar"},
+  {"id":"montag","name":"Montag"},
+  {"id":"verspaetung","name":"Gleis 9"},
+  {"id":"witwe","name":"Tante Gerda"},
+  {"id":"handtuch","name":"Handtuch-Atoll"},
+  {"id":"pause","name":"Große Pause"},
+  {"id":"platz","name":"Platz an der Sonne, leider"},
+  {"id":"ruecksitz","name":"Sind wir bald da"},
+  {"id":"wlan","name":"Kein Netz"}
+ ],
+ "dinge": [
+  {"id":"leuchtpistole","emoji":"🧨","name":"eine Leuchtpistole mit einem Schuss"},
+  {"id":"spiegel","emoji":"🪞","name":"ein Schminkspiegel"},
+  {"id":"plane","emoji":"⛺","name":"eine große Plane"},
+  {"id":"verband","emoji":"🩹","name":"ein Verbandskasten"},
+  {"id":"schnaps","emoji":"🥃","name":"zwölf Flaschen Duty-free-Schnaps"},
+  {"id":"angel","emoji":"🎣","name":"eine Angel"},
+  {"id":"ukulele","emoji":"🎸","name":"eine Ukulele mit drei Saiten"},
+  {"id":"karaoke","emoji":"🎤","name":"eine Karaokemaschine mit halbem Akku"}
+ ],
+ "typen": [
+  {"id":"camper","beruf":"Dauercamper/in","kann":"lager","gut":"gut mit Dächern","reden":["„31 Jahre Stellplatz 14. Und dann überredet mich mein Bruder zu einem Hotel.“","„Der Hering muss im 45-Grad-Winkel rein. Mein Vater ist an 40 Grad gescheitert.“","„Ich war noch nie so glücklich wie hier. Sag das bloß niemandem.“","„Zu Hause wartet eine Markise auf mich. Sonst keiner.“"]},
+  {"id":"influencer","beruf":"Reise-Influencer/in","kann":"signal","gut":"fällt aus jeder Entfernung auf","reden":["„Mein Handy ist seit Tag zwei leer. Ich halte es trotzdem hoch. Es beruhigt mich.“","„90.000 Leute folgen mir. Keiner sucht mich. Die denken, das ist eine Kampagne.“","„Eigentlich habe ich Flugangst. Und Angst vor Sand. Ich hab das nie erwähnt.“","„Seit zwei Wochen hat mich niemand geliked. Ich glaube, ich existiere trotzdem.“"]},
+  {"id":"zahnarzt","beruf":"Zahnarzt/-ärztin","kann":"heilen","gut":"versorgt Wunden","reden":["„Ich sehe jeden Tag in Münder. Hier sehe ich zum ersten Mal, was dranhängt.“","„Ich habe meinen Patienten 20 Jahre lang Zucker verboten. Unter meiner Matte liegen elf Bonbons.“","„Du knirschst nachts. Ich höre das. Ich habe eine Schiene aus Bambus gemacht.“","„Keiner freut sich je, mich zu sehen. Ihr schon. Das ist neu.“"]},
+  {"id":"pilot","beruf":"Pilot/in","kann":"funk","gut":"kennt sich mit Funk aus","reden":["„Es war nicht meine Schuld. Es war eine Möwe. Eine sehr große.“","„Ich träume jede Nacht die Ansage: Wir beginnen jetzt mit dem Sinkflug.“","„39 Jahre unfallfrei. Rente wäre am Freitag gewesen.“","„Danke, dass ihr nicht klatscht, wenn ich den Raum betrete.“"]},
+  {"id":"pfarrer","beruf":"Pfarrer/in","kann":"frieden","gut":"schlichtet Streit","reden":["„Ich bete für ein Schiff. Und bei Regen für ein größeres Schiff.“","„Ganz ehrlich? Ich war auf dem Weg nach Las Vegas. Privat.“","„Du kannst mir alles beichten. Mir ist wirklich sehr langweilig.“","„Ich habe gestern eine Palme getauft. Sie heißt jetzt Renate.“"]},
+  {"id":"hase","beruf":"Heiratswillige/r im Hasenkostüm","kann":"wasser","gut":"findet immer etwas zu trinken","reden":["„Samstag ist meine Hochzeit. Welcher Tag ist heute? Sag es nicht.“","„Das Kostüm geht nicht mehr auf. Der Reißverschluss ist mit dem Meer verwachsen.“","„Ich weiß nicht, ob ich überhaupt heiraten will. Mit den Ohren denkt es sich klarer.“","„Meine Trauzeugen sitzen noch auf Mallorca. Die warten auf die nächste Runde.“"]},
+  {"id":"vertreter","beruf":"Versicherungsvertreter/in","kann":"signal","gut":"winkt jedem Schiff wie einem Neukunden","reden":["„Gegen Kokosnüsse von oben hätte ich was. Achtzig Cent im Monat.“","„Weißt du, wer hier nicht versichert ist? Ich. Ich habe immer gedacht, das merkt keiner.“","„Meine Mutter ist die einzige Kundin, die mich je zurückgerufen hat.“","„Du hast ein ehrliches Gesicht. Schade, das verkauft sich schlecht.“"]},
+  {"id":"koch","beruf":"Schiffskoch/-köchin","kann":"essen","gut":"macht aus allem eine Mahlzeit","reden":["„Krebs an Krebs, auf Krebs. Ich nenne es Dreierlei.“","„Das Geheimnis ist Meerwasser. Der Rest ist Verzweiflung.“","„Ich habe mal für einen König gekocht. Er hat nachgesalzen. Ich bin noch am selben Abend zur See.“","„Wer sagt, es schmeckt nach Fuß, hat noch nie Fuß gegessen. Ich schon.“"]},
+  {"id":"student","beruf":"Student/in im 19. Semester","kann":"essen","gut":"lebt seit Jahren von fast nichts","reden":["„Die Hausarbeit war am Montag fällig. Zum ersten Mal habe ich eine echte Ausrede.“","„Mein Leben hier unterscheidet sich kaum von meiner WG. Hier spült sogar jemand ab.“","„Ich studiere Inselphilosophie. Nein, wirklich. Es gibt nur zwei Professoren und die hassen sich.“","„Meine Eltern glauben, ich bin seit sechs Jahren fertig.“"]},
+  {"id":"notar","beruf":"Notar/in","kann":"frieden","gut":"hält jede Abmachung schriftlich fest","reden":["„Ich habe unsere Kokosnüsse ins Grundbuch eingetragen. In den Sand. Bis zur Flut gilt es.“","„Ich lese dir das jetzt vor. Komplett. Das ist Vorschrift.“","„Neununddreißig Testamente habe ich beurkundet. Mein eigenes liegt als Entwurf in der Schublade.“","„Einmal im Leben wollte ich etwas Unüberlegtes tun. Das war dieser Urlaub.“"]},
+  {"id":"schlosser","beruf":"Schlosser/in auf Bewährung","kann":"floss","gut":"baut alles, was halten muss","reden":["„Ich darf das Land eigentlich nicht verlassen. Technisch gesehen habe ich das hier auch nicht vor.“","„Türen auf, Türen zu. Hier gibt es keine einzige. Ich schlafe wie ein Kind.“","„Meine Bewährungshelferin macht sich sicher Sorgen. Sie ist die Einzige. Nette Frau.“","„Frag nicht, warum ich so gut knoten kann.“"]},
+  {"id":"erbe","beruf":"Erbe/Erbin eines Schraubenimperiums","kann":"nichts","gut":"kann nichts, aber mit Haltung","reden":["„Wer räumt hier eigentlich den Strand auf? Ich frage für mich.“","„Ich habe heute zum ersten Mal einen Teller abgewaschen. Es war eine Muschel. Trotzdem.“","„Ich gebe dir das Haus am See, wenn du mir den Fisch entgrätest. Das kleine. Gut, das mittlere.“","„Zu Hause lachen alle über meine Witze. Hier lacht keiner. Ich glaube, das ist Freundschaft.“"]}
+ ],
+ "taten": [
+  {"id":"abend","gut":["Jeder erzählt seine peinlichste Geschichte. Danach kann keiner mehr auf irgendwen herabsehen.","Ihr singt. Es klingt furchtbar, und ihr singt trotzdem alle Strophen.","Sterne zählen, Kokosnuss kreisen lassen. Für eine Stunde ist das hier Urlaub.","Ihr spielt „Was esst ihr als Erstes?“. Alle sagen Brot. Kurz ist es sehr still."]},
+  {"id":"ruhen","gut":["Du schläfst bis mittags. Niemand hat dich geweckt, nur ein Krebs hat kurz nachgesehen.","Du liegst im Schatten und tust so, als wäre das ein Plan.","Vierzehn Stunden Schlaf. Du träumst von einer Rolltreppe. Es war schön."]},
+  {"id":"versoehnen","gut":["Du bringst Fisch mit und sagst als Erstes „Tut mir leid“. Am Abend brennt nur noch ein Feuer.","Ihr brüllt euch an, bis euch einfällt, dass keiner mehr weiß, worum es ging. Eins, zwei, drei, umarmen."],"schlecht":["Sie haben eine Linie in den Sand gezogen. Du darfst sie nicht übertreten. Es gibt sogar einen Stempel.","„Sag das noch mal“, sagen sie. Du sagst es noch mal. Das war falsch."]},
+  {"id":"bergen","gut":["Vierzig Tütchen Erdnüsse, ein Käsebrett und ein sehr nasser Roman.","Jemand ist mit acht Kilo Salami verreist. Du stellst keine Fragen.","Hinter der dritten Reihe klemmt der Servierwagen. Tomatensaft für alle.","Ein Koffer voller Socken, einer voller Babybrei. Beides wird gebraucht."]},
+  {"id":"technik","gut":["Du hältst ein Kabel an ein Kabel, und etwas piept. Das Piepen ist das Schönste, was du je gehört hast.","Unter einem Sitz liegt genau das Teil, das gefehlt hat. Daneben ein Kaugummi von 1998.","Du lötest mit einem heißen Löffel. Es hält. Du erzählst es drei Tage lang jedem."],"schlecht":["Du hast ein Radio gebaut. Es empfängt nur einen Sender. Schlager.","Es funkt. Leider an deinen Augenbrauen.","Du hast vier Schrauben übrig und weißt nicht, wovon."]},
+  {"id":"funken","gut":["„Bitte wiederholen“, sagt eine Stimme."],"schlecht":["Jemand antwortet. Es ist ein Pizzadienst in Lissabon. Sie liefern nicht.","Nur Rauschen. Dann eine Stimme: „Hier ist besetzt.“ Dann wieder Rauschen.","Ein Funkamateur hört dich. Er will erst über Antennen reden. Der Akku reicht nicht bis zum Thema."]},
+  {"id":"fischen","gut":["Drei Fische und ein Schuh. Die Fische werden gegrillt, der Schuh bekommt einen Namen.","Du stehst knietief im Wasser und fängst einen Fisch mit bloßen Händen. Leider hat es keiner gesehen.","Der Fisch ist so groß, dass ihr kurz überlegt, wer hier wen gefangen hat."],"schlecht":["Sechs Stunden, ein Seestern. Er sah dich an, als wäre das hier unter seiner Würde.","Die Fische schwimmen durch deine Beine. Einer hat gelacht.","Du fängst dich selbst. Am Ohr."]},
+  {"id":"kokos","gut":["Zwölf Kokosnüsse. Die dreizehnte ist neben deinem Kopf eingeschlagen und zählt als Warnung.","Du öffnest eine Kokosnuss in unter vier Minuten. Das ist dein Karrierehöhepunkt.","Kokosnuss zum Frühstück, Kokosnuss zum Abendessen. Der Name fällt inzwischen ungern."]},
+  {"id":"regen","gut":["Es gießt. Ihr stellt alles raus, was hohl ist, auch einen Koffer und den Hut vom Kapitän.","Drei Stunden Regen. Alle stehen mit offenem Mund da wie Karpfen."],"schlecht":["Eine Wolke kommt, sieht sich um und geht wieder.","Es tröpfelt genau so lange, bis alle Eimer stehen."]},
+  {"id":"lager","gut":["Eine schiefe Wand aus Palmwedeln. Der Wind muss jetzt wenigstens anklopfen.","Das Dach hält. Am Rand läuft der Regen in vier Koffer. Fließend Wasser, sozusagen.","Eine Hütte mit Tür. Es gibt nichts abzuschließen, aber alle klopfen jetzt an.","Zwei Stockwerke, eine Veranda und ein Gästezimmer. Ihr habt Hausschuhe geflochten."]},
+  {"id":"fruechte","gut":["Süß, gelb, unbekannt. Drei Stunden später leben alle noch. Neues Lieblingsobst.","Ein ganzer Baum voller Mangos. Ihr esst, bis das Wort „Mango“ keinen Sinn mehr ergibt."],"schlecht":["Der Pilz war lila. Lila war ein Hinweis.","Du sprichst die halbe Nacht mit einem Busch. Er war der Vernünftigere."]},
+  {"id":"wasser","gut":["Acht Flaschen, zwei Eimer und ein Gummistiefel voll. Der Stiefel ist für die Mutigen.","Klares, kaltes Wasser. Du trinkst, bis du gluckerst.","Ihr bildet eine Eimerkette. Zum ersten Mal wirkt ihr wie Leute mit einem Plan."]},
+  {"id":"baden","gut":["Zum ersten Mal seit Tagen riecht hier niemand mehr nach Abenteuer.","Ihr macht Arschbomben und vergebt Noten. Die Jury ist bestechlich.","Das Wasser ist kalt, alle kreischen, und eine Stunde lang sucht niemand den Horizont ab."]},
+  {"id":"signal","gut":["Der Holzstapel ist jetzt höher als du. Du salutierst ihm, wenn keiner guckt.","Trockenes Holz unten, nasse Blätter oben. Das wird mal ein Rauch, den man bis Portugal riecht.","Ihr legt aus Steinen „HILFE“. Das E kommt morgen."]},
+  {"id":"ausschau","gut":["Du starrst auf das Meer. Das Meer starrt zurück. Unentschieden.","Am Horizont: nichts. Aber sehr viel davon.","Du siehst eine Wolke in Form eines Schiffs. Du winkst ihr trotzdem."]},
+  {"id":"floss","gut":["Vier Stämme, zwei Gürtel und das Kabel vom Bordkino. Es schwimmt. Meistens.","Ein Segel aus Hotelbademänteln. Es bläht sich, und kurz sagt keiner was.","Du haust dir auf den Daumen und das Floß wird besser. Es gibt da offenbar einen Zusammenhang."]},
+  {"id":"ablegen","gut":["Los."],"schlecht":["Nach zwei Tagen auf See seht ihr Land. Es ist dieselbe Insel, nur von hinten.","Eine Welle nimmt das Segel, die nächste das Floß. Ihr schwimmt zurück und redet lange nicht darüber.","Es zerfällt in genau die Teile, aus denen ihr es gebaut habt."]},
+  {"id":"allein","gut":["Los."],"schlecht":["Die Strömung bringt dich bis zum Frühstück zurück. Alle sitzen da. Niemand reicht dir etwas.","Du kenterst hundert Meter vor dem Strand. Sie haben zugesehen. Einer hat geklatscht."]},
+  {"id":"reden","gut":["„Wir haben uns jahrelang nicht richtig unterhalten. Ausgerechnet hier.“","„Wenn wir hier rauskommen, lade ich dich zum Essen ein. Irgendwas ohne Kokos.“","„Weißt du noch, wie du mir mal gesagt hast, ich soll mehr rausgehen?“","„Ich bin froh, dass du es bist und nicht jemand mit einer Trillerpfeife.“"]},
+  {"id":"find_quelle","gut":["Hinter den Felsen gluckert es. Süßwasser! Ihr trinkt wie Pferde.","Du folgst einer Ziege. Die Ziege kennt die Quelle. Danke, Ziege."]},
+  {"id":"find_gipfel","gut":["Oben auf dem Berg siehst du alles: Meer, Meer, Meer und eure Unterwäsche auf der Leine.","Ein kahler Gipfel mit Blick in jede Richtung. Hier oben sieht man ein Feuer kilometerweit."]},
+  {"id":"find_bucht","gut":["Eine stille Bucht, vom Wind geschützt. Und so viel Treibholz, als hätte jemand für dich bestellt.","Du rutschst einen Hang hinunter und landest in einer Bucht. Hier könnte man etwas bauen, das schwimmt."]},
+  {"id":"find_geheim","gut":["Etwas stimmt hier nicht."]}
+ ],
+ "sicht": [
+  {
+   "id": "frachter",
+   "emoji": "🚢",
+   "title": "Ein Schiff!",
+   "text": "Am Horizont zieht ein Frachter vorbei, klein wie ein Fingernagel. Alle schreien gleichzeitig.",
+   "options": [
+    {"label":"Das Signalfeuer anzünden","p":0.08,"s":0.72,"ok":"Der Rauch steigt senkrecht in den Himmel. Das Schiff wird nicht kleiner. Es wird größer.","nein":"Es raucht ein bisschen. Vom Schiff aus sieht das aus wie eine Insel, die grillt.","fx":{"signal":-35,"happiness":-6,"frieden":-4}},
+    {"label":"Hinschwimmen","p":0.14,"ok":"Nach drei Stunden klopfst du an die Bordwand. Von innen klopft jemand zurück.","nein":"Nach zwanzig Minuten bist du bei der Boje. Die Boje ist auch nur eine Qualle.","fx":{"health":-9,"fitness":2,"happiness":-4}},
+    {"label":"Die Leuchtpistole abfeuern","p":0.78,"braucht":"leuchtpistole","ok":"Ein roter Stern über dem Meer. Drei lange Sekunden. Dann antwortet das Schiffshorn.","nein":"Der Schuss geht in die einzige Wolke des Tages. Sie leuchtet sehr hübsch von innen."},
+    {"label":"Mit dem Schminkspiegel blinken","p":0.55,"braucht":"spiegel","ok":"Kurz, lang, kurz. Du kannst kein Morsen. Der Funker später: „Da stand GURKE. Wir waren neugierig.“","nein":"Du blendest eine Möwe. Sie nimmt es persönlich."},
+    {"label":"Alle nackt an den Strand, winken","p":0.3,"s":0.1,"ok":"Der Steuermann nimmt das Fernglas runter, wieder hoch und dreht dann bei.","nein":"Das Schiff hupt anerkennend und fährt weiter.","fx":{"frieden":8,"happiness":2}},
+    {"label":"Zusammen so laut singen wie möglich","p":0.14,"ok":"An Bord ist gerade Windstille und Mittagspause. Jemand hört „Atemlos“ und denkt: Notfall.","nein":"Ihr trefft zum ersten Mal alle denselben Ton. Das Schiff verpasst es.","fx":{"frieden":9,"happiness":1}},
+    {"label":"Die Karaokemaschine auf volle Lautstärke","p":0.5,"braucht":"karaoke","ok":"Die Titelmusik einer Seifenoper rollt übers Meer. Der Kapitän ist Fan der ersten Stunde.","nein":"Der Akku gibt beim Refrain auf. Ihr singt ihn zu Ende, aus Respekt.","fx":{"frieden":6}},
+    {"label":"Nichts sagen. Es ist eigentlich ganz schön hier","p":0,"bleib":true,"ok":"","nein":"Du sagst „War wohl eine Wolke“ und legst dich wieder hin. Einer hat dich dabei beobachtet.","fx":{"happiness":7,"frieden":-9}}
+   ]
+  },
+  {
+   "id": "flieger",
+   "emoji": "🛩️",
+   "title": "Ein Brummen am Himmel",
+   "text": "Ein kleines Flugzeug, tief genug, um das Muster auf dem Rumpf zu erkennen. Ihr habt vielleicht zwei Minuten.",
+   "options": [
+    {"label":"Das Signalfeuer anzünden","p":0.1,"s":0.66,"ok":"Der Flieger wackelt mit den Flügeln. Das heißt „Gesehen“ oder „Mir ist schlecht“. Es heißt „Gesehen“.","nein":"Das Holz ist feucht. Es zischt. Der Flieger ist weg, das Zischen bleibt.","fx":{"signal":-30,"happiness":-6,"frieden":-4}},
+    {"label":"Euch als riesiges SOS in den Sand legen","p":0.36,"ok":"Der Pilot liest „SOJ“. Er denkt lange nach. Dann kommt er zurück.","nein":"Von oben steht da „OSO“. Das ist Spanisch für Bär. Niemand rettet einen Bären.","fx":{"frieden":4,"happiness":-2}},
+    {"label":"Die Leuchtpistole abfeuern","p":0.8,"braucht":"leuchtpistole","ok":"Die Kugel zischt rot am Cockpit vorbei. Der Pilot funkt zuerst Schimpfwörter, dann eure Position.","nein":"Ladehemmung. Eine Minute später geht sie doch los. In den Sand."},
+    {"label":"Die rote Plane am Strand schwenken","p":0.52,"braucht":"plane","ok":"Sechs Leute, eine Plane, ein sehr ordentlicher Takt. Der Flieger dreht eine Runde und wirft Kekse ab.","nein":"Eine Böe nimmt die Plane mit. Sie fliegt dem Flugzeug hinterher und hat die besseren Chancen."},
+    {"label":"Auf die höchste Palme klettern","p":0.24,"ok":"Du hängst oben und schreist. Der Pilot sieht zuerst die Palme schwanken, dann dich.","nein":"Oben merkst du: Du hast Höhenangst. Und eine Palme.","fx":{"health":-6,"fitness":2}},
+    {"label":"Eine Kokosnuss werfen","p":0.07,"ok":"Sie trifft. Der Flieger muss notwassern. Er hat ein Funkgerät. Ihr entschuldigt euch sehr.","nein":"Sie kommt zurück. Physik ist hier genauso wie zu Hause.","fx":{"health":-4,"happiness":3}},
+    {"label":"Rennen, springen, schreien, alles gleichzeitig","p":0.2,"s":0.15,"ok":"Ihr seht aus wie ein sehr schlechtes Musical. Der Pilot liebt Musicals.","nein":"Der Flieger verschwindet. Ihr springt noch eine Weile weiter, weil keiner als Erster aufhören will.","fx":{"happiness":-3,"fitness":1}},
+    {"label":"Dich verstecken","p":0,"bleib":true,"ok":"","nein":"Du sitzt hinter einem Busch und weißt selbst nicht, warum. Der Busch verurteilt dich nicht.","fx":{"happiness":4,"frieden":-8}}
+   ]
+  },
+  {
+   "id": "yacht",
+   "emoji": "🛥️",
+   "title": "Weißes Boot, laute Musik",
+   "text": "Eine Yacht ankert vor dem Riff. An Deck tanzen Leute mit Sonnenbrillen. Sie halten euch für Einheimische.",
+   "options": [
+    {"label":"Auf dem Gipfel Feuer machen","p":0.1,"s":0.62,"ok":"„Oh, eine Lichtshow!“, ruft jemand. Sie kommen näher, um zu filmen. Das reicht.","nein":"Sie prosten euch zu.","fx":{"signal":-30,"happiness":-6,"frieden":-3}},
+    {"label":"Kokosnüsse verkaufen und mitfahren","p":0.42,"ok":"Sie zahlen mit Karte. Ihr sagt, das Lesegerät sei an Land. So kommt ihr an Bord.","nein":"Sie kaufen elf Kokosnüsse, geben fünf Sterne und fahren weiter.","fx":{"happiness":-3,"essen":8}},
+    {"label":"Als Partygast an Bord klettern","p":0.45,"ok":"„Wer bist du?“ – „Kevin.“ – „KEVIN!“ Beim Frühstück erklärst du es in Ruhe.","nein":"Dein Outfit aus Palmblättern ist letzte Saison. Der Türsteher schubst dich zurück ins Meer.","fx":{"happiness":-3,"essen":12}},
+    {"label":"Zwölf Flaschen Schnaps anbieten","p":0.8,"braucht":"schnaps","ok":"Der Kapitän sieht die Flaschen, dann euch, dann wieder die Flaschen. „Willkommen an Bord.“","nein":"Sie nehmen die Flaschen und vergessen euch. In dieser Reihenfolge."},
+    {"label":"Laut sagen: Hier ist kein Empfang","p":0.34,"ok":"Panik an Deck. Sie wollen sofort zurück in die Zivilisation und nehmen euch mit.","nein":"„Digital Detox!“, jubeln sie und bleiben drei Tage. Dann sind sie nachts weg.","fx":{"happiness":-4,"essen":6}},
+    {"label":"Die Yacht kapern","p":0.3,"ok":"Ihr klettert mit Bambusspeeren an Bord. Alle klatschen und halten es für das Unterhaltungsprogramm. Bis zum Hafen.","nein":"Sie haben eine Wasserkanone. Für Kinder. Sie reicht.","fx":{"health":-5,"frieden":5}},
+    {"label":"Dein trauriges Lied auf der Ukulele spielen","p":0.5,"braucht":"ukulele","ok":"Drei Saiten, vier Tränen. Eine Frau an der Reling ruft: „Holt die Leute da runter!“","nein":"Sie machen ihre Musik lauter."},
+    {"label":"Ihnen den falschen Weg zeigen","p":0,"bleib":true,"ok":"","nein":"Du schickst sie nach Westen, zum Riff. Du willst deine Ruhe. Die Gruppe hat das gehört.","fx":{"happiness":6,"frieden":-11}}
+   ]
+  },
+  {
+   "id": "tretboot",
+   "emoji": "🦢",
+   "title": "Ein Schwan auf See",
+   "text": "Ein Tretboot in Schwanenform treibt vorbei. Darin sitzt ein Mann mit Schwimmflügeln und fragt, ob das hier der Baggersee ist.",
+   "options": [
+    {"label":"Ja sagen und einsteigen","p":0.4,"ok":"Zu zweit tretet ihr vier Tage. Er erzählt von seiner Scheidung. An der Küste holt ihr Hilfe für alle.","nein":"Ihr tretet im Kreis. Er hat ein kurzes Bein.","fx":{"fitness":3,"happiness":-1}},
+    {"label":"Sein Handy leihen","p":0.52,"ok":"Zwei Prozent Akku, ein Balken. Du rufst die einzige Nummer an, die du auswendig kannst. Deine Mutter glaubt dir sofort.","nein":"Er hat die Taschenlampe angelassen. Seit Dienstag.","fx":{"happiness":-4}},
+    {"label":"Das Signalfeuer anzünden, er hat sicher Verfolger","p":0.16,"s":0.6,"ok":"Der Bootsverleih sucht seinen Schwan seit neun Tagen. Mit Hubschrauber. Kaution ist Kaution.","nein":"Niemand sucht ihn. Er sagt, das überrascht ihn nicht.","fx":{"signal":-30,"happiness":-4}},
+    {"label":"Den Schwan an euer Floß binden","p":0.3,"ok":"Ein Schwan zieht euch über das offene Meer. Ein Containerschiff filmt es. Dann hilft es.","nein":"Der Schwan hat ein Leck. Er sinkt mit erhobenem Kopf.","fx":{"floss":14,"happiness":-2}},
+    {"label":"Ihn bei euch aufnehmen","p":0.12,"ok":"Er heißt Uwe und hat einen Peilsender am Knöchel. „Lange Geschichte“, sagt er. Am Abend ist die Küstenwache da.","nein":"Er bleibt zum Abendessen, erzählt einen Witz ohne Ende und treibt am Morgen weiter.","fx":{"frieden":10,"essen":-6,"happiness":4}},
+    {"label":"Ihm einen Brief mitgeben","p":0.34,"ok":"Elf Tage später landet er in Marokko und wirft ihn ein. Unfrankiert. Er kommt trotzdem an.","nein":"Er bedankt sich und faltet daraus eine Mütze.","fx":{"happiness":-2}},
+    {"label":"Mit dem Spiegel Zeichen geben, für alle Fälle","p":0.55,"braucht":"spiegel","ok":"Hinter dem Schwan fährt ein Ausflugsdampfer. 200 Rentner winken zurück.","nein":"Der Schwan erschrickt. Der Mann auch. Sie verschwinden im Dunst."},
+    {"label":"So tun, als wärst du ein Felsen","p":0,"bleib":true,"ok":"","nein":"„Entschuldigung, Fels“, sagt er und tritt weiter. Du denkst noch lange darüber nach.","fx":{"happiness":5,"frieden":-5}}
+   ]
+  }
+ ],
+ "geheimnisse": [
+  {
+   "id": "hotel",
+   "emoji": "🏨",
+   "ort": "Hotel",
+   "tat": {"label":"Ans Buffet schleichen","hint":"viel Essen, aber die anderen riechen es","fx":{"essen":44,"wasser":26,"frieden":-7,"happiness":5},"texte":["Du trägst ein Handtuch wie ein Gast und nimmst Rührei für sechs. „Guten Appetit, Frau Doktor“, sagt der Kellner.","Croissants! Du stopfst dir elf in die Hose und gehst sehr aufrecht.","Am Omelettstand kennt man dich schon. Man fragt nach deiner Zimmernummer. Du sagst „Palme“."]},
+   "weg": {"label":"An der Rezeption melden","hint":"ein Weg nach Hause","p":0.86,"nein":["„Ohne Zimmerkarte kann ich leider nichts für Sie tun.“ Du stehst da in Palmblättern. Sie bleibt hart."]}
+  },
+  {
+   "id": "bunker",
+   "emoji": "🚪",
+   "ort": "Bunker",
+   "tat": {"label":"Konserven holen","hint":"viel Essen, Haltbarkeit fraglich","fx":{"essen":42,"happiness":-1},"texte":["Bohnen von 1987. Sie schmecken nach Bohnen von 1987.","Auf der Dose steht nur „Fleisch“. Ihr einigt euch darauf, nicht weiterzulesen.","Hundert Dosen Pfirsiche. Der Pfirsichabend wird ein Feiertag."]},
+   "weg": {"label":"Den alten Sender anwerfen","hint":"ein Weg nach Hause","p":0.5,"stat":"smarts","nein":["Der Sender läuft an und spielt eine Hymne. Von einem Land, das es nicht mehr gibt.","Ein Knall, dann riecht es nach Haar. Nach deinem."],"fx":{"health":-5}}
+  },
+  {
+   "id": "einsiedler",
+   "emoji": "🛖",
+   "ort": "Einsiedler",
+   "tat": {"label":"Vom Einsiedler lernen","hint":"Wasser, Essen und ein besseres Lager","fx":{"wasser":20,"essen":16,"lager":1,"happiness":4},"texte":["Er zeigt dir, wie man Trinkwasser aus einer Liane holt. Dafür musst du ihm erzählen, wer Weltmeister ist.","Er lebt seit 31 Jahren hier. „Das erste Jahrzehnt zieht sich“, sagt er.","Er baut dir in zehn Minuten, wofür ihr eine Woche gebraucht habt. Dann entschuldigt er sich dafür."]},
+   "weg": {"label":"Um sein Boot bitten","hint":"ein Weg nach Hause, wenn er dich mag","p":0.55,"stat":"looks","nein":["„Das Boot heißt Helga“, sagt er. „Und Helga entscheidet selbst.“ Helga schweigt.","Er nickt, geht in die Hütte und kommt vier Tage nicht heraus."]}
+  },
+  {
+   "id": "schmuggler",
+   "emoji": "📦",
+   "ort": "Versteck",
+   "tat": {"label":"Die Kisten durchsuchen","hint":"Essen, Schnaps und Ärger","fx":{"essen":24,"wasser":8,"ding":"schnaps","happiness":3},"texte":["Kaviar, Zigarren und 300 gefälschte Uhren. Alle gehen falsch, aber jede anders.","Eine Kiste miaut. Du machst sie nicht auf. Eine Stunde später machst du sie auf. Es ist ein Wecker."]},
+   "weg": {"label":"Auf die Schmuggler warten","hint":"ein Weg nach Hause, mit offener Rechnung","p":0.62,"nein":["Sie kommen, sehen dich, zählen ihre Kisten und fahren wieder. Eine fehlt. Sie wissen, welche.","Taschenlampen im Gebüsch. Du rennst. Sie rennen. Du bist schneller, weil du barfuß bist."],"fx":{"health":-8,"happiness":-4}}
+  },
+  {
+   "id": "kulisse",
+   "emoji": "🎥",
+   "ort": "Kulisse",
+   "tat": {"label":"Die Crew-Küche plündern","hint":"Essen, Kaffee und eine Kamera, die blinkt","fx":{"essen":30,"wasser":20,"happiness":6,"frieden":4},"texte":["Belegte Brötchen, beschriftet mit „Bitte keine Kandidaten“. Du bist also Kandidat.","Du winkst in eine Palme. Die Palme surrt und zoomt.","Im Müll liegt ein Drehbuch. Auf Seite 12 stirbst du. Auf Seite 13 steht: „Mal sehen.“"]},
+   "weg": {"label":"Den Regieraum stürmen","hint":"ein Weg nach Hause, live","p":0.7,"nein":["Du brüllst in die falsche Palme. Die Einschaltquote steigt.","Eine Stimme aus dem Lautsprecher: „Das machen wir noch mal, aber mit mehr Verzweiflung.“"]}
+  },
+  {
+   "id": "milliardaer",
+   "emoji": "🏰",
+   "ort": "Villa",
+   "tat": {"label":"Auf einen Espresso vorbeischauen","hint":"Essen, Wasser, sehr gute Laune","fx":{"essen":28,"wasser":28,"happiness":6,"alle":2},"texte":["Er versteckt sich hier vor seinen Aktionären. Sein Roboter serviert dir Trüffelpommes.","„Ihr seid die ersten Menschen, die mich nicht um Geld bitten“, sagt er. Du bittest um Käse.","Er hat ein Kino, einen Pool und niemanden, der mit ihm Uno spielt. Du verlierst absichtlich."]},
+   "weg": {"label":"Einen Platz im Hubschrauber aushandeln","hint":"ein Weg nach Hause, gegen Schweigen","p":0.58,"stat":"smarts","nein":["„Wenn ich euch heimbringe, wissen alle, wo ich bin.“ Er schenkt dir zum Trost eine Yacht. In einer Flasche.","Sein Anwalt hängt per Video dazwischen. Er braucht „vier bis sechs Werktage“."]}
+  },
+  {
+   "id": "nachbarn",
+   "emoji": "📋",
+   "ort": "Nachbarlager",
+   "tat": {"label":"Einen Antrag auf Fisch stellen","hint":"Essen und Wasser, Bearbeitungsgebühr: Würde","fx":{"essen":28,"wasser":18,"happiness":-1},"texte":["Formular 7b, dreifach, auf Baumrinde. Zwei Makrelen, gegen Quittung.","Drüben gibt es ein Fundbüro. Dein Koffer steht dort. Mit Lagergebühr.","Die Mittagsruhe geht von 13 bis 15 Uhr. Du hast um 14:58 Uhr geniest. Es gab eine Verwarnung."]},
+   "weg": {"label":"In den Verein eintreten","hint":"ein Weg nach Hause, mit Satzung","p":0.64,"nein":["Dein Aufnahmeantrag wird vertagt. Es fehlt eine Unterschrift von dir über deine Unterschrift.","Du hast auf der Versammlung gelacht. Das Protokoll vermerkt es."],"fx":{"happiness":-4}}
+  },
+  {
+   "id": "schatz",
+   "emoji": "🏴‍☠️",
+   "ort": "Höhle",
+   "tat": {"label":"Nach Gold graben","hint":"macht nicht satt, aber reich","fx":{"gold":1,"frieden":-6,"fitness":1},"texte":["Eine Handvoll Dublonen. Ein Skelett sieht zu und lächelt, wie Skelette das so machen.","Du findest eine Truhe. In der Truhe: eine kleinere Truhe. In der: Gold. In dir: Freude.","Plötzlich graben alle mit. Plötzlich zählt auch jeder heimlich nach."]},
+   "weg": {"label":"Das Piratenboot flottmachen","hint":"ein Weg nach Hause","p":0.52,"stat":"fitness","nein":["Es schwimmt vier Sekunden. Die vier Sekunden waren sehr vielversprechend.","Ihr stopft das Leck mit einem Hasenohr. Das Hasenohr hält. Der Rest nicht."],"fx":{"health":-4,"happiness":-2}}
+  }
+ ],
+ "enden": [
+  {"id":"schiff","emoji":"🚢","title":"Gesehen worden","text":"Ein Beiboot kommt näher. Der Matrose fragt, ob ihr etwas zu verzollen habt."},
+  {"id":"funk","emoji":"📻","title":"Mayday mit heißem Löffel","text":"„Bitte wiederholen Sie Ihre Position“, sagt eine Stimme. „Unter einer Palme“, sagst du. Am nächsten Morgen kreist ein Hubschrauber."},
+  {"id":"floss","emoji":"⛵","title":"Selbst gebaut, selbst gerettet","text":"Am sechsten Tag stoßt ihr gegen eine Kaimauer. Ein Mann mit Angel sagt: „Hier ist Anlegen verboten.“ Ihr weint alle gleichzeitig."},
+  {"id":"allein","emoji":"🫣","title":"Ohne Abschied","text":"Das Feuer der anderen wird kleiner, dann ist es weg. Drei Tage später zieht dich ein Fischer an Bord. „Nur Sie?“, fragt er."},
+  {"id":"spaet","emoji":"🚢","title":"Der Frachter mit den Gartenmöbeln","text":"Ein Frachter fährt so dicht vorbei, dass er fast euren Strand rammt. An Bord: 4.000 Gartenstühle und ein sehr erschrockener Kapitän."},
+  {"id":"hotel","emoji":"🏨","title":"Spätes Einchecken","text":"Die Rezeptionistin mustert euch. „Haben Sie reserviert?“ Hinter ihr steht ein Shuttle zum Flughafen, stündlich, kostenlos."},
+  {"id":"bunker","emoji":"📡","title":"Grüße aus dem Bunker","text":"Der alte Sender läuft warm. Irgendwo nimmt ein Mann den Hörer ab, der seit 34 Jahren auf diesen Anruf wartet. „Na endlich“, sagt er."},
+  {"id":"einsiedler","emoji":"🧔","title":"Das Boot des Einsiedlers","text":"Er schiebt das Boot ins Wasser und drückt dir einen Brief in die Hand. „An meine Schwester. Sag ihr, ich komme später.“"},
+  {"id":"schmuggler","emoji":"🚤","title":"Mitgefahren","text":"Ihr sitzt auf Kisten, über die niemand spricht. Der Kapitän heißt „Frag nicht“. Die Überfahrt ist erstaunlich gemütlich."},
+  {"id":"kulisse","emoji":"📺","title":"Staffelfinale","text":"Du trittst die Tür zum Regieraum ein. Elf Leute essen Kuchen und schauen dir auf elf Monitoren beim Türeintreten zu. „Und Schnitt“, sagt jemand."},
+  {"id":"milliardaer","emoji":"🚁","title":"Mitfluggelegenheit","text":"Der Hubschrauber hat Ledersitze und eine Verschwiegenheitserklärung in sieben Sprachen. Du unterschreibst mit Kokosnussfett."},
+  {"id":"nachbarn","emoji":"📋","title":"Antrag bewilligt","text":"Der Verein von drüben hat ein Schiff gebaut. Mit Schwimmwesten, Sitzplan und Kassenwart. Es legt um 9:00 Uhr ab. Um 9:00 Uhr legt es ab."},
+  {"id":"schatz","emoji":"🪙","title":"Schwer beladen","text":"Das alte Beiboot der Piraten schwimmt noch. Es liegt tief im Wasser. Das liegt an euren Hosentaschen."},
+  {"id":"geblieben","emoji":"🌴","title":"Lieber dageblieben","text":"Das Schiff fährt ohne dich. Du winkst, bis es weg ist, und gehst frühstücken. Erst nach einem Jahr willst du wissen, was es Neues gibt."},
+  {"id":"tot","emoji":"🪦","title":"Für immer dageblieben","text":"Unter der größten Palme steht ein Kreuz aus Treibholz."}
+ ]
+}

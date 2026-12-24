@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "achievements": [
+  {"id":"insel_eins","category":"welt","emoji":"🏝️","rarity":"silber","title":"Sand in allem","description":"Auf einer Insel stranden und lebend zurückkommen.","when":{"inselTage":1}},
+  {"id":"insel_alle","category":"welt","emoji":"🤝","rarity":"gold","title":"Niemand bleibt zurück","description":"Mit der ganzen Gruppe von fünf Leuten heimkommen, ohne jemanden zu verlieren.","when":{"inselAlle":5}},
+  {"id":"insel_chef","category":"welt","emoji":"👑","rarity":"gold","title":"Herrscher über Sand und Krabben","description":"Die Gruppe auf der Insel anführen und zurückkommen.","when":{"inselChef":1}},
+  {"id":"insel_lang","category":"welt","emoji":"📅","rarity":"gold","title":"Zweihundert Tage Barfuß","description":"200 Tage am Stück auf der Insel überleben.","when":{"inselTage":200}},
+  {"id":"insel_floss","category":"welt","emoji":"⛵","rarity":"gold","title":"Seetüchtig, ungefähr","description":"Mit dem selbst gebauten Floß nach Hause kommen.","when":{"insel_floss":1}},
+  {"id":"insel_funk","category":"welt","emoji":"📻","rarity":"gold","title":"Mayday aus drei Teilen","description":"Ein Funkgerät aus dem Wrack bauen und damit Hilfe rufen.","when":{"insel_funk":1}},
+  {"id":"insel_allein","category":"welt","emoji":"🫣","rarity":"platin","title":"Ich hole nur schnell Hilfe","description":"Nachts allein ablegen und die anderen zurücklassen.","secret":true,"when":{"insel_allein":1}},
+  {"id":"insel_bleibt","category":"welt","emoji":"🌴","rarity":"platin","title":"Das Schiff fährt ohne mich","description":"Gerettet werden und trotzdem ein ganzes Jahr dableiben.","secret":true,"when":{"insel_geblieben":1}},
+  {"id":"insel_hotel","category":"welt","emoji":"🏨","rarity":"platin","title":"Zwölf Gehminuten","description":"Herausfinden, dass die einsame Insel ein Hotel hat, und auschecken.","secret":true,"when":{"insel_hotel":1}}
+ ]
+}

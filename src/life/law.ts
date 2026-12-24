@@ -197,6 +197,7 @@ function opponentName(state: GameState, rng: Rng, k: LawKind): string {
   if (k.against === 'unbekannt') return '';
   const city = getCity(worldState(state).cityId).name;
   if (k.against === 'klinik') return tr`Klinikum ${city}`;
+  if (k.against === 'fluglinie') return tr`Air Sonnenschein`;
   if (k.against === 'finanzamt') return tr`Finanzamt ${city}`;
   if (k.against === 'stadt') return tr`Stadt ${city}`;
   const last = rng.pick(localNames(state)?.last ?? ['Keller', 'Brandt', 'Novak']);
@@ -509,7 +510,7 @@ function sue(state: GameState, content: LifeContent, rng: Rng, c: LawCase) {
     successFee: rule.successFee > 0 ? 1 : 0,
     lawyer: advisorTier(state, 'anwalt'),
     bonus: lawyerBonus(state),
-    amt: ['klinik', 'finanzamt', 'stadt'].includes(k.against) ? 1 : 0,
+    amt: ['klinik', 'finanzamt', 'stadt', 'fluglinie'].includes(k.against) ? 1 : 0,
     [k.area]: 1,
   });
   return { success: true, text: tr`⚖️ Klage eingereicht: ${caseTitle(c)}. Gegenseite: ${c.opponent}, Streitwert: ${formatMoney(c.claim, state)}.` };

@@ -21,6 +21,8 @@ import { lifeConditionHandlers, lifeEffectHandlers } from './rules';
 import type { EducationLevel, LifeContent } from './types';
 import { addStat, clone, life, log, withRng } from './util';
 import { autoScene } from './scenes';
+import { inselAbschluss } from './insel';
+import { autoInsel } from './insel-heim';
 import { yearDynasty } from './dynasty';
 import { yearHome } from './relocation';
 import { housing } from './housing';
@@ -268,6 +270,13 @@ export function lifeAgeUp(state: GameState, catalog: EventCatalog, content: Life
   // Eine offene Szene läuft ohne Spieler zu Ende (die UI lässt das nicht zu, Tests und Simulation schon).
   for (let i = 0; i < 3 && life(state).scene; i++) state = autoScene(state, content, 'first');
 
+  // Ein offener Aufenthalt auf der Insel ebenso.
+  for (let i = 0; i < 25 && life(state).insel; i++) {
+    state = clone(autoInsel(state, catalog));
+    if (!state.character.alive) finishYear(state);
+    if (!state.character.alive) return { state, event: null, outcome: null };
+  }
+
   const next = clone(state);
   chaosNewYear(next, catalog, content);
   withRng(next, (rng) => yearStart(next, content, rng, next.character.age + 1));
@@ -307,6 +316,7 @@ function warnDebt(state: GameState) {
 /** Nach jedem Schritt aufrufen, der die Figur sterben lassen kann. Verändert state direkt. */
 export function finishYear(state: GameState) {
   chaosGuard(state);
+  inselAbschluss(state);
   const l = life(state);
   l.peakMoney = Math.max(l.peakMoney, netWorth(state));
   closeLedger(state);

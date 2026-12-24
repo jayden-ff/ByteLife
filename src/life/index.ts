@@ -16,6 +16,8 @@ export * from './law';
 export * from './zeit';
 export * from './weltlage';
 export * from './reisen';
+export * from './insel';
+export * from './insel-heim';
 export * from './ziele';
 export * from './haustiere';
 export * from './familie';

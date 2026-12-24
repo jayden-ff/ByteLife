@@ -8,6 +8,7 @@ import { allFirms } from './business-capital';
 import { fieldName } from './education';
 import { peekFame } from './fame-state';
 import { INFO_LINES } from './finance';
+import { inselNameOf } from './insel';
 import { genderTitle } from './gender';
 import { statSeries, worthSeries } from './history';
 import { extraWealth } from './hooks';
@@ -237,6 +238,7 @@ function landmarks(state: GameState): (Moment & { weight: number })[] {
     if (f.outcome === 'verkauft') add(f.toAge, '🤝', tr`Verkauft: ${f.name}`, 5);
     if (f.outcome === 'pleite') add(f.toAge, '💸', tr`Pleite: ${f.name}`, 5);
   }
+  for (const x of life(state).inseln ?? []) add(x.age, '🏝️', x.ende === 'tot' ? tr`Gestrandet und nicht zurückgekommen` : tr`${x.tage} Tage gestrandet auf ${inselNameOf(x.name)}`, 7);
   for (const p of life(state).people?.list ?? []) {
     if (p.temp) continue;
     if (p.role === 'kind') add(p.sinceAge, '👶', p.origin === 'adoption' || p.sinceAge + p.ageOffset > 0 ? tr`${p.firstName} wird Teil der Familie` : tr`${p.firstName} kommt zur Welt`, 6);

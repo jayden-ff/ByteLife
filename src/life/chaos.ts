@@ -481,7 +481,7 @@ function payLuck(state: GameState, c: ChaosData, score: number): string | null {
 /** doppelt: Nach der ersten Frage des Jahres kommt gleich eine zweite. */
 function secondEvent(state: GameState, catalog: EventCatalog, c: ChaosData) {
   const { character: ch } = state;
-  if (state.pendingEvent || life(state).scene || life(state).decision || c.zweites === ch.age) return;
+  if (state.pendingEvent || life(state).scene || life(state).insel || life(state).decision || c.zweites === ch.age) return;
   c.zweites = ch.age;
   withRng(state, (rng) => {
     for (let i = 0; i < 6; i++) {
@@ -492,7 +492,7 @@ function secondEvent(state: GameState, catalog: EventCatalog, c: ChaosData) {
   });
 }
 /** Steht gerade das zweite Ereignis des Jahres an? */
-export const isSecondEvent = (state: GameState) => is(state, 'doppelt') && chaosOf(state)!.zweites === state.character.age;
+export const isSecondEvent = (state: GameState) => is(state, 'doppelt') && !life(state).insel && chaosOf(state)!.zweites === state.character.age;
 
 /** Antwort in einer Szene mit Sonderregel. */
 export function chaosAnswer(state: GameState, content: LifeContent, index: number): GameState {

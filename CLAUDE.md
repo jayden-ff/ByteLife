@@ -51,7 +51,7 @@ TEXT
 | --- | --- |
 | Ereignisse, Ketten, Szenen, Bedingungen, Effekte, Platzhalter, Chaos-Modus | `docs/ereignisse.md` |
 | Geld, Börse, Firma, Wohnen, Autos, Berater | `docs/geld.md` |
-| Menschen, Erbe, Dynastie, Königshaus, Sorgerecht, Haustiere, Reisen, Lebensziele | `docs/familie.md` |
+| Menschen, Erbe, Dynastie, Königshaus, Sorgerecht, Haustiere, Reisen, Insel, Lebensziele | `docs/familie.md` |
 | Jobs, Hobbys, Sport, Militär, Politik, Ruhm, Schönheits-OPs, Musik | `docs/karriere.md` |
 | Akte (Klagen, Anzeigen), Kriminalität, Haft | `docs/recht.md` |
 | Projekte (Zoo, Casino, Film, eigener Staat …) | `docs/projekte.md` |
