@@ -769,6 +769,304 @@
     {"label":"Auf den falschen Zettel schreiben und von vorn anfangen","outcomes":[{"text":"Dreimal. Beim vierten Mal stempelt er aus Mitleid.","effects":{"stats":{"happiness":4}}}]},
     {"label":"Nichts sagen und lächeln","outcomes":[{"chance":2,"text":"Er lächelt zurück. Stempel. Mehr war es nicht.","effects":{"stats":{"happiness":9},"vars":{"herz":1}}},{"text":"„Zu gleichmäßig“, murmelt er und holt einen Kollegen.","effects":{"stats":{"happiness":2,"looks":1}}}]}
    ]
+  },
+  {
+   "id": "lage_bienen",
+   "title": "Es summt nicht mehr",
+   "text": "Es ist Mai, alles blüht, und es ist still. Zu still. Auf der ganzen Welt ist keine einzige Biene mehr zu finden. Im Laden liegt ein Apfel in einer Vitrine.",
+   "emoji": "🐝",
+   "conditions": {"weltlage":{"id":"bienen","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Mit dem Pinsel in den Kirschbaum steigen","outcomes":[{"text":"Achttausend Blüten, einzeln. Du hast nie wieder etwas gegen eine Biene gesagt.","effects":{"stats":{"happiness":9,"fitness":2},"vars":{"herz":1}}}]},
+    {"label":"Dich als Biene verkleiden","outcomes":[{"chance":2,"text":"Die Kinder in der Straße machen mit. Vierzig kleine Bienen tupfen Pollen. Es gibt Äpfel.","effects":{"stats":{"happiness":14},"vars":{"wild":1,"herz":1}}},{"text":"Die Blumen lassen sich nicht täuschen.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Das letzte Glas Honig verstecken","outcomes":[{"text":"Es steht hinter den Winterstiefeln. Du öffnest es manchmal und riechst nur.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Das letzte Glas Honig verkaufen","outcomes":[{"text":"Ein Mann im Anzug zählt Scheine auf den Tisch und isst es noch im Treppenhaus.","effects":{"moneyLocal":1300,"stats":{"happiness":5}}}]},
+    {"label":"Wildblumen säen, überall","outcomes":[{"text":"Verkehrsinseln, Dachrinnen, der Parkplatz vom Finanzamt. Falls sie zurückkommen, sollen sie es schön haben.","effects":{"stats":{"happiness":11},"vars":{"herz":2,"karma":2}}}]},
+    {"label":"Den Apfel in der Vitrine kaufen","outcomes":[{"text":"Ihr teilt ihn zu viert, mit Besteck.","effects":{"moneyLocal":-60,"stats":{"happiness":9},"bondAll":3}}]},
+    {"label":"Einmal ohne Angst Limonade draußen trinken","outcomes":[{"text":"Nichts landet auf deinem Glas. Du wartest die ganze Zeit darauf.","effects":{"stats":{"happiness":-2},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_bienen_drohne",
+   "title": "Die kleinen Metallbienen",
+   "text": "Eine Firma hat Roboterbienen gebaut. Sie bestäuben alles. Wirklich alles: Obstbäume, Topfpflanzen, deinen Kaffee, einen Mann im Blumenhemd.",
+   "emoji": "🚁",
+   "conditions": {"weltlage":"bienen","minAge":12,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Dem Mann im Blumenhemd helfen","outcomes":[{"text":"Ihr tauscht die Hemden. Jetzt rennst du.","effects":{"stats":{"happiness":10,"fitness":1},"vars":{"herz":2}}}]},
+    {"label":"Eine einfangen und umprogrammieren","outcomes":[{"chance":2,"text":"Sie bringt dir jetzt morgens die Post. Einzeln, Brief für Brief.","effects":{"stats":{"happiness":13,"smarts":2}}},{"text":"Sie holt Verstärkung.","effects":{"stats":{"happiness":2,"health":-2},"vars":{"wild":1}}}]},
+    {"label":"Ihnen eine Königin bauen","outcomes":[{"text":"Aus einer Christbaumkugel. Sie stehen Schlange und verneigen sich.","effects":{"stats":{"happiness":14,"smarts":1},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":18},"label":"In die Firma investieren","outcomes":[{"chance":2,"text":"Alle brauchen Bienen. Du auch, jetzt gehören dir vier.","effects":{"moneyLocal":1800,"stats":{"happiness":5}}},{"text":"Die echten kommen früher zurück als gedacht. Schön für alle außer dir.","effects":{"moneyLocal":-900,"stats":{"happiness":1}}}]},
+    {"label":"Nur noch Beige tragen","outcomes":[{"text":"Sicher vor Bienen. Leider auch vor Komplimenten.","effects":{"stats":{"happiness":3,"looks":-1}}}]}
+   ]
+  },
+  {
+   "id": "lage_bienen_koenigin",
+   "title": "In deinem Schuppen summt es",
+   "text": "Du holst die Gießkanne aus dem Schuppen und erstarrst. Da summt etwas. Ein ganzes Volk, echt, lebendig, die Letzten ihrer Art vielleicht. Sie sehen dich an.",
+   "emoji": "🍯",
+   "conditions": {"weltlage":{"id":"bienen","first":false},"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 60,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Eine Forscherin anrufen","outcomes":[{"text":"Sie kommt in vierzig Minuten, in Hausschuhen. Sie weint. Aus deinem Schuppen werden vierhundert Völker.","effects":{"stats":{"happiness":17},"vars":{"herz":2,"karma":3},"fame":3}}]},
+    {"label":"Es niemandem sagen und gut auf sie aufpassen","outcomes":[{"text":"Du liest ihnen abends vor. Im Frühling fliegen sie los, in alle Richtungen.","effects":{"stats":{"happiness":15},"vars":{"herz":2,"karma":2}}}]},
+    {"conditions":{"minAge":18},"label":"An den Höchstbietenden verkaufen","outcomes":[{"text":"Ein Milliardär stellt sie in seine Eingangshalle. Man darf sie dienstags besuchen.","effects":{"moneyLocal":25000,"stats":{"happiness":3},"vars":{"fies":2}}}]},
+    {"label":"Langsam rückwärts gehen und „Verzeihung“ sagen","outcomes":[{"text":"Du gießt den Garten jetzt mit einer Suppenschüssel. Es ist es wert.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Ihnen ein Schild an die Tür hängen","outcomes":[{"text":"„Bitte nicht stören. Rettung der Welt.“ Der Paketbote geht seitdem auf Zehenspitzen.","effects":{"stats":{"happiness":14},"vars":{"wild":1,"karma":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_magnetfeld",
+   "title": "Norden ist jetzt da drüben",
+   "text": "Das passiert alle paar Hunderttausend Jahre, und es passiert heute: Das Magnetfeld der Erde kippt. Der Kompass dreht sich wie ein Ventilator, und am Nachmittag leuchtet der Himmel grün.",
+   "emoji": "🧭",
+   "conditions": {"weltlage":{"id":"magnetfeld","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Unter dem Polarlicht picknicken","outcomes":[{"text":"Grünes Licht auf grünen Gurken. Niemand schaut auf die Uhr.","effects":{"stats":{"happiness":14},"bondAll":2}}]},
+    {"label":"Alle Landkarten umdrehen","outcomes":[{"text":"Australien ist jetzt oben. Die Australier haben es immer gesagt.","effects":{"stats":{"happiness":11,"smarts":1}}}]},
+    {"label":"Den Kompass an die Decke hängen","outcomes":[{"text":"Er kühlt tatsächlich ein bisschen.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Sonnencreme kaufen, sehr viel","outcomes":[{"text":"Weniger Magnetfeld, mehr Strahlung. Du glänzt, aber du bleibst gesund.","effects":{"moneyLocal":-60,"stats":{"health":2,"smarts":1}}}]},
+    {"label":"Verirrten Zugvögeln helfen","outcomes":[{"text":"Vierzig Störche stehen im Freibad und schauen dich vorwurfsvoll an. Du zeigst nach Süden. Sie glauben dir.","effects":{"stats":{"happiness":13},"vars":{"herz":2,"karma":1}}}]},
+    {"label":"Behaupten, du warst das","outcomes":[{"text":"Du hattest gerade den Kühlschrank zugemacht. Zwei Kinder in der Straße glauben es bis heute.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_magnetfeld_weg",
+   "title": "Kein Navi, keine Ahnung",
+   "text": "Navis zeigen seit Wochen ins Meer. An der Ampel hält ein Reisebus. Der Fahrer kurbelt das Fenster herunter: „Ist das hier Salzburg?“ Es ist nicht Salzburg.",
+   "emoji": "🐦",
+   "conditions": {"weltlage":"magnetfeld","minAge":10,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"„Ja“ sagen","outcomes":[{"text":"Fünfzig Menschen fotografieren eure Sparkasse und finden sie sehr barock.","effects":{"stats":{"happiness":12},"vars":{"fies":1,"wild":1}}}]},
+    {"label":"Einsteigen und nach den Sternen lenken","outcomes":[{"chance":2,"text":"Ihr kommt an. Zwei Tage später, aber in Salzburg. Der Bus singt deinen Namen.","effects":{"stats":{"happiness":15,"smarts":2},"vars":{"wild":1}}},{"text":"Ihr kommt an. Es ist ein Hafen. Salzburg hat keinen Hafen.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Eine Karte auf eine Serviette zeichnen","outcomes":[{"text":"Sie ist so gut, dass der Fahrer dir Geld gibt. Du zeichnest noch achtzig.","effects":{"moneyLocal":320,"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Alle zum Essen einladen","outcomes":[{"text":"Einundfünfzig Teller, elf Stühle. Drei Leute steigen gar nicht mehr ein.","effects":{"moneyLocal":-140,"stats":{"happiness":14},"vars":{"herz":2}}}]},
+    {"label":"Auf eine Taube zeigen und sagen: „Folgt ihr“","outcomes":[{"text":"Die Taube läuft sehr selbstbewusst in ein Parkhaus.","effects":{"stats":{"happiness":13},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_magnetfeld_kult",
+   "title": "Alle schlafen jetzt andersherum",
+   "text": "Ein Ratgeber behauptet, man müsse seit dem Polsprung mit den Füßen auf dem Kissen schlafen. Das ganze Haus rückt nachts Betten.",
+   "emoji": "🧲",
+   "conditions": {"weltlage":"magnetfeld","minAge":14,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Das eigene Bett auch umdrehen","outcomes":[{"text":"Du schläfst wunderbar. Deine Füße waren noch nie so gut gebettet.","effects":{"stats":{"happiness":9,"health":1}}}]},
+    {"label":"Das Gegenbuch schreiben: „Bleib einfach liegen“","outcomes":[{"chance":2,"text":"Zwölf Seiten, drei davon leer. Bestseller.","effects":{"moneyLocal":2400,"stats":{"happiness":12},"fame":2}},{"text":"Dein Verlag ist eingeschlafen.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Dich beschweren, es ist ein Uhr nachts","outcomes":[{"text":"Die Nachbarin öffnet, auf den Händen stehend. Du entschuldigst dich.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Einen Magneten unters eigene Bett legen","outcomes":[{"text":"Am Morgen klebt das Besteck an dir. Du hast in einem Bett aus Gabeln geschlafen.","effects":{"stats":{"happiness":7,"health":-1},"vars":{"wild":1}}}]},
+    {"label":"Nachlesen, was die Forschung sagt","outcomes":[{"text":"„Schlafen Sie, wie Sie wollen.“ Es ist der schönste Satz des Jahres.","effects":{"stats":{"happiness":6,"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "lage_asteroid",
+   "title": "In zwei Jahren, an einem Dienstag",
+   "text": "Alle Sender zeigen dasselbe Bild: ein Punkt, der größer wird. Der Asteroid trifft die Erde in zwei Jahren, wenn niemand etwas tut. „Wir tun etwas“, sagt eine Frau mit Augenringen aus dem Kontrollzentrum.",
+   "emoji": "☄️",
+   "conditions": {"weltlage":{"id":"asteroid","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Alle anrufen, mit denen du zerstritten bist","outcomes":[{"text":"„Wegen dem Stein?“ „Wegen dem Stein.“ Es sind gute Gespräche.","effects":{"stats":{"happiness":11},"bondAll":8,"vars":{"herz":1}}}]},
+    {"conditions":{"minAge":18},"label":"Die Arbeit schwänzen und tanzen gehen","outcomes":[{"text":"Am Mittwoch gehst du wieder hin. Dein Chef hatte auch getanzt. Niemand sagt etwas.","effects":{"stats":{"happiness":14},"vars":{"wild":2}}}]},
+    {"label":"Der Frau mit den Augenringen Kuchen schicken","outcomes":[{"text":"Tausende haben dieselbe Idee. Das Kontrollzentrum rettet die Welt mit Buttercreme.","effects":{"moneyLocal":-25,"stats":{"happiness":12},"vars":{"herz":2,"karma":1}}}]},
+    {"label":"Einen Bunker graben","outcomes":[{"chance":2,"text":"Er wird sehr gemütlich. Später ist er dein Weinkeller.","effects":{"moneyLocal":-700,"stats":{"happiness":8,"fitness":3}}},{"text":"Du triffst die Wasserleitung. Du hast jetzt einen Teich.","effects":{"moneyLocal":-900,"stats":{"happiness":2,"fitness":2}}}]},
+    {"label":"Weiter Hausaufgaben machen oder die Steuer","outcomes":[{"text":"„Und wenn sie ihn treffen?“, sagst du. Du bist jetzt der ruhigste Mensch der Stadt.","effects":{"stats":{"happiness":5,"smarts":2}}}]},
+    {"label":"Eine Liste schreiben, was du noch tun willst","outcomes":[{"text":"Ganz oben steht nichts mit Geld. Du fängst mit Punkt drei an: ein Rad schlagen.","effects":{"stats":{"happiness":13,"fitness":1},"vars":{"wild":1}}}]},
+    {"label":"Dem Asteroiden einen freundlichen Namen geben","outcomes":[{"text":"„Uwe“. Es setzt sich durch. Vor Uwe hat man weniger Angst.","effects":{"stats":{"happiness":13},"fame":1}}]}
+   ]
+  },
+  {
+   "id": "lage_asteroid_rakete",
+   "title": "Jede Schraube zählt",
+   "text": "Die Rakete wird in 140 Ländern gleichzeitig gebaut. In eurer Turnhalle entsteht Teil 88.412: eine Klappe. Man sucht Helfende.",
+   "emoji": "🚀",
+   "conditions": {"weltlage":"asteroid","minAge":12,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Schrauben sortieren","outcomes":[{"text":"Neben dir sortieren eine Richterin, ein Punk und ein Bäcker. Ihr seid Weltklasse.","effects":{"stats":{"happiness":13},"vars":{"herz":2,"karma":2}}}]},
+    {"label":"Heimlich deinen Namen in die Klappe ritzen","outcomes":[{"text":"Er fliegt jetzt durchs All. Neben 4.000 anderen Namen. Alle hatten dieselbe Idee.","effects":{"stats":{"happiness":15},"vars":{"wild":1}}}]},
+    {"label":"Auf einen Rechenfehler hinweisen","outcomes":[{"text":"Du hattest recht. Man nennt die Klappe nach dir.","effects":{"stats":{"happiness":16,"smarts":3},"fame":4,"vars":{"karma":2}}},{"chance":3,"text":"„Das ist ein Kaffeefleck“, sagt der Ingenieur. Es war trotzdem gut, dass jemand gefragt hat.","effects":{"stats":{"happiness":7,"smarts":1}}}]},
+    {"label":"Für alle kochen","outcomes":[{"text":"Linseneintopf rettet die Welt. Das steht später auf einem Denkmal, ganz klein.","effects":{"moneyLocal":-80,"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Die Halle zurückfordern, dienstags ist Badminton","outcomes":[{"text":"Man schweigt dich an. Du sortierst dann doch Schrauben. Im Badmintontrikot.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Kindern erklären, was die Klappe macht","outcomes":[{"text":"„Auf und zu“, sagst du. „Und dann ist alles gut.“ Du hoffst sehr, dass das stimmt.","effects":{"stats":{"happiness":9,"smarts":1},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "lage_asteroid_nacht",
+   "title": "Der Tag, an dem er vorbeifliegt",
+   "text": "Es ist Dienstag. Die Rakete hat getroffen, aber ob es reicht, weiß man erst heute Nacht. Alle Menschen der Erde stehen draußen und schauen nach oben. Der Punkt ist jetzt so groß wie der Mond.",
+   "emoji": "🌠",
+   "conditions": {"weltlage":{"id":"asteroid","first":false},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 3000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Jemanden an der Hand nehmen","outcomes":[{"text":"Acht Milliarden Menschen halten die Luft an. Dann zieht er vorbei. Du hältst die Hand noch lange fest.","effects":{"stats":{"happiness":18},"bondAll":6,"vars":{"herz":2}}}]},
+    {"label":"Winken","outcomes":[{"text":"Er dreht sich im Vorbeifliegen. Es sieht aus, als würde er zurückwinken.","effects":{"stats":{"happiness":17},"vars":{"wild":1}}}]},
+    {"label":"Die Augen zumachen","outcomes":[{"text":"Du hörst es: erst Stille, dann die ganze Stadt auf einmal. Glocken, Hupen, ein Hund.","effects":{"stats":{"happiness":16}}}]},
+    {"label":"Das gute Geschirr benutzen","outcomes":[{"text":"Ihr esst mitten auf der Straße. Es geht kein Teller kaputt. Dann doch, absichtlich, alle.","effects":{"stats":{"happiness":16},"vars":{"wild":1},"moneyLocal":-60}}]},
+    {"label":"Früh schlafen gehen, morgen ist Mittwoch","outcomes":[{"text":"Am Morgen ist Mittwoch. Es ist der schönste Mittwoch der Geschichte.","effects":{"stats":{"happiness":13,"health":1}}}]},
+    {"label":"Dem Kontrollzentrum applaudieren, vom Balkon","outcomes":[{"text":"Es fängt bei dir an und geht einmal um die Welt. Nach vierzig Minuten hörst du es von der anderen Seite.","effects":{"stats":{"happiness":17},"vars":{"herz":1,"karma":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_kaffee",
+   "title": "Der letzte Kaffee",
+   "text": "Die Nachricht kam um sechs Uhr morgens, und niemand war wach genug, um sie zu verstehen: Der Kaffee ist weg. Für immer, vielleicht. Beim Bäcker steht eine Frau vor der Maschine und streichelt sie.",
+   "emoji": "☕",
+   "conditions": {"weltlage":{"id":"kaffee","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Den Vorrat im Keller zählen","outcomes":[{"text":"Ein halbes Päckchen, abgelaufen. Du bist jetzt vermögend.","effects":{"stats":{"happiness":7},"moneyLocal":400}}]},
+    {"label":"Auf Kakao umsteigen","outcomes":[{"text":"Du bist wach, glücklich und hast einen Schnurrbart.","effects":{"stats":{"happiness":10}}}]},
+    {"label":"Aus Eicheln etwas brauen","outcomes":[{"chance":2,"text":"„Schmeckt wie Krieg“, sagt dein Opa anerkennend. Du verkaufst es literweise.","effects":{"moneyLocal":500,"stats":{"happiness":9,"smarts":1}}},{"text":"Ein Eichhörnchen sieht dir vom Fenster aus zu. Es ist enttäuscht.","effects":{"stats":{"happiness":3,"health":-1}}}]},
+    {"label":"Kalt duschen, jeden Morgen","outcomes":[{"text":"Das Haus wird von deinem Schrei geweckt. Es funktioniert also für alle.","effects":{"stats":{"happiness":4,"health":2,"fitness":1}}}]},
+    {"label":"Mittagsschlaf fordern, gesetzlich","outcomes":[{"text":"Es wird tatsächlich beschlossen. Um 13 Uhr hört man das Land atmen.","effects":{"stats":{"happiness":13},"fame":1,"vars":{"karma":1}}}]},
+    {"label":"Eine Schweigeminute halten","outcomes":[{"text":"Sie dauert bis elf.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_kaffee_bohne",
+   "title": "Die Bohne im Sofa",
+   "text": "Beim Aufräumen findest du zwischen zwei Sofakissen eine Kaffeebohne. Eine einzige. Du riechst daran, und kurz ist alles wieder gut.",
+   "emoji": "🫘",
+   "conditions": {"weltlage":"kaffee","minAge":12,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Aufbrühen","outcomes":[{"text":"Eine Bohne, ein Fingerhut. Du teilst ihn mit niemandem. Du schläfst vier Tage nicht.","effects":{"stats":{"happiness":13,"health":-1},"vars":{"wild":1}}}]},
+    {"label":"Versteigern","outcomes":[{"chance":2,"text":"Eine Anwaltskanzlei bekommt den Zuschlag. Sie stellen sie auf ein Samtkissen.","effects":{"moneyLocal":3200,"stats":{"happiness":8}}},{"text":"Ein Kunde riecht so lange daran, dass nichts mehr übrig ist.","effects":{"stats":{"happiness":2},"moneyLocal":50}}]},
+    {"label":"Einpflanzen","outcomes":[{"text":"Ein Blatt. Zwei Blätter. Bald steht das Fernsehen im Wohnzimmer.","effects":{"stats":{"happiness":17},"vars":{"karma":2},"fame":5,"moneyLocal":2000}},{"chance":3,"text":"Es wächst ein Bohnenstrauch. Ein anderer. Es gibt Eintopf.","effects":{"stats":{"happiness":7}}}]},
+    {"label":"Der Nachbarin schenken, die Nachtschicht hat","outcomes":[{"text":"Sie hält sie in der Hand und sagt lange nichts. Seitdem steht jeden Sonntag Kuchen vor deiner Tür.","effects":{"stats":{"happiness":12},"vars":{"herz":3}}}]},
+    {"label":"Zurück ins Sofa legen, für schlechte Zeiten","outcomes":[{"text":"Es beruhigt dich, dass sie da ist.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_kaffee_sitzung",
+   "title": "Die Neun-Uhr-Sitzung",
+   "text": "Es ist neun Uhr. Elf Menschen sitzen um einen Tisch. Niemand hat bisher etwas gesagt. Jemand hält einen leeren Becher, aus Gewohnheit.",
+   "emoji": "🥱",
+   "conditions": {"weltlage":"kaffee","hasJob":true,"minAge":18,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Die Sitzung auf elf verschieben","outcomes":[{"text":"Man möchte dich zur Geschäftsführung befördern.","effects":{"stats":{"happiness":11},"jobPerformance":8}}]},
+    {"label":"Mit einem Topf trommeln","outcomes":[{"text":"Zwei fallen vom Stuhl, neun sind wach. Gutes Verhältnis.","effects":{"stats":{"happiness":11},"jobPerformance":3,"vars":{"wild":1}}}]},
+    {"label":"Allein beschließen, was du willst","outcomes":[{"text":"„Alle dafür?“ Niemand bewegt sich. Ab morgen gibt es eine Hängematte.","effects":{"stats":{"happiness":14},"jobPerformance":2,"vars":{"wild":1}}}]},
+    {"label":"Grünen Tee mitbringen","outcomes":[{"text":"Sie trinken ihn wie Verrat. Beim dritten Mal fragt jemand nach mehr.","effects":{"moneyLocal":-10,"stats":{"happiness":7,"health":1},"jobPerformance":3}}]},
+    {"label":"Mit einschlafen","outcomes":[{"text":"Ihr wacht um zwölf auf. Alle sind sich einig, dass das produktiv war.","effects":{"stats":{"happiness":12,"health":1},"jobPerformance":-2}}]}
+   ]
+  },
+  {
+   "id": "lage_wassernot",
+   "title": "Der Fluss ist jetzt ein Weg",
+   "text": "Wo früher Schiffe fuhren, gehen jetzt Leute spazieren. Wasser gibt es auf Karte: ein Kanister pro Person und Tag. Im Flussbett liegen Fahrräder, Einkaufswagen und eine Stadtmauer von 1200.",
+   "emoji": "🏜️",
+   "conditions": {"weltlage":{"id":"wassernot","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Im Flussbett nach Schätzen suchen","outcomes":[{"chance":2,"text":"Eine Goldmünze, 61 Fahrräder, ein Ehering mit Gravur. Den bringst du zurück.","effects":{"moneyLocal":700,"stats":{"happiness":13},"vars":{"herz":1}}},{"text":"Du findest dein eigenes Fahrrad von vor acht Jahren. Es hat noch Luft.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Wasser für Alte und Kranke tragen","outcomes":[{"text":"Vierter Stock, jeden Morgen. Dein Rücken ist aus Stahl, dein Ruf auch.","effects":{"stats":{"happiness":9,"fitness":3},"vars":{"herz":3,"karma":2}}}]},
+    {"label":"Einen Regentanz organisieren","outcomes":[{"text":"Es tröpfelt. Vier Minuten. Die Leute knien auf der Straße.","effects":{"stats":{"happiness":18},"vars":{"wild":2},"fame":3}},{"chance":4,"text":"Kein Regen. Aber der ganze Platz schwitzt, das ist auch Wasser.","effects":{"stats":{"happiness":11,"fitness":1},"vars":{"wild":1}}}]},
+    {"label":"Nur noch mit Sand waschen","outcomes":[{"text":"Deine Haut ist sehr weich. Deine Dusche ist ein Strand.","effects":{"stats":{"happiness":6,"looks":1},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":18},"label":"Eine Zisterne bauen","outcomes":[{"text":"Alle lachen. Als es wieder regnet, ist sie voll, und keiner lacht mehr.","effects":{"moneyLocal":-600,"stats":{"happiness":6,"smarts":2}}}]},
+    {"label":"Der Topfpflanze die Hälfte abgeben","outcomes":[{"text":"Sie blüht zum ersten Mal in neun Jahren. Aus Dankbarkeit oder aus Angst.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_wassernot_quelle",
+   "title": "Wasser im Garten",
+   "text": "Du wolltest nur ein Loch für einen Pfosten graben. Jetzt steht Wasser darin. Klares, kaltes Wasser. Eine Quelle, mitten in der Dürre.",
+   "emoji": "⛲",
+   "conditions": {"weltlage":"wassernot","minAge":14,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Den Zaun abbauen und alle holen lassen","outcomes":[{"text":"Die Schlange reicht bis zur Kirche. Jeder lässt etwas da: Eier, ein Lied, einen Enkel zum Umgraben.","effects":{"stats":{"happiness":16},"vars":{"herz":4,"karma":3},"fame":1}}]},
+    {"label":"In Flaschen verkaufen","outcomes":[{"chance":2,"text":"„Pfostenquelle, still“. Es läuft, im wahrsten Sinn.","effects":{"moneyLocal":6000,"stats":{"happiness":7},"vars":{"fies":1}}},{"text":"Die Behörde versiegelt den Hahn. Es war die Hauptleitung der Stadt.","effects":{"moneyLocal":-900,"stats":{"happiness":-5}}}]},
+    {"label":"Nachts zuschütten und nichts sagen","outcomes":[{"text":"Du träumst jede Nacht vom Rauschen.","effects":{"stats":{"happiness":-4},"vars":{"fies":1}}}]},
+    {"label":"Ein winziges Freibad eröffnen","outcomes":[{"text":"Zwei mal zwei Meter, ein Bademeister, Pommes. Es ist der glücklichste Ort im Umkreis von hundert Kilometern.","effects":{"moneyLocal":300,"stats":{"happiness":16},"vars":{"wild":1,"herz":1}}}]},
+    {"label":"Den Wasserversorger anrufen","outcomes":[{"text":"Sie bohren tiefer. Drei Dörfer haben wieder Wasser. Auf dem Hydranten steht dein Vorname.","effects":{"stats":{"happiness":12,"smarts":1},"vars":{"karma":3}}}]}
+   ]
+  },
+  {
+   "id": "lage_wassernot_regen",
+   "title": "Es riecht nach Regen",
+   "text": "Am Horizont steht eine Wolke. Eine einzige. Die Leute kommen aus den Häusern, manche mit Schüsseln, einer mit einer Badewanne.",
+   "emoji": "🌧️",
+   "conditions": {"weltlage":"wassernot","minAge":6,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Sie anfeuern","outcomes":[{"text":"„WOL-KE, WOL-KE!“ Sie wird rot, das kann aber auch die Sonne gewesen sein.","effects":{"stats":{"happiness":13},"vars":{"wild":1}}}]},
+    {"label":"So tun, als wäre sie dir egal","outcomes":[{"text":"„Dann kommen sie immer“, sagst du. Drei Tropfen. Alle auf dich.","effects":{"stats":{"happiness":14}}}]},
+    {"label":"Dich in die Badewanne setzen","outcomes":[{"text":"Der Besitzer rutscht zur Seite. Ihr wartet zusammen bis zum Abend und werdet Freunde.","effects":{"stats":{"happiness":12},"vars":{"herz":1}}}]},
+    {"label":"Wäsche aufhängen, dann regnet es bestimmt","outcomes":[{"text":"Es schüttet. Man trägt dich auf Schultern durch die Straße.","effects":{"stats":{"happiness":18},"fame":2,"vars":{"karma":1}}},{"chance":3,"text":"Trocken in elf Minuten. Rekord.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Den Kindern erzählen, wie Regen war","outcomes":[{"text":"„Es macht Punkte auf den Boden“, sagst du. Sie halten dich für einen Dichter.","effects":{"stats":{"happiness":9,"smarts":1},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "lage_schlaf",
+   "title": "Die Welt gähnt",
+   "text": "Es begann mit einem Gähnen in Oslo. Drei Wochen später schläft die halbe Welt vierzehn Stunden am Tag. Es tut nicht weh. Die Nachrichtensprecherin legt mitten im Satz den Kopf auf den Tisch.",
+   "emoji": "😴",
+   "conditions": {"weltlage":{"id":"schlaf","first":true},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5000,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Dich auch hinlegen","outcomes":[{"text":"Du schläfst bis Donnerstag. Welcher Donnerstag, ist unklar.","effects":{"stats":{"happiness":13,"health":3}}}]},
+    {"label":"Allen Schlafenden eine Decke geben","outcomes":[{"text":"Im Bus, im Park, an der Kasse. Niemand weiß, wer es war.","effects":{"stats":{"happiness":12},"vars":{"herz":3,"karma":2},"moneyLocal":-60}}]},
+    {"label":"Wach bleiben und alles für dich haben","outcomes":[{"text":"Du fährst Rad auf der Autobahn und spielst im Museum Verstecken. Allein ist es leicht zu gewinnen.","effects":{"stats":{"happiness":13,"fitness":1},"vars":{"wild":2}}}]},
+    {"label":"Den Pilotinnen und Lokführern Wecker schicken","outcomes":[{"text":"Ein Zug fährt wieder. Er hält an jeder Station, damit alle kurz dösen können.","effects":{"stats":{"happiness":8,"smarts":1},"vars":{"karma":1},"moneyLocal":-50}}]},
+    {"label":"Träume aufschreiben und vergleichen","outcomes":[{"text":"Alle träumen von derselben gelben Tür. Niemand hat sie bisher aufgemacht.","effects":{"stats":{"happiness":9,"smarts":2},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":18},"label":"In Ruhe die Steuererklärung machen","outcomes":[{"text":"Das Finanzamt schläft. Du bekommst trotzdem etwas zurück, aus Versehen.","effects":{"moneyLocal":260,"stats":{"happiness":6}}}]}
+   ]
+  },
+  {
+   "id": "lage_schlaf_tuer",
+   "title": "Die gelbe Tür",
+   "text": "Heute Nacht träumst auch du davon: ein Flur, eine gelbe Tür. Hinter dir stehen Millionen Menschen im Schlafanzug und warten, dass endlich jemand klopft.",
+   "emoji": "🚪",
+   "conditions": {"weltlage":"schlaf","minAge":8,"flagsNone":["inHaft"]},
+   "weight": 60,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Klopfen","outcomes":[{"text":"„Herein“, sagt deine eigene Stimme. Drinnen steht ein Sofa. Es ist genau das richtige.","effects":{"stats":{"happiness":15,"health":1}}}]},
+    {"label":"Mit Anlauf öffnen","outcomes":[{"text":"Sie war nicht abgeschlossen. Sieben Millionen Menschen lachen im Schlaf.","effects":{"stats":{"happiness":14},"vars":{"wild":1}}}]},
+    {"label":"Jemand anderen vorlassen","outcomes":[{"text":"Ein alter Herr aus Peru bedankt sich. Wochen später kommt eine Postkarte von ihm.","effects":{"stats":{"happiness":13},"vars":{"herz":2,"wild":1}}}]},
+    {"label":"Fragen, wer hier zuständig ist","outcomes":[{"text":"Eine Frau mit Klemmbrett blättert. „Sie“, sagt sie. Du wachst auf.","effects":{"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Eine blaue Tür danebenmalen","outcomes":[{"text":"Am nächsten Morgen sagen alle: „Da war auf einmal eine blaue.“","effects":{"stats":{"happiness":16,"smarts":1},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "lage_schlaf_wecker",
+   "title": "Beruf: Wecker",
+   "text": "Du gehörst zu den wenigen, die noch normal wach sind. An deiner Tür hängt ein Zettel mit 38 Namen und Uhrzeiten. „Bitte wecken. Danke. Die Straße.“",
+   "emoji": "⏰",
+   "conditions": {"weltlage":"schlaf","minAge":14,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "cooldown": 4,
+   "choices": [
+    {"label":"Alle wecken, freundlich","outcomes":[{"text":"Mit einer Feder und warmen Brötchen. Du bist die beliebteste Person der Stadt.","effects":{"moneyLocal":200,"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Alle wecken, mit einer Trompete","outcomes":[{"chance":38,"text":"von 38, in vier Minuten. Der Zettel ist am nächsten Tag weg.","effects":{"stats":{"happiness":13},"vars":{"wild":2,"fies":1}}}]},
+    {"label":"Dafür Geld nehmen","outcomes":[{"text":"{€3} pro Kopf, Schlummern kostet extra.","effects":{"moneyLocal":900,"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Sie schlafen lassen","outcomes":[{"text":"Niemand verpasst etwas Wichtiges. Darüber denkt die Straße lange nach.","effects":{"stats":{"happiness":9,"health":1},"vars":{"karma":1}}}]},
+    {"label":"Einen Hahn anstellen","outcomes":[{"chance":2,"text":"Er heißt Direktor. Er nimmt seine Arbeit sehr ernst.","effects":{"moneyLocal":-35,"stats":{"happiness":12}}},{"text":"Er schläft auch.","effects":{"moneyLocal":-35,"stats":{"happiness":9}}}]}
+   ]
   }
  ]
 }

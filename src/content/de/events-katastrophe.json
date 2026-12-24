@@ -1,0 +1,177 @@
+{
+ "events": [
+  {
+   "id": "kata_meteorit",
+   "title": "Ein Loch im Garagendach",
+   "text": "Ein Knall, dann Stille. In der Garage liegt ein schwarzer Stein, noch warm. Darüber ist ein Loch, darüber ist der Himmel.",
+   "emoji": "☄️",
+   "conditions": {"minAge":8,"flagsNone":["inHaft"]},
+   "weight": 0.24,
+   "once": true,
+   "choices": [
+    {"label":"An ein Museum verkaufen","outcomes":[{"chance":2,"text":"Vier Milliarden Jahre alt, sagt die Forscherin. Der Preis ist auch aus einer anderen Welt.","effects":{"moneyLocal":12000,"stats":{"happiness":12}}},{"text":"Es ist ein Pflasterstein. Darüber wohnt ein Kran.","effects":{"stats":{"happiness":2},"moneyLocal":-300}}]},
+    {"label":"Als Türstopper benutzen","outcomes":[{"text":"Der älteste Türstopper des Sonnensystems. Die Tür hat Respekt.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"label":"Den Schaden der Versicherung melden","outcomes":[{"text":"„Ursache?“ „Weltall.“ Am anderen Ende wird lange geblättert.","effects":{"moneyLocal":700,"stats":{"happiness":7}}}]},
+    {"label":"Nachts bei ihm sitzen bleiben","outcomes":[{"text":"Er tickt leise beim Abkühlen. So weit gereist, und dann bei dir.","effects":{"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Dran lecken","outcomes":[{"text":"Eisen, Rauch, ein bisschen Unendlichkeit. Der Arzt schreibt das wörtlich auf.","effects":{"stats":{"happiness":9,"health":-2},"vars":{"wild":2}}}]},
+    {"label":"Der Schule schenken","outcomes":[{"text":"Er liegt jetzt in einer Vitrine. Auf dem Schild steht dein Name, falsch geschrieben.","effects":{"stats":{"happiness":9},"vars":{"herz":1,"karma":1}}}]},
+    {"label":"Ein Dachfenster daraus machen","outcomes":[{"text":"Das Auto parkt jetzt unter den Sternen.","effects":{"moneyLocal":-250,"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "kata_blindgaenger",
+   "title": "Fund auf der Baustelle",
+   "text": "Ein Bagger hat eine Fliegerbombe aus dem Zweiten Weltkrieg gefunden, 250 Kilo, zwei Straßen weiter. Achttausend Menschen müssen für einen Tag aus ihren Wohnungen. Ein Entschärfer trinkt in Ruhe seinen Kaffee aus.",
+   "emoji": "💣",
+   "conditions": {"jahr":{"min":1950,"max":2075},"minAge":7,"country":["DE","AT","GB","FR","IT","NL","PL","JP"],"flagsNone":["inHaft"]},
+   "weight": 0.32,
+   "once": true,
+   "choices": [
+    {"label":"In die Turnhalle gehen","outcomes":[{"text":"Erbsensuppe, Feldbetten, ein Tischtennisturnier. Du lernst in sechs Stunden mehr Nachbarn kennen als in sechs Jahren.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Der alten Dame aus dem dritten Stock helfen","outcomes":[{"text":"Sie packt in zwei Minuten. „Ich kann das noch“, sagt sie leise. Du nimmst ihre Tasche.","effects":{"stats":{"happiness":6},"vars":{"herz":3}}}]},
+    {"conditions":{"minAge":14},"label":"Trotzdem im Bett bleiben","outcomes":[{"text":"Zwei Polizisten, ein Megafon, dein voller Name. Die ganze Entschärfung wartet auf dich im Schlafanzug.","effects":{"stats":{"happiness":-3},"moneyLocal":-200,"vars":{"fies":1}}}]},
+    {"label":"Einen Ausflug daraus machen","outcomes":[{"text":"Am See ist es wunderschön. Das halbe Viertel hatte dieselbe Idee.","effects":{"stats":{"happiness":11},"moneyLocal":-20,"bondAll":2}}]},
+    {"label":"Dem Entschärfer hinterher danken","outcomes":[{"text":"„War eine von den netten“, sagt er. Es war seine 94. Er bekommt von dir einen Kuchen.","effects":{"stats":{"happiness":9},"vars":{"herz":2}}}]},
+    {"label":"Den Bagger fragen, ob da noch mehr liegt","outcomes":[{"text":"Ein Kaffeeservice von 1938, eine Münze, eine Puppe. Es kommt ins Heimatmuseum.","effects":{"stats":{"happiness":7,"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "kata_erdloch",
+   "title": "Wo gestern noch eine Straße war",
+   "text": "Über Nacht ist vor dem Haus ein Loch entstanden. Zehn Meter breit, kreisrund, sehr tief. Am Rand steht ein Auto und überlegt.",
+   "emoji": "🕳️",
+   "conditions": {"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 0.24,
+   "once": true,
+   "choices": [
+    {"label":"„Hallo“ hineinrufen","outcomes":[{"text":"Es kommt zurück: „Hallo.“ Dann, eine Sekunde später: „Wie geht's?“ Du gehst langsam ins Haus.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":16},"label":"Das Auto vom Rand wegziehen","outcomes":[{"chance":2,"text":"Sieben Nachbarn, ein Abschleppseil. Es gehört dem unbeliebtesten Mann der Straße. Er weint und lädt alle ein.","effects":{"stats":{"happiness":12,"fitness":1},"vars":{"herz":2}}},{"text":"Es entscheidet sich gegen euch. Man hört es sehr lange fallen.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Absperren und Kerzen aufstellen","outcomes":[{"text":"Bis die Feuerwehr kommt, hältst du elf Autos und einen Schlafwandler auf.","effects":{"stats":{"happiness":9},"vars":{"herz":1,"karma":1}}}]},
+    {"conditions":{"minAge":18},"label":"Mit einem Seil hinunterklettern","outcomes":[{"chance":2,"text":"Unten: ein alter Weinkeller, von dem niemand wusste. Zwölf Flaschen sind noch gut.","effects":{"moneyLocal":900,"stats":{"happiness":14},"vars":{"wild":2}}},{"text":"Unten ist Matsch. Oben ist die Feuerwehr, und sie ist sauer.","effects":{"moneyLocal":-250,"stats":{"happiness":4,"health":-2},"vars":{"wild":1}}}]},
+    {"label":"Eintritt nehmen","outcomes":[{"text":"{€2} pro Blick. Am dritten Tag gibt es T-Shirts: „Ich war am Loch.“","effects":{"moneyLocal":350,"stats":{"happiness":9},"fame":1}}]},
+    {"label":"Das Loch taufen","outcomes":[{"text":"„Gerd“. Er steht jetzt auf der Karte. Als er zugeschüttet wird, kommen vierzig Leute.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Umziehen wollen","outcomes":[{"text":"Die Miete sinkt um zwanzig Prozent. Du überlegst es dir noch mal.","effects":{"moneyLocal":400,"stats":{"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "kata_lawine",
+   "title": "Neun Tage Schnee",
+   "text": "Ein Wochenende in den Bergen. Nachts geht eine Lawine ab und begräbt die einzige Straße. Niemand ist verletzt, aber das Dorf ist für neun Tage von der Welt abgeschnitten. Es gibt Käse.",
+   "emoji": "⛷️",
+   "conditions": {"minAge":8,"country":["AT","CH","DE","IT","FR","CA","JP","US"],"flagsNone":["inHaft"]},
+   "weight": 0.28,
+   "once": true,
+   "choices": [
+    {"label":"Dich um die Vorräte kümmern","outcomes":[{"text":"Du verteilst Kartoffeln nach Listen. Am letzten Tag überreicht man dir den Dorfschlüssel.","effects":{"stats":{"happiness":11,"smarts":1},"vars":{"herz":1}}}]},
+    {"label":"Neun Tage Fondue","outcomes":[{"text":"Am sechsten Tag träumst du von einer Gurke.","effects":{"stats":{"happiness":9,"health":-2}}}]},
+    {"conditions":{"minAge":16},"label":"Mit den Bergrettern suchen und schaufeln","outcomes":[{"text":"Alle sind da, sogar die Ziege. Die Ziege war nie weg.","effects":{"stats":{"happiness":10,"fitness":3},"vars":{"herz":2}}}]},
+    {"label":"Ein Theaterstück mit dem ganzen Dorf aufführen","outcomes":[{"text":"Fünfzig Leute spielen, zwei schauen zu. Es ist ausverkauft.","effects":{"stats":{"happiness":14},"vars":{"wild":1}}}]},
+    {"label":"Den Hubschrauber nehmen","outcomes":[{"text":"Ein Platz ist frei. Du siehst alle winken und fühlst dich komisch.","effects":{"moneyLocal":-200,"stats":{"happiness":3}}}]},
+    {"label":"Deinen Platz im Hubschrauber abgeben","outcomes":[{"text":"An eine Frau, bei der es jeden Moment losgeht. Das Kind heißt jetzt wie du.","effects":{"stats":{"happiness":15},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Jodeln, bis Hilfe kommt","outcomes":[{"text":"Alle bitten dich sehr freundlich, damit aufzuhören. Wegen der Lawinen.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "kata_tornado",
+   "title": "Sirenen",
+   "text": "Die Sirenen heulen. Am Horizont dreht sich etwas, das wie ein Finger aussieht. Ihr habt vielleicht acht Minuten.",
+   "emoji": "🌪️",
+   "conditions": {"minAge":6,"country":["US","CA","AU","AR"],"flagsNone":["inHaft"]},
+   "weight": 0.39,
+   "once": true,
+   "choices": [
+    {"label":"In den Keller, sofort","outcomes":[{"text":"Es klingt wie ein Güterzug auf dem Dach. Dann Stille. Das Haus steht. Das vom Nachbarn hat jetzt euer Trampolin.","effects":{"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Die Nachbarn mitnehmen","outcomes":[{"text":"Zu elft in vier Quadratmetern. Jemand hat an Kekse gedacht.","effects":{"stats":{"happiness":9},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Den Hund holen","outcomes":[{"chance":2,"text":"Sechs Sekunden vor der Tür. Er leckt dir das Gesicht, als wäre nichts.","effects":{"stats":{"happiness":11},"vars":{"herz":2,"wild":1}}},{"text":"Er saß längst unten und hat auf dich gewartet.","effects":{"stats":{"happiness":9,"health":-2}}}]},
+    {"label":"Filmen","outcomes":[{"chance":2,"text":"Das Video läuft in allen Nachrichten. Deine Mutter sieht es und ruft an. Sehr laut.","effects":{"stats":{"happiness":6},"fame":4,"moneyLocal":600,"vars":{"wild":2}}},{"text":"Eine Mülltonne überholt dich. Du gibst das Filmen auf.","effects":{"stats":{"happiness":-3,"health":-6},"vars":{"wild":2}}}]},
+    {"label":"Danach beim Aufräumen helfen","outcomes":[{"text":"Zwischen den Brettern liegt ein Foto, 90 Kilometer weit geflogen. Du findest die Familie.","effects":{"stats":{"happiness":10,"fitness":2},"vars":{"herz":3}}}]},
+    {"label":"In die Badewanne mit einer Matratze darüber","outcomes":[{"text":"Der Klassiker. Als du sie hebst, siehst du den Himmel. Den ganzen.","effects":{"stats":{"happiness":2,"smarts":1},"moneyLocal":-1500}}]}
+   ]
+  },
+  {
+   "id": "kata_heuschrecken",
+   "title": "Der Himmel summt",
+   "text": "Erst hältst du es für eine Wolke. Dann landet sie. Millionen Heuschrecken fressen in zwei Stunden alles, was grün ist, auch deinen Pullover.",
+   "emoji": "🦗",
+   "conditions": {"minAge":6,"country":["IN","AE","NG","ZA","ES","IT","AR","AU","MX","CN"],"flagsNone":["inHaft"]},
+   "weight": 0.32,
+   "once": true,
+   "choices": [
+    {"label":"Topfdeckel schlagen","outcomes":[{"text":"Die ganze Straße trommelt mit. Sie ziehen weiter. Der Rhythmus bleibt.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Eine frittieren","outcomes":[{"chance":2,"text":"Salz, Chili, knusprig. Du eröffnest noch am selben Abend einen Stand.","effects":{"moneyLocal":450,"stats":{"happiness":11},"vars":{"wild":1}}},{"text":"Sie schmeckt nach Rasen mit Beinen.","effects":{"stats":{"happiness":4,"health":-1}}}]},
+    {"label":"Den Bauern helfen, Netze zu spannen","outcomes":[{"text":"Ein Drittel der Ernte ist gerettet. Du bekommst ein Jahr lang Tomaten.","effects":{"stats":{"happiness":9,"fitness":2},"vars":{"herz":2,"karma":1}}}]},
+    {"label":"Den Pullover aufgeben","outcomes":[{"text":"Du stehst im Unterhemd und respektierst sie ein bisschen.","effects":{"stats":{"happiness":6},"moneyLocal":-30}}]},
+    {"label":"Dir alles Grüne ausziehen und stillhalten","outcomes":[{"text":"Eine setzt sich auf deine Nase und putzt sich. Zwei Minuten lang seid ihr allein auf der Welt.","effects":{"stats":{"happiness":9,"smarts":1}}}]},
+    {"label":"Eine mitnehmen und Günther nennen","outcomes":[{"text":"Günther frisst die Zimmerpflanze, das Telefonbuch und einen Teil der Gardine. Er ist glücklich.","effects":{"stats":{"happiness":10},"moneyLocal":-60}}]}
+   ]
+  },
+  {
+   "id": "kata_fischregen",
+   "title": "Es regnet Fische",
+   "text": "Es platscht auf dem Dach. Dann auf der Straße. Dann auf einem Herrn mit Hut. Es regnet Fische. Kleine, silberne, sehr überraschte Fische.",
+   "emoji": "🐟",
+   "conditions": {"minAge":5,"flagsNone":["inHaft"]},
+   "weight": 0.21,
+   "once": true,
+   "choices": [
+    {"label":"Einen Eimer rausstellen","outcomes":[{"text":"In zehn Minuten hast du Abendessen für die ganze Straße. Jemand bringt Zitronen.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Die lebenden in den Teich tragen","outcomes":[{"text":"Dreiundvierzig. Du sagst jedem, dass alles gut wird.","effects":{"stats":{"happiness":12},"vars":{"herz":2,"karma":1}}}]},
+    {"label":"Einen Schirm aufspannen, als wäre nichts","outcomes":[{"text":"„Fischig heute“, sagst du zum Herrn mit Hut. Ihr seid seitdem befreundet.","effects":{"stats":{"happiness":13}}}]},
+    {"label":"Den Wetterdienst anrufen","outcomes":[{"text":"„Eine Wasserhose saugt sie irgendwo auf“, sagt die Frau. „Bei uns waren es letztes Jahr Frösche.“","effects":{"stats":{"happiness":8,"smarts":2}}}]},
+    {"label":"Der Katze die Tür öffnen","outcomes":[{"text":"Sie steht auf der Schwelle. Ihr ganzes Leben ergibt plötzlich Sinn.","effects":{"stats":{"happiness":15}}}]},
+    {"label":"Das Auto waschen lassen","outcomes":[{"text":"Der Mann in der Waschanlage fragt nicht. Er hat heute schon elf solche gehabt.","effects":{"moneyLocal":-20,"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "kata_vulkan",
+   "title": "Der Berg raucht",
+   "text": "Der Vulkan, den man vom Balkon aus sieht, hat jahrzehntelang geschlafen. Seit heute raucht er. Die Behörde sagt „kein Grund zur Panik“ und packt dabei Kisten.",
+   "emoji": "🌋",
+   "conditions": {"minAge":7,"country":["IT","JP","MX","ES","US"],"flagsNone":["inHaft"]},
+   "weight": 0.32,
+   "once": true,
+   "choices": [
+    {"label":"Koffer packen und fahren","outcomes":[{"text":"Drei Wochen auf dem Sofa deiner Tante. Der Berg hustet einmal, dann legt er sich wieder hin. Die Tante nicht.","effects":{"stats":{"happiness":3},"moneyLocal":-300,"bondAll":1}}]},
+    {"label":"Den alten Bauern überreden mitzukommen","outcomes":[{"text":"Er kommt nur, wenn die Esel mitkommen. Es wird eine enge Fahrt.","effects":{"stats":{"happiness":11},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Ein Ei auf warmer Asche braten","outcomes":[{"chance":2,"text":"Etwas Schwefel, sonst perfekt.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}},{"text":"Das Ei ist jetzt Teil des Berges.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Den Messgeräten der Forscher beim Zeichnen zusehen","outcomes":[{"text":"Eine lange Linie, ein Zittern, eine lange Linie. Es sieht aus wie Atmen.","effects":{"stats":{"happiness":7,"smarts":3}}}]},
+    {"conditions":{"minAge":18},"label":"Bleiben und nachts zusehen","outcomes":[{"chance":3,"text":"Rotes Licht auf den Wolken. Es ist das Schönste und Dümmste, was du je getan hast.","effects":{"stats":{"happiness":13},"vars":{"wild":3}}},{"text":"Ein Stein so groß wie ein Koffer landet auf der Terrasse. Jetzt fährst du auch.","effects":{"stats":{"happiness":-4,"health":-5},"moneyLocal":-800,"vars":{"wild":2}}}]},
+    {"label":"Die Asche für den Garten sammeln","outcomes":[{"text":"Die Tomaten im nächsten Jahr haben die Größe von Kindern.","effects":{"stats":{"happiness":9,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "kata_blitz",
+   "title": "Vom Blitz geküsst",
+   "text": "Das Gewitter war noch weit weg. Dann wird alles weiß. Du liegst im Gras, deine Schuhe liegen in einem anderen Gras. Du lebst.",
+   "emoji": "⚡",
+   "conditions": {"minAge":10,"flagsNone":["inHaft"]},
+   "weight": 0.17,
+   "once": true,
+   "choices": [
+    {"label":"Ins Krankenhaus","outcomes":[{"text":"Auf deinem Arm ist ein Muster wie ein Farn. Drei Ärzte holen noch drei Ärzte. Dein Herz schlägt, als wäre nichts.","effects":{"stats":{"happiness":4,"health":-6,"smarts":1}}}]},
+    {"label":"Lotto spielen","outcomes":[{"text":"Vier Richtige. Es war dein Tag.","effects":{"moneyLocal":900,"stats":{"happiness":14,"health":-6}}},{"chance":4,"text":"Null Richtige. Das Glück war schon verbraucht.","effects":{"moneyLocal":-10,"stats":{"happiness":4,"health":-6}}}]},
+    {"label":"Testen, ob du jetzt etwas kannst","outcomes":[{"text":"Du starrst zehn Minuten auf eine Glühbirne. Sie gewinnt.","effects":{"stats":{"happiness":9,"health":-6},"vars":{"wild":1}}}]},
+    {"label":"Die Schuhe suchen","outcomes":[{"text":"Einer hängt im Baum. Einer steht ordentlich vor der Kirche. Du fragst nicht.","effects":{"stats":{"happiness":8,"health":-6}}}]},
+    {"label":"Alle anrufen, die du magst","outcomes":[{"text":"„Ich wurde vom Blitz getroffen, wie geht's dir?“ Es werden sehr ehrliche Gespräche.","effects":{"stats":{"happiness":11,"health":-6},"bondAll":5}}]},
+    {"label":"Leute warnen: nie unter einen Baum","outcomes":[{"text":"Du hältst Vorträge an Schulen. Der Farn auf dem Arm ist dein bestes Argument.","effects":{"stats":{"happiness":8,"health":-6},"vars":{"herz":2},"fame":1}}]}
+   ]
+  },
+  {
+   "id": "kata_wolke",
+   "title": "Fenster und Türen geschlossen halten",
+   "text": "In der Fabrik am Stadtrand ist etwas ausgelaufen. Über der Stadt steht eine lila Wolke. Im Radio heißt es: „Fenster und Türen geschlossen halten.“ Sie riecht nach Marzipan.",
+   "emoji": "🌫️",
+   "conditions": {"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 0.24,
+   "once": true,
+   "choices": [
+    {"label":"Alles abdichten","outcomes":[{"text":"Nasse Handtücher, Klebeband, sieben Stunden Gesellschaftsspiele. Am Abend Entwarnung.","effects":{"stats":{"happiness":5},"bondAll":2}}]},
+    {"label":"Fremde von der Straße hereinholen","outcomes":[{"text":"Ein Briefträger, zwei Touristinnen, ein Pudel. Es gibt Nudeln. Der Pudel bekommt den Sessel.","effects":{"stats":{"happiness":11},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Einmal kurz schnuppern","outcomes":[{"chance":2,"text":"Husten bis Donnerstag. Marzipan ist für immer erledigt.","effects":{"stats":{"happiness":-3,"health":-6}}},{"text":"Du träumst eine Nacht lang auf Portugiesisch.","effects":{"stats":{"happiness":7,"health":-3},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":18},"label":"Eine Klage gegen die Fabrik unterstützen","outcomes":[{"text":"Alle Anwohner bekommen Geld und die Fabrik einen neuen Filter.","effects":{"moneyLocal":850,"stats":{"happiness":6,"smarts":1}}}]},
+    {"label":"Tomaten vom Balkon nicht mehr essen","outcomes":[{"text":"Sie leuchten nachts. Du nutzt sie als Leselampe.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Aus dem Fenster singen, durch die Scheibe","outcomes":[{"text":"Gegenüber singt jemand mit. Ihr kennt euch nur vom Winken und singt drei Stunden.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]}
+   ]
+  }
+ ]
+}
