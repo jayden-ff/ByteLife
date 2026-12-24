@@ -62,6 +62,7 @@ export function lineInfo(key: string): { emoji: string; label: string; group: Gr
     schuldzinsen: ['📉', tr`Schuldzinsen`, 'aus'],
     firmaNachschuss: ['🏢', tr`Geld für deine Firma`, 'aus'],
     insolvenz: ['🧹', tr`Schulden erlassen`, 'in'],
+    schoenheit: ['💉', tr`Schönheitsklinik`, 'aus'],
     haustier: ['🐾', tr`Haustiere`, 'aus'],
     reisen: ['✈️', tr`Reisen`, 'aus'],
     weltlage: ['🌍', tr`Weltlage`, 'aus'],

@@ -6,7 +6,7 @@ import type { ShapeId } from './shapes';
  * Nicht aufgeführte Emojis (z. B. Flaggen) bleiben als Emoji stehen.
  */
 const TABLE: Partial<Record<ShapeId, string>> = {
-  person: '👤 🧑 👩 👨 👱 🧍 🧑‍💼 👩‍💼 👨‍💼 🧑‍🔧 🧑‍🏫 🧑‍💻 🧑‍🔬 🧑‍⚕ 👩‍⚕ 👨‍⚕ 🧑‍⚖ 👩‍⚖ 👨‍🍳 🧑‍🍳 🧓 👵 👴 🧒 👧 👦 🙋 🙇 🕴 🤵 👰 🧕 👷 🥷 🦹 🦸 🧙 🎅',
+  person: '👤 🧑 👩 👨 👱 🧍 🧑‍💼 👩‍💼 👨‍💼 🧑‍🔧 🧑‍🏫 🧑‍💻 🧑‍🔬 🧑‍⚕ 👩‍⚕ 👨‍⚕ 🧑‍⚖ 👩‍⚖ 👨‍🍳 🧑‍🍳 🧓 👵 👴 🧒 👧 👦 🙋 🙇 🕴 🤵 👰 🧕 👷 🥷 🦹 🦸 🧙 🧝 🎅',
   people: '👥 🫂 🧑‍🤝‍🧑 👫 👭 👬 🤼 👯',
   family: '👪 🤰 👨‍👩‍👧 👨‍👩‍👧‍👦 👨‍👧 👩‍👧 👩‍👦 👨‍👦 🤱',
   baby: '👶 🍼 🐣 🐥 👼 🧸 🧷',

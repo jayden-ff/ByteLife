@@ -1,7 +1,7 @@
 /* Kopf der Hauptansicht: Gesicht, Name, Pegel der Werte und Geld. */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { STAT_KEYS, type GameState, type StatKey, type Stats } from '../../../core';
-import { fameTier, hasFlag, life, peekFame, worthSeries } from '../../../life';
+import { fameTier, hasFlag, life, peekFame, worthSeries, faceWork } from '../../../life';
 import { tr } from '../../../i18n';
 import { useT } from '../../../i18n/useT';
 import { formatLocalMoney, place, world } from '../../../world';
@@ -23,7 +23,7 @@ export function statShape(key: StatKey, value: number): ShapeId {
 export function PlayerFace({ state, className }: { state: GameState; className?: string }) {
   const { character } = state;
   const look = world(state).appearance;
-  return <Face className={className} age={character.age} alive={character.alive} gender={look?.gender} skin={look?.skinTone} hair={look?.hair} eyes={look?.eyes} mood={character.stats.happiness} />;
+  return <Face className={className} age={character.age} alive={character.alive} gender={look?.gender} skin={look?.skinTone} hair={look?.hair} eyes={look?.eyes} mood={character.stats.happiness} work={faceWork(state)} />;
 }
 
 /** Eine Zeile: was die Figur gerade ist, z. B. „45, Zollbeamter in Berlin“. */

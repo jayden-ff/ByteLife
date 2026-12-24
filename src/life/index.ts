@@ -65,6 +65,7 @@ export * from './volljaehrig';
 export * from './samtly';
 export * from './nacht';
 export * from './unfug';
+export * from './schoenheit';
 export * from './projects';
 export * from './zoo';
 export * from './spielbank';
