@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { heirOptions, summarizeLife } from '../../../life';
+import { gegner, heirOptions, peekDuell, summarizeLife, weitergeben } from '../../../life';
 import { dailyOf, dailyResult, lifeWood } from '../../../meta';
 import { tr } from '../../../i18n';
 import { useT } from '../../../i18n/useT';
@@ -24,7 +24,8 @@ export function EndView({ game, line, onTrophies, onSettings }: { game: Game; li
   const rings = useMemo(() => ringsOf(state), [state]);
   const day = dailyOf(state);
   // Solange ein normales Leben wartet, endet das Leben des Tages hier.
-  const heirs = game.waiting ? [] : heirOptions(state);
+  const d = peekDuell(state);
+  const heirs = game.waiting || d ? [] : heirOptions(state);
   const [heirOpen, setHeirOpen] = useState(false);
   const [scrub, setScrub] = useState<number | null>(null);
   const [shared, setShared] = useState<string | null>(null);
@@ -62,7 +63,9 @@ export function EndView({ game, line, onTrophies, onSettings }: { game: Game; li
       </div>
       <Hills
         step="ende"
-        choices={[
+        choices={d ? [
+          { key: 'duell', label: gegner(d).alive ? tr`Weiter mit ${gegner(d).firstName}` : tr`Wer hat gewonnen?`, meta: gegner(d).alive ? tr`Als Geist darfst du ab und zu spuken` : undefined, onChoose: () => game.apply((s) => weitergeben(s, game.content)) },
+        ] : [
           ...(heirs.length ? [{ key: 'kind', label: tr`Als Kind weiterspielen`, onChoose: () => setHeirOpen(true) }] : []),
           { key: 'neu', label: game.waiting ? tr`Zurück zu ${game.waiting}` : t('action.newLife'), onChoose: game.restart },
         ]}

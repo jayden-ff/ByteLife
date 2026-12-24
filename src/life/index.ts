@@ -93,3 +93,5 @@ export * from './schnapsidee';
 export * from './wege';
 export * from './krone';
 export * from './nachhall';
+export * from './duell';
+export * from './duell-taten';

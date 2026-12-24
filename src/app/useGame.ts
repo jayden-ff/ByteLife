@@ -1,6 +1,6 @@
 /* Verbindet Spielkern, Systeme und Oberfläche: hält den Zustand, speichert und bietet alle Aktionen an. */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { choose, type GameState } from '../core';
+import { choose, randomSeed, type GameState } from '../core';
 import { catalog, lifeContent } from '../content';
 import {
   applyToUniversity,
@@ -22,12 +22,18 @@ import {
   type AfterSchoolChoice,
   continueAsHeir,
   type Will,
+  duell,
+  peekDuell,
+  startDuell,
+  type DuellStart,
+  type FamilyWealth,
 } from '../life';
 import { dailyOf, dailyResult, dailyStart, decodeDaily, syncCollection, trackAchievements, type Collection, type MetaEvent } from '../meta';
-import { commitImport, importCollection, loadGame, parseSave, saveGame, type SaveResult } from './storage';
+import { clearGame, commitImport, importCollection, loadGame, parseSave, saveGame, type SaveResult } from './storage';
 import { tr } from '../i18n';
 import { loadCollection, saveCollection } from './collection-storage';
 import { loadShown, saveShown } from './pool-storage';
+import { duellNamen, leeren, wartend, weglegen } from './duell-storage';
 import { addFriend, addOwn, clearParked, loadDaily, park, parked, saveDaily, takeSharedCode, type DailyBook } from './daily-storage';
 
 function loadMigrated(): GameState | null {
@@ -68,6 +74,10 @@ export function useGame() {
   const [daily, setDaily] = useState<DailyBook>(() => (shared ? addFriend(loadDaily(), shared) : loadDaily()));
   const [dailyOpen, setDailyOpen] = useState<number | null>(shared?.nr ?? null);
   const [waiting, setWaiting] = useState<string | null>(() => parked()?.character.firstName ?? null);
+
+  // Duell zu zweit: ein pausiertes Duell und das Einzelleben, das während eines Duells wartet.
+  const [duellPause, setDuellPause] = useState<[string, string] | null>(() => { const s = wartend('duell'); return s && duellNamen(s); });
+  const [solo, setSolo] = useState<string | null>(() => wartend('solo')?.character.firstName ?? null);
 
   useEffect(() => saveDaily(daily), [daily]);
 
@@ -137,7 +147,71 @@ export function useGame() {
     [update],
   );
 
+  /** Ein laufendes Einzelleben wartet, solange das Duell dran ist. */
+  const soloWeglegen = (): boolean => {
+    if (!state?.character.alive || peekDuell(state) || dailyOf(state) !== null) return true;
+    if (!weglegen('solo', state)) {
+      setNotice(tr`Kein Platz im Speicher, dein Leben läuft normal weiter.`);
+      return false;
+    }
+    setSolo(state.character.firstName);
+    return true;
+  };
+  const beginne = (s: GameState) => {
+    s.gezeigt = { ...loadShown(), ...s.gezeigt };
+    trackAchievements(s, lifeContent);
+    saveGame(s);
+    setNotice(null);
+    setState(s);
+  };
+  /** Aus dem Duell zurück ins wartende Einzelleben oder zur Charaktererstellung. */
+  const zumSolo = () => {
+    const back = wartend('solo');
+    if (back) beginne(refreshNames(migrateState(back), lifeContent));
+    else {
+      clearGame();
+      setNotice(null);
+      setState(null);
+    }
+    leeren('solo');
+    setSolo(null);
+  };
+
   return {
+    /** Namen im pausierten Duell. */
+    duellPause,
+    /** Vorname im Einzelleben, das während des Duells wartet. */
+    solo,
+    /** Neues Duell. Ein pausiertes wird dadurch verworfen, ein laufendes Einzelleben wartet. */
+    startDuell: (start: DuellStart, wealth: FamilyWealth = 'mittel') => {
+      if (!soloWeglegen()) return;
+      leeren('duell');
+      setDuellPause(null);
+      beginne(startDuell(lifeContent, catalog, start, wealth));
+    },
+    /** Gleiche zwei Figuren, neues Glück. */
+    revanche: () => {
+      if (!state) return;
+      const { start } = duell(state);
+      const figuren = start.figuren.map((f) => ({ ...f, seed: randomSeed() })) as DuellStart['figuren'];
+      // Wer verloren hat oder zuletzt an der Reihe war, fängt an.
+      beginne(startDuell(lifeContent, catalog, { ...start, figuren: [figuren[1], figuren[0]] }, 'mittel'));
+    },
+    duellWeglegen: () => {
+      if (!state || !peekDuell(state)) return;
+      if (!weglegen('duell', state)) return setNotice(tr`Kein Platz im Speicher. Das Duell läuft weiter.`);
+      setDuellPause(duellNamen(state));
+      zumSolo();
+    },
+    duellFortsetzen: () => {
+      const s = wartend('duell');
+      if (!s || !soloWeglegen()) return;
+      beginne(refreshNames(migrateState(s), lifeContent));
+      leeren('duell');
+      setDuellPause(null);
+    },
+    /** Duell endgültig beenden. */
+    duellBeenden: zumSolo,
     /** Nur gesetzt, wenn ein Leben läuft. Sonst zeigt die App die Charaktererstellung. */
     state: state as GameState,
     creating: state === null,

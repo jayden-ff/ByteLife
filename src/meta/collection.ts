@@ -52,6 +52,8 @@ export interface Collection {
   lives: number;
   /** Laufendes Leben: schon übernommene Erfolge und ob sein Ende schon gezählt ist. */
   current?: { key: string; ids: string[]; ended?: boolean };
+  /** Leben, die gerade pausieren (Duell zu zweit, Leben des Tages): Geht es weiter, zählt nichts doppelt. */
+  paused?: { key: string; ids: string[]; ended?: boolean }[];
 }
 
 export type MetaEvent =
@@ -188,7 +190,9 @@ export function syncCollection(prev: Collection, state: GameState, content: unkn
   let changed = false;
   const key = lifeKey(state);
   if (next.current?.key !== key) {
-    next.current = { key, ids: [] };
+    const known = [...(next.current ? [next.current] : []), ...(next.paused ?? [])];
+    next.current = known.find((x) => x.key === key) ?? { key, ids: [] };
+    next.paused = known.filter((x) => x.key !== key).slice(0, 4);
     changed = true;
   }
   const cur = next.current!;

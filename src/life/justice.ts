@@ -642,7 +642,7 @@ export function imprison(state: GameState, years: number) {
   j.heat = 0;
   addStat(state, 'happiness', -15);
   const partner = partnerOf(state);
-  if (partner && partner.bond < 60) breakUp(state, partner, tr`${partner.firstName} trennt sich, als du ins Gefängnis musst.`);
+  if (partner && !partner.spieler && partner.bond < 60) breakUp(state, partner, tr`${partner.firstName} trennt sich, als du ins Gefängnis musst.`);
   log(state, tr`Du musst für ${years} Jahr${years === 1 ? '' : 'e'} ins Gefängnis (${justiceRule(state).prison}).`);
 }
 

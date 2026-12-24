@@ -43,20 +43,26 @@ interface Props {
   onLocked: (text: string) => void;
   onHome: () => void;
   onScrub: (age: number | null) => void;
+  /** Duell zu zweit: Der Zug ist vorbei, der Hauptknopf gibt das Handy an diese Person weiter. */
+  pass?: { name: string; onPass: () => void };
 }
 
 /**
  * Steuerung im Daumenbereich. In der Mitte die Lebensscheibe mit dem Knopf fürs nächste Jahr, außen herum die sechs
  * Bereiche. Ist ein Bereich offen, legt sich der Bogen flach und die Scheibe wird zum Rückweg.
  */
-export function Dial({ mode, age, rings, line, active, alerts, buds, place, urgent, onBud, blocked, highlight, caption, onAge, onArea, onLocked, onHome, onScrub }: Props) {
+export function Dial({ mode, age, rings, line, active, alerts, buds, place, urgent, onBud, blocked, highlight, caption, onAge, onArea, onLocked, onHome, onScrub, pass }: Props) {
   const hold = useRef<{ start?: number; tick?: number; ran: boolean }>({ ran: false });
   const ageRef = useRef(onAge);
   const blockedRef = useRef(blocked);
+  const passAt = useRef(0);
+  const passing = !!pass;
+  useEffect(() => { passAt.current = passing ? performance.now() : 0; }, [passing]);
   useEffect(() => {
     ageRef.current = onAge;
     blockedRef.current = blocked;
-    if (blocked) stop();
+    // Beim Vorspulen ist an der Übergabe Schluss.
+    if (blocked || pass) stop();
   });
 
   const stop = () => {
@@ -67,7 +73,7 @@ export function Dial({ mode, age, rings, line, active, alerts, buds, place, urge
 
   // Gedrückt halten spult Jahr für Jahr vor, bis etwas zu entscheiden ist oder der Finger loslässt.
   const press = () => {
-    if (mode !== 'life') return;
+    if (mode !== 'life' || pass) return;
     hold.current.ran = false;
     stop();
     hold.current.start = window.setTimeout(() => {
@@ -106,9 +112,9 @@ export function Dial({ mode, age, rings, line, active, alerts, buds, place, urge
       {caption && mode === 'life' && <p className="dial-caption" role="status">{caption}</p>}
       <button
         type="button"
-        className="dial-core"
+        className={`dial-core${pass && mode === 'life' ? ' is-pass' : ''}`}
         disabled={mode === 'life' && blocked}
-        aria-label={mode === 'area' ? tr`Zurück zum Leben` : tr`${age + 1} werden`}
+        aria-label={mode === 'area' ? tr`Zurück zum Leben` : pass ? tr`Handy an ${pass.name} weitergeben` : tr`${age + 1} werden`}
         onPointerDown={press}
         onPointerUp={stop}
         onPointerLeave={stop}
@@ -116,12 +122,20 @@ export function Dial({ mode, age, rings, line, active, alerts, buds, place, urge
         onContextMenu={(e) => e.preventDefault()}
         onClick={() => {
           if (mode === 'area') onHome();
-          else if (!hold.current.ran) onAge();
+          else if (pass) {
+            // Ein doppeltes Tippen aufs letzte Jahr soll den Zug nicht gleich beenden.
+            if (!hold.current.ran && performance.now() - passAt.current > 500) pass.onPass();
+          } else if (!hold.current.ran) onAge();
           hold.current.ran = false;
         }}
       >
         {mode === 'area' ? (
           <strong>{age}</strong>
+        ) : pass ? (
+          <>
+            <Sym id="swap" />
+            <span>{pass.name}</span>
+          </>
         ) : (
           <>
             <strong key={age} className="dial-next">{age + 1}</strong>

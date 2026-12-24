@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { activeBahn, activeIllnesses, activeMusic, canRetire, copName, crossroads, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, siteView, weltlage, willCost, type LifeContent } from '../life';
+import { gegner, peekDuell, activeBahn, activeIllnesses, activeMusic, canRetire, copName, crossroads, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, siteView, weltlage, willCost, type LifeContent } from '../life';
 import { tr } from '../i18n';
 import { AREAS, type TopicId } from './areas';
 import type { ShapeId } from './symbols/shapes';
@@ -21,6 +21,15 @@ type Source = (state: GameState, content: LifeContent) => AgendaItem[];
 
 const SOURCES: Source[] = [
   (s) => (hasFlag(s, 'inHaft') ? [{ id: 'haft', shape: 'lock', text: tr`Du sitzt in Haft`, topic: 'risiko', weight: 100 }] : []),
+  // Duell zu zweit: wie lange der Zug noch dauert und was man dem Mitspieler in diesem Zug antun könnte.
+  (s) => {
+    const d = peekDuell(s);
+    if (!d || !gegner(d).alive || s.character.age < 3) return [];
+    const n = gegner(d).firstName;
+    const jahre = d.bis - s.character.age;
+    const text = !d.genutzt.length ? tr`Was hast du mit ${n} vor?` : jahre <= 0 ? tr`Dein Zug ist vorbei, ${n} ist dran` : jahre === 1 ? tr`Noch ein Jahr, dann ist ${n} dran` : tr`Noch ${jahre} Jahre, dann ist ${n} dran`;
+    return [{ id: 'duell', shape: 'people', text, topic: 'menschen', weight: d.genutzt.length ? 21 : 48 }];
+  },
   (s) => (s.character.money < 0 ? [{ id: 'minus', shape: 'warn', text: tr`Dein Konto ist im Minus`, topic: 'besitz', weight: 90 }] : []),
   (s, c) =>
     activeIllnesses(s, c)
