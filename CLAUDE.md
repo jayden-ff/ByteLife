@@ -52,7 +52,7 @@ TEXT
 | Ereignisse, Ketten, Szenen, Bedingungen, Effekte, Platzhalter | `docs/ereignisse.md` |
 | Geld, Börse, Firma, Wohnen, Autos, Berater | `docs/geld.md` |
 | Menschen, Erbe, Dynastie, Königshaus, Sorgerecht, Haustiere, Reisen, Lebensziele | `docs/familie.md` |
-| Jobs, Hobbys, Sport, Militär, Politik, Ruhm | `docs/karriere.md` |
+| Jobs, Hobbys, Sport, Militär, Politik, Ruhm, Schönheits-OPs | `docs/karriere.md` |
 | Akte (Klagen, Anzeigen), Kriminalität, Haft | `docs/recht.md` |
 | Projekte (Zoo, Casino, Film …) | `docs/projekte.md` |
 | Länder, Abschlüsse, Umzug, Weltlage | `docs/welt.md` |
