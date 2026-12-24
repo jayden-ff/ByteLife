@@ -3,9 +3,10 @@ import { businessDef, businessLog, currentBusiness, localFactors, staffWage, typ
 import { offerDef, PRICE_MAX, PRICE_MIN } from './business-market';
 import { buyerPrompt, saleOffer, sellBusinessFor } from './business-finance';
 import { applyEquity, keyLeaves } from './business-team';
-import { pickOptions, poolIndex, type MarketPrompt } from './prompts';
+import { pickOptions, poolIndex, settleWindow, type MarketPrompt } from './prompts';
 import { percent } from './random';
 import type { LifeContent } from './types';
+import { registerLifeEffect } from './rules';
 import { addStat, clamp, clone, formatMoney, setFlag, withRng } from './util';
 import { tr } from '../i18n';
 
@@ -258,6 +259,12 @@ function applyEffects(state: GameState, content: LifeContent, b: Business, fx: B
   return extra;
 }
 
+/** Folgen für die eigene Firma aus Ereignissen und Fenstern: { "firma": { "morale": 5, "quality": 2 } }. Ohne Firma passiert nichts. */
+registerLifeEffect('firma', (content) => (s, v) => {
+  const b = currentBusiness(s);
+  if (b) applyEffects(s, content, b, v as BizEffects, 0, '');
+});
+
 /** Löst die offene Firmen-Entscheidung auf. Verändert state. */
 function resolve(state: GameState, content: LifeContent, rng: Rng, index: number): string {
   const b = currentBusiness(state);
@@ -265,8 +272,7 @@ function resolve(state: GameState, content: LifeContent, rng: Rng, index: number
   if (!b || !p) return '';
   b.prompt = null;
   if (p.kind === 'kaufangebot') {
-    if (index === 0) return sellBusinessFor(state, b, Number(p.data.price));
-    return tr`🙅 Du lehnst das Angebot für ${b.name} ab.`;
+    return settleWindow(state, content, rng, p, index, (i) => (i === 0 ? sellBusinessFor(state, b, Number(p.data.price)) : tr`🙅 Du lehnst das Angebot für ${b.name} ab.`));
   }
   const e = events(content).find((x) => `biz:${x.id}` === p.kind);
   if (!e) return '';

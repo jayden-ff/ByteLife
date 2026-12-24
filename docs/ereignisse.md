@@ -61,7 +61,7 @@ Geldfragen (Crash, Steuerprüfung, Klage) rechnen mit Depot und Firma und liegen
 Auch diese Fenster haben Pools. Die festen Antworten stehen im Code, die zusätzlichen in `prompts.json` (`src/life/fenster.ts` mischt sie ein und löst sie auf). Eintragen mit `./bl antwort` und `@prompts:<id>`, z. B. `@prompts:crash`. Schlüssel in `{…}`:
 - `as` tut, was eine feste Antwort tut (Nummer oder Name) und zählt als derselbe Zweig. Mit `still` ohne deren Text.
 - `pay` bucht einen Anteil des Betrags (`{betrag}`, Schlüssel `base` am Fenster), negativ gibt es Geld. Dazu alle Wirkungen für Ereignisse.
-- `[when:{"sieg":1}]` hinter der Antwort: nur, wenn das Fenster diese Angabe hat. `politik` ändert Zustimmung und Partei.
+- `[when:{"sieg":1}]` hinter der Antwort: nur, wenn das Fenster diese Angabe hat. `politik` ändert Zustimmung und Partei, `firma` die eigene Firma, z. B. `firma:{"morale":5}` (Schlüssel: `BizEffects` in `business-events.ts`).
 - Am Fenster: `fest` nennt feste Antworten, die immer dastehen. `frei` hält Plätze für Abwechslung frei, ohne die Angabe bleibt jede feste Entscheidung immer möglich. `book` ist der Posten in der Jahresübersicht.
 - Einstiegstexte abwechseln, ohne den Seed-Zufall zu verschieben: ``anders(s, 'crash', [tr`…`, tr`…`])`` in `prompts.ts` nimmt bei jedem Mal den nächsten.
 

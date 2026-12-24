@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { lifeContent as content } from '../../content';
-import { answerMarketPrompt, forcePrompt, foundBusiness, invest, life, marketPrompt, startLife, visibleIndex, WINDOWS } from '..';
+import { answerBusinessPrompt, answerMarketPrompt, businessPrompt, buyerPrompt, currentBusiness, forcePrompt, foundBusiness, invest, life, marketPrompt, startLife, visibleIndex, WINDOWS } from '..';
 import type { GameState } from '../../core';
 
 /** Namen der festen Antworten in Fenstern, die sie per data.ids oder data.names benennen. */
@@ -72,5 +72,25 @@ describe('Antwort-Pools für feste Fenster', () => {
         expect(r.text, o.label).toMatch(/^\p{Extended_Pictographic}[^{}]+$/u);
       });
     }
+  });
+
+  it('Kaufangebot für die Firma: Verkaufen und Ablehnen bleiben möglich, alles lässt sich auflösen', () => {
+    const base = rich();
+    const b = currentBusiness(base)!;
+    b.prompt = buyerPrompt(base, b, 500_000, 'Ein Konzern');
+    const w = WINDOWS.find((x) => x.id === 'kaufangebot')!;
+    const branches = String(b.prompt.data.idx).split(',').map(Number).map((i) => (i < 6 ? i : w.options[i - 6].ok.as));
+    expect(b.prompt.options.length).toBe(4);
+    expect(branches).toEqual(expect.arrayContaining([0, 1]));
+    w.options.forEach((o, j) => {
+      const s = structuredClone(base);
+      const p = businessPrompt(s)!;
+      p.data = { ...p.data, idx: `${6 + j}` };
+      p.options = [{ label: o.label }];
+      const r = answerBusinessPrompt(s, content, 0);
+      expect(r.text, o.label).toMatch(/^\p{Extended_Pictographic}[^{}]+$/u);
+      expect(Number.isFinite(r.state.character.money), o.label).toBe(true);
+      expect(r.text.includes('ist verkauft'), o.label).toBe(!currentBusiness(r.state));
+    });
   });
 });
