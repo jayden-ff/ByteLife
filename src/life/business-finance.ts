@@ -1,5 +1,6 @@
 import type { GameState, Rng } from '../core';
 import {
+  saleValue,
   businessDef,
   businessLog,
   businessOffers,
@@ -17,6 +18,9 @@ import {
   type BusinessDef,
   type RoundDef,
 } from './business';
+import { FUNDS, hasClause, saleShare, type ClauseId } from './business-data';
+import { convertNotes, fundOf, openTalks } from './business-funding';
+import { living } from './people';
 import { widenWindow, type MarketPrompt } from './prompts';
 import { openScene } from './scenes';
 import { percent } from './random';
@@ -32,6 +36,7 @@ import { tr, numberLocale } from '../i18n';
  * Finanzierungsrunde: Investoren bekommen `share` der Firma. Bewertung vor dem Geld (pre-money) = Firmenwert
  * · Pitch-Faktor (0,75 + 0,6 · Pitch-Leistung + Verhandlung). Betrag = pre · share / (1 − share).
  * Alle bisherigen Anteile werden verwässert: neuer Anteil = alter Anteil · pre / (pre + Betrag).
+ * Nach einem guten Pitch liegen Term Sheets auf dem Tisch (business-funding.ts), der Börsengang geht direkt.
  * Ob es klappt, entscheidet der Pitch (Szene "pitch"): Chance = Grundchance der Runde · (0,3 + 1,4 · Leistung) + Bonus.
  *
  * Gewinne beim Verkauf von Anteilen werden mit 25 % versteuert (vereinfacht wie Kapitalerträge).
@@ -59,12 +64,23 @@ export function foundBusiness(state: GameState, content: LifeContent, id: string
   const { k } = localFactors(next);
   next.character.money -= opt.own;
   const fit = withRng(next, (rng) => rollFit(def, rng));
-  const b = newBusiness(next, def, opt.own + opt.loan - Math.round(def.startCost * k), opt.loan, name, content, fit, starter);
+  const partner = opt.partner ?? 0;
+  const raised = opt.own + opt.loan + partner + (opt.grant ?? 0);
+  const b = newBusiness(next, def, raised - Math.round(def.startCost * k), opt.loan, name, content, fit, starter);
   b.invested = opt.own;
-  (life(next) as { business?: Business | null }).business = b;
+  if (partner && opt.fund) {
+    const f = fundOf(opt.fund);
+    b.ownership = opt.share ?? 0.5;
+    b.investors.push({ name: f.name, round: 'partner', share: 1 - b.ownership, invested: partner, age: next.character.age, fund: f.id, clauses: [...f.klauseln] });
+    b.board = { trust: clamp(62 + (f.fx.trust ?? 0), 0, 100), missed: 0 };
+  }
+  // Holding: Die bisherige Firma läuft unter ihrer Geschäftsführung weiter.
+  const l = life(next);
+  if (l.business) l.firms = [{ ...l.business, passive: true, prompt: null }, ...(l.firms ?? [])];
+  l.business = b;
   setFlag(next, 'gruender', true);
   addStat(next, 'happiness', 5);
-  const text = tr`${def.emoji} Du gründest ${b.name} (${def.name})! Eigenes Geld ${formatMoney(opt.own, next)}${opt.loan ? tr`, Gründerkredit ${formatMoney(opt.loan, next)}` : ''}. In der Kasse nach der Einrichtung: ${formatMoney(b.cash, next)}.`;
+  const text = tr`${def.emoji} Du gründest ${b.name} (${def.name})! Eigenes Geld ${formatMoney(opt.own, next)}${opt.loan ? tr`, Gründerkredit ${formatMoney(opt.loan, next)}` : ''}${partner ? tr`, von ${b.investors[0].name} ${formatMoney(partner, next)}` : ''}. In der Kasse nach der Einrichtung: ${formatMoney(b.cash, next)}.`;
   log(next, text);
   return { state: next, success: true, text };
 }
@@ -186,6 +202,9 @@ export interface RoundOffer {
   chance: number;
 }
 
+/** Startups mit Bauphase: So viele Etappen erwarten die Investoren je Runde. */
+const BUILD_NEEDS: Record<string, number> = { seed: 0, serie_a: 1, serie_b: 2, serie_c: 3 };
+
 function yearsOf(state: GameState, b: Business) {
   return state.character.age - b.foundedAge;
 }
@@ -193,7 +212,7 @@ function yearsOf(state: GameState, b: Business) {
 /** Bonus der Firma beim Pitch: Qualität, Finanzchef, Geschäftsführung. */
 export function firmPitchBonus(b: Business): number {
   const t = teamBonus(b);
-  return (b.quality - 50) / 250 + t.finanzen * 0.08 + t.ceo * 0.05;
+  return (b.quality - 50) / 250 + t.finanzen * 0.08 + t.ceo * 0.05 + (b.insight ?? 0) / 900 + (b.board ? (b.board.trust - 55) / 400 : 0) - (b.stall ?? 0) * 0.06;
 }
 
 /** Gleiche Formel wie die Szene "pitch" in scenes.ts. */
@@ -207,6 +226,7 @@ export function roundOffers(state: GameState, content: LifeContent): RoundOffer[
   const def = businessDef(content, b.id)!;
   const { k } = localFactors(state);
   const done = life(state).actionsThisYear.includes('firma:runde') || b.lastRoundAge === state.character.age;
+  const stages = b.built ?? 0;
   return rounds(content)
     .filter((r) => (r.vc === undefined || r.vc === !!def.vc) && !b.rounds.includes(r.id) && !(b.listed && r.id !== 'ipo') && !(r.id === 'ipo' && b.listed))
     .map((r) => {
@@ -214,14 +234,19 @@ export function roundOffers(state: GameState, content: LifeContent): RoundOffer[
       const amount = Math.round((pre * 1.05 * r.share) / (1 - r.share));
       let reason: string | undefined;
       const rev = b.lastRevenue;
+      // Mit Bauphase zählen geschaffte Etappen statt Umsatz.
+      const need = def.vc && def.build && b.lastRevenue <= 0 ? BUILD_NEEDS[r.id] : undefined;
       if (b.ousted) reason = tr`Du führst die Firma nicht mehr.`;
       else if (done) reason = tr`Dieses Jahr schon gepitcht.`;
       else if (r.after && !b.rounds.includes(r.after)) reason = tr`Erst nach der Runde ${rounds(content).find((x) => x.id === r.after)?.name ?? r.after}.`;
+      else if (b.talks) reason = tr`Erst die offenen Angebote klären.`;
+      else if (def.vc && def.build && r.id === 'angel') reason = tr`Für Business Angels ist das eine Nummer zu groß.`;
+      else if (need !== undefined && stages < need) reason = tr`Erst ${need} geschaffte Bauetappen.`;
       else if (r.minYears && yearsOf(state, b) < r.minYears) reason = tr`Firma muss mindestens ${jahre(r.minYears)} alt sein.`;
       else if (r.maxValuation && pre > r.maxValuation * k) reason = tr`Dafür ist die Firma schon zu groß.`;
       else if (r.minQuality && b.quality < r.minQuality) reason = tr`Qualität mindestens ${r.minQuality}.`;
-      else if (r.minRevenue && rev < r.minRevenue * k) reason = tr`Umsatz mindestens ${formatMoney(r.minRevenue * k, state)}.`;
-      else if (r.minGrowth && b.growth < r.minGrowth) reason = tr`Wachstum mindestens ${Math.round(r.minGrowth * 100)} % im Jahr.`;
+      else if (need === undefined && r.minRevenue && rev < r.minRevenue * k) reason = tr`Umsatz mindestens ${formatMoney(r.minRevenue * k, state)}.`;
+      else if (need === undefined && r.minGrowth && b.growth < r.minGrowth) reason = tr`Wachstum mindestens ${Math.round(r.minGrowth * 100)} % im Jahr.`;
       else if (r.minProfit && b.avgProfit < r.minProfit) reason = tr`Die Firma muss Gewinn machen.`;
       else if (r.minValuation && pre < r.minValuation * k) reason = tr`Firmenwert mindestens ${formatMoney(r.minValuation * k, state)}.`;
       else if (b.ownership < 0.12 && r.id !== 'ipo') reason = tr`Du hast zu wenig Anteile für eine weitere Runde.`;
@@ -247,11 +272,14 @@ export function startPitch(state: GameState, content: LifeContent, roundId: stri
   const def = businessDef(content, b.id)!;
   life(next).actionsThisYear.push('firma:runde');
   const text = withRng(next, (rng) => {
-    const who = rng.pick(offer.round.who);
+    // Am Tisch sitzt ein echter Fonds, beim Börsengang die Bank.
+    const fund = offer.round.id === 'ipo' ? undefined : FUNDS[rng.weightedIndex(FUNDS.map((f) => (f.runden.includes(offer.round.id) && !b.investors.some((i) => i.fund === f.id) ? 1 : 0)))];
+    const who = fund?.name ?? rng.pick(offer.round.who);
     openScene(next, content, rng, 'pitch', {
       round: offer.round.id,
       roundName: offer.round.name,
       investor: who,
+      ...(fund ? { fund: fund.id } : {}),
       speaker: who,
       sector: def.sector,
       firma: b.name,
@@ -285,23 +313,39 @@ export function closePitch(state: GameState, content: LifeContent, ctx: Record<s
     log(state, text);
     return { text, emoji: perf < 0.35 ? '🙅' : '📭', good: false };
   }
+  if (round.id !== 'ipo') {
+    const talks = openTalks(b, round, perf, Number(ctx.terms) || 0, ctx.fund ? String(ctx.fund) : undefined, state.character.age, rng);
+    const n = talks.sheets.length;
+    const text = n > 1 ? tr`${ctx.investor} will einsteigen, und es hat sich herumgesprochen: ${n} Angebote liegen auf dem Tisch. Verhandle und unterschreibe eines, bevor das Jahr um ist.` : tr`${ctx.investor} will einsteigen. Das Angebot liegt auf dem Tisch. Verhandle und unterschreibe, bevor das Jahr um ist.`;
+    log(state, text);
+    return { text, emoji: '📜', good: true };
+  }
   const factor = clamp(0.75 + 0.6 * perf + (Number(ctx.terms) || 0), 0.6, 1.6);
   const text = applyRound(state, content, b, round, String(ctx.investor), factor);
   return { text, emoji: round.id === 'ipo' ? '🔔' : '🎉', good: true };
 }
 
-export function applyRound(state: GameState, content: LifeContent, b: Business, round: RoundDef, investor: string, factor: number): string {
+/** Ausgehandelte Bedingungen statt der üblichen. `paid`: was wirklich ankommt. */
+export interface RoundDeal { pre: number; amount: number; paid?: number; clauses?: ClauseId[]; fund?: string }
+
+export function applyRound(state: GameState, content: LifeContent, b: Business, round: RoundDef, investor: string, factor: number, deal?: RoundDeal): string {
   const def = businessDef(content, b.id)!;
   const { k } = localFactors(state);
-  const pre = Math.round(Math.max(1, b.valuation) * factor);
-  const amount = Math.round((pre * round.share) / (1 - round.share));
+  const pre = deal?.pre ?? Math.round(Math.max(1, b.valuation) * factor);
+  convertNotes(b, pre);
+  const amount = deal?.amount ?? Math.round((pre * round.share) / (1 - round.share));
   const post = pre + amount;
   const keep = pre / post;
-  b.ownership *= keep;
-  for (const i of b.investors) i.share *= keep;
+  // Klausel „schutz“: Wer sie hat, wird nicht verwässert. Den Unterschied zahlst du mit deinen Anteilen.
+  let shield = 0;
+  for (const i of b.investors) {
+    if (i.clauses?.includes('schutz')) shield += i.share * (1 - keep);
+    else i.share *= keep;
+  }
+  b.ownership = Math.max(0.01, b.ownership * keep - shield);
   for (const p of b.team) if (p.equity) p.equity *= keep;
-  b.investors.push({ name: investor, round: round.id, share: amount / post, invested: amount, age: state.character.age });
-  b.cash += amount;
+  b.investors.push({ name: investor, round: round.id, share: amount / post, invested: deal?.paid ?? amount, age: state.character.age, ...(deal?.fund ? { fund: deal.fund } : {}), ...(deal?.clauses?.length ? { clauses: [...deal.clauses] } : {}) });
+  b.cash += deal?.paid ?? amount;
   b.rounds.push(round.id);
   b.valuation = post;
   let text: string;
@@ -352,13 +396,14 @@ export function sellShares(state: GameState, content: LifeContent, fraction: num
 // Verkauf und Schließung
 
 /** Kaufangebot für die ganze Firma (Preis als Vielfaches des Firmenwerts). */
-export function saleOffer(b: Business, rng: Rng): number {
-  return Math.round(b.valuation * (0.8 + rng.next() * 0.5));
+export function saleOffer(def: BusinessDef, b: Business, k: number, rng: Rng): number {
+  // Vorkaufsrecht schreckt andere Käufer ab.
+  return Math.round(saleValue(def, b, k) * (0.8 + rng.next() * 0.5) * (hasClause(b, 'vorkauf') ? 0.88 : 1));
 }
 
 /** Firma an einen Käufer abgeben. Verändert state. Gibt den Text zurück. */
 export function sellBusinessFor(state: GameState, b: Business, price: number): string {
-  const mine = Math.round(price * b.ownership);
+  const mine = saleShare(b, price);
   const tax = Math.round(Math.max(0, mine - b.invested) * GAIN_TAX);
   state.character.money += mine - tax;
   addStat(state, 'happiness', mine > b.invested ? 10 : 2);
@@ -372,7 +417,8 @@ export function sellBusinessFor(state: GameState, b: Business, price: number): s
 
 /** Käufer suchen: einmal im Jahr. Erzeugt eine Firmen-Entscheidung mit einem Angebot. */
 export function findBuyer(state: GameState, content: LifeContent) {
-  const { b } = need(state, content);
+  const { b, def } = need(state, content);
+  const { k } = localFactors(state);
   if (b.listed) return { state, success: false, text: tr`An der Börse verkaufst du Aktien statt der ganzen Firma.` };
   if (b.valuation <= 0) return { state, success: false, text: tr`Gerade will niemand kaufen. Die Firma ist nichts wert.` };
   const next = clone(state);
@@ -380,7 +426,7 @@ export function findBuyer(state: GameState, content: LifeContent) {
   const nb = currentBusiness(next)!;
   const text = withRng(next, (rng) => {
     if (!rng.chance(clamp(0.45 + nb.quality / 200 + (nb.lastProfit > 0 ? 0.15 : -0.1), 0.15, 0.9))) return tr`🔍 Du suchst Käufer für ${nb.name}, aber niemand beißt an.`;
-    const price = saleOffer(nb, rng);
+    const price = saleOffer(def, nb, k, rng);
     nb.prompt = buyerPrompt(next, nb, price, rng.pick([tr`Ein Konkurrent`, tr`Ein Konzern`, tr`Eine Investorengruppe`, tr`Eine Unternehmerin aus der Region`, tr`Ein Mitarbeiter mit Bankkredit`]));
     return tr`🔍 Es gibt ein Angebot für ${nb.name}!`;
   });
@@ -390,12 +436,13 @@ export function findBuyer(state: GameState, content: LifeContent) {
 
 /** Kaufangebot für die ganze Firma, mit Zusatzantworten aus prompts.json. Merkt sich in state, was schon zu sehen war. */
 export function buyerPrompt(state: GameState, b: Business, price: number, who: string): MarketPrompt {
-  const mine = Math.round(price * b.ownership);
+  const mine = saleShare(b, price);
+  const note = b.build ? tr`Für eine halbe Baustelle zahlt niemand Traumpreise.` : tr`Der aktuelle Firmenwert liegt bei ${formatMoney(b.valuation, state)}.`;
   const p: MarketPrompt = {
     kind: 'kaufangebot',
     emoji: '🤝',
     title: tr`Kaufangebot`,
-    text: tr`${who} will ${b.name} kaufen und bietet ${formatMoney(price, state)} für die ganze Firma${b.ownership < 1 ? tr`. Dein Anteil davon: ${formatMoney(mine, state)}` : ''}. Der aktuelle Firmenwert liegt bei ${formatMoney(b.valuation, state)}.`,
+    text: tr`${who} will ${b.name} kaufen und bietet ${formatMoney(price, state)} für die ganze Firma${b.ownership < 1 ? tr`. Dein Anteil davon: ${formatMoney(mine, state)}` : ''}. ${note}`,
     options: [{ label: tr`🤝 Verkaufen` }, { label: tr`🙅 Ablehnen und weitermachen` }],
     defaultIndex: 1,
     data: { price, mine, team: b.staff > 0 ? 1 : 0 },
@@ -407,13 +454,14 @@ export function buyerPrompt(state: GameState, b: Business, price: number, who: s
 export function closeQuote(state: GameState, content: LifeContent): { payout: number; personalDebt: number } {
   const { b, def } = need(state, content);
   const { k } = localFactors(state);
-  const rest = b.cash - b.debt + def.startCost * k * 0.1;
-  return rest >= 0 ? { payout: Math.round(rest * b.ownership), personalDebt: 0 } : { payout: 0, personalDebt: guarantee(def, b, -rest) };
+  const rest = b.cash - b.debt + (b.sunk ? b.sunk * 0.45 : def.startCost * k * 0.1) - (b.friends ?? 0);
+  return rest >= 0 ? { payout: saleShare(b, rest), personalDebt: 0 } : { payout: 0, personalDebt: guarantee(def, b, -rest) };
 }
 
 /** Bei kleinen Firmen bürgt man privat für Bankkredite (bis zur Hälfte). */
 function guarantee(def: BusinessDef, b: Business, gap: number): number {
-  return def.vc || b.investors.length ? 0 : Math.round(Math.min(gap, b.debt) * 0.5);
+  if (def.vc || b.investors.length) return 0;
+  return Math.round(Math.min(gap, b.debt) * (def.heavy ? 0.1 : 0.5));
 }
 
 export function closeBusiness(state: GameState, content: LifeContent) {
@@ -438,5 +486,10 @@ export function goBankrupt(state: GameState, def: BusinessDef, b: Business, age:
   setFlag(state, 'firmaPleite', true);
   addStat(state, 'happiness', -12);
   log(state, tr`💸 ${b.name} ist pleite. Du musst Insolvenz anmelden.${owe > 0 ? tr` Aus der Bürgschaft zahlst du privat ${formatMoney(owe, state)}.` : ''}`, age);
+  if (b.friends) {
+    // Freunde und Familie haben Geld verloren. Das vergisst niemand so schnell.
+    for (const p of living(state).filter((x) => x.bond >= 45).slice(0, 4)) p.bond = clamp(p.bond - 18, 0, 100);
+    log(state, tr`👪 Das Geld von Freunden und Familie ist auch weg. Beim nächsten Fest wird es still, wenn du reinkommst.`, age);
+  }
   endBusiness(state, 'pleite', 0);
 }

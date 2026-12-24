@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "achievements": [
+  {"id":"firma_bau","category":"firma","emoji":"🏗️","rarity":"gold","title":"Schere, Band, Applaus","description":"Eine Firma von der ersten Baustelle bis zur Eröffnung gebracht.","when":{"hadFlag":"firma_eroeffnung"}},
+  {"id":"firma_grossprojekt","category":"firma","emoji":"📐","rarity":"gold","title":"Größer geht immer","description":"Ein Großprojekt der Firma zu Ende gebracht.","when":{"hadFlag":"firma_grossprojekt"}},
+  {"id":"firma_projekte_vier","category":"firma","emoji":"🌉","rarity":"platin","title":"Baumeisterei","description":"Mit einer Firma vier Großprojekte geschafft.","when":{"firmProjects":4}},
+  {"id":"firma_mond","category":"firma","emoji":"🌙","rarity":"platin","title":"Filiale mit Aussicht","description":"Mit der Firma bis zum Mond gekommen.","secret":true,"when":{"hadFlag":"firma_mond"}},
+  {"id":"firma_ausland","category":"firma","emoji":"🗺️","rarity":"gold","title":"Fünf Zeitzonen, eine Kaffeemaschine","description":"Mit einer Firma in fünf Auslandsmärkten vertreten.","when":{"firmRegions":5}},
+  {"id":"firma_holding","category":"firma","emoji":"🏘️","rarity":"gold","title":"Alles meins","description":"Drei Firmen gleichzeitig besessen.","when":{"firmsNow":3}},
+  {"id":"firma_woche","category":"firma","emoji":"🔥","rarity":"silber","title":"Schlaf ist eine Meinung","description":"100 Stunden in der Woche für die eigene Firma geplant.","when":{"firmHours":100}},
+  {"id":"firma_pivot","category":"firma","emoji":"🔁","rarity":"silber","title":"War immer so geplant","description":"Die Firma komplett umgeworfen und etwas anderes gemacht.","when":{"hadFlag":"pivot"}},
+  {"id":"firma_geschoent","category":"firma","emoji":"✨","rarity":"silber","title":"Kreative Buchhaltung","description":"Dem Beirat Zahlen gezeigt, die sich vorher umgezogen haben.","secret":true,"when":{"hadFlag":"zahlen_geschoent"}},
+  {"id":"firma_fusion","category":"firma","emoji":"⚛️","rarity":"platin","title":"Sonne im Keller","description":"Eine Fusionsfirma gegründet.","when":{"bizType":"fusion"}},
+  {"id":"firma_club","category":"firma","emoji":"⚽","rarity":"gold","title":"Elf Diven müsst ihr sein","description":"Einen Fußballclub besessen.","when":{"bizType":"fussballclub"}},
+  {"id":"firma_airline","category":"firma","emoji":"✈️","rarity":"gold","title":"Fensterplatz fürs Leben","description":"Eine Airline gegründet.","when":{"bizType":"airline"}}
+ ]
+}

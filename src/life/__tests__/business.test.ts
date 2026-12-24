@@ -3,6 +3,7 @@ import { catalog, lifeContent as content } from '../../content';
 import { Rng, SHOWN, type GameState } from '../../core';
 import {
   answerBusinessPrompt,
+  BIG_PROJECTS,
   applyRound,
   autoScene,
   branchExperience,
@@ -21,6 +22,7 @@ import {
   currentBusiness,
   experienceYears,
   forceBusinessEvent,
+  FOREIGN,
   forecast,
   foundBusiness,
   giveEquity,
@@ -305,9 +307,20 @@ describe('Firmen-Ereignisse', () => {
   it('jedes Ereignis ist für eine Firma erreichbar und mit jeder Antwort lösbar', () => {
     const seen = new Set<string>();
     for (const e of content.business!.events) {
-      for (const type of TYPES) {
+      for (const type of e.when?.types ?? [...TYPES, 'neobank', 'hotel']) {
         const s = prepared(type);
         const b = biz(s);
+        // Neues: Bauphase, Größe, Beirat, Woche, Ausland, Großprojekt, zweite Firma
+        if (e.when?.phase !== 'bau') delete b.build;
+        b.stage = e.when?.minStage ?? e.when?.maxStage ?? 1;
+        if (e.when?.maxYears !== undefined) b.foundedAge = s.character.age - Math.max(0, Math.min(e.when.maxYears, e.when.minYears ?? 0));
+        if (e.when?.hasBoard || e.when?.minTrust !== undefined || e.when?.maxTrust !== undefined) b.board = { trust: e.when.minTrust ?? e.when.maxTrust ?? 50, missed: 0 };
+        if (e.when?.minHours) b.week = { produkt: 5, kunden: 2, team: 2, geld: 1 };
+        if (e.when?.minRegions) b.regions = FOREIGN.slice(0, e.when.minRegions).map((m) => m.id);
+        if (e.when?.project) b.project = { id: BIG_PROJECTS[0].id, step: 0, mode: 'normal', slips: 0 };
+        if (e.when?.holding) life(s).firms = [structuredClone(b)];
+        if (e.when?.pivoted) b.pivots = 1;
+        if (e.when?.hasInvestors && !b.investors.length) b.investors.push({ name: 'VC', round: 'seed', share: 0.2, invested: 1, age: 29 });
         // Sonderfälle: Börse, Beirat, schlechte Stimmung
         if (e.when?.public) b.listed = { ipoAge: 29, sentiment: 1 };
         if (e.when?.ownershipBelow !== undefined) {

@@ -66,3 +66,9 @@ export function hash(text: string): number {
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
   return (h ^ (h >>> 15)) >>> 0;
 }
+
+/** Runde Beträge für Angebote und Preise: drei gültige Stellen. */
+export function niceMoney(v: number): number {
+  const m = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, Math.abs(v)))) - 2);
+  return Math.round(v / m) * m;
+}

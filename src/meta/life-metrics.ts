@@ -1,5 +1,6 @@
 import { STAT_KEYS, type GameState } from '../core';
 import {
+  allFirms,
   bestUniPrestige,
   languageOf,
   lifestyleOf,
@@ -11,7 +12,9 @@ import {
   personAge,
   politics,
   QUAL_ISCED,
+  weekHours,
   world as lifeWorld,
+  type Business,
   type LifeContent,
   type LifeData,
 } from '../life';
@@ -104,7 +107,7 @@ function birthCountry(state: GameState): string {
 
 function businesses(state: GameState) {
   const l = lifeOf(state);
-  return [...(l.businessHistory ?? []).map((b) => ({ id: b.id, staff: b.peakStaff, value: b.peakValue })), ...(l.business ? [{ id: l.business.id, staff: Math.max(l.business.peakStaff ?? 0, l.business.staff), value: Math.max(l.business.peakValue ?? 0, l.business.valuation) }] : [])];
+  return [...(l.businessHistory ?? []).map((b) => ({ id: b.id, staff: b.peakStaff, value: b.peakValue })), ...[...(l.business ? [l.business] : []), ...(l.firms ?? [])].map((b) => ({ id: b.id, staff: Math.max(b.peakStaff ?? 0, b.staff), value: Math.max(b.peakValue ?? 0, b.valuation) }))];
 }
 
 function investmentKind(c: MetaContext, id: string): string | undefined {
@@ -220,6 +223,11 @@ registerMetric('officeTerms', (c) => politics(c.state)?.office?.terms ?? 0);
 registerMetric('approval', (c) => (politics(c.state)?.office ? politics(c.state)!.approval : 0), 'stat');
 
 registerMetric('businesses', (c) => businesses(c.state).length);
+const firmMax = (c: MetaContext, f: (b: Business) => number) => Math.max(0, ...allFirms(c.state).map(f));
+registerMetric('firmsNow', (c) => allFirms(c.state).length);
+registerMetric('firmRegions', (c) => firmMax(c, (b) => b.regions?.length ?? 0));
+registerMetric('firmProjects', (c) => firmMax(c, (b) => b.done?.length ?? 0));
+registerMetric('firmHours', (c) => firmMax(c, (b) => (b.week && !b.side ? weekHours(b.week) : 0)));
 registerMetric('employees', (c) => Math.max(0, ...businesses(c.state).map((b) => b.staff)));
 registerMetric('companyValueEur', (c) => eur(c.state, Math.max(0, ...businesses(c.state).map((b) => b.value))), 'eur');
 registerMetric('portfolioEur', (c) => eur(c.state, (lifeOf(c.state).assets?.investments ?? []).reduce((s, h) => s + h.value, 0)), 'eur');

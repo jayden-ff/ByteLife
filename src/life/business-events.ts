@@ -2,12 +2,14 @@ import type { GameState, Rng, StatKey } from '../core';
 import { businessDef, businessLog, currentBusiness, localFactors, staffWage, type Business, type BusinessDef, type BusinessPlan } from './business';
 import { offerDef, PRICE_MAX, PRICE_MIN } from './business-market';
 import { buyerPrompt, saleOffer, sellBusinessFor } from './business-finance';
+import { projectCost } from './business-build';
+import { BASE_WEEK, BIG_PROJECTS, maxReachOf, weekHours } from './business-data';
 import { applyEquity, keyLeaves } from './business-team';
 import { pickOptions, poolIndex, settleWindow, type MarketPrompt } from './prompts';
 import { percent } from './random';
 import type { LifeContent } from './types';
 import { registerLifeEffect } from './rules';
-import { addStat, clamp, clone, formatMoney, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, life, setFlag, withRng } from './util';
 import { oneDot, tr } from '../i18n';
 
 /*
@@ -53,6 +55,16 @@ export interface BizEffects {
   flag?: string;
   /** Dieses Ereignis folgt sicher im nächsten Jahr. */
   next?: string;
+  /** Vertrauen im Beirat, Kundenwissen und wie gut die Idee ankommt (0,1 = spürbar). */
+  trust?: number;
+  insight?: number;
+  fit?: number;
+  /** Baustelle (Bauphase oder Großprojekt): +1 Etappe geschafft, −1 Rückschlag. */
+  build?: number;
+  /** Trubel sofort senken (negativ). */
+  calmNow?: number;
+  /** So viel Prozent der Firma gibst du ab (negativ: bekommst du vom größten Investor zurück). */
+  give?: number;
 }
 
 export interface BizOptionDef {
@@ -74,6 +86,10 @@ export interface BizAmount {
   debt?: number;
   keySalary?: number;
   staffWage?: number;
+  /** Anteil vom Startgeld, von der laufenden Bauetappe oder vom Firmenwert. */
+  start?: number;
+  site?: number;
+  value?: number;
   /** Mindestbetrag in deutschen Euro. */
   min: number;
 }
@@ -106,6 +122,25 @@ export interface BizWhen {
   /** Letztes Jahr ausverkauft bzw. auf Resten sitzen geblieben. */
   soldOut?: boolean;
   leftover?: boolean;
+  /** Bauphase: Ohne Angabe kommt ein Ereignis nur bei Firmen, die schon verkaufen. */
+  phase?: 'bau' | 'immer';
+  vc?: boolean;
+  heavy?: boolean;
+  minStage?: number;
+  maxStage?: number;
+  maxYears?: number;
+  /** Großprojekt läuft. */
+  project?: boolean;
+  hasBoard?: boolean;
+  minTrust?: number;
+  maxTrust?: number;
+  /** Stunden deiner Woche. */
+  minHours?: number;
+  minRegions?: number;
+  /** Mehrere eigene Firmen. */
+  holding?: boolean;
+  pivoted?: boolean;
+  crowd?: boolean;
   /** Wichtigstes Angebot läuft laut Trend heiß (true) oder schlecht (false). */
   hot?: boolean;
 }
@@ -137,7 +172,21 @@ const topRival = (b: Business) => [...(b.market?.rivals ?? [])].sort((x, y) => y
 const topProduct = (b: Business) => [...(b.lineup ?? [])].sort((x, y) => (y.last?.revenue ?? 0) - (x.last?.revenue ?? 0))[0];
 
 function fits(state: GameState, def: BusinessDef, b: Business, w: BizWhen | undefined): boolean {
+  if ((w?.phase ?? '') !== 'immer' && !!b.build !== (w?.phase === 'bau')) return false;
   if (!w) return true;
+  if (w.vc !== undefined && !!def.vc !== w.vc) return false;
+  if (w.heavy !== undefined && !!def.heavy !== w.heavy) return false;
+  if (w.minStage !== undefined && (b.stage ?? 0) < w.minStage) return false;
+  if (w.maxStage !== undefined && (b.stage ?? 0) > w.maxStage) return false;
+  if (w.maxYears !== undefined && state.character.age - b.foundedAge > w.maxYears) return false;
+  if (w.project && !b.project) return false;
+  if (w.hasBoard && !b.board) return false;
+  if (w.minTrust !== undefined && (b.board?.trust ?? 0) < w.minTrust) return false;
+  if (w.maxTrust !== undefined && (b.board?.trust ?? 100) > w.maxTrust) return false;
+  if (w.minHours !== undefined && weekHours(b.week ?? BASE_WEEK) < w.minHours) return false;
+  if (w.minRegions !== undefined && (b.regions?.length ?? 0) < w.minRegions) return false;
+  if (w.holding && !life(state).firms?.length) return false;
+  if (w.pivoted && !b.pivots) return false;
   const { k } = localFactors(state);
   if (w.types && !w.types.includes(def.id)) return false;
   if (w.sectors && !w.sectors.includes(def.sector)) return false;
@@ -180,6 +229,10 @@ function amountOf(state: GameState, def: BusinessDef, b: Business, a: BizAmount 
     (a.debt ?? 0) * b.debt,
     (a.keySalary ?? 0) * (key?.salary ?? 0),
     (a.staffWage ?? 0) * b.staff * staffWage(def, b, kw),
+    (a.start ?? 0) * def.startCost * k,
+    (a.site ?? 0) * (b.build ? def.build?.[b.build.step]?.cost ?? 0 : 0) * k,
+    (a.site ?? 0) * (b.project ? projectCost(b, b.project.id, k) : 0),
+    (a.value ?? 0) * b.valuation,
   );
   const mag = Math.pow(10, Math.max(2, Math.floor(Math.log10(Math.max(1, v))) - 1));
   return Math.round(v / mag) * mag;
@@ -228,7 +281,7 @@ function makePrompt(state: GameState, _content: LifeContent, def: BusinessDef, b
   };
 }
 
-function applyEffects(state: GameState, content: LifeContent, b: Business, fx: BizEffects, amount: number, keyId: string): string[] {
+export function applyEffects(state: GameState, content: LifeContent, b: Business, fx: BizEffects, amount: number, keyId: string): string[] {
   const extra: string[] = [];
   if (fx.quality) b.quality = clamp(b.quality + fx.quality, 0, 100);
   if (fx.brand) b.brand = clamp(b.brand + fx.brand, 0, 100);
@@ -237,7 +290,7 @@ function applyEffects(state: GameState, content: LifeContent, b: Business, fx: B
   if (fx.staffPct) b.staff = Math.max(0, Math.round(b.staff * (1 + fx.staffPct / 100)));
   if (fx.reachPct) {
     const def = businessDef(content, b.id);
-    b.reach = clamp(b.reach * (1 + fx.reachPct / 100), 1, def?.maxReach ?? 100);
+    b.reach = clamp(b.reach * (1 + fx.reachPct / 100), 1, def ? maxReachOf(def, b) : 100);
   }
   if (fx.debtPct) b.debt = Math.max(0, Math.round(b.debt * (1 + fx.debtPct / 100)));
   if (fx.rate) b.rate = Math.round((b.rate + fx.rate) * 1000) / 1000;
@@ -252,6 +305,36 @@ function applyEffects(state: GameState, content: LifeContent, b: Business, fx: B
   const rival = topRival(b);
   if (fx.rival && rival) rival.power = clamp(rival.power + fx.rival, 5, 95);
   if (fx.strain) b.strain = clamp((b.strain ?? 0) + fx.strain, 0, 100);
+  if (fx.calmNow) b.strain = clamp((b.strain ?? 0) + fx.calmNow, 0, 100);
+  if (fx.trust && b.board) b.board.trust = clamp(b.board.trust + fx.trust, 0, 100);
+  if (fx.insight) b.insight = clamp((b.insight ?? 0) + fx.insight, 0, 100);
+  if (fx.fit) b.fit = clamp((b.fit ?? 1) + fx.fit, 0.2, 2.4);
+  const site = b.build ?? b.project;
+  if (fx.build && site) {
+    if (fx.build < 0) site.slips += 1;
+    else {
+      // Geschenkte Etappe, aber nie die letzte: Die Eröffnung gehört dem Jahreswechsel.
+      const total = b.build ? businessDef(content, b.id)?.build?.length ?? 1 : BIG_PROJECTS.find((p) => p.id === b.project!.id)?.etappen.length ?? 1;
+      if (site.step < total - 1) {
+        site.step += 1;
+        site.slips = 0;
+        if (b.build) b.built = (b.built ?? 0) + 1;
+      } else site.slips = Math.max(1, site.slips + 1);
+    }
+  }
+  if (fx.give && fx.give < 0) {
+    // Anteile zurückholen: vom größten Investor.
+    const from = [...b.investors].sort((x, y) => y.share - x.share)[0];
+    const got = Math.min(-fx.give / 100, from?.share ?? 0);
+    if (from) from.share -= got;
+    b.ownership = Math.min(1, b.ownership + got);
+  } else if (fx.give) {
+    const f = 1 - fx.give / 100;
+    b.ownership *= f;
+    for (const i of b.investors) i.share *= f;
+    for (const p of b.team) if (p.equity) p.equity *= f;
+    b.investors.push({ name: tr`Neue Gesellschafter`, round: 'extra', share: fx.give / 100, invested: 0, age: state.character.age });
+  }
   if (fx.price) for (const p of b.lineup ?? []) p.price = Math.round(clamp(p.price * fx.price, PRICE_MIN, PRICE_MAX) * 100) / 100;
   if (fx.flag) setFlag(state, fx.flag, true);
   if (fx.next) b.queued = fx.next;
@@ -301,8 +384,8 @@ export function resolvePendingBusinessPrompt(state: GameState, content: LifeCont
   const b = currentBusiness(state);
   if (!b?.prompt) return;
   const text = resolve(state, content, rng, b.prompt.defaultIndex);
-  const after = currentBusiness(state);
-  if (text && after) businessLog(state, after, text, age);
+  // Nach einem Verkauf steht der Eintrag schon da, und in der Holding ist jetzt eine andere Firma dran.
+  if (text && currentBusiness(state) === b) businessLog(state, b, text, age);
 }
 
 /** Im Jahreslauf: vielleicht eine neue Firmen-Entscheidung würfeln. */
@@ -321,9 +404,9 @@ export function rollBusinessEvent(state: GameState, content: LifeContent, rng: R
   }
 
   // Übernahmeangebot: wächst die Firma stark, klopfen Käufer von selbst an.
-  if (!nb.listed && nb.valuation > 0 && nb.growth > 0.3 && nb.lastRevenue > 0 && age - (nb.promptAges?.kaufangebot ?? -99) >= 3 && rng.chance(0.25)) {
+  if (!nb.listed && !nb.build && nb.valuation > 0 && nb.growth > 0.3 && nb.lastRevenue > 0 && age - (nb.promptAges?.kaufangebot ?? -99) >= 3 && rng.chance(0.25)) {
     (nb.promptAges ??= {}).kaufangebot = age;
-    nb.prompt = buyerPrompt(state, nb, saleOffer(nb, rng), rng.pick([tr`Ein großer Konzern`, tr`Ein ausländischer Konkurrent`, tr`Ein Finanzinvestor`]));
+    nb.prompt = buyerPrompt(state, nb, saleOffer(def, nb, localFactors(state).k, rng), rng.pick([tr`Ein großer Konzern`, tr`Ein ausländischer Konkurrent`, tr`Ein Finanzinvestor`]));
     return;
   }
 
@@ -358,8 +441,7 @@ export function answerBusinessPrompt(state: GameState, content: LifeContent, ind
   const b = currentBusiness(next);
   if (!b?.prompt) throw new Error('Gerade steht keine Firmen-Entscheidung an.');
   const text = withRng(next, (rng) => resolve(next, content, rng, index));
-  const after = currentBusiness(next);
-  if (text && after) businessLog(next, after, text);
+  if (text && currentBusiness(next) === b) businessLog(next, b, text);
   return { state: next, success: true, text };
 }
 

@@ -227,6 +227,8 @@ export interface LifeData {
   market?: import('./market').MarketData;
   /** Eigene Firma (src/life/business.ts). */
   business?: import('./business').Business | null;
+  /** Weitere eigene Firmen, die nebenher laufen (business-capital.ts). */
+  firms?: import('./business').Business[];
   /** Frühere eigene Firmen (für Jobvorschläge, Erfolge und die Familienchronik). */
   businessHistory?: import('./business').BusinessRecord[];
   /** Politik: Partei, Ämter, Wahlkampf, Gesetze (src/life/politics.ts). */

@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { activeIllnesses, activeMusic, canRetire, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, weltlage, willCost, type LifeContent } from '../life';
+import { activeIllnesses, activeMusic, canRetire, crossroads, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, siteView, weltlage, willCost, type LifeContent } from '../life';
 import { tr } from '../i18n';
 import { AREAS, type TopicId } from './areas';
 import type { ShapeId } from './symbols/shapes';
@@ -72,12 +72,17 @@ const SOURCES: Source[] = [
     return m.stress >= 65 && !m.solo ? [{ id: 'musik', shape: 'bolt', text: tr`Bei „${m.name}“ knistert es`, topic: 'projekte', weight: 34 }] : [];
   },
   // Firma: Preiskampf und leere Kasse sind dringend, sonst erinnert ein Hinweis an den offenen Jahresplan.
-  (s) => {
+  (s, content) => {
     const b = currentBusiness(s);
     if (!b || b.ousted || hasFlag(s, 'inHaft')) return [];
     const war = b.market?.rivals.find((r) => r.war);
     if (b.cash < 0) return [{ id: 'firma', shape: 'warn', text: tr`Die Kasse von ${b.name} ist leer`, topic: 'firma', weight: 62 }];
+    if (b.talks) return [{ id: 'firma', shape: 'scroll', text: tr`Angebote für ${b.name} liegen auf dem Tisch`, topic: 'firma', weight: 58 }];
+    if (siteView(s, content)?.short) return [{ id: 'firma', shape: 'crane', text: tr`Baustopp bei ${b.name}: Es fehlt Geld`, topic: 'firma', weight: 57 }];
+    if (b.board && b.board.trust < 25 && b.ownership < 0.5) return [{ id: 'firma', shape: 'warn', text: tr`Der Beirat von ${b.name} zweifelt an dir`, topic: 'firma', weight: 54 }];
     if (war) return [{ id: 'firma', shape: 'fist', text: tr`${war.name} plant einen Preiskampf`, topic: 'firma', weight: 52 }];
+    if (b.build) return [];
+    if (crossroads(s).some((r) => r.open)) return [{ id: 'firma', shape: 'compass', text: tr`${b.name} steht vor einer Weiche`, topic: 'firma', weight: 45 }];
     return b.planned ? [] : [{ id: 'firma', shape: 'chartup', text: tr`Jahresplan für ${b.name} machen`, topic: 'firma', weight: 44 }];
   },
   // Königshaus: ein wütendes Volk ist dringend, sonst erinnert ein Hinweis an Erlass und Termine.

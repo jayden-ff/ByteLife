@@ -32,6 +32,8 @@ import {
   answerBusinessPrompt,
   roundOffers,
   startPitch,
+  bestSheet,
+  signSheet,
   marketPrompt,
   answerMarketPrompt,
   visibleIndex,
@@ -360,6 +362,8 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
         // Investoren: wer kann, pitcht ab und zu (Antworten wie ein guter Spieler).
         const round = roundOffers(s, content).find((o) => o.eligible);
         if (round && bot.chance(0.5)) try_(() => autoScene(startPitch(s, content, round.round.id).state, content, 'best'));
+        const sheet = bestSheet(currentBusiness(s)!);
+        if (sheet) try_(() => signSheet(s, content, sheet.id).state);
       }
 
       // Wohnen wie ein durchschnittlicher Spieler: bei Enge größer mieten, mit Job und Eigenkapital kaufen,
