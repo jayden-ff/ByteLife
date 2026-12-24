@@ -44,6 +44,17 @@ Alles hier ist reine Anzeige: kein Zufallszug, keine Spiellogik, nichts im Spiel
 - **Bild vor einer Antwort:** `antwortbild.ts` ordnet Wörter Symbolen zu, wörtliche Rede bekommt eine Sprechblase. Wird jemand aus dem eigenen Leben beim Vornamen genannt, steht dort das Gesicht. Dasselbe gilt für Einträge im Lebenslauf.
 - **Gespräche:** `Gegenueber.tsx` legt je Szenenart fest, wer gegenübersitzt.
 
+## Szenen, Erinnerungsbilder und Effekte
+
+Alles in `ui/panorama`, reine Anzeige aus dem Spielstand, kein Zufallszug.
+
+- **Szene oben in jedem Bereich:** `szenen.ts` hat je Thema (`THEMEN`) und je Projekt (`PROJEKT`) eine Funktion, die Hintergrund, Teile und Menschen beschreibt. Raster 390 × 150, sichtbar sind die unteren 128, `x` ist die Mitte, `y` der Abstand vom Boden. Neues Thema oder Projekt: dort eine Funktion ergänzen, der Test „Szenen“ meldet Lücken. Der Staat hat seine eigene Karte (`StateMap`).
+- **Himmel:** Tag, Abend und Nacht nach der Uhr des Geräts (im Dunkelmodus immer Nacht), Jahreszeit nach Monat und Land. Im Dezember Lichter und Baum, an den Feiertagen Weihnachtsmützen, Ende Oktober ein Kürbis, an Silvester Feuerwerk. Nachts trägt der Bereich `data-licht='nacht'`, Titel und Reiter werden hell.
+- **Bewegung:** `tut` an einem Teil wählt eine Bewegung aus `styles/panorama.css`. Nur `transform` und `opacity`, höchstens etwa sechs bewegte Teile je Szene. Außerhalb des Bildes ruht alles (`data-ruht`), bei „Bewegung reduzieren“ steht alles still.
+- **Dinge:** `dinge.ts` zeichnet Häuser, Autos, Tiere, Firmensitze und Geld in echten Farben. In Listen über `<Bildchen art="haus|auto|tier" …>`, Berufe über `<IchAls>` (du in Arbeitskleidung). Fenster tragen die Klasse `f` und leuchten nachts.
+- **Erinnerungsbilder:** `erinnerung.ts` macht aus gespeicherten Daten (Hochzeitsalter, Kinder, Todesfälle, `cvEntries`) höchstens ein Bild je Jahr für den Lebenslauf und das Album am Lebensende. Nie an Texten festmachen. Sie stehen still.
+- **Effekte:** `Funken.tsx` vergleicht zwei Spielstände (`effektFuer`) und lässt Münzen, Herzen oder Konfetti fliegen, höchstens 16 Teilchen für rund eine Sekunde.
+
 ## Aufbau
 
 `App.tsx` Hülle und offene Fragen, `components/life` Hauptansicht (Kopf, Lebenslauf, Scheibe, Lebensende), `components/tabs` und Geschwister die Themen, `styles/` getrennt nach Grundlagen, Hauptansicht, Entscheidungen, Bereichen und Einzelteilen.

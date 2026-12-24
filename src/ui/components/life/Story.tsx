@@ -7,6 +7,9 @@ import type { AgendaItem } from '../../agenda';
 import { logEmoji } from '../../emoji';
 import { genannt } from '../../buehne/AntwortBild';
 import { MENSCH } from '../../buehne/Buehne';
+import { erinnerungen } from '../../panorama/erinnerung';
+import { Erinnerung } from '../../panorama/Panorama';
+import type { Szene } from '../../panorama/szenen';
 import { Sym, shapeFor } from '../../symbols/Sym';
 import { PersonFace } from '../PersonFace';
 import { onRing, phaseOf } from '../../theme';
@@ -74,6 +77,19 @@ export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen
     return [...m.entries()];
   }, [entries, age]);
 
+  // Bilder vergangener Jahre bleiben dieselben, damit beim Altern nichts neu gezeichnet wird.
+  const alt = useRef({ wer: '', bilder: new Map<number, () => Szene>() });
+  const bilder = useMemo(() => {
+    const wer = `${stand.seed}${stand.character.firstName}`;
+    if (alt.current.wer !== wer) alt.current = { wer, bilder: new Map() };
+    const neu = erinnerungen(stand);
+    for (const [a, bau] of neu) {
+      const da = a < stand.character.age ? alt.current.bilder.get(a) : undefined;
+      if (da) neu.set(a, da); else alt.current.bilder.set(a, bau);
+    }
+    return neu;
+  }, [stand]);
+
   const [all, setAll] = useState(years.length <= FIRST_YEARS);
   const below = useRef<number | null>(null);
   useEffect(() => {
@@ -111,6 +127,9 @@ export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen
   }, []);
 
   useEffect(() => { toNow(); }, [count, age, toNow]);
+  // Kommt die Schrift später an, verschieben sich die Zeilen: dann noch einmal ans aktuelle Jahr, außer man hat schon selbst gescrollt.
+  const beruehrt = useRef(false);
+  useEffect(() => { void document.fonts?.ready.then(() => window.setTimeout(() => { if (beruehrt.current) return; settled.current = false; toNow(); }, 160)); }, [toNow]);
 
   useEffect(() => {
     if (focus === null) return;
@@ -121,12 +140,14 @@ export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen
 
   const onScroll = () => {
     const el = box.current;
-    if (el) setAway(el.scrollHeight - el.clientHeight - el.scrollTop > el.clientHeight * 1.2);
+    // Gemessen am Anfang des aktuellen Jahres, sonst erscheint der Knopf bei einem langen Jahr schon ohne Scrollen.
+    const now = el?.querySelector<HTMLElement>('.year.is-now');
+    if (el && now) setAway(Math.min(now.offsetTop, el.scrollHeight - el.clientHeight) - el.scrollTop > el.clientHeight * 0.9);
   };
 
   return (
     <>
-    <div className="story" ref={box} tabIndex={0} role="region" aria-label={t('label.lifeLog')} onScroll={onScroll}>
+    <div className="story" ref={box} tabIndex={0} role="region" aria-label={t('label.lifeLog')} onScroll={onScroll} onPointerDown={() => { beruehrt.current = true; }} onWheel={() => { beruehrt.current = true; }}>
       <ol className="years">
         {years.map(([a, list], i) => {
           if (i < from) return null;
@@ -141,6 +162,7 @@ export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen
               </div>
               <div className="year-text">
                 {opens && a > 0 && <p className="year-phase">{phase.name}</p>}
+                {bilder.has(a) && <Erinnerung bau={bilder.get(a)!} farbe={color} />}
                 {list.map((entry, j) => {
                   const [symbol, text] = entryParts(entry);
                   return (

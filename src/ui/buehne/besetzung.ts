@@ -123,7 +123,7 @@ function anlassFuer(k: KulisseId, f: Frage, age: number, frau: boolean, held: bo
 const PRIVAT = new Set<KulisseId>(['zuhause', 'kueche', 'garten', 'natur', 'party', 'lokal', 'spielplatz', 'kinderzimmer', 'schlafzimmer', 'nacht', 'strasse', 'bahnhof', 'flughafen', 'markt', 'laden', 'stadt', 'kirche', 'hafen', 'sturm', 'vulkan', 'bank', 'unterwelt', 'schule', 'studio', 'buehne']);
 
 /** Körperhöhe auf der Bühne nach Alter. */
-function hoeheVon(age: number, cm?: number): number {
+export function hoeheVon(age: number, cm?: number): number {
   const kind = age < 1 ? 0.6 : age < 18 ? Math.min(1, 0.62 + age * 0.0225) : 1;
   const gross = cm ? Math.max(0.93, Math.min(1.08, cm / 174)) : 1;
   return kind * (age >= 16 ? gross : 1) * (age >= 74 ? 0.96 : 1);

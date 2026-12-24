@@ -50,12 +50,13 @@ import { ChanceBar, LineChart } from '../charts/LineChart';
 import { MoveSection } from './MoveSection';
 import { tr, numberLocale } from '../../../i18n';
 import { List } from '../List';
+import { Bildchen } from '../../panorama/Bildchen';
 
 const signed = (v: number, fmt: (x: number) => string) => (v > 0 ? `+${fmt(v)}` : v < 0 ? `−${fmt(-v)}` : '±0');
 
 /** Wohnen: Mietwohnung, eigene Immobilien, Kaufen, Renovieren, Vermieten und Umziehen. */
 export function HousingTab({ game }: { game: Game }) {
-  const { state, content } = game;
+  const { state } = game;
   const fmt = (v: number) => formatMoney(v, state);
   const age = state.character.age;
   const hd = peekHousing(state);
@@ -83,7 +84,7 @@ export function HousingTab({ game }: { game: Game }) {
         <h3 className="section-title">{tr`🏡 Du wohnst`}</h3>
         <div className="person">
           <div className="person-head">
-            <span className="job-emoji" aria-hidden="true">{own ? (content.assets.homes.find((h) => h.id === own.id)?.emoji ?? '🏠') : rental.emoji}</span>
+            <Bildchen art="haus" id={own?.id ?? rental.id} name={own?.uid ?? `${rental.id}${hd?.sinceAge ?? 0}${state.seed}`} />
             <span className="job-info">
               <span className="job-title">{own ? tr`${own.name} (Eigentum)` : rental.name}</span>
               <span className="muted small">{city}{hd ? tr` · seit ${age - hd.sinceAge === 0 ? tr`diesem Jahr` : `${age - hd.sinceAge} J.`}` : ''} · {size} {size === 1 ? tr`Person` : tr`Personen`} {tr`auf`} {space} {space === 1 ? tr`Platz` : tr`Plätzen`}{size > space ? ' 😣' : ''}</span>
@@ -139,7 +140,7 @@ function RentalSection({ game }: { game: Game }) {
           ))}
           {offers.map((o) => (
             <li key={o.def.id} className={`job${o.eligible || o.current ? '' : ' is-locked'}`}>
-              <span className="job-emoji" aria-hidden="true">{o.def.emoji}</span>
+              <Bildchen art="haus" id={o.def.id} name={o.def.id} />
               <div className="job-info">
                 <span className="job-title">{o.def.name} · {fmt(o.rent)}{tr`/J.`}</span>
                 <span className="muted small">
@@ -186,7 +187,7 @@ function OwnedHomeCard({ game, home: h }: { game: Game; home: OwnedHome }) {
   return (
     <li className={`person invest${open ? ' is-open' : ''}`}>
       <button type="button" className="person-head" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="job-emoji" aria-hidden="true">{game.content.assets.homes.find((d) => d.id === h.id)?.emoji ?? '🏠'}</span>
+        <Bildchen art="haus" id={h.id} name={h.uid} />
         <span className="job-info">
           <span className="job-title">{h.name}</span>
           <span className="muted small">{placeLabel(h.cityId)} · {lage.emoji} {lage.name} {tr`· Wert`} {fmt(h.value)}</span>
@@ -326,7 +327,7 @@ function MarketSection({ game }: { game: Game }) {
           return (
             <li key={o.id} className={`person invest${open ? ' is-open' : ''}`}>
               <button type="button" className="person-head" aria-expanded={open} onClick={() => setOpenId(open ? null : o.id)}>
-                <span className="job-emoji" aria-hidden="true">{o.emoji}</span>
+                <Bildchen art="haus" id={o.id} name={o.id} />
                 <span className="job-info">
                   <span className="job-title">{o.name} · {fmt(o.price)}</span>
                   <span className="muted small">{o.sqm} {tr`m² · Platz für`} {o.space} {tr`· Miete dafür`} {fmt(o.rent)}{tr`/J. · Rendite`} {o.yieldPct.toLocaleString(numberLocale())} %</span>

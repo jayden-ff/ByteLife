@@ -1,0 +1,115 @@
+/*
+ * Szenen oben in den Bereichen (ui/panorama). Himmel, Titel und Reiter teilen sich eine Fläche, die Szene steht darin.
+ * Alle Dauerbewegungen laufen nur über transform und opacity, also auf der Grafikkarte, und ruhen außerhalb des Bildes.
+ */
+.area { --himmel: color-mix(in oklab, var(--ground) 58%, var(--paper)); }
+[data-scheme='dark'] .area { --himmel: color-mix(in oklab, var(--ground) 92%, var(--strong)); }
+/* Nachts wird der Himmel samt Titel und Reitern dunkel, die Schrift darauf hell. */
+.area:has(.pano[data-licht='nacht']) { --himmel: color-mix(in oklab, var(--strong) 38%, var(--ink)); }
+[data-scheme='dark'] .area:has(.pano[data-licht='nacht']) { --himmel: color-mix(in oklab, var(--ground) 70%, #000000); }
+.area:has(.pano[data-licht='nacht']) > :is(.area-head, .topics) { --ink: #ffffff; --strong: #ffd75e; --muted: rgb(255 255 255 / 0.76); --low: #ffb3ad; color: #ffffff; }
+.area:has(.pano[data-licht='nacht']) > .area-head .btn-round { background: color-mix(in oklab, var(--himmel) 76%, #ffffff); color: #ffffff; }
+.area:has(.pano) > .area-head, .area:has(.pano) > .topics { background: var(--himmel); }
+.pano { position: relative; aspect-ratio: 390 / 128; overflow: hidden; background: var(--himmel); contain: strict; container-type: size; cursor: pointer; --fenster: #cfe6f2; }
+.pano[data-licht='nacht'] { --fenster: #ffe08a; }
+.pano[data-licht='abend'] { --fenster: #ffd9a0; }
+/* Unten läuft die Szene in einem flachen Hügel aus. */
+.pano::after { content: ''; position: absolute; left: -10%; right: -10%; bottom: -21px; height: 30px; border-radius: 50%; background: var(--page); }
+.pano-hinten { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pano-teil, .pano-mensch { position: absolute; display: block; }
+.pano-teil > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.pano-teil > .sym { filter: none; }
+.area .pano[data-licht='nacht'] .pano-teil:not(.auf-tafel) > .sym { --ink: #ffffff; --strong: #ffd75e; --plate: #b9c4ea; color: #ffffff; }
+.pano .auf-tafel > .sym { color: #2c2440; }
+.pano .f { fill: var(--fenster); }
+.pano .fan { fill: #ffe08a; }
+.pano .faus { fill: #8fa9bd; }
+.pano[data-licht='nacht'] .faus { fill: #46536e; }
+
+/* Töne der Kulissen, etwas ruhiger als auf der Bühne. */
+.kulisse-ton .a { fill: color-mix(in oklab, var(--himmel, var(--ground)) 84%, var(--strong)); }
+.kulisse-ton .b { fill: color-mix(in oklab, var(--himmel, var(--ground)) 72%, var(--strong)); }
+.kulisse-ton .c { fill: color-mix(in oklab, var(--himmel, var(--ground)) 56%, var(--strong)); }
+.kulisse-ton .d { fill: color-mix(in oklab, var(--strong) 46%, var(--ink)); }
+.kulisse-ton .w { fill: color-mix(in oklab, var(--himmel, var(--ground)) 44%, #ffffff); }
+.kulisse-ton .l, .kulisse-ton .m, .kulisse-ton .x { fill: none; stroke: color-mix(in oklab, var(--himmel, var(--ground)) 60%, var(--strong)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kulisse-ton .m { stroke-width: 6; }
+.kulisse-ton .x { stroke: color-mix(in oklab, var(--himmel, var(--ground)) 44%, #ffffff); stroke-width: 3; }
+[data-scheme='dark'] .kulisse-ton .d { fill: color-mix(in oklab, var(--strong) 34%, var(--ground)); }
+[data-scheme='dark'] .kulisse-ton .w { fill: color-mix(in oklab, var(--ground) 66%, var(--ink)); }
+[data-scheme='dark'] .kulisse-ton .x { stroke: color-mix(in oklab, var(--ground) 66%, var(--ink)); }
+
+/* Menschen treten nacheinander auf und atmen. */
+.pano-mensch { animation: auftritt 480ms var(--out) both; animation-delay: calc(var(--i) * 60ms); }
+.pano-mensch > .figur { transform-origin: 50% 100%; }
+
+/* --- Bewegungen --- */
+[class*=' tut-'] { animation: 6s ease-in-out infinite both; }
+.tut-treib { animation-name: treib; animation-direction: alternate; }
+.tut-rauch { animation-name: rauch; animation-timing-function: ease-out; }
+.tut-steig { animation-name: steig; animation-timing-function: ease-out; }
+.tut-weh { animation-name: weh; animation-direction: alternate; transform-origin: 0 50%; }
+.tut-schweb { animation-name: schweb; animation-direction: alternate; }
+.tut-fahr, .tut-flieg { animation-name: fahr; animation-timing-function: linear; will-change: transform; }
+.tut-fahr, .tut-flieg { left: 0 !important; }
+.tut-blink { animation-name: blink; animation-timing-function: steps(1); }
+.tut-funkel { animation-name: funkel; animation-direction: alternate; }
+.tut-flacker { animation-name: flacker; animation-timing-function: linear; }
+.tut-pendel { animation-name: pendel; animation-direction: alternate; transform-origin: 50% 0; }
+.tut-strahl { animation-name: strahl; animation-direction: alternate; transform-origin: 50% 0; }
+.tut-dreh { animation-name: dreh; animation-timing-function: linear; }
+.tut-huepf { animation-name: huepf; transform-origin: 50% 100%; }
+.tut-nick { animation-name: nick; animation-direction: alternate; transform-origin: 50% 100%; }
+.tut-puls { animation-name: puls; animation-direction: alternate; }
+.tut-flatter { animation-name: flatter; }
+.tut-platz { animation-name: platz; animation-timing-function: ease-out; }
+.tut-fall { animation-name: fall; animation-timing-function: linear; will-change: transform; }
+@keyframes treib { from { transform: translateX(-22%); } to { transform: translateX(34%); } }
+@keyframes rauch { 0% { opacity: 0; transform: translateY(20%) scale(0.5); } 25% { opacity: 0.9; } 100% { opacity: 0; transform: translate(70%, -260%) scale(1.7); } }
+@keyframes steig { 0% { opacity: 0; transform: scale(0.4); } 20% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-300%); } }
+@keyframes weh { from { transform: skewY(-5deg) scaleX(1); } to { transform: skewY(7deg) scaleX(0.88); } }
+@keyframes schweb { from { transform: translateY(4%) rotate(-1deg); } to { transform: translateY(-6%) rotate(1deg); } }
+@keyframes fahr { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(110cqw); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.12; } }
+@keyframes funkel { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes flacker { 0%, 38%, 46%, 100% { opacity: 1; } 42% { opacity: 0.35; } 70% { opacity: 0.8; } }
+@keyframes pendel { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes strahl { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+@keyframes dreh { to { transform: rotate(360deg); } }
+@keyframes huepf { 0%, 62%, 100% { transform: none; } 66% { transform: scaleY(0.9); } 74% { transform: translateY(-22%); } 82% { transform: scaleY(0.92); } 88% { transform: translateY(-8%); } 94% { transform: none; } }
+@keyframes nick { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes puls { from { transform: scale(0.96); } to { transform: scale(1.06); } }
+@keyframes flatter { 0%, 100% { transform: none; } 20% { transform: translate(70%, -60%) rotate(9deg); } 45% { transform: translate(-40%, -110%) rotate(-7deg); } 70% { transform: translate(-90%, -20%) rotate(5deg); } }
+@keyframes platz { 0% { opacity: 0; transform: scale(0.1); } 15% { opacity: 1; } 60% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12) translateY(6%); } }
+@keyframes fall { from { transform: translateY(0); } to { transform: translateY(50%); } }
+.pano[data-ruht] *, .life:has(.sheet) .pano * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .pano-teil, .pano-mensch { animation: none !important; } .tut-fahr, .tut-flieg, .tut-rauch, .tut-steig { display: none !important; } }
+
+/* --- Kleine Zeichnungen in Listen --- */
+.bildchen { flex: none; width: 64px; height: 50px; margin: -4px -4px -4px -8px; overflow: visible; }
+.bildchen-auto { height: 32px; }
+.bildchen-tier { width: 44px; height: 40px; margin: -2px -4px -2px -4px; }
+.bildchen .f { fill: #cfe6f2; }
+[data-scheme='dark'] .bildchen .f { fill: #ffe08a; }
+.person-head > .bildchen, .job > .bildchen { position: relative; }
+/* Du in Arbeitskleidung, in einem Fensterbogen. */
+.ich-als { position: relative; flex: none; width: 46px; height: 62px; margin: -2px -6px; overflow: hidden; border-radius: 23px 23px 0 0; background: var(--row-2); }
+.ich-als > .figur { position: absolute; left: 0; top: 3px; width: 100%; height: auto; }
+
+/* --- Erinnerungsbilder im Lebenslauf: stehen still und schließen links an das Farbband an --- */
+.erinnerung { --himmel: color-mix(in oklab, var(--jahr) 46%, var(--paper)); --strong: color-mix(in oklab, var(--jahr) 72%, var(--ink)); margin: 2px calc(-1 * var(--side)) 2px -16px; cursor: default; content-visibility: auto; }
+.erinnerung::after { background: var(--ground); }
+.erinnerung .pano-teil, .erinnerung .pano-mensch { animation: none; }
+.is-now .erinnerung .pano-mensch { animation: auftritt 480ms var(--out) both; animation-delay: calc(120ms + var(--i) * 80ms); }
+[data-scheme='dark'] .erinnerung .w { fill: color-mix(in oklab, var(--himmel) 76%, #ffffff); }
+[data-scheme='dark'] .erinnerung .x { stroke: color-mix(in oklab, var(--himmel) 76%, #ffffff); }
+
+/* --- Kurze Effekte über der Hauptansicht --- */
+.funken { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; contain: strict; }
+.funken > i { position: absolute; left: 0; top: 0; display: block; will-change: transform, opacity; }
+
+/* --- Album am Lebensende --- */
+.album { display: flex; gap: 10px; margin: 4px calc(-1 * var(--side)) 18px; padding: 0 var(--side) 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; list-style: none; }
+.album li { flex: none; width: min(74vw, 300px); scroll-snap-align: center; text-align: center; font-weight: 600; }
+.album .erinnerung { margin: 0 0 4px; --page: transparent; border-radius: 26px 26px 0 0; }
+.album .erinnerung::after { display: none; }

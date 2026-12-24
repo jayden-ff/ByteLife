@@ -19,6 +19,7 @@ import {
 import { useT } from '../../../i18n/useT';
 import { tr } from '../../../i18n';
 import { List } from '../List';
+import { IchAls } from '../../panorama/Bildchen';
 
 /** Job, Aufstieg, Nebenjob und Bewerbungen. */
 export function CareerTab({ game }: { game: Game }) {
@@ -63,7 +64,7 @@ export function CareerTab({ game }: { game: Game }) {
           <h3 className="section-title">{tr`💼 Dein Job`}</h3>
           <div className="person">
             <div className="person-head">
-              <span className="job-emoji" aria-hidden="true">{employer?.emoji ?? def?.emoji ?? '💼'}</span>
+              <IchAls state={state} beruf={job.title} sektor={def?.sector} emoji={employer?.emoji ?? def?.emoji ?? '💼'} />
               <span className="job-info">
                 <span className="job-title">{job.title}</span>
                 <span className="muted small">
@@ -98,7 +99,7 @@ export function CareerTab({ game }: { game: Game }) {
               return (
                 <li key={o.id} className="person">
                   <div className="person-head">
-                    <span className="job-emoji" aria-hidden="true">{jd?.emoji ?? '💼'}</span>
+                    <IchAls state={state} beruf={o.title} sektor={jd?.sector} emoji={jd?.emoji ?? '💼'} />
                     <span className="job-info">
                       <span className="job-title">{o.title}</span>
                       <span className="muted small">{o.employer ?? jd?.title} · {formatMoney(o.salary, state)} {tr`brutto`}</span>
@@ -170,7 +171,7 @@ export function CareerTab({ game }: { game: Game }) {
             <List className="job-list">
               {shown.map(({ job: j, eligible: ok, reason, title, salary, chance, eduBonus, switchBonus, fastTrack }) => (
                 <li key={j.id} className={`job${ok ? '' : ' is-locked'}`}>
-                  <span className="job-emoji" aria-hidden="true">{j.emoji ?? '💼'}</span>
+                  <IchAls state={state} beruf={title} sektor={j.sector} emoji={j.emoji ?? '💼'} />
                   <div className="job-info">
                     <span className="job-title">{title}</span>
                     <span className="muted small">

@@ -2,17 +2,17 @@
  * Kulissen hinter den Figuren einer Entscheidung: flache Silhouetten in den Tönen der Lebensphase, Raster 390 × 150, unten bündig.
  * a, b, c = immer kräftigere Flächen, w = Licht, l und m = Linien (dünn, dick). Welche passt, entscheiden Emoji, Text und Id.
  */
-const r = (x: number, y: number, w: number, h: number, k = 'a', rx = 0) => `<rect class="${k}" x="${x}" y="${y}" width="${w}" height="${h}"${rx ? ` rx="${rx}"` : ''}/>`;
-const c = (x: number, y: number, s: number, k = 'a') => `<circle class="${k}" cx="${x}" cy="${y}" r="${s}"/>`;
-const p = (d: string, k = 'a') => `<path class="${k}" d="${d}"/>`;
-const viele = <T>(list: T[], f: (x: T, i: number) => string) => list.map(f).join('');
-const boden = (y = 118, k = 'a') => r(0, y, 390, 60, k);
-const baum = (x: number, y: number, s: number, k = 'b') => r(x - 3, y, 6, 150 - y, 'c') + c(x, y - s * 0.4, s, k) + c(x - s * 0.7, y, s * 0.7, k) + c(x + s * 0.7, y, s * 0.7, k);
-const tanne = (x: number, y: number, h: number, k = 'b') => p(`M${x} ${y - h}l${h * 0.32} ${h * 0.5}h-${h * 0.14}l${h * 0.24} ${h * 0.5}h-${h * 0.84}l${h * 0.24}-${h * 0.5}h-${h * 0.14}z`, k);
-const wolke = (x: number, y: number, s: number, k = 'w') => c(x, y, s, k) + c(x + s * 1.1, y + s * 0.2, s * 0.8, k) + c(x - s * 1.1, y + s * 0.3, s * 0.7, k) + r(x - s * 1.7, y + s * 0.2, s * 3.5, s * 0.8, k, s * 0.4);
-const haus = (x: number, y: number, w: number, k = 'a') => r(x, y, w, 150 - y, k) + p(`M${x - 6} ${y}h${w + 12}L${x + w / 2} ${y - w * 0.42}z`, 'b') + r(x + w * 0.16, y + 12, w * 0.22, w * 0.22, 'w') + r(x + w * 0.62, y + 12, w * 0.22, w * 0.22, 'w');
+export const r = (x: number, y: number, w: number, h: number, k = 'a', rx = 0) => `<rect class="${k}" x="${x}" y="${y}" width="${w}" height="${h}"${rx ? ` rx="${rx}"` : ''}/>`;
+export const c = (x: number, y: number, s: number, k = 'a') => `<circle class="${k}" cx="${x}" cy="${y}" r="${s}"/>`;
+export const p = (d: string, k = 'a') => `<path class="${k}" d="${d}"/>`;
+export const viele = <T>(list: T[], f: (x: T, i: number) => string) => list.map(f).join('');
+export const boden = (y = 118, k = 'a') => r(0, y, 390, 60, k);
+export const baum = (x: number, y: number, s: number, k = 'b') => r(x - 3, y, 6, 150 - y, 'c') + c(x, y - s * 0.4, s, k) + c(x - s * 0.7, y, s * 0.7, k) + c(x + s * 0.7, y, s * 0.7, k);
+export const tanne = (x: number, y: number, h: number, k = 'b') => p(`M${x} ${y - h}l${h * 0.32} ${h * 0.5}h-${h * 0.14}l${h * 0.24} ${h * 0.5}h-${h * 0.84}l${h * 0.24}-${h * 0.5}h-${h * 0.14}z`, k);
+export const wolke = (x: number, y: number, s: number, k = 'w') => c(x, y, s, k) + c(x + s * 1.1, y + s * 0.2, s * 0.8, k) + c(x - s * 1.1, y + s * 0.3, s * 0.7, k) + r(x - s * 1.7, y + s * 0.2, s * 3.5, s * 0.8, k, s * 0.4);
+export const haus = (x: number, y: number, w: number, k = 'a') => r(x, y, w, 150 - y, k) + p(`M${x - 6} ${y}h${w + 12}L${x + w / 2} ${y - w * 0.42}z`, 'b') + r(x + w * 0.16, y + 12, w * 0.22, w * 0.22, 'w') + r(x + w * 0.62, y + 12, w * 0.22, w * 0.22, 'w');
 const fenster = (x: number, y: number, w: number, h: number) => r(x, y, w, h, 'w', 4) + p(`M${x + w / 2} ${y}v${h}M${x} ${y + h / 2}h${w}`, 'l');
-const lampe = (x: number, y: number) => p(`M${x} 0V${y}`, 'l') + p(`M${x - 17} ${y + 14}a17 16 0 0 1 34 0z`, 'c') + c(x, y + 15, 5, 'w');
+export const lampe = (x: number, y: number) => p(`M${x} 0V${y}`, 'l') + p(`M${x - 17} ${y + 14}a17 16 0 0 1 34 0z`, 'c') + c(x, y + 15, 5, 'w');
 const pflanze = (x: number) => p(`M${x - 9} 124h18l-3 26h-12z`, 'c') + p(`M${x} 126c-4-20-16-24-20-24 0 14 8 22 20 24zM${x} 126c4-26 14-32 20-34 2 18-8 30-20 34zM${x} 126c-6-24-2-38 2-44 8 14 6 32-2 44z`, 'b');
 const bild = (x: number, y: number, w: number, h: number) => r(x, y, w, h, 'b', 2) + r(x + 4, y + 4, w - 8, h - 8, 'w') + p(`M${x + 6} ${y + h - 5}l${w * 0.25}-${h * 0.4} ${w * 0.18} ${h * 0.2} ${w * 0.14}-${h * 0.16} ${w * 0.22} ${h * 0.36}z`, 'c');
 const saeule = (x: number, y = 40) => r(x, y, 26, 110, 'a') + r(x - 5, y - 8, 36, 9, 'b') + p(`M${x + 8} ${y + 4}v106M${x + 18} ${y + 4}v106`, 'l');

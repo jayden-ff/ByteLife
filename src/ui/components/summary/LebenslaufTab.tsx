@@ -3,6 +3,8 @@ import { useMemo } from 'react';
 import type { GameState } from '../../../core';
 import { compactNumber, cvEntries, firmOutcome, firmReviews, formatMoney, type CvEntry, type FirmReview, type LifeContent } from '../../../life';
 import { tr } from '../../../i18n';
+import { erinnerungen } from '../../panorama/erinnerung';
+import { Erinnerung } from '../../panorama/Panorama';
 import { phaseOf, PHASES } from '../../theme';
 import { LineChart } from '../charts/LineChart';
 
@@ -10,8 +12,22 @@ export function LebenslaufTab({ state, content }: { state: GameState; content: L
   const age = Math.max(1, state.character.age);
   const entries = useMemo(() => cvEntries(state), [state]);
   const firms = useMemo(() => firmReviews(state), [state]);
+  const bilder = useMemo(() => [...erinnerungen(state)].sort((a, b) => a[0] - b[0]), [state]);
   return (
     <>
+      {bilder.length > 1 && (
+        <>
+          <h3 className="summary-subtitle">{tr`Bilder deines Lebens`}</h3>
+          <ul className="album" tabIndex={0}>
+            {bilder.map(([a, bau]) => (
+              <li key={a}>
+                <Erinnerung bau={bau} farbe={phaseOf(a).light.ground} />
+                <span>{a === 0 ? tr`Geburt` : tr`mit ${a}`}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {entries.length === 0 ? (
         <p className="muted">{tr`Für einen Lebenslauf hat die Zeit nicht gereicht.`}</p>
       ) : (

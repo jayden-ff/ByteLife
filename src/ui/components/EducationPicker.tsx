@@ -4,6 +4,7 @@ import { educationOptions, fieldOptions, getStage, parents, studySupport, TARGET
 import { WORLD, formatLocalMoney, qualificationName, world } from '../../world';
 import { tr } from '../../i18n';
 import { List } from './List';
+import { IchAls } from '../panorama/Bildchen';
 import { Sym } from '../symbols/Sym';
 
 interface Props {
@@ -38,7 +39,7 @@ export function EducationPicker({ state, showWork, onStart, onApply, onWork }: P
         <List key="vocation" className="job-list">
           {vocationOptions(state).map(({ vocation: v, eligible, reason, wage }) => (
             <li key={v.id} className="job">
-              <span className="job-emoji" aria-hidden="true">{v.emoji}</span>
+              <IchAls state={state} beruf={v.name} emoji={v.emoji} />
               <div className="job-info">
                 <span className="job-title">{v.name}</span>
                 <span className="muted small">{eligible ? tr`${money(wage)} brutto im Jahr` : reason}</span>
