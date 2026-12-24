@@ -32,6 +32,8 @@ export interface CharacterOptions {
   royal?: boolean;
   /** Geburtsjahr (zeit.ts). Ohne Angabe HEUTE. */
   jahrgang?: number;
+  /** Sonderregel im Chaos-Modus (chaos.ts), auf Wunsch als Überraschung vorgestellt. */
+  chaos?: { id: string; zufall?: boolean };
 }
 
 export const HAIR_COLORS: HairColor[] = ['schwarz', 'braun', 'blond', 'rot', 'grau'];
@@ -52,7 +54,7 @@ export function genderedLastName(lastName: string, gender: Gender, countryId: st
 }
 
 /** Zufällige, aber plausible Angaben für den Start (auch Grundlage für den Würfel-Knopf). */
-export function randomCharacterOptions(seed = randomSeed(), partial: CharacterOptions = {}, data: WorldData = WORLD): Required<Omit<CharacterOptions, 'appearance' | 'royal' | 'jahrgang'>> & { appearance: Appearance } {
+export function randomCharacterOptions(seed = randomSeed(), partial: CharacterOptions = {}, data: WorldData = WORLD): Required<Omit<CharacterOptions, 'appearance' | 'royal' | 'jahrgang' | 'chaos'>> & { appearance: Appearance } {
   const rng = new Rng((seed ^ 0x9e3779b9) >>> 0);
   const countryId = partial.countryId ?? 'DE';
   const cities = citiesOf(countryId, data);

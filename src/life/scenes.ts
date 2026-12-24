@@ -193,6 +193,12 @@ const openFns: SceneOpenFn[] = [];
 export function registerSceneExtras(fn: SceneExtrasFn) {
   extraFns.push(fn);
 }
+type SceneBlockFn = (state: GameState, label: string) => boolean;
+let blockFn: SceneBlockFn | undefined;
+/** Sperrt Antworten in der Anzeige (Chaos-Modus: gelogene Antworten). */
+export function registerSceneBlock(fn: SceneBlockFn) {
+  blockFn = fn;
+}
 /** Beim Start einer Szene den Kontext anpassen (z. B. Bonus durch Coach oder Hobby). */
 export function registerSceneOpen(fn: SceneOpenFn) {
   openFns.push(fn);
@@ -491,6 +497,8 @@ export interface SceneChoiceView {
   oddsIcon?: string;
   oddsLabel?: string;
   cost?: number;
+  /** Von einer Sonderregel gesperrt. */
+  blocked?: boolean;
 }
 
 export interface SceneView {
@@ -519,6 +527,9 @@ export function sceneView(state: GameState, content: LifeContent): SceneView | n
   const step = sc.result ? undefined : stepOf(content, sc);
   const moods = def.moods;
   const mood = moods[Math.min(moods.length - 1, Math.floor(perf * moods.length))];
+  const open = step ? visibleChoices(state, content, sc, step) : [];
+  const blocked = open.map((c) => !!blockFn?.(state, c.label));
+  const free = blocked.includes(false);
   return {
     kind: sc.kind,
     title: String(sc.ctx.sceneTitle ?? def.title),
@@ -526,18 +537,17 @@ export function sceneView(state: GameState, content: LifeContent): SceneView | n
     mood,
     speaker: String(sc.ctx.speaker ?? ''),
     text: step ? sceneText(state, sc, step.text) : null,
-    choices: step
-      ? visibleChoices(state, content, sc, step).map((c, index) => {
-          const odds = choiceOddsOf(state, c);
-          return {
-            index,
-            label: sceneText(state, sc, c.label),
-            odds,
-            ...(odds !== null ? { oddsIcon: c.check ? STAT_ICON[c.check.stat] : '🎲', oddsLabel: c.check ? STAT_LABEL[c.check.stat] : tr`Zufall` } : {}),
-            ...(c.cost ? { cost: world.localPrice(state, c.cost) } : {}),
-          };
-        })
-      : [],
+    choices: open.map((c, index) => {
+      const odds = choiceOddsOf(state, c);
+      return {
+        index,
+        label: sceneText(state, sc, c.label),
+        odds,
+        ...(odds !== null ? { oddsIcon: c.check ? STAT_ICON[c.check.stat] : '🎲', oddsLabel: c.check ? STAT_LABEL[c.check.stat] : tr`Zufall` } : {}),
+        ...(c.cost ? { cost: world.localPrice(state, c.cost) } : {}),
+        ...(blocked[index] && free ? { blocked: true } : {}),
+      };
+    }),
     step: Math.min(sc.index + 1, sc.steps.length),
     steps: sc.steps.length,
     chanceLabel: kindOf(sc.kind).label,
