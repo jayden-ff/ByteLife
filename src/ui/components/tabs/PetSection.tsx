@@ -3,6 +3,8 @@ import type { Game } from '../../../app/useGame';
 import { adoptPet, formatMoney, life, PET_KINDS, petBlocker, petPrice, petViews, playWithPet } from '../../../life';
 import { tr } from '../../../i18n';
 import { List } from '../List';
+import { Bildchen } from '../../panorama/Bildchen';
+import { variantOf } from '../../symbols/look';
 import { Sheet } from '../Sheet';
 
 /** Haustiere: Tiere mit Eigenart und Bindung, einmal im Jahr etwas zusammen machen, neue aufnehmen. */
@@ -23,7 +25,7 @@ export function PetSection({ game }: { game: Game }) {
           return (
             <li key={p.id} className="person">
               <div className="person-head">
-                <span className="job-emoji" aria-hidden="true">{p.emoji}</span>
+                <Bildchen art="tier" id={p.kind} n={p.id + variantOf(p.name)} />
                 <span className="job-info">
                   <span className="job-title">{p.name}</span>
                   <span className="muted small">{p.label} · {p.age} {tr`Jahre`} · {p.traitLabel}{p.tricks ? ` · ${p.tricks === 1 ? tr`1 Trick` : tr`${p.tricks} Tricks`}` : ''}</span>
@@ -54,7 +56,7 @@ export function PetSection({ game }: { game: Game }) {
             {PET_KINDS.map((k) => (
               <li key={k.id}>
                 <button type="button" className="job job-button" disabled={state.character.money < petPrice(state, k)} onClick={() => { setChoosing(false); game.run((s) => adoptPet(s, k.id)); }}>
-                  <span className="job-emoji" aria-hidden="true">{k.emoji}</span>
+                  <Bildchen art="tier" id={k.id} n={1} />
                   <span className="job-info">
                     <span className="job-title">{k.label}</span>
                     <span className="muted small">{tr`${formatMoney(petPrice(state, k), state)}, danach ${formatMoney(petPrice(state, { ...k, price: k.yearly }), state)} im Jahr`} · {tr`wird ${k.years[0]} bis ${k.years[1]}`}</span>

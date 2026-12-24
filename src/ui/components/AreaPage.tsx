@@ -5,6 +5,7 @@ import { tr } from '../../i18n';
 import { areaOfTopic, openTopics } from '../areas';
 import { keep, kept } from '../kept';
 import { canPin, projectOf, topicOf, type PlaceId } from '../places';
+import { Panorama } from '../panorama/Panorama';
 import { Sym } from '../symbols/Sym';
 import { AdvisorsTab } from './tabs/AdvisorsTab';
 import { AssetsTab } from './tabs/AssetsTab';
@@ -76,7 +77,8 @@ export function AreaPage({ game, place, onPlace, pinned, onPin, onClose }: Props
           ))}
         </div>
       )}
-      <div key={place} className="area-body">
+      <Panorama key={place} state={game.state} content={game.content} place={place} />
+      <div key={`b${place}`} className="area-body">
         {topic === 'du' && <SelfTab game={game} />}
         {topic === 'menschen' && <PeopleTab game={game} />}
         {topic === 'karriere' && <CareerTab game={game} />}

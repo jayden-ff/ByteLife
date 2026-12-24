@@ -8,6 +8,7 @@ import { TranslateContext } from '../i18n/useT';
 import { agendaAll } from './agenda';
 import { areaOfTopic, area, openTopics, type AreaId, type TopicId } from './areas';
 import { keep } from './kept';
+import { Funken } from './panorama/Funken';
 import { topicOf, usePlaces, type PlaceId } from './places';
 import { AfterSchoolSheet } from './components/AfterSchoolSheet';
 import { AreaPage } from './components/AreaPage';
@@ -219,6 +220,7 @@ function LifeView({ game, line, onTrophies, onSettings, onDuell }: { game: Game;
             onHome={home}
             onScrub={setScrub}
           />
+          <Funken state={state} ruhig={blocked} />
           <Echo text={blocked ? null : game.notice} onDone={game.clearNotice} />
 
           {open && !reveal && <DecisionSheet state={state} id={open.event.id} subjectId={state.pendingEvent?.subjectId ?? state.subjectId} top={insel && <InselPegel d={insel} />} title={isSecondEvent(state) ? tr`Und gleich noch eins: ${open.event.title}` : open.event.title} text={open.event.text} emoji={open.event.emoji} choices={eventChoices ?? open.choices} chanceLabel={tr`geht gut`} onChoose={game.choose} />}

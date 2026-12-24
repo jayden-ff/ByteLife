@@ -83,3 +83,36 @@ describe('Bühne', () => {
     }
   });
 });
+
+describe('Szenen', () => {
+  it('jeder Bereich hat in jedem Alter ein Bild, ohne den Spielstand anzufassen', async () => {
+    const { szeneFuer } = await import('./panorama/szenen');
+    const { erinnerungen } = await import('./panorama/erinnerung');
+    const { startLife, projectTiles } = await import('../life');
+    const { lifeContent } = await import('../content');
+    const s = startLife(lifeContent, { seed: 12, countryId: 'DE', firstName: 'Mika', lastName: 'Sommer' });
+    const orte = [...AREAS.flatMap((a) => a.topics.map((t) => t.id)), ...projectTiles(s).filter((t) => !t.jump && t.id !== 'staat').map((t) => `projekte:${t.id}`)] as PlaceId[];
+    for (const age of [0, 8, 17, 35, 80]) {
+      s.character.age = age;
+      const vorher = JSON.stringify(s);
+      for (const ort of orte) for (const u of [{ stunde: 12, monat: 7, tag: 1 }, { stunde: 23, monat: 12, tag: 24 }]) {
+        const szene = szeneFuer(ort, s, lifeContent, u);
+        expect(szene, ort).not.toBeNull();
+        expect(new Set(szene!.teile.map((t) => t.id)).size, `${ort} doppelte Id`).toBe(szene!.teile.length);
+        expect(JSON.stringify(szene), ort).not.toMatch(/NaN|undefined/);
+      }
+      for (const [, bau] of erinnerungen(s)) expect(bau().leute.length).toBeGreaterThan(0);
+      expect(JSON.stringify(s)).toBe(vorher);
+    }
+  });
+
+  it('Effekte kommen nur bei merklichen Schritten', async () => {
+    const { effektFuer } = await import('./panorama/Funken');
+    const a = { wer: 'x', alter: 25, geld: 10_000, glueck: 50, k: 1 };
+    expect(effektFuer(a, { ...a, geld: 10_200 })).toBeNull();
+    expect(effektFuer(a, { ...a, geld: 14_000 })).toBe('geld');
+    expect(effektFuer(a, { ...a, glueck: 60 })).toBe('herzen');
+    expect(effektFuer({ ...a, alter: 29 }, { ...a, alter: 30 })).toBe('konfetti');
+    expect(effektFuer(a, { ...a, wer: 'y', geld: 99_999 })).toBeNull();
+  });
+});

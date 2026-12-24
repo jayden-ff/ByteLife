@@ -21,6 +21,7 @@ import {
 } from '../../../life';
 import { tr } from '../../../i18n';
 import { List } from '../List';
+import { Bildchen } from '../../panorama/Bildchen';
 
 const CLASS_ORDER = ['klein', 'kompakt', 'mittel', 'suv', 'van', 'pickup', 'ober', 'sport', 'luxus'];
 const FUEL: Record<string, string> = { elektro: '🔋', hybrid: '🌿', diesel: '⛽', benzin: '⛽' };
@@ -73,7 +74,7 @@ function OwnedCarCard({ game, car: c }: { game: Game; car: OwnedCar }) {
   return (
     <li className={`person invest${open ? ' is-open' : ''}`}>
       <button type="button" className="person-head" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="job-emoji" aria-hidden="true">{classic ? '🏁' : classEmoji(c.cls ?? 'kompakt')}</span>
+        <Bildchen art="auto" id={c.cls ?? c.id} name={c.name} />
         <span className="job-info">
           <span className="job-title">{c.name}</span>
           <span className="muted small">{sub}</span>
@@ -140,7 +141,7 @@ function CarOfferCard({ game, offer: o, open, onToggle }: { game: Game; offer: C
   return (
     <li className={`person invest${open ? ' is-open' : ''}${any ? '' : ' is-locked'}`}>
       <button type="button" className="person-head" aria-expanded={open} onClick={onToggle}>
-        <span className="job-emoji" aria-hidden="true">{o.emoji}</span>
+        <Bildchen art="auto" id={o.model.class} name={`${o.brand} ${o.model.name}`} />
         <span className="job-info">
           <span className="job-title">{o.brand} {o.model.name}</span>
           <span className="muted small">{FUEL[o.model.fuel] ?? ''} {fmt(o.price)} · {tr`Unterhalt`} {fmt(o.running)}{tr`/J.`}</span>
