@@ -1,6 +1,7 @@
 import type { GameState } from '../core';
-import { activeBahn, activeIllnesses, activeMusic, canRetire, copName, crossroads, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, siteView, weltlage, willCost, type LifeContent } from '../life';
+import { gegner, peekDuell, activeBahn, activeIllnesses, activeMusic, canRetire, copName, crossroads, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, siteView, weltlage, willCost, type LifeContent } from '../life';
 import { tr } from '../i18n';
+import { peekStaat, staatBereit, sturzRisiko } from '../life/staat';
 import { AREAS, type TopicId } from './areas';
 import type { ShapeId } from './symbols/shapes';
 
@@ -21,6 +22,15 @@ type Source = (state: GameState, content: LifeContent) => AgendaItem[];
 
 const SOURCES: Source[] = [
   (s) => (hasFlag(s, 'inHaft') ? [{ id: 'haft', shape: 'lock', text: tr`Du sitzt in Haft`, topic: 'risiko', weight: 100 }] : []),
+  // Duell zu zweit: wie lange der Zug noch dauert und was man dem Mitspieler in diesem Zug antun könnte.
+  (s) => {
+    const d = peekDuell(s);
+    if (!d || !gegner(d).alive || s.character.age < 3) return [];
+    const n = gegner(d).firstName;
+    const jahre = d.bis - s.character.age;
+    const text = !d.genutzt.length ? tr`Was hast du mit ${n} vor?` : jahre <= 0 ? tr`Dein Zug ist vorbei, ${n} ist dran` : jahre === 1 ? tr`Noch ein Jahr, dann ist ${n} dran` : tr`Noch ${jahre} Jahre, dann ist ${n} dran`;
+    return [{ id: 'duell', shape: 'people', text, topic: 'menschen', weight: d.genutzt.length ? 21 : 48 }];
+  },
   (s) => (s.character.money < 0 ? [{ id: 'minus', shape: 'warn', text: tr`Dein Konto ist im Minus`, topic: 'besitz', weight: 90 }] : []),
   (s, c) =>
     activeIllnesses(s, c)
@@ -99,6 +109,20 @@ const SOURCES: Source[] = [
     if (v.rules && v.risk >= 0.05) return [{ id: 'krone', shape: 'crown', text: tr`Im Volk brodelt es`, topic: 'menschen', weight: 61 }];
     if (v.rules && !decreeUsed(s)) return [{ id: 'krone', shape: 'crown', text: tr`Ein Erlass wartet auf dich`, topic: 'menschen', weight: 43 }];
     return dutiesLeft(s) === MAX_DUTIES ? [{ id: 'krone', shape: 'crown', text: tr`Der Palast erwartet dich`, topic: 'menschen', weight: 41 }] : [];
+  },
+  // Eigener Staat: Schiffe vor dem Steg und eine leere Kasse sind dringend. Wer eine Insel hat, erfährt, was daraus werden kann.
+  (s) => {
+    if (hasFlag(s, 'inHaft')) return [];
+    const hint = (shape: ShapeId, text: string, weight: number): AgendaItem[] => [{ id: 'staat', shape, text, topic: 'projekte', weight }];
+    const st = peekStaat(s);
+    if (!st) return staatBereit(s) ? hint('flag', tr`Deine Insel könnte ein Land sein`, 33) : [];
+    const zoff = Math.max(0, ...st.nb.map((n) => n.zoff));
+    if (zoff >= 4) return hint('warn', tr`${st.name} ist im Krieg`, 63);
+    if (zoff === 3) return hint('anchor', tr`Fremde Schiffe liegen vor ${st.name}`, 56);
+    if (sturzRisiko(st) >= 0.05) return hint('fist', tr`In ${st.name} wird dein Sturz geplant`, 59);
+    if (st.kasse <= 0 && st.years.length) return hint('warn', tr`Die Staatskasse von ${st.name} ist leer`, 55);
+    if (st.form === 'republik' && st.nextWahl !== undefined && st.nextWahl - s.character.age <= 1) return hint('chartup', tr`In ${st.name} wird bald gewählt`, 42);
+    return st.steg.length ? hint('flag', st.steg.length === 1 ? tr`Am Steg von ${st.name} wartet jemand` : tr`Am Steg von ${st.name} warten ${st.steg.length} Leute`, 36) : [];
   },
   (s) => (canRetire(s) && s.character.age >= 63 ? [{ id: 'rente', shape: 'sunset', text: tr`Du kannst in Rente gehen`, topic: 'karriere', weight: 30 }] : []),
   (s) => (licenseOption(s).eligible && s.character.age <= 25 ? [{ id: 'fuehrerschein', shape: 'car', text: tr`Zeit für den Führerschein`, topic: 'du', weight: 25 }] : []),

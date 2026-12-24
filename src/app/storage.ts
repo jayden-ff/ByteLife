@@ -201,6 +201,13 @@ export function saveGame(state: GameState): void {
   }
 }
 
+/** Kein Leben läuft mehr, beim nächsten Öffnen kommt die Charaktererstellung. */
+export function clearGame(): void {
+  try {
+    localStorage.removeItem(KEY);
+  } catch { /* nichts zu tun */ }
+}
+
 /** Export-Datei: Hülle mit App, Version, Datum und der Sammlung über alle Leben. */
 export function exportSave(state: GameState, now: Date = new Date(), collection: Collection = loadCollection()): string {
   return JSON.stringify(

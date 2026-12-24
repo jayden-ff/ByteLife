@@ -1,0 +1,861 @@
+{
+ "gebiete": [
+  {"id":"garten","emoji":"🌳","name":"Dein Garten","desc":"Zaun drumherum, Pfosten rein, fertig ist die Grenze. Platz für wenige, ernst nimmt euch fast niemand.","preis":900,"platz":8,"tour":300,"max":12,"reiz":0.6},
+  {"id":"festung","emoji":"⚓","name":"Alte Seefestung","desc":"Zwei Betonbeine, ein Deck, viel Rost. Steht seit dem Krieg im Meer und gehört auf dem Papier niemandem.","preis":1200000,"platz":60,"tour":9000,"max":70,"reiz":0.9},
+  {"id":"insel","emoji":"🏝️","name":"Deine Privatinsel","desc":"Strand, Villa, Steg. Die Insel gehört danach dem Staat und nicht mehr dir.","preis":0,"platz":250,"tour":60000,"max":193,"reiz":1.15}
+ ],
+ "formen": [
+  {"id":"republik","emoji":"🗳️","name":"Republik","amt":["Präsidentin","Präsident"],"desc":"Alle vier Jahre wird gewählt. Du kannst dein eigenes Land also verlieren. Dafür mögen dich andere Staaten.","mood":2,"recog":0.8,"tour":0,"rel":1},
+  {"id":"monarchie","emoji":"👑","name":"Königreich","amt":["Königin","König"],"desc":"Kutsche, Balkon, Andenkenladen. Dein Kind erbt den Thron. Bei schlechter Stimmung droht der Umsturz.","mood":0,"recog":0.2,"tour":0.3,"rel":0},
+  {"id":"rat","emoji":"🙋","name":"Volksrat","amt":["Ratssprecherin","Ratssprecher"],"desc":"Über jedes Gesetz wird am Lagerfeuer abgestimmt. Du verlierst manchmal, stürzen will dich aber niemand.","mood":8,"recog":0.3,"tour":0,"rel":1},
+  {"id":"pirat","emoji":"🏴‍☠️","name":"Freibeuterei","amt":["Kapitänin","Kapitän"],"desc":"Was angespült wird, gehört euch. Es wird erstaunlich viel angespült. Die Nachbarn zählen ihre Boote.","mood":4,"recog":-0.6,"tour":0.15,"rel":-3,"beute":140000},
+  {"id":"allein","emoji":"🗿","name":"Alleinherrschaft","amt":["Erhabene Einzige","Erhabener Einziger"],"desc":"Niemand widerspricht, Gesetze machen kaum Unruhe. Die Leute reden dafür nachts, und zwar über dich.","mood":-10,"recog":-0.7,"tour":0,"rel":-1}
+ ],
+ "gesetze": [
+  {"id":"stille","gruppe":"alltag","emoji":"🤫","name":"Mittagsruhe bis 16 Uhr","desc":"Auch für Möwen. Bei Möwen hapert es.","mood":4,"tour":-0.08},
+  {"id":"hunde","gruppe":"alltag","emoji":"🐕","name":"Wahlrecht für Hunde","desc":"Sie stimmen zuverlässig für Wurst.","mood":5,"recog":-0.2,"tour":0.05},
+  {"id":"viertage","gruppe":"alltag","emoji":"📅","name":"Vier-Tage-Woche","desc":"Weniger Steuern, dafür sieht man die Leute wieder lachen.","mood":8,"steuer":-0.15,"reiz":0.08},
+  {"id":"schule","gruppe":"alltag","emoji":"📚","name":"Schule kostet nichts","desc":"Auch Erwachsene dürfen kommen. Sie sitzen ganz hinten.","mood":5,"kopf":-600,"recog":0.4},
+  {"id":"arzt","gruppe":"alltag","emoji":"🩺","name":"Arzt kostet nichts","desc":"Gegen Heimweh gibt es auch etwas.","mood":7,"kopf":-900,"reiz":0.08},
+  {"id":"handyfrei","gruppe":"alltag","emoji":"📵","name":"Handyfreier Sonntag","desc":"Die Leute gehen spazieren und wissen nicht, wie weit.","mood":2,"recog":0.2,"tour":-0.04},
+  {"id":"bier","gruppe":"alltag","emoji":"🍺","name":"Feierabendbier vom Staat","desc":"Oder Limo. Der Feierabend rückt seitdem jedes Jahr nach vorn.","mood":6,"kopf":-450,"steuer":-0.04},
+  {"id":"du","gruppe":"alltag","emoji":"👋","name":"Alle duzen sich, auch vor Gericht","desc":"„Du bist verurteilt“ klingt gleich viel freundlicher.","mood":3,"recog":-0.1},
+  {"id":"briefmarken","gruppe":"geld","emoji":"💌","name":"Eigene Briefmarken","desc":"Sammler kaufen alles, wenn es klein genug ist.","fix":4000,"jeStaat":900},
+  {"id":"domain","gruppe":"geld","emoji":"🌐","name":"Eigene Internetendung","desc":"Zwei Buchstaben, um die sich Firmen auf der ganzen Welt prügeln.","fix":15000,"jeStaat":2600,"abStaaten":5},
+  {"id":"schiffe","gruppe":"geld","emoji":"🚢","name":"Billige Flagge für Frachter","desc":"Vierhundert Schiffe fahren unter eurer Flagge. Gesehen habt ihr noch keins.","jeStaat":9000,"rel":-3,"recog":-0.4,"abStaaten":8,"nicht":["garten"]},
+  {"id":"paesse","gruppe":"geld","emoji":"🛂","name":"Pässe zu verkaufen","desc":"Eine Woche Bearbeitung. Mit Trinkgeld einen Nachmittag.","jeStaat":13000,"recog":-1.1,"rel":-2,"mood":-2,"abStaaten":10},
+  {"id":"briefkasten","gruppe":"geld","emoji":"📪","name":"Briefkastenfirmen willkommen","desc":"Ein Haus, 900 Klingelschilder, niemand macht auf.","fix":40000,"jeStaat":7000,"rel":-4,"heimat":-6,"recog":-0.6,"nicht":["garten"]},
+  {"id":"titel","gruppe":"geld","emoji":"🎖️","name":"Adelstitel ab {€500}","desc":"Ihr habt jetzt mehr Barone als Fahrräder.","fix":32000,"jeKopf":60,"mood":-2,"recog":-0.3},
+  {"id":"lotterie","gruppe":"geld","emoji":"🎟️","name":"Staatslotterie","desc":"Hauptgewinn: eine Woche regieren.","jeKopf":380,"mood":2},
+  {"id":"muscheln","gruppe":"geld","emoji":"🐚","name":"Bezahlt wird mit Muscheln","desc":"Bei Ebbe herrscht Inflation.","mood":3,"recog":0.5,"tour":0.1,"steuer":-0.1},
+  {"id":"neutral","gruppe":"welt","emoji":"🕊️","name":"Ewige Neutralität","desc":"Ihr haltet euch aus allem raus. Auch aus Dingen, die euch betreffen.","recog":0.8,"rel":2,"mood":1},
+  {"id":"hafen","gruppe":"welt","emoji":"⛵","name":"Offener Hafen","desc":"Wer ankommt, darf bleiben. Und bekommt Suppe.","reiz":0.3,"recog":0.6,"mood":-1,"heimat":-3,"kopf":-150},
+  {"id":"fischerei","gruppe":"welt","emoji":"🎣","name":"200 Meilen Fischereizone","desc":"Auf der Karte ist das der halbe Ozean. Die Karte habt ihr gezeichnet.","fix":45000,"rel":-4,"nicht":["garten"]},
+  {"id":"sonne","gruppe":"welt","emoji":"🌱","name":"Nur Strom aus Wind und Sonne","desc":"Bei Flaute gibt es Kerzen und die besten Gespräche.","kopf":-450,"recog":0.6,"rel":1,"mood":2},
+  {"id":"marine","gruppe":"welt","emoji":"🦆","name":"Marine aus Tretbooten","desc":"Zwölf Boote, davon neun Schwäne.","fix":-28000,"mood":3,"rel":-1,"abwehr":0.15},
+  {"id":"spione","gruppe":"welt","emoji":"🕶️","name":"Geheimdienst mit vier Leuten","desc":"Alle wissen, wer es ist. Die vier wissen es voneinander nicht.","fix":-70000,"rel":-2,"abwehr":0.1},
+  {"id":"andersrum","gruppe":"quatsch","emoji":"🙃","name":"Dienstags gilt alles andersrum","desc":"Dieses Gesetz auch. Deshalb klappt es nie.","mood":4,"recog":-0.4,"tour":0.15},
+  {"id":"huete","gruppe":"quatsch","emoji":"🎩","name":"Hutpflicht","desc":"Wer keinen hat, bekommt einen Topf.","mood":-3,"tour":0.25},
+  {"id":"ziege","gruppe":"quatsch","emoji":"🐐","name":"Die Ziege ist unantastbar","desc":"Sie war zuerst da. Sie frisst auch die Akten zuerst.","mood":5,"tour":0.1},
+  {"id":"applaus","gruppe":"quatsch","emoji":"👏","name":"Applaus, wenn du den Raum betrittst","desc":"Auch im Bad. Das hättest du genauer formulieren müssen.","mood":-5,"glueck":2},
+  {"id":"montag","gruppe":"quatsch","emoji":"🗓️","name":"Montage sind abgeschafft","desc":"Nach dem Sonntag kommt Dienstag. Alle Termine mit dem Ausland sind falsch.","mood":8,"steuer":-0.18,"recog":-0.4},
+  {"id":"geburtstag","gruppe":"quatsch","emoji":"🎂","name":"Dein Geburtstag dauert eine Woche","desc":"Tag fünf ist zäh.","mood":2,"glueck":2,"fix":-6000,"kopf":-60}
+ ],
+ "wer": [
+  {"id":"touristen","text":"Touristen","anteil":0.6,"tourist":true},
+  {"id":"minister","text":"Regierungsmitglieder","anteil":0.02,"mood":2},
+  {"id":"kinder","text":"Kinder","anteil":0.18},
+  {"id":"verliebte","text":"Verliebte","anteil":0.1},
+  {"id":"moewen","text":"Möwen","anteil":0.9,"quatsch":true},
+  {"id":"botschafter","text":"Fremde Botschafter","anteil":0.01,"rel":-1},
+  {"id":"hundeleute","text":"Menschen mit Hund","anteil":0.12},
+  {"id":"reiche","text":"Millionäre","anteil":0.03,"mal":8},
+  {"id":"du","text":"Staatsoberhäupter","anteil":0.001,"mood":3,"du":true},
+  {"id":"influencer","text":"Influencer","anteil":0.08,"tourist":true},
+  {"id":"grosseltern","text":"Großeltern","anteil":0.15},
+  {"id":"alle","text":"Alle Leute","anteil":1}
+ ],
+ "tat": [
+  {"id":"singen","text":"vor neun Uhr singen","gut":-1,"oft":0.5},
+  {"id":"gruss","text":"grußlos vorbeigehen","gut":-1,"oft":0.4},
+  {"id":"telefon","text":"im Bus laut telefonieren","gut":-1,"oft":0.5},
+  {"id":"kuchen","text":"das letzte Stück Kuchen nehmen","gut":-1,"oft":0.3},
+  {"id":"schummeln","text":"beim Kartenspielen schummeln","gut":-1,"oft":0.2},
+  {"id":"spaet","text":"zu spät kommen","gut":-1,"oft":0.6},
+  {"id":"flagge","text":"die Flagge falsch herum aufhängen","gut":-1,"oft":0.1},
+  {"id":"tuer","text":"anderen die Tür aufhalten","gut":1,"oft":0.4},
+  {"id":"strand","text":"den Strand aufräumen","gut":1,"oft":0.2},
+  {"id":"lob","text":"ein Kompliment machen","gut":1,"oft":0.4},
+  {"id":"ziege","text":"der Ziege Gute Nacht sagen","gut":1,"oft":0.3},
+  {"id":"zahlen","text":"lachend ihre Steuern zahlen","gut":1,"oft":0.1},
+  {"id":"krawatte","text":"eine Krawatte tragen","gut":0,"oft":0.15},
+  {"id":"huete","text":"mehr als drei Hüte besitzen","gut":0,"oft":0.1},
+  {"id":"rueckwaerts","text":"rückwärts laufen","gut":0,"oft":0.05},
+  {"id":"traum","text":"im Schlaf reden","gut":0,"oft":0.3},
+  {"id":"schatten","text":"ihren eigenen Schatten grüßen","gut":0,"oft":0.05},
+  {"id":"wetter","text":"über das Wetter reden","gut":0,"oft":0.8}
+ ],
+ "folge": [
+  {"id":"geld","text":"zahlen {€50}","art":"strafe","geld":50,"bilanz":"{n} Mal kassiert. Die Kasse führt jetzt eine Strichliste an der Wand."},
+  {"id":"steg","text":"fegen einen Tag lang den Steg","art":"strafe","mood":1,"bilanz":"Der Steg wurde {n} Mal gefegt. Er ist jetzt zwei Zentimeter dünner."},
+  {"id":"hymne","text":"müssen die Hymne rückwärts singen","art":"strafe","mood":2,"tour":0.03,"bilanz":"{n} Mal rückwärts gesungen. Viele finden sie so besser."},
+  {"id":"turm","text":"schlafen eine Nacht auf dem Dach","art":"strafe","bilanz":"{n} Nächte auf dem Dach. Das Dach ist bis zum Frühling ausgebucht."},
+  {"id":"gruen","text":"tragen einen Monat lang nur Grün","art":"strafe","tour":0.02,"bilanz":"{n} Leute in Grün. Bei der Abstimmung im Park wurden drei davon übersehen."},
+  {"id":"matratze","text":"werden auf einer Luftmatratze ausgewiesen","art":"strafe","hart":true,"bilanz":"{n} Ausweisungen. Die Strömung hat die Hälfte zurückgebracht."},
+  {"id":"ziege","text":"entschuldigen sich schriftlich bei der Ziege","art":"strafe","mood":2,"bilanz":"{n} Briefe an die Ziege. Sie hat alle gefressen und damit angenommen."},
+  {"id":"handy","text":"geben ihr Handy für eine Woche ab","art":"strafe","bilanz":"{n} Handys lagen in der Schublade. Um acht Uhr klingelten alle Wecker."},
+  {"id":"orden","text":"bekommen einen Orden","art":"lohn","geld":-40,"mood":2,"bilanz":"{n} Orden verliehen. Manche klappern beim Gehen."},
+  {"id":"steuerfrei","text":"zahlen ein Jahr keine Steuern","art":"lohn","geld":-900,"mood":3,"bilanz":"{n} Leute zahlen nichts. Sie grüßen sehr freundlich vor dem Finanzamt."},
+  {"id":"regieren","text":"dürfen einen Tag lang regieren","art":"lohn","mood":4,"recog":-0.1,"bilanz":"{n} Leute durften regieren. Zwölf Tage davon liefen besser als sonst."},
+  {"id":"denkmal","text":"bekommen ein Denkmal aus Sand","art":"lohn","tour":0.04,"mood":1,"bilanz":"{n} Denkmäler gebaut. Bei Flut verneigen sie sich."},
+  {"id":"marke","text":"werden auf eine Briefmarke gedruckt","art":"lohn","geld":30,"mood":1,"bilanz":"{n} neue Gesichter auf Briefmarken. Man klebt jetzt oft die Nachbarn auf."},
+  {"id":"pommes","text":"bekommen lebenslang Pommes","art":"lohn","geld":-120,"mood":3,"bilanz":"{n} Mal Pommes auf Lebenszeit. Der Imbiss hat den Status eines Ministeriums beantragt."}
+ ],
+ "nachbarn": [
+  {"id":"ostrien","emoji":"🦅","name":"Großostrien","chef":"Admiral Prackwitz","desc":"Große Flotte, kleiner Humor. Marschiert auch zum Bäcker.","laune":0.75,"macht":5,"flagge":{"m":"hoch3","c":["8f1d2c","e9e3d2","1f2430"],"e":"star"},"mag":["neutral","handyfrei"],"hasst":["fischerei","marine","schiffe"],"kalt":"„Wir haben Ihr Land beim Putzen gefunden.“","warm":"„Unsere Kapelle hat Ihre Hymne geübt. Zackig.“"},
+  {"id":"quallen","emoji":"🎰","name":"Sankt Quallen","chef":"Fürstin Odile","desc":"Casino, Yachthafen, 11.000 Einwohner und 60.000 Konten.","laune":0.45,"macht":2,"flagge":{"m":"quer2","c":["d8a93a","5a2a82","ffffff"],"e":"gem"},"mag":["titel","huete"],"hasst":["briefkasten","lotterie","paesse"],"kalt":"„Briefkästen? Das ist unser Geschäft, Schätzchen.“","warm":"„Kommen Sie zum Ball. Ziehen Sie etwas an.“"},
+  {"id":"moewien","emoji":"🌿","name":"Nordmöwien","chef":"Ministerin Svea Lind","desc":"Das sauberste Land der Welt. Man trennt dort sogar Freundschaften.","laune":0.3,"macht":3,"flagge":{"m":"kreuz","c":["2c7a5b","f4f1e4","2c7a5b"],"e":""},"mag":["sonne","hafen","schule"],"hasst":["fischerei","schiffe","bier"],"kalt":"„Wir sind nicht böse. Wir sind enttäuscht.“","warm":"„Wir haben euch einen Komposthaufen gewidmet.“"},
+  {"id":"karton","emoji":"📦","name":"Kartonesien","chef":"Oberrat Emil Falz","desc":"Lebt vom Export von Pappe. Jeder Antrag kommt in dreifacher Ausfertigung, gefaltet.","laune":0.35,"macht":2,"flagge":{"m":"schach","c":["b98a55","efe0c4","6b4a26"],"e":"box"},"mag":["briefmarken","schule"],"hasst":["andersrum","montag","muscheln"],"kalt":"„Ihr Schreiben hatte eine Ecke zu viel.“","warm":"„Wir bewahren Ihre Briefe flach auf.“"},
+  {"id":"krawall","emoji":"💥","name":"Kap Krawall","chef":"Kapitänin Rosa Rums","desc":"Achtzig Piraten, ein Zahnarzt. Hören jede Party und kommen vorbei.","laune":0.85,"macht":3,"flagge":{"m":"schraeg","c":["1b1b1f","e2452d","f2efe6"],"e":"skull"},"mag":["bier","schiffe","andersrum"],"hasst":["marine","stille","spione"],"kalt":"„Schönes Boot. Wäre schade drum.“","warm":"„Ihr dürft unser zweitbestes Fass anschauen.“"},
+  {"id":"ebbeland","emoji":"🌊","name":"Ebbeland","chef":"Kanzlerin Nora Priel","desc":"Gibt es nur bei Niedrigwasser. Sechs Stunden Regierung, sechs Stunden Schwimmen.","laune":0.2,"macht":1,"flagge":{"m":"wellen","c":["2a6f97","e8dcb5","2a6f97"],"e":""},"mag":["hafen","sonne","viertage"],"hasst":["fischerei","montag"],"kalt":"„Wir melden uns bei Ebbe. Vielleicht.“","warm":"„Kommt rüber, wir sind gerade trocken.“"},
+  {"id":"alpinien","emoji":"🏔️","name":"Alpinien","chef":"Landvogt Beat Gipfel","desc":"Hat keinen Zugang zum Meer und redet von nichts anderem.","laune":0.4,"macht":4,"flagge":{"m":"keil","c":["f3f3ef","c8322b","3a5fa8"],"e":"mountain"},"mag":["neutral","stille"],"hasst":["du","briefkasten"],"kalt":"„Ihr habt so viel Küste. Das ist nicht gerecht.“","warm":"„Dürften wir einmal die Füße reinhalten?“"},
+  {"id":"gaehn","emoji":"😴","name":"Gähnemark","chef":"Königin Berta die Müde","desc":"Tausend Jahre alt. Der letzte Krieg wurde verschlafen, und zwar von beiden Seiten.","laune":0.15,"macht":3,"flagge":{"m":"halb","c":["31456e","c9b98d","31456e"],"e":"moon"},"mag":["stille","geburtstag"],"hasst":["hunde","applaus","huete"],"kalt":"„Wir haben Sie gehört. Um drei Uhr nachts.“","warm":"„Ihre Rede war angenehm. Alle sind eingeschlafen.“"},
+  {"id":"techlantis","emoji":"🤖","name":"Techlantis","chef":"Präsident Dex Wolters","desc":"Eine schwimmende Serverhalle. Staatsbürger wird man mit einem Abo.","laune":0.6,"macht":4,"flagge":{"m":"ringe","c":["0f1720","3fd0c9","0f1720"],"e":"robot"},"mag":["domain","paesse"],"hasst":["handyfrei","du","muscheln"],"kalt":"„Euer Land lädt nicht. Schon mal neu gestartet?“","warm":"„Wir haben euch als Favorit gespeichert.“"},
+  {"id":"boje","emoji":"🛟","name":"Boje Sieben","chef":"Präsident Uwe","desc":"Ein Mann, eine Boje, ein Megafon. Uwe war vor euch da und erwähnt es.","laune":0.5,"macht":1,"flagge":{"m":"quer3","c":["e8622a","fbf6ea","e8622a"],"e":"anchor"},"mag":["marine","ziege"],"hasst":["applaus","geburtstag"],"kalt":"„ICH KANN EUCH HÖREN.“","warm":"„SCHÖNES WETTER, ODER? ODER?“"}
+ ],
+ "ministerien": [
+  {"id":"aussen","emoji":"🌍","name":"Äußeres","amt":["Außenministerin","Außenminister"],"desc":"Bringt Anerkennung und bessere Laune bei den Nachbarn."},
+  {"id":"kasse","emoji":"💰","name":"Kasse und Steuern","amt":["Finanzministerin","Finanzminister"],"desc":"Holt mehr aus Steuern und Geschäften heraus."},
+  {"id":"kultur","emoji":"🎺","name":"Hymne und Feste","amt":["Festministerin","Festminister"],"desc":"Hebt die Stimmung. Und die Lautstärke."},
+  {"id":"wehr","emoji":"🛡️","name":"Verteidigung","amt":["Verteidigungsministerin","Verteidigungsminister"],"desc":"Zählt morgens und abends die Tretboote."},
+  {"id":"fisch","emoji":"🐟","name":"Wetter und Fische","amt":["Fischministerin","Fischminister"],"desc":"Lockt Gäste und neue Leute an. Für das Wetter kann niemand etwas."}
+ ],
+ "bauten": [
+  {"id":"huetten","emoji":"🏠","name":"Mehr Häuser","desc":"Reihe um Reihe, alle mit Meerblick.","preis":380000,"unterhalt":4000,"platz":0.6,"max":8,"x":118,"y":150},
+  {"id":"sandbank","emoji":"🏗️","name":"Sandbank aufschütten","desc":"Neues Land aus dem Bagger. Die Nachbarn sehen zu.","preis":2400000,"unterhalt":15000,"platz":1,"relEinmal":-8,"max":5,"gebiete":["insel"],"x":262,"y":212},
+  {"id":"steg","emoji":"⚓","name":"Fähranleger","desc":"Zweimal am Tag. Dreimal, wenn der Kapitän Liebeskummer hat.","preis":120000,"unterhalt":9000,"tour":0.35,"reiz":0.15,"max":1,"gebiete":["festung","insel"],"x":92,"y":214},
+  {"id":"leuchtturm","emoji":"🔦","name":"Leuchtturm","desc":"Leuchtet auch tagsüber, aus Stolz.","preis":260000,"unterhalt":6000,"tour":0.2,"mood":2,"max":1,"gebiete":["festung","insel"],"x":272,"y":110},
+  {"id":"imbiss","emoji":"🍟","name":"Nationalimbiss","desc":"Das Nationalgericht steht auf Platz drei der Karte.","preis":9000,"unterhalt":900,"tour":0.12,"mood":3,"max":1,"x":176,"y":212},
+  {"id":"radio","emoji":"📻","name":"Staatssender","desc":"Vier Stunden Musik, dann du.","preis":30000,"unterhalt":5000,"mood":2,"recog":0.3,"max":1,"x":212,"y":98},
+  {"id":"zoll","emoji":"🚪","name":"Zollhäuschen mit Schranke","desc":"Die Schranke steht allein. Alle gehen außen herum und stempeln trotzdem.","preis":4500,"unterhalt":600,"tour":0.08,"recog":0.2,"max":1,"x":132,"y":196},
+  {"id":"stadion","emoji":"🏟️","name":"Nationalstadion","desc":"Für die Elf, sobald ihr elf seid.","preis":1900000,"unterhalt":60000,"mood":5,"tour":0.15,"max":1,"gebiete":["insel"],"x":226,"y":176},
+  {"id":"klinik","emoji":"🏥","name":"Krankenhaus","desc":"Zwei Ärzte, ein Röntgengerät, Fenster zum Meer.","preis":2800000,"unterhalt":240000,"mood":6,"reiz":0.15,"max":1,"gebiete":["insel"],"x":158,"y":124},
+  {"id":"palast","emoji":"🏰","name":"Regierungspalast","desc":"Vierzig Zimmer. Geheizt werden drei.","preis":6500000,"unterhalt":180000,"tour":0.3,"recog":0.4,"mood":-2,"glueck":2,"max":1,"gebiete":["insel"],"x":190,"y":140},
+  {"id":"flughafen","emoji":"🛬","name":"Landebahn","desc":"Kurz. Die Piloten nennen sie „sportlich“.","preis":4200000,"unterhalt":150000,"tour":0.6,"reiz":0.2,"mood":-2,"max":1,"gebiete":["insel"],"x":130,"y":236},
+  {"id":"botschaft","emoji":"🏛️","name":"Botschaft im Ausland","desc":"Zwei Räume über einer Reinigung. Die Flagge ist immer frisch gebügelt.","preis":160000,"unterhalt":45000,"recog":0.9,"max":5},
+  {"id":"statue","emoji":"🗿","name":"Statue von dir","desc":"Doppelte Lebensgröße, halber Bauch.","preis":70000,"unterhalt":700,"mood":-2,"tour":0.08,"glueck":2,"max":1,"x":206,"y":226},
+  {"id":"windrad","emoji":"🌬️","name":"Windpark","desc":"Fünf Räder. Eins dreht sich aus Trotz andersherum.","preis":1500000,"unterhalt":20000,"ertrag":190000,"recog":0.3,"max":3,"gebiete":["festung","insel"],"x":302,"y":160}
+ ],
+ "bewerber": [
+  {"id":"baecker","emoji":"🥖","beruf":["Bäckerin","Bäcker"],"text":"Bringt einen Ofen mit. Den Ofen, nicht nur das Rezept.","fx":{"mood":4},"haken":{"chance":0.4,"text":"{name} backt seit Monaten nur noch Brötchen in Form von dir.","fx":{"tour":0.05}}},
+  {"id":"steuerfluechtling","emoji":"💼","beruf":["Unternehmerin auf der Durchreise","Unternehmer auf der Durchreise"],"text":"Drei Koffer, kein Gepäck darin, das man zeigen möchte. Zahlt sofort.","fx":{"kasse":60000},"haken":{"chance":0.6,"text":"Deine alte Heimat fragt nach {name}. Und nach den Koffern.","fx":{"heimat":-10,"recog":-1}}},
+  {"id":"grossfamilie","emoji":"👪","beruf":["Mutter von sieben Kindern","Vater von sieben Kindern"],"text":"„Sind wir schon da?“, fragt es aus dem Boot, siebenmal.","fx":{"leute":9},"haken":{"chance":0.5,"text":"Die Kinder von {name} haben eine Bande gegründet. Sie räumt nachts heimlich auf.","fx":{"mood":3}}},
+  {"id":"spion","emoji":"🕵️","beruf":["Vogelforscherin","Vogelforscher"],"text":"Das Fernglas zeigt auffällig oft auf dein Büro.","fx":{"leute":1},"haken":{"chance":0.7,"text":"{name} war Spitzel für {nachbar}. Jetzt kennt man dort deinen Kühlschrank.","fx":{"abwehr":-1,"mood":-3}}},
+  {"id":"aerztin","emoji":"🩺","beruf":["Ärztin","Arzt"],"text":"Will nur ihre Ruhe und eine Praxis mit Meerblick.","fx":{"mood":6},"haken":{"chance":0.2,"text":"{name} verschreibt jetzt allen Mittagsschlaf. Es wirkt.","fx":{"mood":3}}},
+  {"id":"musiker","emoji":"🎷","beruf":["Straßenmusikerin","Straßenmusiker"],"text":"Kann vier Lieder. Drei davon sind gut.","fx":{"mood":2},"haken":{"chance":0.5,"text":"{name} spielt seit einem halben Jahr das vierte Lied.","fx":{"mood":-4}}},
+  {"id":"erfinder","emoji":"⚙️","beruf":["Erfinderin","Erfinder"],"text":"Hat eine Maschine dabei, die Salz aus dem Meer holt. Oder Meer aus dem Salz.","fx":{"leute":1},"haken":{"chance":0.5,"text":"Die Maschine von {name} läuft. Ihr exportiert jetzt Salz.","fx":{"kasse":90000}}},
+  {"id":"koch","emoji":"🍳","beruf":["Sterneköchin","Sternekoch"],"text":"Sucht einen Ort, an dem noch nie jemand „molekular“ gesagt hat.","fx":{"tour":0.08},"haken":{"chance":0.3,"text":"{name} wirft einen Kritiker ins Meer. Seitdem ist alles ausgebucht.","fx":{"tour":0.08}}},
+  {"id":"anwalt","emoji":"⚖️","beruf":["Anwältin","Anwalt"],"text":"„Ihr habt noch keine Anwälte? Dann habt ihr auch noch keine Probleme.“","fx":{"recog":1},"haken":{"chance":0.6,"text":"{name} verklagt die Ziege. Es wird ein langer Prozess.","fx":{"mood":-3,"unruhe":8}}},
+  {"id":"influencer","emoji":"🤳","beruf":["Reisebloggerin","Reiseblogger"],"text":"„Euer Land ist so klein, das passt ja komplett ins Bild!“","fx":{"tour":0.1},"haken":{"chance":0.5,"text":"{name} zieht weiter und nennt euch „nett, aber windig“.","fx":{"tour":-0.08,"leute":-1}}},
+  {"id":"matrose","emoji":"🚣","beruf":["Matrosin","Matrose"],"text":"Kann rudern, knoten und sehr laut „Land in Sicht“ rufen.","fx":{"abwehr":1},"haken":{"chance":0.3,"text":"{name} ruft jeden Morgen „Land in Sicht“. Es ist jedes Mal eures.","fx":{"mood":2}}},
+  {"id":"rentner","emoji":"👴","beruf":["Rentnerin mit Campingstuhl","Rentner mit Campingstuhl"],"text":"Hat das Land in der Zeitung gesehen und sofort gepackt.","fx":{"mood":3},"haken":{"chance":0.5,"text":"{name} hat zwölf Freunde nachgeholt. Der Strand ist jetzt ein Stammtisch.","fx":{"leute":12}}},
+  {"id":"diebin","emoji":"🗝️","beruf":["Schlosserin mit sehr leisen Schuhen","Schlosser mit sehr leisen Schuhen"],"text":"„Türen sind eher so ein Vorschlag.“","fx":{"leute":1},"haken":{"chance":0.65,"text":"Die Staatskasse war offen. {name} ist weg, die Schuhe hat man nicht gehört.","fx":{"kasse":-40000,"leute":-1}}},
+  {"id":"adelige","emoji":"💍","beruf":["Verarmte Gräfin","Verarmter Graf"],"text":"Besitzt einen Siegelring und das Selbstvertrauen von drei Schlössern.","fx":{"recog":1},"haken":{"chance":0.5,"text":"{name} kennt wirklich alle. Zwei Staaten melden sich.","fx":{"recog":2}}},
+  {"id":"hacker","emoji":"💻","beruf":["Programmiererin im Kapuzenpulli","Programmierer im Kapuzenpulli"],"text":"Fragt als Erstes nach dem WLAN. Fragt nichts als Zweites.","fx":{"leute":1},"haken":{"chance":0.5,"text":"{name} hat euch in alle Länderlisten im Internet eingetragen.","fx":{"recog":3}}},
+  {"id":"boxer","emoji":"🥊","beruf":["Ehemalige Boxerin","Ehemaliger Boxer"],"text":"Weint bei Hochzeiten. Steht sonst gern vor Türen.","fx":{"abwehr":1},"haken":{"chance":0.4,"text":"{name} hat einen Streit am Steg geschlichtet. Durch bloßes Aufstehen.","fx":{"mood":3}}},
+  {"id":"lehrer","emoji":"📐","beruf":["Lehrerin","Lehrer"],"text":"Hat genug Klassen mit dreißig Kindern gehabt. Hier gibt es drei.","fx":{"mood":3,"recog":1},"haken":{"chance":0.3,"text":"{name} hat dein Grundgesetz korrigiert. Zwei plus.","fx":{"recog":1}}},
+  {"id":"sektierer","emoji":"🔮","beruf":["Prophetin mit elf Leuten","Prophet mit elf Leuten"],"text":"Das Meer hat ihnen deine Adresse genannt.","fx":{"leute":12},"haken":{"chance":0.6,"text":"Die Gruppe um {name} betet seit Dienstag das Zollhäuschen an.","fx":{"mood":-4,"tour":0.05}}},
+  {"id":"diplomat","emoji":"🤵","beruf":["Diplomatin im Ruhestand","Diplomat im Ruhestand"],"text":"Sagt in vierzig Minuten nichts und alle sind zufrieden.","fx":{"recog":2},"haken":{"chance":0.4,"text":"{name} hat mit {nachbar} zu Mittag gegessen. Seitdem grüßen sie.","fx":{"rel":10}}},
+  {"id":"bauer","emoji":"🐐","beruf":["Bäuerin mit Ziege","Bauer mit Ziege"],"text":"Die Ziege steigt zuerst aus und sieht sich um wie eine Käuferin.","fx":{"mood":3},"haken":{"chance":0.5,"text":"Die Ziege von {name} hat deine Rede gefressen. Die Leute fanden es die beste seit Langem.","fx":{"mood":4}}},
+  {"id":"schmuggler","emoji":"📦","beruf":["Händlerin für dies und das","Händler für dies und das"],"text":"„Was ist da drin?“ „Kommt drauf an, wer fragt.“","fx":{"kasse":35000},"haken":{"chance":0.5,"text":"{nachbar} findet Ware von {name} am eigenen Strand.","fx":{"rel":-14}}},
+  {"id":"liebespaar","emoji":"💕","beruf":["Durchgebrannte Braut","Durchgebrannter Bräutigam"],"text":"Noch im Hochzeitsanzug, zu zweit, aber mit der falschen Person.","fx":{"leute":2,"mood":1},"haken":{"chance":0.5,"text":"Bei {name} gibt es Nachwuchs. Das ganze Land strickt.","fx":{"leute":1,"mood":4}}}
+ ],
+ "sprueche": [
+  {"id":"s1","text":"Klein, aber laut"},
+  {"id":"s2","text":"Wir waren zuerst da, ungefähr"},
+  {"id":"s3","text":"Bitte Schuhe ausziehen"},
+  {"id":"s4","text":"Freiheit, Fisch und Feierabend"},
+  {"id":"s5","text":"Morgen ist auch noch ein Land"},
+  {"id":"s6","text":"Einer für alle, alle zum Imbiss"},
+  {"id":"s7","text":"Niemand hat uns gefragt"},
+  {"id":"s8","text":"Im Zweifel nachmittags"},
+  {"id":"s9","text":"Hier endet der Rest der Welt"},
+  {"id":"s10","text":"Mut, Matsch, Möwen"},
+  {"id":"s11","text":"Gegen den Wind, wegen des Geruchs"},
+  {"id":"s12","text":"Wir zahlen später"},
+  {"id":"s13","text":"Ordnung muss nicht sein"},
+  {"id":"s14","text":"Vier Meter über dem Meer, gerade noch"},
+  {"id":"s15","text":"Es war einmal ein Gartenzaun"},
+  {"id":"s16","text":"Alle Macht der Ziege"},
+  {"id":"s17","text":"Bei Ebbe größer"},
+  {"id":"s18","text":"Wer das liest, ist schon drin"},
+  {"id":"s19","text":"Lieber klein und unser"},
+  {"id":"s20","text":"Wir üben noch"}
+ ],
+ "moments": [
+  {
+   "id": "n_grenze",
+   "emoji": "🪧",
+   "title": "Vierzig Meter",
+   "weight": 1.2,
+   "when": {"nb":{"maxRel":45}},
+   "amount": 1,
+   "text": ["Über Nacht hat jemand die Grenzbojen verschoben, vierzig Meter in eure Richtung. An jeder klebt ein Zettel: „War schon immer so. Gruß, {nachbar}“"],
+   "options": [
+    {"label":"Den Zettel korrigieren und zurückschicken","reply":"Zwei Kommafehler, eine Drei minus. {chef} schreibt die Berichtigung tatsächlich.","ok":{"rel":3,"mood":3}},
+    {"label":"Die Bojen nachts zurückschieben","chance":0.6,"reply":"Und zwar fünfzig Meter. Die zehn Meter Zinsen fallen niemandem auf.","ok":{"mood":6,"rel":-4},"replyFail":"Eine Boje hupt. Jetzt wissen es alle.","fail":{"rel":-12,"zoff":1,"mood":-2}},
+    {"label":"Eine Vermesserin mit sehr langem Maßband bestellen","check":{"stat":"smarts","min":50},"reply":"Sie misst drei Tage. Ergebnis: Die Grenze läuft genau durch die Küche von {chef}.","ok":{"recog":1,"mood":5,"rel":-2},"replyFail":"Das Maßband stammt aus {nachbar}. Dort hat ein Meter neunzig Zentimeter.","fail":{"kasse":-0.3,"mood":-2}},
+    {"label":"Die Bojen zum Kunstwerk erklären und Eintritt nehmen","chance":0.55,"reply":"Drei Busladungen kommen, übers Wasser. {nachbar} will die Bojen sofort zurück.","ok":{"kasse":0.6,"mood":4,"rel":3},"replyFail":"Die Kritik schreibt: „Nass, aber ohne Tiefe.“","fail":{"mood":-1}},
+    {"label":"„Dann gehören euch jetzt auch die Quallen dort.“","chance":0.6,"reply":"Nach einer Woche stehen die Bojen wieder am alten Platz.","ok":{"rel":4,"mood":4},"replyFail":"{nachbar} macht Salat daraus und verdient prächtig.","fail":{"mood":-2}},
+    {"label":"Die vierzig Meter verkaufen","reply":"{betrag} für etwas Wasser. Am Tresen gibt es trotzdem Geschrei.","ok":{"kasse":1,"mood":-5,"rel":7}},
+    {"label":"Die ganze Grenze auf Rollen stellen","chance":0.45,"reply":"Ab jetzt zieht sie mit dem Wind um. Beide Seiten halten das für einen Sieg.","ok":{"rel":10,"mood":5,"recog":1},"replyFail":"Im Herbststurm gehört euch kurz ein Parkhaus in {nachbar}.","fail":{"rel":-9,"fame":4}},
+    {"label":"Um die Bojen spielen, mit Bällen","check":{"stat":"fitness","min":50},"reply":"Sieben zu fünf für euch. {chef} will Revanche, jedes Jahr.","ok":{"rel":8,"mood":7},"replyFail":"Du triffst alles außer den Bojen. Auch {chef}.","fail":{"rel":-8,"mood":3}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "n_flagge",
+   "emoji": "🚩",
+   "title": "Zum Verwechseln",
+   "weight": 1,
+   "when": {"nb":{}},
+   "amount": 1,
+   "text": ["Beim Staatsbesuch fällt es allen gleichzeitig auf: Die neue Flagge von {nachbar} sieht aus wie eure. Nur einen Farbton blasser. {chef} schaut sehr interessiert an die Decke."],
+   "options": [
+    {"label":"„Bei uns wäscht man mit vierzig Grad.“","reply":"Der Satz steht am nächsten Tag in allen Zeitungen. Ihr verkauft {betrag} mehr Fahnen.","ok":{"kasse":1,"rel":-4,"mood":5}},
+    {"label":"Lizenzgebühr verlangen","check":{"stat":"smarts","min":50},"reply":"Sie zahlen. In sehr kleinen Münzen, aber sie zahlen.","ok":{"kasse":1,"rel":-3},"replyFail":"Sie finden ein Foto von früher. Ihre Oma hatte ein Tischtuch in dem Muster.","fail":{"rel":-8,"mood":-2}},
+    {"label":"Einfach mitschwenken und nichts sagen","reply":"Es wird der entspannteste Staatsbesuch aller Zeiten.","ok":{"rel":8,"mood":1}},
+    {"label":"Vorschlagen, die Länder heimlich zu tauschen","chance":0.5,"reply":"Für einen Nachmittag. Du regierst {nachbar}, es gibt überall Rolltreppen.","ok":{"rel":12,"mood":4,"effects":{"stats":{"happiness":5}}},"replyFail":"{chef} will danach nicht zurücktauschen. Es dauert bis Mitternacht.","fail":{"rel":-5,"mood":-3}},
+    {"label":"Eure Flagge über Nacht ändern","reply":"Ein Punkt mehr. Den Punkt nennen alle „die Beleidigung“.","ok":{"mood":3,"rel":-3}},
+    {"label":"Gemeinsame Flagge, halbe Kosten","chance":0.55,"reply":"Montags bis mittwochs hängt sie bei euch.","ok":{"rel":14,"recog":1,"mood":-1},"replyFail":"Ihr streitet um den Bügeldienst.","fail":{"rel":-6}},
+    {"label":"Vor den Weltgerichtshof ziehen, wegen eines Farbtons","chance":0.4,"reply":"Vierzehn Richter vergleichen Stoffproben. Ihr gewinnt, die Welt schaut zu.","ok":{"recog":3,"fame":6,"rel":-10},"replyFail":"Das Gericht ist farbenblind. Alle vierzehn.","fail":{"kasse":-1,"fame":4,"rel":-8}},
+    {"label":"Beim Abendessen Rotwein darüber verschütten","chance":0.6,"reply":"„Oh nein.“ Jetzt sehen sie verschieden aus.","ok":{"rel":2,"mood":5},"replyFail":"Es war die falsche Flagge. Es war eure.","fail":{"mood":-3,"rel":6}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "n_hymne",
+   "emoji": "📢",
+   "title": "Eine Beschwerde wegen Lärm",
+   "weight": 1,
+   "when": {"nb":{"maxRel":60}},
+   "amount": 1,
+   "text": ["{chef} lässt ausrichten, eure Hymne sei bei Südwind bis nach {nachbar} zu hören. Vor allem die Stelle mit dem Triangelsolo."],
+   "options": [
+    {"label":"Lauter spielen","chance":0.55,"reply":"Nach drei Wochen summen sie drüben mit.","ok":{"rel":6,"mood":5},"replyFail":"Sie antworten mit Dudelsäcken. Vierzig Stück.","fail":{"rel":-10,"zoff":1,"mood":-3}},
+    {"label":"Das Triangelsolo streichen","reply":"Euer Triangelspieler tritt aus dem Land aus. Die Nachbarn schicken Pralinen.","ok":{"rel":9,"mood":-4,"leute":-1}},
+    {"label":"Eine zweite Stimme für {nachbar} schreiben","check":{"stat":"smarts","min":55},"reply":"Jeden Freitag singt ihr übers Wasser. Fischer weinen in beide Netze.","ok":{"rel":15,"recog":1,"mood":5},"replyFail":"Die zweite Stimme ist zufällig ein Schimpfwort.","fail":{"rel":-9,"mood":3}},
+    {"label":"Den Wind verklagen","chance":0.4,"reply":"Er erscheint nicht zur Verhandlung. Ihr gewinnt in Abwesenheit.","ok":{"mood":7,"fame":3,"rel":3},"replyFail":"Er erscheint doch. Alle Akten sind weg.","fail":{"mood":2,"unruhe":5}},
+    {"label":"Ohrstöpsel mit eurem Wappen verschenken","reply":"Sie werden dort zum Sammlerstück.","ok":{"rel":7,"kasse":-0.2,"tour":0.04}},
+    {"label":"„Das ist nicht die Hymne. Das ist mein Magen.“","check":{"stat":"happiness","min":50},"reply":"{chef} lacht so laut, dass es bis zu euch zu hören ist.","ok":{"rel":11,"mood":4},"replyFail":"Eine Delegation bringt Kamillentee und viele Fragen.","fail":{"rel":3,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"Nur noch bei Nordwind singen","reply":"Nordwind gibt es zweimal im Jahr. Die Leute sparen sich das Singen richtig auf.","ok":{"rel":5,"mood":2}},
+    {"label":"Die Hymne durch eine Schweigeminute ersetzen","chance":0.5,"reply":"Musikkritiker nennen sie „die mutigste Hymne der Welt“.","ok":{"recog":2,"fame":3,"rel":6},"replyFail":"Beim Länderspiel denken alle, der Strom sei weg.","fail":{"mood":-3,"rel":4}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "n_ente",
+   "emoji": "🦆",
+   "title": "Ein Geschenk mit Atem",
+   "weight": 1,
+   "when": {"nb":{"maxRel":20}},
+   "amount": 1,
+   "text": ["Vor der Küste treibt eine Ente aus Holz, hoch wie ein Haus. Am Hals hängt eine Karte: „Einfach so. Eure Freunde aus {nachbar}“ Die Ente hustet."],
+   "options": [
+    {"label":"Eine Decke und Hustensaft hinausbringen","chance":0.65,"reply":"Elf verlegene Soldaten klettern heraus und trinken Tee. Drei bleiben für immer.","ok":{"rel":8,"mood":5,"leute":3},"replyFail":"Sie nehmen den Tee und das Teeservice.","fail":{"kasse":-0.4,"mood":-3}},
+    {"label":"Die Ente zurückschicken, „Annahme verweigert“","reply":"Sie treibt zwei Tage lang im Kreis. Man hört es drinnen schimpfen.","ok":{"rel":-4,"mood":4}},
+    {"label":"Eine größere Gans bauen","chance":0.5,"reply":"Die Gans steht bis heute vor {nachbar}. Keiner traut sich, nachzusehen.","ok":{"rel":-3,"mood":8,"fame":4},"replyFail":"Die Gans sinkt. Mit eurer halben Holzreserve.","fail":{"kasse":-0.6,"mood":2}},
+    {"label":"Eintritt nehmen, „Führungen nur von außen“","chance":0.6,"reply":"Am dritten Tag bittet jemand aus der Ente um Pommes. Ihr nehmt den vollen Preis.","ok":{"kasse":0.8,"mood":5},"replyFail":"Ein Tourist findet die Tür.","fail":{"rel":-6,"mood":-3,"unruhe":6}},
+    {"label":"Die Ente zur Staatsbürgerin machen","reply":"Mit allen elf Insassen. Sie müssen jetzt Steuern zahlen.","ok":{"leute":11,"rel":-5,"mood":3}},
+    {"label":"Drumherum laut über Holzwürmer reden","check":{"stat":"smarts","min":45},"reply":"Sie paddelt von allein nach Hause.","ok":{"mood":6,"rel":-2},"replyFail":"Ein Käferforscher in der Ente widerspricht, sehr ausführlich.","fail":{"mood":2,"rel":2}},
+    {"label":"Nachts darauf Trompete üben","chance":0.7,"reply":"Um vier Uhr hissen sie Socken. Weiße Socken.","ok":{"rel":-3,"mood":6},"replyFail":"Einer von ihnen kann Posaune.","fail":{"rel":4,"mood":3}},
+    {"label":"Sie anzünden","reply":"Alle elf kommen rechtzeitig raus. {nachbar} nennt es „den Entenvorfall“.","ok":{"rel":-20,"zoff":1,"mood":-2}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "n_kabel",
+   "emoji": "🔌",
+   "title": "Die Leitung im Meer",
+   "weight": 0.9,
+   "when": {"nb":{"minRel":-20}},
+   "amount": 1,
+   "text": ["Beim Schwimmen entdeckt ein Kind ein dickes Kabel. Es kommt aus {nachbar}, führt quer unter eurem Land hindurch und ist warm."],
+   "options": [
+    {"label":"Höflich nachfragen, was da durchläuft","reply":"„Alles“, sagt {chef}. Ihr bekommt eine Miete von {betrag} für den Meeresboden.","ok":{"kasse":1,"rel":4}},
+    {"label":"Eine Steckdose dranbauen","chance":0.55,"reply":"Gratisstrom für alle, seit Monaten. Niemand in {nachbar} hat es bemerkt.","ok":{"kasse":1.5,"mood":5},"replyFail":"In {nachbar} geht das Licht aus und bei dir sehr viel an.","fail":{"rel":-14,"zoff":1}},
+    {"label":"Mithören","check":{"stat":"smarts","min":60},"reply":"Es ist die Fernbeziehung von {chef}. Ihr schweigt für immer, gegen {betrag}.","ok":{"kasse":1,"rel":-3,"mood":3},"replyFail":"Du hörst vier Stunden lang Wartemusik.","fail":{"effects":{"stats":{"happiness":-2}}}},
+    {"label":"Einen Knoten hineinmachen","chance":0.4,"reply":"Das halbe Internet wird langsamer. Alle fragen sich plötzlich, wer ihr seid.","ok":{"recog":3,"rel":-10,"fame":5},"replyFail":"Der Knoten macht einen Knoten in euch. Drei Leute kleben fest.","fail":{"mood":-3,"rel":-4}},
+    {"label":"Das Kind zur Kabelministerin ernennen","reply":"Sie verhandelt hart: Miete plus Delfinschutz.","ok":{"kasse":0.7,"mood":6,"recog":1}},
+    {"label":"Das Kabel als Wäscheleine nutzen","reply":"Es ist die trockenste Leine der Welt. {nachbar} bekommt ein Dankesfoto.","ok":{"mood":4,"rel":3}},
+    {"label":"Ein Schild aufstellen: „Bitte leiser denken“","reply":"{chef} ruft an und flüstert den ganzen Anruf lang.","ok":{"rel":5,"mood":3}},
+    {"label":"Die Weltpresse einladen","check":{"stat":"looks","min":50},"reply":"Du zeigst auf das Kabel, das Kabel glänzt, ihr seid Titelseite.","ok":{"recog":2,"fame":6,"rel":-6},"replyFail":"Alle Fotos zeigen deine Badehose.","fail":{"fame":3,"effects":{"stats":{"happiness":-3}}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "n_quallen",
+   "emoji": "🏖️",
+   "title": "Urlaub bei Fremden",
+   "weight": 0.8,
+   "when": {"nb":{"minRel":0}},
+   "amount": 1,
+   "text": ["{chef} bittet um einen Gefallen: vierzehn Tage Urlaub bei euch, geheim, unter falschem Namen und mit Schnurrbart."],
+   "options": [
+    {"label":"Zimmer mit Meerblick, kein Wort zu niemandem","reply":"Zum Abschied gibt es eine Umarmung und einen Handelsbrief. Der Schnurrbart bleibt am Kissen.","ok":{"rel":16,"mood":1}},
+    {"label":"Den vollen Zimmerpreis nehmen, plus Schnurrbartsteuer","reply":"{betrag}, bar, ohne Murren.","ok":{"kasse":1,"rel":4}},
+    {"label":"Alle im Land tragen auch einen Schnurrbart","chance":0.7,"reply":"Zwei Wochen fällt niemand auf. Es sind die lustigsten des Jahres.","ok":{"rel":12,"mood":8},"replyFail":"{chef} hält es für Spott. Die Ziege trug zwei.","fail":{"rel":-8,"mood":5}},
+    {"label":"Fotos an die Presse geben","reply":"{betrag} für ein Bild mit Schwimmflügeln. {nachbar} vergisst das nicht.","ok":{"kasse":2,"rel":-25,"zoff":1,"fame":4}},
+    {"label":"Nebenbei Regierungstipps einholen","check":{"stat":"smarts","min":50},"reply":"„Nie vor dem Frühstück.“ Es ist der beste Rat deiner Amtszeit.","ok":{"mood":6,"recog":1,"rel":5},"replyFail":"{chef} redet zwei Wochen lang nur über den Rücken.","fail":{"rel":3,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"Als Kellner einteilen, zur Tarnung","chance":0.5,"reply":"Bestes Trinkgeld der Saison. {chef} überlegt ernsthaft.","ok":{"rel":14,"tour":0.06},"replyFail":"Eine Suppe landet auf dem Botschafter von {nachbar}. Man erkennt sich.","fail":{"rel":-7,"mood":4}},
+    {"label":"„Wir sind ausgebucht.“","reply":"Neben dir steht ein leeres Hotel. {chef} sieht es auch.","ok":{"rel":-12}},
+    {"label":"Ein Freundschaftsspiel im Minigolf ansetzen","check":{"stat":"fitness","min":45},"reply":"Ihr einigt euch am letzten Loch auf ein Unentschieden und ein Abkommen.","ok":{"rel":12,"recog":1},"replyFail":"Der Ball ist weg. Ihr sucht ihn bis heute, inzwischen mit Tauchern.","fail":{"rel":5,"kasse":-0.2}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "krieg",
+   "emoji": "⚔️",
+   "title": "Krieg, sozusagen",
+   "weight": 0,
+   "when": {"nb":{"minZoff":4}},
+   "amount": 1,
+   "text": ["{nachbar} erklärt euch den Krieg, per Einschreiben. Am Horizont stehen Schiffe. Auf eurer Seite stehen {n} Leute, zwei Klappstühle und die Flagge."],
+   "options": [
+    {"label":"Verhandeln, bis allen der Magen knurrt","check":{"stat":"smarts","min":50},"reply":"Um halb drei gibt es Nudeln. Um vier gibt es Frieden.","ok":{"krieg":"remis","rel":10},"replyFail":"Sie haben Brote dabei. Es ist aussichtslos.","fail":{"krieg":"niederlage"}},
+    {"label":"Mit allem angreifen, was schwimmt","odds":{"krieg":0},"reply":"Sieben Tretboote und eine Badewanne. {nachbar} hat mit allem gerechnet, aber nicht mit der Badewanne.","ok":{"krieg":"sieg"},"replyFail":"Die Schwäne drehen als Erste um.","fail":{"krieg":"niederlage"}},
+    {"label":"Sofort kapitulieren und dann einfach weitermachen","chance":0.6,"reply":"Sie hissen ihre Flagge, essen etwas und fahren heim. Ihr hisst wieder eure.","ok":{"krieg":"remis","mood":-3},"replyFail":"Sie nehmen die Kapitulation ernst. Und die Kasse.","fail":{"krieg":"niederlage"}},
+    {"label":"Den Krieg wegen schlechten Wetters verschieben","chance":0.5,"reply":"Auf den Sankt-Nimmerleins-Tag. {chef} trägt ihn in den Kalender ein.","ok":{"krieg":"remis","rel":5},"replyFail":"Die Sonne kommt raus. Genau in dem Moment.","fail":{"krieg":"niederlage"}},
+    {"label":"Alle Bewohner winken freundlich vom Ufer","odds":{"stimmung":0},"reply":"Die Matrosen winken zurück. Danach schießt niemand mehr auf jemanden, der gewinkt hat.","ok":{"krieg":"remis","rel":15,"mood":6,"fame":4},"replyFail":"Es winken nur vier. Einer davon meint es anders.","fail":{"krieg":"niederlage"}},
+    {"label":"Einen Zweikampf mit {chef} vorschlagen","check":{"stat":"fitness","min":60},"reply":"Armdrücken, bestes von drei. Der Tisch steht heute im Museum.","ok":{"krieg":"sieg"},"replyFail":"{chef} hat Unterarme wie Ankerketten.","fail":{"krieg":"niederlage"}},
+    {"label":"Den Gegner mit Papierkram begraben","check":{"stat":"smarts","min":65},"reply":"Formular 12b: Antrag auf Landung. Nach sechs Wochen geben sie auf.","ok":{"krieg":"sieg"},"replyFail":"Sie füllen alles richtig aus. In Druckbuchstaben.","fail":{"krieg":"niederlage"}},
+    {"label":"Die alte Heimat um Hilfe bitten","chance":0.5,"reply":"Ein graues Schiff fährt einmal vorbei. Das reicht. Es kostet euch aber etwas Stolz.","ok":{"krieg":"remis","heimat":10,"mood":-5},"replyFail":"„Wir haben das Schreiben an die zuständige Stelle weitergeleitet.“","fail":{"krieg":"niederlage"}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "blockade",
+   "emoji": "⛔",
+   "title": "Niemand kommt durch",
+   "weight": 0,
+   "when": {"nb":{"minZoff":3}},
+   "amount": 1,
+   "text": ["Boote aus {nachbar} liegen rund um euer Land. Kein Mehl, keine Post, keine Touristen. {chef} sitzt vorn auf einem Klappstuhl und liest."],
+   "options": [
+    {"label":"Ein Buch hinüberwerfen, mit fehlendem letzten Kapitel","chance":0.6,"reply":"Am vierten Tag kommt ein Boot mit weißer Fahne: „Wer war der Mörder?“","ok":{"zoff":-2,"rel":12,"mood":5},"replyFail":"{chef} kennt den Film.","fail":{"mood":-2}},
+    {"label":"Nachts Mehl schmuggeln","chance":0.55,"reply":"Es gibt Brot, und es schmeckt nach Abenteuer.","ok":{"mood":7,"rel":-3},"replyFail":"Weiße Fußspuren führen direkt zu deinem Bett.","fail":{"kasse":-0.6,"rel":-6,"mood":-2}},
+    {"label":"Den Streit beilegen, mit einer echten Entschuldigung","reply":"Es fällt dir schwer und dauert elf Minuten. Die Boote fahren ab.","ok":{"zoff":-3,"rel":15,"mood":-4}},
+    {"label":"Den Belagerern Eintritt für den Strand berechnen","chance":0.5,"reply":"Nach einer Woche habt ihr mehr Gäste als je zuvor.","ok":{"kasse":1,"zoff":-1,"mood":6},"replyFail":"Sie zahlen mit Muscheln. Mit euren Muscheln.","fail":{"mood":-2}},
+    {"label":"Selbst die Blockade blockieren","odds":{"krieg":0.1},"reply":"Jetzt sitzen alle fest. {nachbar} will zuerst nach Hause.","ok":{"zoff":-2,"mood":8,"fame":4},"replyFail":"Ihr habt zu wenig Boote. Es fehlt genau eins.","fail":{"zoff":1,"mood":-3}},
+    {"label":"Alle Vorräte gerecht teilen","odds":{"stimmung":0.15},"reply":"Es gibt drei Wochen lang Suppe. Später erzählen sie davon wie von einem Festival.","ok":{"mood":9,"unruhe":-10},"replyFail":"Jemand hat das letzte Glas Gurken versteckt. Das Land zerfällt in zwei Lager.","fail":{"mood":-6,"unruhe":12}},
+    {"label":"Eine Livesendung aus dem belagerten Land","check":{"stat":"looks","min":50},"reply":"Millionen schauen zu, wie du Nudeln zählst. Der Druck wird ihnen zu viel.","ok":{"recog":3,"zoff":-1,"fame":7},"replyFail":"Tag drei hat elf Zuschauer. Neun davon sitzen in den Booten.","fail":{"fame":1,"mood":-2}},
+    {"label":"Nichts tun und sehr demonstrativ grillen","chance":0.5,"reply":"Der Wind steht gut. Abends kommen die Ersten herüber, mit Tellern.","ok":{"zoff":-2,"rel":10,"mood":5},"replyFail":"Das war das letzte Fleisch.","fail":{"mood":-5}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "heim_steuer",
+   "emoji": "🚣",
+   "title": "Post vom Finanzamt, persönlich",
+   "weight": 1,
+   "when": {"minJahre":2,"maxHeimat":40},
+   "amount": 1,
+   "text": ["Ein Beamter deiner alten Heimat kommt im Ruderboot, mit Aktentasche und Schwimmweste. Er erkennt euer Land nicht an. Er hätte aber gern {betrag}."],
+   "options": [
+    {"label":"Zahlen und eine Quittung verlangen, ausgestellt auf den Staat","chance":0.6,"reply":"Er unterschreibt. Damit hat er euch schriftlich anerkannt. Er merkt es auf dem Rückweg.","ok":{"kasse":-1,"recog":2,"heimat":8},"replyFail":"Er schreibt „Gartenverein“ darauf.","fail":{"kasse":-1,"heimat":5,"mood":-2}},
+    {"label":"Ihn erst durch den Zoll schicken","chance":0.6,"reply":"Die Aktentasche wird verplombt, der Stift beschlagnahmt. Er fährt ohne Ergebnis heim, aber mit Stempel.","ok":{"mood":7,"heimat":-8},"replyFail":"Er kennt jede Vorschrift. Auch eure.","fail":{"kasse":-1.2,"mood":-2}},
+    {"label":"Asyl anbieten","check":{"stat":"looks","min":50},"reply":"Er überlegt drei Minuten und nimmt die Krawatte ab. Er heißt Jürgen.","ok":{"leute":1,"kasse":0.5,"mood":8,"heimat":-6},"replyFail":"Er bleibt höflich und schreibt es auf.","fail":{"heimat":-5}},
+    {"label":"Eine Gegenrechnung schreiben","check":{"stat":"smarts","min":55},"reply":"Für Anlegen, Meerblick und Beratung. Ihr seid quitt.","ok":{"mood":5,"heimat":-3},"replyFail":"Er rechnet nach. Laut.","fail":{"kasse":-1,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"„Hier ist seit gestern Dienstag.“","chance":0.5,"reply":"Die Frist beginnt in eurer Zeitzone nie.","ok":{"mood":5,"heimat":-4},"replyFail":"Er stellt seine Uhr um und wartet.","fail":{"kasse":-1,"mood":2}},
+    {"label":"Ihm die Staatskasse zeigen","reply":"Er legt aus Mitleid zehn Euro hinein.","ok":{"heimat":6,"mood":3}},
+    {"label":"Das Ruderboot losbinden","reply":"Er schwimmt zurück und ist überraschend gut. Die Akte wird dicker.","ok":{"heimat":-18,"mood":4}},
+    {"label":"Ihn zum Essen einladen und nichts versprechen","reply":"Er bleibt bis elf und vergisst die Aktentasche. Ihr schickt sie nach, ungeöffnet.","ok":{"heimat":12,"kasse":-0.3,"mood":2}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "heim_ernst",
+   "emoji": "📨",
+   "title": "An den Verein",
+   "weight": 0.9,
+   "when": {"maxHeimat":10,"maxRecog":60},
+   "amount": 1,
+   "text": ["Deine alte Heimat schreibt einen Brief. Die Anrede lautet: „Sehr geehrter Kleingartenverein {staat}“."],
+   "options": [
+    {"label":"Einen Brief zurück: „Sehr geehrte Autobahn“","chance":0.6,"reply":"Der Briefwechsel wird ein Buch. Ihr verdient daran.","ok":{"kasse":1,"mood":6,"heimat":-2,"fame":3},"replyFail":"Der Humor geht im Amt verloren, in Raum 214.","fail":{"heimat":-8}},
+    {"label":"Den Brief rahmen und aufhängen","reply":"Er wird zum meistfotografierten Dokument des Landes.","ok":{"tour":0.05,"mood":4}},
+    {"label":"Wirklich einen Kleingartenverein gründen","reply":"Der Brief geht dorthin. Ihr seid nicht mehr zuständig. Die Tomaten sind hervorragend.","ok":{"mood":6,"heimat":3}},
+    {"label":"Annahme verweigern","reply":"Er kommt neunmal zurück und wird jedes Mal dicker.","ok":{"heimat":-6,"mood":2}},
+    {"label":"Persönlich im Ministerium erscheinen, mit Schärpe","check":{"stat":"looks","min":55},"reply":"Der Pförtner steht auf und salutiert. Es war ein Reflex, aber es gibt ein Foto.","ok":{"recog":2,"heimat":4,"mood":4},"replyFail":"Sie halten dich für die Karnevalsvertretung. Du bekommst Bonbons.","fail":{"heimat":2,"effects":{"stats":{"happiness":2}}}},
+    {"label":"Kontakte aus der Politik nutzen","when":{"flag":"politiker"},"reply":"Ein alter Bekannter ändert die Anrede. Jetzt steht da „Sehr geehrtes Land“.","ok":{"heimat":18,"recog":2}},
+    {"label":"„Mit wem spreche ich bitte?“","chance":0.5,"reply":"Sie erkennen im Eifer sich selbst nicht mehr an. Es dauert Wochen.","ok":{"mood":7,"recog":1},"replyFail":"„Mit der Rechtsabteilung.“","fail":{"heimat":-6,"kasse":-0.5}},
+    {"label":"Eine Tüte Erde schicken, „mehr gibt es nicht“","reply":"Die Erde steht dort heute auf einem Fensterbrett. Es wächst Schnittlauch darin.","ok":{"heimat":8,"mood":3}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "heim_doppel",
+   "emoji": "🎭",
+   "title": "Zwei Schreibtische",
+   "weight": 3,
+   "when": {"amt":true},
+   "amount": 1,
+   "text": ["Ein Reporter hat gemerkt, dass du gleichzeitig ein Amt in deiner alten Heimat hast und ein eigenes Land. Er will wissen, für wen du eigentlich arbeitest."],
+   "options": [
+    {"label":"„Vormittags hier, nachmittags dort.“","chance":0.5,"reply":"Viele beneiden dich um den Kalender.","ok":{"heimat":5,"mood":3,"fame":4},"replyFail":"Jemand zeigt ein Foto von dir, vormittags, dort.","fail":{"heimat":-12,"fame":3}},
+    {"label":"Ein Freundschaftsabkommen mit dir selbst schließen","check":{"stat":"smarts","min":55},"reply":"Du unterschreibst zweimal, mit zwei verschiedenen Stiften. Es gilt.","ok":{"heimat":15,"recog":2},"replyFail":"Du verhandelst schlecht. Mit dir.","fail":{"heimat":-5,"kasse":-0.5}},
+    {"label":"Alles offenlegen, auch die Kasse","reply":"Man findet vierzehn Euro und einen Knopf. Die Sache ist erledigt.","ok":{"heimat":10,"mood":2}},
+    {"label":"Dem Reporter einen Ministerposten anbieten","chance":0.4,"reply":"Er schreibt ab jetzt eure Pressemitteilungen. Sie sind bissig.","ok":{"leute":1,"recog":2,"mood":3},"replyFail":"Er druckt das Angebot ab.","fail":{"heimat":-15,"fame":5,"mood":-3}},
+    {"label":"„Welches Land?“","chance":0.35,"reply":"Hinter dir weht die Flagge. Er schreibt trotzdem nichts.","ok":{"mood":5},"replyFail":"Hinter dir weht die Flagge.","fail":{"heimat":-10,"fame":5,"effects":{"stats":{"happiness":-3}}}},
+    {"label":"Einen Zwilling erfinden","chance":0.4,"reply":"Der Zwilling hat bessere Umfragewerte als du.","ok":{"heimat":6,"mood":4,"fame":3},"replyFail":"Der Zwilling wird zum Interview eingeladen. Mit dir zusammen.","fail":{"heimat":-9,"fame":6}},
+    {"label":"Sagen, dass dein Herz hier schlägt","reply":"Dein Volk weint ein bisschen. Dein altes Amt ruft an, sehr ruhig.","ok":{"mood":10,"heimat":-14}},
+    {"label":"Ihm das Land zeigen, bei Sonnenuntergang","check":{"stat":"looks","min":50},"reply":"Der Artikel hat am Ende drei Absätze über das Licht.","ok":{"tour":0.08,"recog":1,"heimat":3},"replyFail":"Es regnet, und die Ziege frisst sein Aufnahmegerät.","fail":{"mood":3,"heimat":-3}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "protest",
+   "emoji": "📣",
+   "title": "Protest am Steg",
+   "weight": 0,
+   "when": {},
+   "amount": 1,
+   "text": ["Halb {staat} steht mit Topfdeckeln vor deiner Tür. Auf dem größten Schild steht: „ZU VIEL NEUES!“ Darunter, kleiner: „Und die Suppe war kalt.“"],
+   "options": [
+    {"label":"Hinausgehen und zuhören","reply":"Es dauert vier Stunden. Danach wissen alle, dass es vor allem um die Suppe ging.","ok":{"unruhe":-22,"mood":3}},
+    {"label":"Mitprotestieren","chance":0.55,"reply":"Du rufst am lautesten gegen dich. Niemand weiß, wie es jetzt weitergeht.","ok":{"unruhe":-28,"mood":6},"replyFail":"„Das meint ihr nicht ernst“, sagt jemand. Doch.","fail":{"unruhe":-6,"mood":-3}},
+    {"label":"Das letzte Gesetz zurücknehmen","reply":"Jubel, Topfdeckel, Tanz. Das Gesetz war eine Woche alt.","ok":{"weg":"letztes","unruhe":-30,"mood":5}},
+    {"label":"Warme Suppe für alle","reply":"Der Protest löst sich auf, Teller für Teller.","ok":{"kasse":-0.4,"unruhe":-24,"mood":5}},
+    {"label":"Vom Balkon winken und warten","odds":{"stimmung":0.1},"reply":"Nach zehn Minuten winken alle zurück. Aus Gewohnheit.","ok":{"unruhe":-14},"replyFail":"Ein Topfdeckel trifft die Balkontür.","fail":{"unruhe":10,"mood":-6}},
+    {"label":"Den Protest genehmigen, mit Formular","check":{"stat":"smarts","min":50},"reply":"Feld neun: „Voraussichtliches Ende der Wut“. Die meisten tragen „heute“ ein.","ok":{"unruhe":-20,"mood":2},"replyFail":"Es gibt zu wenig Formulare. Jetzt protestieren sie dagegen.","fail":{"unruhe":10,"mood":-2}},
+    {"label":"Die Marine rufen","reply":"Zwei Schwäne biegen um die Ecke. Alle müssen lachen, leider auch über dich.","ok":{"unruhe":-10,"mood":-3,"recog":-1}},
+    {"label":"Der Anführerin ein Ministerium anbieten","chance":0.6,"reply":"Sie nimmt an und protestiert ab jetzt von innen.","ok":{"unruhe":-22,"mood":4},"replyFail":"„Ich will kein Ministerium. Ich will Suppe.“","fail":{"unruhe":5}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "wahl",
+   "emoji": "🗳️",
+   "title": "Wahltag in {staat}",
+   "weight": 0,
+   "when": {"form":"republik"},
+   "amount": 1,
+   "text": ["Die Umfragen sehen dich bei {umfrage} %. Gegen dich tritt der Betreiber vom Imbiss an. Sein Programm hat einen Punkt: „Mehr Soße.“"],
+   "options": [
+    {"label":"Ehrlich Bilanz ziehen","odds":{"wahl":0},"reply":"Die Leute nicken bei jedem zweiten Satz. Das reicht.","ok":{"wahl":"sieg"},"replyFail":"Die Leute nicken bei jedem dritten Satz. Die Soße gewinnt.","fail":{"wahl":"niederlage"}},
+    {"label":"Noch mehr Soße versprechen","odds":{"wahl":0.12},"reply":"Du gewinnst. Jetzt musst du liefern, eimerweise.","ok":{"wahl":"sieg","kasse":-0.7},"replyFail":"Niemand glaubt dir die Menge.","fail":{"wahl":"niederlage"}},
+    {"label":"An jeder Haustür klingeln","odds":{"wahl":0.08},"reply":"Du trinkst {n} Tassen Kaffee und gewinnst mit zitternden Händen.","ok":{"wahl":"sieg","mood":4,"effects":{"stats":{"health":-3}}},"replyFail":"Beim letzten Haus wohnt dein Gegner. Er hat besseren Kaffee.","fail":{"wahl":"niederlage","effects":{"stats":{"health":-3}}}},
+    {"label":"Stimmen kaufen","odds":{"wahl":0.25},"reply":"{betrag} später bist du wiedergewählt. Alle wissen es, alle haben eine neue Mikrowelle.","ok":{"wahl":"sieg","kasse":-1,"recog":-3,"mood":-4},"replyFail":"Dein Gegner hat dieselben Leute gekauft, einen Tag später.","fail":{"wahl":"niederlage","kasse":-1}},
+    {"label":"Eine Fernsehdebatte, live vom Steg","check":{"stat":"smarts","min":60},"reply":"Auf „Und wer zahlt die Soße?“ hat er keine Antwort.","ok":{"wahl":"sieg","fame":3},"replyFail":"Er hat Proben dabei.","fail":{"wahl":"niederlage"}},
+    {"label":"Den Gegner zum Minister für Soße machen","chance":0.65,"reply":"Er zieht zurück, unter Tränen und mit Kelle.","ok":{"wahl":"sieg","mood":6},"replyFail":"„Ein Chef reicht“, sagt er und meint sich.","fail":{"wahl":"niederlage"}},
+    {"label":"Selbst für den Imbiss-Mann stimmen, aus Fairness","odds":{"wahl":-0.03},"reply":"Du gewinnst mit einer Stimme Vorsprung. Es war knapper als nötig.","ok":{"wahl":"sieg","mood":5,"effects":{"stats":{"happiness":4}}},"replyFail":"Du verlierst mit einer Stimme.","fail":{"wahl":"niederlage"}},
+    {"label":"Die Wahl absagen und die Republik gleich mit","reply":"Ab heute gilt nur noch dein Wort. Der Imbiss hat aus Protest geschlossen.","ok":{"form":"allein","mood":-12,"unruhe":25,"recog":-5}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "umsturz",
+   "emoji": "🔥",
+   "title": "Licht im Treppenhaus",
+   "weight": 0,
+   "when": {},
+   "amount": 1,
+   "text": ["Um drei Uhr nachts gehen auf der Treppe die Lampen an. Vor deiner Tür steht das halbe Land, geputzt und gekämmt. „Wir möchten etwas mit dir besprechen.“"],
+   "options": [
+    {"label":"Tee kochen und wirklich reden","odds":{"stimmung":0.3},"reply":"Um sechs gehen alle nach Hause, mit einer Liste. Du hast sie unterschrieben.","ok":{"unruhe":-30,"mood":14},"replyFail":"Der Tee ist alle, bevor du dran bist.","fail":{"ende":"gestuerzt"}},
+    {"label":"Eine Verfassung versprechen","reply":"Du hältst Wort. Ab jetzt wird gewählt, und du schläfst besser.","ok":{"form":"republik","mood":16,"unruhe":-30,"recog":3}},
+    {"label":"Durchs Fenster und als Volk verkleidet zurückkommen","chance":0.45,"reply":"Du forderst lautstark, dass du bleiben sollst. Es überzeugt viele.","ok":{"unruhe":-15,"mood":5},"replyFail":"Dein Schlafanzug hat ein Wappen.","fail":{"ende":"gestuerzt"}},
+    {"label":"Die Kasse verteilen","reply":"Um halb vier sind alle reich und müde. Du bist noch im Amt.","ok":{"kasse":-3,"unruhe":-25,"mood":10}},
+    {"label":"Alle gegen {verdacht} aufbringen","check":{"stat":"smarts","min":60},"reply":"„Wer hat denn die Suppe gekocht?“ Alle drehen sich um.","ok":{"unruhe":-10,"mood":-5,"bondweg":-15},"replyFail":"„Die Suppe war doch gut.“ Alle drehen sich zu dir.","fail":{"ende":"gestuerzt"}},
+    {"label":"Freiwillig gehen, mit Rede","reply":"Dir wird leicht. Zwei weinen, einer hält dir den Koffer.","ok":{"ende":"abgedankt","effects":{"stats":{"happiness":8}}}},
+    {"label":"Die Tür nicht aufmachen","chance":0.35,"reply":"Sie warten bis neun. Dann muss jemand zur Arbeit.","ok":{"unruhe":-8,"mood":-4},"replyFail":"Es ist nicht abgeschlossen.","fail":{"ende":"gestuerzt"}},
+    {"label":"Die Leibwache rufen","odds":{"krieg":0.05},"reply":"Es bleibt still. Zu still. Morgens grüßt niemand mehr.","ok":{"unruhe":-20,"mood":-14,"recog":-3},"replyFail":"Die Leibwache steht in der ersten Reihe. Gekämmt.","fail":{"ende":"gestuerzt"}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "anerkennung1",
+   "emoji": "🤝",
+   "title": "Der erste Stempel",
+   "weight": 0,
+   "when": {},
+   "amount": 1,
+   "text": ["Ein Brief mit fremdem Siegel. Ein Staat, den du auf der Karte suchen musst, erkennt {staat} an. Offiziell. Es steht wirklich da."],
+   "options": [
+    {"label":"Den Brief laut auf dem Platz vorlesen","reply":"Beim dritten Vorlesen sprechen alle mit.","ok":{"mood":12,"effects":{"stats":{"happiness":6}}}},
+    {"label":"Sofort zurück anerkennen","reply":"Sie hatten damit nicht gerechnet und freuen sich sehr.","ok":{"mood":5,"recog":1}},
+    {"label":"Einen Feiertag ausrufen","reply":"Den „Tag des Stempels“. Es gibt Kuchen in Stempelform, also rechteckig.","ok":{"mood":10,"kasse":-0.3}},
+    {"label":"Den Brief an deine alte Heimat weiterleiten, „nur zur Info“","chance":0.5,"reply":"Dort wird zum ersten Mal ein Ordner für euch angelegt.","ok":{"heimat":10,"recog":1},"replyFail":"Als Antwort kommt eine Lesebestätigung.","fail":{"heimat":-3}},
+    {"label":"Prüfen, ob es den Staat wirklich gibt","check":{"stat":"smarts","min":45},"reply":"Es gibt ihn. Seit 1962. Ihr schickt Blumen.","ok":{"recog":1,"mood":4},"replyFail":"Du landest auf der Webseite eines Freizeitparks. Unklar.","fail":{"mood":2,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"Den Siegellack probieren","reply":"Kirsche. Das sagt etwas über das Land. Etwas Gutes.","ok":{"mood":2,"effects":{"stats":{"happiness":4}}}},
+    {"label":"Den Brief kopieren und anderen Staaten schicken","chance":0.6,"reply":"„Alle machen das jetzt.“ Zwei weitere ziehen nach.","ok":{"recog":3},"replyFail":"Du hast die Kopie an den Absender geschickt.","fail":{"mood":1}},
+    {"label":"Deine Eltern anrufen","reply":"„Und was verdient man da?“ Danach hört man, wie sie es den Nachbarn erzählen.","ok":{"effects":{"stats":{"happiness":7}}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "uno",
+   "emoji": "🏛️",
+   "title": "Fünfzehn Minuten vor der Welt",
+   "weight": 0,
+   "when": {},
+   "amount": 1,
+   "text": ["Die Mehrheit aller Staaten erkennt {staat} an. Heute stimmt die Weltversammlung über einen Sitz ab, und du sollst reden. Der Saal hat 193 Stühle. Einer mehr steht im Gang."],
+   "options": [
+    {"label":"Von der ersten Nacht erzählen, in der ihr {gruendung} wart","reply":"Niemand hustet. Danach trägt jemand den Stuhl herein.","ok":{"uno":1,"recog":8,"mood":10}},
+    {"label":"„Wir passen alle in diesen Saal.“","check":{"stat":"looks","min":50},"reply":"Der Saal lacht und stimmt ab. In dieser Reihenfolge.","ok":{"uno":1,"recog":10,"fame":6},"replyFail":"Der Saal ist kleiner, als du dachtest. Es reicht trotzdem, knapp.","fail":{"uno":1,"recog":2}},
+    {"label":"Euer verrücktestes Gesetz verlesen","chance":0.6,"reply":"Elf Staaten wollen es übernehmen.","ok":{"uno":1,"recog":9,"fame":8},"replyFail":"Der Dolmetscher weigert sich. Ihr bekommt den Stuhl aus Verlegenheit.","fail":{"uno":1,"fame":6}},
+    {"label":"Fünfzehn Minuten schweigen","check":{"stat":"happiness","min":55},"reply":"Es ist die meistzitierte Rede des Jahres.","ok":{"uno":1,"recog":7,"fame":9},"replyFail":"In Minute zwölf klingelt dein Handy. Es ist der Imbiss.","fail":{"uno":1,"fame":4}},
+    {"label":"Den Klappstuhl von zu Hause mitbringen","reply":"Er steht heute noch zwischen all den Ledersesseln.","ok":{"uno":1,"recog":5,"mood":8}},
+    {"label":"Die Hymne singen, allein","check":{"stat":"happiness","min":45},"reply":"Beim Refrain summt {chef} mit.","ok":{"uno":1,"recog":6,"rel":20,"mood":7},"replyFail":"Du fängst zu hoch an. Alle halten durch, auch du.","fail":{"uno":1,"recog":3,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"Allen 193 eine Dose Heimaterde schenken","reply":"Der Zoll braucht drei Tage. Die Abstimmung drei Minuten.","ok":{"uno":1,"recog":6,"kasse":-0.5}},
+    {"label":"Danke sagen und gehen","reply":"Kürzeste Rede seit 1945. Stehender Applaus, schon aus Erleichterung.","ok":{"uno":1,"recog":8,"effects":{"stats":{"happiness":5}}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "min_patzer",
+   "emoji": "🙈",
+   "title": "{minister} hat etwas gesagt",
+   "weight": 1.4,
+   "when": {"minister":true},
+   "amount": 1,
+   "text": ["{minister} hat bei einem Empfang von „diesen Leuten da drüben“ gesprochen. Das Mikrofon war an. Die Leute von drüben standen daneben."],
+   "options": [
+    {"label":"{minister} öffentlich verteidigen","reply":"{minister} vergisst dir das nicht. {nachbar} auch nicht.","ok":{"bond":12,"rel":-9}},
+    {"label":"Entschuldigungstour mit Kuchen","chance":0.65,"reply":"{minister} trägt den Kuchen selbst. Es ist ein guter Kuchen.","ok":{"rel":7,"bond":2},"replyFail":"Der Kuchen rutscht. Auf {chef}.","fail":{"rel":-10,"mood":4}},
+    {"label":"{minister} entlassen","reply":"Beim nächsten Familienessen reicht dir niemand die Butter.","ok":{"bond":-18,"minister":"raus","rel":8}},
+    {"label":"Behaupten, das Mikrofon habe gelogen","chance":0.4,"reply":"Es wird untersucht und für befangen erklärt.","ok":{"mood":6,"rel":2},"replyFail":"Es gibt noch ein zweites Mikrofon.","fail":{"rel":-8,"recog":-1}},
+    {"label":"„Mit ‚da drüben‘ war das Buffet gemeint.“","check":{"stat":"smarts","min":50},"reply":"Das Buffet war wirklich schlimm. Alle nicken.","ok":{"rel":4,"mood":3},"replyFail":"Der Koch kommt aus {nachbar}.","fail":{"rel":-7}},
+    {"label":"Eine Schulung für das ganze Kabinett","reply":"Thema: Wo ist der Knopf am Mikrofon. Zwei fallen durch.","ok":{"kasse":-0.3,"rel":3,"bond":-3}},
+    {"label":"Die Bemerkung zur Staatsmeinung erklären","reply":"{minister} wird auf den Schultern durchs Land getragen. Es dauert vier Minuten.","ok":{"rel":-18,"zoff":1,"mood":8,"bond":8}},
+    {"label":"Den Satz auf Tassen drucken","chance":0.6,"reply":"Verkaufsschlager. Vor allem drüben.","ok":{"kasse":0.8,"rel":3,"mood":3},"replyFail":"Auf den Tassen steht ein Tippfehler. Er macht es schlimmer.","fail":{"rel":-6,"kasse":-0.2}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "min_streit",
+   "emoji": "🥊",
+   "title": "Kabinett in der Küche",
+   "weight": 1.1,
+   "when": {"minister2":true},
+   "amount": 1,
+   "text": ["{minister} und {minister2} reden nicht mehr miteinander. Es geht um Zuständigkeiten, um Geld und darum, wer wessen Joghurt gegessen hat."],
+   "options": [
+    {"label":"Den Joghurt ersetzen, schweigend","reply":"Manchmal ist Regieren sehr einfach.","ok":{"bond":5,"zweit":5,"mood":1}},
+    {"label":"{minister} recht geben","reply":"{minister} strahlt. {minister2} verhandelt jetzt mit dir nur noch schriftlich.","ok":{"bond":10,"zweit":-10}},
+    {"label":"{minister2} recht geben","reply":"{minister2} strahlt. {minister} legt ein Schreiben auf den Tisch, neun Seiten.","ok":{"bond":-10,"zweit":10}},
+    {"label":"Beide in ein Tretboot setzen","chance":0.6,"reply":"Nach zwei Stunden kommen sie zurück und lachen. Über dich.","ok":{"bond":8,"zweit":8,"mood":3},"replyFail":"Jeder tritt in eine andere Richtung. Man sieht sie noch, klein, am Horizont.","fail":{"bond":-6,"zweit":-6}},
+    {"label":"Den Fall vor Gericht bringen","check":{"stat":"smarts","min":55},"reply":"Urteil: Es war die Ziege.","ok":{"bond":6,"zweit":6,"mood":5},"replyFail":"Du bist auch Gericht und Zeuge. Es wird unübersichtlich.","fail":{"mood":-2,"unruhe":5}},
+    {"label":"Gestehen, dass du den Joghurt gegessen hast","chance":0.5,"reply":"Stille. Dann Gelächter. Dann eine Rechnung.","ok":{"bond":7,"zweit":7,"effects":{"stats":{"happiness":3}}},"replyFail":"Sie halten jetzt zusammen. Gegen dich.","fail":{"bond":-5,"zweit":-5}},
+    {"label":"Die Ämter tauschen","chance":0.5,"reply":"Beide merken, wie schwer es der andere hat.","ok":{"tausch":1,"bond":5,"zweit":5},"replyFail":"Jetzt verstehen zwei Leute ihr Ministerium nicht.","fail":{"tausch":1,"mood":-3}},
+    {"label":"Einen zweiten Kühlschrank kaufen","reply":"Er bekommt eine Grenze in der Mitte. Mit Schranke.","ok":{"kasse":-0.2,"bond":3,"zweit":3,"mood":2}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "kreuzfahrt",
+   "emoji": "🛳️",
+   "title": "Dreitausend Leute zum Mittagessen",
+   "weight": 1,
+   "when": {"gebiete":["insel","festung"]},
+   "amount": 1,
+   "text": ["Ein Kreuzfahrtschiff hält an. Dreitausend Gäste wollen aussteigen, sich umsehen und auf die Toilette. Ihr seid {n} und habt zwei."],
+   "options": [
+    {"label":"Alle rein, Kasse auf","chance":0.6,"reply":"Um fünf ist alles ausverkauft, auch Dinge, die nicht zu verkaufen waren.","ok":{"kasse":1.5,"mood":-2,"tour":0.05},"replyFail":"Jemand hat die Schranke mitgenommen.","fail":{"kasse":0.6,"mood":-6}},
+    {"label":"Nur dreißig auf einmal","reply":"Die Schlange reicht bis zum Schiff und ist selbst eine Sehenswürdigkeit.","ok":{"kasse":0.7,"mood":2}},
+    {"label":"Toilette: {€20}","chance":0.55,"reply":"Es ist der beste Tag in der Geschichte eures Finanzministeriums.","ok":{"kasse":2,"recog":-1},"replyFail":"Sie finden den Busch hinter dem Zollhaus. Alle dreitausend.","fail":{"mood":-7}},
+    {"label":"„Wir haben heute zu.“","reply":"Das Schiff tutet beleidigt. Ihr habt den ganzen Strand für euch.","ok":{"mood":7,"tour":-0.05}},
+    {"label":"Alle Gäste für einen Tag einbürgern","chance":0.5,"reply":"Für neun Stunden habt ihr dreitausend Leute mehr. Fünf bleiben.","ok":{"leute":5,"recog":2,"kasse":0.6,"mood":3},"replyFail":"Sie gründen sofort eine Opposition.","fail":{"unruhe":15,"kasse":0.4}},
+    {"label":"Eine geführte Tour von dir persönlich","check":{"stat":"happiness","min":50},"reply":"„Und hier wird regiert.“ Alle fotografieren deinen Küchentisch.","ok":{"kasse":0.8,"fame":5,"tour":0.06},"replyFail":"In Gruppe vierzig sagst du nur noch „ja, Meer“.","fail":{"kasse":0.6,"effects":{"stats":{"health":-3}}}},
+    {"label":"Statt euch die leere Nachbarinsel zeigen","chance":0.5,"reply":"Sie sind begeistert von der Ruhe.","ok":{"kasse":0.6,"mood":5},"replyFail":"Sie gründen dort einen Staat.","fail":{"mood":-2,"fame":3}},
+    {"label":"Den Kapitän abwerben","chance":0.35,"reply":"Er bleibt. Das Schiff leider auch, drei Wochen lang.","ok":{"leute":1,"kasse":1,"mood":-3,"recog":1},"replyFail":"Er hat Angst vor Ziegen.","fail":{"mood":2}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "laenderspiel",
+   "emoji": "⚽",
+   "title": "Das erste Länderspiel",
+   "weight": 1,
+   "when": {"minPop":11},
+   "amount": 1,
+   "text": ["{staat} gegen {nachbar}. Eure Elf besteht aus elf Leuten, mehr waren nicht frei. Im Tor steht jemand mit Brille und Buch."],
+   "options": [
+    {"label":"Alle nach vorn","check":{"stat":"fitness","min":55},"reply":"Drei zu zwei. Der Torwart hat nichts mitbekommen.","ok":{"mood":14,"recog":1,"rel":-3},"replyFail":"Null zu elf. Bei eurem einzigen Eckball gibt es stehenden Applaus.","fail":{"mood":3,"rel":6,"fame":3}},
+    {"label":"Alle ins Tor","chance":0.6,"reply":"Null zu null. Das Wort „Festung“ steht in der Zeitung.","ok":{"mood":10,"recog":1},"replyFail":"Neun passen rein. Der Ball findet Platz für einen zehnten.","fail":{"mood":4,"rel":3}},
+    {"label":"Selbst spielen","check":{"stat":"fitness","min":60},"reply":"Du triffst mit dem Knie. Es wird ein Denkmal geben, vom Knie.","ok":{"mood":13,"fame":4,"effects":{"stats":{"happiness":9}}},"replyFail":"Nach acht Minuten liegst du neben dem Platz und regierst von dort.","fail":{"mood":5,"effects":{"stats":{"health":-5}}}},
+    {"label":"Bei Rückstand die Hymne spielen, alle neun Strophen","chance":0.55,"reply":"Abbruch wegen Dunkelheit.","ok":{"mood":8,"rel":-2},"replyFail":"{nachbar} singt mit und trifft dabei.","fail":{"rel":7,"mood":2}},
+    {"label":"Den Platz unter Wasser setzen","chance":0.5,"reply":"Im Wasserball seid ihr Weltklasse.","ok":{"mood":9,"rel":-5},"replyFail":"Sie haben Flossen dabei. Woher wussten sie das?","fail":{"mood":-3,"rel":-4}},
+    {"label":"Ein Spiel ohne Zählen vorschlagen","reply":"Danach behaupten beide, gewonnen zu haben. Es wird gemeinsam gegrillt.","ok":{"rel":14,"mood":6}},
+    {"label":"Den Schiedsrichter einbürgern","chance":0.4,"reply":"Mit Schärpe, in der Pause. Zwei Elfmeter später führt ihr.","ok":{"mood":10,"rel":-10,"leute":1},"replyFail":"Er pfeift sich selbst wegen Befangenheit vom Platz.","fail":{"rel":-6,"mood":3}},
+    {"label":"Absagen, der Torwart ist noch bei Kapitel acht","reply":"{nachbar} hat Verständnis. Das Buch ist wirklich gut.","ok":{"rel":5,"mood":1}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "gesetz_viral",
+   "emoji": "📱",
+   "title": "Die Welt liest euer Gesetz",
+   "weight": 1.6,
+   "when": {"eigenes":true},
+   "amount": 1,
+   "text": ["Jemand hat Paragraf {nr} abfotografiert: „{paragraph}“ Seit gestern haben ihn vierzig Millionen Menschen gesehen."],
+   "options": [
+    {"label":"„Ja. Und?“","reply":"Das wird zum Aufdruck. Ihr verkauft Hemden für {betrag}.","ok":{"kasse":1,"fame":5,"mood":4}},
+    {"label":"Das Gesetz mit ernstem Gesicht erklären","check":{"stat":"looks","min":50},"reply":"Drei Universitäten laden dich ein. Eine meint es ernst.","ok":{"recog":2,"fame":6},"replyFail":"Mitten im Satz musst du lachen. Es ist das bessere Video.","fail":{"fame":7,"mood":4}},
+    {"label":"Es schnell streichen","reply":"Zu spät, es gibt schon Tassen. Paragraf {nr} ist jetzt eine Legende.","ok":{"weg":"dieses","mood":-5,"fame":3}},
+    {"label":"Es verschärfen","chance":0.55,"reply":"Jetzt gilt es auch rückwirkend. Die Welt ist begeistert.","ok":{"fame":8,"tour":0.1,"unruhe":8},"replyFail":"Jetzt verstehen es auch die nicht mehr, die es befolgen.","fail":{"mood":-5,"unruhe":10}},
+    {"label":"Weltweite Rechte daran verkaufen","check":{"stat":"smarts","min":55},"reply":"Ein Land kauft es ungelesen.","ok":{"kasse":1.5,"recog":1},"replyFail":"Es ist zu kurz für Urheberrecht.","fail":{"kasse":-0.2}},
+    {"label":"Um die Meinung der Ziege bitten","reply":"Sie frisst das Original. Das Verfassungsgericht wertet es als Zustimmung.","ok":{"mood":7,"fame":4}},
+    {"label":"Touristen einladen, dagegen zu verstoßen","chance":0.6,"reply":"Mit Urkunde und Foto. Ein Reiseveranstalter bucht das ganze Jahr.","ok":{"tour":0.15,"kasse":0.8},"replyFail":"Sie sind zu gut darin.","fail":{"mood":-6,"kasse":0.5}},
+    {"label":"Allen vierzig Millionen einzeln antworten","reply":"Nach hundertzwölf Antworten schläfst du ein. Eine davon war an deine Mutter.","ok":{"recog":1,"fame":3,"effects":{"stats":{"health":-2}}}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "gesetz_klage",
+   "emoji": "⚖️",
+   "title": "Klage gegen Paragraf {nr}",
+   "weight": 1.2,
+   "when": {"eigenes":true},
+   "amount": 1,
+   "text": ["Jemand klagt gegen das Gesetz „{paragraph}“. Das zuständige Gericht bist leider du. Du hast ab zehn Uhr Zeit für dich."],
+   "options": [
+    {"label":"Fair urteilen, auch gegen dich","reply":"Du verlierst gegen dich. Man spricht noch lange davon.","ok":{"weg":"dieses","mood":10,"recog":2}},
+    {"label":"Die Klage abweisen","reply":"„Wegen Befangenheit des Klägers.“ Er wirkt wirklich befangen.","ok":{"mood":-5,"unruhe":6}},
+    {"label":"Mit Perücke und ohne Ahnung","check":{"stat":"happiness","min":50},"reply":"Das Urteil ergibt keinen Sinn, aber beide Seiten fühlen sich verstanden.","ok":{"mood":8,"unruhe":-5},"replyFail":"Die Perücke ist aus Ziege. Die Ziege sitzt im Publikum.","fail":{"mood":-3,"effects":{"stats":{"happiness":-2}}}},
+    {"label":"Den Kläger zum Richter machen","chance":0.5,"reply":"Nach zwei Stunden versteht er dich. Er zieht zurück.","ok":{"mood":8,"recog":1},"replyFail":"Er bleibt Richter. Er ist streng.","fail":{"weg":"dieses","mood":3,"unruhe":5}},
+    {"label":"Das Volk mit Applaus entscheiden lassen","odds":{"stimmung":0},"reply":"Applaus für das Gesetz, neun Minuten.","ok":{"mood":6,"unruhe":-10},"replyFail":"Jemand hustet, und alle klatschen für den Husten.","fail":{"weg":"dieses","mood":-3}},
+    {"label":"Verhandeln, bis der Kläger die Fähre nehmen muss","chance":0.6,"reply":"16:40 Uhr. Er schaut auf die Uhr. Du redest.","ok":{"mood":2},"replyFail":"Er hat eine Übernachtung gebucht. Mit Frühstück.","fail":{"kasse":-0.3,"mood":-2}},
+    {"label":"Dich selbst anwaltlich vertreten, in allen Rollen","check":{"stat":"smarts","min":60},"reply":"Du wechselst elfmal den Stuhl und bekommst zweimal recht.","ok":{"fame":4,"mood":6},"replyFail":"In der Pause verklagst du dich.","fail":{"kasse":-0.4,"mood":2}},
+    {"label":"Einen Zusatz einfügen: „außer sonntags“","reply":"Damit können alle leben. Der Montag fühlt sich übergangen.","ok":{"mood":5,"unruhe":-4}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "baby",
+   "emoji": "👶",
+   "title": "Geboren in {staat}",
+   "weight": 1,
+   "when": {"minPop":4,"minJahre":2},
+   "amount": 1,
+   "text": ["Heute Nacht ist das erste Kind zur Welt gekommen, das nie ein anderes Land hatte. Im Formular fehlt nur noch etwas von dir."],
+   "options": [
+    {"label":"Den ersten Pass schreiben, von Hand","reply":"Größe: 51 cm. Beruf: noch offen.","ok":{"mood":10,"leute":1,"effects":{"stats":{"happiness":6}}}},
+    {"label":"Einen Feiertag daraus machen","reply":"Der Geburtstag gehört jetzt allen. Das Kind findet das mit sechs unfair.","ok":{"mood":9,"leute":1,"kasse":-0.2}},
+    {"label":"Ein Stück Land schenken","reply":"Zwei Quadratmeter Strand, mit Eimer.","ok":{"mood":7,"leute":1,"recog":1}},
+    {"label":"Pate werden","reply":"Du hältst das Kind und dann lange nicht mehr deine Tränen.","ok":{"mood":6,"leute":1,"effects":{"stats":{"happiness":9}}}},
+    {"label":"Dem Kind einen Ministerposten geben","chance":0.6,"reply":"Ministerium für Mittagsschlaf. Es ist das einzige, das nie zurückrudert.","ok":{"mood":9,"leute":1,"fame":3},"replyFail":"Es schreit in der ersten Sitzung. Alle verstehen das.","fail":{"mood":5,"leute":1}},
+    {"label":"Die Presse draußen halten","reply":"Es gibt genau ein Foto, und das hängt bei den Eltern in der Küche.","ok":{"mood":8,"leute":1}},
+    {"label":"Ein Babybonus für alle","reply":"{betrag} für Strampler und Kinderwagen. Neun Monate später braucht ihr mehr davon.","ok":{"kasse":-1,"leute":6,"mood":7}},
+    {"label":"Um drei Uhr mitsingen, wenn es schreit","odds":{"stimmung":0.15},"reply":"Das ganze Land kann jetzt dasselbe Schlaflied.","ok":{"mood":11,"leute":1},"replyFail":"Davon wachen die anderen Kinder auf. Alle.","fail":{"mood":-3,"leute":1}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "sturm",
+   "emoji": "🌀",
+   "title": "Der Himmel wird grün",
+   "weight": 1,
+   "when": {},
+   "amount": 1,
+   "text": ["Das Radio sagt „Windstärke elf“. Der höchste Punkt von {staat} ist ein Barhocker."],
+   "options": [
+    {"label":"Alle in dein Schlafzimmer","reply":"{n} Leute, ein Bett, eine Ziege. Am Morgen kennt ihr euch wirklich.","ok":{"mood":10,"kasse":-0.4}},
+    {"label":"Sandsäcke bis zum Umfallen","check":{"stat":"fitness","min":50},"reply":"Das Wasser kommt bis zum dritten Sack und kehrt um.","ok":{"mood":8,"effects":{"stats":{"health":-2}}},"replyFail":"Du fällst vor dem Wasser um.","fail":{"kasse":-0.8,"mood":2,"effects":{"stats":{"health":-6}}}},
+    {"label":"{nachbar} um Boote bitten","chance":0.6,"reply":"Sie kommen, nachts, ohne ein Wort über früher.","ok":{"rel":15,"mood":5,"zoff":-1},"replyFail":"„Wie war das mit der Grenze?“","fail":{"rel":-4,"kasse":-0.8,"mood":-3}},
+    {"label":"Dem Sturm die Einreise verweigern","chance":0.35,"reply":"Er dreht ab. Der Zöllner bekommt einen Orden.","ok":{"mood":12,"fame":6},"replyFail":"Er hat kein Visum und kommt trotzdem. Das Zollhäuschen steht jetzt in {nachbar}.","fail":{"kasse":-1,"mood":2}},
+    {"label":"Nur die Kasse retten","reply":"Die Kasse ist trocken. Alle anderen merken sich das.","ok":{"kasse":0.2,"mood":-12,"unruhe":12}},
+    {"label":"Eine Sturmparty","chance":0.5,"reply":"Das Dach fliegt beim Refrain. Alle sagen: genau richtig.","ok":{"mood":12,"kasse":-0.7},"replyFail":"Das Dach fliegt vor dem ersten Lied.","fail":{"kasse":-1,"mood":-3}},
+    {"label":"Alles festbinden, auch die Leute","reply":"Nichts fehlt am nächsten Tag. Einige Knoten auch nicht.","ok":{"mood":1,"kasse":-0.2}},
+    {"label":"Die alte Heimat anrufen","chance":0.6,"reply":"Ein Hubschrauber bringt Decken. Auf jeder steht „Eigentum des Bundes“.","ok":{"heimat":12,"mood":3},"replyFail":"Sie fragen nach eurer Postleitzahl.","fail":{"heimat":-2,"kasse":-0.8}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "schatz",
+   "emoji": "🛢️",
+   "title": "Etwas Schwarzes unter dem Steg",
+   "weight": 0.8,
+   "when": {"minJahre":3},
+   "amount": 1,
+   "text": ["Beim Reparieren stößt jemand auf eine Quelle. Sie blubbert, sie riecht, und {chef} ruft schon an."],
+   "options": [
+    {"label":"Wieder zuschütten und nie darüber reden","reply":"{nachbar} glaubt euch kein Wort. Der Strand bleibt schön.","ok":{"mood":7,"recog":1,"rel":-2}},
+    {"label":"Fördern, was geht","chance":0.6,"reply":"{betrag}, und noch einmal so viel. Die Möwen sind jetzt dunkler.","ok":{"kasse":3,"mood":-6,"recog":-2,"tour":-0.1},"replyFail":"Nach acht Tagen kommt nur noch Limonade. Echte Limonade.","fail":{"kasse":1.2,"mood":4}},
+    {"label":"Erst mal probieren","reply":"Es ist Lakritz. Unter eurem Land liegt eine alte Fabrik.","ok":{"kasse":0.9,"mood":8}},
+    {"label":"Mit {nachbar} teilen","reply":"Zwei Strohhalme, ein Vertrag.","ok":{"kasse":1.4,"rel":18}},
+    {"label":"Die Quelle zum Denkmal machen","chance":0.55,"reply":"Sie blubbert im Takt der Hymne. Die Leute reisen dafür an.","ok":{"tour":0.12,"mood":5},"replyFail":"Sie blubbert vor allem beim Mittagessen.","fail":{"mood":-3,"tour":0.03}},
+    {"label":"Dreimal so viel behaupten, wie da ist","check":{"stat":"smarts","min":55},"reply":"Plötzlich wollen alle eure Freunde sein.","ok":{"recog":4,"kasse":0.8,"heimat":6},"replyFail":"Ein Geologe zieht einen Messbecher aus der Tasche.","fail":{"recog":-2,"mood":-2}},
+    {"label":"Einen Pool daraus machen","chance":0.4,"reply":"„Gut für die Haut“, sagt eine Schauspielerin und bucht vier Wochen.","ok":{"tour":0.15,"fame":5},"replyFail":"Man bekommt es nicht mehr ab. Monatelang erkennt man eure Leute sofort.","fail":{"mood":-6,"fame":3}},
+    {"label":"Das Volk fragen","reply":"Die Mehrheit will ein Schwimmbad, aber woanders. Du deckst die Quelle ab.","ok":{"mood":6,"unruhe":-8}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "gesucht",
+   "emoji": "🕴️",
+   "title": "Jemand mit Sonnenbrille",
+   "weight": 1,
+   "when": {"minRecog":4},
+   "amount": 1,
+   "text": ["Am Steg steht ein Mann mit neun Koffern. In elf Ländern wird er gesucht. Er bietet {betrag} für einen Pass und nennt sich „Herr Meier“."],
+   "options": [
+    {"label":"Ablehnen","reply":"Er nickt und lässt einen Koffer stehen. Darin: ein Zettel „Schade“.","ok":{"recog":1,"mood":2}},
+    {"label":"Annehmen","reply":"Er grüßt jeden Morgen sehr freundlich. Elf Länder grüßen nicht mehr.","ok":{"kasse":2,"leute":1,"recog":-3,"alle":-6}},
+    {"label":"Annehmen und sofort ausliefern","chance":0.55,"reply":"{betrag} behalten, elf Dankesbriefe bekommen.","ok":{"kasse":1.5,"recog":3,"heimat":5},"replyFail":"Er hat Freunde. Sie haben auch Sonnenbrillen.","fail":{"kasse":-0.6,"mood":-6}},
+    {"label":"Den Pass falsch ausstellen, auf „Banane“","check":{"stat":"smarts","min":50},"reply":"An der nächsten Grenze lacht der Zoll so sehr, dass er sich stellt.","ok":{"kasse":1,"recog":2,"mood":5},"replyFail":"Er heißt jetzt überall Herr Banane und macht Karriere.","fail":{"kasse":1,"recog":-1,"mood":3}},
+    {"label":"Ihn erst mal den Steg fegen lassen","chance":0.5,"reply":"Er bleibt dabei. Er sagt, es sei das erste ehrliche Geld.","ok":{"leute":1,"mood":6},"replyFail":"Der Steg ist weg. Komplett.","fail":{"kasse":-0.8,"mood":3}},
+    {"label":"Seine Koffer verzollen","chance":0.6,"reply":"Neun Koffer, neun Formulare. Er zahlt, nur damit es aufhört.","ok":{"kasse":1.2},"replyFail":"In Koffer sieben sitzt noch jemand.","fail":{"leute":1,"mood":-2}},
+    {"label":"{nachbar} empfehlen","reply":"Er bedankt sich. {chef} bedankt sich nicht.","ok":{"rel":-12,"mood":3}},
+    {"label":"Nach den elf Ländern fragen und alle anrufen","chance":0.5,"reply":"Elf Gespräche auf höchster Ebene an einem Nachmittag. Zwei davon halten.","ok":{"recog":3},"replyFail":"Neun davon wollten ihn gar nicht wirklich.","fail":{"recog":-1,"mood":2}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "geldschein",
+   "emoji": "💶",
+   "title": "Ein Gesicht für den Geldschein",
+   "weight": 0.9,
+   "when": {"minJahre":2},
+   "amount": 1,
+   "text": ["Die erste eigene Banknote wird gedruckt. Der Drucker braucht bis heute Abend ein Gesicht. Du hast gerade zufällig deins dabei."],
+   "options": [
+    {"label":"Deins","reply":"Es ist gut getroffen. Die Leute falten dich jetzt täglich.","ok":{"mood":-2,"effects":{"stats":{"happiness":5}}}},
+    {"label":"Die Ziege","reply":"Zum ersten Mal wird Geld gern ausgegeben und noch lieber behalten.","ok":{"mood":8,"tour":0.05}},
+    {"label":"Alle {n} Einwohner, sehr klein","reply":"Mit Lupe findet sich jeder. Abends sucht das halbe Land.","ok":{"mood":10}},
+    {"label":"{chef}, als Geste","chance":0.5,"reply":"In {nachbar} hängt der Schein gerahmt.","ok":{"rel":18},"replyFail":"{chef} findet das Doppelkinn unnötig.","fail":{"rel":-9,"mood":4}},
+    {"label":"Ein leeres Oval, zum Selbermalen","chance":0.6,"reply":"Es gibt keine zwei gleichen Scheine. Sammler werden verrückt.","ok":{"kasse":1.2,"mood":5},"replyFail":"Achtzig Prozent malen dasselbe. Es ist kein Gesicht.","fail":{"mood":4,"recog":-1}},
+    {"label":"Deine Mutter","reply":"Seitdem gibt niemand mehr Geld für Unsinn aus. Sie schaut so.","ok":{"kasse":0.6,"mood":3}},
+    {"label":"Das Gesicht vom Passautomaten","chance":0.5,"reply":"Endlich eine Währung, die ehrlich ist.","ok":{"mood":6,"fame":3},"replyFail":"Der Schein wird für eine Fahndung gehalten.","fail":{"mood":-2,"fame":3}},
+    {"label":"Eine Versteigerung: Wer am meisten zahlt","reply":"{betrag}. Auf eurem Geld ist jetzt ein Matratzenhändler.","ok":{"kasse":1,"mood":-3}}
+   ],
+   "defaultIndex": 0
+  },
+  {
+   "id": "doku",
+   "emoji": "🎥",
+   "title": "Der lächerlichste Staat der Welt",
+   "weight": 1,
+   "when": {"minJahre":1},
+   "amount": 1,
+   "text": ["Ein Fernsehteam will drei Tage bei euch drehen. Der Arbeitstitel steht versehentlich auf der Klappe."],
+   "options": [
+    {"label":"Sie filmen lassen, wie es ist","odds":{"stimmung":0.05},"reply":"Am Ende heißt der Film „Vielleicht haben die recht“.","ok":{"recog":3,"fame":7,"tour":0.1},"replyFail":"Am Ende heißt er noch schlimmer.","fail":{"fame":6,"mood":-5,"recog":-1}},
+    {"label":"Alles vorher aufbauen: Ministerien, Verkehr, Skyline aus Pappe","chance":0.5,"reply":"Es sieht nach acht Millionen Einwohnern aus.","ok":{"recog":4,"fame":4,"kasse":-0.5},"replyFail":"Im Hintergrund fällt das Außenministerium um.","fail":{"fame":8,"mood":3,"recog":-1}},
+    {"label":"Den Titel auf der Klappe durchstreichen","reply":"Du schreibst „kleinste“ hin. Der Redaktion gefällt es besser.","ok":{"recog":1,"fame":4}},
+    {"label":"Selbst ein Team schicken und sie filmen","check":{"stat":"smarts","min":50},"reply":"Euer Film gewinnt einen Preis. Ihrer nicht.","ok":{"fame":8,"mood":6,"kasse":0.5},"replyFail":"Ihr filmt euch gegenseitig beim Filmen. Es sind sehr lange drei Tage.","fail":{"fame":3}},
+    {"label":"Drehgenehmigung, vierzig Seiten","reply":"Auf Seite neununddreißig steht, dass ihr den Schnitt macht.","ok":{"recog":2,"fame":3,"mood":2}},
+    {"label":"„Lächerlich? Dreht mal beim Nachbarn.“","reply":"Sie drehen in {nachbar}. {chef} führt gerade die neue Schärpe vor.","ok":{"rel":-10,"mood":5}},
+    {"label":"Drei Tage lang nur streiten, vor der Kamera","chance":0.55,"reply":"Quoten wie eine Familienserie. Es gibt eine zweite Staffel.","ok":{"fame":10,"kasse":0.8,"mood":-4},"replyFail":"Ihr versöhnt euch versehentlich am ersten Abend.","fail":{"mood":8,"fame":2}},
+    {"label":"Das Team abends zum Essen einladen","reply":"Der Tonmann bleibt für immer. Er sagt, hier sei es endlich leise.","ok":{"leute":1,"mood":4,"recog":1}}
+   ],
+   "defaultIndex": 0
+  }
+ ],
+ "scenes": [
+  {
+   "id": "gipfel",
+   "kind": "gipfel",
+   "title": "Gipfeltreffen",
+   "emoji": "🤝",
+   "moods": ["🥶","😒","😐","🙂","🤩"],
+   "flow": [["start"],["kern"],["kern"],["ende"]],
+   "steps": [
+    {
+     "id": "g_ankunft",
+     "group": "start",
+     "text": "{sprecher} steigt aus dem Boot und tritt mit dem ersten Schritt auf eure Flagge, die als roter Teppich dient. Alle schauen dich an.",
+     "choices": [
+      {"label":"„Bei uns bringt das Glück.“","score":3,"reply":"{sprecher} tritt sofort noch einmal drauf."},
+      {"label":"Dich danebenstellen und auch drauftreten","pass":3,"fail":-1,"chance":0.6,"reply":"Jetzt ist es eine Tradition.","replyFail":"Du rutschst aus. Die Tradition endet dort."},
+      {"label":"Laut nach Luft schnappen","score":-2,"reply":"Alle schnappen mit. Es wird ein kalter Vormittag.","ctx":{"hart":1}},
+      {"label":"Schuhe putzen, kniend, mit der Flagge","pass":4,"fail":-2,"chance":0.5,"reply":"{sprecher} hilft dir hoch und ist ehrlich gerührt.","replyFail":"Es waren die sauberen."},
+      {"label":"„Das kostet einen Fischgrund.“","pass":3,"fail":-2,"check":{"stat":"smarts","min":55},"reply":"{sprecher} lacht, aber es wird notiert.","ctx":{"hart":2},"replyFail":"{sprecher} lacht nicht."},
+      {"label":"Salutieren und dabei die Mütze verlieren","score":2,"reply":"{sprecher} fängt sie auf. Ihr habt euren ersten gemeinsamen Moment."},
+      {"label":"Die Kapelle spielen lassen, egal was","pass":3,"fail":-2,"chance":0.6,"reply":"Es ist zufällig das Lieblingslied von {sprecher}.","replyFail":"Es ist die Hymne von jemand anderem."}
+     ]
+    },
+    {
+     "id": "g_tisch",
+     "group": "start",
+     "text": "Der Verhandlungstisch passt nicht durch die Tür. {sprecher} steht mit am anderen Ende und hält ihn hoch.",
+     "choices": [
+      {"label":"„Dann verhandeln wir eben hier. Festhalten.“","pass":4,"fail":-1,"check":{"stat":"fitness","min":50},"reply":"Mit brennenden Armen gibt man schneller nach. {sprecher} zuerst.","ctx":{"hart":1},"replyFail":"Du gibst zuerst nach. Der Tisch auch."},
+      {"label":"Die Tür größer sägen","pass":3,"fail":-1,"chance":0.6,"reply":"{sprecher} reicht dir die Säge. Handwerk verbindet.","replyFail":"Es war die tragende Wand."},
+      {"label":"Ein Picknick daraus machen","score":3,"reply":"Der Weltfrieden liegt jetzt neben dem Kartoffelsalat.","ctx":{"weich":1}},
+      {"label":"„Drehen. Nein, andersrum. Nein, dein andersrum.“","pass":3,"fail":-2,"chance":0.5,"reply":"Nach zwanzig Minuten seid ihr drin und per Du.","replyFail":"{sprecher} lässt los."},
+      {"label":"Den Tisch {sprecher} schenken","score":1,"reply":"Er passt auch nicht ins Boot.","ctx":{"weich":1}},
+      {"label":"Zwei Klappstühle holen","score":2,"reply":"Schlichter geht es nicht. Beide sind erleichtert."},
+      {"label":"So tun, als wäre das der Raum","pass":3,"fail":-1,"check":{"stat":"happiness","min":50},"reply":"{sprecher} lobt die Akustik im Flur.","replyFail":"Jemand möchte durch zur Toilette."}
+     ]
+    },
+    {
+     "id": "g_forderung",
+     "group": "kern",
+     "text": "{sprecher} zieht eine Karte heraus. Euer Land ist darauf mit Bleistift eingezeichnet. Daneben liegt ein Radiergummi.",
+     "choices": [
+      {"label":"Einen Kugelschreiber herausholen","score":4,"reply":"Du ziehst die Küste nach. Ganz langsam. Niemand sagt etwas.","ctx":{"hart":2}},
+      {"label":"Den Radiergummi essen","pass":4,"fail":-1,"chance":0.55,"reply":"{sprecher} hat für alles einen Plan, aber nicht dafür.","ctx":{"hart":1},"replyFail":"Du musst husten. Lange."},
+      {"label":"„Größer. Und mit Palme.“","pass":3,"fail":-1,"check":{"stat":"looks","min":45},"reply":"{sprecher} zeichnet die Palme selbst. Sie ist gelungen.","replyFail":"{sprecher} zeichnet einen Pfosten."},
+      {"label":"Eine eigene Karte ausrollen, auf der {nachbar} fehlt","score":-1,"reply":"Es wird sehr ruhig im Raum. Man kann die Karten atmen hören.","ctx":{"hart":3}},
+      {"label":"„Bleistift ist ehrlich. Wir sind auch noch ein Entwurf.“","pass":4,"fail":0,"check":{"stat":"smarts","min":50},"reply":"{sprecher} legt den Radiergummi weg.","replyFail":"„Dann sprechen wir uns, wenn ihr fertig seid.“"},
+      {"label":"Einen Fischgrund anbieten, damit der Radiergummi verschwindet","score":3,"reply":"Er verschwindet in der Jackentasche. Mit dem Fischgrund.","ctx":{"weich":3}},
+      {"label":"Fragen, wer die schöne Karte gemalt hat","score":3,"reply":"{sprecher}, mit neun Jahren. Es folgt eine lange, schöne Geschichte.","ctx":{"weich":1}}
+     ]
+    },
+    {
+     "id": "g_tee",
+     "group": "kern",
+     "text": "Pause. Beim Tee sagt {sprecher} leise: „Unter uns: Wie wird man eigentlich ein echtes Land?“",
+     "choices": [
+      {"label":"„Man hört nie auf, es zu behaupten.“","score":4,"reply":"{sprecher} schreibt den Satz auf die Serviette und steckt sie ein."},
+      {"label":"„Ich hatte gehofft, du weißt es.“","score":3,"reply":"Ihr lacht beide etwas zu lange."},
+      {"label":"Eine Gebühr für die Antwort verlangen","pass":2,"fail":-2,"check":{"stat":"smarts","min":55},"reply":"{sprecher} zahlt tatsächlich, aus der Portokasse.","ctx":{"hart":2},"replyFail":"{sprecher} trinkt den Tee sehr schnell aus."},
+      {"label":"Vorschlagen, es gemeinsam nachzuschlagen","pass":3,"fail":0,"chance":0.6,"reply":"Im Lexikon steht: „siehe Staat“. Bei Staat steht: „siehe Land“.","replyFail":"Das Lexikon ist von 1911. Ihr kommt beide nicht vor."},
+      {"label":"„Mit guten Nachbarn.“","score":4,"reply":"{sprecher} schenkt dir nach, bis die Untertasse voll ist.","ctx":{"weich":1}},
+      {"label":"Die Frage laut im Saal wiederholen","score":-3,"reply":"Zwölf Berater hören auf zu kauen.","ctx":{"hart":1}},
+      {"label":"Einen Keks in der Mitte durchbrechen und teilen","pass":3,"fail":0,"chance":0.65,"reply":"{sprecher} nimmt die kleinere Hälfte. Das sagt alles.","replyFail":"Er zerfällt in elf Teile. Ihr zählt nach."}
+     ]
+    },
+    {
+     "id": "g_dolmetscher",
+     "group": "kern",
+     "text": "Die Dolmetscherin ist krank. Es springt ein Papagei ein, der angeblich beide Sprachen kann. {sprecher} spricht lange. Der Papagei sagt: „Nein.“",
+     "choices": [
+      {"label":"„Das sehe ich auch so.“","pass":3,"fail":-2,"chance":0.5,"reply":"{sprecher} wirkt sehr zufrieden mit deiner Zustimmung.","replyFail":"Du hast gerade etwas abgelehnt. Etwas Nettes."},
+      {"label":"Dem Papagei eine Nuss geben und noch einmal fragen","score":3,"reply":"„Ja“, sagt der Papagei. {sprecher} gibt ihm auch eine."},
+      {"label":"Mit Händen und Füßen verhandeln","pass":4,"fail":-1,"check":{"stat":"happiness","min":45},"reply":"Du bist ein Fischgrund, {sprecher} ist ein Boot. Es klappt erstaunlich gut.","replyFail":"Du hast eben versehentlich Krieg getanzt."},
+      {"label":"Den Papagei direkt mit dem Papagei von {sprecher} reden lassen","pass":4,"fail":-1,"chance":0.5,"reply":"Die beiden einigen sich in vier Minuten.","replyFail":"Sie verlieben sich. Es wird nichts mehr übersetzt."},
+      {"label":"Einfach langsamer und lauter reden","score":-2,"reply":"{sprecher} spricht jetzt auch langsamer und lauter."},
+      {"label":"Dem Papagei einen Fischgrund versprechen","score":1,"reply":"Ab jetzt übersetzt er zu deinen Gunsten. Man merkt es etwas.","ctx":{"hart":2}},
+      {"label":"Alles aufmalen","pass":3,"fail":0,"check":{"stat":"smarts","min":45},"reply":"{sprecher} malt eine Sonne dazu. Das Bild ist der Vertrag.","ctx":{"weich":1},"replyFail":"Es sieht nach etwas anderem aus. Beide werden rot."}
+     ]
+    },
+    {
+     "id": "g_hymnen",
+     "group": "kern",
+     "text": "Beide Hymnen sollen gleichzeitig gespielt werden, aus Fairness. Es klingt wie ein Unfall mit Blasinstrumenten. {sprecher} hat Tränen in den Augen, die Ursache ist unklar.",
+     "choices": [
+      {"label":"Ein Taschentuch reichen","score":3,"reply":"„Schön“, sagt {sprecher}. Du beschließt, es zu glauben."},
+      {"label":"Dirigieren","pass":4,"fail":-1,"check":{"stat":"happiness","min":50},"reply":"Mit deinem Stift bringst du beide zum selben Schlusston.","replyFail":"Jetzt spielen sie beide im Dreivierteltakt. Nur nicht denselben."},
+      {"label":"Laut mitsingen, beide Texte","pass":3,"fail":-2,"chance":0.5,"reply":"Aus zwei Refrains wird ein Versprechen.","ctx":{"weich":1},"replyFail":"In der Mischung heißt es „Nieder mit dem Meer“."},
+      {"label":"„Unsere ist kürzer.“","score":0,"reply":"Sie ist auch lauter. Es wird nachgezählt.","ctx":{"hart":1}},
+      {"label":"Den Stecker ziehen","pass":3,"fail":0,"chance":0.6,"reply":"Die Stille wird begeistert beklatscht.","replyFail":"Es war ein echtes Orchester."},
+      {"label":"{sprecher} zum Tanz auffordern","pass":4,"fail":-2,"check":{"stat":"fitness","min":45},"reply":"Man kann dazu tanzen, wenn man will. Ihr wollt.","replyFail":"Du führst. {sprecher} führt auch."},
+      {"label":"Die Kosten für beide Kapellen übernehmen","score":2,"reply":"{sprecher} nickt sehr langsam und bestellt noch ein Lied.","ctx":{"weich":2}}
+     ]
+    },
+    {
+     "id": "g_streit",
+     "group": "kern",
+     "text": "{sprecher} legt ein Glas auf den Tisch. Darin schwimmt ein Fisch. „Er wurde auf eurer Seite geboren und auf unserer gefangen. Wem gehört er?“",
+     "choices": [
+      {"label":"„Sich selbst.“","score":4,"reply":"Ihr tragt ihn gemeinsam zum Wasser. Unterwegs einigt ihr euch auf mehrere andere Dinge."},
+      {"label":"Ihm einen Pass ausstellen","pass":3,"fail":-1,"chance":0.6,"reply":"Doppelte Staatsbürgerschaft. Das Foto ist sehr gut.","replyFail":"Er löst sich auf. Der Pass, nicht der Fisch."},
+      {"label":"„Uns. Er schaut in unsere Richtung.“","pass":3,"fail":-2,"check":{"stat":"smarts","min":55},"reply":"{sprecher} dreht das Glas. Der Fisch dreht sich mit.","ctx":{"hart":2},"replyFail":"{sprecher} dreht das Glas. Jetzt schaut er nach {nachbar}."},
+      {"label":"Den Fisch fragen","score":2,"reply":"Er sagt „blub“. Beide Seiten machen sich Notizen."},
+      {"label":"In der Mitte durchschneiden vorschlagen","pass":3,"fail":-3,"chance":0.4,"reply":"„Nein!“, ruft {sprecher}. Damit ist klar, wer ihn wirklich liebt. Er darf ihn behalten.","ctx":{"weich":2},"replyFail":"{sprecher} reicht dir ein Messer."},
+      {"label":"Pommes dazu bestellen","score":-3,"reply":"{sprecher} hält die Hand vor das Glas.","ctx":{"hart":1}},
+      {"label":"Abwechselnd, eine Woche ihr, eine Woche sie","score":3,"reply":"Der Übergabetermin wird zum wichtigsten Treffen des Monats.","ctx":{"weich":1}}
+     ]
+    },
+    {
+     "id": "g_schluss",
+     "group": "ende",
+     "text": "Der Vertrag liegt da. Es fehlen zwei Unterschriften und ein Stift. {sprecher} sucht in allen Taschen.",
+     "choices": [
+      {"label":"Mit Ketchup unterschreiben","pass":3,"fail":0,"chance":0.6,"reply":"{sprecher} nimmt Senf. Der Vertrag muss gekühlt gelagert werden.","replyFail":"Der Vertrag wird vor der zweiten Unterschrift gegessen."},
+      {"label":"Deinen Stift leihen","score":3,"reply":"Du bekommst ihn nie zurück. Das ist der Preis des Friedens.","ctx":{"weich":1}},
+      {"label":"Heimlich noch einen Satz dazuschreiben","pass":2,"fail":-4,"check":{"stat":"smarts","min":60},"reply":"„… und der Leuchtturm auch.“ Es fällt niemandem auf.","ctx":{"hart":4},"replyFail":"Nur {sprecher} liest das Kleingedruckte. Leider gründlich."},
+      {"label":"Handschlag statt Tinte","pass":4,"fail":1,"check":{"stat":"happiness","min":50},"reply":"Er dauert elf Sekunden. Für ein Abkommen ist das viel.","replyFail":"Deine Hand ist nass. {sprecher} ist zu höflich."},
+      {"label":"Vorlesen, laut, mit verteilten Rollen","pass":4,"fail":-1,"chance":0.55,"reply":"{sprecher} spielt den Fischgrund sehr überzeugend.","replyFail":"In Absatz neun kommen beide ins Stocken. Was heißt das?"},
+      {"label":"„Den Stift holt, wer mehr will.“","score":-1,"reply":"Ihr sitzt vierzig Minuten da. {sprecher} steht zuerst auf.","ctx":{"hart":3}},
+      {"label":"Einen Fingerabdruck der Ziege nehmen","pass":3,"fail":0,"chance":0.65,"reply":"Es ist der erste Vertrag, den beide Völker auswendig kennen.","replyFail":"Sie unterschreibt an der falschen Stelle."}
+     ]
+    }
+   ]
+  }
+ ]
+}

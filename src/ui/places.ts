@@ -33,7 +33,7 @@ const TOPIC_SHAPE: Record<TopicId, ShapeId> = {
 
 /** Kurze Namen, die in eine Knospe passen. */
 const SHORT: Record<string, string> = {
-  agent: tr`Agent`, sammlung: tr`Sammlung`, beteiligungen: tr`Start-ups`, luxus: tr`Luxus`,
+  agent: tr`Agent`, sammlung: tr`Sammlung`, beteiligungen: tr`Start-ups`, luxus: tr`Luxus`, staat: tr`Staat`,
 };
 
 /** Bereiche mit nur einem Thema sind schon einen Tipp entfernt und brauchen keine Knospe. */

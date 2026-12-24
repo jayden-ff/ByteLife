@@ -31,6 +31,7 @@ export const SKIP_FIELDS_BY_FILE: Record<string, string[]> = {
   'projects-film.json': ['studios'],
   'projects-startups.json': ['prefixes', 'suffixes'],
   'projects-luxury.json': ['richFirst', 'richLast'],
+  'projects-staat.json': ['c'],
 };
 
 function walkFiles(dir: string, out: string[]) {

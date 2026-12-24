@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "categories": [{"id":"duell","emoji":"⚔️","title":"Duell","order":21}],
+ "achievements": [
+  {"id":"duell_start","category":"duell","emoji":"📱","rarity":"bronze","title":"Ein Handy, zwei Leben","description":"Im Duell zu zweit volljährig geworden.","when":{"duell":true,"age":18}},
+  {"id":"duell_sieg","category":"duell","emoji":"🏁","rarity":"bronze","title":"Eins zu null","description":"Einen Wettkampf gegen dein Gegenüber gewonnen.","when":{"duellSiege":1}},
+  {"id":"duell_siege","category":"duell","emoji":"🏆","rarity":"gold","title":"Langsam wird es peinlich","description":"Acht Wettkämpfe in einem Duell gewonnen.","when":{"duellSiege":8}},
+  {"id":"duell_streich","category":"duell","emoji":"🤫","rarity":"bronze","title":"Ich war das nicht","description":"Ein Streich blieb unentdeckt. Du guckst jetzt sehr normal.","when":{"duellStreiche":1}},
+  {"id":"duell_streiche","category":"duell","emoji":"🦊","rarity":"gold","title":"Das perfekte Pokerface","description":"Zehn unentdeckte Streiche in einem Duell.","when":{"duellStreiche":10}},
+  {"id":"duell_freunde","category":"duell","emoji":"🫂","rarity":"silber","title":"Falsch verstanden","description":"Im Duell unzertrennlich geworden.","when":{"duell":"freunde"}},
+  {"id":"duell_feinde","category":"duell","emoji":"⚔️","rarity":"silber","title":"Es ist nur ein Spiel","description":"Im Duell zu Erzfeinden geworden.","when":{"duell":"feinde"}},
+  {"id":"duell_ehe","category":"duell","emoji":"💍","rarity":"silber","title":"Unentschieden fürs Leben","description":"Dein Gegenüber geheiratet.","when":{"duell":"ehe"}},
+  {"id":"duell_ehe_feinde","category":"duell","emoji":"🌋","rarity":"platin","title":"Bis dass der Tod uns endlich","description":"Miteinander verheiratet und trotzdem Erzfeinde.","when":{"all":[{"duell":"ehe"},{"duell":"feinde"}]}},
+  {"id":"duell_kind","category":"duell","emoji":"👶","rarity":"gold","title":"Zusatzspieler","description":"Ein gemeinsames Kind, das in beiden Leben wohnt.","when":{"duell":"kind"}},
+  {"id":"duell_ex","category":"duell","emoji":"💔","rarity":"silber","title":"Die Stadt ist zu klein","description":"Mit deinem Gegenüber zusammen gewesen und wieder getrennt.","when":{"duell":"ex"}},
+  {"id":"duell_punkte","category":"duell","emoji":"👑","rarity":"platin","title":"Hauptberuflich Nervensäge","description":"500 Duellpunkte in einem Leben.","when":{"duellPunkte":500}}
+ ]
+}

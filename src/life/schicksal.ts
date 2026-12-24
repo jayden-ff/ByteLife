@@ -62,7 +62,7 @@ const SILENCE = 4;
 
 const peek = (state: GameState) => state.extra.life as LifeData | undefined;
 const frueher = (state: GameState): Person[] => peek(state)?.frueher ?? [];
-const follows = (p: Person) => !p.temp && CIRCLE.includes(p.role) && p.schule?.platz !== 'lehrer';
+const follows = (p: Person) => !p.temp && !p.spieler && CIRCLE.includes(p.role) && p.schule?.platz !== 'lehrer';
 const say = (state: GameState, p: Person, text: string) => formatLifeText({ ...state, subjectId: p.id }, text);
 
 /** Jahre seit dem letzten Kontakt. */

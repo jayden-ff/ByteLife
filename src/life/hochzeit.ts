@@ -36,7 +36,7 @@ registerSceneKind('hochzeit', {
     const p = personById(state, String(sc.ctx.personId ?? ''));
     if (!p || p.role !== 'ehepartner') return { text: tr`Das Fest fällt aus.`, emoji: '🪑', good: false };
     const n = p.firstName;
-    if (perf < 0.2 && p.bond < 65 && rng.chance(0.5)) {
+    if (perf < 0.2 && p.bond < 65 && !p.spieler && rng.chance(0.5)) {
       p.role = 'partner'; // Die Ehe wurde nie gültig, also keine Scheidung.
       delete p.marriedAge;
       breakUp(state, p, tr`💔 ${n} steigt vor dem Jawort durchs Toilettenfenster. Die Hochzeit ist geplatzt.`);

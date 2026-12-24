@@ -138,7 +138,7 @@
 
 /* --- Breite Bildschirme: links das Leben, rechts der Bereich --- */
 @media (min-width: 900px) {
-  .app { display: grid; grid-template-columns: minmax(400px, 460px) minmax(0, 1fr); }
+  .app { display: grid; grid-template: minmax(0, 1fr) / minmax(400px, 460px) minmax(0, 1fr); }
   .life { min-width: 0; }
   .side { height: 100dvh; min-width: 0; position: relative; }
   .side .area { padding-bottom: 40px; }

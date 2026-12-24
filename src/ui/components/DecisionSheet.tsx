@@ -21,6 +21,8 @@ interface Props {
   choices: { index: number; label: string; chance?: number; hint?: string; blocked?: string; preview?: { text: string; good: boolean } }[];
   /** Bezeichnung für die Chance, z. B. "geht gut". */
   chanceLabel?: string;
+  /** Was gerade eben passiert ist, wenn mehrere Fragen direkt aufeinander folgen. */
+  before?: string | null;
   onChoose: (index: number) => void;
   /** Leiste ganz oben, z. B. die Vorräte auf der Insel. */
   top?: ReactNode;
@@ -30,12 +32,13 @@ interface Props {
  * Entscheidung: oben die Frage, darunter stehen die Beteiligten vor ihrer Kulisse hinter den Hügeln, die Hügel sind die Antworten.
  * Die Werte bleiben oben sichtbar.
  */
-export function DecisionSheet({ state, id, subjectId, title, text, emoji, choices, onChoose, chanceLabel = tr`Chance`, top }: Props) {
+export function DecisionSheet({ state, id, subjectId, title, text, emoji, choices, onChoose, chanceLabel = tr`Chance`, before, top }: Props) {
   const preview = choices.some((c) => c.preview);
   return (
     <div className={`decide${preview ? ' has-preview' : ''}`} role="dialog" aria-modal="true" aria-labelledby="decide-text">
       {top}
       <div className="decide-main">
+        {before && <p className="decide-before" role="status">{before}</p>}
         <p className="decide-title">{title}</p>
         <h2 id="decide-text" className={`decide-text${text.length > 150 ? ' is-long' : ''}`}>{text}</h2>
       </div>

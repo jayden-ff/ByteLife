@@ -121,7 +121,7 @@ const kann = (state: GameState, d: InselData, k: Kann) => amFeuer(state, d).some
 
 /** Jemand aus dem eigenen Leben sitzt zufällig in derselben Maschine, am liebsten jemand, bei dem es spannend wird. */
 function bekannte(state: GameState, rng: Rng): Person[] {
-  const ok = (p: Person | undefined): p is Person => !!p && p.alive && !p.temp && personAge(state, p) >= 18 && personAge(state, p) <= 78;
+  const ok = (p: Person | undefined): p is Person => !!p && p.alive && !p.temp && !p.spieler && personAge(state, p) >= 18 && personAge(state, p) <= 78;
   const out: Person[] = [];
   const partner = partnerOf(state);
   if (ok(partner) && rng.chance(0.45)) out.push(partner);

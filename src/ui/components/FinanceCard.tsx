@@ -19,6 +19,7 @@ export function lineInfo(key: string): { emoji: string; label: string; group: Gr
     casino: ['🎰', tr`Casino (Ergebnis, Ausbau)`, 'in'],
     museum: ['🏺', tr`Sammlung und Museum`, 'in'],
     bewegung: ['🕯️', tr`Bewegung (Spenden, Kosten)`, 'in'],
+    staat: ['🏳️', tr`Dein Staat (Gehalt, Zuschüsse)`, 'in'],
     film: ['🎬', tr`Film (Gagen, Budgets)`, 'in'],
     musik: ['🎸', tr`Musik (Gagen, Platten, Studio)`, 'in'],
     rennsport: ['🏁', tr`Motorsport (Preisgeld, Budget)`, 'in'],

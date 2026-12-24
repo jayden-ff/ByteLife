@@ -1,6 +1,6 @@
 /* Aussehen der Menschen aus dem Spielstand: die eigene Figur und jede Person aus people.ts. */
 import type { GameState } from '../../core';
-import { bodyAge, hasFlag, kroneRank, life, personAge, personById, type Person, type Role } from '../../life';
+import { bodyAge, gegner, hasFlag, kroneRank, life, peekDuell, personAge, personById, type Person, type Role } from '../../life';
 import { world } from '../../world';
 import { berufsOutfit, HAUT, lookOf, misch, variantOf, type Look, type LookAngaben } from './look';
 import type { OutfitId } from './outfits';
@@ -30,6 +30,10 @@ function hautVon(state: GameState, p: Person): string | undefined {
 /** Aussehen einer Person. Familie ähnelt der Figur, alle anderen haben ein festes eigenes Aussehen. */
 export function personLook(state: GameState, p: Person, anlass: Anlass = {}): Look {
   const v = variantOf(p.id + p.firstName);
+  // Im Duell ist diese Person die Figur von gegenüber und sieht auch hier so aus.
+  const duell = p.spieler ? peekDuell(state) : undefined;
+  const drueben = duell && gegner(duell).look;
+  if (drueben) return lookOf({ n: drueben.stil?.n ?? v, gender: drueben.gender, age: personAge(state, p), haut: drueben.skinTone, haar: drueben.hair, augen: drueben.eyes, stil: drueben.stil, ...anlass });
   const eigen = world(state).appearance;
   const familie = verwandt(p) && eigen;
   const age = personAge(state, p);

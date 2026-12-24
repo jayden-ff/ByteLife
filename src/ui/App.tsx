@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { pendingChoices, type StatKey } from '../core';
 import { useGame, type Game } from '../app/useGame';
-import { classRoleForChoice, answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, blockedChoices, businessPrompt, chaosOf, chaosScene, chaosSeen, choiceOdds, famePrompt, isSecondEvent, jahr, life, marketPrompt, politicsPrompt, previewChoice, projectPrompt, sceneView, traitForChoice } from '../life';
+import { beantworteDuell, duellFrage, geistRufen, geistWartet, gegner, peekDuell, weitergeben, zugVorbei, classRoleForChoice, answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, blockedChoices, businessPrompt, chaosOf, chaosScene, chaosSeen, choiceOdds, famePrompt, isSecondEvent, jahr, life, marketPrompt, politicsPrompt, previewChoice, projectPrompt, sceneView, traitForChoice } from '../life';
 import { dailyNr } from '../meta';
 import { createTranslator, getLocale, tr } from '../i18n';
 import { TranslateContext } from '../i18n/useT';
@@ -14,6 +14,8 @@ import { AreaPage } from './components/AreaPage';
 import { ChaosReveal } from './components/ChaosReveal';
 import { CharacterCreator } from './components/CharacterCreator';
 import { DailySheet } from './components/daily/DailySheet';
+import { DuellSchirm } from './components/duell/DuellSchirm';
+import { DuellSetup } from './components/duell/DuellSetup';
 import { DecisionSheet } from './components/DecisionSheet';
 import { InselPegel, InselView } from './components/insel/InselView';
 import { SceneSheet } from './components/SceneSheet';
@@ -37,20 +39,26 @@ export function App() {
   const game = useGame();
   const [metaOpen, setMetaOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [duellSetup, setDuellSetup] = useState(false);
   const openTrophies = () => {
     setMetaOpen(true);
     game.markSeen();
   };
-  const tone = useTheme(game.creating ? PHASES[0] : game.state.character.alive ? phaseOf(game.state.character.age) : NIGHT);
+  const schirm = game.creating ? null : peekDuell(game.state)?.schirm ?? null;
+  const tone = useTheme(duellSetup || game.creating ? PHASES[0] : game.state.character.alive && schirm !== 'ergebnis' && schirm !== 'geist' ? phaseOf(game.state.character.age) : NIGHT);
   const shared = { onTrophies: openTrophies, onSettings: () => setSettingsOpen(true) };
 
   return (
     <TranslateContext.Provider value={t}>
       <div className="app">
-        {game.creating ? (
-          <CharacterCreator onCreate={game.create} onDaily={() => game.openDaily(dailyNr())} livedRules={game.collection.albums.chaos} unseen={game.unseen} {...shared} />
+        {duellSetup ? (
+          <DuellSetup warnung={game.duellPause?.join(' & ') ?? null} onStart={(d) => { setDuellSetup(false); game.startDuell(d); }} onClose={() => setDuellSetup(false)} />
+        ) : schirm ? (
+          <DuellSchirm game={game} line={tone.ground} />
+        ) : game.creating ? (
+          <CharacterCreator onDuell={() => setDuellSetup(true)} duell={game.duellPause} onDuellWeiter={game.duellFortsetzen} onCreate={game.create} onDaily={() => game.openDaily(dailyNr())} livedRules={game.collection.albums.chaos} unseen={game.unseen} {...shared} />
         ) : game.state.character.alive ? (
-          <LifeView key={game.state.seed} game={game} line={tone.ground} {...shared} />
+          <LifeView key={game.state.seed} game={game} line={tone.ground} onDuell={() => setDuellSetup(true)} {...shared} />
         ) : (
           <EndView game={game} line={tone.ground} {...shared} />
         )}
@@ -73,11 +81,13 @@ export function App() {
   );
 }
 
-type Prompt = { title: string; text: string; emoji?: string; options: { label: string; chance?: number; hint?: string }[]; answer: (index: number) => void };
+type Prompt = { title: string; text: string; emoji?: string; options: { label: string; chance?: number; hint?: string }[]; answer: (index: number) => void; before?: string | null };
 
 /** Die nächste offene Frage aus Geld, Firma, Politik, Ruhm oder Projekten. Immer nur eine auf einmal. */
 function nextPrompt(game: Game): Prompt | null {
   const { state, content, run } = game;
+  const zuZweit = duellFrage(state);
+  if (zuZweit) return { ...zuZweit, before: game.notice, answer: (i) => run((s) => beantworteDuell(s, content, i)) };
   const market = marketPrompt(state);
   if (market) return { ...market, answer: (i) => run((s) => answerMarketPrompt(s, content, i)) };
   const business = businessPrompt(state);
@@ -91,9 +101,10 @@ function nextPrompt(game: Game): Prompt | null {
   return null;
 }
 
-function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: string; onTrophies: () => void; onSettings: () => void }) {
+function LifeView({ game, line, onTrophies, onSettings, onDuell }: { game: Game; line: string; onTrophies: () => void; onSettings: () => void; onDuell: () => void }) {
   const { state, content } = game;
   const { character } = state;
+  const d = peekDuell(state);
   const wide = useWide();
   const [place, setPlace] = useState<PlaceId | null>(null);
   const { buds, visit, toggle, last, isBud } = usePlaces(state);
@@ -201,7 +212,8 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
             blocked={blocked}
             highlight={scrub}
             caption={caption}
-            onAge={game.ageUp}
+            onAge={() => (geistWartet(state) ? game.apply(geistRufen) : game.ageUp())}
+            pass={d && zugVorbei(state) ? { name: gegner(d).firstName, onPass: () => { game.clearNotice(); game.apply((s) => weitergeben(s, content)); } } : undefined}
             onArea={openArea}
             onLocked={(text) => game.run((s) => ({ state: s, text }))}
             onHome={home}
@@ -221,6 +233,7 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
               emoji={prompt.emoji}
               choices={prompt.options.map((o, index) => ({ index, label: o.label, chance: o.chance, hint: o.hint }))}
               chanceLabel=""
+              before={prompt.before}
               onChoose={prompt.answer}
             />
           )}
@@ -236,6 +249,7 @@ function LifeView({ game, line, onTrophies, onSettings }: { game: Game; line: st
           onTrophies={() => { setMenuOpen(false); onTrophies(); }}
           onSettings={() => { setMenuOpen(false); onSettings(); }}
           onRestart={() => { setMenuOpen(false); game.restart(); }}
+          onDuell={onDuell}
         />
       )}
     </>
