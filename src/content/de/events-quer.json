@@ -1,0 +1,875 @@
+{
+ "events": [
+  {
+   "id": "quer_schuhkarton",
+   "title": "Der Schuhkarton",
+   "text": "{name} sucht Wanderschuhe und findet {€20000} in kleinen Scheinen. Der Karton steht jetzt auf dem Küchentisch, neben der Butter. „Größe 42 ist das nicht.“",
+   "emoji": "📦",
+   "conditions": {"minAge":20,"taten":{"min":2},"hasPartner":true},
+   "choices": [
+    {"label":"Alles erzählen, von Anfang an","outcomes":[{"chance":2,"text":"Es dauert bis halb vier. {name} macht zwischendurch Rührei. „Ab jetzt fragst du mich vorher.“","effects":{"bond":10,"stats":{"happiness":4},"vars":{"herz":1}}},{"text":"{name} hört bis zum Ende zu und zieht dann die Wanderschuhe an. Mit Koffer.","effects":{"breakUp":true,"stats":{"happiness":-10}}}]},
+    {"label":"„Das ist für deinen Geburtstag.“","outcomes":[{"chance":2,"text":"Jetzt musst du eine Kreuzfahrt buchen. Sie ist scheußlich und sehr teuer.","effects":{"moneyLocal":-4500,"bond":8,"stats":{"happiness":2}}},{"text":"„Mein Geburtstag war letzte Woche.“ Du hattest ihn vergessen. Das wiegt schwerer als das Geld.","effects":{"bond":-15,"stats":{"happiness":-5}}}]},
+    {"conditions":{"wesen":["gerissen","charmant"]},"label":"{name} mit ins Boot holen, mit Gewinnbeteiligung","outcomes":[{"chance":2,"text":"{name} hat nach zwanzig Minuten drei Schwachstellen in deinem Plan gefunden. Und einen Namen für euch beide.","effects":{"bond":14,"stats":{"happiness":8},"underworld":4,"vars":{"wild":1}}},{"text":"{name} will sechzig Prozent. Ihr einigt euch auf sechzig Prozent.","effects":{"bond":6,"stats":{"happiness":2},"underworld":2}}]},
+    {"conditions":{"hasJob":true},"label":"Behaupten, das gehöre deinem Chef","outcomes":[{"text":"{name} ruft dort an, um sich zu beschweren. Dein Chef sagt sehr langsam: „Ja. Genau. Meins.“ Montag will er es sehen.","effects":{"jobPerformance":6,"moneyLocal":-3000,"stats":{"happiness":-4}}}]},
+    {"label":"Den Karton nehmen und zur nächsten Polizeiwache tragen","outcomes":[{"text":"Du gibst alles ab und sagst fast die Wahrheit. {name} wartet draußen im Auto und hat dir ein Brötchen gekauft.","effects":{"bond":16,"stats":{"happiness":3},"vars":{"herz":2},"investigate":{"crime":"hehlerei","evidence":15}}}]},
+    {"label":"Den Deckel zumachen und über das Wetter reden","outcomes":[{"text":"Ihr redet elf Tage lang über das Wetter. Noch nie wusstet ihr so viel über Tiefdruckgebiete und so wenig voneinander.","effects":{"bond":-14,"stats":{"happiness":-4,"smarts":1}}}]},
+    {"label":"„Setz dich. Ich bin beim Geheimdienst.“","outcomes":[{"chance":2,"text":"{name} glaubt dir. Ab jetzt salutiert {name}, wenn du den Müll rausbringst.","effects":{"bond":5,"stats":{"happiness":6},"vars":{"wild":1}}},{"text":"„Und die bezahlen in Schuhkartons?“ Du weißt darauf nichts. Der Geheimdienst wüsste etwas.","effects":{"bond":-10,"stats":{"happiness":-3}}}]},
+    {"label":"Alles an die Tafel spenden und neu anfangen","outcomes":[{"text":"Die Tafel hat sieben Monate lang guten Käse. {name} hält deine Hand auf dem ganzen Heimweg.","effects":{"bond":18,"stats":{"happiness":7},"vars":{"herz":2},"underworld":-4}}]},
+    {"label":"Fragen, was {name} hinter den Winterdecken versteckt","outcomes":[{"text":"Stille. Dann holt {name} einen zweiten Karton. Er ist größer.","effects":{"bond":9,"stats":{"happiness":9},"vars":{"wild":1}}}]}
+   ],
+   "weight": 9,
+   "once": true,
+   "subject": {"role":"partner"}
+  },
+  {
+   "id": "quer_schwager",
+   "title": "Kripo am Kaffeetisch",
+   "text": "{name} stellt beim Sonntagskaffee die neue große Liebe vor. Nett, humorvoll, isst zwei Stücke Torte. „Ich bin bei der Kripo. Und was machst du so?“",
+   "emoji": "👮",
+   "conditions": {"minAge":20,"taten":{"min":2},"hasRole":"geschwister"},
+   "choices": [
+    {"label":"Sehr ausführlich von deinem Garten erzählen","outcomes":[{"chance":2,"text":"Du hast keinen Garten. Nach vierzig Minuten hast du aber sehr konkrete Tomaten.","effects":{"stats":{"happiness":4,"smarts":1}}},{"text":"„Zeig mal!“ Alle stehen auf.","effects":{"stats":{"happiness":-6},"heat":8}}]},
+    {"label":"„Ich bin kriminell.“ Und dann laut lachen","outcomes":[{"chance":2,"text":"Der ganze Tisch lacht mit. Die Kripo am lautesten. Es war die Wahrheit, und niemand wird sie dir je wieder glauben.","effects":{"stats":{"happiness":9},"vars":{"wild":1},"evidence":-10}},{"text":"Alle lachen. Außer einer Person, die auf eine Serviette schreibt.","effects":{"stats":{"happiness":-5},"heat":12}}]},
+    {"label":"Beste Freunde werden","outcomes":[{"chance":2,"text":"Ihr angelt jetzt zusammen. Beim Angeln erfährt man erstaunlich viel über Dienstpläne.","effects":{"bond":8,"stats":{"happiness":6},"evidence":-15,"heat":-10}},{"text":"Echte Freundschaft. Du kannst jetzt nichts mehr tun, ohne dich zu schämen.","effects":{"bond":10,"stats":{"happiness":3},"underworld":-5,"vars":{"herz":1}}}]},
+    {"label":"{name} zur Seite nehmen und alles beichten","outcomes":[{"chance":2,"text":"„Ich weiß das seit Jahren“, sagt {name}. „Iss deine Torte und halt den Mund.“","effects":{"bond":14,"stats":{"happiness":6}}},{"text":"{name} geht zurück an den Tisch und sagt kein Wort. Bis Weihnachten nicht.","effects":{"bond":-18,"stats":{"happiness":-6}}}]},
+    {"conditions":{"wesen":["schlau","gerissen","waghalsig"]},"label":"Fachfragen stellen, rein aus Interesse","outcomes":[{"chance":2,"text":"Du lernst drei Dinge über Fingerabdrücke, die in keinem Buch stehen.","effects":{"stats":{"smarts":3,"happiness":5},"underworld":3}},{"text":"„Lustig. Genau das hat uns gestern jemand am Telefon gefragt.“","effects":{"heat":15,"stats":{"happiness":-4}}}]},
+    {"label":"Ein Bein stellen und die Hochzeit verhindern","outcomes":[{"text":"Du erfindest eine peinliche Geschichte über {name}. Die beiden finden sie süß. Du bist jetzt Trauzeuge.","effects":{"bond":-4,"vars":{"fies":1},"stats":{"happiness":2}}}]},
+    {"label":"Ab heute ehrlich leben, wegen der Torte","outcomes":[{"text":"Es ist wirklich eine sehr gute Torte. Du willst nicht, dass diese Sonntage aufhören.","effects":{"stats":{"happiness":7},"underworld":-10,"bond":6,"vars":{"herz":2}}}]},
+    {"label":"Sofort in die Offensive: „Wo waren Sie am Freitag?“","outcomes":[{"text":"Rückfragen, Alibi, Schweißperlen. Es stellt sich heraus: im Kino, mit jemand anderem. {name} fährt allein nach Hause und dankt dir später.","effects":{"bond":12,"stats":{"happiness":4},"heat":-5}}]}
+   ],
+   "weight": 6.8,
+   "once": true,
+   "subject": {"role":"geschwister","minAge":20}
+  },
+  {
+   "id": "quer_referat",
+   "title": "„Was machen meine Eltern?“",
+   "text": "{name} hält morgen ein Referat über deinen Beruf. Das Plakat ist fertig. Es gibt eine Zeichnung von dir, einen Fluchtwagen und die Überschrift „Nachts arbeiten“.",
+   "emoji": "🏫",
+   "conditions": {"minAge":24,"taten":{"min":1}},
+   "choices": [
+    {"label":"Das Plakat gemeinsam „korrigieren“","outcomes":[{"chance":2,"text":"Aus dem Fluchtwagen wird ein Krankenwagen. Die Klasse klatscht. Eine Mutter fragt dich nach ihrem Knie.","effects":{"bond":6,"stats":{"happiness":4}}},{"text":"{name} hat das Original auch dabei. Als Vergleich: vorher, nachher.","effects":{"stats":{"happiness":-6},"heat":8,"bond":2}}]},
+    {"label":"Mitgehen und selbst antworten","outcomes":[{"chance":2,"text":"Fünfundzwanzig Kinder wollen wissen, ob du schon mal gerannt bist. Du sagst: „Viel.“ Tosender Applaus.","effects":{"bond":10,"stats":{"happiness":9}}},{"text":"Die Lehrerin stellt nur eine Frage. Es ist die richtige.","effects":{"stats":{"happiness":-6},"heat":10,"bond":3}}]},
+    {"label":"{name} die Wahrheit in kindgerecht erklären","outcomes":[{"text":"„Also du machst Sachen, für die man sich entschuldigen muss.“ Ja. „Hast du dich entschuldigt?“ Du schläfst drei Nächte nicht.","effects":{"bond":9,"stats":{"happiness":-5},"underworld":-6,"vars":{"herz":2}}}]},
+    {"label":"{name} für morgen krankmelden","outcomes":[{"text":"Das Plakat hängt trotzdem. Die Oma hat es vorbeigebracht.","effects":{"stats":{"happiness":-4},"bond":-3}}]},
+    {"label":"Ein ganz neues Leben erfinden: Leuchtturmwärter","outcomes":[{"chance":2,"text":"Du musst dir einen gelben Mantel kaufen. {name} ist stolz. Du übst Möwen.","effects":{"moneyLocal":-120,"bond":8,"stats":{"happiness":7},"vars":{"wild":1}}},{"text":"Die Klasse will den Leuchtturm besuchen. Ihr wohnt vierhundert Kilometer vom Meer entfernt.","effects":{"stats":{"happiness":-2},"bond":4,"moneyLocal":-300}}]},
+    {"label":"Fragen, woher {name} das eigentlich weiß","outcomes":[{"text":"„Du redest im Schlaf. Und der Wagen riecht nach Bank.“ Aus diesem Kind wird etwas.","effects":{"bond":5,"stats":{"happiness":5},"kidFx":{"stats":{"smarts":3}}}}]},
+    {"label":"Dem Vortrag ein Kapitel über Reue hinzufügen","outcomes":[{"text":"Drei Kinder weinen, ein Vater meldet seine Steuer nach. {name} bekommt die beste Note der Klasse.","effects":{"bond":9,"stats":{"happiness":6},"vars":{"herz":1},"underworld":-3}}]},
+    {"label":"Das Honorar für den Fluchtwagen verlangen, das Bild ist gut","outcomes":[{"text":"{name} verkauft es dir für {€15} und eine Woche Nachtisch. Es hängt jetzt im Flur. Ohne Kommentar.","effects":{"moneyLocal":-15,"bond":8,"stats":{"happiness":6}}}]}
+   ],
+   "weight": 10.8,
+   "once": true,
+   "subject": {"role":"kind","minAge":7,"maxAge":13}
+  },
+  {
+   "id": "quer_sporttasche",
+   "title": "Drei Uhr nachts, eine Sporttasche",
+   "text": "{name} steht im Regen vor deiner Tür. Sporttasche, falscher Bart, echter Schweiß. „Nur eine Nacht. Und falls jemand fragt: Ich bin dein Klempner.“",
+   "emoji": "🎒",
+   "conditions": {"minAge":20,"hasRole":"geschwister"},
+   "choices": [
+    {
+     "label": "Reinlassen und keine Fragen stellen",
+     "outcomes": [{"chance":2,"text":"Aus einer Nacht werden neun. {name} repariert nebenbei wirklich das Waschbecken. Dann ist {name} weg, und auf dem Kissen liegt ein Umschlag.","effects":{"bond":18,"stats":{"happiness":2},"moneyLocal":900,"followUp":{"event":"quer_sporttasche_karte","inYears":[2,5],"keepSubject":true}}},{"text":"Um sechs klingelt es. Es ist nicht der Klempner.","effects":{"bond":12,"stats":{"happiness":-7},"investigate":{"crime":"hehlerei","evidence":25}}}]
+    },
+    {"label":"Erst in die Tasche schauen","outcomes":[{"text":"Zwölf Goldbarren und ein halbes Käsebrot. Du nimmst dir das Käsebrot. Man muss Grenzen setzen.","effects":{"bond":8,"stats":{"happiness":5},"followUp":{"event":"quer_sporttasche_karte","inYears":[2,5],"keepSubject":true}}}]},
+    {"label":"Selbst die Polizei rufen","outcomes":[{"chance":2,"text":"{name} wehrt sich nicht. „Ich hätte bei dir auch angerufen“, sagt {sie}. Das macht es schlimmer.","effects":{"bond":-35,"stats":{"happiness":-9},"setFlags":["verraeter"]}},{"text":"Die Polizei sucht jemand ganz anderen. {name} wollte nur vor der eigenen Hochzeit fliehen.","effects":{"bond":-12,"stats":{"happiness":3}}}]},
+    {"label":"Zusammen zur Wache gehen, Arm in Arm","outcomes":[{"text":"Ihr geht zu Fuß, es dauert zwei Stunden, ihr redet über früher. Vor der Tür nimmt {name} den Bart ab. „Danke.“","effects":{"bond":22,"stats":{"happiness":4},"vars":{"herz":2}}}]},
+    {"conditions":{"hasJob":true},"label":"Deiner Arbeit sagen, du hättest Wasserschaden","outcomes":[{"text":"Du nimmst eine Woche frei und versteckst {name} im Gästezimmer. Deine Firma schickt zur Hilfe einen echten Klempner.","effects":{"bond":12,"jobPerformance":-6,"stats":{"happiness":3}}}]},
+    {"label":"Den Bart zurechtrücken, so glaubt das keiner","outcomes":[{"text":"Du klebst, du schminkst, du gibst Tipps zum Gang. {name} spaziert am Morgen an zwei Streifenwagen vorbei.","effects":{"bond":14,"stats":{"happiness":7},"underworld":2,"vars":{"wild":1},"followUp":{"event":"quer_sporttasche_karte","inYears":[2,5],"keepSubject":true}}}]},
+    {"conditions":{"hasRole":"mutter"},"label":"Sofort eure Mutter anrufen","outcomes":[{"text":"Sie ist in zwölf Minuten da, im Bademantel. Die Polizei wäre gnädiger gewesen. Bis Mittag ist alles zurückgegeben.","effects":{"bond":4,"stats":{"happiness":8},"bondAll":{"role":"mutter","delta":6}}}]},
+    {"conditions":{"wesen":["gerissen","fies"]},"label":"Miete verlangen: pro Nacht ein Barren","outcomes":[{"text":"{name} zahlt drei Nächte im Voraus und redet danach sehr höflich mit dir. Wie mit einem Hotel.","effects":{"bond":-10,"moneyLocal":3900,"vars":{"fies":1},"investigate":{"crime":"hehlerei","evidence":20}}}]}
+   ],
+   "weight": 4.2,
+   "once": true,
+   "subject": {"role":"geschwister","minAge":18}
+  },
+  {
+   "id": "quer_sporttasche_karte",
+   "title": "Post ohne Absender",
+   "text": "Eine Postkarte mit Palme. Keine Unterschrift, aber {name} hat schon als Kind jedes R falsch herum geschrieben. „Hier ist Platz für zwei. Der Klempner.“",
+   "emoji": "🏝️",
+   "conditions": {"subjectAlive":true,"flagsNone":["inHaft"]},
+   "choices": [
+    {"label":"Hinfliegen, nur für eine Woche","outcomes":[{"chance":2,"text":"{name} führt eine Strandbar und ist braun wie ein Klavier. Ihr lacht wie mit neun. Du fliegst zurück, mit Sand in allem.","effects":{"moneyLocal":-1400,"bond":18,"stats":{"happiness":12}}},{"text":"Zwei Reihen hinter dir sitzt jemand ohne Koffer und mit sehr viel Interesse an dir.","effects":{"moneyLocal":-1400,"bond":6,"stats":{"happiness":-3},"heat":12}}]},
+    {"label":"Zurückschreiben, nur ein R, falsch herum","outcomes":[{"text":"Drei Wochen später kommt eine zweite Karte. Darauf: nichts. Nur ein richtiges. Du heulst im Treppenhaus.","effects":{"bond":14,"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Die Karte essen","outcomes":[{"text":"Beweise soll man vernichten. Palme schmeckt nach Drucker.","effects":{"stats":{"happiness":4,"health":-1},"vars":{"wild":1}}}]},
+    {"label":"Fragen, ob das mit dem Umschlag alles war","outcomes":[{"chance":2,"text":"Zwei Monate später kommt ein Paket Kaffee. Er ist sehr schwer für Kaffee.","effects":{"moneyLocal":3100,"bond":-3,"stats":{"happiness":5},"vars":{"fies":1}}},{"text":"Zwei Monate später kommt ein Paket Kaffee. Es ist Kaffee.","effects":{"stats":{"happiness":1}}}]},
+    {"conditions":{"hasRole":["mutter","vater"]},"label":"Den Eltern sagen, dass es {name} gut geht","outcomes":[{"text":"Du sagst nicht, woher du es weißt. Sie fragen nicht. Zum ersten Mal seit Jahren schläft das Haus.","effects":{"bond":8,"stats":{"happiness":7},"vars":{"herz":1},"bondAll":{"role":"mutter","delta":10}}}]},
+    {"conditions":{"hasJob":true},"label":"Die Karte rahmen und ins Büro hängen","outcomes":[{"text":"„Schöner Urlaub?“, fragt jede Woche jemand. „Familie“, sagst du. Beides stimmt nicht ganz.","effects":{"stats":{"happiness":6},"jobPerformance":2}}]},
+    {"conditions":{"hasJob":true},"label":"Kündigen und dortbleiben","outcomes":[{"text":"Du hältst es vier Monate aus. Dann streitet ihr über Eiswürfel, wie früher über alles. Du kommst braun und arbeitslos zurück.","effects":{"fire":true,"stats":{"happiness":10,"looks":2},"bond":10}}]},
+    {"label":"Die Karte der Polizei geben","outcomes":[{"text":"Sie kennen die Insel schon. Es gibt kein Abkommen. Der Beamte hat dort selbst schon Urlaub gemacht, in der Strandbar.","effects":{"bond":-20,"stats":{"happiness":-4}}}]}
+   ],
+   "weight": 0,
+   "once": true
+  },
+  {
+   "id": "quer_grosskunde",
+   "title": "Der neue Großkunde",
+   "text": "{firma} hat den größten Auftrag des Jahres. Alle stehen auf, als der Kunde hereinkommt. Du kennst ihn. Er hat dir vorgestern im Hafen eine Tüte gegeben.",
+   "emoji": "🤝",
+   "conditions": {"minAge":20,"inOrg":true,"hasJob":true},
+   "choices": [
+    {"label":"So tun, als hättet ihr euch nie gesehen","outcomes":[{"chance":2,"text":"Er spielt perfekt mit. Beim Händeschütteln drückt er dir die Tüte Nummer zwei in die Hand.","effects":{"moneyLocal":1800,"jobPerformance":5,"stats":{"happiness":2},"underworld":2}},{"text":"„Wir kennen uns doch!“, ruft er. Dreizehn Kollegen drehen sich um.","effects":{"jobPerformance":-6,"stats":{"happiness":-6},"heat":10}}]},
+    {"label":"Ihn herzlich umarmen, wie einen alten Freund","outcomes":[{"chance":2,"text":"Die Chefetage staunt, wie gut du vernetzt bist. Du betreust ihn jetzt exklusiv.","effects":{"promote":true,"jobPerformance":6,"stats":{"happiness":4}}},{"text":"Er hasst Umarmungen. Der Auftrag ist weg, und du fährst Rad statt Auto, sicherheitshalber.","effects":{"jobPerformance":-14,"stats":{"happiness":-6},"underworld":-6}}]},
+    {"conditions":{"stats":{"smarts":{"min":55}}},"label":"Den Vertrag so schreiben, dass alles legal wird","outcomes":[{"text":"Zum ersten Mal in der Geschichte der Organisation gibt es eine Rechnung mit Umsatzsteuer. Der Boss rahmt sie ein.","effects":{"jobPerformance":10,"stats":{"smarts":2,"happiness":6},"underworld":5,"moneyLocal":1500}}]},
+    {"label":"Doppelt kassieren: Bonus hier, Anteil dort","outcomes":[{"chance":2,"text":"Du hängst als Bild des Monats in zwei Betrieben gleichzeitig.","effects":{"salaryBonus":15,"moneyLocal":2400,"underworld":5,"vars":{"fies":1},"stats":{"happiness":6}}},{"text":"Beide Buchhaltungen finden dich im selben Quartal.","effects":{"jobPerformance":-15,"underworld":-8,"stats":{"happiness":-8},"investigate":{"crime":"geldwaesche","evidence":30}}}]},
+    {"label":"Dich krankmelden, solange der Auftrag läuft","outcomes":[{"text":"Er schickt Blumen nach Hause. Das ist die gruseligste Sache, die dir je passiert ist.","effects":{"jobPerformance":-8,"stats":{"happiness":-7}}}]},
+    {"label":"Beim Betriebsrat eine anonyme Warnung einwerfen","outcomes":[{"text":"Der Zettel wird im Plenum vorgelesen. Der Kunde lacht als Erster. Dann schaut er nur noch dich an.","effects":{"stats":{"happiness":-6},"underworld":-10,"vars":{"herz":1},"setFlags":["gefallen_offen"]}}]},
+    {"label":"Fragen, ob er dich hier rausholen kann","outcomes":[{"text":"„Du willst weniger Büro? Kein Problem.“ Am Montag gehört ihm die Etage. Du hast jetzt ein Sofa.","effects":{"stats":{"happiness":7},"jobPerformance":4,"underworld":6,"setFlags":["gefallen_offen"]}}]},
+    {"label":"Aus beiden Firmen gleichzeitig aussteigen","outcomes":[{"text":"Zwei Kündigungen, ein Umschlag. Die eine Firma schenkt dir eine Tasse. Die andere lässt dich gehen. Das ist mehr wert.","effects":{"fire":true,"leaveOrg":true,"stats":{"happiness":8},"vars":{"herz":1}}}]}
+   ],
+   "weight": 10.8,
+   "once": true
+  },
+  {
+   "id": "quer_fahndungsfoto",
+   "title": "Mittagspause mit Fahndungsfoto",
+   "text": "In der Kantine läuft der Fernseher. Sie zeigen ein unscharfes Bild. {name} schaut hoch, schaut dich an, schaut wieder hoch und legt sehr langsam die Gabel hin.",
+   "emoji": "📺",
+   "conditions": {"minAge":18,"wanted":{"min":1},"hasJob":true},
+   "choices": [
+    {"label":"„Ich weiß. Ich habe eins von diesen Gesichtern.“","outcomes":[{"chance":2,"text":"{name} nickt. „Mein Cousin sieht aus wie ein Papst.“ Thema erledigt.","effects":{"stats":{"happiness":4},"heat":-3}},{"text":"„Und eins von diesen Muttermalen?“","effects":{"stats":{"happiness":-5},"heat":12}}]},
+    {"label":"Den Fernseher umschalten, wie aus Versehen","outcomes":[{"chance":2,"text":"Es läuft eine Sendung über Otter. Alle sind glücklich. Otter retten dir das Leben.","effects":{"stats":{"happiness":6}}},{"text":"Auf dem anderen Sender läuft dasselbe Bild. Schärfer.","effects":{"stats":{"happiness":-7},"heat":10}}]},
+    {"label":"{name} deinen Nachtisch schenken. Und alle künftigen","outcomes":[{"text":"{name} schweigt für Pudding. Du hast noch nie so billig jemanden bestochen und noch nie so oft.","effects":{"stats":{"happiness":2},"bond":8,"subjectRole":"kollege"}}]},
+    {"label":"{name} in einem Satz die Wahrheit sagen","outcomes":[{"chance":2,"text":"{name} rückt näher. „Braucht ihr noch wen? Ich hasse Excel.“","effects":{"stats":{"happiness":7},"bond":15,"underworld":3,"subjectRole":"kollege"}},{"text":"{name} steht auf, um „kurz zu telefonieren“. Du gehst durch die Küche.","effects":{"stats":{"happiness":-8},"heat":15,"jobPerformance":-8}}]},
+    {"label":"Die Belohnung ausrechnen und beleidigt sein","outcomes":[{"text":"{€2000}? Mehr nicht? Du beschwerst dich so laut, dass alle wissen, warum.","effects":{"stats":{"happiness":3},"vars":{"wild":1},"heat":8,"jobPerformance":-4}}]},
+    {"label":"Unter den Tisch gleiten, Suppe mitnehmen","outcomes":[{"text":"Dort unten sitzt schon der Abteilungsleiter. Er wird wegen Unterhalt gesucht. Ihr teilt die Suppe.","effects":{"stats":{"happiness":8},"jobPerformance":6,"vars":{"wild":1}}}]},
+    {"label":"Ab morgen mit Brille, Bart und neuem Akzent kommen","outcomes":[{"chance":2,"text":"Niemand spricht es an. Alle halten es für eine Trennung.","effects":{"stats":{"happiness":4},"heat":-8}},{"text":"Du wirst neu eingearbeitet. Als dein eigener Nachfolger.","effects":{"stats":{"happiness":5},"heat":-8,"jobPerformance":-5,"vars":{"wild":1}}}]},
+    {"label":"Aufstehen und dich stellen, mit Tablett","outcomes":[{"text":"Du bringst erst das Tablett weg. Die Beamten vermerken das später als strafmildernd.","effects":{"stats":{"happiness":-3},"vars":{"herz":2},"heat":-20,"investigate":{"crime":"einbruch","evidence":55},"arrest":true}}]}
+   ],
+   "weight": 10.8,
+   "cooldown": 6,
+   "subject": {"new":"kollege","origin":"job","ageRange":[-8,12]}
+  },
+  {
+   "id": "quer_kollege_kasse",
+   "title": "Die Kasse stimmt nicht",
+   "text": "Du kommst abends noch mal zurück und siehst {name} mit beiden Händen in der Firmenkasse. „Mein Kind ist krank. Die Klinik will das Geld bis morgen. Bitte.“",
+   "emoji": "🧾",
+   "conditions": {"minAge":19,"hasJob":true},
+   "choices": [
+    {"label":"Das Geld aus eigener Tasche drauflegen","outcomes":[{"text":"Ihr zählt zusammen nach, bis es stimmt. Das Kind wird gesund. Du bekommst jedes Jahr ein selbst gemaltes Bild von dir als Pferd.","effects":{"moneyLocal":-900,"stats":{"happiness":9},"vars":{"herz":3},"bond":30,"subjectRole":"freund"}}]},
+    {"label":"Umdrehen und nichts gesehen haben","outcomes":[{"chance":2,"text":"Am Monatsende fehlt nichts. {name} hat jeden Cent zurückgelegt. Mit Zinsen und einem Lolli.","effects":{"stats":{"happiness":4},"bond":15,"subjectRole":"kollege"}},{"text":"Am Monatsende fehlt sehr viel mehr. Und auf der Kamera bist auch du.","effects":{"jobPerformance":-14,"stats":{"happiness":-7}}}]},
+    {"label":"Es der Chefetage melden","outcomes":[{"chance":2,"text":"{name} wird entlassen. Das Kind gab es wirklich. Du bekommst eine Prämie und willst sie nicht.","effects":{"jobPerformance":10,"moneyLocal":400,"stats":{"happiness":-9},"vars":{"fies":1}}},{"text":"Es gab nie ein Kind. Es gab ein Motorboot. Die Chefetage nennt dich „unser Auge“.","effects":{"jobPerformance":12,"moneyLocal":400,"stats":{"happiness":3}}}]},
+    {
+     "conditions": {"wesen":["fies","gerissen","waghalsig"]},
+     "label": "Halbe-halbe machen",
+     "outcomes": [{"chance":2,"text":"{name} starrt dich an. Dann teilt {name}. Ihr habt jetzt etwas gemeinsam, und es ist kein Hobby.","effects":{"moneyLocal":1100,"vars":{"fies":2},"stats":{"happiness":2},"bond":5,"subjectRole":"kollege"}},{"text":"Die Prüfung kommt am Freitag. {name} hat dich zuerst genannt.","effects":{"fire":true,"stats":{"happiness":-9},"vars":{"fies":1},"investigate":{"crime":"untreue","evidence":40}}}]
+    },
+    {"label":"In der ganzen Firma sammeln, mit Hut","outcomes":[{"chance":2,"text":"Der Hut ist nach zwei Stunden voll. Sogar der Chef wirft etwas rein und sagt: „Das haben Sie nie gesehen.“","effects":{"stats":{"happiness":10},"vars":{"herz":2},"jobPerformance":6,"bond":25,"subjectRole":"freund"}},{"text":"Im Hut liegen am Ende {€63} und ein Knopf. Aber es ist ein sehr schöner Knopf.","effects":{"stats":{"happiness":1},"vars":{"herz":1},"bond":10,"subjectRole":"kollege"}}]},
+    {"label":"„Zeig mir ein Foto von dem Kind.“","outcomes":[{"text":"{name} zeigt eins. Es ist ein Foto von dir, vom Sommerfest, mit Schnuller. Du lässt {name} trotzdem gehen.","effects":{"stats":{"happiness":4},"bond":6,"vars":{"wild":1}}}]},
+    {"label":"Anbieten, mit der Klinik zu reden","outcomes":[{"chance":2,"text":"Du telefonierst drei Stunden. Am Ende schuldet die Klinik {name} Geld.","effects":{"stats":{"happiness":9,"smarts":2},"vars":{"herz":2},"bond":25,"subjectRole":"freund"}},{"text":"Du hängst vier Stunden in der Warteschleife. {name} hat die Kasse inzwischen sortiert, nach Prägejahr.","effects":{"stats":{"happiness":2},"bond":8,"subjectRole":"kollege"}}]},
+    {"conditions":{"wesen":["fies","gerissen"]},"label":"Alles filmen und für später aufheben","outcomes":[{"text":"Man weiß nie, wann man so ein Video braucht. {name} macht ab jetzt deine Spätschichten.","effects":{"vars":{"fies":3},"jobPerformance":5,"stats":{"happiness":1},"bond":-20,"setFlags":["gefallen_gut"]}}]}
+   ],
+   "weight": 4.2,
+   "once": true,
+   "subject": {"new":"kollege","origin":"job","ageRange":[-5,15],"minAge":20}
+  },
+  {
+   "id": "quer_notaufnahme",
+   "title": "Keine Fragen, bar",
+   "text": "Kurz vor Feierabend. {name} sitzt auf deiner Liege, im Maßanzug, mit einem Loch im Oberarm. „Gartenarbeit.“ Auf dem Tisch liegt ein Bündel Scheine. Draußen läuft ein Motor.",
+   "emoji": "🩹",
+   "conditions": {"minAge":20,"job":["medizin","pflege","pflegehilfe","praxis","rettung","tierarzt","zahnmedizin","apotheke"]},
+   "choices": [
+    {"label":"Behandeln und das Geld liegen lassen","outcomes":[{"text":"{name} schaut dich lange an. „So jemanden trifft man selten. Das merke ich mir.“ Es klingt wie ein Geschenk mit Schleife.","effects":{"stats":{"happiness":6},"vars":{"herz":1},"underworld":2,"followUp":{"event":"quer_notaufnahme_dank","inYears":[2,6]}}}]},
+    {"label":"Behandeln und das Geld nehmen","outcomes":[{"chance":2,"text":"Elf Stiche, {€3000}. Du kaufst deiner Familie einen Urlaub und sagst, es war eine Prämie.","effects":{"moneyLocal":3000,"vars":{"fies":1},"underworld":3,"stats":{"happiness":3},"bondAll":3}},{"text":"Die Scheine haben fortlaufende Nummern. Die Bank hat eine Liste.","effects":{"moneyLocal":3000,"stats":{"happiness":-5},"underworld":2,"investigate":{"crime":"geldwaesche","evidence":25}}}]},
+    {"label":"Schusswunden meldet man. Also melden","outcomes":[{"chance":2,"text":"Alles nach Vorschrift. Du bekommst ein Lob vom Haus und wechselst eine Zeit lang jeden Tag den Heimweg.","effects":{"jobPerformance":10,"stats":{"happiness":-3},"vars":{"herz":1},"underworld":-5}},{"text":"Der Beamte, der kommt, begrüßt {name} mit Vornamen.","effects":{"stats":{"happiness":-8},"jobPerformance":2,"setFlags":["gefallen_offen"]}}]},
+    {"label":"Einen sehr langen Fragebogen aushändigen","outcomes":[{"text":"Bei „Frühere Gartenunfälle“ braucht {name} ein Zusatzblatt. Dann schläft {name} ein. Du nähst in Ruhe.","effects":{"stats":{"happiness":7},"jobPerformance":3}}]},
+    {"label":"„Welche Pflanze war das?“","outcomes":[{"chance":2,"text":"„Kaliber neun Millimeter. Blüht nur nachts.“ Ihr lacht beide, und es tut {name} sehr weh.","effects":{"stats":{"happiness":8},"underworld":2,"followUp":{"event":"quer_notaufnahme_dank","inYears":[2,6]}}},{"text":"{name} lacht nicht. Der Motor draußen geht aus.","effects":{"stats":{"happiness":-6}}}]},
+    {"conditions":{"wesen":["waghalsig","gerissen","fies"]},"label":"Dir eine feste Stelle anbieten lassen: Hausarzt der Familie","outcomes":[{"text":"Hausbesuche nur nachts, dafür mit Chauffeur. Zu Hause sagst du „Bereitschaftsdienst“. Es ist nicht einmal gelogen.","effects":{"moneyLocal":3600,"underworld":12,"vars":{"fies":1},"stats":{"happiness":2},"bondAll":-3}}]},
+    {"label":"Ein Pflaster mit Dinosauriern draufkleben","outcomes":[{"text":"{name} betrachtet den Triceratops. Das Kinn zittert. „So eins hatte ich mit sechs.“ Der Motor wartet noch zwei Stunden.","effects":{"stats":{"happiness":10},"vars":{"herz":2},"followUp":{"event":"quer_notaufnahme_dank","inYears":[2,6]}}}]},
+    {"label":"Durch die Hintertür nach Hause gehen","outcomes":[{"text":"Deine Vertretung näht. Deine Vertretung hat seit Montag ein neues Auto.","effects":{"stats":{"happiness":-4},"jobPerformance":-6}}]}
+   ],
+   "weight": 9,
+   "once": true,
+   "subject": {"new":"bekannt","minAge":22,"ageRange":[-5,20]}
+  },
+  {
+   "id": "quer_notaufnahme_dank",
+   "title": "Ein Korb mit Birnen",
+   "text": "Vor deiner Tür steht ein Korb mit Birnen. Darin eine Karte: „Meinem Arm geht es gut. Wie geht es Ihnen? Nennen Sie ein Problem.“",
+   "emoji": "🧺",
+   "conditions": {"minAge":20,"flagsNone":["inHaft"]},
+   "choices": [
+    {"conditions":{"hasJob":true},"label":"„Mein Chef.“","outcomes":[{"chance":2,"text":"Am Dienstag wird dein Chef sehr freundlich. Am Mittwoch versetzt er sich selbst nach Grönland. Du bekommst sein Büro.","effects":{"promote":true,"jobPerformance":8,"stats":{"happiness":4},"vars":{"fies":1}}},{"text":"Er kommt am Dienstag mit Gipsarm und duzt dich nicht mehr. Du wolltest nur weniger Meetings.","effects":{"stats":{"happiness":-8},"jobPerformance":6,"vars":{"fies":1}}}]},
+    {"label":"„Die Miete.“","outcomes":[{"text":"Dein Vermieter schreibt: „Aus persönlichen Gründen erlasse ich Ihnen ein Jahr.“ Die Handschrift zittert.","effects":{"moneyLocal":4200,"stats":{"happiness":2},"vars":{"fies":1},"setFlags":["gefallen_offen"]}}]},
+    {"label":"„Keins. Danke für die Birnen.“","outcomes":[{"text":"Am nächsten Tag stehen da zwei Körbe. Und so geht es weiter, jeden Oktober, dein Leben lang.","effects":{"stats":{"happiness":9,"health":2},"vars":{"herz":2}}}]},
+    {"label":"„Die Nachbarn über mir.“","outcomes":[{"text":"Man hört sie nie wieder. Du redest dir ein, sie hätten Teppich gekauft.","effects":{"stats":{"happiness":5,"health":1}}}]},
+    {"label":"Den Gefallen aufheben","outcomes":[{"text":"Du legst die Karte in die Schublade zu den Batterien. Es ist beruhigend. Und ein bisschen nicht.","effects":{"stats":{"happiness":4},"underworld":3,"setFlags":["gefallen_gut"]}}]},
+    {"label":"Birnenkuchen backen und zurückschicken","outcomes":[{"text":"Die Antwort kommt per Kurier: „Ich habe geweint. Mein ganzer Tisch hat geweint. Rezept?“","effects":{"stats":{"happiness":10},"vars":{"herz":1,"wild":1},"underworld":4}}]},
+    {"conditions":{"hasPartner":true},"label":"„Meine Schwiegereltern.“ Dann schnell durchstreichen","outcomes":[{"text":"Man kann es noch lesen. Sie laden dich plötzlich zum Essen ein und schneiden dir das Fleisch.","effects":{"stats":{"happiness":3},"bondAll":{"role":"partner","delta":-4},"vars":{"wild":1}}}]},
+    {"label":"Den Korb zur Polizei bringen","outcomes":[{"text":"Sie untersuchen jede Birne einzeln. Es sind sehr gute Birnen. Ein Beamter fragt nach der Sorte.","effects":{"stats":{"happiness":-1},"underworld":-6}}]}
+   ],
+   "weight": 0,
+   "once": true
+  },
+  {
+   "id": "quer_geheimraum",
+   "title": "Ein Zimmer, das es nicht gibt",
+   "text": "{voll} will einen Umbau, bar bezahlt. „Hinter dem Bücherregal soll ein Zimmer sein. Und auf dem Plan soll es das nicht geben.“ {Sie} serviert dir dabei sehr guten Kuchen.",
+   "emoji": "🚪",
+   "conditions": {"minAge":18,"job":["tischler","maurer","elektro","sanitaer","architektur","bauing","bauhelfer","dach","industriemechanik"]},
+   "choices": [
+    {
+     "label": "Bauen, wie bestellt",
+     "outcomes": [{"chance":2,"text":"Es wird deine beste Arbeit, und du darfst sie niemandem zeigen. Zu Hause sagst du beim Essen nur: „War gut heute.“","effects":{"moneyLocal":2700,"underworld":3,"stats":{"happiness":3},"followUp":{"event":"quer_geheimraum_fund","inYears":[2,7],"keepSubject":true}}},{"text":"Du baust die Klinke auf die falsche Seite. {name} sitzt zwei Tage im eigenen Versteck.","effects":{"moneyLocal":2000,"stats":{"happiness":-3},"jobPerformance":-6,"underworld":-2}}]
+    },
+    {"label":"Fragen, wofür das Zimmer ist","outcomes":[{"chance":2,"text":"„Für meine Modelleisenbahn. Mein Mann darf es nicht wissen.“ Du glaubst es, bis du die Schienen siehst. Es stimmt.","effects":{"moneyLocal":2500,"stats":{"happiness":8},"vars":{"herz":1}}},{"text":"Der Kuchen wird abgeräumt. Der Auftrag auch.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Ablehnen: kein Plan, keine Wand","outcomes":[{"text":"{name} nickt anerkennend und empfiehlt dich weiter, an ehrliche Leute. Davon gibt es drei.","effects":{"stats":{"happiness":3},"jobPerformance":6,"vars":{"herz":1}}}]},
+    {"conditions":{"wesen":["gerissen","waghalsig","fies"]},"label":"Einen zweiten Geheimgang für dich einbauen","outcomes":[{"text":"Niemand weiß davon. Du gehst nie hinein. Aber nachts im Bett denkst du manchmal: Ich könnte.","effects":{"moneyLocal":2700,"underworld":5,"vars":{"wild":1},"stats":{"happiness":6},"setFlags":["gefallen_gut"]}}]},
+    {"label":"Die Polizei anrufen, sobald der Kuchen alle ist","outcomes":[{"chance":2,"text":"Hinter der alten Tapete finden sie drei Gemälde. Du bekommst Finderlohn und nie wieder Kuchen.","effects":{"moneyLocal":2200,"stats":{"happiness":2},"underworld":-8,"jobPerformance":4}},{"text":"Es war wirklich nur für die Eisenbahn. Das ganze Dorf erfährt davon. {name} grüßt dich nicht mehr.","effects":{"stats":{"happiness":-7},"vars":{"fies":1}}}]},
+    {"label":"Mit Rechnung, sonst gar nicht","outcomes":[{"text":"Auf der Rechnung steht: „Ein Regal, sehr tief.“ Das Finanzamt bucht es ab.","effects":{"moneyLocal":3200,"stats":{"happiness":5},"jobPerformance":4}}]},
+    {"label":"Das gleiche Zimmer bei dir zu Hause bauen","outcomes":[{"text":"Zwanzig Minuten am Tag weiß niemand, wo du bist. Es rettet deine Ehe, deine Nerven und deine Schokolade.","effects":{"moneyLocal":-1800,"stats":{"happiness":11,"health":2},"bondAll":3}}]},
+    {"label":"Den Kuchen essen und gehen","outcomes":[{"text":"Das war nicht höflich. Aber der Kuchen war mit Kirschen.","effects":{"stats":{"happiness":4}}}]}
+   ],
+   "weight": 9,
+   "once": true,
+   "subject": {"new":"bekannt","minAge":28,"ageRange":[0,25]}
+  },
+  {
+   "id": "quer_geheimraum_fund",
+   "title": "Hinter dem Regal",
+   "text": "In den Nachrichten zeigen sie ein Wohnzimmer. Dein Regal. Es steht offen. „Wer hat das gebaut?“, fragt die Reporterin. Deine Familie sitzt neben dir und lobt die Scharniere.",
+   "emoji": "🧱",
+   "conditions": {"subjectAlive":true,"flagsNone":["inHaft"]},
+   "choices": [
+    {"label":"„Ich.“ Ein Handwerker steht zu seiner Arbeit","outcomes":[{"chance":2,"text":"Kurz ist es still. Dann fragt jemand, ob du so eins auch fürs Kinderzimmer bauen kannst.","effects":{"bondAll":6,"stats":{"happiness":6}}},{"text":"Es gibt auch Leute, die nicht auf deinem Sofa sitzen und dich gehört haben. Durch die dünne Wand.","effects":{"stats":{"happiness":-5},"bondAll":3,"investigate":{"crime":"hehlerei","evidence":20}}}]},
+    {"label":"Schweigen und das Scharnier innerlich loben","outcomes":[{"text":"Es ist wirklich ein sehr gutes Scharnier.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Dich bei der Reporterin melden, mit Visitenkarte","outcomes":[{"chance":2,"text":"„Der Mensch hinter der Wand“ wird ein Beitrag zur besten Sendezeit. Danach hast du Aufträge für drei Jahre. Alle für „Eisenbahnen“.","effects":{"moneyLocal":3100,"fame":3,"jobPerformance":10,"stats":{"happiness":9}}},{"text":"Dein Betrieb findet die Werbung nicht gut.","effects":{"fire":true,"fame":3,"stats":{"happiness":-3}}}]},
+    {"label":"{name} in der Haft besuchen","outcomes":[{"text":"{name} freut sich. „Die Zelle ist schlecht verarbeitet. Schauen Sie sich mal die Fugen an.“ Ihr redet über Fugen, eine Stunde lang.","effects":{"stats":{"happiness":6},"vars":{"herz":1},"underworld":2,"setFlags":["gefallen_gut"]}}]},
+    {"label":"Den alten Kassenzettel suchen und vernichten","outcomes":[{"chance":2,"text":"Er lag im Kochbuch, bei Kirschkuchen. Er brennt sehr schön.","effects":{"stats":{"happiness":3},"heat":-5}},{"text":"Er ist schon weg. Jemand hat ihn für die Steuer abgeheftet.","effects":{"stats":{"happiness":-5},"heat":8}}]},
+    {"label":"Aussagen: „Ich dachte, es ist für die Eisenbahn.“","outcomes":[{"text":"Der Richter baut selbst Modelleisenbahnen. Es wird eine sehr lange und sehr schöne Verhandlung.","effects":{"stats":{"happiness":7,"smarts":1}}}]},
+    {"conditions":{"stats":{"smarts":{"min":60}}},"label":"Die Bauweise zum Patent anmelden","outcomes":[{"text":"Das Patentamt fragt, wofür man das braucht. Du schreibst: „Privatsphäre.“ Es wird genehmigt.","effects":{"moneyLocal":2300,"stats":{"smarts":2,"happiness":6}}}]},
+    {"label":"Erklären, dass bei uns zu Hause auch eins ist","outcomes":[{"text":"Alle stehen auf und klopfen Wände ab. Am Abend finden sie dich dahinter, mit Schokolade.","effects":{"stats":{"happiness":8},"bondAll":4,"vars":{"wild":1}}}]}
+   ],
+   "weight": 0,
+   "once": true
+  },
+  {
+   "id": "quer_it_partner",
+   "title": "Nur mal kurz ins System",
+   "text": "{name} schiebt dir einen Zettel hin. Darauf steht ein Name und eine Firma. „Du kannst doch Computer. Nur mal kurz schauen, ob die mich wirklich betrügen. Merkt doch keiner.“",
+   "emoji": "💻",
+   "conditions": {"minAge":20,"job":["software","it_admin","security","data","gamedev"]},
+   "choices": [
+    {"label":"Nein sagen und stattdessen zuhören","outcomes":[{"text":"Es geht gar nicht um die Firma. Es geht um die Einsamkeit seit dem Umzug. Ihr redet bis zwei.","effects":{"bond":16,"stats":{"happiness":4},"vars":{"herz":2}}}]},
+    {"label":"Kurz schauen, wirklich nur kurz","outcomes":[{"chance":2,"text":"{name} hatte recht. Und das Passwort war „Passwort“.","effects":{"bond":14,"stats":{"happiness":4,"smarts":1},"vars":{"fies":1}}},{"text":"Es merkt jemand. Er arbeitet zwei Schreibtische neben dir.","effects":{"jobPerformance":-12,"stats":{"happiness":-7},"bond":4,"investigate":{"crime":"hacking","evidence":35}}}]},
+    {"conditions":{"wesen":["gerissen","fies","waghalsig"]},"label":"Schauen und zufällig sechs Millionen finden","outcomes":[{"chance":2,"text":"Du nimmst nichts. Du verschiebst nur ein Komma. Nach links, nach rechts, wie eine kleine Katze.","effects":{"moneyLocal":4500,"vars":{"fies":2},"underworld":6,"stats":{"happiness":4}}},{"text":"Das Komma schlägt Alarm.","effects":{"stats":{"happiness":-8},"vars":{"fies":1},"investigate":{"crime":"hacking","evidence":50}}}]},
+    {"label":"Der Firma die Lücke melden und Belohnung kassieren","outcomes":[{"text":"{€1500}, ein Kapuzenpulli und ein Jobangebot. {name} bekommt eine Entschuldigung vom Vorstand.","effects":{"moneyLocal":1500,"bond":10,"stats":{"smarts":1,"happiness":7},"jobOffer":{"sector":"current","levelUp":1,"salary":1.05}}}]},
+    {"label":"So tun, als würdest du hacken. Grüner Text, viel Tippen","outcomes":[{"chance":2,"text":"„Ich bin drin.“ Bist du nicht. {name} ist trotzdem beruhigt und bestellt Pizza.","effects":{"bond":8,"stats":{"happiness":8},"vars":{"wild":1}}},{"text":"{name} filmt es und stellt es ins Netz. Dein Team hängt es in der Küche auf.","effects":{"bond":3,"stats":{"happiness":2},"jobPerformance":-3,"fame":1}}]},
+    {"label":"{name} beibringen, wie man es selbst macht","outcomes":[{"text":"Ein halbes Jahr später erklärt {name} dir etwas über Netzwerke. Ein Jahr später arbeitet {name} für die Regierung. Man weiß nicht, welche.","effects":{"bond":10,"stats":{"happiness":5},"underworld":2}}]},
+    {"label":"Den Drucker schuldig sprechen","outcomes":[{"text":"Du erklärst sehr lange, warum immer der Drucker schuld ist. {name} geht nach Hause und verklagt den Drucker.","effects":{"stats":{"happiness":7},"bond":2,"vars":{"wild":1}}}]},
+    {"label":"Den Zettel deiner Chefin zeigen","outcomes":[{"text":"Sie kennt die Firma. Es ist ein Kunde. Es wird sehr leise im Raum, und dann sehr lange nicht mehr.","effects":{"jobPerformance":7,"bond":-14,"stats":{"happiness":-2}}}]}
+   ],
+   "weight": 6.8,
+   "once": true,
+   "subject": {"roles":["freund","geschwister"],"minAge":18}
+  },
+  {
+   "id": "quer_tisch_sieben",
+   "title": "Tisch sieben",
+   "text": "An Tisch sieben sitzen jeden Donnerstag sechs Leute, trinken Leitungswasser und falten Stadtpläne. Heute schieben sie dir einen Schlüssel unter die Untertasse. „Sie arbeiten doch bis zwei.“",
+   "emoji": "🍽️",
+   "conditions": {"minAge":16,"job":["gastro","kueche","bar","barista","baeckerei","hotel"]},
+   "choices": [
+    {"label":"Den Schlüssel zurückgeben und kassieren","outcomes":[{"text":"Sechsmal Leitungswasser macht null. Sie geben dir trotzdem ein Trinkgeld, von dem du sehr lange nicht runterkommst.","effects":{"moneyLocal":800,"stats":{"happiness":5},"underworld":2}}]},
+    {"label":"Die Hintertür um zwei offen lassen","outcomes":[{"chance":2,"text":"Du hörst Schritte, ein Niesen und „Gesundheit“. Am Morgen fehlt nebenan ein Juwelier.","effects":{"moneyLocal":3000,"underworld":8,"stats":{"happiness":-2},"vars":{"fies":1}}},{"text":"Sie räumen nicht nebenan aus, sondern euch. Du musst erklären, warum du eine Schleife um den Schlüssel gemacht hast.","effects":{"fire":true,"underworld":3,"stats":{"happiness":-8}}}]},
+    {"label":"Der Polizei die Stadtpläne geben","outcomes":[{"chance":2,"text":"Sechs Festnahmen, ein Artikel, und dein Bild daneben. Tisch sieben bleibt lange leer.","effects":{"jobPerformance":8,"stats":{"happiness":3},"fame":1,"underworld":-8,"vars":{"herz":1}}},{"text":"Es war ein Orientierungslauf-Verein. Seit elf Jahren euer treuester Tisch.","effects":{"stats":{"happiness":-6},"jobPerformance":-5}}]},
+    {"conditions":{"stats":{"smarts":{"min":55}}},"label":"Mitplanen. Der Plan hat Fehler","outcomes":[{"text":"„Da ist mittwochs Markt. Und hier wohnt meine Tante.“ Sie nicken, sie radieren. Ab nächster Woche steht dein Name auf der Tischreservierung.","effects":{"underworld":10,"stats":{"happiness":6,"smarts":1},"moneyLocal":1200}}]},
+    {"label":"Mindestverzehr einführen","outcomes":[{"text":"„Pro Person eine Hauptspeise.“ Sie bestellen sechsmal Schnitzel und verschieben den Überfall wegen Müdigkeit.","effects":{"jobPerformance":9,"stats":{"happiness":7},"moneyLocal":150}}]},
+    {"label":"Den Schlüssel probieren, an allem","outcomes":[{"text":"Er passt zu Tisch sieben. Unter der Platte ist ein Fach. Darin liegt ein Zettel: „Danke fürs Nachfüllen.“ Du musst dich setzen.","effects":{"stats":{"happiness":9},"moneyLocal":600}}]},
+    {"conditions":{"minAge":18,"hasPartner":false},"label":"Dich in jemanden an Tisch sieben verlieben","outcomes":[{"text":"Beim Falten berühren sich eure Finger, ungefähr am Hauptbahnhof. Es gibt jetzt einen Donnerstag für alle und einen für euch.","effects":{"stats":{"happiness":12},"underworld":4,"addPerson":{"role":"partner","origin":"dating","ageRange":[-4,6]}}}]},
+    {"label":"Sie bitten, vorher deinen Chef auszurauben","outcomes":[{"text":"Sie tun es, höflich, mit Quittung. Er stellt danach endlich jemanden für die Tür ein. Dich.","effects":{"salaryPercent":3,"stats":{"happiness":6},"underworld":3,"vars":{"fies":1},"setFlags":["gefallen_offen"]}}]}
+   ],
+   "weight": 9,
+   "once": true
+  },
+  {
+   "id": "quer_zeugnis_pate",
+   "title": "Eine Fünf für den kleinen Paten",
+   "text": "Emil fällt durch. Verdient. Am Nachmittag kommt sein Elternteil zum Gespräch: {voll}, zwei Begleiter, ein Geigenkasten. „Wir machen uns Sorgen um seine Zukunft. Und um Ihre.“",
+   "emoji": "📝",
+   "conditions": {"minAge":22,"job":["schule","nachhilfeschule","fahrschule","musikschule"]},
+   "choices": [
+    {"label":"Bei der Note bleiben","outcomes":[{"chance":2,"text":"Lange Stille. Dann öffnet {name} den Kasten. Es ist eine Geige. „Endlich jemand, der ihn ernst nimmt.“","effects":{"stats":{"happiness":9},"jobPerformance":8,"vars":{"herz":1},"setFlags":["gefallen_gut"]}},{"text":"Am nächsten Morgen hat dein Auto keine Reifen mehr. Aber es steht ordentlich auf vier Mathebüchern.","effects":{"stats":{"happiness":-6},"moneyLocal":-900,"jobPerformance":5}}]},
+    {"label":"Kostenlose Nachhilfe anbieten, zweimal die Woche","outcomes":[{"text":"Emil ist gar nicht dumm, er ist nur müde. Er muss nachts Schmiere stehen. Ihr ändert zusammen den Dienstplan.","effects":{"stats":{"happiness":8},"vars":{"herz":2},"underworld":3,"followUp":{"event":"quer_klassenbester","inYears":[8,14]}}}]},
+    {
+     "label": "Aus der Fünf eine Zwei machen",
+     "outcomes": [{"chance":2,"text":"Zwei sehr dünne Striche. Du bekommst dafür einen sehr dicken Umschlag.","effects":{"moneyLocal":2500,"vars":{"fies":1},"underworld":4,"stats":{"happiness":-2},"followUp":{"event":"quer_klassenbester","inYears":[8,14]}}},{"text":"Die Schulleitung vergleicht die Tinte. Schulleitungen vergleichen immer die Tinte.","effects":{"moneyLocal":2500,"stats":{"happiness":-7},"jobPerformance":-15,"investigate":{"crime":"vorteilsnahme","evidence":35}}}]
+    },
+    {"label":"{name} vor der ganzen Klasse abfragen","outcomes":[{"text":"„Sieben mal acht?“ Schweiß. „Vierundfünfzig.“ Emil dreht sich langsam um. Er lernt ab diesem Tag jeden Abend.","effects":{"stats":{"happiness":11,"smarts":1},"jobPerformance":7,"vars":{"wild":1}}}]},
+    {"label":"Den Begleitern Hausaufgaben mitgeben","outcomes":[{"chance":2,"text":"Sie geben sie pünktlich ab. Einer hat eine kleine Blume daneben gemalt.","effects":{"stats":{"happiness":9},"underworld":3,"vars":{"herz":1}}},{"text":"Einer fragt, ob „Erpressung“ mit ä geschrieben wird. Er fragt es sehr nah an deinem Gesicht.","effects":{"stats":{"happiness":-5}}}]},
+    {"label":"Dich nach Hause fahren lassen","outcomes":[{"text":"Alle Ampeln sind grün. Alle. Deine Familie winkt vom Balkon und fragt dann drei Tage lang, wer das war.","effects":{"stats":{"happiness":2},"underworld":4,"bondAll":-3,"setFlags":["gefallen_offen"]}}]},
+    {"label":"Das Jugendamt einschalten","outcomes":[{"text":"Es wird ein zäher Herbst. Aber Emil wohnt jetzt bei seiner Oma, hat ein Meerschweinchen und eine Drei.","effects":{"stats":{"happiness":4},"vars":{"herz":2},"jobPerformance":4,"underworld":-6,"heat":-3}}]},
+    {"label":"Fragen, was so ein Geigenkasten kostet","outcomes":[{"text":"Ihr landet bei Musik, bei früher, bei geplatzten Träumen. {name} wollte zum Orchester. Ihr spielt jetzt dienstags im Quartett.","effects":{"stats":{"happiness":10},"bond":30,"subjectRole":"freund","underworld":3}}]}
+   ],
+   "weight": 9,
+   "once": true,
+   "subject": {"new":"bekannt","minAge":30,"ageRange":[0,20]}
+  },
+  {
+   "id": "quer_klassenbester",
+   "title": "Emil, erwachsen",
+   "text": "Ein junger Mann im Anzug hält neben dir. „Ich bin es, Emil. Aus der letzten Reihe.“ Er führt jetzt das Unternehmen seiner Familie. „Ich möchte mich bedanken.“",
+   "emoji": "🎓",
+   "conditions": {"minAge":30,"flagsNone":["inHaft"]},
+   "choices": [
+    {"label":"Fragen, wie viel sieben mal acht ist","outcomes":[{"chance":2,"text":"„Sechsundfünfzig“, sagt er sofort. Ihr habt beide Tränen in den Augen.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}},{"text":"Er denkt sehr lange nach. Dann ruft er jemanden an.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Einen Gefallen annehmen, später","outcomes":[{"text":"Er schreibt dir eine Nummer auf. Ohne Rechtschreibfehler. Du bist stolzer auf ihn, als du solltest.","effects":{"stats":{"happiness":5},"underworld":4,"setFlags":["gefallen_gut"]}}]},
+    {"label":"Ihm sagen, dass er mehr kann als das","outcomes":[{"chance":2,"text":"Er sagt nichts. Ein Jahr später liegt in deinem Briefkasten die Einladung zu seiner Abschlussfeier. Er wird Lehrer.","effects":{"stats":{"happiness":15},"vars":{"herz":3}}},{"text":"„Das hat mein Vater auch gesagt. Dann habe ich ihn abgelöst.“","effects":{"stats":{"happiness":-3},"underworld":2}}]},
+    {"label":"Dir einen Job anbieten lassen","outcomes":[{"text":"„Fortbildung für die Mannschaft. Rechnen, Rechtschreibung, Schweigen.“ Es ist die motivierteste Klasse deines Lebens.","effects":{"moneyLocal":3900,"underworld":10,"stats":{"happiness":6}}}]},
+    {"label":"Um Geld für die Schule bitten","outcomes":[{"text":"Die neue Turnhalle ist riesig. Sie hat keine Fenster und eine sehr dicke Tür. Die Kinder lieben sie.","effects":{"stats":{"happiness":9},"vars":{"herz":1,"fies":1},"jobPerformance":6}}]},
+    {"label":"Ihn anzeigen. Er war auch in Betragen eine Fünf","outcomes":[{"text":"Er nimmt es sportlich und schreibt dir aus der Haft. Seine Kommasetzung ist tadellos.","effects":{"stats":{"happiness":1,"smarts":1},"underworld":-8}}]},
+    {"label":"So tun, als würdest du dich nicht erinnern","outcomes":[{"text":"Sein Gesicht fällt zusammen wie damals bei der Bruchrechnung. Du läufst dem Wagen hinterher, bis zur Ampel.","effects":{"stats":{"happiness":3,"fitness":1},"vars":{"herz":1}}}]},
+    {"label":"Dir den Anzug erklären lassen","outcomes":[{"text":"Handgenäht, innen kugelsicher, außen Schurwolle. Er schenkt dir auch einen. Du trägst ihn beim Elternabend.","effects":{"stats":{"looks":4,"happiness":7},"vars":{"wild":1}}}]}
+   ],
+   "weight": 0,
+   "once": true,
+   "subject": {"new":"bekannt","gender":"m","minAge":20,"ageRange":[-40,-16]}
+  },
+  {
+   "id": "quer_akte_bekannt",
+   "title": "Ein Name auf dem Aktendeckel",
+   "text": "Auf deinem Schreibtisch liegt eine neue Akte. Du liest den Namen dreimal. Es ist {voll}. Am Samstag wolltet ihr zusammen grillen.",
+   "emoji": "🗂️",
+   "conditions": {"minAge":22,"job":["polizei","justiz","zoll","vollzug","anwalt","kanzlei","detektei"]},
+   "choices": [
+    {"label":"Die Akte abgeben: befangen","outcomes":[{"text":"Alles korrekt. Am Samstag grillst du allein und drehst sehr lange dieselbe Wurst.","effects":{"jobPerformance":6,"stats":{"happiness":-4},"bond":-6,"vars":{"herz":1}}}]},
+    {"label":"{name} warnen, ganz ohne Worte","outcomes":[{"chance":2,"text":"Du legst beim Grillen nur ein Paar Handschellen neben den Senf. {name} versteht und stellt sich am Montag selbst.","effects":{"bond":15,"stats":{"happiness":3}}},{"text":"{name} versteht es nicht und fragt laut, für wen die sind.","effects":{"bond":5,"stats":{"happiness":-6},"jobPerformance":-10}}]},
+    {"conditions":{"wesen":["gerissen","fies","chaotisch","waghalsig"]},"label":"Seite vier geht verloren","outcomes":[{"chance":2,"text":"Ohne Seite vier ergibt die Akte plötzlich einen sehr schönen Freispruch. {name} erfährt es nie.","effects":{"bond":4,"stats":{"happiness":2},"vars":{"fies":1},"underworld":4}},{"text":"Jemand findet Seite vier. In deinem Kopierer.","effects":{"fire":true,"stats":{"happiness":-9},"investigate":{"crime":"vorteilsnahme","evidence":45}}}]},
+    {"label":"Selbst ermitteln, streng nach Vorschrift","outcomes":[{"chance":2,"text":"Es war eine Verwechslung. Der echte {voll} ist zwei Meter groß und züchtet Schlangen. Alle atmen auf.","effects":{"jobPerformance":12,"stats":{"happiness":8},"bond":5}},{"text":"Es war keine Verwechslung. Du liest {name} die Rechte vor. {name} spricht sie leise mit.","effects":{"jobPerformance":12,"stats":{"happiness":-12},"bond":-30}}]},
+    {"label":"Beim Grillen einfach fragen","outcomes":[{"text":"{name} legt die Zange weg. Es kommt alles raus, dann das Bier, dann wieder alles. Ihr findet zusammen eine Anwältin.","effects":{"bond":14,"stats":{"happiness":2},"vars":{"herz":2},"moneyLocal":-600}}]},
+    {"label":"Den Aktendeckel austauschen: „Gartenbauamt“","outcomes":[{"text":"Die Akte wandert ins Gartenbauamt. Dort pflanzt man nach zwei Jahren einen Baum für {name}.","effects":{"stats":{"happiness":9},"vars":{"wild":1},"bond":4,"jobPerformance":-2}}]},
+    {"label":"Für die Sache kündigen und {name} verteidigen","outcomes":[{"text":"Du hast das noch nie gemacht. Man merkt es. {name} bekommt Bewährung und weint im Flur an deiner Schulter.","effects":{"fire":true,"bond":35,"stats":{"happiness":7},"vars":{"herz":3}}}]},
+    {"label":"Das Grillen absagen, ohne Grund","outcomes":[{"text":"„Alles gut bei dir?“, schreibt {name}. Es ist die schlimmste Nachricht, die du je bekommen hast.","effects":{"stats":{"happiness":-9},"bond":-8}}]}
+   ],
+   "weight": 9,
+   "once": true,
+   "subject": {"roles":["freund","geschwister","kind"],"minAge":18}
+  },
+  {
+   "id": "quer_sarg",
+   "title": "Zu schwer",
+   "text": "Sechs Träger, ein Sarg, und trotzdem bewegt sich nichts. Herr Wolters wog zu Lebzeiten 58 Kilo. Du hebst den Deckel ein kleines Stück. Herr Wolters ist nicht allein.",
+   "emoji": "⚰️",
+   "conditions": {"minAge":18,"job":["bestattung"]},
+   "choices": [
+    {"label":"Den Deckel zumachen und zwei Träger dazuholen","outcomes":[{"text":"Es wird eine schöne Beerdigung. Die Witwe sagt, sie habe gar nicht gewusst, dass er so viel Gewicht hatte.","effects":{"stats":{"happiness":-2},"underworld":3,"jobPerformance":3,"setFlags":["gefallen_gut"]}}]},
+    {"label":"Die Trauerfeier unterbrechen","outcomes":[{"chance":2,"text":"Der zweite Mann im Sarg niest. Er wollte nur unbemerkt über die Grenze.","effects":{"stats":{"happiness":9},"fame":1,"vars":{"wild":1}}},{"text":"Die Polizei sperrt den Friedhof ab. Die Witwe fragt, ob der Kuchen trotzdem stattfindet.","effects":{"stats":{"happiness":-4},"jobPerformance":-3,"underworld":-4}}]},
+    {"label":"Deine Chefin fragen, ob es dafür ein Formular gibt","outcomes":[{"text":"Es gibt eins. Es ist abgegriffen. Du stellst ab jetzt andere Fragen. Oder keine.","effects":{"stats":{"happiness":-3,"smarts":2},"jobPerformance":4}}]},
+    {"label":"Den doppelten Preis berechnen","outcomes":[{"chance":2,"text":"Es zahlt jemand, bar, ohne nach dem Namen zu fragen. Nach beiden Namen.","effects":{"moneyLocal":2100,"vars":{"fies":1},"underworld":5}},{"text":"Die Witwe zahlt nicht. Sie sagt, den Zweiten kenne sie. Leider.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Beiden eine würdige Rede halten","outcomes":[{"text":"„Er kam unerwartet, blieb bescheiden und beanspruchte wenig Platz.“ Kein Auge bleibt trocken. Niemand fragt nach.","effects":{"stats":{"happiness":8},"vars":{"herz":2},"jobPerformance":6}}]},
+    {"label":"Zu Hause beim Abendessen davon erzählen","outcomes":[{"text":"Alle legen das Besteck hin. Dann will jeder wissen, wie sie lagen.","effects":{"stats":{"happiness":6},"bondAll":4}}]},
+    {"label":"Heimlich umbetten, nachts, mit Stirnlampe","outcomes":[{"chance":2,"text":"Er bekommt ein eigenes Grab, einen Stein und den Namen „Freund“. Du bringst ihm Tulpen.","effects":{"stats":{"happiness":6,"fitness":1},"vars":{"herz":2}}},{"text":"Du bist nicht die einzige Person mit Stirnlampe auf diesem Friedhof. Ihr nickt euch zu und grabt weiter.","effects":{"stats":{"happiness":3},"vars":{"wild":1},"underworld":4}}]},
+    {"label":"Einen Kranz dazulegen: „Von allen beiden“","outcomes":[{"text":"Er fällt niemandem auf. Außer dem Pfarrer, der dich seitdem anders segnet.","effects":{"stats":{"happiness":5},"moneyLocal":-60,"vars":{"wild":1}}}]}
+   ],
+   "weight": 10.8,
+   "once": true
+  },
+  {
+   "id": "quer_paket_donnerstag",
+   "title": "Jeden Donnerstag dasselbe Paket",
+   "text": "Seit Monaten fährst du jeden Donnerstag dasselbe Paket zur selben Adresse. Heute ist die Adresse ein leeres Grundstück. Und das Paket summt.",
+   "emoji": "📦",
+   "conditions": {"minAge":17,"job":["fahrer","zustellung","kurier","umzug","fernverkehr","lieferdienst","bahn"]},
+   "choices": [
+    {"label":"Aufmachen","outcomes":[{"chance":2,"text":"Darin liegt ein Handy. Es klingelt. „Gut gemacht. Sie sind befördert.“ Von wem, sagt niemand.","effects":{"moneyLocal":2200,"underworld":7,"stats":{"happiness":3},"vars":{"wild":1}}},{"text":"Es sind Bienen. Dreißigtausend, und alle haben Donnerstag.","effects":{"stats":{"happiness":-5,"health":-6}}}]},
+    {"label":"Mit nach Hause nehmen, es ist ja schon spät","outcomes":[{"chance":2,"text":"Deine Familie nennt es Günther. Am Montag holt jemand Günther ab und bedankt sich für die gute Pflege.","effects":{"stats":{"happiness":8},"moneyLocal":700,"bondAll":4,"setFlags":["gefallen_gut"]}},{"text":"Um drei Uhr nachts hört es auf zu summen. Das ist viel schlimmer.","effects":{"stats":{"happiness":-6},"bondAll":-3}}]},
+    {"label":"Zurück ins Lager und ein Formular ausfüllen","outcomes":[{"text":"„Grund der Rückgabe: summt.“ Das Formular wird im Betrieb zur Legende.","effects":{"jobPerformance":7,"stats":{"happiness":5}}}]},
+    {"label":"Die Polizei rufen und weit weggehen","outcomes":[{"text":"Ein Roboter öffnet das Paket. Es ist eine elektrische Zahnbürste und ein Brief an dich: „Sie sind der Erste, der fragt.“","effects":{"stats":{"happiness":6,"smarts":1},"jobPerformance":3}}]},
+    {"label":"Auf dem leeren Grundstück warten","outcomes":[{"chance":2,"text":"Nach zwei Stunden kommen vier weitere Leute mit Paketen. Ihr stellt sie nebeneinander. Sie summen eine Melodie.","effects":{"stats":{"happiness":12},"vars":{"wild":1},"addPerson":{"role":"freund","origin":"nachbarschaft"}}},{"text":"Es kommt niemand. Es kommt Regen.","effects":{"stats":{"happiness":-3,"health":-1},"jobPerformance":-4}}]},
+    {"label":"Das Paket an deinen Chef adressieren","outcomes":[{"text":"Er hat es seit drei Wochen auf dem Tisch und spricht mit ihm. Die Stimmung im Betrieb ist besser denn je.","effects":{"stats":{"happiness":9},"jobPerformance":5,"vars":{"wild":1}}}]},
+    {"label":"Dich dümmer stellen und einfach weiterfahren","outcomes":[{"text":"Donnerstag ist Donnerstag. Am Jahresende liegt ein Umschlag auf dem Beifahrersitz. Du hattest abgeschlossen.","effects":{"moneyLocal":2800,"stats":{"happiness":-1},"underworld":5}}]},
+    {"label":"Mitsummen","outcomes":[{"text":"Nach vier Takten summt es zurück. Du hast seit Jahren nicht mehr so gut mit jemandem geredet.","effects":{"stats":{"happiness":10}}}]}
+   ],
+   "weight": 9,
+   "once": true
+  },
+  {
+   "id": "quer_blumenladen",
+   "title": "Drei Tulpen, vier Millionen",
+   "text": "Die Mutter von {name} bittet dich, „mal kurz“ über die Bücher ihres Blumenladens zu schauen. Umsatz: {€4000000}. Im Laden stehen drei Tulpen. Eine davon ist aus Plastik.",
+   "emoji": "🌷",
+   "conditions": {"minAge":22,"job":["steuer","controlling","bank","ibanking","notariat","versicherung","immobilien","beratung"],"hasPartner":true},
+   "choices": [
+    {"label":"Die Bücher zuklappen und den Kuchen loben","outcomes":[{"text":"„Alles in bester Ordnung.“ Sie tätschelt deine Wange. Du gehörst jetzt wirklich zur Familie, und das meint hier etwas Bestimmtes.","effects":{"bond":8,"stats":{"happiness":-2},"underworld":5,"setFlags":["gefallen_gut"]}}]},
+    {"label":"{name} die Zahlen zeigen","outcomes":[{"chance":2,"text":"{name} hat es immer geahnt. „Wir hatten eine Jacht. Und nie Blumen auf dem Tisch.“ Ihr haltet euch sehr fest.","effects":{"bond":16,"stats":{"happiness":2},"vars":{"herz":1}}},{"text":"„Du ermittelst gegen MEINE MUTTER?“ Du schläfst eine Woche bei den Plastiktulpen.","effects":{"bond":-22,"stats":{"happiness":-7}}}]},
+    {
+     "conditions": {"stats":{"smarts":{"min":55}}},
+     "label": "Die Buchhaltung verbessern. Beruflicher Stolz",
+     "outcomes": [{"chance":2,"text":"Danach hat der Laden acht Filialen, die es nicht gibt, und eine wunderschöne Bilanz.","effects":{"moneyLocal":5400,"underworld":9,"bond":8,"vars":{"fies":1},"stats":{"smarts":1}}},{"text":"Zu schön. Das Finanzamt will sie als Lehrbeispiel verwenden und kommt vorbei.","effects":{"moneyLocal":2400,"stats":{"happiness":-7},"investigate":{"crime":"geldwaesche","evidence":45}}}]
+    },
+    {"label":"Eine anonyme Anzeige schreiben","outcomes":[{"text":"Der Laden schließt. Weihnachten wird sehr still. Alle fragen sich, wer es war, und du reichst sehr oft die Soße.","effects":{"stats":{"happiness":-6},"bond":-6,"underworld":-8,"vars":{"herz":1}}}]},
+    {"label":"Fragen, was eine Tulpe kostet","outcomes":[{"text":"„Für dich? Umsonst.“ Für alle anderen {€1300000}. Du nimmst die aus Plastik.","effects":{"stats":{"happiness":9},"bond":5}}]},
+    {"label":"Im Laden echte Blumen verkaufen","outcomes":[{"chance":2,"text":"Es läuft fantastisch. Die Kundschaft stört die Geschäfte so sehr, dass deine Schwiegermutter ehrlich wird, aus Zeitmangel.","effects":{"moneyLocal":2100,"bond":12,"stats":{"happiness":11},"vars":{"herz":2}}},{"text":"Alle Kunden wollen die Plastiktulpe.","effects":{"stats":{"happiness":4},"moneyLocal":-400,"bond":3}}]},
+    {"conditions":{"wesen":["fies","gerissen"]},"label":"Eine Schweigeprämie aushandeln","outcomes":[{"text":"Sie lächelt sehr lange. „Du bist gut. Zu schade, dass {name} dich geheiratet hätte.“ Hätte?","effects":{"moneyLocal":3600,"bond":-12,"vars":{"fies":2},"stats":{"happiness":-3}}}]},
+    {"conditions":{"wesen":["waghalsig","chaotisch","charmant","gluecklich"]},"label":"Deiner Firma den Laden als Kunden bringen","outcomes":[{"text":"Größter Neukunde des Jahres. Niemand fährt je hin. Niemand fragt je nach einem Strauß.","effects":{"jobPerformance":12,"salaryPercent":3,"underworld":4,"stats":{"happiness":2}}}]}
+   ],
+   "weight": 9,
+   "once": true,
+   "subject": {"role":"partner"}
+  },
+  {
+   "id": "quer_kind_buero",
+   "title": "Das Kind im Meeting",
+   "text": "Die Kita hat Läuse. Also sitzt {name} heute unter dem Konferenztisch, während du die wichtigste Präsentation des Jahres hältst. Auf Folie vier ist plötzlich ein Pferd.",
+   "emoji": "🖍️",
+   "conditions": {"minAge":20,"hasJob":true},
+   "choices": [
+    {"label":"Das Pferd in die Präsentation einbauen","outcomes":[{"chance":2,"text":"„Unser Wachstum. Es hat vier Beine.“ Der Vorstand klatscht. Das Pferd wird Logo.","effects":{"jobPerformance":12,"stats":{"happiness":10},"bond":6}},{"text":"„Wofür stehen die Hufe?“ Du redest elf Minuten über Hufe.","effects":{"jobPerformance":-4,"stats":{"happiness":3},"bond":4}}]},
+    {"label":"{name} weiterreden lassen","outcomes":[{"chance":2,"text":"„Das da ist zu teuer und der Mann schläft.“ Beides stimmt. Das Projekt wird gestoppt, der Mann geweckt.","effects":{"jobPerformance":9,"stats":{"happiness":12},"bond":9}},{"text":"{name} erzählt, was du zu Hause über die Chefin sagst. Mit Stimme.","effects":{"jobPerformance":-15,"stats":{"happiness":-4},"bond":3}}]},
+    {"label":"Dich entschuldigen und mit {name} Eis essen gehen","outcomes":[{"text":"Die Präsentation macht jemand anders. {name} erinnert sich noch mit vierzig an dieses Eis.","effects":{"jobPerformance":-8,"stats":{"happiness":9},"bond":16,"vars":{"herz":2}}}]},
+    {"label":"{name} beim Empfang parken","outcomes":[{"text":"Um drei Uhr kennt {name} alle Durchwahlen. Um vier Uhr hat {name} drei Leute durchgestellt und einen entlassen.","effects":{"jobPerformance":3,"stats":{"happiness":7},"bond":2}}]},
+    {"label":"Den Kunden bestechen, mit Gummibärchen","outcomes":[{"chance":2,"text":"{name} führt die Verhandlung. Zwei rote gegen fünf Prozent. Der Vertrag wird unterschrieben, mit Wachsmaler.","effects":{"jobPerformance":13,"stats":{"happiness":11},"bond":6,"moneyLocal":600}},{"text":"Der Kunde hat Diabetes und einen schlechten Tag.","effects":{"jobPerformance":-7,"stats":{"happiness":-3}}}]},
+    {"label":"Alles auf die Läuse schieben","outcomes":[{"text":"Der Raum ist in neun Sekunden leer. Du hast nie wieder so ruhig gearbeitet.","effects":{"stats":{"happiness":7},"jobPerformance":1,"vars":{"wild":1}}}]},
+    {"label":"Eine Betriebskita fordern, sofort, laut","outcomes":[{"chance":2,"text":"Vierzehn Kollegen stehen auf. Ein halbes Jahr später gibt es sie. Sie heißt „Pferd“.","effects":{"jobPerformance":4,"stats":{"happiness":10},"vars":{"herz":2},"bond":6}},{"text":"Es stehen keine Kollegen auf. Aber unter dem Tisch klatscht jemand.","effects":{"jobPerformance":-6,"stats":{"happiness":3},"bond":9}}]},
+    {"label":"{name} ernst anschauen und „später“ sagen","outcomes":[{"text":"{name} ist still, bis zum Schluss. Abends fragt {name}: „Ist jetzt später?“","effects":{"jobPerformance":7,"stats":{"happiness":-6},"bond":-9}}]}
+   ],
+   "weight": 6,
+   "once": true,
+   "subject": {"role":"kind","minAge":2,"maxAge":8}
+  },
+  {
+   "id": "quer_chef_essen",
+   "title": "Der Chef kommt zum Essen",
+   "text": "{voll} aus der Chefetage kommt zum Abendessen. Es läuft gut, bis {name} im Bad deine Liste findet: „Gründe zu kündigen“. Es sind neunzehn. Punkt sieben ist {name}.",
+   "emoji": "🍽️",
+   "conditions": {"minAge":22,"hasJob":true,"hasPartner":true},
+   "choices": [
+    {"label":"Behaupten, die Liste sei von {partner}","outcomes":[{"chance":2,"text":"{partner} spielt mit und erfindet Punkt zwanzig: das Essen von {name} letztes Jahr. Danach schuldest du {partner} einen Urlaub.","effects":{"stats":{"happiness":6},"moneyLocal":-900,"bondAll":{"role":"partner","delta":7}}},{"text":"„Ich habe gar keinen Job“, sagt {partner} freundlich.","effects":{"jobPerformance":-9,"stats":{"happiness":-5},"bondAll":{"role":"partner","delta":-6}}}]},
+    {"label":"Die Liste gemeinsam durchgehen","outcomes":[{"chance":2,"text":"Bei Punkt vier lacht {name}, bei sieben wird {name} still, bei zwölf macht {name} sich Notizen. Am Montag sind sechs Punkte erledigt.","effects":{"jobPerformance":11,"stats":{"happiness":10},"salaryPercent":3}},{"text":"„Punkt acht ist auch schön“, sagt {name} und trinkt den Wein aus. Am Montag ist dein Zugang gesperrt.","effects":{"fire":true,"stats":{"happiness":-6}}}]},
+    {"label":"Nachtisch servieren und beten","outcomes":[{"text":"Es ist ein sehr guter Nachtisch. {name} faltet die Liste, steckt sie ein und sagt: „Ich nehme das Rezept mit.“ Es liegt nie wieder ein Wort darüber in der Luft, nur Zimt.","effects":{"stats":{"happiness":3},"jobPerformance":2}}]},
+    {"label":"Fragen, ob {name} auch so eine Liste hat","outcomes":[{"text":"{name} holt sie aus der Innentasche. Sie ist laminiert. Ihr stoßt auf Punkt eins an. Es ist derselbe.","effects":{"stats":{"happiness":12},"jobPerformance":7,"bond":30,"subjectRole":"freund"}}]},
+    {"label":"Das Licht ausschalten","outcomes":[{"text":"Stromausfall, sagst du. Dann hört man lange nur Kauen. Es wird der ehrlichste Abend eurer Firma.","effects":{"stats":{"happiness":8},"vars":{"wild":1},"jobPerformance":2}}]},
+    {"label":"Sofort kündigen, Punkt neunzehn war das Zünglein","outcomes":[{"text":"{partner} steht auf und klatscht. {name} klatscht auch, langsamer. Du isst die Reste direkt aus dem Topf.","effects":{"fire":true,"stats":{"happiness":13},"bondAll":{"role":"partner","delta":8}}}]},
+    {"conditions":{"wesen":["hitzig","chaotisch","wild"]},"label":"{name} mit der Liste im Bad einschließen","outcomes":[{"text":"Nach zwei Stunden kommt {name} raus, geduscht und geläutert. Es gibt jetzt freitags frei.","effects":{"stats":{"happiness":10,"health":2},"vars":{"wild":1},"jobPerformance":-2}}]},
+    {"label":"Weinen","outcomes":[{"text":"{name} weint mit. {partner} auch. Ihr bestellt Pizza und kündigt alle drei fast.","effects":{"stats":{"happiness":6},"bond":18,"vars":{"herz":1},"bondAll":{"role":"partner","delta":4}}}]}
+   ],
+   "weight": 5.1,
+   "once": true,
+   "subject": {"new":"bekannt","origin":"job","minAge":32,"ageRange":[4,22]}
+  },
+  {
+   "id": "quer_hochzeitstag",
+   "title": "Hochzeitstag, 18 Uhr, Abgabe",
+   "text": "{name} sitzt im Restaurant, Tisch am Fenster, seit zwanzig Minuten. Du sitzt im Büro. Die Abgabe ist um Mitternacht, und das Team schaut dich an.",
+   "emoji": "💍",
+   "conditions": {"minAge":20,"married":true,"hasJob":true},
+   "choices": [
+    {"label":"Aufstehen und rennen","outcomes":[{"chance":2,"text":"Du kommst verschwitzt an. {name} hat für dich bestellt. Die Welt geht nicht unter, nur ein Projekt.","effects":{"bond":16,"stats":{"happiness":9,"fitness":1},"jobPerformance":-8}},{"text":"Du rennst ins falsche Restaurant und setzt dich an den falschen Tisch. Dort feiert man auch Hochzeitstag.","effects":{"bond":4,"stats":{"happiness":6},"jobPerformance":-8,"vars":{"wild":1}}}]},
+    {"label":"Bleiben und eine Nachricht schreiben","outcomes":[{"chance":2,"text":"„Schon okay“, schreibt {name}. Es sind die zwei teuersten Wörter deiner Ehe.","effects":{"jobPerformance":11,"bond":-14,"stats":{"happiness":-5},"moneyLocal":800}},{"text":"{name} isst allein, dann mit dem Kellner, dann sehr gut.","effects":{"jobPerformance":11,"bond":-20,"stats":{"happiness":-6}}}]},
+    {"label":"{name} ins Büro bestellen, mit Kerze","outcomes":[{"chance":2,"text":"Ihr esst Nudeln aus Pappschachteln zwischen den Druckern. Das Team singt. Die Abgabe klappt.","effects":{"bond":13,"stats":{"happiness":12},"jobPerformance":7}},{"text":"Die Kerze löst die Sprinkler aus. Ihr tanzt im Regen, die Server nicht.","effects":{"bond":12,"stats":{"happiness":9},"jobPerformance":-14,"vars":{"wild":1}}}]},
+    {"label":"Das ganze Team ins Restaurant mitnehmen","outcomes":[{"text":"Neun Leute, ein Laptop, eine Hochzeitstorte. {name} löst zwischen Vorspeise und Fisch das Problem, an dem ihr seit Wochen sitzt.","effects":{"moneyLocal":-400,"bond":9,"stats":{"happiness":9},"jobPerformance":12}}]},
+    {"conditions":{"wesen":["gerissen","waghalsig"]},"label":"Die Abgabe einfach auf morgen datieren","outcomes":[{"chance":2,"text":"Niemand merkt es. Der Kunde hatte selbst Hochzeitstag.","effects":{"bond":14,"stats":{"happiness":10},"jobPerformance":3}},{"text":"Der Kunde merkt es. Sein Anwalt ist auch noch im Büro.","effects":{"bond":14,"stats":{"happiness":-2},"jobPerformance":-15}}]},
+    {"label":"Einen Doppelgänger ins Restaurant schicken","outcomes":[{"text":"Es ist der Praktikant mit deiner Jacke. {name} hat einen reizenden Abend und fragt, ob ihr das jährlich machen könnt.","effects":{"bond":-3,"stats":{"happiness":6},"jobPerformance":5,"vars":{"wild":1}}}]},
+    {"label":"Den Hochzeitstag vergessen haben und es zugeben","outcomes":[{"text":"Lange Leitung, lange Pause. „Ich auch“, sagt {name}. „Ich sitze hier mit meiner Schwester.“","effects":{"bond":9,"stats":{"happiness":9}}}]},
+    {"label":"Kündigen, per Rundmail, um 18:21 Uhr","outcomes":[{"text":"Betreff: „Tisch am Fenster“. Drei Kollegen kündigen am nächsten Tag auch.","effects":{"fire":true,"bond":22,"stats":{"happiness":12},"vars":{"herz":1}}}]}
+   ],
+   "weight": 5.1,
+   "cooldown": 8,
+   "subject": {"role":"partner"}
+  },
+  {
+   "id": "quer_eltern_praktikum",
+   "title": "Dein neuer Praktikant kennt dich",
+   "text": "{firma} hat ein Programm für erfahrene Einsteiger. Am Montag steht {name} neben deinem Schreibtisch, mit Brotdose und Namensschild. „Ich bin hier das Praktikum. Setz dich gerade hin.“",
+   "emoji": "👔",
+   "conditions": {"minAge":26,"hasJob":true},
+   "choices": [
+    {"label":"Streng beruflich bleiben","outcomes":[{"chance":2,"text":"Ihr siezt euch in Meetings. In der Pause schmiert {name} dir ein Brot. Das ganze Team will auch eins.","effects":{"jobPerformance":7,"stats":{"happiness":7},"bond":8}},{"text":"{name} siezt dich auch zu Hause weiter.","effects":{"jobPerformance":4,"stats":{"happiness":-3},"bond":-9}}]},
+    {"label":"{name} dem ganzen Team vorstellen, mit Kinderfotos","outcomes":[{"text":"Neunundzwanzig Fotos. Auf einem trägst du einen Topf. Ab jetzt grüßt dich die Geschäftsführung mit „Töpfchen“.","effects":{"stats":{"happiness":5},"jobPerformance":3,"bond":10}}]},
+    {"label":"{name} an den Kopierer setzen, weit weg","outcomes":[{"chance":2,"text":"Bis Freitag kennt {name} jedes Geheimnis der Firma. Kopierer sehen alles.","effects":{"stats":{"happiness":3},"bond":-4,"setFlags":["gefallen_gut"]}},{"text":"{name} kopiert das eigene Gesicht und hängt es überall auf. Mit deinem Nachnamen.","effects":{"stats":{"happiness":2},"jobPerformance":-4,"bond":2}}]},
+    {"label":"Zusammen Mittag essen, jeden Tag","outcomes":[{"text":"Du erfährst in sechs Wochen mehr über deine Familie als in dreißig Jahren. Zum Beispiel, dass {name} früher Motorrad gefahren ist. Beruflich.","effects":{"bond":20,"stats":{"happiness":10},"vars":{"herz":1}}}]},
+    {"label":"Hoffen, dass {name} schnell befördert wird","outcomes":[{"chance":2,"text":"Nach drei Monaten ist {name} deine Führungskraft. Dein erstes Personalgespräch beginnt mit: „Hast du auch genug getrunken?“","effects":{"jobPerformance":9,"stats":{"happiness":2,"health":2},"bond":4}},{"text":"{name} geht freiwillig. „Das ist ja furchtbar hier. Machst du das wirklich jeden Tag?“ Du denkst lange darüber nach.","effects":{"stats":{"happiness":-4},"bond":10}}]},
+    {"label":"Der Personalabteilung sagen, dass das nicht geht","outcomes":[{"text":"Die Personalabteilung hat gerade ein Brot von {name} gegessen. Der Antrag wird abgelehnt.","effects":{"jobPerformance":-3,"bond":-7,"stats":{"happiness":-2}}}]},
+    {"label":"{name} deine Arbeit machen lassen","outcomes":[{"text":"{name} schafft an einem Vormittag deine ganze Woche. Ihr einigt euch: {name} arbeitet, du machst Mittagsschlaf.","effects":{"jobPerformance":10,"stats":{"happiness":9,"health":2},"bond":4,"vars":{"fies":1}}}]},
+    {"conditions":{"wesen":["waghalsig","romantisch","dramatisch"]},"label":"Mit {name} eine eigene Firma planen","outcomes":[{"text":"Auf einer Serviette, mit Senfflecken: „Brote. Gerade Haltung. Motorräder.“ Es ist der beste Geschäftsplan, den du je gesehen hast.","effects":{"stats":{"happiness":12,"smarts":1},"bond":14,"vars":{"wild":1}}}]}
+   ],
+   "weight": 4.2,
+   "once": true,
+   "subject": {"roles":["mutter","vater"],"minAge":56,"maxAge":78}
+  },
+  {
+   "id": "quer_autogramm",
+   "title": "Handel auf dem Schulhof",
+   "text": "Die Schule ruft an. {name} verkauft in der großen Pause deine Autogramme, deine Haarbürste und „Fragen an die berühmte Person, drei Stück fünf Euro“. Der Umsatz ist beachtlich.",
+   "emoji": "🖊️",
+   "conditions": {"minAge":28,"fame":{"min":25}},
+   "choices": [
+    {"label":"Prozente verlangen","outcomes":[{"chance":2,"text":"{name} bietet zwölf Prozent und lässt dich einen Vertrag unterschreiben. Er ist wasserdicht. Du bist sehr stolz.","effects":{"moneyLocal":90,"stats":{"happiness":8},"bond":7,"kidFx":{"stats":{"smarts":4}}}},{"text":"„Du bist die Ware“, sagt {name}. „Die Ware bekommt nichts.“","effects":{"stats":{"happiness":5},"bond":2}}]},
+    {"label":"Hinfahren und alle Fragen beantworten, gratis","outcomes":[{"chance":2,"text":"Zweihundert Kinder. Die erste Frage: „Bist du abends auch müde?“ Du vergisst den Termin mit dem Fernsehen.","effects":{"stats":{"happiness":12},"bond":10,"image":4,"vars":{"herz":1}}},{"text":"{name} steht daneben und sieht das Geschäft sterben.","effects":{"stats":{"happiness":5},"bond":-7,"image":4}}]},
+    {"label":"{name} fragen, warum","outcomes":[{"text":"„Weil alle ein Stück von dir kriegen. Und ich nur sonntags.“ Du sagst drei Auftritte ab.","effects":{"bond":20,"stats":{"happiness":3},"moneyLocal":-1500,"vars":{"herz":2}}}]},
+    {"label":"Ihr teilt euch auf: du Kunst, {name} Vertrieb","outcomes":[{"text":"Mit sechzehn hat {name} ein Lager, zwei Angestellte und eine Steuernummer. Auf den Kartons ist dein Gesicht, es lächelt nicht.","effects":{"moneyLocal":2600,"bond":6,"stats":{"happiness":4},"kidFx":{"nudge":{"firma":2},"stats":{"smarts":2}}}}]},
+    {"label":"Die Haarbürste zurückkaufen","outcomes":[{"text":"Sie kostet inzwischen {€340}. Der Käufer ist der Direktor. Er gibt sie nur ungern her.","effects":{"moneyLocal":-340,"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"label":"Hausarrest und ein Vortrag über Privatsphäre","outcomes":[{"text":"{name} hört zu, nickt und verkauft am nächsten Tag die Mitschrift.","effects":{"stats":{"happiness":3},"bond":-6,"fame":1}}]},
+    {"label":"Deinen Agenten zu {name} schicken","outcomes":[{"chance":2,"text":"Nach einer Stunde kommt dein Agent zurück. Er arbeitet jetzt für {name}.","effects":{"stats":{"happiness":9},"bond":5}},{"text":"Sie einigen sich auf eine Doku über euch beide. Du bist die Nebenrolle.","effects":{"moneyLocal":1800,"fame":3,"stats":{"happiness":4},"bond":5}}]},
+    {"label":"Falsche Autogramme beisteuern, um die Preise zu drücken","outcomes":[{"text":"Der Schulhof stürzt in eine Wirtschaftskrise. {name} hat rechtzeitig auf Sammelkarten umgestellt.","effects":{"stats":{"happiness":8,"smarts":1},"bond":3,"vars":{"wild":1}}}]}
+   ],
+   "weight": 10.8,
+   "once": true,
+   "subject": {"role":"kind","minAge":8,"maxAge":16}
+  },
+  {
+   "id": "quer_foto_pate",
+   "title": "Das Foto vom Buffet",
+   "text": "Auf Seite eins: du beim Galabuffet, lachend, Arm in Arm mit einem Mann, der offiziell Fliesen verkauft. Die Überschrift: „Was verbindet diese beiden?“ Deine Agentur ruft an. Er auch.",
+   "emoji": "📸",
+   "conditions": {"minAge":20,"fame":{"min":20},"taten":{"min":2}},
+   "choices": [
+    {"label":"„Garnelen. Uns verbinden Garnelen.“","outcomes":[{"chance":2,"text":"Der Satz wird zum Spruch des Jahres. Auf T-Shirts. Er verkauft sie.","effects":{"fame":5,"moneyLocal":2400,"stats":{"happiness":9},"underworld":3,"vars":{"wild":1}}},{"text":"Die Zeitung prüft die Garnelen. Sie waren geschmuggelt.","effects":{"image":-6,"stats":{"happiness":-5},"investigate":{"crime":"schmuggel","evidence":20}}}]},
+    {"label":"Alles abstreiten: Das ist mein Double","outcomes":[{"text":"Du musst jetzt ein Double einstellen. Es ist beliebter als du und isst mit deiner Familie zu Abend.","effects":{"moneyLocal":-2500,"stats":{"happiness":2},"image":-2,"bondAll":2,"vars":{"wild":1}}}]},
+    {"label":"Dich öffentlich von ihm lossagen","outcomes":[{"chance":2,"text":"Drei Talkshows, ein ernster Rollkragen. Das Ansehen steigt. Vor deiner Tür liegt eine einzelne Fliese.","effects":{"image":8,"underworld":-12,"stats":{"happiness":-4}}},{"text":"Er sagt sich auch von dir los, mit besserer Laune und mehr Belegen.","effects":{"image":-9,"underworld":-12,"stats":{"happiness":-7},"heat":10}}]},
+    {"label":"Mit ihm zusammen ein Fliesengeschäft eröffnen","outcomes":[{"text":"Jetzt ist es wahr. Niemand kann einem Menschen verbieten, Fliesen zu mögen.","effects":{"moneyLocal":3300,"underworld":8,"stats":{"happiness":6},"image":-2}}]},
+    {"label":"Die Fotografin zum Essen einladen","outcomes":[{"chance":2,"text":"Sie hat noch elf Bilder. Nach dem Tiramisu hat sie keins mehr, und eine neue Kamera.","effects":{"moneyLocal":-1800,"stats":{"happiness":4},"vars":{"fies":1},"heat":-6}},{"text":"Sie bringt die Kamera mit. Am nächsten Tag gibt es zwölf.","effects":{"fame":3,"image":-4,"stats":{"happiness":-4}}}]},
+    {"label":"Deiner Familie die Wahrheit sagen, bevor es andere tun","outcomes":[{"text":"Am Küchentisch, ohne Agentur. Es ist der einzige Auftritt des Jahres, für den du nicht geprobt hast.","effects":{"bondAll":7,"stats":{"happiness":4},"vars":{"herz":2},"underworld":-5}}]},
+    {"conditions":{"wesen":["dramatisch","romantisch","spirituell"]},"label":"Eine Ballade darüber schreiben: „Seite eins“","outcomes":[{"text":"Dritte Strophe: der Fliesenleger, der nie Fliesen legte. Er weint im Publikum. Man sieht es auf Seite eins.","effects":{"fame":4,"stats":{"happiness":9},"underworld":5,"image":2}}]},
+    {"label":"Ihn fragen, was er vorschlägt","outcomes":[{"text":"„Morgen steht etwas anderes auf Seite eins.“ Am nächsten Tag ist ein Denkmal weg. Von dir redet niemand mehr.","effects":{"stats":{"happiness":3},"underworld":5,"heat":-10,"setFlags":["gefallen_offen"]}}]}
+   ],
+   "weight": 10.8,
+   "once": true
+  },
+  {
+   "id": "quer_vetter",
+   "title": "Vetternwirtschaft, wörtlich",
+   "text": "Drei Firmen bewerben sich um den Bau der neuen Brücke. Die billigste gehört {name}. Bisher hat {name} genau eine Sache gebaut: ein Vogelhaus. Es ist umgefallen.",
+   "emoji": "🏛️",
+   "conditions": {"minAge":22,"amt":true},
+   "choices": [
+    {"label":"Dich für befangen erklären","outcomes":[{"text":"Die Brücke baut jemand anders. {name} ruft ein Jahr lang nicht an und dann, um zu fragen, ob du beim Vogelhaus hilfst.","effects":{"bond":-8,"stats":{"happiness":2},"vars":{"herz":1},"politik":{"approval":4}}}]},
+    {"label":"{name} den Auftrag geben","outcomes":[{"chance":2,"text":"{name} stellt lauter Leute ein, die Brücken können. Es wird die schönste Brücke der Region. Mit Vogelhaus.","effects":{"bond":20,"stats":{"happiness":8},"politik":{"approval":3}}},{"text":"Die Brücke endet in der Mitte. Der Untersuchungsausschuss auch nicht.","effects":{"bond":5,"stats":{"happiness":-10},"politik":{"approval":-10},"investigate":{"crime":"vorteilsnahme","evidence":35}}}]},
+    {
+     "conditions": {"wesen":["fies","gerissen","waghalsig"]},
+     "label": "Einen Umschlag von der teuersten Firma nehmen",
+     "outcomes": [{"chance":2,"text":"Die Brücke wird aus Marmor. Du bekommst eine Küche, auch aus Marmor. {name} wundert sich.","effects":{"moneyLocal":7200,"bond":-10,"vars":{"fies":2},"stats":{"happiness":1}}},{"text":"In dem Umschlag war auch ein Mikrofon.","effects":{"stats":{"happiness":-10},"vars":{"fies":1},"politik":{"approval":-12},"investigate":{"crime":"vorteilsnahme","evidence":50}}}]
+    },
+    {"label":"Eine Volksabstimmung ansetzen","outcomes":[{"text":"Das Volk entscheidet sich mit 61 Prozent für eine Fähre. Niemand hatte eine Fähre vorgeschlagen.","effects":{"stats":{"happiness":7},"politik":{"approval":5}}}]},
+    {"label":"{name} beim Grillen die Bewerbung ausreden","outcomes":[{"chance":2,"text":"„Ich wollte nur, dass du mal stolz auf mich bist.“ Du sagst, dass du es bist. Es stimmt sogar.","effects":{"bond":17,"stats":{"happiness":6},"vars":{"herz":2}}},{"text":"{name} hat das Gespräch aufgenommen, für die Oma. Die Oma kennt einen Journalisten.","effects":{"bond":3,"stats":{"happiness":-6},"politik":{"approval":-6}}}]},
+    {"label":"Zuerst ein Probe-Vogelhaus verlangen, von allen dreien","outcomes":[{"text":"Das von {name} hält als einziges dem Sturm stand. Die anderen waren aus Beratung gebaut.","effects":{"bond":14,"stats":{"happiness":10,"smarts":1},"politik":{"approval":4}}}]},
+    {"label":"Die Brücke absagen und das Geld in Schulen stecken","outcomes":[{"text":"Man kommt nicht über den Fluss, aber man kann ihn jetzt richtig schreiben.","effects":{"stats":{"happiness":4},"bond":-4,"vars":{"herz":1},"politik":{"approval":2}}}]},
+    {"label":"Alles offenlegen, live, mit Vogelhaus","outcomes":[{"text":"Du hältst es in die Kamera. Es fällt um. Das Land lacht, zum ersten Mal mit dir.","effects":{"stats":{"happiness":9},"fame":2,"politik":{"approval":7},"bond":2}}]}
+   ],
+   "weight": 9,
+   "once": true,
+   "subject": {"roles":["geschwister","freund"],"minAge":18}
+  },
+  {
+   "id": "quer_stadion",
+   "title": "Krankgeschrieben, 60.000 Zeugen",
+   "text": "Du bist mit „schwerer Magen-Darm-Sache“ krankgemeldet. Das Stadion ist voll, die Stimmung großartig, und auf der Großleinwand erscheint dein Gesicht. Riesig. Mit Bratwurst.",
+   "emoji": "🏟️",
+   "conditions": {"minAge":18,"hasJob":true},
+   "choices": [
+    {"label":"Leiden. Sofort. Vor allen","outcomes":[{"chance":2,"text":"Du krümmst dich so überzeugend, dass zwei Sanitäter kommen. Das Attest ist jetzt echt.","effects":{"stats":{"happiness":5},"jobPerformance":2,"vars":{"wild":1}}},{"text":"Die Kamera bleibt vier Minuten drauf. Es wird ein Meme: „Montag“.","effects":{"jobPerformance":-8,"fame":2,"stats":{"happiness":2}}}]},
+    {"label":"Winken und die Firma grüßen","outcomes":[{"text":"Dein Chef sitzt zwei Blöcke weiter, auch krankgeschrieben. Er winkt zurück. Ihr sprecht nie wieder darüber.","effects":{"stats":{"happiness":11},"jobPerformance":6}}]},
+    {"label":"Dich hinter der Bratwurst verstecken","outcomes":[{"text":"Es ist eine große Bratwurst. Es ist kein großes Versteck.","effects":{"stats":{"happiness":1},"jobPerformance":-6}}]},
+    {
+     "conditions": {"adult":true,"minAge":18,"hasPartner":false},
+     "label": "Die Person neben dir küssen, das lenkt ab",
+     "outcomes": [{"chance":2,"text":"Sie küsst zurück. Sechzigtausend jubeln. Ihr geht nach dem Spiel noch was essen. Keine Bratwurst.","effects":{"stats":{"happiness":14},"vars":{"wild":1},"jobPerformance":-3,"addPerson":{"role":"partner","origin":"dating","ageRange":[0,6]}}},{"text":"Es ist der Maskottchen-Darsteller. Du küsst einen Biber.","effects":{"stats":{"happiness":7},"vars":{"wild":1},"jobPerformance":-5}}]
+    },
+    {"label":"Montag mit der Wahrheit und Kuchen kommen","outcomes":[{"chance":2,"text":"„Ich brauchte einen Tag.“ Deine Chefin isst zwei Stücke und gibt dir noch einen.","effects":{"stats":{"happiness":9,"health":2},"jobPerformance":3,"vars":{"herz":1}}},{"text":"Der Kuchen kommt gut an. Die Wahrheit bekommt eine Abmahnung.","effects":{"jobPerformance":-10,"stats":{"happiness":-2}}}]},
+    {"label":"Behaupten, das sei dein Zwilling","outcomes":[{"text":"Du musst jetzt einmal im Monat als dein Zwilling ins Büro kommen. Er ist beliebter.","effects":{"stats":{"happiness":6},"jobPerformance":2,"vars":{"wild":1}}}]},
+    {"conditions":{"wesen":["dramatisch","hitzig","waghalsig","wild"]},"label":"Die Kündigung gleich aufs Schild schreiben","outcomes":[{"text":"„ICH KÜNDIGE, {firma}!“ Das Stadion singt es zur Melodie der Hymne. Es war dein schönstes Tor.","effects":{"fire":true,"stats":{"happiness":15},"fame":3,"vars":{"wild":1}}}]},
+    {"label":"Dem Regisseur Geld geben, damit er schwenkt","outcomes":[{"text":"Er schwenkt. Auf deine Familie, drei Reihen dahinter, die dachte, du seist im Büro.","effects":{"moneyLocal":-200,"stats":{"happiness":-3},"bondAll":-4}}]}
+   ],
+   "weight": 4.2,
+   "once": true
+  },
+  {
+   "id": "quer_hobby_chef",
+   "title": "Anfängerkurs, Reihe zwei",
+   "text": "Neu in deiner Hobbygruppe: {voll}, bei {firma} vier Etagen über dir, hier völlig talentfrei. {name} hat Angst. Und du bist die einzige Person, die helfen kann.",
+   "emoji": "🎨",
+   "conditions": {"minAge":20,"hobby":true,"hasJob":true},
+   "choices": [
+    {"label":"Geduldig helfen, ohne ein Wort über die Arbeit","outcomes":[{"chance":2,"text":"Nach einem halben Jahr kann {name} es ein bisschen und dich sehr gut leiden. Im Büro nickt {name} dir zu, wie einem Geheimbund.","effects":{"stats":{"happiness":9},"jobPerformance":9,"bond":30,"vars":{"herz":1},"subjectRole":"bekannt"}},{"text":"{name} gibt auf und die Schuld dir.","effects":{"stats":{"happiness":-3},"jobPerformance":-6}}]},
+    {"conditions":{"wesen":["hitzig","fies","dramatisch","waghalsig"]},"label":"Hier gelten andere Regeln: Liegestütze","outcomes":[{"chance":2,"text":"{name} blüht auf. Endlich sagt mal jemand Nein. Du bekommst mehr Gehalt und einen sehr festen Händedruck.","effects":{"salaryPercent":5,"stats":{"happiness":8},"vars":{"wild":1},"bond":20,"subjectRole":"bekannt"}},{"text":"Montag gibt es eine neue Regel im Büro: Liegestütze.","effects":{"stats":{"happiness":-4,"fitness":3},"jobPerformance":-7}}]},
+    {"label":"Die Gehaltsfrage stellen, während {name} beide Hände voll hat","outcomes":[{"text":"{name} kann nicht weg, nicht nicken, nicht rechnen. „Vier Prozent. Und jetzt hilf mir.“","effects":{"salaryPercent":4,"stats":{"happiness":7},"vars":{"fies":1}}}]},
+    {"label":"So tun, als wärst du auch zum ersten Mal da","outcomes":[{"text":"Ihr scheitert zusammen, sehr fröhlich. Es ist anstrengend, schlecht zu sein. Aber {name} hat jetzt jemanden zum Lachen.","effects":{"stats":{"happiness":8},"bond":35,"vars":{"herz":1},"subjectRole":"freund"}}]},
+    {"label":"{name} heimlich filmen","outcomes":[{"chance":2,"text":"Das Video bleibt auf deinem Handy. Es wärmt dich in jedem Meeting.","effects":{"stats":{"happiness":6},"vars":{"fies":1},"setFlags":["gefallen_gut"]}},{"text":"Es landet im Firmenchat. Du hast auf „Senden“ gesessen.","effects":{"jobPerformance":-14,"stats":{"happiness":-5},"fire":true}}]},
+    {"label":"Das Hobby wechseln, dringend","outcomes":[{"text":"Du probierst Bogenschießen. In der ersten Stunde steht dort die Finanzchefin.","effects":{"stats":{"happiness":4},"moneyLocal":-80}}]},
+    {"label":"{name} zum Vereinsfest mitnehmen und der Familie vorstellen","outcomes":[{"text":"{name} tanzt mit deiner Oma, hilft beim Abbau und fragt, ob das jedes Jahr ist. {name} hat sonst niemanden.","effects":{"stats":{"happiness":10},"bond":40,"vars":{"herz":2},"jobPerformance":4,"subjectRole":"freund"}}]},
+    {"label":"Offen sagen: „Du bist hier schlecht. Ich dort auch.“","outcomes":[{"text":"„Dann tauschen wir“, sagt {name}. Eine Woche lang führst du die Abteilung. Es fällt niemandem auf.","effects":{"promote":true,"stats":{"happiness":9},"vars":{"wild":1}}}]}
+   ],
+   "weight": 5.1,
+   "once": true,
+   "subject": {"new":"bekannt","origin":"job","minAge":35,"ageRange":[3,25]}
+  },
+  {
+   "id": "quer_schutzgeld_trainer",
+   "title": "Der nette Trainer",
+   "text": "Zwei Leute stehen in deiner Firma und reden von „Feuerschutz“. Einer nimmt die Sonnenbrille ab. Es ist {name}, der Mensch, der samstags dein Kind trainiert. „Oh“, sagt {name}. „Unangenehm.“",
+   "emoji": "⚽",
+   "conditions": {"minAge":24,"eigeneFirma":true,"inOrg":false,"children":{"min":1},"youngestChild":{"min":5,"max":15}},
+   "choices": [
+    {"label":"„Mein Kind sitzt seit drei Wochen auf der Bank.“","outcomes":[{"chance":2,"text":"Ihr einigt euch: Stammplatz statt Feuerschutz. Dein Kind schießt am Samstag zwei Tore.","effects":{"stats":{"happiness":9},"bondAll":{"role":"kind","delta":6},"bond":10,"subjectRole":"bekannt"}},{"text":"„Dein Kind kann nicht schießen“, sagt {name} ehrlich. Du zahlst und bist beleidigt.","effects":{"moneyLocal":-2500,"stats":{"happiness":-5}}}]},
+    {"label":"Zahlen, mit Quittung für den Verein","outcomes":[{"text":"Du setzt es als Sportförderung ab. Die Jugend bekommt neue Trikots. Darauf steht: „Feuerschutz“.","effects":{"moneyLocal":-1800,"stats":{"happiness":4},"firma":{"brand":3},"vars":{"herz":1}}}]},
+    {
+     "label": "Die Polizei rufen",
+     "outcomes": [{"chance":2,"text":"{name} wird abgeführt, winkt und ruft: „Samstag, zehn Uhr, denkt an die Stutzen!“ Den Trainerposten hast jetzt du.","effects":{"stats":{"happiness":4,"fitness":2},"vars":{"herz":1},"firma":{"morale":4},"bondAll":{"role":"kind","delta":5}}},{"text":"Eine Scheibe geht zu Bruch, zufällig. Und die Mannschaft redet nicht mehr mit deinem Kind.","effects":{"moneyLocal":-2200,"stats":{"happiness":-8},"firma":{"morale":-4},"bondAll":{"role":"kind","delta":-6}}}]
+    },
+    {"label":"{name} einen ehrlichen Job anbieten","outcomes":[{"chance":2,"text":"{name} kommt am Montag, pünktlich, mit Trillerpfeife. Der Laden lief noch nie so gut.","effects":{"stats":{"happiness":10},"vars":{"herz":2},"bond":30,"subjectRole":"freund","firma":{"morale":7,"quality":3}}},{"text":"{name} kommt am Montag und kassiert Feuerschutz von der Buchhaltung.","effects":{"stats":{"happiness":2},"firma":{"morale":-5},"vars":{"wild":1}}}]},
+    {
+     "conditions": {"wesen":["waghalsig","chaotisch","gluecklich","wild"]},
+     "label": "Ein Elfmeterschießen um die ganze Sache vorschlagen",
+     "outcomes": [{"chance":2,"text":"Dein Kind steht im Tor. Es hält alle fünf. {name} weint vor Stolz und zahlt dir Schutzgeld.","effects":{"moneyLocal":2000,"stats":{"happiness":14},"vars":{"wild":1},"bondAll":{"role":"kind","delta":9}}},{"text":"Du verschießt. Zweimal. Es gibt eine Tribüne.","effects":{"moneyLocal":-3000,"stats":{"happiness":-4,"fitness":1},"vars":{"wild":1}}}]
+    },
+    {"label":"Es deiner Familie beim Abendessen erzählen","outcomes":[{"text":"Dein Kind schaut lange auf den Teller. „Deshalb hat er so gute Autos.“ Am Samstag gewinnt die Mannschaft trotzdem.","effects":{"stats":{"happiness":-2},"bondAll":4}}]},
+    {"conditions":{"wesen":["fies","gerissen"]},"label":"Selbst bei ihnen einsteigen","outcomes":[{"text":"Du kennst alle Läden der Straße, und alle kennen dich. Das macht es leichter. Und schlimmer.","effects":{"joinOrg":true,"moneyLocal":2400,"underworld":10,"vars":{"fies":2},"stats":{"happiness":-3}}}]},
+    {"label":"„Habt ihr auch Hochwasserschutz?“","outcomes":[{"text":"Sie beraten sich. Sie rufen jemanden an. Sie gehen und kommen mit Sandsäcken wieder. Im November bist du sehr froh.","effects":{"moneyLocal":-900,"stats":{"happiness":7},"firma":{"quality":2},"vars":{"wild":1}}}]}
+   ],
+   "weight": 9,
+   "once": true,
+   "subject": {"new":"bekannt","minAge":28,"ageRange":[-8,12]}
+  },
+  {
+   "id": "quer_vermieter_chef",
+   "title": "Der neue Vermieter grüßt aus dem Büro",
+   "text": "Das Haus, in dem du wohnst, ist verkauft. Der neue Eigentümername auf dem Klingelschild kommt dir bekannt vor. Es ist {voll}, und {name} genehmigt auch deinen Urlaub.",
+   "emoji": "🏠",
+   "conditions": {"minAge":20,"rents":true,"hasJob":true},
+   "choices": [
+    {"label":"Miete und Gehalt direkt miteinander verrechnen","outcomes":[{"chance":2,"text":"Am Monatsende schuldet ihr euch gegenseitig {€12}. Niemand versteht es mehr, aber es ist sehr praktisch.","effects":{"moneyLocal":1200,"stats":{"happiness":5,"smarts":1}}},{"text":"Du arbeitest jetzt fürs Wohnen und wohnst fürs Arbeiten.","effects":{"stats":{"happiness":-7},"jobPerformance":3}}]},
+    {"label":"Bei der Mieterversammlung aufstehen, im Büro sitzen bleiben","outcomes":[{"chance":2,"text":"Abends bringst du {name} zum Schweigen, morgens bringst du {name} Kaffee. Beides mit Würde. Die Miete bleibt.","effects":{"stats":{"happiness":8},"jobPerformance":2,"vars":{"herz":1}}},{"text":"Am Montag heißt dein Platz „Kellerabteil“.","effects":{"jobPerformance":-11,"stats":{"happiness":-4},"vars":{"herz":1}}}]},
+    {"label":"Den tropfenden Hahn in jedem Meeting ansprechen","outcomes":[{"text":"„Tagesordnungspunkt sechs: tropf.“ Nach dem vierten Mal kommt {name} persönlich mit einer Zange.","effects":{"stats":{"happiness":9},"jobPerformance":-2,"vars":{"wild":1}}}]},
+    {"label":"Homeoffice verlangen, das Büro ist ja jetzt hier","outcomes":[{"text":"Genehmigt. Aber {name} schaut manchmal rein. Zum Beispiel jetzt.","effects":{"stats":{"happiness":-3,"health":1},"jobPerformance":6}}]},
+    {"label":"Sofort umziehen und kündigen, in dieser Reihenfolge","outcomes":[{"text":"Zwei Kündigungen in einem Umschlag, weil Porto teuer ist. Du schläfst zum ersten Mal seit Wochen durch.","effects":{"fire":true,"moneyLocal":-1200,"stats":{"happiness":10}}}]},
+    {"conditions":{"wesen":["gerissen","charmant","schlau"]},"label":"{name} zum Kaffee einladen und den Schimmel zeigen","outcomes":[{"chance":2,"text":"{name} wird blass. Ab sofort bekommst du mehr Gehalt, „für Atemwege“.","effects":{"salaryPercent":4,"stats":{"happiness":6,"health":-1}}},{"text":"{name} findet, es sehe aus wie eine Landkarte, und lässt es unter Denkmalschutz stellen.","effects":{"stats":{"happiness":2},"legalCase":"schimmel"}}]},
+    {"label":"Einen Mieterverein gründen, der auch ein Betriebsrat ist","outcomes":[{"text":"Eine Satzung, ein Stempel, doppelte Kraft. {name} tritt aus Versehen selbst bei.","effects":{"stats":{"happiness":10},"jobPerformance":3,"vars":{"herz":2}}}]},
+    {"label":"Das Haus kaufen wollen","outcomes":[{"text":"„Mit welchem Geld?“, fragt {name}. „Ich weiß, was du verdienst.“","effects":{"stats":{"happiness":-3}}}]}
+   ],
+   "weight": 4.2,
+   "once": true,
+   "subject": {"new":"bekannt","origin":"job","minAge":35,"ageRange":[5,25]}
+  },
+  {
+   "id": "quer_bohrinsel",
+   "title": "Grüße von der Bohrinsel",
+   "text": "Zu Hause hat man {name} gesagt, du arbeitest auf einer Bohrinsel. Jetzt kommt ein Brief in die Zelle: „Hast du schon Haie gesehen? Warum haben die Fenster auf dem Foto Gitter?“",
+   "emoji": "🛢️",
+   "conditions": {"minAge":20,"flagsAll":["inHaft"]},
+   "choices": [
+    {"label":"Von den Haien erzählen","outcomes":[{"chance":2,"text":"Du schreibst acht Seiten. Der Hai heißt Uwe und hat Zellenaufsicht. Der ganze Flügel will wissen, wie es weitergeht.","effects":{"bond":14,"stats":{"happiness":9},"vars":{"herz":1,"fuehrung":2}}},{"text":"{name} liest den Brief in der Schule vor. Ein Klassenkamerad hat auch einen Vater auf dieser Bohrinsel.","effects":{"bond":4,"stats":{"happiness":-4}}}]},
+    {"label":"Die Wahrheit schreiben","outcomes":[{"chance":2,"text":"Zwei Wochen nichts. Dann: „Danke. Ich hab es gewusst. Wann ist es vorbei?“ Der Brief hängt über deinem Bett.","effects":{"bond":20,"stats":{"happiness":7},"vars":{"herz":2}}},{"text":"Es kommt lange keine Antwort. Dann eine Zeichnung: eine Bohrinsel, ganz weit weg.","effects":{"bond":-10,"stats":{"happiness":-7},"vars":{"herz":1}}}]},
+    {"label":"„Die Gitter sind gegen die Möwen.“","outcomes":[{"text":"{name} schickt eine Woche später Brotkrumen. Für die Möwen. Du teilst sie mit dem Spatz am Fenster.","effects":{"bond":9,"stats":{"happiness":5}}}]},
+    {"label":"In der Werkstatt eine kleine Bohrinsel basteln","outcomes":[{"text":"Drei Monate Arbeit, aus Streichhölzern. Beim Zoll halten sie sie auf: Sie funktioniert.","effects":{"bond":15,"stats":{"happiness":9,"smarts":1},"vars":{"fuehrung":2}}}]},
+    {"label":"Um Besuch bitten, trotz allem","outcomes":[{"chance":2,"text":"{name} schaut sich um. „Ganz schön trocken hier.“ Dann erzählt ihr eine Stunde lang nur von der Schule.","effects":{"bond":17,"stats":{"happiness":11}}},{"text":"Der Bus fällt aus. Du sitzt eine Stunde im Besuchsraum, gekämmt.","effects":{"stats":{"happiness":-9},"bond":2}}]},
+    {"label":"Einem Mitgefangenen das Schreiben überlassen","outcomes":[{"text":"Er ist Dichter und sitzt wegen Betrug. Es wird der schönste Brief, den {name} je bekommt. {name} merkt, dass er nicht von dir ist.","effects":{"bond":-6,"stats":{"happiness":-2}}}]},
+    {"conditions":{"wesen":["waghalsig","dramatisch","wild"]},"label":"Sofort ausbrechen, für die Haie","outcomes":[{"text":"Du kommst bis zur Wäscherei. Dort steht der Direktor und liest den Brief. Er gibt dir einen Besuchstag extra.","effects":{"bond":10,"stats":{"happiness":6},"vars":{"wild":1,"fuehrung":-2}}}]},
+    {"label":"Den Brief unbeantwortet lassen","outcomes":[{"text":"Er liegt unter dem Kissen. Jeden Abend.","effects":{"bond":-14,"stats":{"happiness":-8}}}]}
+   ],
+   "weight": 9,
+   "once": true,
+   "subject": {"role":"kind","minAge":5,"maxAge":14}
+  },
+  {
+   "id": "quer_zellenkollege",
+   "title": "Der Neue aus Zelle 14",
+   "text": "Neuzugang bei {firma}: {voll}, Personalabteilung. Ihr habt zwei Jahre lang dieselbe Wand angeschaut, von zwei Seiten. {name} hält deine Akte in der Hand und liest die Lücke im Lebenslauf laut vor.",
+   "emoji": "🏢",
+   "conditions": {"minAge":20,"hasJob":true,"vars":{"haftGesamt":{"min":1}}},
+   "choices": [
+    {"label":"Dreimal gegen die Wand klopfen","outcomes":[{"chance":2,"text":"{name} klopft zweimal zurück. In der Akte steht jetzt: „Auslandsaufenthalt, sehr ruhig.“","effects":{"stats":{"happiness":10},"bond":30,"jobPerformance":4,"subjectRole":"kollege"}},{"text":"Der Falsche klopft zurück. Aus dem Lager.","effects":{"stats":{"happiness":3},"vars":{"wild":1}}}]},
+    {"label":"Gemeinsam die Lücke schließen: „Kloster“","outcomes":[{"text":"Ihr wart jetzt beide im Kloster. Bei der Weihnachtsfeier müsst ihr singen.","effects":{"stats":{"happiness":8},"bond":20,"vars":{"wild":1},"subjectRole":"freund"}}]},
+    {"label":"{name} zuvorkommen und es selbst allen sagen","outcomes":[{"chance":2,"text":"Es ist still. Dann sagt die Frau vom Empfang: „Vier Jahre, Betrug.“ Danach der Controller. Es dauert bis zum Mittag.","effects":{"stats":{"happiness":13},"jobPerformance":5,"vars":{"herz":2}}},{"text":"Alle nicken verständnisvoll. Ab Dienstag ist die Büroküche abgeschlossen.","effects":{"stats":{"happiness":-6},"jobPerformance":-8,"vars":{"herz":1}}}]},
+    {"label":"Fragen, was das Schweigen kostet","outcomes":[{"chance":2,"text":"„Dein Pudding schuldet mir noch elf Pudding.“ {name} hat Buch geführt.","effects":{"stats":{"happiness":7},"moneyLocal":-30,"bond":10,"subjectRole":"kollege"}},{"text":"{€300} im Monat. {name} nennt es „Betriebsrente“.","effects":{"moneyLocal":-3600,"stats":{"happiness":-7}}}]},
+    {
+     "conditions": {"wesen":["fies","gerissen","waghalsig"]},
+     "label": "Ein gemeinsames Ding vorschlagen, in der Buchhaltung",
+     "outcomes": [{"chance":2,"text":"Personal erfindet drei Leute, du zahlst sie aus. Einer davon wird Mitarbeiter des Monats.","effects":{"moneyLocal":5100,"vars":{"fies":2},"underworld":6,"stats":{"happiness":4},"bond":20,"subjectRole":"freund"}},{"text":"Der erfundene Kollege soll zur Betriebsfeier kommen. Mit Familie.","effects":{"fire":true,"stats":{"happiness":-6},"vars":{"fies":1},"investigate":{"crime":"untreue","evidence":45}}}]
+    },
+    {"label":"Zusammen ein Programm für Entlassene starten","outcomes":[{"text":"{firma} stellt im ersten Jahr sechs Leute ein. Niemand ist pünktlicher. Niemand räumt sein Tablett so ordentlich weg.","effects":{"stats":{"happiness":12},"vars":{"herz":3},"jobPerformance":7,"bond":25,"underworld":-4,"subjectRole":"freund"}}]},
+    {"label":"Den Hofgang wieder einführen","outcomes":[{"text":"Jeden Tag um drei, eine Stunde, im Kreis um den Parkplatz. Nach zwei Wochen läuft die ganze Abteilung mit.","effects":{"stats":{"happiness":9,"fitness":3,"health":2},"bond":12,"subjectRole":"kollege"}}]},
+    {"label":"{name} beim Vorstand verpfeifen","outcomes":[{"text":"Die Personalabteilung hat aber auch deine Akte. Ihr räumt eure Schreibtische gleichzeitig leer, wieder Wand an Wand.","effects":{"fire":true,"stats":{"happiness":-8},"setFlags":["verraeter"]}}]}
+   ],
+   "weight": 12.6,
+   "once": true,
+   "subject": {"new":"kollege","origin":"job","minAge":23,"ageRange":[-8,14]}
+  },
+  {
+   "id": "quer_hund_beute",
+   "title": "{tier} hat etwas ausgegraben",
+   "text": "Im Wald gräbt {tier} eine Reisetasche aus. Darin: {€40000}, eine Maske und ein Mitarbeiterausweis. Das Gesicht darauf siehst du jeden Morgen beim Bäcker.",
+   "emoji": "🐕",
+   "conditions": {"minAge":16,"pet":"hund"},
+   "choices": [
+    {"label":"Zur Polizei bringen, {tier} trägt die Tasche","outcomes":[{"chance":2,"text":"{tier} bekommt eine Medaille und beißt den Bürgermeister. Beides steht in der Zeitung.","effects":{"moneyLocal":2000,"stats":{"happiness":11},"petBond":8,"vars":{"herz":1},"fame":1}},{"text":"Fragen, viele Fragen. Vor allem, warum {tier} so zielstrebig war.","effects":{"stats":{"happiness":1},"petBond":4,"heat":4}}]},
+    {"conditions":{"wesen":["fies","waghalsig","gerissen"]},"label":"Alles behalten, auch die Maske","outcomes":[{"chance":2,"text":"Du gibst es sehr langsam aus. {tier} bekommt ein eigenes Zimmer und schweigt.","effects":{"moneyLocal":8400,"vars":{"fies":2},"underworld":3,"petBond":5}},{"text":"Der Bäcker gibt dir jeden Morgen ein Brötchen mehr und schaut dir dabei in die Augen.","effects":{"moneyLocal":5400,"vars":{"fies":1},"stats":{"happiness":-9}}}]},
+    {"label":"Den Ausweis beim Bäcker auf den Tresen legen","outcomes":[{"chance":2,"text":"Er wird weiß wie Mehl. „Das war vor den Kindern.“ Ihr vergrabt die Tasche zusammen neu, tiefer. Brot ist ab jetzt umsonst.","effects":{"stats":{"happiness":7},"vars":{"herz":1},"underworld":4,"setFlags":["gefallen_gut"]}},{"text":"Am nächsten Tag hat die Bäckerei geschlossen. Für immer. Es gab dort die besten Croissants.","effects":{"stats":{"happiness":-7}}}]},
+    {"label":"Wieder zuschütten und nie hier gewesen sein","outcomes":[{"text":"{tier} gräbt es noch zweimal aus. {tier} versteht das Konzept nicht.","effects":{"stats":{"happiness":3,"fitness":1}}}]},
+    {"label":"Einen Schein nehmen, für Hundefutter","outcomes":[{"text":"Es war ein markierter Schein. {tier} hat ihn vorsorglich gegessen.","effects":{"stats":{"happiness":5},"petBond":6,"moneyLocal":100}}]},
+    {"label":"Eine Karte dazulegen: „Bitte tiefer. Der Hund.“","outcomes":[{"text":"Eine Woche später liegt an derselben Stelle ein Knochen mit Schleife.","effects":{"stats":{"happiness":12},"petBond":7,"vars":{"wild":1}}}]},
+    {"label":"Das Geld in der Nachbarschaft in Briefkästen verteilen","outcomes":[{"text":"Es wird ein herrlicher Sommer. Alle grillen. Der Bäcker verteilt weinend Kuchen, und nur du weißt, warum.","effects":{"stats":{"happiness":13},"vars":{"herz":3},"bondAll":2}}]},
+    {"label":"{tier} zum Spürhund ausbilden lassen","outcomes":[{"text":"Beim ersten Einsatz findet {tier} dein eigenes Weihnachtsversteck. Beim zweiten einen Minister.","effects":{"moneyLocal":900,"stats":{"happiness":9},"petBond":9}}]}
+   ],
+   "weight": 5.1,
+   "once": true
+  },
+  {
+   "id": "quer_wettbruder",
+   "title": "Verlier einfach",
+   "text": "{name} hat Wettschulden und einen Plan. „Samstag. Du verlierst. Nur einmal, nur knapp. Sonst nehmen die mir das Auto, und dann die Knie.“",
+   "emoji": "🎟️",
+   "conditions": {"minAge":17,"sport":{"stage":["amateur","profi"]}},
+   "choices": [
+    {"label":"Gewinnen. Mit allem, was du hast","outcomes":[{"chance":2,"text":"Das Spiel deines Lebens. {name} jubelt am lautesten und fährt danach sehr weit weg, mit dem Zug.","effects":{"stats":{"happiness":10},"bond":-14,"sport":{"form":8}}},{"text":"Du gewinnst. {name} humpelt bis Ostern. Der Pokal steht im Keller.","effects":{"stats":{"happiness":-6},"bond":-20,"sport":{"form":5}}}]},
+    {"label":"Verlieren, sehr knapp und sehr dramatisch","outcomes":[{"chance":2,"text":"Niemand merkt etwas. {name} behält die Knie. Du kannst dir die Aufzeichnung nicht ansehen.","effects":{"bond":18,"stats":{"happiness":-9},"vars":{"fies":1},"sport":{"form":-6},"underworld":3}},{"text":"Der Verband schaut sich die Zeitlupe an. Und dein Konto. Und die Zeitlupe.","effects":{"bond":10,"stats":{"happiness":-10},"sport":{"ban":1},"investigate":{"crime":"betrug","evidence":30}}}]},
+    {"label":"Die Schulden bezahlen","outcomes":[{"text":"{€6000}, bar, in einer Sporttasche. {name} sagt nichts und trägt dir ein Jahr lang die Ausrüstung.","effects":{"moneyLocal":-6000,"bond":22,"stats":{"happiness":4},"vars":{"herz":2}}}]},
+    {"label":"Mit den Geldeintreibern reden, in Trainingskleidung","outcomes":[{"chance":2,"text":"Sie sind Fans. Schulden gegen ein signiertes Trikot, ein Selfie und Freikarten bis zur Rente.","effects":{"bond":16,"stats":{"happiness":9},"underworld":4,"fame":1}},{"text":"Sie sind Fans. Vom anderen Verein.","effects":{"stats":{"happiness":-7,"health":-5},"setFlags":["gefallen_offen"]}}]},
+    {"conditions":{"wesen":["waghalsig","gluecklich","gerissen"]},"label":"Auf dich selbst wetten","outcomes":[{"chance":2,"text":"Du gewinnst doppelt. {name} zahlt alles zurück und schwört, nie wieder zu wetten. Bis Dienstag.","effects":{"moneyLocal":4200,"bond":12,"stats":{"happiness":10},"vars":{"fies":1,"wild":1}}},{"text":"Pfosten.","effects":{"moneyLocal":-5000,"stats":{"happiness":-9},"vars":{"wild":1}}}]},
+    {"label":"Dem Verband alles melden","outcomes":[{"chance":2,"text":"Der ganze Wettring fliegt auf. Du bekommst einen Fairnesspreis aus Plexiglas. {name} bekommt eine Therapie, und sie hilft.","effects":{"bond":-6,"stats":{"happiness":6},"vars":{"herz":2},"fame":2,"heat":-5}},{"text":"Der Verband steckt selbst mit drin. Du sitzt plötzlich auf der Bank.","effects":{"bond":-10,"stats":{"happiness":-7},"sport":{"form":-8}}}]},
+    {"label":"{name} zu einer Beratungsstelle fahren","outcomes":[{"text":"Ihr sitzt zwei Stunden im Auto davor. Dann steigt {name} aus. Das ist der eigentliche Sieg vom Samstag.","effects":{"bond":20,"stats":{"happiness":7},"vars":{"herz":2}}}]},
+    {"label":"Unentschieden vorschlagen","outcomes":[{"text":"Bei deiner Sportart ist das kompliziert. {name} verhandelt trotzdem bis drei Uhr nachts. Heraus kommt: ein halbes Knie.","effects":{"bond":7,"stats":{"happiness":3},"vars":{"wild":1}}}]}
+   ],
+   "weight": 10.8,
+   "once": true,
+   "subject": {"roles":["geschwister","freund"],"minAge":17}
+  },
+  {
+   "id": "quer_nachbar_kommissar",
+   "title": "Der Kommissar zieht ein",
+   "text": "{voll} zieht nebenan ein und braucht Salz. Dienstausweis am Gürtel, Aktenordner unterm Arm. Auf dem Ordner steht dein Aktenzeichen. Noch hat {name} dein Klingelschild nicht gelesen.",
+   "emoji": "🚓",
+   "conditions": {"minAge":20,"openCase":true},
+   "choices": [
+    {"label":"Salz geben und das Klingelschild abschrauben","outcomes":[{"chance":2,"text":"Ab heute heißt du „Familie Schmidt“. Die Post ist verwirrt, {name} nicht. Es hält erstaunlich lange.","effects":{"stats":{"happiness":3},"evidence":-8,"vars":{"wild":1}}},{"text":"{name} hilft dir beim Abschrauben und liest dabei.","effects":{"stats":{"happiness":-7},"evidence":12}}]},
+    {"label":"{name} zum Essen einladen, regelmäßig","outcomes":[{"chance":2,"text":"Beim dritten Eintopf erzählt {name} vom schwierigsten Fall der Karriere. Du gibst Tipps. Sie führen alle zu jemand anderem.","effects":{"evidence":-20,"bond":25,"stats":{"happiness":5},"vars":{"fies":1},"subjectRole":"bekannt"}},{"text":"Beim dritten Eintopf erkennt {name} deine Handschrift auf dem Rezept.","effects":{"evidence":22,"stats":{"happiness":-6}}}]},
+    {"label":"Das Haus zufällig heute noch verkaufen","outcomes":[{"text":"Du wohnst jetzt vier Straßen weiter. {name} bringt dir das Salz nach.","effects":{"moneyLocal":-2200,"stats":{"happiness":-4},"evidence":-3}}]},
+    {"label":"Den Ordner mit Suppe übergießen","outcomes":[{"chance":2,"text":"Seite eins bis dreißig sind Minestrone. {name} entschuldigt sich bei DIR.","effects":{"evidence":-18,"stats":{"happiness":7},"vars":{"wild":1}}},{"text":"Es gibt eine digitale Fassung. Und jetzt auch ein Motiv.","effects":{"evidence":10,"stats":{"happiness":-3}}}]},
+    {"label":"„Ich glaube, der Ordner ist über mich.“","outcomes":[{"chance":2,"text":"{name} setzt sich auf den Umzugskarton. „Dann erzählen Sie mal.“ Um Mitternacht gibt es Salzbrote und eine sehr milde Aktennotiz.","effects":{"evidence":-14,"stats":{"happiness":6},"vars":{"herz":2},"bond":20,"subjectRole":"bekannt"}},{"text":"{name} nickt, stellt das Salz ab und nimmt die Handschellen.","effects":{"stats":{"happiness":-6},"arrest":true}}]},
+    {"label":"Die Kinder der Straße als Frühwarnsystem anstellen","outcomes":[{"text":"Sie pfeifen, sobald {name} kommt. Leider pfeifen sie immer dasselbe Lied, und {name} mag es.","effects":{"moneyLocal":-60,"stats":{"happiness":6},"evidence":-4}}]},
+    {"label":"Den Kommissar mit deiner Cousine verkuppeln","outcomes":[{"text":"Sie sind glücklich. Der Fall wird wegen Befangenheit abgegeben, an jemanden, der weit weg wohnt und langsam liest.","effects":{"evidence":-22,"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Jede Nacht um drei Dudelsack üben","outcomes":[{"text":"Nach zwei Wochen zieht {name} aus. Der neue Nachbar ist Staatsanwalt und spielt Trommel.","effects":{"stats":{"happiness":5},"evidence":-4,"vars":{"wild":1}}}]}
+   ],
+   "weight": 9,
+   "once": true,
+   "subject": {"new":"bekannt","minAge":30,"ageRange":[-4,18]}
+  },
+  {
+   "id": "quer_schwiegereltern_google",
+   "title": "Die Schwiegereltern haben gesucht",
+   "text": "Sonntagsessen bei der Familie von {name}. Auf deinem Teller liegt kein Braten, sondern ein Ausdruck: dein Name, das Urteil, das Datum. „Wir haben ein bisschen gegoogelt.“",
+   "emoji": "🔎",
+   "conditions": {"minAge":19,"record":true,"hasPartner":true},
+   "choices": [
+    {"label":"Alles erklären, ohne etwas schönzureden","outcomes":[{"chance":2,"text":"Der Vater legt dir schweigend ein Stück Braten auf den Ausdruck. Das ist hier ein Handschlag.","effects":{"bond":14,"stats":{"happiness":7},"vars":{"herz":2}}},{"text":"Die Mutter fragt nur: „Und das Silberbesteck?“ Ihr esst mit den Fingern.","effects":{"bond":-7,"stats":{"happiness":-6}}}]},
+    {"label":"{name} antworten lassen","outcomes":[{"chance":2,"text":"„Ich weiß das seit dem zweiten Date. Gib mal die Klöße.“ Du heiratest {name} in Gedanken noch einmal.","effects":{"bond":16,"stats":{"happiness":11}}},{"text":"{name} wusste es nicht. Man hört die Uhr.","effects":{"bond":-26,"stats":{"happiness":-9}}}]},
+    {"conditions":{"wesen":["gerissen","fies","schlau"]},"label":"Selbst einen Ausdruck auf den Tisch legen: über den Onkel","outcomes":[{"text":"Der Onkel hört auf zu kauen. Dann holt jeder etwas aus der Tasche. Es wird ein sehr langer Nachmittag.","effects":{"stats":{"happiness":9},"bond":3,"vars":{"wild":1}}}]},
+    {"label":"Um Entschuldigung bitten und abwaschen","outcomes":[{"text":"Beim Abtrocknen erzählt der Schwiegervater leise von 1987. Du bist jetzt die einzige Person, die davon weiß.","effects":{"bond":7,"stats":{"happiness":5},"setFlags":["gefallen_gut"]}}]},
+    {"label":"„Das ist jemand mit demselben Namen.“","outcomes":[{"chance":2,"text":"„Und demselben Gesicht?“ „Schlimme Sache, ja.“ Sie glauben es, weil sie es wollen.","effects":{"bond":-5,"stats":{"happiness":2},"vars":{"fies":1}}},{"text":"Die Oma hat auch das Foto ausgedruckt. In Farbe.","effects":{"bond":-12,"stats":{"happiness":-6}}}]},
+    {"label":"Den Braten nehmen und gehen","outcomes":[{"text":"{name} läuft dir nach, mit der Soße. Ihr esst auf einer Bank. Es ist das beste Sonntagsessen aller Zeiten.","effects":{"bond":10,"stats":{"happiness":10},"vars":{"wild":1}}}]},
+    {"label":"Fragen, was sie sonst noch gegoogelt haben","outcomes":[{"text":"Den Suchverlauf teilt der Fernseher. Alle. Seit Januar. Danach spricht niemand mehr über dein Urteil.","effects":{"stats":{"happiness":12},"bond":4}}]},
+    {"label":"Ihnen einen Einbruchschutz anbieten, vom Fachmann","outcomes":[{"chance":2,"text":"Du findest elf Schwachstellen. Sie schlafen zum ersten Mal seit Jahren gut und empfehlen dich weiter.","effects":{"moneyLocal":900,"bond":9,"stats":{"happiness":8}}},{"text":"Du findest auch den Tresor. Du hättest ihn nicht erwähnen sollen.","effects":{"bond":-10,"stats":{"happiness":-3}}}]}
+   ],
+   "weight": 10.8,
+   "once": true,
+   "subject": {"role":"partner"}
+  },
+  {
+   "id": "quer_teen_praktikum",
+   "title": "Praktikum bei der Familie",
+   "text": "Zwei Wochen Schulpraktikum in der Firma, in der {name} arbeitet. Beim Kopieren fällt dir auf: Dieselbe Rechnung gibt es dreimal, mit drei Beträgen. Unterschrieben hat jedes Mal {name}.",
+   "emoji": "📠",
+   "conditions": {"minAge":14,"maxAge":17,"inSchool":true},
+   "choices": [
+    {"label":"{name} beim Abendessen fragen","outcomes":[{"chance":2,"text":"{name} legt die Gabel weg. „Die Chefin zwingt mich.“ Am nächsten Tag geht {name} zum Betriebsrat, mit deinen Kopien.","effects":{"bond":16,"stats":{"happiness":5,"smarts":1},"vars":{"herz":2}}},{"text":"„Kopier einfach“, sagt {name}. Es ist das erste Mal, dass {name} dich nicht ansieht.","effects":{"bond":-9,"stats":{"happiness":-6}}}]},
+    {"label":"Die Kopien verstecken, für alle Fälle","outcomes":[{"text":"Sie liegen in deinem Zimmer, im Mathebuch. Dort sucht niemand. Man weiß ja nie, wem so etwas mal hilft.","effects":{"stats":{"smarts":2,"happiness":-2},"setFlags":["gefallen_gut"]}}]},
+    {"label":"Alles in den Praktikumsbericht schreiben","outcomes":[{"chance":2,"text":"Deine Lehrerin liest ihn dreimal. Dann ihr Mann. Ihr Mann ist beim Finanzamt.","effects":{"grades":8,"stats":{"happiness":-4},"bond":-15,"vars":{"herz":1}}},{"text":"„Sehr fantasievoll. Zwei plus.“","effects":{"grades":6,"stats":{"happiness":5}}}]},
+    {"conditions":{"wesen":["gerissen","waghalsig","fies"]},"label":"Die Chefin um eine echte Bezahlung bitten","outcomes":[{"chance":2,"text":"„Für was denn?“ Du legst eine Rechnung hin. Dann noch eine. Dann noch eine. Sie zahlt sofort.","effects":{"moneyLocal":600,"vars":{"fies":2,"wild":1},"stats":{"happiness":6}}},{"text":"Das Praktikum endet um elf Uhr morgens. {name} erfährt es im Aufzug.","effects":{"bond":-14,"stats":{"happiness":-5},"vars":{"fies":1},"grades":-3}}]},
+    {"label":"So tun, als könntest du nicht lesen","outcomes":[{"text":"Im Zeugnis steht: „Stets bemüht.“ {name} zwinkert dir zu, und du weißt nicht, ob du das wolltest.","effects":{"bond":5,"stats":{"happiness":-2}}}]},
+    {"label":"Eine vierte Rechnung dazulegen","outcomes":[{"chance":2,"text":"{€200} für „Pony“. Sie wird anstandslos bezahlt. Du hast jetzt sehr viele Fragen an die Wirtschaft.","effects":{"moneyLocal":200,"stats":{"happiness":10,"smarts":1},"vars":{"wild":1}}},{"text":"Die Vierte fällt auf. Nur die Vierte.","effects":{"stats":{"happiness":-6},"bond":-8,"grades":-4}}]},
+    {"label":"In der Pause mit der netten Frau vom Empfang reden","outcomes":[{"text":"Sie sammelt solche Rechnungen seit Jahren. „Endlich noch jemand.“ Ihr trefft euch jetzt mittwochs, mit Keksen und einem Ordner.","effects":{"stats":{"happiness":9,"smarts":2},"vars":{"herz":1}}}]},
+    {"label":"Beschließen, nie in einem Büro zu arbeiten","outcomes":[{"text":"Du malst zwei Wochen lang Schafe auf die Rückseiten. Es werden sehr gute Schafe.","effects":{"stats":{"happiness":7}}}]}
+   ],
+   "weight": 10.8,
+   "once": true,
+   "subject": {"roles":["mutter","vater"]}
+  },
+  {
+   "id": "quer_teen_babysitten",
+   "title": "Babysitten bei den Sommers",
+   "text": "Du passt auf den kleinen Theo auf. Er schläft. Du suchst nur Chips. Im Schrank liegen acht Clownsmasken, ein Lageplan der Sparkasse und ein Zettel: „Freitag. Babysitter bestellen!“",
+   "emoji": "🧸",
+   "conditions": {"minAge":14,"maxAge":17},
+   "choices": [
+    {"label":"Den doppelten Stundenlohn verlangen","outcomes":[{"chance":2,"text":"Sie zahlen, ohne zu blinzeln, und geben dir das WLAN-Passwort. Es ist „Freitag“.","effects":{"moneyLocal":120,"stats":{"happiness":8},"vars":{"wild":1}}},{"text":"„Doppelt? Wofür?“ Du schaust zum Schrank. Sie schauen zum Schrank. Theo schläft weiter.","effects":{"stats":{"happiness":-5},"moneyLocal":40,"underworld":2}}]},
+    {"label":"Deinen Eltern davon erzählen","outcomes":[{"chance":2,"text":"Sie rufen dort an, wo man so etwas meldet. Am Freitag ist die Sparkasse sehr gut besucht, von Leuten mit Knopf im Ohr.","effects":{"stats":{"happiness":5},"vars":{"herz":1},"bondAll":4,"moneyLocal":250}},{"text":"„Die Sommers? Die sind doch im Elternbeirat!“","effects":{"stats":{"happiness":-3},"bondAll":-2}}]},
+    {"label":"Eine Maske aufsetzen und im Flur warten","outcomes":[{"text":"Herr Sommer kommt heim, sieht einen Clown und legt sich auf den Boden. Er sagt sofort alles. Du wolltest nur Chips.","effects":{"stats":{"happiness":13},"vars":{"wild":2},"moneyLocal":80}}]},
+    {"conditions":{"wesen":["gerissen","schlau","chaotisch"]},"label":"Den Lageplan leicht verändern","outcomes":[{"text":"Am Freitag stürmen acht Clowns eine Fahrschule. Sie bestehen alle die Theorieprüfung.","effects":{"stats":{"happiness":12,"smarts":2},"vars":{"wild":1}}}]},
+    {"label":"Alles zurücklegen und Theo eine Geschichte vorlesen","outcomes":[{"text":"„Und dann haben die Clowns alles zurückgebracht?“ „Genau.“ Theo erzählt es am Frühstückstisch weiter. Der Freitag fällt aus.","effects":{"stats":{"happiness":10},"vars":{"herz":2}}}]},
+    {"label":"Fragen, ob sie noch jemanden brauchen","outcomes":[{"chance":2,"text":"„Erst das Abitur“, sagt Frau Sommer streng. Sie schreibt dir eine sehr gute Referenz.","effects":{"stats":{"happiness":5},"underworld":5,"grades":3,"setFlags":["gefallen_gut"]}},{"text":"Du darfst im Wagen warten. Es ist ein Tretboot.","effects":{"moneyLocal":900,"underworld":6,"vars":{"wild":2},"stats":{"happiness":4},"heat":6}}]},
+    {"label":"Die Chips finden","outcomes":[{"text":"Sie waren hinter dem Lageplan. Paprika. Es ist trotzdem ein guter Abend.","effects":{"stats":{"happiness":6},"moneyLocal":40}}]},
+    {"label":"Am Freitag „leider“ keine Zeit haben","outcomes":[{"text":"Ohne Babysitter kein Überfall. Die Sommers sehen drei Wochen lang sehr erholt aus.","effects":{"stats":{"happiness":7,"smarts":1},"moneyLocal":-20}}]}
+   ],
+   "weight": 9,
+   "once": true
+  },
+  {
+   "id": "quer_rentenbande",
+   "title": "Die Betriebsrente",
+   "text": "{voll} aus deiner alten Abteilung ruft an. Die Firma hat allen die Betriebsrente gekürzt und dem Vorstand eine Statue gebaut. „Aus Gold. Hohl. Vierzig Kilo. Wir treffen uns bei mir. Bring deine Lesebrille mit.“",
+   "emoji": "🧓",
+   "conditions": {"minAge":60,"retired":true},
+   "choices": [
+    {
+     "label": "Dabei sein",
+     "outcomes": [
+      {"chance":2,"text":"Sechs Leute, 431 Jahre, ein Rollator als Transportmittel. Der Pförtner grüßt euch alle mit Vornamen und hält die Tür auf.","effects":{"moneyLocal":5400,"underworld":9,"stats":{"happiness":15},"vars":{"wild":2},"bond":25,"subjectRole":"freund"}},
+      {"text":"Die Statue ist nicht hohl. Ihr macht viele Pausen. In der dritten kommt die Polizei und hilft euch erst mal hoch.","effects":{"stats":{"happiness":5},"vars":{"wild":2},"bond":20,"subjectRole":"freund","investigate":{"crime":"denkmal","evidence":40}}}
+     ]
+    },
+    {"label":"Lieber klagen, alle zusammen","outcomes":[{"chance":2,"text":"Zweihundert Leute mit Aktenordnern und sehr viel Zeit. Die Firma gibt nach elf Tagen auf.","effects":{"moneyLocal":3600,"stats":{"happiness":11},"vars":{"herz":2},"bond":15,"subjectRole":"freund"}},{"text":"Der Prozess dauert neun Jahre. Aber es gibt jedes Mal Kaffee, und ihr seht euch wieder.","effects":{"stats":{"happiness":6},"bond":12,"moneyLocal":-300,"subjectRole":"freund"}}]},
+    {"conditions":{"hasRole":"enkel"},"label":"Die Enkel einweihen, die können Internet","outcomes":[{"text":"Am nächsten Morgen kennt das ganze Land die Statue. Am Abend spendet der Vorstand sie freiwillig, mit rotem Kopf.","effects":{"stats":{"happiness":13},"moneyLocal":2500,"bondAll":{"role":"enkel","delta":10},"fame":1}}]},
+    {"label":"Der Statue heimlich eine Brille aufsetzen","outcomes":[{"text":"Und eine Mütze. Und im Winter einen Schal. Niemand erwischt euch je. Es hält euch jung.","effects":{"stats":{"happiness":11,"fitness":2,"health":2},"vars":{"wild":1},"bond":15,"subjectRole":"freund"}}]},
+    {"label":"Ablehnen, wegen der Knie","outcomes":[{"text":"Am Freitag steht es in der Zeitung. Du liest es viermal und bist sehr, sehr neidisch.","effects":{"stats":{"happiness":-4}}}]},
+    {"label":"Die Firma anrufen und warnen","outcomes":[{"text":"Sie danken dir mit einem Kugelschreiber. {name} grüßt dich beim Bäcker nicht mehr. Der Kugelschreiber schreibt nicht.","effects":{"stats":{"happiness":-8},"vars":{"fies":1}}}]},
+    {"conditions":{"wesen":["pedantisch","schlau"]},"label":"Alles so planen wie früher: mit Protokoll","outcomes":[{"text":"Nach der achten Sitzung ist der Vorstand in Rente, auch gekürzt. Er fragt, ob er mitmachen darf.","effects":{"stats":{"happiness":10,"smarts":1},"bond":15,"subjectRole":"freund"}}]},
+    {"label":"Nur wegen des Kuchens kommen","outcomes":[{"text":"Es wird über Hüften geredet, über Verstorbene und dann über Sprengstoff. Der Kuchen ist mit Rhabarber.","effects":{"stats":{"happiness":8},"bond":8,"subjectRole":"freund"}}]}
+   ],
+   "weight": 6.8,
+   "once": true,
+   "subject": {"new":"bekannt","minAge":60,"ageRange":[-5,12]}
+  },
+  {
+   "id": "quer_gefallen_gut",
+   "title": "Du hast noch etwas gut",
+   "text": "Das Telefon klingelt, unterdrückte Nummer. „Man vergisst hier nichts. Sie haben noch einen Gefallen gut. Er verfällt heute um Mitternacht. Was darf es sein?“",
+   "emoji": "🗝️",
+   "conditions": {"minAge":18,"flagsAll":["gefallen_gut"]},
+   "choices": [
+    {"conditions":{"hasJob":true},"label":"Etwas für die Karriere","outcomes":[{"chance":2,"text":"Am Montag hängt ein neues Schild an deiner Tür. Dein Vorgänger hat „spontan das Meer entdeckt“.","effects":{"clearFlags":["gefallen_gut"],"promote":true,"jobPerformance":5,"vars":{"fies":1}}},{"text":"Alle in der Firma sind jetzt sehr nett zu dir. Zu nett. Einer salutiert.","effects":{"clearFlags":["gefallen_gut"],"jobPerformance":12,"stats":{"happiness":-3}}}]},
+    {"label":"Etwas für die Familie","outcomes":[{"text":"Am Samstag steht ein Zirkus im Hof. Ein ganzer. Deine Leute reden bis heute davon, und niemand fragt, wem er gehörte.","effects":{"clearFlags":["gefallen_gut"],"bondAll":9,"stats":{"happiness":11}}}]},
+    {"conditions":{"openCase":true},"label":"Meine Akte. Kann die verloren gehen?","outcomes":[{"chance":2,"text":"Im Archiv gab es einen Wasserrohrbruch. Sehr klein. Nur ein Fach.","effects":{"clearFlags":["gefallen_gut"],"evidence":-35,"stats":{"happiness":7}}},{"text":"Sie bringen dir die Akte nach Hause. Das Original. Jetzt hast du ein ganz neues Problem.","effects":{"clearFlags":["gefallen_gut"],"evidence":-15,"heat":8,"stats":{"happiness":-3}}}]},
+    {"label":"Geld. Ganz langweilig","outcomes":[{"text":"Es liegt im Gemüsefach. Du weißt nicht, seit wann. Du weißt nicht, wie.","effects":{"clearFlags":["gefallen_gut"],"moneyLocal":3000,"underworld":2}}]},
+    {"label":"Den Gefallen an jemanden weitergeben, der ihn braucht","outcomes":[{"text":"Die Nachbarin behält ihre Wohnung. Sie glaubt, es war ein Computerfehler. Du lässt sie.","effects":{"clearFlags":["gefallen_gut"],"stats":{"happiness":9},"vars":{"herz":3}}}]},
+    {"label":"Verzichten: Ich möchte nichts mit euch zu tun haben","outcomes":[{"text":"Kurze Pause. „Respekt.“ Es ist das letzte Mal, dass die Nummer anruft. Glaubst du.","effects":{"clearFlags":["gefallen_gut"],"stats":{"happiness":5},"underworld":-5,"vars":{"herz":1}}}]},
+    {"label":"„Ein ehrliches Gespräch.“","outcomes":[{"chance":2,"text":"Die Stimme heißt Dieter. Dieter hat Rücken, eine Tochter und Zweifel. Ihr telefoniert jetzt jeden Sonntag.","effects":{"clearFlags":["gefallen_gut"],"stats":{"happiness":10},"vars":{"herz":2},"underworld":3}},{"text":"Es wird aufgelegt. Dann kommt eine Nachricht: „Noch nicht bereit.“","effects":{"clearFlags":["gefallen_gut"],"stats":{"happiness":3}}}]},
+    {"conditions":{"wesen":["gerissen","waghalsig","charmant"]},"label":"Den Gefallen verdoppeln: jetzt schuldet ihr mir zwei","outcomes":[{"text":"„So funktioniert das nicht.“ Langes Rascheln. „Doch, steht hier. Kleingedruckt.“","effects":{"stats":{"happiness":8},"underworld":3,"vars":{"wild":1}}}]},
+    {"label":"Hundert Tüten Gummibärchen, nur die roten","outcomes":[{"text":"Jemand hat sie sortiert. Von Hand. Du stellst dir die ganze Nacht vor, wer.","effects":{"clearFlags":["gefallen_gut"],"stats":{"happiness":12,"health":-1},"vars":{"wild":1}}}]}
+   ],
+   "weight": 10,
+   "cooldown": 4
+  },
+  {
+   "id": "quer_gefallen_offen",
+   "title": "Der Gefallen wird fällig",
+   "text": "Jemand setzt sich im Bus neben dich und schaut geradeaus. „Man hat Ihnen geholfen. Jetzt helfen Sie. Freitagabend, eine Stunde, ein Wagen, keine Fragen.“ Freitagabend hast du deiner Familie versprochen.",
+   "emoji": "📞",
+   "conditions": {"minAge":18,"flagsAll":["gefallen_offen"]},
+   "choices": [
+    {"label":"Den Wagen fahren","outcomes":[{"chance":2,"text":"Eine Stunde, keine Fragen. Im Kofferraum hustet jemand höflich. Um neun bist du beim Nachtisch wieder da.","effects":{"clearFlags":["gefallen_offen"],"underworld":5,"stats":{"happiness":-4},"bondAll":-2}},{"text":"Allgemeine Verkehrskontrolle. „Und was haben wir im Kofferraum?“ Eine sehr gute Frage.","effects":{"clearFlags":["gefallen_offen"],"stats":{"happiness":-9},"bondAll":-4,"investigate":{"crime":"schmuggel","evidence":40}}}]},
+    {"label":"Die Familie einfach mitnehmen","outcomes":[{"chance":2,"text":"Es wird ein schöner Ausflug. Die Oma singt. Die Person im Kofferraum singt die zweite Stimme.","effects":{"clearFlags":["gefallen_offen"],"stats":{"happiness":12},"bondAll":5,"vars":{"wild":2},"underworld":2}},{"text":"„Warum halten wir in einem Hafen?“ Du hast keine gute Antwort, und deine Familie merkt sich das.","effects":{"clearFlags":["gefallen_offen"],"stats":{"happiness":-6},"bondAll":-9}}]},
+    {"label":"Nicht hingehen","outcomes":[{"chance":2,"text":"Nichts passiert. Eine Woche lang nichts. Es ist das lauteste Nichts deines Lebens.","effects":{"clearFlags":["gefallen_offen"],"stats":{"happiness":-6},"bondAll":3,"underworld":-4}},{"text":"Am Samstag steht dein Sofa auf der Straße. Ordentlich, mit Kissen. Sie waren also drin.","effects":{"clearFlags":["gefallen_offen"],"moneyLocal":-1800,"stats":{"happiness":-9}}}]},
+    {"label":"Dich freikaufen","outcomes":[{"text":"{€4000} in einem Brotpapier. „Das Brot hätten Sie behalten können.“","effects":{"clearFlags":["gefallen_offen"],"moneyLocal":-4000,"stats":{"happiness":2}}}]},
+    {"label":"Zur Polizei gehen und alles sagen","outcomes":[{"chance":2,"text":"Am Freitag fährt jemand anders den Wagen, jemand mit Dienstmarke. Du sitzt beim Abendessen und zitterst nur ein bisschen.","effects":{"clearFlags":["gefallen_offen"],"stats":{"happiness":5},"vars":{"herz":2},"underworld":-10,"bondAll":3,"heat":-10}},{"text":"Der Beamte schreibt alles auf und sagt dann leise: „Freitag. Eine Stunde.“","effects":{"stats":{"happiness":-10}}}]},
+    {"conditions":{"hasJob":true},"label":"Deinen Chef schicken. Er schuldet dir auch was","outcomes":[{"text":"Er kommt am Montag verändert ins Büro. Ruhiger. Er hat jetzt eine Lederjacke.","effects":{"clearFlags":["gefallen_offen"],"stats":{"happiness":10},"jobPerformance":4,"vars":{"wild":1}}}]},
+    {"conditions":{"wesen":["pedantisch","gerissen","schlau"]},"label":"Eine Gegenrechnung aufmachen, mit Tabelle","outcomes":[{"text":"Nach deiner Rechnung schulden sie dir achtzehn Minuten. Der Mensch im Bus prüft es zweimal und steigt aus.","effects":{"clearFlags":["gefallen_offen"],"stats":{"happiness":11,"smarts":1},"setFlags":["gefallen_gut"]}}]},
+    {"label":"An der nächsten Haltestelle aussteigen und umziehen","outcomes":[{"text":"Neue Stadtseite, neues Sofa. Im Bus sitzt am ersten Morgen jemand neben dir. „Schöne Gegend.“","effects":{"moneyLocal":-2500,"stats":{"happiness":-5}}}]}
+   ],
+   "weight": 12,
+   "cooldown": 4
+  }
+ ]
+}
