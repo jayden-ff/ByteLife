@@ -100,6 +100,9 @@ function depotInvested(state: GameState, content: LifeContent): number {
 }
 
 const local = (state: GameState, eur: number) => world.localPrice(state, eur);
+
+/** Bei jedem Mal ein anderer Einstieg, ohne den Zufall zu verschieben (alte Seeds bleiben gleich). */
+const anders = (s: GameState, kind: string, texte: readonly string[]) => texte[(Math.abs(Math.trunc(s.seed)) + (market(s).promptCounts?.[kind] ?? 0)) % texte.length];
 const roundNice = (v: number) => {
   if (v <= 0) return 0;
   const mag = Math.pow(10, Math.max(1, Math.floor(Math.log10(v)) - 1));
@@ -129,7 +132,13 @@ const PROMPTS: PromptDef[] = [
         kind: 'crash',
         emoji: '💥',
         title: tr`Börsencrash`,
-        text: tr`Die Kurse stürzen ab. Dein Depot ist ${formatMoney(value, s)} wert${invested > 0 ? `, ${diff >= 0 ? 'noch ' + diff + tr` % im Plus` : Math.abs(diff) + tr` % unter dem, was du eingezahlt hast`}` : ''}. Was tust du?`,
+        text: `${anders(s, 'crash', [
+          tr`Die Kurse stürzen ab.`,
+          tr`Im Radio sagt jemand dreimal hintereinander „historisch“.`,
+          tr`Alle Kurven zeigen nach unten. Im Fernsehen lockert jemand live seine Krawatte.`,
+          tr`Die Börsen-App begrüßt dich heute mit „Bitte setzen“.`,
+          tr`In der Kaffeeküche ist es ganz still. Alle schauen auf ihr Handy, und alle Handys sind rot.`,
+        ])} ${tr`Dein Depot ist ${formatMoney(value, s)} wert${invested > 0 ? `, ${diff >= 0 ? 'noch ' + diff + tr` % im Plus` : Math.abs(diff) + tr` % unter dem, was du eingezahlt hast`}` : ''}. Was tust du?`}`,
         options: [
           { label: tr`😱 Alles verkaufen`, hint: tr`Sichert den Rest. Verluste sind dann endgültig.` },
           { label: tr`🧘 Durchhalten`, hint: tr`Nach einem Crash folgt zu 70 % eine Erholung, oft in 2 bis 5 Jahren.` },
@@ -249,7 +258,22 @@ const PROMPTS: PromptDef[] = [
         kind: 'startup_freund',
         emoji: '🦄',
         title: tr`Startup-Beteiligung`,
-        text: tr`${name} gründet ein Startup (${rng.pick([tr`eine App für Hundesitter`, tr`Insektenburger`, tr`KI für Steuererklärungen`, tr`Mietroller für Senioren`, tr`ein Brettspiel-Café-Franchise`])}) und sucht Geldgeber. ${formatMoney(amount, s)} für einen kleinen Anteil?`,
+        text: tr`${name} gründet ein Startup (${rng.pick([
+          tr`eine App für Hundesitter`,
+          tr`Insektenburger`,
+          tr`KI für Steuererklärungen`,
+          tr`Mietroller für Senioren`,
+          tr`ein Brettspiel-Café-Franchise`,
+          tr`einzelne Socken im Abo`,
+          tr`eine Partnerbörse für Zimmerpflanzen`,
+          tr`leise Laubbläser`,
+          tr`ein Hotel für Koffer`,
+          tr`einen Wecker, der sich entschuldigt`,
+          tr`Eintopf aus dem Automaten`,
+          tr`Leihgroßeltern auf Abruf`,
+          tr`Regenschirme mit Heizung`,
+          tr`eine Schule für unhöfliche Papageien`,
+        ])}) und sucht Geldgeber. ${formatMoney(amount, s)} für einen kleinen Anteil?`,
         options: [
           { label: tr`🤝 Einsteigen (${formatMoney(amount, s)})`, chance: 25, hint: tr`Chance auf Gewinn, sonst ist das Geld weg` },
           { label: tr`🤏 Mit der Hälfte`, chance: 25, hint: tr`Chance auf Gewinn, sonst ist das Geld weg` },
@@ -287,7 +311,12 @@ const PROMPTS: PromptDef[] = [
         kind: 'berater',
         emoji: '👔',
         title: tr`Termin bei der Bank`,
-        text: tr`Dein Bankberater empfiehlt den Fonds „Sicher & Plus Premium“: ${formatMoney(amount, s)}, 5 % Ausgabeaufschlag und 2 % Gebühren im Jahr. „Ein Topprodukt!“`,
+        text: anders(s, 'berater', [
+          tr`Dein Bankberater empfiehlt den Fonds „Sicher & Plus Premium“: ${formatMoney(amount, s)}, 5 % Ausgabeaufschlag und 2 % Gebühren im Jahr. „Ein Topprodukt!“`,
+          tr`Dein Bankberater hat Kekse hingestellt. Das ist nie ein gutes Zeichen. Es geht um den Fonds „Zukunft Gold Exklusiv“: ${formatMoney(amount, s)}, 5 % Ausgabeaufschlag und 2 % Gebühren im Jahr.`,
+          tr`„Nur noch bis Freitag“, sagt dein Bankberater und schiebt dir den Fonds „Weltchancen Komfort“ über den Tisch: ${formatMoney(amount, s)}, 5 % Ausgabeaufschlag und 2 % Gebühren im Jahr.`,
+          tr`Die Bank lädt dich zum „Vermögensgespräch“ ein. Es gibt Orangensaft und den Fonds „Ruhe & Rendite Plus“: ${formatMoney(amount, s)}, 5 % Ausgabeaufschlag und 2 % Gebühren im Jahr.`,
+        ]),
         options: [
           { label: tr`✍️ Unterschreiben`, hint: tr`Kostet sofort 5 % und dauerhaft Rendite` },
           { label: tr`🌍 Lieber selbst einen ETF kaufen`, hint: tr`0,2 % Gebühr, gleiche Börse` },
@@ -322,7 +351,12 @@ const PROMPTS: PromptDef[] = [
         kind: 'kaufangebot_haus',
         emoji: '🏷️',
         title: tr`Kaufangebot`,
-        text: tr`Jemand will unbedingt dein ${home.name} kaufen und bietet ${formatMoney(price, s)}. Das sind ${pct} % über dem Schätzwert, ohne Makler.`,
+        text: anders(s, 'kaufangebot_haus', [
+          tr`Jemand will unbedingt dein ${home.name} kaufen und bietet ${formatMoney(price, s)}. Das sind ${pct} % über dem Schätzwert, ohne Makler.`,
+          tr`Vor der Tür steht ein Paar mit leuchtenden Augen. Für dein ${home.name} bietet es ${formatMoney(price, s)}, das sind ${pct} % über dem Schätzwert.`,
+          tr`In deinem Briefkasten liegt ein handgeschriebener Brief: ${formatMoney(price, s)} für dein ${home.name}. Das sind ${pct} % mehr, als es geschätzt wird. Unten ist ein kleines Haus gemalt.`,
+          tr`Seit Tagen fotografiert jemand dein ${home.name}. Heute klingelt es endlich: „${formatMoney(price, s)}, sofort.“ Das sind ${pct} % über dem Schätzwert.`,
+        ]),
         options: [{ label: tr`🤝 Verkaufen` }, { label: tr`🏡 Behalten` }],
         defaultIndex: 1,
         data: { uid: home.uid, price, haus: home.name },
@@ -352,7 +386,11 @@ const PROMPTS: PromptDef[] = [
         kind: 'mieter',
         emoji: '🏚️',
         title: tr`Ärger mit Mietern`,
-        text: tr`Die Mieter in deinem ${home.name} zahlen seit Monaten nicht. Es fehlen ${formatMoney(home.rentIncome, s)}.`,
+        text: anders(s, 'mieter', [
+          tr`Die Mieter in deinem ${home.name} zahlen seit Monaten nicht. Es fehlen ${formatMoney(home.rentIncome, s)}.`,
+          tr`Von den Mietern in deinem ${home.name} kommen nur noch Ausreden, aber keine Miete. Es fehlen ${formatMoney(home.rentIncome, s)}. Die beste Ausrede war ein Schwan.`,
+          tr`Auf dem Mietkonto für dein ${home.name} ist es sehr still geworden. Es fehlen ${formatMoney(home.rentIncome, s)}. Die neue Musikanlage der Mieter ist dagegen nicht still.`,
+        ]),
         options: [
           hired > 0
             ? { label: tr`⚖️ Deinen Berater einschalten (im Honorar)`, chance: lawChance, hint: tr`Chance, das Geld zurückzubekommen` }
@@ -399,7 +437,16 @@ const PROMPTS: PromptDef[] = [
         kind: 'sanierung',
         emoji: '🛠️',
         title: tr`Sanierung fällig`,
-        text: tr`Im ${home.name} ist ${rng.pick([tr`das Dach undicht`, tr`die Heizung kaputt`, tr`Schimmel im Keller`, tr`die Elektrik uralt`])}. Die Reparatur kostet ${formatMoney(cost, s)}.`,
+        text: tr`Im ${home.name} ist ${rng.pick([
+          tr`das Dach undicht`,
+          tr`die Heizung kaputt`,
+          tr`Schimmel im Keller`,
+          tr`die Elektrik uralt`,
+          tr`ein Rohr geplatzt`,
+          tr`der Balkon morsch`,
+          tr`der Fußboden so schief, dass Äpfel rollen`,
+          tr`eine Wand feucht und niemand weiß, warum`,
+        ])}. Die Reparatur kostet ${formatMoney(cost, s)}.`,
         options: [
           { label: tr`🔨 Jetzt sanieren`, hint: tr`Steigert auch den Wert etwas` },
           { label: tr`⏳ Aufschieben`, chance: 40, hint: tr`Chance, dass es noch lange hält. Sonst wird es doppelt so teuer.` },
