@@ -209,6 +209,9 @@ export interface LifeData {
   people?: import('./people').PeopleData;
   /** Feste Schulklasse, auch nach der Schule (src/life/klasse.ts). */
   klasse?: import('./klasse').SchoolClass;
+  /** Menschen von früher ohne Kontakt und das Alter beim letzten Wiedersehen (src/life/schicksal.ts). */
+  frueher?: import('./people').Person[];
+  wiedersehen?: number;
   /** Zähler für Ereignisse, z. B. ruf, sucht, karma. */
   vars?: Record<string, number>;
   illnesses?: import('./health').Illness[];

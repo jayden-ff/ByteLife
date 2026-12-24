@@ -18,6 +18,7 @@ export * from './ziele';
 export * from './haustiere';
 export * from './familie';
 export * from './klasse';
+export * from './schicksal';
 export * from './kinder';
 export * from './adoption';
 export * from './hochzeit';

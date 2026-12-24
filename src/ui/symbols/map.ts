@@ -159,7 +159,7 @@ const TABLE: Partial<Record<ShapeId, string>> = {
   tree: '🥥 🌳 🌲 🌴 🎄 🎋',
   sprout: '🌱 🌿 🌵 🍀 ☘ 🪴 🌾 🥬 🥕 🥒 🥗',
   leaf: '🍂 🍁 🍃 🪶 🥦',
-  flower: '🌷 🌸 🌹 🌻 🌼 🌺 💐',
+  flower: '🌷 🌸 🌹 🌻 🌼 🌺 🪷 💐',
   sun: '☀ 🌞 🌤 ⛅ ⛱ 🏜',
   sunset: '🌅 🌄 🏖 🏝',
   moon: '🌙 🌛 🌗 🌕 🌑 🌌 🌚 🌃',

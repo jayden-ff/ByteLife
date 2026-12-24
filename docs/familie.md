@@ -12,6 +12,16 @@ Ab der Einschulung acht feste Mitschüler (zwei je Clique, jeder mit Typ) und Le
 - Bedingungen: `klasse` (`true` in der Schulzeit, `"frueher"` danach), `klassenrolle`, `clique`. Effekt `klassenrolle: { clown: 1 }`, ab 3 Punkten steht der Ruf fest, nach der Schule bleibt das Flag `rolle_<id>`.
 - Alle sind minderjährig: Schwärmereien bleiben harmlos. Lehrkräfte bleiben Lehrkräfte, sie werden nie Freunde, Partner oder Ziel von `nacht.ts`.
 
+## Freunde und Ex leben weiter (`schicksal.ts`, `schicksal.json`, `events-wiedersehen`)
+Freunde, Ex und Bekannte ab 18 haben eine Lage (`Person.fate`: 13 Lagen von `normal` über `reich` und `haft` bis `wald`, `geht` = Chance im Jahr, dass sie endet, `nach` = wohin), dazu Liebe und Kinder. Gewürfelt wird mit einem eigenen Rng aus Seed und Alter, der Seed-Zufall des Lebens bleibt gleich.
+- **Kontakt verlieren**: Freundschaften unter Bindung 9 enden leise, `loseTouch` (auch über „Kontakt abbrechen“ und den Effekt `subjectLeaves`) legt die Person in `life.frueher`. `living()` kennt sie dann nicht mehr, `personById` schon, `subjectAlive` ist falsch. Ab Bindung 25 (`BACK_BOND`, Effekt `bond`) gehört sie wieder dazu.
+- **Offene Rechnungen**: `remember(state, p, { gut, boese, schuld })`. „Mit Geld helfen“ zählt als `gut`, Trennung, Streit und Untaten als `boese`, „Geld leihen“ als `schuld` in Euro (4 % Zinsen). Neue Aktionen mit Folgen dort eintragen.
+- **Wiedersehen**: `planReunion` holt etwa alle fünf Jahre jemanden zurück und wählt aus `events-wiedersehen` (`wied_`, `weight: 0`, ohne `subject`) ein passendes Ereignis. Neues Ereignis: nur anlegen, die Bedingung `schicksal` genügt.
+- Bedingung `schicksal`: `lage`, `rolle`, `jahre` (Funkstille, Standard ab 4), `nah: true` (auch ohne Funkstille), `gut`, `boese`, `schuld`, `liebe` (`true`, `false`, `"ehe"`), `kinder`, `bond`, `tot`, `ueberraschung` (unbekanntes Kind mit der Ex).
+- Effekt `schicksal`: `lage`, `gut`, `boese`, `zahlt` (Anteil der Schulden, danach ist alles erledigt), `liebe` (`"weg"`, `"ehe"`), `weg` (`"bruch"`, `"ganz"`), `kind: true`.
+- Platzhalter: `{jahre}` „12 Jahre“, `{jahren}` „12 Jahren“, `{schuld}`, `{neueliebe}`, `{lage}`.
+- Anzeige: Abschnitt „Von früher“ (`FrueherSection`) zeigt nur, was die Figur weiß (`fate.bekannt`). Die Wahrheit kommt beim Nachforschen oder am Lebensende (`fateToday`).
+
 ## Rückhalt der Eltern (`elternhilfe.ts`, `events-eltern`, `world/parents.json`)
 Hängt am Glück bei der Geburt: Wohlstand (`people(state).wealth`) mal Art der Eltern (`parentStyle`: sparsam, normal, grosszuegig, leistung nach Noten, fest aus Seed und Name), dazu Land, Bindung, Geschwister im Studium. Sichtbar im Thema Menschen und bei jeder Uni in der Auswahl.
 - `pocketMoney` Taschengeld je Monat (6 bis 17, in Schule und Ausbildung bis 24), `studySupport` Anteil an den Bildungskosten (Höchstbetrag je Wohlstand, bis 27), Führerschein über `costFactor('fuehrerschein')`. Alles läuft in der Bilanz unter `eltern`.

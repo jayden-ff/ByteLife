@@ -22,6 +22,7 @@ export function MenschenTab({ state }: { state: GameState }) {
       <Group title={tr`Lieben`} list={g.love} state={state} empty={state.character.age >= 18 ? tr`Dein Herz blieb frei. Aufgeräumt war es immerhin.` : undefined} />
       <Group title={tr`Kinder`} list={g.kids} state={state} />
       <Group title={tr`Freunde`} list={g.friends} state={state} />
+      <Group title={tr`Was du nicht mehr erfahren hast`} list={g.frueher} state={state} />
       {g.lost > 0 && <p className="muted small">{g.lost === 1 ? tr`Eine weitere Bekanntschaft hat sich mit der Zeit verloren.` : tr`${g.lost} weitere Bekanntschaften haben sich mit der Zeit verloren.`}</p>}
       <Group title={tr`Familie`} list={g.family} state={state} />
       <Group title={role ? tr`Alte Klasse, du warst: ${role.name}` : tr`Alte Klasse`} list={mates} state={state} />

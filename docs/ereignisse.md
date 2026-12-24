@@ -17,7 +17,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Kriminalität: `underworld`, `wanted` (0 bis 5), `openCase`, `inOrg`, `record`. Ruhm: `fame {min,max}`
 - Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?, sports?, kind?: "team"|"solo", injured?, national? }`
 - Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?, branch?, rank?, veteran?, study? }`
-- Weltlage: `weltlage: "ki"` oder `{ id, first: true }`. Familie: `custody`, `pet`, `kid` (siehe `docs/familie.md`)
+- Weltlage: `weltlage: "ki"` oder `{ id, first: true }`. Familie: `custody`, `pet`, `kid`, `schicksal` (siehe `docs/familie.md`)
 - 18+: `adult: true` (Figur, Beziehung und beteiligte Person volljährig, Schalter an). Pflicht dazu: `minAge` ab 18 und bei `subject` ebenfalls `minAge` ab 18, sonst lädt das Spiel nicht. `samtlyFans {min,max}` (laufendes Profil), `coup: true` (schon einen gewagt)
 - Schönheits-OPs: `schoen: { ops?, maske?, pfusch?, bekannt?, frisch?, hat?: [ids], note?: ["traum","gut","schief","pfusch"], klinik?: [ids] }`. `frisch` (höchstens ein Jahr her), `hat`, `note` und `klinik` müssen auf denselben Eingriff passen (siehe `docs/karriere.md`)
 - Wesen: `wesen: "charmant"` oder Liste, passt bei mindestens einem Zug (Ids in `wesen.json`). Beide Schlüssel gehen auch in `when` von Szenen.
@@ -26,7 +26,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 - Kern: `stats` (Zahl oder `[min, max]`), `setFlags`, `clearFlags`, `death` (Ursache), `followUp: { event, inYears, keepSubject? }`
 - Geld und Job: `moneyLocal`, `moneyPercent`, `grades`, `jobPerformance`, `salaryPercent`, `salaryBonus` (Prozent des Jahresgehalts), `promote`, `fire`, `jobOffer: { sector: "subject"|"current"|<id>, jobs?, levelUp?, salary? }`
 - Eltern: `elternPlus`, `elternStop`, `elternGeld`, `familyWealthStep` (siehe `docs/familie.md`)
-- Menschen: `bond`, `bondAll` (Zahl für alle Nahestehenden, `{ role, delta }` für eine Rolle), `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `custody`, `testament`, `kidFx`, `adopt`, `pet`, `petBond`, `petGone`
+- Menschen: `bond`, `bondAll` (Zahl für alle Nahestehenden, `{ role, delta }` für eine Rolle), `subjectRole`, `subjectLeaves`, `subjectDies`, `breakUp`, `addPerson`, `custody`, `testament`, `kidFx`, `schicksal`, `adopt`, `pet`, `petBond`, `petGone`
 - Sonst: `vars` (Zähler addieren), `jail` (Jahre), `scene: { kind: "party" }`
 - Schönheits-OPs: `schoen: { maske?, pfusch?: "weg", bekannt? }`, Eingriff geschenkt: `scene: { kind: "klinik", eingriff?, klinik? }`
 - Samtly: `samtlyFansPct`, `samtlyKnown` (Umfeld weiß Bescheid), `samtlyClose`

@@ -59,3 +59,10 @@ export function useYearlySlot(state: GameState, key: string): boolean {
   l.actionsThisYear.push(key);
   return true;
 }
+
+/** Fester Streuwert aus Text, z. B. als Seed für einen eigenen Rng, der den Seed-Zufall des Lebens nicht verschiebt. */
+export function hash(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return (h ^ (h >>> 15)) >>> 0;
+}

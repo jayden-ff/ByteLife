@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "lagen": [
+  {
+   "id": "normal",
+   "emoji": "🏡",
+   "name": "Ganz normales Leben",
+   "geht": 0.1,
+   "nach": {"karriere":5,"reich":1.2,"star":0.9,"politik":1,"pleite":2.2,"absturz":0.9,"haft":0.4,"krumm":1.2,"fern":2,"guru":1.1,"wald":0.9,"krank":0.6},
+   "news": ["{name} hat wieder ein ganz normales Leben. Mit Mülltrennung und allem.","Bei {name} ist Ruhe eingekehrt. {Sie} klingt fast enttäuscht darüber.","{name} hat einen festen Job, eine Hecke und eine Meinung zu der Hecke."],
+   "heute": ["{name} hat ein Reihenhaus, einen Grill und einen Nachbarn, über den {sie} nicht sprechen möchte.","{name} arbeitet, schläft und gewinnt jedes Jahr beim Kegeln eine Wurst.","{name} lebt ein ruhiges Leben und erzählt gern Geschichten, in denen du vorkommst."]
+  },
+  {
+   "id": "karriere",
+   "emoji": "📈",
+   "name": "Macht Karriere",
+   "geht": 0.09,
+   "minAge": 24,
+   "nach": {"normal":3,"reich":3,"absturz":1,"pleite":1,"politik":1,"guru":1,"wald":1},
+   "titel": ["Abteilungsleiter/in","Vertriebschef/in","Partner/in einer Kanzlei","Klinikchef/in","Werksleiter/in"],
+   "sector": "beratung",
+   "news": ["{name} wurde befördert und sagt jetzt „Lass uns das offline besprechen“.","{name} hat ein Eckbüro. Man sieht von dort das alte Büro.","{name} macht steil Karriere und hat für ein Treffen einen Termin im Mai."],
+   "heute": ["{name} leitet eine Abteilung, zwei Kaffeemaschinen und insgeheim den ganzen Laden.","{name} hat ein Büro mit Tür. Die Tür ist meistens zu.","{name} hat es weit gebracht und abends niemanden, dem {sie} es erzählt."]
+  },
+  {
+   "id": "reich",
+   "emoji": "💎",
+   "name": "Reich geworden",
+   "geht": 0.09,
+   "minAge": 24,
+   "nach": {"pleite":4,"normal":2,"haft":1.5,"fern":2,"guru":1,"star":0.6},
+   "titel": ["Investor/in","Unternehmer/in","Hotelbesitzer/in"],
+   "sector": "finanzen",
+   "news": ["{name} hat mit einer App für Hundefrisuren Millionen verdient.","{name} ist reich. Niemand weiß wovon, am wenigsten {name}.","{name} hat die Firma verkauft und sich ein Boot gekauft, das ein kleineres Boot hat."],
+   "heute": ["{name} wohnt in einem Haus mit drei Küchen und bestellt Pizza.","{name} hat mehr Geld als Zeit und mehr Bademäntel als beides.","{name} ist reich, spendet heimlich und schimpft laut über die Parkgebühren."]
+  },
+  {
+   "id": "star",
+   "emoji": "🌟",
+   "name": "Berühmt",
+   "geht": 0.13,
+   "nach": {"normal":4,"absturz":2,"pleite":1.5,"guru":1.5,"reich":2},
+   "titel": ["Schlagerstar","Serienstar","Fernsehkoch/-köchin","Bestsellerautor/in"],
+   "sector": "unterhaltung",
+   "news": ["{name} ist im Fernsehen. Nicht als Zuschauer, richtig drin.","{name} ist plötzlich berühmt. Im Supermarkt hängt {name} als Pappfigur neben dem Joghurt.","{name} hat eine Autogrammkarte. Du bekommst Nummer 48."],
+   "heute": ["{name} ist berühmt und trägt im Dunkeln Sonnenbrille. Es gab schon Unfälle.","{name} füllt Hallen und isst danach allein Nudeln im Hotel.","{name} hat einen Stern auf irgendeinem Gehweg. Tauben mögen ihn."]
+  },
+  {
+   "id": "politik",
+   "emoji": "🏛️",
+   "name": "In der Politik",
+   "geht": 0.12,
+   "minAge": 28,
+   "nach": {"normal":4,"haft":1,"reich":1,"karriere":2},
+   "titel": ["Bürgermeister/in","Staatssekretär/in","Stadtrat/Stadträtin"],
+   "sector": "staat",
+   "news": ["{name} hängt an jeder Laterne. Als Plakat. Es ist Wahlkampf.","{name} wurde gewählt und verspricht jetzt auch privat Dinge mit Vorbehalt.","{name} ist in die Politik gegangen und schüttelt sogar Türklinken die Hand."],
+   "heute": ["{name} regiert irgendwo irgendwas und hat dafür eine Kette.","{name} weiht einmal im Monat einen Kreisverkehr ein. Es ist immer derselbe.","{name} redet im Schlaf in Kompromissen."]
+  },
+  {
+   "id": "pleite",
+   "emoji":"💸",
+   "name": "Pleite",
+   "geht": 0.2,
+   "nach": {"normal":5,"absturz":2,"krumm":2,"karriere":1,"reich":0.6,"fern":1},
+   "titel": ["Auf Jobsuche"],
+   "news": ["{name} ist pleite. Der Food-Truck für kalte Suppe war seiner Zeit voraus.","{name} hat alles auf ein Pferd gesetzt. Es war ein sehr nettes Pferd.","{name} musste Insolvenz anmelden und nennt es „eine kreative Pause“."],
+   "heute": ["{name} ist pleite, kocht aber aus drei Resten ein Essen, für das andere anstehen.","{name} verkauft gerade alles, was nicht festgeschraubt ist, und leiht sich dafür einen Schraubenzieher."]
+  },
+  {
+   "id": "absturz",
+   "emoji": "🌧️",
+   "name": "Ganz unten",
+   "geht": 0.2,
+   "nach": {"normal":5,"krank":1,"guru":1.5,"haft":1,"wald":1,"star":0.4},
+   "titel": ["Ohne festen Job"],
+   "news": ["{name} geht es nicht gut. Der Job ist weg, die Wohnung auch, und auf Nachrichten kommt nichts.","{name} ist abgestürzt. Man sieht {ihr} die letzten Monate an.","Alle reden über {name}, keiner redet mit {name}."],
+   "heute": ["{name} schläft mal hier, mal dort und kennt jeden Hund in der Stadt mit Namen.","{name} hatte schlechte Jahre. Freitags geht {sie} jetzt in eine Gruppe, in der zugehört wird."]
+  },
+  {
+   "id": "haft",
+   "emoji": "⛓️",
+   "name": "Im Gefängnis",
+   "geht": 0.28,
+   "nach": {"normal":4,"krumm":2,"guru":1.2,"politik":0.3,"star":0.6},
+   "titel": ["Insasse/Insassin"],
+   "news": ["{name} sitzt im Gefängnis. „Ein Missverständnis“, sagt {sie}. Es waren vierzig.","{name} wurde verurteilt. Im Gerichtssaal hat {sie} dem Richter Aktien angeboten.","{name} ist hinter Gittern und leitet dort schon den Buchclub."],
+   "heute": ["{name} sitzt noch und schreibt lange Briefe, in denen es vor allem um das Essen geht.","{name} hat Haft, Hofgang und die beste Schachstatistik des Hauses."]
+  },
+  {
+   "id": "krumm",
+   "emoji": "🧳",
+   "name": "Krumme Geschäfte",
+   "geht": 0.18,
+   "nach": {"haft":4,"reich":2,"normal":2,"pleite":1,"fern":1},
+   "titel": ["Import und Export","Geschäftsführer/in ohne Büro"],
+   "sector": "handel",
+   "news": ["{name} macht jetzt „Import und Export“ und zahlt alles bar.","{name} hat drei Handys und bei jedem einen anderen Vornamen.","{name} trägt plötzlich Schlangenleder und sagt, das seien nur Eidechsen."],
+   "heute": ["{name} besitzt ein Sonnenstudio ohne Kunden, das hervorragend läuft.","{name} setzt sich im Restaurant immer mit dem Rücken zur Wand."]
+  },
+  {
+   "id": "fern",
+   "emoji":"✈️",
+   "name": "Ausgewandert",
+   "geht": 0.08,
+   "nach": {"normal":4,"reich":1,"guru":1,"pleite":0.8},
+   "titel": ["Strandbarbesitzer/in","Tauchlehrer/in","Reiseleiter/in"],
+   "sector": "gastro",
+   "news": ["{name} ist ausgewandert, mit einem Koffer und zwei Sonnencremes.","{name} lebt jetzt am Meer und schickt nur noch Fotos von Füßen.","{name} hat gekündigt und eine Strandbar gekauft. Es gibt dort genau ein Getränk."],
+   "heute": ["{name} lebt am anderen Ende der Welt und vermisst vor allem das Brot.","{name} betreibt eine Bar am Strand. Ein Getränk trägt deinen Namen. Es ist das mit Schirmchen."]
+  },
+  {
+   "id": "guru",
+   "emoji": "🪷",
+   "name": "Erleuchtet",
+   "geht": 0.15,
+   "nach": {"normal":3,"reich":1.5,"pleite":1.2,"haft":0.7,"star":0.7},
+   "titel": ["Lebensberater/in","Atemcoach"],
+   "sector": "dienstleistung",
+   "news": ["{name} heißt jetzt offiziell „Mondwasser“, hört aber noch auf {name}.","{name} hat sieben Tage geschwiegen und redet seitdem ununterbrochen davon.","{name} ist erleuchtet. Es gibt dazu ein Abo."],
+   "heute": ["{name} umarmt beruflich Bäume und lebt erstaunlich gut davon.","{name} hat sechzig Schüler, ein Zelt und immer kalte Füße."]
+  },
+  {
+   "id": "wald",
+   "emoji": "🏕️",
+   "name": "Ausgestiegen",
+   "geht": 0.14,
+   "nach": {"normal":4,"guru":1,"star":0.4,"krank":0.4},
+   "titel": ["Ziegenhirt/in","Selbstversorger/in"],
+   "sector": "natur",
+   "news": ["{name} lebt jetzt im Wald. Post geht an „Dritter Baum links“.","{name} hat das Handy vergraben. Man hört es manchmal noch klingeln.","{name} hat alles verkauft und dafür elf Ziegen bekommen."],
+   "heute": ["{name} wohnt in einer Hütte ohne Strom und schläft besser als alle, die du kennst.","{name} hat elf Ziegen. Eine davon heißt wie du."]
+  },
+  {"id":"krank","emoji":"🩺","name":"Schwer krank","geht":0.32,"nach":{"normal":6,"guru":1,"wald":0.6},"news":["{name} ist ernsthaft krank. Im Krankenhaus hat {sie} schon alle beim Kartenspiel besiegt.","{name} hat eine schlimme Diagnose bekommen und macht darüber Witze, bei denen nur {sie} lacht."],"heute":["{name} kämpft sich gerade durch eine Krankheit und durch vierzig Hörbücher.","{name} ist krank, aber der Humor hat keinen einzigen Tag gefehlt."]}
+ ]
+}

@@ -13,7 +13,7 @@ import { registerYearHook } from './hooks';
 import { addPerson, formatLifeText, freeFirstNames, localNames, people, personAge, personById, registerInteractions, registerKidMatcher, type Gender, type Interaction, type Person } from './people';
 import { registerLifeCondition, registerLifeEffect } from './rules';
 import type { LifeContent } from './types';
-import { addStat, clamp, log, setFlag } from './util';
+import { addStat, clamp, hash, log, setFlag } from './util';
 import { world } from './world';
 
 export interface KidTrait { id: string; emoji: string; name: string; boost: Partial<Stats>; paths: Record<string, number>; /** Sätze für 1 bis 5, 6 bis 12 und 13 bis 17 Jahre. */ lines: string[] }
@@ -42,12 +42,6 @@ export interface KidData {
 const traitOf = (id: string) => KID_TRAITS.find((t) => t.id === id);
 export const kidPathOf = (id: string | undefined) => KID_PATHS.find((p) => p.id === id);
 const isKid = (p: Person) => p.role === 'kind' || p.role === 'enkel';
-
-function hash(text: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
-  return (h ^ (h >>> 15)) >>> 0;
-}
 
 /** Züge und Werte, gespeichert oder fest aus Seed, Id und Name. Zwei Drittel eigener Wurf, ein Drittel von der Figur (nicht bei Adoption). */
 export function kidOf(state: GameState, p: Person): KidData {
