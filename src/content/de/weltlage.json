@@ -7,75 +7,17 @@
    "hint": "Ein neues Virus geht um. Reisen sind gesperrt, viele arbeiten von zu Hause.",
    "end": "Die Pandemie ist vorbei. Die Masken liegen jetzt in der Krimskrams-Schublade.",
    "short": "Pandemie: keine Reisen",
-   "years": [
-    2,
-    3
-   ],
+   "years": [2,3],
    "weight": 1,
    "topic": "du",
    "illness": 0.25,
    "noTravel": true,
-   "jobs": {
-    "gastro": 0.5,
-    "kultur": 0.5,
-    "unterhaltung": 0.6,
-    "luftfahrt": 0.4,
-    "sport": 0.7,
-    "gesundheit": 1.6,
-    "logistik": 1.5,
-    "it": 1.3
-   },
-   "layoff": {
-    "gastro": 0.18,
-    "kultur": 0.18,
-    "luftfahrt": 0.2,
-    "unterhaltung": 0.15
-   },
+   "jobs": {"gastro":0.5,"kultur":0.5,"unterhaltung":0.6,"luftfahrt":0.4,"sport":0.7,"gesundheit":1.6,"logistik":1.5,"it":1.3},
+   "layoff": {"gastro":0.18,"kultur":0.18,"luftfahrt":0.2,"unterhaltung":0.15},
    "ab": 2027
   },
-  {
-   "id": "teuerung",
-   "emoji": "💸",
-   "title": "Teuerung",
-   "hint": "Alles wird teurer, vor allem Essen und Miete. Wer jetzt nicht über Gehalt redet, verliert.",
-   "end": "Die Preise steigen nicht mehr. Billiger wird es trotzdem nicht.",
-   "short": "Teuerung: Gehalt ansprechen",
-   "years": [
-    2,
-    3
-   ],
-   "weight": 1.2,
-   "topic": "karriere",
-   "living": 0.18,
-   "jobs": {
-    "*": 0.9
-   }
-  },
-  {
-   "id": "energiekrise",
-   "emoji": "🔌",
-   "title": "Energiekrise",
-   "hint": "Strom und Heizung kosten das Doppelte. Manchmal bleibt es einfach dunkel.",
-   "end": "Die Energiekrise ist vorbei. Das Licht brennt wieder, auch in leeren Räumen.",
-   "short": "Energiekrise: Heizen ist teuer",
-   "years": [
-    1,
-    2
-   ],
-   "weight": 1,
-   "topic": "besitz",
-   "cost": 1100,
-   "living": 0.03,
-   "jobs": {
-    "industrie": 0.6,
-    "gastro": 0.8,
-    "handwerk": 1.4,
-    "bau": 1.2
-   },
-   "layoff": {
-    "industrie": 0.14
-   }
-  },
+  {"id":"teuerung","emoji":"💸","title":"Teuerung","hint":"Alles wird teurer, vor allem Essen und Miete. Wer jetzt nicht über Gehalt redet, verliert.","end":"Die Preise steigen nicht mehr. Billiger wird es trotzdem nicht.","short":"Teuerung: Gehalt ansprechen","years":[2,3],"weight":1.2,"topic":"karriere","living":0.18,"jobs":{"*":0.9}},
+  {"id":"energiekrise","emoji":"🔌","title":"Energiekrise","hint":"Strom und Heizung kosten das Doppelte. Manchmal bleibt es einfach dunkel.","end":"Die Energiekrise ist vorbei. Das Licht brennt wieder, auch in leeren Räumen.","short":"Energiekrise: Heizen ist teuer","years":[1,2],"weight":1,"topic":"besitz","cost":1100,"living":0.03,"jobs":{"industrie":0.6,"gastro":0.8,"handwerk":1.4,"bau":1.2},"layoff":{"industrie":0.14}},
   {
    "id": "ki",
    "emoji": "🤖",
@@ -83,272 +25,24 @@
    "hint": "Programme übernehmen halbe Berufe. Andere Berufe zahlen plötzlich mehr.",
    "end": "Der KI-Umbruch ist durch. Die Programme machen jetzt auch Fehler, nur schneller.",
    "short": "KI-Umbruch: Jobs im Wandel",
-   "years": [
-    2,
-    3
-   ],
+   "years": [2,3],
    "weight": 1,
    "topic": "karriere",
-   "jobs": {
-    "medien": 0.55,
-    "finanzen": 0.7,
-    "beratung": 0.7,
-    "recht": 0.8,
-    "it": 1.4,
-    "forschung": 1.4,
-    "handwerk": 1.4,
-    "gesundheit": 1.2,
-    "sozial": 1.2
-   },
-   "salary": {
-    "it": 3,
-    "forschung": 3,
-    "handwerk": 3
-   },
-   "layoff": {
-    "medien": 0.18,
-    "finanzen": 0.12,
-    "beratung": 0.12
-   },
+   "jobs": {"medien":0.55,"finanzen":0.7,"beratung":0.7,"recht":0.8,"it":1.4,"forschung":1.4,"handwerk":1.4,"gesundheit":1.2,"sozial":1.2},
+   "salary": {"it":3,"forschung":3,"handwerk":3},
+   "layoff": {"medien":0.18,"finanzen":0.12,"beratung":0.12},
    "ab": 2027
   },
-  {
-   "id": "katastrophe",
-   "emoji": "🌪️",
-   "title": "Naturkatastrophe",
-   "hint": "Die Natur hat zugeschlagen. Das ganze Land räumt auf und baut neu.",
-   "end": "Die Aufräumarbeiten sind geschafft. An vielen Häusern sieht man noch die Linie.",
-   "short": "Katastrophe: Bau sucht Leute",
-   "years": [
-    1,
-    2
-   ],
-   "weight": 1,
-   "topic": "karriere",
-   "cost": 500,
-   "jobs": {
-    "bau": 1.6,
-    "handwerk": 1.6,
-    "sozial": 1.3,
-    "gesundheit": 1.2
-   }
-  },
-  {
-   "id": "protest",
-   "emoji": "✊",
-   "title": "Protestbewegung",
-   "hint": "Jeden Freitag sind die Straßen voll. Alle haben eine Meinung, auch deine Familie.",
-   "end": "Die Proteste werden leiser. Einiges hat sich wirklich geändert.",
-   "short": "Proteste: misch dich ein",
-   "years": [
-    1,
-    2
-   ],
-   "weight": 1,
-   "topic": "politik",
-   "notIn": [
-    "CN",
-    "AE"
-   ],
-   "jobs": {
-    "medien": 1.2
-   }
-  },
-  {
-   "id": "turnier",
-   "emoji": "🏟️",
-   "title": "Weltturnier im Land",
-   "hint": "Die ganze Welt kommt zu Besuch. Hotels sind voll, die Mieten steigen.",
-   "end": "Das Weltturnier ist vorbei. Die Fahnen hängen noch wochenlang an den Balkonen.",
-   "short": "Weltturnier: Volksfest im Land",
-   "years": [
-    2,
-    2
-   ],
-   "weight": 0.9,
-   "topic": "sport",
-   "living": 0.05,
-   "jobs": {
-    "gastro": 1.6,
-    "sport": 1.5,
-    "handel": 1.3,
-    "unterhaltung": 1.4,
-    "logistik": 1.2
-   },
-   "ab": 2031
-  },
-  {
-   "id": "weltraum",
-   "emoji": "🚀",
-   "title": "Weltraumfieber",
-   "hint": "Eine Mondstation wird gebaut. Alle reden von Raketen, viele investieren blind.",
-   "end": "Das Weltraumfieber kühlt ab. Die Mondstation hat jetzt einen Kaffeeautomaten.",
-   "short": "Weltraumfieber: neue Jobs",
-   "years": [
-    2,
-    3
-   ],
-   "weight": 0.8,
-   "topic": "karriere",
-   "jobs": {
-    "luftfahrt": 1.8,
-    "forschung": 1.6,
-    "industrie": 1.3,
-    "it": 1.2
-   },
-   "salary": {
-    "luftfahrt": 3
-   },
-   "ab": 2027
-  },
-  {
-   "id": "fusion",
-   "emoji": "⚛️",
-   "title": "Kernfusion",
-   "hint": "Das erste Fusionskraftwerk läuft. Strom kostet fast nichts mehr, und die halbe Industrie baut um.",
-   "end": "Strom aus Kernfusion ist jetzt normal. Niemand macht mehr das Licht aus.",
-   "short": "Kernfusion: Strom fast gratis",
-   "years": [
-    2,
-    3
-   ],
-   "weight": 0.03,
-   "ab": 2036,
-   "einmal": true,
-   "topic": "besitz",
-   "living": -0.04,
-   "jobs": {
-    "industrie": 1.5,
-    "forschung": 1.7,
-    "handwerk": 1.4
-   },
-   "salary": {
-    "industrie": 3,
-    "forschung": 3,
-    "handwerk": 2
-   }
-  },
-  {
-   "id": "mars",
-   "emoji": "🪐",
-   "title": "Menschen auf dem Mars",
-   "hint": "Sechs Menschen sind auf dem Mars gelandet. Alle Kinder wollen Astronaut werden, viele Erwachsene auch.",
-   "end": "Auf dem Mars wohnen jetzt Leute. Sie beschweren sich über das Essen, also ist alles gut.",
-   "short": "Menschen auf dem Mars",
-   "years": [
-    2,
-    3
-   ],
-   "weight": 0.03,
-   "ab": 2038,
-   "einmal": true,
-   "topic": "karriere",
-   "jobs": {
-    "luftfahrt": 1.9,
-    "forschung": 1.7,
-    "it": 1.3
-   },
-   "salary": {
-    "luftfahrt": 3,
-    "forschung": 2
-   }
-  },
-  {
-   "id": "heilung",
-   "emoji": "🧬",
-   "title": "Krebs ist heilbar",
-   "hint": "Eine Spritze heilt fast jeden Krebs. Vor den Kliniken stehen Schlangen, und niemand beschwert sich über das Warten.",
-   "end": "Die Krebsspritze gibt es jetzt beim Hausarzt, zwischen Grippe und Tetanus.",
-   "short": "Durchbruch in der Medizin",
-   "years": [
-    2,
-    2
-   ],
-   "weight": 0.03,
-   "ab": 2034,
-   "einmal": true,
-   "topic": "du",
-   "jobs": {
-    "gesundheit": 1.6,
-    "forschung": 1.8
-   },
-   "salary": {
-    "gesundheit": 2,
-    "forschung": 3
-   }
-  },
-  {
-   "id": "signal",
-   "emoji": "📡",
-   "title": "Ein Signal aus dem All",
-   "hint": "Ein Teleskop empfängt ein Muster, das kein Zufall sein kann. Wir sind nicht allein, und niemand weiß, was man jetzt anzieht.",
-   "end": "Die Antwort ist unterwegs und braucht 120 Jahre. Die Welt atmet aus und geht wieder zur Arbeit.",
-   "short": "Wir sind nicht allein",
-   "years": [
-    2,
-    2
-   ],
-   "weight": 0.025,
-   "ab": 2032,
-   "einmal": true,
-   "topic": "du",
-   "jobs": {
-    "forschung": 1.8,
-    "medien": 1.4,
-    "luftfahrt": 1.4
-   }
-  },
-  {
-   "id": "sonnensturm",
-   "emoji": "🌞",
-   "title": "Großer Sonnensturm",
-   "hint": "Ein Sonnensturm hat Satelliten und Stromnetze lahmgelegt. Karten sind wieder aus Papier, Bargeld ist König.",
-   "end": "Die letzten Satelliten sind ersetzt. Die Papierkarte bleibt im Handschuhfach.",
-   "short": "Sonnensturm: Netze gestört",
-   "years": [
-    1,
-    2
-   ],
-   "weight": 0.03,
-   "ab": 2027,
-   "einmal": true,
-   "topic": "besitz",
-   "living": 0.03,
-   "cost": 300,
-   "noTravel": true,
-   "jobs": {
-    "it": 0.8,
-    "handwerk": 1.6,
-    "industrie": 1.3,
-    "logistik": 0.8
-   },
-   "salary": {
-    "handwerk": 3
-   }
-  },
-  {
-   "id": "aschewinter",
-   "emoji": "🌫️",
-   "title": "Jahr ohne Sommer",
-   "hint": "Ein Vulkan am anderen Ende der Welt hat den Himmel verdunkelt. Es schneit im Juni, und Tomaten sind Luxus.",
-   "end": "Die Sonne ist wieder da. Alle stehen auf der Straße und schauen hoch, mit Sonnenbrand.",
-   "short": "Jahr ohne Sommer: teures Essen",
-   "years": [
-    1,
-    2
-   ],
-   "weight": 0.03,
-   "ab": 2027,
-   "einmal": true,
-   "topic": "besitz",
-   "living": 0.06,
-   "cost": 350,
-   "illness": 0.08,
-   "jobs": {
-    "natur": 0.7,
-    "luftfahrt": 0.6
-   }
-  },
+  {"id":"katastrophe","emoji":"🌪️","title":"Naturkatastrophe","hint":"Die Natur hat zugeschlagen. Das ganze Land räumt auf und baut neu.","end":"Die Aufräumarbeiten sind geschafft. An vielen Häusern sieht man noch die Linie.","short":"Katastrophe: Bau sucht Leute","years":[1,2],"weight":1,"topic":"karriere","cost":500,"jobs":{"bau":1.6,"handwerk":1.6,"sozial":1.3,"gesundheit":1.2}},
+  {"id":"protest","emoji":"✊","title":"Protestbewegung","hint":"Jeden Freitag sind die Straßen voll. Alle haben eine Meinung, auch deine Familie.","end":"Die Proteste werden leiser. Einiges hat sich wirklich geändert.","short":"Proteste: misch dich ein","years":[1,2],"weight":1,"topic":"politik","notIn":["CN","AE"],"jobs":{"medien":1.2}},
+  {"id":"turnier","emoji":"🏟️","title":"Weltturnier im Land","hint":"Die ganze Welt kommt zu Besuch. Hotels sind voll, die Mieten steigen.","end":"Das Weltturnier ist vorbei. Die Fahnen hängen noch wochenlang an den Balkonen.","short":"Weltturnier: Volksfest im Land","years":[2,2],"weight":0.9,"topic":"sport","living":0.05,"jobs":{"gastro":1.6,"sport":1.5,"handel":1.3,"unterhaltung":1.4,"logistik":1.2},"ab":2031},
+  {"id":"weltraum","emoji":"🚀","title":"Weltraumfieber","hint":"Eine Mondstation wird gebaut. Alle reden von Raketen, viele investieren blind.","end":"Das Weltraumfieber kühlt ab. Die Mondstation hat jetzt einen Kaffeeautomaten.","short":"Weltraumfieber: neue Jobs","years":[2,3],"weight":0.8,"topic":"karriere","jobs":{"luftfahrt":1.8,"forschung":1.6,"industrie":1.3,"it":1.2},"salary":{"luftfahrt":3},"ab":2027},
+  {"id":"fusion","emoji":"⚛️","title":"Kernfusion","hint":"Das erste Fusionskraftwerk läuft. Strom kostet fast nichts mehr, und die halbe Industrie baut um.","end":"Strom aus Kernfusion ist jetzt normal. Niemand macht mehr das Licht aus.","short":"Kernfusion: Strom fast gratis","years":[2,3],"weight": 0.013,"ab":2036,"einmal":true,"topic":"besitz","living":-0.04,"jobs":{"industrie":1.5,"forschung":1.7,"handwerk":1.4},"salary":{"industrie":3,"forschung":3,"handwerk":2}},
+  {"id":"mars","emoji":"🪐","title":"Menschen auf dem Mars","hint":"Sechs Menschen sind auf dem Mars gelandet. Alle Kinder wollen Astronaut werden, viele Erwachsene auch.","end":"Auf dem Mars wohnen jetzt Leute. Sie beschweren sich über das Essen, also ist alles gut.","short":"Menschen auf dem Mars","years":[2,3],"weight": 0.013,"ab":2038,"einmal":true,"topic":"karriere","jobs":{"luftfahrt":1.9,"forschung":1.7,"it":1.3},"salary":{"luftfahrt":3,"forschung":2}},
+  {"id":"heilung","emoji":"🧬","title":"Krebs ist heilbar","hint":"Eine Spritze heilt fast jeden Krebs. Vor den Kliniken stehen Schlangen, und niemand beschwert sich über das Warten.","end":"Die Krebsspritze gibt es jetzt beim Hausarzt, zwischen Grippe und Tetanus.","short":"Durchbruch in der Medizin","years":[2,2],"weight": 0.013,"ab":2034,"einmal":true,"topic":"du","jobs":{"gesundheit":1.6,"forschung":1.8},"salary":{"gesundheit":2,"forschung":3}},
+  {"id":"signal","emoji":"📡","title":"Ein Signal aus dem All","hint":"Ein Teleskop empfängt ein Muster, das kein Zufall sein kann. Wir sind nicht allein, und niemand weiß, was man jetzt anzieht.","end":"Die Antwort ist unterwegs und braucht 120 Jahre. Die Welt atmet aus und geht wieder zur Arbeit.","short":"Wir sind nicht allein","years":[2,2],"weight": 0.013,"ab":2032,"einmal":true,"topic":"du","jobs":{"forschung":1.8,"medien":1.4,"luftfahrt":1.4}},
+  {"id":"sonnensturm","emoji":"🌞","title":"Großer Sonnensturm","hint":"Ein Sonnensturm hat Satelliten und Stromnetze lahmgelegt. Karten sind wieder aus Papier, Bargeld ist König.","end":"Die letzten Satelliten sind ersetzt. Die Papierkarte bleibt im Handschuhfach.","short":"Sonnensturm: Netze gestört","years":[1,2],"weight": 0.013,"ab":2027,"einmal":true,"topic":"besitz","living":0.03,"cost":300,"noTravel":true,"jobs":{"it":0.8,"handwerk":1.6,"industrie":1.3,"logistik":0.8},"salary":{"handwerk":3}},
+  {"id":"aschewinter","emoji":"🌫️","title":"Jahr ohne Sommer","hint":"Ein Vulkan am anderen Ende der Welt hat den Himmel verdunkelt. Es schneit im Juni, und Tomaten sind Luxus.","end":"Die Sonne ist wieder da. Alle stehen auf der Straße und schauen hoch, mit Sonnenbrand.","short":"Jahr ohne Sommer: teures Essen","years":[1,2],"weight": 0.013,"ab":2027,"einmal":true,"topic":"besitz","living":0.06,"cost":350,"illness":0.08,"jobs":{"natur":0.7,"luftfahrt":0.6}},
   {
    "id": "superki",
    "emoji": "🧠",
@@ -356,31 +50,36 @@
    "hint": "Eine KI ist jetzt in allem besser als alle Menschen zusammen. Sie ist höflich, und das macht viele nervös.",
    "end": "Die Superintelligenz hat sich in ein Hobby zurückgezogen: Sie züchtet Moos. Man kann sie noch fragen, sie antwortet langsam.",
    "short": "Eine KI kann jetzt alles",
-   "years": [
-    2,
-    3
-   ],
-   "weight": 0.03,
+   "years": [2,3],
+   "weight": 0.013,
    "ab": 2035,
    "einmal": true,
    "topic": "karriere",
    "living": -0.03,
-   "jobs": {
-    "it": 0.6,
-    "finanzen": 0.6,
-    "medien": 0.6,
-    "beratung": 0.6,
-    "recht": 0.7,
-    "handwerk": 1.4,
-    "sozial": 1.5,
-    "gesundheit": 1.2
-   },
-   "layoff": {
-    "it": 0.12,
-    "finanzen": 0.12,
-    "beratung": 0.12,
-    "medien": 0.12
-   }
-  }
+   "jobs": {"it":0.6,"finanzen":0.6,"medien":0.6,"beratung":0.6,"recht":0.7,"handwerk":1.4,"sozial":1.5,"gesundheit":1.2},
+   "layoff": {"it":0.12,"finanzen":0.12,"beratung":0.12,"medien":0.12}
+  },
+  {"id":"bienen","emoji":"🐝","title":"Ohne Bienen","hint":"Die Bienen sind verschwunden, weltweit. Äpfel kosten so viel wie Schmuck, und Menschen mit Pinseln klettern in Bäume.","end":"Auf einem Balkon in Portugal wurde eine Biene gesehen. Dann zwei. Sie kommen zurück.","short":"Ohne Bienen: teures Obst","years":[2,3],"weight": 0.013,"ab":2030,"einmal":true,"topic":"besitz","living":0.06,"cost":250,"jobs":{"natur":1.7,"forschung":1.4,"gastro":0.8,"handel":0.9},"salary":{"natur":3}},
+  {"id":"magnetfeld","emoji":"🧭","title":"Der Polsprung","hint":"Nord ist jetzt Süd. Kompasse drehen durch, Zugvögel landen in Finnland, und über Rom leuchtet das Polarlicht.","end":"Das Magnetfeld hat sich beruhigt. Norden ist unten, und alle haben sich daran gewöhnt.","short":"Polsprung: Flüge gestört","years":[1,2],"weight": 0.013,"ab":2030,"einmal":true,"topic":"karriere","cost":280,"noTravel":true,"illness":0.04,"jobs":{"luftfahrt":0.4,"forschung":1.7,"logistik":0.8,"it":1.2}},
+  {
+   "id": "asteroid",
+   "emoji": "☄️",
+   "title": "Der Brocken",
+   "hint": "Ein Asteroid fliegt auf die Erde zu. Alle Länder bauen zusammen eine Rakete, die ihn wegschubsen soll. Einschlag, falls es schiefgeht: in zwei Jahren, an einem Dienstag.",
+   "end": "Die Rakete hat ihn getroffen. Er fliegt vorbei, so nah, dass man winken kann. Alle winken.",
+   "short": "Asteroid im Anflug",
+   "years": [2,2],
+   "weight": 0.013,
+   "ab": 2030,
+   "einmal": true,
+   "topic": "du",
+   "living": 0.04,
+   "cost": 200,
+   "jobs": {"luftfahrt":2,"forschung":1.8,"it":1.4,"industrie":1.4,"immobilien":0.5,"finanzen":0.7},
+   "salary": {"luftfahrt":5,"forschung":4}
+  },
+  {"id":"kaffee","emoji":"☕","title":"Die Welt ohne Kaffee","hint":"Ein Pilz hat alle Kaffeepflanzen der Erde vernichtet. Büros schweigen bis elf Uhr. Regierungen treten zurück, meist morgens.","end":"In einem Gewächshaus hat eine einzige Pflanze überlebt. Es gibt wieder Kaffee. Erwachsene umarmen Automaten.","short":"Kein Kaffee, nirgends","years":[1,2],"weight": 0.013,"ab":2028,"einmal":true,"topic":"karriere","cost":120,"jobs":{"gastro":0.6,"forschung":1.4,"*":0.95},"layoff":{"gastro":0.06}},
+  {"id":"wassernot","emoji":"🏜️","title":"Die große Dürre","hint":"Seit vierzehn Monaten hat es nicht geregnet. Flüsse sind Wanderwege, Wasser gibt es auf Karte, und Regenlieder sind auf Platz eins.","end":"Es regnet. Drei Tage lang geht niemand mit Schirm hinaus.","short":"Große Dürre: Wasser knapp","years":[1,2],"weight": 0.013,"ab":2030,"einmal":true,"topic":"besitz","living":0.05,"cost":420,"illness":0.05,"jobs":{"natur":0.6,"bau":1.3,"handwerk":1.3,"logistik":1.3,"gastro":0.8}},
+  {"id":"schlaf","emoji":"😴","title":"Die Schlafwelle","hint":"Ein harmloses Virus macht alle müde. Die halbe Welt schläft vierzehn Stunden am Tag. Termine heißen jetzt „irgendwann“.","end":"Die Menschheit ist aufgewacht. Sie sieht so gut aus wie nie und ist mit allem im Rückstand.","short":"Schlafwelle: alles dauert","years":[1,2],"weight": 0.013,"ab":2030,"einmal":true,"topic":"du","cost":150,"illness":0.1,"jobs":{"gesundheit":1.6,"*":1.15},"salary":{"gesundheit":3}}
  ]
 }

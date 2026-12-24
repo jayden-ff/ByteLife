@@ -485,7 +485,7 @@
    "text": "13. April 2029. Der Asteroid Apophis, so groß wie drei Fußballfelder, fliegt näher an der Erde vorbei als manche Satelliten. Er wird nicht treffen. Die Forscher sagen das sehr oft.",
    "emoji": "🌠",
    "conditions": {"jahr":2029,"minAge":3,"flagsNone":["inHaft"]},
-   "weight": 180,
+   "weight": 50,
    "once": true,
    "choices": [
     {"label":"Ihn mit bloßem Auge suchen","outcomes":[{"chance":3,"text":"Ein heller Punkt zieht ruhig durch die Sterne. So nah kommt dir so etwas nie wieder.","effects":{"stats":{"happiness":12,"smarts":1}}},{"text":"Du verfolgst zwanzig Minuten lang ein Flugzeug nach Palma.","effects":{"stats":{"happiness":5}}}]},
@@ -503,7 +503,7 @@
    "text": "Nach mehr als einem halben Jahrhundert stehen wieder Menschen auf dem Mond. Diesmal in Farbe, scharf und mit Werbepause.",
    "emoji": "🌙",
    "conditions": {"jahr":{"min":2028,"max":2034},"minAge":5,"flagsNone":["inHaft"]},
-   "weight": 10,
+   "weight": 4,
    "once": true,
    "choices": [
     {"label":"Die ganze Nacht zuschauen","outcomes":[{"text":"Der Staub fliegt in hohen Bögen. Du hattest vergessen zu essen.","effects":{"stats":{"happiness":13,"health":-1}}}]},
@@ -521,7 +521,7 @@
    "text": "In den USA wird gewählt. Zur Wahl stehen eine Raumfahrerin, ein früherer Wrestler und ein Mann, der seit elf Stunden redet und immer noch beim ersten Punkt ist.",
    "emoji": "🗳️",
    "conditions": {"jahr":{"min":2028,"alle":4},"minAge":10,"flagsNone":["inHaft"]},
-   "weight": 7,
+   "weight": 5,
    "cooldown": 16,
    "choices": [
     {"label":"Die ganze Wahlnacht wach bleiben","outcomes":[{"text":"Um fünf Uhr früh fehlt noch ein Bezirk mit neun Leuten. Alle neun sind berühmt.","effects":{"stats":{"happiness":7,"health":-1,"smarts":1}}}]},
@@ -677,6 +677,429 @@
     {"label":"Behaupten, du hättest Dinosaurier gesehen","outcomes":[{"text":"„Welche?“ Das Kind kennt vierzig Arten. Du kennst eine.","effects":{"stats":{"happiness":10},"vars":{"wild":1}}}]},
     {"conditions":{"jahr":{"min":2035}},"label":"Dein altes Handy zeigen","outcomes":[{"text":"Es wird herumgereicht wie eine Tonscherbe. „Und das habt ihr FESTGEHALTEN?“","effects":{"stats":{"happiness":11}}}]},
     {"label":"Zurückfragen, was heute gerade passiert","outcomes":[{"text":"Du bekommst einen Vortrag von vierzig Minuten. Du verstehst die Hälfte und bist sehr stolz.","effects":{"stats":{"happiness":12,"smarts":2},"bondAll":2}}]}
+   ]
+  },
+  {
+   "id": "zeit_sturmflut",
+   "title": "Die Nacht der Flut",
+   "text": "In der Nacht auf den 17. Februar 1962 drückt ein Orkan die Nordsee in die Elbe. In Hamburg brechen die Deiche, mehr als 300 Menschen sterben. Das Radio läuft den ganzen Tag.",
+   "emoji": "🌊",
+   "conditions": {"jahr":1962,"minAge":5,"country":["DE"],"flagsNone":["inHaft"]},
+   "weight": 120,
+   "once": true,
+   "choices": [
+    {"label":"Decken und Kleidung zur Sammelstelle bringen","outcomes":[{"text":"Eine Frau faltet deine Decke auseinander und legt sie einem Jungen um. Er sagt nichts und nickt.","effects":{"stats":{"happiness":4},"vars":{"herz":2}}}]},
+    {"conditions":{"minAge":14},"label":"Sandsäcke füllen helfen","outcomes":[{"text":"Neben dir schaufeln Soldaten, Lehrlinge und ein Pfarrer. Niemand fragt, wer wer ist.","effects":{"stats":{"happiness":5,"fitness":2},"vars":{"herz":2}}}]},
+    {"label":"Die ganze Nacht Radio hören","outcomes":[{"text":"Sie lesen Straßennamen vor. Irgendwann kennst du sie alle.","effects":{"stats":{"happiness":-4,"smarts":1}}}]},
+    {"label":"Jemanden aufnehmen, der alles verloren hat","outcomes":[{"text":"Aus drei Nächten werden vier Monate. Danach schreibt ihr euch ein Leben lang zu Weihnachten.","effects":{"moneyLocal":-300,"stats":{"happiness":8},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Fragen, warum niemand gewarnt hat","outcomes":[{"text":"Danach werden die Deiche höher und die Sirenen lauter. Es war die richtige Frage.","effects":{"stats":{"smarts":3}}}]},
+    {"label":"Deiner Familie sagen, dass du sie lieb hast","outcomes":[{"text":"Das sagt man bei euch eigentlich nicht. An diesem Abend schon.","effects":{"stats":{"happiness":5},"bondAll":5}}]}
+   ]
+  },
+  {
+   "id": "zeit_florenz",
+   "title": "Engel aus Schlamm",
+   "text": "4. November 1966. Der Arno überflutet Florenz. Menschen sterben, und in den Kellern der Bibliothek liegen Hunderttausende Bücher im Schlamm. Aus der ganzen Welt reisen junge Leute an, um sie zu retten.",
+   "emoji": "📚",
+   "conditions": {"jahr":1966,"minAge":8,"country":["IT"],"flagsNone":["inHaft"]},
+   "weight": 130,
+   "once": true,
+   "choices": [
+    {"conditions":{"minAge":14},"label":"Hinfahren und in der Kette stehen","outcomes":[{"text":"Von Hand zu Hand, tagelang. Man nennt euch die Schlammengel.","effects":{"stats":{"happiness":10,"fitness":1},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Seiten zum Trocknen aufhängen","outcomes":[{"text":"Ein Buch von 1540 hängt an deiner Wäscheleine. Du atmest sehr vorsichtig.","effects":{"stats":{"happiness":8,"smarts":2}}}]},
+    {"label":"Suppe für die Helfer kochen","outcomes":[{"text":"Studenten aus zwölf Ländern sagen in zwölf Sprachen danke. Du verstehst alle.","effects":{"moneyLocal":-60,"stats":{"happiness":9},"vars":{"herz":2}}}]},
+    {"label":"Einem alten Handwerker die Werkstatt freischaufeln","outcomes":[{"text":"Er findet seinen Hobel wieder und weint. Er macht am nächsten Morgen auf.","effects":{"stats":{"happiness":8,"fitness":2},"vars":{"herz":2}}}]},
+    {"label":"Lernen, wie man Bilder rettet","outcomes":[{"text":"Reispapier, Geduld, keine Eile. Es gilt für fast alles im Leben.","effects":{"stats":{"happiness":5,"smarts":3}}}]},
+    {"label":"Still am Ufer stehen","outcomes":[{"text":"Der Fluss tut so, als wäre nichts gewesen.","effects":{"stats":{"happiness":-3},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_schnee",
+   "title": "Der Norden verschwindet",
+   "text": "Kurz vor Silvester 1978 fällt die Temperatur in wenigen Stunden um mehr als zwanzig Grad. Dann kommt der Schnee, tagelang, meterhoch. Dörfer sind abgeschnitten, Züge stecken fest, der Strom ist weg.",
+   "emoji": "❄️",
+   "conditions": {"jahr":1978,"minAge":4,"country":["DE"],"flagsNone":["inHaft"]},
+   "weight": 110,
+   "once": true,
+   "choices": [
+    {"label":"Einen Tunnel zu den Nachbarn graben","outcomes":[{"text":"Nach vier Stunden klopfst du an ihre Tür. Von oben. Sie haben noch Kohle, ihr habt noch Brot.","effects":{"stats":{"happiness":11,"fitness":2},"vars":{"herz":1}}}]},
+    {"label":"Aus dem ersten Stock springen","outcomes":[{"chance":2,"text":"Du landest bis zur Brust im Schnee und kommst eine Stunde nicht mehr heraus. Herrlich.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}},{"text":"Unter dem Schnee stand die Mülltonne.","effects":{"stats":{"happiness":5,"health":-4}}}]},
+    {"label":"Mit den Leuten im steckengebliebenen Zug Silvester feiern","outcomes":[{"text":"Achtzig Fremde, eine Flasche Sekt, ein Akkordeon. Ihr trefft euch seitdem jedes Jahr.","effects":{"stats":{"happiness":13},"vars":{"herz":1}}}]},
+    {"label":"Der alten Frau nebenan Holz bringen","outcomes":[{"text":"Sie hat schon 1947 geheizt, ohne alles. Sie zeigt dir, wie das geht.","effects":{"stats":{"happiness":8,"smarts":1},"vars":{"herz":2}}}]},
+    {"label":"Beim Räumen helfen, bis der Panzer kommt","outcomes":[{"text":"Die Straße ist frei. Eine Stunde später ist sie wieder weg.","effects":{"stats":{"happiness":5,"fitness":3}}}]},
+    {"label":"Drinbleiben und Karten spielen","outcomes":[{"text":"Vier Tage, 212 Runden. Ihr redet danach eine Woche nicht miteinander.","effects":{"stats":{"happiness":8},"bondAll":1}}]},
+    {"label":"Im Stall die Kühe von Hand melken","outcomes":[{"text":"Ohne Strom geht nur die Hand. Nach der zwanzigsten Kuh spürst du deine nicht mehr.","effects":{"stats":{"happiness":7,"fitness":2},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_helens",
+   "title": "Der Berg ist kleiner geworden",
+   "text": "18. Mai 1980. Der Mount St. Helens bricht aus und verliert dabei seine Spitze, fast 400 Meter. 57 Menschen sterben. In elf Bundesstaaten fällt Asche.",
+   "emoji": "🌋",
+   "conditions": {"jahr":1980,"minAge":5,"country":["US","CA"],"flagsNone":["inHaft"]},
+   "weight": 110,
+   "once": true,
+   "choices": [
+    {"label":"Asche vom Dach schaufeln","outcomes":[{"text":"Sie ist schwerer als Schnee und schmilzt nicht. Nachbarn bilden eine Reihe.","effects":{"stats":{"happiness":3,"fitness":2},"vars":{"herz":1}}}]},
+    {"label":"Ein Glas Asche aufheben","outcomes":[{"text":"Es steht seitdem im Regal. Manchmal liest jemand das Datum und wird still.","effects":{"stats":{"happiness":2,"smarts":1}}}]},
+    {"label":"Alles über Vulkane lesen","outcomes":[{"text":"Der Berg hatte wochenlang gewarnt. Du hörst seitdem genauer hin.","effects":{"stats":{"happiness":3,"smarts":3}}}]},
+    {"label":"Für die Familien spenden","outcomes":[{"text":"Auf dem Umschlag steht nur „für die vom Berg“. Er kommt an.","effects":{"moneyLocal":-60,"vars":{"herz":2},"stats":{"happiness":3}}}]},
+    {"label":"Später wiederkommen und Bäume pflanzen","outcomes":[{"text":"Zwischen grauen Stämmen wächst zuerst eine Lupine. Du kniest dich davor.","effects":{"stats":{"happiness":9},"vars":{"herz":1,"karma":1}}}]},
+    {"label":"Mitten am Tag das Licht anmachen","outcomes":[{"text":"Um zwölf ist es Nacht. Die Hühner gehen schlafen. Du fast auch.","effects":{"stats":{"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_hagel",
+   "title": "Tennisbälle vom Himmel",
+   "text": "12. Juli 1984, München, abends. Der Himmel wird grün. Dann fallen Eiskugeln, so groß wie Tennisbälle, auf Hunderttausende Autos und Dächer.",
+   "emoji": "🧊",
+   "conditions": {"jahr":1984,"minAge":5,"country":["DE"],"flagsNone":["inHaft"]},
+   "weight": 100,
+   "once": true,
+   "choices": [
+    {"label":"Unter dem Küchentisch warten","outcomes":[{"text":"Es klingt, als würde jemand das Haus auspacken. Nach zwanzig Minuten ist es still.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Die größte Kugel ins Gefrierfach legen","outcomes":[{"text":"Neun Zentimeter. Sie liegt noch Jahre zwischen den Erbsen und wird jedem Gast gezeigt.","effects":{"stats":{"happiness":11,"smarts":1}}}]},
+    {"conditions":{"minAge":18},"label":"Das Auto retten","outcomes":[{"text":"Eine Matratze auf dem Dach. Das Auto hat drei Dellen, die Matratze vierzig.","effects":{"stats":{"happiness":8},"moneyLocal":-200,"vars":{"wild":1}}},{"text":"Zu spät. Es sieht aus wie ein Golfball. Du fährst es noch neun Jahre so.","effects":{"stats":{"happiness":2},"moneyLocal":-900}}]},
+    {"label":"Nachbarn beim Abdecken der Dächer helfen","outcomes":[{"text":"Bis Mitternacht mit Planen und Taschenlampen. Danach gibt es Bier und kaltes Grillfleisch.","effects":{"stats":{"happiness":9,"fitness":2},"vars":{"herz":2}}}]},
+    {"label":"Mit Eis vom Himmel Limonade kühlen","outcomes":[{"text":"Schmeckt nach Gewitter.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
+    {"label":"Einen verletzten Mauersegler aufpäppeln","outcomes":[{"text":"Drei Wochen im Schuhkarton. Dann ein Fenster, ein Zögern, und weg.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_challenger",
+   "title": "73 Sekunden",
+   "text": "28. Januar 1986. Die Raumfähre Challenger zerbricht 73 Sekunden nach dem Start. Sieben Menschen sterben, darunter eine Lehrerin, die aus dem All unterrichten wollte. Viele Schulklassen haben live zugesehen.",
+   "emoji": "🕯️",
+   "conditions": {"jahr":1986,"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 90,
+   "once": true,
+   "choices": [
+    {"label":"Die sieben Namen aufschreiben","outcomes":[{"text":"Du sagst sie einmal laut. Es fühlt sich richtig an.","effects":{"vars":{"herz":2}}}]},
+    {"conditions":{"maxAge":18},"label":"Deiner Lehrerin eine Blume bringen","outcomes":[{"text":"Sie hatte auch so eine Bewerbung geschrieben. Sie stellt die Blume ans Fenster.","effects":{"stats":{"happiness":4},"vars":{"herz":2},"grades":2}}]},
+    {"label":"Lernen, was ein Dichtungsring ist","outcomes":[{"text":"Jemand hatte vor der Kälte gewarnt. Du nimmst dir vor, laut zu sein, wenn es wichtig ist.","effects":{"stats":{"smarts":3}}}]},
+    {"label":"Abends zu den Sternen schauen","outcomes":[{"text":"Sie sind genau so weit weg wie gestern. Trotzdem ist etwas anders.","effects":{"stats":{"happiness":-3},"vars":{"herz":1}}}]},
+    {"label":"Trotzdem Astronaut/in werden wollen","outcomes":[{"text":"„Gerade deshalb“, sagst du. Niemand lacht.","effects":{"stats":{"happiness":3,"smarts":2},"vars":{"wild":1}}}]},
+    {"label":"Mit den anderen darüber reden","outcomes":[{"text":"Ihr sitzt lange zusammen. Es hilft, dass alle dasselbe gesehen haben.","effects":{"stats":{"happiness":1},"bondAll":3}}]}
+   ]
+  },
+  {
+   "id": "zeit_ozon",
+   "title": "Ein Loch im Himmel",
+   "text": "Über der Antarktis fehlt ein Stück Himmel. Forscher sagen: Das kommt auch aus Kühlschränken und Haarspray. In Montreal einigen sich die Staaten darauf, das Zeug zu verbieten. Alle. Wirklich.",
+   "emoji": "🧴",
+   "conditions": {"jahr":1987,"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 70,
+   "once": true,
+   "choices": [
+    {"label":"Das Haarspray wegwerfen","outcomes":[{"text":"Deine Frisur fällt in sich zusammen. Sie hat es für den Planeten getan.","effects":{"stats":{"happiness":5,"looks":-1},"vars":{"karma":1}}}]},
+    {"label":"Mit Hut, Schirm und Sonnenmilch rausgehen","outcomes":[{"text":"Du siehst aus wie ein Urlaub von 1910. Deine Haut dankt es dir vierzig Jahre später.","effects":{"stats":{"happiness":4,"health":2}}}]},
+    {"conditions":{"maxAge":19},"label":"Ein Plakat für die Schule malen","outcomes":[{"text":"Die Erde trägt ein Pflaster. Es hängt bis zu deinem Abschluss im Flur.","effects":{"stats":{"happiness":8,"smarts":1},"grades":3}}]},
+    {"label":"Wetten, dass die Staaten es nicht durchhalten","outcomes":[{"text":"Sie halten es durch. Du hast noch nie so gern Geld verloren.","effects":{"moneyLocal":-50,"stats":{"happiness":9}}}]},
+    {"label":"Den alten Kühlschrank richtig entsorgen","outcomes":[{"text":"Drei Treppen, zwei Freunde, ein guter Zweck und ein Rücken.","effects":{"stats":{"happiness":5,"health":-1,"fitness":1},"vars":{"karma":1}}}]},
+    {"label":"Fragen, wann das Loch wieder zu ist","outcomes":[{"text":"„In etwa achtzig Jahren“, sagt die Forscherin. Du schreibst es in den Kalender.","effects":{"stats":{"happiness":6,"smarts":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_oel",
+   "title": "Schwarzes Wasser",
+   "text": "Vor Alaska läuft ein Tanker auf ein Riff. Rund vierzig Millionen Liter Öl laufen ins Meer. Das Bild eines verklebten Seevogels geht um die Welt.",
+   "emoji": "🛢️",
+   "conditions": {"jahr":1989,"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 45,
+   "once": true,
+   "choices": [
+    {"label":"Beim Vögelwaschen helfen","outcomes":[{"text":"Spülmittel, lauwarmes Wasser, eine Zahnbürste. Einer von dreien schafft es. Um den geht es.","effects":{"stats":{"happiness":7},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Eine Woche lang nur Rad fahren","outcomes":[{"text":"Aus der Woche werden vier Jahre.","effects":{"stats":{"happiness":7,"fitness":3},"moneyLocal":100}}]},
+    {"label":"Einen wütenden Brief schreiben","outcomes":[{"text":"Seitdem müssen neue Tanker zwei Hüllen haben. Es waren viele Briefe.","effects":{"stats":{"happiness":5,"smarts":1},"vars":{"karma":1}}}]},
+    {"label":"Das Bild des Vogels aufhängen","outcomes":[{"text":"Es bleibt zehn Jahre hängen. Es wirkt jeden Morgen ein bisschen.","effects":{"stats":{"happiness":-1},"vars":{"herz":2}}}]},
+    {"label":"Für die Otter und Vögel spenden","outcomes":[{"text":"Du bekommst eine Karte mit einem Otter. Er sieht wieder flauschig aus.","effects":{"moneyLocal":-40,"stats":{"happiness":6},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_wurm",
+   "title": "Jemand liebt dich",
+   "text": "Mai 2000. In deinem Postfach liegt eine E-Mail mit dem Betreff „Ich liebe dich“. Sie ist von eurem Hausmeister. Millionen Menschen bekommen heute dieselbe.",
+   "emoji": "💌",
+   "conditions": {"jahr":2000,"minAge":9,"flagsNone":["inHaft"]},
+   "weight": 80,
+   "once": true,
+   "choices": [
+    {"label":"Sofort öffnen","outcomes":[{"text":"Alle Bilder auf dem Computer sind weg. 412 Menschen haben jetzt eine Liebeserklärung von dir, darunter dein Zahnarzt.","effects":{"stats":{"happiness":-3},"moneyLocal":-150,"vars":{"wild":1}}}]},
+    {"label":"Dem Hausmeister freundlich absagen","outcomes":[{"text":"„Ich habe nichts geschickt“, sagt er rot. Er bringt dir danach trotzdem immer das Paket hoch.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
+    {"label":"Den Stecker ziehen","outcomes":[{"text":"Als Einziger in der Straße hat dein Computer überlebt. Er heißt jetzt „der Überlebende“.","effects":{"stats":{"happiness":8,"smarts":2}}}]},
+    {"label":"Allen Nachbarn helfen, das Ding loszuwerden","outcomes":[{"text":"Neun Computer, neun Kuchen. Die Straße hält dich seitdem für ein Genie.","effects":{"moneyLocal":120,"stats":{"happiness":10,"smarts":1},"vars":{"herz":1}}}]},
+    {"label":"Die Mail ausdrucken und an den Kühlschrank hängen","outcomes":[{"text":"Es ist die einzige, die du dieses Jahr bekommst. Sie tut trotzdem gut.","effects":{"stats":{"happiness":9}}}]},
+    {"conditions":{"minAge":13},"label":"Selbst jemandem „Ich liebe dich“ schreiben, in echt","outcomes":[{"text":"Die Person löscht es ungelesen. Du rufst an. Das klappt.","effects":{"stats":{"happiness":13},"bondAll":3}}]}
+   ]
+  },
+  {
+   "id": "zeit_elbe",
+   "title": "Sandsäcke bis zum Morgen",
+   "text": "August 2002. Es hat geregnet wie nie zuvor. Donau und Elbe steigen auf Rekordhöhe, in Dresden steht der Bahnhof unter Wasser. Menschen sterben, Zehntausende müssen aus ihren Häusern.",
+   "emoji": "🌧️",
+   "conditions": {"jahr":2002,"minAge":7,"country":["DE","AT"],"flagsNone":["inHaft"]},
+   "weight": 130,
+   "once": true,
+   "choices": [
+    {"conditions":{"minAge":15},"label":"Hinfahren und Sandsäcke füllen","outcomes":[{"text":"Um vier Uhr morgens hält der Deich. Ein Fremder teilt sein letztes Brötchen mit dir.","effects":{"stats":{"happiness":9,"fitness":3},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Den Keller der Nachbarn leer räumen","outcomes":[{"text":"Ihr rettet die Fotoalben zuerst. Das war die richtige Reihenfolge.","effects":{"stats":{"happiness":7,"fitness":1},"vars":{"herz":2}}}]},
+    {"label":"Für die Flutopfer spenden","outcomes":[{"text":"Eine der größten Sammlungen, die es je gab. Dein Teil baut irgendwo eine Kellertreppe.","effects":{"moneyLocal":-100,"stats":{"happiness":5},"vars":{"herz":2}}}]},
+    {"label":"Bilder aus der Galerie nach oben tragen","outcomes":[{"text":"Menschen in Gummistiefeln tragen vierhundert Jahre alte Gemälde. Niemand redet, alle passen auf.","effects":{"stats":{"happiness":9,"smarts":2}}}]},
+    {"label":"Einen Hund aufnehmen, der gefunden wurde","outcomes":[{"text":"Nach neun Tagen steht seine Familie vor der Tür. Er springt, sie weinen, du auch.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Die Pegelstände verfolgen","outcomes":[{"chance":9,"text":",40 Meter. Du vergisst diese Zahl nie wieder.","effects":{"stats":{"happiness":-3,"smarts":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_hitze",
+   "title": "Der Sommer, der nicht aufhört",
+   "text": "August 2003, der heißeste Sommer seit Beginn der Messungen. Erst freuen sich alle. Dann werden die Nächte nicht mehr kühl, und in Europa sterben Zehntausende, vor allem alte Menschen, die allein wohnen.",
+   "emoji": "🥵",
+   "conditions": {"jahr":2003,"minAge":5,"country":["DE","AT","CH","FR","IT","ES","NL","GB"],"flagsNone":["inHaft"]},
+   "weight": 80,
+   "once": true,
+   "choices": [
+    {"label":"Jeden Tag bei der alten Nachbarin klingeln","outcomes":[{"text":"Wasser, nasse Tücher, ein Schwatz. Sie sagt später, das Schwätzen war das Wichtigste.","effects":{"stats":{"happiness":9},"vars":{"herz":3,"karma":2}}}]},
+    {"label":"Im Brunnen sitzen","outcomes":[{"text":"Der Bürgermeister kommt, um dich zu vertreiben. Er setzt sich dazu.","effects":{"stats":{"happiness":11},"vars":{"wild":1}}}]},
+    {"conditions":{"hasRole":"grosseltern"},"label":"Deine Großeltern in den Keller holen","outcomes":[{"text":"Dort sind es 19 Grad. Sie erzählen vom Krieg, vom Tanzen und vom Eiswagen.","effects":{"stats":{"happiness":10},"bondAll":4,"vars":{"herz":2}}}]},
+    {"label":"Einen Ventilator bauen","outcomes":[{"chance":2,"text":"Fahrradkette, Kuchenblech, Stolz. Er läuft bis September.","effects":{"stats":{"happiness":9,"smarts":2}}},{"text":"Er kühlt genau eine Stelle an der Wand.","effects":{"stats":{"happiness":4,"smarts":1}}}]},
+    {"label":"Nachts draußen schlafen","outcomes":[{"text":"Die halbe Straße liegt auf Matratzen im Hof. Jemand zeigt dir den Mars, so nah wie seit sechzigtausend Jahren nicht.","effects":{"stats":{"happiness":13,"smarts":1}}}]},
+    {"label":"Trotzdem mittags joggen","outcomes":[{"text":"Du wachst im Schatten auf. Jemand hat dir eine Wassermelone auf die Stirn gelegt.","effects":{"stats":{"happiness":2,"health":-5}}}]}
+   ]
+  },
+  {
+   "id": "zeit_dunkel",
+   "title": "Fünfzig Millionen im Dunkeln",
+   "text": "14. August 2003, kurz nach vier Uhr nachmittags. Im Nordosten der USA und in Kanada geht der Strom aus. Fünfzig Millionen Menschen stehen auf der Straße und schauen nach oben. Heute Nacht wird man die Milchstraße sehen.",
+   "emoji": "🔦",
+   "conditions": {"jahr":2003,"minAge":6,"country":["US","CA"],"flagsNone":["inHaft"]},
+   "weight": 140,
+   "once": true,
+   "choices": [
+    {"label":"Zu Fuß über die Brücke nach Hause","outcomes":[{"text":"Drei Stunden, in Bürohemd und Badelatschen vom Kiosk. Alle grüßen sich.","effects":{"stats":{"happiness":10,"fitness":2},"moneyLocal":-12}}]},
+    {"label":"Den Verkehr regeln","outcomes":[{"chance":2,"text":"Mit einer Warnweste und einem Kochlöffel. Es läuft besser als mit Ampel.","effects":{"stats":{"happiness":13},"vars":{"wild":1,"karma":1}}},{"text":"Du winkst alle gleichzeitig durch. Man steigt aus und lernt sich kennen.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"label":"Das ganze Eis vom Laden aufessen, bevor es schmilzt","outcomes":[{"text":"„Umsonst!“, ruft der Besitzer. Es ist die beste Straßenparty deines Lebens.","effects":{"stats":{"happiness":14,"health":-1}}}]},
+    {"label":"Leuten aus dem Fahrstuhl helfen","outcomes":[{"text":"Fünf Fremde, die sich jetzt duzen. Einer heiratet später eine andere.","effects":{"stats":{"happiness":11},"vars":{"herz":2}}}]},
+    {"label":"Aufs Dach steigen und Sterne ansehen","outcomes":[{"text":"Eine ganze Stadt sagt gleichzeitig „Oh“.","effects":{"stats":{"happiness":14,"smarts":1}}}]},
+    {"label":"Den Nachbarn Kerzen verkaufen","outcomes":[{"text":"Gutes Geschäft. Beim nächsten Straßenfest steht niemand neben dir.","effects":{"moneyLocal":180,"stats":{"happiness":1},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_katrina",
+   "title": "Die Dächer von New Orleans",
+   "text": "Ende August 2005. Hurrikan Katrina trifft die Golfküste, in New Orleans brechen die Deiche. Vier Fünftel der Stadt stehen unter Wasser, weit über tausend Menschen sterben. Auf den Dächern warten Familien auf Hilfe.",
+   "emoji": "🌀",
+   "conditions": {"jahr":2005,"minAge":8,"country":["US"],"flagsNone":["inHaft"]},
+   "weight": 150,
+   "once": true,
+   "choices": [
+    {"conditions":{"minAge":18},"label":"Mit einem Boot hinfahren","outcomes":[{"text":"Ihr holt an drei Tagen 41 Menschen, sechs Hunde und eine Trompete.","effects":{"stats":{"happiness":9,"fitness":2},"vars":{"herz":4,"karma":2},"moneyLocal":-300}}]},
+    {"label":"Eine Familie aufnehmen","outcomes":[{"text":"Aus zwei Wochen wird ein Schuljahr. Es riecht bei euch jetzt sonntags nach Gumbo.","effects":{"moneyLocal":-500,"stats":{"happiness":9},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Beim Wiederaufbau helfen","outcomes":[{"text":"Du streichst eine Tür blau. Jahre später schickt dir jemand ein Foto davon.","effects":{"stats":{"happiness":8,"fitness":2},"vars":{"herz":2}}}]},
+    {"label":"Fragen, warum die Hilfe so spät kam","outcomes":[{"text":"Viele fragen das. Die ehrliche Antwort tut weh.","effects":{"stats":{"happiness":-2,"smarts":2}}}]},
+    {"label":"Für die Menschen an der Küste spenden","outcomes":[{"text":"Eine Kirchengemeinde schickt einen Dankesbrief mit 212 Unterschriften.","effects":{"moneyLocal":-100,"stats":{"happiness":5},"vars":{"herz":2}}}]},
+    {"label":"Zuhören, als die erste Kapelle wieder spielt","outcomes":[{"text":"Erst langsam und traurig. Dann schnell. So macht man das dort.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_haiti",
+   "title": "35 Sekunden",
+   "text": "12. Januar 2010. In Haiti bebt die Erde etwa eine halbe Minute lang. Die Hauptstadt liegt in Trümmern, weit über hunderttausend Menschen sterben.",
+   "emoji": "🕊️",
+   "conditions": {"jahr":2010,"minAge":9,"flagsNone":["inHaft"]},
+   "weight": 60,
+   "once": true,
+   "choices": [
+    {"label":"Für Haiti spenden","outcomes":[{"text":"Weltweit geben in dieser Woche Millionen Menschen etwas. Einer davon bist du.","effects":{"moneyLocal":-80,"stats":{"happiness":4},"vars":{"herz":2}}}]},
+    {"label":"Ein Benefizkonzert organisieren","outcomes":[{"text":"Drei Chöre, eine Schülerband, ein ausverkaufter Saal. Es reicht für zwei Brunnen.","effects":{"stats":{"happiness":9},"vars":{"herz":2,"karma":1}}}]},
+    {"conditions":{"minAge":22},"label":"Als Helfer/in hinfliegen","outcomes":[{"text":"Du trägst sechs Wochen lang Wasser. Ein Mädchen bringt dir das Wort für „morgen“ bei.","effects":{"moneyLocal":-900,"stats":{"happiness":7,"fitness":2},"vars":{"herz":4,"karma":2}}}]},
+    {"label":"Nachlesen, warum manche Häuser stehen blieben","outcomes":[{"text":"Es lag am Beton und am Geld. Du vergisst das nicht.","effects":{"stats":{"happiness":-2,"smarts":3}}}]},
+    {"label":"Am Abend anrufen, wen du lieb hast","outcomes":[{"text":"„Einfach so“, sagst du. Sie verstehen es.","effects":{"stats":{"happiness":4},"bondAll":5}}]}
+   ]
+  },
+  {
+   "id": "zeit_meteor",
+   "title": "Zwei Sonnen am Morgen",
+   "text": "15. Februar 2013. Über Tscheljabinsk in Russland explodiert ein Stein aus dem All, heller als die Sonne. Rund 1.500 Menschen werden verletzt, fast alle durch Fensterscheiben. Niemand hatte ihn kommen sehen.",
+   "emoji": "☄️",
+   "conditions": {"jahr":2013,"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 60,
+   "once": true,
+   "choices": [
+    {"label":"Den Himmel absuchen","outcomes":[{"text":"Du findest ein Flugzeug, zwei Bussarde und einen steifen Nacken.","effects":{"stats":{"happiness":5,"smarts":1}}}]},
+    {"label":"Merken: bei hellem Licht weg vom Fenster","outcomes":[{"text":"Der Knall kommt erst zwei Minuten später. Eine Lehrerin dort wusste das und rettete ihre Klasse.","effects":{"stats":{"smarts":3}}}]},
+    {"label":"Dir einen Splitter kaufen","outcomes":[{"chance":2,"text":"Er ist echt, vier Milliarden Jahre alt und kleiner als eine Erbse.","effects":{"moneyLocal":-90,"stats":{"happiness":10,"smarts":1}}},{"text":"Er ist aus einer Auffahrt in Leipzig.","effects":{"moneyLocal":-90,"stats":{"happiness":2,"smarts":1}}}]},
+    {"label":"Einen Helm zum Spazieren tragen","outcomes":[{"text":"Zwei Wochen lang. Ein Hund erkennt dich nicht mehr.","effects":{"stats":{"happiness":7,"looks":-1},"vars":{"wild":1}}}]},
+    {"label":"Dich bei einer Sternwarte melden","outcomes":[{"text":"Sie suchen Freiwillige, die auf Bildern nach Punkten schauen. Einer heißt jetzt fast wie du.","effects":{"stats":{"happiness":10,"smarts":2}}}]},
+    {"label":"Dir etwas wünschen","outcomes":[{"text":"Man darf das bei Sternschnuppen jeder Größe.","effects":{"stats":{"happiness":8}}}]}
+   ]
+  },
+  {
+   "id": "zeit_kapstadt",
+   "title": "Tag null",
+   "text": "Kapstadt geht das Wasser aus. Fünfzig Liter pro Person und Tag, mehr ist nicht erlaubt. Die Stadt nennt ein Datum, an dem die Hähne zugedreht werden: Tag null.",
+   "emoji": "🚿",
+   "conditions": {"jahr":2018,"minAge":6,"country":["ZA"],"flagsNone":["inHaft"]},
+   "weight": 200,
+   "once": true,
+   "choices": [
+    {"label":"Neunzig Sekunden duschen, mit Eimer unter den Füßen","outcomes":[{"text":"Das Wasser spült danach die Toilette. Du kennst jedes Lied, das 90 Sekunden lang ist.","effects":{"stats":{"happiness":5,"smarts":1},"vars":{"karma":1}}}]},
+    {"label":"Eine Dusch-Hitliste für die Stadt machen","outcomes":[{"text":"Musiker kürzen ihre Lieder auf zwei Minuten. Alle singen, niemand trödelt.","effects":{"stats":{"happiness":12},"fame":3}}]},
+    {"label":"Für alte Nachbarn an der Quelle anstehen","outcomes":[{"text":"Vier Kanister, drei Stunden, elf neue Bekannte.","effects":{"stats":{"happiness":8,"fitness":2},"vars":{"herz":2}}}]},
+    {"label":"Den Rasen aufgeben","outcomes":[{"text":"Er ist jetzt braun. Dann baust du Kakteen an. Einer blüht.","effects":{"stats":{"happiness":7}}}]},
+    {"conditions":{"minAge":18},"label":"Heimlich den Pool füllen","outcomes":[{"text":"Die ganze Straße steht am Zaun und schweigt. Das ist schlimmer als die Strafe.","effects":{"moneyLocal":-600,"stats":{"happiness":-6},"vars":{"fies":2}}}]},
+    {"label":"Auf Regen hoffen","outcomes":[{"text":"Im Juni kommt er. Die Leute stehen mit offenem Mund auf der Straße. Tag null kommt nie.","effects":{"stats":{"happiness":13}}}]}
+   ]
+  },
+  {
+   "id": "zeit_kathedrale",
+   "title": "Der Dachstuhl brennt",
+   "text": "15. April 2019, Paris. Notre-Dame brennt. Der Dachstuhl aus über achthundert Jahre altem Holz stürzt ein. Auf den Brücken stehen Tausende und singen leise.",
+   "emoji": "⛪",
+   "conditions": {"jahr":2019,"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 55,
+   "once": true,
+   "choices": [
+    {"label":"Mitsingen, auch wenn du weit weg bist","outcomes":[{"text":"Du kennst den Text nicht. Die auf der Brücke auch nur halb.","effects":{"stats":{"happiness":3},"vars":{"herz":2}}}]},
+    {"label":"Eine Eiche für den neuen Dachstuhl stiften","outcomes":[{"text":"Aus über tausend Eichen wird ein neues Dach. In einer steckt ein bisschen von dir.","effects":{"moneyLocal":-60,"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Alte Urlaubsfotos suchen","outcomes":[{"text":"Deine Eltern, jung, vor der Rosette. Sie streiten gerade. Man sieht es.","effects":{"stats":{"happiness":8},"bondAll":3}}]},
+    {"label":"Lernen, wie man Balken mit der Axt behaut","outcomes":[{"text":"Nach zwei Wochenenden hast du einen Balken und einen sehr eigenen Oberkörper.","effects":{"stats":{"happiness":8,"fitness":3,"smarts":1}}}]},
+    {"label":"An die Bienen auf dem Dach denken","outcomes":[{"text":"Sie haben überlebt, alle drei Völker. Du freust dich mehr, als du erklären kannst.","effects":{"stats":{"happiness":11}}}]},
+    {"conditions":{"minAge":16},"label":"Zur Wiedereröffnung hinfahren","outcomes":[{"text":"Fünf Jahre später. Der Stein ist so hell, wie ihn seit Jahrhunderten niemand gesehen hat.","effects":{"moneyLocal":-250,"stats":{"happiness":12}}}]}
+   ]
+  },
+  {
+   "id": "zeit_ahr",
+   "title": "Als der Fluss kam",
+   "text": "In der Nacht auf den 15. Juli 2021 wird aus der kleinen Ahr ein reißender Strom. In Deutschland sterben mehr als 180 Menschen. Am Wochenende stauen sich auf der Autobahn die Autos: voller Schaufeln.",
+   "emoji": "🏚️",
+   "conditions": {"jahr":2021,"minAge":7,"country":["DE"],"flagsNone":["inHaft"]},
+   "weight": 110,
+   "once": true,
+   "choices": [
+    {"conditions":{"minAge":15},"label":"Mit Gummistiefeln in den Helferbus steigen","outcomes":[{"text":"Eimer um Eimer Schlamm. Am Abend gibt dir jemand, der nichts mehr hat, ein Glas Wein.","effects":{"stats":{"happiness":8,"fitness":3},"vars":{"herz":4,"karma":2}}}]},
+    {"conditions":{"minAge":21},"label":"Den Bagger vom Hof leihen und losfahren","outcomes":[{"text":"Du bleibst drei Wochen. Man kennt dich dort jetzt nur unter „Bagger“.","effects":{"stats":{"happiness":9},"moneyLocal":-400,"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Eine Waschmaschine verschenken","outcomes":[{"text":"Sie steht erst in einem Zelt, dann in einem neuen Haus.","effects":{"moneyLocal":-300,"stats":{"happiness":8},"vars":{"herz":2}}}]},
+    {"label":"Schlammige Weinflaschen kaufen","outcomes":[{"text":"Ungewaschen, mit Erde am Etikett. Jede hilft einem Winzer. Du öffnest nie eine.","effects":{"moneyLocal":-90,"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Die Warnapp einrichten, auch bei deinen Eltern","outcomes":[{"text":"Beim nächsten Probealarm fällt deinem Vater das Ei aus der Hand. Gut so.","effects":{"stats":{"smarts":2},"bondAll":2}}]},
+    {"label":"Jemandem zuhören, der dort gewohnt hat","outcomes":[{"text":"Du sagst fast nichts. Er sagt danach: „Danke, dass du nichts gesagt hast.“","effects":{"stats":{"happiness":3},"vars":{"herz":3}}}]}
+   ]
+  },
+  {
+   "id": "zeit_caramelo",
+   "title": "Das Pferd auf dem Dach",
+   "text": "Mai 2024. Im Süden Brasiliens stehen ganze Städte unter Wasser, mehr als 180 Menschen sterben. Und auf einem Dach steht tagelang ein Pferd, ganz still. Das Land nennt es Caramelo.",
+   "emoji": "🐴",
+   "conditions": {"jahr":2024,"minAge":6,"country":["BR"],"flagsNone":["inHaft"]},
+   "weight": 200,
+   "once": true,
+   "choices": [
+    {"conditions":{"minAge":18},"label":"Mit dem Boot helfen","outcomes":[{"text":"Ihr holt Menschen, Katzen, einen Papagei. Abends im Radio: Caramelo ist gerettet. Erwachsene Männer weinen.","effects":{"stats":{"happiness":12,"fitness":2},"vars":{"herz":3,"karma":1}}}]},
+    {"label":"Wasser und Decken schicken","outcomes":[{"text":"Der Lastwagen ist so voll, dass der Fahrer mit einer Matratze auf dem Schoß fährt.","effects":{"moneyLocal":-70,"stats":{"happiness":7},"vars":{"herz":2}}}]},
+    {"label":"Den ganzen Tag auf das Pferd schauen","outcomes":[{"text":"Es bewegt sich nicht. Als es auf dem Boot liegt, umarmst du die Person neben dir.","effects":{"stats":{"happiness":11},"bondAll":2}}]},
+    {"label":"Einen Hund aus der Notunterkunft aufnehmen","outcomes":[{"text":"Ein karamellfarbener. Natürlich heißt er auch so.","effects":{"stats":{"happiness":12},"vars":{"herz":2}}}]},
+    {"label":"Beim Putzen der Schule helfen","outcomes":[{"text":"An der Wand bleibt ein brauner Strich, zwei Meter hoch. Die Kinder malen darüber Fische.","effects":{"stats":{"happiness":8,"fitness":1},"vars":{"herz":2}}}]},
+    {"label":"Fragen, wie man die Stadt sicherer baut","outcomes":[{"text":"Es gab Pläne. Sie lagen in einer Schublade. Jetzt liegen sie auf dem Tisch.","effects":{"stats":{"smarts":2,"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_valencia",
+   "title": "Mit Besen über die Brücke",
+   "text": "Ende Oktober 2024 fällt bei Valencia an einem Tag so viel Regen wie sonst in einem Jahr. Mehr als 200 Menschen sterben. Am Morgen danach gehen Tausende zu Fuß über die Brücke, mit Besen und Eimern.",
+   "emoji": "🧹",
+   "conditions": {"jahr":2024,"minAge":8,"country":["ES"],"flagsNone":["inHaft"]},
+   "weight": 220,
+   "once": true,
+   "choices": [
+    {"label":"Mit hinübergehen","outcomes":[{"text":"Du kehrst Schlamm aus einem Friseursalon. Die Besitzerin schneidet dir im Dezember umsonst die Haare.","effects":{"stats":{"happiness":9,"fitness":3},"vars":{"herz":3,"karma":2}}}]},
+    {"label":"Paella für die Helfenden kochen","outcomes":[{"text":"Für 400 Leute, in drei Schichten. Alle streiten, was hineingehört. Es tut gut, über etwas Kleines zu streiten.","effects":{"moneyLocal":-150,"stats":{"happiness":10},"vars":{"herz":2}}}]},
+    {"label":"Fragen, warum die Warnung so spät kam","outcomes":[{"text":"Du stehst mit sehr vielen auf dem Platz. Es ist laut, und das ist richtig.","effects":{"stats":{"happiness":1,"smarts":1},"vars":{"wild":1}}}]},
+    {"label":"Eine Lehrerin ohne Schule unterstützen","outcomes":[{"text":"Der Unterricht findet jetzt in einer Garage statt. Du baust die Tafel.","effects":{"stats":{"happiness":8,"smarts":1},"vars":{"herz":2}}}]},
+    {"label":"Fotos aus dem Schlamm retten","outcomes":[{"text":"Wasser, Pinsel, Geduld. Eine Hochzeit von 1961 kommt wieder zum Vorschein.","effects":{"stats":{"happiness":9},"vars":{"herz":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_blau",
+   "title": "Alles ist blau",
+   "text": "19. Juli 2024. Ein einziges fehlerhaftes Update legt acht Millionen Computer lahm. Flughäfen, Banken, Fernsehsender: Alle zeigen denselben blauen Bildschirm. Am Gate schreibt eine Frau Bordkarten mit der Hand.",
+   "emoji": "💻",
+   "conditions": {"jahr":2024,"minAge":9,"flagsNone":["inHaft"]},
+   "weight": 110,
+   "once": true,
+   "choices": [
+    {"label":"Der Frau am Gate einen Kaffee bringen","outcomes":[{"text":"Deine Bordkarte hat jetzt ein kleines Herz. Und Platz 1A.","effects":{"moneyLocal":-5,"stats":{"happiness":13},"vars":{"herz":2}}}]},
+    {"label":"Aus- und wieder einschalten","outcomes":[{"text":"Vierzehnmal. Beim fünfzehnten Mal klappt es. Du wirst wie ein Heiler durch das Büro getragen.","effects":{"stats":{"happiness":12,"smarts":1},"jobPerformance":4}}]},
+    {"label":"Den freien Tag genießen","outcomes":[{"text":"Millionen Menschen sitzen plötzlich im Park und wissen nicht, was sie mit ihren Händen tun sollen.","effects":{"stats":{"happiness":12}}}]},
+    {"label":"Eine Schreibmaschine aus dem Keller holen","outcomes":[{"chance":2,"text":"Du bist die einzige Behörde, die heute arbeitet.","effects":{"stats":{"happiness":11},"jobPerformance":3,"vars":{"wild":1}}},{"text":"Das E fehlt. Hrzlichn Glückwunsch.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Den Menschen bedauern, der auf „Senden“ gedrückt hat","outcomes":[{"text":"Irgendwo sitzt jemand und starrt auf eine Taste. Du schickst in Gedanken Kekse.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
+    {"label":"Am Flughafen Zelte aufstellen","outcomes":[{"text":"Um Mitternacht gibt es Gitarre, eine Yogagruppe und eine Bürgermeisterin von Terminal 2.","effects":{"stats":{"happiness":13},"vars":{"wild":2}}}]}
+   ]
+  },
+  {
+   "id": "zeit_iberia",
+   "title": "Mittags um halb eins",
+   "text": "28. April 2025, kurz nach halb eins. In ganz Spanien und Portugal geht gleichzeitig der Strom aus. Ampeln, Züge, Kassen, Telefone. Die Sonne scheint, die Bars haben noch kaltes Bier.",
+   "emoji": "🕯️",
+   "conditions": {"jahr":2025,"minAge":6,"country":["ES"],"flagsNone":["inHaft"]},
+   "weight": 220,
+   "once": true,
+   "choices": [
+    {"label":"In die Bar gehen","outcomes":[{"text":"Bezahlt wird mit Zetteln. Abends tanzt die ganze Straße zu einem Batterieradio.","effects":{"stats":{"happiness":15},"vars":{"wild":1}}}]},
+    {"label":"Zum Laden mit den Batterieradios rennen","outcomes":[{"text":"Du bekommst das letzte. Dreißig Fremde stehen um dich herum und hören zu wie 1940.","effects":{"moneyLocal":-25,"stats":{"happiness":10}}}]},
+    {"label":"Leute aus der U-Bahn führen","outcomes":[{"text":"Mit einer Taschenlampe und ruhiger Stimme. Oben klatschen alle, als wäre es eine Landung.","effects":{"stats":{"happiness":11},"vars":{"herz":2,"karma":1}}}]},
+    {"label":"Die Nachbarin im siebten Stock besuchen","outcomes":[{"text":"Sie kommt ohne Fahrstuhl nicht runter. Du bringst Suppe, sie bringt Geschichten.","effects":{"stats":{"happiness":10,"fitness":1},"vars":{"herz":2}}}]},
+    {"label":"Bargeld suchen","outcomes":[{"text":"Elf Euro in einer alten Winterjacke. Heute bist du reich.","effects":{"moneyLocal":11,"stats":{"happiness":9}}}]},
+    {"label":"Siesta","outcomes":[{"text":"Als du aufwachst, brennt wieder Licht. Du hältst das für dein Verdienst.","effects":{"stats":{"happiness":11,"health":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_schrott",
+   "title": "Der Himmel fällt in Teilen",
+   "text": "Zwei alte Satelliten sind zusammengestoßen, die Teile haben die nächsten getroffen. Seit Tagen regnet es nachts Sternschnuppen, die keine sind. In deinem Beet steckt ein verkohltes Stück mit der Aufschrift „Nicht schütteln“.",
+   "emoji": "🛰️",
+   "conditions": {"jahr":{"min":2034},"minAge":7,"flagsNone":["inHaft"]},
+   "weight": 0.5,
+   "once": true,
+   "choices": [
+    {"label":"Schütteln","outcomes":[{"text":"Es klappert. Eine winzige Schraube fällt heraus. Sie war im All, jetzt hält sie deinen Klodeckel.","effects":{"stats":{"happiness":12},"vars":{"wild":1}}}]},
+    {"label":"Der Raumfahrtbehörde melden","outcomes":[{"text":"Zwei sehr höfliche Menschen holen es ab und lassen dir eine Mütze da.","effects":{"stats":{"happiness":8,"smarts":1}}}]},
+    {"label":"Decken rausholen und zuschauen","outcomes":[{"text":"Die ganze Straße liegt im Gras. Es ist Müll, und es ist wunderschön.","effects":{"stats":{"happiness":13},"bondAll":2}}]},
+    {"label":"Mit einem Bratpfannenhelm einkaufen gehen","outcomes":[{"text":"Am dritten Tag tragen es alle. Die Pfannen sind ausverkauft.","effects":{"stats":{"happiness":10},"vars":{"wild":1},"moneyLocal":-20}}]},
+    {"conditions":{"minAge":18},"label":"Bei der großen Aufräumaktion mitmachen","outcomes":[{"text":"Vom Rechner aus steuerst du ein Netz im All. Dein erster Fang: ein Handschuh von 1965.","effects":{"moneyLocal":600,"stats":{"happiness":12,"smarts":2},"vars":{"karma":1}}}]},
+    {"label":"Daraus eine Skulptur bauen","outcomes":[{"text":"Sie heißt „Vielen Dank für nichts“. Ein Museum will sie haben.","effects":{"moneyLocal":1400,"stats":{"happiness":11},"fame":2}}]}
+   ]
+  },
+  {
+   "id": "zeit_ozonzu",
+   "title": "Das Loch ist zu",
+   "text": "Eine gute Nachricht, einfach so: Das Ozonloch über der Antarktis ist zu. Achtzig Jahre lang haben sich alle Länder an eine Abmachung gehalten. Niemand weiß so recht, wie man das feiert.",
+   "emoji": "🌤️",
+   "conditions": {"jahr":{"min":2066,"max":2072},"minAge":6,"flagsNone":["inHaft"]},
+   "weight": 5,
+   "once": true,
+   "choices": [
+    {"label":"Eine Torte ohne Loch backen","outcomes":[{"text":"Die erste Torte der Geschichte, bei der alle fragen, wo das Loch war.","effects":{"stats":{"happiness":13}}}]},
+    {"label":"Einen Tag lang nur gute Nachrichten lesen","outcomes":[{"text":"Es gibt mehr, als du dachtest. Man muss nur nach hinten blättern.","effects":{"stats":{"happiness":14,"smarts":1}}}]},
+    {"conditions":{"hasRole":"grosseltern"},"label":"Deine Großeltern anrufen und danke sagen","outcomes":[{"text":"„Wofür?“, fragen sie. „Für das Haarspray“, sagst du. Sie wissen sofort, was du meinst.","effects":{"stats":{"happiness":15},"bondAll":4}}]},
+    {"label":"Fragen, was wir als Nächstes reparieren","outcomes":[{"text":"Du schreibst eine Liste. Sie ist lang. Heute fühlt sie sich machbar an.","effects":{"stats":{"happiness":11},"vars":{"herz":1,"karma":1}}}]},
+    {"label":"Mit Sonnencreme anstoßen","outcomes":[{"text":"Bitte nicht trinken. Aber die Geste war schön.","effects":{"stats":{"happiness":10,"health":-1},"vars":{"wild":1}}}]},
+    {"conditions":{"erlebt":"zeit_ozon"},"label":"Daran erinnern, dass du damals dabei warst","outcomes":[{"text":"„Ich habe meine Frisur dafür geopfert“, sagst du. Jemand steht auf und klatscht.","effects":{"stats":{"happiness":16},"vars":{"karma":1}}}]}
+   ]
+  },
+  {
+   "id": "zeit_gletscher",
+   "title": "Beerdigung für einen Berg aus Eis",
+   "text": "Der Gletscher, zu dem früher alle Schulklassen gewandert sind, ist weg. Heute wird er beerdigt. Zweihundert Menschen steigen hinauf, eine Pfarrerin trägt ein Glas Wasser.",
+   "emoji": "🏔️",
+   "conditions": {"jahr":{"min":2045},"minAge":10,"country":["CH","AT","DE","IT","FR","CA","AR","US"],"flagsNone":["inHaft"]},
+   "weight": 0.7,
+   "once": true,
+   "choices": [
+    {"label":"Mitgehen und ein paar Worte sagen","outcomes":[{"text":"„Du warst zwölftausend Jahre alt und hast nie jemanden gestört.“ Es ist sehr still.","effects":{"stats":{"happiness":4},"vars":{"herz":3}}}]},
+    {"label":"Einen Eiswürfel aus dem Gefrierfach mitbringen","outcomes":[{"text":"Alle lachen, dann weinen alle. Er hält elf Minuten.","effects":{"stats":{"happiness":7},"vars":{"wild":1,"herz":1}}}]},
+    {"label":"Den neuen Bergsee anschauen","outcomes":[{"text":"Er ist türkis und eiskalt, und darin schwimmt schon ein Molch.","effects":{"stats":{"happiness":9}}}]},
+    {"label":"Die Fundstücke ansehen, die das Eis freigibt","outcomes":[{"text":"Ein Ski aus Holz, ein Brot, ein Liebesbrief von 1911. Du findest die Urenkelin.","effects":{"stats":{"happiness":11,"smarts":2},"vars":{"herz":2}}}]},
+    {"label":"Bäume pflanzen, wo früher Eis war","outcomes":[{"text":"Die Lärchen sind kniehoch. In hundert Jahren sagt jemand: „Hier war immer Wald.“","effects":{"stats":{"happiness":9,"fitness":2},"vars":{"karma":2}}}]},
+    {"label":"Zu Hause bleiben und das Licht ausmachen","outcomes":[{"text":"Eine Stunde. Es ist wenig. Es ist deine Stunde.","effects":{"stats":{"happiness":2},"vars":{"karma":1}}}]}
    ]
   }
  ]

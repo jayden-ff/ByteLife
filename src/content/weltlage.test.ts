@@ -11,7 +11,7 @@ import raw from './de/events-weltlage.json';
 const events = raw.events as unknown as GameEvent[];
 type Cond = { weltlage: string | { id: string; first: boolean }; country?: string[] };
 const cond = (e: GameEvent) => e.conditions as unknown as Cond;
-const starts = events.filter((e) => typeof cond(e).weltlage === 'object');
+const starts = events.filter((e) => (cond(e).weltlage as { first?: boolean }).first === true);
 
 function adult(countryId = 'DE', age = 30) {
   const s = startLife(lifeContent, { seed: 7, countryId });
@@ -26,7 +26,7 @@ describe('Weltlage', () => {
       for (const c of WORLD.countries.filter((x) => !w.notIn?.includes(x.id))) {
         expect(own.filter((e) => !cond(e).country || cond(e).country!.includes(c.id)).length, `${w.id} ${c.id}`).toBe(1);
       }
-      expect(events.filter((e) => cond(e).weltlage === w.id).length, w.id).toBeGreaterThanOrEqual(2);
+      expect(events.filter((e) => cond(e).weltlage === w.id || (!starts.includes(e) && (cond(e).weltlage as { id?: string }).id === w.id)).length, w.id).toBeGreaterThanOrEqual(2);
     }
   });
 
