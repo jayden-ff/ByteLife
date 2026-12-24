@@ -35,13 +35,14 @@ import {
   OWNER_PAY,
   PAYOUT_STEPS,
   pctText,
+  crossroads,
+  fitKnown,
+  siteView,
+  world,
   repayLoan,
   retakeLead,
   roles,
-  roundOffers,
-  sellShares,
   setBusinessPlan,
-  startPitch,
   staffQuote,
   stepDown,
   suggestName,
@@ -58,9 +59,10 @@ import { BarChart, ChanceBar, LineChart } from '../charts/LineChart';
 import { tr, numberLocale } from '../../../i18n';
 import { useKept } from '../../kept';
 import { List } from '../List';
+import { Abroad, BuildPane, Grind, GrowPane, HoldingBar, InvestorPane, RepCard, SisterCash, WeekCard } from './BusinessGrow';
 import { OfferPane, PlanPane, RivalPane, Stir } from './BusinessPlan';
 
-type Pane = 'plan' | 'angebot' | 'rivalen' | 'chef' | 'team' | 'geld';
+type Pane = 'plan' | 'angebot' | 'rivalen' | 'chef' | 'team' | 'geld' | 'investoren' | 'ausbau';
 type Chart = 'umsatz' | 'wert' | 'team';
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
@@ -72,10 +74,33 @@ export function BusinessTab({ game }: { game: Game }) {
   return b ? <RunningBusiness game={game} b={b} /> : <Founding game={game} />;
 }
 
+type Kind = 'klein' | 'solide' | 'startup' | 'gross';
+const kindOf = (d: BusinessDef): Kind => (d.heavy ? 'gross' : d.vc ? 'startup' : d.startCost <= 40_000 ? 'klein' : 'solide');
+const KINDS: [Kind, string, string, string][] = [
+  ['klein', '🌱', tr`Kleines Geld`, tr`Wenig Geld, schnell am Start. Gut für den Anfang.`],
+  ['solide', '🏪', tr`Solide`, tr`Ein richtiger Laden mit Miete, Leuten und Stammkundschaft.`],
+  ['startup', '🚀', tr`Startup`, tr`Mit fremdem Geld ganz groß. Die Teuren forschen und bauen jahrelang, bevor der erste Euro kommt.`],
+  ['gross', '🏗️', tr`Großes Geld`, tr`Hotels, Airlines, Fabriken. Erst bauen, dann verdienen. Allein kann das kaum jemand bezahlen.`],
+];
+
+/** Zu den Millionen: kleinstes eigenes Geld, das reichen könnte. */
+const minOwn = (o: BusinessOffer) => Math.min(...o.options.map((x) => x.own));
+
+function capitalLine(o: BusinessOffer['options'][number], cost: number, fmt: (v: number) => string, build: boolean): string {
+  const parts = [
+    o.partner ? tr`Partner ${fmt(o.partner)}` : '',
+    o.loan ? (o.partner || o.rep ? tr`Bank ${fmt(o.loan)}` : tr`Gründerkredit ${fmt(o.loan)}`) : '',
+    o.grant ? tr`Förderung ${fmt(o.grant)}` : '',
+    o.share || build ? tr`dir gehören ${pctText(o.share ?? 1)}` : '',
+  ].filter(Boolean);
+  if (!build) parts.push(tr`Polster ${fmt(Math.max(0, o.own + o.loan - cost))}`);
+  return parts.join(' · ');
+}
+
 // ---------------------------------------------------------------------------
 // Gründung
 
-function Founding({ game }: { game: Game }) {
+function Founding({ game, onBack }: { game: Game; onBack?: () => void }) {
   const { state, content } = game;
   const [open, setOpen] = useState<string | null>(null);
   const [name, setName] = useState<string | null>(null);
@@ -84,13 +109,22 @@ function Founding({ game }: { game: Game }) {
   const offers = useMemo(() => businessOffers(state, content), [state, content]);
   const fmt = (v: number) => formatMoney(v, state);
   const history = businessHistory(state);
-  const sorted = [...offers].sort((a, b) => Number(b.eligible) - Number(a.eligible));
+  const [kind, setKind] = useKept<Kind>('firma.art', 'klein');
+  const sorted = offers.filter((o) => kindOf(o.def) === kind).sort((a, b) => Number(b.eligible) - Number(a.eligible) || a.def.startCost - b.def.startCost);
+  const big = kind === 'gross' || kind === 'startup';
 
   return (
     <>
       <section className="activity-section">
         <h3 className="section-title">{tr`🏢 Firma gründen`}</h3>
-        <p className="muted small">{tr`Startkosten gehen in Ausstattung und Einrichtung. Was du darüber hinaus einlegst, bleibt als Polster in der Firmenkasse.`}</p>
+        {onBack && <button type="button" className="link-btn" onClick={onBack}>{tr`Zurück zu deiner Firma`}</button>}
+        <div className="found-kinds" role="tablist">
+          {KINDS.map(([id, emoji, label]) => (
+            <button key={id} type="button" role="tab" aria-selected={kind === id} className={kind === id ? 'is-active' : ''} onClick={() => { setKind(id); setOpen(null); }}><span className="tab-sym" aria-hidden="true">{emoji}</span><span>{label}</span></button>
+          ))}
+        </div>
+        <p className="muted small">{KINDS.find((x) => x[0] === kind)![3]}</p>
+        {big && <RepCard game={game} />}
         <List className="job-list">
           {sorted.map((o) => {
             const isOpen = open === o.def.id;
@@ -101,18 +135,24 @@ function Founding({ game }: { game: Game }) {
                   <span className="job-emoji" aria-hidden="true">{o.def.emoji}</span>
                   <span className="job-info">
                     <span className="job-title">{o.def.name}</span>
-                    <span className="muted small">{o.eligible ? tr`ab ${fmt(o.cost)} · ${o.def.scalable ? tr`kann stark wachsen` : tr`lokal`}${o.def.vc ? tr` · Risikokapital möglich` : ''}` : `🔒 ${o.reason}`}</span>
+                    <span className="muted small">{o.eligible ? o.def.heavy || o.def.build ? tr`ab ${fmt(minOwn(o))} eigenem Geld · ${o.def.build!.length}\u00a0Bauetappen` : tr`ab ${fmt(o.cost)} · ${o.def.scalable ? tr`kann stark wachsen` : tr`lokal`}${o.def.vc ? tr` · Risikokapital möglich` : ''}` : `🔒 ${o.reason}`}</span>
                   </span>
                   {o.eligible && <LateChance offer={o} />}
                 </button>
                 {isOpen && (
                   <div className="invest-body">
                     {o.def.desc && <p className="small">{o.def.desc}</p>}
-                    <ChanceBar percent={o.survival} label={tr`Nach 5 Jahren noch da`} />
+                    {o.def.build && (
+                      <ol className="site-tower is-preview" reversed>
+                        {[...o.def.build].reverse().map((x) => <li key={x.name}><span>{x.emoji} {x.name}</span><span className="small">{pct(x.chance)} · {fmt(world.localPrice(state, x.cost))}</span></li>)}
+                      </ol>
+                    )}
+                    <ChanceBar percent={o.survival} label={o.def.build ? tr`Schafft es bis zur Eröffnung` : tr`Nach 5 Jahren noch da`} />
+                    {!o.eligible && o.def.build && <ul className="cap-list">{o.options.map((opt, i) => <li key={i} className="small"><strong>{opt.label}: {fmt(opt.own)}</strong> <span className="muted">{capitalLine(opt, o.cost, fmt, !!o.def.build)}{opt.rep ? tr` · Gründerruf ab ${opt.rep}` : ''}</span></li>)}</ul>}
                     {o.eligible && (
                       <>
                         <label className="small muted" htmlFor={`name-${o.def.id}`}>{tr`Name der Firma`}</label>
-                        <div className="chip-row">
+                        <div className="name-row">
                           <input id={`name-${o.def.id}`} className="input" value={shownName} maxLength={32} onChange={(e) => setName(e.target.value)} />
                           <button type="button" className="btn btn-ghost btn-small" onClick={() => { setName(null); setSalt(salt + 1); }} aria-label={tr`Anderer Name`}>🎲</button>
                         </div>
@@ -123,10 +163,10 @@ function Founding({ game }: { game: Game }) {
                             <li key={`${opt.id}-${i}`} className="job">
                               <div className="job-info">
                                 <span className="job-title">{opt.label} · {fmt(opt.own)}</span>
-                                <span className="muted small">{opt.loan ? tr`+ Gründerkredit ${fmt(opt.loan)} · ` : ''}{tr`Polster`} {fmt(Math.max(0, opt.own + opt.loan - o.cost))}</span>
-                                {opt.affordable ? <ChanceBar percent={opt.survival} label={tr`5 Jahre`} /> : <span className="muted small">{tr`🔒 Zu wenig Geld`}</span>}
+                                <span className="muted small">{capitalLine(opt, o.cost, fmt, !!o.def.build)}</span>
+                                {opt.affordable ? <ChanceBar percent={opt.survival} label={o.def.build ? tr`Eröffnung` : tr`5 Jahre`} /> : <span className="muted small">{state.character.money < opt.own ? tr`🔒 Zu wenig Geld` : tr`🔒 Gründerruf ab ${opt.rep ?? 0}`}</span>}
                               </div>
-                              <button type="button" className="btn btn-primary btn-small" disabled={!opt.affordable} onClick={() => game.run((s) => foundBusiness(s, content, o.def.id, i, shownName, starter ?? undefined))}>{tr`Gründen`}</button>
+                              <button type="button" className="btn btn-primary btn-small" disabled={!opt.affordable} onClick={() => { game.run((s) => foundBusiness(s, content, o.def.id, i, shownName, starter ?? undefined)); onBack?.(); }}>{tr`Gründen`}</button>
                             </li>
                           ))}
                         </ul>
@@ -139,7 +179,7 @@ function Founding({ game }: { game: Game }) {
           })}
         </List>
       </section>
-      {history.length > 0 && <History game={game} />}
+      {history.length > 0 && !onBack && <History game={game} />}
     </>
   );
 }
@@ -151,7 +191,7 @@ function LateChance({ offer }: { offer: BusinessOffer }) {
     const id = window.setTimeout(() => setChance(offer.survival));
     return () => window.clearTimeout(id);
   }, [offer]);
-  return <span className="invest-chance" title={tr`Chance, nach 5 Jahren noch da zu sein`}>{chance === undefined ? '…' : `${chance} %`}</span>;
+  return <span className="invest-chance" title={offer.def.build ? tr`Chance, dass es zur Eröffnung kommt` : tr`Chance, nach 5 Jahren noch da zu sein`}>{chance === undefined ? '…' : `${chance} %`}</span>;
 }
 
 /** Womit es losgeht: fünf mögliche Angebote mit der Marktlage fürs erste Jahr. */
@@ -199,7 +239,7 @@ function History({ game }: { game: Game }) {
 // ---------------------------------------------------------------------------
 // Laufende Firma
 
-function Meter({ label, emoji, value }: { label: string; emoji: string; value: number }) {
+export function Meter({ label, emoji, value }: { label: string; emoji: string; value: number }) {
   const tone = value >= 65 ? 'good' : value >= 40 ? 'mid' : 'low';
   return (
     <span className={`chance chance-${tone}`}>
@@ -229,7 +269,10 @@ function RunningBusiness({ game, b: raw }: { game: Game; b: Business }) {
   const { state, content } = game;
   const def = businessDef(content, raw.id)!;
   const b = useMemo(() => withMarket(state, def, raw), [state, def, raw]);
-  const [pane, setPane] = useKept<Pane>('firma.pane', 'plan');
+  const [kept, setPane] = useKept<Pane>('firma.pane', 'plan');
+  const [founding, setFounding] = useState(false);
+  const building = !!b.build;
+  const pane: Pane = building && kept === 'angebot' ? 'plan' : kept;
   const fmt = (v: number) => formatMoney(v, state);
   const years = state.character.age - b.foundedAge;
   const team = b.staff + b.team.length + (b.ousted ? 0 : 1);
@@ -237,23 +280,30 @@ function RunningBusiness({ game, b: raw }: { game: Game; b: Business }) {
   const m = b.market!;
   // Punkt am Reiter: hier wartet etwas.
   const dots: Partial<Record<Pane, boolean>> = {
-    plan: !b.planned && !b.ousted,
+    plan: building ? !!siteView(state, content)?.short : !b.planned && !b.ousted,
+    investoren: !!b.talks || (b.board?.trust ?? 100) < 35,
+    ausbau: crossroads(state).some((r) => r.open),
     angebot: b.lineup!.some((p) => p.fresh < 45),
     rivalen: m.rivals.some((r) => r.war),
     chef: (b.strain ?? 0) >= 45,
     geld: b.cash < 0,
   };
   const tabs: [Pane, string, string][] = [
-    ['plan', '📋', tr`Plan`],
-    ['angebot', '🏷️', tr`Angebot`],
-    ['rivalen', '🥊', tr`Rivalen`],
+    building ? ['plan', '🏗️', tr`Bauen`] : ['plan', '📋', tr`Plan`],
+    ...(building ? [] : [['angebot', '🏷️', tr`Angebot`] as [Pane, string, string]]),
+    ['rivalen', '🥊', tr`Markt`],
     ['chef', '⚡', tr`Chef`],
     ['team', '👥', tr`Team`],
     ['geld', '💰', tr`Geld`],
+    ['investoren', '🤝', tr`Investoren`],
+    ['ausbau', '🏙️', tr`Ausbau`],
   ];
+
+  if (founding) return <Founding game={game} onBack={() => setFounding(false)} />;
 
   return (
     <>
+      <HoldingBar game={game} b={b} onFound={() => setFounding(true)} />
       <section className="activity-section company">
         <h3 className="section-title">{b.emoji} {b.name}</h3>
         <p className="muted small">
@@ -261,8 +311,8 @@ function RunningBusiness({ game, b: raw }: { game: Game; b: Business }) {
         </p>
         <dl className="kpi-grid firm-kpis">
           <div><dt>{tr`Kasse`}</dt><dd className={b.cash >= 0 ? '' : 'down'}>{fmt(b.cash)}</dd></div>
-          <div><dt>{b.lastProfit >= 0 ? tr`Gewinn` : tr`Verlust`}</dt><dd className={b.lastProfit >= 0 ? 'up' : 'down'}>{b.years.length ? fmt(Math.abs(b.lastProfit)) : '–'}</dd></div>
-          <div><dt>{tr`Marktanteil`}</dt><dd>{pct(m.share)}</dd></div>
+          {building ? <div><dt>{tr`Bewertung`}</dt><dd>{fmt(b.valuation)}</dd></div> : <div><dt>{b.lastProfit >= 0 ? tr`Gewinn` : tr`Verlust`}</dt><dd className={b.lastProfit >= 0 ? 'up' : 'down'}>{b.years.length ? fmt(Math.abs(b.lastProfit)) : '–'}</dd></div>}
+          {building ? <div><dt>{tr`Bauetappen`}</dt><dd>{b.build!.step}/{def.build!.length}</dd></div> : <div><dt>{tr`Marktanteil`}</dt><dd>{pct(m.share)}</dd></div>}
         </dl>
         {!b.ousted && (
           <Bustle b={b} />
@@ -276,12 +326,14 @@ function RunningBusiness({ game, b: raw }: { game: Game; b: Business }) {
           ))}
         </div>
         <div key={pane} className="firm-pane">
-          {pane === 'plan' && <PlanPane game={game} b={b} />}
+          {pane === 'plan' && (building ? <BuildPane game={game} b={b} /> : <PlanPane game={game} b={b} />)}
           {pane === 'angebot' && <OfferPane game={game} b={b} def={def} />}
-          {pane === 'rivalen' && <RivalPane game={game} b={b} def={def} />}
+          {pane === 'rivalen' && <><RivalPane game={game} b={b} def={def} /><Abroad game={game} b={b} /></>}
           {pane === 'chef' && <ChiefPane game={game} b={b} def={def} />}
           {pane === 'team' && <TeamPane game={game} b={b} />}
           {pane === 'geld' && <MoneyPane game={game} b={b} />}
+          {pane === 'investoren' && <InvestorPane game={game} b={b} />}
+          {pane === 'ausbau' && <GrowPane game={game} b={b} />}
         </div>
       </section>
     </>
@@ -434,13 +486,9 @@ function MoneyPane({ game, b }: { game: Game; b: Business }) {
   const { state, content } = game;
   const fmt = (v: number) => formatMoney(v, state);
   const loan = loanInfo(state, content);
-  const rounds = roundOffers(state, content);
   const close = closeQuote(state, content);
   const money = state.character.money;
   const steps = (max: number) => [0.1, 0.25, 0.5, 1].map((f) => Math.round((max * f) / 100) * 100).filter((v, i, a) => v >= 100 && a.indexOf(v) === i);
-  const others = b.investors.reduce((s, i) => s + i.share, 0);
-  const teamEq = b.team.reduce((s, p) => s + (p.equity ?? 0), 0);
-
   return (
     <>
       <MoneyCharts game={game} b={b} />
@@ -461,52 +509,7 @@ function MoneyPane({ game, b }: { game: Game; b: Business }) {
       </div>
       <p className="muted small">{tr`Entnahmen gehen an alle Eigentümer nach Anteil, deiner wird mit 25 % versteuert.`}</p>
 
-      <h4 className="section-title small">{tr`🥧 Wem gehört die Firma?`}</h4>
-      <div className="captable" aria-label={tr`Anteile`}>
-        <span className="cap-you" style={{ flexGrow: b.ownership }}>{tr`Du`} {pctText(b.ownership)}</span>
-        {others > 0.001 && <span className="cap-inv" style={{ flexGrow: others }}>{tr`Investoren`} {pctText(others)}</span>}
-        {teamEq > 0.001 && <span className="cap-team" style={{ flexGrow: Math.max(teamEq, 0.06) }}>{tr`Team`} {pctText(teamEq)}</span>}
-      </div>
-      {b.investors.length > 0 && <p className="muted small">{b.investors.map((i) => `${i.name} (${pctText(i.share)})`).join(' · ')}</p>}
-
-      {rounds.length > 0 && (
-        <>
-          <h4 className="section-title small">{tr`🎤 Investoren`}</h4>
-          <List className="job-list">
-            {rounds.map((o) => (
-              <li key={o.round.id} className={`job${o.eligible ? '' : ' is-locked'}`}>
-                <span className="job-emoji" aria-hidden="true">{o.round.emoji}</span>
-                <div className="job-info">
-                  <span className="job-title">{o.round.name}</span>
-                  {o.eligible ? (
-                    <>
-                      <span className="muted small">{tr`etwa`} {fmt(o.amount)} {tr`für`} {pctText(o.round.share)} {tr`· dein Anteil danach`} {pctText(o.ownershipAfter)}</span>
-                      <span className="muted small"><span className={`scene-badge ${o.chance >= 60 ? 'is-good' : o.chance >= 30 ? 'is-mid' : 'is-bad'}`}>🎲 {o.chance} %</span> {tr`Chance bei durchschnittlichem Pitch`}</span>
-                    </>
-                  ) : (
-                    <span className="muted small">🔒 {o.reason}</span>
-                  )}
-                </div>
-                <button type="button" className="btn btn-primary btn-small" disabled={!o.eligible} onClick={() => game.run((s) => startPitch(s, content, o.round.id))}>{o.round.id === 'ipo' ? tr`Roadshow` : tr`Pitchen`}</button>
-              </li>
-            ))}
-          </List>
-          <p className="muted small">{tr`Ein guter Pitch hebt die Chance und die Bewertung. Investoren verwässern deinen Anteil, bringen aber Geld für Wachstum.`}</p>
-        </>
-      )}
-
-      {b.listed && (
-        <>
-          <h4 className="section-title small">{tr`🔔 Deine Aktien`}</h4>
-          <p className="small">{tr`Börsenwert`} {fmt(b.valuation)} {tr`· Stimmung an der Börse`} {b.listed.sentiment >= 1 ? '📈' : '📉'} {pct(b.listed.sentiment)}</p>
-          <div className="chip-row">
-            {[0.02, 0.05, 0.1].filter((f) => f <= b.ownership).map((f) => (
-              <button key={f} type="button" className="btn btn-secondary btn-small" onClick={() => game.run((s) => sellShares(s, content, f))}>{pctText(f)} {tr`verkaufen ·`} {fmt(f * b.valuation * 0.97)}</button>
-            ))}
-          </div>
-          <p className="muted small">{tr`Große Verkäufe drücken den Kurs. Gewinne werden mit 25 % versteuert.`}</p>
-        </>
-      )}
+      <SisterCash game={game} b={b} />
 
       <h4 className="section-title small">{tr`🚪 Ausstieg`}</h4>
       <div className="chip-row">
@@ -529,20 +532,25 @@ function ChiefPane({ game, b, def }: { game: Game; b: Business; def: BusinessDef
   const { state, content } = game;
   const tidy = moveInfo(state, content, 'aufraeumen');
   const util = Math.round(b.utilization * 100);
-  const fit = b.years.length ? fitLabel(b.fit ?? 1, def.scalable) : null;
+  const known = fitKnown(b);
+  const fit = b.years.length || known === 'genau' ? fitLabel(b.fit ?? 1, def.scalable) : null;
   return (
     <>
       <Meter label={tr`Qualität`} emoji="💎" value={b.quality} />
       <Meter label={tr`Bekanntheit`} emoji="📣" value={b.brand} />
       <Meter label={tr`Stimmung im Team`} emoji="😊" value={b.morale} />
-      {b.years.length > 0 && (
+      {!fit && known === 'grob' && <p className="small">{(b.fit ?? 1) >= 0.9 ? tr`💬 Erste Zeichen: Die Idee kommt gut an.` : tr`💬 Erste Zeichen: Die Leute zucken eher mit den Schultern.`}</p>}
+      {b.years.length > 0 && !b.build && (
         <p className="muted small">
           {tr`Auslastung`} {util} %{util > 115 ? tr` · zu viel Arbeit, Kundschaft wartet` : util < 70 ? tr` · zu viele Leute für die Nachfrage` : ''}
           {fit && <> {tr`· Marktresonanz`} {fit.emoji} {fit.label}</>}
         </p>
       )}
+      {!b.ousted && <WeekCard game={game} b={b} />}
+      <Grind game={game} b={b} />
+      <h4 className="section-title small">{tr`Für die ganze Firma`}</h4>
       <div className="action-grid">
-        {businessActions(state, content).map((a) => (
+        {businessActions(state, content).filter((a) => !b.build || a.id !== 'expandieren').map((a) => (
           <button key={a.id} type="button" className="btn btn-tile" disabled={!a.enabled} title={a.reason} onClick={() => game.run((s) => businessAction(s, content, a.id))}>
             <span className="tile-emoji" aria-hidden="true">{a.label.split(' ')[0]}</span>
             <span>{a.label.split(' ').slice(1).join(' ')}{a.chance !== undefined ? ` · ${a.chance} %` : ''} <Stir b={b} n={a.load} /></span>

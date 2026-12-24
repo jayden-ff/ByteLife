@@ -22,8 +22,12 @@ import {
   type BusinessPlan,
 } from './business';
 import { resolvePendingBusinessPrompt, rollBusinessEvent } from './business-events';
-import { moveText } from './business-market';
-import { fade, fadeHint, leadBlock, settleGoal, stir, timesDone, troubleOf } from './business-moves';
+import { BIG_PROJECTS, maxReachOf } from './business-data';
+import { yearBoard, yearFunding } from './business-funding';
+import { yearWeek } from './business-grind';
+import { yearStage } from './business-strategy';
+import { moveText, type WorksReport } from './business-market';
+import { fade, fadeHint, leadBlock, settleGoal, stir, timesDone, troubleOf, vetoBlock } from './business-moves';
 import { goBankrupt, pctText } from './business-finance';
 import { yearTeam } from './business-team';
 import { MARKET_MEAN } from './market';
@@ -38,8 +42,27 @@ import { tr } from '../i18n';
  * Kasse decken (Kredit, dein Geld) oder Insolvenz, Team, Börsenkurs, neue Firmen-Entscheidung.
  */
 
-/** Ein Geschäftsjahr im Spiel. Gibt dein zu versteuerndes Einkommen aus der Firma zurück (Gehalt). */
+/** Alle Firmen: erst die, um die du dich kümmerst, dann die anderen der Holding. Gibt dein zu versteuerndes Gehalt zurück. */
 export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, age: number): number {
+  const l = life(state);
+  const others = l.firms;
+  if (!others?.length) return yearOne(state, content, rng, age);
+  delete l.firms;
+  let pay = yearOne(state, content, rng, age);
+  const lead = l.business;
+  const left: Business[] = [];
+  for (const f of others) {
+    l.business = f;
+    pay += yearOne(state, content, rng, age);
+    if (l.business) left.push(l.business);
+  }
+  l.business = lead ?? left.shift() ?? null;
+  if (l.business) l.business.passive = false;
+  if (left.length) l.firms = left;
+  return pay;
+}
+
+function yearOne(state: GameState, content: LifeContent, rng: Rng, age: number): number {
   const l = life(state) as { business?: Business | null };
   const b = l.business;
   if (!b) return 0;
@@ -52,10 +75,16 @@ export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, a
   if (!cur) return 0;
   const { k, kw } = localFactors(state);
   const works = ownerWorks(state, cur);
+  const building = !!cur.build;
   const absent = !works && !cur.ousted;
+  if (!cur.passive) yearWeek(state, cur, works, (p) => rng.chance(p));
   if (hasFlag(state, 'inHaft')) cur.quality = clamp(cur.quality - 10, 0, 100);
 
   const res = simulateYear(cur, { def, k, kw, m: marketReturn(state), works, absent, smarts: state.character.stats.smarts }, rng);
+  for (const line of yearFunding(state, cur, age)) businessLog(state, cur, line, age);
+  yearWorks(state, cur, res.report.works ?? [], age);
+  const mood = yearBoard(state, cur);
+  if (cur.report && cur.board) cur.report.board = mood;
   cur.profits.push([age, res.profit]);
   if (cur.profits.length > 80) cur.profits.shift();
 
@@ -108,18 +137,47 @@ export function yearBusiness(state: GameState, content: LifeContent, rng: Rng, a
     }
   }
 
-  addStat(state, 'happiness', res.profit > 0 ? 1 : -2);
+  const grown = yearStage(state, cur);
+  if (grown) businessLog(state, cur, grown, age);
+
+  if (!cur.passive) addStat(state, 'happiness', res.profit > 0 || building ? 1 : -2);
   if (works) addStat(state, 'health', -1);
 
   const first = cur.years.length === 1;
+  if (building) {
+    if (!cur.passive) rollBusinessEvent(state, content, rng, age);
+    return res.ownerPay;
+  }
   const parts = [tr`📊 ${cur.emoji} {firma}: Umsatz ${formatMoney(res.revenue, state)}, ${res.profit >= 0 ? tr`Gewinn ${formatMoney(res.profit, state)}` : tr`Verlust ${formatMoney(-res.profit, state)}`}`];
   if (res.hired) parts.push(tr`${res.hired} neu eingestellt`);
   if (res.fired) parts.push(`${res.fired} entlassen`);
   if (res.quit) parts.push(tr`${res.quit} haben gekündigt`);
   if (first || cur.years.length % 5 === 0 || res.hired + res.fired + res.quit > 0 || Math.abs(res.profit) > cur.lastRevenue * 0.3) businessLog(state, cur, parts.join(', ') + '.', age);
 
-  rollBusinessEvent(state, content, rng, age);
+  if (!cur.passive) rollBusinessEvent(state, content, rng, age);
+  else delete cur.queued;
   return res.ownerPay;
+}
+
+/** Baustelle im Lebenslauf: geschafft, Rückschlag oder kein Geld. */
+function yearWorks(state: GameState, b: Business, works: WorksReport[], age: number) {
+  for (const w of works) {
+    const say = (t: string) => businessLog(state, b, t, age);
+    if (w.result === 'stopp') say(tr`🚧 Baustopp bei {firma}: Für „${w.name}“ fehlen Mittel. Nötig sind ${formatMoney(w.cost, state)}.`);
+    else if (w.result === 'rueckschlag') say(tr`🧱 Rückschlag bei {firma}: „${w.name}“ ging schief. ${formatMoney(w.cost, state)} sind weg, aber der nächste Versuch wird leichter.`);
+    else if (!w.finished) say(tr`${w.emoji} Geschafft bei {firma}: ${w.name}.`);
+    else if (w.project) {
+      const p = BIG_PROJECTS.find((x) => x.id === w.project);
+      if (p?.flag) setFlag(state, p.flag, true);
+      setFlag(state, 'firma_grossprojekt', true);
+      addStat(state, 'happiness', 7);
+      say(tr`${w.emoji} Fertig! {firma} hat es geschafft: ${p?.name ?? w.name}. Ganz großer Applaus.`);
+    } else {
+      setFlag(state, 'firma_eroeffnung', true);
+      addStat(state, 'happiness', 9);
+      say(tr`🎀 Große Eröffnung! {firma} ist fertig gebaut. Ab jetzt wird verdient.`);
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -143,8 +201,11 @@ function expandCost(state: GameState, content: LifeContent, b: Business): number
   const def = businessDef(content, b.id)!;
   const { k } = localFactors(state);
   if (def.scalable) return Math.round(Math.max(def.startCost * k, b.lastRevenue * 0.25));
-  return Math.round((def.expandCost ?? def.startCost) * k * (1 + 0.1 * (b.reach - 1)));
+  return Math.round((def.expandCost ?? def.startCost) * k * (1 + 0.1 * Math.min(12, b.reach - 1)) * siteStep(b));
 }
+
+/** So viele Standorte kommen auf einmal dazu: Große Ketten wachsen in größeren Schritten. */
+const siteStep = (b: Business) => Math.max(1, Math.round(b.reach * 0.2));
 
 export function expandChance(b: Business): number {
   const t = teamBonus(b);
@@ -160,7 +221,7 @@ export function businessActions(state: GameState, content: LifeContent): Busines
   const ad = Math.round(Math.max(def.startCost * k * 0.1, b.lastRevenue * 0.05));
   const grow = expandCost(state, content, b);
   const train = Math.round(Math.max(1000 * k, (b.staff + b.team.length) * staffWage(def, b, kw) * 0.04));
-  const atMax = b.reach >= def.maxReach - 0.01;
+  const atMax = b.reach >= maxReachOf(def, b) - 0.01;
   const block = leadBlock(state, b);
   const list: BusinessActionInfo[] = [
     { id: 'einsatz', load: 9, label: tr`💪 Voll reinhängen`, hint: again('einsatz') ?? tr`Qualität rauf, kostet Kraft`, enabled: true },
@@ -170,11 +231,11 @@ export function businessActions(state: GameState, content: LifeContent): Busines
       id: 'expandieren',
       load: 32,
       label: def.scalable ? tr`🌍 Neuer Markt` : tr`🏗️ Neue ${def.unit ?? tr`Filiale`}`,
-      hint: def.scalable ? tr`Kostet ${formatMoney(grow, state)}, Reichweite +40 %` : tr`Kostet ${formatMoney(grow, state)}, dann ${Math.round(b.reach) + 1} Standorte`,
+      hint: def.scalable ? tr`Kostet ${formatMoney(grow, state)}, Reichweite +40 %` : tr`Kostet ${formatMoney(grow, state)}, dann ${Math.min(maxReachOf(def, b), Math.round(b.reach) + siteStep(b))} Standorte`,
       cost: grow,
       chance: percent(expandChance(b)),
-      enabled: b.cash >= grow && !atMax && b.lastRevenue > 0,
-      reason: atMax ? tr`Mehr geht in dieser Branche nicht.` : b.cash < grow ? tr`Kasse reicht nicht.` : b.lastRevenue <= 0 ? tr`Erst ein Jahr Geschäft.` : undefined,
+      enabled: b.cash >= grow && !atMax && b.lastRevenue > 0 && !vetoBlock(b),
+      reason: vetoBlock(b) ?? (atMax ? tr`Mehr geht in dieser Branche nicht.` : b.cash < grow ? tr`Kasse reicht nicht.` : b.lastRevenue <= 0 ? tr`Erst ein Jahr Geschäft.` : undefined),
     },
   ];
   return list.map((a) => ({ ...a, load: troubleOf(state, b, a.load), ...(block ? { enabled: false, reason: block } : {}) }));
@@ -206,7 +267,7 @@ export function businessAction(state: GameState, content: LifeContent, action: B
       const t = teamBonus(b);
       const gain = Math.round((hit ? 10 : 2) * (1 + t.marketing * 0.5) * f);
       b.brand = clamp(b.brand + gain, 0, 100);
-      if (hit && def.scalable) b.reach = Math.min(def.maxReach, b.reach * (1 + 0.1 * f));
+      if (hit && def.scalable) b.reach = Math.min(maxReachOf(def, b), b.reach * (1 + 0.1 * f));
       success = hit;
       text = hit ? tr`📣 Die Kampagne zündet! Bekanntheit +${gain}.` : tr`📣 Die Kampagne verpufft. Kaum jemand hat sie bemerkt.`;
       break;
@@ -221,8 +282,8 @@ export function businessAction(state: GameState, content: LifeContent, action: B
     case 'expandieren': {
       b.cash -= info.cost!;
       const ok = withRng(next, (x) => x.chance(expandChance(b)));
-      if (def.scalable) b.reach = Math.min(def.maxReach, b.reach * (ok ? 1.4 : 1.1));
-      else b.reach = Math.min(def.maxReach, Math.round(b.reach) + 1);
+      if (def.scalable) b.reach = Math.min(maxReachOf(def, b), b.reach * (ok ? 1.4 : 1.1));
+      else b.reach = Math.min(maxReachOf(def, b), Math.round(b.reach) + siteStep(b));
       // Ein missglückter Ausbau bringt extra Trubel. Und die Rivalen merken es immer.
       if (!ok) b.strain = Math.min(100, (b.strain ?? 0) + 12);
       for (const r of b.market?.rivals ?? []) r.power = clamp(r.power + 3, 5, 95);
@@ -286,13 +347,16 @@ export interface BusinessEstate {
   ownerAge: number;
   /** Wert deines Anteils (wie businessValue). */
   value: number;
+  /** Weitere Firmen der Holding. */
+  more?: Business[];
 }
 
 /** Was von der Firma vererbt wird, oder null. */
 export function businessEstate(state: GameState): BusinessEstate | null {
   const b = currentBusiness(state);
   if (!b) return null;
-  return { business: structuredClone(b), ownerAge: state.character.age, value: businessValue(state) };
+  const more = life(state).firms;
+  return { business: structuredClone(b), ownerAge: state.character.age, value: businessValue(state), ...(more?.length ? { more: structuredClone(more) } : {}) };
 }
 
 /**
@@ -302,7 +366,7 @@ export function businessEstate(state: GameState): BusinessEstate | null {
 export function inheritBusiness(heir: GameState, content: LifeContent, estate: BusinessEstate, mode: 'fuehren' | 'verkaufen') {
   const next = clone(heir);
   const b = structuredClone(estate.business);
-  const l = life(next) as { business?: Business | null };
+  const l = life(next);
   if (mode === 'verkaufen' || l.business) {
     next.character.money += estate.value;
     const text = tr`🤝 Der Anteil an ${b.name} wird verkauft. Das Erbe bringt ${formatMoney(estate.value, next)}.`;
@@ -329,6 +393,15 @@ export function inheritBusiness(heir: GameState, content: LifeContent, estate: B
   setFlag(next, 'firmaGeerbt', true);
   const def = businessDef(content, b.id);
   if (def) migrateBusiness(next, def, b);
+  if (estate.more?.length) {
+    // Die übrigen Firmen laufen unter ihrer Geschäftsführung weiter.
+    l.firms = structuredClone(estate.more);
+    for (const f of l.firms) {
+      shiftBusinessAges(f, next.character.age - estate.ownerAge);
+      f.prompt = null;
+      f.passive = true;
+    }
+  }
   const text = tr`🏢 Du übernimmst ${b.name} (${pctText(b.ownership)}).${left.length ? tr` ${left.join(tr` und `)} ${left.length > 1 ? tr`gehen` : tr`geht`} beim Führungswechsel.` : ''}`;
   log(next, text);
   return { state: next, success: true, text };

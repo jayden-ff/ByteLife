@@ -4,6 +4,7 @@ import {
   businessLog,
   currentBusiness,
   expectedUnits,
+  goodsShare,
   initMarket,
   localFactors,
   ownerWorks,
@@ -33,6 +34,7 @@ import {
   type Rival,
   type Trend,
 } from './business-market';
+import { hasClause, maxReachOf, modsOf } from './business-data';
 import { rollIncident } from './business-events';
 import { MARKET_SD } from './market';
 import { gauss, percent } from './random';
@@ -73,7 +75,7 @@ function edit(state: GameState, def: BusinessDef) {
 export function troubleOf(state: GameState, b: Business, base: number): number {
   if (base <= 0) return base;
   const has = (r: string) => b.team.some((p) => p.role === r);
-  return Math.round(base * (has('ceo') ? 0.75 : life(state).job ? 1.4 : 1) * (has('betrieb') ? 0.75 : 1));
+  return Math.round(base * (has('ceo') ? 0.75 : life(state).job ? 1.4 : 1) * (has('betrieb') ? 0.75 : 1) * Math.max(0.35, 1 + modsOf(b).calm));
 }
 
 /** Chance auf einen Zwischenfall (0 bis 0,7), wenn zum jetzigen Trubel noch `load` dazukommt. */
@@ -91,11 +93,62 @@ export const timesDone = (state: GameState, key: string) => life(state).actionsT
 export const fade = (n: number) => 0.5 ** n;
 export const fadeHint = (n: number) => (n ? tr`Zum ${n + 1}. Mal, wirkt nur noch zu ${percent(fade(n))} %` : null);
 
+/** Investoren mit Vetorecht stoppen große Schritte, solange das Vertrauen fehlt. */
+export function vetoBlock(b: Business): string | undefined {
+  return b.board && b.board.trust < 45 && hasClause(b, 'veto') ? tr`Der Beirat legt sein Veto ein (Vertrauen unter 45).` : undefined;
+}
+
 /** Einen Zug verbuchen: Trubel steigt, danach kann sofort etwas schiefgehen. */
 export function stir(state: GameState, content: LifeContent, b: Business, key: string, load: number) {
   life(state).actionsThisYear.push(`firma:${key}`);
   b.strain = clamp((b.strain ?? 0) + load, 0, 100);
   if (load > 0) withRng(state, (rng) => rollIncident(state, content, b, incidentRisk(b), rng));
+}
+
+/** Ein Zug, wie ihn die Oberfläche zeigt: Kosten, Chance, Trubel und warum er vielleicht nicht geht. */
+export interface FirmMove {
+  id: string;
+  target?: string;
+  label: string;
+  emoji: string;
+  hint: string;
+  load: number;
+  cost: number;
+  chance?: number;
+  dirty?: boolean;
+  enabled: boolean;
+  reason?: string;
+}
+
+/** Baut einen Zug: prüft Führung, Sperren und Kasse. `again`: Wiederholungen im selben Jahr wirken schwächer. */
+export function firmMove(state: GameState, b: Business, x: Omit<FirmMove, 'enabled' | 'reason' | 'cost' | 'load'> & { cost?: number; load?: number; block?: string | false; again?: boolean }): FirmMove {
+  const { block, again, ...rest } = x;
+  const cost = Math.round(rest.cost ?? 0);
+  const key = x.target ? `${x.id}:${x.target}` : x.id;
+  const reason = leadBlock(state, b) ?? (block ? block : cost > 0 && cost > b.cash ? tr`Kasse reicht nicht (${formatMoney(cost, state)}).` : undefined);
+  return { ...rest, hint: (again ? fadeHint(timesDone(state, key)) : null) ?? rest.hint, load: troubleOf(state, b, rest.load ?? 0), cost, enabled: !reason, reason };
+}
+
+/** Führt einen Zug aus: Geld, Würfel, Eintrag im Lebenslauf, Trubel. `act` verändert b und gibt den Text zurück. f = Wirkung nach Wiederholung. */
+export function runMove(state: GameState, content: LifeContent, m: FirmMove, act: (x: { next: GameState; b: Business; def: BusinessDef; rng: Rng; win: boolean; f: number; bump: (key: 'quality' | 'brand' | 'morale', d: number) => void }) => string): Result {
+  if (!m.enabled) return { state, success: false, text: m.reason ?? tr`Gerade nicht möglich.` };
+  const def = businessDef(content, currentBusiness(state)!.id)!;
+  const { next, b } = edit(state, def);
+  const key = m.target ? `${m.id}:${m.target}` : m.id;
+  const f = fade(timesDone(state, key));
+  b.cash -= m.cost;
+  let win = true;
+  const text = withRng(next, (rng) => {
+    win = m.chance === undefined || rng.chance(m.chance / 100);
+    return act({ next, b, def, rng, win, f, bump: (k, d) => { b[k] = clamp(b[k] + d, 0, 100); } });
+  });
+  businessLog(next, b, text);
+  // Verkauft oder geschlossen: Dann gibt es nichts mehr aufzuwirbeln.
+  if (currentBusiness(next) === b) {
+    if (b.market) b.market.share = shareOf(b);
+    stir(next, content, b, key, m.load);
+  }
+  return { state: next, success: win, text };
 }
 
 // ---------------------------------------------------------------------------
@@ -131,7 +184,7 @@ export function planLine(state: GameState, def: BusinessDef, b: Business, i: num
   const o = offerDef(def, p.id);
   const sigma = planSigma(def, b, p.id, MARKET_SD);
   const sold = expectedSales(demand, sigma, units);
-  const unitCost = o.price * k * (1 - def.margin);
+  const unitCost = o.price * k * goodsShare(def, b);
   const revenue = sold * o.price * k * p.price;
   const wages = ((units * o.price) / (def.revenuePerHead * productivity(b))) * staffWage(def, b, kw);
   return {
@@ -212,7 +265,7 @@ function devCost(def: BusinessDef, b: Business, k: number) {
 /** Chance, dass ein neues Angebot ein Volltreffer oder ein Flop wird (Prozent). */
 export function launchOdds(b: Business, o: OfferDef): { hit: number; flop: number } {
   const t = teamBonus(b);
-  const hit = clamp(0.12 + b.quality / 280 + t.technik * 0.2 + (o.minQuality && b.quality < o.minQuality ? -0.12 : 0), 0.05, 0.6);
+  const hit = clamp(0.12 + modsOf(b).launch + b.quality / 280 + t.technik * 0.2 + (o.minQuality && b.quality < o.minQuality ? -0.12 : 0), 0.05, 0.6);
   const flop = clamp(0.42 - b.quality / 260 - t.technik * 0.12 + o.swing * 0.25 + (o.minQuality && b.quality < o.minQuality ? 0.15 : 0), 0.05, 0.6);
   return { hit: percent(hit), flop: percent(Math.min(flop, 0.95 - hit)) };
 }
@@ -242,7 +295,7 @@ function info(state: GameState, content: LifeContent, id: MoveId, target?: strin
       case 'abwerben': return { emoji: '🎣', label: tr`Leute abwerben`, load: 11, cost: Math.round(staffWage(def, b, kw) * 0.6 + base * 0.3), chance: percent(clamp(0.35 + (b.plan.wageLevel - 1) * 0.9 + b.morale / 300 + edge / 2, 0.1, 0.9)), hint: tr`Qualität rauf, Rivale schwächer` };
       case 'uebernehmen': {
         const price = Math.round(Math.max(def.startCost * k * 1.2, b.lastRevenue * def.multiple * 0.55 * Math.exp(((rival?.power ?? 0) - own) / 28)));
-        return { emoji: '🤝', label: tr`Aufkaufen`, load: 35, cost: price, hint: tr`Kundschaft, Leute und Marktanteil gehören dir`, block: (rival?.power ?? 0) > own + 12 ? tr`Zu stark, sie lachen nur.` : b.reach >= def.maxReach - 0.01 && tr`Mehr geht in dieser Branche nicht.` };
+        return { emoji: '🤝', label: tr`Aufkaufen`, load: 35, cost: price, hint: tr`Kundschaft, Leute und Marktanteil gehören dir`, block: (rival?.power ?? 0) > own + 12 ? tr`Zu stark, sie lachen nur.` : b.reach >= maxReachOf(def, b) - 0.01 ? tr`Mehr geht in dieser Branche nicht.` : vetoBlock(b) };
       }
       case 'frieden': return { emoji: '🍷', label: tr`Beim Abendessen vertragen`, load: 5, chance: percent(clamp(0.35 + state.character.stats.smarts / 300 + state.character.stats.looks / 500, 0.2, 0.85)), hint: tr`Beendet den Preiskampf`, block: !rival?.war && tr`Gerade herrscht Ruhe.` };
       case 'absprache': return { emoji: '🤫', label: tr`Preise absprechen`, load: 10, dirty: true, hint: tr`3 Jahre gute Geschäfte, jedes Jahr 16 % Risiko auf Strafe`, block: m.pact ? tr`Läuft schon.` : !m.rivals.length && tr`Mit wem denn?` };
@@ -349,7 +402,7 @@ export function companyMove(state: GameState, content: LifeContent, id: MoveId, 
         return tr`🎣 Abgeblitzt. Dein Team fragt sich, warum Fremde mehr bekommen sollten.`;
       case 'uebernehmen': {
         m.rivals = m.rivals.filter((r) => r !== rival);
-        b.reach = def.scalable ? Math.min(def.maxReach, b.reach * 1.25) : Math.min(def.maxReach, Math.round(b.reach) + 1);
+        b.reach = def.scalable ? Math.min(maxReachOf(def, b), b.reach * 1.25) : Math.min(maxReachOf(def, b), Math.round(b.reach) + Math.max(1, Math.round(b.reach * 0.2)));
         b.staff += Math.max(1, Math.round(b.staff * 0.25));
         b.rivalsBeaten = (b.rivalsBeaten ?? 0) + 1;
         bump('brand', 5);

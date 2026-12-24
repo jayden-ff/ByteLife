@@ -108,6 +108,21 @@ export interface YearReport {
   moves: RivalMove[];
   planned: boolean;
   goal?: { text: string; ok: boolean };
+  /** Was in der Bauphase oder am Großprojekt passiert ist. */
+  /** Urteil des Beirats: Veränderung des Vertrauens. */
+  board?: number;
+  works?: WorksReport[];
+}
+
+export interface WorksReport {
+  name: string;
+  emoji: string;
+  /** Geschafft, Rückschlag oder aus Geldmangel gestoppt. */
+  result: 'ok' | 'rueckschlag' | 'stopp';
+  cost: number;
+  /** Alles fertig: Eröffnung oder Projekt abgeschlossen. */
+  finished?: boolean;
+  project?: string;
 }
 
 /** Eicht die Nachfrage so, dass Firmen ohne eigenen Plan etwa so gut laufen wie ein solider Betrieb (./bl sim firma). */

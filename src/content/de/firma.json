@@ -1,0 +1,139 @@
+{
+ "stufen": [
+  {"id":"kueche","name":"Küchentisch","emoji":"🪑","staff":0,"value":0,"text":"Alles passiert an einem Tisch. Auch das Mittagessen."},
+  {"id":"klein","name":"Kleine Firma","emoji":"🏪","staff":5,"value":3000000,"text":"Es gibt jetzt einen Drucker und Streit darüber."},
+  {"id":"mittel","name":"Mittelstand","emoji":"🏭","staff":40,"value":25000000,"text":"Du kennst nicht mehr alle Namen. Du nickst jetzt viel."},
+  {"id":"gross","name":"Große Nummer","emoji":"🏢","staff":200,"value":150000000,"text":"Es gibt eine Kantine, einen Betriebsrat und Gerüchte über beide."},
+  {"id":"konzern","name":"Konzern","emoji":"🏛️","staff":1000,"value":1500000000,"text":"Minister rufen zurück. Manchmal sogar sofort."},
+  {"id":"welt","name":"Weltmacht","emoji":"🌐","staff":5000,"value":15000000000,"text":"Es gibt Länder mit kleinerem Haushalt. Zwei davon schreiben dir Weihnachtskarten."}
+ ],
+ "weichen": [
+  {
+   "id": "kultur",
+   "emoji": "☕",
+   "name": "Firmenkultur",
+   "frage": "Ihr seid jetzt mehr als ein Freundeskreis. Was für eine Firma wollt ihr sein?",
+   "stufe": 1,
+   "wege": [
+    {"id":"familie","emoji":"🫂","name":"Wie eine Familie","text":"Geburtstage werden gefeiert, Kündigungen auch, nur leiser.","fx":{"morale":10,"calm":-0.08,"prod":-0.04}},
+    {"id":"leistung","emoji":"🏆","name":"Nur Leistung zählt","text":"An der Wand hängt eine Rangliste. Alle tun so, als würden sie nicht hinsehen.","fx":{"prod":0.1,"growth":0.05,"morale":-9}},
+    {"id":"freigeist","emoji":"🎨","name":"Freigeister","text":"Freitags darf jeder an etwas Verrücktem bauen. Montags wird aufgeräumt.","fx":{"launch":0.09,"quality":4,"calm":0.12}},
+    {"id":"mission","emoji":"🕊️","name":"Eine Mission","text":"Ihr verkauft nicht nur etwas, ihr glaubt daran. Das spart Gehalt und kostet Nerven.","fx":{"brand":7,"wage":-0.05,"goods":0.03}}
+   ]
+  },
+  {
+   "id": "regeln",
+   "emoji": "🧭",
+   "name": "Wer entscheidet?",
+   "frage": "Vor deiner Tür steht eine Schlange. Alle wollen eine Entscheidung. Wer trifft sie künftig?",
+   "stufe": 2,
+   "wege": [
+    {"id":"flach","emoji":"🥞","name":"Alle zusammen","text":"Keine Chefs unter dir. Dafür Stuhlkreise mit eigener Tagesordnung.","fx":{"morale":7,"launch":0.05,"fixed":-0.05,"calm":0.1}},
+    {"id":"klar","emoji":"📐","name":"Klare Linien","text":"Jeder weiß, wen er fragen muss. Und wen der dann fragt.","fx":{"calm":-0.18,"prod":0.04,"launch":-0.04}},
+    {"id":"daten","emoji":"📊","name":"Die Zahlen","text":"Nichts passiert ohne Tabelle. Auch die Weihnachtsfeier hat Kennzahlen.","fx":{"goods":-0.04,"demand":0.04,"morale":-5}},
+    {"id":"du","emoji":"👑","name":"Du, immer du","text":"Kein Bleistift ohne deine Unterschrift. Du kennst jetzt den Preis von Bleistiften.","fx":{"quality":8,"trust":-3,"calm":0.15}}
+   ]
+  },
+  {
+   "id": "ruf",
+   "emoji": "📣",
+   "name": "Wofür ihr steht",
+   "frage": "Wenn Leute an euch denken, sollen sie an genau eine Sache denken. An welche?",
+   "stufe": 2,
+   "wege": [
+    {"id":"preis","emoji":"🏷️","name":"Am günstigsten","text":"Ihr spart an allem, außer an Ausrufezeichen.","fx":{"demand":0.12,"goods":-0.05,"brand":-4,"quality":-4}},
+    {"id":"luxus","emoji":"💎","name":"Am edelsten","text":"Weniger Kundschaft, bessere Schuhe.","fx":{"quality":7,"brand":8,"demand":-0.06,"fixed":0.05}},
+    {"id":"technik","emoji":"🔬","name":"Am schlausten","text":"Ihr habt drei Patente und eine Person, die sie versteht.","fx":{"launch":0.1,"quality":5,"growth":0.08,"fixed":0.07}},
+    {"id":"service","emoji":"💁","name":"Am nettesten","text":"Am Telefon geht jemand ran. Ein Mensch. Beim ersten Klingeln.","fx":{"brand":6,"demand":0.06,"wage":0.04}}
+   ]
+  },
+  {
+   "id": "macht",
+   "emoji": "🏛️",
+   "name": "Umgang mit Macht",
+   "frage": "Ihr seid groß genug, dass Politik, Presse und Konkurrenz genau hinschauen. Wie tretet ihr auf?",
+   "stufe": 3,
+   "wege": [
+    {"id":"lobby","emoji":"🥂","name":"Gute Freunde in der Politik","text":"Eure Häppchen sind im Parlament berühmt.","fx":{"fixed":-0.08,"value":0.05,"brand":-5}},
+    {"id":"offen","emoji":"🪟","name":"Gläsern sein","text":"Jeder kann nachlesen, was du verdienst. Deine Tante hat es schon getan.","fx":{"trust":4,"brand":7,"wage":0.03}},
+    {"id":"hart","emoji":"🦈","name":"Hart und schnell","text":"Eure Rechtsabteilung hat ein eigenes Fitnessstudio.","fx":{"demand":0.09,"goods":-0.04,"morale":-7,"brand":-4}},
+    {"id":"stiftung","emoji":"🌳","name":"Etwas zurückgeben","text":"Ein Teil vom Gewinn baut Schulen, Parks und deinen guten Ruf.","fx":{"brand":11,"morale":6,"fixed":0.09}}
+   ]
+  },
+  {
+   "id": "erbe",
+   "emoji": "🗿",
+   "name": "Dein Vermächtnis",
+   "frage": "In hundert Jahren steht über euch ein Kapitel im Geschichtsbuch. Wie heißt es?",
+   "stufe": 4,
+   "wege": [
+    {"id":"weltmarke","emoji":"🌍","name":"Die Marke, die jeder kannte","text":"Kinder malen euer Logo, bevor sie Häuser malen.","fx":{"brand":12,"demand":0.08,"fixed":0.06}},
+    {"id":"familienkonzern","emoji":"🏡","name":"Das Familienimperium","text":"Fünf Generationen, ein Name, sehr lange Weihnachtsessen.","fx":{"trust":6,"morale":6,"calm":-0.12,"growth":-0.05}},
+    {"id":"mondschuss","emoji":"🌕","name":"Die, die es einfach gemacht haben","text":"Die Hälfte eurer Projekte ist verrückt. Die andere Hälfte ist euer Umsatz.","fx":{"launch":0.12,"growth":0.12,"value":0.08,"calm":0.12}},
+    {"id":"maschine","emoji":"⚙️","name":"Die Geldmaschine","text":"Niemand weiß genau, was ihr macht. Es funktioniert aber sehr gut.","fx":{"goods":-0.07,"fixed":-0.08,"brand":-6,"morale":-4}}
+   ]
+  }
+ ],
+ "projekte": [
+  {"id":"ki","emoji":"🤖","name":"KI im ganzen Haus","text":"Die Maschine übernimmt den langweiligen Teil. Alle fürchten, sie seien der langweilige Teil.","stufe":1,"etappen":["Daten aufräumen","Testlauf","Alle umstellen"],"kosten":0.035,"min":15000,"chance":0.66,"fx":{"prod":0.12,"morale":-5}},
+  {"id":"franchise","emoji":"🗺️","name":"Franchise-System","text":"Andere eröffnen deine Läden und zahlen dafür. Du schickst ihnen ein sehr dickes Handbuch.","stufe":1,"nur":"lokal","etappen":["Handbuch schreiben","Erste Partner","Bundesweit"],"kosten":0.05,"min":40000,"chance":0.6,"fx":{"reach":2.5,"demand":0.06,"calm":0.05}},
+  {"id":"akademie","emoji":"🎓","name":"Eigene Akademie","text":"Ihr bildet selbst aus. Die Hälfte bleibt, die andere Hälfte schwärmt.","stufe":1,"etappen":["Lehrplan","Erster Jahrgang"],"kosten":0.03,"min":20000,"chance":0.75,"fx":{"quality":5,"morale":5,"wage":-0.02}},
+  {"id":"gruen","emoji":"🌱","name":"Klimaneutral werden","text":"Neue Dächer, neue Autos, neue Diskussionen über Trinkhalme.","stufe":1,"etappen":["Bilanz ziehen","Umbauen","Zertifikat"],"kosten":0.035,"min":20000,"chance":0.72,"fx":{"brand":9,"morale":3,"goods":-0.02}},
+  {"id":"fabrik","emoji":"🏭","name":"Eigene Fertigung","text":"Schluss mit teuren Zulieferern. Ab jetzt sind es eure eigenen Probleme.","stufe":2,"etappen":["Gelände","Fabrikhallen","Maschinen","Hochfahren"],"kosten":0.08,"min":250000,"chance":0.68,"fx":{"goods":-0.14,"quality":3,"fixed":0.08}},
+  {"id":"plattform","emoji":"🧲","name":"Zur Plattform werden","text":"Andere bauen auf eurem Angebot auf. Und zahlen Miete, ohne ein Zimmer zu haben.","stufe":2,"nur":"digital","etappen":["Schnittstellen","Erste Partner","Marktplatz"],"kosten":0.07,"min":200000,"chance":0.55,"fx":{"growth":0.3,"reach":0.8,"value":0.1}},
+  {"id":"campus","emoji":"🏡","name":"Firmencampus","text":"Mit See, Rutsche und einem Raum nur zum Schreien.","stufe":2,"etappen":["Entwurf","Bau","Einzug"],"kosten":0.06,"min":400000,"chance":0.7,"fx":{"morale":12,"prod":0.03,"fixed":0.05}},
+  {"id":"logistik","emoji":"🚚","name":"Eigene Logistik","text":"Nichts kommt mehr zu spät. Und wenn doch, wisst ihr, wer schuld ist. Ihr.","stufe":2,"etappen":["Lager","Fuhrpark","Netz"],"kosten":0.05,"min":200000,"chance":0.7,"fx":{"goods":-0.06,"demand":0.06}},
+  {"id":"labor","emoji":"🔭","name":"Forschungszentrum","text":"Kluge Leute in weißen Kitteln, die „interessant“ sagen, wenn es brennt.","stufe":2,"etappen":["Köpfe holen","Labor bauen","Durchbruch"],"kosten":0.06,"min":300000,"chance":0.55,"fx":{"launch":0.12,"quality":8,"fixed":0.05}},
+  {"id":"turm","emoji":"🗼","name":"Firmenturm","text":"Der höchste im Viertel. Dein Büro ist oben, der Aufzug oft kaputt.","stufe":3,"etappen":["Baugenehmigung","Rohbau","Spitze"],"kosten":0.05,"min":4000000,"chance":0.62,"fx":{"brand":9,"value":0.06,"fixed":0.05}},
+  {"id":"rohstoffe","emoji":"⛏️","name":"Eigene Rohstoffe","text":"Von der Mine bis zur Kasse gehört alles euch. Auch die Mine.","stufe":3,"etappen":["Rechte kaufen","Erschließen","Fördern"],"kosten":0.09,"min":10000000,"chance":0.58,"fx":{"goods":-0.16,"fixed":0.06,"brand":-3}},
+  {"id":"stadion","emoji":"🏟️","name":"Ein Stadion mit eurem Namen","text":"60.000 Leute rufen euren Namen. Oder schimpfen darüber.","stufe":3,"etappen":["Verein überzeugen","Eröffnungsspiel"],"kosten":0.05,"min":5000000,"chance":0.75,"fx":{"brand":13}},
+  {"id":"satellit","emoji":"🛰️","name":"Eigener Satellit","text":"Wofür genau, steht in einem Papier, das niemand gelesen hat.","stufe":3,"etappen":["Zusammenbauen","Raketenstart","Funken"],"kosten":0.07,"min":12000000,"chance":0.55,"fx":{"brand":8,"launch":0.06,"growth":0.1,"value":0.05}},
+  {"id":"stadt","emoji":"🌆","name":"Eine eigene Stadt","text":"Mit Bürgermeister, Müllabfuhr und deinem Gesicht auf dem Brunnen.","stufe":4,"etappen":["Land kaufen","Straßen","Erste Familien","Stadtrecht"],"kosten":0.12,"min":200000000,"chance":0.55,"fx":{"morale":8,"brand":8,"demand":0.15,"value":0.1},"flag":"firma_stadt"},
+  {"id":"mond","emoji":"🌑","name":"Filiale auf dem Mond","text":"Keine Laufkundschaft. Aber die Aussicht.","stufe":4,"etappen":["Rakete chartern","Landen","Aufbauen","Eröffnen"],"kosten":0.15,"min":400000000,"chance":0.42,"fx":{"brand":20,"value":0.15,"launch":0.1},"flag":"firma_mond"}
+ ],
+ "maerkte": [
+  {"id":"nachbarn","emoji":"🚲","name":"Nachbarländer","text":"Fast wie zu Hause, nur mit anderen Steckdosen.","groesse":0.2,"huerde":0.05,"heim":[],"fx":{}},
+  {"id":"nordamerika","emoji":"🗽","name":"Nordamerika","text":"Riesig, laut, und jeder hat eine Anwältin.","groesse":0.45,"huerde":0.24,"heim":["US","CA"],"fx":{"growth":0.05}},
+  {"id":"westeuropa","emoji":"🥐","name":"Europa","text":"Viele Länder, viele Formulare, gutes Brot.","groesse":0.35,"huerde":0.16,"heim":["DE","AT","CH","GB","FR","IT","ES","NL","PL","TR"],"fx":{"quality":2}},
+  {"id":"ostasien","emoji":"🏯","name":"Ostasien","text":"Wer hier besteht, besteht überall. Die Kundschaft liest wirklich die Anleitung.","groesse":0.45,"huerde":0.28,"heim":["JP","KR","CN"],"fx":{"quality":4}},
+  {"id":"suedasien","emoji":"🐘","name":"Südasien","text":"Über eine Milliarde Menschen, die alle handeln können. Besser als du.","groesse":0.4,"huerde":0.26,"heim":["IN"],"fx":{"goods":-0.03}},
+  {"id":"golf","emoji":"🌴","name":"Golfregion","text":"Viel Geld, viel Glas, sehr viel Klimaanlage.","groesse":0.22,"huerde":0.14,"heim":["AE"],"fx":{"value":0.03}},
+  {"id":"lateinamerika","emoji":"🦜","name":"Lateinamerika","text":"Der erste Termin dauert vier Stunden. Danach seid ihr Freunde.","groesse":0.3,"huerde":0.18,"heim":["MX","BR","AR"],"fx":{"morale":2}},
+  {"id":"afrika","emoji":"🦁","name":"Afrika","text":"Der jüngste Kontinent. Wer jetzt kommt, war später von Anfang an dabei.","groesse":0.3,"huerde":0.2,"heim":["ZA","NG"],"fx":{"growth":0.04}},
+  {"id":"ozeanien","emoji":"🐨","name":"Ozeanien","text":"Klein, entspannt, und Weihnachten ist im Sommer.","groesse":0.14,"huerde":0.08,"heim":["AU"],"fx":{"morale":2}},
+  {"id":"antarktis","emoji":"🐧","name":"Antarktis","text":"Eine Filiale, eine Heizung, eine Million Pinguine. Rechnet sich nie, macht aber berühmt.","groesse":0.01,"huerde":0.3,"heim":[],"fx":{"brand":9,"fixed":0.03}}
+ ],
+ "klauseln": [
+  {"id":"pref","emoji":"🥇","name":"Geld zuerst zurück","text":"Beim Verkauf der Firma bekommen sie zuerst ihren Einsatz. Erst danach wird geteilt.","schwer":1},
+  {"id":"pref2","emoji":"🧛","name":"Doppelt zurück","text":"Beim Verkauf bekommen sie zuerst das Doppelte ihres Einsatzes. Bei einem kleinen Verkauf bleibt dir nichts.","schwer":2},
+  {"id":"veto","emoji":"✋","name":"Vetorecht","text":"Große Schritte gehen nur, solange das Vertrauen im Beirat bei mindestens 45 liegt.","schwer":2},
+  {"id":"tempo","emoji":"⏱️","name":"Wachstumsziel","text":"Sie erwarten jedes Jahr 30 Prozentpunkte mehr Wachstum. Verfehlst du es, sinkt das Vertrauen doppelt.","schwer":1},
+  {"id":"schutz","emoji":"🛡️","name":"Verwässerungsschutz","text":"Bei neuen Runden schrumpft ihr Anteil nicht. Deiner schrumpft dafür mehr.","schwer":2},
+  {"id":"vorkauf","emoji":"🔗","name":"Vorkaufsrecht","text":"Sie dürfen bei einem Verkauf zuerst zugreifen. Das schreckt ab: Kaufangebote fallen 12 % niedriger aus.","schwer":1},
+  {"id":"gehalt","emoji":"🍜","name":"Gehaltsdeckel","text":"Mehr als „Wenig“ darfst du dir nicht auszahlen. Es gibt aber Obst.","schwer":1}
+ ],
+ "fonds": [
+  {"id":"hedwig","emoji":"👵","name":"Tante Hedwig","text":"„Ich verstehe kein Wort, Schatz. Aber du hast so geleuchtet.“","runden":["angel"],"wert":0.9,"anteil":0.7,"geduld":4,"klauseln":[],"hilfe":"Bringt jeden Mittwoch Kuchen","fx":{"morale":6}},
+  {"id":"rosa","emoji":"🧑‍🚀","name":"Rosa Blitz, Ex-Gründerin","text":"„Ich habe drei Firmen gegründet und zwei Ehen. Fragen Sie mich alles über die Firmen.“","runden":["angel","seed"],"wert":1,"anteil":1,"geduld":3,"klauseln":["pref"],"hilfe":"Weiß, was Nutzer wollen","fx":{"insight":25,"quality":3}},
+  {"id":"golfplatz","emoji":"⛳","name":"Die Drei vom Golfplatz","text":"„Wir haben uns beraten. Loch sieben bis neun.“","runden":["angel","beteiligung","partner"],"wert":1.05,"anteil":1.1,"geduld":2,"klauseln":["gehalt"],"hilfe":"Kennen die halbe Stadt","fx":{"brand":5}},
+  {"id":"kevin","emoji":"🪙","name":"Krypto-Kevin","text":"„Bewertung? Nimm einfach die höchste Zahl, die du kennst.“","runden":["angel","seed","serie_a"],"wert":1.55,"anteil":0.9,"geduld":3,"klauseln":[],"hilfe":"Zahlt vielleicht nur die Hälfte (4 von 10)","macke":"halb","fx":{"brand":3}},
+  {"id":"sparverein","emoji":"🐷","name":"Sparverein Unterbuchen","text":"„Wir haben abgestimmt. 41 dafür, eine Enthaltung, einer schlief.“","runden":["angel","beteiligung","partner"],"wert":0.85,"anteil":0.8,"geduld":4,"klauseln":[],"hilfe":"Ein ganzes Dorf wird Kundschaft","fx":{"brand":4,"morale":3}},
+  {"id":"zweifel","emoji":"🧐","name":"Prof. Dr. Zweifel","text":"„Ich habe elf Einwände. Beginnen wir mit dem ersten.“","runden":["angel","seed"],"wert":0.95,"anteil":0.9,"geduld":2,"klauseln":["veto"],"hilfe":"Findet jeden Fehler","fx":{"quality":8}},
+  {"id":"zahnfleisch","emoji":"🦈","name":"Zahnfleisch Capital","text":"„Wir lieben Gründer. Medium.“","runden":["seed","serie_a","serie_b"],"wert":1.35,"anteil":1.15,"geduld":2,"klauseln":["pref2","veto"],"hilfe":"Alle haben Angst vor ihnen","fx":{"rival":-6}},
+  {"id":"rakete","emoji":"🚀","name":"Raketenstufe Ventures","text":"„Verdoppelt euch. Nein, schneller.“","runden":["seed","serie_a","serie_b","serie_c"],"wert":1.25,"anteil":1,"geduld":2,"klauseln":["tempo"],"hilfe":"Bringt Leute für Wachstum mit","fx":{"reachPct":15}},
+  {"id":"geduld","emoji":"🐢","name":"Geduld & Töchter","text":"„Unsere letzte Beteiligung haben wir 1961 verkauft. Zu früh.“","runden":["seed","serie_a","serie_b","serie_c","beteiligung","partner"],"wert":0.88,"anteil":0.9,"geduld":4,"klauseln":[],"hilfe":"Ruft höchstens zu Ostern an","fx":{"trust":15}},
+  {"id":"umarmung","emoji":"🤗","name":"Umarmung Impact Fonds","text":"„Wie fühlt sich eure Marge an?“","runden":["seed","serie_a"],"wert":0.95,"anteil":0.95,"geduld":3,"klauseln":["pref"],"hilfe":"Gute Laune und gute Presse","fx":{"morale":7,"brand":6}},
+  {"id":"algorithmus","emoji":"🧮","name":"Algorithmus Eins","text":"Es kommt niemand. Ein Bildschirm sagt: „Ja.“","runden":["seed","serie_a","serie_b"],"wert":1.1,"anteil":1,"geduld":1,"klauseln":["tempo","pref"],"hilfe":"Zahlen, die kein Mensch kennt","fx":{"insight":30}},
+  {"id":"mitternacht","emoji":"🌃","name":"Mitternacht Partners","text":"„Wir unterschreiben jetzt. Es ist 23:58 Uhr, danach kostet es mehr.“","runden":["serie_a","serie_b","serie_c"],"wert":1.3,"anteil":1.1,"geduld":1,"klauseln":["pref","schutz"],"hilfe":"Kennt alle, die um Mitternacht wach sind","fx":{"reachPct":10,"strain":8}},
+  {"id":"konzernarm","emoji":"🦾","name":"Konzernarm Ventures","text":"„Wir wollen euch nur helfen. Und alles über euch wissen.“","runden":["serie_a","serie_b","serie_c","beteiligung","partner"],"wert":1.12,"anteil":1,"geduld":3,"klauseln":["vorkauf"],"hilfe":"Der Konzern wird euer Kunde","fx":{"reachPct":12,"brand":4}},
+  {"id":"uni","emoji":"🦉","name":"Stiftung der Alten Universität","text":"„Wir prüfen das. Rechnen Sie mit Latein.“","runden":["seed","serie_a","serie_b","partner"],"wert":1,"anteil":0.85,"geduld":3,"klauseln":["pref"],"hilfe":"Schickt euch die besten Absolventen","fx":{"quality":7}},
+  {"id":"tornado","emoji":"⚽","name":"Enzo Tornado, Fußballprofi","text":"„Mein Berater sagt nein. Mein Herz sagt App.“","runden":["angel","seed","beteiligung"],"wert":1.15,"anteil":0.9,"geduld":3,"klauseln":[],"hilfe":"80 Millionen Leute sehen eure Kappe","fx":{"brand":12}},
+  {"id":"dividende","emoji":"🎩","name":"Dr. Dividende","text":"„Wachstum ist etwas für junge Leute. Ich möchte Post vom Finanzamt.“","runden":["beteiligung","partner"],"wert":1.05,"anteil":1,"geduld":3,"klauseln":["veto"],"hilfe":"Räumt eure Kosten auf","fx":{"quality":3,"calmNow":-15}},
+  {"id":"samtpfote","emoji":"🐈","name":"Family Office Samtpfote","text":"Die Katze sitzt auf dem Vertrag. Sie hat zugestimmt.","runden":["serie_b","serie_c","beteiligung","partner"],"wert":1.02,"anteil":0.95,"geduld":4,"klauseln":[],"hilfe":"Sehr diskret, sehr reich","fx":{"trust":10}},
+  {"id":"wuestensand","emoji":"🐪","name":"Wüstensand Staatsfonds","text":"„Reicht das? Wir haben noch einen Raum davon.“","runden":["serie_b","serie_c","partner"],"wert":1.4,"anteil":1.35,"geduld":3,"klauseln":["veto","vorkauf"],"hilfe":"Öffnet Türen am Golf","fx":{"brand":5}},
+  {"id":"nordpol","emoji":"🧊","name":"Nordpol Wachstumsfonds","text":"„Wir sind nicht kalt. Wir sind konzentriert.“","runden":["serie_a","serie_b","serie_c"],"wert":1.08,"anteil":1,"geduld":2,"klauseln":["pref"],"hilfe":"Kühle Köpfe im Beirat","fx":{"quality":4,"calmNow":-10}},
+  {"id":"omega","emoji":"👽","name":"Omega Fonds","text":"Niemand hat sie je gesehen. Die Überweisung ist trotzdem da.","runden":["seed","serie_a","serie_c","partner"],"wert":1.2,"anteil":1,"geduld":2,"klauseln":["schutz"],"hilfe":"Weiß Dinge über eure Rivalen","fx":{"rival":-10}},
+  {"id":"staat","emoji":"🏛️","name":"Zukunftsfonds des Landes","text":"„Bitte in dreifacher Ausfertigung. Auch die Begeisterung.“","runden":["seed","serie_a","serie_b","partner"],"wert":0.92,"anteil":0.75,"geduld":4,"klauseln":["gehalt"],"hilfe":"Der Staat steht hinter euch","fx":{"trust":12,"strain":8}},
+  {"id":"loewen","emoji":"📺","name":"Jury aus der Gründershow","text":"„Ich bin raus. Nein, warte. Läuft die Kamera noch?“","runden":["angel","seed"],"wert":1.1,"anteil":1.3,"geduld":2,"klauseln":["pref"],"hilfe":"Fernsehen zur besten Sendezeit","fx":{"brand":10,"reachPct":10}}
+ ]
+}

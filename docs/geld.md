@@ -22,9 +22,20 @@ Ablauf im Jahr: Plan (Preis und Menge je Angebot) → Personal passt sich an →
 - Nächstes Jahr steht im Trend schon fest (`next`), die Oberfläche darf nur `est` und `err` zeigen. Prognosen vorher mit `blurFuture` verwischen.
 - Ohne Plan (`planned` falsch) schätzt das Team mit Fehler (`planSlop`). Bots planen nie, `DEMAND_SCALE` ist darauf geeicht: nach Änderungen `./bl sim firma`.
 - Ausschnitt der Firma nie direkt lesen, sondern `withMarket(state, def, b)`: alte Stände haben noch keinen Markt.
+- Neue Firmenart: `types`, mindestens fünf `offers`, eine Liste in `rivals`.
 - Neues Angebot: Eintrag in `business.json` → `offers` (`type`, `price` je Stück, `per` Mehrzahl, `swing` 0,05 ruhig bis 0,48 wild, `minQuality?`). Rivalennamen in `rivals`.
 - `events-business.json` (eigenes Format): Platzhalter `{firma} {betrag} {key} {rivale} {angebot}`. Bedingungen zum Markt: `soldOut`, `leftover`, `hot`, `minRival`, `minStrain`, `minShare`, `minOffers`. Wirkungen: `fresh`, `rival`, `strain`, `price`, `next` (Fortsetzung im nächsten Jahr, dort `when.chain`). Zwischenfälle haben `when.incident` und Ids mit `zf_`, sie kommen nur nach Zügen.
 - Besonderes für die Lebensbilanz: `highlightsOf` in `business.ts`.
+
+### Großes Kapital, Investoren, Holding
+Daten in `firma.json` (Größenstufen, Weichen, Großprojekte, Auslandsmärkte, Klauseln, Fonds), geladen von `business-data.ts`. Dort sammelt `modsOf(b)` alle dauerhaften Wirkungen aus Weichen, Projekten, Ausland und Woche: neue Wirkungen immer dort eintragen, nie einzeln verrechnen.
+- **Bauphase** (`business-build.ts`): Arten mit `build` in `business.json` verkaufen erst, wenn alle Etappen stehen (`b.build`). Rückschlag kostet ein Drittel, danach klappt es eher. Zu wenig Kasse heißt Baustopp, nie Pleite. `heavy` ist Großes Geld mit Geldmix (`mixOptions` in `business-capital.ts`: eigenes Geld, Partner, Bank, Förderung, je nach Gründerruf), `vc` sind Startups, deren Runden die Etappen bezahlen. `capitalNeed` enthält die laufenden Kosten der Bauzeit.
+- **Finanzierung** (`business-funding.ts`): Ein gelungener Pitch legt Angebote mehrerer Fonds auf den Tisch (`b.talks`), Geld fließt erst mit `signSheet`. Jeder Verhandlungszug kostet bei einem Nein Geduld, zum Jahreswechsel verfällt alles. Klauseln wirken beim Verkauf (`saleShare`), bei der nächsten Runde (`schutz`) und als Veto (`vetoBlock`). Beirat: `b.board.trust`, unter 25 ohne eigene Mehrheit droht der Rauswurf. Bots nehmen `bestSheet`.
+- **Gründerwoche** (`business-grind.ts`): zehn Blöcke zu zehn Stunden, neben dem Job drei. Ab 70 Stunden zahlt die Figur mit Gesundheit, Glück und Nähe (`weekToll`). `insight` (Kundenwissen) verrät früh, ob die Idee ankommt, und macht den Pivot sicherer.
+- **Ausbau** (`business-strategy.ts`): Weichen öffnen sich mit der Größenstufe (`stageOf`, einmal erreicht bleibt sie), Großprojekte laufen in Etappen wie der Bau.
+- **Holding**: `life.business` ist die Firma, die du selbst führst, `life.firms` sind die übrigen (höchstens 6 zusammen, nur mit Geschäftsführung). Wer über alle Firmen rechnet, nimmt `allFirms(state)`.
+- Ereignisse dazu: Bedingungen `phase` (`bau` nur im Bau, `immer` beides, ohne Angabe nur nach der Eröffnung), `vc`, `heavy`, `minStage`, `maxStage`, `maxYears`, `project`, `hasBoard`, `minTrust`, `maxTrust`, `minHours`, `minRegions`, `holding`, `pivoted`, `crowd`. Wirkungen `trust`, `insight`, `fit`, `build`, `calmNow`, `give`. Beträge auch als `start`, `site`, `value`.
+- Eichen: `TYPEN=hotel,airline JAHRE=15 ./bl sim firma`, mit `VC=1` samt Finanzierungsrunden.
 
 ## Felder
 - `assets` → `investments`: `kind`, `mean` (reale Rendite), `beta`, `idio`, `buyFee`, `sector?`, `desc?`. Firmen und Coins sind erfunden.

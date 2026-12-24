@@ -4,6 +4,7 @@ import { getCity, hasWorld, qualificationName, WORLD, world as worldState } from
 import { tr } from '../i18n';
 import { netWorth } from './assets';
 import { businessHistory, businessRecordOf, currentBusiness, type BusinessRecord } from './business';
+import { allFirms } from './business-capital';
 import { fieldName } from './education';
 import { peekFame } from './fame-state';
 import { INFO_LINES } from './finance';
@@ -74,7 +75,7 @@ export interface FirmReview extends Omit<BusinessRecord, 'outcome'> {
 export function firmReviews(state: GameState): FirmReview[] {
   const running = currentBusiness(state);
   const list: Omit<FirmReview, 'revenueTotal' | 'profitTotal'>[] = [...businessHistory(state)];
-  if (running) list.push({ ...businessRecordOf(state, running), outcome: 'laufend' });
+  if (running) for (const b of allFirms(state)) list.push({ ...businessRecordOf(state, b), outcome: 'laufend' });
   return list.map((r) => {
     const years = r.years ?? [];
     const top = years.reduce<[number, number] | undefined>((b, y) => (!b || y[2] > b[1] ? [y[0], y[2]] : b), undefined);
@@ -420,6 +421,7 @@ export function estateItems(state: GameState): EstateItem[] {
   if (extra) out.push({ emoji: '✨', label: tr`Projekte, Luxus und Sammlung`, value: extra });
   const rest = netWorth(state) - sum(out.map((x) => x.value));
   const firm = currentBusiness(state);
-  if (firm && Math.abs(rest) >= 1) out.push({ emoji: firm.emoji, label: firm.name, value: rest });
+  const more = (life(state).firms ?? []).length;
+  if (firm && Math.abs(rest) >= 1) out.push({ emoji: firm.emoji, label: more ? tr`${firm.name} und ${more} weitere` : firm.name, value: rest });
   return out.map((x) => ({ ...x, value: Math.round(x.value) })).sort((x, y) => y.value - x.value);
 }

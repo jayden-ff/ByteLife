@@ -2,6 +2,7 @@ import { Rng, type GameState } from '../core';
 import {
   applyRound,
   businessDef,
+  capitalNeed,
   coverCash,
   localFactors,
   MARKET_MEAN,
@@ -44,6 +45,10 @@ export interface FounderStats {
   millionStake: number;
   /** Mittlerer eigener Anteil (Ownership) nach 10 Jahren bei überlebenden Firmen. */
   ownershipP50: number;
+  /** Bauphase: wie viele eröffnen (Prozent), in welchem Jahr, und Jahresgewinn später in Prozent des Startgelds. */
+  opened: number;
+  openYearP50: number;
+  returnP50: number;
 }
 
 function adult(content: LifeContent, seed: number): GameState {
@@ -68,18 +73,23 @@ export function simulateFounder(content: LifeContent, typeId: string, runs = 300
   const incomes: number[] = [];
   const stakes: number[] = [];
   const owns: number[] = [];
+  const opened: number[] = [];
+  const returns: number[] = [];
   for (let r = 0; r < runs; r++) {
-    const own = Math.round(def.startCost * k * 1.6);
+    // Große Firmen starten mit dem ganzen Baugeld, Startups mit Bauphase mit Geld bis zur ersten Etappe.
+    const own = Math.round(k * (def.heavy ? capitalNeed(def) * 1.25 : def.build ? def.startCost + def.build[0].cost * 1.35 : def.startCost * 1.6));
     const b: Business = newBusiness(base, def, own - def.startCost * k, 0, undefined, content, rollFit(def, rng));
     b.invested = own;
     let money = 60_000 * k;
+    let openYear = 0;
+    const late: number[] = [];
     let income = 0;
     let lived = 0;
     let alive = true;
     for (let y = 0; y < years && alive; y++) {
       const st = { ...base, character: { ...base.character, age: 30 + y } } as GameState;
       if (vc && b.lastRoundAge !== 30 + y) {
-        const next = allRounds.find((x) => (x.vc === undefined || x.vc === !!def.vc) && !b.rounds.includes(x.id) && (!x.after || b.rounds.includes(x.after)) && !b.listed && ok(x, b, y, k));
+        const next = allRounds.find((x) => (x.vc === undefined || x.vc === !!def.vc) && !b.rounds.includes(x.id) && (!x.after || b.rounds.includes(x.after)) && !b.listed && ok(x, b, y, k, !!def.build));
         if (next) {
           b.lastRoundAge = 30 + y;
           if (rng.chance(pitchChance(next, b, 0.55))) applyRound(st, content, b, next, 'Sim', 1.05);
@@ -87,6 +97,8 @@ export function simulateFounder(content: LifeContent, typeId: string, runs = 300
       }
       const res = simulateYear(b, { def, k, kw, m: MARKET_MEAN + MARKET_SD * gauss(rng), works: true, absent: false, smarts: 60 }, rng);
       b.profits.push([30 + y, res.profit]);
+      if (!b.build && !openYear) openYear = y + 1;
+      if (openYear && y > openYear + 2) late.push(res.profit);
       income += res.ownerPay * 0.7 + res.dividend * b.ownership * (1 - GAIN_TAX);
       lived++;
       const c = coverCash(def, b, k, money);
@@ -101,6 +113,8 @@ export function simulateFounder(content: LifeContent, typeId: string, runs = 300
     incomes.push(income / Math.max(1, lived));
     stakes.push(alive ? b.valuation * b.ownership : 0);
     if (alive) owns.push(b.ownership);
+    if (openYear) opened.push(openYear);
+    if (late.length) returns.push(late.reduce((x, y) => x + y, 0) / late.length / own);
   }
   return {
     type: typeId,
@@ -115,10 +129,15 @@ export function simulateFounder(content: LifeContent, typeId: string, runs = 300
     ipo: Math.round((ipo / runs) * 1000) / 10,
     millionStake: Math.round((stakes.filter((x) => x >= 1_000_000 * k).length / runs) * 100),
     ownershipP50: Math.round(quantile(owns, 0.5) * 100),
+    opened: Math.round((opened.length / runs) * 100),
+    openYearP50: quantile(opened, 0.5),
+    returnP50: Math.round(quantile(returns, 0.5) * 1000) / 10,
   };
 }
 
-function ok(r: ReturnType<typeof rounds>[number], b: Business, years: number, k: number): boolean {
+function ok(r: ReturnType<typeof rounds>[number], b: Business, years: number, k: number, build = false): boolean {
+  if (build && b.lastRevenue <= 0) return r.id !== 'angel' && r.id !== 'ipo' && (b.built ?? 0) >= ({ seed: 0, serie_a: 1, serie_b: 2, serie_c: 3 }[r.id] ?? 0);
+  if (build && r.id === 'angel') return false;
   if (r.minYears && years < r.minYears) return false;
   if (r.maxValuation && b.valuation > r.maxValuation * k) return false;
   if (r.minQuality && b.quality < r.minQuality) return false;

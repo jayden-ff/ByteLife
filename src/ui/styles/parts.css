@@ -345,11 +345,60 @@
 .stir.is-warm, .stir.is-hot { opacity: 1; padding: 1px 7px; border-radius: 9px; color: var(--ink); background: color-mix(in oklab, var(--strong) 40%, var(--page)); }
 .stir.is-hot { background: color-mix(in oklab, var(--alarm) 62%, var(--page)); }
 .person .chip.is-active { background: var(--ink); }
-.firm-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 calc(-1 * var(--side)); background: var(--row); }
+.firm-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 calc(-1 * var(--side)); background: var(--row); }
 .firm-tabs > button { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 66px; font-weight: 600; font-size: min(14px, 3.6vw); line-height: 1.1; }
 .firm-tabs > .is-active { background: var(--ink); color: var(--ground); --sym-c: var(--ink); border-radius: 0 0 26px 26px; }
 .firm-tabs > .is-active .sym .b { fill: color-mix(in oklab, var(--ground) 55%, var(--strong)); }
 .tab-sym { font-size: 24px; line-height: 1; }
+.holding, .found-kinds { display: flex; gap: 2px; margin: 0 calc(-1 * var(--side)) 12px; overflow-x: auto; scrollbar-width: none; }
+.holding::-webkit-scrollbar { display: none; }
+.holding > button { flex: 0 0 auto; display: grid; justify-items: start; gap: 2px; max-width: 170px; min-height: 84px; padding: 11px 16px; background: var(--row); text-align: left; font-weight: 600; line-height: 1.15; }
+.holding-name { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.found-kinds > button { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 74px; padding: 8px 4px; background: var(--row); font-weight: 600; font-size: min(15px, 3.8vw); line-height: 1.1; }
+.holding > .is-active, .found-kinds > .is-active { background: var(--ink); color: var(--ground); --sym-c: var(--ink); }
+.holding > .is-active .sym .b, .found-kinds > .is-active .sym .b { fill: color-mix(in oklab, var(--ground) 55%, var(--strong)); }
+/* Baustelle: Turm aus Etappen, unten fertig, oben offen. */
+.site-tower { display: grid; gap: 3px; margin: 10px 0; padding: 0; list-style: none; }
+.site-tower > li { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 50px; padding: 8px 14px; font-weight: 600; line-height: 1.2; background: repeating-linear-gradient(115deg, color-mix(in oklab, var(--strong) 24%, transparent) 0 7px, transparent 7px 14px); }
+.site-tower > li:first-child { border-radius: 20px 20px 0 0; }
+.site-tower > li > .small { flex: none; text-align: right; }
+.site-tower > .is-now { background: color-mix(in oklab, var(--strong) 40%, var(--page)); }
+.site-tower > .is-done { background: var(--ink); color: var(--ground); }
+.site-tower.is-preview > li { background: var(--page); font-weight: 500; min-height: 42px; }
+.site-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.site-modes > button { display: grid; gap: 2px; justify-items: center; align-content: center; min-height: 62px; padding: 8px 4px; background: var(--row); font-weight: 600; line-height: 1.15; }
+.site-modes > button:first-child { border-radius: 0 0 0 20px; }
+.site-modes > button:last-child { border-radius: 0 0 20px 0; }
+.site-modes > .is-active { background: var(--ink); color: var(--ground); }
+.site-modes > .is-active .sym { --sym-c: var(--ink); }
+.site-modes .small { font-size: min(14px, 3.5vw); }
+.site .site-tower { margin-bottom: 3px; }
+/* Größe als Häuserzeile */
+.skyline { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; gap: 3px; margin: 4px calc(-1 * var(--side)) 10px; padding: 0; list-style: none; }
+.skyline > li { display: grid; place-items: start center; padding-top: 9px; height: calc(46px + var(--h) * 17px); background: var(--row); font-size: 23px; line-height: 1; }
+.skyline > .is-done { background: color-mix(in oklab, var(--strong) 40%, var(--row)); }
+.skyline > .is-now { background: var(--strong); }
+/* Gründerwoche in Zehn-Stunden-Blöcken */
+.week-bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; margin: 8px calc(-1 * var(--side)) 6px; }
+.week-bar > span { display: grid; place-items: center; height: 44px; background: var(--row); font-size: 19px; }
+.week-bar > .is-produkt { background: var(--strong); }
+.week-bar > .is-kunden { background: color-mix(in oklab, var(--strong) 68%, var(--page)); }
+.week-bar > .is-team { background: color-mix(in oklab, var(--strong) 46%, var(--page)); }
+.week-bar > .is-geld { background: color-mix(in oklab, var(--strong) 28%, var(--page)); }
+.week-rows { display: grid; gap: 4px; margin: 8px 0; padding: 0; list-style: none; }
+.week-rows > li { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 50px; }
+.week-rows > li > span:first-child { display: grid; gap: 1px; line-height: 1.2; }
+.stepper { flex: none; display: grid; grid-template-columns: 44px 34px 44px; align-items: center; justify-items: center; }
+.stepper > button { width: 44px; height: 44px; border-radius: 50%; background: var(--row-2); font-size: 22px; font-weight: 700; line-height: 1; }
+.stepper > button:disabled { opacity: .35; }
+.patience { flex: none; display: flex; gap: 4px; align-self: center; }
+.patience > i { width: 9px; height: 20px; border-radius: 5px; background: color-mix(in oklab, var(--ink) 18%, transparent); }
+.patience > .is-on { background: var(--ink); }
+.name-row { display: flex; gap: 6px; }
+.name-row > .input { flex: 1; min-width: 0; }
+.cap-list { display: grid; gap: 3px; margin: 6px 0; padding: 0; list-style: none; }
+.fx-tags { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 15px; font-weight: 600; }
+.person > .fx-tags { position: relative; margin: 4px 0 8px; }
 .firm-tabs > .has-dot::after { content: ''; position: absolute; top: 8px; left: calc(50% + 11px); width: 10px; height: 10px; border-radius: 50%; background: var(--alarm); }
 .firm-pane { padding-top: 14px; animation: firm-in 260ms var(--out); }
 @keyframes firm-in { from { opacity: 0; transform: translateY(10px); } }
