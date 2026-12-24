@@ -190,6 +190,7 @@ export const SHAPES = {
   fire: '<path class="a" d="M13 .5c1 5 7.5 8 7.5 14.5a8.5 8.5 0 0 1-17 0c0-4 2.5-5.5 3-9C9 7 9.5 9 9.5 10 12 8 13 5 13 .5z"/><path class="b" d="M12.5 11c.5 3 3.5 4 3.5 7a4 4 0 0 1-8 0c0-2.5 3-3.5 4.5-7z"/>',
   bolt: '<path class="a" d="M14 .5L3.5 13.5H11L9.5 23.5 20.5 10H13z"/>',
   mountain: '<path class="a" d="M.5 21L9 4l8.5 17z"/><path class="b" d="M11.5 21l5.5-10 6.5 10z"/><path class="c" d="M9 4l3 6-2-1-1.5 2L7 9.2 6 10z"/>',
+  bee: '<ellipse class="c" cx="7" cy="7.5" rx="3.6" ry="5.5" transform="rotate(-35 7 7.5)"/><ellipse class="c" cx="17" cy="7.5" rx="3.6" ry="5.5" transform="rotate(35 17 7.5)"/><path class="a" d="M12 7c3.8 0 6 3.2 6 7.5S15.5 23.5 12 23.5 6 18.8 6 14.5 8.2 7 12 7z"/><path class="b" d="M6.2 12.5h11.6l.2 3H6zM7 18.5h10l-1.8 3H8.8z"/>',
   tornado: '<path class="s" d="M2 3.5h20M5 8.5h15M8.5 13.5h9"/><path class="t" d="M10.5 18h4.5"/><circle class="b" cx="11.5" cy="22" r="1.5"/><circle class="b" cx="3.5" cy="13.5" r="1.7"/>',
   plug: '<path class="s" d="M8.5 2v5M15.5 2v5M12 16v3a3 3 0 0 0 3 3h6"/><path class="b" d="M4.5 7h15v2.5a7.5 7.5 0 0 1-15 0z"/>',
   wind: '<path class="s" d="M1.5 8H15a3.3 3.3 0 1 0-3-4.5M1.5 17h9a3 3 0 1 1-2.5 4"/><path class="t" d="M4 12.5h15.5a3 3 0 1 1-2.5 4.5"/>',
